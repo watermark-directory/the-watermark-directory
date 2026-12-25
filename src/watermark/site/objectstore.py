@@ -6,6 +6,10 @@ walks ``data/documents/**`` and PUTs each file into a Cloudflare R2 bucket
 
 * **incremental** — skips an object whose remote size + ETag already match (so reruns
   upload nothing and only hash a file whose size already matches);
+* **vault-aware** — most checkouts hold only the committed *record* of a source byte (#2147).
+  A file that has to be uploaded and is not on disk is planned as ``absent``, so the CLI can fetch
+  it from the vault first; one whose object is already in the bucket at the recorded size needs no
+  bytes at all;
 * **LFS-aware** — refuses to upload an unresolved Git-LFS pointer (a 130-byte stub) and
   reports it so the operator runs ``git lfs pull``;
 * **type-stamping** — sets each object's ``Content-Type`` + ``media_type``/``render_class``
@@ -19,7 +23,7 @@ this only reads source bytes — it never alters one.
 from __future__ import annotations
 
 import hashlib
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -31,7 +35,8 @@ import httpx
 from watermark.config import Settings
 from watermark.connectors._sigv4 import sigv4_authorization
 from watermark.logging import get_logger
-from watermark.site.documents import build_documents
+from watermark.site.documents import PublishAllowlist, build_documents, load_publish_allowlist
+from watermark.site.exhibits import export_exhibits, publishable_exhibit_sources
 
 log = get_logger(__name__)
 
@@ -39,6 +44,10 @@ log = get_logger(__name__)
 _EMPTY_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 # Over HTTPS, S3/R2 accept an unhashed payload — avoids hashing a 137 MB body twice.
 _UNSIGNED_PAYLOAD = "UNSIGNED-PAYLOAD"
+# How much of a body one socket write carries. The client's write timeout applies per write, and a
+# `bytes` body is a single write, so a 232 MB file had one deadline for the whole transfer and hit
+# it. In chunks, the timeout measures a stall rather than the size of the file.
+_PUT_CHUNK = 1 << 20
 
 
 class ObjectStoreUnconfiguredError(RuntimeError):
@@ -83,6 +92,22 @@ def corpus_items(documents_dir: Path, *, collection: str | None = None) -> list[
     return items
 
 
+def publish_policy(settings: Settings) -> PublishAllowlist:
+    """The publish policy across the **network**: the allowlist plus every site's exhibits.
+
+    An export builds this for one site at a time and the deployed gate is the union over sites, so
+    the uploader needs the union too. A site's exhibits live in ``data/site/exhibits.yaml`` (Lima)
+    or ``data/site/<slug>/exhibits.yaml``.
+    """
+    site_dir = settings.data_dir / "site"
+    sources: set[str] = set()
+    for manifest in [site_dir / "exhibits.yaml", *sorted(site_dir.glob("*/exhibits.yaml"))]:
+        if manifest.is_file():
+            exhibits = export_exhibits(manifest, settings.documents_dir)
+            sources.update(publishable_exhibit_sources(exhibits))
+    return load_publish_allowlist(site_dir / "published-documents.yaml", exhibit_sources=sources)
+
+
 # --- store protocol + sync plan ----------------------------------------------
 @dataclass(frozen=True)
 class RemoteHead:
@@ -103,9 +128,14 @@ class ObjectStore(Protocol):
 
 @dataclass
 class SyncPlan:
-    """What a sync would do: upload these, skip those (already current / LFS pointer)."""
+    """What a sync would do: upload these, skip those (already current / LFS pointer).
+
+    ``absent`` items need uploading and are not on this disk: the committed vault record names
+    them, so the catalog knows their size, but the bytes have to be fetched before they can go.
+    """
 
     upload: list[SyncItem] = field(default_factory=list)
+    absent: list[SyncItem] = field(default_factory=list)
     unchanged: list[SyncItem] = field(default_factory=list)
     lfs_skipped: list[SyncItem] = field(default_factory=list)
 
@@ -134,6 +164,10 @@ def plan_sync(
     The local hash is computed only when a remote object of the *same size* already
     exists (Python short-circuits ``and``), so a no-change rerun never hashes a file
     whose size already differs — and an empty bucket never hashes at all.
+
+    A file that is not on disk cannot be hashed. If the bucket holds an object of the recorded
+    size it counts as unchanged, since there is nothing here to compare it with and nothing here
+    to replace it with; otherwise it is ``absent``.
     """
     plan = SyncPlan()
     for it in items:
@@ -141,7 +175,11 @@ def plan_sync(
             plan.lfs_skipped.append(it)
             continue
         head = store.head(it.rel)
-        if head is not None and head.size == it.size and head.etag == hasher(it.path):
+        same_size = head is not None and head.size == it.size
+        if not it.path.is_file():
+            (plan.unchanged if same_size else plan.absent).append(it)
+            continue
+        if head is not None and same_size and head.etag == hasher(it.path):
             plan.unchanged.append(it)
             continue
         plan.upload.append(it)
@@ -154,6 +192,7 @@ class SyncResult:
     unchanged: int
     lfs_skipped: int
     uploaded_bytes: int
+    failed: list[tuple[SyncItem, str]] = field(default_factory=list)  # (item, why)
 
 
 def run_sync(
@@ -164,18 +203,28 @@ def run_sync(
     on_upload: Callable[[SyncItem], None] | None = None,
     hasher: Callable[[Path], str] = md5_hex,
 ) -> tuple[SyncPlan, SyncResult]:
-    """Plan, then (unless ``dry_run``) upload the changed files, stamping type metadata."""
+    """Plan, then (unless ``dry_run``) upload the changed files, stamping type metadata.
+
+    One file that will not upload does not cost the rest of the queue: it is recorded in
+    ``failed`` and the run goes on. The caller must treat a non-empty ``failed`` as a failure.
+    """
     plan = plan_sync(items, store, hasher=hasher)
     uploaded = 0
     uploaded_bytes = 0
+    failed: list[tuple[SyncItem, str]] = []
     if not dry_run:
         for it in plan.upload:
-            store.put(
-                it.rel,
-                it.path.read_bytes(),
-                content_type=it.media_type,
-                metadata={"media_type": it.media_type, "render_class": it.render_class},
-            )
+            try:
+                store.put(
+                    it.rel,
+                    it.path.read_bytes(),
+                    content_type=it.media_type,
+                    metadata={"media_type": it.media_type, "render_class": it.render_class},
+                )
+            except (httpx.HTTPError, OSError) as exc:
+                log.warning("objectstore.upload_failed", rel=it.rel, error=str(exc))
+                failed.append((it, f"{type(exc).__name__}: {exc}"))
+                continue
             uploaded += 1
             uploaded_bytes += it.size
             if on_upload is not None:
@@ -185,6 +234,7 @@ def run_sync(
         unchanged=len(plan.unchanged),
         lfs_skipped=len(plan.lfs_skipped),
         uploaded_bytes=uploaded_bytes,
+        failed=failed,
     )
 
 
@@ -253,6 +303,10 @@ class R2Store:
 
     def head(self, key: str) -> RemoteHead | None:
         headers = self._auth_headers("HEAD", key, _EMPTY_SHA256, {})
+        # Ask for the stored bytes as they are. httpx offers gzip by default, and R2 then describes
+        # a compressed HTML response: no content-length and a weak ETag. That read as size 0, so
+        # every web page looked changed and was uploaded again on every run.
+        headers["accept-encoding"] = "identity"
         resp = self._client.request("HEAD", self._url(key), headers=headers)
         if resp.status_code == 404:
             return None
@@ -283,8 +337,17 @@ class R2Store:
         for k, v in metadata.items():
             extra[f"x-amz-meta-{k.replace('_', '-')}"] = v
         headers = self._auth_headers("PUT", key, _UNSIGNED_PAYLOAD, extra)
-        resp = self._client.request("PUT", self._url(key), headers=headers, content=body)
+        # Stated, because a streamed body would otherwise go out `Transfer-Encoding: chunked`,
+        # which S3 refuses.
+        headers["content-length"] = str(len(body))
+        resp = self._client.request("PUT", self._url(key), headers=headers, content=_chunks(body))
         resp.raise_for_status()
+
+
+def _chunks(body: bytes) -> Iterator[bytes]:
+    view = memoryview(body)
+    for start in range(0, len(view), _PUT_CHUNK):
+        yield bytes(view[start : start + _PUT_CHUNK])
 
 
 def store_from_settings(settings: Settings, *, target: str) -> R2Store:

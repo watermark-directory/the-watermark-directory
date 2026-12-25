@@ -30,21 +30,30 @@ The decomposition is the point, because the three failures have three different 
 ``/api/doc`` answers 404 for both "not allowlisted" and "not in the store", so the API probe alone
 cannot tell them apart; that is why ``store`` mode exists and why the two are reported separately
 rather than summed into one number.
+
+All of that is asked of production, after the fact. :func:`unuploaded` asks the bucket **before** a
+deploy, about the list in the build that is about to ship. The daily audit was red on every run for
+the month to 2026-12-24 while the dead downloads went from 37 to 99, because nothing stopped the
+next deploy from adding more.
 """
 
 from __future__ import annotations
 
 import json
 import urllib.parse
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import httpx
 
 from watermark.config import repo_offline_bundles_dir
 from watermark.logging import get_logger
+
+if TYPE_CHECKING:
+    from watermark.site.objectstore import RemoteHead
 
 log = get_logger(__name__)
 
@@ -143,13 +152,32 @@ def fetch_gate(base_url: str, *, client: httpx.Client) -> frozenset[str]:
         payload = resp.json()
     except (httpx.HTTPError, json.JSONDecodeError) as exc:
         raise GateUnavailableError(f"could not read {url}: {exc}") from exc
+    return _gate_rels(payload, url)
+
+
+def read_gate(path: Path) -> frozenset[str]:
+    """The allowlist in a **built** site (``web/dist``) — what a deploy of it would admit.
+
+    An empty list is refused. A build that publishes nothing is a broken build, and checking it
+    would pass with nothing checked.
+    """
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise GateUnavailableError(f"could not read {path}: {exc}") from exc
+    rels = _gate_rels(payload, str(path))
+    if not rels:
+        raise GateUnavailableError(f"{path} lists no documents")
+    return rels
+
+
+def _gate_rels(payload: object, where: str) -> frozenset[str]:
     # `isinstance(payload, dict)` first: a JSON array or scalar has no `.get`, and an
     # AttributeError here escapes the caller's `GateUnavailableError` handler as a traceback —
     # turning "the gate asset is malformed" from a named refusal into a crash.
     if not isinstance(payload, dict) or not isinstance(payload.get("rels"), list):
-        raise GateUnavailableError(f"{url} carries no `rels` array")
-    rels = payload["rels"]
-    return frozenset(str(r) for r in rels)
+        raise GateUnavailableError(f"{where} carries no `rels` array")
+    return frozenset(str(r) for r in payload["rels"])
 
 
 def probe_api(
@@ -192,13 +220,52 @@ def probe_store(
         return frozenset(rel for rel, present in pool.map(one, rels) if not present)
 
 
+def unuploaded(
+    rels: Sequence[str],
+    sizes: Mapping[str, int],
+    head: Callable[[str], RemoteHead | None],
+    *,
+    concurrency: int = DEFAULT_CONCURRENCY,
+    attempts: int = 3,
+) -> list[DocFinding]:
+    """The rels the bucket cannot serve as recorded, one finding each, in ``rels`` order.
+
+    ``sizes`` is the committed record's byte count per rel. A size disagreement is a finding
+    because the bucket is keyed by name: a re-fetched document keeps its key, so its presence alone
+    would pass an old copy. A rel with no recorded size is checked for presence only.
+
+    A HEAD that still fails after ``attempts`` tries is a finding, never a pass.
+    """
+
+    def one(rel: str) -> DocFinding | None:
+        for left in reversed(range(max(1, attempts))):
+            try:
+                found = head(rel)
+                break
+            except httpx.HTTPError as exc:
+                if not left:
+                    return DocFinding(rel=rel, kind="store-error", detail=str(exc))
+        if found is None:
+            return DocFinding(rel=rel, kind="store-absent", detail="never uploaded")
+        if (want := sizes.get(rel)) is not None and found.size != want:
+            return DocFinding(
+                rel=rel,
+                kind="size-mismatch",
+                detail=f"the record says {want} bytes, the bucket holds {found.size}",
+            )
+        return None
+
+    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
+        return [f for f in pool.map(one, rels) if f is not None]
+
+
 # --- the verdict (pure) -------------------------------------------------------
 @dataclass(frozen=True)
 class DocFinding:
     """One document that does not reach a reader, and which of the three sets failed it."""
 
     rel: str
-    kind: str  # "unserved" | "ungated" | "store-absent"
+    kind: str  # "unserved" | "ungated" | "store-absent" | "size-mismatch" | "store-error"
     detail: str
 
 
@@ -263,7 +330,7 @@ def classify(
                 DocFinding(
                     rel=item.rel,
                     kind="store-absent",
-                    detail=f"published by {where}; no object in the store — run `objectstore sync`",
+                    detail=f"published by {where}; no object in the store — run `objectstore sync --published`",
                 )
             )
     offered_set = {i.rel for i in offered}

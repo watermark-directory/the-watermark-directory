@@ -1,12 +1,56 @@
 from __future__ import annotations
 
+from pathlib import Path
+from typing import TYPE_CHECKING
+
 import typer
 
 from watermark.cli._base import (
+    Settings,
     console,
     get_settings,
     objectstore_app,
 )
+
+if TYPE_CHECKING:
+    from watermark.site.objectstore import SyncItem
+
+
+def _fetch_from_vault(settings: Settings, items: list[SyncItem]) -> None:
+    """Pull and hydrate the source bytes of *items*; anything still missing stays ``absent``.
+
+    The verified path the rest of the corpus uses: every fetched byte is hashed against the
+    committed record before it is placed, and an existing file is never overwritten.
+    """
+    from watermark.documents.store import pull, vault_location
+    from watermark.documents.store import store_from_settings as vault_store
+    from watermark.documents.vault import hydrate
+
+    prefix = settings.documents_dir.relative_to(settings.data_dir).as_posix()
+    rels = [f"{prefix}/{it.rel}" for it in items]
+    location = vault_location(settings.data_dir.parent)
+    problems = [
+        (rel, o.action, o.detail)
+        for o in pull(
+            settings.data_dir,
+            vault_store(settings, location),
+            location,
+            rels=rels,
+            settings=settings,
+        )
+        if o.action not in ("cached", "fetched")
+        for rel in o.rels
+    ]
+    failed = {rel for rel, _, _ in problems}
+    problems += [
+        (o.rel, o.action, o.detail)
+        for o in hydrate(
+            settings.data_dir, rels=[x for x in rels if x not in failed], settings=settings
+        )
+        if o.action not in ("linked", "copied", "present")
+    ]
+    for rel, action, detail in problems:
+        console.print(f"  [red]{action}[/] {rel}" + (f" — {detail}" if detail else ""))
 
 
 @objectstore_app.command("sync")
@@ -17,23 +61,35 @@ def objectstore_sync_cmd(
     collection: str = typer.Option(
         "", "--collection", help="Limit to one data/documents/<slug> (default: full corpus)."
     ),
+    published: bool = typer.Option(
+        False,
+        "--published",
+        help="Only documents cleared for the public site (what a deploy needs).",
+    ),
     dry_run: bool = typer.Option(False, "--dry-run", help="List planned uploads; upload nothing."),
 ) -> None:
-    """Upload data/documents/** into R2 — incremental, LFS-aware (epic #274 / #279).
+    """Upload data/documents/** into R2 — incremental, vault-aware (epic #274 / #279).
 
-    Skips objects already current (size + ETag) and unresolved Git-LFS pointers. Stamps
-    each object's media_type/render_class so /api/doc serves the right type. Credentials
-    come from WATERMARK_DOCUMENTS_OBJECT_STORE_* (never committed). See docs/object-store.md.
+    Skips objects already current (size + ETag). A file that needs uploading and is not on disk is
+    fetched from the artifact vault first. The unredacted source of a redacted copy
+    (data/site/redactions.yaml) is never uploaded. Stamps each object's media_type/render_class so
+    /api/doc serves the right type. Exits 1 if anything that should be in the bucket is not.
+    Credentials come from WATERMARK_DOCUMENTS_OBJECT_STORE_* (never committed).
+    See docs/object-store.md.
     """
+    from watermark.cli.documents import _quiet_http
     from watermark.site.objectstore import (
         ObjectStore,
         ObjectStoreUnconfiguredError,
         RemoteHead,
         corpus_items,
+        plan_sync,
+        publish_policy,
         run_sync,
         store_from_settings,
     )
 
+    _quiet_http()
     if target not in ("local", "remote"):
         console.print("[red]--target must be 'local' or 'remote'.[/]")
         raise typer.Exit(2)
@@ -44,6 +100,17 @@ def objectstore_sync_cmd(
         scope = f" under collection '{collection}'" if collection else ""
         console.print(f"[yellow]No documents found{scope}.[/]")
         raise typer.Exit(0)
+
+    policy = publish_policy(settings)
+    # Never uploaded, to either bucket: a preview deployment serves whatever its bucket holds
+    # without consulting the publish gate, so the only safe place for these is not in one.
+    redacted = {r.source for r in policy.redactions}
+    held_back = [it.rel for it in items if it.rel in redacted]
+    items = [
+        it
+        for it in items
+        if it.rel not in redacted and (not published or policy.is_published(it.rel))
+    ]
 
     class _EmptyStore:
         """Stand-in for an offline dry-run: treats the bucket as empty (head → None)."""
@@ -76,6 +143,10 @@ def objectstore_sync_cmd(
             size /= 1024
         return f"{size:.1f} GB"
 
+    if not dry_run and (absent := plan_sync(items, store).absent):
+        console.print(f"Fetching {len(absent)} file(s) from the vault that are not on disk …")
+        _fetch_from_vault(settings, absent)
+
     plan, result = run_sync(
         items,
         store,
@@ -86,6 +157,11 @@ def objectstore_sync_cmd(
     if dry_run:
         for it in plan.upload:
             console.print(f"  [dim]would upload[/] {it.rel} [dim]({_human(it.size)})[/]")
+        for it in plan.absent:
+            console.print(
+                f"  [dim]would fetch from the vault, then upload[/] {it.rel} "
+                f"[dim]({_human(it.size)})[/]"
+            )
     if plan.lfs_skipped:
         console.print(
             f"[yellow]⚠ {len(plan.lfs_skipped)} unresolved Git-LFS pointer(s) skipped — "
@@ -94,14 +170,80 @@ def objectstore_sync_cmd(
         for it in plan.lfs_skipped[:10]:
             console.print(f"    [dim]{it.rel}[/]")
 
+    for rel in held_back:
+        console.print(f"[dim]held back[/] {rel} [dim](a redacted copy is published instead)[/]")
+
     verb = "Would upload" if dry_run else "Uploaded"
-    n = len(plan.upload) if dry_run else result.uploaded
-    nbytes = plan.upload_bytes if dry_run else result.uploaded_bytes
+    n = len(plan.upload) + len(plan.absent) if dry_run else result.uploaded
+    nbytes = (
+        plan.upload_bytes + sum(it.size for it in plan.absent) if dry_run else result.uploaded_bytes
+    )
     console.print(
         f"\n[bold]{verb}:[/] {n} file(s), {_human(nbytes)} · "
         f"unchanged {len(plan.unchanged)} · lfs-skipped {len(plan.lfs_skipped)} "
         f"→ {target} bucket"
     )
+    if dry_run:
+        return
+    not_uploaded = [(it.rel, why) for it, why in result.failed]
+    not_uploaded += [(it.rel, "not on disk, and the vault did not supply it") for it in plan.absent]
+    if not_uploaded:
+        console.print(f"\n[red]✗ {len(not_uploaded)} file(s) did not upload:[/]")
+        for rel, why in not_uploaded:
+            console.print(f"  {rel} — {why}")
+        console.print("[dim]Run the same command again to retry; what uploaded is skipped.[/]")
+        raise typer.Exit(1)
+
+
+@objectstore_app.command("preflight")
+def objectstore_preflight_cmd(
+    gate: str = typer.Option(
+        "web/dist/published-documents.json",
+        "--gate",
+        help="The built site's published-documents.json: the list the deploy would admit.",
+    ),
+    limit: int = typer.Option(50, "--limit", min=0, help="How many findings to print."),
+    concurrency: int = typer.Option(8, "--concurrency", help="Parallel HEAD requests."),
+) -> None:
+    """Refuse a deploy that would offer documents the production bucket does not hold.
+
+    Reads the list out of the build about to ship and asks the bucket for each one. Exits 1 when an
+    object is missing, is a different size than the committed record, or could not be asked about.
+    Needs WATERMARK_DOCUMENTS_OBJECT_STORE_* (a read-only token is enough). `objectstore audit` is
+    the same question asked of production after the fact. See docs/object-store.md.
+    """
+    from watermark.cli.documents import _quiet_http
+    from watermark.site.doc_serving import GateUnavailableError, read_gate, unuploaded
+    from watermark.site.objectstore import (
+        ObjectStoreUnconfiguredError,
+        corpus_items,
+        store_from_settings,
+    )
+
+    _quiet_http()
+    settings = get_settings()
+    try:
+        rels = read_gate(Path(gate))
+        store = store_from_settings(settings, target="remote")
+    except (GateUnavailableError, ObjectStoreUnconfiguredError) as exc:
+        console.print(f"[red]Uploads could not be checked, so this is not a pass:[/] {exc}")
+        raise typer.Exit(1) from None
+
+    sizes = {it.rel: it.size for it in corpus_items(settings.documents_dir) if it.available}
+    found = unuploaded(sorted(rels), sizes, store.head, concurrency=concurrency)
+    if not found:
+        console.print(f"[green]✓ the bucket holds all {len(rels)} documents this build offers.[/]")
+        return
+    console.print(f"[red]✗ {len(found)} of {len(rels)} documents this build offers:[/]")
+    for f in found[:limit]:
+        console.print(f"  [dim]{f.kind}[/] {f.rel} — {f.detail}")
+    if len(found) > limit:
+        console.print(f"  [dim]… {len(found) - limit} more[/]")
+    console.print(
+        "\nUpload them from a workstation, then deploy again: "
+        "`watermark objectstore sync --target remote --published`"
+    )
+    raise typer.Exit(1)
 
 
 @objectstore_app.command("audit")
@@ -188,7 +330,7 @@ def objectstore_audit_cmd(
         return
     console.print(
         "\n[red]✗ production cannot serve what it offers.[/] "
-        "Absent objects → `watermark objectstore sync --target remote`; "
+        "Absent objects → `watermark objectstore sync --target remote --published`; "
         "gate-admitted 404s → check the bucket and DOCS_ENABLED."
     )
     raise typer.Exit(1)
