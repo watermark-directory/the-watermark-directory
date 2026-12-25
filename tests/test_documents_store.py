@@ -218,6 +218,34 @@ def test_a_wrong_cache_entry_is_reported_and_never_overwritten(
     assert wrong.read_bytes() == b"not a"
 
 
+def test_a_name_no_manifest_records_is_reported_not_dropped(recorded: tuple[Path, Path]) -> None:
+    """The bare form (no `documents/`) matched nothing and vanished, so the pull looked complete."""
+    data_dir, _ = recorded
+    outcomes = pull(data_dir, _full_store(), LOCATION, rels=["documents/oepa/b.pdf", "oepa/b.pdf"])
+    assert [(o.action, o.rels) for o in outcomes] == [
+        ("fetched", ["documents/oepa/b.pdf"]),
+        ("unrecorded", ["oepa/b.pdf"]),
+    ]
+
+
+def test_cli_pull_exits_1_on_an_unrecorded_name(
+    recorded: tuple[Path, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from typer.testing import CliRunner
+
+    from watermark.cli import app
+    from watermark.config import Settings
+
+    data_dir, _ = recorded
+    monkeypatch.setattr("watermark.cli.documents.get_settings", lambda: Settings(data_dir=data_dir))
+    monkeypatch.setattr("watermark.documents.store.vault_location", lambda _root: LOCATION)
+    listing = tmp_path / "paths.txt"
+    listing.write_text("oepa/b.pdf\n", encoding="utf-8")
+    result = CliRunner().invoke(app, ["documents", "pull", "--check", "--paths-from", str(listing)])
+    assert result.exit_code == 1, result.output
+    assert "unrecorded oepa/b.pdf" in result.output
+
+
 def test_check_fetches_nothing_and_needs_no_store(recorded: tuple[Path, Path]) -> None:
     data_dir, cache = recorded
     outcomes = pull(data_dir, None, LOCATION, check=True)

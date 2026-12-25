@@ -239,19 +239,20 @@ def documents_pull_cmd(
             raise typer.Exit(2) from exc
     outcomes = pull(data_dir, store, location, rels=rels, settings=settings, check=check)
 
+    failures = ("absent-from-store", "corrupt", "store-error", "unrecorded")
     counts: dict[str, int] = {}
     for outcome in outcomes:
         counts[outcome.action] = counts.get(outcome.action, 0) + 1
-        if outcome.action in ("absent-from-store", "corrupt", "store-error"):
+        if outcome.action in failures:
             detail = f" — {outcome.detail}" if outcome.detail else ""
-            console.print(
-                f"[red]{outcome.action}[/] {outcome.sha256} {', '.join(outcome.rels)}{detail}"
-            )
+            address = f"{outcome.sha256} " if outcome.sha256 else ""
+            console.print(f"[red]{outcome.action}[/] {address}{', '.join(outcome.rels)}{detail}")
     summary = " · ".join(f"{n} {action}" for action, n in sorted(counts.items()))
-    console.print(f"[green]pull[/] {len(outcomes)} address(es): {summary or 'nothing'}")
+    addressed = len(outcomes) - counts.get("unrecorded", 0)
+    console.print(f"[green]pull[/] {addressed} address(es): {summary or 'nothing'}")
     if not check:
         console.print("[dim]next: watermark documents hydrate[/]")
-    if counts.get("absent-from-store") or counts.get("corrupt") or counts.get("store-error"):
+    if any(counts.get(action) for action in failures):
         raise typer.Exit(1)
 
 

@@ -97,9 +97,11 @@ Behaviour:
   **reported and skipped**, and so is an unresolved Git-LFS pointer, which is never uploaded as a
   130-byte stub. `watermark documents pull` then `watermark documents hydrate` brings the bytes
   here; both take the same `--paths-from` list.
-- **`--paths-from`** — one `data/`- or `data/documents/`-relative path per line. A name the catalog
-  does not know stops the run before anything is sent (exit 2). A named document whose bytes are
-  not here is listed, the rest still upload, and the command exits 1.
+- **`--paths-from`** — one `data/`-relative path per line, such as `documents/oepa/permit.pdf` (a
+  leading `data/` is accepted). It is the form `documents pull` and `documents hydrate` read, so one
+  list serves all three. A path without `documents/`, or a name the catalog does not know, stops the
+  run before anything is sent (exit 2). A named document whose bytes are not here is listed, the
+  rest still upload, and the command exits 1.
 - **Type-stamping** — each object gets its `Content-Type` plus `media_type` /
   `render_class` metadata (from the documents feed, #275), so `/api/doc` serves the right
   type without re-sniffing.

@@ -21,8 +21,8 @@ def objectstore_sync_cmd(
     paths_from: str = typer.Option(
         "",
         "--paths-from",
-        help="File naming the documents to upload, one data/- or data/documents-relative path "
-        "per line. Exits 1 if any of them is not in this tree.",
+        help="File of data/-relative paths (one per line) to upload, e.g. documents/oepa/x.pdf. "
+        "Exits 1 if any of them is not in this tree.",
     ),
     dry_run: bool = typer.Option(False, "--dry-run", help="List planned uploads; upload nothing."),
 ) -> None:
@@ -55,13 +55,22 @@ def objectstore_sync_cmd(
     rels: list[str] | None = None
     if paths_from:
         try:
-            rels = [r.removeprefix("documents/") for r in read_rel_list(paths_from)]
+            listed = read_rel_list(paths_from)
         except OSError as exc:
             console.print(f"[red]Cannot read --paths-from:[/] {exc}")
             raise typer.Exit(2) from None
-        if not rels:  # an empty list must never widen into "everything"
+        if not listed:  # an empty list must never widen into "everything"
             console.print(f"[red]No paths in[/] {paths_from}")
             raise typer.Exit(2)
+        # One accepted form, the one `documents pull` and `hydrate` read, so one list serves all
+        # three. The prefix is not optional: the vault also records files under `data/reference/`.
+        outside = [r for r in listed if not r.startswith("documents/")]
+        if outside:
+            console.print("[red]Not a documents/… path — nothing uploaded:[/]")
+            for rel in outside:
+                console.print(f"    {rel}", markup=False)
+            raise typer.Exit(2)
+        rels = [r.removeprefix("documents/") for r in listed]
 
     settings = get_settings()
     try:
@@ -69,7 +78,7 @@ def objectstore_sync_cmd(
     except UnknownDocumentError as exc:
         console.print("[red]Not in the documents catalog — nothing uploaded:[/]")
         for rel in exc.rels:
-            console.print(f"    {rel}", markup=False)
+            console.print(f"    documents/{rel}", markup=False)
         raise typer.Exit(2) from None
     if not items:
         scope = f" under collection '{collection}'" if collection else ""

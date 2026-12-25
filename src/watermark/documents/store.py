@@ -47,6 +47,7 @@ from typing import TYPE_CHECKING, Protocol
 from pydantic import BaseModel, ConfigDict
 
 from watermark.documents.vault import (
+    MANIFEST_NAME,
     VaultArtifact,
     _cache_address,
     cache_dir,
@@ -209,13 +210,14 @@ def remote_check(
 
 
 class PullOutcome(BaseModel):
-    """What the pull did, or would do, for one address."""
+    """What the pull did, or would do, for one address (or one name that has none)."""
 
     model_config = ConfigDict(extra="forbid")
 
     # cached | fetched | would-fetch | absent-from-store | corrupt | store-error | local-only
+    # | unrecorded
     action: str
-    sha256: str
+    sha256: str  # empty only when ``unrecorded``: no record, so no address
     rels: list[str]
     detail: str = ""
 
@@ -276,10 +278,15 @@ def pull(
     reported ``corrupt`` and left alone, since this never overwrites a cache entry. With
     ``check=True`` (or no *store*) nothing is fetched: an uncached address is ``would-fetch`` without asking the
     store (``manifest --check --remote`` is the question for the store).
+
+    A name in *rels* that no manifest records is ``unrecorded``, never dropped: a mistyped name must
+    not read as a pull that had nothing to do.
     """
     artifacts = recorded_artifacts(data_dir)
+    unrecorded: list[str] = []
     if rels is not None:
         wanted = set(rels)
+        unrecorded = sorted(wanted - artifacts.keys())
         artifacts = {rel: a for rel, a in artifacts.items() if rel in wanted}
     by_address, local_only = _routed(artifacts.values())
     cache = cache_dir(settings)
@@ -317,5 +324,11 @@ def pull(
             detail="redistributable: false — routed to no store",
         )
         for a in sorted(local_only, key=lambda a: a.rel)
+    )
+    outcomes.extend(
+        PullOutcome(
+            action="unrecorded", sha256="", rels=[rel], detail=f"named by no {MANIFEST_NAME}"
+        )
+        for rel in unrecorded
     )
     return outcomes

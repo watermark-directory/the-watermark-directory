@@ -280,7 +280,7 @@ def _sync_cli(
     return result.exit_code, result.output, store
 
 
-@pytest.mark.parametrize("prefix", ["", "documents/", "data/documents/", "./data/documents/"])
+@pytest.mark.parametrize("prefix", ["documents/", "data/documents/", "./data/documents/"])
 def test_cli_uploads_a_named_document(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, prefix: str
 ) -> None:
@@ -292,7 +292,9 @@ def test_cli_uploads_a_named_document(
 def test_cli_fails_when_a_named_document_is_not_here(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    code, output, store = _sync_cli(tmp_path, monkeypatch, f"{HERE}\n{ABSENT}\n")
+    code, output, store = _sync_cli(
+        tmp_path, monkeypatch, f"documents/{HERE}\ndocuments/{ABSENT}\n"
+    )
     assert code == 1  # the one it holds still goes up; the one it lacks is named
     assert [p[0] for p in store.puts] == [HERE]
     assert ABSENT in output
@@ -302,9 +304,14 @@ def test_cli_fails_when_a_named_document_is_not_here(
 @pytest.mark.parametrize(
     ("listed", "extra"),
     [
-        (f"{HERE}\noepa/typo.pdf\n", ()),  # a mistyped name stops the run before any upload
+        (
+            f"documents/{HERE}\ndocuments/oepa/typo.pdf\n",
+            (),
+        ),  # a mistyped name stops the run before any upload
         ("\n  \n", ()),  # an empty list must not widen into the whole corpus
-        (f"{HERE}\n", ("--collection", "oepa")),
+        # The bare form `documents pull` and `hydrate` do not know, so one list means one thing.
+        (f"documents/{HERE}\n{HERE}\n", ()),
+        (f"documents/{HERE}\n", ("--collection", "oepa")),
     ],
 )
 def test_cli_refuses_an_unusable_selection(
