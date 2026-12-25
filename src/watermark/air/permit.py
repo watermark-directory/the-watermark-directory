@@ -38,7 +38,11 @@ CapMechanism = Literal["hours_at_load", "fuel_use"]
 LB_PER_TON = 2000.0
 
 # The pollutants a synthetic-minor permit caps, with the extraction's key stem for each.
-_CAP_KEYS: tuple[tuple[Pollutant, str], ...] = (("NOx", "nox"), ("CO", "co"))
+_CAP_KEYS: tuple[tuple[Pollutant, str], ...] = (
+    ("NOx", "nox"),
+    ("CO", "co"),
+    ("VOC", "voc"),
+)
 
 # The extraction's suffix for each of the permit's two load bins.
 _BIN: dict[LoadRegime, str] = {"idle": "le_25pct_load", "load": "gt_25pct_load"}

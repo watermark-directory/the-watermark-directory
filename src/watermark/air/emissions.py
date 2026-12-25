@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict
 
 from watermark.air.model import (
     CAPPED_POLLUTANTS,
+    PERMIT_LIMIT_POLLUTANTS,
     POLLUTANTS,
     AuxiliaryUnits,
     EmissionFactor,
@@ -118,7 +119,7 @@ def _auxiliary_units(
         if count is None:
             continue
         per_hr: dict[Pollutant, ProvenancedValue] = {}
-        for pol in CAPPED_POLLUTANTS:
+        for pol in PERMIT_LIMIT_POLLUTANTS:
             rate = group.hourly_rate(pol, load_regime) if pol not in skip else None
             if rate is None:
                 continue
@@ -354,7 +355,7 @@ def permit_factors(
     factors: dict[Pollutant, EmissionFactor] = {}
     not_computable: dict[Pollutant, str] = {}
     fleet_group = limits.group_for_fleet(fleet_count)
-    for pol in CAPPED_POLLUTANTS:
+    for pol in PERMIT_LIMIT_POLLUTANTS:
         tabled = any(pol in g.lb_per_hr or pol in g.lb_per_gal for g in limits.groups)
         if pol not in limits.caps and not tabled:
             continue  # the permit neither caps nor rates it
@@ -398,7 +399,7 @@ def permit_factors(
             " + the Tier-2 PM standard. The PM standard is load-independent (g/kWh certification)"
         )
 
-    rated = "/".join(p for p in CAPPED_POLLUTANTS if p in factors)
+    rated = "/".join(p for p in PERMIT_LIMIT_POLLUTANTS if p in factors)
     note = (
         f"Site permit certified rates: per-engine {rated} at the {load_label} point{pm_note}."
         if rated
