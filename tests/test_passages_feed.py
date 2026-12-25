@@ -548,8 +548,9 @@ def test_sibling_site_has_no_published_pdf_passages(site_bundle: Callable[[str],
 def test_a_peers_passages_are_only_its_own_published_documents(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """Fort Wayne publishes two commission orders (#1451), so its passages come from those two files
-    and never from another site's half of the shared index."""
+    """Fort Wayne publishes two commission orders (#1451) and nine council papers (#1452), so its
+    passages come from those files and never from another site's half of the shared index. Two of
+    the nine are scanned bills with no text layer, so they are published but carry no passage."""
     bundle = site_bundle("fort-wayne")
     ref = _feed_ref(bundle, "passages")
     rows = [
@@ -557,10 +558,17 @@ def test_a_peers_passages_are_only_its_own_published_documents(
         for line in (bundle / ref["path"]).read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    assert len(rows) == ref["count"] == 87  # every page of both orders carries text
+    assert len(rows) == ref["count"] == 134  # 87 in the orders, 47 in the minutes
     assert {r["document_id"] for r in rows} == {
         "grid/fort-wayne/ord_46276_042926.pdf",
         "grid/fort-wayne/ord_46097_021925.pdf",
+        "fort-wayne/common-council/2023-12-19/12-12-23 Minutes.pdf",
+        "fort-wayne/common-council/2024-08-14/6-11-24 Minutes.pdf",
+        "fort-wayne/common-council/2024-08-14/6-25-24 Minutes.pdf",
+        "fort-wayne/common-council/2024-10-10/10-08-24 Minutes.pdf",
+        "fort-wayne/common-council/2025-07-09/6-24-25 Minutes.pdf",
+        "fort-wayne/common-council/2026-07-17/01-13-26 Minutes.pdf",
+        "fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf",
     }
 
 

@@ -50,8 +50,9 @@ differ they control. See [`incentive-instruments.yaml`](incentive-instruments.ya
 - **A tax-increment area covers part of the campus.** Council approved adding about 418 acres on
   2024-10-08, 8-1. Growth in real-property tax there can fund projects across southeast Fort Wayne.
   `[verified]` The commission's final confirming resolution is not held. `[open]`
-- **Hatchworks gave the City three road strips in 2024** for $0: 0.069 and 6.890 acres outright, and an
-  easement over 0.433 acre. The deeds cite the deed into Hatchworks, Document Number 2024002585. `[verified]`
+- **Hatchworks gave the City road frontage in 2024** for $0: 2.956 acres along East Tillman Road and 6.890
+  along Adams Center Road outright, and an easement over 0.433 acre of East Paulding Road. The deeds cite
+  the deed that brought the two large campus tracts to Hatchworks, Document Number 2024002585. `[verified]`
 - **Council rejected a culvert contract 0-9 on 2026-01-13.** It would have paid Hatchworks $197,986.20.
   `[verified]`
 

@@ -19,7 +19,7 @@
 # ADDED 2026-12-25 — ten more council papers. Seven sets of minutes settle the votes that were
 # open: the declaratory resolution (7-0, 12 December 2023) and the three CF-1 compliance
 # resolutions. Three bills add the tax-increment (TIF) amendment for the campus land, the 2024
-# transfer of three road strips from Hatchworks to the City, and a 2025 drainage contract that
+# transfer of road frontage from Hatchworks to the City, and a 2025 drainage contract that
 # Council voted down 0-9. The land-sale agreement and the executed Taxpayer Agreement are still
 # not held. The deeds give the recorder's document number for the deed into Hatchworks.
 #
@@ -136,7 +136,7 @@ sources:
     sha256: "0f74d9b442ce8143b4bc77f9655c9f71da0ad5afe9f42a1dfa0bbc965c75c299"
     content_verified: text-layer
     carries: >-
-      The vote on the transfer of three road parcels from Hatchworks to the City, 7 ayes
+      The vote on the transfer of road frontage from Hatchworks to the City, 7 ayes
   - instrument: council-minutes
     ref: "Regular Session Minutes, June 25, 2024"
     file: "data/documents/fort-wayne/common-council/2024-08-14/6-25-24 Minutes.pdf"
@@ -1092,18 +1092,27 @@ related_instruments:
         tag: "[verified]"
         parcels:
           - {road: East Tillman Road, acres: 0.069, interest: fee simple, out_of_acres: 265.204, page: "p. 7"}
+          - {road: East Tillman Road, acres: 0.179, interest: fee simple, page: "p. 9", note: 0.083 acre of the 265.204-acre tract and 0.096 of a 1.803-acre tract}
+          - {road: East Tillman Road, acres: 2.708, interest: fee simple, page: "p. 11", note: "2.496 acres of the 265.204-acre tract, 0.101 of a 1.770-acre tract and 0.111 of a 2.000-acre tract"}
           - {road: Adams Center Road, acres: 6.890, interest: fee simple, out_of_acres: 590.901, page: "pp. 21-22", note: 4.259 acres of it is already within the present roadway}
           - {road: East Paulding Road, acres: 0.433, interest: easement, out_of_acres: 590.901, page: "p. 28"}
-        note: "The two parent tracts are the same two the abatement designation describes."
+        note: >-
+          Five strips under three deeds: the East Tillman Road deed carries three. Together 9.846
+          acres outright and 0.433 by easement [inference]. The 590.901- and 265.204-acre tracts are
+          the same two the abatement designation describes; the three small ones are not in it.
       - id: DEED-INTO-HATCHWORKS
         tag: "[verified: recital]"
         document_number: "2024002585"
         value: >-
-          Both parent tracts were "conveyed to Hatchworks LLC by deed of record in Document Number
+          Both large tracts were "conveyed to Hatchworks LLC by deed of record in Document Number
           2024002585", in the records of the Allen County Recorder.
+        smaller_tracts:
+          - {acres: 1.803, document_number: "2024002249", page: "p. 9"}
+          - {acres: 1.770, document_number: "2024002119", page: "p. 11"}
+          - {acres: 2.000, document_number: "2024002113", page: "p. 11"}
         note: >-
-          pp. 7, 21 and 28, read at 300 DPI. That deed is not held. It would show who sold to
-          Hatchworks, the date and any covenants it carries.
+          pp. 7, 9, 11, 21 and 28, read at 300 DPI. None of these deeds is held. The first would show who
+          sold the campus land to Hatchworks, the date and any covenants it carries.
       - id: PROJECT-NAME
         tag: "[verified]"
         value: 'The deed forms are headed "Project: Zodiac"'
@@ -1443,7 +1452,7 @@ image_verification:
     "R-26-06-27.pdf": "0-3, 4 (upper part)"
     "R-26-06-32.pdf": "0 (head), 1 (also text layer)"
     "R-26-06-33.pdf": "0 (head), 1 (also text layer)"
-    "R-24-05-08.pdf": "0, 2-4, 7, 17, 21, 22, 24, 25, 28, 31, 33 (document numbers on 7, 21, 28 at 300 DPI)"
+    "R-24-05-08.pdf": "0, 2-4, 7, 9-12, 14, 15, 17, 21-25, 28, 31, 33 (document numbers on 7, 9, 11, 21, 28 at 300 DPI)"
     "R-24-09-22.pdf": "0, 1, 3, 7, 8, 11, 12, 14-19, 25, 27-29"
     "S-25-11-38.pdf": "0-7, 9"
     "Minutes of 2023-12-12, 2024-06-11, 2024-06-25, 2024-10-08, 2025-06-24, 2026-01-13, 2026-06-23": "text layer, read in full"
@@ -1512,16 +1521,18 @@ open_items:
     Taxpayer Agreement resolution, which would settle the NUMBERING discrepancy.
   - "The record of the public hearing the confirming bill recites."
   - >-
-    The recorded deed into Hatchworks LLC, Allen County Recorder Document Number 2024002585. It
-    would show the seller, the date and any recorded covenant. Route: the Recorder's office.
+    The recorded deeds into Hatchworks LLC, first of all Allen County Recorder Document Number
+    2024002585 for the two large tracts (and 2024002249, 2024002119 and 2024002113 for three small
+    ones). The first would show the seller, the date and any recorded covenant. Route: the Recorder's office.
   - >-
     The Redevelopment Commission's hearing on, and resolution confirming, Declaratory Resolution
     2024-09 (the TIF amendment), and the increment collected to date.
   - >-
-    The Exhibit 1 lists of the companion "Substantial Non-Compliance" bills, R-24-06-09,
-    R-25-06-10 and R-26-06-28, which the minutes record beside each year's compliance bill.
+    The lists in two companion bills the minutes record beside each year's compliance bill:
+    "Substantial Non-Compliance" (R-24-06-09, R-25-06-10, R-26-06-28) and failure to file or to
+    file on time (R-24-06-10, R-25-06-11, R-26-06-29).
     Hatchworks is absent
-    from the 2024 compliant list, and whether it is on the 2024 non-compliant one is not known.
+    from the 2024 compliant list, and whether it is on either of the other two for 2024 is not known.
   - "Whether the Adams Center Road culvert was built after Council rejected the contract, and who paid."
   - >-
     Hatchworks' CF-1 forms for 2025 and 2026, its annual performance reports, and the City's

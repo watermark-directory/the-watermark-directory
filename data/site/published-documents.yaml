@@ -545,6 +545,33 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
   # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-commission-order }
   - grid/fort-wayne/ord_46276_042926.pdf
   - grid/fort-wayne/ord_46097_021925.pdf
+  # Nine Fort Wayne Common Council papers (#1452): seven sets of minutes, the 2024 road-deed bill
+  # (R-24-05-08) and the 2025 culvert-contract bill (S-25-11-38). The Council posts all of them on
+  # its own document server. Listed one by one, NOT as a glob: the other papers in this folder have
+  # not been through this review.
+  #
+  # The minutes were read in full as text; every page of the two bills was viewed as an image. None
+  # carries an SSN, tax ID, date of birth, account number, personal email or personal phone number,
+  # and nothing concerns minors or a person's health. No person is listed with a home address; the
+  # minutes name rezoned properties by street address, two of them residential, without an owner. No attachments or hidden
+  # forms. Present, and noted rather than left to be discovered: signatures of officials, company
+  # signers and notaries, with notary commission numbers; office phones and a surveyor's work email;
+  # and, in the deeds' boundary text, the names of neighboring owners with their deed numbers but no
+  # address. The minutes' metadata names the clerk's staff member who made them.
+  #
+  # ⚠️ HELD BACK: the tenth paper fetched with these, 2024-10-04/R-24-09-22.pdf (the 2024 TIF
+  # amendment). Its Exhibit B (0-based p. 25) lists private owners by name with street address,
+  # assessed value and parcel number, and some of those are likely homes. It needs its own decision.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-council-record }
+  - fort-wayne/common-council/2023-12-19/12-12-23 Minutes.pdf
+  - fort-wayne/common-council/2024-08-14/6-11-24 Minutes.pdf
+  - fort-wayne/common-council/2024-08-14/6-25-24 Minutes.pdf
+  - fort-wayne/common-council/2024-10-10/10-08-24 Minutes.pdf
+  - fort-wayne/common-council/2025-07-09/6-24-25 Minutes.pdf
+  - fort-wayne/common-council/2026-07-17/01-13-26 Minutes.pdf
+  - fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf
+  - fort-wayne/common-council/2024-06-07/R-24-05-08.pdf
+  - fort-wayne/common-council/2026-01-09/S-25-11-38.pdf
   # Ohio EPA Permit-to-Install P0138965 ("Bistrozzi LLC Data Center") — public agency record,
   # no private PII. Was previously public only via the sliced air-permit exhibit's source
   # auto-include (#1301 closed that path); kept public here as an explicit, reviewed entry.
