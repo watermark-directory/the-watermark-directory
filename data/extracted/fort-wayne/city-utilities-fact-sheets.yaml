@@ -67,6 +67,12 @@ water_tank:
     statement: >-
       Not held. The City's file named "Water-Tower" is the culvert sheet again with a photograph
       added.
+  the_state_permit:
+    tag: '[verified]'
+    source: data/extracted/idem/fort-wayne/ws-13024.idem.yaml
+    statement: >-
+      Indiana approved a 2,000,000-gallon elevated tank at 5119 Adams Center Road on 2026-01-28 (permit
+      WS-13024). The permit states no cost and no payer, so it does not test the sheet's claims.
 
 city_policy:
   tag: '[reference]'
