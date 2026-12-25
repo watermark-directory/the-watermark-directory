@@ -37,8 +37,24 @@ a press account below disagree, the primary record controls. The campus's load i
 
 10-year, **50% property-tax abatement ≈ $55.5M**, with a floor: the city receives **≥ $1M/yr from
 2025**, rising to **$1.2M after four buildings** and upward as the campus grows. Rezoning approved
-locally. (The full abatement ordinance + the development agreement — described in coverage as
-"very broad — on purpose" — are extraction targets, §7.)
+locally.
+
+The figures above came from press. The Council papers are now held and read (#1452), and where they
+differ they control. See [`incentive-instruments.yaml`](incentive-instruments.yaml).
+
+- **All three abatement votes passed 7-0 with two absent:** the declaratory resolution on 2023-12-12,
+  the confirming resolution and the Taxpayer Agreement on 2023-12-22. `[verified]` The signed
+  agreement is not held. `[open]`
+- **Council found Hatchworks' 2025 and 2026 filings compliant** along with other owners, 9-0 and 7-0.
+  The lists print no job or payroll count. `[verified]`
+- **A tax-increment area covers part of the campus.** Council approved adding about 418 acres on
+  2024-10-08, 8-1. Growth in real-property tax there can fund projects across southeast Fort Wayne.
+  `[verified]` The commission's final confirming resolution is not held. `[open]`
+- **Hatchworks gave the City road frontage in 2024** for $0: 2.956 acres along East Tillman Road and 6.890
+  along Adams Center Road outright, and an easement over 0.433 acre of East Paulding Road. The deeds cite
+  the deed that brought the two large campus tracts to Hatchworks, Document Number 2024002585. `[verified]`
+- **Council rejected a culvert contract 0-9 on 2026-01-13.** It would have paid Hatchworks $197,986.20.
+  `[verified]`
 
 ## 4. Energy / grid `[verified / reference]`
 
@@ -98,7 +114,8 @@ To move these facts from `[reference]`/press to corpus `[verified]` and to popul
    `48840f.idem.yaml`).
 2. **IURC docket(s)** — both final orders are extracted (§4). Still to pull: the 46276 S1 ruling, if one
    has issued; Attachment CRL-1R, the less-redacted contract; and the 46097 semi-annual reports.
-3. **Fort Wayne abatement ordinance + development agreement** ("Project Zodiac").
+3. **The executed Taxpayer Agreement and the land-sale agreement** (the bills and minutes are held, §3),
+   and the recorded deed into Hatchworks, Allen County Document Number 2024002585.
 4. **IDEM §401 / wetland permits** (Phases I–III) + the mitigation-bank record — the receiving-water /
    stormwater dimension.
 5. Local **rezoning** record for the Tillman/Adams Center & Paulding parcels (also unblocks the #362

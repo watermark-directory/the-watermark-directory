@@ -8,12 +8,20 @@
 # instruments is held as a BILL AS INTRODUCED — no resolution number, no signature of a council
 # member, the City Attorney, the Council President, the Clerk or the Mayor — and the Taxpayer
 # Agreement is held only as the UNEXECUTED FORM attached to its bill (signature page blank, the
-# company's signatory a bracketed placeholder, the parent guarantor unnamed). That two of the
-# three were ADOPTED is established by the Council's minutes of 22 December 2023, 7 ayes; the
-# minutes print different numbers for them than the bills do. So the terms below are the terms
+# company's signatory a bracketed placeholder, the parent guarantor unnamed). That all
+# three were ADOPTED is established by the Council's minutes, 7 ayes each: the declaratory
+# resolution on 12 December 2023 and the other two on 22 December 2023. The minutes of the 22nd
+# print different numbers for their two than the bills do. So the terms below are the terms
 # of the bills and the form agreement as posted before the vote. The approving bill authorizes
 # execution "with such changes and modifications as such persons deem necessary or appropriate",
 # so the executed agreement may differ, and it is not in the corpus.
+#
+# ADDED 2026-12-25 — ten more council papers. Seven sets of minutes settle the votes that were
+# open: the declaratory resolution (7-0, 12 December 2023) and the three CF-1 compliance
+# resolutions. Three bills add the tax-increment (TIF) amendment for the campus land, the 2024
+# transfer of road frontage from Hatchworks to the City, and a 2025 drainage contract that
+# Council voted down 0-9. The land-sale agreement and the executed Taxpayer Agreement are still
+# not held. The deeds give the recorder's document number for the deed into Hatchworks.
 #
 # The package is larger than the committed notes say. Besides the 50% / 10-year real-property
 # abatement there is a 100% personal-property tax exemption on the data-center equipment for a
@@ -21,9 +29,10 @@
 # document held is staff's own estimate of $55,500,000 in real-property tax saved, computed on
 # a $400,000,000 basis. No document held estimates the personal-property exemption.
 #
-# All seven scanned files are image-only. Every figure, date, name and number below was read
-# from a rendered page image, not from OCR; the pages so read are listed under
-# `image_verification`. The minutes and the two 2026 bills are born-digital with a text layer.
+# All ten scanned files are image-only. Every figure, date, name and number below was read
+# from a rendered page image, not from OCR, unless the entry says otherwise; the pages so read
+# are listed under `image_verification`. The eight sets of minutes and the two June 2026
+# information-request bills are born-digital with a text layer.
 #
 # TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
 #   [verified]          — read on the page of the document held. `held` on each instrument says
@@ -39,7 +48,7 @@
 #
 # Page numbers are 0-based PDF pages; a printed page or section follows where there is one.
 
-as_of: "2026-12-23"
+as_of: "2026-12-25"
 site: fort-wayne
 subject: >-
   Google "Project Zodiac" (Hatchworks LLC), 5801 Adams Center Road — the real-property
@@ -114,6 +123,76 @@ sources:
     sha256: "2e40dafb1dde73ea51b4c440de8387cab445336d0fbc46511a4c96854ca23d9a"
     content_verified: text-layer
     carries: "A member's bill asking for an account of the land-sale proceeds and TIF funds"
+  - instrument: council-minutes
+    ref: "Regular Session Minutes, December 12, 2023"
+    file: "data/documents/fort-wayne/common-council/2023-12-19/12-12-23 Minutes.pdf"
+    sha256: "078bffecfdb084041e1ebd2bd2b60b33fbccb99e471cfabc8f6f982a10236a83"
+    content_verified: text-layer
+    carries: >-
+      The vote on the declaratory resolution, 7 ayes
+  - instrument: council-minutes
+    ref: "Regular Session Minutes, June 11, 2024"
+    file: "data/documents/fort-wayne/common-council/2024-08-14/6-11-24 Minutes.pdf"
+    sha256: "0f74d9b442ce8143b4bc77f9655c9f71da0ad5afe9f42a1dfa0bbc965c75c299"
+    content_verified: text-layer
+    carries: >-
+      The vote on the transfer of road frontage from Hatchworks to the City, 7 ayes
+  - instrument: council-minutes
+    ref: "Regular Session Minutes, June 25, 2024"
+    file: "data/documents/fort-wayne/common-council/2024-08-14/6-25-24 Minutes.pdf"
+    sha256: "a5134f931fe085cfe9edbaa39514967698d573ac7e012ac90d125b163059f163"
+    content_verified: text-layer
+    carries: >-
+      The vote on the 2024 CF-1 compliance resolution, 9 ayes
+  - instrument: council-minutes
+    ref: "Regular Session Minutes, October 8, 2024"
+    file: "data/documents/fort-wayne/common-council/2024-10-10/10-08-24 Minutes.pdf"
+    sha256: "9c7e6ddc7658ca94eff1c24dfcf3b0dace7cbeb2111d665f33b6a9d7bb6559e3"
+    content_verified: text-layer
+    carries: >-
+      The vote on the TIF amendment, 8 ayes and 1 nay
+  - instrument: council-minutes
+    ref: "Regular Session Minutes, June 24, 2025"
+    file: "data/documents/fort-wayne/common-council/2025-07-09/6-24-25 Minutes.pdf"
+    sha256: "7678500c55eb5157ea4a115cdc4a6bc787200dc45bcddb673131402f25127fb6"
+    content_verified: text-layer
+    carries: >-
+      The vote on the 2025 CF-1 compliance resolution, 9 ayes
+  - instrument: council-minutes
+    ref: "Regular Session Minutes, January 13, 2026"
+    file: "data/documents/fort-wayne/common-council/2026-07-17/01-13-26 Minutes.pdf"
+    sha256: "10b6119a0a6deef1088ead16617dacffa5d8191e7159697a7c6eb11c2330fb8b"
+    content_verified: text-layer
+    carries: >-
+      The vote rejecting the Adams Center Road culvert contract, 9 nays
+  - instrument: council-minutes
+    ref: "Regular Session Minutes, June 23, 2026"
+    file: "data/documents/fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf"
+    sha256: "c7e8378805a22dcd23e27757e32873d4cdc97ec1332bd458a4ab213966c6445b"
+    content_verified: text-layer
+    carries: >-
+      The vote on the 2026 CF-1 compliance resolution, 7 ayes
+  - instrument: council-bill-real-estate-transfer
+    ref: "Bill No. R-24-05-08"
+    file: "data/documents/fort-wayne/common-council/2024-06-07/R-24-05-08.pdf"
+    sha256: "f48a563899b7f4061711fb75d92d12e3e8f26f607abaf9fb9af8db3287b9733a"
+    content_verified: ocr
+    carries: >-
+      The bill as introduced, with three executed deeds from Hatchworks LLC to the City for road right of way
+  - instrument: council-bill-tif-amendment
+    ref: "Bill No. R-24-09-22"
+    file: "data/documents/fort-wayne/common-council/2024-10-04/R-24-09-22.pdf"
+    sha256: "b96ed8fb53dc182d8295a182ac0f703c09fa6724553a64d120114d521e3f666d"
+    content_verified: ocr
+    carries: >-
+      The bill as introduced, with the signed Redevelopment Commission resolution, the redevelopment plan and the signed Plan Commission order
+  - instrument: council-bill-stormwater-contract
+    ref: "Bill No. S-25-11-38"
+    file: "data/documents/fort-wayne/common-council/2026-01-09/S-25-11-38.pdf"
+    sha256: "a7f75fd05348d9ae5af77a99063822e6927f32aa1b81fddc6f18a4a0310f4c72"
+    content_verified: ocr
+    carries: >-
+      The bill as introduced, with the executed Stormwater Drainage Contract No. 2025-ST-0395 and a staff memorandum
 
 # =============================================================================================
 # THE INSTRUMENTS — one entry per instrument, each saying exactly what the corpus holds of it.
@@ -129,22 +208,35 @@ incentive_instruments:
       A DECLARATORY RESOLUTION designating an "Economic Revitalization Area" under I.C.
       6-1.1-12.1 for property commonly known as 5801 Adams Center Road, Fort Wayne, Indiana
       46806 (Hatchworks LLC)
-    held: bill-as-introduced
+    held: authorizing-act-only
+    held_note: the text is the bill as introduced, unsigned; adoption is recorded in the minutes of 2023-12-12
     signature_status: >-
       [verified] Unsigned. The "Member of Council" line and the "APPROVED AS TO FORM AND
       LEGALITY / Malak Heiny, City Attorney" line are blank (p. 2). The bill carries no
       President, Clerk or Mayor block and no date. The digest sheet's "Admn. Appr." line is
       blank (p. 3).
-    adopted: >-
-      [open] — no minutes recording a vote on the declaratory resolution are held. Its adoption
-      is known only by recital.
+    adopted: "2023-12-12"
+    adoption:
+      tag: "[verified]"
+      number_as_the_minutes_print_it: "R-23-12-01"
+      verbatim: >-
+        A Declaratory Resolution designating an “Economic Revitalization Area” under I.C.
+        6-1.1-12.1 for property commonly known as 5801 Adams Center Road, Fort Wayne, Indiana
+        46806 (Hatchworks LLC)
+      source: >-
+        12-12-23 Minutes.pdf, p. 6 (printed page 7), under Finance Committee and the heading
+        "ORDINANCES AND RESOLUTIONS PASSED BY COUNCIL AND SIGNED BY THE MAYOR" (p. 1, printed
+        page 2)
+      note: >-
+        Here the minutes print the bill's own number. The heading says signed by the Mayor; no
+        signed copy is held.
     adoption_by_recital:
       tag: "[verified: recital]"
       verbatim: >-
         Common Council has previously designated and declared by Declaratory Resolution the
         following described property as an "Economic Revitalization Area"
       source: "Bill R-23-12-02, p. 0 (first recital)"
-    vote: "[open]"
+    vote: "7 Ayes (Chambers, Didier, Freistroffer, Hines, Jehl, Paddock, Tucker); 2 Absent (Arp, Ensley)"
     source_pages: "pp. 0-2 (the bill), p. 3 (digest), pp. 4-6 (memorandum)"
     terms:
       - id: PETITION-DATE
@@ -684,10 +776,14 @@ incentive_instruments:
     granting_body: Common Council of the City of Fort Wayne, Indiana
     counterparty: "the property owners listed in its Exhibit A"
     adopting_act: "Bill No. R-24-06-08 — 'RESOLUTION NO. R-______' (number blank)"
-    held: bill-as-introduced
+    held: authorizing-act-only
+    held_note: the text is the bill as introduced, unsigned; adoption is recorded in the minutes of 2024-06-25
     signature_status: "[verified] Unsigned — 'Member of Council' line blank (p. 1); digest 'Admn. Appr.' blank (p. 4)."
-    adopted: "[open] — no minutes held."
-    vote: "[open]"
+    adopted: "2024-06-25"
+    adoption:
+      tag: "[verified]"
+      source: "6-25-24 Minutes.pdf, p. 3 (printed page 4), under Finance Committee"
+    vote: "9 Ayes (Bender, Booker, Chambers, Ensley, Freistroffer, Hartman, Jehl, Myers, Paddock)"
     hatchworks_listed: false
     finding: >-
       [verified] Exhibit A, "2024 COMPLIANT WITH STATEMENT OF BENEFITS" (pp. 2-3), has no
@@ -703,10 +799,14 @@ incentive_instruments:
     granting_body: Common Council of the City of Fort Wayne, Indiana
     counterparty: "the property owners listed in its Exhibit A"
     adopting_act: "Bill No. R-25-06-09 — 'RESOLUTION NO. R-______' (number blank)"
-    held: bill-as-introduced
+    held: authorizing-act-only
+    held_note: the text is the bill as introduced, unsigned; adoption is recorded in the minutes of 2025-06-24
     signature_status: "[verified] Unsigned — 'Member of Council' line blank (p. 1); digest 'Admn. Appr.' blank (p. 4)."
-    adopted: "[open] — no minutes held."
-    vote: "[open]"
+    adopted: "2025-06-24"
+    adoption:
+      tag: "[verified]"
+      source: "6-24-25 Minutes.pdf, p. 4 (printed page 5), under Finance Committee"
+    vote: "9 Ayes (Bender, Booker, Chambers, Ensley, Freistroffer, Hartman, Jehl, Myers, Paddock)"
     hatchworks_listed: true
     hatchworks_row:
       tag: "[verified]"
@@ -726,12 +826,16 @@ incentive_instruments:
     granting_body: Common Council of the City of Fort Wayne, Indiana
     counterparty: "the property owners listed in its Exhibit A"
     adopting_act: "Bill No. R-26-06-27 — 'RESOLUTION NO. R-______' (number blank)"
-    held: bill-as-introduced
+    held: authorizing-act-only
+    held_note: the text is the bill as introduced, unsigned; adoption is recorded in the minutes of 2026-06-23
     signature_status: >-
       [verified] Unsigned — 'Member of Council' and 'Malak Heiny, City Attorney' lines blank
       (p. 1); digest 'Admn. Appr.' blank (p. 4).
-    adopted: "[open] — no minutes held."
-    vote: "[open]"
+    adopted: "2026-06-23"
+    adoption:
+      tag: "[verified]"
+      source: "06-23-26 Minutes.pdf, p. 6 (printed page 7), under Finance Committee"
+    vote: "7 Ayes (Bender, Booker, Chambers, Ensley, Freistroffer, Hartman, Paddock); 2 Absent (Jehl, Myers)"
     hatchworks_listed: true
     hatchworks_row:
       tag: "[verified]"
@@ -761,7 +865,8 @@ incentive_instruments:
     adopted: "[open] — not adopted on any document held."
     withdrawal: >-
       [open] — issue #1452 says this bill was withdrawn. No document in the corpus records a
-      withdrawal, a vote, or any other disposition.
+      withdrawal, a vote, or any other disposition. The minutes of 23 June 2026 were read in
+      full and do not mention the bill.
     vote: "[open]"
     grants_an_incentive: false
     what_it_would_do:
@@ -805,7 +910,8 @@ incentive_instruments:
     adopted: "[open] — not adopted on any document held."
     withdrawal: >-
       [open] — issue #1452 says this bill was withdrawn. No document in the corpus records a
-      withdrawal, a vote, or any other disposition.
+      withdrawal, a vote, or any other disposition. The minutes of 23 June 2026 were read in
+      full and do not mention the bill.
     vote: "[open]"
     grants_an_incentive: false
     what_it_would_do:
@@ -831,7 +937,256 @@ incentive_instruments:
     what_it_does_not_state: >-
       [verified] No sale price, no purchaser's name, no sale date, and no non-remonstrance or
       remonstrance-waiver term. It implies a TIF allocation area produces funds from the
-      project; no TIF instrument is held.
+      project; the 2024 amendment that would create one is TIF-AMENDMENT-I below.
+
+  - id: TIF-AMENDMENT-I
+    kind: tax_increment_financing
+    statute: "I.C. 36-7-14"
+    granting_body: >-
+      Fort Wayne Redevelopment Commission (Declaratory Resolution 2024-09), approved by the Fort
+      Wayne Plan Commission and by the Common Council
+    counterparty: "none — the area is drawn over land; the plan calls the developer 'a private developer'"
+    adopting_act: "Bill No. R-24-09-22 — 'RESOLUTION NO. R-______' (number blank)"
+    title_verbatim: >-
+      A Resolution confirming the approving order of the Fort Wayne Plan Commission and Fort
+      Wayne Redevelopment Commission Resolution 2024-09 concerning Amendment I to the Adams
+      Township Industrial Redevelopment Project Area and Economic Development Area
+    held: authorizing-act-only
+    held_note: >-
+      the Council bill is held as introduced, with its adoption in the minutes of 2024-10-08; the
+      commission's declaratory resolution attached to it is signed; the commission's later
+      confirming resolution is not held
+    signature_status: >-
+      [verified] The Council bill is unsigned (p. 0). Its attachments are signed: Declaratory
+      Resolution 2024-09, "Adopted and effective this 12 day of February 2024", over the names
+      Christopher Guerin, President, and Greg Leatherman, Secretary (p. 8); and the Plan
+      Commission's approving order dated by hand "Sept. 16, 2024", over the names Connie Haas
+      Zuber, President, and Benjamin J. Roussel, Secretary (p. 27).
+    adopted: "2024-10-08"
+    adoption:
+      tag: "[verified]"
+      source: "10-08-24 Minutes.pdf, p. 3 (printed page 4), under Regulations Committee"
+    vote: "8 Ayes (Bender, Booker, Chambers, Freistroffer, Hartman, Jehl, Myers, Paddock); 1 Nay (Ensley)"
+    in_effect: >-
+      [open] — the staff memorandum says that after Council acts the commission "will conduct a
+      public hearing" and "take appropriate action to confirm" the resolution (p. 28). The
+      hearing and the confirming resolution are not held.
+    names_the_project: >-
+      [verified] The digest sheet says the added land "includes a portion of the Google Data
+      Center project" (p. 29). The resolution and plan themselves say "a private developer" and
+      "a private company" (pp. 1, 15).
+    source_pages: "p. 0 (the bill), pp. 1-8 (resolution), pp. 10-26 (plan and exhibits), p. 27 (order), p. 28 (memorandum), p. 29 (digest)"
+    terms:
+      - id: WHAT-IT-DOES
+        tag: "[verified]"
+        value: >-
+          Adds approximately 418 acres "of real estate recently annexed into the City of Fort
+          Wayne, located south of the existing EDA, where the project would be constructed" to
+          the area where tax increment is collected, and approximately 4,587.75 more acres to the
+          area where it may be spent.
+        note: "p. 11 (plan page 2) and p. 12 (plan page 3). The original area is approximately 272 acres, set in 2006."
+      - id: USE-OF-THE-TAX
+        tag: "[verified]"
+        value: >-
+          "New real estate taxes generated within the Allocation Area can be utilized by the
+          Redevelopment Commission to fund public improvements within or serving the EDA."
+        note: >-
+          p. 11 (plan page 2). So growth in real-property tax on this land is directed to the
+          commission's projects in the wider Southeast area [inference].
+      - id: DURATION
+        tag: "[verified]"
+        value: >-
+          Expires on the later of 25 years after the first bond or lease obligation payable from
+          the increment, and 25 years after the resolution confirming it is adopted.
+        note: "Section 14, pp. 7-8. Neither date is held."
+      - id: BASE-VALUE
+        tag: "[verified]"
+        gross_assessed_value_usd: 1729100
+        as_assessed: "2023-01-01"
+        base_date: "2024-01-01"
+        value: >-
+          $1,729,100 gross assessed value of the added land at January 1, 2023 (land $800,000,
+          improvements $929,100). The base for the increment is the January 1, 2024 assessment,
+          which is not stated.
+        note: "p. 14 (plan page 5) and p. 25 (Exhibit B)."
+      - id: PROJECT-AS-THE-PLAN-DESCRIBES-IT
+        tag: "[verified]"
+        value: >-
+          "up to 12 data center facilities, along with ancillary structures"; the first phase
+          "one or two data center buildings, requiring 18 to 24 months"; "an investment exceeding
+          $830 million" for the first phase.
+        note: "p. 15 (plan page 6); the investment is the resolution's recital, p. 1."
+      - id: TAX-EXPECTED
+        tag: "[verified]"
+        value: >-
+          "The data center is conservatively estimated to yield several hundred thousand dollars in
+          new annual property taxes."
+        note: "Finding D.2, p. 3. No working is given."
+      - id: WATER-AND-SEWER
+        tag: "[verified]"
+        value: >-
+          Finding B.1: "the water demands of a data center are much greater than the level of
+          service provided at the present time" (p. 3). Plan section VIII: City Utilities "has
+          adequate capacity available to serve the general area in which the Project is located, as
+          well as the use itself", though "certain water and sewer upgrades may be required"
+          (p. 17). Planned: a 16-inch water main south along Adams Center Road to Tillman Road and
+          a 36-inch gravity sewer south to Paulding Road, each "likely" triggered by the project's
+          demand (p. 18).
+        note: "No volume of water is stated on any page. The two statements are read together under `discrepancies` WATER-CAPACITY."
+      - id: ROAD-COSTS-LISTED
+        tag: "[verified]"
+        value: >-
+          South Anthony Boulevard $6,000,000; Paulding Road $2,500,000; Tillman Road $2,500,000;
+          Edsall Avenue $1,500,000; Adams Center Road widening, "$25,000,000 for the City
+          portion".
+        note: >-
+          p. 18 (plan page 9). The plan calls the list "a guide of the types of projects that could
+          be undertaken, rather than as an explicit list". It commits no money.
+      - id: LAND-PURCHASES
+        tag: "[verified]"
+        value: >-
+          "At this time, the Redevelopment Commission has no specific plans to acquire property
+          within the Expanded EDA."
+        note: "Section XI, p. 19 (plan page 10)."
+    digest_sheet:
+      tag: "[verified]"
+      money_involved_verbatim: "There are no direct costs associated with establishing the EDA."
+      source_page: "p. 29"
+
+# =============================================================================================
+# RELATED INSTRUMENTS — executed papers between Hatchworks and the City that are NOT incentives.
+# Kept out of `incentive_instruments` on purpose: that list's `held` values tell the impact study
+# whether an incentive agreement is on the record, and an executed road deed or drainage contract
+# must not make it say one is.
+# =============================================================================================
+related_instruments:
+  - id: ROAD-DEEDS-2024
+    kind: right_of_way_deeds
+    parties: "Hatchworks LLC, a Delaware limited liability company (grantor) to the City of Fort Wayne (grantee)"
+    act: "Bill No. R-24-05-08; Board of Public Works Resolution #111-5-14-24-1"
+    held: executed
+    held_note: >-
+      the three deeds are signed and notarized; the Council bill approving them is held as
+      introduced, unsigned, with its adoption in the minutes of 2024-06-11
+    adopted: "2024-06-11"
+    adoption:
+      tag: "[verified]"
+      source: "6-11-24 Minutes.pdf, p. 1 (printed page 2), under Public Works Committee"
+    vote: "7 Ayes (Booker, Chambers, Ensley, Freistroffer, Hartman, Myers, Paddock); 2 Absent (Bender, Jehl)"
+    signature_status: >-
+      [verified] Signed for Hatchworks by Marc Stern, Site Facility Manager, notarized in April
+      2024 (pp. 4, 25). On each deed the execution date of 26 April 2024 is struck and
+      14 May 2024 written in (pp. 3, 17, 24). The Board of Public Works acceptance marks Kumar Menon ABSENT.
+    terms:
+      - id: PRICE
+        tag: "[verified]"
+        value: "ZERO DOLLARS ($0.00)"
+        note: >-
+          Bill, p. 0. Each deed says no money was exchanged and that it is exempt from the state's
+          Sales Disclosure Form (pp. 3, 24).
+      - id: PURPOSE
+        tag: "[verified]"
+        value: "\"the acquisition of these properties is for the City's Right-of-Way Preservation Plan\""
+        note: "p. 0."
+      - id: PARCELS
+        tag: "[verified]"
+        parcels:
+          - {road: East Tillman Road, acres: 0.069, interest: fee simple, out_of_acres: 265.204, page: "p. 7"}
+          - {road: East Tillman Road, acres: 0.179, interest: fee simple, page: "p. 9", note: 0.083 acre of the 265.204-acre tract and 0.096 of a 1.803-acre tract}
+          - {road: East Tillman Road, acres: 2.708, interest: fee simple, page: "p. 11", note: "2.496 acres of the 265.204-acre tract, 0.101 of a 1.770-acre tract and 0.111 of a 2.000-acre tract"}
+          - {road: Adams Center Road, acres: 6.890, interest: fee simple, out_of_acres: 590.901, page: "pp. 21-22", note: 4.259 acres of it is already within the present roadway}
+          - {road: East Paulding Road, acres: 0.433, interest: easement, out_of_acres: 590.901, page: "p. 28"}
+        note: >-
+          Five strips under three deeds: the East Tillman Road deed carries three. Together 9.846
+          acres outright and 0.433 by easement [inference]. The 590.901- and 265.204-acre tracts are
+          the same two the abatement designation describes; the three small ones are not in it.
+      - id: DEED-INTO-HATCHWORKS
+        tag: "[verified: recital]"
+        document_number: "2024002585"
+        value: >-
+          Both large tracts were "conveyed to Hatchworks LLC by deed of record in Document Number
+          2024002585", in the records of the Allen County Recorder.
+        smaller_tracts:
+          - {acres: 1.803, document_number: "2024002249", page: "p. 9"}
+          - {acres: 1.770, document_number: "2024002119", page: "p. 11"}
+          - {acres: 2.000, document_number: "2024002113", page: "p. 11"}
+        note: >-
+          pp. 7, 9, 11, 21 and 28, read at 300 DPI. None of these deeds is held. The first would show who
+          sold the campus land to Hatchworks, the date and any covenants it carries.
+      - id: PROJECT-NAME
+        tag: "[verified]"
+        value: 'The deed forms are headed "Project: Zodiac"'
+        note: "pp. 3-7, 21-28."
+    staff_letter:
+      tag: "[verified]"
+      from: "Patrick Zaharako, City Engineer"
+      date: "May 14, 2024"
+      verbatim: >-
+        We are asking for Council to approve these acquisitions and suspend the rules for
+        introduction, discussion and passage to occur at the same time. This is requested due to
+        follow on easements and right of entry agreements that must also occur in an expeditious
+        manner.
+      source_page: "p. 33"
+
+  - id: CULVERT-CONTRACT-2025
+    kind: stormwater_drainage_contract
+    parties: "Hatchworks, LLC ('Contributor') and the City of Fort Wayne Board of Stormwater Management"
+    act: "Bill No. S-25-11-38; Contract No. 2025-ST-0395, Work Order 84008"
+    held: executed
+    held_note: >-
+      the contract is signed by both sides; the Council ordinance that would have ratified it
+      failed
+    adopted: "Not passed, 2026-01-13"
+    adoption:
+      tag: "[verified]"
+      source: >-
+        01-13-26 Minutes.pdf, p. 3 (printed page 4), under City Utilities Committee and the heading
+        "ORDINANCES AND RESOLUTIONS NOT PASSED BY COUNCIL"
+      verbatim: >-
+        An Ordinance approving Stormwater Drainage Contract for 6015 Adams Center Road Culvert -
+        Project Zodiac - WO #84008 - between Hatchworks, LLC and the City of Fort Wayne, Indiana,
+        by and through its Board of Stormwater Management
+    vote: "9 Nays (Bender, Booker, Chambers, Ensley, Freistroffer, Hartman, Jehl, Myers, Paddock)"
+    signature_status: >-
+      [verified] Dated 21 October 2025. Signed for Hatchworks by Aaron McGarry, Authorized
+      Signatory, before a Texas notary, and by the Board of Stormwater Management.
+    terms:
+      - id: WORK
+        tag: "[verified]"
+        value: >-
+          73.81 linear feet of 72-inch reinforced concrete pipe and two structures under Adams
+          Center Road, about 295 feet north of Paulding Road, to replace a culvert.
+        note: "Section 1."
+      - id: COST
+        tag: "[verified]"
+        construction_cost_usd: 293226.00
+        inspection_fee_usd: 521.25
+        contract_price_usd: 293747.25
+        value: >-
+          Construction $293,226.00 through The Beaver Excavating Company; inspection fee $521.25,
+          waived; Contract Price $293,747.25.
+        note: "Sections 6 and 7."
+      - id: CITY-SHARE
+        tag: "[verified]"
+        city_share_usd: 197986.20
+        value: >-
+          On completion the City would pay Hatchworks $197,986.20 for added capacity "beyond the
+          Contributor's requirements", included "As requested by the City".
+        note: "Section 8. About 67% of the Contract Price [inference]."
+    staff_memorandum:
+      tag: "[verified]"
+      from: "Eric Ruppert, Manager, City Utilities Engineering"
+      date: "November 12, 2025"
+      value: >-
+        Says the existing culvert is "deteriorating and needs replaced", that the road will be
+        widened, and that the City's share would come from stormwater revenue.
+      implications_of_not_being_approved_verbatim: >-
+        The existing culvert on Adams Center Road is deteriorating and needs replaced and
+        additional costs for culvert replacement design.
+      source_page: "p. 9"
+    after_the_vote: >-
+      [open] — no document held says whether the culvert was built, or who paid. Press reports the
+      developer declined the reimbursement [reference].
 
 # =============================================================================================
 # WHAT THE RECORD SAYS ABOUT COST AND COMPLIANCE — one staff estimate, and three lists of names.
@@ -891,6 +1246,10 @@ accounting:
       aggregate cap. The floor is a minimum on real-property receipts, not a payment on top of
       them.
     receipts: "[open] — no record of any supplemental payment, or of none being due, is held."
+    beside_the_2024_tif_plan: >-
+      [inference] The February 2024 TIF resolution expected "several hundred thousand dollars in new
+      annual property taxes" (R-24-09-22 p. 3), which is below the $1,000,000 floor. If receipts
+      came in at that level a supplemental payment would be due. Actual receipts are not held.
   digest_sheets:
     tag: "[verified]"
     finding: >-
@@ -923,7 +1282,8 @@ accounting:
       "2026": "Listed: CF-1RE 4/24/2026; CF-1PP blank; Res # R-101-23; Type R; 5801 Adams Center Road (R-26-06-27 p. 2)."
     reading: >-
       [inference] Being listed means staff put Hatchworks among owners whose real-property CF-1
-      it treats as substantially compliant, in a bill whose adoption is not held. Against the
+      it treats as substantially compliant, in a resolution Council then passed (9-0 in 2025, 7-0
+      in 2026). Against the
       SB-1's 30 jobs and $1,949,800, 75% is 22.5 jobs and $1,462,350; whether Hatchworks
       reported that, or anything, is not stated. The exhibit prints no key to its TYPE column,
       and the blank CF-1PP cell does not by itself say whether a personal-property filing was
@@ -959,7 +1319,9 @@ discrepancies:
       its "RESOLUTION NO. R-______" line blank.
     reading: >-
       [inference] R-101-23 and R-102-23 look like the adopted resolution numbers of the two
-      acts, and the minutes' numbers like a separate bill series for a special session. That
+      acts, and the minutes' numbers like a separate bill series for a special session. The
+      minutes of 12 December 2023, a regular session, print the declaratory bill's own number,
+      R-23-12-01, which fits that reading and does not prove it. That
       is a reading, not a finding: no signed, numbered copy is held to tie a bill number to a
       resolution number, and the match between the minutes and the bills rests on the titles.
   - id: MINUTES-ABSENT-COUNT
@@ -1047,6 +1409,34 @@ discrepancies:
       The 2023 instrument is titled "Taxpayer Agreement". Bills R-26-06-32 and R-26-06-33 call
       it the "Economic Development Agreement (EDA)". Read here as one agreement because the
       2026 recitals quote the 2023 bill's figures [inference].
+  - id: WATER-CAPACITY
+    between: "the 2024 TIF resolution and the plan attached to it (R-24-09-22)"
+    detail: >-
+      The commission's finding says a data center's water demands "are much greater than the level
+      of service provided at the present time" (p. 3). The plan says City Utilities has "adequate
+      capacity available to serve ... the use itself" (p. 17).
+    reading: >-
+      [inference] These may both hold: the plan speaks of capacity "on a system-wide level" and the
+      finding of the mains serving this land. Neither gives a volume.
+  - id: FIRST-PHASE-INVESTMENT
+    between: "the 2024 TIF resolution and the Taxpayer Agreement bill"
+    detail: >-
+      The TIF resolution gives a first phase "exceeding $830 million" (R-24-09-22 p. 1); the
+      Taxpayer Agreement gives an Initial Capital Investment of $845,000,000.
+  - id: ROAD-DEEDS-AWARDED-TO
+    between: "the digest sheet of R-24-05-08 and its own deeds"
+    detail: >-
+      The digest names the project "Transfer of property to the City from Hatchworks LLC" and then
+      prints "Awarded To: Allen County Community Development Corp" (p. 31). No deed names that
+      body: Hatchworks is the grantor and the City the grantee. It may be left over from another
+      sheet [inference].
+  - id: CULVERT-WHOSE-NEED
+    between: "the 2025 drainage contract and the staff memorandum on it (S-25-11-38)"
+    detail: >-
+      The contract says the City's $197,986.20 buys capacity "beyond the Contributor's
+      requirements" that the City asked for. The memorandum rests the work on a deteriorating
+      culvert and a road widening. These are different reasons for the public share, and may both
+      hold.
 
 image_verification:
   note: >-
@@ -1062,10 +1452,16 @@ image_verification:
     "R-26-06-27.pdf": "0-3, 4 (upper part)"
     "R-26-06-32.pdf": "0 (head), 1 (also text layer)"
     "R-26-06-33.pdf": "0 (head), 1 (also text layer)"
+    "R-24-05-08.pdf": "0, 2-4, 7, 9-12, 14, 15, 17, 21-25, 28, 31, 33 (document numbers on 7, 9, 11, 21, 28 at 300 DPI)"
+    "R-24-09-22.pdf": "0, 1, 3, 7, 8, 11, 12, 14-19, 25, 27-29"
+    "S-25-11-38.pdf": "0-7, 9"
+    "Minutes of 2023-12-12, 2024-06-11, 2024-06-25, 2024-10-08, 2025-06-24, 2026-01-13, 2026-06-23": "text layer, read in full"
   not_image_read: >-
     R-23-12-01 pp. 12-15, 21, 24-27, 29-32 and 36; R-23-12-02 pp. 4-6, 8-33 (attachments that duplicate
     R-23-12-01's by OCR; no figure is cited to them); R-23-12-03 pp. 9, 11, 12, 16, 19-22,
     24-26, 30 and 33. The notice parties on R-23-12-03 pp. 11-12 are therefore not recorded.
+    R-24-05-08 and R-24-09-22 pages not listed above are boundary descriptions, maps and statutory
+    text, read by OCR only; no figure is cited to them.
 
 negative_searches:
   - date: "2026-12-23"
@@ -1093,12 +1489,19 @@ negative_searches:
   - date: "2026-12-23"
     searched: "All nine files for any state incentive: IEDC, sales tax, gross retail tax, EDGE."
     result: "None. Every instrument held is the City's."
+  - date: "2026-12-25"
+    searched: >-
+      The ten papers added on this date, by OCR or text layer, for "remonstr", "purchase agreement",
+      "DMI FW", R-26-06-32 and R-26-06-33.
+    result: >-
+      No non-remonstrance clause, no sale agreement and no disposition of either June 2026 bill.
 
 open_items:
   - >-
     The land-sale agreement between the City (or its Redevelopment Commission) and the
     purchaser, and the non-remonstrance clause reported in it. Not in any document held:
-    committed lead FW-NON-REMONSTRANCE carries it from press only. Route: an Access to Public
+    committed lead FW-NON-REMONSTRANCE carries it from press only. Press names the purchaser as DMI
+    FW LLC, buying for Hatchworks [reference]. Route: an Access to Public
     Records Act request to the City Clerk and the Redevelopment Commission.
   - >-
     The Indiana Economic Development Corporation's data-center sales-tax exemption agreement.
@@ -1107,7 +1510,8 @@ open_items:
     the agreement from the IEDC under the Access to Public Records Act.
   - >-
     Whether bills R-26-06-32 and R-26-06-33 were withdrawn. Issue #1452 says so; no document
-    held records any disposition. Route: the Council minutes for June 2026.
+    held records any disposition. The minutes of 23 June 2026 do not mention them. Route: the
+    minutes of the other June and July 2026 sessions.
   - >-
     The EXECUTED Taxpayer Agreement and the executed parent Guaranty, with the guarantor's
     name, the Effective Date, and any change made under the bill's "changes and modifications"
@@ -1115,14 +1519,25 @@ open_items:
   - >-
     Signed, numbered copies of the declaratory resolution, the confirming resolution and the
     Taxpayer Agreement resolution, which would settle the NUMBERING discrepancy.
+  - "The record of the public hearing the confirming bill recites."
   - >-
-    The vote on the declaratory resolution, and the minutes of the meeting that took it and of
-    the public hearing the confirming bill recites.
+    The recorded deeds into Hatchworks LLC, first of all Allen County Recorder Document Number
+    2024002585 for the two large tracts (and 2024002249, 2024002119 and 2024002113 for three small
+    ones). The first would show the seller, the date and any recorded covenant. Route: the Recorder's office.
+  - >-
+    The Redevelopment Commission's hearing on, and resolution confirming, Declaratory Resolution
+    2024-09 (the TIF amendment), and the increment collected to date.
+  - >-
+    The lists in two companion bills the minutes record beside each year's compliance bill:
+    "Substantial Non-Compliance" (R-24-06-09, R-25-06-10, R-26-06-28) and failure to file or to
+    file on time (R-24-06-10, R-25-06-11, R-26-06-29).
+    Hatchworks is absent
+    from the 2024 compliant list, and whether it is on either of the other two for 2024 is not known.
+  - "Whether the Adams Center Road culvert was built after Council rejected the contract, and who paid."
   - >-
     Hatchworks' CF-1 forms for 2025 and 2026, its annual performance reports, and the City's
     record of supplemental payments.
-  - "The adoption and votes of the three CF-1 compliance resolutions."
   - >-
-    Resolution R-52-24, and the TIF allocation instrument that bill R-26-06-33 implies covers
-    the site.
+    Resolution R-52-24, which bill R-26-06-33 cites. The TIF amendment Council passed on 8 October
+    2024 may be that resolution [inference]; no numbered copy is held.
   - "Hatchworks LLC's Indiana business filing (carried open in issue #1452)."
