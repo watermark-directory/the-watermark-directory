@@ -959,7 +959,12 @@ from watermark.sites import (
 #   null for a `paper_mill` primary, and the study's project-dependent chapters read `na` with
 #   a sentence that names the kind. A pre-2.27 schema rejects the new value — MINOR, schema
 #   refresh required.
-CONTRACT_VERSION = "2.27.0"
+# 2.28.0: a document can have a REDACTED PUBLIC COPY. `documents[].entries[].redaction` is a new
+#   optional block on both halves of the pair: `role` (`original` or `copy`), the `counterpart`
+#   rel, what was `removed` (by kind, never the content) and the `reason`. An `original` always
+#   carries `published: false`. A copy is Watermark's derivative, so a reader must not present
+#   it as the file as received. Additive field — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.28.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1521,6 +1526,17 @@ class MeetingItem(BaseModel):
 
 
 # --- documents + exhibits feeds -----------------------------------------------
+class DocumentRedaction(BaseModel):
+    """One half of a source document and its redacted public copy."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    role: Literal["original", "copy"]  # which half THIS document is; an original is never published
+    counterpart: str  # the other half's rel
+    removed: str  # what was blacked out, by kind
+    reason: str
+
+
 class DocumentItem(BaseModel):
     """One source document in the catalog, addressed by its corpus path."""
 
@@ -1548,6 +1564,8 @@ class DocumentItem(BaseModel):
     canonical_document_id: str | None = None  # canonical member's rel (self if this is canonical)
     version: str | None = None  # "final" | "draft" | "fact_sheet" | "duplicate" | "v2" | …
     supersedes: list[str] = Field(default_factory=list)  # rels superseded (canonical member only)
+    # Set on both halves of a redacted pair (`data/site/redactions.yaml`), null otherwise.
+    redaction: DocumentRedaction | None = None
 
 
 class DocumentCollectionItem(BaseModel):

@@ -38,7 +38,7 @@ import { activeSite, hasFeed, loadFeed } from "@watermark/core/bundle";
 import { collectionLayout, containerOf, folderPathOf, summarizeCollections } from "@watermark/core/docBrowse";
 import { READS_ANCHOR } from "@watermark/core/docCatalog";
 import { isRoutableDoc } from "@watermark/core/docRouting";
-import { documentId } from "@watermark/core/documentId";
+import { docPermalinkForRel, documentId } from "@watermark/core/documentId";
 import { docAccess } from "@watermark/core/docView";
 import { type DocumentCollectionItem, type DocumentEntry, formatBytes } from "@watermark/core/feeds";
 import { facetAvailable } from "@watermark/core/readiness";
@@ -108,6 +108,10 @@ const accessChip = {
   "dev-only": { cls: "dchip--devonly", label: "dev-only" },
   absent: { cls: "dchip--lfs", label: "LFS pointer" },
 }[access];
+
+// A withheld source and its redacted public copy each name the other (`data/site/redactions.yaml`).
+const redaction = entry.redaction ?? null;
+const isCopy = redaction?.role === "copy";
 
 const folder = folderPathOf(entry.rel);
 
@@ -200,7 +204,28 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
     <SourceRail stages={stages} />
 
     {
-      access === "dev-only" && (
+      redaction && (
+        <p class="docpage-gatenote">
+          {isCopy ? (
+            <>
+              <strong>Redacted copy.</strong> Watermark blacked out {redaction.removed}; the issuing agency
+              did not. {redaction.reason} The{" "}
+              <a href={withSite(docPermalinkForRel(redaction.counterpart))}>original</a> is held unaltered and
+              is not public.
+            </>
+          ) : (
+            <>
+              <strong>Not public.</strong> The public site serves a{" "}
+              <a href={withSite(docPermalinkForRel(redaction.counterpart))}>redacted copy</a> with{" "}
+              {redaction.removed} blacked out. {redaction.reason}
+            </>
+          )}
+        </p>
+      )
+    }
+
+    {
+      access === "dev-only" && !redaction && (
         <p class="docpage-gatenote">
           Not on the public allowlist — viewable in dev/preview; the public site serves it only
           after a redaction review.
@@ -210,7 +235,9 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
 
     <div class:list={["srcpage-panes", records.length === 0 && "srcpage-panes--solo"]}>
       <section class="srcpage-source" id="source" aria-labelledby="source-head">
-        <h2 class="srcpage-part" id="source-head">The source · as received</h2>
+        <h2 class="srcpage-part" id="source-head">
+          {isCopy ? "The source · redacted copy" : "The source · as received"}
+        </h2>
         <DocViewer entry={entry} page={openAt} />
       </section>
 
@@ -227,6 +254,11 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
                 openableRel={openableRel}
               />
             ))
+          ) : isCopy ? (
+            <p class="srcpage-absent">
+              <strong>Nothing is read from a redacted copy.</strong> Anything this site takes from the
+              document is cited to the original.
+            </p>
           ) : (
             <p class="srcpage-absent">
               <strong>Catalogued, not yet extracted.</strong> The file is held, served and citable,
@@ -298,7 +330,7 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
       {
         folder.length > 0 && (
           <p class="docpage-folder">
-            Filed as received under{" "}
+            {isCopy ? "Filed under" : "Filed as received under"}{" "}
             {folder.map((segment, i) => (
               <>
                 {i > 0 && <span aria-hidden="true"> / </span>}
@@ -309,8 +341,19 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
         )
       }
       <p class="docpage-prov">
-        Source of record: <code>data/documents/{entry.rel}</code> — immutable chain-of-custody
-        evidence, served verbatim. The address of this page is derived from that path and does not
+        {
+          isCopy ? (
+            <>
+              Derived file: <code>data/documents/{entry.rel}</code>. The source of record is{" "}
+              <code>data/documents/{redaction.counterpart}</code>, held unaltered.
+            </>
+          ) : (
+            <>
+              Source of record: <code>data/documents/{entry.rel}</code> — immutable chain-of-custody
+              evidence, {redaction ? "held unaltered" : "served verbatim"}.
+            </>
+          )
+        }{" "}The address of this page is derived from that path and does not
         change when the page does.
       </p>
     </section>

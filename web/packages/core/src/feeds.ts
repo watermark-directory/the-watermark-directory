@@ -208,6 +208,17 @@ export interface MeetingItem {
   citation: Citation;
 }
 
+/** One half of a source document and its redacted public copy (`data/site/redactions.yaml`). */
+export interface DocumentRedaction {
+  /** Which half this document is. An `original` is never published. */
+  role: "original" | "copy";
+  /** The other half's rel. */
+  counterpart: string;
+  /** What was blacked out, by kind. */
+  removed: string;
+  reason: string;
+}
+
 export interface DocumentEntry {
   rel: string;
   name: string;
@@ -220,6 +231,8 @@ export interface DocumentEntry {
   published: boolean;
   available: boolean;
   download_url?: string | null;
+  /** Set on both halves of a redacted pair (2.28.0). */
+  redaction?: DocumentRedaction | null;
 }
 
 export interface DocumentCollectionItem {

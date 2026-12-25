@@ -1,0 +1,25 @@
+# Redacted public copies of source documents (`watermark.redacted_copies`).
+#
+# An entry here does two things: it keeps `source` off the public site, ahead of any clearance in
+# published-documents.yaml, and it names the `copy` that is published instead. The original stays in
+# the vault exactly as received. `boxes` are fractions of the page: left, top, right, bottom.
+#
+# To add one: write the entry with `copy_sha256: null`, run `watermark documents redact`, LOOK at
+# every redacted page, then record the hash it prints. Never write the removed content in this file.
+
+redactions:
+- source: bowling-green/commissioners/11052026-692.pdf
+  copy: bowling-green/commissioners-redacted/11052026-692.redacted.pdf
+  source_title: Wood County, Ohio, Board of County Commissioners, minutes of November 5, 2026
+  removed: two street addresses
+  reason: >-
+    Page 14 is a handwritten attendance roster that asks for "DEPARTMENT or ADDRESS". Two attendees
+    gave a street address, and at least one is probably a home.
+  pages:
+  - page: 14
+    boxes:
+    - [0.592, 0.2515, 0.900, 0.2965]
+    - [0.592, 0.3015, 0.900, 0.3215]
+  source_sha256: bcc91f805648afc77aa3e397fc2203adb24c3250866d1eb1967fef37e18d76e7
+  copy_sha256: b0aa813625f35fc85f7307e5243f61304fd44e392bda29a3574620ed70f4728c
+  review: {by: goedelsoup, date: '2026-12-24', result: 'publish the redacted copy, withhold the original'}

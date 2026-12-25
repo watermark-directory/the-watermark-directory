@@ -5,13 +5,18 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-24T18:44:29+00:00'
+  generated_at: '2026-12-24T20:10:31+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 20
-    bytes: 24455967
-    distinct_addresses: 20
+    artifacts: 21
+    bytes: 26093995
+    distinct_addresses: 21
 artifacts:
+- rel: documents/bowling-green/commissioners-redacted/11052026-692.redacted.pdf
+  sha256: b0aa813625f35fc85f7307e5243f61304fd44e392bda29a3574620ed70f4728c
+  bytes: 1638028
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/bowling-green/commissioners/10032023.pdf
   sha256: 2eef46dea0fe97c751c77dcf689409456288ca1c079555af8c9f0cf19a05e16c
   bytes: 421228
