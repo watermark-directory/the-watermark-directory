@@ -187,8 +187,8 @@ the largest potential offset — the **School District Compensation Agreement** 
 one the county won't disclose `[open]`. The roadwork nets out ambiguously: the $14.2M is
 nominally covered by the developer's $14.5M contribution, but the
 RDA's **§5.5 grant-refund** returns any surplus (contribution plus public grants, less certified cost)
-to the company, and only ~$3.52M has actually been awarded so far — so the net public
-roadwork exposure is itself `[open]` `[inference]`.
+to the company, and the only construction award in the Port Authority's minutes is an upcoming
+$3.52M one for part of the work — so the net public roadwork exposure is itself `[open]` `[inference]`.
 
 ———
 

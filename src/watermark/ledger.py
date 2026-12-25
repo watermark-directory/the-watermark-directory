@@ -607,8 +607,9 @@ def build_ledger(settings: Settings | None = None) -> PublicLedger:
         "Delaware shell c/o Vorys (Scott Ziance). The PAAC minutes confirm the end user is Google.",
         "The abatement is not the only public channel: a parallel $14.5M Roadwork Development Agreement "
         "(PAAC/Bistrozzi) builds public roads the County then maintains forever, and RDA §5.5 lets State "
-        "629/ODOD grants refund the developer's 'contribution' — so public money may fund the private share "
-        "while the early actual award (Eagle Bridge ~$3.52M) runs far under the $14.5M collected.",
+        "629/ODOD grants refund the developer's 'contribution' — so public money may fund the private "
+        "share. The one construction figure in the PAAC minutes, an upcoming $3.52M Eagle Bridge award for "
+        "part of the program, is far under the $14.5M contribution.",
         "The school compensation the CRA keeps non-public surfaces in the Port Authority's own minutes as a "
         "proposed $200,000->$250,000/yr PILOT to Elida — evidence the deciding figure exists and is known, "
         "even as the executed agreement is withheld.",

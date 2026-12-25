@@ -171,7 +171,9 @@ describe("buildMoneyFlow", () => {
     expect(m.opcItems).toHaveLength(2);
     expect(m.opcItems[0]).toEqual({ name: "Cole Street Corridor", usd: 3899800 });
     expect(m.collectedUsd).toBe(14_500_000);
-    expect(m.firstAward.usd).toBe(3_520_000);
+    expect(m.upcomingAward.usd).toBe(3_520_000);
+    // The minutes call it upcoming and no contract is held, so the page may not call it made.
+    expect(m.upcomingAward.cite).toContain("no signed contract is held");
   });
 
   it("models the abatement-per-job as a labeled [open] band, never a record read", async () => {
