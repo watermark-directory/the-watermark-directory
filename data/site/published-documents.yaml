@@ -513,6 +513,28 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
   # record per the operator decision on #1301, not the outcome of a passed PII sweep.
   # review: { by: goedelsoup, date: 2026-07-08, result: publish, basis: disclosed-prr-production }
   - aedg/PRR-01-bundle.ocr.pdf
+  # Fort Wayne's two Indiana Utility Regulatory Commission final orders (#1451): Cause No. 46276
+  # (the Google / Indiana Michigan Power contract, 14 pp.) and Cause No. 46097 (Tariff I.P. large-load
+  # terms, with the settlement and tariff sheets, 73 pp.). Both are orders the Commission publishes on
+  # in.gov. Listed one by one, NOT as a `grid/fort-wayne/*` glob: the same docket holds a contract
+  # filed in public, confidential and partly unredacted versions, so a later file there needs its own
+  # review.
+  #
+  # All 87 pages were read as rendered images and scanned as text. None carries an SSN, tax ID, date of
+  # birth, account number, phone number, email address or home address, and nothing concerns minors or
+  # health. A fresh OCR of every page was compared with its text layer: no hidden text, no redaction
+  # box, no attachment. Neither file is sealed; the 46276 order lists what is under seal without
+  # printing any of it.
+  #
+  # Two things are present, noted here rather than left to be discovered. (1) The settlement's
+  # signature pages (46097, PDF pp. 63-65) carry handwritten signatures and office addresses. Every
+  # signer acts for a party: the utility's president, the state consumer counselor's legal director,
+  # a consumer group's director, and counsel for Amazon, Google and Microsoft. They are part of the
+  # instrument the Commission approved and attached to its order. (2) The files' own metadata names the
+  # staff who prepared them, and each digital signature embeds a Commission staff email address.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-commission-order }
+  - grid/fort-wayne/ord_46276_042926.pdf
+  - grid/fort-wayne/ord_46097_021925.pdf
   # Ohio EPA Permit-to-Install P0138965 ("Bistrozzi LLC Data Center") — public agency record,
   # no private PII. Was previously public only via the sliced air-permit exhibit's source
   # auto-include (#1301 closed that path); kept public here as an explicit, reviewed entry.

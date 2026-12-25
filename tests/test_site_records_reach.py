@@ -158,8 +158,9 @@ def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
         "grid-interconnection-need": 1,
         "grid-siting-project": 4,
         "opsb-siting-case": 2,  # + Springfield 24-0809-EL-BNR (#1416)
-        "tariff-posture": 2,
+        "tariff-posture": 3,  # + Fort Wayne, IURC 46097 (#1451)
         "transmission-project": 2,
+        "utility-contract-order": 1,  # Fort Wayne, IURC 46276 (#1451)
     }
     for kind, rels in census.items():
         for rel in rels:

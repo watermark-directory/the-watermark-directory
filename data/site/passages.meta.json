@@ -194,6 +194,8 @@
     "grid/findlay/July_24_2026_AEP_Ohio_Tariff_Book.pdf",
     "grid/findlay/Rocky Ford 138 kV Station Project Letter of Notification.pdf",
     "grid/findlay/Rocky Ford 138 kV Station Project Public Notice.pdf",
+    "grid/fort-wayne/ord_46097_021925.pdf",
+    "grid/fort-wayne/ord_46276_042926.pdf",
     "grid/van-wert/VanWert-Haviland-Adjustment-PublicNotice.pdf",
     "legal/one-energy-v-allen-twp/2026-Ohio-405.pdf",
     "legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf",
@@ -683,6 +685,6 @@
     "west-union/county/12-7-26-minutes.pdf",
     "west-union/county/development-agreement.pdf"
   ],
-  "documents_with_passages": 545,
-  "passage_count": 13560
+  "documents_with_passages": 547,
+  "passage_count": 13647
 }

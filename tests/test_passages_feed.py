@@ -539,10 +539,29 @@ def test_reference_export_emits_passages_and_embeddings_feeds(lima_bundle: Path)
 
 
 def test_sibling_site_has_no_published_pdf_passages(site_bundle: Callable[[str], Path]) -> None:
-    """A peer with no published documents of its own still emits the feed (schema-stable), empty —
-    the global allowlist is Lima-anchored, so a sibling's passages set degrades cleanly."""
-    ref = _feed_ref(site_bundle("fort-wayne"), "passages")
+    """A peer that holds documents but has cleared none of them for publication still emits the feed
+    (schema-stable), empty."""
+    ref = _feed_ref(site_bundle("tiffin"), "passages")
     assert ref["count"] == 0
+
+
+def test_a_peers_passages_are_only_its_own_published_documents(
+    site_bundle: Callable[[str], Path],
+) -> None:
+    """Fort Wayne publishes two commission orders (#1451), so its passages come from those two files
+    and never from another site's half of the shared index."""
+    bundle = site_bundle("fort-wayne")
+    ref = _feed_ref(bundle, "passages")
+    rows = [
+        json.loads(line)
+        for line in (bundle / ref["path"]).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert len(rows) == ref["count"] == 87  # every page of both orders carries text
+    assert {r["document_id"] for r in rows} == {
+        "grid/fort-wayne/ord_46276_042926.pdf",
+        "grid/fort-wayne/ord_46097_021925.pdf",
+    }
 
 
 # --- index freshness (#2025) --------------------------------------------------------------------

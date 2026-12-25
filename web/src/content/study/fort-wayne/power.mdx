@@ -1,7 +1,7 @@
 ---
 chapter: power
 live: true
-updated: "2026-08-05"
+updated: "2026-12-25"
 ---
 
 A hyperscale data center is, in physical terms, an electrical load with a roof. So the obvious
@@ -25,16 +25,52 @@ between "undisclosed" and "hidden."
 
 ## The substitute the record does offer
 
-The demand is genuinely undisclosed. In its place the public record offers a behaviour: Google and
-**Indiana Michigan Power** won IURC approval for a demand-response program — an agreement to
-curtail machine-learning workloads in certain hours to ease grid strain. `[verified]` A
-demand-response deal is a tell that the load is large enough to need managing. It is not a capacity
-figure, and this study does not convert it into one: the platform's `SiteFacility` power basis
-stays `None` rather than fabricate what the permit withholds.
+The demand is undisclosed, but the terms it is served on are partly public. On April 29, 2026, the
+Indiana Utility Regulatory Commission
+<Cite record="grid/fort-wayne/iurc-46276-google-special-contract.yaml">approved a contract between
+Google and Indiana Michigan Power</Cite>. Google supplies generating capacity to the utility and
+agrees to cut its load on call. In return it gets bill credits. `[verified]`
 
-For system scale only, and tagged as such: I&M projects its peak demand roughly doubling, ~4,000 MW
-to ~8,000 MW by 2030, explicitly driven by hyperscaler data centers, of which this is one.
-`[reference]`
+The commission found that Google, not other customers, bears the added costs and risks of the
+capacity arrangement. `[verified]` The utility recovers the credits from customers through a rider, on
+the argument that the deal lowers everyone's costs. A consumer group's witness testified that the
+utility declined to provide an analysis of the effect on ratepayers. The order gives no dollar
+figure either way.
+
+## What is still sealed
+
+The order prints no megawatts. The campus's load, the length of the contract, the way credits are
+calculated and the amount Google can cut are all under seal. The commission had not been persuaded
+they should be. It wrote that terms like these "typically fail to qualify for trade secret protection"
+and opened a separate case, 46276 S1, to decide. `[verified]` This record holds no ruling from it.
+`[open]`
+
+So this study does not turn the contract into a load figure. Where the site's models need one, they
+start from about 90 MW of computing load, estimated from the backup generators above. The ~117 MW
+draw in the table's note adds cooling and other overhead. `[inference]` The order neither confirms
+nor corrects either number.
+
+## The standard terms for very large loads
+
+Google also takes service under the utility's industrial tariff, whose
+<Cite record="grid/fort-wayne/iurc-46097-tariff-ip-large-load.yaml">rules for very large
+customers</Cite> the commission approved in February 2025. They cover new loads of 70 MW or more at
+one site. Google's witness testified that its Fort Wayne campus would be directly affected.
+`[verified]`
+
+- **Length:** at least 12 years, after a build-up of up to five.
+- **Minimum bill:** based on at least 80% of the capacity contracted for, used or not.
+- **Leaving early:** possible after five years, with 42 months' notice and a fee of one to five years
+  of minimum charges.
+- **Collateral:** 24 months of the largest non-fuel bill, but companies with high credit ratings and
+  enough cash are exempt. Neither order says whether Google is. `[open]`
+
+How the cost of serving these loads is split among households, businesses and data centers was left
+to later cases. `[verified]`
+
+For the scale of the whole system, not this campus: the utility testified in that case that new large
+loads would take its Indiana peak from about 2,800 MW to more than 7,000 MW by about 2030.
+`[verified]`
 
 <Callout variant="takeaway">
   Hold the pieces together: **$2 billion** in capital, roughly **200 permanent jobs**, and a
