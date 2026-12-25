@@ -3,7 +3,7 @@
 # These are the City's own public-information sheets. They are undated, unsigned and cite nothing, so
 # every statement from them is [reference]: it shows what the City says, not that it is so. No
 # agreement, invoice or payment record behind them is held. For the same reason this file is
-# deliberately not in the site's records feed, which carries instruments.
+# deliberately not in the site's records feed (see the docstring of src/watermark/site/records.py).
 meta:
   subject: City Utilities' fact sheets on the Adams Center Road culvert and the East Transmission Main
   kind: utility-fact-sheets

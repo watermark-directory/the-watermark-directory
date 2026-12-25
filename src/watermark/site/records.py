@@ -35,7 +35,10 @@ What is deliberately *not* a record: the derived per-site models (``bosc-site-fo
 ``meeting-summaries.yaml``, so a record would double-count the same evidence), the standing
 watches, and the analysis digests (``kind:``/``subject:``/``provenance:``). Those are compiled
 *from* the record or *about* it; publishing them as records would float a site's record domain on
-its own scaffolding.
+its own scaffolding. Nor is a body's **public-information sheet** (``utility-fact-sheets``, #1454): an
+undated, unsigned question-and-answer page is what an agency says about itself, not an act, filing
+or report it is answerable for. Such an extraction is ``[reference]`` throughout and reaches readers
+through the leads and dossiers that cite it, so a site's record domain never rises on publicity.
 """
 
 from __future__ import annotations
