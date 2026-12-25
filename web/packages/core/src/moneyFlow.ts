@@ -1,12 +1,12 @@
 /**
  * Build-time data for the Cost chapter's follow-the-money flow (#222 → #223).
- * The public's roadwork money, traced: $14.5M "Company Contribution" collected up
- * front → the Tetra Tech OPC estimate (6 corridor line items) → the first actual
- * award (Eagle Bridge, far under) → the §5.5 grant-refund arrow back to the
- * developer. Plus the parallel abatement strand.
+ * The public's roadwork money, traced: the $14.5M "Company Contribution" due under
+ * the agreement → the Tetra Tech OPC estimate (6 corridor line items) → the one construction
+ * award the minutes mention (Eagle Bridge, "upcoming", part of the program) → the §5.5
+ * grant-refund arrow back to the developer. Plus the parallel abatement strand.
  *
  * The OPC line items + total are read from the `records` feed (the same numbers
- * the library renders — no fork). The contribution, the actual award, and the
+ * the library renders — no fork). The contribution, the upcoming award, and the
  * abatement terms are cited constants from the committed extractions (the RDA, the
  * PAAC minutes, the CRA, ECONOMICS.md) — those records aren't in the `records`
  * feed. NOT client-safe (imports the node bundle loader); the island consumes the
@@ -36,17 +36,19 @@ export interface MoneyNode {
 }
 
 export interface MoneyFlowData {
-  /** "Company Contribution" collected up front (RDA §3.2(a)). */
-  collectedUsd: number;
-  collectedCite: string;
+  /** The "Company Contribution" RDA §3.2(a) requires. What the agreement sets, not what was
+   *  received: no held record shows whether or when it was paid in full. */
+  contributionUsd: number;
+  contributionCite: string;
   /** Tetra Tech OPC construction total (feed). */
   opcTotalUsd: number;
   /** The 6 OPC corridor line items (feed). */
   opcItems: MoneyNode[];
   /** True when the OPC resolved from the records feed (else curated fallback). */
   opcFromFeed: boolean;
-  /** The first actual construction award — Eagle Bridge, N. Cole (PAAC minutes). */
-  firstAward: { label: string; usd: number; cite: string };
+  /** The construction award the PAAC minutes call "upcoming" — Eagle Bridge, N. Cole. No signed
+   *  contract is held, and the scope discussed was two of the four roundabouts. */
+  upcomingAward: { label: string; usd: number; cite: string };
   /** The §5.5 grant-refund consequence, flagged [inference]. */
   refund: { note: string; cite: string };
   /** The parallel abatement strand — verified components. */
@@ -181,15 +183,16 @@ export function buildMoneyFlow(): MoneyFlowData {
   const opcTotalUsd = meta?.summary_construction_total ?? opcItems.reduce((a, b) => a + b.usd, 0);
 
   return {
-    collectedUsd: 14_500_000,
-    collectedCite: "RDA §3.2(a) — one-time Company Contribution, due within 30 business days",
+    contributionUsd: 14_500_000,
+    contributionCite:
+      "RDA §3.2(a) — one-time Company Contribution, due within 30 business days; no record held shows it was paid in full",
     opcTotalUsd,
     opcItems,
     opcFromFeed: !!opc,
-    firstAward: {
-      label: "Eagle Bridge · N. Cole design-build (first award)",
+    upcomingAward: {
+      label: "Eagle Bridge · N. Cole design-build (upcoming award)",
       usd: 3_520_000,
-      cite: "PAAC board minutes 2026-04-23 (p.78) — ~$3.52M; the rest of the program is still being awarded",
+      cite: "PAAC board minutes 2026-04-23 (p.79) — “upcoming”; no signed contract is held. The scope discussed was two of the four roundabouts (2026-03-06, p.74)",
     },
     refund: {
       note: "§5.5 — if certified Total Cost is less than the Contribution + public grants, the surplus is refunded to the Company; grants received later are likewise refunded.",

@@ -53,16 +53,22 @@ headline_findings:
       direct lead for the public-ledger thread (src/bosc/ledger.py) and the withholding narrative.
   eagle_bridge_award_vs_budget:
     finding: >-
-      The actual North Cole Street roundabout design-build award to Eagle Bridge is ~$3.52M
-      (2026-04-23, p.78), against the $14.5M Company Contribution / Tetra Tech OPC budget. Plan
+      The 2026-04-23 minutes (p.79) discuss "the upcoming Eagle Bridge construction award of
+      $3.52 million" for the N. Cole Street design-build work. The board had ranked Eagle Bridge
+      first and authorized contract negotiations on 2026-03-06 (pp.74-75); no motion approving the
+      award and no signed contract is in these minutes. The scope discussed then was two
+      roundabouts, at Bluelick Road and SR 115, to be finalized in negotiation (p.74). The $14.5M
+      Company Contribution / Tetra Tech OPC budget covers four roundabouts and two road rehabs. Plan
       review (Kimley-Horn $25K), construction oversight (Bockrath $294,988.50), ROW acquisition
       (West Erie Realty $108,100), criteria engineer (DGL $31,360) are additional. By 2026-03-30 the
       "BOSC project Star account ... holds $1.17 million and has earned $68,686 in interest" (p.76);
       the 2026-04-23 minutes call it "the $11 million Project BOSC fund."
     significance: >-
-      The $14.5M contribution materially exceeds early actual awards -- supporting the RDA §5.5
-      overpayment-refund analysis (roadwork-development-agreement.rda.yaml): real cost may land well
-      below the contribution, with the difference (plus any 629/ODOD grants) refundable to Google.
+      The one construction figure in the minutes is far below the $14.5M contribution, but it is
+      upcoming and covers part of the program, so it does not show what the roadwork will cost. It
+      bears on the RDA §5.5 overpayment-refund analysis (roadwork-development-agreement.rda.yaml):
+      if the certified cost lands below the contribution, the difference (plus any 629/ODOD
+      grants) is refundable to the Company.
       The $14.5M vs "$11M fund" vs "$1.17M in the Star account" figures should be reconciled against
       the actual fund ledger [FOLLOWUP -- do not reconcile by inference].
 
@@ -101,7 +107,7 @@ bosc_google_timeline:
   - {date: 2026-02-26, page: 72, event: "BOSC design-build teams Eagle Bridge + Vernon Nagel; subcommittee to score (executive session). Board notes 'public-record requirements' re scoring."}
   - {date: 2026-03-06, page: 74, event: "(Special) Cole St corridor residents (Heather Davis, David Streeter, Mike Lugibihl/Swiss Country Market) object: transparency, no public traffic studies, Bluelick/Cole roundabout could eliminate Swiss Country Market farm stand. Eagle Bridge ranked top; authorized to negotiate."}
   - {date: 2026-03-30, page: 76, event: "Leis ties N. Cole improvements to 'the Google data center project'; 'Google's first public update on area well concerns'; public well-issue contact email. ROW (West Erie Realty $108,100), Kimley-Horn 60% plan review ($25K), Bockrath oversight ($294,988.50). BOSC Star acct holds $1.17M, $68,686 interest."}
-  - {date: 2026-04-23, page: 78, event: "(Special) Eagle Bridge construction award ~$3.52M; DGL criteria engineer $31,360; 'All project expenses funded through Google's contribution'; 'the $11 million Project BOSC fund for roadway improvements.' Media: Craig Kelly (Lima News), Todd Cummins (WLIO)."}
+  - {date: 2026-04-23, page: 79, event: "(Special) Discussion of the 'upcoming Eagle Bridge construction award of $3.52 million'; DGL criteria engineer $31,360; 'All project expenses funded through Google's contribution'; 'the $11 million Project BOSC fund for roadway improvements.' Media: Craig Kelly (Lima News), Todd Cummins (WLIO)."}
 
 transparency_record:        # documents the opacity the records campaign targets
   - "2024-04-18 (p.13): rezoning petition would disclose the USE but NOT the company name."
@@ -127,7 +133,7 @@ key_actors:
   paac_board: ["Phil Buell (Chair)", "Drew Fields (Vice Chair from 2025-08)", "Eric Pohjala (Treas/Sec 2024-2025)", "Tim Buit (Treas/Sec from 2025-08)", "Joe Guagenti", "Ron Meyer(s)", "Sam Halker (apptd 2024-10)", "Paul Swartz", "Barry Hardy (left 2024-06)", "Maria Sanko"]
   aedg: ["Cynthia 'Cindy' Leis -- AEDG Business Development Director -> President/CEO (by 2024-08); also PAAC Executive Director (dual role, see leis-aedg-paac-dual-role)", "Dave Stratton -- AEDG President/CEO -> Greater Lima Region (GLR) President/CEO", "Rose Franklin (Project Manager)", "Tim Fitzpatrick", "Jena Shafer", "Tracy Hollar / Tina Mathews"]
   legal: ["Rex Huffman (PAAC legal counsel; Rossford OH)", "Leah Thorsen", "Joe Riley", "James Grandowicz", "Jill S. Tangeman (Vorys -- Bistrozzi/BOSC + Nadella counsel)", "John Williamowski Jr. (Allen Co. Asst. Prosecutor)"]
-  consultants_engineers: ["Todd Audet (Strategic Infrastructure Solutions LLC -- BOSC/Nadella/P&G; RDA primary contact; 2026 contract $250/hr)", "Brion Rhodes (Allen County Engineer)", "Tetra Tech (BOSC OPC + N. Cole layouts)", "EMH&T", "Kimley-Horn", "CEC", "Bockrath & Associates", "DGL Consulting Engineers", "Eagle Bridge (winning N. Cole design-build ~$3.52M)", "Vernon Nagel (P&G + Ambrose)", "Rea & Associates (Cody Niese, Amanda Davis, Jared Cottrell)"]
+  consultants_engineers: ["Todd Audet (Strategic Infrastructure Solutions LLC -- BOSC/Nadella/P&G; RDA primary contact; 2026 contract $250/hr)", "Brion Rhodes (Allen County Engineer)", "Tetra Tech (BOSC OPC + N. Cole layouts)", "EMH&T", "Kimley-Horn", "CEC", "Bockrath & Associates", "DGL Consulting Engineers", "Eagle Bridge (top-ranked N. Cole design-build firm; upcoming $3.52M construction award as of 2026-04-23)", "Vernon Nagel (P&G + Ambrose)", "Rea & Associates (Cody Niese, Amanda Davis, Jared Cottrell)"]
 
 meeting_index:              # date | bundle page (1-indexed) | type
   meetings:
@@ -173,6 +179,6 @@ relevance:
     The PAAC board minutes (2023-05 to 2026-04) -- the codename decoder for the whole corpus.
     Confirms BOSC=Bistrozzi=Google and Nadella=Microsoft (terminated), documents the land assembly
     and its assignment to Bistrozzi, discloses the proposed $200K->$250K/yr Elida school PILOT,
-    surfaces the Eagle Bridge ~$3.52M actual roundabout award vs the $14.5M budget, records the
+    surfaces the upcoming $3.52M Eagle Bridge award vs the $14.5M budget, records the
     public's transparency complaints and the Google data-center well concerns, and rosters every
     actor. Native typed text -- reliable citations by meeting date + bundle page.

@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict
 
 from watermark.air.model import (
     CAPPED_POLLUTANTS,
+    PERMIT_LIMIT_POLLUTANTS,
     POLLUTANTS,
     AuxiliaryUnits,
     EmissionFactor,
@@ -118,7 +119,7 @@ def _auxiliary_units(
         if count is None:
             continue
         per_hr: dict[Pollutant, ProvenancedValue] = {}
-        for pol in CAPPED_POLLUTANTS:
+        for pol in PERMIT_LIMIT_POLLUTANTS:
             rate = group.hourly_rate(pol, load_regime) if pol not in skip else None
             if rate is None:
                 continue
@@ -159,7 +160,7 @@ def _engine_mw_from_profile(settings: Settings) -> ProvenancedValue | None:
 
     The provenance follows ``SiteFacility.genset_rating_basis`` (#1771), not the citation's
     source document (AQ-11): a rating the record states is ``document``; one back-derived from
-    heat input at an assumed electrical efficiency (Fort Wayne) is an ``assumption`` — an
+    engine output at an assumed generator efficiency (Fort Wayne) is an ``assumption`` — an
     ``[inference]`` — even though the citation is an air permit. The rating needs *a* citation,
     not specifically an air permit: AP-42 needs only the rating, so a fleet cited by a site-plan
     / filing disclosure (``disclosure_citation``) still grounds a Tier-0 inventory. (The permit
@@ -318,9 +319,9 @@ def permit_factors(
     load`` figure (a reliability dispatch carrying real load, the worst case the synthetic-minor
     demonstration turns on), ``"idle"`` the ``≤25% load`` one (readiness/maintenance testing).
 
-    - **Hours at load** (Lima, Portsmouth): the per-engine ``lb/hr`` is the permit's own rate,
+    - **Hours at load** (Lima, Portsmouth; Fort Wayne's 2026 permit): the per-engine ``lb/hr`` is the permit's own rate,
       ``document`` provenance.
-    - **Fuel use** (Sandusky, Springfield, Fort Wayne): the per-engine ``lb/hr`` is ``gal/hr x
+    - **Fuel use** (Sandusky, Springfield): the per-engine ``lb/hr`` is ``gal/hr x
       lb/gal``, ``derived`` from two record figures. It exists only where the record states the
       unit's hourly fuel burn and the permit fixes one factor.
 
@@ -354,7 +355,7 @@ def permit_factors(
     factors: dict[Pollutant, EmissionFactor] = {}
     not_computable: dict[Pollutant, str] = {}
     fleet_group = limits.group_for_fleet(fleet_count)
-    for pol in CAPPED_POLLUTANTS:
+    for pol in PERMIT_LIMIT_POLLUTANTS:
         tabled = any(pol in g.lb_per_hr or pol in g.lb_per_gal for g in limits.groups)
         if pol not in limits.caps and not tabled:
             continue  # the permit neither caps nor rates it
@@ -398,7 +399,7 @@ def permit_factors(
             " + the Tier-2 PM standard. The PM standard is load-independent (g/kWh certification)"
         )
 
-    rated = "/".join(p for p in CAPPED_POLLUTANTS if p in factors)
+    rated = "/".join(p for p in PERMIT_LIMIT_POLLUTANTS if p in factors)
     note = (
         f"Site permit certified rates: per-engine {rated} at the {load_label} point{pm_note}."
         if rated

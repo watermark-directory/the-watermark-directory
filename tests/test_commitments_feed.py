@@ -33,12 +33,28 @@ def _feed(bundle: Path) -> list[dict[str, Any]] | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
-def test_a_site_with_no_ledger_ships_no_feed(lima_bundle: Path) -> None:
-    assert "lima" not in sites_with_ledgers(Settings(data_dir=DATA))
-    assert _items("lima") == []
-    assert _feed(lima_bundle) is None
-    names = [f["name"] for f in json.loads((lima_bundle / "manifest.json").read_text())["feeds"]]
+def test_a_site_with_no_ledger_ships_no_feed(site_bundle: Callable[[str], Path]) -> None:
+    assert "urbana" not in sites_with_ledgers(Settings(data_dir=DATA))
+    assert _items("urbana") == []
+    urbana_bundle = site_bundle("urbana")
+    assert _feed(urbana_bundle) is None
+    names = [f["name"] for f in json.loads((urbana_bundle / "manifest.json").read_text())["feeds"]]
     assert "commitments" not in names
+
+
+def test_lima_ships_its_ledger_over_executed_instruments(lima_bundle: Path) -> None:
+    manifest = json.loads((lima_bundle / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["contract_version"] == CONTRACT_VERSION
+    (ref,) = [f for f in manifest["feeds"] if f["name"] == "commitments"]
+    rows = _feed(lima_bundle)
+    assert rows is not None
+    assert (ref["kind"], ref["count"]) == ("collection", 7)
+    assert len(rows) == 7
+    assert [r["id"] for r in rows] == [item.id for item in _items("lima")]
+    for item in _items("lima"):
+        assert item.instrument_held == "executed", item.id
+        assert item.ledger == "data/extracted/lima/commitments.yaml"
+        assert item.as_of == "2026-12-25"
 
 
 def test_fort_wayne_ships_its_ledger_at_the_current_contract(

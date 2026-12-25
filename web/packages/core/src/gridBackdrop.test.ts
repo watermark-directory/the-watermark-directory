@@ -128,13 +128,13 @@ describe("gridBackdrop — the backup record is feed-sourced, not a second copy 
     expect((r?.nEngines ?? 0) * (r?.perEngineMw ?? 0)).toBe(313.5);
   });
 
-  it("Fort Wayne gets its OWN record — 34 engines, derived, no longer null", () => {
+  it("Fort Wayne gets its OWN record — 174 engines, derived, no longer null", () => {
     const r = buildBackupRecord("fort-wayne");
     expect(r).not.toBeNull();
-    expect(r?.nEngines).toBe(34);
-    expect(r?.backupMw).toBeCloseTo(102, 5);
+    expect(r?.nEngines).toBe(174);
+    expect(r?.backupMw).toBeCloseTo(504.6, 5);
     // No total is on that permit, so the figure is this platform's product — and says so, twice:
-    // the total is derived and the per-engine rating under it is back-derived from heat input.
+    // the total is derived and the per-engine rating under it is back-derived from engine output.
     expect(r?.totalBasis).toBe("derived");
     expect(r?.ratingBasis).toBe("derived");
     expect(r?.approximate).toBe(false); // a derived product carries no transcription marker

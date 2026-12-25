@@ -1,0 +1,62 @@
+# Capture / alias manifest: Fort Wayne City Utilities fact sheets, issue #1454 (epic #1262).
+#
+# Raw bytes are never edited and each file keeps the name the server gave it (the last URL segment).
+# None of the three prints a date. `pdf_created` / `pdf_modified` are the PDF's own metadata, recorded
+# as metadata and not as a content date.
+meta:
+  subject: City Utilities question-and-answer sheets on work around the Google campus
+  collection: fort-wayne/city-utilities/
+  captured_by: issue #1454 (the campus water thread), epic #1262
+  generated_at: '2026-12-25'
+  policy: non-destructive, as-served bytes under as-served filenames.
+
+documents:
+- filename: FAQ-Adams-Center-Culvert-1-30-26.pdf
+  canonical: fort-wayne-city-utilities-faq-adams-center-road-culvert-v1.pdf
+  title: FAQ Adams Center Road Culvert
+  issuer: Fort Wayne City Utilities
+  source_url: https://utilities.cityoffortwayne.org/wp-content/uploads/2026/01/FAQ-Adams-Center-Culvert-1-30-26.pdf
+  sha256: 9981b4fe9e0a015a7b8a5d154e466aa8a29feb0ae1aab9eb590b7b272d11ec94
+  bytes: 136311
+  content_type: application/pdf
+  pages: 2
+  fetched_at: '2026-12-25'
+  content_verified: null
+  pdf_created: '2026-01-30'
+  pdf_modified: '2026-01-30'
+  evidence: native_text, checked against the rendered pages
+  status: downloaded
+- filename: FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
+  canonical: fort-wayne-city-utilities-faq-adams-center-road-culvert-v2-with-photo.pdf
+  title: FAQ Adams Center Road Culvert
+  issuer: Fort Wayne City Utilities
+  source_url: https://utilities.cityoffortwayne.org/wp-content/uploads/2026/01/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
+  sha256: 5d4cd749248769ac5ca4039db28562223335e367f8777bfce89536d3ee5891df
+  bytes: 310759
+  content_type: application/pdf
+  pages: 2
+  fetched_at: '2026-12-25'
+  content_verified: null
+  pdf_created: '2026-02-11'
+  pdf_modified: '2026-02-11'
+  evidence: native_text, checked against the rendered pages
+  status: downloaded
+  note: >-
+    THE NAME DOES NOT DESCRIBE THE CONTENTS. This is the culvert sheet again, word for word, with a
+    photograph and caption added on p. 2. It says nothing about the water tower. The City's tower
+    sheet is not held.
+- filename: FAQ-East-Transmission-Main-Jan-2026.pdf
+  canonical: fort-wayne-city-utilities-faq-east-transmission-main.pdf
+  title: Understanding Water Transmission Mains; East Transmission Main – Frequently Asked Questions
+  issuer: Fort Wayne City Utilities
+  source_url: https://utilities.cityoffortwayne.org/wp-content/uploads/2026/01/FAQ-East-Transmission-Main-Jan-2026.pdf
+  sha256: a5d342457e4b6f169e5ba8ed323c4bd9336b80d7d7190f0dbb02d833459bc276
+  bytes: 164837
+  content_type: application/pdf
+  pages: 3
+  fetched_at: '2026-12-25'
+  content_verified: null
+  pdf_created: '2026-01-28'
+  pdf_modified: '2026-01-30'
+  evidence: native_text, checked against the rendered pages
+  status: downloaded

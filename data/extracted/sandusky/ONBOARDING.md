@@ -91,10 +91,10 @@ Findings, none of which changes a published number:
   water summaries restate `data-centers.md` with the same tags.
 - **F8 (stale 3.8 MGD note in `2PF00001.npdes.yaml`) — done**: the warning is marked resolved.
 - **F9 (Perkins / Erie GIS connector) — done**: `PERKINS_ZONING_SCHEMA` (review gate, above).
-- **Kept as open questions, already on the register's pull list**: F3 file the nine Ohio EPA
-  water instruments in the vault (#1384); F4 OPSB 26-0527 Staff Report for the MW behind
-  155 / 540 MVA; F5 the VAP file; F6 the KBI → Aligned deed and the Erie County water-service
-  record (#1382, #1384).
+- **Kept as open questions, already on the register's pull list**: F3 file the nine Ohio EPA water
+  instruments in the vault (#1384); F4 OPSB 26-0527 Staff Report for the MW behind 155 / 540 MVA;
+  F5 the VAP file (Aligned's own read 2026-12-25, #2364; the prior owner's still unread); F6 the
+  KBI → Aligned deed and the Erie County water-service record (#1382, #1384).
 - **New, not acted on**: F1 register a Sandusky River mainstem gage (basin-level, and never to be
   aliased to the bay or Mills Creek); F2 whether Mills Creek can carry a drainage-area 7Q10;
   F7 an Aligned entity graph from SOS filings; F10 a watch on a Title V application for facility

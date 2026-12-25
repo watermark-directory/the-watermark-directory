@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T20:12:38.056820+00:00'
+reconciled_at: '2026-12-25T18:55:31.070655+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -34,8 +34,8 @@ entries:
     site_scope: site:west-union
   aedg:
     exists: true
-    sha256: 717c0dc59cbe87a140f18a790597c2b1623ae9dba8cbc675936b0623ea6958dc
-    size_bytes: 55901
+    sha256: 2961f4a9029ee328e8e73d1a7eaf4618d088611de611e5afae75c7dd0f0f9bf7
+    size_bytes: 56506
     lfs_materialized: true
     file_count: 5
     missing: []
@@ -716,8 +716,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: b091e8df57be59956ad54fb847e0c0617b19202956e12388334df1549a2c0662
-    size_bytes: 869999
+    sha256: 2b821ce723a8795ab98f835e648344e85ed91e988cd6eaa7aa062eab5c68867e
+    size_bytes: 880698
     lfs_materialized: true
     file_count: 37
     missing: []
@@ -827,8 +827,8 @@ entries:
         standing: uncheckable
       fort-wayne:
         exists: true
-        sha256: f709dee0511008041410da61cca58ccc089d5c512f975d84a97432b238c36791
-        size_bytes: 6398
+        sha256: aa417cc476c99d7cb2777625bc52404666e78f0507bac0df35d462c1bb43162f
+        size_bytes: 7659
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -926,8 +926,8 @@ entries:
         standing: uncheckable
       sandusky:
         exists: true
-        sha256: cf9da6c24a8cc48d16d8557581881a698e917d147dff9cc83a5f16ab9e3392e9
-        size_bytes: 29712
+        sha256: e90b49a1bac28a3f30c289810569afeaf8b376fe9327049d613af3d51259b6b4
+        size_bytes: 39150
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1149,8 +1149,8 @@ entries:
     site_scope: site:fort-recovery
   data-centers-fort-wayne:
     exists: true
-    sha256: f709dee0511008041410da61cca58ccc089d5c512f975d84a97432b238c36791
-    size_bytes: 6398
+    sha256: aa417cc476c99d7cb2777625bc52404666e78f0507bac0df35d462c1bb43162f
+    size_bytes: 7659
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1259,8 +1259,8 @@ entries:
     site_scope: site:portsmouth
   data-centers-sandusky:
     exists: true
-    sha256: cf9da6c24a8cc48d16d8557581881a698e917d147dff9cc83a5f16ab9e3392e9
-    size_bytes: 29712
+    sha256: e90b49a1bac28a3f30c289810569afeaf8b376fe9327049d613af3d51259b6b4
+    size_bytes: 39150
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1413,8 +1413,8 @@ entries:
     site_scope: site:youngstown
   datacenter-facility-wwtp-in0032191-wwtp-receiving-water:
     exists: true
-    sha256: d5aade1e9cb5ed2cef93e0e8f6dfd6b7c3b3fe8a98b102311dd268a0649e078b
-    size_bytes: 25015
+    sha256: 5fbcc8a5057b44abd5bf27977a688a201d6a6bd409271d93fc1b44ba29905adb
+    size_bytes: 29706
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -2381,8 +2381,8 @@ entries:
         standing: undated
   eia-demand-pressure:
     exists: true
-    sha256: f6ca5ca82c46c099b6ab5735819ec3dc60c95c790009cbda4cc8840d0499a735
-    size_bytes: 38266
+    sha256: 60f6d3d2a1a6619be0384678f9c0cfd0f3759fb386aa620edd7d6d20652b30f2
+    size_bytes: 38520
     lfs_materialized: true
     file_count: 12
     missing: []
@@ -2411,8 +2411,8 @@ entries:
         standing: undated
       fort-wayne:
         exists: true
-        sha256: 5863f95be1be50eb40232730a148c63ea5bec31996ebf3f9f8c859f7e0d221e2
-        size_bytes: 3166
+        sha256: 6d284d5e0f73c2f94811e920234045a7f32d24d8d25ddd8cf845bfb2549ce9ff
+        size_bytes: 3420
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2501,8 +2501,8 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: 3fde61017f734285f12b8325c9e860535461d40b4b5f95e9510275f9e6a0f7b7
-    size_bytes: 169334
+    sha256: bb3bebf69f3db00a3ef6a0e80cde81663548c6476732a36994ba0985ecc193b8
+    size_bytes: 170035
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -2603,8 +2603,8 @@ entries:
         standing: undated
       fort-wayne:
         exists: true
-        sha256: aee38296d63414cceb6bfc69c748b44d3faf73ed30f5ebf7d5bcb979feb51016
-        size_bytes: 5845
+        sha256: 903363426bf96eef5c617ac5fa32d5c22e9006061222cf4add50c6ce9c02a1ce
+        size_bytes: 6367
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2693,8 +2693,8 @@ entries:
         standing: undated
       portsmouth:
         exists: true
-        sha256: e9cd5009cc100bbdc7dfb622aa85bb2f0885326fc650c0e3843afec5e4a843b7
-        size_bytes: 6226
+        sha256: 27891be6a39c3c79850f9177c10c7392b13f47d03eb51058367e275dc4e2f717
+        size_bytes: 6405
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3000,8 +3000,8 @@ entries:
     site_scope: site:findlay
   fort-wayne-commitments:
     exists: true
-    sha256: 0868ee7057443905494efd930d960c0b0da9c6977045da9684ca386edec16cce
-    size_bytes: 21454
+    sha256: cf7e5aed7829f6bcf58aabf4a5418d7aad1936392d5c6f934351ad6f84d8c582
+    size_bytes: 21529
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -3009,12 +3009,34 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:fort-wayne
+  fort-wayne-grid:
+    exists: true
+    sha256: d3b9cf9143c008b19fe98c193f8fe9747a1ec460940e70bfcf116fe9d0ddab42
+    size_bytes: 20263
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:fort-wayne
   fort-wayne-incentive-instruments:
     exists: true
-    sha256: 509d301fc118e0b5499fa775bbd61519494b1b8de55f8d74d08bee619c8598a1
-    size_bytes: 62931
+    sha256: 00acccc5925e67ee8fc62fee7d85c1220e02953c5afdcb863a0e4bd1de8a71cf
+    size_bytes: 87717
     lfs_materialized: true
     file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:fort-wayne
+  fort-wayne-water:
+    exists: true
+    sha256: c0b46e2e1154b9b3c8c1d53e094eb2a2f4d57ffccd369df2ddb42e5a6c5c9eed
+    size_bytes: 14149
+    lfs_materialized: true
+    file_count: 2
     missing: []
     asof: null
     stale: false
@@ -4234,10 +4256,10 @@ entries:
     site_scope: lima-legacy
   idem:
     exists: true
-    sha256: 5cf35174f445493e64664a205b233e449ea836750319ed45ec9e7baa0e3a55d2
-    size_bytes: 16954
+    sha256: c81f37f53fd6454a0ce32fd581da4892c4bd268acf8073148cde1af114080e8a
+    size_bytes: 39810
     lfs_materialized: true
-    file_count: 2
+    file_count: 5
     missing: []
     asof: null
     stale: false
@@ -4562,6 +4584,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:lima
+  lima-commitments:
+    exists: true
+    sha256: a8353a7b1ecb9405852538d8a052c2c3db2da969cc494e4595f24450720ecd4f
+    size_bytes: 20081
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:lima
   lima-council-instruments:
     exists: true
     sha256: 610433eb2db31f9c5fba8f77258fed33f9f7604773bc7ad9ebf1aa48ad2a8dc1
@@ -4586,8 +4619,8 @@ entries:
     site_scope: lima-legacy
   lima-incentive-instruments:
     exists: true
-    sha256: d54606887ba3da725c3d88178ecd201f65551d830e25fa405364ced5363c6be8
-    size_bytes: 11565
+    sha256: d40a8deb91429192d4c64a57cc32db0510e18569dcaf0a8e9dc67a0c54bf9a4b
+    size_bytes: 12969
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4662,8 +4695,8 @@ entries:
         standing: overdue
   network:
     exists: true
-    sha256: 962fdede94abf92a81decbf46ab38b480cf49edfa6cce687c1f0259ab04c5e04
-    size_bytes: 32870
+    sha256: 04227f38d7c79038e4db89fb3d9bca6db41053c0695ab45ada75d24f6c0ee470
+    size_bytes: 33147
     lfs_materialized: true
     file_count: 3
     missing: []

@@ -658,9 +658,10 @@ _FINDLAY = SiteProfile(
 # $2B "Project Zodiac" campus (700+ ac, SE Fort Wayne, served by I&M, operational Dec 2025) — see
 # data/extracted/fort-wayne/datacenter-facility.md. The Hatchworks=Google link is [verified] (no longer
 # inference): the IDEM §401 WQC001454 record names the applicant verbatim as "Google Data Center"
-# (data/extracted/idem/fort-wayne/wqc001454.idem.yaml). The `facility` power basis is now populated from
-# the committed IDEM Title V air-permit extraction (data/extracted/idem/fort-wayne/47378f.idem.yaml,
-# #360): 34 diesel gensets → ~90 MW IT (genset_mw DERIVED from heat input). The grid `load_share` in
+# (data/extracted/idem/fort-wayne/wqc001454.idem.yaml). The `facility` power basis is populated from
+# the operating air permit as modified 2026-06-01 (data/extracted/idem/fort-wayne/48840f.idem.yaml,
+# #1450): 174 diesel gensets → ~445 MW IT for the full permitted campus (genset_mw DERIVED from the
+# stated engine output). The grid `load_share` in
 # grid-profile.yaml is still null — it's now derivable (derive_grid_profile reads the power basis) but
 # regenerating it needs a live EIA-861 pull for I&M (#9324) + Indiana state retail (WATERMARK_EIA_API_KEY);
 # offline it falls back to Ohio denominators, so the regen is a keyed follow-up.
@@ -778,61 +779,63 @@ _FORT_WAYNE = SiteProfile(
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
     # Facility CONFIRMED — Google "Project Zodiac" $2B campus (#360, data/extracted/fort-wayne/
     # datacenter-facility.md). Power basis populated from the committed IDEM Title V air-permit
-    # extraction (data/extracted/idem/fort-wayne/47378f.idem.yaml).
+    # extraction (data/extracted/idem/fort-wayne/48840f.idem.yaml).
     facilities=(
         SiteFacility(
             name="Project Zodiac",
             status=FacilityLifecycle.LIVE,  # operating data center on an issued IDEM Title V permit
             operator="Hatchworks LLC (Project Zodiac) — 'a stationary data center'",
             operator_citation=(
-                "[verified] IDEM Title V air permit 003-47378-00530 (issued 2024-09-06) names the "
-                "operator as 'a stationary data center' (SIC 7374); developer entity Hatchworks LLC."
+                "[verified] IDEM Title V air permit 003-47378-00530 (issued 2024-09-06, modified "
+                "2026-06-01) names the operator as 'a stationary data center' (SIC 7374); developer "
+                "entity Hatchworks LLC."
             ),
             # end_use left [open] — the permit discloses a stationary data center, not the workload
             # type or the ultimate operator identity (the GCP attribution is [inference], not on record).
-            # Project Zodiac (Hatchworks LLC) — IDEM Title V air permit 003-47378-00530. The permit
-            # discloses heat input (26.4 MMBTU/hr per engine), NOT an electrical rating, so genset_mw
-            # is DERIVED (heat-input x efficiency), unlike Lima's disclosed ekW. genset_count is verbatim.
-            genset_count=34,  # [verified] "Thirty-four (34) diesel-fired emergency generators, Gen 1..34" (A.2)
-            genset_mw=3.0,  # [inference] 26.4 MMBTU/hr HHV / engine at ~38-43% electrical eff -> ~2.9-3.3 MWe
-            # [inference] the rating is back-derived from heat input — the permit states no
-            # electrical rating at all, so any backup total resting on it is an inference too.
+            # The fleet is the one the operating permit in force covers: IDEM Significant Permit
+            # Modification 003-48840-00530, issued 2026-06-01 (#1450). It replaced the 2024 permit's
+            # 34 engines, rated by heat input only.
+            genset_count=174,  # [verified] Gen 1-34 (approved 2024) + Gen 35-174 (approved 2025), A.2
+            # [inference] The permit states ENGINE output, "4,043 Bhp (3,015 kW)", not what the
+            # generator delivers. 3.015 MW x ~0.96 generator efficiency [assumption] = ~2.9 MWe, so
+            # the basis stays `derived`: `disclosed` is for a stated electrical rating.
+            genset_mw=2.9,
             genset_rating_basis=GensetRatingBasis.DERIVED,
-            # air_permit_relpath stays unwired, for a reason that is now the record's and not
-            # the extraction's. Condition D.1.3 counts NOx by fuel: 0.6 lb/gal at or below 25%
-            # electric load, 0.3 above (extracted, `limits.nox_emission_factors_lb_per_gal`). A
-            # fuel formula turns hours into tons only through an hourly fuel burn, and no
-            # CONDITION states one. The TSD's Appendix A tabulates vendor gal/hr at five loads
-            # for two candidate engines (extracted verbatim, `tsd_appendix_a`): from 20.5 to
-            # 62.9 gal/hr inside the low-load bin and 104 to 192.9 above it. Which engine is
-            # installed, and which load row stands for a whole bin, is not stated — choosing is
-            # an assumption held for review, so no tonnage is modeled and the cap reads unknown.
-            # No genset_total_mw: unlike Lima's ~313 MW, no backup TOTAL is stated on this record
-            # (the ~102 MW below is this profile's own arithmetic). A consumer that needs one
-            # derives it from the components and must label it derived — never [verified].
-            it_load_mw=90.0,  # [inference] N+1: IT ~= 0.88 x backup (Lima 275/313 convention); 34 x 3.0 ~= 102 MW backup
-            it_load_low_mw=80.0,
-            it_load_high_mw=100.0,
+            # air_permit_relpath stays unwired, and the old reason is gone: the 2026 permit counts
+            # tons by hours at load (D.1.3-D.1.5), which the air model can evaluate, and
+            # 48840f.idem.yaml carries the rates in the shape it reads. Wiring it publishes the
+            # air-scenario and dispersion feeds for this site, whose stack geometry and terrain have
+            # not been reviewed. That is its own change; until then the cap standing reads unknown.
+            # No genset_total_mw: the permit states no backup TOTAL (~505 MW is this profile's own
+            # arithmetic). A consumer that needs one derives it and must label it derived.
+            it_load_mw=445.0,  # [inference] N+1: IT ~= 0.88 x backup (Lima 275/313 convention); 174 x 2.9 ~= 505 MW
+            it_load_low_mw=405.0,  # [inference] 0.80 x 504.6 (Lima's 250/313 low ratio)
+            it_load_high_mw=485.0,  # [inference] 0.96 x 504.6 (Lima's 300/313 high ratio)
+            load_scope=(
+                "the whole permitted campus (174 generators); not current demand. The 34 generators "
+                "approved in 2024 account for ~87 MW of it; the 140 others were cleared to operate on "
+                "2026-06-01, and how many are built is not on the record"
+            ),  # [verified] units and dates, 003-48840-00530 A.2 + p. 5; [inference] the 87 MW share
             air_permit_citation=(
-                "IDEM Title V air permit 003-47378-00530 (issued 2024-09-06), committed "
-                "data/extracted/idem/fort-wayne/47378f.idem.yaml: 34 diesel emergency gensets "
-                "(Gen 1-34), each 26.4 MMBTU/hr heat input (A.2), operator 'a stationary data center' "
-                "(SIC 7374, 650-area phone). genset_mw/it_load are DERIVED from heat input (no disclosed "
-                "ekW); refine if the engine nameplate surfaces in the application or the 003-48739 "
-                "significant modification (data/documents/idem/fort-wayne/48739d.pdf)."
+                "IDEM Significant Permit Modification 003-48840-00530 (issued 2026-06-01), the Title V "
+                "operating permit as modified, committed data/extracted/idem/fort-wayne/"
+                "48840f.idem.yaml: 174 diesel emergency generators (Gen 1-174), each a rated maximum "
+                "of 4,043 Bhp (3,015 kW) engine output (A.2). genset_mw and it_load are DERIVED: no "
+                "electrical rating (ekW), backup total or computing load is stated."
             ),
-            # No disclosed cooling/industrial blowdown (the air permit doesn't cover discharge) → None,
-            # so the cooling back-solve uses the power-derived consumptive as the high bound (no Lima leak).
-            # Cooling archetype (#1054): [open] the facility is confirmed (IDEM Title V, §401)
-            # but no water-cooling method is on record — the Title V permit covers the gensets,
-            # not the cooling plant. `unknown` ⇒ a bracketed range (closed_loop_dry…evaporative_
-            # tower), never a defaulted evaporative headline (#1057). Refine when the cooling
-            # method surfaces (utility water contract, wastewater permit, or the 003-48739 mod).
-            cooling_model=CoolingModelType.UNKNOWN,
-            cooling_model_source="assumption",
+            # No disclosed cooling/industrial blowdown VOLUME → None, so the cooling back-solve uses
+            # the power-derived consumptive as the high bound (no Lima leak).
+            # Cooling archetype (#1054): documented since the 2026 permits. The towers' 6,000 gpm is
+            # a RECIRCULATION rate, never a withdrawal; the state's response calls it "water usage",
+            # and the permit's own term is the one followed.
+            cooling_model=CoolingModelType.EVAPORATIVE_TOWER,
+            cooling_model_source="document",
             cooling_model_citation=(
-                "cooling method not disclosed: IDEM Title V 003-47378-00530 covers the emergency "
-                "gensets only, no cooling-system disclosure on record for Project Zodiac"
+                "[verified] IDEM 003-48840-00530 (data/extracted/idem/fort-wayne/48840f.idem.yaml): 64 "
+                "cooling towers, each at a 6,000 gpm maximum recirculation rate (A.3), and IDEM's "
+                "account of them (p. 135): part of the water evaporates, the rest recirculates, and "
+                "blowdown is replaced with municipal water from the City's Three Rivers plant. "
+                "Neither the volume drawn nor the volume discharged is stated [open]."
             ),
         ),
     ),

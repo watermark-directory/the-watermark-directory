@@ -5,16 +5,36 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-23T17:26:32+00:00'
+  generated_at: '2026-12-25T16:55:29+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 9
-    bytes: 12611710
-    distinct_addresses: 9
+    artifacts: 23
+    bytes: 24356813
+    distinct_addresses: 23
 artifacts:
+- rel: documents/fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf
+  sha256: 9981b4fe9e0a015a7b8a5d154e466aa8a29feb0ae1aab9eb590b7b272d11ec94
+  bytes: 136311
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
+  sha256: 5d4cd749248769ac5ca4039db28562223335e367f8777bfce89536d3ee5891df
+  bytes: 310759
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf
+  sha256: a5d342457e4b6f169e5ba8ed323c4bd9336b80d7d7190f0dbb02d833459bc276
+  bytes: 164837
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/fort-wayne/common-council/2023-12-08/R-23-12-01.pdf
   sha256: 46e8802889a95e4169f1a4b9b0f29f640f38ae19f20db12e5a7e772e1ffd2acd
   bytes: 3434552
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2023-12-19/12-12-23 Minutes.pdf
+  sha256: 078bffecfdb084041e1ebd2bd2b60b33fbccb99e471cfabc8f6f982a10236a83
+  bytes: 105466
   media_type: application/pdf
   redistributable: true
 - rel: documents/fort-wayne/common-council/2023-12-19/R-23-12-02.pdf
@@ -32,14 +52,49 @@ artifacts:
   bytes: 76799
   media_type: application/pdf
   redistributable: true
+- rel: documents/fort-wayne/common-council/2024-06-07/R-24-05-08.pdf
+  sha256: f48a563899b7f4061711fb75d92d12e3e8f26f607abaf9fb9af8db3287b9733a
+  bytes: 3973537
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/fort-wayne/common-council/2024-06-21/R-24-06-08.pdf
   sha256: 891bd698647dae0eea25764a049df69878b8e2134088bd7826007939a7427559
   bytes: 872121
   media_type: application/pdf
   redistributable: true
+- rel: documents/fort-wayne/common-council/2024-08-14/6-11-24 Minutes.pdf
+  sha256: 0f74d9b442ce8143b4bc77f9655c9f71da0ad5afe9f42a1dfa0bbc965c75c299
+  bytes: 85629
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2024-08-14/6-25-24 Minutes.pdf
+  sha256: a5134f931fe085cfe9edbaa39514967698d573ac7e012ac90d125b163059f163
+  bytes: 91845
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2024-10-04/R-24-09-22.pdf
+  sha256: b96ed8fb53dc182d8295a182ac0f703c09fa6724553a64d120114d521e3f666d
+  bytes: 4558795
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2024-10-10/10-08-24 Minutes.pdf
+  sha256: 9c7e6ddc7658ca94eff1c24dfcf3b0dace7cbeb2111d665f33b6a9d7bb6559e3
+  bytes: 89783
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/fort-wayne/common-council/2025-06-06/R-25-06-09.pdf
   sha256: e62586d11f2f22fcf4098773d0bb780ab23094f63ea4d2815be74fbc4ffa6559
   bytes: 863685
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2025-07-09/6-24-25 Minutes.pdf
+  sha256: 7678500c55eb5157ea4a115cdc4a6bc787200dc45bcddb673131402f25127fb6
+  bytes: 97399
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2026-01-09/S-25-11-38.pdf
+  sha256: a7f75fd05348d9ae5af77a99063822e6927f32aa1b81fddc6f18a4a0310f4c72
+  bytes: 1577718
   media_type: application/pdf
   redistributable: true
 - rel: documents/fort-wayne/common-council/2026-06-05/R-26-06-27.pdf
@@ -55,5 +110,20 @@ artifacts:
 - rel: documents/fort-wayne/common-council/2026-06-12/R-26-06-33.pdf
   sha256: 2e40dafb1dde73ea51b4c440de8387cab445336d0fbc46511a4c96854ca23d9a
   bytes: 299767
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2026-07-17/01-13-26 Minutes.pdf
+  sha256: 10b6119a0a6deef1088ead16617dacffa5d8191e7159697a7c6eb11c2330fb8b
+  bytes: 77143
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf
+  sha256: c7e8378805a22dcd23e27757e32873d4cdc97ec1332bd458a4ab213966c6445b
+  bytes: 96069
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/iurc/ord_46311_061726.pdf
+  sha256: a2eeb9e74b83049d5f3d998568c4d9685fda50a7438aca735dc2ca8d2e0c9bed
+  bytes: 379812
   media_type: application/pdf
   redistributable: true

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -10,6 +11,7 @@ from watermark.cli._base import (
     console,
     get_settings,
     objectstore_app,
+    read_rel_list,
 )
 
 if TYPE_CHECKING:
@@ -67,22 +69,30 @@ def objectstore_sync_cmd(
         "--published",
         help="Only documents cleared for the public site (what a deploy needs).",
     ),
+    paths_from: str = typer.Option(
+        "",
+        "--paths-from",
+        help="File of data/-relative paths (one per line) to upload, e.g. documents/oepa/x.pdf. "
+        "Exits 1 if any of them does not reach the bucket.",
+    ),
     dry_run: bool = typer.Option(False, "--dry-run", help="List planned uploads; upload nothing."),
 ) -> None:
     """Upload data/documents/** into R2 — incremental, vault-aware (epic #274 / #279).
 
-    Skips objects already current (size + ETag). A file that needs uploading and is not on disk is
-    fetched from the artifact vault first. The unredacted source of a redacted copy
-    (data/site/redactions.yaml) is never uploaded. Stamps each object's media_type/render_class so
-    /api/doc serves the right type. Exits 1 if anything that should be in the bucket is not.
-    Credentials come from WATERMARK_DOCUMENTS_OBJECT_STORE_* (never committed).
-    See docs/object-store.md.
+    Skips objects already current (size + ETag). A document that needs uploading and is not in this
+    tree is fetched from the artifact vault first; an unresolved Git-LFS pointer is reported and
+    never uploaded. The unredacted source of a redacted copy (data/site/redactions.yaml) is never
+    uploaded. Stamps each object's media_type/render_class so /api/doc serves the right type. Exits
+    1 if an upload fails or the vault does not supply a document. Credentials come from
+    WATERMARK_DOCUMENTS_OBJECT_STORE_* (never committed). See docs/object-store.md.
     """
     from watermark.cli.documents import _quiet_http
     from watermark.site.objectstore import (
         ObjectStore,
         ObjectStoreUnconfiguredError,
         RemoteHead,
+        UnknownDocumentError,
+        bytes_are_here,
         corpus_items,
         plan_sync,
         publish_policy,
@@ -95,8 +105,39 @@ def objectstore_sync_cmd(
         console.print("[red]--target must be 'local' or 'remote'.[/]")
         raise typer.Exit(2)
 
+    # A named document must never be dropped by another filter, so a list stands alone.
+    if paths_from and (collection or published):
+        console.print("[red]--paths-from cannot be combined with --collection or --published.[/]")
+        raise typer.Exit(2)
+
+    rels: list[str] | None = None
+    if paths_from:
+        try:
+            listed = read_rel_list(paths_from)
+        except OSError as exc:
+            console.print(f"[red]Cannot read --paths-from:[/] {exc}")
+            raise typer.Exit(2) from None
+        if not listed:  # an empty list must never widen into "everything"
+            console.print(f"[red]No paths in[/] {paths_from}")
+            raise typer.Exit(2)
+        # One accepted form, the one `documents pull` and `hydrate` read, so one list serves all
+        # three. The prefix is not optional: the vault also records files under `data/reference/`.
+        outside = [r for r in listed if not r.startswith("documents/")]
+        if outside:
+            console.print("[red]Not a documents/… path — nothing uploaded:[/]")
+            for rel in outside:
+                console.print(f"    {rel}", markup=False)
+            raise typer.Exit(2)
+        rels = [r.removeprefix("documents/") for r in listed]
+
     settings = get_settings()
-    items = corpus_items(settings.documents_dir, collection=collection or None)
+    try:
+        items = corpus_items(settings.documents_dir, collection=collection or None, rels=rels)
+    except UnknownDocumentError as exc:
+        console.print("[red]Not in the documents catalog — nothing uploaded:[/]")
+        for rel in exc.rels:
+            console.print(f"    documents/{rel}", markup=False)
+        raise typer.Exit(2) from None
     if not items:
         scope = f" under collection '{collection}'" if collection else ""
         console.print(f"[yellow]No documents found{scope}.[/]")
@@ -150,6 +191,9 @@ def objectstore_sync_cmd(
         if absent:
             console.print(f"Fetching {len(absent)} file(s) from the vault that are not on disk …")
             _fetch_from_vault(settings, absent)
+            # `available` was read before the fetch: ask the tree again, or what just arrived would
+            # be taken for a pointer and skipped.
+            items = [replace(it, available=bytes_are_here(it.path)) for it in items]
 
     plan, result = run_sync(
         items,
@@ -168,11 +212,15 @@ def objectstore_sync_cmd(
             )
     if plan.lfs_skipped:
         console.print(
-            f"[yellow]⚠ {len(plan.lfs_skipped)} unresolved Git-LFS pointer(s) skipped — "
-            "run `git lfs pull` to upload them.[/]"
+            f"[yellow]⚠ {len(plan.lfs_skipped)} unresolved Git-LFS pointer(s), not uploaded — "
+            "`watermark documents pull`, then `watermark documents hydrate`, brings the bytes here.[/]"
         )
-        for it in plan.lfs_skipped[:10]:
-            console.print(f"    [dim]{it.rel}[/]")
+        # Every one of a named set; a sample of a whole-corpus run.
+        shown = plan.lfs_skipped if rels is not None else plan.lfs_skipped[:10]
+        for it in shown:
+            console.print(f"    {it.rel}", style="dim", markup=False)
+        if len(plan.lfs_skipped) > len(shown):
+            console.print(f"    [dim]… {len(plan.lfs_skipped) - len(shown)} more[/]")
 
     for rel in held_back:
         console.print(f"[dim]held back[/] {rel} [dim](a redacted copy is published instead)[/]")
@@ -184,18 +232,21 @@ def objectstore_sync_cmd(
     )
     console.print(
         f"\n[bold]{verb}:[/] {n} file(s), {_human(nbytes)} · "
-        f"unchanged {len(plan.unchanged)} · lfs-skipped {len(plan.lfs_skipped)} "
-        f"→ {target} bucket"
+        f"unchanged {len(plan.unchanged)} · lfs-skipped {len(plan.lfs_skipped)} · "
+        f"not here {len(plan.absent)} → {target} bucket"
     )
-    if dry_run:
-        return
     not_uploaded = [(it.rel, why) for it, why in result.failed]
-    not_uploaded += [(it.rel, "not on disk, and the vault did not supply it") for it in plan.absent]
+    if not dry_run:
+        not_uploaded += [
+            (it.rel, "not on disk, and the vault did not supply it") for it in plan.absent
+        ]
     if not_uploaded:
         console.print(f"\n[red]✗ {len(not_uploaded)} file(s) did not upload:[/]")
         for rel, why in not_uploaded:
-            console.print(f"  {rel} — {why}")
+            console.print(f"  {rel} — {why}", markup=False)
         console.print("[dim]Run the same command again to retry; what uploaded is skipped.[/]")
+    # Asked for by name and not sent: a failure, where a whole-corpus run only reports it.
+    if not_uploaded or (rels is not None and (plan.lfs_skipped or held_back)):
         raise typer.Exit(1)
 
 
@@ -233,7 +284,8 @@ def objectstore_preflight_cmd(
         console.print(f"[red]Uploads could not be checked, so this is not a pass:[/] {exc}")
         raise typer.Exit(1) from None
 
-    sizes = {it.rel: it.size for it in corpus_items(settings.documents_dir) if it.available}
+    # Every recorded size, whether or not the bytes are here: a deploy runner holds none of them.
+    sizes = {it.rel: it.size for it in corpus_items(settings.documents_dir)}
     found = unuploaded(sorted(rels), sizes, store.head, concurrency=concurrency)
     if not found:
         console.print(f"[green]✓ the bucket holds all {len(rels)} documents this build offers.[/]")

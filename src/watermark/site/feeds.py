@@ -655,7 +655,9 @@ from watermark.sites import (
 #     345 kV line is permitted when the case is pending.
 #   * `tariffs` — a filed retail electric tariff sheet read verbatim at sheet-and-page level (a
 #     Schedule DCT, a Rate GT territory definition). It is neither an authorization nor an award:
-#     it is the price and the conditions a utility has on file for a class of load.
+#     it is the price and the conditions a utility has on file for a class of load. Also a
+#     commission's order approving one customer's contract terms under the rate statutes (#1451),
+#     or setting a utility's general rates, water included (#1454).
 #   * `agreements` — an executed instrument between a public body and a private party: a mutual
 #     NDA, a roadwork development agreement, an intergovernmental wastewater treatment agreement, a
 #     statutory Community Reinvestment Area agreement. `finance` (`award:`) is a grant or contract
@@ -1179,7 +1181,7 @@ class FacilityItem(BaseModel):
     # The air permit's genset fleet: the count, the per-engine rating, and the grade of that
     # rating (`draft_only` = on the draft, CBI-redacted in the issued permit — Lima;
     # `draft_pending` = on a draft whose final has not issued — Sidney; `derived` = no
-    # electrical rating on the record, back-derived from heat input — Fort Wayne). All None
+    # electrical rating on the record, back-derived — Fort Wayne, from engine output). All None
     # for a facility with no disclosed on-site generation.
     genset_count: int | None = None
     genset_mw: float | None = None  # MW each (ekW)

@@ -4,6 +4,11 @@
 # Tag vocabulary: [verified] = stated verbatim in the permit; [inference] = derived
 # here with the stated assumption. Page cites are 0-based PDF pages of 47378f.pdf
 # (the permit's own section ids, e.g. A.2, are given alongside).
+#
+# SUPERSEDED IN PART, 2026-06-01. The operating permit was modified by 003-48840-00530
+# (48840f.idem.yaml): 174 generators instead of 34, a stated engine output instead of heat input, a
+# 244 tpy cap on each of NOx, CO and VOC, and an hours formula in place of the fuel formula below.
+# This file stays the record of what the 2024 permit said. It is no longer the site's power basis.
 meta:
   subject: Hatchworks LLC (Project Zodiac) — IDEM Title V air permit, power basis
   kind: idem
@@ -149,7 +154,9 @@ tsd_appendix_a:
       "The worst-case scenario for (NOx, CO, VOC, and PM) is when the source uses Vendor 2: Rolls
       Royce generator at 100% loads." "Shaded cells indicate permit limits." (the 240 is shaded)
 
-# Power basis for SiteProfile.facility (watermark.facility.power.derive_power_basis). The permit discloses
+# The power basis as read in 2026-06, from this permit alone. SiteProfile.facility now rests on
+# 48840f.idem.yaml instead, whose stated engine output (3,015 kW) falls at the low end of the
+# 2.9-3.3 MWe bracket below and rules out its high end. The permit discloses
 # heat input, NOT an electrical rating, so genset_mw is DERIVED — unlike Lima (disclosed ekW).
 power_basis:
   genset_count: 34  # [verified] the Gen 1..34 data-hall backup fleet (excludes DEGH1/DEP1)

@@ -179,4 +179,6 @@ note: 'Grid foundation layer (#94). The state, AEP Ohio (Ohio Power Company), an
   entire retail sales. Denominator vintages differ (utility EIA-861 2024 / BA EIA-930
   2024 / state EIA 2025 (1-year spread)): the EIA state seriesid route publishes ahead
   of the EIA-861 bulk file and the EIA-930 annual sum, so the three shares are not
-  struck against one common year.'
+  struck against one common year. What the campus load covers: planned DC1/DC2 only
+  (P001-P094); not current demand and not the four-building permitted build-out (DC3/DC4
+  "entirely speculative", Response 15).'

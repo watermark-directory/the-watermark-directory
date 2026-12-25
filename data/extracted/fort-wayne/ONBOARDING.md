@@ -6,7 +6,7 @@ Living record for the Fort Wayne watershed point (basin: maumee), scaffolded by 
 
 - [x] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)
 - [x] **Economics** — county baseline, RSEI toxics, consumer energy, grid profile
-- [x] **Data-center activity** — DOCUMENTED (#360, 2026-06-23): the disclosed facility is **Google's $2B "Project Zodiac" campus** (700+ ac, SE Fort Wayne, served by I&M, operational Dec 2025) — see [`datacenter-facility.md`](datacenter-facility.md). Primary-record *extraction* (IDEM air permit → MW, IURC filings, abatement ordinance, wetland permits) is the open follow-up, so the `facility` power basis stays `None`.
+- [x] **Data-center activity** — DOCUMENTED (#360, 2026-06-23): the disclosed facility is **Google's $2B "Project Zodiac" campus** (700+ ac, SE Fort Wayne, served by I&M, operational Dec 2025) — see [`datacenter-facility.md`](datacenter-facility.md). The `facility` power basis is grounded on the operating air permit in force ([`48840f.idem.yaml`](../idem/fort-wayne/48840f.idem.yaml), #1450): 174 generators, ~445 MW of computing load `[inference]` for the full permitted campus. The development agreement is the main record still to pull.
 - [~] **Per-jurisdiction GIS** — flood = shared national NFHL (wired). Parcels/zoning `[open]` — see GIS discovery below; no clean queryable district catalog like Findlay's, and the 2026-06-19 `acimap.us` parcel endpoints now 404 (re-verified 2026-06-23, #362), so nothing committed yet
 
 ## Last onboard run
@@ -78,12 +78,10 @@ by a recent exceedance — an open reconciliation item, likely historical).
 Zodiac" campus** — $2B, 700+ ac in SE Fort Wayne (Tillman/Adams Center/Paulding Rds), ~200 permanent
 jobs, served by **I&M** (matching the grid profile), a 50%/$55.5M 10-yr abatement, operational Dec
 2025, with a Google–I&M IURC-approved demand-response program and a contested IDEM wetland-fill
-permit (6+ ac). See [`datacenter-facility.md`](datacenter-facility.md). **Still `facility=None`:** the
-`SiteFacility` power basis needs air-permit-grounded MW, and neither an IDEM air permit nor a disclosed
-IT load exists yet — the campus MW is genuinely undisclosed (the I&M demand-response framing substitutes
-for a capacity figure). So the *activity* is confirmed and characterized; *corpus extraction* of the
-primary records (air permit → MW, IURC dockets, abatement ordinance, wetland permits) is the open
-follow-up. On-thesis: $2B + ~200 jobs is the load-not-jobs shape (info-sector LQ 0.44), and the wetland
+permit (6+ ac). See [`datacenter-facility.md`](datacenter-facility.md). **The power basis is
+grounded since 2026-12-25 (#1450)** on the operating air permit in force: 174 generators, from which
+~445 MW of computing load is estimated for the full permitted campus `[inference]`. The campus's own MW
+is still undisclosed. On-thesis: $2B + ~200 jobs is the load-not-jobs shape (info-sector LQ 0.44), and the wetland
 fill sits in the Maumee headwaters drainage the WWTP discharges to ([`wwtp-receiving-water.md`](wwtp-receiving-water.md)).
 
 **Serving utility — VERIFIED across the state line.** Indiana Michigan Power (I&M, EIA #9324, an AEP
@@ -108,7 +106,7 @@ connector + [`wwtp-in0032191.dmr.yaml`](wwtp-in0032191.dmr.yaml); actual ≈ 43.
 Fort Wayne / NE-Indiana data-center facility)~~ **— resolved 2026-06-23: Google "Project Zodiac" $2B
 campus documented from the public record (see [`datacenter-facility.md`](datacenter-facility.md));
 primary-record extraction (air permit → MW, IURC, abatement, wetlands) listed as follow-up targets in
-§7 of that doc; `facility` power basis stays None until the MW is grounded**, ~~#361 (verify the I&M LMP, replace the $35/MWh
+§7 of that doc; the `facility` power basis has since been grounded (#1450)**, ~~#361 (verify the I&M LMP, replace the $35/MWh
 placeholder)~~ **— resolved 2026-06-21: I&M is in the PJM AEP zone, LMP now connector-sourced
 $45.81/MWh**, #362 (commit a site footprint to unblock SSURGO HSG + GIS discovery). The GIS
 lift (Allen Co IN / City of Fort Wayne partial-CAMA parcel layers, no clean zoning catalog) is

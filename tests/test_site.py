@@ -54,14 +54,15 @@ def test_corpus_feeds_are_site_scoped_not_lima_bound() -> None:
     fw = Settings(site="fort-wayne", data_dir=REPO_ROOT / "data")
     lima = Settings(site="lima", data_dir=REPO_ROOT / "data")
 
+    # Fort Wayne's own shelves, each named in full: `grid/` alone would admit Lima's grid records.
+    own = ("fort-wayne/", "idem/fort-wayne/", "grid/fort-wayne/")
+
     # The cross-document corpus (timeline/entities/relationships derive from this): every Fort
     # Wayne artifact sits under its own scope — no Lima recorder/oepa/commissioners records.
     fw_corpus = load_corpus(fw)
     fw_rels = fw_corpus.rel_paths()
     assert fw_rels, "expected Fort Wayne to have at least one in-scope extraction"
-    bad_rels = [
-        r for r in fw_rels if not (r.startswith("fort-wayne/") or r.startswith("idem/fort-wayne/"))
-    ]
+    bad_rels = [r for r in fw_rels if not r.startswith(own)]
     assert not bad_rels, f"out-of-scope rels in Fort Wayne corpus: {bad_rels}"
 
     # Lima (scope None) keeps reading the whole tree — strictly larger than Fort Wayne's slice.
@@ -73,11 +74,7 @@ def test_corpus_feeds_are_site_scoped_not_lima_bound() -> None:
     # directly would hand a peer `None` — i.e. Lima's whole tree — which is the bug this guards.
     fw_records = load_records(fw.extracted_dir, scope=effective_corpus_scope(active_profile(fw)))
     assert fw_records, "expected Fort Wayne to have at least one in-scope record"
-    bad_records = [
-        r.rel
-        for r in fw_records
-        if not (r.rel.startswith("fort-wayne/") or r.rel.startswith("idem/fort-wayne/"))
-    ]
+    bad_records = [r.rel for r in fw_records if not r.rel.startswith(own)]
     assert not bad_records, f"out-of-scope records in Fort Wayne slice: {bad_records}"
 
 

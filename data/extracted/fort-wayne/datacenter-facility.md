@@ -5,10 +5,10 @@ codename-only "confirmed" placeholder (`GCP`) is now **documented from the publi
 follow the project vocabulary (`[verified]` = primary/press/government source; `[reference]` =
 authoritative outside data; `[inference]`; `[open]`).
 
-This is external public-record discovery, not corpus extraction — **no primary documents (air permit,
-IURC filing, abatement ordinance, IDEM wetland permit) are extracted into the corpus yet**; those are
-the follow-up extraction targets in §7. Accordingly the `SiteProfile.facility` power basis stays
-**`None`** (see §5): it requires air-permit-grounded MW, which is undisclosed here.
+This began as external public-record discovery, before any primary document was in the corpus. Two
+sets have since been extracted: the IDEM permits ([`../idem/fort-wayne/`](../idem/fort-wayne/)) and
+the two IURC orders in §4 ([`../grid/fort-wayne/`](../grid/fort-wayne/)). Where a primary record and
+a press account below disagree, the primary record controls. The campus's load is still undisclosed.
 
 ## 1. The facility `[verified]`
 
@@ -37,28 +37,62 @@ the follow-up extraction targets in §7. Accordingly the `SiteProfile.facility` 
 
 10-year, **50% property-tax abatement ≈ $55.5M**, with a floor: the city receives **≥ $1M/yr from
 2025**, rising to **$1.2M after four buildings** and upward as the campus grows. Rezoning approved
-locally. (The full abatement ordinance + the development agreement — described in coverage as
-"very broad — on purpose" — are extraction targets, §7.)
+locally.
+
+The figures above came from press. The Council papers are now held and read (#1452), and where they
+differ they control. See [`incentive-instruments.yaml`](incentive-instruments.yaml).
+
+- **All three abatement votes passed 7-0 with two absent:** the declaratory resolution on 2023-12-12,
+  the confirming resolution and the Taxpayer Agreement on 2023-12-22. `[verified]` The signed
+  agreement is not held. `[open]`
+- **Council found Hatchworks' 2025 and 2026 filings compliant** along with other owners, 9-0 and 7-0.
+  The lists print no job or payroll count. `[verified]`
+- **A tax-increment area covers part of the campus.** Council approved adding about 418 acres on
+  2024-10-08, 8-1. Growth in real-property tax there can fund projects across southeast Fort Wayne.
+  `[verified]` The commission's final confirming resolution is not held. `[open]`
+- **Hatchworks gave the City road frontage in 2024** for $0: 2.956 acres along East Tillman Road and 6.890
+  along Adams Center Road outright, and an easement over 0.433 acre of East Paulding Road. The deeds cite
+  the deed that brought the two large campus tracts to Hatchworks, Document Number 2024002585. `[verified]`
+- **Council rejected a culvert contract 0-9 on 2026-01-13.** It would have paid Hatchworks $197,986.20.
+  `[verified]` The City has since said the culvert was replaced and Google paid the full cost
+  ([`city-utilities-fact-sheets.yaml`](city-utilities-fact-sheets.yaml)). `[reference]`
 
 ## 4. Energy / grid `[verified / reference]`
 
-- **Google–I&M demand-response program**, approved by the **IURC**, to curtail ML-workload power in
-  certain hours/seasons to reduce grid strain. `[verified]`
-- I&M is party (with Amazon, Google, Microsoft) to the **large-load interconnection rules** filed at
-  the IURC for hyperscaler loads. `[verified]`
+Both IURC orders are now held and extracted (#1451).
+
+- **The Google / I&M contract, Cause No. 46276, approved 2026-04-29.** Google transfers accredited
+  generating capacity to I&M and agrees to cut load on call, for bill credits. The commission found
+  that Google bears the capacity arrangement's incremental costs and risks (p. 10). `[verified]` See
+  [`iurc-46276-google-special-contract.yaml`](../grid/fort-wayne/iurc-46276-google-special-contract.yaml).
+- **The order does not say which workloads are cut.** "Machine-learning workloads" is the trade
+  press's description. `[reference]`
+- **I&M energized the site in November 2024** (p. 2). `[verified]` That is when power was connected.
+  The 2025-12-11 operational date in §1 is a press report of a later event.
+- **The large-load tariff, Cause No. 46097, approved 2025-02-19.** The standard terms for new loads of
+  70 MW or more at one site: 12 years or longer after a ramp of up to five, bills never below 80% of
+  contracted capacity, and an exit fee of one to five years of minimum charges. `[verified]` A
+  company rated at least A- and A3 with liquidity above ten times the requirement is exempt from
+  posting collateral. Neither order says whether Google is. See
+  [`iurc-46097-tariff-ip-large-load.yaml`](../grid/fort-wayne/iurc-46097-tariff-ip-large-load.yaml).
+- **What is sealed.** The load, the contract length, the credits and the size of both commitments.
+  Subdocket 46276 S1 will decide whether they stay sealed; no ruling is held. `[open]`
 - Context (system-wide, not the campus alone): I&M projects **peak demand ≈ doubling to ~8,000 MW by
-  2030** (from ~4,000 MW), driven by hyperscaler data centers. `[reference]`
-- **The campus's own MW load is NOT publicly disclosed** — the demand-response framing substitutes for
-  a hard capacity figure. `[open]` (see §5).
+  2030** (from ~4,000 MW), driven by hyperscaler data centers. `[reference]` The 46097 order records a
+  sworn figure for Indiana alone: ~2,800 MW rising past 7,000 MW by about 2030 (p. 4). `[verified]`
+- **The campus's own MW load is NOT publicly disclosed.** `[open]` (see §5).
 
-## 5. Why `SiteProfile.facility` stays `None` `[open]`
+## 5. The power basis `[inference]`
 
-`SiteFacility` is an **air-permit-grounded power basis** (`genset_count` / `genset_mw` / `it_load_mw`
-…), as for Lima (OEPA Air PTI P0138965). Fort Wayne's equivalent — the **IDEM air permit** for the
-campus's emergency gensets — has not been extracted, and no IT-load MW is publicly disclosed. Per data
-discipline (never fabricate a figure), the facility is documented here but `facility=None` /
-`load_share=null` remain correct until that permit is pulled (§7). The data-center *activity* dimension
-is now **confirmed and characterized**; the *power basis* is the open piece.
+The profile carries **~445 MW** of IT load (405–485), for the campus as permitted. The operating air permit
+in force ([`48840f.idem.yaml`](../idem/fort-wayne/48840f.idem.yaml), issued 2026-06-01) covers 174 backup
+generators and states each engine's output, 3,015 kW. The load is worked out from that: about 2.9 MW
+electrical per unit, then the network's one-spare-unit convention.
+
+- It is an estimate from backup capacity, not a disclosed load, and it is **not current demand**. The 34
+  generators approved in 2024 account for about 87 MW. How many of the other 140 are built is `[open]`.
+- It replaces ~90 MW, which covered only the first 34 generators and was worked back from heat input.
+- Neither IURC order states a megawatt figure for the campus, so they neither confirm nor correct it.
 
 ## 6. The thesis read `[inference]`
 
@@ -73,17 +107,39 @@ is now **confirmed and characterized**; the *power basis* is the open piece.
   flagged the wetlands' lost **stormwater-filtering** function; IDEM issued the Phase II permit
   **without the publicly requested hearing** — an opacity-of-process datapoint on the BOSC thesis.
 
+### Water `[verified / reference]`
+
+- **The campus's water use is estimated, on file and sealed.** The City gave the state commission an
+  estimate for "a global technology company's data center" in its water rate case. The order of 2026-06-17
+  (Cause No. 46311) keeps it secret at the City's request (pp. 22-25). `[verified]` The order does not name
+  Google; that this is Google's campus is an `[inference]`. See
+  [`iurc-46311-water-rates.yaml`](iurc-46311-water-rates.yaml).
+- **Rates rise 5% a year for three years.** The order names no campus project among those being paid for.
+  `[verified]` The capital plan behind it is not held, so campus work in it cannot be ruled out. `[open]`
+- **The City says Google is paying** all of the $14 million East Transmission Main. It says a tank worth
+  more than $12 million costs existing ratepayers nothing. `[reference]` No funding agreement is held.
+- **The state approved the tank on 2026-01-28** (permit WS-13024): 2,000,000 gallons, at 5119 Adams Center
+  Road. The City planned to start on 2026-02-12 and finish by 2027-05-28. `[verified]` The permit names the
+  City's filtration plant and does not mention Google, a cost or a payer. The size is storage, not use. See
+  [`ws-13024.idem.yaml`](../idem/fort-wayne/ws-13024.idem.yaml).
+- **EMH&T submitted the tank's plans**, and was also Hatchworks' agent on the Phase 3 wetland and stream
+  certification. `[verified]` Who hired the firm for the tank is not stated. `[open]`
+
 ## 7. Follow-up extraction targets (corpus-grounding) `[open]`
 
 To move these facts from `[reference]`/press to corpus `[verified]` and to populate the power basis:
 
-1. **IDEM air permit** for the campus gensets → `SiteFacility` MW (the analog of Lima's OEPA Air PTI).
-2. **IURC docket(s)** — the I&M large-load interconnection agreement + the Google–I&M demand-response
-   approval (the load/curtailment terms).
-3. **Fort Wayne abatement ordinance + development agreement** ("Project Zodiac").
+1. ~~**IDEM air permit** for the campus gensets~~ — extracted (`idem/fort-wayne/47378f.idem.yaml`, and the 2026 finals `48739f.idem.yaml` and
+   `48840f.idem.yaml`).
+2. **IURC docket(s)** — both final orders are extracted (§4). Still to pull: the 46276 S1 ruling, if one
+   has issued; Attachment CRL-1R, the less-redacted contract; and the 46097 semi-annual reports.
+3. **The executed Taxpayer Agreement and the land-sale agreement** (the bills and minutes are held, §3),
+   and the recorded deed into Hatchworks, Allen County Document Number 2024002585.
 4. **IDEM §401 / wetland permits** (Phases I–III) + the mitigation-bank record — the receiving-water /
    stormwater dimension.
-5. Local **rezoning** record for the Tillman/Adams Center & Paulding parcels (also unblocks the #362
+5. **Water** — the 46311 compliance filing of 2026-07-10, the City's water service and funding agreements, and
+   the tank's application and plans (WS-13024), which are not in the state's online file.
+6. Local **rezoning** record for the Tillman/Adams Center & Paulding parcels (also unblocks the #362
    site footprint + SSURGO/GIS work).
 
 ## Sources

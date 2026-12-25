@@ -20,7 +20,8 @@ Tracked individual/firm — **not published to the site**. Vernon Nagel recurs i
 - **Ambrose Road Extension** (Delphos; Vanamatic / City of Delphos cost-share;
   $781,353).
 - One of the two **BOSC N. Cole Street design-build teams** short-listed (2026-02-26,
-  with Eagle Bridge, which ranked top and won at ~$3.52M).
+  with Eagle Bridge, which ranked top; the 2026-04-23 minutes discuss its upcoming
+  $3.52M construction award).
 
 Maps the recurring PAAC design-build vendor pool. To promote: confirm the exact legal
 entity name and contract awards. Lead to verify, not an accusation.

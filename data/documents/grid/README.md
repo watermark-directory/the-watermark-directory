@@ -128,3 +128,12 @@ FirstEnergy's project page because PUCO DIS gates its document viewer behind reC
 provenance: [`sandusky/filename-map.yaml`](sandusky/filename-map.yaml). Structured read:
 [`data/extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml`](../../extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml).
 The OPSB Staff Report and Staff data-request responses are not yet pulled.
+
+### `fort-wayne/` — two Indiana commission orders on Google's electric service (issue #1451)
+
+Final orders of the Indiana Utility Regulatory Commission, fetched from its own site on 2026-12-25:
+Cause No. 46276 (2026-04-29, the Google / Indiana Michigan Power contract) and Cause No. 46097
+(2025-02-19, the large-load terms of Tariff I.P., with the settlement and tariff sheets bound in).
+Capture provenance: [`fort-wayne/filename-map.yaml`](fort-wayne/filename-map.yaml). Structured reads:
+[`data/extracted/grid/fort-wayne/`](../../extracted/grid/fort-wayne/). The contract itself, the 46276 S1
+subdocket and the 46097 semi-annual reports are not held.

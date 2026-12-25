@@ -75,13 +75,16 @@ def test_compute_command_renders_all_three_water_bound_cases(
         assert "the loop closes" in lima
         assert "power, not floor space, is the binding constraint" in lima
 
-        # Upper-only (Fort Wayne, unknown): the dry lower bound is None, so only the evaporative
+        # Documented evaporative (Fort Wayne since #1450): both bounds print, as for Lima.
+        assert "(low, recovers #1)" in run("fort-wayne")
+
+        # Upper-only (Findlay, unknown): the dry lower bound is None, so only the evaporative
         # upper bound prints, and the loop-closes line is REPLACED by the "does not bound" footer.
-        fw = run("fort-wayne")
-        assert "cooling-water back-solve: upper bound only" in fw
-        assert "does not bound the low; #1641 D4" in fw
-        assert "the loop closes" not in fw
-        assert "the cooling-water back-solve does not bound a dry/undisclosed-method campus" in fw
+        fnd = run("findlay")
+        assert "cooling-water back-solve: upper bound only" in fnd
+        assert "does not bound the low; #1641 D4" in fnd
+        assert "the loop closes" not in fnd
+        assert "the cooling-water back-solve does not bound a dry/undisclosed-method campus" in fnd
 
         # Not applicable (Urbana, closed_loop_dry): both bounds are None -> the method is N/A and
         # the loop-closes line is absent.

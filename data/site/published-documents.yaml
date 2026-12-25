@@ -179,10 +179,31 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   # NOT SHELVED, on the same screen: eDoc 4322636 (a Van Wert notice form reproducing a named person's
   # water bill) and Bowling Green's lead and galvanized service-line notices, which name residents at
   # their home addresses. ⚠️ NO `review:` LINE, as above: this was an agent's screen.
+  # ⚠️ AMENDED 2026-12-25 (#2370) — `oepa/sandusky/water/` added **9 documents (21 MB)**, the Aligned
+  # NEO01 water instruments. They were withheld when filed, on two findings, and the operator then
+  # directed all nine to publish. Screened over all 66 pages, text layer or OCR plus page images:
+  #   · business contacts only: names, work e-mail and telephone of applicant staff, engineers and
+  #     agency staff. Some of the applicant contacts' numbers may be personal mobiles
+  #     (edoc-2831261, -3875578, -4058132, -4292822). No home address and no resident comment.
+  #   · edoc-4292822.pdf p. 16 is a pump vendor's drawing marked proprietary and confidential. It is
+  #     part of the plan set Ohio EPA approved, and the operator's decision names it.
+  # Ohio EPA serves these exact files on its own portal.
+  # ⚠️ AMENDED 2026-12-25 (#2364) — `oepa/sandusky/vap/` added **20 documents (39 MB)**, Aligned's
+  # Voluntary Action Program (brownfield cleanup) file. They were withheld when filed, and the operator
+  # then directed all 20 to publish. Screened over all 203 pages, text layer plus page images:
+  #   · business contacts only: applicant staff, consultants, laboratory and agency staff. No home
+  #     address and no resident comment. The site contact's number in edoc-4114035.pdf p. 3 may be a
+  #     personal mobile; the operator's decision was made with that in view.
+  #   · edoc-4058079.pdf pp. 22 and 39: the laboratory's standard notice says its reports may not be
+  #     reproduced without its consent or its customer's. Found in the page screen AFTER the decision
+  #     and reported to the operator. The reports are an appendix to the plan filed with Ohio EPA.
+  # Ohio EPA serves these exact files on its own portal.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-23, result: publish, basis: public-epa-agency-records }
+  # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/water, basis: public-epa-agency-records }
+  # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/vap, basis: public-epa-agency-records }
   - oepa
   # The whole Findlay collection — 171 files (#1265): the Hancock County Commissioners' and
   # Allen Township trustees' meeting minutes, the township zoning book + map, the WARN
@@ -513,6 +534,84 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
   # record per the operator decision on #1301, not the outcome of a passed PII sweep.
   # review: { by: goedelsoup, date: 2026-07-08, result: publish, basis: disclosed-prr-production }
   - aedg/PRR-01-bundle.ocr.pdf
+  # Fort Wayne's two Indiana Utility Regulatory Commission final orders (#1451): Cause No. 46276
+  # (the Google / Indiana Michigan Power contract, 14 pp.) and Cause No. 46097 (Tariff I.P. large-load
+  # terms, with the settlement and tariff sheets, 73 pp.). Both are orders the Commission publishes on
+  # in.gov. Listed one by one, NOT as a `grid/fort-wayne/*` glob: the same docket holds a contract
+  # filed in public, confidential and partly unredacted versions, so a later file there needs its own
+  # review.
+  #
+  # All 87 pages were read as rendered images and scanned as text. None carries an SSN, tax ID, date of
+  # birth, account number, phone number, email address or home address, and nothing concerns minors or
+  # health. A fresh OCR of every page was compared with its text layer: no hidden text, no redaction
+  # box, no attachment. Neither file is sealed; the 46276 order lists what is under seal without
+  # printing any of it.
+  #
+  # Two things are present, noted here rather than left to be discovered. (1) The settlement's
+  # signature pages (46097, PDF pp. 63-65) carry handwritten signatures and office addresses. Every
+  # signer acts for a party: the utility's president, the state consumer counselor's legal director,
+  # a consumer group's director, and counsel for Amazon, Google and Microsoft. They are part of the
+  # instrument the Commission approved and attached to its order. (2) The files' own metadata names the
+  # staff who prepared them, and each digital signature embeds a Commission staff email address.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-commission-order }
+  - grid/fort-wayne/ord_46276_042926.pdf
+  - grid/fort-wayne/ord_46097_021925.pdf
+  # Nine Fort Wayne Common Council papers (#1452): seven sets of minutes, the 2024 road-deed bill
+  # (R-24-05-08) and the 2025 culvert-contract bill (S-25-11-38). The Council posts all of them on
+  # its own document server. Listed one by one, NOT as a glob: the other papers in this folder have
+  # not been through this review.
+  #
+  # The minutes were read in full as text; every page of the two bills was viewed as an image. None
+  # carries an SSN, tax ID, date of birth, account number, personal email or personal phone number,
+  # and nothing concerns minors or a person's health. No person is listed with a home address; the
+  # minutes name rezoned properties by street address, two of them residential, without an owner. No attachments or hidden
+  # forms. Present, and noted rather than left to be discovered: signatures of officials, company
+  # signers and notaries, with notary commission numbers; office phones and a surveyor's work email;
+  # and, in the deeds' boundary text, the names of neighboring owners with their deed numbers but no
+  # address. The minutes' metadata names the clerk's staff member who made them.
+  #
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-council-record }
+  - fort-wayne/common-council/2023-12-19/12-12-23 Minutes.pdf
+  - fort-wayne/common-council/2024-08-14/6-11-24 Minutes.pdf
+  - fort-wayne/common-council/2024-08-14/6-25-24 Minutes.pdf
+  - fort-wayne/common-council/2024-10-10/10-08-24 Minutes.pdf
+  - fort-wayne/common-council/2025-07-09/6-24-25 Minutes.pdf
+  - fort-wayne/common-council/2026-07-17/01-13-26 Minutes.pdf
+  - fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf
+  - fort-wayne/common-council/2024-06-07/R-24-05-08.pdf
+  - fort-wayne/common-council/2026-01-09/S-25-11-38.pdf
+  # The tenth paper fetched with those nine (#1452): R-24-09-22, the 2024 tax-increment amendment,
+  # also posted by the Council on its own document server. Every page was viewed as an image.
+  #
+  # ⚠️ Its Exhibit B (0-based p. 25) lists private owners by name with street address, parcel number
+  # and assessed value, and some of those are likely homes. That was put to goedelsoup on its own,
+  # with a redacted copy offered, and goedelsoup chose to publish the paper whole. Also present: a
+  # city planner's office phone and email, and signatures of officials and a notary. No SSN, tax
+  # ID, date of birth or account number.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-council-record }
+  - fort-wayne/common-council/2024-10-04/R-24-09-22.pdf
+  # Fort Wayne's 2026 water rate order (IURC Cause No. 46311) and three City Utilities fact sheets
+  # (#1454), each posted by its agency on its own site. All 32 pages were read in full. None carries
+  # an SSN, tax ID, date of birth, account number, home address, personal phone number or email.
+  # Present: names of commissioners, utility witnesses and staff, a digital signature, and one member
+  # of the public quoted by name from the case's public comments (order p. 23). The customer figures
+  # the order seals are not in it. The "Water-Tower" file is the culvert sheet under another name.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-agency-record }
+  - fort-wayne/iurc/ord_46311_061726.pdf
+  - fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf
+  - fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
+  - fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf
+  # Indiana's drinking-water construction permit WS-13024 for the City's Adams Center Road tank
+  # (#1454), four files the state serves from its own Virtual File Cabinet. All nine pages were read;
+  # three files are scans, read as page images. None carries an SSN, tax ID, date of birth, account
+  # number or home address. Present: work contacts of City, state and engineering staff (addresses,
+  # e-mail, office lines, and the on-site contact's number in 83948603.pdf), and signatures of a state
+  # official. Work contacts were pointed out to the owner, who cleared all four with them included.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-agency-record }
+  - idem/fort-wayne/83931679.pdf
+  - idem/fort-wayne/83948603.pdf
+  - idem/fort-wayne/83905683.pdf
+  - idem/fort-wayne/83931684.pdf
   # Ohio EPA Permit-to-Install P0138965 ("Bistrozzi LLC Data Center") — public agency record,
   # no private PII. Was previously public only via the sliced air-permit exhibit's source
   # auto-include (#1301 closed that path); kept public here as an explicit, reviewed entry.

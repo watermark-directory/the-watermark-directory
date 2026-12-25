@@ -50,7 +50,9 @@ LIMA = EXTRACTED / "permits" / "4132514.epa.yaml"
 PORTSMOUTH = EXTRACTED / "oepa" / "portsmouth" / "P0140356.pti.yaml"
 SANDUSKY = EXTRACTED / "oepa" / "sandusky" / "P0137086.pti.yaml"
 SPRINGFIELD = EXTRACTED / "oepa" / "springfield" / "P0137676.ptio.yaml"
+# The 2024 permit counts fuel; the 2026 modification that superseded it counts hours (#1450).
 FORT_WAYNE = EXTRACTED / "idem" / "fort-wayne" / "47378f.idem.yaml"
+FORT_WAYNE_2026 = EXTRACTED / "idem" / "fort-wayne" / "48840f.idem.yaml"
 
 # Lima's certified per-engine NOx rates. No other site's factor set may ever carry them.
 _LIMA_NOX_RATES = {12.15, 75.78, 13.71}
@@ -69,8 +71,13 @@ def _mw(value: float) -> ProvenancedValue:
     return ProvenancedValue.from_document(value, "MW", citation="test rating")
 
 
-def _wire(monkeypatch: pytest.MonkeyPatch, slug: str, permit_path: Path) -> Settings:
+def _wire(
+    monkeypatch: pytest.MonkeyPatch, slug: str, permit_path: Path, **campus_fields: Any
+) -> Settings:
     """A copy of ``slug``'s profile with its campus pointed at ``permit_path``, for one test.
+
+    ``campus_fields`` restate the fleet when the permit under test is not the one the profile
+    describes: Fort Wayne's superseded 2024 permit covers 34 generators, its profile 174.
 
     The registered profile stays unwired; this is how a test asks what the model WOULD say.
     ``emissions._permit_path`` is redirected too, so a ``tmp_path`` extraction resolves.
@@ -78,7 +85,7 @@ def _wire(monkeypatch: pytest.MonkeyPatch, slug: str, permit_path: Path) -> Sett
     profile = SITES[slug]
     campus = profile.campus
     assert campus is not None
-    wired = campus.model_copy(update={"air_permit_relpath": "wired-for-test"})
+    wired = campus.model_copy(update={"air_permit_relpath": "wired-for-test", **campus_fields})
     monkeypatch.setitem(
         SITES,
         slug,
@@ -594,6 +601,41 @@ def test_fort_wayne_vendor_fuel_tables_are_recorded_and_not_used_as_a_burn_rate(
         assert not any(v in dumped for v in ("57.87", "37.74", "55 lb/hr"))
 
 
+def test_fort_wayne_2026_permit_reads_as_an_hours_formula_with_no_gap() -> None:
+    limits = read_permit_limits(FORT_WAYNE_2026)
+    assert limits.mechanism == "hours_at_load" and limits.gaps == []
+    assert {p: c.value for p, c in limits.caps.items()} == {
+        "NOx": 244,
+        "CO": 244,
+        "VOC": 244,
+    }
+    (gens,) = limits.groups
+    assert (gens.unit_ids, gens.count) == ("Gen 1-Gen 174", 174)
+    # The permit states engine output, so no electrical rating is carried into the table.
+    assert gens.rating_kw is None
+    assert (gens.lb_per_hr["NOx"].idle, gens.lb_per_hr["NOx"].load) == (9.83, 34.08)
+    assert (gens.lb_per_hr["CO"].idle, gens.lb_per_hr["CO"].load) == (6.72, 23.30)
+    assert (gens.lb_per_hr["VOC"].idle, gens.lb_per_hr["VOC"].load) == (2.46, 8.52)
+    # The VOC cap carries through to the factor set, so a check against it can be run.
+    for regime, voc in (("idle", 2.46), ("load", 8.52)):
+        f = permit_factors(
+            _mw(2.9), permit_path=FORT_WAYNE_2026, load_regime=regime, fleet_count=174
+        )
+        assert set(f.factors) == {"NOx", "CO", "VOC"} and f.not_computable == {}
+        assert f.factors["VOC"].per_engine_hour.value == voc
+
+
+def test_a_stated_voc_cap_with_no_voc_rate_is_a_named_gap(tmp_path: Path) -> None:
+    data = safe_load(FORT_WAYNE_2026.read_text(encoding="utf-8"))
+    row = data["limits"]["per_engine_rates_lb_per_hr"]["group_1"]
+    del row["voc_gt_25pct_load"], row["voc_le_25pct_load"]
+    permit = tmp_path / "no-voc-rate.idem.yaml"
+    permit.write_text(yaml.safe_dump(data), encoding="utf-8")
+    limits = read_permit_limits(permit)
+    assert limits.caps["VOC"].value == 244
+    assert len(limits.gaps) == 1 and "caps VOC but carries no VOC rate" in limits.gaps[0]
+
+
 # --- Springfield: a cap, and no per-unit figure in the permit ---------------------------------
 
 
@@ -625,12 +667,16 @@ def test_springfield_mechanism_text_is_the_extractions_own_and_is_not_parsed() -
 
 
 @pytest.mark.parametrize(
-    ("slug", "permit"), [("springfield", SPRINGFIELD), ("fort-wayne", FORT_WAYNE)]
+    ("slug", "permit", "campus_fields"),
+    [
+        ("springfield", SPRINGFIELD, {}),
+        ("fort-wayne", FORT_WAYNE, {"genset_count": 34, "genset_mw": 3.0}),
+    ],
 )
 def test_ap42_stays_a_labelled_cross_check_and_passes_no_cap(
-    slug: str, permit: Path, monkeypatch: pytest.MonkeyPatch
+    slug: str, permit: Path, campus_fields: dict[str, Any], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    settings = _wire(monkeypatch, slug, permit)
+    settings = _wire(monkeypatch, slug, permit, **campus_fields)
     # Permit basis: a known cap, no tonnage, no verdict.
     permit_run = evaluate(reliability_dispatch_scenario(72.0), settings=settings)
     assert permit_run.emissions == [] and permit_run.any_cap_exceeded is None
@@ -670,6 +716,9 @@ def test_the_wired_fleets_are_lima_and_portsmouth_and_each_unwired_permit_states
         limits = read_permit_limits(permit)
         assert isinstance(limits, PermitLimits)
         assert limits.caps and limits.gaps  # a cap on the record, and a stated reason
+    # Fort Wayne's permit in force would evaluate. It is unwired because publishing its air feeds
+    # is a separate review, which its profile says; the formula is not what holds it back.
+    assert read_permit_limits(FORT_WAYNE_2026).gaps == []
 
 
 @pytest.mark.parametrize("slug", ["sandusky", "springfield", "fort-wayne"])

@@ -29,6 +29,10 @@ POLLUTANTS: tuple[Pollutant, ...] = ("NOx", "CO", "PM10", "PM2.5", "SO2", "VOC")
 # engineered around, and the focus of the reconciliation and cap-exceedance check.
 CAPPED_POLLUTANTS: tuple[Pollutant, ...] = ("NOx", "CO")
 
+# Every pollutant a permit's own cap and rate table are read for. Fort Wayne's 2026 permit caps
+# VOC beside NOx and CO (#1450); a permit that states no VOC limit simply yields none.
+PERMIT_LIMIT_POLLUTANTS: tuple[Pollutant, ...] = (*CAPPED_POLLUTANTS, "VOC")
+
 FactorBasis = Literal["ap42", "permit"]
 
 # Engine load regime. A diesel genset's per-hour emissions depend on load: readiness

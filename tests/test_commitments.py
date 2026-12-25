@@ -381,7 +381,7 @@ _VERDICT = re.compile(r"\b(breach\w*|violat\w*|in default|non-?complian\w*|faile
 
 
 def test_at_least_one_ledger_is_committed() -> None:
-    assert "fort-wayne" in _LEDGER_SITES
+    assert {"fort-wayne", "lima"} <= set(_LEDGER_SITES)
 
 
 @pytest.mark.parametrize("site", _LEDGER_SITES)
@@ -455,3 +455,43 @@ def test_fort_wayne_compliance_lists_are_inference_and_never_a_count() -> None:
     # The agreement's own job covenant is measured against nothing the lists print.
     assert rows["TA-JOBS"].actuals == []
     assert rows["TA-JOBS"].comparison.standing == "open"
+
+
+def test_lima_has_four_commitments_three_claims_and_executed_instruments() -> None:
+    ledger = load_ledger("lima", _settings())
+    assert ledger is not None
+    kinds = [row.kind for row in ledger.commitments]
+    assert (kinds.count("commitment"), kinds.count("claim")) == (4, 3)
+    standings = [row.comparison.standing for row in ledger.commitments]
+    assert (standings.count("matched"), standings.count("inference"), standings.count("open")) == (
+        0,
+        1,
+        6,
+    )
+    held = ledger.resolve(load_register(ledger, _settings()))
+    assert {s.held for s in held.values()} == {"executed"}
+    assert [r.id for r in ledger.records] == [
+        "PAAC-MINUTES-2026-02-26",
+        "PAAC-MINUTES-2026-03-30",
+        "PAAC-MINUTES-2026-04-23",
+    ]
+    assert all(r.quantity is None for r in ledger.records)
+
+
+def test_lima_cra_estimates_are_claims_and_roadwork_minutes_are_inference() -> None:
+    ledger = load_ledger("lima", _settings())
+    assert ledger is not None
+    rows = {row.id: row for row in ledger.commitments}
+    for row_id in ("CRA-CAPITAL-INVESTMENT", "CRA-JOBS", "CRA-PAYROLL"):
+        assert rows[row_id].kind == "claim"
+        assert rows[row_id].tag == "reference"
+        assert rows[row_id].comparison.standing == "open"
+    contrib = rows["RDA-COMPANY-CONTRIBUTION"]
+    assert contrib.kind == "commitment"
+    assert contrib.quantity == 14500000
+    assert contrib.actuals == [r.id for r in ledger.records]
+    assert contrib.comparison.standing == "inference"
+    assert contrib.comparison.unit_matches is False
+    assert contrib.comparison.geography_matches is True
+    assert contrib.comparison.period_matches is False
+    assert contrib.comparison.holder

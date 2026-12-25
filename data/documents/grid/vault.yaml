@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-20T21:28:34+00:00'
+  generated_at: '2026-12-25T13:07:48+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 26
-    bytes: 93591796
-    distinct_addresses: 26
+    artifacts: 28
+    bytes: 98859871
+    distinct_addresses: 28
 artifacts:
 - rel: documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
   sha256: bc4de8082ebdcbed674045cce2b10f73de98fc95e6e783c644b1b6372e7e715f
@@ -61,6 +61,16 @@ artifacts:
 - rel: documents/grid/findlay/Rocky Ford 138 kV Station Project Public Notice.pdf
   sha256: ba97d5642f53ac408ff75a605e8e30ba0d86ce6ef7fd21a4547f64ba3888ee81
   bytes: 94018
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/fort-wayne/ord_46097_021925.pdf
+  sha256: b30dff310d647604571a1c21378cd2223effdb90be9a3a4feeb3f930702656f0
+  bytes: 4996194
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/fort-wayne/ord_46276_042926.pdf
+  sha256: 715a2f936e4a86d36dadbe5e1779d1d205892fb17e0f7dae39cd3eab30f92b97
+  bytes: 271881
   media_type: application/pdf
   redistributable: true
 - rel: documents/grid/pjm-202c-2026/doe-order-202-26-32.pdf

@@ -86,6 +86,7 @@ watermark objectstore sync --target local            # → watermark-documents-d
 watermark objectstore sync --target remote            # → watermark-documents (prod)
 watermark objectstore sync --target remote --published   # only what the public site offers: run before a deploy
 watermark objectstore sync --target local --collection recorder   # scope to one collection
+watermark objectstore sync --target remote --paths-from list.txt  # exactly these documents
 ```
 
 Behaviour:
@@ -100,13 +101,41 @@ Behaviour:
 - **Redacted sources are held back** — the original behind a redacted copy
   (`data/site/redactions.yaml`) is never uploaded, to either bucket. A preview deployment serves
   its bucket without consulting the publish gate, so the gate alone would not protect it.
-- **One failure does not stop the run** — a file that will not upload is named at the end and the
-  command exits 1. Run it again: what uploaded is skipped.
-- **LFS-aware** — an unresolved Git-LFS pointer is **reported and skipped**, never
-  uploaded as a 130-byte stub. Run `git lfs pull` first to upload the real bytes.
+- **One failure does not stop the run** — a file that will not upload, or that the vault does not
+  supply, is named at the end and the command exits 1. Run it again: what uploaded is skipped.
+- **Pointers are never uploaded** — an unresolved Git-LFS pointer is **reported and skipped**, not
+  sent as a 130-byte stub. `watermark documents pull` then `watermark documents hydrate` replaces it
+  with the bytes.
+- **`--paths-from`** — one `data/`-relative path per line, such as `documents/oepa/permit.pdf` (a
+  leading `data/` is accepted). It is the form `documents pull` and `documents hydrate` read, so one
+  list serves all three. A path without `documents/`, or a name the catalog does not know, stops the
+  run before anything is sent (exit 2). A named document that does not reach the bucket (a pointer
+  or a held-back original included) is listed, the rest still upload, and the command exits 1. It
+  cannot be combined with `--collection` or `--published`.
 - **Type-stamping** — each object gets its `Content-Type` plus `media_type` /
   `render_class` metadata (from the documents feed, #275), so `/api/doc` serves the right
   type without re-sniffing.
+
+### Clearing a document is not enough: upload it here too
+
+Clearing a document in `data/site/published-documents.yaml` makes the site *offer* it. The download
+works only once the bytes are in this bucket, and pushing them to the
+[vault](artifact-vault.md) does not put them here: the two are separate keyspaces. On 2026-12-25,
+47 newly cleared documents were in the vault and missing from this bucket, and the 18 of them that
+were already deployed returned 404. So, for each batch you clear:
+
+```sh
+watermark objectstore sync --target remote --paths-from list.txt --dry-run
+watermark objectstore sync --target remote --paths-from list.txt
+```
+
+`--published` in place of `--paths-from` uploads everything cleared that the bucket lacks, with no
+list to keep. Either one fetches from the vault what is not on disk.
+
+Upload before the deploy that publishes them:
+[the deploy checks](#before-a-deploy--watermark-objectstore-preflight), and stops at a document that
+is not here. The gate keeps an uploaded document private until
+then, so uploading early exposes nothing on the production site.
 
 ## The dev loop
 

@@ -1,0 +1,194 @@
+# Structured read: IURC Cause No. 46276, the Google / Indiana Michigan Power contract order.
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + page)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source; do NOT assert
+#
+# Source bytes: data/documents/grid/fort-wayne/ (see that directory's filename-map.yaml).
+#
+# HOW TO READ THE TAGS. The order does three different things, and they are kept apart below:
+#   - it FINDS and ORDERS (sections 1, 2, 8 and 9 and the ordering paragraphs, pp. 2, 8-13);
+#   - it SUMMARIZES what witnesses said (sections 4-7, pp. 2-8). "[verified]" on a witness's
+#     statement means only that the order records the witness saying it;
+#   - it describes a Contract the corpus does not hold.
+# NO MEGAWATT FIGURE APPEARS ANYWHERE IN THIS ORDER.
+meta:
+  subject: >-
+    IURC Cause No. 46276: order approving the Google / Indiana Michigan Power customer-specific
+    contract (clean capacity and demand response) for the Fort Wayne data center
+  kind: utility-contract-order
+  site: fort-wayne
+  captured_for: issue 1451 (epic 1262)
+  extracted_at: '2026-12-25'
+  producer:
+    model: claude-opus-5-6
+    run_on: '2026-12-25'
+  method: >-
+    The whole 14-page order was read from its native text layer. Pages 2 and 10-14 were also read
+    as rendered images. No figure is computed.
+  page_convention: PDF pages, counted from 1. Printed page N is PDF page N.
+  sources:
+    primary:
+    - file: data/documents/grid/fort-wayne/ord_46276_042926.pdf
+
+docket:
+  tag: '[verified]'
+  agency: Indiana Utility Regulatory Commission
+  cause_number: '46276'
+  petitioner: Indiana Michigan Power Company (I&M), a subsidiary of American Electric Power
+  petition_filed: '2025-07-30'
+  hearing: '2025-12-01'
+  approved: '2026-04-29'
+  effective: on and after the date of approval
+  vote: Deig, Veleta and Ziegner concur; Zay absent; Swinger not participating
+  other_parties:
+  - Indiana Office of Utility Consumer Counselor (OUCC)
+  - Citizens Action Coalition of Indiana, Inc. (CAC)
+  source: pp. 1, 13, 14
+
+campus:
+  tag: '[verified]'
+  source: p. 2 (section 2, the Commission's own characterization)
+  statement: >-
+    "In April 2024, Google announced its initial investment of $2 billion for a data center in Fort
+    Wayne, Indiana, within I&M's service territory. I&M energized Google's site in November, 2024;
+    Google has begun operation and continues to develop its Fort Wayne site consistent with its
+    contractual agreements with I&M."
+  energized: 2024-11
+  not_the_same_as_going_live: >-
+    Energization is when I&M connected power. The facility file carries a press-reported Phase I
+    operational date of 2025-12-11. The order gives no date for the start of operation, so the two do
+    not conflict.
+  names_the_order_does_not_use:
+    tag: '[verified]'
+    statement: >-
+      The order does not mention "Hatchworks", "Project Zodiac" or a street address. It says Google
+      contracts "through a special purpose entity" (p. 1) whose identity is under seal (p. 11). Tying
+      that entity to Hatchworks LLC, the IDEM permittee, is not supported by this order.
+
+contract:
+  held: false
+  held_note: >-
+    Only the order's description is held. The order names three versions in the docket: CRL-1 (public),
+    CRL-1C (confidential) and CRL-1R, "an updated version of the Contract with additional information
+    unredacted" filed with I&M's rebuttal (pp. 2, 7). CRL-1R is the one to read next.
+  tariff:
+    tag: '[verified]'
+    statement: >-
+      Two witnesses are recorded as saying that Google takes service under I&M's Tariff I.P., will
+      continue to, and that the Contract does not change how its demand charges are billed.
+    source: p. 3 (I&M, Loveman); p. 4 (OUCC, Lantrip)
+    see_also: data/extracted/grid/fort-wayne/iurc-46097-tariff-ip-large-load.yaml
+  clean_capacity_arrangement:
+    tag: '[verified]'
+    what: >-
+      Google transfers accredited generating capacity to I&M through PJM's Capacity Exchange System,
+      for I&M to use in its PJM Fixed Resource Requirement plan. I&M may approve or deny each resource
+      or ask for more information.
+    source: pp. 2-3 (testimony); pp. 9-10 (findings)
+    amount: null        # under seal; see `under_seal`
+  demand_response:
+    tag: '[verified]'
+    what: >-
+      Two parts. One is a program tailored to Google: a specified amount of interruptible load that
+      I&M may call on, with notice requirements, interruption limits and compliance standards, starting
+      in a designated PJM delivery year. The other is a PJM emergency demand-response offering that
+      begins when the Contract does. Google may not join third-party demand-response programs while
+      under the Contract.
+    source: pp. 3-5 (testimony); p. 10 (findings)
+    amount: null        # under seal; see `under_seal`
+    not_stated: >-
+      The order does not say which workloads are curtailed. "Machine-learning workloads" is the press
+      account, not the order's.
+    scale_per_cac: >-
+      CAC's witness testified that the curtailment requirement "represents only a small percentage of
+      the facility's total load, leaving a substantial net increase to I&M's peak even during DR
+      events" (p. 6). That is one party's testimony, given with access to the sealed terms. The
+      Commission did not adopt or dispute the proportion.
+
+who_pays:
+  tag: '[verified]'
+  risk_on_google: >-
+    The Commission found that "Google, not I&M's other retail customers, bears all incremental costs
+    and risks associated with the CCA" (p. 10), including capacity shortfalls and PJM non-performance
+    penalties, and that Google must provide security or performance assurance.
+  credits_recovered_from_customers: >-
+    Google is paid for both parts in bill credits. I&M's witness testified that the CCA costs and the
+    demand-response credits are recovered through its Resource Adequacy Rider, with the non-wholesale
+    part of the CCA costs assigned to Indiana, because the commitments reduce costs "for all Indiana
+    retail customers" (p. 3). The Commission approved "I&M's requested accounting and ratemaking
+    treatment" (p. 13, ordering paragraph 2).
+  no_rate_impact_figure: >-
+    CAC's witness testified that I&M declined to provide a ratepayer impact analysis and that, without
+    one, it cannot be determined whether the credits exceed, match or fall below the avoided costs
+    (p. 5). I&M did not agree to perform the cost-benefit analysis the OUCC described (p. 7). The
+    Commission approved the Contract and found its cost allocation reasonably protects other customers
+    (p. 10). It ordered workpapers in future rider filings (p. 13, paragraph 3). The order states no
+    dollar effect on rates in either direction.
+
+# --- The part that is still being decided -----------------------------------------------------------
+under_seal:
+  tag: '[verified]'
+  status: sealed on a preliminary basis; the final ruling was sent to a new subdocket
+  subdocket: 46276 S1
+  items:
+  - size of the customer load
+  - duration of the Contract
+  - bill credit calculation
+  - scale of the CCA commitment
+  - event performance
+  - identity of the counterparty (a special purpose entity)
+  - definition of "clean capacity"
+  - >-
+    any details of the demand response obligations, such as the services being offered and the amount
+    of load reduction potential
+  commission_on_the_claim:
+  - quote: >-
+      General contract terms like those in dispute here typically fail to qualify for trade secret
+      protection because they are readily ascertainable through other means, lack independent economic
+      value from secrecy, and disclosure serves the public interest in promoting competition and
+      regulatory transparency.
+    page: 11
+  - quote: >-
+      With I&M's broad claims of confidentiality in this Cause and few details and specifics as to why
+      confidential treatment is needed, we struggle to accept I&M's arguments supporting a finding of
+      confidentiality, particularly when state law requires the Commission to err on the side of
+      transparency.
+    page: 13
+  what_was_decided: >-
+    Nothing final. The information stays confidential "pending the resolution of the subdocket"
+    (p. 13, paragraph 5). The Commission's skepticism is not a ruling that the terms must be released.
+  source: pp. 11-13; ordering paragraphs 4 and 5
+  since_the_order:
+    tag: '[reference]'
+    statement: >-
+      The subdocket was still active in October 2026. The Commission's weekly filings report for
+      2026-10-10 through 2026-10-16 lists newspaper publisher's claims in 46276 S1 on 2026-10-10 and a
+      "Notice of Confidential Information" from I&M on 2026-10-13. Neither filing has been read.
+    url: https://www.in.gov/iurc/files/Weekly%20Filings%20Report%2010.12.26-10.16.26.pdf
+    read_at: '2026-12-25'
+  outcome:
+    tag: '[open]'
+    statement: No ruling in 46276 S1 is held. Whether one has been issued is not established.
+
+orders:
+  tag: '[verified]'
+  source: p. 13
+  paragraphs:
+  - The Contract is approved under Ind. Code 8-1-2-24 and -25, as modified by the order.
+  - I&M's requested accounting and ratemaking treatment is approved.
+  - I&M must provide workpapers in future Resource Adequacy Rider filings supporting CCA costs and demand-response activity.
+  - Subdocket 46276 S1 is created to decide what stays confidential.
+  - Information I&M designated confidential stays confidential until the subdocket is resolved.
+  - The order takes effect on approval.
+  also_found: >-
+    Material amendments to the Contract must come back to the Commission for approval; non-material
+    conforming ones are filed as compliance filings (p. 11). The Commission declined CAC's request to
+    require demand response from other new large loads, as outside the case (p. 11).
+
+limitations:
+- The campus's load is not stated here. This order does not ground, narrow or test the site's modeled IT load.
+- The Contract, the testimony and the exhibits are not held.
+- What Google is credited, and what that costs or saves other customers, is not in the public order.
