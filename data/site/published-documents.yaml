@@ -606,6 +606,23 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
 #   globs: []
 #   collections: []
 withhold:
+  globs:
+    # The nine Aligned NEO01 water instruments, `oepa/sandusky/water/` (#2370, filed 2026-12-25).
+    # Cleared boundary (the `oepa` collection's standing auto-publish rule), carved back out because the
+    # operator approved vaulting them and has not yet decided whether to publish them.
+    #
+    # Screened over all 66 pages, text layer or OCR plus page images: business contacts only (names,
+    # work e-mail and telephone of applicant staff, engineers and agency staff). No home address, no
+    # resident comment. Two points for whoever decides:
+    #   · some applicant contacts' telephone numbers may be personal mobiles (edoc-2831261, -3875578,
+    #     -4058132, -4292822);
+    #   · edoc-4292822.pdf p. 16 is a pump vendor's drawing marked proprietary and confidential.
+    # Ohio EPA serves these exact files on its own portal. Clearing them is a delete here plus
+    # `watermark passages`.
+    # review: PENDING — withheld until the operator confirms or reverses.
+    # ⚠️ A wildcard belongs HERE, under `globs:`. Under `documents:` it is an exact rel, matches nothing,
+    # and the files publish.
+    - 'oepa/sandusky/water/*'
   documents:
     # Hancock County's 2026 Directory of Officials. Cleared boundary (the `findlay`
     # collection), carved back out: 17 pages listing every county office and all 18 townships'

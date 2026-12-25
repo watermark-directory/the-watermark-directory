@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-24T18:44:27+00:00'
+  generated_at: '2026-12-25T15:27:36+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 351
-    bytes: 1814872760
-    distinct_addresses: 343
+    artifacts: 360
+    bytes: 1835965299
+    distinct_addresses: 352
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -915,6 +915,51 @@ artifacts:
 - rel: documents/oepa/sandusky/air/edoc-3351564.pdf
   sha256: 2474a26544b8ad6d99fd6b70799307850037047f974d8bd88ad8de7dbdeecd02
   bytes: 17368524
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-2831261.pdf
+  sha256: 1c035ab40246459798fd375c2661013e63b79e324f29b853ef111e5426e05c97
+  bytes: 9980
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-3875578.pdf
+  sha256: ca0a703ef55351d1a38b630681eed1e3aa33870e863b36e2f010fd76804f46b7
+  bytes: 103485
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-3875587.pdf
+  sha256: 8ed8a1778257b355cc0df49eb337347b51c01e040f45d98c01f42bab1901afca
+  bytes: 2074021
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-3881293.pdf
+  sha256: 2a336d8e9e7f2ee3e31cba4cbc46545909672e94e06ea4a08ff0ceafcba6762a
+  bytes: 139870
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-4058132.pdf
+  sha256: d03200c096594cf1d38570ab53e92980942abb524bcd0ad0b36d6d35ec458fb0
+  bytes: 8882
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-4060600.pdf
+  sha256: 1d134b873eeebe60da24c5aff9375546db3136b6628b9448e6e8295576bfa666
+  bytes: 382300
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-4124848.pdf
+  sha256: 541cd6e5a20d9371e1a727730e338dab0b2b74f5837139d36f0982d7c89c38a6
+  bytes: 1221091
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-4277524.pdf
+  sha256: 9669975951387db47694fcb6dbec748fe67027ec6dc5f4d435c26953a0b5dcd7
+  bytes: 1125439
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/sandusky/water/edoc-4292822.pdf
+  sha256: c3720be2b33cfc7dfcc9dbd32cba82c108c254c4d4f13ded006f52c57ee7d95f
+  bytes: 16027471
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/sidney/1PD00009.c43b66fd.pdf

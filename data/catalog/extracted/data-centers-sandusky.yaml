@@ -29,6 +29,9 @@ notes: >-
   township's water (Erie County) and zoning (I-2) answers; the ~282 MW gas-engine figure is
   withdrawn to [open] as unattributed. 2026-12-20 (#1377): Ohio EPA's final air PTI P0137086
   (186 emergency diesel generators, 182 x 3000 ekW) is read and filed — see
-  sandusky-aligned-air — and the P0134570 note is corrected (a New Albany permit). Press and party
+  sandusky-aligned-air — and the P0134570 note is corrected (a New Albany permit). 2026-12-25 (#2370): the nine Ohio EPA
+  water instruments the register cites are filed under data/documents/oepa/sandusky/water/, each
+  matching its 2026-12-20 sha256 pin, and the approved plan set's water connections and pump design
+  flow are read. Press and party
   self-reports are [reference]; [verified] only for instruments read — see the register's Sources
   and "Instruments to pull".

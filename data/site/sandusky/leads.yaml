@@ -45,12 +45,13 @@ leads:
     plant, and the 2026-12-20 portal search found no process or cooling-water discharge
     authorization (a floor, not an enumeration). That fits the company's
     "closed-loop" cooling statement but does not prove it: sanitary flow is not water drawn or
-    evaporated. The instruments that would answer are an Erie County water service agreement or tap
+    evaporated. The civil plans Ohio EPA stamped in July 2025 draw a 4-inch domestic water service and
+    a separate 10-inch fire line for the first building, and state no volume. The instruments that would answer are an Erie County water service agreement or tap
     record, and any Ohio EPA drinking-water or well filing the wetland permits' Part II.G anticipates
     "in the event the facility proposes to purchase water, or plans to install wells or a surface
     water intake." The same application gives the plant's flow as 13 MGD now and 13.29 MGD with the
     project, a 0.29 MGD step the 0.0079 MGD design flow does not explain.
-  source: data/extracted/sandusky/data-centers.md §4 (Supply; Wastewater — DSWPTI-251011); tracked in #1384
+  source: data/extracted/sandusky/data-centers.md §4 (Supply; Wastewater — DSWPTI-251011, DSWPTI-250335); tracked in #1384
 - id: TITLE-DEED
   kind: question
   status: unanswered

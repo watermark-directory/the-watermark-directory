@@ -247,6 +247,15 @@ def test_load_publish_allowlist_parses_withhold(tmp_path: Path) -> None:
     assert not al2.is_published("aedg/cbi.pdf")
 
 
+def test_the_committed_policy_lists_no_wildcard_as_an_exact_document() -> None:
+    # `documents:` is matched exactly, so a wildcard there matches nothing. Under `withhold:` that
+    # fails OPEN: the files publish and the rule still reads as if it held them (#2370).
+    policy = Path(__file__).resolve().parents[1] / "data/site/published-documents.yaml"
+    al = load_publish_allowlist(policy)
+    for scope in (al.withhold.documents, al.documents):
+        assert [rel for rel in scope if any(c in rel for c in "*?[")] == []
+
+
 def test_load_publish_allowlist_warns_on_scalar_withhold(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
