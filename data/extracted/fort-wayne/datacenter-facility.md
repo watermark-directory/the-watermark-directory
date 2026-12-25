@@ -118,6 +118,12 @@ electrical per unit, then the network's one-spare-unit convention.
   `[verified]` The capital plan behind it is not held, so campus work in it cannot be ruled out. `[open]`
 - **The City says Google is paying** all of the $14 million East Transmission Main. It says a tank worth
   more than $12 million costs existing ratepayers nothing. `[reference]` No funding agreement is held.
+- **The state approved the tank on 2026-01-28** (permit WS-13024): 2,000,000 gallons, at 5119 Adams Center
+  Road. The City planned to start on 2026-02-12 and finish by 2027-05-28. `[verified]` The permit names the
+  City's filtration plant and does not mention Google, a cost or a payer. The size is storage, not use. See
+  [`ws-13024.idem.yaml`](../idem/fort-wayne/ws-13024.idem.yaml).
+- **EMH&T submitted the tank's plans**, and was also Hatchworks' agent on the Phase 3 wetland and stream
+  certification. `[verified]` Who hired the firm for the tank is not stated. `[open]`
 
 ## 7. Follow-up extraction targets (corpus-grounding) `[open]`
 
@@ -131,7 +137,8 @@ To move these facts from `[reference]`/press to corpus `[verified]` and to popul
    and the recorded deed into Hatchworks, Allen County Document Number 2024002585.
 4. **IDEM §401 / wetland permits** (Phases I–III) + the mitigation-bank record — the receiving-water /
    stormwater dimension.
-5. **Water** — the 46311 compliance filing of 2026-07-10, and the City's water service and funding agreements.
+5. **Water** — the 46311 compliance filing of 2026-07-10, the City's water service and funding agreements, and
+   the tank's application and plans (WS-13024), which are not in the state's online file.
 6. Local **rezoning** record for the Tillman/Adams Center & Paulding parcels (also unblocks the #362
    site footprint + SSURGO/GIS work).
 

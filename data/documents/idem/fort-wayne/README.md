@@ -2,13 +2,15 @@
 
 Indiana Department of Environmental Management (IDEM) source documents for the Fort Wayne
 (Allen County) watershed point. The first non-Ohio jurisdiction in the corpus; `idem/` is
-the Indiana peer of `oepa/`, scoped per site (`idem/<site>/`). Two subjects live here:
+the Indiana peer of `oepa/`, scoped per site (`idem/<site>/`). Three subjects live here:
 
 1. **Hatchworks LLC / Project Zodiac** — Google's data-center campus air permits (Office of
    Air Quality) and the Phase 3 §401 Water Quality Certification (Office of Water Quality),
    7510 Zodiac Way, Fort Wayne, IN 46816.
 2. **City of Fort Wayne P.L. Brunner Water Pollution Control Plant** — the municipal WWTP's
    NPDES discharge permit (IN0032191), the receiving-water record (#1453).
+3. **City of Fort Wayne Three Rivers Filtration Plant** — the drinking-water construction permit for the
+   Adams Center Road water tank (WS-13024, #1454).
 
 This is **raw, immutable, LFS-tracked source evidence** (chain of custody). Files keep
 their AS-RECEIVED IDEM portal names (permit/document number + a stage suffix — `f` final,
@@ -98,3 +100,17 @@ implemented 2025; Final Post-Construction Monitoring Report still owed).
   profiles do not cover them.
 - A stray file in the source drop (`23665f.pdf` = Keller Crescent Company, Indianapolis) was
   **not** ingested; it is an unrelated facility. The exclusion is recorded in `filename-map.yaml`.
+
+### Drinking-water construction permit WS-13024 (the Adams Center Road tank, #1454)
+
+IDEM Office of Water Quality, Drinking Water Branch, from the state's
+[Virtual File Cabinet](https://vfc.idem.in.gov/DocumentSearch.aspx) (water system 5202020, AI ID 110083).
+The permittee is the City's filtration plant. None of the four files names Google, Hatchworks, a cost or a
+payer. The application and plans are not in the state's file under this permit.
+
+| File | Stage | Date | Pages |
+|---|---|---|---|
+| `83931679.pdf` | **Permit, issued** | 2026-01-28 | 6 |
+| `83948603.pdf` | The City's start-up e-mail | 2026-01-29 | 1 |
+| `83905683.pdf` | IDEM letter to the Mayor: application received | 2025-12-16 | 1 |
+| `83931684.pdf` | Public notice | 2025-12-16 | 1 |

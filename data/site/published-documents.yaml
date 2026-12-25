@@ -590,6 +590,17 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
   - fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf
   - fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
   - fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf
+  # Indiana's drinking-water construction permit WS-13024 for the City's Adams Center Road tank
+  # (#1454), four files the state serves from its own Virtual File Cabinet. All nine pages were read;
+  # three files are scans, read as page images. None carries an SSN, tax ID, date of birth, account
+  # number or home address. Present: work contacts of City, state and engineering staff (addresses,
+  # e-mail, office lines, and the on-site contact's number in 83948603.pdf), and signatures of a state
+  # official. Work contacts were pointed out to the owner, who cleared all four with them included.
+  # review: { by: claude-opus-5-6 for goedelsoup, date: 2026-12-25, result: publish, basis: public-agency-record }
+  - idem/fort-wayne/83931679.pdf
+  - idem/fort-wayne/83948603.pdf
+  - idem/fort-wayne/83905683.pdf
+  - idem/fort-wayne/83931684.pdf
   # Ohio EPA Permit-to-Install P0138965 ("Bistrozzi LLC Data Center") — public agency record,
   # no private PII. Was previously public only via the sliced air-permit exhibit's source
   # auto-include (#1301 closed that path); kept public here as an explicit, reviewed entry.
