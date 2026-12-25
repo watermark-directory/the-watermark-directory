@@ -5,13 +5,28 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-25T16:07:39+00:00'
+  generated_at: '2026-12-25T16:55:29+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 19
-    bytes: 23365094
-    distinct_addresses: 19
+    artifacts: 23
+    bytes: 24356813
+    distinct_addresses: 23
 artifacts:
+- rel: documents/fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf
+  sha256: 9981b4fe9e0a015a7b8a5d154e466aa8a29feb0ae1aab9eb590b7b272d11ec94
+  bytes: 136311
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
+  sha256: 5d4cd749248769ac5ca4039db28562223335e367f8777bfce89536d3ee5891df
+  bytes: 310759
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf
+  sha256: a5d342457e4b6f169e5ba8ed323c4bd9336b80d7d7190f0dbb02d833459bc276
+  bytes: 164837
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/fort-wayne/common-council/2023-12-08/R-23-12-01.pdf
   sha256: 46e8802889a95e4169f1a4b9b0f29f640f38ae19f20db12e5a7e772e1ffd2acd
   bytes: 3434552
@@ -105,5 +120,10 @@ artifacts:
 - rel: documents/fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf
   sha256: c7e8378805a22dcd23e27757e32873d4cdc97ec1332bd458a4ab213966c6445b
   bytes: 96069
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/fort-wayne/iurc/ord_46311_061726.pdf
+  sha256: a2eeb9e74b83049d5f3d998568c4d9685fda50a7438aca735dc2ca8d2e0c9bed
+  bytes: 379812
   media_type: application/pdf
   redistributable: true

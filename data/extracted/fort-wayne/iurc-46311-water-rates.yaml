@@ -1,0 +1,209 @@
+# Structured read: IURC Cause No. 46311, Fort Wayne's water rate and debt order.
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + page)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source; do NOT assert
+#
+# HOW TO READ THE TAGS. The order FINDS and ORDERS in sections 6-7 and the ordering paragraphs
+# (pp. 19-25). In section 5 (pp. 2-19) it SUMMARIZES testimony. "[verified]" on a witness's statement
+# means only that the order records the witness saying it.
+#
+# THE ORDER STATES NO WATER VOLUME FOR THE DATA CENTER, and it never names Google.
+meta:
+  subject: >-
+    IURC Cause No. 46311: order approving Fort Wayne's water rate increase and debt, and sealing the
+    data center's water use
+  kind: utility-rate-order
+  site: fort-wayne
+  captured_for: issue 1454 (epic 1262)
+  extracted_at: '2026-12-25'
+  producer:
+    model: claude-opus-5-6
+    run_on: '2026-12-25'
+  method: >-
+    The whole 25-page order was read from its native text layer. Pages 8, 21, 23 and 24 were also read
+    as rendered images. Computed figures are labelled [inference] and show the arithmetic.
+  page_convention: PDF pages, counted from 1. Printed page N is PDF page N.
+  sources:
+    primary:
+    - file: data/documents/fort-wayne/iurc/ord_46311_061726.pdf
+
+docket:
+  tag: '[verified]'
+  agency: Indiana Utility Regulatory Commission
+  cause_number: '46311'
+  petitioner: City of Fort Wayne, Indiana (its municipal water utility)
+  petition_filed: '2025-10-17'
+  field_hearing: '2025-12-17'
+  settlement_filed: '2026-02-25'
+  evidentiary_hearing: '2026-03-18'
+  approved: '2026-06-17'
+  effective: on and after the date of approval
+  vote: Zay, Deig, Veleta and Ziegner concur; Swinger not participating
+  other_parties:
+  - Indiana Office of Utility Consumer Counselor (OUCC)
+  source: pp. 1, 25
+
+data_center:
+  what_the_order_calls_it:
+    tag: '[verified]'
+    statement: >-
+      "a new data center facility" (p. 8), and "a global technology company's data center" (p. 23).
+  is_it_google:
+    tag: '[inference]'
+    statement: >-
+      This is the Google campus. The order does not name it. City Utilities' own fact sheets describe
+      Google as the data-center developer it is building water works for
+      (city-utilities-fact-sheets.yaml), and no other data center of that kind is in this site's record.
+  usage_was_estimated:
+    tag: '[verified]'
+    source: p. 8 (testimony of Andrew G. Schipper, the utility's Manager of Water Engineering)
+    statement: >-
+      The utility gave its rate consultant "initial estimates of potential revenue for this new
+      customer for the years 2025–2028". Usage had to be estimated because there was no metering
+      history, and the facility was "currently paying the minimum flow charge".
+    as_of: >-
+      The direct testimony was filed on 2025-10-17 and corrected on 2025-12-29 (p. 1). It does not
+      describe use since then.
+  built_into_the_rates:
+    tag: '[verified]'
+    source: pp. 8, 13, 16
+    statement: >-
+      The estimated revenue was incorporated in the rate report (p. 8). The study's annual sales
+      include "the estimated sales for a new inside industrial customer expected to connect to the
+      system" (p. 13), and the 2027 study adds "usage from a new large volume customer" (p. 16).
+    same_customer:
+      tag: '[inference]'
+      statement: Those two unnamed customers are probably the data center. The order does not say so.
+  volume:
+    tag: '[open]'
+    statement: >-
+      Not stated. An estimate exists in the Commission's file, under seal. See `under_seal`.
+
+under_seal:
+  tag: '[verified]'
+  status: sealed as trade secret by final order
+  source: pp. 22-25; ordering paragraph 5
+  whose_information: >-
+    The utility's witness, Mitchell Eschweiler, testified that the sealed information "relates to two
+    specific customers of the Utility: General Motors and a global technology company's data center"
+    (p. 23).
+  who_asked: >-
+    The City. It moved for protection when it filed the case (p. 1). Its witness said a "prior order"
+    and "contractual obligations" require it to keep the information from the public; the order notes
+    that "the specific contract or order providing this requirement was not disclosed" (p. 23).
+  items:
+  - details and summaries of bills, rates, revenues and changes for specific corporate customers, and some totals
+  - >-
+    a category of customers in the revenue requirement totaling 3.27%, or $2,213,917 of $67,692,570.
+    The order does not say which customers these are.
+  - the increase in usage from an anticipated new large volume customer
+  - a customer name in the description of operating revenues and contract industrial rates
+  - workpaper information on large load customers' use and bills
+  commission_on_the_claim:
+  - quote: >-
+      This public comment points to a larger issue facing the Commission on the tradeoff between the
+      potential economic value of secrecy for large volume customers' rate and usage data and the data
+      needs for public accountability.
+    page: 23
+  - quote: >-
+      Indeed, these data suggest to the Commission that the Settlement Agreement does not contain
+      inequities hidden behind a veil of confidentiality; the percentages of changes applicable to
+      these customers do not deviate significantly from the percentages applicable to other categories
+      of those receiving utility services from the Utility.
+    page: 24
+  ordered_released:
+    tag: '[verified]'
+    source: pp. 23-25; ordering paragraph 5
+    statement: >-
+      Nine percentages in Petitioner's Exhibit 13 are not trade secrets. The City must publish them in
+      a compliance filing or re-file the exhibit without those redactions. They are percentage changes
+      in revenue and rates and variances from cost of service, not water volumes.
+    exhibit_13_pages: [55, 55, 59, 78, 78, 82, 101, 101, 105]
+  since_the_order:
+    tag: '[reference]'
+    statement: >-
+      The Commission's weekly filing lists show the City filing a "Notice of Submission of Tariff" on
+      2026-06-22 and a "Compliance Filing" on 2026-07-10 in this cause. Neither has been read, so
+      whether the nine percentages were published is [open].
+    urls:
+    - https://secure.in.gov/iurc/files/Weekly-Filings-List-6.22.26-6.26.26.pdf
+    - https://secure.in.gov/iurc/files/Weekly-Filings-List-07.06.26-07.10.26.pdf
+    read_at: '2026-12-25'
+
+rates:
+  tag: '[verified]'
+  source: pp. 20-21, 24
+  total_increase_usd_per_year: 10338500
+  total_increase: about 15.75% over current revenues
+  phases:
+  - {phase: I, increase_usd: 3225000, percent: 5, effective: on the order}
+  - {phase: II, increase_usd: 3454800, percent: 5, effective: twelve months after Phase I}
+  - {phase: III, increase_usd: 3658700, percent: 5, effective: twelve months after Phase II}
+  customer_growth_revenue:
+    tag: '[verified]'
+    source: p. 21 (table)
+    usd: {phase_1: 900000, phase_2: 2250000, phase_3: 2880000}
+    caution: >-
+      The table does not say whose growth this is. The data center's estimated revenue may be part of
+      it, or all of it. This is not a bill, and it is not converted to a water volume here.
+
+debt:
+  tag: '[verified]'
+  source: pp. 8-9, 22, 24-25
+  authority_usd: 70862000
+  interest_cap_percent: 7
+  expires: '2029-01-01'
+  capital_plan_2025_2028:
+    total_usd: 158880000
+    bonds_usd: 69580000
+    replacement_allowance_usd: 54732700
+    other_non_rate_sources_usd: 9370000
+    unfunded_usd: 25197300
+  what_it_pays_for: >-
+    Mostly replacing and repairing older assets: 42 miles of water main, about 1,000 lead service
+    lines a year, filters, a lime feed system and painting four tanks (pp. 5-7).
+
+campus_works_in_the_rate_base:
+  what_the_order_shows:
+    tag: '[verified]'
+    statement: >-
+      The order names no project for the data center among those it describes. The Adams Center Road
+      tank and the East Transmission Main are not mentioned.
+  what_it_does_not_settle:
+    tag: '[open]'
+    statement: >-
+      Whether the City's capital plan contains any campus work. The plan is not held, and the order
+      does not itemize it. It also does not say what the $9,370,000 of "other non-rate revenue
+      sources" is.
+
+system:
+  tag: '[verified]'
+  source: pp. 2-3, 14
+  customers: about 108,172 (the Commission, p. 2) or 108,712 (testimony, same page)
+  treatment_plant: Three Rivers Filtration Plant, design capacity 72 million gallons per day
+  source_water: >-
+    St. Joseph River, with the Cedarville, St. Joseph River Dam and Hurshtown reservoirs
+  average_day_demand_cubic_feet: 3484330
+  maximum_day_demand_cubic_feet: 7393660
+  converted:
+    tag: '[inference]'
+    average_day_mgd: 26.06
+    maximum_day_mgd: 55.31
+    arithmetic: cubic feet per day x 7.48052 gallons per cubic foot, rounded
+  caution: >-
+    These are demand figures from the rate study, built on billed sales for 2023 with estimates added
+    for new customers. They are not plant output, so they are not set against the 72 million gallon
+    capacity here.
+
+discrepancies:
+- >-
+  The settlement text and some testimony print the Phase I increase as $3,255,000. The Commission
+  treated that as a typographical error and approved $3,225,000 (p. 20).
+- The maximum hour demand is printed "12,094,6808 cubic feet per day" (p. 14), which is not a readable number.
+
+limitations:
+- The campus's water use is not stated here. This order does not ground, narrow or test any modeled draw.
+- The settlement, testimony, exhibits, capital plan and rate study are not held.

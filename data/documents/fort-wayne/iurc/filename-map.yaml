@@ -1,0 +1,29 @@
+# Capture / alias manifest: Fort Wayne's water rate case, issue #1454 (epic #1262).
+#
+# Raw bytes are never edited and the file keeps the name the server gave it (the last URL segment).
+# `content_verified` is read from the document (the "APPROVED:" line), never from the URL.
+meta:
+  subject: IURC Cause No. 46311, Fort Wayne's municipal water rates and long-term debt
+  collection: fort-wayne/iurc/
+  captured_by: issue #1454 (the campus water thread), epic #1262
+  generated_at: '2026-12-25'
+  policy: non-destructive, as-served bytes under as-served filenames.
+
+documents:
+- filename: ord_46311_061726.pdf
+  canonical: iurc-46311-order-fort-wayne-water-rates-2026-06-17.pdf
+  title: Order of the Commission, Cause No. 46311, approved June 17, 2026
+  issuer: Indiana Utility Regulatory Commission
+  source_url: https://www.in.gov/iurc/files/ord_46311_061726.pdf
+  sha256: a2eeb9e74b83049d5f3d998568c4d9685fda50a7438aca735dc2ca8d2e0c9bed
+  bytes: 379812
+  content_type: application/pdf
+  pages: 25
+  fetched_at: '2026-12-25'
+  content_verified: '2026-06-17'   # p. 1 caption and p. 25 certification: "APPROVED: JUN 17 2026"
+  evidence: native_text; pp. 8, 21, 23 and 24 checked against the rendered pages
+  status: downloaded
+  page_map: printed page N is PDF page N throughout.
+  note: >-
+    The settlement agreement, testimony, exhibits, capital plan and rate study the order describes
+    are not in this file.

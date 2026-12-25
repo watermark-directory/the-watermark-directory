@@ -1185,8 +1185,11 @@ related_instruments:
         additional costs for culvert replacement design.
       source_page: "p. 9"
     after_the_vote: >-
-      [open] — no document held says whether the culvert was built, or who paid. Press reports the
-      developer declined the reimbursement [reference].
+      [reference] — City Utilities' fact sheet, whose PDF was created on 2026-01-30, says the culvert
+      was replaced and that "Google ultimately chose to pay the full cost", so that the City had no
+      need "to seek reimbursement approval from City Council". It does not mention the vote of
+      2026-01-13 (city-utilities-fact-sheets.yaml). No record of the payment or the date of the work is
+      held [open].
 
 # =============================================================================================
 # WHAT THE RECORD SAYS ABOUT COST AND COMPLIANCE — one staff estimate, and three lists of names.
@@ -1436,7 +1439,8 @@ discrepancies:
       The contract says the City's $197,986.20 buys capacity "beyond the Contributor's
       requirements" that the City asked for. The memorandum rests the work on a deteriorating
       culvert and a road widening. These are different reasons for the public share, and may both
-      hold.
+      hold. The City's later fact sheet says both that the need "existed independently of the data
+      center project" and that the culvert had to be replaced to support Google's road work.
 
 image_verification:
   note: >-
@@ -1533,7 +1537,9 @@ open_items:
     file on time (R-24-06-10, R-25-06-11, R-26-06-29).
     Hatchworks is absent
     from the 2024 compliant list, and whether it is on either of the other two for 2024 is not known.
-  - "Whether the Adams Center Road culvert was built after Council rejected the contract, and who paid."
+  - >-
+    Any record of when the Adams Center Road culvert was replaced and of Google's payment for it. The
+    City's fact sheet is the only source held for either.
   - >-
     Hatchworks' CF-1 forms for 2025 and 2026, its annual performance reports, and the City's
     record of supplemental payments.

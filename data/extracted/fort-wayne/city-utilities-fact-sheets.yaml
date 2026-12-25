@@ -1,0 +1,79 @@
+# Structured read: three Fort Wayne City Utilities question-and-answer sheets, early 2026.
+#
+# These are the City's own public-information sheets. They are undated, unsigned and cite nothing, so
+# every statement from them is [reference]: it shows what the City says, not that it is so. No
+# agreement, invoice or payment record behind them is held.
+meta:
+  subject: City Utilities' fact sheets on the Adams Center Road culvert and the East Transmission Main
+  kind: utility-fact-sheets
+  site: fort-wayne
+  captured_for: issue 1454 (epic 1262)
+  extracted_at: '2026-12-25'
+  producer:
+    model: claude-opus-5-6
+    run_on: '2026-12-25'
+  method: All seven pages were read from the native text layer and as rendered images.
+  page_convention: PDF pages, counted from 1. Printed page N is PDF page N.
+  sources:
+    reference:
+    - file: data/documents/fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf
+    - file: data/documents/fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf
+    - file: data/documents/fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf
+
+culvert:
+  tag: '[reference]'
+  source: FAQ-Adams-Center-Culvert-1-30-26.pdf, pp. 1-2 (PDF created 2026-01-30)
+  was_it_replaced: >-
+    Yes, in the sheet's words: it asks "why was it replaced?" of a 66-inch stormwater culvert the
+    utility owns. It gives no date for the work.
+  who_paid: >-
+    "Google ultimately chose to pay the full cost of replacing City Utilities' failing culvert,
+    eliminating the need for City Utilities to seek reimbursement approval from City Council."
+  whose_need: >-
+    The sheet says the need "existed independently of the data center project". It also says Google
+    approached the City about widening the road and extending the culvert for its access drive, and that
+    the City said the existing culvert "would need to be replaced to safely support that work".
+  against_the_council_record:
+    tag: '[verified]'
+    source: S-25-11-38.pdf and 01-13-26 Minutes.pdf, p. 3 (incentive-instruments.yaml, CULVERT-CONTRACT-2025)
+    statement: >-
+      The City did seek Council's approval to pay Hatchworks $197,986.20, and Council refused 9-0 on
+      2026-01-13. The sheet does not mention that vote.
+
+transmission_main:
+  tag: '[reference]'
+  source: FAQ-East-Transmission-Main-Jan-2026.pdf, pp. 1-3 (PDF created 2026-01-28)
+  who_pays: >-
+    "Google is paying 100 percent of the $14 million in construction costs for the East Transmission
+    Main."
+  cost_usd: 14000000
+  owner_after: City Utilities
+  running_costs: >-
+    The sheet says water-rate revenue pays for operating, maintaining and replacing public water
+    infrastructure, and that large users "pay significantly more toward the operational costs".
+  source_water: The Three Rivers Filtration Plant. The main "does not introduce a new water source".
+  volume: null      # the sheet states no capacity, diameter or volume for this main
+
+water_tank:
+  tag: '[reference]'
+  source: FAQ-East-Transmission-Main-Jan-2026.pdf, p. 3
+  statement: >-
+    One paragraph of the main's sheet describes a tank instead, apparently carried over from another
+    sheet: "a major long-term public asset valued at more than $12 million", owned and run by City
+    Utilities and "constructed at no cost to existing ratepayers". It does not say who paid.
+  the_tank_sheet:
+    tag: '[open]'
+    statement: >-
+      Not held. The City's file named "Water-Tower" is the culvert sheet again with a photograph
+      added.
+
+city_policy:
+  tag: '[reference]'
+  source: FAQ-Adams-Center-Culvert-1-30-26.pdf, p. 2
+  statement: >-
+    "City Utilities' long-standing policy is that growth pays for growth." The sheet says "Google's
+    project adheres to that same policy".
+
+limitations:
+- No sheet says how much water the campus uses or is expected to use.
+- The funding agreements for the tank, the main and the culvert are not held.

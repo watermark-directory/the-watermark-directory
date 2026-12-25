@@ -264,13 +264,15 @@ _WHOLE_DOC_BLOCK_TO_GROUP: dict[str, str] = {
 #     a "Permits —" heading would tell a reader a 29-mile 345 kV line is permitted when the case is
 #     pending. The group name is neutral about outcome and about currency, because one member
 #     exists precisely to RETIRE a completed 2021 project from a site's data-center load thread.
-#   tariffs — the terms on which a utility serves a class of load, or one customer. Two kinds:
+#   tariffs — the terms on which a utility serves a class of load, or one customer. Three kinds:
 #     `tariff-posture`, a filed retail electric tariff sheet read verbatim at sheet-and-page level (a
 #     Schedule DCT, a Rate GT territory definition). NOT keyed on `terms:`, which collides
 #     tree-wide with two executed contracts and would misfile a treatment agreement as a tariff.
 #     `utility-contract-order`, a commission's order approving ONE customer's contract terms under
 #     the rate statutes (#1451, IURC 46276). It is the order, not the contract, so it is not an
 #     `agreements` member; a state utility commission is not a court, so it is not `litigation`.
+#     `utility-rate-order`, a commission's order setting a utility's general rates (#1454, IURC
+#     46311, Fort Wayne's water rates), so the group is not limited to electric service.
 _META_KIND_TO_GROUP: dict[str, str] = {
     "grid-siting-project": "siting-cases",
     "opsb-siting-case": "siting-cases",
@@ -278,6 +280,7 @@ _META_KIND_TO_GROUP: dict[str, str] = {
     "grid-interconnection-need": "siting-cases",
     "tariff-posture": "tariffs",
     "utility-contract-order": "tariffs",
+    "utility-rate-order": "tariffs",
 }
 # Envelope keys that are provenance, not subject fields — rendered separately.
 _ENVELOPE = frozenset(
