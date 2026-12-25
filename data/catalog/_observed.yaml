@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-24T20:12:38.056820+00:00'
+reconciled_at: '2026-12-25T07:42:27.343920+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -34,8 +34,8 @@ entries:
     site_scope: site:west-union
   aedg:
     exists: true
-    sha256: 717c0dc59cbe87a140f18a790597c2b1623ae9dba8cbc675936b0623ea6958dc
-    size_bytes: 55901
+    sha256: 2961f4a9029ee328e8e73d1a7eaf4618d088611de611e5afae75c7dd0f0f9bf7
+    size_bytes: 56506
     lfs_materialized: true
     file_count: 5
     missing: []
@@ -4562,6 +4562,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:lima
+  lima-commitments:
+    exists: true
+    sha256: a8353a7b1ecb9405852538d8a052c2c3db2da969cc494e4595f24450720ecd4f
+    size_bytes: 20081
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:lima
   lima-council-instruments:
     exists: true
     sha256: 610433eb2db31f9c5fba8f77258fed33f9f7604773bc7ad9ebf1aa48ad2a8dc1
@@ -4586,8 +4597,8 @@ entries:
     site_scope: lima-legacy
   lima-incentive-instruments:
     exists: true
-    sha256: d54606887ba3da725c3d88178ecd201f65551d830e25fa405364ced5363c6be8
-    size_bytes: 11565
+    sha256: d40a8deb91429192d4c64a57cc32db0510e18569dcaf0a8e9dc67a0c54bf9a4b
+    size_bytes: 12969
     lfs_materialized: true
     file_count: 1
     missing: []

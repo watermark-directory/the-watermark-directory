@@ -44,7 +44,7 @@ straight off the records `[verified: data/extracted/legal/prr-mandamus, CRA Res 
 | Capital investment (stated) | **~$500M** | `[verified]` (CRA §2 good-faith estimate — _not_ a cap) |
 | Jobs / payroll committed | **~50 jobs / ~$4M payroll** by 2030 | `[verified]` (non-binding) |
 | Roadwork, publicly routed | **$14.2M** via the Port Authority | `[verified]` |
-| Company Contribution | **$14.5M** up front | `[verified]` (RDA §3.2(a)) |
+| Company Contribution | **$14.5M**, one-time, due under the agreement | `[verified]` (RDA §3.2(a)) |
 | Abated tax base | **Elida Local School District** | `[verified]` |
 
 Those are real and fixed. Note already what they do _not_ settle: the $500M is a
@@ -187,8 +187,8 @@ the largest potential offset — the **School District Compensation Agreement** 
 one the county won't disclose `[open]`. The roadwork nets out ambiguously: the $14.2M is
 nominally covered by the developer's $14.5M contribution, but the
 RDA's **§5.5 grant-refund** returns any surplus (contribution plus public grants, less certified cost)
-to the company, and only ~$3.52M has actually been awarded so far — so the net public
-roadwork exposure is itself `[open]` `[inference]`.
+to the company, and the only construction award in the Port Authority's minutes is an upcoming
+$3.52M one for part of the work — so the net public roadwork exposure is itself `[open]` `[inference]`.
 
 ———
 

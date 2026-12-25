@@ -21,7 +21,7 @@
 #   [inference] — reasoned from [verified] facts, labelled.
 #   [open]      — not established by any source the corpus holds.
 
-as_of: "2026-12-23"
+as_of: "2026-12-25"
 site: lima
 subject: >-
   Project BOSC — the County's community reinvestment area agreement and the roadwork
@@ -103,6 +103,7 @@ incentive_instruments:
         capital_investment_usd: "~500000000"
         permanent_full_time_jobs: "~50"
         annual_payroll_usd: "~4000000"
+        by: "approximately 2030-12-31"
         section: "§2"
         note: >-
           Read off the agreement, which calls them good-faith estimates and says actual results
@@ -136,10 +137,21 @@ incentive_instruments:
         The Apollo Career Center board's proceedings of 2025-05-19 and 2025-06-23 — the meetings
         either side of the Elida approval and the County's notice — carry no item on the
         abatement, a compensation agreement or the company.
+      cra_recital:
+        tag: "[verified]"
+        statement: >-
+          The executed CRA Agreement recites that the Company "has agreed to make (i) an annual
+          payment to the School District in an amount set forth in the School District
+          Compensation Agreement, and (ii) an annual payment to the JVSD under the same rate and
+          terms as received by the School District", relative to the JVSD's share of the millage,
+          "as required by Ohio Revised Code Section 5709.82(B)(1)" (CRA.pdf p. 4).
+        note: >-
+          A recital before the numbered sections, none of which repeats it. It states no amount.
       reading: >-
         [inference] Consistent with the County's certification route, under which a board's
         approval is not required when compensation meets the 25% floor. Two meetings were read,
-        not the board's whole record; whether Apollo receives any payment is [open].
+        not the board's whole record. The amount of Apollo's payment, whether a separate
+        instrument provides for it, and whether any has been made are [open].
     agreement: "[open] — not in corpus. Its dollar terms are the price of the abatement to the schools."
 
   - id: ROADWORK-DEVELOPMENT-AGREEMENT
@@ -155,6 +167,7 @@ incentive_instruments:
       - id: COMPANY-CONTRIBUTION
         tag: "[verified]"
         amount_usd: 14500000
+        due: "one-time payment within 30 business days after the Effective Date"
         section: "§3.2(a)"
       - id: OVERPAYMENT-REFUND
         tag: "[verified]"
@@ -162,11 +175,19 @@ incentive_instruments:
           If total cost is less than the contribution plus roadwork grant funds, the Authority
           pays the difference back to the Company; grant funds received later are likewise
           refunded.
+        due: >-
+          within 60 days after the Authority delivers the Itemized Accounting Statement; for grant
+          funds received after it, within 60 days after the Authority receives them
         section: "§5.5"
       - id: DEDICATION
         tag: "[verified]"
         value: "Completed improvements are dedicated to the County, which maintains them."
+        due: "following completion of each improvement"
         section: "§3.1(h)"
+      - id: CONSTRUCTION-SCHEDULE
+        tag: "[verified]"
+        value: "substantially complete by 2027-09-01; final completion by 2027-12-31"
+        section: "Exhibit C (PRR-01-bundle.ocr.pdf p. 315)"
     public_cost_note: >-
       [inference] The agreement anticipates State roadwork grants to the Authority, and §5.5 lets
       grant money reduce the Company's net contribution. The public share of the roadwork turns
@@ -212,6 +233,8 @@ open_items:
     The School District Compensation Agreement with Elida Local Schools. Route — a records
     request to the Elida Local School District, and to the Allen County Commissioners for the
     figures behind the 25% certification in Res. #494-25.
-  - Whether Apollo Career Center receives any payment, and under what instrument.
+  - >-
+    The amount of the annual payment to Apollo Career Center that the CRA Agreement recites, any
+    separate instrument that provides for it, and whether any has been made.
   - Any state data-center sales-tax exemption for this campus; none has been read.
   - The grant agreement behind the 2026 roadwork grant, which would name the project.

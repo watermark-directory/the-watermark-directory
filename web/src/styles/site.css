@@ -2478,7 +2478,7 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
 .mf-stage-head strong { font-family: var(--td-mono); font-size: var(--fs-sm); color: var(--bosc-ink); }
 .mf-track { height: 28px; background: var(--td-panel); border-radius: 5px; overflow: hidden; }
 .mf-bar { height: 100%; border-radius: 5px; }
-.mf-bar--collected { background: var(--bosc-ink); }
+.mf-bar--contribution { background: var(--bosc-ink); }
 .mf-bar--actual { background: var(--bosc-verified); }
 .mf-segbar { height: 100%; display: flex; gap: var(--sp-1); }
 .mf-seg { height: 100%; border: 0; padding: 0; background: #5fa07f; cursor: pointer; transition: background var(--dur) var(--ease); min-width: 2px; }

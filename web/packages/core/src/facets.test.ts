@@ -147,7 +147,7 @@ describe("facet gating on the committed bundles", () => {
 
   it("opens the commitments facet only where a ledger is committed (#2421)", () => {
     expect(facetAvailable("fort-wayne", "commitments")).toBe(true);
-    expect(facetAvailable("lima", "commitments")).toBe(false);
+    expect(facetAvailable("lima", "commitments")).toBe(true);
     expect(facetAvailable("urbana", "commitments")).toBe(false);
   });
 
