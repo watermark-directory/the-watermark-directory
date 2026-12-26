@@ -146,9 +146,9 @@ village, which the mayor said the village has not confirmed.
   - s3375.1, $30.1 million: rebuild the Macedon–Marathon line and extend it 5 miles to the Indiana
     border, projected 2027-06-01.
   - s3375.2, $9 million: a new switching station at Macedon, projected 2027-06-30.
-  - s3375.3, $11.5 million: rebuild the 4.8-mile Ft. Recovery–Macedon line, projected 2028-08-31.
+  - s3375.3, $11.5 million: rebuild the ~4.8-mile Ft. Recovery–Macedon line, projected 2028-08-31.
 - **The stated reason is reliability** `[verified]`. Macedon and Marathon hang off a single line from
-  Fort Recovery, and the 28-mile circuit had 29 outages in five years.
+  Fort Recovery, and the ~28-mile circuit had 29 outages in five years.
 - **It replaced a larger plan** `[verified]`: a 138 kV line from AEP's Jay Substation and a 200 MVA
   transformer at Ft. Recovery (s0326, s0327) were cancelled at PJM on 2025-05-16 as "addressed by
   s3375".
