@@ -784,9 +784,9 @@ sites:
 
   # ── Wabash basin (the network's first Ohio-River-via-Wabash point) ──────────────────────
   # Opened 2026-12-15 (#2245) from a community report of a proposed data center near the Wabash
-  # at Fort Recovery; no instrument found yet, so the register holds [open] leads plus what the
-  # village's own minutes show. The centroid's basin is USGS WBD HUC-8 05120101 Upper Wabash
-  # (point query, 2026-12-15).
+  # at Fort Recovery. On 2026-12-21 the mayor described a 500 MW proposal on ~218 acres in Recovery
+  # Township; no permit, deed or agreement is found yet, so it stays `tracking`. The centroid's
+  # basin is USGS WBD HUC-8 05120101 Upper Wabash (point query, 2026-12-15).
 
   - slug: fort-recovery
     place: "Fort Recovery · Mercer"

@@ -5,9 +5,11 @@ status: needs-review
 producer:
   kind: manual
   source: >-
-    Manual records check (2026-12-15): village council minutes 2026 (OCR of the posted scans),
-    Census gazetteer, USGS WBD, PUCO certified territory, EIA-861 — verify every figure against its
-    cited source before promoting status to reviewed.
+    Manual records check (2026-12-15, redone 2026-12-25): village council minutes 2026 (OCR of the
+    posted scans, cited pages checked against the images), the Recovery Township hearing notice,
+    ORC 519.12 and ch. 4906, local press, OGRIP parcels, FEMA NFHL, Census gazetteer, USGS WBD, PUCO
+    certified territory, EIA-861 — verify every figure against its cited source before promoting
+    status to reviewed.
 license: Curated from cited public sources
 access_tier: public
 site_scope: site:fort-recovery
@@ -22,6 +24,9 @@ tags:
 - data-center
 - fort-recovery
 notes: >-
-  Register opened for a registered tracking site (#2245) from a community report with no instrument
-  behind it; nothing here is in the corpus yet. Allegations about individuals in that report are
-  deliberately not recorded. [verified] only for the village minutes and federal/state datasets read.
+  Opened for a registered tracking site (#2245) from a community report. 2026-12-25: the mayor
+  described a proposed 500 MW data center on ~218 acres in Recovery Township (2026-12-21), and the
+  township noticed a 2026-12-30 hearing on data-center zoning. The mayor's account is [reference]
+  until the 12-21 minutes are held; no permit, deed or agreement is found. The 22 posted 2026
+  council sets and the hearing notice are recorded under data/documents/fort-recovery/. Allegations
+  about individuals are deliberately not recorded.
