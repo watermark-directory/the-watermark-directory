@@ -1,0 +1,46 @@
+id: troy-piqua-city-commission-instruments
+title: Troy · Piqua — Project Klondike water, power and non-disclosure instruments
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Four documents from the City of Piqua Document Center, fetched 2026-12-26: the Water and
+    Wastewater Agreement (id 3717), Resolution R-80-26 with the Electric Services Agreement (3974),
+    Ordinance O-7-26 (3975) and the 2024 Non-Disclosure Agreement (3714). Bytes and provenance:
+    data/documents/troy-piqua/city-commission/filename-map.yaml. All are scans, hand-read from page
+    images; OCR was used only to find pages.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:troy-piqua
+storage:
+- relpath: extracted/troy-piqua/city-commission/2024-07-03-improvement-corporation-nda.parties.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- water-agreement
+- wastewater
+- electric-service
+- franchise
+- non-disclosure-agreement
+- project-klondike
+- j5-llc
+- aes-ohio
+- piqua
+- troy-piqua
+notes: >-
+  The reserved 2.0 MGD is a ceiling and never a use. The 10 MW is construction power and never the
+  campus load. The franchise passed, but AES Ohio's written acceptance is not held. The pages of the
+  water agreement not read by image are listed in its record.

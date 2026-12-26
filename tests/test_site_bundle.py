@@ -1066,16 +1066,21 @@ def test_troy_piqua_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
     # records feed holds precisely those three artifacts by their extracted-tree source paths.
     records = _rows(out, _feeds_by_name(out)["records"])
     # ...and, since the network incentive registers, a fourth: the Project Klondike register read
-    # from the City of Piqua's own signed ordinance and executed agreements.
+    # from the City of Piqua's own signed ordinance and executed agreements. The water, power,
+    # franchise and non-disclosure instruments beside it make eight.
     assert {r["rel"] for r in records} == {
         "oepa/troy-piqua/1PD00008.npdes.yaml",
         "oepa/troy-piqua/1PD00008.fs.npdes.yaml",
         "troy-piqua/wwtp-oh0027049.dmr.yaml",
         "troy-piqua/incentive-instruments.yaml",
+        "troy-piqua/city-commission/2024-07-03-improvement-corporation-nda.parties.yaml",
+        "troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml",
+        "troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml",
+        "troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml",
     }, (
-        f"records feed should hold exactly the four in-scope extractions, got {sorted(r['rel'] for r in records)}"
+        f"records feed should hold exactly the eight in-scope extractions, got {sorted(r['rel'] for r in records)}"
     )
-    assert len(records) == 4
+    assert len(records) == 8
 
 
 def test_sidney_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -> None:

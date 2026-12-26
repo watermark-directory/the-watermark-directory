@@ -59,7 +59,7 @@ the gate, not filed, like the siblings); the missing-artifacts work is done by t
 work is filed as sub-issues of #475: the Great Miami / Stillwater 7Q10 (extend `derive-low-flows`) + the
 Troy/Piqua WWTP NPDES; the RSEI inventory (Miami 39109) is **DONE** (40 facilities / 33 scored), leaving
 `toxic_corridor_bbox` open; the Piqua-muni vs AES Ohio split is **DONE + confirmed (#830)** — utility pinned to
-**DP&L #4922** (PJM DAY/PUCO, Troy/county-dominant AND the campus's disclosed intended long-term utility via a proposed 40-yr franchise, first reading only / pending adoption), Piqua
+**DP&L #4922** (PJM DAY/PUCO, Troy/county-dominant AND the campus's intended long-term utility under a 30-yr franchise, Ord. O-7-26, passed 2026-08-18), Piqua
 municipal #15095 a full-form filer serving the City + construction power; and the I-75-corridor
 data-center activity sweep.
 

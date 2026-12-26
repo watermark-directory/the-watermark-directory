@@ -2,8 +2,14 @@
 # development instruments (structured record)
 #
 # What the City of Piqua, the Piqua City School District and the Upper Valley Career Center have
-# SIGNED for the data-center campus at Washington and Farrington Roads, read from the seven
+# SIGNED for the data-center campus at Washington and Farrington Roads, read from seven
 # instruments the City publishes in its Document Center.
+#
+# THE UTILITY INSTRUMENTS ARE HELD TOO, IN SIBLING FILES (added 2026-12-26). The water and
+# wastewater agreement, the construction-power agreement, the AES Ohio franchise and the 2024
+# non-disclosure agreement were posted by the City and are read in city-commission/. They grant no
+# tax exemption, so they are not entries in this register; it points at them where it had listed
+# them as missing.
 #
 # THE HEADLINE, so it is not mis-read downstream: there are two exemptions and they are not held
 # the same way. The 30-year, 100% TIF is held as the signed ordinance (O-18-25, passed 4-0 on
@@ -37,12 +43,12 @@
 #   [inference]         — arithmetic or reasoning derived here from [verified] facts, labelled.
 #   [open]              — not established by any source the corpus holds.
 
-as_of: "2026-12-23"
+as_of: "2026-12-26"
 site: troy-piqua
 subject: >-
   Project Klondike (J5 LLC d/b/a Shaytura LLC), Piqua — the TIF ordinance, TIF agreement, school
   compensation agreement, development agreement and its two amendments as signed; the CRA
-  legislation, the water and wastewater agreement and the power agreement are not held
+  legislation is not held
 strengthens: [record]
 
 sources:
@@ -295,8 +301,9 @@ incentive_instruments:
         section: recital
         page: p0
         note: >-
-          A recital about the Water and Wastewater Agreement, which is not held: [verified:
-          recital] as to that agreement's content.
+          [verified] The agreement is now held and is consistent: rates "no higher than the lowest
+          applicable" rate then charged (its Section 6(a), p5;
+          city-commission/2026-01-23-water-wastewater-agreement.parties.yaml).
       - id: COMPENSATION-TO-CITY
         tag: "[verified]"
         value: >-
@@ -741,8 +748,8 @@ incentive_instruments:
         [verified: recital].
       condition: >-
         [verified] "This Agreement shall not be valid until the Water and Wastewater Agreement
-        becomes effective." (Section VI.1, p11). That agreement is not held, so whether the
-        condition is met is [open] on this corpus.
+        becomes effective." (Section VI.1, p11). That agreement is held, executed, and names the
+        same Effective Date, January 23, 2026, so on its face the condition is met [inference].
     fiscal_terms:
       - id: LAND-PRICE
         tag: "[verified]"
@@ -919,6 +926,11 @@ incentive_instruments:
         value: "\"Power Agreement to be approved at a later date.\""
         section: "Exhibit B, item 5; also Section 10.3"
         page: "p31; p19"
+        note: >-
+          [verified] It was approved: Resolution R-80-26 (2026-07-07) authorized an Electric
+          Services Agreement for up to 10 MW of construction power, executed as of 2026-08-03
+          (city-commission/2026-08-03-electric-services-agreement.parties.yaml). That it is the
+          "Power Agreement" meant here is [inference]; it does not use the name.
     other_terms:
       - id: TERM
         tag: "[verified]"
@@ -1030,8 +1042,9 @@ incentive_instruments:
       reading: >-
         [inference] As signed in January the agreement said the City itself was party to an NDA
         dated October 13, 2024. As corrected, the City was never a party: the counterparty was
-        the Piqua Improvement Corporation and the date 102 days earlier. The NDA itself is not
-        held, so which account is right rests on the parties' own restatement.
+        the Piqua Improvement Corporation and the date 102 days earlier. The NDA is now held and
+        bears the correction out: it is dated July 3, 2024 and signed only by the Piqua Improvement
+        Corporation [verified] (city-commission/2024-07-03-improvement-corporation-nda.parties.yaml).
     recitals_about_other_instruments:
       - tag: "[verified: recital]"
         value: "The First Amendment is 'dated as of April 7, 2026' — and the held First Amendment agrees."
@@ -1198,7 +1211,8 @@ discrepancies:
       Company "are subject to" an NDA dated October 13, 2024. August: the NDA was between the
       Company and the Piqua Improvement Corporation, dated July 3, 2024, and the Company
       terminated it on April 30, 2026. The correction is consistent with the commissioners'
-      statement; the NDA is not held.
+      statement, and the NDA itself, now held, matches it: July 3, 2024, signed by the
+      Improvement Corporation alone.
   - id: INFRASTRUCTURE-FIGURE
     against: "data-centers.md, 'Investment'"
     committed: "~$76M developer-funded utility infrastructure (water, wastewater, power, roads)"
@@ -1236,8 +1250,10 @@ discrepancies:
     against: "data-centers.md, power"
     committed: "construction power from Piqua Power System, operations from AES Ohio"
     instrument: >-
-      [verified] Consistent (Section V.10), with one addition: a separate Power Agreement was
-      still "to be approved at a later date" on the agreement's face.
+      [verified] Consistent (Section V.10). Both halves have since been acted on: construction
+      power by the Electric Services Agreement of 2026-08-03 (10 MW maximum), and AES Ohio's
+      service by franchise Ordinance O-7-26, passed 4-1 on 2026-08-18 for 30 years. The franchise
+      is void unless AES Ohio accepted it in writing within 60 days, and no acceptance is held.
 
 negative_searches:
   - date: "2026-12-23"
@@ -1245,17 +1261,24 @@ negative_searches:
     result: >-
       None. It is a reading of seven filed instruments; no search for the missing ones was made,
       so their absence below is an absence from the corpus and nothing more.
+  - date: "2026-12-26"
+    searched: >-
+      The City's Data Center Project page (https://piquaoh.gov/1673/Data-Center-Project), every
+      Document Center link on it.
+    result: >-
+      Thirteen documents are linked and all thirteen are held. The page does not link Resolution
+      C-9755, Resolution R-79-25, the exhibits to O-18-25 or R-114-25, an April 9, 2026
+      resolution, the Company's NDA termination notice, or AES Ohio's acceptance of O-7-26. One
+      page was checked, not the Commission's agendas and minutes.
 
 open_items:
   - >-
     The CRA legislation: Resolution C-9755 (1992) and Resolution R-79-25 (2025-06-17), with its
     vote and the map of the extended area. Without them the abatement is held only as recital.
   - >-
-    The Water and Wastewater Agreement dated January 23, 2026 (R-114-25 Exhibit B). The
-    Development Agreement is not valid until it is effective, and Exhibit C takes its water cost
-    lines from that agreement's "Table 1".
-  - The Power Agreement, and whether it was ever approved.
-  - The Non-Disclosure Agreement of July 3, 2024 and the Company's notice terminating it.
+    AES Ohio's written acceptance of franchise Ordinance O-7-26, due by 2026-10-17 [inference].
+    Without it the ordinance is void by its own Section 10.
+  - The Company's notice terminating the Non-Disclosure Agreement of July 3, 2024.
   - >-
     The exhibits to O-18-25 (A, A.1, B, C, D) and to R-114-25 (A, B, C), and the rest of the
     239-page packet both are extracted from.

@@ -92,7 +92,9 @@ def test_no_committed_extraction_changes_group() -> None:
         # 8th (#1983): the County's DRAFT development agreement with Amazon Data Services.
         # 9th-10th (#1266): the City of Oregon's executed PSA with Capacity, LLC and the
         # non-binding Vantage / City EDA term sheets (the latter carries a top-level `status:`).
-        ("parties", "agreements", 10),
+        # 11th-13th: Piqua's water, electric-service and non-disclosure agreements for Project
+        # Klondike, posted by the City and read 2026-12-26.
+        ("parties", "agreements", 13),
     ],
 )
 def test_each_new_key_claims_exactly_its_genre(key: str, group: str, expected: int) -> None:

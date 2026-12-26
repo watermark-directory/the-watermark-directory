@@ -1002,11 +1002,21 @@ def _reservation_conflict_lead(
     the case — the campus is metered by a regional district that buys the water wholesale from the
     City, so a request addressed only to the City reaches the wholesale contract and not the
     service agreement, and a request addressed only to the district reaches the reverse.
+
+    A ceiling whose ``source`` is ``document`` was read off the executed instrument, so that
+    instrument is already held and is not asked for again (Troy-Piqua, since 2026-12-26).
     """
     reserved = account.reserved_makeup or account.reserved_blowdown
     reserved_phrase = f"{reserved.value:g} MGD" if reserved is not None else "the reserved figure"
+    instrument_held = reserved is not None and reserved.source == "document"
     records_sought = [
-        "executed water & wastewater service agreement (the instrument text, not a summary)",
+        *(
+            []
+            if instrument_held
+            else [
+                "executed water & wastewater service agreement (the instrument text, not a summary)"
+            ]
+        ),
         "metered water-service use (actual makeup withdrawal vs the reserved ceiling)",
         "cooling-tower blowdown / low-volume-wastewater discharge record — a facility-own INDIVIDUAL NPDES permit + DMR on a direct-discharge path, or the industrial-user (IU) / pretreatment permit + sewer-use agreement on a sanitary-sewer route (OHD000001 was WITHDRAWN 2026-07-21; no general-permit coverage will ever exist)",
         "industrial pretreatment / indirect-discharge (IU) permit + sewer-use agreement",
@@ -1032,8 +1042,13 @@ def _reservation_conflict_lead(
             f"{fac.cooling_model.value} (source={claim_source}) low-water claim and contradicts it — "
             "but a reservation is a ceiling, not a metered use, and not a discharge/withdrawal "
             f"instrument, so it sharpens the standing water lead ({issue_ref}) without licensing a "
-            "re-archetype. Pull the executed instrument + metered use to resolve which framing governs "
-            "the consumptive screen."
+            "re-archetype. "
+            + (
+                "The executed instrument is held; pull metered use"
+                if instrument_held
+                else "Pull the executed instrument + metered use"
+            )
+            + " to resolve which framing governs the consumptive screen."
         ),
         epic_ref=f"#1688 (C2); {issue_ref}",
         tag="[open]",
@@ -1683,8 +1698,8 @@ def _documented_water(
 # ~1.0 MGD wastewater. Because the facility pins UNKNOWN it is NOT in A2's registry-derived cohort
 # (:func:`blowdown.closed_loop_candidates`) — so B1 reconciles it as an explicit, cited case: the
 # FAQ's closed_loop_dry CLAIM (a constructed dry-claim view, to get the ~0 prediction) against the
-# disclosed reservation ceilings. The reservation is a will-serve ceiling from secondary summaries,
-# NOT a metered use and NOT a discharge/withdrawal instrument — so the outcome is a
+# disclosed reservation ceilings. The reservation is a will-serve ceiling, read off the executed
+# agreement (held since 2026-12-26), NOT a metered use and NOT a discharge/withdrawal instrument — so the outcome is a
 # ``reservation_conflict`` that keeps the UNKNOWN pin and sharpens lead #1486; it never re-archetypes.
 _TROY_PIQUA_FAQ_CITE = (
     "[reference] the City of Piqua's public FAQ describes closed-loop cooling with only an "
@@ -1693,33 +1708,41 @@ _TROY_PIQUA_FAQ_CITE = (
     "conflict is unresolved, lead #1486); this reconciliation TESTS the FAQ's dry framing, it does "
     "not adopt it. See data/extracted/troy-piqua/data-centers.md 'Water / hydrology hook'."
 )
-# The disclosed reservation ceilings — [verified] as SUMMARIES (Miami Valley Today; civiccapacity.com),
-# but the executed 2026-01-23 agreement text is not yet in-corpus (a C2 pull target, #1486/#1688). A
-# reserved CAPACITY, never a metered withdrawal/discharge; kept off the documented_* slots so it is
-# never read as use.
+# The reservation ceilings, read off the EXECUTED agreement's Exhibit B (PDF page 17). They were held
+# only as press summaries until 2026-12-26, and the instrument confirmed both figures. Still a reserved
+# CAPACITY, never a metered withdrawal/discharge; kept off the documented_* slots so it is never read
+# as use. The same agreement also says "a significant amount of Water ... will be consumed and
+# evaporated" (Section 6(f)): the parties' acknowledgment, not an equipment disclosure, so it sharpens
+# the conflict and does not re-archetype.
+_TROY_PIQUA_AGREEMENT = (
+    "data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml"
+)
 # asof = the agreement's effective date — the dated instrument the reservation ceiling is anchored to.
 _TROY_PIQUA_AGREEMENT_EFFECTIVE = "2026-01-23"
-_TROY_PIQUA_RESERVED_MAKEUP = ProvenancedValue.from_reference(
-    2.0,
-    "MGD",
+_TROY_PIQUA_RESERVED_MAKEUP = ProvenancedValue(
+    value=2.0,
+    unit="MGD",
+    source="document",
     citation=(
-        "[verified summary] RESERVATION CEILING, not metered use: the negotiated City of Piqua Water "
-        "& Wastewater Agreement (effective 2026-01-23) reserves up to 500,000 GPD (Tier I) scaling to "
-        "2.0 MGD (Tier II / full operation) — ~30% of Piqua's ~6.75 MGD permitted intake. From "
-        "secondary summaries (Miami Valley Today; civiccapacity.com); the executed agreement text is a "
-        "C2 pull target (#1486/#1688). A reserved capacity ceiling, NOT a withdrawal record."
+        "[verified] RESERVATION CEILING, not metered use: the executed City of Piqua Water & "
+        "Wastewater Agreement (as of 2026-01-23), Exhibit B, PDF page 17, reserves 500,000 GPD (Tier "
+        "I) rising to 2,000,000 GPD and 500,000,000 gallons a year (Tier II, cumulative) — ~30% of "
+        "the 6.75 MGD water plant. The yearly figure averages 1.37 MGD, so 2.0 MGD is a peak-day "
+        f"ceiling. A reserved capacity, NOT a withdrawal record. {_TROY_PIQUA_AGREEMENT}"
     ),
     confidence="high",
     asof=_TROY_PIQUA_AGREEMENT_EFFECTIVE,
 )
-_TROY_PIQUA_RESERVED_WASTEWATER = ProvenancedValue.from_reference(
-    1.0,
-    "MGD",
+_TROY_PIQUA_RESERVED_WASTEWATER = ProvenancedValue(
+    value=1.0,
+    unit="MGD",
+    source="document",
     citation=(
-        "[verified summary] RESERVATION CEILING, not metered discharge: ~1.0 MGD reserved wastewater "
-        "under the same Water & Wastewater Agreement (Miami Valley Today; civiccapacity.com) — a "
-        "reserved capacity that bundles domestic sewage (so it OVER-states cooling blowdown and the "
-        "back-solved CoC is a lower bound). Executed agreement text is a C2 pull target (#1486/#1688)."
+        "[verified] RESERVATION CEILING, not metered discharge: 1,000,000 GPD and 250,000,000 gallons "
+        "a year of reserved wastewater at Tier II under the same executed agreement, Exhibit B, PDF "
+        "page 17. The exhibit gives one figure and does not split out domestic sewage, so it may "
+        "OVER-state cooling blowdown and the back-solved CoC is a lower bound. "
+        f"{_TROY_PIQUA_AGREEMENT}"
     ),
     confidence="high",
     asof=_TROY_PIQUA_AGREEMENT_EFFECTIVE,

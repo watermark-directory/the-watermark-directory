@@ -2717,8 +2717,8 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
 # **manufacturing** county (Hobart commercial food equipment HQ in Troy, auto parts) rather than
 # Butler's heavy steel, and a second muni-power story: **Piqua runs its own municipal electric
 # utility** (AMP member, Great Miami hydro), Troy/Miami County otherwise AES Ohio (DP&L #4922,
-# confirmed #830 — and the Klondike campus's disclosed intended long-term utility via a proposed
-# 40-yr franchise, first reading only / pending adoption). The site
+# confirmed #830 — and the Klondike campus's intended long-term utility under a
+# 30-yr franchise, Ord. O-7-26, passed 2026-08-18). The site
 # also carries a distinct second supply water — the **Stillwater River** (gage 03265000). Both cities
 # sit west of the 84 degW meridian, so this is a **UTM 16N** site (like WPAFB / Hamilton-Middletown).
 # IT load undisclosed → floor-area SCREENING bracket off the disclosed 700k sq ft (#1641 D2).
@@ -2735,7 +2735,7 @@ _TROY_PIQUA = SiteProfile(
     nasa_power_lon=-84.2033,
     rsei_fips="39109",  # [verified] Miami County, OH
     econ_fips="39109",
-    eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — county-dominant IOU AND the Klondike campus's disclosed intended long-term utility (40-yr franchise ordinance PENDING adoption, first reading only, #830) [verified]; Piqua muni #15095 (full-form, not 861S) serves the city + construction power — see serving_utility_citation
+    eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — county-dominant IOU AND the Klondike campus's intended long-term utility (30-yr franchise, Ord. O-7-26, passed 2026-08-18; AES acceptance not held) [verified]; Piqua muni #15095 (full-form, not 861S) serves the city + construction power — see serving_utility_citation
     parcels_url=(  # [verified] Miami County AGOL parcel_joined layer 0 (auditor CAMA + geometry, #1483)
         "https://services3.arcgis.com/wCWf4EGMg4PzHwzA/arcgis/rest/services/"
         "parcel_joined/FeatureServer/0"
@@ -2829,9 +2829,9 @@ _TROY_PIQUA = SiteProfile(
     # air-permit one (contrast Lima / Fort Wayne): the disclosed non-power attributes (type /
     # 700k sqft / ~$1B) are populated, but the MW load is NOT disclosed — it is a floor-area
     # SCREENING bracket ([inference], see it_load_citation), never presented as a disclosure.
-    # cooling_model stays UNKNOWN (deliberately not picked) — the City's closed-loop FAQ and the
-    # 2.0 MGD water-agreement reservation conflict, and resolving that tension is #1486's job,
-    # not this one. See data/extracted/troy-piqua/data-centers.md.
+    # cooling_model stays UNKNOWN (deliberately not picked) — the executed water agreement and
+    # the later public closed-loop account conflict, and neither is a measurement or an equipment
+    # record. See cooling_model_citation.
     facilities=(
         SiteFacility(
             name="Project Klondike",
@@ -2839,11 +2839,14 @@ _TROY_PIQUA = SiteProfile(
             operator="J5 LLC dba Shaytura LLC (developer of record)",
             operator_citation=(
                 "[verified] City of Piqua project page (piquaoh.gov/1673); approved by the Piqua City "
-                "Commission 4-0 on 2025-11-03. Developer of record J5 LLC dba Shaytura LLC; the Meta "
-                "attribution is [reported], not confirmed."
+                "Commission 4-0 on 2025-11-03. J5 LLC dba Shaytura LLC is the party to every "
+                "instrument. The company behind it is Meta: the City's page says the company 'secured "
+                "site entitlements as J5 LLC' until it announced the project, under the heading 'Meta "
+                "Project Information' (read 2026-12-26), and Meta's own fact sheet calls it 'Proposed "
+                "Meta Data Center Project in Piqua' [verified as both parties' statements]. No held "
+                "instrument or corporate filing shows who owns J5 LLC, so that stays [open]."
             ),
-            # end_use left [open] — the developer of record is J5 LLC/Shaytura; the end user (Meta) is
-            # [reported] only, so the workload archetype is not on the record.
+            # end_use left [open] — Meta is named, but no source states the workload archetype.
             it_load_mw=_TROY_PIQUA_LOAD.central,  # [inference] SCREENING central (MW-midpoint); see it_load_citation
             it_load_low_mw=_TROY_PIQUA_LOAD.low,  # 700k sqft x 75 W/sqft whole-building IT density (low)
             it_load_high_mw=_TROY_PIQUA_LOAD.high,  # 700k sqft x 250 W/sqft whole-building IT density (high)
@@ -2866,8 +2869,10 @@ _TROY_PIQUA = SiteProfile(
                 "'weren't shared') — sitting just above (~3%) the top of this screening bracket, "
                 "within the screening estimate's uncertainty (a ~3% gap, not rounding), not a "
                 "reconciliation. Replace "
-                "with the disclosed load when the 40-yr AES Ohio franchise ordinance's load schedule, "
-                "an air permit, or a PJM interconnection filing surfaces it."
+                "with the disclosed load when an air permit or a PJM interconnection filing surfaces "
+                "it. The AES Ohio franchise ordinance (O-7-26), once expected to carry a load "
+                "schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric "
+                "Services Agreement is construction power only."
             ),
             # No disclosed gensets or air permit (site-plan-grounded) → genset/backup basis and the
             # air-dispatch fleet model are absent; genset_count/genset_mw/air_permit_citation stay None.
@@ -2890,28 +2895,31 @@ _TROY_PIQUA = SiteProfile(
                 "data/extracted/troy-piqua/data-centers.md."
             ),
             # Cooling archetype (#1054): deliberately left UNKNOWN — a real, unresolved conflict
-            # between two public disclosures (not a case of "cooling method not disclosed"). #1486
-            # (the standing water & regulatory watch) owns reconciling it; never pick a side here.
+            # between an executed agreement and a later public account (not a case of "cooling method
+            # not disclosed"). Never pick a side here: neither one is a measurement or an equipment
+            # record, and what would settle it is metered use, an air permit or a plant spec.
             # B1 (#1681) RAN the A3 reconciliation harness on this conflict and KEPT UNKNOWN: the
             # reservation is a ceiling, not a discharge/withdrawal instrument, so it cannot re-pin
             # the archetype (see cooling_model_citation).
             cooling_model=CoolingModelType.UNKNOWN,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] UNRESOLVED, deliberately not picked: the City's public FAQ describes "
-                "closed-loop cooling with only an 'initial fill-up' + occasional top-offs "
-                "(domestic-only ongoing use), but the negotiated Water & Wastewater Agreement "
-                "(effective 2026-01-23) reserves up to 500,000 GPD (Tier I) scaling to 2.0 MGD "
-                "(Tier II / full operation) — these two public disclosures conflict. B1 (#1681) ran "
-                "the A3 cooling-cycling reconciliation harness (watermark cooling-reconcile, epic "
-                "#1676) on this conflict: outcome reservation_conflict — the reserved 2.0 MGD makeup "
-                "+ ~1.0 MGD wastewater back-solve to cycles-of-concentration ~2.0 (1.7-2.3), an "
-                "[inference] bracket in evaporative-tower territory, inconsistent with a dry sealed "
-                "loop's ~0. But a reservation is a CEILING, not a metered use and not a discharge/"
-                "withdrawal instrument, so per the epic's re-archetype gate it CANNOT re-pin the "
-                "archetype: UNKNOWN stays, and #1486 is restated as a quantified [open] gap (the 2.0 "
-                "MGD is an upper-bound ceiling, never a headline consumptive). Tracked at #1486 (the "
-                "standing water & regulatory watch); evidence packet "
+                "[reference] UNRESOLVED, deliberately not picked. The executed Water & Wastewater "
+                "Agreement (as of 2026-01-23) reserves 500,000 GPD (Tier I) rising to 2.0 MGD (Tier "
+                "II), and its parties acknowledge that 'a significant amount of Water ... will be "
+                "consumed and evaporated' (Exhibit B; Section 6(f)) [verified]. The City's project "
+                "page and Meta's fact sheet, both later, describe a closed loop; the fact sheet says "
+                "its dry coolers need 'no operational water for cooling'. B1 (#1681) ran the A3 "
+                "cooling-cycling reconciliation harness (watermark cooling-reconcile, epic #1676): "
+                "outcome reservation_conflict — the reserved 2.0 MGD makeup + 1.0 MGD wastewater "
+                "back-solve to cycles-of-concentration ~2.0 (1.7-2.3), an [inference] bracket in "
+                "evaporative-tower territory, inconsistent with a dry sealed loop's ~0. But a "
+                "reservation is a CEILING, not a metered use and not a discharge/withdrawal "
+                "instrument, and the evaporation clause names no equipment, so per the epic's "
+                "re-archetype gate neither can re-pin the archetype: UNKNOWN stays (the 2.0 MGD is an "
+                "upper-bound ceiling, never a headline consumptive). Agreement: "
+                "data/extracted/troy-piqua/city-commission/"
+                "2026-01-23-water-wastewater-agreement.parties.yaml; evidence packet "
                 "data/reference/oepa/cooling-reconciliation.yaml (row troy-piqua); see "
                 "data/extracted/troy-piqua/data-centers.md, 'Water / hydrology hook'."
             ),
@@ -2924,17 +2932,18 @@ _TROY_PIQUA = SiteProfile(
         "incl. Miami) is the county-dominant IOU (Troy + most of the county), and the City of "
         "Piqua - (OH) (#15095, Municipal, an AMP member) serves the City of Piqua. Pinned to "
         "DP&L #4922: it is both the county-dominant IOU AND the campus's disclosed intended "
-        "LONG-TERM serving utility — the Piqua Commission gave FIRST READING only (3-1, 2026-07-07) "
-        "to a 40-year AES Ohio franchise ordinance for permanent service; the ordinance is PENDING "
-        "adoption (not yet enacted), and the Piqua muni supplies only temporary construction power "
-        "(up to 10 MW) [verified: Dayton Daily News 2026-07-09; piquaoh.gov/228]. The #830 "
+        "LONG-TERM serving utility — Piqua Ordinance O-7-26, passed 4-1 on 2026-08-18, grants AES "
+        "Ohio a 30-year limited franchise to serve the J5 LLC campus only [verified: signed "
+        "ordinance]. It is void unless AES Ohio accepted in writing within 60 days, and no "
+        "acceptance is held [open]. The Piqua muni supplies only temporary construction power, up "
+        "to 10 MW, under the Electric Services Agreement of 2026-08-03 [verified: executed "
+        "agreement]. The #830 "
         "'municipal EIA-861S short-form' watch resolves NEGATIVE: Piqua #15095 files the FULL "
         "EIA-861 form (present in Sales_Ult_Cust — 10,943 customers, 281,641 MWh 2024; ABSENT from "
         "Short_Form_2024), so neither the backdrop nor the campus load basis rides the short-form "
         "path. The county geographic muni/IOU boundary split is [inference]; the #4922 pin and both "
-        "utility identities/forms are [verified]; the campus's long-term AES Ohio arrangement is "
-        "disclosed but its franchise ordinance is pending adoption (first reading only). See "
-        "data/extracted/troy-piqua/data-centers.md."
+        "utility identities/forms are [verified]. Both instruments are read in "
+        "data/extracted/troy-piqua/city-commission/."
     ),
     lmp_usd_mwh=46.42,  # connector-sourced DAY-zone 2025 day-ahead annual mean [verified]
     lmp_citation=(

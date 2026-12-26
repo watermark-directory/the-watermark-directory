@@ -1,0 +1,137 @@
+# Electric Services Agreement (construction power), City of Piqua and J5, LLC, as of 2026-08-03
+#
+# THE 10 MW IS CONSTRUCTION POWER, NOT THE CAMPUS LOAD. This agreement covers electricity to BUILD
+# and commission the campus. Operating power is to come from AES Ohio under a separate franchise
+# (see 2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml). No operating load appears here.
+#
+# Hand-read from page images. The PDF is a scan with an OCR layer that garbles the handwritten date
+# and Exhibit B's figures; the image governs. `page` is the 0-based PDF page.
+# TAG VOCABULARY per CLAUDE.md: [verified] read on the page image; [inference] arithmetic or
+# reasoning from [verified] facts; [open] not established.
+
+kind: electric_services_agreement
+source_path: "data/documents/troy-piqua/city-commission/Electric Service Agreement - J5 and Piqua.pdf"
+subject: >-
+  Electric Services Agreement between the City of Piqua, Ohio and J5, LLC d/b/a Shaytura LLC for up
+  to 10 MW of temporary construction power at the Project Klondike campus, with Resolution R-80-26
+  authorizing it
+status: EXECUTED. J5 signed 2026-07-22; the City signed 2026-08-03.
+
+as_of: "2026-12-26"
+site: troy-piqua
+strengthens: [record]
+
+provenance:
+  sha256: "e7e7137055bd860b31b05963a858b086b18bf69098800fe914444d98aa4243b9"
+  pages: 22
+  content_verified: page-image
+  image_pages_read: [1, 2, 3, 6, 7, 11, 13, 15, 16, 17, 20]
+  document_stamp: INB3962252
+  evidence: >-
+    City of Piqua Document Center id 3974, linked from the City's Data Center Project page as
+    "Resolution R-80-26", fetched 2026-12-26.
+
+parties:
+  city: City of Piqua, Ohio, through its Piqua Municipal Power System (p2)
+  customer: "J5, LLC d/b/a Shaytura LLC, a Delaware limited liability company (p2)"
+
+authorizing_act:
+  tag: "[verified]"
+  page: 1
+  resolution_no: R-80-26
+  passed: "2026-07-07"
+  vote: "3-1 (Vetter, DeBrosse, Walker yea; Simmons nay; Wead excused)"
+  motion: "offered by DeBrosse, seconded by Walker (handwritten)"
+  signed_by: "James D. Vetter, Mayor"
+
+execution:
+  tag: "[verified]"
+  pages: [2, 15, 16]
+  effective: "2026-08-03, the day and month handwritten (p2)"
+  customer_signed_by: "Pamela A. Gregorski, President, 2026-07-22 (p15)"
+  city_signed_by: "Rick Byron, Interim City Manager, 2026-08-03 (p16)"
+  approved_as_to_form: "Jessica Stiltner, Law Director (p16)"
+  fiscal_certificate: "[verified] The fiscal officer's certificate (p17) is blank and unsigned."
+
+terms:
+  - id: MAXIMUM-POWER
+    tag: "[verified]"
+    section: "Section 2.1"
+    page: 3
+    value: >-
+      "up to, but not more than, 10,000 kW (10 MW)" for "construction and commissioning purposes".
+      More needs the City's agreement, which it may refuse for any reason.
+  - id: TERM
+    tag: "[verified]"
+    section: "Section 1.1"
+    page: 3
+    value: >-
+      From first use until the earlier of 10 years or 60 days after the Customer gives notice.
+  - id: OPERATING-POWER
+    tag: "[verified: recital]"
+    section: recital
+    page: 2
+    value: >-
+      The Customer wants a direct connection to AES Ohio's nearby transmission grid "to serve the
+      load requirements of the constructed Facility". No size is given.
+  - id: COST-OF-WORK
+    tag: "[verified]"
+    section: "Section 2.12; Exhibit B"
+    page: "6; 20"
+    value: >-
+      The Customer funds the City's work through escrow, deposits any overrun within 30 days, and is
+      owed nothing if other City customers later use the equipment (Section 2.12, p6-p7).
+  - id: TRANSFORMER
+    tag: "[verified]"
+    section: "Section 2.14"
+    page: 7
+    value: >-
+      When construction power ends, the Customer sells its transformer to the City for one dollar.
+  - id: ONSITE-GENERATION
+    tag: "[verified]"
+    section: "Section 2.15"
+    page: 7
+    value: >-
+      The Customer "may install non-emergency onsite generation that is not electrically connected
+      to the City's system", and must meet City zoning on noise, appearance and emissions before
+      operating any onsite generation, "whether backup or permanent".
+    note: >-
+      A permission, not a plan. No generator count, size or fuel is stated, and it does not show
+      that an air permit has been sought (lead AIR-PTI).
+  - id: CITY-COSTS
+    tag: "[verified]"
+    section: "Section 5.7"
+    page: 11
+    value: >-
+      The Customer reimburses the City's consultant and legal costs for the rate schedules, studies,
+      this agreement and the AES Ohio franchise.
+  - id: NOTICES
+    tag: "[verified]"
+    section: "Section 6.11"
+    page: 13
+    value: >-
+      Notices to the Customer go to its law firm, Vorys, Sater, Seymour and Pease LLP, at 52 E. Gay
+      Street, Columbus. That is the mailing address the county auditor lists for J5's parcels, so
+      the auditor's address identifies counsel and not J5's own office [inference].
+
+exhibit_b_scope_of_work:
+  tag: "[verified]"
+  page: 20
+  rows:
+    - {scope: 1, name: "Construction Power - Washington Rd", construction_usd: 3050000, design_usd: 274500, oversight_usd: 91500, total_usd: 3416000, description: "2 miles of 69 kV transmission line, fiber, 7 self-supporting steel poles"}
+    - {scope: 1, name: "Booster Station - Drake Rd Build", construction_usd: 192000, design_usd: 17280, oversight_usd: 5760, total_usd: 215040}
+    - {scope: 2, name: "Relay and control upgrades - existing substations", construction_usd: 38000, design_usd: 15000, oversight_usd: 20000, total_usd: 73000}
+    - {scope: 3, name: "Breaker and Protection at Construction Power Site", construction_usd: 1010000, design_usd: 90900, oversight_usd: 50500, total_usd: 1151400}
+    - {scope: 4, name: "Power Transformer", construction_usd: null, construction_note: BY OTHERS, design_usd: 24000, oversight_usd: 29000, total_usd: 53000}
+    - {scope: 5, name: "Fiber Optic Cable for station relay equipment", construction_usd: 200400, design_usd: 18036, oversight_usd: 6012, total_usd: 224448}
+  total: {construction_usd: 4490400, design_usd: 439716, oversight_usd: 202772, total_usd: 5132888}
+  check: >-
+    [inference] Every row and every column sums to its printed total. The table is small type; the
+    sums are what confirm the digits.
+  note: >-
+    [verified] The oversight column is headed "10% Constr. Est" and no row is 10% of its
+    construction figure; the first is 3%. Carried as printed.
+
+open_items:
+  - "The campus's operating load. This agreement does not state one."
+  - Whether the escrow was opened and the $5,132,888 deposited.
