@@ -1,7 +1,7 @@
 # Fort Recovery / Mercer Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Fort Recovery watershed point (Upper **Wabash** headwaters, at
-the Ohio–Indiana line). Status **as of 2026-12-25** (#2245; opened 2026-12-15). Tags are BOSC
+the Ohio–Indiana line). Status **as of 2026-12-26** (#2245; opened 2026-12-15). Tags are BOSC
 evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary
 source (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. Every figure is cited or marked `[open]`.
@@ -10,8 +10,9 @@ source (leads only, never a finding), `[inference]` = arithmetic or pattern from
 outside the village, says he has a buyer who wants to build a **500-megawatt data center** on
 about **218 acres** along the Wabash, with natural-gas turbines `[reference]`. The village says it
 has signed nothing and has not spoken to the company. **No application, permit, deed or agreement
-has been found** `[open]`. Separately, Recovery Township has noticed a hearing for **2026-12-30**
-on zoning rules for data centers in general `[verified]`.
+has been found** `[open]`, including in the Ohio Power Siting Board's case lists and Ohio EPA's
+document portal, both searched on 2026-12-26 (section 3). Separately, Recovery Township has noticed
+a hearing for **2026-12-30** on zoning rules for data centers in general `[verified]`.
 
 The 2026-12-15 version of this register found no public trace of a project. This version supersedes
 it.
@@ -102,10 +103,42 @@ village, which the mayor said the village has not confirmed.
   4906.13(B)) `[verified]`. So if the turbines reach 50 megawatts, their siting would be the
   Board's decision, whatever the township adopts. The data-center buildings are a separate question
   `[inference]`.
-- A web search on 2026-12-25 found no Board case for Mercer County. The Board's docket itself was
-  not searched `[open]`.
-- Continuous gas generation would also need an Ohio EPA air permit-to-install. None has been found,
-  and Ohio EPA's document portal was not searched `[open]`.
+- Continuous gas generation would also need an Ohio EPA air permit-to-install.
+
+### What the two dockets hold (searched 2026-12-26)
+
+- **Power Siting Board: no case for this proposal** `[verified]`, as of the search date.
+  - Title and filing-summary searches of the state docket return nothing for "Metis" or "Recovery
+    Township". "Fort Recovery" and "Mercer County" return old gas contracts, energy aggregation,
+    rail-crossing and telephone matters, and one gas main replacement near Celina (22-0785-GA-BNR).
+  - The Board's open, closed and voided case lists hold ten generation cases opened in 2026. None is
+    in Mercer County: nine are placed by the docket or the Board's site, and the tenth, a battery
+    project (26-0498-EL-BGN), is in Highland County by press reports `[reference]`.
+  - **What this cannot rule out:** a developer need not have filed anything yet. The docket's search
+    inside documents returned nothing even for a known case, so filed documents were not searched.
+- **Ohio EPA: no permit or application for a data center or power plant in Mercer County**
+  `[verified]`, as of the search date.
+  - The portal's 2,000 newest Mercer County documents, back to 2024-01-18, include no air permit for
+    power generation. Searches by name for "Metis" (statewide), and for "data center" and "Enbridge"
+    (in the county), return nothing.
+  - **What this cannot rule out:** an application under a company name nobody would recognize, or one
+    not yet posted. The portal caps a county search at 2,000 rows.
+
+### A utility project nearby: AES Ohio's Fort Recovery Substation
+
+- **The permit** `[verified]`: Ohio EPA approved construction-stormwater coverage **2GC09030\*AG** on
+  **2026-11-20** for AES Ohio's "Fort Recovery Substation", 2033 St. Peter Road, Recovery Township.
+  The notice, filed 2026-11-05, disturbs **3 acres** and gives a start of 2027-05-01 and completion
+  of 2028-04-30. It does not say what is being built or why.
+- **It has an earlier explanation** `[inference]`: the utility's local plan, submitted to the grid
+  operator PJM on 2021-07-12, already listed 69 kV breakers at Ft. Recovery Substation "to improve
+  reliability" (project S2521.5, then due 2025-12-31). A sister item in that plan, Rockford
+  Substation, got its own stormwater permit in June 2026 (2GC08768).
+- **Nothing found ties it to the data center.** It is about 2 miles east of the likely farm parcels,
+  on the other side of the village `[inference]`. The plan predates the proposal by five years.
+- **A larger upgrade was dropped** `[verified]`: a 138 kV line from AEP's Jay Substation and a 200
+  MVA transformer at Ft. Recovery (s0326, s0327) were cancelled at PJM on 2025-05-16 as "addressed
+  by s3375". What s3375 builds was not found `[open]`.
 
 ## 4 — The land
 
@@ -168,8 +201,10 @@ checked against the page images.
 3. **The village's records of the land talks**: the August offer, any reply, and correspondence with
    the landowner's side, Metis or Enbridge (records request).
 4. **Auditor and Recorder** records for parcels 1019200001 and 1018300017: owner, transfers, options.
-5. **Ohio Power Siting Board** docket: any pre-application or generation case in Mercer County.
-6. **Ohio EPA** air permit-to-install and construction-stormwater searches, Recovery Township.
+5. **Ohio Power Siting Board** and **Ohio EPA** dockets: searched 2026-12-26, nothing found. Repeat
+   after the hearing; a pre-application letter to the Board would be the first public filing.
+6. **AES Ohio**: the scope of the Fort Recovery Substation work, and whether any large customer has
+   asked for service in Recovery Township.
 7. **Mercer County commissioners' journal**, 2026, for the October contacts and any land, road-use or
    utility item in Recovery Township; and the regional planning review ORC 519.12(E) calls for.
 8. **ODA Division of Livestock Environmental Permitting**, Mercer County. The original post named a
@@ -197,6 +232,18 @@ checked against the page images.
   [4906.01](https://codes.ohio.gov/ohio-revised-code/section-4906.01),
   [4906.04](https://codes.ohio.gov/ohio-revised-code/section-4906.04) and
   [4906.13](https://codes.ohio.gov/ohio-revised-code/section-4906.13), read 2026-12-25 `[verified]`
+- Ohio PUCO / Power Siting Board docket, searched 2026-12-26:
+  [text search](https://dis.puc.state.oh.us/FulltextSearch.aspx) and
+  [case lists](https://dis.puc.state.oh.us/CasesByIndustryPurposeStatus.aspx) `[verified]`
+- Ohio EPA eDocument portal, searched 2026-12-26; AES Ohio substation permit 2GC09030\*AG:
+  [notice of intent](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4362715),
+  [site map](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4362716),
+  [approval](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4362721), held
+  at `data/documents/oepa/fort-recovery/stormwater/` `[verified]`
+- PJM, Dayton zone supplemental projects:
+  [2021 local plan, p. 13](https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/postings/2021/dayton-local-plan-submission-of-the-supplemental-projects-for-2021-rtep.ashx)
+  and [2025-05-16 cancellation, p. 3](https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/2025/20250516/20250516-item-02---dayton-supplemental-projects.pdf)
+  `[verified]`
 - Ohio statewide parcels, public view (OGRIP):
   <https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0>
   `[reference]`
