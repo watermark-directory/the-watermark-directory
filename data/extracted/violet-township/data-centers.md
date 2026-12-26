@@ -110,12 +110,17 @@ None is on the record.
   trustee, the zoning inspector, township counsel, a homeowners' association representative and a
   large landowner in the area. Residents objected to the landowner's role. No instrument shows a
   sale, option or agreement tied to the overlay, so the landowner is not named here.
-- **Executive sessions:** trustees closed meetings under the economic-development exception, R.C.
-  121.22(G)(8), on 04-22, 05-20, 06-16, 07-02, 07-08, 09-02 and 09-16 `[verified]`. The minutes do not give the
-  subject. A separate land sale was under way, so no link to data centers is drawn `[open]`.
+- **Executive sessions:** trustees closed seven meetings under the economic-development exception,
+  R.C. 121.22(G)(8) `[verified]`: 04-22 (p. 3), 05-20 (p. 4), 06-16 (p. 1), 07-02 (p. 1), 07-08
+  (special meeting, p. 1), 09-02 (special meeting, p. 1) and 09-16 (p. 3). Pages are PDF pages of the
+  adopted minutes listed under Sources. The minutes do not give the subject. The trustees were also
+  selling township land to The Ohio State University (Res. 2026-0617-01; minutes, 06-17, p. 4), so
+  no link to data centers is drawn `[open]`.
 - **Financing tools:** Res. 2026-0603-03 authorizes a petition for a township-wide new community
-  authority `[verified]`. The overlay asks applicants to commit to an economic development
-  agreement, which can include one. No data center is named in either.
+  authority `[verified]` (resolution, pp. 1–2; adopted per the minutes of 06-03, p. 2). It does not
+  mention data centers. The current overlay asks applicants to commit to an economic development
+  agreement, which can include such an authority `[verified]` (zoning code §3D-03(D), printed
+  p. 13).
 
 ### The trustees' discussion through 2026 `[verified]` (minutes)
 
@@ -199,6 +204,16 @@ matching passages read, so an entry that avoids the words "data center" could be
   <https://violet.civicweb.net/document/117061>, 02-25 <https://violet.civicweb.net/document/117332>,
   03-11 <https://violet.civicweb.net/document/117338>, 06-17
   <https://violet.civicweb.net/document/118742>
+- Trustees' minutes recording the R.C. 121.22(G)(8) sessions:
+  - 04-22 <https://violet.civicweb.net/document/117922>
+  - 05-20 <https://violet.civicweb.net/document/118394>
+  - 06-16, special <https://violet.civicweb.net/document/118739>
+  - 07-02, special <https://violet.civicweb.net/document/118745>
+  - 07-08, special <https://violet.civicweb.net/document/118831>
+  - 09-02, special <https://violet.civicweb.net/document/119376>
+  - 09-16 <https://violet.civicweb.net/document/119700>
+- Res. 2026-0603-03, new community authority petition: <https://violet.civicweb.net/document/118388>; trustees'
+  minutes, 06-03: <https://violet.civicweb.net/document/118397>
 - Ohio EPA source water protection areas:
   <https://geo.epa.ohio.gov/arcgis/rest/services/DrinkingWater/SWAP/MapServer>
 - PUCO certified electric territories:
