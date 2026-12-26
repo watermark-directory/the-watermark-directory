@@ -12,7 +12,7 @@ meta:
     were read as images (OCR located Glorious Star''s row in the 151-page bulk filing; the row was then
     checked by eye). This is every filing the requester downloaded; whether the portal lists others for the
     entity is not recorded here. Added for #1292.'
-  route: businesssearch.ohiosos.gov, a browser session by the requester (scripted clients get HTTP 403; see #1951)
+  route: 'businesssearch.ohiosos.gov, a browser session by the requester (scripted clients get HTTP 403; see #1951)'
 documents:
 - filename: 202212300322.pdf
   canonical: glorious-star-llc-sos-202212300322.pdf

@@ -355,8 +355,8 @@ facility_description:
   serves:
   - Village of Ottawa
   - Village of Glandorf
-  - Sewer District #1
-  - Sewer District #2
+  - 'Sewer District #1'
+  - 'Sewer District #2'
   - Pohle Road District
   treatment_processes:
   - Fine Screen

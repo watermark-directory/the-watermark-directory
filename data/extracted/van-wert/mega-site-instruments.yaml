@@ -894,7 +894,7 @@ instruments_to_pull:
 
 - id: recorder-deeds
   what: The Marsh Foundation → Thor → QTS deed chain, with instrument numbers and book/page.
-  why: The grantor and the recorder instrument numbers are still [open] from #1403.
+  why: 'The grantor and the recorder instrument numbers are still [open] from #1403.'
   route: GovOS CountyFusion (countyfusion14.govos.com, VanWertOH) — session login, not scripted yet.
   priority: 2
 
@@ -935,5 +935,5 @@ instruments_to_pull:
     VWAED asked Council on 2026-05-04 to "approve the necessary incentives"; no Mega Site
     incentive instrument exists in the corpus. Two same-week CRAs were checked and are for other
     projects.
-  route: Clerk of Council; County Auditor; Ohio Department of Development. Tracked as #1407.
+  route: 'Clerk of Council; County Auditor; Ohio Department of Development. Tracked as #1407.'
   priority: 2

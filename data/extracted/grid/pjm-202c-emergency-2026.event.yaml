@@ -10,7 +10,7 @@
 meta:
   subject: PJM Interconnection FPA §202(c) hot-weather emergency — backup-generation dispatch authorization
   kind: grid-reliability-event
-  captured_for: issue #1174 (Part of #1172; blocks #6 event-anchored calibration)
+  captured_for: 'issue #1174 (Part of #1172; blocks #6 event-anchored calibration)'
   extracted_at: '2026-07-04'
   method: manual read of captured DOE order + PJM application text layers (pypdf); figures quoted from the documents' own text, not secondary reporting
   sources:

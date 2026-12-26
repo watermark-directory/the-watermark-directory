@@ -9,10 +9,10 @@
 # evidence: native_text = PDF text layer (pypdf/Read) confirms the document
 #           identity and date quoted below.
 meta:
-  subject: AEP Ohio Lyka Transmission Project — 345kV substation + ~4mi transmission
-    line, Sugar Creek Township, Allen County (issue #1476)
+  subject: 'AEP Ohio Lyka Transmission Project — 345kV substation + ~4mi transmission
+    line, Sugar Creek Township, Allen County (issue #1476)'
   collection: grid/
-  captured_by: issue #1476 (grid-infrastructure thread for the Bosc facility power story)
+  captured_by: 'issue #1476 (grid-infrastructure thread for the Bosc facility power story)'
   generated_at: '2026-07-11'
   source: AEP Ohio project page — https://www.aeptransmission.com/ohio/Lyka/
   policy: non-destructive — as-served bytes, AEP's own served filename.

@@ -21,7 +21,7 @@ meta:
     (24-0707-EL-BLN / 24-0706-EL-BNR), AEP Ohio's PJM large-load forecast
     adjustment, and Schedule DCT as filed (issue #1464)
   collection: grid/findlay/
-  captured_by: issue #1464 (epic #1265, readiness(findlay) — grid posture)
+  captured_by: 'issue #1464 (epic #1265, readiness(findlay) — grid posture)'
   generated_at: '2026-07-31'
   policy: non-destructive — as-served bytes, as-served filenames.
 

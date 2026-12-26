@@ -19,7 +19,7 @@ meta:
     Perkins Township, Erie County — application through final issuance (issue #1377, under the
     Sandusky readiness epic #1283)
   collection: oepa/sandusky/air/
-  captured_by: issue #1377 (readiness(sandusky) — the on-site generation instrument)
+  captured_by: 'issue #1377 (readiness(sandusky) — the on-site generation instrument)'
   generated_at: '2026-12-20'
   policy: >-
     non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so

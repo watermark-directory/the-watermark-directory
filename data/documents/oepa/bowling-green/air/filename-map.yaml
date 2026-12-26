@@ -20,7 +20,7 @@ meta:
     Facility (Will-Power OH LLC), 11902 Middleton Pike, Bowling Green, Wood County
     — application through final issuance (issue #1437, epic #1433)
   collection: oepa/bowling-green/air/
-  captured_by: issue #1437 (epic #1433, readiness(bowling-green) — the power instrument)
+  captured_by: 'issue #1437 (epic #1433, readiness(bowling-green) — the power instrument)'
   generated_at: '2026-08-01'
   policy: >-
     non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no

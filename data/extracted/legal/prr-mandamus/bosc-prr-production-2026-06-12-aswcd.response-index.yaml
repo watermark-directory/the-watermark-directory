@@ -55,7 +55,7 @@ meta:
 source_documents:
 
   # --- ESC site-inspection reports (the item-1/2 responsive core) -----------------------------
-  - record: ESC Site Inspection Report — Data Center, 2026-02-18 (report #183948)
+  - record: 'ESC Site Inspection Report — Data Center, 2026-02-18 (report #183948)'
     pages: "1-3"      # re-produced at pp 34-36 under category tab "#2"
     inspector: Albert Suniga, CESSWI (ASWCD Stormwater Inspector / Sr. Engineering Tech)
     permittee: Jeremy Eisele, EMH&T (jeisele@emht.com)
@@ -65,7 +65,7 @@ source_documents:
       Monthly inspection; 65F partly cloudy. All BMP items "Yes" except Q8 roads/gutters ("keep
       roadway clean" reminder) and Q12 washouts (concrete-washout reminder). Q22 permanent stability = No.
       Q23 Stop Work Order = No.
-  - record: ESC Site Inspection Report — Data Center, 2026-03-18 (report #186808)
+  - record: 'ESC Site Inspection Report — Data Center, 2026-03-18 (report #186808)'
     pages: "4-6"      # re-produced at pp 37-39 under category tab "#3"
     inspector: Albert Suniga, CESSWI
     npdes_number: "TBD"
@@ -76,7 +76,7 @@ source_documents:
       being discharged") and one off BLUELICK ("deactivated"; "no mirky colored water discharges").
       Q8 roads/gutters = "Open Work Items Exist / Maintenance Action Required" — MUD TRACKING observed
       on Cole Road. Q11 wetlands = "The existing wetland was mitigated." Q22 permanent stability = No.
-  - record: ESC Site Inspection Report — Data Center, 2026-06-05 (report #194263)
+  - record: 'ESC Site Inspection Report — Data Center, 2026-06-05 (report #194263)'
     pages: "7-9"
     inspector: Jarrod Wehinger (ASWCD Inspector)   # NOTE: different inspector than Suniga
     npdes_number: "TBD"
@@ -95,7 +95,7 @@ source_documents:
       The 06-05 inspection documents (a) a discharge pathway to a CREEK WEST of the site and (b) an
       AGRICULTURAL TILE impact — both squarely within request items 1 (discharge/compliance) and 4 (tile
       drainage), which the SWCD answered "no responsive records." A produced record cuts against the answer.
-  - record: ESC Site Inspection Report — Data Center, 2025-12-08 (report #177506)
+  - record: 'ESC Site Inspection Report — Data Center, 2025-12-08 (report #177506)'
     pages: "10-12"    # re-produced at pp 31-33 under category tab "#1"
     inspector: Albert Suniga, CESSWI
     npdes_number: "TBD"
@@ -152,7 +152,7 @@ source_documents:
       KEY: "Please note, the changes are background content only — the 60\" storm outfall has NOT been adjusted."
       Offers a red-green overlay + a clean B/W set. Gearing requests both; plans for Mass Grading Plan Revision 1
       "have been signed" 2026-04-09. pp24-25 = confidentiality boilerplate.
-    significance: Establishes the 60" STORM OUTFALL as the load-bearing element of the stormwater design (carried unchanged through Rev 1). Ties to the "60-inch bypass storm sewer" in exhibit #5 (p30).
+    significance: 'Establishes the 60" STORM OUTFALL as the load-bearing element of the stormwater design (carried unchanged through Rev 1). Ties to the "60-inch bypass storm sewer" in exhibit #5 (p30).'
   - record: Email (exhibit "#4") + attachment — "Project BOSC - Site Utilities Follow-Up" / Site Utilities Kickoff meeting minutes
     pages: "26-29"
     date: 2026-04-02
@@ -222,14 +222,14 @@ source_documents:
       The applicant-declared site footprint: ~335-ac parcel, ~195 ac to be developed, ~115 ac permanently
       impervious, 9-month mass-grading window. Owner = BISTROZZI LLC (the land-assembly shell); developer/GC =
       Turner Construction; engineer = EMH&T. NPDES responsibility lies with Turner Construction.
-  - record: Check #637852 — Turner Construction Co. -> Allen County Engineer (stormwater fee)
+  - record: 'Check #637852 — Turner Construction Co. -> Allen County Engineer (stormwater fee)'
     pages: "54"
     date: 2025-11-10
     what: >
       JPMorgan Chase check #637852, $5,800.00, "Stormwater Fee," Turner Construction Co. (Job #240308, Invoice
       002) payable to Allen County Engineer, dated 2025-11-10.
     figures: {amount_usd: 5800.00}
-    significance: Proof of payment for the SW1225 mass-grading stormwater permit; Turner Construction Job #240308.
+    significance: 'Proof of payment for the SW1225 mass-grading stormwater permit; Turner Construction Job #240308.'
 
 # ---------------------------------------------------------------------------------------------
 # ESC inspection series at a glance (all four; NPDES = "TBD" on every one).

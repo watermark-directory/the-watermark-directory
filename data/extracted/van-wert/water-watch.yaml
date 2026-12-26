@@ -1180,7 +1180,7 @@ pass_2026_09_16:
       tag: '[verified]'
       source: data/documents/oepa/van-wert/edoc-4235938.pdf
       items:
-      - citation: 2023 LSSV NOV Citation #5 (OAC 3745-83-01(H)(1))
+      - citation: '2023 LSSV NOV Citation #5 (OAC 3745-83-01(H)(1))'
         what: >-
           The reservoir intake sluice gates are inoperable. The reservoir intakes have multiple
           levels and the gates do not allow withdrawal of water from each level.
@@ -1193,14 +1193,14 @@ pass_2026_09_16:
           position, quoted in the letter, is that the valves "have caused no operational issues for
           the last 40 years", that the Solomon Diving quote to replace six of them is $443,390, and
           that "This is a lot of money for almost no benefit."
-      - citation: 2024 Sanitary Survey NOV Citation #5 (OAC 3745-95-06(C)(2) and (3))
+      - citation: '2024 Sanitary Survey NOV Citation #5 (OAC 3745-95-06(C)(2) and (3))'
         what: containment backflow prevention devices not inspected and tested at least every 12 months
         deadline: '2026-12-31'
         note: >-
           Already extended once — an Oct. 14, 2025 PROV letter set 2026-04-01, the City's April and
           June 2026 records were reviewed and found still non-compliant, and 2026-12-31 was set on
           2026-06-08.
-      - citation: 2024 Sanitary Survey NOV Citation #6 (OAC 3745-95-03(B)(1))
+      - citation: '2024 Sanitary Survey NOV Citation #6 (OAC 3745-95-03(B)(1))'
         what: five-year on-site premises investigations for cross-connection hazards
         deadline: '2028-12-31'
     the_dbp_exceedance:
