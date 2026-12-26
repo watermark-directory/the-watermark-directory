@@ -71,7 +71,7 @@ leads:
     an upper-bound ceiling, never collapsed into a headline consumptive. The next move is C2 (#1688):
     pull the executed instrument + metered water-service use to establish whether the facility draws
     near the ceiling (evaporative) or far below it (nearer dry).
-  source: civiccapacity.com/p/water-world-what-was-negotiated · data/extracted/troy-piqua/data-centers.md "Water / hydrology hook" · data/reference/oepa/cooling-reconciliation.yaml (troy-piqua, B1 #1681)
+  source: 'civiccapacity.com/p/water-world-what-was-negotiated · data/extracted/troy-piqua/data-centers.md "Water / hydrology hook" · data/reference/oepa/cooling-reconciliation.yaml (troy-piqua, B1 #1681)'
   issue: 1486
   note: >-
     B1 reconciliation (#1681) complete — restated as a quantified [open] gap (reservation_conflict,
@@ -97,7 +97,7 @@ leads:
     direct DAM/eSuite search — unsearched, not a searched negative.
   source: Ohio EPA NPDES General Permits page — Community Notice 2026-07-21 abandoning OHD000001 · data/reference/oepa/ohd000001-coverage.yaml
   issue: 1486
-  note: next check — search Ohio EPA DAM/eSuite for an individual NPDES permit or an IU/pretreatment record naming J5 LLC / Shaytura LLC (the records ask is #1688)
+  note: 'next check — search Ohio EPA DAM/eSuite for an individual NPDES permit or an IU/pretreatment record naming J5 LLC / Shaytura LLC (the records ask is #1688)'
 - id: WWTP-WLA
   kind: question
   status: review

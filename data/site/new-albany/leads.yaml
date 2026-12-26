@@ -21,4 +21,4 @@ leads:
     agreement or will-serve letter.
   source: 'data/reference/oepa/cooling-reconciliation.yaml (new-albany route_blind row) · data/extracted/new-albany/data-centers.md'
   issue: 1686
-  note: The records request is queued under #1688.
+  note: 'The records request is queued under #1688.'
