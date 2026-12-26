@@ -130,15 +130,36 @@ village, which the mayor said the village has not confirmed.
   **2026-11-20** for AES Ohio's "Fort Recovery Substation", 2033 St. Peter Road, Recovery Township.
   The notice, filed 2026-11-05, disturbs **3 acres** and gives a start of 2027-05-01 and completion
   of 2028-04-30. It does not say what is being built or why.
-- **It has an earlier explanation** `[inference]`: the utility's local plan, submitted to the grid
-  operator PJM on 2021-07-12, already listed 69 kV breakers at Ft. Recovery Substation "to improve
-  reliability" (project S2521.5, then due 2025-12-31). A sister item in that plan, Rockford
-  Substation, got its own stormwater permit in June 2026 (2GC08768).
+- **An older reliability project explains it** `[inference]`. AES Ohio's local plan, submitted to the
+  grid operator PJM on 2021-07-12, already listed 69 kV breakers at Ft. Recovery Substation "to
+  improve reliability" (S2521.5, $3.5 million) `[verified]`. PJM's project list now projects that work
+  in service on **2028-05-01**, one day after the permit's completion date `[verified]`. The permit
+  does not name S2521.5, so the match is an inference.
 - **Nothing found ties it to the data center.** It is about 2 miles east of the likely farm parcels,
-  on the other side of the village `[inference]`. The plan predates the proposal by five years.
-- **A larger upgrade was dropped** `[verified]`: a 138 kV line from AEP's Jay Substation and a 200
-  MVA transformer at Ft. Recovery (s0326, s0327) were cancelled at PJM on 2025-05-16 as "addressed
-  by s3375". What s3375 builds was not found `[open]`.
+  on the other side of the village `[inference]`.
+
+### The wider grid work: s3375
+
+- **What it is** `[verified]`: about **$50.6 million** of 69 kV work, first presented to PJM as a need
+  on 2022-09-16 and submitted to AES Ohio's local plan on 2024-09-24. PJM lists all three parts as in
+  engineering and procurement:
+  - s3375.1, $30.1 million: rebuild the Macedon–Marathon line and extend it 5 miles to the Indiana
+    border, projected 2027-06-01.
+  - s3375.2, $9 million: a new switching station at Macedon, projected 2027-06-30.
+  - s3375.3, $11.5 million: rebuild the ~4.8-mile Ft. Recovery–Macedon line, projected 2028-08-31.
+- **The stated reason is reliability** `[verified]`. Macedon and Marathon hang off a single line from
+  Fort Recovery, and the ~28-mile circuit had 29 outages in five years.
+- **It replaced a larger plan** `[verified]`: a 138 kV line from AEP's Jay Substation and a 200 MVA
+  transformer at Ft. Recovery (s0326, s0327) were cancelled at PJM on 2025-05-16 as "addressed by
+  s3375".
+- **The plan's unnamed "new customer" is probably Wabash Valley Power** `[inference]`, a cooperative
+  across the border. Its own plan describes the same tie, presented at the same two meetings, to
+  serve **14 megawatts** east of Portland, Indiana. AES Ohio does not name the customer.
+- **No large-customer project at Fort Recovery is on PJM's list** `[verified]`, last updated
+  2026-12-23. AES Ohio's Fayette County data-center work is on it.
+- **What this cannot rule out:** a request still under discussion with AES Ohio would not be listed,
+  and a site making its own power from gas might need little from the grid. The new line's route was
+  not compared with the likely farm parcels `[open]`.
 
 ## 4 — The land
 
@@ -203,8 +224,8 @@ checked against the page images.
 4. **Auditor and Recorder** records for parcels 1019200001 and 1018300017: owner, transfers, options.
 5. **Ohio Power Siting Board** and **Ohio EPA** dockets: searched 2026-12-26, nothing found. Repeat
    after the hearing; a pre-application letter to the Board would be the first public filing.
-6. **AES Ohio**: the scope of the Fort Recovery Substation work, and whether any large customer has
-   asked for service in Recovery Township.
+6. **AES Ohio**: whether any large customer has asked for service in Recovery Township, and
+   confirmation that the substation permit is for S2521.5.
 7. **Mercer County commissioners' journal**, 2026, for the October contacts and any land, road-use or
    utility item in Recovery Township; and the regional planning review ORC 519.12(E) calls for.
 8. **ODA Division of Livestock Environmental Permitting**, Mercer County. The original post named a
@@ -243,6 +264,11 @@ checked against the page images.
 - PJM, Dayton zone supplemental projects:
   [2021 local plan, p. 13](https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/postings/2021/dayton-local-plan-submission-of-the-supplemental-projects-for-2021-rtep.ashx)
   and [2025-05-16 cancellation, p. 3](https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/2025/20250516/20250516-item-02---dayton-supplemental-projects.pdf)
+  `[verified]`
+- PJM, s3375 and the tie to Indiana, read 2026-12-26:
+  [AES Ohio 2024 local plan, pp. 7-8](https://www.pjm.com/-/media/committees-groups/committees/srrtep-w/postings/2024/dayton-local-plan-submission-of-the-supplemental-projects-for-2024-rtep.ashx),
+  [Wabash Valley Power 2024 local plan](https://www.pjm.com/-/media/committees-groups/committees/srrtep-w/postings/2024/wvpa-local-plan-submission-of-the-supplemental-projects-for-2024-rtep.ashx)
+  and [PJM's project list](https://www.pjm.com/pjmfiles/media/planning/projectConstruction-data/projectCostUpgrades.xml)
   `[verified]`
 - Ohio statewide parcels, public view (OGRIP):
   <https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0>
