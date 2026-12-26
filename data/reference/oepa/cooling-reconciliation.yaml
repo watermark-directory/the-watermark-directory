@@ -765,8 +765,9 @@ candidates:
       source: document
       citation: '[verified] RESERVATION CEILING, not metered discharge: 1,000,000 GPD and 250,000,000
         gallons a year of reserved wastewater at Tier II under the same executed agreement, Exhibit B,
-        PDF page 17. The exhibit gives one figure and does not split out domestic sewage, so it may OVER-state
-        cooling blowdown and the back-solved CoC is a lower bound. data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml'
+        PDF page 17. The exhibit gives one figure and does not split out domestic sewage. The back-solved
+        CoC is only a ratio of two reservation ceilings and does not bound the operating CoC in either
+        direction. data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml'
       confidence: high
       asof: '2026-01-23'
       low: null

@@ -855,7 +855,8 @@ incentive_instruments:
         tag: "[verified]"
         value: >-
           None in this agreement. Water and sewer terms sit in the separate Water and Wastewater
-          Agreement, which is not held
+          Agreement, which is held and read separately
+          (data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml)
       - id: NEW-REGION
         tag: "[verified]"
         value: >-

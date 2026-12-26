@@ -1740,8 +1740,9 @@ _TROY_PIQUA_RESERVED_WASTEWATER = ProvenancedValue(
     citation=(
         "[verified] RESERVATION CEILING, not metered discharge: 1,000,000 GPD and 250,000,000 gallons "
         "a year of reserved wastewater at Tier II under the same executed agreement, Exhibit B, PDF "
-        "page 17. The exhibit gives one figure and does not split out domestic sewage, so it may "
-        "OVER-state cooling blowdown and the back-solved CoC is a lower bound. "
+        "page 17. The exhibit gives one figure and does not split out domestic sewage. The "
+        "back-solved CoC is only a ratio of two reservation ceilings and does not bound the "
+        "operating CoC in either direction. "
         f"{_TROY_PIQUA_AGREEMENT}"
     ),
     confidence="high",
