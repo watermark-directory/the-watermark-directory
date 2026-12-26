@@ -2869,8 +2869,11 @@ _TROY_PIQUA = SiteProfile(
                 "'weren't shared') — sitting just above (~3%) the top of this screening bracket, "
                 "within the screening estimate's uncertainty (a ~3% gap, not rounding), not a "
                 "reconciliation. Replace "
-                "with the disclosed load when an air permit or a PJM interconnection filing surfaces "
-                "it. The AES Ohio franchise ordinance (O-7-26), once expected to carry a load "
+                "with the disclosed load when an air permit or a grid filing that names this campus "
+                "surfaces it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW by "
+                "05/2033 and is probably this campus [inference], but it names no customer and is a "
+                "total grid request, so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio "
+                "franchise ordinance (O-7-26), once expected to carry a load "
                 "schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric "
                 "Services Agreement is construction power only."
             ),

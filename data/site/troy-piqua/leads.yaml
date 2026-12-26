@@ -162,19 +162,22 @@ leads:
   note: next check — ask the City Clerk for AES Ohio's written acceptance and the first payment
 - id: CAMPUS-LOAD
   kind: question
-  status: unanswered
+  status: review
   tag: open
-  title: How many megawatts will the campus draw? Neither power instrument says
+  title: A grid filing that appears to be this campus asks for 1,400 MW — nobody has confirmed it
   detail: >
-    Both electric instruments are now held and neither states an operating load. The construction-power
-    agreement caps temporary power at 10 MW, which is for building the campus, not running it. The AES
-    Ohio franchise cites only "the anticipated size of the electrical demand". `[verified]`. The site's
-    52.5 to 175 MW is a screen from floor area, not a disclosure. `[inference]`. One public record may
-    bear on it: a PJM planning need at AES Ohio's Eldean substation in Piqua (Dayton-2025-007), which
-    this corpus's Urbana and West Union registers record as rising from 45 MW in 2027 to 600 MW in
-    2030. That is well above the screen, but nothing held says the need is this campus. `[open]`.
-  source: 'data/extracted/troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml · data/extracted/troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml · data/extracted/urbana/facility-power-instrument-search.md · data/extracted/west-union/data-centers.md'
-  note: next check — read the PJM Eldean need at source for a customer, site or load description that ties it to Farrington Road
+    No City document states how much power the campus will use. The construction-power agreement caps
+    temporary power at 10 MW, and the AES Ohio franchise gives no figure. `[verified]`. A PJM filing
+    may. AES Ohio reports a data-center customer near its Eldean Substation in Piqua (need
+    Dayton-2025-007) asking for 45 MW in December 2027, 600 MW in December 2029 and 1,400 MW in May
+    2033. An earlier schedule that reached 600 MW in December 2030 is struck out. `[verified]`. The
+    filing does not name the customer. It is probably this campus: PJM's map puts the customer's star
+    on or beside the J5 parcels, to within about a mile, and the City lets AES Ohio serve no other
+    customer. `[inference]`. The figure is a request, not an approval or a use, and is far more than the
+    two disclosed buildings would suggest. The site's estimate stays 52.5 to 175 MW, a screen of those
+    two buildings' computing load. `[inference]`.
+  source: 'data/documents/grid/wilmington/20260203-item-06---dayton-supplemental-projects.pdf (slide 3) · data/documents/grid/wilmington/20260508-item-05---dayton-supplemental-projects.pdf (slides 3-8) · data/extracted/troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml · data/extracted/troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml'
+  note: next check — an Ohio Power Siting Board filing for the Concord or Brown substation, which should name the customer or its site
 # Governance & opposition watch (#1487) ------------------------------------------------------
 - id: SAVE-PIQUA-SUIT
   kind: signal

@@ -278,7 +278,7 @@ asserted above its tag. Next-check triggers:
 | `CONSTRUCTION-SWPPP` | construction-stormwater NOI | re-sweep OEPA eSuite before earthwork |
 | `AIR-PTI` | generator air PTI (confirmed-negative 2026-07-11) | re-run the eSuite/DAPC search |
 | `AES-FRANCHISE-ACCEPTANCE` | franchise void without AES Ohio's written acceptance by 2026-10-17 | ask the City Clerk |
-| `CAMPUS-LOAD` | no instrument states an operating load | read PJM's Eldean need at source |
+| `CAMPUS-LOAD` | a PJM filing that appears to be this campus asks for 1,400 MW by 05/2033 | an Ohio Power Siting Board filing for the Concord or Brown substation |
 | `CHARTER-138-EFFECT` | 25 MW charter cap vs. a campus already under contract | the certified result and the City's statement |
 | `SAVE-PIQUA-SUIT` | opposition litigation (no suit as of 2026-07-11) | re-query Miami County Case Search |
 | `BALLOT-2027` | statewide ban amendment (failed 2026) | the 2027 signature cycle |
@@ -504,8 +504,52 @@ public-records law. `[verified]`
 
 ### Load
 
-No instrument states an operating load. The 10 MW is construction power. The 52.5 to 175 MW bracket
-in §3 is unchanged and is still a floor-area screen `[inference]`. A PJM need at the Eldean
-substation in Piqua (Dayton-2025-007: 45 MW in 2027 rising to 600 MW in 2030) is recorded in the
-Urbana and West Union registers. The West Union note calls it this site's load; **nothing held ties
-that filing to this campus**, so here it is `[open]`, lead `CAMPUS-LOAD`.
+No City instrument states an operating load. The 10 MW is construction power `[verified]`.
+
+**PJM need `Dayton-2025-007` probably describes this campus** `[inference]`. AES Ohio reports "a
+datacenter customer request for service in the vicinity of its Eldean Substation in Piqua, OH".
+The filing names no customer. Read from the slide images `[verified]`:
+
+| Requested in service | First schedule (need meeting 2025-07-08) | Current schedule (2026-02-03, repeated 2026-05-08) |
+| --- | --- | --- |
+| 12/2027 | 45 MW | 45 MW |
+| 12/2028 | 205 MW | 205 MW |
+| 05/2029 | | 365 MW |
+| 12/2029 | 440 MW (struck out) | 600 MW |
+| 05/2030 | | 870 MW |
+| 12/2030 | 600 MW (struck out) | |
+| 11/2031 | | 1,140 MW |
+| 05/2033 | | 1,400 MW |
+
+The February deck strikes the 440 and 600 MW rows and adds the new ones in red, so the second
+schedule **replaces** the first and is not an alternative to it.
+
+Why it is probably this campus:
+
+- PJM's map marks the customer with a star. Fitted to the Census coordinates of seven towns on the
+  same map, the star's center falls about 0.15 mile from the J5 parcels. The seven towns fit to
+  within 0.45 mile, but the map draws its substations loosely: Eldean sits about a mile from its place
+  in the federal line layer. So the star is good to about a mile, not to a parcel `[inference]`.
+- Ordinance O-7-26 lets AES Ohio serve one customer in the City, J5 LLC, and says that customer
+  seeks to connect directly to the interstate transmission grid `[verified]`.
+
+What would settle it is a filing that names the customer or its site.
+
+The May deck's plan has four phases with a new "Concord" substation near the customer and a new
+"Brown" substation to the east. It totals **$591.5M**, is projected in service 2032-06-30, and has the
+status "Conceptual". Two items, $8.4M and $14.8M of customer feeds, are marked "Paid by Customer"
+`[verified]`.
+
+⚠️ **1,400 MW is a request, not an approval, a contract or a use.** The 52.5 to 175 MW bracket in §3
+is unchanged. It screens the computing load of the two disclosed buildings from their floor area
+`[inference]`, while PJM's figure is a total grid request. Spread over those two buildings, 1,400 MW
+would be 2,000 watts per square foot, so it probably assumes a much larger campus `[inference]`. No
+instrument held describes one.
+
+Sources: [2026-02-03 deck, item 06](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260203/20260203-item-06---dayton-supplemental-projects.pdf),
+slide 3, and [2026-05-08 deck, item 05](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260508/20260508-item-05---dayton-supplemental-projects.pdf),
+slides 3-8, both held in `data/documents/grid/wilmington/`. The first schedule was also read in the
+[2025-07-08 deck, item 05](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250708/20250708-item-05---dayton-supplemental-projects.pdf),
+slide 7, which is not held. Line positions: the federal
+[transmission-line layer](https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0),
+read 2026-12-26.
