@@ -6053,6 +6053,75 @@ _FORT_RECOVERY = SiteProfile(
 )
 
 
+# Violet Township / Fairfield County (#2503). Registered 2026-12-26 on a pending decision: zoning
+# case ZAMD-26-2 would make data centers a permitted use in one subarea of the US 33 corridor
+# overlay (trustees' hearing 2027-01-06). No application, company or parcel has been found; see
+# data/extracted/violet-township/data-centers.md. Same county as lancaster, different basin: the
+# centroid drains Sycamore Creek -> Walnut Creek -> Scioto, not the Hocking.
+# Registration only: identity + the verifiable knobs; every other field is an unfilled scaffold
+# TODO. The profile gives `violet-township/` its own eponymous corpus scope, so the register never
+# falls into Lima's scope.
+_VIOLET_TOWNSHIP = SiteProfile(
+    slug="violet-township",
+    basin="scioto",  # [verified] centroid in HUC-8 05060001 Upper Scioto (USGS WBD point query, 2026-12-26)
+    nwis_sites=["TODO"],  # [open] pending a receiving-reach gage with live IV discharge
+    nasa_power_lat=39.8763,  # [verified] Census Gazetteer county-subdivision centroid (2024_Gaz_cousubs_39)
+    nasa_power_lon=-82.7438,  # the watershed point, NOT a facility location
+    rsei_fips="39045",  # [verified] Fairfield County, OH
+    econ_fips="39045",
+    eia861_utility_number=18085,  # [verified] South Central Power Company, EIA-861 2024 Sales_Ult_Cust (Cooperative, BA Code PJM)
+    eia_state="OH",
+    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#18085), so pin the BA (South Central Power = Buckeye Power co-op member, PJM) —
+    # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
+    rto_name="PJM Interconnection",
+    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,  # [verified] UTM 17N (~82.74 degW; zone 17 spans 84-78 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.8763,  # [verified] Census Gazetteer county-subdivision centroid (2024_Gaz_cousubs_39) = NOAA Atlas-14 point
+    design_lon=-82.7438,
+    corridor_name="Upper Scioto corridor (Violet Township)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/violet-township/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/violet-township/bosc-site-footprint.yaml",  # [open] pending an identified site
+    climatology_relpath="reference/hydrology/violet-township/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/violet-township/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/violet-township/baseline.yaml",
+    rsei_relpath="reference/rsei/violet-township/inventory.yaml",
+    consumer_energy_relpath="reference/eia/violet-township/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/violet-township/demand-pressure.yaml",
+    grid_relpath="reference/eia/violet-township/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no application, company or parcel found; a zoning text names a use, not a facility
+    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_citation=(
+        "[reference] The Census county-subdivision centroid falls in South Central Power Company's certified electric territory "
+        "(PUCO Electric_Certified_Territory MapServer layer 2, company id 26, southcentralpower.com; queried "
+        "2026-12-26); EIA-861 2024 utility #18085, BA Code PJM. The territory at the WATERSHED "
+        "POINT, not a service arrangement for any project; no data center is proposed on the record."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    county_name="Fairfield County, OH",  # [verified] FIPS 39045
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -6093,6 +6162,7 @@ SITES: dict[str, SiteProfile] = {
     _CANTON.slug: _CANTON,
     _SHALERSVILLE.slug: _SHALERSVILLE,
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
+    _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so
