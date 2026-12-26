@@ -5,13 +5,18 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-23T17:26:32+00:00'
+  generated_at: '2026-12-26T16:39:40+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 7
-    bytes: 16888500
-    distinct_addresses: 7
+    artifacts: 13
+    bytes: 34667645
+    distinct_addresses: 13
 artifacts:
+- rel: documents/troy-piqua/city-commission/City Commission 11-3-2025.pdf
+  sha256: 26899a811da11ea561f30621ac926c6f2f1b915a7a7615a3ff3d9808bf154047
+  bytes: 1308402
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/troy-piqua/city-commission/Development Agreement City-Klondike signed Feb 2026 - No metadata.pdf
   sha256: 67b7e55d6df7989e36bdce666bdd3100ba6a2909019ce75b7318b02ccadd43a1
   bytes: 5849121
@@ -27,9 +32,29 @@ artifacts:
   bytes: 556875
   media_type: application/pdf
   redistributable: true
+- rel: documents/troy-piqua/city-commission/Electric Service Agreement - J5 and Piqua.pdf
+  sha256: e7e7137055bd860b31b05963a858b086b18bf69098800fe914444d98aa4243b9
+  bytes: 7894701
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/Meta_Piqua_3pg.pdf
+  sha256: 76ca37313825bae2fc61b6451245fa53c3b3dd53f4abbdc3e4a567c6078beaa8
+  bytes: 1361750
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/NDA - No metadata.pdf
+  sha256: d6a1eca71c3f3a3b3426c62fb6c45d7aa6a3e999bf6ed3e13b4b5c02c2e9b75e
+  bytes: 344557
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/troy-piqua/city-commission/Resolution No. R-114-25 - No metadata_202605220857195488.pdf
   sha256: 46255997ec66d16436016fcb1a937fd27ee1f95f44ce89f4223e8c51d6c1ca94
   bytes: 216383
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/Signed Ordinance No. O-7-26.pdf
+  sha256: 23e945ecda441cdffc47098986b4b58aae21975009ecf3d65b9964a0a2e427f6
+  bytes: 434228
   media_type: application/pdf
   redistributable: true
 - rel: documents/troy-piqua/city-commission/TIF Agreement City-Klondike signed Feb 2026 - No metadata.pdf
@@ -46,5 +71,11 @@ artifacts:
 - rel: documents/troy-piqua/city-commission/TIF Ordinance No. O-18-25 - No metadata_202605220857151431.pdf
   sha256: f795bfece24b2f514abffc2cfdca72af282ab20b46f4b6f7154abd75ed7d43f9
   bytes: 593795
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/troy-piqua/city-commission/Water and Wastewater Agreement City-Klondike signed Feb 2026
+    - A1 - No metadata.pdf
+  sha256: b9fd60ba2f9569fc4a7a2aa908fe482bda874826b975a49526c2d9552669cb18
+  bytes: 6435507
   media_type: application/pdf
   redistributable: true

@@ -16,7 +16,7 @@ storage:
     media_type: application/x-yaml
 refresh:
   cadence: on-demand
-  last_refreshed: '2026-08-06'
+  last_refreshed: '2026-12-26'
 provenance: derived
 schema_ref: watermark.hydrology.cooling_reconcile.ReconciliationRecord
 depends_on:
@@ -51,7 +51,9 @@ notes: >-
   edit). The **Troy-Piqua B1 reservation conflict** (#1681) is appended explicitly — it pins
   `UNKNOWN` (so it is NOT in A2's registry-derived cohort) but its closed-loop-FAQ-vs-2.0-MGD-
   reservation conflict is reconciled as a first-class live finding, back-solving CoC ≈ 2.0 off
-  the reservation ceilings (an `[inference]` bracket, never a headline consumptive). **Van Wert**
+  the reservation ceilings (an `[inference]` bracket, never a headline consumptive). Since 2026-12-26
+  both ceilings are read off the executed agreement (`source: document`), so that row's lead asks for
+  metered use and no longer for the instrument; the outcome and the `UNKNOWN` pin are unchanged. **Van Wert**
   (B2 #1682) IS in A2's cohort but is reconciled explicitly so its operator-DISCLOSED ~660k gal
   ongoing draw is recorded on `disclosed_makeup` (never `documented_*` — a self-report is not a
   metered instrument): the outcome stays a `gap` that KEEPS the `[reference]` pin (never upgraded),

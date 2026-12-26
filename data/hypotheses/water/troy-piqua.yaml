@@ -6,7 +6,7 @@ sub_thesis: coercion
 group: coercion
 fields:
   wwtp: "Piqua WWTP (Ohio EPA 1PD00008 / NPDES OH0027049, 8.7 MGD design) — the campus's wastewater routes to the Piqua sewer"
-  gap: "Not a deficit on the record: the 2023 DMR mean is 3.224 MGD, 37.1% of the 8.7 MGD design, so the plant has headroom (~5.5 MGD) rather than a confirmed lean-flow shortfall. The ~1.0 MGD reserved campus wastewater is ~11.5% of design. No biological-treatment minimum is on record to test 37.1% against, and DMR flow is effluent, not influent."
+  gap: "Not a deficit on the record: the 2023 DMR mean is 3.224 MGD, 37.1% of the 8.7 MGD design, so the plant has headroom (~5.5 MGD) rather than a confirmed lean-flow shortfall. The 1.0 MGD reserved campus wastewater is ~11.5% of design. No biological-treatment minimum is on record to test 37.1% against, and DMR flow is effluent, not influent."
 citations:
   - source: data/extracted/troy-piqua/wwtp-oh0027049.dmr.yaml
     source_kind: connector
@@ -14,21 +14,22 @@ citations:
     note: >-
       EPA ECHO DMR, Piqua WWTP 2023: mean 3.224 MGD over 12 reported months against an 8.7 MGD
       design flow (37.1%). Reported values are the permittee's own submissions.
-  - source: data/extracted/troy-piqua/data-centers.md
+  - source: data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml
     source_kind: document
     confidence: high
     note: >-
-      The campus's wastewater routes to the Piqua Municipal Wastewater System (new gravity sewers,
-      Washington to Farrington Rd); the 2026-01-23 Water & Wastewater Agreement reserves up to
-      2.0 MGD water and ~1.0 MGD wastewater.
+      The executed agreement: the campus discharges to the City's sewer; at Tier II it reserves
+      2,000,000 gallons a day of water and 1,000,000 of wastewater. The City represents the plant at
+      8.7 MGD and names no minimum flow the plant needs. A reservation is a ceiling, not a use.
   - source: data/reference/oepa/cooling-reconciliation.yaml
     source_kind: derived
     confidence: medium
     note: >-
       B1 (#1681) outcome reservation_conflict: the 2.0 MGD reservation contradicts the closed-loop
       claim's ~0 MGD, but a reservation is a ceiling, not a metered instrument, so the archetype
-      stays UNKNOWN. Back-solved cycles ~2.0 (1.7-2.3) is [inference]. Open lead: the executed
-      agreement and metered use (WATER-AGREEMENT, WWTP-WLA; records request #1688).
+      stays UNKNOWN. Back-solved cycles ~2.0 (1.7-2.3) is [inference]. Open lead: metered use
+      (WATER-AGREEMENT, WWTP-WLA; records request #1688).
 # open — the plant has headroom, which cuts against the lean-flow reading rather than for it. A
-# coercion signal would need a documented minimum-flow problem (an OEPA letter, a capacity study)
-# or the executed agreement tying the campus flow to one. Not established.
+# coercion signal would need a documented minimum-flow problem (an OEPA letter, a capacity study).
+# The executed agreement, read 2026-12-26, was the other thing that could have shown one, and in the
+# pages read by image it ties the campus flow to no plant shortfall. Not established.

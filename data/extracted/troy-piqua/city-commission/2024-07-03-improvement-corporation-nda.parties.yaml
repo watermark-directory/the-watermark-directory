@@ -1,0 +1,57 @@
+# Non-Disclosure Agreement, Piqua Improvement Corporation for J5, LLC, as of 2024-07-03
+#
+# The one-page form behind the "who signed the NDA" dispute. The recipient is the Piqua Improvement
+# Corporation, not the City of Piqua. That agrees with the Development Agreement's Second Amendment
+# (2026-08-21), which corrected the January text, and with commissioners who said they never signed.
+#
+# Hand-read from the page image (a scan with no text layer). TAG VOCABULARY per CLAUDE.md.
+
+kind: nondisclosure_agreement
+source_path: "data/documents/troy-piqua/city-commission/NDA - No metadata.pdf"
+subject: >-
+  Single Party Non-Disclosure Agreement given by the Piqua Improvement Corporation for the benefit
+  of J5, LLC and its affiliates, as of July 3, 2024
+status: >-
+  SIGNED by the recipient only, as a single-party form. Terminated by the Company on 2026-04-30
+  according to the Second Amendment's recital; the termination notice is not held.
+
+as_of: "2026-12-26"
+site: troy-piqua
+strengthens: [record]
+
+provenance:
+  sha256: "d6a1eca71c3f3a3b3426c62fb6c45d7aa6a3e999bf6ed3e13b4b5c02c2e9b75e"
+  pages: 1
+  content_verified: page-image
+  image_pages_read: [0]
+  evidence: City of Piqua Document Center id 3714, linked from the City's project page, fetched 2026-12-26.
+
+parties:
+  discloser: "J5, LLC and its Affiliates. It does not sign."
+  recipient: >-
+    Piqua Improvement Corporation, 201 W. Water St., Piqua, signed by Chris Schmesing, Executive
+    Director. [verified] The City of Piqua is not a party on the face of the document.
+
+terms:
+  - id: WHAT-IS-SECRET
+    tag: "[verified]"
+    page: 0
+    value: >-
+      Confidential information includes the existence of the agreement, the existence of the project
+      and "the entity/company behind the project".
+  - id: DURATION
+    tag: "[verified]"
+    page: 0
+    value: Obligations run five years from receipt of the information.
+  - id: GOVERNING-LAW
+    tag: "[verified]"
+    page: 0
+    value: New York
+
+readings:
+  - >-
+    [verified: recital] The Second Amendment gives the same date and the same counterparty, and says
+    the Company terminated the agreement on April 30, 2026. The two sources agree.
+  - >-
+    [open] Whether City staff or commissioners were separately bound. This form binds only the
+    corporation that signed it.

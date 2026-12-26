@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-26T17:43:32.707196+00:00'
+reconciled_at: '2026-12-26T19:09:23.277987+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -716,8 +716,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 60d8741cfdb19523621b335237c40f521684fe2ad56f9a67024dc2756b605aed
-    size_bytes: 912154
+    sha256: 22986823b6f6b756a6895646554df7baf3ff3a55ab1389baebdb6a941a396d0b
+    size_bytes: 920133
     lfs_materialized: true
     file_count: 38
     missing: []
@@ -980,8 +980,8 @@ entries:
         standing: uncheckable
       troy-piqua:
         exists: true
-        sha256: 7724ac2975af59c4fa7fc3fcfd0d39db9533d2ef59a6183a1294dbfedb52e2f1
-        size_bytes: 36521
+        sha256: c72b853e04ee239129d5453fa802d10b40657a836188e1638884f73c72f37688
+        size_bytes: 44477
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1025,8 +1025,8 @@ entries:
         standing: uncheckable
       west-union:
         exists: true
-        sha256: 512cc11662fb850a379f79348d33cc8f63dcdc8d6fe298fefbfe14a7f52c9989
-        size_bytes: 47716
+        sha256: c77cc165f27257dce27655cc5010e3905f823a8167c714e63b29532e40978022
+        size_bytes: 47739
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1323,8 +1323,8 @@ entries:
     site_scope: site:toledo
   data-centers-troy-piqua:
     exists: true
-    sha256: 7724ac2975af59c4fa7fc3fcfd0d39db9533d2ef59a6183a1294dbfedb52e2f1
-    size_bytes: 36521
+    sha256: c72b853e04ee239129d5453fa802d10b40657a836188e1638884f73c72f37688
+    size_bytes: 44477
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1378,8 +1378,8 @@ entries:
     site_scope: site:wapakoneta
   data-centers-west-union:
     exists: true
-    sha256: 512cc11662fb850a379f79348d33cc8f63dcdc8d6fe298fefbfe14a7f52c9989
-    size_bytes: 47716
+    sha256: c77cc165f27257dce27655cc5010e3905f823a8167c714e63b29532e40978022
+    size_bytes: 47739
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -2521,8 +2521,8 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: bb3bebf69f3db00a3ef6a0e80cde81663548c6476732a36994ba0985ecc193b8
-    size_bytes: 170035
+    sha256: 60aac4f9041a4cebecc1d214aaf307f1e02170d90854c64f71c338aaa44b2996
+    size_bytes: 170026
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -2776,8 +2776,8 @@ entries:
         standing: undated
       troy-piqua:
         exists: true
-        sha256: 9f30d0481fd4439a0da5d2505d255a4c5b1afddd3031fff32c798fb4b47de703
-        size_bytes: 7412
+        sha256: ae08dcd7d8e250f3e0a8333c41bf2e92df59f1de991f58320f5b5ab366cb7e60
+        size_bytes: 7403
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4845,8 +4845,8 @@ entries:
     site_scope: site:columbus
   oepa-cooling-reconciliation:
     exists: true
-    sha256: a916635fca64324ccd5b2663d6c23d4e2767af267fa163e7462abc867a28ab7d
-    size_bytes: 99458
+    sha256: 43e0da8bef9fe3f64741bf651f134e6b8c46fc766d54589910e6bea6cb1bdcd1
+    size_bytes: 99972
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -7190,6 +7190,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:toledo
+  troy-piqua-city-commission-instruments:
+    exists: true
+    sha256: b8447fdb166858f6237975a4ce6237a95d7e812ad2e50a6c388da17d5a5e0519
+    size_bytes: 28315
+    lfs_materialized: true
+    file_count: 4
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:troy-piqua
   troy-piqua-gis:
     exists: true
     sha256: a36ec9fe9e212592713d000b1b72426d235359e195995c4cea0c5c9c0b2fed24
@@ -7203,8 +7214,8 @@ entries:
     site_scope: site:troy-piqua
   troy-piqua-incentive-instruments:
     exists: true
-    sha256: 5c2f734ac3e534ad6479db4f04f5cc7d87191ba4cddd362e341fc10fa6bb7ba3
-    size_bytes: 66636
+    sha256: 7ba4ff14366082dd1a0886c501af0902e46abbe790afe074af10d9cf7e6c7f89
+    size_bytes: 68446
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -7225,8 +7236,8 @@ entries:
     site_scope: site:troy-piqua
   urbana:
     exists: true
-    sha256: 50daa491719eb01085f740816f384c1ee82c2daf3148335e50f3f149a09895f8
-    size_bytes: 169122
+    sha256: c5bec6a51de0bd2e54474559f6a64696bb484fdce02ca09bef029eea7f34ad4a
+    size_bytes: 169487
     lfs_materialized: true
     file_count: 10
     missing: []

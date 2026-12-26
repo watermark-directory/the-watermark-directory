@@ -409,10 +409,17 @@ def test_troy_piqua_b1_reservation_conflict() -> None:
     # REAL profile archetype (UNKNOWN), carried on the record — not the closed_loop_dry claim view.
     assert rec.recommended_archetype is None
     assert rec.kept_archetype == CoolingModelType.UNKNOWN.value
-    assert "#1486" in (rec.lead.epic_ref if rec.lead else "")
+    assert rec.lead is not None and "#1486" in rec.lead.epic_ref
+    # The ceilings are read off the executed agreement, so the lead asks for the metered use and no
+    # longer for an instrument the corpus already holds.
+    asks = " | ".join(rec.lead.records_sought)
+    assert "metered water-service use" in asks
+    assert "executed water & wastewater service agreement" not in asks
+    assert "The executed instrument is held" in rec.lead.rationale
     # The reserved figures are the ceilings; nothing is collapsed into a documented/consumptive.
     a = rec.account
     assert a.reserved_makeup is not None and a.reserved_makeup.value == 2.0
+    assert a.reserved_makeup.source == "document"
     assert a.reserved_blowdown is not None and a.reserved_blowdown.value == 1.0
     assert a.documented_makeup is None
     # Back-solved CoC ≈ 2.0 off the ceilings, an [inference] bracket.

@@ -174,9 +174,10 @@ both the operator and the load.** Three separate names appear across three separ
   `Dayton-2025-009` (Airport Substation, Tipp City — 300 MW by 3/2030) reached **Solution** at
   **$25.8M** with an in-service date of 2029-12-31. **The largest of the three loads is the one
   with no published solution.** `[verified]`
-- The deck also carries `Dayton-2025-007` (**Eldean Substation, Piqua**) with two ramp tables
-  topping out at **1,400 MW by 05/2033** — that is the **Troy-Piqua** site's load, not this one.
-  Noted here only to keep the two apart; it belongs in the troy-piqua register. `[verified]`
+- The deck also carries `Dayton-2025-007` (**Eldean Substation, Piqua**), a ramp to
+  **1,400 MW by 05/2033** that replaces an earlier one. `[verified]` It is not this site's load. It is
+  probably the **Troy-Piqua** campus's, though the filing names no customer `[inference]`; see the
+  troy-piqua register.
 
 ### Water / hydrology hook
 
