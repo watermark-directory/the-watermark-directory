@@ -13,7 +13,7 @@ leads:
     three commissioners went on record against it (2026-04-24), conceding they cannot ban it
     outright (2026-05-12) — but land control was never established either way. A Richland
     County Recorder pull against the parcel(s) is the instrument that would close this.
-  source: EnergiAcres developer site (fetched 2026-07-10) · readiness(mansfield) epic #1425 research sweep 2026-07-10
+  source: 'EnergiAcres developer site (fetched 2026-07-10) · readiness(mansfield) epic #1425 research sweep 2026-07-10'
   issue: 1428
 - id: ENERGIACRES-BELMONT
   kind: signal
@@ -27,7 +27,7 @@ leads:
     same "AI factory" concept to Belmont County. Watch for a re-pitch of the Mansfield-scale
     project to a different Richland County jurisdiction (a township rather than the city) now
     that the city has foreclosed its own annexation/utility path.
-  source: EnergiAcres developer site (fetched 2026-07-10); press report, 2026-07-02 · readiness(mansfield) epic #1425
+  source: 'EnergiAcres developer site (fetched 2026-07-10); press report, 2026-07-02 · readiness(mansfield) epic #1425'
   issue: 1425
 - id: DC-BALLOT-AMENDMENT
   kind: question
@@ -42,7 +42,7 @@ leads:
     the initiative actually qualified for the ballot by the 2026-07-01 threshold is
     unconfirmed; the Secretary of State's petition-certification record is the instrument that
     would close this.
-  source: readiness(mansfield) epic #1425 research sweep 2026-07-10 — civic instrument not yet pulled
+  source: 'readiness(mansfield) epic #1425 research sweep 2026-07-10 — civic instrument not yet pulled'
   issue: 1430
 - id: WWTP-CAPITAL-BILL
   kind: question
@@ -58,7 +58,7 @@ leads:
     Creek, the receiving water, is 303(d)-impaired for nutrients, flow alteration, and low DO.
     Open: the facilities study's findings, the capital bill it recommends, and whether a rate
     case follows are not yet in hand.
-  source: OEPA fact sheet (NPDES 2PE00001*ND / OH0026328); ECHO; readiness(mansfield) epic #1425 research sweep 2026-07-10
+  source: 'OEPA fact sheet (NPDES 2PE00001*ND / OH0026328); ECHO; readiness(mansfield) epic #1425 research sweep 2026-07-10'
   issue: 1429
 - id: AOFF-WATER-LOOP
   kind: question
@@ -72,7 +72,7 @@ leads:
     2025-06-03). Whether the loop is being funded in whole or part through an All Ohio Future
     Fund application — and if so, whether that application has been filed or awarded — is not
     yet documented.
-  source: readiness(mansfield) epic #1425 research sweep 2026-07-10 — funding instrument not yet pulled
+  source: 'readiness(mansfield) epic #1425 research sweep 2026-07-10 — funding instrument not yet pulled'
   issue: 1431
 - id: CLEARFORK-STANTEC
   kind: question
@@ -85,7 +85,7 @@ leads:
     sedimentation/capacity study was purchased 2024-11; its findings — actual remaining
     capacity against the reservoir's original design volume — are not yet in hand and bear
     directly on how much slack the city's water supply has for any large-load buildout.
-  source: readiness(mansfield) epic #1425 research sweep 2026-07-10 — Stantec study not yet acquired
+  source: 'readiness(mansfield) epic #1425 research sweep 2026-07-10 — Stantec study not yet acquired'
   issue: 1429
 - id: OCP-SUBSTATION
   kind: signal
@@ -98,5 +98,5 @@ leads:
     unreported since roughly 2024. That deconstruction is a quiet cap on any large-load reuse
     of the site (a data center or otherwise) without a substantial capital outlay to rebuild
     grid capacity there first.
-  source: readiness(mansfield) epic #1425 research sweep 2026-07-10 — buildout status not yet re-surveyed
+  source: 'readiness(mansfield) epic #1425 research sweep 2026-07-10 — buildout status not yet re-surveyed'
   issue: 1425

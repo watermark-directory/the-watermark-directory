@@ -696,7 +696,7 @@ leads:
     a customer ("a commercial customer's facility"); the Google/Bistrozzi attribution stays [inference]
     until an OPSB filing names the load.
   source: AEP Ohio Lyka Transmission Project fact sheet (captured 2026-07-11) · data/extracted/grid/aep-lyka-transmission-2026.project.yaml
-  note: time-sensitive — monitor opsb.ohio.gov for the case filing, expected Early 2027; the line route is not final until then (issue #1476)
+  note: 'time-sensitive — monitor opsb.ohio.gov for the case filing, expected Early 2027; the line route is not final until then (issue #1476)'
 - id: WWTP-PARAM-ASSIM
   kind: question
   status: unanswered
