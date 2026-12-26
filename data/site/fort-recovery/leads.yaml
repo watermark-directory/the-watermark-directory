@@ -1,0 +1,71 @@
+# Fort Recovery · Mercer — the open-leads board (#2245).
+#
+# Hand-curated, one entry per real open question on the proposal the mayor described on 2026-12-21.
+# Every lead names the committed artifact where the gap is recorded (`source`), and each is an open
+# question, not a finding. Loaded by watermark.site.leads (LeadItem, extra="forbid").
+leads:
+- id: DEVELOPER
+  kind: question
+  status: unanswered
+  tag: open
+  title: Is there a developer behind the 500-megawatt data center?
+  detail: >
+    The mayor told council on 2026-12-21 that a landowner says he has a New York buyer, and that the
+    landowner's relative claims connections to a developer called Metis. The village has asked to
+    meet the company and has not. No filing, agreement or application naming a developer has been
+    found. A purchase option at the county Recorder, a state permit application or the village's own
+    correspondence would answer it.
+  source: data/extracted/fort-recovery/data-centers.md §1 (the mayor's account, as reported); tracked in #2245
+- id: TWP-AMENDMENT
+  kind: question
+  status: unanswered
+  tag: open
+  title: What does Recovery Township's proposed data-center zoning say in full?
+  detail: >
+    The Zoning Commission hears public comment on 2026-12-30. Only a condensed version, posted by a
+    local news site, has been read. It lists a 25,000-square-foot building limit and separate approval
+    for on-site power. The full text is on view at the Mercer County Commissioners' Office in Celina.
+    The commission's recommendation and the trustees' vote come after the hearing.
+  source: data/extracted/fort-recovery/data-centers.md §2 (the hearing notice; ORC 519.12 steps); tracked in #2245
+- id: GAS-POWER
+  kind: question
+  status: unanswered
+  tag: open
+  title: Would the site make its own power from gas, and how much?
+  detail: >
+    The mayor said Enbridge Gas believes it can supply the proposed turbines, subject to engineering.
+    The reports do not say whether 500 megawatts is the data center's load, the turbines' output or
+    both. A plant of 50 megawatts or more needs an Ohio Power Siting Board certificate, and gas
+    turbines need an Ohio EPA air permit. Neither docket has been searched directly.
+  source: data/extracted/fort-recovery/data-centers.md §3 (ORC 4906.01, 4906.04, 4906.13); tracked in #2245
+- id: WATER-SOURCE
+  kind: question
+  status: unanswered
+  tag: open
+  title: How much water would it use, and where would the water come from?
+  detail: >
+    The landowner's side told the village that water would be trucked in from off site. The mayor said
+    that is unproven and that the village has no figure for the demand. No water-supply agreement,
+    withdrawal registration or discharge application has been found.
+  source: data/extracted/fort-recovery/data-centers.md §1 (Water; not known); tracked in #2245
+- id: LAND-TITLE
+  kind: question
+  status: unanswered
+  tag: open
+  title: Which parcels are for sale, and is there an option on them?
+  detail: >
+    Two adjoining parcels, 1019200001 and 1018300017, total 218.83 acres where the newspaper's map
+    points. That match is an inference from a 2023 state layer that hides owner names. The county
+    Auditor and Recorder would confirm the owner and show any transfer or recorded option.
+  source: data/extracted/fort-recovery/data-centers.md §4 (likely parcels [inference]); tracked in #2245
+- id: FLOODPLAIN
+  kind: signal
+  status: review
+  tag: open
+  title: How much of the farm is floodplain?
+  detail: >
+    The mayor's figures put about 60 of 218 acres in the Wabash floodplain. FEMA's map shows about 35
+    acres of the two likely parcels in Zone A, an approximate zone with no flood elevations. The gap
+    may come from the parcel match, the map or the figure. A flood study or floodplain permit
+    application would settle it.
+  source: data/extracted/fort-recovery/data-centers.md §4 (flood zone overlay [inference]); tracked in #2245

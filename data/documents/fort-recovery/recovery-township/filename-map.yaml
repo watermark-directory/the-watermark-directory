@@ -1,0 +1,28 @@
+meta:
+  subject: Canonical filename map for fort-recovery/recovery-township/ — Recovery Township's published
+    notice of the 2026-12-30 data-center zoning hearing (#2245).
+  note: An image of the notice as printed, taken from a local news site's copy. The Daily Standard's own
+    public-notice page carries the same text; both were read 2026-12-25 and agree.
+  retrieved: '2026-12-25'
+documents:
+- filename: img_8719.jpg
+  canonical: recovery-township-notice-of-public-hearing-data-center-zoning-2026-12-18.jpg
+  type: public-notice
+  date: '2026-12-18'
+  content_verified: page-render
+  pages: 1
+  bytes: 239387
+  sha256: 6db254ff304317c14c7208e28606828a971a21d012d184e509acfa31a52335bc
+  source_url: https://mercercountyoutlook.net/wp-content/uploads/2026/12/img_8719.jpg
+  corroborating_source: The Daily Standard public notices (dailystandard.com/legal_ads), category Zoning,
+    run date 2026-12-18, notice 292-C
+  carries:
+  - Hearing before the Recovery Township Zoning Commission, 2026-12-30, 7:30 P.M., Township House, 2969
+    St. Rt. 49, Fort Recovery
+  - Public comment on an amendment to the township zoning code 'to specifically regulate Data Centers';
+    names no developer, project or parcel
+  - The amendment's text is on view at the Mercer County Commissioners' Office, 220 W. Livingston Street,
+    Rm. A201, Celina
+  - The matter then goes to the board of township trustees 'for its action'
+  heading_note: The heading reads 'BOARD OF ZONING APPEALS'; the body and the signature block say the
+    Zoning Commission. Kept as printed.

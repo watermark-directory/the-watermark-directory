@@ -1,0 +1,313 @@
+meta:
+  subject: Canonical filename map for fort-recovery/council/ — the Village of Fort Recovery's 2026 council
+    minutes, every set posted as of 2026-12-25 (#2245).
+  note: 'Source files keep their as-received names, including the literal ''+'' separators, one misspelling
+    and one wrong date. `content_verified` says how each date was established: `page-render` = read from
+    the page image; `ocr` = read from OCR of the page image (the scans have no text layer). Never from
+    the filename.'
+  retrieved: '2026-12-25'
+  source_index_pages:
+  - https://www.fortrecoveryohio.gov/meeting-minutes
+  completeness: The journal's printed page numbers run without a break from 1701 (2026-01-19) to 1762
+    (2026-12-07), so no recorded meeting between those dates is missing from this set. Pages 1699-1700,
+    between the 01-05 and 01-19 minutes, are not in it and are [open]. The 2026-12-21 meeting was not
+    posted on 2026-12-25; the village posts minutes only after council approves them.
+  pii_note: NOT cleared for public download. The minutes name residents, and the 2026-06-15 set names
+    a child who attended for a youth-club project. Review before adding any of these to data/site/published-documents.yaml.
+documents:
+- filename: 01+05+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-01-05-regular.pdf
+  type: council-minutes
+  date: '2026-01-05'
+  content_verified: ocr
+  journal_pages: 1696-1698
+  pages: 3
+  bytes: 292017
+  sha256: cc86f2acf1d58043d05ade7e091b31eb5d0292aa303debb693072bc6ce805cd3
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/01+05+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 01+19+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-01-19-regular.pdf
+  type: council-minutes
+  date: '2026-01-19'
+  content_verified: ocr
+  journal_pages: 1701-1703
+  pages: 3
+  bytes: 259197
+  sha256: 4143bfb2c1f04dae2c45d81f1449c5eca0aa2d19f862f3b9ae224a1846c7cc35
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/01+19+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 02+02+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-02-02-regular.pdf
+  type: council-minutes
+  date: '2026-02-02'
+  content_verified: ocr
+  journal_pages: 1704-1706
+  pages: 3
+  bytes: 225743
+  sha256: e555cdd45e4ae9a213d3d74ac7a71cc293a8ae29f73f24e7c07bb5fba01f3be6
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/02+02+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 02+16+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-02-16-regular.pdf
+  type: council-minutes
+  date: '2026-02-16'
+  content_verified: ocr
+  journal_pages: 1707-1709
+  pages: 3
+  bytes: 206660
+  sha256: d193bfb61565980ece63cacb27059a8935bfe51cc12ce57145ab837650936a62
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/02+16+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 03+02+2026+COUNCIL+MINUTES-e894efcb.pdf
+  canonical: fort-recovery-council-minutes-2026-03-02-regular.pdf
+  type: council-minutes
+  date: '2026-03-02'
+  content_verified: ocr
+  journal_pages: 1710-1711
+  pages: 2
+  bytes: 160400
+  sha256: 67d46c67b7f678f8eb7d57b56a32853383910da132473f64d452d73355f6b5a2
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/03+02+2026+COUNCIL+MINUTES-e894efcb.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 03+16+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-03-16-regular.pdf
+  type: council-minutes
+  date: '2026-03-16'
+  content_verified: ocr
+  journal_pages: 1712-1713
+  pages: 2
+  bytes: 162252
+  sha256: 737383a9045cfe3659d9b13c2623c0aa84ddc034579524cde434e105853f1c85
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/03+16+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 04+06+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-04-06-regular.pdf
+  type: council-minutes
+  date: '2026-04-06'
+  content_verified: ocr
+  journal_pages: 1714-1716
+  pages: 3
+  bytes: 250493
+  sha256: 3ef5cfe91ff81572161332fea3c9658c90804e46592e3350b2938df545f7546c
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/04+06+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 04+20+2026+COUNCIL+MNUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-04-20-regular.pdf
+  type: council-minutes
+  date: '2026-04-20'
+  content_verified: page-render
+  journal_pages: 1717-1719
+  pages: 3
+  bytes: 216508
+  sha256: e093701eea3c72d319e64f810746ea800d7f1b895f4bf64addd041e0368454ae
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/04+20+2026+COUNCIL+MNUTES.pdf
+  text_layer: false
+  name_note: '''MNUTES'' is the village''s own spelling, kept as received.'
+  carries:
+  - No data-center or land-purchase item. Read 2026-12-25; the 2026-12-15 pass could not retrieve this
+    set, whose posted name is misspelled (MNUTES)
+- filename: 05+04+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-05-04-regular.pdf
+  type: council-minutes
+  date: '2026-05-04'
+  content_verified: ocr
+  journal_pages: 1720-1722
+  pages: 3
+  bytes: 257794
+  sha256: d9f6c2e8ba68cb0f231ed5508f11bf3587627493677be9689ef57e7c13dce68b
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/05+04+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 06+01+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-05-18-regular.pdf
+  type: council-minutes
+  date: '2026-05-18'
+  content_verified: page-render
+  journal_pages: 1723-1725
+  pages: 3
+  bytes: 231044
+  sha256: fa42231ad45a997202f24d768c04e6f47ead16ef8d0e7766c7e478156fd3f612
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/06+01+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  name_note: 'The posted name says June 1. The document is the May 18, 2026 regular meeting: its header
+    reads ''Held May 18, 2026'' and its call to order says the same. The June 1 minutes are the file with
+    the `-36832c92` suffix, which approve the May 18 minutes.'
+  carries:
+  - No data-center or land-purchase item. Posted under a 06+01 name; see `name_note`
+- filename: 06+01+2026+COUNCIL+MINUTES-36832c92.pdf
+  canonical: fort-recovery-council-minutes-2026-06-01-regular.pdf
+  type: council-minutes
+  date: '2026-06-01'
+  content_verified: ocr
+  journal_pages: 1726-1727
+  pages: 2
+  bytes: 126822
+  sha256: 86a94e16d98616a0a853ec3480d4209ec90edb28afee094154908db1c52a091a
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/06+01+2026+COUNCIL+MINUTES-36832c92.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 06+15+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-06-15-regular.pdf
+  type: council-minutes
+  date: '2026-06-15'
+  content_verified: page-render
+  journal_pages: 1728-1731
+  pages: 4
+  bytes: 306584
+  sha256: 96f0368d8aaeebae10be7b40ffe98825ef3e36378ba724d276b742dd007ded86
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/06+15+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - p.0 (printed 1) — the mayor reports meeting local property owners about land purchases 'to keep a
+    local factory here in town', without much luck so far
+- filename: 07+06+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-07-06-regular.pdf
+  type: council-minutes
+  date: '2026-07-06'
+  content_verified: ocr
+  journal_pages: 1732-1734
+  pages: 3
+  bytes: 227501
+  sha256: 34565aaa7dc7ec64e32a75a722c042ea4a1bc2e2ceaacc37dc2201f8360245cb
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/07+06+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 07+20+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-07-20-regular.pdf
+  type: council-minutes
+  date: '2026-07-20'
+  content_verified: page-render
+  journal_pages: 1735-1737
+  pages: 3
+  bytes: 215397
+  sha256: 3b37679e12476e6793a626a212211e940b7d11aaef63575f8c26c6f1cb7de859
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/07+20+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - p.2 (printed 3) — executive session 'to discuss the purchase of land'; cites ORC '122.22(g)(2)' as
+    printed
+- filename: 08+03+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-08-03-regular.pdf
+  type: council-minutes
+  date: '2026-08-03'
+  content_verified: page-render
+  journal_pages: 1738-1741
+  pages: 4
+  bytes: 293198
+  sha256: 5e92a5efbff2abc4695b687c6aa37b4670af765f6f24fce726783fa2e3bcbc56
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/08+03+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - p.3 (printed 4) — executive session 'to discuss the purchase of land'; same citation as printed
+- filename: 08+17+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-08-17-regular.pdf
+  type: council-minutes
+  date: '2026-08-17'
+  content_verified: page-render
+  journal_pages: 1742-1744
+  pages: 3
+  bytes: 208998
+  sha256: b161b0af29391878feca6e9595878fc8b55ffaea0f7e5784a381b600a5f0a162
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/08+17+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - p.2 (printed 3) — executive session 'to discuss the purchase of land'; same citation as printed
+- filename: 09+21+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-09-21-regular.pdf
+  type: council-minutes
+  date: '2026-09-21'
+  content_verified: ocr
+  journal_pages: 1745-1747
+  pages: 3
+  bytes: 203298
+  sha256: 6e789e87dc6ac283bc36c5db90462c89fc9a2701398aa2dec29d06b420d28365
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/09+21+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 10+05+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-10-05-regular.pdf
+  type: council-minutes
+  date: '2026-10-05'
+  content_verified: page-render
+  journal_pages: 1748-1750
+  pages: 3
+  bytes: 207330
+  sha256: 0a351f3952821be1f8d42eae9c25c6e68bf0eb0a690a47cc59e8966554ab817d
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/10+05+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - p.0 (printed 1) — the mayor and administrator attended a CIC meeting in Celina on land sales in Chickasaw
+    and Franklin Township
+- filename: 10+19+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-10-19-regular.pdf
+  type: council-minutes
+  date: '2026-10-19'
+  content_verified: ocr
+  journal_pages: 1751-1753
+  pages: 3
+  bytes: 212730
+  sha256: 9872eb09a05d6704242207554c7e6dd74ad5b86bcee4e5d7dbd92a926f1a7102
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/10+19+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 11+02+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-11-02-regular.pdf
+  type: council-minutes
+  date: '2026-11-02'
+  content_verified: page-render
+  journal_pages: 1754-1756
+  pages: 3
+  bytes: 208454
+  sha256: 477f166a5df5808fdf111f072504230409c20937db62f54f24723286779ca547
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/11+02+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - p.0 (printed 1) — Ord. 2026-08, accepting the annexation of 51.025 acres in Gibson Township
+  - p.2 (printed 3) — executive session on personnel compensation (not land)
+- filename: 11+16+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-11-16-regular.pdf
+  type: council-minutes
+  date: '2026-11-16'
+  content_verified: ocr
+  journal_pages: 1757-1759
+  pages: 3
+  bytes: 251822
+  sha256: d08c7f2ffa8d54a84f2bd065a07061e248537a0e26b9f713fa6f9fe098065379
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/11+16+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center or land-purchase item
+- filename: 12+07+2026+COUNCIL+MINUTES.pdf
+  canonical: fort-recovery-council-minutes-2026-12-07-regular.pdf
+  type: council-minutes
+  date: '2026-12-07'
+  content_verified: page-render
+  journal_pages: 1760-1762
+  pages: 3
+  bytes: 187556
+  sha256: 32479adba67880de61d344d379a2aac205e45d8d6eae4073dc3fabb452215ed9
+  source_url: https://irp.cdn-website.com/6cb5d76d/files/uploaded/12+07+2026+COUNCIL+MINUTES.pdf
+  text_layer: false
+  carries:
+  - No data-center, land-purchase or gas-supply item
+  - p.2 (printed 3) — next council meeting set for 2026-12-21

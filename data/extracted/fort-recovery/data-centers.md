@@ -1,92 +1,207 @@
 # Fort Recovery / Mercer Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Fort Recovery watershed point (Upper **Wabash** headwaters, at
-the Ohio–Indiana line). Status **as of 2026-12-15** (#2245). Tags are BOSC evidentiary discipline:
-`[verified]` = cited primary/government source, `[reference]` = secondary source (leads only, never
-a finding), `[inference]` = arithmetic or pattern from cited inputs, `[open]` = not found in any
-public source yet. **Nothing here is in the BOSC corpus yet.** This records the public record and
-the primary instruments to *pull*, cited by URL. Every figure is cited or marked `[open]`.
+the Ohio–Indiana line). Status **as of 2026-12-25** (#2245; opened 2026-12-15). Tags are BOSC
+evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary
+source (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
+`[open]` = not found in any public source yet. Every figure is cited or marked `[open]`.
 
-**The finding is an absence.** No application, permit, agenda item or press report for a data
-center at Fort Recovery was found. The one documented item is that village council held three
-closed sessions on a land purchase in July–August 2026, without saying what land or why.
+**Where it stands.** On 2026-12-21 the mayor told council that a landowner in Recovery Township,
+outside the village, says he has a buyer who wants to build a **500-megawatt data center** on
+about **218 acres** along the Wabash, with natural-gas turbines `[reference]`. The village says it
+has signed nothing and has not spoken to the company. **No application, permit, deed or agreement
+has been found** `[open]`. Separately, Recovery Township has noticed a hearing for **2026-12-30**
+on zoning rules for data centers in general `[verified]`.
+
+The 2026-12-15 version of this register found no public trace of a project. This version supersedes
+it.
 
 ## Disambiguation guardrail — run first, always
 
 - **The Village of Fort Recovery, Mercer County, Ohio** is the scope (Census place 3927902). Fort
   Recovery State Museum, the 1793 fort, and "Fort Recovery Industries" are not data-center leads.
+- **The land is in Recovery Township, not the village** `[reference]`. Township zoning applies to
+  it, not village zoning, unless it is annexed.
 - **Mercer County, Ohio is not Mercer County PA, ND or KY.** All three have 2026 data-center
   coverage; none of it is about this site.
+- **"Metis" is a name the village was given, not an identified company.** No source read ties it to
+  a particular firm `[open]`. It is not Meta.
 - **The Zayo long-haul fiber route is not a data center.** Mercer County granted right-of-way
   permits for a Chicago–Columbus fiber duct near Celina, not Fort Recovery `[reference]`.
 - **Wabash County, Indiana is not the Wabash River at Fort Recovery.** Its 2026 moratorium is a
   different jurisdiction.
 
-## 1 — The report that opened the register
+## 1 — What the mayor told council on 2026-12-21
 
-- A community social-media post (2026-12) reports a proposed large data center near the Wabash,
-  close to the village, and says no public application or approval exists `[reference]`. It rests
-  on one anonymous source and an unofficial marked-up map; the post says it has not verified its
-  own claims. Every element of it is `[open]`.
-- **Claims recorded here are only the ones that would leave a public instrument if true:**
-  - Natural-gas generation running continuously, not backup only → an Ohio EPA air permit-to-install
-    (or Title V) for the units `[open]`.
-  - A site on or near the Wabash → Ohio EPA construction-stormwater coverage, and possibly §401 /
-    floodplain instruments `[open]`.
-  - A large livestock operation on the same land as the alternative → an Ohio Department of
-    Agriculture livestock permit application `[open]`.
-- The post also makes allegations about named individuals' interests in the land and the project.
-  **None is recorded here**: no instrument supports any of them, and this register does not carry
-  an unsourced claim about a person.
+Everything here is the mayor's prepared statement as two newsrooms reported it `[reference]`: The
+Daily Standard (2026-12-22) and WCSM Radio (2026-12-21). The minutes of that meeting are not posted
+yet and are the instrument to pull `[open]`. Much of it relays what the landowner's side told the
+village, which the mayor said the village has not confirmed.
 
-## 2 — What the village's own record shows
+| When (2026) | What was reported |
+|---|---|
+| March | A local manufacturer tells the village it may expand and needs 30–40 acres |
+| April–May | The mayor and administrator approach landowners. Nine decline; the last will sell only a whole farm of about 218 acres, about 158 of it outside the Wabash floodplain |
+| July | The landowner returns to discuss a sale to the village |
+| August | The village offers **$30,000 an acre**. The owners ask **$50,000 an acre**, $10.9 million in all. The village says it cannot afford that |
+| October | The landowner reports a possible buyer in New York City who wants a 500-megawatt data center |
+| Early November | Village officials meet the landowner and a relative at the farm. The relative says he has connections to a developer called **Metis** |
+| Early December | A second meeting, joined by **Enbridge Gas**, which believes it can supply gas for the proposed turbines, subject to engineering |
 
-Source: Fort Recovery council minutes, 2026, posted at the village site (scanned images, read by
-OCR 2026-12-15). Posted sets: 01-05 through 11-16; **04-20 was listed but not retrievable**;
-minutes are posted only after approval, so meetings after 11-16 are `[open]`.
+- **Not known, by the mayor's own account** `[open]`: the site layout, noise, effect on air quality,
+  water demand, and whether the relative has any relationship with Metis. The village has asked to
+  meet Metis and has not.
+- **Water:** the landowner's side told the village that water would be trucked in from off site. The
+  village says that is unproven.
+- **What the village would get:** a verbal agreement for 30 acres for the manufacturer if the sale
+  goes through. Nothing is signed.
+- **County contact:** all three county commissioners told The Daily Standard on 2026-12-17 that the
+  executor of a family trust called each of them in October about putting a data center on the land.
+- **Is 500 megawatts the load, the generation, or both?** The reports do not say `[open]`.
+- **Allegations about individuals are not recorded here.** The community post that opened this
+  register, and later coverage, raise questions about private interests in the land and the project.
+  No instrument supports any of them. The manufacturer and the landowner are unnamed here because
+  the mayor declined to name them.
 
-- **No mention of a data center**, generators, data-center consultants or a livestock operation in
-  any posted 2026 set `[verified]` (absence over the sets read, subject to OCR quality).
-- **Closed sessions on a land purchase** `[verified]`: on **07-20, 08-03 and 08-17** council voted
-  to enter executive session "to discuss the purchase of land". The scans cite "122.22(g)(2)";
-  the Open Meetings Act provision is ORC 121.22(G)(2) `[inference]`. What land, where, and for
-  what purpose: `[open]`. Nothing in the minutes connects these sessions to a data center.
-- **Context, not evidence of a project:** on 06-15 the mayor reported seeking land purchases "to
-  keep a local factory here in town" `[verified]`; on 10-05 village officials attended a county
-  CIC meeting on land sales in Chickasaw and Franklin townships `[verified]`. Neither is linked
-  to the executive sessions `[open]`.
+## 2 — The Recovery Township hearing, 2026-12-30
+
+- **The notice** `[verified]`: the Recovery Township Zoning Commission holds a public hearing on
+  **2026-12-30 at 7:30 p.m.** at the Township House, 2969 St. Rt. 49, Fort Recovery, for public
+  comment on "an amendment to the Recovery Township zoning code to specifically regulate Data
+  Centers". It names no developer, project or parcel. The text is on view at the Mercer County
+  Commissioners' Office, 220 W. Livingston Street, Room A201, Celina. The matter then goes to the
+  township trustees.
+- **It is not a vote on a project.** A township statement carried by the Mercer County Outlook
+  (2026-12-22) says so, and says the township "has not received or reviewed any documentation
+  indicating firm plans" `[reference]`.
+- **What the amendment would do**, from the condensed version the Outlook posted `[reference]`; the
+  full text is not held `[open]`:
+  - a data center becomes a conditional use, needing an application and a local hearing;
+  - buildings at most **25,000 square feet** and 60 feet high;
+  - a 200-foot setback from residential districts and sensitive neighbors;
+  - noise limits of 67 decibels on weekdays and 57 at night and on weekends;
+  - closed-loop cooling where public water is used, and a groundwater study where it is not;
+  - on-site power for normal operation needs **separate** zoning approval.
+- **What happens next, by statute** (ORC 519.12) `[verified]`: the commission has 30 days after the
+  hearing to recommend. The trustees then hold their own noticed hearing and act within 20 days of
+  it. An adopted amendment takes effect 30 days later unless a referendum petition is filed.
+  - So the rules could not take effect before about **2027-02-08** `[inference]`: ten days' notice
+    of the trustees' hearing from 12-30 at the earliest, then the 30 days.
+  - The hearing must be set 20 to 40 days after the motion or resolution that starts the amendment,
+    which puts that action between **2026-11-20 and 2026-12-10** `[inference]`. The record of it is
+    not held `[open]`.
+- **Printed as received:** the notice is headed "Board of Zoning Appeals", while its body and
+  signature say the Zoning Commission.
+
+## 3 — Who would decide on the turbines
+
+- An electric generating plant of **50 megawatts or more** is a "major utility facility" in Ohio
+  (ORC 4906.01(B)(1)(a)), and nobody may start building one without an Ohio Power Siting Board
+  certificate (ORC 4906.04) `[verified]`.
+- No political subdivision may require its own approval for a facility the Board has certified (ORC
+  4906.13(B)) `[verified]`. So if the turbines reach 50 megawatts, their siting would be the
+  Board's decision, whatever the township adopts. The data-center buildings are a separate question
+  `[inference]`.
+- A web search on 2026-12-25 found no Board case for Mercer County. The Board's docket itself was
+  not searched `[open]`.
+- Continuous gas generation would also need an Ohio EPA air permit-to-install. None has been found,
+  and Ohio EPA's document portal was not searched `[open]`.
+
+## 4 — The land
+
+- **Reported:** about 218 acres off State Route 49 against the Wabash, near the state line. The
+  Daily Standard gives **217.99 acres** from the Mercer County Auditor's website, with an estate as
+  owner `[reference]`. The Auditor's site refused an automated read on 2026-12-25, so neither the
+  owner nor any transfer was checked here `[open]`.
+- **Likely parcels** `[inference]`: **1019200001** (170.84 acres) and **1018300017** (47.99 acres),
+  together **218.83**. The two adjoin, share one owner mailing address, lie where the newspaper's
+  map points, and are the only holding of about that size there. The source is the state's parcel
+  layer, current to 2023-06-02, which does not show owner names. Confirm against the Auditor before
+  relying on it. Both are taxed as farmland (land-use codes 111 and 110).
+- **Flood zone:** FEMA maps about **35 acres** of those two parcels as Zone A, the approximate
+  1%-chance floodplain with no published flood elevations; the rest is minimal hazard `[inference]`
+  (overlay of the two layers, 2026-12-25). The mayor's figures leave about **60 acres** in the
+  floodplain. The two do not match, and nothing read explains the difference `[open]`.
+
+## 5 — What the village's own minutes show
+
+Source: every 2026 set posted as of 2026-12-25, 22 files, 2026-01-05 through 2026-12-07, held at
+`data/documents/fort-recovery/council/` with a filename map. Read by OCR; the pages cited here were
+checked against the page images.
+
+- **No posted 2026 set mentions a data center**, a gas supply or a developer `[verified]` (subject to
+  OCR quality). That includes the five sets from 10-05 to 12-07, the period in which the mayor's
+  account places the buyer, the farm visit and the gas meeting.
+- **The set is complete from 2026-01-19 to 2026-12-07** `[verified]`: the journal's page numbers run
+  unbroken from 1701 to 1762. Pages 1699–1700, in January, are not in any posted file `[open]`.
+- **Closed sessions on a land purchase** `[verified]`: on **07-20, 08-03 and 08-17** council voted to
+  enter executive session "to discuss the purchase of land". The minutes do not name the land. The
+  dates fit the July approach and August offer the mayor described `[inference]`. The scans cite
+  "122.22(g)(2)"; the Open Meetings Act provision is ORC 121.22(G)(2) `[inference]`.
+- **The factory:** on 06-15 the mayor reported meeting property owners about land purchases "to keep
+  a local factory here in town" `[verified]`, which matches his December account.
+- **Two corrections to the 2026-12-15 read.** The 04-20 set was posted all along, under a misspelled
+  name (`MNUTES`). And the file named `06+01+2026+COUNCIL+MINUTES.pdf` is the **May 18** meeting;
+  June 1 is the file with the `-36832c92` suffix.
 - **Unrelated, recorded to rule out:** Ord. 2026-08 accepts a **51.025-acre** annexation in Gibson
   Township (11-02), tied to a residential Community Reinvestment Area that excludes commercial and
-  industrial property `[verified]`. The village's 13-acre farm-ground lease (bids to 2026-11-13)
-  drew one bid at $303/acre `[verified]`.
+  industrial property `[verified]`. The village's 13-acre farm-ground lease, next to its sewage
+  lagoon, was approved on 12-07 `[verified]`. A 10-05 county CIC meeting concerned land in Chickasaw
+  and Franklin Township `[verified]`.
 
-## 3 — Siting context (watershed point, not a facility)
+## 6 — Siting context (watershed point, not a facility)
 
 - Census place centroid 40.4123, −84.7763 falls in HUC-8 **05120101 Upper Wabash**, HUC-12
   051201010102 Stoney Creek–Wabash River (USGS WBD point query, 2026-12-15) `[verified]`.
 - Certified electric territory at the centroid: **AES Ohio** (PUCO layer 2), EIA-861 #4922; EIA-861
-  2024 lists no municipal electric for the village `[reference]`.
-- A coordinate here is the **village centroid**. No site, parcel or footprint is identified `[open]`.
+  2024 lists no municipal electric for the village `[reference]`. The farm itself was not queried
+  `[open]`.
+- The site's coordinate is still the **village centroid**. The parcels in section 4 are an
+  inference, so no campus geometry is committed and no facility is registered.
 
 ## Instruments to pull (priority order)
 
-1. **Records request to the village**: the subject of the 07-20 / 08-03 / 08-17 executive
-   sessions once the purchase closes or is abandoned, and the 04-20 minutes.
-2. **Council minutes after 11-16** as they are approved and posted.
-3. **Mercer County commissioners' journal**, 2026, for any land, zoning, road-use or utility
-   item in Gibson or Recovery townships.
-4. **Ohio EPA eDocument / air-permit search** for PTI applications in Gibson and Recovery townships.
-5. **ODA Division of Livestock Environmental Permitting** applications in Mercer County.
-6. **Mercer County Recorder** deeds near the Wabash at the village edge, once a parcel is named.
+1. **The full text of the township's proposed amendment**, on view in Celina before the 12-30
+   hearing; then the commission's recommendation and the trustees' notice and vote.
+2. **The 2026-12-21 council minutes**, once council approves them, and the mayor's prepared
+   statement (records request to the village).
+3. **The village's records of the land talks**: the August offer, any reply, and correspondence with
+   the landowner's side, Metis or Enbridge (records request).
+4. **Auditor and Recorder** records for parcels 1019200001 and 1018300017: owner, transfers, options.
+5. **Ohio Power Siting Board** docket: any pre-application or generation case in Mercer County.
+6. **Ohio EPA** air permit-to-install and construction-stormwater searches, Recovery Township.
+7. **Mercer County commissioners' journal**, 2026, for the October contacts and any land, road-use or
+   utility item in Recovery Township; and the regional planning review ORC 519.12(E) calls for.
+8. **ODA Division of Livestock Environmental Permitting**, Mercer County. The original post named a
+   livestock operation as the alternative use; no source has supported it `[open]`.
 
 ## Sources
 
-- <https://www.fortrecoveryohio.gov/meeting-minutes> — 2026 council minutes index, read 2026-12-15
-  `[verified]`; minutes PDFs at
-  `https://irp.cdn-website.com/6cb5d76d/files/uploaded/<MM>+<DD>+2026+COUNCIL+MINUTES.pdf`
-- <https://www.fortrecoveryohio.gov/council> — council roster `[verified]`
-- <https://irp.cdn-website.com/6cb5d76d/files/uploaded/PUBLIC+NOTICE.pdf> — farm-ground lease notice
-  `[verified]`
+- The Daily Standard, 2026-12-22, "Mayor on data center talk":
+  <https://dailystandard.com/archive/2026-12-22/stories/56320/mayor-on-data-center-talk> `[reference]`
+- WCSM Radio, 2026-12-21:
+  <https://www.wcsmradio.com/index.php/news/85041/15/Fort-Recovery-mayor-says-village-has-signed-nothing-on-possible-data-center>
+  `[reference]`
+- Mercer County Outlook `[reference]`: the
+  [12-16 report](https://mercercountyoutlook.net/2026/12/16/fort-recovery-data-center-rumors-raise-questions-about-possible-development-near-ambassador-park/),
+  the [12-18 report of the notice](https://mercercountyoutlook.net/2026/12/18/breaking-development-recovery-township-schedules-public-hearing-on-data-center-zoning/)
+  and the [12-22 condensed amendment](https://mercercountyoutlook.net/2026/12/22/public-notice-recovery-township-data-center-development/).
+  The outlet labels the first two "ChatGPT assisted". Its 12-22 report of the mayor's statement
+  could not be opened and is not relied on.
+- Recovery Township notice of public hearing, published 2026-12-18, notice 292-C: held at
+  `data/documents/fort-recovery/recovery-township/`; same text in The Daily Standard's
+  [public notices](https://dailystandard.com/legal_ads/index.php) `[verified]`
+- <https://www.fortrecoveryohio.gov/meeting-minutes> — 2026 council minutes, held at
+  `data/documents/fort-recovery/council/` `[verified]`
+- Ohio Revised Code [519.12](https://codes.ohio.gov/ohio-revised-code/section-519.12),
+  [4906.01](https://codes.ohio.gov/ohio-revised-code/section-4906.01),
+  [4906.04](https://codes.ohio.gov/ohio-revised-code/section-4906.04) and
+  [4906.13](https://codes.ohio.gov/ohio-revised-code/section-4906.13), read 2026-12-25 `[verified]`
+- Ohio statewide parcels, public view (OGRIP):
+  <https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0>
+  `[reference]`
+- FEMA National Flood Hazard Layer, layer 28, study 39107C:
+  <https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28> `[verified]`
 - <https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip>
   — place centroid `[verified]`
 - <https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer> — HUC-8 / HUC-12 point query
