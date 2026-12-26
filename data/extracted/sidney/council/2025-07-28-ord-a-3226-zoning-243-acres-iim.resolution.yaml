@@ -122,7 +122,7 @@ resolution:
   survey:
     tag: verified
     firm: Farnsworth Group, Inc.
-    surveyor: David R. Barnhart, P.S. #7646
+    surveyor: 'David R. Barnhart, P.S. #7646'
     closes_at_acres: 243.092
     note: >-
       ⚠️ A SECOND, INDEPENDENT SURVEY of the same ground. The Development Agreement's Exhibit A is

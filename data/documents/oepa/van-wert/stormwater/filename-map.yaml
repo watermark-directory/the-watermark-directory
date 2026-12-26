@@ -19,7 +19,7 @@ meta:
     Ohio EPA NPDES construction site stormwater general permit OHC000006, coverage
     2GC08872*AG — QTS Data Center, 8002 Mendon Road, Van Wert, OH (issue #1402, epic #1267)
   collection: oepa/van-wert/stormwater/
-  captured_by: issue #1402 (epic #1267, readiness(van-wert) — the facility grounding instrument)
+  captured_by: 'issue #1402 (epic #1267, readiness(van-wert) — the facility grounding instrument)'
   generated_at: '2026-08-03'
   policy: >-
     non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename,

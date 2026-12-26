@@ -30,7 +30,7 @@ meta:
 # Each entry maps a record in the bundle to its page range + key figures. Grouped by thread.
 source_documents:
   # --- Keystone: the data-center -> WWTP link -------------------------------------------------
-  - record: Resolution #679-24 + Task Order No. 5 + PO #14322
+  - record: 'Resolution #679-24 + Task Order No. 5 + PO #14322'
     pages: "1-4"
     date: 2024-08-22
     what: >
@@ -48,7 +48,7 @@ source_documents:
       water to sanitary load.)
     signatures: "Beth Seibert (Board President); Matthew L. Casey P.E. (ms consultants); Brad Niemeyer P.E. (Sanitary Engineer); Nathan Delisle P.E. (ms PM)"
   # --- Project BOSC pump station & forcemain procurement chain (issue #134) -------------------
-  - record: Resolution #469-25 + Sanitary Eng letter + Legal Notice (Request for Engineering Services)
+  - record: 'Resolution #469-25 + Sanitary Eng letter + Legal Notice (Request for Engineering Services)'
     pages: "83-85"
     date: 2025-06-12
     what: >
@@ -59,7 +59,7 @@ source_documents:
       construction cost $20,250,000. Technical proposals due 2025-07-11.
     significance: BOSC named explicitly on a Board resolution + public legal notice. First dated cost envelope ($20.25M).
     signatures: "Beth Seibert / Cory Noonan / Brian Winegardner; Ronald J. Meyer II P.E. (Asst Sanitary Engineer) letter 2025-06-09."
-  - record: Resolution #137-26 + RFQ for CMAR (BOSC Pump Station & Forcemain)
+  - record: 'Resolution #137-26 + RFQ for CMAR (BOSC Pump Station & Forcemain)'
     pages: "86-95"
     date: 2026-02-26
     what: >
@@ -75,7 +75,7 @@ source_documents:
       The CMAR procurement #134 asked to capture. Confirms routing (BOSC PS -> American Bath WWTP via
       10"/8"; overflow/parallel 16" to the City of Lima 78" interceptor at Woodward & Grand) and a
       revised construction estimate of $29.83M — a ~47% jump over the 2025-06 engineering-ad figure ($20.25M).
-  - record: Resolution #378-26 + ConsensusDocs 500 CM-at-Risk Agreement (Peterson Construction)
+  - record: 'Resolution #378-26 + ConsensusDocs 500 CM-at-Risk Agreement (Peterson Construction)'
     pages: "96-135"
     date: 2026-05-14
     what: >
@@ -90,7 +90,7 @@ source_documents:
       meeting-index flagged (bosc/cmar/forcemain/pump_station). Peterson Construction is the BOSC CMAR.
     signatures: "Beth Seibert (Board President), Cory Noonan, Brian Winegardner; Peterson: Robert K. Knapke (VP), Kristina Gruberhoff (Contract Admin)."
   # --- Shawnee Oaks sewer (the failing-septic reroute feeding Shawnee II) ----------------------
-  - record: Resolution #113-26 + Contract (Access Engineering) + Attachment A scope + PO #18640
+  - record: 'Resolution #113-26 + Contract (Access Engineering) + Attachment A scope + PO #18640'
     pages: "5-17"
     date: 2026-02-19
     what: >
@@ -106,7 +106,7 @@ source_documents:
       engineering contract (Access Engineering), NOT a "forcemain feasibility" study. The Hume corridor
       (failing septics on Shawnee/Hume Rd) is the upstream sanitary context for the BOSC load.
     signatures: "Brice Schmitmeyer P.E. (President, Access); Cory Noonan (Commissioner)."
-  - record: Resolution #135-26 + 2025 Grant Authorization Form (WPCLF — Hamlet of Hume)
+  - record: 'Resolution #135-26 + 2025 Grant Authorization Form (WPCLF — Hamlet of Hume)'
     pages: "81-82"
     date: 2026-02-26
     what: >
@@ -117,7 +117,7 @@ source_documents:
       $2,000,000 (CY2026); dedicated repayment = sewer revenue funds.
     content_verified: "pages 79-82 read visually (image-only scans), 2026-06-12 — #135-26 = Hamlet of Hume / $2.0M; #136-26 = unincorporated Shawnee Twp / $1.6M."
   # --- Second WPCLF loan (unincorporated Shawnee Twp / Shawnee Oaks corridor) ------------------
-  - record: Resolution #136-26 + 2025 Grant Authorization Form (WPCLF — Shawnee Twp / Shawnee Oaks)
+  - record: 'Resolution #136-26 + 2025 Grant Authorization Form (WPCLF — Shawnee Twp / Shawnee Oaks)'
     pages: "79-80"
     date: 2026-02-26
     what: >
@@ -131,7 +131,7 @@ source_documents:
       the prior minutes-README/ledger note recorded. #136-26 funds the same Shawnee Oaks sewering that
       #113-26 (Access Engineering) designs.
   # --- Shawnee II Phase 2 POTW (the receiving plant being upgraded for the load) ---------------
-  - record: Resolution #220-24 + Exhibit A + Niemeyer email (Shawnee II Phase 2 / OWDA)
+  - record: 'Resolution #220-24 + Exhibit A + Niemeyer email (Shawnee II Phase 2 / OWDA)'
     pages: "18-20"
     date: 2024-03-21
     what: >
@@ -141,7 +141,7 @@ source_documents:
       a third SBR tank rated 1.0 MGD average / 4.60 MGD peak (two existing SBRs upgraded to match); UV
       disinfection upgrades; solids-handling demolition + new sludge digestion/storage/thickening.
     significance: Documents the receiving-plant expansion (firm capacity 15 -> 25 MGD) sized to take the corridor's new load.
-  - record: Resolution #478-20 + Niemeyer email + RFQ for CMAR (Shawnee II Phase 2)
+  - record: 'Resolution #478-20 + Niemeyer email + RFQ for CMAR (Shawnee II Phase 2)'
     pages: "21-31"
     date: 2020-08-20
     what: >
@@ -149,14 +149,14 @@ source_documents:
       Phase II Shawnee II WWTP Upgrade and approves an evaluation committee (Steve Kayatin, Brad
       Niemeyer, Mike Santaguida) per OAC 153:1-6-01(C). SOQs due 2020-09-11.
     significance: The Shawnee II Phase 2 plant upgrade also used the CMAR delivery method — precedent for the BOSC CMAR.
-  - record: Resolution #228-23 + MOU (Commissioners <-> Sanitary Engineering, $1.5M)
+  - record: 'Resolution #228-23 + MOU (Commissioners <-> Sanitary Engineering, $1.5M)'
     pages: "33-35"
     date: 2023-03-23
     what: >
       Board enters an MOU with the Allen County Sanitary Engineering Department contributing up to
       $1,500,000 from the County General Fund to the Shawnee II Phase 2 POTW Improvements Project
       (a one-time transfer to minimize rate increases; OEPA Final Findings & Orders to eliminate SSOs).
-  - record: Resolution #937-23 + Modification No. 4 + Exhibit A + ms billing schedule (Shawnee II Phase 2)
+  - record: 'Resolution #937-23 + Modification No. 4 + Exhibit A + ms billing schedule (Shawnee II Phase 2)'
     pages: "36-47"
     date: 2023-12-21
     what: >
@@ -166,7 +166,7 @@ source_documents:
       layout, PTI resubmittal) and construction-administration scope (Part 2-CA expected 2024-04 to
       2026-09, 30 months).
   # --- Stormwater (responsive but not corridor-specific) --------------------------------------
-  - record: Resolution #651-23 + Stormwater Management Plan (SWMP)
+  - record: 'Resolution #651-23 + Stormwater Management Plan (SWMP)'
     pages: "48-78"
     date: 2023-09-07
     what: >
@@ -180,8 +180,8 @@ request_response:
   items:
     - n: "5-15"
       category: B
-      ask: BOSC pump-station/forcemain RFP + bids + permits, Shawnee II Phase 2 capacity, MS Consultants
-        forcemain feasibility (Res #113-26 / #136-26), Cridersville WWTP, 1996 CWA consent decree, etc.
+      ask: 'BOSC pump-station/forcemain RFP + bids + permits, Shawnee II Phase 2 capacity, MS Consultants
+        forcemain feasibility (Res #113-26 / #136-26), Cridersville WWTP, 1996 CWA consent decree, etc.'
       status: produced
       produced: >
         This batch (2026-06-12) produces the Category-B wastewater records: the BOSC PS/forcemain
@@ -232,7 +232,7 @@ new_findings:
       2025-06-12, est. $20.25M) -> #137-26 (CMAR RFQ, 2026-02-26, est. $29.83M) -> #378-26 (Peterson
       Construction CMAR pre-construction contract, 2026-05-14, $108k) + the ConsensusDocs 500 CM-at-Risk
       agreement.
-    implication: Closes issue #134. The CMAR is Peterson Construction; ms consultants is the design professional.
+    implication: 'Closes issue #134. The CMAR is Peterson Construction; ms consultants is the design professional.'
   - id: construction-cost-escalation
     finding: The BOSC PS/forcemain construction-cost estimate rose from $20,250,000 (2025-06 engineering ad) to $29,834,256 (2026-02 CMAR RFQ) — a ~47% increase in ~8 months.
     implication: Worth flagging in any public-ROI / cost-benefit analysis (ties to the withheld item 4).

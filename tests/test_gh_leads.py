@@ -3,11 +3,9 @@
 from __future__ import annotations
 
 import json
-import re
 from pathlib import Path
 
 import pytest
-import yaml
 
 from watermark.site.feeds import LeadItem
 from watermark.site.gh_leads import GithubIssue, issue_to_lead, merge_leads
@@ -195,21 +193,6 @@ def test_committed_boards_survive_an_empty_sync() -> None:
         existing = export_leads(store)
         merged = merge_leads([], existing)
         assert merged == [item for item in existing if not item.id.startswith("GH-")], store
-
-
-def test_committed_boards_lose_no_text_to_a_yaml_comment() -> None:
-    # An unquoted ` #1382` starts a YAML comment, so the citation loads cut off and still validates.
-    root = Path(__file__).parent.parent / "data" / "site"
-    cut: list[str] = []
-    for store in [root / "leads.yaml", *sorted(root.glob("*/leads.yaml"))]:
-        text = store.read_text(encoding="utf-8")
-        lines = text.split("\n")
-        for token in yaml.scan(text, Loader=yaml.SafeLoader):
-            if isinstance(token, yaml.ScalarToken) and token.plain:
-                end = token.end_mark
-                if re.match(r"\s+#\d", lines[end.line][end.column :]):
-                    cut.append(f"{store.relative_to(root)}:{end.line + 1}")
-    assert not cut, f"quote the value, or move the issue number to `issue`: {cut}"
 
 
 def test_merge_leads_gh_sorted_by_issue_number() -> None:

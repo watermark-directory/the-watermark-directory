@@ -25,7 +25,7 @@ meta:
     High-Density Computing Facilities over 25 MW, signed), and the approved minutes of the three
     meetings that passed or discussed them
   collection: springfield/city-commission/
-  captured_by: issues #1413 and #1417 (readiness(springfield)), epic #1270
+  captured_by: 'issues #1413 and #1417 (readiness(springfield)), epic #1270'
   generated_at: '2026-12-20'
   policy: non-destructive — as-served bytes, as-served (header) filename.
   portal: https://springfieldohio.primegov.com/public/portal

@@ -55,7 +55,7 @@ the_utility:
   regulator: >-
     Ohio municipal electric systems set their own retail rates under home rule; they are
     not PUC rate-regulated. The Board of Public Utilities is the governing body.
-  source: data/reference/eia/bowling-green/grid-profile.yaml (EIA-861 2024, resolved in #1434)
+  source: 'data/reference/eia/bowling-green/grid-profile.yaml (EIA-861 2024, resolved in #1434)'
   disambiguation_trap:
     tag: '[verified]'
     statement: >-

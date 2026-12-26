@@ -26,15 +26,15 @@ source_documents:
     what: Cover response letter (2026-06-05), enumerates the 19-item request and the county's item-by-item response.
     signer: Brittany N. Woods, Clerk of Board
   - file: NDA.pdf
-    what: Resolution #417-25 (2025-05-27) + executed Mutual Non-Disclosure Agreement, Bistrozzi LLC <-> Allen County Commissioners.
+    what: 'Resolution #417-25 (2025-05-27) + executed Mutual Non-Disclosure Agreement, Bistrozzi LLC <-> Allen County Commissioners.'
     response_to: item 1
     key_signatures: "Scott J. Ziance (Vorys, for Bistrozzi LLC) dated 2025-07-01; Brian Winegardner (Board President, for County)"
   - file: CRA.pdf
-    what: Resolution #548-25 (2025-07-10, county enters CRA) + executed Community Reinvestment Area Agreement with Bistrozzi LLC + Exhibit A site map.
+    what: 'Resolution #548-25 (2025-07-10, county enters CRA) + executed Community Reinvestment Area Agreement with Bistrozzi LLC + Exhibit A site map.'
     response_to: item 3
     key_signatures: "Commissioners Noonan, Seibert, Winegardner; Bistrozzi LLC signature dated 2025-08-26"
   - file: School District Notice Resolution.pdf
-    what: Resolution #494-25 (2025-06-24) authorizing R.C. 3735.671 / 5709.83 notice to Elida Local + Apollo Career Center; + CRA text.
+    what: 'Resolution #494-25 (2025-06-24) authorizing R.C. 3735.671 / 5709.83 notice to Elida Local + Apollo Career Center; + CRA text.'
     response_to: item 3
   - file: School District Notice Letters.pdf
     what: AEDG notice letters (2025-06-25) to Apollo Career Center (JVSD) and Elida Local School District + CRA text + Exhibit A map.
@@ -52,7 +52,7 @@ request_response:
       category: A
       ask: NDA / confidentiality / common-interest agreements w/ AEDG, Bistrozzi, Google, Vorys/Ziance re American Twp facility.
       status: produced
-      produced: Mutual NDA (NDA.pdf) — Resolution #417-25 (2025-05-27); executed 2025-07-01 (Ziance) / Winegardner.
+      produced: 'Mutual NDA (NDA.pdf) — Resolution #417-25 (2025-05-27); executed 2025-07-01 (Ziance) / Winegardner.'
       full_extraction: data/extracted/legal/prr-mandamus/mutual-nda-bistrozzi.nda.yaml
       significance: >
         Direct confirmation of NDA-by-default pattern (memo §III). Pre-2026-03-20 record -> §1.48 wedge applies;
@@ -89,7 +89,7 @@ request_response:
         records are 2025-dated, so §1.48 also applies. The single best record-by-record contest point.
     - n: "5-15"
       category: B
-      ask: BOSC pump-station/forcemain RFP + bids + permits (DSWPTI-260294/DSW-6756), Shawnee II Phase 2 12.6 MGD capacity, MS Consultants forcemain feasibility (Res #113-26 / #136-26), 1996 CWA consent decree, Cridersville WWTP, etc.
+      ask: 'BOSC pump-station/forcemain RFP + bids + permits (DSWPTI-260294/DSW-6756), Shawnee II Phase 2 12.6 MGD capacity, MS Consultants forcemain feasibility (Res #113-26 / #136-26), 1996 CWA consent decree, Cridersville WWTP, etc.'
       status: deferred_to_sanitary_eng
       county_position: Forwarded to the Allen County Sanitary Engineering Department; "better suited for the Sanitary Engineer." NOT fulfilled.
       significance: Wastewater universe split to a different custodian; production not yet made. Watch future Friday batches.

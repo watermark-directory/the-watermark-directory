@@ -17,7 +17,7 @@ meta:
     OPSB Case No. 24-0809-EL-BNR, filed for two new 138 kV retail delivery points to 5C Data Center
     USA, Inc. (issue #1416)
   collection: grid/springfield/
-  captured_by: issue #1416 (readiness(springfield) — serving utility + grid posture), epic #1270
+  captured_by: 'issue #1416 (readiness(springfield) — serving utility + grid posture), epic #1270'
   generated_at: '2026-12-20'
   policy: non-destructive — as-served bytes, as-served filename.
 
