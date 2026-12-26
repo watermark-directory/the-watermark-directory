@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-26T15:01:00.909500+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-26T17:43:32.707196+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **387** catalogued datasets — **333** reviewed.
-- **373** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **264** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **388** catalogued datasets — **333** reviewed.
+- **374** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **265** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -70,6 +70,7 @@ Snapshot reconciled: **2026-12-26T15:01:00.909500+00:00**. Regenerate with `wate
 | extracted | troy-piqua | 3 | 3 | 0 | 0 |
 | extracted | urbana | 2 | 2 | 0 | 0 |
 | extracted | van-wert | 4 | 4 | 0 | 0 |
+| extracted | violet-township | 1 | 1 | 0 | 0 |
 | extracted | wapakoneta | 6 | 6 | 0 | 0 |
 | extracted | watershed | 1 | 1 | 0 | 0 |
 | extracted | west-union | 4 | 4 | 0 | 0 |
@@ -157,6 +158,7 @@ Snapshot reconciled: **2026-12-26T15:01:00.909500+00:00**. Regenerate with `wate
 | troy-piqua | 84 | 63 | 21 |
 | urbana | 82 | 62 | 20 |
 | van-wert | 87 | 68 | 19 |
+| violet-township | 76 | 46 | 30 |
 | wapakoneta | 87 | 62 | 25 |
 | west-union | 84 | 61 | 23 |
 | wilmington | 86 | 66 | 20 |
