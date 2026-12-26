@@ -803,3 +803,27 @@ sites:
     map_lat: 40.4123
     map_lon: -84.7763
     map_zoom: 13
+
+  # ── Opened 2026-12-26 on a pending township zoning decision (#2503) ───────────────────────
+  # Violet Township (Fairfield County, around Pickerington) would list data centers as a permitted
+  # use in one subarea of its US 33 overlay (case ZAMD-26-2, trustees' hearing 2027-01-06). No
+  # project is on the record. Same county as Lancaster but a different basin: the centroid is in
+  # HUC-12 050600011704 Sycamore Creek, HUC-8 05060001 Upper Scioto (USGS WBD point query,
+  # 2026-12-26). A TOWNSHIP, so the coordinate is the Census gazetteer COUNTY-SUBDIVISION centroid
+  # (2024_Gaz_cousubs_39, 3904580206), as for Shalersville.
+
+  - slug: violet-township
+    place: "Violet Township · Fairfield"
+    basin_label: "Upper Walnut Creek · Scioto"
+    basin_major: "scioto"
+    receiving_water: null
+    state: "OH"
+    county: "Fairfield County, OH"
+    codename: null
+    mono: "VLT"
+    status: "tracking"
+    selectable: false
+    issue: "2503"
+    map_lat: 39.8763
+    map_lon: -82.7438
+    map_zoom: 12
