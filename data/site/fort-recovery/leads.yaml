@@ -15,7 +15,8 @@ leads:
     meet the company and has not. No filing, agreement or application naming a developer has been
     found. A purchase option at the county Recorder, a state permit application or the village's own
     correspondence would answer it.
-  source: data/extracted/fort-recovery/data-centers.md §1 (the mayor's account, as reported); tracked in #2245
+  source: data/extracted/fort-recovery/data-centers.md §1 (the mayor's account, as reported)
+  issue: 2245
 - id: TWP-AMENDMENT
   kind: question
   status: unanswered
@@ -26,7 +27,8 @@ leads:
     local news site, has been read. It lists a 25,000-square-foot building limit and separate approval
     for on-site power. The full text is on view at the Mercer County Commissioners' Office in Celina.
     The commission's recommendation and the trustees' vote come after the hearing.
-  source: data/extracted/fort-recovery/data-centers.md §2 (the hearing notice; ORC 519.12 steps); tracked in #2245
+  source: data/extracted/fort-recovery/data-centers.md §2 (the hearing notice; ORC 519.12 steps)
+  issue: 2245
 - id: GAS-POWER
   kind: question
   status: unanswered
@@ -37,7 +39,8 @@ leads:
     The reports do not say whether 500 megawatts is the data center's load, the turbines' output or
     both. A plant of 50 megawatts or more needs an Ohio Power Siting Board certificate, and gas
     turbines need an Ohio EPA air permit. Neither docket has been searched directly.
-  source: data/extracted/fort-recovery/data-centers.md §3 (ORC 4906.01, 4906.04, 4906.13); tracked in #2245
+  source: data/extracted/fort-recovery/data-centers.md §3 (ORC 4906.01, 4906.04, 4906.13)
+  issue: 2245
 - id: WATER-SOURCE
   kind: question
   status: unanswered
@@ -47,7 +50,8 @@ leads:
     The landowner's side told the village that water would be trucked in from off site. The mayor said
     that is unproven and that the village has no figure for the demand. No water-supply agreement,
     withdrawal registration or discharge application has been found.
-  source: data/extracted/fort-recovery/data-centers.md §1 (Water; not known); tracked in #2245
+  source: data/extracted/fort-recovery/data-centers.md §1 (Water; not known)
+  issue: 2245
 - id: LAND-TITLE
   kind: question
   status: unanswered
@@ -57,7 +61,8 @@ leads:
     Two adjoining parcels, 1019200001 and 1018300017, total 218.83 acres where the newspaper's map
     points. That match is an inference from a 2023 state layer that hides owner names. The county
     Auditor and Recorder would confirm the owner and show any transfer or recorded option.
-  source: data/extracted/fort-recovery/data-centers.md §4 (likely parcels [inference]); tracked in #2245
+  source: data/extracted/fort-recovery/data-centers.md §4 (likely parcels [inference])
+  issue: 2245
 - id: FLOODPLAIN
   kind: signal
   status: review
@@ -68,4 +73,5 @@ leads:
     acres of the two likely parcels in Zone A, an approximate zone with no flood elevations. The gap
     may come from the parcel match, the map or the figure. A flood study or floodplain permit
     application would settle it.
-  source: data/extracted/fort-recovery/data-centers.md §4 (flood zone overlay [inference]); tracked in #2245
+  source: data/extracted/fort-recovery/data-centers.md §4 (flood zone overlay [inference])
+  issue: 2245
