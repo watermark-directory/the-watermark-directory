@@ -168,4 +168,5 @@ Standing open items this does not resolve:
   lead `URB-PREANNEX`.
 - `[open]` The occasion of WWFRP registration 03719 (2026-03-26).
 - `[open]` The disclosed MW load, which would replace the screening bracket the § 4 comparison
-  rests on (#1353 searched negative).
+  rests on. PJM need `Dayton-2025-006` (300 MW by 6/2030) is probably the campus but names no
+  customer, so it does not replace the bracket.

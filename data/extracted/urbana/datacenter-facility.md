@@ -66,15 +66,16 @@ grantors are `[reference]` corroborated `[inference]` by the acreage/price math.
   fabricate a figure), the profile carries **no disclosed genset fleet** and **no air permit** —
   the air-dispatch model refuses cleanly for this site.
 
-> **Negative-search result (#1353, 2026-07-10).** Both facility-naming power/emissions instruments
-> were searched; **neither surfaced a load or a genset fleet for this campus**, so the MW stays
+> **Search result (#1353, 2026-07-10; PJM half corrected 2026-12-26).** Both facility-naming power/emissions instruments
+> were searched. **Neither names this campus's load or a genset fleet**, so the MW stays
 > `[open]` and the screening bracket is **retained** (full record:
 > [`facility-power-instrument-search.md`](facility-power-instrument-search.md)):
 >
-> - **PJM.** AES Ohio's disclosed "Dayton" TEAC large-load *customer requests* name **Piqua,
->   Adams County, Marysville, Tipp City, Jeffersonville, Wilmington** — **none Champaign County /
->   Urbana**; the only Champaign-County PJM-queue item is **Woodstock Solar (AE2-342)**, a
->   withdrawn 40 MW solar generator, unrelated. `[verified]`
+> - **PJM.** One request is at Urbana: `Dayton-2025-006`, a customer near AES Ohio's Urbana
+>   Substation, **150 MW by 10/2026 and 300 MW by 6/2030** `[verified]`. It is probably this campus
+>   `[inference]`, but no customer is named. The July search missed it and said there was none. The
+>   only Champaign-County *generation* item is **Woodstock Solar (AE2-342)**, a withdrawn 40 MW solar
+>   generator, unrelated. `[verified]`
 > - **OEPA air.** US-EPA ECHO **ICIS-AIR** shows **no campus air permit** at the SR-55/US-68 site —
 >   the 7 air sources near Urbana are all pre-existing industry (City landfill, Hall printing,
 >   Heritage/Westville grain, JMC/Ultra-Met metal, Bundy). Expected for a greenfield whose
@@ -124,12 +125,12 @@ document-disclosed cooling mechanism, would take the domain to `live`.)
 ## 7. Open leads / extraction targets
 
 The end-use stays **`[reference]`** — the #1353 search for a facility-naming *primary* instrument
-(PJM interconnection / OEPA air permit) came back **negative** (§4), so nothing surfaced to take it
+(PJM interconnection / OEPA air permit) found none that names it (§4), so nothing surfaced to take it
 to `[verified]`. It flips the moment any lead below resolves.
 
-- `[open]` **The MW load** and the **PJM interconnection queue position** — searched negative
-  2026-07-10 (§4); the screening bracket is retained until a later AES Ohio TEAC / PJM large-load
-  filing names an Urbana-area substation, then replaces it.
+- `[open]` **The MW load** — PJM need `Dayton-2025-006` (300 MW by 6/2030, near Urbana Substation) is
+  probably this campus but names no customer (§4). The screening bracket is retained until a filing
+  names the campus. Lead `URB-PJM-NEED`.
 - `[open]` **An OEPA air PTIO** (emergency engines) — searched negative on ECHO ICIS-AIR
   2026-07-10 (§4); re-check when the greenfield reaches construction. Populates
   `genset_count`/`genset_mw`/`air_permit_citation` and activates the air-dispatch model.

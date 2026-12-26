@@ -165,6 +165,21 @@ leads:
     any County earnest-money claim or filing, and the MOU exhibits that list the parcels.
   source: 'data/documents/urbana/council/2026-10-20, 2026-11-03 and 2026-12-01 approved minutes · data/extracted/urbana/land-assembly.yaml · data/extracted/urbana/data-centers.md §1'
   issue: 1328
+- id: URB-PJM-NEED
+  kind: question
+  status: review
+  tag: open
+  title: 'A grid filing that appears to be the Thor campus asks for 300 MW — is it still live?'
+  detail: >
+    PJM's 2025-07-08 slides carry a customer request near AES Ohio's Urbana Substation (need
+    Dayton-2025-006): 150 MW by October 2026 and 300 MW by June 2030. `[verified]`. This record had
+    said no such request existed. The filing names no customer. It is probably the Thor campus, because
+    the star on PJM's map falls about 0.1 mile from its parcels, though the map is only good to about
+    a mile. `[inference]`. No later Dayton deck read here carries the need, so whether it was
+    changed or dropped after the City rejected the site plan is `[open]`. The site's load
+    estimate stays 34.5 to 115 MW, a floor-area screen.
+  source: 'data/extracted/urbana/facility-power-instrument-search.md · PJM TEAC 2025-07-08, item 05, slide 6'
+  note: next check — ask PJM or AES Ohio for the current status of Dayton-2025-006
 - id: GH-448
   kind: question
   status: review

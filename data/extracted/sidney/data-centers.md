@@ -231,6 +231,8 @@ Amazon-owned, **cooling-water-discharging** Ohio data center that is **not this 
   isolated-wetland authorization, a sanitary-sewer PTI, the City's own road wetland permit and
   AES's adjacent transmission-reroute coverage have no megawatt field between them. The load will
   come from an air PTI or a utility filing, or not at all.
+  **2026-12-26: a utility filing that is probably this campus asks for 400 MW** by 6/2029
+  `[inference]`; it names no customer. See "Update 2026-12-26".
 
 ### Financial / tax instruments
 
@@ -812,3 +814,36 @@ Sources for this section:
 - Ohio Supreme Court slip opinion 2026-Ohio-3439: <https://www.supremecourt.ohio.gov/rod/docs/pdf/0/2026/2026-Ohio-3439.pdf>
 - Sidney Daily News, 2026-10-15: <https://www.sidneydailynews.com/2026/10/15/charter-recall-proposal-creates-charter-conflicts-law-director-tells-council-special-election-set-for-feb-2/>
 - Sidney Daily News, 2026-07-16: <https://www.sidneydailynews.com/2026/07/16/three-sidney-petitions-reach-required-signatures-dropped-off-at-city-hall/>
+
+## Update 2026-12-26 — a PJM request that is probably this campus
+
+PJM need `Dayton-2025-005` is a customer request near AES Ohio's Sidney substation. It was presented
+2025-07-08, with a solution on 2025-09-09. Read from the images of the
+[2025-09-09 deck](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250909/20250909-item-07---dayton-supplemental-projects.pdf), slides 7-8 `[verified]`:
+
+| Requested in service | Total requested new load |
+| --- | --- |
+| 1/2028 | 35 MW |
+| 4/2028 | 100 MW |
+| 9/2028 | 175 MW |
+| 1/2029 | 250 MW |
+| 4/2029 | 325 MW |
+| 6/2029 | **400 MW** |
+
+The plan expands the existing 138 kV "Millcreek" substation "near the customer site", runs two 138 kV
+feeds to the customer, reroutes the 69 kV Sidney–Piqua line, and later adds an ~8-mile double-circuit
+line from Shelby substation. It is estimated at **$69.6M**, projected in service 6/2029, and marked
+"Conceptual" `[verified]`.
+
+**It is probably the AWS campus** `[inference]`. The filing names no customer, but:
+
+- the campus fronts Millcreek Road;
+- PJM's map labels the Sidney–Piqua 69 kV line "6694", and AES holds stormwater coverage for a "6694
+  Transmission Line Reroute" beside the campus (`1GC11112*AG`, `regulatory-watch.yaml`);
+- AES Ohio's construction service agreement for Sidney at FERC is with Amazon (ER26-2303).
+
+⚠️ **This does not close the megawatt `[open]`.** It is a request for total grid power by an unnamed
+customer. The profile's 405 / 445 / 485 MW bracket is a computing load derived from backup generators,
+and the request sits just below its low end. A grid total should be larger than the computing load
+inside it, so the bracket may run high. The two are **not reconciled**, and the bracket is unchanged.
+This need was not in the later Dayton decks read, through 2026-10-06.

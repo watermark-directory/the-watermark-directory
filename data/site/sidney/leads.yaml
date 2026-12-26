@@ -269,9 +269,9 @@ leads:
 # The load, and the two routes by which it could reach the record ------------------------------
 - id: MW-OPEN
   kind: signal
-  status: unanswered
+  status: review
   tag: open
-  title: Five state permits have issued across this project and not one of them states a load
+  title: No permit states the campus's load — a grid filing that appears to be it asks for 400 MW
   detail: >
     A construction-stormwater coverage, an isolated-wetland authorization, a sanitary-sewer permit
     to install, the City's own road wetland permit and AES's adjacent transmission-reroute coverage
@@ -284,12 +284,16 @@ leads:
     bracket derived from the draft's fleet: 184 generators at 2.75 MW, 506 MW of nameplate, times
     the network's N+1 convention, giving 405 / 445 / 485 MW low, central and high `[inference]`.
     The new band sits wholly above the old one and the two are not reconciled. Neither is a
-    disclosure and neither closes this lead. Three guards: do not read the AES reroute permit, or
+    disclosure and neither closes this lead. Added 2026-12-26: PJM need Dayton-2025-005, a customer
+    near AES Ohio's Sidney substation, asks for 35 MW in January 2028 rising to 400 MW in June 2029.
+    `[verified]`. It names no customer and is probably this campus, because its plan reroutes the same
+    line AES is permitted to reroute beside it. `[inference]`. It is a request for total grid power, and
+    it sits just below the bracket, so the bracket may run high. Three guards: do not read the AES reroute permit, or
     any substation work, as evidence of the campus load; do not let either bracket be quoted as a
     figure; and do not read backup nameplate as load. The number will come from the final air
     permit only if it states one (the draft does not) or from a utility filing (see PUCO-25-958
     and FERC-TSA), or it will not come at all.
-  source: data/extracted/sidney/data-centers.md "Power draw (MW)" · data/extracted/sidney/regulatory-watch.yaml (instruments)
+  source: data/extracted/sidney/data-centers.md "Power draw (MW)" and "Update 2026-12-26" · data/extracted/sidney/regulatory-watch.yaml (instruments) · PJM TEAC 2025-09-09, item 07, slides 7-8
   issue: 1378
 - id: PUCO-25-958
   kind: question
