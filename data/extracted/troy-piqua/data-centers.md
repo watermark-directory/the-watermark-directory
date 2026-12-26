@@ -278,7 +278,7 @@ asserted above its tag. Next-check triggers:
 | `CONSTRUCTION-SWPPP` | construction-stormwater NOI | re-sweep OEPA eSuite before earthwork |
 | `AIR-PTI` | generator air PTI (confirmed-negative 2026-07-11) | re-run the eSuite/DAPC search |
 | `AES-FRANCHISE-ACCEPTANCE` | franchise void without AES Ohio's written acceptance by 2026-10-17 | ask the City Clerk |
-| `CAMPUS-LOAD` | a PJM filing that appears to be this campus asks for 1,400 MW by 05/2033 | an Ohio Power Siting Board filing for the Concord or Brown substation |
+| `CAMPUS-LOAD` | a PJM filing that appears to be this campus asks for 1,400 MW by 05/2033 | open the public letter in FERC ER27-852 (20261217-5158) |
 | `CHARTER-138-EFFECT` | 25 MW charter cap vs. a campus already under contract | the certified result and the City's statement |
 | `SAVE-PIQUA-SUIT` | opposition litigation (no suit as of 2026-07-11) | re-query Miami County Case Search |
 | `BALLOT-2027` | statewide ban amendment (failed 2026) | the 2027 signature cycle |
@@ -532,8 +532,15 @@ Why it is probably this campus:
   in the federal line layer. So the star is good to about a mile, not to a parcel `[inference]`.
 - Ordinance O-7-26 lets AES Ohio serve one customer in the City, J5 LLC, and says that customer
   seeks to connect directly to the interstate transmission grid `[verified]`.
+- AES Ohio's construction service agreements for Piqua at the Federal Energy Regulatory Commission
+  (FERC) are with J5. FERC's index lists the public copies as "AES Ohio - J5 - Piqua CSA" (docket
+  ER26-3752, accession 20260910-5277) and "AES Ohio-J5-Piqua CSA" (ER27-852, 20261217-5158)
+  `[verified]`, index read 2026-12-26. FERC rejected the first by order of 2026-12-16
+  (20261216-3045), and AES filed the second the next day.
 
-What would settle it is a filing that names the customer or its site.
+⚠️ **The agreements themselves are unread.** FERC's file pages answer 401 from here, so whether they
+cite `Dayton-2025-007`, the Concord substation or a load is `[open]`. The public transmittal letter in
+20261217-5158 is the document to open. The full versions are filed as non-public.
 
 The May deck's plan has four phases with a new "Concord" substation near the customer and a new
 "Brown" substation to the east. It totals **$591.5M**, is projected in service 2032-06-30, and has the

@@ -164,7 +164,7 @@ leads:
   kind: question
   status: review
   tag: open
-  title: A grid filing that appears to be this campus asks for 1,400 MW — nobody has confirmed it
+  title: A grid filing that appears to be this campus asks for 1,400 MW — a FERC agreement could confirm it
   detail: >
     No City document states how much power the campus will use. The construction-power agreement caps
     temporary power at 10 MW, and the AES Ohio franchise gives no figure. `[verified]`. A PJM filing
@@ -172,12 +172,14 @@ leads:
     Dayton-2025-007) asking for 45 MW in December 2027, 600 MW in December 2029 and 1,400 MW in May
     2033. An earlier schedule that reached 600 MW in December 2030 is struck out. `[verified]`. The
     filing does not name the customer. It is probably this campus: PJM's map puts the customer's star
-    on or beside the J5 parcels, to within about a mile, and the City lets AES Ohio serve no other
-    customer. `[inference]`. The figure is a request, not an approval or a use, and is far more than the
+    on or beside the J5 parcels, to within about a mile, and AES Ohio's agreements at the federal energy
+    regulator (FERC) for new service in Piqua are with J5. `[inference]`. FERC rejected the first
+    (ER26-3752) on 2026-12-16 and AES filed a replacement (ER27-852) the next day. `[verified]`, from
+    FERC's index; the documents would not open from here. The figure is a request, not an approval or a use, and is far more than the
     two disclosed buildings would suggest. The site's estimate stays 52.5 to 175 MW, a screen of those
     two buildings' computing load. `[inference]`.
-  source: 'data/documents/grid/wilmington/20260203-item-06---dayton-supplemental-projects.pdf (slide 3) · data/documents/grid/wilmington/20260508-item-05---dayton-supplemental-projects.pdf (slides 3-8) · data/extracted/troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml · data/extracted/troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml'
-  note: next check — an Ohio Power Siting Board filing for the Concord or Brown substation, which should name the customer or its site
+  source: 'data/documents/grid/wilmington/20260203-item-06---dayton-supplemental-projects.pdf (slide 3) · data/documents/grid/wilmington/20260508-item-05---dayton-supplemental-projects.pdf (slides 3-8) · data/extracted/troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml · data/extracted/troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml · FERC eLibrary, dockets ER26-3752 and ER27-852'
+  note: next check — open the public transmittal letter in FERC eLibrary, accession 20261217-5158, and look for need Dayton-2025-007, the Concord substation or a load
 # Governance & opposition watch (#1487) ------------------------------------------------------
 - id: SAVE-PIQUA-SUIT
   kind: signal
