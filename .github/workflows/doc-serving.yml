@@ -18,8 +18,9 @@
 # Reading a failure:
 #   * "unserved"    — the deployed gate admits it and /api/doc 404s. The object is missing from the
 #                     prod bucket (or DOCS_ENABLED is off). Fix: `watermark objectstore sync
-#                     --target remote`, which needs the real LFS bytes, so it runs from a
-#                     workstation and not here.
+#                     --target remote --published`, which writes to the bucket, so it runs from a
+#                     workstation and not here. `pages.yml` runs `objectstore preflight` before
+#                     every deploy, so a new one means an object was removed since.
 #   * "not yet in the deployed gate" — expected after a merge. A count much larger than recent
 #                     commits explain is the shape of a SCOPING bug, which is how #2149 read.
 #

@@ -20,6 +20,8 @@
 #   - Create the Cloudflare Pages project `the-watermark-directory` (production branch: main).
 #   - Repo secrets: CLOUDFLARE_API_TOKEN (token with "Cloudflare Pages: Edit") and
 #     CLOUDFLARE_ACCOUNT_ID.
+#   - Environment secrets WATERMARK_DOCUMENTS_OBJECT_STORE_{ACCESS_KEY_ID,SECRET_ACCESS_KEY} on
+#     `cloudflare-pages`: a read-only R2 token, for the pre-deploy upload check (docs/object-store.md).
 #   - Repo var PUBLIC_TURNSTILE_SITE_KEY (public; from `pulumi stack output
 #     turnstileSiteKey`) — flips the /submit form from disabled-placeholder to live.
 #   - Optional repo vars PUBLIC_STRIPE_LINK_{FOLLOWER,CONTRIBUTOR,SUSTAINER,ONETIME}
@@ -155,6 +157,28 @@ jobs:
         with:
           name: site-dist
           path: web/dist
+
+      # Every document this build offers must already be in the bucket, or the deploy stops here.
+      # The build cannot know: it reads the committed record, never the bucket, so a cleared
+      # document nobody uploaded renders as a normal download and 404s. Production went from 37 of
+      # those to 99 in the month to 2026-12-24. The list checked is the one in the build about to ship.
+      #
+      # `WATERMARK_DOCUMENTS_OBJECT_STORE_*` are environment secrets on `cloudflare-pages`: an R2
+      # token with **Object Read only** on `watermark-documents` (docs/object-store.md). Unset is
+      # a failure, not a skip. A check that passes when it cannot look is the bug it replaces.
+      # The upload itself stays a workstation command, printed on failure.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+      - name: Install Python dependencies
+        run: uv sync
+      - name: Check every offered document is uploaded
+        env:
+          WATERMARK_DOCUMENTS_OBJECT_STORE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WATERMARK_DOCUMENTS_OBJECT_STORE_ACCESS_KEY_ID: ${{ secrets.WATERMARK_DOCUMENTS_OBJECT_STORE_ACCESS_KEY_ID }}
+          WATERMARK_DOCUMENTS_OBJECT_STORE_SECRET_ACCESS_KEY: ${{ secrets.WATERMARK_DOCUMENTS_OBJECT_STORE_SECRET_ACCESS_KEY }}
+        run: uv run watermark objectstore preflight --gate web/dist/published-documents.json
 
       # Provision Wrangler via mise — the repo's declared mechanism (web/mise.toml [tools]
       # `npm:wrangler = "4"`), the SAME pin the local `dev:stack` uses. It is deliberately

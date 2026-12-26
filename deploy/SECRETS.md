@@ -72,13 +72,19 @@ Every secret that reaches production, its class, and what breaks if the rotation
 | `ASK_PLUGIN_TOKEN` | *(none)* | wrangler-set | [`askPluginAuth.ts`](../web/functions/api/_lib/askPluginAuth.ts) | the ChatGPT-plugin Turnstile bypass |
 | `COGNITO_CLIENT_SECRET` | *(none)* | wrangler-set | the auth layer ([`docs/auth.md`](../docs/auth.md)) | login |
 
-Two credentials sit *outside* this stack and rotate on their own terms:
+Three credentials sit *outside* this stack and rotate on their own terms:
 
 - **`CLOUDFLARE_API_TOKEN`** — the provider token, held as a GitHub Actions secret and used by
   both [`deploy-infra.yml`](../.github/workflows/deploy-infra.yml) and
   [`pages.yml`](../.github/workflows/pages.yml). Rotating it is a GitHub-secret edit, not a
   `pulumi up`; needs **Workers KV: Edit** + **Turnstile: Edit** + **Pages: Edit** + **R2: Edit**
   (and **Turnstile Sites: Write**, for the rotate below).
+- **`WATERMARK_DOCUMENTS_OBJECT_STORE_ACCESS_KEY_ID` / `…_SECRET_ACCESS_KEY`**: an R2 token with
+  **Object Read only** on `watermark-documents`, held on the GitHub environment `cloudflare-pages`
+  and used by [`pages.yml`](../.github/workflows/pages.yml) to check uploads before a deploy. To
+  rotate, create the new token, replace both secrets, then revoke the old one. A missing or dead
+  token stops deploys and affects nothing already live. An operator's own read-write token for
+  `watermark objectstore sync` is separate and stays on their machine.
 - **AWS** — assumed via OIDC (`DEPLOY_AWS_ROLE_ARN`). There is no static key to rotate. Keep it
   that way.
 
