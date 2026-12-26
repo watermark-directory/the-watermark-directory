@@ -5,10 +5,10 @@ status: needs-review
 producer:
   kind: manual
   source: >-
-    Manual records check (2026-12-15, redone 2026-12-25): village council minutes 2026 (OCR of the
+    Manual records check (2026-12-15, redone 2026-12-25, dockets added 2026-12-26): village council minutes 2026 (OCR of the
     posted scans, cited pages checked against the images), the Recovery Township hearing notice,
     ORC 519.12 and ch. 4906, local press, OGRIP parcels, FEMA NFHL, Census gazetteer, USGS WBD, PUCO
-    certified territory, EIA-861 — verify every figure against its cited source before promoting
+    certified territory, EIA-861, the PUCO/OPSB docket, Ohio EPA eDocument portal, PJM plans — verify every figure against its cited source before promoting
     status to reviewed.
 license: Curated from cited public sources
 access_tier: public

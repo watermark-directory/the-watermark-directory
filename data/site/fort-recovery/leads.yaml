@@ -38,8 +38,8 @@ leads:
     The mayor said Enbridge Gas believes it can supply the proposed turbines, subject to engineering.
     The reports do not say whether 500 megawatts is the data center's load, the turbines' output or
     both. A plant of 50 megawatts or more needs an Ohio Power Siting Board certificate, and gas
-    turbines need an Ohio EPA air permit. Neither docket has been searched directly.
-  source: data/extracted/fort-recovery/data-centers.md §3 (ORC 4906.01, 4906.04, 4906.13)
+    turbines need an Ohio EPA air permit. A search of both on 2026-12-26 found neither.
+  source: data/extracted/fort-recovery/data-centers.md §3 (ORC 4906.01, 4906.04, 4906.13; docket searches)
   issue: 2245
 - id: WATER-SOURCE
   kind: question

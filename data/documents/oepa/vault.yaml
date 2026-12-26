@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-25T17:18:05+00:00'
+  generated_at: '2026-12-26T14:04:13+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 380
-    bytes: 1875617512
-    distinct_addresses: 372
+    artifacts: 383
+    bytes: 1877142359
+    distinct_addresses: 375
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -215,6 +215,21 @@ artifacts:
 - rel: documents/oepa/findlay/edoc-4442163.pdf
   sha256: f96b6578ca3e0642e5dd4b92fa0883fe60a39755234a55165c001f824df19de4
   bytes: 109801446
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/fort-recovery/stormwater/edoc-4362715.pdf
+  sha256: dd29090f8f958f0e48754f2832af3fb0bca6e7723c6c455dd2e2333d87efcfb0
+  bytes: 9967
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/fort-recovery/stormwater/edoc-4362716.pdf
+  sha256: 9468ef52e4be5c1a0ff062fd819cb18e23c0865ead9c2c7728109764ae68b417
+  bytes: 1375689
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/fort-recovery/stormwater/edoc-4362721.pdf
+  sha256: 6759b7b5bc936142b1d2f226f18cd6c73cccba1478ff394dfbbf781f1549d730
+  bytes: 139191
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/greenville/1PD00005.pdf
