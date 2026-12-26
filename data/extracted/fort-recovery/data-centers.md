@@ -157,9 +157,19 @@ village, which the mayor said the village has not confirmed.
   serve **14 megawatts** east of Portland, Indiana. AES Ohio does not name the customer.
 - **No large-customer project at Fort Recovery is on PJM's list** `[verified]`, last updated
   2026-12-23. AES Ohio's Fayette County data-center work is on it.
+- **The work appears to miss the likely farm** `[inference]`, measured 2026-12-26 from the parcels in
+  section 4. It runs north from the substation, east of the village; the farm is to the west.
+  - Ft. Recovery–Macedon rebuild: ~1.5 miles away at the nearest point. Macedon–Marathon: ~3.1
+    miles. Both assume the rebuild follows the line in the federal transmission-line layer. That line
+    measures 4.80 miles to Macedon against AES Ohio's "~4.8", and ends at the permitted substation.
+  - The new 5-mile stretch: no surveyed route was found, and AES Ohio's drawing is a schematic. Wabash
+    Valley Power plans ~2.5 miles from its Mt. Zion substation to the state line, so the two would meet
+    at least ~1.7 miles from the farm. From Marathon, a route by way of the farm would need at least
+    ~7.3 miles. Only a cross-country diagonal starting near Macedon could pass it in 5.
 - **What this cannot rule out:** a request still under discussion with AES Ohio would not be listed,
-  and a site making its own power from gas might need little from the grid. The new line's route was
-  not compared with the likely farm parcels `[open]`.
+  and a site making its own power from gas might need little from the grid. A connection to a large
+  customer would be a separate project. The line layer was last validated in 2018, and the final route
+  of the new stretch is not known `[open]`.
 
 ## 4 — The land
 
@@ -224,8 +234,8 @@ checked against the page images.
 4. **Auditor and Recorder** records for parcels 1019200001 and 1018300017: owner, transfers, options.
 5. **Ohio Power Siting Board** and **Ohio EPA** dockets: searched 2026-12-26, nothing found. Repeat
    after the hearing; a pre-application letter to the Board would be the first public filing.
-6. **AES Ohio**: whether any large customer has asked for service in Recovery Township, and
-   confirmation that the substation permit is for S2521.5.
+6. **AES Ohio**: whether any large customer has asked for service in Recovery Township, confirmation
+   that the substation permit is for S2521.5, and the final route of the new line to Indiana.
 7. **Mercer County commissioners' journal**, 2026, for the October contacts and any land, road-use or
    utility item in Recovery Township; and the regional planning review ORC 519.12(E) calls for.
 8. **ODA Division of Livestock Environmental Permitting**, Mercer County. The original post named a
@@ -270,6 +280,11 @@ checked against the page images.
   [Wabash Valley Power 2024 local plan](https://www.pjm.com/-/media/committees-groups/committees/srrtep-w/postings/2024/wvpa-local-plan-submission-of-the-supplemental-projects-for-2024-rtep.ashx)
   and [PJM's project list](https://www.pjm.com/pjmfiles/media/planning/projectConstruction-data/projectCostUpgrades.xml)
   `[verified]`
+- Line route, read 2026-12-26: the federal (HIFLD) transmission-line layer as republished on ArcGIS
+  <https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0>,
+  and Wabash Valley Power's
+  [Trinity–Mt. Zion route map](https://www.wvpa.com/wp-content/uploads/2022/06/WVPA-299-Jay-County-REMC-Fact-Sheet.pdf),
+  from which Mt. Zion's position was read `[reference]`
 - Ohio statewide parcels, public view (OGRIP):
   <https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0>
   `[reference]`
