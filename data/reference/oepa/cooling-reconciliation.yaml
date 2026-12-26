@@ -783,8 +783,8 @@ candidates:
       unit: ratio
       source: derived
       citation: 'back-solved CoC = reserved makeup 2 MGD / reserved wastewater 1 MGD ([inference]: the
-        ratio of two RESERVATION CEILINGS, not metered use — a bracket, and an upper-bound shape only,
-        never a headline consumptive)'
+        ratio of two RESERVATION CEILINGS, not metered use — a screening bracket on that ratio, not a
+        bound on the operating CoC, never a headline consumptive)'
       confidence: medium
       asof: null
       low: 1.7

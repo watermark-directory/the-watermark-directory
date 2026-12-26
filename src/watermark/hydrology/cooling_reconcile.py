@@ -527,8 +527,8 @@ def _backsolve_cycles(
         if kind == "documented"
         else (
             f"back-solved CoC = reserved makeup {mk:g} MGD / reserved wastewater {bd:g} MGD "
-            "([inference]: the ratio of two RESERVATION CEILINGS, not metered use — a bracket, and "
-            "an upper-bound shape only, never a headline consumptive)"
+            "([inference]: the ratio of two RESERVATION CEILINGS, not metered use — a screening "
+            "bracket on that ratio, not a bound on the operating CoC, never a headline consumptive)"
         )
     )
     # Prefer the inputs' own bands (makeup_low/blowdown_high → CoC low, and vice-versa); fall
