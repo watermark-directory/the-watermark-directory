@@ -75,12 +75,21 @@ const { width, height, enabled = true } = Astro.props;
 
     // Native scrolling handles touch, trackpads and arrow keys. Also allow mouse dragging
     // on the background, leaving links and their focus/preview behaviour untouched.
+    const endPan = () => { viewport.onpointermove = null; };
     viewport.addEventListener("pointerdown", (event) => {
       if (scale <= 1 || event.pointerType !== "mouse" || event.button !== 0 || (event.target as Element).closest("a")) return;
+      // A macOS ctrl-click opens the context menu, and a press on a classic scrollbar scrolls by
+      // itself. Neither is a drag, and neither reliably reports its release.
+      const box = viewport.getBoundingClientRect();
+      const onScrollbar =
+        event.clientX - box.left >= viewport.clientWidth || event.clientY - box.top >= viewport.clientHeight;
+      if (event.ctrlKey || onScrollbar) return;
       event.preventDefault();
       const x = event.clientX + viewport.scrollLeft;
       const y = event.clientY + viewport.scrollTop;
       viewport.onpointermove = (move) => {
+        // The release can happen where no pointerup reaches us, so trust the button itself.
+        if (!(move.buttons & 1)) { endPan(); return; }
         // A click belongs to the basin. Once a drag starts, capture the
         // release on the viewport so it cannot activate the shape below.
         if (!viewport.hasPointerCapture(event.pointerId)) {
@@ -91,7 +100,6 @@ const { width, height, enabled = true } = Astro.props;
         viewport.scrollTop = y - move.clientY;
       };
     });
-    const endPan = () => { viewport.onpointermove = null; };
     viewport.addEventListener("pointerup", endPan);
     viewport.addEventListener("pointercancel", endPan);
     viewport.addEventListener("pointerleave", endPan);

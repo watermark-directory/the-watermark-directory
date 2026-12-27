@@ -96,10 +96,32 @@ function enhance(fig: HTMLElement): void {
     if (d.open !== undefined) card.append(el("nmap-card-go", "Open to read →"));
     card.hidden = false;
     shown = a;
+    placeAt(a);
+  }
 
+  /** Put the card beside a mark, or at the middle of a basin, which has no single point. */
+  function placeAt(a: SVGElement): void {
     const glyph = a.querySelector<SVGGraphicsElement>(".nmap-dot, .nmap-cluster-sq") ?? a;
     const r = glyph.getBoundingClientRect();
-    positionCard(r.left + r.width / 2, r.top, r.bottom);
+    const middle = r.top + r.height / 2;
+    if (a.classList.contains("nmap-basin-target")) positionCard(r.left + r.width / 2, middle, middle + 10);
+    else positionCard(r.left + r.width / 2, r.top, r.bottom);
+  }
+
+  /**
+   * Focusing a mark outside a zoomed view scrolls it in, and that scroll arrives just after its
+   * card opened. So a card opened by keyboard follows its mark, and steps aside only while the
+   * mark is out of view. A card under a pointer still closes: the mark has moved away from it.
+   */
+  function followScroll(): void {
+    if (!shown?.matches(":focus-visible")) {
+      hide();
+      return;
+    }
+    const r = shown.getBoundingClientRect();
+    const v = canvas!.parentElement!.getBoundingClientRect();
+    card.hidden = r.right <= v.left || r.left >= v.right || r.bottom <= v.top || r.top >= v.bottom;
+    if (!card.hidden) placeAt(shown);
   }
 
   function positionCard(x: number, y: number, bottom: number): void {
@@ -272,7 +294,7 @@ function enhance(fig: HTMLElement): void {
   });
 
   fig.addEventListener("change", hide);
-  canvas.parentElement?.addEventListener("scroll", hide);
+  canvas.parentElement?.addEventListener("scroll", followScroll);
   zoomOut.addEventListener("click", reset);
   fig.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;

@@ -90,7 +90,13 @@ const courseCss = map.rivers
     <div class="map-key">
       {phases.map((phase) => <span><i style={`background:${PHASE_INK[phase]}`}></i>{phase}</span>)}
       {screened.size > 0 && <span><i class="diamond"></i>Dilution screen on record</span>}
-      <span><i class="swatch"></i>Subbasin boundary</span>
+    </div>
+    {/* The map is hidden from assistive tech and its tooltips need a mouse, so name them here. */}
+    <div class="map-key subbasins">
+      <b id="subbasin-names">Subbasins</b>
+      <ul aria-labelledby="subbasin-names">
+        {map.subbasins.map((region) => <li><i class="swatch" data-huc={region.huc8}></i>{region.name}</li>)}
+      </ul>
     </div>
   </div>
   <fieldset class="river-list">
@@ -129,13 +135,13 @@ const courseCss = map.rivers
   .basin-sheet { min-width: 0; }
   .basin-scroll { container-type: inline-size; background: #f1f1e7; }
   .basin-scroll svg { width: 100%; display: block; }
-  .unit { stroke: #52796e; stroke-width: 1.1; stroke-linejoin: round; fill: #b6d9cc; }
-  .unit[data-huc="04100004"] { fill: #dce5c9; }
-  .unit[data-huc="04100005"] { fill: #93c3bb; }
-  .unit[data-huc="04100006"] { fill: #c9dfbf; }
-  .unit[data-huc="04100007"] { fill: #c1ded4; }
-  .unit[data-huc="04100008"] { fill: #dee7c8; }
-  .unit[data-huc="04100009"] { fill: #a0d2cd; }
+  .unit { stroke: #52796e; stroke-width: 1.1; stroke-linejoin: round; fill: var(--unit, #b6d9cc); }
+  [data-huc="04100004"] { --unit: #dce5c9; }
+  [data-huc="04100005"] { --unit: #93c3bb; }
+  [data-huc="04100006"] { --unit: #c9dfbf; }
+  [data-huc="04100007"] { --unit: #c1ded4; }
+  [data-huc="04100008"] { --unit: #dee7c8; }
+  [data-huc="04100009"] { --unit: #a0d2cd; }
   .borders { stroke: #506359; stroke-opacity: .65; stroke-width: 1; stroke-dasharray: 5 5; fill: none; }
   .streams, .channel, .trace {
     fill: none;
@@ -181,7 +187,10 @@ const courseCss = map.rivers
   .map-key span:has(i[style]) { text-transform: capitalize; }
   .map-key i { width: 11px; height: 11px; clip-path: circle(); }
   .map-key .diamond { background: var(--forest); transform: rotate(45deg) scale(.8); clip-path: none; }
-  .map-key .swatch { border: 1px solid #52796e; background: #c1ded4; clip-path: none; width: 16px; }
+  .map-key .swatch { border: 1px solid #52796e; background: var(--unit, #b6d9cc); clip-path: none; width: 16px; }
+  .subbasins b { color: var(--ink); }
+  .subbasins ul { display: flex; flex-wrap: wrap; gap: inherit; margin: 0; padding: 0; list-style: none; }
+  .subbasins li { display: flex; gap: .5rem; align-items: center; margin: 0; }
   .river-list {
     padding: 1.2rem;
     margin: 0;
