@@ -606,7 +606,7 @@ blocked_routes:
   - id: OHIO-SOS
     endpoint: https://businesssearch.ohiosos.gov/
     what_it_holds: The registrations for Liames, LLC and Will-Power OH, LLC — organizers, statutory agent, formation date.
-    probe: HTTP 403 to a plain GET with a browser user-agent, re-probed 2026-08-05. Same as #1437 found on 2026-08-01.
+    probe: 'HTTP 403 to a plain GET with a browser user-agent, re-probed 2026-08-05. Same as #1437 found on 2026-08-01.'
     verdict: >-
       ACCESS-BLOCKED. Unchanged from #1437's finding, and recorded again so the negative carries a
       current date. Liames LLC's beneficial ownership therefore remains [open], and the Meta

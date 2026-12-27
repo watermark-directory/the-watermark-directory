@@ -19,5 +19,5 @@ citations:
   - source: data/extracted/bowling-green/water-watch.yaml
     source_kind: document
     confidence: medium
-    note: The water-service chain and the 50k-vs-600k gpd conflict (lead WATER-50K-VS-600K; #1688).
+    note: 'The water-service chain and the 50k-vs-600k gpd conflict (lead WATER-50K-VS-600K; #1688).'
 # open — no receiving WWTP established, so the deficit question cannot be asked yet.

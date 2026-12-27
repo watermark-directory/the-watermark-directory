@@ -1,0 +1,40 @@
+# Capture / alias manifest — grid documents for Urbana (Champaign County, OH).
+#
+# The deck below states three sites' requests: Urbana (slide 6), Sidney (slide 5) and Piqua
+# (slide 7). A file is shelved once, so it sits with the site that has no other source for its
+# request. Sidney's and Piqua's records cite it here.
+#
+# ROUTE NOTE. On 2026-08-06 the Wilmington capture recorded PJM's 2025 TEAC materials as not served.
+# On 2026-12-26 this deck and the 2025-09-09 one were served under the `/-/media/DotCom/` path.
+meta:
+  subject: Grid / utility source documents — Urbana (Champaign County, OH)
+  collection: grid/urbana/
+  captured_for: the Urbana, Sidney and Piqua PJM requests (corrections of 2026-12-26)
+  generated_at: '2026-12-26'
+  policy: non-destructive — as-served bytes, as-served filenames.
+documents:
+- filename: 20250708-item-05---dayton-supplemental-projects.pdf
+  canonical: pjm-teac-dayton-supplemental-2025-07-08.pdf
+  title: >-
+    PJM Transmission Expansion Advisory Committee — Dayton Supplemental Projects, 8 July 2025
+    (item 05)
+  issuer: PJM Interconnection, L.L.C. / AES Ohio (Dayton Transmission Zone)
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250708/20250708-item-05---dayton-supplemental-projects.pdf
+  landing_page: https://www.pjm.com/committees-and-groups/committees/teac
+  sha256: 24413aaf31fe080cd04b715dc29b2dae282a60a51c60a490f3bd2c709db911a5
+  bytes: 1401248
+  content_type: application/pdf
+  pages: 10
+  fetched_at: '2026-12-27T02:04:49Z'
+  content_verified: '2025-07-08'   # slide 1: "July 8, 2025"
+  evidence: native_text
+  status: downloaded
+  note: >-
+    Five AES Ohio customer requests at their Need Meeting, each as total requested new load by date.
+    Slide 3, Dayton-2025-003, Darby Substation, Marysville: 22 MW (2/2027) to 135 MW (7/2028). Slide
+    4, Dayton-2025-004, near Hutchings Substation: 180 MW (6/2027). Slide 5, Dayton-2025-005, Sidney
+    substation: 35 MW (1/2028) to 400 MW (6/2029). Slide 6, Dayton-2025-006, Urbana Substation: 150 MW
+    (10/2026) and 300 MW (6/2030). Slide 7, Dayton-2025-007, Eldean Substation, Piqua: 45 MW (12/2027)
+    to 600 MW (12/2030), a schedule the 2026-02-03 deck replaces. No slide names a customer. The
+    figures are grid requests, not computing loads. Slides 3-7 were read as images on 2026-12-26 and
+    the rest from the text layer.

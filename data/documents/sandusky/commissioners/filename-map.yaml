@@ -2,7 +2,7 @@ meta:
   subject: >-
     Erie County (Ohio) Board of Commissioners journal entries that bear on the Aligned Data Centers
     NEO-01 campus in Perkins Township.
-  site_relation: Erie County is the county of the Sandusky · Perkins Twp site (`sandusky`, #1283).
+  site_relation: 'Erie County is the county of the Sandusky · Perkins Twp site (`sandusky`, #1283).'
   note: >-
     Per chain-of-custody rules every file keeps its as-received name, the basename of the URL path
     the county serves it under, including its space and its "123" suffix. The county's own link

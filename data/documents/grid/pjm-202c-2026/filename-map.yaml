@@ -12,7 +12,7 @@
 meta:
   subject: PJM Interconnection FPA §202(c) hot-weather emergency orders (June–July 2026)
   collection: grid/
-  captured_by: issue #1174 (reliability-triggered dispatch capture)
+  captured_by: 'issue #1174 (reliability-triggered dispatch capture)'
   generated_at: '2026-07-04'
   source: DOE Office of Cybersecurity, Energy Security, and Emergency Response (CESER)
     2026 §202(c) orders index — https://www.energy.gov/ceser/2026-doe-202c-orders

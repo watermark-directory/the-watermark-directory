@@ -1,0 +1,70 @@
+# Capture / alias manifest — AES Ohio's construction-stormwater coverage for its Fort Recovery
+# Substation project, Ohio EPA Division of Surface Water (#2245).
+#
+# Three documents under one facility permit number, 2GC09030, from Ohio EPA's eDocument portal. The
+# portal serves documents by numeric ID with no filename, so the docid IS the as-served identity.
+# Raw bytes are never edited. `content_verified` is read from each file, never from the portal index.
+meta:
+  subject: >-
+    Ohio EPA NPDES construction-stormwater general-permit (OHC000006) coverage for AES Ohio's Fort
+    Recovery Substation, 2033 St Peter Rd, Recovery Township, Mercer County
+  collection: oepa/fort-recovery/stormwater/
+  captured_by: 'issue #2245 (readiness(fort-recovery))'
+  generated_at: '2026-12-26'
+  portal_filenames: edoc
+  policy: >-
+    non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so
+    `edoc-<docid>.pdf` preserves the server's own document identity.
+  scope_warning: >-
+    THIS IS A UTILITY'S SUBSTATION, NOT THE DATA CENTER. Nothing in these documents names a data
+    center, a customer or the reason for the work.
+  how_found: >-
+    An Entity Name search for "*FORT RECOVERY*" under all programs (399 rows, not truncated), and a
+    MERCER sweep of all programs (the newest 2,000 rows, back to 2024-01-18; the portal caps there).
+  identifiers:
+    general_permit: OHC000006
+    facility_permit_numbers: [2GC09030]
+    portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+
+documents:
+  - filename: edoc-4362715.pdf
+    canonical: 2GC09030-noi-new-aes-ohio-2026-11-05.pdf
+    title: >-
+      Ohio EPA NOI (EPA 4494), Application ID 290554658, Coverage Type New — applicant AES Ohio;
+      facility "Fort Recovery Substation"; 3.0 ac disturbance; start 2027-05-01, completion 2028-04-30
+    permit_id: 2GC09030
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4362715
+    sha256: dd29090f8f958f0e48754f2832af3fb0bca6e7723c6c455dd2e2333d87efcfb0
+    bytes: 9967
+    content_type: application/pdf
+    pages: 2
+    fetched_at: '2026-12-26T13:51:21Z'
+    content_verified: '2026-11-05'   # "Electronically submitted on 11/05/2026"
+    evidence: native_text
+  - filename: edoc-4362716.pdf
+    canonical: 2GC09030-site-location-map-2026-10.pdf
+    title: >-
+      Site Location Map, Figure 1, "Fort Recovery Substation Project", drawn by TRC for AES Ohio
+    permit_id: 2GC09030
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4362716
+    sha256: 9468ef52e4be5c1a0ff062fd819cb18e23c0865ead9c2c7728109764ae68b417
+    bytes: 1375689
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-26T13:51:21Z'
+    content_verified: '2026-10'   # title block "DATE: OCTOBER 2026"
+    evidence: native_text
+  - filename: edoc-4362721.pdf
+    canonical: 2GC09030-approval-letter-2026-11-20.pdf
+    title: >-
+      Ohio EPA approval of coverage under OHC000006, facility permit 2GC09030*AG, effective
+      2026-11-20, expiring 2028-04-22
+    permit_id: 2GC09030
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4362721
+    sha256: 6759b7b5bc936142b1d2f226f18cd6c73cccba1478ff394dfbbf781f1549d730
+    bytes: 139191
+    content_type: application/pdf
+    pages: 1
+    fetched_at: '2026-12-26T13:51:21Z'
+    content_verified: '2026-11-20'   # letter date line
+    evidence: native_text

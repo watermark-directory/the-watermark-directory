@@ -18,7 +18,7 @@ meta:
     Services, Inc. data center at 1488 S US-68, Wilmington, Clinton County, and for its offsite water
     and sanitary extensions (issue #1471, under the Wilmington readiness epic #1277)
   collection: oepa/wilmington/stormwater/
-  captured_by: issue #1471 (readiness(wilmington) — seed the record)
+  captured_by: 'issue #1471 (readiness(wilmington) — seed the record)'
   generated_at: '2026-12-20'
   portal_filenames: edoc
   policy: >-

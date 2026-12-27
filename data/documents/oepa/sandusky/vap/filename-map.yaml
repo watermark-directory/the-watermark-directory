@@ -15,7 +15,7 @@ meta:
     The Voluntary Action Program (brownfield cleanup) file for 2509 Hayes Ave, Perkins Township, Erie
     County, under Aligned Data Centers (NEO) Propco, LLC, 2026-02-27 to 2026-10-09
   collection: oepa/sandusky/vap/
-  captured_by: issue #2364 (read the VAP file)
+  captured_by: 'issue #2364 (read the VAP file)'
   generated_at: '2026-12-25'
   policy: >-
     non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so

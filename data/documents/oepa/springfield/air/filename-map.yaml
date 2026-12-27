@@ -21,7 +21,7 @@ meta:
     601 Benjamin Dr, Springfield, Clark County — draft through final issuance (issues #1414 /
     #1413, under the Springfield readiness epic #1270)
   collection: oepa/springfield/air/
-  captured_by: issue #1414 (readiness(springfield) — the power/emissions instrument)
+  captured_by: 'issue #1414 (readiness(springfield) — the power/emissions instrument)'
   generated_at: '2026-12-20'
   policy: >-
     non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so

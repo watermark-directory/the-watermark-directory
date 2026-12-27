@@ -26,7 +26,7 @@ meta:
     construction schedule on the record, and the contested 2026-07-07 rezoning of thirteen
     parcels whose roll call the press reported backwards.
   collection: bowling-green/middleton-township/
-  captured_by: issue #1438 (the record domain), epic #1433, readiness(bowling-green)
+  captured_by: 'issue #1438 (the record domain), epic #1433, readiness(bowling-green)'
   generated_at: '2026-08-05'
   policy: non-destructive — as-served bytes, as-served filename, no exceptions taken.
   served_from: >-

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-25T18:55:31.070655+00:00'
+reconciled_at: '2026-12-27T02:06:20.422068+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -606,8 +606,8 @@ entries:
     site_scope: site:bowling-green
   bowling-green-grid:
     exists: true
-    sha256: ef15ca24e71dcc393671eef89cfd0ab2bbd9449d2e44daa6cef19ee6515f62ac
-    size_bytes: 95223
+    sha256: 786c5a4cac31cea5dbfa8be1bd29c2588bd8bb957fac7bb79ff698437ae0b7dc
+    size_bytes: 95227
     lfs_materialized: true
     file_count: 4
     missing: []
@@ -628,8 +628,8 @@ entries:
     site_scope: site:bowling-green
   bowling-green-record:
     exists: true
-    sha256: b7459df37c5e341c53b9443511b5d335e62475ad4e5f4898479d8f2b19d26874
-    size_bytes: 154429
+    sha256: 647d3d6377c6cdc19d63b0eb7c77ad79fad9df08dc72289b75157af30cbf137f
+    size_bytes: 154431
     lfs_materialized: true
     file_count: 10
     missing: []
@@ -650,8 +650,8 @@ entries:
     site_scope: site:bowling-green
   bowling-green-water-watch:
     exists: true
-    sha256: 669228dd23f2b119ead80f1c180a2374a50a0b3c4503d015361e25b9050db49e
-    size_bytes: 97863
+    sha256: 7b040c10ee0492b7f676378eafabc7589326ff5c8dca1b2ba3f717633c2393cc
+    size_bytes: 97865
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -716,10 +716,10 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 2b821ce723a8795ab98f835e648344e85ed91e988cd6eaa7aa062eab5c68867e
-    size_bytes: 880698
+    sha256: baa3ce8ccc3ecb73589ad318d0cb94df1f844423faacc3f7edbc2fc28fb40a2f
+    size_bytes: 923538
     lfs_materialized: true
-    file_count: 37
+    file_count: 38
     missing: []
     asof: null
     stale: false
@@ -818,8 +818,8 @@ entries:
         standing: uncheckable
       fort-recovery:
         exists: true
-        sha256: 6f9252699cb2a18703b86026a6d8bdaea847163251fd2c6d7aa7f8841e5ef79a
-        size_bytes: 6538
+        sha256: b88a77ddb4dece7fa8943d5f4a637f0e7715fc57c4d5587e5c2b0146d74ea098
+        size_bytes: 22789
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -944,8 +944,8 @@ entries:
         standing: uncheckable
       sidney:
         exists: true
-        sha256: 89bdfd012d7b9d1fc51c77f6e5cb8922df0c6574d2b85b1cc3919ac84e9e3423
-        size_bytes: 68098
+        sha256: d8a5c0ae8df84536459880c811ef2c3f636cab0fa4f902ffd36a3cc61d8d4f30
+        size_bytes: 70122
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -980,8 +980,8 @@ entries:
         standing: uncheckable
       troy-piqua:
         exists: true
-        sha256: 7724ac2975af59c4fa7fc3fcfd0d39db9533d2ef59a6183a1294dbfedb52e2f1
-        size_bytes: 36521
+        sha256: d65cbffbdef4302cfe8a27ebe296463ff7f394fcc7ede2887acf93649178e914
+        size_bytes: 44497
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -989,8 +989,8 @@ entries:
         standing: uncheckable
       urbana:
         exists: true
-        sha256: 45948c55787ae1764c1f7ab2f5f1281223b524b927ed069d30cf6ddaf15a1944
-        size_bytes: 36586
+        sha256: 6cdf8660f872752a8e0b4458afa17e25367dc385ffd9f0c9dc2369f7e27237dc
+        size_bytes: 37947
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1000,6 +1000,15 @@ entries:
         exists: true
         sha256: 6665d1dbfeaae86a70bc209315c13491dc3496973e7d0a846b8576c4d80399b6
         size_bytes: 85874
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      violet-township:
+        exists: true
+        sha256: f2d899f09dba30bbec956d272e808860327737291d53df60b7660713909283de
+        size_bytes: 15205
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1016,8 +1025,8 @@ entries:
         standing: uncheckable
       west-union:
         exists: true
-        sha256: 512cc11662fb850a379f79348d33cc8f63dcdc8d6fe298fefbfe14a7f52c9989
-        size_bytes: 47716
+        sha256: c77cc165f27257dce27655cc5010e3905f823a8167c714e63b29532e40978022
+        size_bytes: 47739
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1138,8 +1147,8 @@ entries:
     site_scope: site:defiance
   data-centers-fort-recovery:
     exists: true
-    sha256: 6f9252699cb2a18703b86026a6d8bdaea847163251fd2c6d7aa7f8841e5ef79a
-    size_bytes: 6538
+    sha256: b88a77ddb4dece7fa8943d5f4a637f0e7715fc57c4d5587e5c2b0146d74ea098
+    size_bytes: 22789
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1281,8 +1290,8 @@ entries:
     site_scope: site:shalersville
   data-centers-sidney:
     exists: true
-    sha256: 89bdfd012d7b9d1fc51c77f6e5cb8922df0c6574d2b85b1cc3919ac84e9e3423
-    size_bytes: 68098
+    sha256: d8a5c0ae8df84536459880c811ef2c3f636cab0fa4f902ffd36a3cc61d8d4f30
+    size_bytes: 70122
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1314,8 +1323,8 @@ entries:
     site_scope: site:toledo
   data-centers-troy-piqua:
     exists: true
-    sha256: 7724ac2975af59c4fa7fc3fcfd0d39db9533d2ef59a6183a1294dbfedb52e2f1
-    size_bytes: 36521
+    sha256: d65cbffbdef4302cfe8a27ebe296463ff7f394fcc7ede2887acf93649178e914
+    size_bytes: 44497
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1325,8 +1334,8 @@ entries:
     site_scope: site:troy-piqua
   data-centers-urbana:
     exists: true
-    sha256: 45948c55787ae1764c1f7ab2f5f1281223b524b927ed069d30cf6ddaf15a1944
-    size_bytes: 36586
+    sha256: 6cdf8660f872752a8e0b4458afa17e25367dc385ffd9f0c9dc2369f7e27237dc
+    size_bytes: 37947
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1345,6 +1354,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:van-wert
+  data-centers-violet-township:
+    exists: true
+    sha256: f2d899f09dba30bbec956d272e808860327737291d53df60b7660713909283de
+    size_bytes: 15205
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:violet-township
   data-centers-wapakoneta:
     exists: true
     sha256: 3803aba2159954cd878f04818741632545bf54bdcf06c95b9314202f1d2ec916
@@ -1358,8 +1378,8 @@ entries:
     site_scope: site:wapakoneta
   data-centers-west-union:
     exists: true
-    sha256: 512cc11662fb850a379f79348d33cc8f63dcdc8d6fe298fefbfe14a7f52c9989
-    size_bytes: 47716
+    sha256: c77cc165f27257dce27655cc5010e3905f823a8167c714e63b29532e40978022
+    size_bytes: 47739
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1424,8 +1444,8 @@ entries:
     site_scope: site:fort-wayne
   datacenter-industry:
     exists: true
-    sha256: 863defd49f0caae14a18840e4de9c32a6846e4ca1f8a423e350ac92ff3100cc8
-    size_bytes: 14800
+    sha256: 05b72ef026a0638a8cbcbc46db5b6dab78e786041c39fee662521882f2a1bba9
+    size_bytes: 14802
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -2501,8 +2521,8 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: bb3bebf69f3db00a3ef6a0e80cde81663548c6476732a36994ba0985ecc193b8
-    size_bytes: 170035
+    sha256: 60aac4f9041a4cebecc1d214aaf307f1e02170d90854c64f71c338aaa44b2996
+    size_bytes: 170026
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -2756,8 +2776,8 @@ entries:
         standing: undated
       troy-piqua:
         exists: true
-        sha256: 9f30d0481fd4439a0da5d2505d255a4c5b1afddd3031fff32c798fb4b47de703
-        size_bytes: 7412
+        sha256: ae08dcd7d8e250f3e0a8333c41bf2e92df59f1de991f58320f5b5ab366cb7e60
+        size_bytes: 7403
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3110,8 +3130,8 @@ entries:
     site_scope: basin-shared
   grid:
     exists: true
-    sha256: dff840525dda05d46106e3b9934deb214119d20de49c99bea0dbc04e95fd2eae
-    size_bytes: 34267
+    sha256: 24305ce864649e534287e81893d5a79630c8840e2ceb3cfcedcc9daff47a0584
+    size_bytes: 34271
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -3666,10 +3686,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: e08c36368d541ccc28d3f20c4786ad91574a045e70a3151e3c4df5142ab50fc0
-    size_bytes: 103280
+    sha256: a8a17ae771e03ca52687e8e3d0f41f8026c2b5611d8226d93561101d11cbf2a1
+    size_bytes: 105946
     lfs_materialized: true
-    file_count: 39
+    file_count: 40
     missing: []
     asof: null
     stale: false
@@ -3968,6 +3988,15 @@ entries:
         exists: true
         sha256: 0c27ed8a1ba33a50977f10a08825940a4ec8406458f9a763de10e5be1b4895a3
         size_bytes: 2641
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      violet-township:
+        exists: true
+        sha256: fe69c04dd4bc0b438c22924d908abd2d76e998773456ac476934497741a5d7a1
+        size_bytes: 2666
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4289,8 +4318,8 @@ entries:
     site_scope: lima-legacy
   legal:
     exists: true
-    sha256: d90130454ccab4b82c1e8c93c9715e436d49c1b97f8226ac9172b0710baa835e
-    size_bytes: 63314
+    sha256: 673bc313ef06d4ff09f1d07d7eff42470152671b79ebfd78a82efb9219872a19
+    size_bytes: 63319
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -4344,8 +4373,8 @@ entries:
     site_scope: lima-legacy
   legal-prr-mandamus:
     exists: true
-    sha256: 0679008be9912e9961b2032937e2f97192613b51a56b8fcb16543816cc44b581
-    size_bytes: 35660
+    sha256: e52cba3a09e092af5ea19c3ea7585f5d7a9c2abed7911e3b45c00b7cda02b883
+    size_bytes: 35662
     lfs_materialized: true
     file_count: 5
     missing: []
@@ -4355,8 +4384,8 @@ entries:
     site_scope: lima-legacy
   legal-prr-mandamus-bosc-prr-production-2026-06-05:
     exists: true
-    sha256: ddeac0ceb3c1249ec449ebfd6b88c803a37a56bdad6fe049e223fbc8af122ca5
-    size_bytes: 26003
+    sha256: 3caadba7b7e6b777ad17711692122df5c93ff639d7fd71a6b3a717d8645f33d2
+    size_bytes: 26013
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -4366,8 +4395,8 @@ entries:
     site_scope: lima-legacy
   legal-prr-mandamus-bosc-prr-production-2026-06-12:
     exists: true
-    sha256: 09d5a54c9969be6d6f16c0f50fbbfe671f7affc5db9a14749c46f036dcbcf74f
-    size_bytes: 29116
+    sha256: b4238859bef1186b306f58847971024682bd15d324231ec45cd3982e3ed2cdfe
+    size_bytes: 29144
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -4377,8 +4406,8 @@ entries:
     site_scope: lima-legacy
   legal-prr-mandamus-bosc-prr-production-2026-06-12-aswcd:
     exists: true
-    sha256: 05eb3054c54e628cb31b13713779096ca4fc9baed720d987cc663c1ea461825b
-    size_bytes: 42660
+    sha256: 77bd4486990a5b07255ffa276d4b768858ac96fddbfecdd4de5cd2e9ce236338
+    size_bytes: 42674
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -4542,8 +4571,8 @@ entries:
     site_scope: lima-legacy
   legal-web-vendor-audit:
     exists: true
-    sha256: f5adeac7ef3273d65fec1b4c256ee038b0005baf68d6d8a868f42c91ba24fdbc
-    size_bytes: 22934
+    sha256: eece2a9b9bb150e3b73ceee8d65d2e98f0ea38753a8afa857369403cd0b71b5e
+    size_bytes: 22936
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -4816,8 +4845,8 @@ entries:
     site_scope: site:columbus
   oepa-cooling-reconciliation:
     exists: true
-    sha256: a916635fca64324ccd5b2663d6c23d4e2767af267fa163e7462abc867a28ab7d
-    size_bytes: 99458
+    sha256: 2f9d2cafb9993194355eee423daa6352314712b9cfc367d3bb4d29890b05880c
+    size_bytes: 100123
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -5982,8 +6011,8 @@ entries:
     site_scope: site:ottawa
   ottawa-water-watch:
     exists: true
-    sha256: 23d03707b69d7645bbec9c6c36c17e13ce62330a42fbef39963ea57bd52836e6
-    size_bytes: 145525
+    sha256: 52beb527f8f6a12fe564b46c4f1936a93252d570336389f3849db475790d065a
+    size_bytes: 145529
     lfs_materialized: true
     file_count: 4
     missing: []
@@ -6735,8 +6764,8 @@ entries:
     site_scope: site:sidney
   sidney-incentive-instruments:
     exists: true
-    sha256: 04a9f0e5d8d994309e54c5628bd448fee29bbe6f07746275b80ba6f66be935a7
-    size_bytes: 176680
+    sha256: 2323ca1a1b88e8d18674b34140e4f27c4da64fe70aa47f226f0cea764bf11d3a
+    size_bytes: 176682
     lfs_materialized: true
     file_count: 17
     missing: []
@@ -7161,6 +7190,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:toledo
+  troy-piqua-city-commission-instruments:
+    exists: true
+    sha256: b8447fdb166858f6237975a4ce6237a95d7e812ad2e50a6c388da17d5a5e0519
+    size_bytes: 28315
+    lfs_materialized: true
+    file_count: 4
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:troy-piqua
   troy-piqua-gis:
     exists: true
     sha256: a36ec9fe9e212592713d000b1b72426d235359e195995c4cea0c5c9c0b2fed24
@@ -7174,8 +7214,8 @@ entries:
     site_scope: site:troy-piqua
   troy-piqua-incentive-instruments:
     exists: true
-    sha256: 5c2f734ac3e534ad6479db4f04f5cc7d87191ba4cddd362e341fc10fa6bb7ba3
-    size_bytes: 66636
+    sha256: 7ba4ff14366082dd1a0886c501af0902e46abbe790afe074af10d9cf7e6c7f89
+    size_bytes: 68446
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -7196,8 +7236,8 @@ entries:
     site_scope: site:troy-piqua
   urbana:
     exists: true
-    sha256: 50daa491719eb01085f740816f384c1ee82c2daf3148335e50f3f149a09895f8
-    size_bytes: 169122
+    sha256: 3d9c21be56449579b34c42eca8b561cfbfcdab9ccbbb7271a1d7379fa583686d
+    size_bytes: 173190
     lfs_materialized: true
     file_count: 10
     missing: []
@@ -7261,8 +7301,8 @@ entries:
     site_scope: site:van-wert
   van-wert-mega-site-instruments:
     exists: true
-    sha256: f5b221d31f5ef5c297f6c7e342c57bb988b4ffda5f87486985e698e497011b2a
-    size_bytes: 92464
+    sha256: 4430fc4b87b148271b316856ef8543ea64180057deb7dfa048df96e6bba48a38
+    size_bytes: 92468
     lfs_materialized: true
     file_count: 5
     missing: []
@@ -7294,8 +7334,8 @@ entries:
     site_scope: site:van-wert
   van-wert-water-watch:
     exists: true
-    sha256: 45e66319edd615af6faa4a440792e09841308a62e03c1472dcb3428442e5a0f0
-    size_bytes: 152236
+    sha256: 8a8586e360da3a607d2547b7a67ffce606ee24775cb7a3344e89d68dec2d4860
+    size_bytes: 152242
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -7404,8 +7444,8 @@ entries:
     site_scope: site:wilmington
   wilmington-power-instruments:
     exists: true
-    sha256: f83ca685317ed0a2d6630577b9fac0cffb8874740ccc03d25fde3908604de8d9
-    size_bytes: 109379
+    sha256: 411cb8f851170c3937e898669388551f1259885537378f668f9981dd91d078fb
+    size_bytes: 109385
     lfs_materialized: true
     file_count: 4
     missing: []

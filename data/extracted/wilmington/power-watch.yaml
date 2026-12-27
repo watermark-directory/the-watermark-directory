@@ -362,7 +362,7 @@ blocked_routes:
   - route: journal-news.com "biggest power guzzlers" article
     tag: '[verified]'
     probed: '2026-08-06'
-    result: HTTP 404 at the URL issue #1469 cites; daytondailynews.com and wcpo.com mirrors of the same story ID were not retrieved.
+    result: 'HTTP 404 at the URL issue #1469 cites; daytondailynews.com and wcpo.com mirrors of the same story ID were not retrieved.'
     consequence: >-
       The statewide ranking that seeded the "1.5 GW at Wilmington" error could not
       be read in full. It is recorded as [reference] from search summaries only,
@@ -770,7 +770,7 @@ next_check:
     what: >-
       Wilmington City Council re-passed the Cosler Farm rezoning and the permitted-use amendment
       on 2026-09-04, and litigation has been brought again.
-    where_it_belongs: open issue #1471 — the zoning and litigation thread.
+    where_it_belongs: 'open issue #1471 — the zoning and litigation thread.'
     why_it_is_not_recorded_as_a_finding_in_this_file: >-
       Because this is a POWER watch. Its subject is the AES Ohio 345 kV build-out, PJM M-3 Need
       Dayton-2025-002, OPSB 25-0871-EL-BLN and the Clinton substation and customer feeds — and a
@@ -795,7 +795,7 @@ next_check:
   - >-
     Read an OPSB silence as a disposition. Scripts are still blocked. A rendered browser opened the
     docket on 2026-12-24, and the documents still unread are listed in pass_2026_12_24.
-  - Smuggle the zoning and litigation thread into this file. It belongs to #1471.
+  - 'Smuggle the zoning and litigation thread into this file. It belongs to #1471.'
   - >-
     Trust a search-engine summary on the load figures. On 2026-10-27 they repeatedly put 1.5 GW in
     Clinton County; the primary records put it at Fayette.

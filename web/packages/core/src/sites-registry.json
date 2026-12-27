@@ -687,6 +687,22 @@
       "map_lat": 40.4123,
       "map_lon": -84.7763,
       "map_zoom": 13
+    },
+    {
+      "slug": "violet-township",
+      "place": "Violet Township \u00b7 Fairfield",
+      "basin": "Upper Walnut Creek \u00b7 Scioto",
+      "basin_major": "scioto",
+      "state": "OH",
+      "county": "Fairfield County, OH",
+      "codename": null,
+      "mono": "VLT",
+      "status": "tracking",
+      "selectable": false,
+      "issue": "2503",
+      "map_lat": 39.8763,
+      "map_lon": -82.7438,
+      "map_zoom": 12
     }
   ]
 }

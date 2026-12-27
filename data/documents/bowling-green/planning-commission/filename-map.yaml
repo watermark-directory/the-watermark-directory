@@ -18,7 +18,7 @@ meta:
     "construction logistics," and the 39.265-acre parcel Liames is in contract to buy for
     construction parking.
   collection: bowling-green/planning-commission/
-  captured_by: issue #1438 (the record domain), epic #1433, readiness(bowling-green)
+  captured_by: 'issue #1438 (the record domain), epic #1433, readiness(bowling-green)'
   generated_at: '2026-08-05'
   policy: >-
     non-destructive — as-served bytes, and the as-served filename taken from the response's

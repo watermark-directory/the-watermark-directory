@@ -237,6 +237,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "canton",
       "shalersville",
       "fort-recovery",
+      "violet-township",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
   });
@@ -307,8 +308,8 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 43 sites across 13 basins", () => {
-    expect(SITES.length).toBe(43);
+  it("the full network the selector depicts — 44 sites across 13 basins", () => {
+    expect(SITES.length).toBe(44);
     expect(groupSites("basin").length).toBe(13);
   });
 });

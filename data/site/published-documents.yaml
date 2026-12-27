@@ -835,3 +835,13 @@ withhold:
     # entry does not publish the original.
     # review: { by: goedelsoup, date: 2026-12-24, result: withhold; publish the redacted copy }
     - bowling-green/commissioners/11052026-692.pdf
+    # AES Ohio's Fort Recovery Substation stormwater coverage, 2GC09030 (#2245), filed 2026-12-26.
+    # Cleared boundary (the `oepa` collection), held when filed because no one has decided to publish
+    # it. All four pages were read: business contacts only, but one AES employee's name, work e-mail
+    # and telephone are printed on the NOI and the map, and the number may be a personal mobile. No
+    # home address. Clearing them is a three-line delete plus `watermark passages` and an upload to
+    # the public download store. Ohio EPA serves the same files on its own portal.
+    # review: PENDING — withheld by default until the operator decides.
+    - oepa/fort-recovery/stormwater/edoc-4362715.pdf
+    - oepa/fort-recovery/stormwater/edoc-4362716.pdf
+    - oepa/fort-recovery/stormwater/edoc-4362721.pdf

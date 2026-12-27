@@ -24,7 +24,7 @@ meta:
     Z-2026-07), from the RZC recommendations through the BOCC decisions (Resolutions 2026-0645 and
     2026-0705) — issue #1417
   collection: springfield/clark-county/
-  captured_by: issue #1417 (readiness(springfield) — governance watch), epic #1270
+  captured_by: 'issue #1417 (readiness(springfield) — governance watch), epic #1270'
   generated_at: '2026-12-20'
   policy: >-
     non-destructive — as-served bytes; the server serves no filename, so the AgendaCenter path

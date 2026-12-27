@@ -12,7 +12,7 @@ meta:
     (with Ohio Edison), Sandusky South Substation and 138 kV Transmission Line Connections Project,
     Letter of Notification under OAC 4906-6-05
   collection: grid/sandusky/
-  captured_by: issue #1385 (epic #1283, readiness(sandusky))
+  captured_by: 'issue #1385 (epic #1283, readiness(sandusky))'
   generated_at: '2026-12-18'
   policy: non-destructive — as-served bytes, as-served filename.
   identifiers:

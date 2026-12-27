@@ -44,7 +44,7 @@ vendors:
       certifying_officer: Ohio Secretary of State Frank LaRose (certificate 2298416)
       source_file: data/documents/legal/allen-county-web-audit/vendor-records/anne-decker-marketing-sos-202130700762.pdf
     principal_civic_roles:
-      - role: Statutory agent, Rotary Club of Lima (reg #4407493)
+      - role: 'Statutory agent, Rotary Club of Lima (reg #4407493)'
         appointed: 2024-08-05
         replaced: Rita M. Brown
         doc_id: '202421803394'   # Form 521 Subsequent Agent Appointment, signed Anne Decker

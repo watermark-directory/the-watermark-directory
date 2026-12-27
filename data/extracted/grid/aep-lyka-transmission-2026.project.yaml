@@ -10,7 +10,7 @@
 meta:
   subject: AEP Ohio Lyka Transmission Project — 345kV substation + ~4mi transmission line, Sugar Creek Township, Allen County
   kind: grid-siting-project
-  captured_for: issue #1476 (grid-infrastructure thread; strengthens facility + record domains)
+  captured_for: 'issue #1476 (grid-infrastructure thread; strengthens facility + record domains)'
   extracted_at: '2026-07-11'
   method: manual read of AEP's own captured fact sheet/map text+graphic layers, cross-checked against opsb.ohio.gov and AEP's regulatory-filings index (no case found); figures quoted from AEP's own materials, customer attribution sourced to secondary press and labelled accordingly
   sources:

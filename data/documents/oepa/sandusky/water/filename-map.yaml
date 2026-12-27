@@ -21,7 +21,7 @@ meta:
     Perkins Township, Erie County — sewer permits-to-install, stormwater coverage, isolated-wetland
     permits, and the end of the old plant's industrial permit
   collection: oepa/sandusky/water/
-  captured_by: issue #2370 (file the water instruments cited by #1384)
+  captured_by: 'issue #2370 (file the water instruments cited by #1384)'
   generated_at: '2026-12-25'
   policy: >-
     non-destructive — as-served bytes. Ohio EPA's eDocument portal serves no filename, so

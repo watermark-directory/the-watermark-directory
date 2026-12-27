@@ -21,4 +21,4 @@ tags:
 - ap42
 - diesel-genset
 - reference
-notes: The generic AP-42 §3.4 uncontrolled prior read by watermark.air.emissions (#1175, epic #1172); reconciled against the site air-permit certified rates. Static published table — re-transcribe from the cited PDF if EPA revises §3.4; not connector-regenerable.
+notes: 'The generic AP-42 §3.4 uncontrolled prior read by watermark.air.emissions (#1175, epic #1172); reconciled against the site air-permit certified rates. Static published table — re-transcribe from the cited PDF if EPA revises §3.4; not connector-regenerable.'

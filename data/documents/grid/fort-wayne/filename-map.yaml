@@ -11,7 +11,7 @@ meta:
     IURC Cause No. 46276 (the Google / Indiana Michigan Power customer-specific contract) and Cause
     No. 46097 (the large-load terms of Indiana Michigan Power's Tariff I.P.)
   collection: grid/fort-wayne/
-  captured_by: issue #1451 (readiness(fort-wayne), the IURC instrument set), epic #1262
+  captured_by: 'issue #1451 (readiness(fort-wayne), the IURC instrument set), epic #1262'
   generated_at: '2026-12-25'
   policy: non-destructive, as-served bytes under as-served filenames.
   why_site_scoped: >-

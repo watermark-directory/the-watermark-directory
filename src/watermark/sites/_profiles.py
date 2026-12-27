@@ -1979,10 +1979,12 @@ _URBANA = SiteProfile(
                 "comparable to a standard office building') argue against the max-density liquid-AI "
                 "archetype, so the band is bounded well below GB200-class rack densities. Replace with "
                 "the disclosed load when a PJM interconnection application or an air permit surfaces it. "
-                "RETAINED after a documented NEGATIVE search (#1353, 2026-07-10): the AES Ohio (Dayton) "
-                "PJM TEAC large-load customer requests name Piqua/Adams/Marysville/Tipp City/"
-                "Jeffersonville/Wilmington — NOT Champaign County/Urbana; the only Champaign PJM-queue "
-                "item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA ECHO ICIS-AIR shows no "
+                "RETAINED after a search for a naming instrument (#1353, 2026-07-10; PJM half corrected "
+                "2026-12-26): PJM need Dayton-2025-006 asks for 150 MW by 10/2026 and 300 MW by 6/2030 "
+                "near AES Ohio's Urbana Substation and is probably this campus [inference], but it names "
+                "no customer and is a total grid request, so it is not adopted here (lead URB-PJM-NEED). "
+                "The only Champaign generation "
+                "queue item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA ECHO ICIS-AIR shows no "
                 "campus air permit at the SR-55/US-68 site (7 pre-existing Urbana sources only). No MW "
                 "was disclosed at the Feb-2026 city meeting; no figure fabricated. NB: the 100 MW->1.3 GW "
                 "AES Ohio figure is ADAMS COUNTY (Stuart substation) and the ~500 MW figure is Thor's "
@@ -2717,8 +2719,8 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
 # **manufacturing** county (Hobart commercial food equipment HQ in Troy, auto parts) rather than
 # Butler's heavy steel, and a second muni-power story: **Piqua runs its own municipal electric
 # utility** (AMP member, Great Miami hydro), Troy/Miami County otherwise AES Ohio (DP&L #4922,
-# confirmed #830 — and the Klondike campus's disclosed intended long-term utility via a proposed
-# 40-yr franchise, first reading only / pending adoption). The site
+# confirmed #830 — and the Klondike campus's intended long-term utility under a
+# 30-yr franchise, Ord. O-7-26, passed 2026-08-18). The site
 # also carries a distinct second supply water — the **Stillwater River** (gage 03265000). Both cities
 # sit west of the 84 degW meridian, so this is a **UTM 16N** site (like WPAFB / Hamilton-Middletown).
 # IT load undisclosed → floor-area SCREENING bracket off the disclosed 700k sq ft (#1641 D2).
@@ -2735,7 +2737,7 @@ _TROY_PIQUA = SiteProfile(
     nasa_power_lon=-84.2033,
     rsei_fips="39109",  # [verified] Miami County, OH
     econ_fips="39109",
-    eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — county-dominant IOU AND the Klondike campus's disclosed intended long-term utility (40-yr franchise ordinance PENDING adoption, first reading only, #830) [verified]; Piqua muni #15095 (full-form, not 861S) serves the city + construction power — see serving_utility_citation
+    eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — county-dominant IOU AND the Klondike campus's intended long-term utility (30-yr franchise, Ord. O-7-26, passed 2026-08-18; AES acceptance not held) [verified]; Piqua muni #15095 (full-form, not 861S) serves the city + construction power — see serving_utility_citation
     parcels_url=(  # [verified] Miami County AGOL parcel_joined layer 0 (auditor CAMA + geometry, #1483)
         "https://services3.arcgis.com/wCWf4EGMg4PzHwzA/arcgis/rest/services/"
         "parcel_joined/FeatureServer/0"
@@ -2829,9 +2831,9 @@ _TROY_PIQUA = SiteProfile(
     # air-permit one (contrast Lima / Fort Wayne): the disclosed non-power attributes (type /
     # 700k sqft / ~$1B) are populated, but the MW load is NOT disclosed — it is a floor-area
     # SCREENING bracket ([inference], see it_load_citation), never presented as a disclosure.
-    # cooling_model stays UNKNOWN (deliberately not picked) — the City's closed-loop FAQ and the
-    # 2.0 MGD water-agreement reservation conflict, and resolving that tension is #1486's job,
-    # not this one. See data/extracted/troy-piqua/data-centers.md.
+    # cooling_model stays UNKNOWN (deliberately not picked) — the executed water agreement and
+    # the later public closed-loop account conflict, and neither is a measurement or an equipment
+    # record. See cooling_model_citation.
     facilities=(
         SiteFacility(
             name="Project Klondike",
@@ -2839,11 +2841,14 @@ _TROY_PIQUA = SiteProfile(
             operator="J5 LLC dba Shaytura LLC (developer of record)",
             operator_citation=(
                 "[verified] City of Piqua project page (piquaoh.gov/1673); approved by the Piqua City "
-                "Commission 4-0 on 2025-11-03. Developer of record J5 LLC dba Shaytura LLC; the Meta "
-                "attribution is [reported], not confirmed."
+                "Commission 4-0 on 2025-11-03. J5 LLC dba Shaytura LLC is the party to every "
+                "instrument. The company behind it is Meta: the City's page says the company 'secured "
+                "site entitlements as J5 LLC' until it announced the project, under the heading 'Meta "
+                "Project Information' (read 2026-12-26), and Meta's own fact sheet calls it 'Proposed "
+                "Meta Data Center Project in Piqua' [verified as both parties' statements]. No held "
+                "instrument or corporate filing shows who owns J5 LLC, so that stays [open]."
             ),
-            # end_use left [open] — the developer of record is J5 LLC/Shaytura; the end user (Meta) is
-            # [reported] only, so the workload archetype is not on the record.
+            # end_use left [open] — Meta is named, but no source states the workload archetype.
             it_load_mw=_TROY_PIQUA_LOAD.central,  # [inference] SCREENING central (MW-midpoint); see it_load_citation
             it_load_low_mw=_TROY_PIQUA_LOAD.low,  # 700k sqft x 75 W/sqft whole-building IT density (low)
             it_load_high_mw=_TROY_PIQUA_LOAD.high,  # 700k sqft x 250 W/sqft whole-building IT density (high)
@@ -2866,8 +2871,13 @@ _TROY_PIQUA = SiteProfile(
                 "'weren't shared') — sitting just above (~3%) the top of this screening bracket, "
                 "within the screening estimate's uncertainty (a ~3% gap, not rounding), not a "
                 "reconciliation. Replace "
-                "with the disclosed load when the 40-yr AES Ohio franchise ordinance's load schedule, "
-                "an air permit, or a PJM interconnection filing surfaces it."
+                "with the disclosed load when an air permit or a grid filing that names this campus "
+                "surfaces it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW by "
+                "05/2033 and is probably this campus [inference], but it names no customer and is a "
+                "total grid request, so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio "
+                "franchise ordinance (O-7-26), once expected to carry a load "
+                "schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric "
+                "Services Agreement is construction power only."
             ),
             # No disclosed gensets or air permit (site-plan-grounded) → genset/backup basis and the
             # air-dispatch fleet model are absent; genset_count/genset_mw/air_permit_citation stay None.
@@ -2890,28 +2900,31 @@ _TROY_PIQUA = SiteProfile(
                 "data/extracted/troy-piqua/data-centers.md."
             ),
             # Cooling archetype (#1054): deliberately left UNKNOWN — a real, unresolved conflict
-            # between two public disclosures (not a case of "cooling method not disclosed"). #1486
-            # (the standing water & regulatory watch) owns reconciling it; never pick a side here.
+            # between an executed agreement and a later public account (not a case of "cooling method
+            # not disclosed"). Never pick a side here: neither one is a measurement or an equipment
+            # record, and what would settle it is metered use, an air permit or a plant spec.
             # B1 (#1681) RAN the A3 reconciliation harness on this conflict and KEPT UNKNOWN: the
             # reservation is a ceiling, not a discharge/withdrawal instrument, so it cannot re-pin
             # the archetype (see cooling_model_citation).
             cooling_model=CoolingModelType.UNKNOWN,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] UNRESOLVED, deliberately not picked: the City's public FAQ describes "
-                "closed-loop cooling with only an 'initial fill-up' + occasional top-offs "
-                "(domestic-only ongoing use), but the negotiated Water & Wastewater Agreement "
-                "(effective 2026-01-23) reserves up to 500,000 GPD (Tier I) scaling to 2.0 MGD "
-                "(Tier II / full operation) — these two public disclosures conflict. B1 (#1681) ran "
-                "the A3 cooling-cycling reconciliation harness (watermark cooling-reconcile, epic "
-                "#1676) on this conflict: outcome reservation_conflict — the reserved 2.0 MGD makeup "
-                "+ ~1.0 MGD wastewater back-solve to cycles-of-concentration ~2.0 (1.7-2.3), an "
-                "[inference] bracket in evaporative-tower territory, inconsistent with a dry sealed "
-                "loop's ~0. But a reservation is a CEILING, not a metered use and not a discharge/"
-                "withdrawal instrument, so per the epic's re-archetype gate it CANNOT re-pin the "
-                "archetype: UNKNOWN stays, and #1486 is restated as a quantified [open] gap (the 2.0 "
-                "MGD is an upper-bound ceiling, never a headline consumptive). Tracked at #1486 (the "
-                "standing water & regulatory watch); evidence packet "
+                "[reference] UNRESOLVED, deliberately not picked. The executed Water & Wastewater "
+                "Agreement (as of 2026-01-23) reserves 500,000 GPD (Tier I) rising to 2.0 MGD (Tier "
+                "II), and its parties acknowledge that 'a significant amount of Water ... will be "
+                "consumed and evaporated' (Exhibit B; Section 6(f)) [verified]. The City's project "
+                "page and Meta's fact sheet, both later, describe a closed loop; the fact sheet says "
+                "its dry coolers need 'no operational water for cooling'. B1 (#1681) ran the A3 "
+                "cooling-cycling reconciliation harness (watermark cooling-reconcile, epic #1676): "
+                "outcome reservation_conflict — the reserved 2.0 MGD makeup + 1.0 MGD wastewater "
+                "back-solve to cycles-of-concentration ~2.0 (1.7-2.3), an [inference] bracket in "
+                "evaporative-tower territory, inconsistent with a dry sealed loop's ~0. But a "
+                "reservation is a CEILING, not a metered use and not a discharge/withdrawal "
+                "instrument, and the evaporation clause names no equipment, so per the epic's "
+                "re-archetype gate neither can re-pin the archetype: UNKNOWN stays (the 2.0 MGD is an "
+                "upper-bound ceiling, never a headline consumptive). Agreement: "
+                "data/extracted/troy-piqua/city-commission/"
+                "2026-01-23-water-wastewater-agreement.parties.yaml; evidence packet "
                 "data/reference/oepa/cooling-reconciliation.yaml (row troy-piqua); see "
                 "data/extracted/troy-piqua/data-centers.md, 'Water / hydrology hook'."
             ),
@@ -2924,17 +2937,18 @@ _TROY_PIQUA = SiteProfile(
         "incl. Miami) is the county-dominant IOU (Troy + most of the county), and the City of "
         "Piqua - (OH) (#15095, Municipal, an AMP member) serves the City of Piqua. Pinned to "
         "DP&L #4922: it is both the county-dominant IOU AND the campus's disclosed intended "
-        "LONG-TERM serving utility — the Piqua Commission gave FIRST READING only (3-1, 2026-07-07) "
-        "to a 40-year AES Ohio franchise ordinance for permanent service; the ordinance is PENDING "
-        "adoption (not yet enacted), and the Piqua muni supplies only temporary construction power "
-        "(up to 10 MW) [verified: Dayton Daily News 2026-07-09; piquaoh.gov/228]. The #830 "
+        "LONG-TERM serving utility — Piqua Ordinance O-7-26, passed 4-1 on 2026-08-18, grants AES "
+        "Ohio a 30-year limited franchise to serve the J5 LLC campus only [verified: signed "
+        "ordinance]. It is void unless AES Ohio accepted in writing within 60 days, and no "
+        "acceptance is held [open]. The Piqua muni supplies only temporary construction power, up "
+        "to 10 MW, under the Electric Services Agreement of 2026-08-03 [verified: executed "
+        "agreement]. The #830 "
         "'municipal EIA-861S short-form' watch resolves NEGATIVE: Piqua #15095 files the FULL "
         "EIA-861 form (present in Sales_Ult_Cust — 10,943 customers, 281,641 MWh 2024; ABSENT from "
         "Short_Form_2024), so neither the backdrop nor the campus load basis rides the short-form "
         "path. The county geographic muni/IOU boundary split is [inference]; the #4922 pin and both "
-        "utility identities/forms are [verified]; the campus's long-term AES Ohio arrangement is "
-        "disclosed but its franchise ordinance is pending adoption (first reading only). See "
-        "data/extracted/troy-piqua/data-centers.md."
+        "utility identities/forms are [verified]. Both instruments are read in "
+        "data/extracted/troy-piqua/city-commission/."
     ),
     lmp_usd_mwh=46.42,  # connector-sourced DAY-zone 2025 day-ahead annual mean [verified]
     lmp_citation=(
@@ -5973,13 +5987,14 @@ _SHALERSVILLE = SiteProfile(
 )
 
 
-# Fort Recovery village / Mercer County (#2245). Registered 2026-12-15 for a community report of a
-# proposed data center near the Wabash with no public instrument behind it yet; see
+# Fort Recovery village / Mercer County (#2245). Registered 2026-12-15 on a community report. On
+# 2026-12-21 the mayor described a proposed 500 MW data center on ~218 acres in Recovery Township,
+# outside the village; no application, permit, deed or agreement has been found. See
 # data/extracted/fort-recovery/data-centers.md. The network's first WABASH point: the village sits
 # on the Wabash headwaters at the Ohio-Indiana line, draining Wabash -> Ohio R. -> Mississippi.
-# Registration only: identity + the verifiable knobs; every other field is an unfilled scaffold
-# TODO, `facilities=()` until an instrument is pinned. The profile gives `fort-recovery/` its own
-# eponymous corpus scope, so the register never falls into Lima's scope.
+# `facilities=()` until an instrument is pinned: press and a mayor's statement add no facility. The
+# profile gives `fort-recovery/` its own eponymous corpus scope, so the register never falls into
+# Lima's scope.
 _FORT_RECOVERY = SiteProfile(
     slug="fort-recovery",
     basin="wabash",  # [verified] centroid in HUC-8 05120101 Upper Wabash (USGS WBD point query, 2026-12-15)
@@ -5990,15 +6005,28 @@ _FORT_RECOVERY = SiteProfile(
     econ_fips="39107",
     eia861_utility_number=4922,  # [verified] Dayton Power & Light Co (AES Ohio), EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
-    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
-    zoning_url="TODO",
-    floodzone_url="TODO",
+    parcels_url=(  # [reference] OGRIP Ohio statewide parcels, scoped to County='Mercer' (39107)
+        "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/"
+        "OhioStatewidePacels_full_view/FeatureServer/0"
+    ),
+    zoning_url="TODO",  # [open] Recovery Township publishes no zoning layer found so far
+    floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28); study 39107C answers here
+        "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
+    ),
     gnis_default_state="OH",
     hydro_utm_epsg=32616,  # [verified] UTM 16N (~84.78 degW; zone 16 spans 90-84 degW)
     lsc_default_ga="136",
-    gis_parcel=None,
+    gis_parcel=OHIO_STATEWIDE_PARCEL_SCHEMA.model_copy(
+        # Mercer's OGRIP rows are owner-redacted and current to 2023-06-02. LocalParcelID is ten
+        # undashed digits (all 1,535 parcels around the village, 2026-12-25), hence the regex.
+        update={
+            "reference_dir": "fort-recovery-gis",
+            "query_scope": "County='Mercer'",
+            "deed_id_regex": r"\b\d{10}\b",
+        }
+    ),
     gis_zoning=None,
-    gis_flood=None,
+    gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "fort-recovery-gis"}),
     design_lat=40.4123,  # [verified] Census Gazetteer place centroid = NOAA Atlas-14 point
     design_lon=-84.7763,
     corridor_name="Upper Wabash corridor (Fort Recovery)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
@@ -6036,6 +6064,75 @@ _FORT_RECOVERY = SiteProfile(
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Mercer County, OH",  # [verified] FIPS 39107
+)
+
+
+# Violet Township / Fairfield County (#2503). Registered 2026-12-26 on a pending decision: zoning
+# case ZAMD-26-2 would make data centers a permitted use in one subarea of the US 33 corridor
+# overlay (trustees' hearing 2027-01-06). No application, company or parcel has been found; see
+# data/extracted/violet-township/data-centers.md. Same county as lancaster, different basin: the
+# centroid drains Sycamore Creek -> Walnut Creek -> Scioto, not the Hocking.
+# Registration only: identity + the verifiable knobs; every other field is an unfilled scaffold
+# TODO. The profile gives `violet-township/` its own eponymous corpus scope, so the register never
+# falls into Lima's scope.
+_VIOLET_TOWNSHIP = SiteProfile(
+    slug="violet-township",
+    basin="scioto",  # [verified] centroid in HUC-8 05060001 Upper Scioto (USGS WBD point query, 2026-12-26)
+    nwis_sites=["TODO"],  # [open] pending a receiving-reach gage with live IV discharge
+    nasa_power_lat=39.8763,  # [verified] Census Gazetteer county-subdivision centroid (2024_Gaz_cousubs_39)
+    nasa_power_lon=-82.7438,  # the watershed point, NOT a facility location
+    rsei_fips="39045",  # [verified] Fairfield County, OH
+    econ_fips="39045",
+    eia861_utility_number=18085,  # [verified] South Central Power Company, EIA-861 2024 Sales_Ult_Cust (Cooperative, BA Code PJM)
+    eia_state="OH",
+    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#18085), so pin the BA (South Central Power = Buckeye Power co-op member, PJM) —
+    # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
+    rto_name="PJM Interconnection",
+    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,  # [verified] UTM 17N (~82.74 degW; zone 17 spans 84-78 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.8763,  # [verified] Census Gazetteer county-subdivision centroid (2024_Gaz_cousubs_39) = NOAA Atlas-14 point
+    design_lon=-82.7438,
+    corridor_name="Upper Scioto corridor (Violet Township)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/violet-township/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/violet-township/bosc-site-footprint.yaml",  # [open] pending an identified site
+    climatology_relpath="reference/hydrology/violet-township/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/violet-township/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/violet-township/baseline.yaml",
+    rsei_relpath="reference/rsei/violet-township/inventory.yaml",
+    consumer_energy_relpath="reference/eia/violet-township/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/violet-township/demand-pressure.yaml",
+    grid_relpath="reference/eia/violet-township/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no application, company or parcel found; a zoning text names a use, not a facility
+    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_citation=(
+        "[reference] The Census county-subdivision centroid falls in South Central Power Company's certified electric territory "
+        "(PUCO Electric_Certified_Territory MapServer layer 2, company id 26, southcentralpower.com; queried "
+        "2026-12-26); EIA-861 2024 utility #18085, BA Code PJM. The territory at the WATERSHED "
+        "POINT, not a service arrangement for any project; no data center is proposed on the record."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    county_name="Fairfield County, OH",  # [verified] FIPS 39045
 )
 
 
@@ -6079,6 +6176,7 @@ SITES: dict[str, SiteProfile] = {
     _CANTON.slug: _CANTON,
     _SHALERSVILLE.slug: _SHALERSVILLE,
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
+    _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so
