@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import functools
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, get_args
@@ -159,6 +160,7 @@ def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
     assert {k: len(v) for k, v in sorted(census.items())} == {
         "grid-interconnection-need": 1,
         "grid-siting-project": 4,
+        "npdes-renewal-fact-sheet": 2,
         "opsb-siting-case": 2,  # + Springfield 24-0809-EL-BNR (#1416)
         "tariff-posture": 3,  # + Fort Wayne, IURC 46097 (#1451)
         "transmission-project": 2,
@@ -269,7 +271,24 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     """
     items = export_records(EXTRACTED, doc_index=build_doc_index(export_documents(DOCUMENTS)))
     stems = [i.rel for i in items if i.title == Path(i.rel).stem]
-    unjoined = [i.rel for i in items if i.source_doc_rel is None]
+    # The station histories combine two agency PDFs per record. Check both direct
+    # citations in the exported fields, since a single local join cannot cover both.
+    unjoined = []
+    for item in items:
+        if item.source_doc_rel is not None:
+            continue
+        meta = item.fields.get("meta")
+        if not isinstance(meta, dict) or meta.get("kind") != "npdes-renewal-fact-sheet":
+            unjoined.append(item.rel)
+            continue
+        assert item.group == "permits-npdes"
+        for source, page in (("fact_sheet", "classification_page"), ("shutdown", "pdf_page")):
+            citation = meta[source]
+            assert citation["url"].startswith(
+                "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/"
+            )
+            assert re.fullmatch(r"[0-9a-f]{64}", citation["sha256"])
+            assert citation[page] > 0
     assert len(stems) <= 1, stems
     # The ceiling is the connector-only and DMR records that have no single source document, plus
     # `grid/van-wert/van-wert-haviland-138kv.project.yaml`, whose 612-page OPSB Letter of

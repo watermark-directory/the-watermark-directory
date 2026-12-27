@@ -1399,6 +1399,64 @@ class NpdesTranscription(TranscribedExtraction):
     permit: NpdesPermit
 
 
+class PinnedFactSheet(BaseModel):
+    """The committed fact sheet a :class:`NpdesFactSheetRecord` was read from."""
+
+    model_config = ConfigDict(extra="allow")
+
+    path: str = Field(pattern=r"^data/documents/.+")
+    url: str = Field(pattern=r"^https://")
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    public_notice: str
+    comment_period_ends: str | None = None
+    identity_page: int = Field(ge=1)  # 1-based: the page printing the permit, parties and dates
+
+
+class NpdesFactSheetMeta(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    kind: Literal["npdes-renewal-fact-sheet"]
+    fact_sheet: PinnedFactSheet
+
+
+class NpdesFactSheetRecord(BaseModel):
+    """A facility history compiled from an NPDES renewal fact sheet and later agency PDFs.
+
+    The fourth way a permit reaches the corpus. It covers one facility from several documents, so
+    it keys no ``permit:`` block, and its ``meta.fact_sheet`` names the committed fact sheet, its
+    sha256 and the page that prints the permit's identity. ``permit`` builds that identity from
+    the record's top-level fields, so the timeline and the entity graph read it as any other.
+
+    Only the fact sheet's facts go into ``permit``. The record's ``current_permit`` block is a
+    later instrument with a different holder, and merging the two would misdate both.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    meta: NpdesFactSheetMeta
+    facility_name: str
+    permit_no: str
+    npdes_id: str
+    applicant: str
+    receiving_water: str
+    stream_network: str | None = None
+
+    @property
+    def permit(self) -> NpdesPermit:
+        sheet = self.meta.fact_sheet
+        return NpdesPermit(
+            facility_name=self.facility_name,
+            permit_no=self.permit_no,
+            permit_action="renewal",
+            applicant=self.applicant,
+            application_no=self.npdes_id,
+            public_notice_date=sheet.public_notice,
+            comment_period_end=sheet.comment_period_ends,
+            receiving_water=self.receiving_water,
+            stream_network=self.stream_network,
+        )
+
+
 class InstrumentProvenance(BaseModel):
     """Provenance block on a framework instrument read from its own text layer.
 

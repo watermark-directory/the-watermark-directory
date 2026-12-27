@@ -1,0 +1,47 @@
+issuer: Adams County Recorder, Ohio
+portal: https://adams.dts-oh.com/PaxWorld/
+accessed: '2026-12-27'
+index_through: '2026-12-22'
+instruments:
+  2026-4269:
+    file: 2026-4269-Diamond-Capital-assignment.pdf
+    recorded: '2026-12-08'
+    pages: 21
+    locator: pp. 1–4, 10–11, 19–21
+    sha256: 7c43916e098cc0aab36019935f0c8dbbff6d62023658c050607bdb59865fd9b8
+    vault_rel: documents/west-union/recorder/2026-4269.pdf
+  2024-1263:
+    file: 2024-1263-Mortgage.pdf
+    recorded: '2024-04-29'
+    pages: 23
+    locator: OR 638 pp. 83–105, PDF pp. 1, 12–13
+    sha256: a267a94814790cc94d4ef19b4614a126f5b21fa32f7f1fd7c73d0a98cf4b37b9
+    vault_rel: documents/west-union/recorder/2024-1263.pdf
+  2023-1027:
+    file: 2023-1027-High-Table-deed.pdf
+    recorded: '2023-04-10'
+    pages: 8
+    locator: OR 616 pp. 761–768, PDF pp. 1, 5–6
+    sha256: 646469c9be2a9d647cccc179b9b678c0efc9968972a9873068913b82d8647fbe
+    vault_rel: documents/west-union/recorder/2023-1027.pdf
+  2024-756:
+    file: 2024-756-Killen-memorandum.pdf
+    recorded: '2024-03-18'
+    pages: 9
+    locator: pp. 5–9
+    sha256: 969784858853fb6f6c7a7a9fd9fc6148d062d3d4741b09c2a436fbef761b8af0
+    vault_rel: documents/west-union/recorder/2024-756.pdf
+  2026-2657:
+    file: 2026-2657-Killen-release.pdf
+    recorded: '2026-07-30'
+    pages: 3
+    locator: pp. 1–2
+    sha256: 2d74d60541af40a0c6089765ad019d5ccd6e525396c941429a1ae9e94c7638d0
+    vault_rel: documents/west-union/recorder/2026-2657.pdf
+  2026-3625:
+    file: 2026-3625-Separate-tract-174-2-005.pdf
+    recorded: '2026-10-15'
+    pages: 2
+    locator: pp. 1–2, exclusion only
+    sha256: cf5bd62bcc8dc8ec250df32aa929ed62a9b0085d75876578a18424db6336442d
+    vault_rel: documents/west-union/recorder/2026-3625.pdf

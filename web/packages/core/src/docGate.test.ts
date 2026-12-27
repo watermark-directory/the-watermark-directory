@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { hasFeed, loadFeed } from "./bundle";
-import { publishedRels, publishedRelsFrom } from "./docGate";
+import { adamsRecords, adamsSite } from "./adamsRecords";
+import { adamsSections, publishedRels, publishedRelsFrom } from "./docGate";
 import type { DocumentCollectionItem, DocumentEntry } from "./feeds";
 import { exportedSiteSlugs, SITES } from "./sites";
 
@@ -114,5 +115,35 @@ describe("publishedRels, against the committed bundles", () => {
     // personal contact details. The union must not launder a withhold into a publish.
     expect(rels.has("van-wert/council/5.11.26.pdf")).toBe(false);
     expect(rels.has("findlay/reference/2026 Directory of Officials_202604131412522342.pdf")).toBe(false);
+  });
+});
+
+describe("Adams County research downloads", () => {
+  it("adds exactly the reviewed editions while West Union is queued", () => {
+    const offered = adamsSections().flatMap((s) => s.records.map((r) => r.entry.rel));
+    const gate = new Set(publishedRels());
+    expect(new Set(offered).size).toBe(30);
+    expect(offered.filter((rel) => rel.endsWith(".redacted.pdf"))).toHaveLength(14);
+    expect(offered.every((rel) => gate.has(rel))).toBe(true);
+    expect(gate.has("west-union/recorder/2024-756.pdf")).toBe(false);
+    if (!exportedSiteSlugs().includes(adamsSite)) {
+      const entries = loadFeed<DocumentCollectionItem[]>("documents", adamsSite).flatMap((c) => c.entries);
+      expect(
+        entries
+          .filter((e) => gate.has(e.rel))
+          .map((e) => e.rel)
+          .sort(),
+      ).toEqual(offered.sort());
+    }
+  });
+
+  it("honors a later withhold and never grants a whole queued catalog", () => {
+    const filtered = adamsRecords(
+      feed(
+        entry("west-union/recorder-redacted/2024-756.redacted.pdf", false),
+        entry("west-union/another.pdf", true),
+      ),
+    );
+    expect(filtered).toEqual([]);
   });
 });

@@ -19,7 +19,12 @@ from typing import Any, Protocol
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
-from watermark.models import Deed, NpdesExtraction, NpdesTranscription
+from watermark.models import (
+    Deed,
+    NpdesExtraction,
+    NpdesFactSheetRecord,
+    NpdesTranscription,
+)
 from watermark.pipeline.corpus import (
     Corpus,
     iter_meeting_artifacts,
@@ -320,15 +325,19 @@ def _read_from(ex: _Envelope) -> tuple[str, tuple[int, ...]]:
 
 
 def _permit_read_from(
-    ex: NpdesExtraction | NpdesTranscription,
+    ex: NpdesExtraction | NpdesTranscription | NpdesFactSheetRecord,
 ) -> tuple[str, tuple[int, ...]]:
-    """The same, for the one genre filed under two envelopes.
+    """The same, for the one genre filed under three envelopes.
 
     A rendered permit declares its pages. A hand transcription (`NpdesTranscription`) was never
     rendered and its envelope declares **no** `pages_read` — and may name its instrument only in
     `sources`, leaving `source_path` unset. Both absences are carried as absences: the event
-    names the primary instrument when the file names one, and never a page.
+    names the primary instrument when the file names one, and never a page. A fact-sheet record
+    declares the page that prints the notice dates (1-based, lowered here to the 0-based form).
     """
+    if isinstance(ex, NpdesFactSheetRecord):
+        sheet = ex.meta.fact_sheet
+        return sheet.path, (sheet.identity_page - 1,)
     if isinstance(ex, NpdesTranscription):
         return ex.source_path or "", ()
     return _read_from(ex)

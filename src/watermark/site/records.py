@@ -277,6 +277,7 @@ _WHOLE_DOC_BLOCK_TO_GROUP: dict[str, str] = {
 #     `utility-rate-order`, a commission's order setting a utility's general rates (#1454, IURC
 #     46311, Fort Wayne's water rates), so the group is not limited to electric service.
 _META_KIND_TO_GROUP: dict[str, str] = {
+    "npdes-renewal-fact-sheet": "permits-npdes",
     "grid-siting-project": "siting-cases",
     "opsb-siting-case": "siting-cases",
     "transmission-project": "siting-cases",

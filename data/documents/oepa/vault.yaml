@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-26T14:04:13+00:00'
+  generated_at: '2026-12-27T21:12:23+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 383
-    bytes: 1877142359
-    distinct_addresses: 375
+    artifacts: 409
+    bytes: 1954857334
+    distinct_addresses: 401
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -1647,14 +1647,89 @@ artifacts:
   bytes: 320494
   media_type: application/pdf
   redistributable: true
+- rel: documents/oepa/west-union-redacted/edoc-1663359.redacted.pdf
+  sha256: c42ba458467a94d5779883e1e873b6d0363921b1964ca53eb74f9106587d2021
+  bytes: 6683382
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union-redacted/edoc-4072280.redacted.pdf
+  sha256: f8714c73ff154e01596788da9ac37fcef69e73540f9409c8f1cd321ae00a882b
+  bytes: 5154539
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union-redacted/edoc-4399374.redacted.pdf
+  sha256: 7b00136833ba20d26f2efcc21c3282ea4ebac81d47c39d1413fbd38ed1f3f6af
+  bytes: 813570
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union-redacted/edoc-4399376.redacted.pdf
+  sha256: e63009f70ee06eedf9afc2859469fd82d40f0fa8cd5b2bcfee4f76a6b4b14fd5
+  bytes: 1305083
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union-redacted/edoc-4463820.redacted.pdf
+  sha256: 0f016e31a140e0c4bca8a1c61d85852100e7b736b3b92167f08062d892e911b4
+  bytes: 358950
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/0IB00022.fs.pdf
+  sha256: 9fbb22bf5a3bc8a512dc84ddea08e8774b283616db50a56f7219f3ccafb00b8f
+  bytes: 582078
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/0IB00022.pdf
+  sha256: f3ddaf1608deadc4b23b16d665cbc0be440a038b6296f46249e4e2fd357b9dc5
+  bytes: 722528
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/0IB00049.fs.pdf
+  sha256: 9c6085be2897c5caa9518b33f399fcbea23f82bfe503b4348ef25c51fea0dd3d
+  bytes: 1589494
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/0IB00049.pdf
+  sha256: 785def0236dff20597b9ecc74c7d712f6d259bd6bc543df87ba94839dd6b09fa
+  bytes: 690908
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/oepa/west-union/0PC00019.pdf
   sha256: d987cdb5d6a74b7e2b1b75c2315af6be2e0e85a36f007346710b2d453ace2a43
   bytes: 1494575
   media_type: application/pdf
   redistributable: true
+- rel: documents/oepa/west-union/2019_SO2_annual_emissions_final.pdf
+  sha256: 4c408a6783e168949ec413627e01676a1caeebb979661e043ba3eddd5de61510
+  bytes: 750722
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/oepa/west-union/Adams.pdf
   sha256: 3fd4395d8f2756621614b14d8de7998abee56595883dc015dcb0c68e727d0f62
   bytes: 8753424
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/Construction.pdf
+  sha256: 27846fdc3653dd10a020b0b9b9d59c96be667a11568b930d237382f74efcb708
+  bytes: 4353648
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-1663359.pdf
+  sha256: 13a74911790e2b8a82f5399ef548b12475179ddb407206b2fbb44f081c9501d8
+  bytes: 6176975
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-1756014.pdf
+  sha256: 44cfca322bad86fe8a44024feaaf29bf86da6ac106abf74126a50991b49de23c
+  bytes: 445045
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-3073264.pdf
+  sha256: 2833ad47700a8020e8f66aa32a6ec3d1cc0356c660d32b49eadcf1062729e613
+  bytes: 249554
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-3074514.pdf
+  sha256: 1350d77fb22ffcbecec18bb9f95afbd191c0032fdfbf7cc793f0880982033282
+  bytes: 30929876
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/west-union/edoc-3940058.pdf
@@ -1792,6 +1867,11 @@ artifacts:
   bytes: 7780963
   media_type: application/pdf
   redistributable: true
+- rel: documents/oepa/west-union/edoc-4072280.pdf
+  sha256: c8cb9a44bb50d79744f9116546ceb1dcb9fcbb9e4c88ef916d02eb185e034e3b
+  bytes: 4665542
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/oepa/west-union/edoc-4146849.pdf
   sha256: a7f98ebebb14049daec82a4b04e7dca8da8829da6bc70b996cae3fc5475722f0
   bytes: 2113614
@@ -1815,6 +1895,56 @@ artifacts:
 - rel: documents/oepa/west-union/edoc-4147397.pdf
   sha256: b7c5fbc34f0a7daebcb943ede4787f6b2287e3e165e23c4f547d0c4d5ab02aac
   bytes: 139130
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4185790.pdf
+  sha256: fba3c15742c7cf74bee062d09ac7dc48f2f8d200f08a75504b12dbdeaf9c8f4f
+  bytes: 153818
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4185792.pdf
+  sha256: 8430bac0624ec9a85c9eeeac7c71efeb65dd0cea2493ceebc05218b4ead9f008
+  bytes: 573214
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4210457.pdf
+  sha256: 51f46849f2acbd89367247660f6dda841ba0ad2deadea0f9a066c3034ba36d33
+  bytes: 2068132
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4390366.pdf
+  sha256: 38488b33da6773ba2333b9dd5069cb2d3a7eac7f22132171ac843bed28727ff4
+  bytes: 166499
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4399374.pdf
+  sha256: 6a6532e79b59f8301defff3497903e5dc8f5396f3c01388bca6efd532f1e708f
+  bytes: 483477
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4399376.pdf
+  sha256: eaf36bd300cadc14af2df2ab57da818fb780b6c974b9e07dada68accc34d4e65
+  bytes: 1054296
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4413867.pdf
+  sha256: 3622c8e94285ae1141cbba8e9008186009ff4064dd2629bf825c0dc7d0141c8d
+  bytes: 342179
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4414521.pdf
+  sha256: f81bcb7b21d5de71c050317e84dc82e9e0abf5fd46e18a9a34f715c30d5222b6
+  bytes: 139084
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4459140.pdf
+  sha256: 4dd6ecfba731ff93f73a22448e909b2eb7acd7b68060c4c2e413eede7baa54d8
+  bytes: 7052336
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4463820.pdf
+  sha256: b813e529b1b47b8a0b00a2e1d89f33743c70fc782ba28b74d1d1f16284587516
+  bytes: 210046
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/wilmington/1II00129.pdf

@@ -169,7 +169,10 @@ _STUDY_PROJECT_KINDS = frozenset(
     {FacilityKind.DATA_CENTER.value, FacilityKind.FEDERAL_INSTALLATION.value}
 )
 # How a refused kind is named in the sentence a reader sees.
-_KIND_LABELS = {FacilityKind.PAPER_MILL.value: "a paper mill"}
+_KIND_LABELS = {
+    FacilityKind.PAPER_MILL.value: "a paper mill",
+    FacilityKind.STEAM_ELECTRIC_STATION.value: "a steam electric generating station",
+}
 # The ended lifecycle stages (#2418), as the `facility` feed spells them. Read from the model so
 # a stage added there cannot be missed here.
 _ENDED_STATUSES = frozenset(s.value for s in FACILITY_ENDED)
