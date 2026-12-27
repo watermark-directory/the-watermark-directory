@@ -62,3 +62,13 @@ the hypothesis matrix, the catalog, concepts, the `docs/` long-form) — it is *
 backdoor: Lima renders as available because its manifest says every domain is `live`. Chrome is
 **two-tier by the current path** — site-level tabs when standing on a site (locked tabs render
 non-navigable), network tabs otherwise; a non-`selectable` site gets registry-only locked tabs.
+
+## The site home's key findings
+
+Every open site's home mounts `HomeFindings.astro` (#2522): one block per row of the `facility`
+feed, then one for the place. `web/packages/core/src/homeFindings.ts` composes it from feeds that
+already ship, and **lifts each figure and its tag from the chapter that publishes it**. Never
+compute a figure there, and never add one up across facilities. A new `FacilityKind` reports its
+name, stage and operator until its figures are declared in `facilityFigures`. Only the primary
+facility links into the study, because `/study/f/<facility-key>/…` is reserved and unbuilt
+(#1837); `facilityStudyHref` is the line to change when it lands.

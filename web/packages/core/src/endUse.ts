@@ -85,7 +85,8 @@ export const IL_LADDER: AccessRung[] = [
   { key: "il6", label: "DoD IL6 enclave", note: "classified up to SECRET — U.S.-citizen-staffed, sealed" },
 ];
 
-const TYPES: DcType[] = [
+/** The end-use vocabulary, exported for its labels: the rest of each row is Lima's analysis. */
+export const DC_TYPES: readonly DcType[] = [
   {
     key: "bitcoin",
     label: "Bitcoin mining",
@@ -179,7 +180,7 @@ const TYPES: DcType[] = [
 export function buildEndUse(site: string): EndUseData | null {
   if (site !== LIMA_SLUG) return null;
   return {
-    types: TYPES,
+    types: [...DC_TYPES],
     verified:
       "The developer is Google ([verified], #234), and the campus is real and large. The industry’s own testimony establishes the taxonomy above.",
     openQuestion:

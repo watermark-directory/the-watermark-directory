@@ -1224,7 +1224,6 @@ html:root :is(.trail-link, .nav-mega-spine-head) { display: inline-block; }
 
 /* New site home (design "Site Home" Live state) — the hero meta row + the two "ways in". */
 .home-hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); margin-top: 1.1rem; }
-.home-fac-chip { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-caption); font-weight: 700; color: var(--fac, var(--bosc-muted)); background: var(--fac-bg, var(--td-open-bg)); border: 1px solid var(--bosc-rule); padding: var(--sp-1) var(--sp-3); }
 .home-leads-pill { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-caption); font-weight: 700; color: var(--bosc-inference); background: var(--td-inference-bg); border: 1px solid var(--td-key-line); padding: var(--sp-1) var(--sp-3); text-decoration: none; transition: border-color var(--dur) var(--ease); }
 .home-leads-pill:hover { border-color: var(--bosc-inference); }
 .home-leads-dot { width: 6px; height: 6px; background: var(--bosc-inference); }

@@ -1566,6 +1566,15 @@ export function studyChapterModel(id: string, slug: string, facilityKey?: string
   return composeStudyChapterModel(id, slug, facilityKey);
 }
 
+/** Whether the bundle ships study rows keyed to this facility — the test for "this facility has
+ *  been studied", so a caller never reads another facility's figures through the composer. */
+export function hasStudyRows(slug: string, facilityKey: string): boolean {
+  return (
+    hasFeed(IMPACT_STUDY_FEED, slug) &&
+    loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug).some((r) => r.facility_key === facilityKey)
+  );
+}
+
 /**
  * The TS-composed chapter model — the pre-feed derivation, kept as (a) the fallback for a
  * bundle that ships no `impact-study` feed and (b) the reference derivation the parity gate
@@ -1689,6 +1698,57 @@ function floodzoneCaveat(fz: CampusFloodzoneFeed): string {
 }
 
 /**
+ * The `project` chapter's two headline figures, read off one facility row. Split from the composer
+ * so the site home can report a facility the study has no row for in the chapter's own words and
+ * tags. `grounded` is the caller's: the composer reads the site's facility domain, which speaks
+ * for the primary facility only.
+ */
+export function projectStats(facility: FacilityItem, grounded: boolean): FigureStatData[] {
+  const stats: FigureStatData[] = [];
+  if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
+    const low = facility.it_load_low_mw;
+    const high = facility.it_load_high_mw;
+    stats.push({
+      label: "IT load",
+      value:
+        low != null && high != null
+          ? `${round(low)}–${round(high)}`
+          : String(round(facility.it_load_mw ?? low ?? 0)),
+      unit: "MW",
+      evidence: "inference",
+      basis: "modeled",
+      sub: grounded
+        ? "bracket grounded by an instrument on the record"
+        : "screening bracket — no instrument grounds it yet",
+      // Keyed on `grounded`, the same predicate as `sub` above — see the Python peer in
+      // `watermark.site.impact_study._compose_project`. Keying this on the air permit ALONE
+      // collapsed the four `ItLoadGrounding` grades to a binary and reported a filed disclosure
+      // as a screening estimate (Findlay's SEC Form S-1 take-or-pay load, #1265).
+      source: facility.air_permit_citation
+        ? "air permit (committed)"
+        : grounded
+          ? "filed disclosure"
+          : "screening estimate",
+    });
+  }
+  stats.push({
+    label: "Cooling",
+    value: facility.cooling_model === "unknown" ? "not disclosed" : facility.cooling_model.replace(/_/g, " "),
+    evidence:
+      facility.cooling_model === "unknown"
+        ? "open"
+        : facility.cooling_model_source === "document" || facility.cooling_model_source === "connector"
+          ? "verified"
+          : "inference",
+    sub:
+      facility.cooling_model_source === "reference"
+        ? "an operator claim — a claim is not an instrument"
+        : undefined,
+  });
+  return stats;
+}
+
+/**
  * The per-chapter composers — each a thin read over the existing builders/feeds, producing
  * only headline stats + probe-level gaps + must-render caveats. Bespoke chapter sections
  * (landing in later PRs) render the full screens; the future `impact-study` feed replaces
@@ -1697,49 +1757,7 @@ function floodzoneCaveat(fz: CampusFloodzoneFeed): string {
 const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) => Composition> = {
   project(slug, facility) {
     if (!facility) return EMPTY_COMPOSITION;
-    const stats: FigureStatData[] = [];
-    if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
-      const low = facility.it_load_low_mw;
-      const high = facility.it_load_high_mw;
-      const grounded = facilityState(slug) === "live";
-      stats.push({
-        label: "IT load",
-        value:
-          low != null && high != null
-            ? `${round(low)}–${round(high)}`
-            : String(round(facility.it_load_mw ?? low ?? 0)),
-        unit: "MW",
-        evidence: "inference",
-        basis: "modeled",
-        sub: grounded
-          ? "bracket grounded by an instrument on the record"
-          : "screening bracket — no instrument grounds it yet",
-        // Keyed on `grounded`, the same predicate as `sub` above — see the Python peer in
-        // `watermark.site.impact_study._compose_project`. Keying this on the air permit ALONE
-        // collapsed the four `ItLoadGrounding` grades to a binary and reported a filed disclosure
-        // as a screening estimate (Findlay's SEC Form S-1 take-or-pay load, #1265).
-        source: facility.air_permit_citation
-          ? "air permit (committed)"
-          : grounded
-            ? "filed disclosure"
-            : "screening estimate",
-      });
-    }
-    stats.push({
-      label: "Cooling",
-      value:
-        facility.cooling_model === "unknown" ? "not disclosed" : facility.cooling_model.replace(/_/g, " "),
-      evidence:
-        facility.cooling_model === "unknown"
-          ? "open"
-          : facility.cooling_model_source === "document" || facility.cooling_model_source === "connector"
-            ? "verified"
-            : "inference",
-      sub:
-        facility.cooling_model_source === "reference"
-          ? "an operator claim — a claim is not an instrument"
-          : undefined,
-    });
+    const stats = projectStats(facility, facilityState(slug) === "live");
     const caveats: string[] = [];
     if (facility.status === "investigation") {
       caveats.push(
@@ -1915,7 +1933,7 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
         value: `${utilityShare.toFixed(2)}%`,
         evidence: "inference",
         basis: "modeled",
-        sub: `~${round(backdrop.campus.loadMw)} MW disclosed campus draw`,
+        sub: `~${round(backdrop.campus.loadMw)} MW modeled campus draw`,
       });
     }
     const gaps: StudyGapFinding[] = [];
