@@ -56,7 +56,7 @@ export interface DischargeRow {
 export interface DilutionDischarge {
   /** WWTP discharges summed, cfs (from the feed's assimilative rows). */
   wwtpCfs: number;
-  /** Natural low flow of the receiving streams summed, cfs (feed). */
+  /** Natural low flow of the receiving streams summed, cfs (feed). Each stream counts once. */
   naturalCfs: number;
   /** The campus's own routed industrial discharge, cfs — the feed's `campus_routed_discharge`
    *  — 0 when no confirmed route carries a documented campus flow (Lima: its FM-2 is `planned`). */
@@ -164,8 +164,13 @@ export function buildDilution(): DilutionData {
     rows.reduce((s, r) => s + r.dischargeCfs, 0),
     2,
   );
+  // Once per stream, not once per plant: Shawnee II and Lima both discharge to the Ottawa, and each
+  // row carries the river's same 0.20 cfs. Where a stream is cited at two flows the larger counts,
+  // because the reach further down already holds the water of the one above it.
+  const byStream = new Map<string, number>();
+  for (const r of rows) byStream.set(r.receiving, Math.max(byStream.get(r.receiving) ?? 0, r.lowFlowCfs));
   const naturalCfs = round(
-    rows.reduce((s, r) => s + r.lowFlowCfs, 0),
+    [...byStream.values()].reduce((s, flow) => s + flow, 0),
     2,
   );
   const campusFm2Cfs = round(buildout.campus_routed_discharge?.value ?? 0, 2);
