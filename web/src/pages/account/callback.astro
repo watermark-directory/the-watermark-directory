@@ -35,6 +35,13 @@ const callbackPath = withBase("/account/callback");
         var stateRaw = params.get("state");
         if (!code) return fail("Sign-in failed: no authorization code returned.");
 
+        if (!stateRaw || stateRaw !== sessionStorage.getItem("watermark_oauth_state")) {
+          return fail("Sign-in expired. Please sign in again.");
+        }
+        sessionStorage.removeItem("watermark_oauth_state");
+        var next = sessionStorage.getItem("watermark_login_next") || "/";
+        sessionStorage.removeItem("watermark_login_next");
+
         var verifier = sessionStorage.getItem("watermark_pkce_cv");
         if (!verifier) return fail("Sign-in failed: PKCE verifier missing. Please try signing in again.");
 
@@ -68,12 +75,15 @@ const callbackPath = withBase("/account/callback");
           });
         } catch (e) {}
 
-        // Honour the ?next= destination carried through state, defaulting to home.
-        var next = "/";
+        // Only return to a page on this site.
+        var destination = new URL("/", location.origin);
         try {
-          if (stateRaw) next = JSON.parse(atob(stateRaw)).next || "/";
+          var candidate = new URL(next, location.origin);
+          if (candidate.origin === location.origin && candidate.protocol === location.protocol) {
+            destination = candidate;
+          }
         } catch (e) {}
-        location.href = next;
+        location.replace(destination.href);
       })();
     </script>
   )
