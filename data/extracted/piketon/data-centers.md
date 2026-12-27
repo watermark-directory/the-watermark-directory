@@ -4,9 +4,19 @@ Discover-and-pin register for the Piketon watershed point (Scioto River at the D
 site, "PORTS"). Status **as of 2026-12-17**, water updated **2026-12-27** (#1282; first opened 2026-11-02). Tags are BOSC
 evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary
 source or a party's own self-report (leads only, never a finding), `[inference]` = arithmetic or
-pattern from cited inputs, `[open]` = not found in any public source yet. **Nothing here is in the
-BOSC corpus yet**; this records the public record and the primary instruments to *pull*. Nothing
-here is fabricated; every figure is cited or marked `[open]`.
+pattern from cited inputs, `[open]` = not found in any public source yet. Nothing here is fabricated;
+every figure is cited or marked `[open]`.
+
+**Part of this record is now in the BOSC corpus.** The [Piketon vault manifest](../../documents/piketon/vault.yaml)
+records 26 PDFs:
+
+- six OPSB filings: the Energy Center I public narrative, Exhibits I and K, the fourth data
+  response and the Staff Report, plus the Energy Center II letter;
+- DOE's 2025 environmental report, sixteen annual groundwater reports (2010–2025) and three well logs.
+
+The Village of Piketon permit (0PB00031) is held separately under `documents/oepa/piketon/`. The
+other instruments cited here are public links only, including the Ohio EPA fill notices, DOE's 2024
+environmental report, the S-1 and the DOE lease. "Instruments to pull" lists what to capture next.
 
 **The finding has moved from a designation to instruments.** On 2026-11-02 the only government
 record read was a FAST-41 press release. As of 2026-12-17 the record holds:

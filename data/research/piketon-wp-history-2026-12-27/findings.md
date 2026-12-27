@@ -42,14 +42,16 @@ exposure, the source of uranium or any effect from the proposed project.
 
 The table separates the organic findings from compounds with sampling concerns
 discussed below. Uranium maxima combine the service's Uranium and Total Uranium
-mass results for 2010–24. An asterisk indicates an estimated maximum.
+mass results for 2010–24. An asterisk indicates an estimated maximum. A dagger
+marks a value DOE flags as detected that is below the detection limit in the same
+record. Treat those two as unresolved, not as confirmed detections.
 
 | Well | Organic findings during 2010–25 | Peak uranium (µg/L) | Year |
 | --- | --- | ---: | ---: |
 | WP-01G | Estimated TCE 0.827 and cis-1,2-dichloroethene 1.17 µg/L on Nov 2, 2020 | 0.223* | 2019 |
 | WP-02G | None outside the sampling concerns below | 0.0651 | 2021 |
-| WP-03G | TCE, 1,1-dichloroethane, 1,1-dichloroethene and two dichlorobenzenes | 0.0391 | 2021 |
-| WP-04G | None outside the sampling concerns below | 0.0113 | 2021 |
+| WP-03G | TCE, 1,1-dichloroethane, 1,1-dichloroethene and two dichlorobenzenes | 0.0391† | 2021 |
+| WP-04G | None outside the sampling concerns below | 0.0113† | 2021 |
 | WP-05G | None outside the sampling concerns below | 1.35* | 2011 |
 | WP-06G | None outside the sampling concerns below | 8.31* | 2017 |
 | WP-07G | Estimated chloromethane 0.38 µg/L in Q3 2016 | 0.472* | 2011 |
@@ -84,6 +86,13 @@ WP-07G. Both are retained for review. The larger Q3 values (6.97 and 6.87)
 carry UJ validation and count as nondetects. Matched blanks and validation
 notes would help resolve the Q1 entries.
 
+Three Total Uranium results from May 26, 2021 carry a DETECT flag and no lab
+qualifier, yet fall below their own listed detection limits. They are WP-03G
+(0.0391 against 0.075141 µg/L), WP-04G (0.0113 against 0.070389) and one of two
+WP-01G results (0.0375 against 0.056133). The uranium-233/234 and uranium-238
+results for those same samples are all nondetects. The service does not explain
+the conflict. Laboratory reports would help resolve it.
+
 ## Evidence and counting rules
 
 - [All analyses](analyses.csv) contains selected fields from 10,060 distinct
@@ -95,7 +104,8 @@ notes would help resolve the Q1 entries.
   inferred from 2011 qualifiers and the two 2025 appendix estimates. All 682
   rows in 2011 lack detection flags. Exclude lab qualifiers containing U and
   validation U or UJ, including a WP-01G methylene chloride estimate downgraded
-  to U. The 2011 TCE result agrees with DOE's quarterly table.
+  to U. The 2011 TCE result agrees with DOE's quarterly table. DOE's flag
+  decides inclusion, so the three uranium results below their limits remain.
 - [WP-03G quarterly table](wp03-quarterly.csv) preserves six compounds in
   µg/L and both lab values for Q1 2006 (STL Colorado / Lionville). Only Q2
   appears for 2004. Use PEGASIS for the overlapping 2010–11 period. Earlier

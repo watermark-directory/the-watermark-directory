@@ -17,10 +17,11 @@ northwest private-property boundary of the proposed PORTS Energy Center in Pike 
 Please include correspondence with Portsmouth Gas DevCo or its representatives, requests,
 decisions, maps, well ID lists, sampling access arrangements and monitoring plan changes.
 
-Please also provide the applicable station inventory and sampling schedule for the southern
-X-749/X-120 boundary, including WP-01G through WP-07G, and the relevant tables from
-DOE/PPPO/03-1370&D1. We are seeking records that identify any overlap with the ten wells in
-the December 1 filing. Please include existing records of replacement IDs, screened intervals,
+We already have the 2025 Groundwater Monitoring Report (DOE/PPPO/03-1370&D1) and do not need
+another copy. Please also provide the station inventory and any sampling schedule adopted after
+that report for the southern X-749/X-120 boundary, including WP-01G through WP-07G. We are
+seeking records that identify any overlap with the ten wells in the December 1 filing.
+Please include existing records of replacement IDs, screened intervals,
 sampling interruptions, concurrent sampling and closure logs where available.
 
 Electronic copies or public download links are preferred. Please advise before incurring fees.

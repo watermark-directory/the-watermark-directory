@@ -44,9 +44,10 @@ reports 0.827 µg/L TCE and 1.17 µg/L cis-1,2-dichloroethene at WP-01G in Q4 20
 
 [verified] The [September 2010 integrated plan, revision D4, Table A-1](https://fbportsmouth.com/assets/docs/stakeholder/RevisionOfTheDFFO.pdf#page=110)
 explicitly assigns WP-01G, WP-02G, WP-04G, WP-05G and WP-06G to off-site monitoring
-south of the X-749 plume and lists semiannual sampling. [open] Verify current frequency
-under the applicable revision for each well. Do not extend that historical schedule to
-WP-03G or WP-07G based on the map.
+south of the X-749 plume and lists semiannual sampling. Do not extend that historical
+schedule to WP-03G or WP-07G. The 2025 monitoring report lists those two as quarterly and
+the other five as semiannual ([well comparison](../piketon-well-gis-2026-12-27/findings.md#inventory-results)).
+[open] Confirm the schedule in force after 2025.
 
 [inference] These points warrant comparison because of their boundary location and monitoring
 function. No point has been matched to the developer's ten. The historical result cannot
@@ -58,7 +59,10 @@ excavation history and cannot identify the ten in this filing.
 
 [verified] DOE describes Ohio EPA review of its integrated monitoring plan and annual reporting
 on pp. 6-2 and 6-4. Its references identify plan DOE/PPPO/03-0032&D12 and the 2025 monitoring
-report DOE/PPPO/03-1370&D1. [open] The detailed report could not be retrieved from PEGASIS.
+report DOE/PPPO/03-1370&D1. That report was later retrieved from PEGASIS and is recorded in
+the [Piketon vault manifest](../../documents/piketon/vault.yaml). The
+[well comparison](../piketon-well-gis-2026-12-27/findings.md#inventory-results) uses its
+sampling schedule and water-level table.
 
 [open] Obtain the [records listed here](requests.md). Match by agency ID and aliases, then
 verify surveyed coordinates, datum, screened interval and monitoring purpose against the
