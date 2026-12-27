@@ -819,7 +819,8 @@ Sources for this section:
 
 PJM need `Dayton-2025-005` is a customer request near AES Ohio's Sidney substation. It was presented
 2025-07-08, with a solution on 2025-09-09. Read from the images of the
-[2025-09-09 deck](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250909/20250909-item-07---dayton-supplemental-projects.pdf), slides 7-8 `[verified]`:
+[2025-09-09 deck](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250909/20250909-item-07---dayton-supplemental-projects.pdf), slides 7-8,
+held in `data/documents/grid/sidney/` `[verified]`:
 
 | Requested in service | Total requested new load |
 | --- | --- |

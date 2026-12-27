@@ -516,6 +516,6 @@ Ohio's Urbana Substation asking for **150 MW by 10/2026 and 300 MW by 6/2030** `
 - The floor-area bracket (34.5 to 115 MW) is unchanged. It is a computing load, and the request is a
   grid total for an unnamed customer.
 
-The evidence and its limits are in
+The deck is held in `data/documents/grid/urbana/`. The evidence and its limits are in
 [`facility-power-instrument-search.md`](facility-power-instrument-search.md) §1a. New lead:
 `URB-PJM-NEED`.
