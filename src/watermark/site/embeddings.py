@@ -8,7 +8,9 @@ runtime, so document and query vectors share the same 384-dimensional semantic s
 
 The model is downloaded on first use (~80 MB, cached under
 ``~/.cache/huggingface/hub`` by the transformers library) and memoised per process
-(:func:`_get_model`) so the ask + passage passes don't reload it.
+(:func:`_get_model`) so the ask + passage passes don't reload it. Given a ``cache_file``, a
+builder encodes only text it has not encoded before (:mod:`watermark.site.vector_cache`), and
+a build with nothing new never loads the model at all.
 """
 
 from __future__ import annotations
@@ -17,10 +19,12 @@ import json
 import os
 import re
 from dataclasses import dataclass, replace
+from importlib.metadata import version
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from watermark.logging import get_logger
+from watermark.site.vector_cache import encode_cached
 
 if TYPE_CHECKING:
     from sentence_transformers import SentenceTransformer
@@ -28,6 +32,9 @@ if TYPE_CHECKING:
 log = get_logger(__name__)
 
 _MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# Pinned, because the vector cache is keyed on it: tracking the hub's `main` would let vectors from
+# two revisions sit in one feed with nothing to tell them apart. Bumping it re-embeds everything.
+_MODEL_REVISION = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
 _model_cache: SentenceTransformer | None = None
 
 
@@ -40,24 +47,47 @@ def _get_model() -> SentenceTransformer:
         # `watermark.site.export`. Only an export that actually embeds should pay for it.
         from sentence_transformers import SentenceTransformer
 
-        _model_cache = SentenceTransformer(_MODEL)
+        _model_cache = SentenceTransformer(_MODEL, revision=_MODEL_REVISION)
     return _model_cache
 
 
-def _encode_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Encode ``{id, text}`` rows into the shipped ``{id, embedding}`` feed shape.
+def _encoder_fingerprint() -> str:
+    """Everything besides the text that decides a vector — the vector cache's key prefix.
 
-    Vectors are L2-normalised so cosine similarity equals dot product at query time (cheaper on the
-    Worker). An empty input short-circuits without loading the model.
+    Versions are read from package metadata, so a fully cached export never imports torch.
     """
-    if not rows:
-        return []
-    model = _get_model()
-    vectors = model.encode(
-        [r["text"] for r in rows],
+    libs = (f"{lib}=={version(lib)}" for lib in ("sentence-transformers", "transformers"))
+    return " ".join((f"{_MODEL}@{_MODEL_REVISION}", "normalized", *libs))
+
+
+def _encode_texts(texts: list[str]) -> Any:
+    """Encode ``texts`` with the shared model: an ``(n, 384)`` float32 array of unit vectors."""
+    return _get_model().encode(
+        texts,
         normalize_embeddings=True,
         show_progress_bar=False,
         batch_size=64,
+    )
+
+
+def _encode_rows(
+    rows: list[dict[str, Any]], cache_file: Path | None = None
+) -> list[dict[str, Any]]:
+    """Encode ``{id, text}`` rows into the shipped ``{id, embedding}`` feed shape.
+
+    Vectors are L2-normalised so cosine similarity equals dot product at query time (cheaper on the
+    Worker). An empty input short-circuits without loading the model, and so does one whose every
+    text is already in ``cache_file``.
+    """
+    if not rows:
+        return []
+    texts = [r["text"] for r in rows]
+    vectors = (
+        _encode_texts(texts)
+        if cache_file is None
+        else encode_cached(
+            texts, _encode_texts, fingerprint=_encoder_fingerprint(), path=cache_file
+        )
     )
     return [{"id": r["id"], "embedding": v.tolist()} for r, v in zip(rows, vectors, strict=True)]
 
@@ -279,7 +309,9 @@ def _uniquify_ids(units: list[_TextUnit]) -> list[_TextUnit]:
     return out
 
 
-def build_ask_embeddings(bundle_dir: Path | str) -> list[dict[str, Any]]:
+def build_ask_embeddings(
+    bundle_dir: Path | str, cache_file: Path | None = None
+) -> list[dict[str, Any]]:
     """Encode text units from a bundle directory with all-MiniLM-L6-v2.
 
     Returns a list of ``{"id": ..., "embedding": [...]}`` dicts ready to write
@@ -292,12 +324,14 @@ def build_ask_embeddings(bundle_dir: Path | str) -> list[dict[str, Any]]:
         return []
 
     log.info("embeddings.encode", units=len(units), model=_MODEL)
-    rows = _encode_rows([{"id": u.id, "text": u.text} for u in units])
+    rows = _encode_rows([{"id": u.id, "text": u.text} for u in units], cache_file)
     log.info("embeddings.done", units=len(units))
     return rows
 
 
-def build_passage_embeddings(bundle_dir: Path | str) -> list[dict[str, Any]]:
+def build_passage_embeddings(
+    bundle_dir: Path | str, cache_file: Path | None = None
+) -> list[dict[str, Any]]:
     """Encode the ``passages`` feed's page excerpts with all-MiniLM-L6-v2 (#1589).
 
     Reads the just-written ``feeds/passages`` (JSON or NDJSON) and returns ``{"id", "embedding"}``
@@ -313,6 +347,6 @@ def build_passage_embeddings(bundle_dir: Path | str) -> list[dict[str, Any]]:
         return []
 
     log.info("passage_embeddings.encode", passages=len(passages), model=_MODEL)
-    out = _encode_rows(passages)
+    out = _encode_rows(passages, cache_file)
     log.info("passage_embeddings.done", passages=len(passages))
     return out

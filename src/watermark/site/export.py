@@ -1424,12 +1424,17 @@ def export_bundle(
             )
         )
 
-    def _encode(build: Callable[[Path], list[dict[str, Any]]], model: type[BaseModel]) -> list[Any]:
+    # Vectors already computed for unchanged text are reused (`watermark.site.vector_cache`).
+    vectors_dir = settings.embedding_cache_dir / settings.site
+
+    def _encode(
+        build: Callable[[Path, Path], list[dict[str, Any]]], model: type[BaseModel], feed: str
+    ) -> list[Any]:
         """Run one embedding builder in isolation — a failure of one feed never blocks the other."""
         if skip_embeddings:
             return []
         try:
-            return [model.model_validate(r) for r in build(out)]
+            return [model.model_validate(r) for r in build(out, vectors_dir / f"{feed}.npz")]
         except Exception as exc:
             log.warning(
                 "embeddings.failed",
@@ -1438,8 +1443,8 @@ def export_bundle(
             )
             return []
 
-    emb_models = _encode(build_ask_embeddings, AskEmbeddingEntry)
-    pemb_models = _encode(build_passage_embeddings, PassageEmbeddingEntry)
+    emb_models = _encode(build_ask_embeddings, AskEmbeddingEntry, "ask-embeddings")
+    pemb_models = _encode(build_passage_embeddings, PassageEmbeddingEntry, "passage-embeddings")
     _write_extra_feed(_collection_feed("ask-embeddings", AskEmbeddingEntry, emb_models))
     _write_extra_feed(
         _retrieval_collection_feed("passage-embeddings", PassageEmbeddingEntry, pemb_models)
