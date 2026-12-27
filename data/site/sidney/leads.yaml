@@ -293,7 +293,7 @@ leads:
     figure; and do not read backup nameplate as load. The number will come from the final air
     permit only if it states one (the draft does not) or from a utility filing (see PUCO-25-958
     and FERC-TSA), or it will not come at all.
-  source: data/extracted/sidney/data-centers.md "Power draw (MW)" and "Update 2026-12-26" · data/extracted/sidney/regulatory-watch.yaml (instruments) · PJM TEAC 2025-09-09, item 07, slides 7-8
+  source: data/extracted/sidney/data-centers.md "Power draw (MW)" and "Update 2026-12-26" · data/extracted/sidney/regulatory-watch.yaml (instruments) · data/documents/grid/sidney/20250909-item-07---dayton-supplemental-projects.pdf (slides 7-8)
   issue: 1378
 - id: PUCO-25-958
   kind: question

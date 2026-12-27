@@ -557,6 +557,6 @@ Sources: [2026-02-03 deck, item 06](https://www.pjm.com/-/media/DotCom/committee
 slide 3, and [2026-05-08 deck, item 05](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260508/20260508-item-05---dayton-supplemental-projects.pdf),
 slides 3-8, both held in `data/documents/grid/wilmington/`. The first schedule was also read in the
 [2025-07-08 deck, item 05](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250708/20250708-item-05---dayton-supplemental-projects.pdf),
-slide 7, which is not held. Line positions: the federal
+slide 7, held in `data/documents/grid/urbana/`. Line positions: the federal
 [transmission-line layer](https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0),
 read 2026-12-26.

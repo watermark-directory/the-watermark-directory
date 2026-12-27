@@ -137,3 +137,19 @@ Cause No. 46276 (2026-04-29, the Google / Indiana Michigan Power contract) and C
 Capture provenance: [`fort-wayne/filename-map.yaml`](fort-wayne/filename-map.yaml). Structured reads:
 [`data/extracted/grid/fort-wayne/`](../../extracted/grid/fort-wayne/). The contract itself, the 46276 S1
 subdocket and the 46097 semi-annual reports are not held.
+
+### `urbana/` and `sidney/` — PJM's 2025 Dayton Supplemental Projects decks
+
+Two slide decks from PJM's Transmission Expansion Advisory Committee, fetched from pjm.com on
+2026-12-26. Each lists large customer requests to AES Ohio by substation, date and megawatts.
+
+| File | Requests that bear on a site | Dated |
+|---|---|---|
+| `urbana/20250708-item-05---dayton-supplemental-projects.pdf` | Sidney (slide 5, 400 MW), Urbana (slide 6, 300 MW), Piqua (slide 7, 600 MW, since raised to 1,400 MW) | 2025-07-08 |
+| `sidney/20250909-item-07---dayton-supplemental-projects.pdf` | Sidney (slides 7-8, the same request with its $69.6M grid plan) | 2025-09-09 |
+
+Capture provenance is in [`urbana/filename-map.yaml`](urbana/filename-map.yaml) and
+[`sidney/filename-map.yaml`](sidney/filename-map.yaml).
+
+**Scope caveat (chain of custody).** No slide names a customer. Each link to a campus is an
+`[inference]` made in that site's record, and the megawatts are grid requests, not computing loads.

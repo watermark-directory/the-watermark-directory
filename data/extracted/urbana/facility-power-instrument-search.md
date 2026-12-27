@@ -191,8 +191,8 @@ One of these that **names the campus** replaces the bracket with the disclosed l
 
 ## Sources
 
-- PJM TEAC 2025-07-08 Dayton Supplemental Projects (item 05) — the Urbana row, slide 6; read as an image 2026-12-26, not held — <https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250708/20250708-item-05---dayton-supplemental-projects.pdf>
-- PJM TEAC 2025-09-09 Dayton Supplemental Projects (item 07) — the Sidney row, slides 7-8; read as images 2026-12-26, not held — <https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250909/20250909-item-07---dayton-supplemental-projects.pdf>
+- PJM TEAC 2025-07-08 Dayton Supplemental Projects (item 05) — the Urbana row, slide 6; read as an image 2026-12-26; held at `data/documents/grid/urbana/20250708-item-05---dayton-supplemental-projects.pdf` — <https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250708/20250708-item-05---dayton-supplemental-projects.pdf>
+- PJM TEAC 2025-09-09 Dayton Supplemental Projects (item 07) — the Sidney row, slides 7-8; read as images 2026-12-26; held at `data/documents/grid/sidney/20250909-item-07---dayton-supplemental-projects.pdf` — <https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250909/20250909-item-07---dayton-supplemental-projects.pdf>
 - USGS Geographic Names Information System — the eleven town coordinates used to fit PJM's map, read 2026-12-26 — <https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3>
 - PJM TEAC 2026-02-03 Dayton Supplemental Projects (item 06) — the Eldean, Stuart, Darby and Airport rows — <https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260203/20260203-item-06---dayton-supplemental-projects.pdf>
 - PJM TEAC 2026-07-07 Dayton Supplemental Projects (item 11) — the Fayette and Clinton rows — <https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260707/20260707-item-11---dayton-supplemental-projects.pdf>
