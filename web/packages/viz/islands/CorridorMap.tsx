@@ -132,7 +132,8 @@ export default function CorridorMap({ src, view }: { src: string; view: MapViewS
         <Map mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json" />
       </DeckGL>
 
-      <div className="deck-controls">
+      <details open className="deck-controls">
+        <summary>Map layers</summary>
         <strong>Basemap</strong>
         {Object.keys(BASEMAPS).map((k) => (
           <label key={k}>
@@ -150,7 +151,7 @@ export default function CorridorMap({ src, view }: { src: string; view: MapViewS
             {layerLabel(k)} ({counts[k] ?? 0})
           </label>
         ))}
-      </div>
+      </details>
 
       {picked?.properties.label && (
         <aside className="deck-popup">

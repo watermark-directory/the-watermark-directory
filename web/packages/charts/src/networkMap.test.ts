@@ -9,12 +9,15 @@
  */
 import { describe, expect, it } from "vitest";
 import {
+  basinView,
+  buildMaumeeMap,
   buildNetworkMap,
   divideLatAt,
   HIT_HALF_MAX,
   MAP_BOUNDS,
   type MappableSite,
   projector,
+  riverGuide,
   RIVERS,
   STANDARD_PARALLEL,
 } from "./networkMap";
@@ -40,7 +43,7 @@ const WEST_UNION = { lat: 38.6067, lon: -83.4 };
 const rows = [
   site("lima", LIMA),
   site("toledo", TOLEDO),
-  site("west-union", WEST_UNION),
+  { ...site("west-union", WEST_UNION), basinMajor: "ohio-brush-creek" },
   site("akron", null),
   site("athens", null),
 ];
@@ -164,6 +167,12 @@ describe("badge placement (#2044)", () => {
   const TOLEDO = { ...site("tol", { lat: 41.6529, lon: -83.5378 }), open: false };
   const at = (m: ReturnType<typeof buildNetworkMap>, slug: string) => m.markers.find((k) => k.slug === slug);
 
+  it("moves a long name to the side to keep it inside the frame", () => {
+    const m = buildNetworkMap([{ ...open("west", 40, -85.42), badge: "Western town" }], { width: 420 });
+    expect(m.markers[0].badgePlacement).toBe("right");
+    expect(m.markers[0].badgeBox!.x0).toBeGreaterThan(0);
+  });
+
   it("keeps a lone badge above its marker", () => {
     const m = buildNetworkMap([open("alone", 40.0, -83.0)], { width: 420 });
     expect(m.markers[0].badgePlacement).toBe("above");
@@ -184,11 +193,7 @@ describe("badge placement (#2044)", () => {
   it("never drops a flipped label onto another label", () => {
     const m = buildNetworkMap([TOLEDO, BOWLING_GREEN, FINDLAY, SIDNEY, TROY], { width: 420 });
     const placed = m.markers.filter((k) => k.open && k.badgePlacement !== "none");
-    const boxes = placed.map((k) => {
-      const baseline = k.badgePlacement === "below" ? k.y + 18 : k.y - 11;
-      const halfW = Math.max(12, (k.badge.length * 6.2) / 2);
-      return { slug: k.slug, x0: k.x - halfW, x1: k.x + halfW, y0: baseline - 10, y1: baseline + 2 };
-    });
+    const boxes = placed.map((k) => ({ slug: k.slug, ...k.badgeBox! }));
     const overlaps: string[] = [];
     for (let i = 0; i < boxes.length; i++) {
       for (let j = i + 1; j < boxes.length; j++) {
@@ -205,24 +210,20 @@ describe("badge placement (#2044)", () => {
   it("clears every marker square, not just the labelled ones", () => {
     const m = buildNetworkMap([TOLEDO, BOWLING_GREEN, FINDLAY, SIDNEY, TROY], { width: 420 });
     for (const k of m.markers.filter((x) => x.open && x.badgePlacement !== "none")) {
-      const baseline = k.badgePlacement === "below" ? k.y + 18 : k.y - 11;
-      const halfW = Math.max(12, (k.badge.length * 6.2) / 2);
+      const { x0, x1, y0, y1 } = k.badgeBox!;
       for (const o of m.markers) {
         if (o === k) continue;
-        const clear =
-          k.x - halfW >= o.x + 5.5 ||
-          k.x + halfW <= o.x - 5.5 ||
-          baseline - 10 >= o.y + 5.5 ||
-          baseline + 2 <= o.y - 5.5;
+        const clear = x0 >= o.x + 5 || x1 <= o.x - 5 || y0 >= o.y + 5 || y1 <= o.y - 5;
         expect(clear, `${k.slug}'s label runs through ${o.slug}'s marker`).toBe(true);
       }
     }
   });
 
-  it("labels nothing that is not open — the rest reveal on hover", () => {
+  it("reserves compact labels for open sites and names other towns on the full map", () => {
     const m = buildNetworkMap([TOLEDO, BOWLING_GREEN], { width: 420 });
-    // A non-open marker keeps the default and never participates in placement.
-    expect(at(m, "tol")!.badgePlacement).toBe("above");
+    expect(at(m, "tol")!.badgeBox).toBeUndefined();
+    const full = buildNetworkMap([TOLEDO, BOWLING_GREEN], { width: 680 });
+    expect(at(full, "tol")!.badgeBox).toBeDefined();
   });
 
   it("withholds a label rather than drawing it through a neighbour", () => {
@@ -350,5 +351,73 @@ describe("density: clusters and hit targets", () => {
     expect(plain.markers.every((k) => k.clusterId === undefined)).toBe(true);
     const alone = buildNetworkMap([site("alone", { lat: 40, lon: -83 })], { width: 420 });
     expect(alone.markers[0].hitHalf).toBe(HIT_HALF_MAX);
+  });
+});
+
+describe("Maumee basin", () => {
+  const map = buildMaumeeMap(rows);
+  it("uses the registry and accounts for towns without coordinates", () => {
+    expect(map.markers.map((m) => m.slug)).toEqual(["lima", "toledo"]);
+    expect(map.unplaced.map((m) => m.slug)).toEqual(["akron", "athens"]);
+    expect(map.subbasins).toHaveLength(7);
+  });
+  it("shares connected tributaries with the locator and traces each downstream", () => {
+    const main = map.rivers.find((r) => r.name === "Maumee")!;
+    for (const river of map.rivers) {
+      expect(RIVERS.some((r) => r.name === river.name)).toBe(true);
+      expect(river.course.startsWith(river.d)).toBe(true);
+      expect(river.course.split(" ").at(-1)).toBe(main.d.split(" ").at(-1));
+    }
+    for (const tributary of ["Ottawa", "Blanchard"]) {
+      expect(map.rivers.find((r) => r.name === tributary)?.names).toEqual([
+        tributary,
+        "Auglaize",
+        "Maumee",
+        "Lake Erie",
+      ]);
+    }
+  });
+});
+
+describe("basin framing", () => {
+  it("includes all mapped tributaries and the registered towns", () => {
+    const view = basinView(model, "maumee")!;
+    expect(view.zoom).toBeGreaterThan(1);
+    for (const { x, y } of [
+      ...model.markers.filter((m) => m.basinMajor === "maumee"),
+      ...model.rivers.filter((r) => r.basin === "maumee").flatMap((r) => r.points),
+    ]) {
+      expect(Math.abs(x / model.width - view.x) * view.zoom).toBeLessThanOrEqual(0.37);
+      expect(Math.abs(y / model.height - view.y) * view.zoom).toBeLessThanOrEqual(0.37);
+    }
+  });
+
+  it("bounds zoom around a lone site and skips empty basins", () => {
+    const single = buildNetworkMap([{ ...site("one", TOLEDO), basinMajor: "test" }]);
+    expect(basinView(single, "test")).toEqual({
+      x: single.markers[0].x / single.width,
+      y: single.markers[0].y / single.height,
+      zoom: 4,
+    });
+    expect(basinView(single, "empty")).toBeUndefined();
+  });
+});
+
+describe("river lettering", () => {
+  it("measures by channel length, allowing an upright label on a reversed reach", () => {
+    const line = [0, 1, 1, 10].map((x) => ({ x, y: 4 }));
+    expect(riverGuide(line, 0.9, 0.3)).toBe("M9,4 Q6,4 3,4");
+    expect(riverGuide([], 0, 1)).toBe("");
+    expect(riverGuide(line, 0.3, 0.3)).toBe("");
+  });
+
+  it("follows bends and clears a sharp meander on the selected bank", () => {
+    const line = [
+      { x: 0, y: 0 },
+      { x: 4, y: -3 },
+      { x: 8, y: 0 },
+    ];
+    expect(riverGuide(line, 0, 1)).toBe("M0,-2 Q4,-4 8,-2");
+    expect(riverGuide(line, 0, 1, true)).toBe("M0,0 Q4,-2 8,0");
   });
 });

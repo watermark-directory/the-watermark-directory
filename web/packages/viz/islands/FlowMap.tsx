@@ -140,7 +140,8 @@ export default function FlowMap({ src }: { src: string }): JSX.Element {
         <Map mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json" />
       </DeckGL>
 
-      <div className="deck-controls">
+      <details open className="deck-controls">
+        <summary>Map layers</summary>
         <strong>Basemap</strong>
         {Object.keys(BASEMAPS).map((k) => (
           <label key={k}>
@@ -152,7 +153,7 @@ export default function FlowMap({ src }: { src: string }): JSX.Element {
           <input type="checkbox" checked={showChannels} onChange={(e) => setShowChannels(e.target.checked)} />{" "}
           reach centerlines
         </label>
-      </div>
+      </details>
 
       <div className="deck-probe" aria-live="polite">
         <span className="deck-probe-label">Reach network · {reaches?.length ?? "—"} reaches</span>
