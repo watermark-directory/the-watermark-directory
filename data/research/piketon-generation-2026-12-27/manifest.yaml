@@ -4,7 +4,7 @@ meta:
   generated_at: '2026-12-27T09:26:04.061186+00:00'
   method: PUCO docket index followed by review of five user-supplied filing PDFs.
     Checked filing stamps, extracted text and rendered plan notes and rainfall table.
-    Originals remain outside the repository.
+    Source PDFs are recorded in data/documents/piketon/vault.yaml and stored outside Git.
   provenance:
     tools_used:
     - browser
