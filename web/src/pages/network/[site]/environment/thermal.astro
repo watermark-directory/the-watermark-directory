@@ -1,4 +1,6 @@
 ---
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { readerText } from "@watermark/core/readerText";
 import { offeredFacetPaths, siteRouteOffered } from "@watermark/core/readiness";
 // Built only where the Environment/Land landing offers this door (#1908): the leaf route,
@@ -256,6 +258,9 @@ const pctOf = (f: number | null | undefined): string =>
             <strong>reported</strong> unit — ICIS carries temperature under parameter 00010 (°C){" "}
             <em>and</em> 00011 (°F), and this corridor uses both. <EvidenceTag kind="verified" />
           </p>
+          <p class="card-meta">
+            The last column mixes each discharge into the stream at its <LowFlowTerm />.
+          </p>
           <div class="table-scroll">
             <table class="thermal-table">
               <thead>
@@ -265,7 +270,7 @@ const pctOf = (f: number | null | undefined): string =>
                   <th>Peak daily-max</th>
                   <th>Flow</th>
                   <th>Numeric limit</th>
-                  <th>Mixed at 7Q10</th>
+                  <th>Mixed at drought low flow (7Q10)</th>
                 </tr>
               </thead>
               <tbody>
@@ -378,7 +383,7 @@ const pctOf = (f: number | null | undefined): string =>
                         <th>Reaches the stream</th>
                         <th>In-stream heat</th>
                         <th>Effluent</th>
-                        <th>Mixed at 7Q10</th>
+                        <th>Mixed at drought low flow (7Q10)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -528,7 +533,7 @@ const pctOf = (f: number | null | undefined): string =>
               ; the chemistry side is in <a href={toxicsReport}>toxics and the corridor</a>
             </Fragment>
           ) : null}.
-          Source: <code>{readerText(meta?.source)}</code>
+          Source: <ReaderText text={meta?.source ?? ""} note />
         </p>
       )
     }

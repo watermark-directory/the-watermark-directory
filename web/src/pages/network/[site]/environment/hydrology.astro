@@ -1,4 +1,5 @@
 ---
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
 import { readerText } from "@watermark/core/readerText";
 import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
@@ -130,8 +131,8 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
     <StudyAnnexBanner chapters={["water-supply", "discharge"]} />
     <p class="section-lead">
       Each scenario screens the {riverName}'s low-flow capacity against the
-      campus's consumptive cooling draw: live flow minus consumptive loss against
-      the 7Q10 design low flow, and the assimilative headroom that remains. Live
+      campus's consumptive cooling draw: live flow minus consumptive loss, set against
+      the <LowFlowTerm />. It also shows how much room is left for diluting discharges. Live
       gauge and permit figures are <strong>grounded</strong>; scenario draws are
       labelled assumptions.
     </p>
@@ -170,7 +171,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
       showScreen && drawV && lowV && worst && (
         <BulletChart
           kicker="Bullet · draw vs design low flow"
-          title={`At the 7Q10 design low flow, the ${worst.scenario.name} cooling draw is ~${drawRatio}× the ${riverName}`}
+          title={`At the drought low flow (7Q10), the ${worst.scenario.name} cooling draw is ~${drawRatio}× the ${riverName}`}
           scaleLabel="scale · cubic feet per second"
           unit="cfs"
           rows={[
@@ -182,13 +183,13 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
               evidenceNote: (readerText(drawV.citation ?? drawV.source ?? "") || undefined),
             },
             {
-              label: `${riverName} 7Q10 design low flow`,
+              label: `${riverName} drought low flow (7Q10)`,
               value: lowV.value as number,
               evidence: grounded(lowV) ? "verified" : "inference",
               evidenceNote: (readerText(lowV.citation ?? lowV.source ?? "") || undefined),
             },
           ]}
-          note={`The modeled ${worst.scenario.name} cooling draw (${fmt(drawV)}) is about ${drawRatio}× the ${riverName}'s 7Q10 design low flow (${fmt(lowV)}) — the drought flow Ohio writes discharge permits at. This is a basin-scale worst-case bound.${waterBudget ? ` It is not a river withdrawal: the supply is ${waterBudget.reservoirCount} off-stream reservoirs (${waterBudget.totalStorageBg.toFixed(1)} BG) filled from the ${waterBudget.rivers.map((r) => r.river.replace(/ River$/, "")).join(" and ")} at high flow, so the operating constraint is the reservoir drawdown above, not instantaneous river depletion.` : ""}${liveV?.value != null ? ` Live flow today (${fmt(liveV)}) is far higher, but the screen is written for the dry floor.` : ""}`}
+          note={`The modeled ${worst.scenario.name} cooling draw (${fmt(drawV)}) is about ${drawRatio}× the ${riverName}'s drought low flow (${fmt(lowV)}), which is the flow Ohio writes discharge permits at. This is a basin-scale worst-case bound.${waterBudget ? ` It is not a river withdrawal: the supply is ${waterBudget.reservoirCount} off-stream reservoirs (${waterBudget.totalStorageBg.toFixed(1)} BG) filled from the ${waterBudget.rivers.map((r) => r.river.replace(/ River$/, "")).join(" and ")} at high flow, so the operating constraint is the reservoir drawdown above, not instantaneous river depletion.` : ""}${liveV?.value != null ? ` Live flow today (${fmt(liveV)}) is far higher, but the screen is written for the dry floor.` : ""}`}
         />
       )
     }
@@ -268,7 +269,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
         const itLoad = s.scenario.basis?.it_load ?? null;
         // The genuinely-scalar provenanced metrics (low flows are per-site and nullable).
         const stats: FigureStatData[] = [toStat("Consumptive loss", s.consumptive_loss)];
-        if (s.receiving_7q10) stats.push(toStat(`${river} 7Q10`, s.receiving_7q10));
+        if (s.receiving_7q10) stats.push(toStat(`${river} drought low flow (7Q10)`, s.receiving_7q10));
         if (s.receiving_live) stats.push(toStat(`${river} live flow`, s.receiving_live));
         // `assimilative` is a per-discharger array, not a scalar: surface the binding
         // (worst-diluted) reach as the headline, carrying its own cited provenance.
@@ -368,7 +369,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
                     return `${r.discharger} chronic ${r.dilution_ratio.toFixed(2)}:1${acute}${credited}`;
                   })
                   .join(" · ")}). The design flow is matched to the criterion type — chronic aquatic-life
-                dilution at the 7Q10, acute at the sharper 1Q10; the effluent-credited ratio counts the
+                dilution at the drought low flow (7Q10), acute at the lower single-day low flow (1Q10); the effluent-credited ratio counts the
                 permitted effluent already in the reach. A screening band, not a permit determination.
               </p>
             )}

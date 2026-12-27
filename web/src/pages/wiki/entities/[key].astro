@@ -13,6 +13,7 @@
  * neighborhood carries each site's own reading — its role tallies, its sources, its edges — and any
  * field two sites read differently is printed as a disagreement rather than resolved out of sight.
  */
+import ReaderText from "~/components/ReaderText.astro";
 import type { GetStaticPaths } from "astro";
 import Base from "~/layouts/Base.astro";
 import ProfileHeader from "~/components/ProfileHeader.astro";
@@ -249,7 +250,7 @@ const roleLine = (roles: Record<string, number>): string =>
               <li>
                 <span class="rel-arrow">{r.rel} →</span>{" "}
                 {h ? <a href={h}>{label(r.dst)}</a> : <span>{label(r.dst)}</span>}
-                {r.source && <span class="card-meta"> ({r.source})</span>}
+                {r.source && <span class="card-meta"> (<ReaderText text={r.source} />)</span>}
                 {multiSite && <span class="card-meta"> — {sites.map(placeOf).join(", ")}</span>}
               </li>
             );
@@ -260,7 +261,7 @@ const roleLine = (roles: Record<string, number>): string =>
               <li>
                 {h ? <a href={h}>{label(r.src)}</a> : <span>{label(r.src)}</span>}{" "}
                 <span class="rel-arrow">→ {r.rel}</span>
-                {r.source && <span class="card-meta"> ({r.source})</span>}
+                {r.source && <span class="card-meta"> (<ReaderText text={r.source} />)</span>}
                 {multiSite && <span class="card-meta"> — {sites.map(placeOf).join(", ")}</span>}
               </li>
             );
@@ -355,7 +356,7 @@ const roleLine = (roles: Record<string, number>): string =>
           <h2 id="sources">Sources</h2>
           <ul>
             {entity.sources.map((s) => (
-              <li><code>{s}</code></li>
+              <li><ReaderText text={s} /></li>
             ))}
           </ul>
         </>
@@ -410,7 +411,7 @@ const roleLine = (roles: Record<string, number>): string =>
                 {/* A peer's thread is deep-linked to the board that renders it — that site's own
                     leads board — rather than to the wiki board, which carries the canonical
                     build's rows and the network matrix's cells. */}
-                <a href={q.url}>{q.question}</a>
+                <a href={q.url}><ReaderText text={q.question} plain /></a>
                 {multiSite && <span class="card-meta"> — {placeOf(q.site)}</span>}
               </li>
             ))}

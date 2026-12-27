@@ -125,7 +125,7 @@ export const DC_TYPES: readonly DcType[] = [
     evidenceRegister: "verified",
     limaStatus: "open",
     limaNote:
-      "Google is the [verified] developer (#234) — but the deed fixes the builder, not the occupant. Whether Google self-runs the Lima halls is open.",
+      "Google is the [verified] developer — but the deed fixes the builder, not the occupant. Whether Google self-runs the Lima halls is open.",
   },
   {
     key: "colocation",

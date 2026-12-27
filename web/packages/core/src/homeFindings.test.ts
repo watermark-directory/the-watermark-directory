@@ -76,7 +76,7 @@ describe(`home findings — every open site (${open.length})`, () => {
   it("a reworded chapter stat fails here instead of reading as missing", () => {
     // Slots match on labels. Every label these chapters ship is either led with or listed.
     const notLed = [
-      "Receiving low flow (7Q10)",
+      "Drought low flow (7Q10)",
       "Facilities registered to withdraw water",
       /^Public water systems, \d{4}$/,
       "Lowest 1-day flow, once in 10 years",

@@ -1,6 +1,6 @@
 # The load and the grid — a city's worth of demand, and who carries it
 
-> A `#233` extension narrative. Like [end-use-and-workloads.md](end-use-and-workloads.md)
+> A companion essay. Like [end-use-and-workloads.md](end-use-and-workloads.md)
 > and [defense-nexus.md](defense-nexus.md) it is hand-assembled analysis over cited
 > records, and it ends at the questions it cannot close. Every statement carries its
 > register: `[verified]` (read from a cited record or a connector pull), `[inference]`

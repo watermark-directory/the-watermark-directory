@@ -1,4 +1,5 @@
 ---
+import ReaderText from "~/components/ReaderText.astro";
 import { availableFacetPaths } from "@watermark/core/readiness";
 // The declared facet gate (#1886), moved from the render to the ROUTE (#1894): a site with nothing
 // curated of its own no longer builds a page at all. It used to build one that rendered the lock,
@@ -39,7 +40,7 @@ const exhibits = hasFeed("exhibits", slug) ? loadFeed<ExhibitItem[]>("exhibits",
             <span class="card-title">{x.title}</span>
             {x.caption && <p>{x.caption}</p>}
             <span class="card-meta">
-              <code>{x.source}</code>
+              <ReaderText text={x.source} />
               {x.pages ? ` · pages ${x.pages}` : " · full document"}
               {x.available ? "" : " · source not materialized"}
             </span>

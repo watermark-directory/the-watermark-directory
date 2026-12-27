@@ -82,9 +82,22 @@ const HELD = "\u0001";
  */
 const UTILITY_ID = /(?<=(?:[A-Z][\w&.'-]*\)?'?|\butility|\bco-op|\bmunicipal|\bthe),? \(?)#(?=\d{2,5}\b)/g;
 /** A number in an as-received name or address — `WALMART DAIRY #7390`, `COUNTY ROAD #593`. */
-const NAME_NUMBER = /(?<=\b[A-Z]{2,} )#(?=\d{2,5}\b)/g;
+const NAME_NUMBER = /(?<=\b(?!(?:BY|IN|OF|ON|PER|SEE|TO)\b)[A-Z]{2,} )#(?=\d{2,5}\b)/g;
+/**
+ * A number the record itself prints after the thing it numbers: `Lot #7658`, `Lots #7656, #7657
+ * and #7658`, `Report #007`, `Resolution #2025.1229-03`. Case matters: the capital is what tells
+ * a register's `Order #113` from a sentence about order. `lot` is the one written both ways,
+ * and the one whose number is also printed in parentheses (`one new lot (#7658)`).
+ */
+const REGISTER_NUMBER =
+  /\b(?:Res(?:olutions?)?|Ord(?:inances?)?|[Ll]ots?|Reports?|CR|PO|Permits?|Units?|Nos?|Parcels?|Buildings?|Districts?|Checks?|Invoices?|Items?|Dockets?|Cases?|Stores?|Exhibits?|Tracts?|Wells?|Routes?|Roads?|Motions?|Orders?|Addend(?:um|a)|Articles?|Outfalls?|Bulletins?)\.? ?(?:(?<=[Ll]ots? )\()?#\d+(?:(?:, | and | & |, and |\/)#\d+)*/g;
+/** `#2025.1229-03` — a dotted register number is never one of ours. */
+const DOTTED_NUMBER = /#(?=\d+\.\d)/g;
 function holdRegisterIds(input: string): string {
-  const text = input.replace(NAME_NUMBER, HELD);
+  const text = input
+    .replace(REGISTER_NUMBER, (m) => m.replaceAll("#", HELD))
+    .replace(DOTTED_NUMBER, HELD)
+    .replace(NAME_NUMBER, HELD);
   if (!text.includes("EIA")) return text;
   // Once a number is established as a utility's id, every later bare mention of it is the same id.
   const ids = new Set<string>();
@@ -200,4 +213,98 @@ export function readerText(text: string | null | undefined): string | null | und
   let out = holdRegisterIds(text).replace(FIELD_RE, (_m, key: string) => FIELD_WORDS[key] ?? key);
   for (const [re, to] of RULES) out = out.replace(re, to);
   return out.replaceAll(HELD, "#").trim();
+}
+
+// ── tracker references in prose that is not an analyst note (#2521) ─────────────────────────
+//
+// `readerText` above is for one register: the working notes the feeds carry. Its work-package and
+// field-name rules would be wrong on ordinary prose, where `A1` may be an exhibit. A lead, a
+// dataset README or a hypothesis thesis needs only the tracker half, and there the number is
+// often load-bearing in the sentence ("recorded in #1451"), so it becomes words that link.
+
+/** Where a tracker number points. */
+export const TRACKER_URL = "https://github.com/watermark-directory/the-watermark-directory/issues/";
+
+/** A run of prose; `issue` is set on the words that stand in for a tracker number. */
+export interface TrackerPiece {
+  text: string;
+  issue?: string;
+}
+
+const REPO = String.raw`(?:watermark-directory\/the-watermark-directory)?`;
+const NOUN = `(?:(?:tracking issue|sub-issue of|sub-issue|issues?|epic|Epic|Issue|Sub-issue of|Sub-issue) )?`;
+
+/** A reference that is only an aside. Dropping it leaves the sentence whole. */
+const ASIDES: readonly Rule[] = [
+  [new RegExp(String.raw`\s*\((?:cf\. |see )?${NOUN}${REPO}${REF}(?:,\s*${REF})*\)`, "g"), ""],
+  [new RegExp(String.raw`\s*[,;—-]\s*${NOUN}${REPO}${REF}(?=[)\]])`, "g"), ""],
+  [new RegExp(String.raw`\(${NOUN}${REF}\s*[:,/;—-]\s*`, "g"), "("],
+  [new RegExp(String.raw`\(${REF} (?=[a-z])`, "g"), "("],
+  // The sweep's own bookkeeping name: `readiness(fort-wayne) epic #1425 research sweep`.
+  [
+    new RegExp(String.raw`(?:\bthe )?\breadiness\([\w-]+\)(?: epic ${REF})?(?: research sweep)?`, "g"),
+    "our research sweep",
+  ],
+  // An issue named by its topic (`the places sub-issue #1462`) needs only the topic.
+  [new RegExp(String.raw`\b([Tt]he (?!tracking )[a-z]+) (?:sub-)?issue ${REF}`, "g"), "$1 issue"],
+  // A place with its issue beside it (`Urbana #1327, Troy-Piqua`) is named already.
+  [
+    new RegExp(
+      String.raw`(?<=(?<![.!?] |^)\b(?!(?:See|In|By|To|Per|The|For|Since|Under|Until|From|Epic|Issue|And|Of|On)\b)[A-Z][a-z]+) ${REF}`,
+      "g",
+    ),
+    "",
+  ],
+];
+
+const TRACKER = new RegExp(String.raw`(?:\b([Tt]he|[Aa]) )?(${NOUN})${REPO}(?<![\w&])${REF}`, "g");
+
+/** The same reference written without its hash: `issue 1461`, `sub-issue 1462`. */
+const BARE_ISSUE = /\b([Ii]ssues? )(?=\d{3,4}\b(?![-.]\d))/g;
+const withHash = (text: string): string => text.replace(BARE_ISSUE, "$1#");
+
+/** True where `text` still prints a tracker number. The build check's oracle. */
+export function trackerRef(text: string): string | null {
+  const m = new RegExp(String.raw`(?<![\w&/])${REF}`).exec(holdRegisterIds(withHash(text)));
+  return m ? m[0] : null;
+}
+
+/**
+ * Split prose into runs, with each tracker number replaced by words. Total: prose with no
+ * reference comes back as one piece, unchanged. It never touches a register number.
+ */
+export function splitTrackerRefs(input: string): TrackerPiece[] {
+  let text = holdRegisterIds(withHash(input));
+  if (text.includes("#") || text.includes("readiness("))
+    for (const [re, to] of ASIDES) text = text.replace(re, to);
+  const out: TrackerPiece[] = [];
+  const push = (piece: TrackerPiece): void => {
+    if (piece.text) out.push({ ...piece, text: piece.text.replaceAll(HELD, "#") });
+  };
+  let at = 0;
+  for (const m of text.matchAll(TRACKER)) {
+    const before = text.slice(at, m.index);
+    const end = m.index + m[0].length;
+    const article = m[1];
+    // "the #151 referral": the number modifies the next word, so an adjective replaces it.
+    const modifies = article !== undefined && !m[2] && /^ [a-z]{4,}/.test(text.slice(end));
+    push({ text: before });
+    let words = modifies ? "tracked" : "tracking issue";
+    if (article) push({ text: `${article} ` });
+    else {
+      const opens = /(?:^|[.!?]\s+|\n\s*)$/.test(text.slice(0, m.index));
+      words = `${opens ? "The" : "the"} ${words}`;
+    }
+    push({ text: words, issue: /\d+/.exec(m[0].slice(m[0].lastIndexOf("#", m[0].length)))?.[0] });
+    at = end;
+  }
+  push({ text: text.slice(at) });
+  return out;
+}
+
+/** `splitTrackerRefs` as a plain string, for an attribute or a title. */
+export function withoutTrackerRefs(text: string): string {
+  return splitTrackerRefs(text)
+    .map((p) => p.text)
+    .join("");
 }

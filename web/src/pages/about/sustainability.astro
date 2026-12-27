@@ -4,6 +4,7 @@
 // Design: Sustainability.dc.html (c897e79f-df78-4b0d-be58-7b43bae699c0)
 import Base from "~/layouts/Base.astro";
 import EvidenceTag, { type EvidenceKind } from "~/components/EvidenceTag.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import FigureStat from "~/components/FigureStat.astro";
 import Icon from "~/components/Icon.astro";
 import DonutChart from "~/components/charts/DonutChart.astro";
@@ -603,7 +604,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
           methodology.map((m) => (
             <div class="sust-method-item">
               <div class="sust-method-title">{m.title}</div>
-              <p class="sust-method-body">{m.body}</p>
+              <p class="sust-method-body"><ReaderText text={m.body} /></p>
             </div>
           ))
         }

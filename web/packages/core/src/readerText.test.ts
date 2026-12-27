@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { hasFeed, loadFeed, manifestOrNull } from "./bundle";
-import { hasInternalWording, readerText } from "./readerText";
+import {
+  hasInternalWording,
+  readerText,
+  splitTrackerRefs,
+  trackerRef,
+  withoutTrackerRefs,
+} from "./readerText";
 import { SITES } from "./sites";
 import { readerChapterModel, STUDY_CHAPTERS, studyChapterModel } from "./study";
 
@@ -154,5 +160,57 @@ describe("no committed study text reaches a reader in workspace wording", () => 
       }
     }
     expect(left).toEqual([]);
+  });
+});
+
+describe("splitTrackerRefs: a tracker number becomes words that link", () => {
+  it("drops an aside and links a number the sentence needs", () => {
+    expect(withoutTrackerRefs("A coercion sub-thesis (#903): in towns")).toBe(
+      "A coercion sub-thesis: in towns",
+    );
+    expect(splitTrackerRefs("recorded in #1451, then reread")).toEqual([
+      { text: "recorded in " },
+      { text: "the tracking issue", issue: "1451" },
+      { text: ", then reread" },
+    ]);
+  });
+
+  it("reads as a sentence wherever the number stood", () => {
+    expect(withoutTrackerRefs("#1439 recorded both.")).toBe("The tracking issue recorded both.");
+    expect(withoutTrackerRefs("the #151 referral")).toBe("the tracked referral");
+    expect(withoutTrackerRefs("until then (issue #1476)")).toBe("until then");
+    expect(withoutTrackerRefs("readiness(mansfield) epic #1425 research sweep 2026-07-10")).toBe(
+      "our research sweep 2026-07-10",
+    );
+    expect(withoutTrackerRefs("the floor-area screen (Urbana #1327, Troy-Piqua)")).toBe(
+      "the floor-area screen (Urbana, Troy-Piqua)",
+    );
+  });
+
+  it("never touches a number the record itself prints", () => {
+    for (const kept of [
+      "CRA No. 1 Agreement (Res. #548-25)",
+      "Lots #7656, #7657 and #7658 were replatted",
+      "Resolution #2025.1229-03 rescinded it",
+      "WALMART DAIRY #7390",
+      "Annual Report #007",
+      "one that would create one new lot (#7658) from three",
+    ]) {
+      expect(withoutTrackerRefs(kept)).toBe(kept);
+      expect(trackerRef(kept)).toBeNull();
+    }
+    expect(trackerRef("NOT ADVANCED BY #2089")).toBe("#2089");
+  });
+
+  it("reads a tracker number written without its hash", () => {
+    expect(trackerRef("NARROWED by issue 1461, which rebuilt the load")).toBe("#1461");
+    expect(withoutTrackerRefs("NARROWED by issue 1461, which rebuilt the load")).toBe(
+      "NARROWED by the tracking issue, which rebuilt the load",
+    );
+    expect(withoutTrackerRefs("Issue 1464 carried three claims")).toBe(
+      "The tracking issue carried three claims",
+    );
+    expect(withoutTrackerRefs("the criterion (issue 1607)")).toBe("the criterion");
+    expect(withoutTrackerRefs("belongs to the places sub-issue 1462.")).toBe("belongs to the places issue.");
   });
 });

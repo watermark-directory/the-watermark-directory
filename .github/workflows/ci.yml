@@ -675,6 +675,12 @@ jobs:
       - name: Check the publish gate reaches every site
         run: pnpm run check:doc-gate
 
+      # The #2521 reader-wording guard: no tracker number or lead id in our own published prose, and
+      # no raw file path as a label on the record hub, the leads board or the gap inventory. Reads
+      # `dist/` because the strings that leak live in feeds and READMEs, not in the templates.
+      - name: Check published prose for workspace shorthand
+        run: pnpm run check:reader-text
+
   # The artifact-free half of the frontend gate; see the note above `frontend`.
   frontend-static:
     needs: [changes, bundles]

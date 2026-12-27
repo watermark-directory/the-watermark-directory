@@ -34,7 +34,7 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
 <ReportShell
   title="Toxics and the corridor"
   description={`At design low flow the Ottawa leaving Lima is ${dc.effluentPct}% treated effluent — and at the driest week the river is effluent. Drag the season, watch the dilution collapse, and read the RSEI dischargers for exactly what they are: a modeled screen, not the river.`}
-  eyebrow="Extension narrative · #233 · the corridor it joins"
+  eyebrow="Extension narrative · the corridor it joins"
   h1="The river is already effluent — drag the season"
 >
   <Fragment slot="lead">
@@ -43,8 +43,8 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
         <strong>{dc.effluentPct}% treated effluent</strong> — {effluentCfs} cfs of {dc.campusFm2Cfs > 0
           ? "WWTP + campus discharge"
           : "WWTP discharge (no campus discharge counted: none is on record)"} against {dc.naturalCfs} cfs of natural low flow. Drag the river
-        lower and the dilution collapses to nothing at the <strong>1Q10 = 0</strong> dry
-        floor. The campus joins this reach twice; three large RSEI dischargers already sit
+        lower and the dilution collapses to nothing at the driest single day in ten years
+        (<strong>1Q10 = 0</strong>). The campus joins this reach twice; three large RSEI dischargers already sit
         on it. The screen below is <em>modeled</em>, not measured — it shows who and how
         much, never that the river's capacity is exceeded. That record is
         <code>[open]</code>. Full essay:
@@ -58,7 +58,7 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
       unit="cfs"
       marker={dc.naturalCfs}
       rows={[
-        { label: "Natural low flow · 7Q10", value: dc.naturalCfs, evidence: "verified", evidenceNote: "NPDES fact sheets" },
+        { label: "Drought low flow (7Q10)", value: dc.naturalCfs, evidence: "verified", evidenceNote: "NPDES fact sheets" },
         {
           label: dc.campusFm2Cfs > 0 ? "Treated effluent · WWTP + campus" : "Treated effluent · WWTP (campus excluded)",
           value: effluentCfs,
@@ -80,7 +80,7 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
           {effluentCfs} cfs treated effluent (county WWTPs {dc.wwtpCfs}{dc.campusFm2Cfs > 0
             ? ` + campus ${dc.campusFm2Cfs}`
             : "; no campus discharge counted"}) vs {dc.naturalCfs} cfs natural low flow → <strong>{dc.effluentPct}%</strong>
-          effluent at the annual 7Q10; the share climbs to 100% as the river dries to the
+          effluent at the drought low flow (7Q10); the share climbs to 100% as the river dries to the
           1Q10. Enable JavaScript to drag the season and stack the RSEI screen.
         </p>
         <table>

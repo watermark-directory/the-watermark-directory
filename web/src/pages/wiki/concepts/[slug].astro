@@ -2,12 +2,14 @@
 import type { GetStaticPaths } from "astro";
 import Base from "~/layouts/Base.astro";
 import ConceptAsk from "~/components/ConceptAsk.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import ProfileHeader from "~/components/ProfileHeader.astro";
 import type { NeighborNode } from "~/lib/conceptAsk";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { neighborhoodFor } from "@watermark/core/corpusNeighbors";
 import type { ConceptItem, CorpusRetrievalNodeItem } from "@watermark/core/feeds";
 import type { ProfileHeaderData, ProfileRel } from "@watermark/core/profile";
+import { withoutTrackerRefs } from "@watermark/core/readerText";
 import { withBase } from "@watermark/core/site";
 import {
   conceptBacklinks,
@@ -26,6 +28,8 @@ export const getStaticPaths: GetStaticPaths = () => {
   return concepts.map((concept) => {
     const neighborNodes: NeighborNode[] = neighborhoodFor(concept, nodes).map((n) => ({
       ...n,
+      label: withoutTrackerRefs(n.label),
+      text: withoutTrackerRefs(n.text),
       href: n.kind === "concept" && n.ref ? withBase(`/wiki/concepts/${n.ref}/`) : null,
     }));
     return { params: { slug: concept.slug }, props: { concept, neighborNodes } };
@@ -133,7 +137,7 @@ const profileToc = sections.length >= 2 ? sections : [];
           <ul class="neighborhood">
             {openQuestions.map((q) => (
               <li>
-                <a href={q.url}>{q.question}</a>
+                <a href={q.url}><ReaderText text={q.question} plain /></a>
               </li>
             ))}
           </ul>

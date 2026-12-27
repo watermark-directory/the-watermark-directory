@@ -1,6 +1,6 @@
 # The defense nexus — what the corridor shows, and what it can't
 
-> A `#233` extension narrative, and the sharpest open question in the file. Like
+> A companion essay, and the sharpest open question in the file. Like
 > [end-use-and-workloads.md](end-use-and-workloads.md) it is hand-assembled analysis
 > over cited records, and it ends at the question rather than closing it. Every
 > statement carries its register: `[verified]` (read from a cited record),

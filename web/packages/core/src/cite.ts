@@ -102,15 +102,43 @@ function siteRecords(slug?: string): RecordItem[] {
   return hasFeed("records", slug) ? loadFeed<RecordItem[]>("records", slug) : [];
 }
 
-/** The site's routable documents, or [] when the facet is locked / the feed is absent. */
-function siteDocuments(slug?: string): { rel: string; name: string; collection: string }[] {
-  if (!facetAvailable(site(slug), "documents")) return [];
-  if (!hasFeed("documents", slug)) return [];
-  return loadFeed<DocumentCollectionItem[]>("documents", slug).flatMap((collection) =>
-    collection.entries
-      .filter(isRoutableDoc)
-      .map((entry) => ({ rel: entry.rel, name: entry.name, collection: collection.title })),
-  );
+interface CitedDocument {
+  rel: string;
+  name: string;
+  collection: string;
+}
+
+/** Per-site indexes by rel. A page can resolve hundreds of paths against thousands of rows. */
+const recordIndex = new Map<string, ReadonlyMap<string, RecordItem>>();
+const documentIndex = new Map<string, ReadonlyMap<string, CitedDocument>>();
+
+function recordByRel(rel: string, slug?: string): RecordItem | undefined {
+  const key = site(slug);
+  let index = recordIndex.get(key);
+  if (!index) {
+    index = new Map(siteRecords(slug).map((r) => [r.rel, r]));
+    recordIndex.set(key, index);
+  }
+  return index.get(rel);
+}
+
+/** The site's routable documents by rel; empty when the facet is locked / the feed is absent. */
+function documentByRel(rel: string, slug?: string): CitedDocument | undefined {
+  const key = site(slug);
+  let index = documentIndex.get(key);
+  if (!index) {
+    const open = facetAvailable(key, "documents") && hasFeed("documents", slug);
+    const collections = open ? loadFeed<DocumentCollectionItem[]>("documents", slug) : [];
+    index = new Map(
+      collections.flatMap((collection) =>
+        collection.entries
+          .filter(isRoutableDoc)
+          .map((e) => [e.rel, { rel: e.rel, name: e.name, collection: collection.title }] as const),
+      ),
+    );
+    documentIndex.set(key, index);
+  }
+  return index.get(rel);
 }
 
 /**
@@ -118,7 +146,7 @@ function siteDocuments(slug?: string): { rel: string; name: string; collection: 
  * `null` when this site's record domain is locked or the rel isn't on its own record.
  */
 export function citeRecord(rel: string, slug?: string): CitedSource | null {
-  const record = siteRecords(slug).find((r) => r.rel === rel);
+  const record = recordByRel(rel, slug);
   if (!record) return null;
   return {
     kind: "record",
@@ -141,7 +169,7 @@ export function citeRecord(rel: string, slug?: string): CitedSource | null {
  * learns the record exists at all.
  */
 export function citeDocument(rel: string, slug?: string): CitedSource | null {
-  const entry = siteDocuments(slug).find((d) => d.rel === rel);
+  const entry = documentByRel(rel, slug);
   if (!entry) return null;
   return {
     kind: "document",

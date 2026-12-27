@@ -1514,7 +1514,7 @@ def _compose_water_supply(ctx: _Ctx, facility: dict[str, Any] | None) -> _Compos
             if s is not None:
                 stats.append(s)
         floor = _pv_stat(
-            "Receiving low flow (7Q10)",
+            "Drought low flow (7Q10)",
             worst.get("receiving_7q10"),
             "verified",
             basis="grounded",

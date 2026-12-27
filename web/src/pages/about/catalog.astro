@@ -2,6 +2,7 @@
 // /about/catalog — interactive Data Catalog page (#1000).
 // Network-global (not site-scoped). Reads the `catalog` bundle feed at build time;
 // filter + sort runs client-side. Design spec: design/templates/data-catalog/DataCatalog.dc.html (PR #998).
+import ReaderText from "~/components/ReaderText.astro";
 import Base from "~/layouts/Base.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { catalogFreshness, type CatalogItem } from "@watermark/core/feeds";
@@ -240,10 +241,10 @@ function siteScopeLabel(scope: string): string {
                       <td>
                         {it.external_url ? (
                           <a href={it.external_url} class="src-link" rel="nofollow noopener">
-                            <span class="src-desc">{it.source}</span>
+                            <span class="src-desc"><ReaderText text={it.source} plain /></span>
                           </a>
                         ) : (
-                          <span class="src-desc">{it.source}</span>
+                          <span class="src-desc"><ReaderText text={it.source} /></span>
                         )}
                         <span class="chip c-method">{it.producer_kind}</span>
                       </td>

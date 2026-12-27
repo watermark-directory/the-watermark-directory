@@ -1,6 +1,7 @@
 ---
 import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { hasFeed, loadFeed, loadManifest } from "@watermark/core/bundle";
 import { slugify, type OpenQuestionItem } from "@watermark/core/feeds";
 import { roleTotal, topEntities } from "@watermark/core/hubLede";
@@ -198,9 +199,9 @@ for (const { feed, door } of CURATED) {
                 <span class="hublede-item-k">[open]</span>
                 <span class="hublede-item-b">
                   <a class="hublede-item-t" href={withBase("/wiki/open-questions/")}>
-                    {q.question}
+                    <ReaderText text={q.question} plain />
                   </a>
-                  <span class="hublede-item-m">{q.source}</span>
+                  <span class="hublede-item-m"><ReaderText text={q.source} /></span>
                 </span>
               </li>
             ))}

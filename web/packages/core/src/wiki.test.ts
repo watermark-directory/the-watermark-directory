@@ -14,6 +14,12 @@ const index = new Map<string, WikiTarget>([
 ]);
 
 describe("renderBody — light markdown", () => {
+  it("turns a tracker number into linked words and leaves a lot number alone", () => {
+    expect(renderBody("confirmed (`x`, #360). See #1451 on Lot #7658", index)).toBe(
+      '<p>confirmed (<code>x</code>). See <a href="https://github.com/watermark-directory/the-watermark-directory/issues/1451">the tracking issue</a> on Lot #7658</p>',
+    );
+  });
+
   it("renders `##` blocks as headings (## → h2, capped at h4)", () => {
     expect(renderBody("## How she appears", index)).toBe("<h2>How she appears</h2>");
     expect(renderBody("### Sub", index)).toBe("<h3>Sub</h3>");

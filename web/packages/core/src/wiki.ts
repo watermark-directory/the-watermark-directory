@@ -17,6 +17,7 @@ import {
   type PersonItem,
 } from "./feeds";
 import { escapeHtml } from "./format";
+import { splitTrackerRefs, TRACKER_URL } from "./readerText";
 import { withBase, withSite } from "./site";
 import { TAXONOMY } from "./taxonomy";
 
@@ -179,6 +180,13 @@ export function renderInline(text: string, index: Map<string, WikiTarget> = new 
   return inlineMd(escapeHtml(text), index);
 }
 
+/** Body prose with each tracker number as linked words, still markdown (#2521). */
+function trackerWords(text: string): string {
+  return splitTrackerRefs(text)
+    .map((p) => (p.issue ? `[${p.text}](${TRACKER_URL}${p.issue})` : p.text))
+    .join("");
+}
+
 /**
  * Render a markdown-ish body to a block of HTML — `##`–`######` headings, `- `/`* `
  * bullet lists (soft-wrapped items folded into one `<li>`), and paragraphs (soft wraps
@@ -188,6 +196,7 @@ export function renderInline(text: string, index: Map<string, WikiTarget> = new 
  * constructs the corpus bodies actually use.
  */
 export function renderBody(body: string, index = wikiIndex()): string {
+  const inline = (text: string): string => inlineMd(escapeHtml(trackerWords(text)), index);
   const out: string[] = [];
   for (const block of body.split(/\n\s*\n/)) {
     const lines = block.replace(/\s+$/, "").split("\n");
@@ -197,12 +206,12 @@ export function renderBody(body: string, index = wikiIndex()): string {
     const head = lines[0].match(/^\s*(#{2,6})\s+(.*)$/);
     if (head) {
       const level = Math.min(head[1].length, 4);
-      out.push(`<h${level}>${inlineMd(escapeHtml(head[2].trim()), index)}</h${level}>`);
+      out.push(`<h${level}>${inline(head[2].trim())}</h${level}>`);
       const rest = lines
         .slice(1)
         .map((l) => l.trim())
         .filter(Boolean);
-      if (rest.length) out.push(`<p>${inlineMd(escapeHtml(rest.join(" ")), index)}</p>`);
+      if (rest.length) out.push(`<p>${inline(rest.join(" "))}</p>`);
       continue;
     }
 
@@ -214,7 +223,7 @@ export function renderBody(body: string, index = wikiIndex()): string {
         if (m) items.push(m[1].trim());
         else if (items.length) items[items.length - 1] += ` ${line.trim()}`;
       }
-      const lis = items.map((it) => `<li>${inlineMd(escapeHtml(it), index)}</li>`).join("");
+      const lis = items.map((it) => `<li>${inline(it)}</li>`).join("");
       out.push(`<ul>${lis}</ul>`);
       continue;
     }
@@ -224,7 +233,7 @@ export function renderBody(body: string, index = wikiIndex()): string {
       .map((l) => l.trim())
       .filter(Boolean)
       .join(" ");
-    out.push(`<p>${inlineMd(escapeHtml(text), index)}</p>`);
+    out.push(`<p>${inline(text)}</p>`);
   }
   return out.join("\n");
 }
