@@ -11,9 +11,9 @@
   },
   "api": {
     "type": "openapi",
-    "url": "https://watermark.directory/openapi.yaml"
+    "url": "https://the.watermark.directory/openapi.yaml"
   },
-  "logo_url": "https://watermark.directory/apple-touch-icon.png",
+  "logo_url": "https://the.watermark.directory/apple-touch-icon.png",
   "contact_email": "noreply@watermark.directory",
-  "legal_info_url": "https://watermark.directory/network/connect"
+  "legal_info_url": "https://the.watermark.directory/network/connect"
 }

@@ -3,7 +3,7 @@ import type { APIRoute } from "astro";
 // llms.txt — emerging standard (https://llmstxt.org/) for describing how LLMs
 // should interact with a site. Analogous to robots.txt but for AI agents.
 export const GET: APIRoute = ({ site }) => {
-  const base = site ? site.href.replace(/\/$/, "") : "https://watermark.directory";
+  const base = site ? site.href.replace(/\/$/, "") : "https://the.watermark.directory";
   const lines = [
     "# Watermark Directory",
     "",
