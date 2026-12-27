@@ -170,7 +170,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
       showScreen && drawV && lowV && worst && (
         <BulletChart
           kicker="Bullet · draw vs design low flow"
-          title={`At the 7Q10 design low flow, the ${worst.scenario.name} cooling draw dwarfs the river`}
+          title={`At the 7Q10 design low flow, the ${worst.scenario.name} cooling draw is ~${drawRatio}× the ${riverName}`}
           scaleLabel="scale · cubic feet per second"
           unit="cfs"
           rows={[

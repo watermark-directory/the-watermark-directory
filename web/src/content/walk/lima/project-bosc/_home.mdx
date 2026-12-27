@@ -9,19 +9,26 @@ description: "The Project BOSC story: told through the records, with every figur
 import { hasFeed, loadFeed, loadManifest } from "@watermark/core/bundle";
 import { withBase, withSite } from "@watermark/core/site";
 import { chapterHref, walkContentsHref, walkFor } from "@watermark/core/walk";
+import { buildWaterBudget } from "@watermark/core/waterBudget";
 
 export const story = walkFor("lima", "project-bosc");
 export const manifest = loadManifest();
 export const count = (name) => manifest.feeds.find((f) => f.name === name)?.count ?? 0;
 export const num = (n) => n.toLocaleString("en-US");
 export const docCollections = hasFeed("documents") ? loadFeed("documents") : [];
+// The water chapter's finding, from the same feed it reads (#2511).
+export const water = buildWaterBudget();
 export const nDocuments = docCollections.reduce((acc, c) => acc + c.entries.length, 0);
 
 <p class="walk-onramp-lead">
-  A ~340-acre hardened data-center campus is being built in American Township,
-  just outside Lima, Ohio — by a Delaware shell, <strong>“Bistrozzi LLC,”</strong>
-  for an end user the developers worked to keep quiet. This story shows what the
-  public record reveals, and teaches you how to read it yourself.
+  A data-center campus is being built on <Cite document="legal/prr-mandamus/prr-production-2026-06-12-aswcd/Parent Records Request.pdf">a 335-acre
+  parcel</Cite> <EvidenceTag kind="verified" /> just outside Lima, Ohio. The developer of record
+  is <Cite document="aedg/data-center-updates/google-to-build-data-center-in-lima-ohio-with-500-million-capital-investment.html">Google</Cite> <EvidenceTag kind="verified" />. The
+  deeds name someone else: a Delaware shell, <Cite record="recorder/202508130008300.deed.yaml">Bistrozzi
+  LLC</Cite> <EvidenceTag kind="verified" />, which signed <Cite record="legal/prr-mandamus/mutual-nda-bistrozzi.nda.yaml">a
+  non-disclosure agreement with the county</Cite> <EvidenceTag kind="verified" /> in 2025, before
+  Google was publicly named in 2026. This story shows what the public record reveals, and teaches
+  you how to read it yourself.
 </p>
 
 <div class="walk-promise">
@@ -45,9 +52,9 @@ export const nDocuments = docCollections.reduce((acc, c) => acc + c.entries.leng
     sewers — has a design low flow of about <strong>0.2 cubic feet per
     second</strong>, and runs dry in the driest summers. The campus's cooling,
     meanwhile, is drawn not from that river but from off-stream reservoirs a
-    basin this small has to refill. Against that, a campus whose backup power and cooling
-    are built for a city. Holding the document-by-document record against
-    numbers like this is how the analysis moves from anecdote to evidence.
+    basin this small has to refill.{water && <> The campus would take about a fifth ({water.campusSharePct}%)
+    of what Lima's water plant would then produce <EvidenceTag kind="inference" />.</>}
+    {" "}Holding the document-by-document record against numbers like this is how the analysis moves from anecdote to evidence.
   </p>
 </div>
 

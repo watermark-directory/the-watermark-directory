@@ -18,6 +18,7 @@ import FigureStat from "../FigureStat.astro";
 import RecordTeardown from "../RecordTeardown.astro";
 import WalkTimeline from "../WalkTimeline.astro";
 import WithholdingStack from "../WithholdingStack.astro";
+import Cite from "../study/Cite.astro";
 import Callout from "./Callout.astro";
 import ChapterDoors from "./ChapterDoors.astro";
 import Interactive from "./Interactive.astro";
@@ -30,6 +31,7 @@ export {
   Prose,
   Interactive,
   StoryChapters,
+  Cite,
   EvidenceTag,
   FigureStat,
   RecordTeardown,
@@ -44,6 +46,7 @@ export type { ChapterDoor } from "./ChapterDoors.astro";
  * (direct import + client directive).
  */
 export const STORY_COMPONENTS = {
+  Cite,
   Callout,
   ChapterDoors,
   Prose,
