@@ -6,7 +6,7 @@ Please provide electronic copies of the following public records for Portsmouth 
 
 - In 26-0746-EL-BGN, Exhibit A, the November 17, 2026 applicant response cited in Staff
   Report footnote 40, and revised impact maps and tables following the laydown yard change.
-- Public responses to Staff Data Requests 1 through 4, any filed water and sewer service
+- Public responses to Staff Data Requests 1 through 3, any filed water and sewer service
   commitments, the stormwater pollution prevention plan and drainage calculations showing the destinations of the two tentative
   outfalls in Exhibit I, including pond overflow routing and post-construction flows.
 - For the ten monitoring wells described on page 30 of the Staff Report, any filed well
