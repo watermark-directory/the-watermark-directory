@@ -87,7 +87,7 @@ const toc = groups.map((g) => ({ anchor: g.kind, label: `${g.label} · ${g.nodes
               {hubs.map((n) => (
                 <li class="cx-hub">
                   <span class="cx-hub-deg">{n.links_in + n.links_out}</span>
-                  <span class="cx-hub-label"><ReaderText text={n.label} plain /></span>
+                  <span class="cx-hub-label"><ReaderText text={n.label} /></span>
                   <span class="cx-hub-kind" data-mod={n.kind}>{n.kind}</span>
                 </li>
               ))}
@@ -118,7 +118,7 @@ const toc = groups.map((g) => ({ anchor: g.kind, label: `${g.label} · ${g.nodes
                       {g.nodes.map((n) => (
                         <tr>
                           <td class="cx-c-label">
-                            <span class="cx-node-label"><ReaderText text={n.label} plain /></span>
+                            <span class="cx-node-label"><ReaderText text={n.label} /></span>
                             <span class="cx-node-id">{n.id}</span>
                           </td>
                           <td class="cx-c-num">{n.links_in}</td>

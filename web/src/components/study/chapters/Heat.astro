@@ -12,7 +12,7 @@
  */
 import { readerText } from "@watermark/core/readerText";
 import { statDecimals } from "@watermark/core/format";
-import { withSite } from "@watermark/core/site";
+import { withBase, withSite } from "@watermark/core/site";
 import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
 import { buildThermal } from "@watermark/core/thermal";
 import type { FigureStatData } from "@watermark/core/viz";
@@ -116,7 +116,11 @@ const overCriterion = meta?.permits_over_daily_max_criterion ?? [];
       {caveats.length > 0 && (
         <ul class="heat-caveats">
           {caveats.map((c) => (
-            <li>{c}</li>
+            <li>
+              {c.split("the 7Q10").map((run, i) => (
+                <Fragment>{i > 0 && <Fragment>the drought low flow (<a href={withBase("/wiki/concepts/7q10/")}>7Q10</a>)</Fragment>}{run}</Fragment>
+              ))}
+            </li>
           ))}
         </ul>
       )}

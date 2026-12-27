@@ -17,7 +17,7 @@ import {
   type PersonItem,
 } from "./feeds";
 import { escapeHtml } from "./format";
-import { splitTrackerRefs, TRACKER_URL } from "./readerText";
+import { splitTrackerRefs, TRACKER_URL, withoutTrackerRefs } from "./readerText";
 import { withBase, withSite } from "./site";
 import { TAXONOMY } from "./taxonomy";
 
@@ -180,11 +180,26 @@ export function renderInline(text: string, index: Map<string, WikiTarget> = new 
   return inlineMd(escapeHtml(text), index);
 }
 
-/** Body prose with each tracker number as linked words, still markdown (#2521). */
+/** Markdown that is not plain prose: a code span, a wiki link, a link (its label is group 1), a URL. */
+const MD_TOKEN = /`[^`]+`|\[\[[^\]]+\]\]|\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))+\)|https?:\/\/\S+/g;
+
+/**
+ * Body prose with each tracker number as linked words, still markdown (#2521). Code, wiki links and
+ * URLs are left as written; inside a link's label the words carry no link of their own.
+ */
 function trackerWords(text: string): string {
-  return splitTrackerRefs(text)
-    .map((p) => (p.issue ? `[${p.text}](${TRACKER_URL}${p.issue})` : p.text))
-    .join("");
+  const linked = (s: string): string =>
+    splitTrackerRefs(s)
+      .map((p) => (p.issue ? `[${p.text}](${TRACKER_URL}${p.issue})` : p.text))
+      .join("");
+  let out = "";
+  let at = 0;
+  for (const m of text.matchAll(MD_TOKEN)) {
+    const token = m[1] === undefined ? m[0] : `[${withoutTrackerRefs(m[1])}]${m[0].slice(m[1].length + 2)}`;
+    out += linked(text.slice(at, m.index)) + token;
+    at = m.index + m[0].length;
+  }
+  return out + linked(text.slice(at));
 }
 
 /**

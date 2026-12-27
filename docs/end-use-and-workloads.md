@@ -1,6 +1,6 @@
 # End use & workloads — what the facility is for
 
-> A companion essay. Like [HYDROLOGY.md](HYDROLOGY.md) and
+> A `#233` extension narrative. Like [HYDROLOGY.md](HYDROLOGY.md) and
 > [ECONOMICS.md](ECONOMICS.md) this is hand-assembled analysis over cited records,
 > and like the guided walk it ends at the open question rather than closing it.
 > Every statement carries its register: `[verified]` (read from a cited record),

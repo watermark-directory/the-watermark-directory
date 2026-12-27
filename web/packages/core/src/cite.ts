@@ -34,7 +34,7 @@
  * NOT client-safe (reads the bundle through `bundle.ts`) — pages resolve at build and render the
  * plain objects.
  */
-import { activeSite, hasFeed, loadFeed } from "./bundle";
+import { activeSite, hasFeed, loadFeed, manifestOrNull } from "./bundle";
 import { docPermalinkForRel } from "./documentId";
 import { isRoutableDoc } from "./docRouting";
 import type { EvidenceKind } from "./evidence";
@@ -207,6 +207,8 @@ export function citeDataset(datasetSlug: string, slug?: string): CitedSource | n
  * which correctly prefers the nested `hydrology/wbd` dataset over a bare `hydrology` one.
  */
 export function citeCorpusPath(path: string, slug?: string): CitedSource | null {
+  // A registered site this build carries no bundle for publishes no page to cite.
+  if (manifestOrNull(slug) === null) return null;
   if (path.startsWith(EXTRACTED_PREFIX)) return citeRecord(path.slice(EXTRACTED_PREFIX.length), slug);
   if (path.startsWith(DOCUMENTS_PREFIX)) return citeDocument(path.slice(DOCUMENTS_PREFIX.length), slug);
   if (!path.startsWith(REFERENCE_PREFIX)) return null;

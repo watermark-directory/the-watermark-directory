@@ -16,6 +16,7 @@ export const getStaticPaths = () => openSectionPaths("reports");
  * feed — no fork).
  */
 import ToxicsDilutionScreen from "@watermark/viz/islands/ToxicsDilutionScreen.tsx";
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
 import BulletChart from "~/components/charts/BulletChart.astro";
 import ReportShell from "~/layouts/ReportShell.astro";
 import { buildDilution } from "@watermark/core/dilution";
@@ -39,7 +40,7 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
 >
   <Fragment slot="lead">
       <p class="section-lead">
-        At the drought flow Ohio writes discharge permits at, the Ottawa leaving Lima is
+        Ohio writes discharge permits at a stream's <LowFlowTerm />. At that flow the Ottawa leaving Lima is
         <strong>{dc.effluentPct}% treated effluent</strong> — {effluentCfs} cfs of {dc.campusFm2Cfs > 0
           ? "WWTP + campus discharge"
           : "WWTP discharge (no campus discharge counted: none is on record)"} against {dc.naturalCfs} cfs of natural low flow. Drag the river

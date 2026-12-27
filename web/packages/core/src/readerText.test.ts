@@ -194,12 +194,28 @@ describe("splitTrackerRefs: a tracker number becomes words that link", () => {
       "Resolution #2025.1229-03 rescinded it",
       "WALMART DAIRY #7390",
       "Annual Report #007",
+      "Lot **#7658** was created",
+      "a municipal system, utility #2054",
       "one that would create one new lot (#7658) from three",
     ]) {
       expect(withoutTrackerRefs(kept)).toBe(kept);
       expect(trackerRef(kept)).toBeNull();
     }
     expect(trackerRef("NOT ADVANCED BY #2089")).toBe("#2089");
+  });
+
+  it("keeps a link for each issue in a joined reference", () => {
+    expect(splitTrackerRefs("recorded in #1451/#1452.")).toEqual([
+      { text: "recorded in " },
+      { text: "the tracking issue", issue: "1451" },
+      { text: " and " },
+      { text: "another", issue: "1452" },
+      { text: "." },
+    ]);
+    expect(withoutTrackerRefs("deferred to the #464/#463 verification")).toBe(
+      "deferred to the tracked and related verification",
+    );
+    expect(withoutTrackerRefs("the figures (#1451/#1452) hold")).toBe("the figures hold");
   });
 
   it("reads a tracker number written without its hash", () => {

@@ -299,6 +299,12 @@ const facilityName = facility?.name ?? "the proposed facility";
         })
       }
 
+      {!showScreen && candidates.some((s) => s.receiving_7q10) && (
+        <p class="wsup-term">
+          The figures below include the river's <LowFlowTerm />.
+        </p>
+      )}
+
       {candidates.map((s) => {
         const river = s.receiving_water_name ?? riverLabel;
         const stats: FigureStatData[] = [

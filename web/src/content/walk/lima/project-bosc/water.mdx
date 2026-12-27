@@ -48,8 +48,8 @@ expected to see about once in ten years.
       <span class="dil-tag dil-tag--verified" title="Read directly from the Ohio EPA NPDES fact sheets (the feed's assimilative rows) and the cited water balance.">[verified] · fact-sheet discharge</span>
     </div>
     <p class="dil-framing">
-      Before the campus takes a drop, read what the river already carries. At design low flow the three
-      county WWTPs discharge <strong>{dilution.discharge.wwtpCfs} cfs</strong> of treated effluent into
+      Before the campus takes a drop, read what the river already carries. At design low flow the
+      wastewater plants in the table below discharge <strong>{dilution.discharge.wwtpCfs} cfs</strong> of treated effluent into
       streams whose <em>natural</em> low flow totals just <strong>{dilution.discharge.naturalCfs} cfs</strong>{dilution.discharge.campusFm2Cfs > 0 ? (
         <> — and the campus adds its own routed <strong>{dilution.discharge.campusFm2Cfs} cfs</strong> discharge.</>
       ) : (
@@ -71,7 +71,7 @@ expected to see about once in ten years.
       </div>
     </div>
     <table class="dtable">
-      <caption>The three county WWTP discharges vs their receiving streams' cited drought low flow (7Q10). Each already runs undiluted at that flow.</caption>
+      <caption>Each wastewater plant's discharge beside the cited drought low flow (7Q10) of the stream it empties into. Every discharge is larger than the stream's own flow.</caption>
       <thead><tr><th scope="col">Discharger</th><th scope="col">Receiving stream</th><th scope="col">Discharge</th><th scope="col">Drought low flow (7Q10)</th></tr></thead>
       <tbody>
         {dilution.discharge.rows.map((r) => (

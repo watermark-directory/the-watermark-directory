@@ -55,6 +55,12 @@ describe("a lead id prints as the lead's title", () => {
   });
 });
 
+it("leaves a number inside a URL alone, and still replaces one after it", () => {
+  expect(readerPlain("see https://example.org/#1451 and #1452", "lima")).toBe(
+    "see https://example.org/#1451 and the tracking issue",
+  );
+});
+
 it("leaves a URL whole, and strips links on request", () => {
   const url = "https://example.gov/data/extracted/file.yaml";
   expect(readerPlain(`see ${url}`, "lima")).toBe(`see ${url}`);

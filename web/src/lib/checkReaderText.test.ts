@@ -59,6 +59,11 @@ describe("check-reader-text", () => {
     expect(out).toContain("check-reader-text: OK");
   });
 
+  it("fails a code span that is only a tracker number", () => {
+    const out = runGuard({ "docs/x/index.html": "<p>A <code>#233</code> extension narrative</p>" });
+    expect(out).toContain("tracker number #233");
+  });
+
   it("fails a lead id in prose", () => {
     const out = runGuard({
       "network/lima/study/missing/index.html": "<p>Tracked as <span>H1-DRAW</span></p>",

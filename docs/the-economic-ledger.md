@@ -1,6 +1,6 @@
 # The economic ledger — what the deal costs, modeled where the record is silent
 
-> A companion essay, and the most quantitative one. Like
+> A `#233` extension narrative, and the most quantitative one. Like
 > [end-use-and-workloads.md](end-use-and-workloads.md) and
 > [the-load-and-the-grid.md](the-load-and-the-grid.md) it is hand-assembled analysis
 > over cited records. Every figure carries its register: `[verified]` (read from a

@@ -206,8 +206,9 @@ export function readerParts(raw: string, slug: string = activeSite()): ReaderPar
   let at = 0;
   for (const m of raw.matchAll(PATH_RE)) {
     const path = m[1] ?? m[2];
-    if (path === undefined) continue; // a URL
-    out.push(...proseParts(raw.slice(at, m.index), slug), pathPart(path, slug));
+    // No path means a URL, which is printed as it is: `…/x#1451` holds a fragment, not a reference.
+    const part = path === undefined ? { text: m[0] } : pathPart(path, slug);
+    out.push(...proseParts(raw.slice(at, m.index), slug), part);
     at = m.index + m[0].length;
   }
   out.push(...proseParts(raw.slice(at), slug));

@@ -61,14 +61,18 @@ const TAG = new RegExp(`<${REST}`, "g");
 
 /** Every run of text a reader sees, one per block element, so two table cells never read as one. */
 function visibleBlocks(html) {
-  return html
-    .replace(/<head\b[\s\S]*?<\/head>|<!--[\s\S]*?-->/g, "")
-    .replace(/<(script|style|template|code|pre|svg)\b[\s\S]*?<\/\1>/g, " ")
-    .replace(BLOCK_TAG, "\n")
-    .replace(TAG, "")
-    .split("\n")
-    .map((line) => decode(line).trim())
-    .filter(Boolean);
+  return (
+    html
+      .replace(/<head\b[\s\S]*?<\/head>|<!--[\s\S]*?-->/g, "")
+      // A code span that is only a tracker number is a label, not code.
+      .replace(/<code\b[^>]*>(#\d{2,4}(?:\s*\/\s*#\d{2,4})*)<\/code>/g, "$1")
+      .replace(/<(script|style|template|code|pre|svg)\b[\s\S]*?<\/\1>/g, " ")
+      .replace(BLOCK_TAG, "\n")
+      .replace(TAG, "")
+      .split("\n")
+      .map((line) => decode(line).trim())
+      .filter(Boolean)
+  );
 }
 
 if (!existsSync(DIST)) {

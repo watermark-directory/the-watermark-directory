@@ -237,7 +237,7 @@ export const LENSES: Record<LensId, Lens> = {
       {
         label: "Hydrology",
         route: "/environment/hydrology",
-        blurb: "Discharges compared with the river at its low flow (the 7Q10)",
+        blurb: "Discharges compared with the river at its drought low flow (7Q10)",
       },
       {
         label: "Groundwater",

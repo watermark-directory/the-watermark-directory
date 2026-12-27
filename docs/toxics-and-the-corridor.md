@@ -1,6 +1,6 @@
 # Toxics and the corridor — the river the campus joins
 
-> A companion essay. Like [end-use-and-workloads.md](end-use-and-workloads.md)
+> A `#233` extension narrative. Like [end-use-and-workloads.md](end-use-and-workloads.md)
 > and [defense-nexus.md](defense-nexus.md) it is hand-assembled analysis over cited
 > records, and it ends at a question it cannot close. Every statement carries its
 > register: `[verified]` (read from a cited record or a public gauge), `[inference]`
@@ -40,7 +40,7 @@ streams' entire natural low flow, _with no data center in the picture_. But the 
 discharge on the reach is the one the corpus
 long lacked: the **City of Lima WWTP** itself — the major municipal plant — runs a
 **28.62 cfs** design discharge (18.5 MGD; OEPA NPDES 2PE00000 / OH0026069, outfall to the
-Ottawa at River Mile 37.6; obtained as a public record). Counting it, the full
+Ottawa at River Mile 37.6; obtained as a public record, `#1536`). Counting it, the full
 routed balance reaches **97% treated effluent** `[verified: docs/HYDROLOGY.md §1]` — with
 no campus discharge counted at all. (An earlier version of this page counted a **3.87 cfs**
 campus "FM-2" discharge to the City's sewer. The County has procured that 16-inch

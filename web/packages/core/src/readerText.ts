@@ -90,10 +90,11 @@ const NAME_NUMBER = /(?<=\b(?!(?:BY|IN|OF|ON|PER|SEE|TO)\b)[A-Z]{2,} )#(?=\d{2,5
  * and the one whose number is also printed in parentheses (`one new lot (#7658)`).
  */
 const REGISTER_NUMBER =
-  /\b(?:Res(?:olutions?)?|Ord(?:inances?)?|[Ll]ots?|Reports?|CR|PO|Permits?|Units?|Nos?|Parcels?|Buildings?|Districts?|Checks?|Invoices?|Items?|Dockets?|Cases?|Stores?|Exhibits?|Tracts?|Wells?|Routes?|Roads?|Motions?|Orders?|Addend(?:um|a)|Articles?|Outfalls?|Bulletins?)\.? ?(?:(?<=[Ll]ots? )\()?#\d+(?:(?:, | and | & |, and |\/)#\d+)*/g;
+  /\b(?:[Uu]tility|Res(?:olutions?)?|Ord(?:inances?)?|[Ll]ots?|Reports?|CR|PO|Permits?|Units?|Nos?|Parcels?|Buildings?|Districts?|Checks?|Invoices?|Items?|Dockets?|Cases?|Stores?|Exhibits?|Tracts?|Wells?|Routes?|Roads?|Motions?|Orders?|Addend(?:um|a)|Articles?|Outfalls?|Bulletins?)\.?\*{0,2} ?\*{0,2}(?:(?<=[Ll]ots? )\()?#\d+(?:(?:, | and | & |, and |\/)#\d+)*/g;
 /** `#2025.1229-03` — a dotted register number is never one of ours. */
 const DOTTED_NUMBER = /#(?=\d+\.\d)/g;
-function holdRegisterIds(input: string): string {
+/** Mark every register number in `input`. Each mark replaces its `#`, so offsets do not move. */
+export function holdRegisterIds(input: string): string {
   const text = input
     .replace(REGISTER_NUMBER, (m) => m.replaceAll("#", HELD))
     .replace(DOTTED_NUMBER, HELD)
@@ -259,6 +260,9 @@ const ASIDES: readonly Rule[] = [
 
 const TRACKER = new RegExp(String.raw`(?:\b([Tt]he|[Aa]) )?(${NOUN})${REPO}(?<![\w&])${REF}`, "g");
 
+/** True where `text` is a tracker reference and nothing else: the whole of a code span. */
+export const isTrackerRef = (text: string): boolean => new RegExp(`^${REF}$`).test(text);
+
 /** The same reference written without its hash: `issue 1461`, `sub-issue 1462`. */
 const BARE_ISSUE = /\b([Ii]ssues? )(?=\d{3,4}\b(?![-.]\d))/g;
 const withHash = (text: string): string => text.replace(BARE_ISSUE, "$1#");
@@ -288,6 +292,7 @@ export function splitTrackerRefs(input: string): TrackerPiece[] {
     const article = m[1];
     // "the #151 referral": the number modifies the next word, so an adjective replaces it.
     const modifies = article !== undefined && !m[2] && /^ [a-z]{4,}/.test(text.slice(end));
+    const [first, ...rest] = [...m[0].matchAll(/#(\d+)/g)].map((n) => n[1]);
     push({ text: before });
     let words = modifies ? "tracked" : "tracking issue";
     if (article) push({ text: `${article} ` });
@@ -295,7 +300,12 @@ export function splitTrackerRefs(input: string): TrackerPiece[] {
       const opens = /(?:^|[.!?]\s+|\n\s*)$/.test(text.slice(0, m.index));
       words = `${opens ? "The" : "the"} ${words}`;
     }
-    push({ text: words, issue: /\d+/.exec(m[0].slice(m[0].lastIndexOf("#", m[0].length)))?.[0] });
+    push({ text: words, issue: first });
+    // `#1451/#1452` names two issues, and each keeps its own link.
+    rest.forEach((issue, i) => {
+      push({ text: i === rest.length - 1 ? " and " : ", " });
+      push({ text: modifies ? "related" : "another", issue });
+    });
     at = end;
   }
   push({ text: text.slice(at) });

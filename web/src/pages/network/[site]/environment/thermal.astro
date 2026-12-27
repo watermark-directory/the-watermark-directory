@@ -84,7 +84,7 @@ if (t && t.headroomC != null) {
 }
 if (t && t.capacityMw != null) {
   headStats.push({
-    label: `Thermal capacity at ${CHRONIC_FLOW_LABEL}`,
+    label: `Thermal capacity at drought low flow (${CHRONIC_FLOW_LABEL})`,
     value: t.capacityMw.toFixed(2),
     unit: "MW",
     evidence: "inference",
@@ -107,7 +107,7 @@ const bulletRows = [
       ]
     : []),
   ...(t?.mixedRows ?? []).map((r) => ({
-    label: `${r.label} — mixed at ${CHRONIC_FLOW_LABEL}`,
+    label: `${r.label} — mixed at drought low flow (${CHRONIC_FLOW_LABEL})`,
     value: r.mixedC,
     // A modelled row's rise is amber ([inference]); a permittee's reported load is its own record.
     fill: r.modelled ? "#855a0e" : undefined,
@@ -164,6 +164,9 @@ const pctOf = (f: number | null | undefined): string =>
     {
       t && meta && (
         <Fragment>
+          <p class="card-meta">
+            The capacity and the mixed temperatures below are worked out at the stream's <LowFlowTerm />.
+          </p>
           <div class="fs-grid">
             {headStats.map((st) => (
               <FigureStat stat={st} size="lg" />
@@ -206,12 +209,12 @@ const pctOf = (f: number | null | undefined): string =>
           {showBullet && t && t.criterionC != null && (
             <BulletChart
               kicker={`Bullet · fully-mixed temperature vs the criterion`}
-              title={`At the ${CHRONIC_FLOW_LABEL} design low flow, the ${river} has ${t.headroomC ?? "—"} °C of headroom to spend`}
+              title={`At the drought low flow (${CHRONIC_FLOW_LABEL}), the ${river} has ${t.headroomC ?? "—"} °C of headroom to spend`}
               scaleLabel="scale · degrees Celsius"
               unit="°C"
               marker={t.criterionC}
               rows={bulletRows}
-              note={`The red mark is Ohio's ${t.criterionC.toFixed(1)} °C daily-maximum criterion for this zone and season. Each bar is that discharge's fully-mixed temperature at the cited ${CHRONIC_FLOW_LABEL} — the permittees' bars from their own reported effluent temperature and flow, the modeled campus bars from its disclosed IT load, one per heat-partition scenario.`}
+              note={`The red mark is Ohio's ${t.criterionC.toFixed(1)} °C daily-maximum criterion for this zone and season. Each bar is that discharge's fully-mixed temperature at the cited drought low flow (${CHRONIC_FLOW_LABEL}) — the permittees' bars from their own reported effluent temperature and flow, the modeled campus bars from its disclosed IT load, one per heat-partition scenario.`}
             />
           )}
 
@@ -259,7 +262,7 @@ const pctOf = (f: number | null | undefined): string =>
             <em>and</em> 00011 (°F), and this corridor uses both. <EvidenceTag kind="verified" />
           </p>
           <p class="card-meta">
-            The last column mixes each discharge into the stream at its <LowFlowTerm />.
+            The last column mixes each discharge into the stream at that same flow.
           </p>
           <div class="table-scroll">
             <table class="thermal-table">
@@ -462,7 +465,7 @@ const pctOf = (f: number | null | undefined): string =>
                   which here is the <strong>1Q10 = 0 cfs</strong> — a dry channel, where every limit
                   is crossed by construction and the honest answer is no temperature at all rather
                   than a fabricated one. So the <em>Crossed</em> column below is read at the
-                  warmest temperature this facility does resolve at the {CHRONIC_FLOW_LABEL}
+                  warmest temperature this facility does resolve at the drought low flow ({CHRONIC_FLOW_LABEL})
                   {warmest == null
                     ? "."
                     : s.scenarios.length > 0
