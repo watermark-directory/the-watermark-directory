@@ -3,13 +3,13 @@ name: agent-worker
 # Task-execution agent (Orlop integration, Epic #870).  Picks up issues labelled
 # `agent:available` from the Orlop queue, runs Claude Code on each, and opens a
 # draft PR.  Reuses the existing research GitHub App identity (RESEARCH_APP_ID /
-# RESEARCH_APP_PRIVATE_KEY) which already has the required contents/issues/
+# RESEARCH_APP_PRIVATE_KEY_NEXT) which already has the required contents/issues/
 # pull-requests write scope.
 #
 # Bootstrap (one-time) — all prerequisites except the App secrets are already in
 # place from the research.yml bootstrap (docs/research-app.md):
-#   - RESEARCH_APP_ID and RESEARCH_APP_PRIVATE_KEY secrets must exist.
-#   - ANTHROPIC_API_KEY secret must exist.
+#   - RESEARCH_APP_ID and RESEARCH_APP_PRIVATE_KEY_NEXT secrets must exist.
+#   - ANTHROPIC_API_KEY_NEXT secret must exist.
 #   - Set repository variable AGENT_ENABLED=true to activate (kill switch).
 #   - ORLOP_COST_INGEST_URL variable and ORLOP_COST_INGEST_TOKEN secret are used
 #     by research.yml; no additional provisioning needed for this workflow.
@@ -46,7 +46,7 @@ jobs:
         uses: actions/create-github-app-token@v1
         with:
           app-id: ${{ secrets.RESEARCH_APP_ID }}
-          private-key: ${{ secrets.RESEARCH_APP_PRIVATE_KEY }}
+          private-key: ${{ secrets.RESEARCH_APP_PRIVATE_KEY_NEXT }}
 
       # lfs:false — data/documents is 3,643 files / 3,532 MiB of LFS; smudging fills the disk.
       # Measured 2026-09-04 from the committed vault manifests, not estimated —
@@ -87,5 +87,5 @@ jobs:
           issue-title: ${{ steps.queue.outputs.issue-title }}
           bot-login: ${{ steps.app-token.outputs.app-slug }}[bot]
           github-token: ${{ steps.app-token.outputs.token }}
-          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY_NEXT }}
           pre-run-script: uv sync --extra dev
