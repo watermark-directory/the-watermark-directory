@@ -442,3 +442,32 @@ leads:
   source: 'data/extracted/west-union/wwtp-oh0028088.dmr.yaml · data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 5)'
   issue: 1984
   note: 'The 2024 window only; earlier years are not pulled.'
+
+- id: STUART-OUTFALLS
+  kind: question
+  status: unanswered
+  tag: open
+  title: Which Stuart outfalls remain authorized after the coal boilers closed?
+  detail: >-
+    Ohio EPA described once-through cooling discharges to Little Threemile Creek in
+    2011. Its air report places permanent coal boiler shutdown by June 1, 2018.
+    ECHO lists KINGFISHER STUART under the same federal permit number, OH0004316.
+    Pull the latest issued permit, transfer orders and outfall schedule from Ohio EPA
+    under OH0004316 and 0IB00049. Check the receiving water and authorized use of
+    each surviving outfall before attributing any discharge to redevelopment.
+  source: 'data/extracted/oepa/west-union/OH0004316.station.yaml · data/reference/echo/ohio-brush-creek-wwtp.all-npdes.yaml (OH0004316)'
+  note: The nearby Stuart Substation load request does not establish reuse of the station.
+
+- id: KILLEN-ASH-POND
+  kind: question
+  status: unanswered
+  tag: open
+  title: What happened to Killen’s ash pond overflow after generation ceased?
+  detail: >-
+    In 2019 Ohio EPA described residual flows to the pond and overflow through
+    outfall 001 to the Ohio River. ECHO lists KINGFISHER KILLEN LLC under OH0060046.
+    Pull the latest Ohio EPA permit and closure orders under OH0060046 and 0IB00022,
+    then compare the outfall schedule with discharge monitoring reports for 001.
+    Establish whether monitoring continued, changed or ended.
+  source: 'data/extracted/oepa/west-union/OH0060046.station.yaml · data/reference/echo/ohio-brush-creek-wwtp.all-npdes.yaml (OH0060046)'
+  note: The 2019 description of idle intakes says nothing about current withdrawal rights.

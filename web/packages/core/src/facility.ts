@@ -63,7 +63,10 @@ export const STUDY_PROJECT_KINDS = [
 const PROJECT_KINDS: ReadonlySet<string> = new Set(STUDY_PROJECT_KINDS);
 
 /** How a refused kind is named in a sentence a reader sees. */
-const KIND_LABELS: Partial<Record<FacilityKind, string>> = { paper_mill: "a paper mill" };
+const KIND_LABELS: Partial<Record<FacilityKind, string>> = {
+  paper_mill: "a paper mill",
+  steam_electric_station: "a steam electric generating station",
+};
 
 /** A row's kind. A row written before `kind` existed is a data center. */
 export function facilityKind(row: FacilityItem): FacilityKind {

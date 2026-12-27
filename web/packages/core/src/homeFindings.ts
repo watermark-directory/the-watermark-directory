@@ -251,6 +251,12 @@ export function facilityFigures(
   facility: FacilityItem,
   rows: readonly FacilityItem[],
 ): Pick<FacilityFindings, "figures" | "note"> {
+  if (facility.status === "decommissioned" && facilityKind(facility) === "steam_electric_station") {
+    return {
+      figures: [],
+      note: "The station was decommissioned. Its historical water use is excluded from campus demand.",
+    };
+  }
   if (isEndedFacilityStatus(facility.status)) {
     return {
       figures: [],

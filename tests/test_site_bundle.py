@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.28.0"
+_CV = "2.29.0"
 
 
 @pytest.fixture(scope="session")
@@ -705,6 +705,8 @@ def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
         # Canyon wetland permit above and unrelated to the data-center project, which its text
         # never mentions. It reaches the site by the same `oepa/west-union` agency-nesting prefix.
         "oepa/west-union/0PC00019.npdes.yaml",
+        "oepa/west-union/OH0004316.station.yaml",
+        "oepa/west-union/OH0060046.station.yaml",
         # #1984: the same plant's 2024 ECHO DMR record (OH0028088), a connector pull that joins
         # to no single source document.
         "west-union/wwtp-oh0028088.dmr.yaml",

@@ -657,3 +657,19 @@ the draft. That the County entered into it is `[open]`.
 - Adams County, Ohio — draft development agreement (retrieved 2026-11-03) —
   <https://adamscountyoh.gov/download/295/development-agreement/34171/development-agreement.pdf>.
   The County page that links it was not found (404). See `data/documents/west-union/county/filename-map.yaml`.
+
+## Station records reviewed 2026-12-27
+
+West Union tracks three facilities. Buck Canyon remains the only campus. Ohio EPA
+documents two former steam generating stations on distinct reaches of the Ohio River.
+
+| Station | Historical water record [verified] | Source |
+|---|---|---|
+| J. M. Stuart | The intake was at river mile 404.7. Outfalls 001 and 002 carried once-through cooling water to Little Threemile Creek, which enters the Ohio near mile 405.7. | [OH0004316, 2011, pp. 7–9](../oepa/west-union/OH0004316.station.yaml) |
+| Killen | Generation ended in May 2018. In 2019 the intakes were idle and the ash pond still received service flows. Its overflow reached the Ohio at the station near mile 389.3. | [OH0060046, 2019, p. 7](../oepa/west-union/OH0060046.station.yaml) |
+
+Ohio EPA [reported on p. 15](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/sip/SO2/2019_SO2_annual_emissions_final.pdf#page=16)
+that both stations had permanently shut down all coal boilers by June 1, 2018 [verified].
+The closure applies to coal generation. Current discharge terms and any transfer of
+intakes to another project remain [open]. The [leads board](../../site/west-union/leads.yaml)
+tracks the two permit histories separately.

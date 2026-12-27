@@ -966,7 +966,8 @@ from watermark.sites import (
 #   rel, what was `removed` (by kind, never the content) and the `reason`. An `original` always
 #   carries `published: false`. A copy is Watermark's derivative, so a reader must not present
 #   it as the file as received. Additive field — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.28.0"
+# 2.29.0: facility.kind admits steam_electric_station (Ohio EPA NPDES fact sheets).
+CONTRACT_VERSION = "2.29.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

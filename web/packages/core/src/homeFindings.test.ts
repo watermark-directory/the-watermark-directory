@@ -158,8 +158,20 @@ describe("home findings — the shapes a place can take", () => {
     expect(mill.operator).toBe("First Quality Tissue Midwest, LLC");
   });
 
+  it("keeps both retired Adams County stations separate from Buck Canyon", () => {
+    const [campus, ...stations] = facilityFindings("west-union");
+    expect(campus.key).toBe("buck-canyon");
+    expect(stations.map((s) => s.key)).toEqual(["stuart-station", "killen-station"]);
+    for (const station of stations) {
+      expect(station.kind).toBe("Steam electric generating station");
+      expect(station.reached).toBe("operating");
+      expect(station.note).toContain("decommissioned");
+      expect(station.figures).toEqual([]);
+      expect(station.sources).toHaveLength(1);
+    }
+  });
+
   it.each(FACILITY_ENDED)("reports a %s project and computes nothing for it", (status) => {
-    // No bundle carries an ended project yet, so Lima's row stands in for one.
     const ended: FacilityItem = Object.assign({}, facilities("lima")[0], { status });
     const { figures, note } = facilityFigures("lima", ended, [ended]);
     expect(figures).toEqual([]);

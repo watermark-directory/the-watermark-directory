@@ -53,6 +53,7 @@ from watermark.sites._model import (
     SanitaryTieIn,
     SiteFacility,
     SiteProfile,
+    SteamElectricStation,
 )
 
 # The live reference build. Every value reproduces the pre-#325 hardcoded default exactly —
@@ -4480,7 +4481,9 @@ _WEST_UNION = SiteProfile(
                 "carrying the county's Amazon project page and its 'Amazon Data Center Overview, "
                 "Adams County, Ohio' brochure (June 2026). That is the county's publication, not "
                 "a vendor microsite, which is why the operator is [verified] while the LOAD "
-                "below is not. ⚠️ No filed instrument names Amazon: the USACE Nationwide Permit "
+                "below is not. The unsigned County draft dated 2026-10-30 names Amazon Data "
+                "Services, Inc. as developer (west-union/county/development-agreement.pdf). "
+                "The USACE Nationwide Permit "
                 "39 verification (2026-02-18) names **68 Yards, LLC**, and the Ohio EPA "
                 "construction-stormwater coverage **0GC04922*AG** (issued 2026-06-08, 535.0 ac "
                 "disturbance, 1022 Ginger Ridge Rd, Manchester) names **Derek Harmon / Buck "
@@ -4554,6 +4557,58 @@ _WEST_UNION = SiteProfile(
                 "gage answers the wrong question for this facility (see the register)."
             ),
             cooling_model_source="reference",
+        ),
+        SiteFacility(
+            name="J. M. Stuart Station",
+            key="stuart-station",
+            kind=FacilityKind.STEAM_ELECTRIC_STATION,
+            facility_type="coal-fired steam-electric generating station",
+            disclosure_citation="[verified] Ohio EPA OH0004316 renewal fact sheet, pp. 7-8.",
+            status=FacilityLifecycle.DECOMMISSIONED,
+            status_reached=FacilityLifecycle.OPERATING,
+            status_citation=(
+                "[verified] Ohio EPA, 2019 SO₂ annual emissions report, p. 15, Table 9 discussion. "
+                "All coal boilers at Stuart and Killen had permanently shut down by June 1, 2018. "
+                "Ohio EPA's 2011 NPDES fact sheet (OH0004316, pp. 7-9) describes an Ohio River "
+                "intake and once-through cooling discharges to Little Threemile Creek."
+            ),
+            station=SteamElectricStation(
+                classification="coal-fired steam-electric generating station",
+                classification_citation="[verified] Ohio EPA OH0004316 fact sheet, p. 8.",
+                record_relpath="oepa/west-union/OH0004316.station.yaml",
+                record_citation="[verified] Ohio EPA 2011 NPDES renewal fact sheet, pp. 1, 7-9.",
+                npdes_permits=("OH0004316",),
+                npdes_citation="[verified] Ohio EPA 2011 fact sheet, p. 1, application number.",
+            ),
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation="Historical station water use falls outside the campus cooling model.",
+        ),
+        SiteFacility(
+            name="Killen Station",
+            key="killen-station",
+            kind=FacilityKind.STEAM_ELECTRIC_STATION,
+            facility_type="coal-fired steam electric generating plant",
+            disclosure_citation="[verified] Ohio EPA OH0060046 renewal fact sheet, p. 7.",
+            status=FacilityLifecycle.DECOMMISSIONED,
+            status_reached=FacilityLifecycle.OPERATING,
+            status_citation=(
+                "[verified] Ohio EPA, 2019 SO₂ annual emissions report, p. 15, Table 9 discussion. "
+                "All coal boilers at Stuart and Killen had permanently shut down by June 1, 2018. "
+                "Ohio EPA's 2019 NPDES fact sheet (OH0060046, p. 7) reports idle intakes "
+                "and residual flows to the ash pond after generation ended in May 2018."
+            ),
+            station=SteamElectricStation(
+                classification="coal-fired steam electric generating plant",
+                classification_citation="[verified] Ohio EPA OH0060046 fact sheet, p. 7.",
+                record_relpath="oepa/west-union/OH0060046.station.yaml",
+                record_citation="[verified] Ohio EPA 2019 NPDES renewal fact sheet, pp. 1, 7.",
+                npdes_permits=("OH0060046",),
+                npdes_citation="[verified] Ohio EPA 2019 fact sheet, p. 1, application number.",
+            ),
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation="Historical station water use falls outside the campus cooling model.",
         ),
     ),
     serving_utility_citation=(  # [reference] not corpus

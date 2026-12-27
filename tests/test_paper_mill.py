@@ -164,6 +164,7 @@ def test_the_campus_only_list_covers_every_sizing_field_on_the_model() -> None:
         "kind",
         "installation",
         "mill",
+        "station",
         "operator",
         "operator_citation",
         "footprint_relpath",

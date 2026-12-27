@@ -208,6 +208,9 @@ class FacilityKind(StrEnum):
     exactly as an installation is. A mill has no IT load, and the river water it takes in is
     process water, not cooling makeup, so no campus model has anything of its to size.
 
+    A steam electric station carries its NPDES identity in the station block. Its historical
+    intake and discharges stay in the record even after generation ends.
+
     This is a **kind**, not a grade: an installation is graded on the same documentary-depth
     rule as a campus (:attr:`SiteFacility.is_instrument_grounded`) — a filed federal instrument
     (a CERCLA §120 Federal Facility Agreement) grounds it the way an air permit grounds Lima,
@@ -216,6 +219,7 @@ class FacilityKind(StrEnum):
 
     DATA_CENTER = "data_center"  # the network's default subject (every campus)
     FEDERAL_INSTALLATION = "federal_installation"  # a federal enclave (WPAFB)
+    STEAM_ELECTRIC_STATION = "steam_electric_station"
     PAPER_MILL = "paper_mill"  # a paper mill grounded by its own discharge permit (Defiance)
 
 
@@ -445,7 +449,51 @@ class FederalInstallation(BaseModel):
         return self
 
 
-class PaperMill(BaseModel):
+class _IndustrialFacility(BaseModel):
+    """An industrial facility and the instrument documenting its water record."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    # What the instrument calls the facility, as printed (a SIC or NAICS line, or the body's own
+    # description), and where. This grounds the facility kind.
+    classification: str
+    classification_citation: str
+
+    # --- The grounding instrument ---------------------------------------------
+    # The committed extraction the facility's documented water facts are READ from (relative to
+    # ``settings.extracted_dir``): the permit or fact sheet. Its provenance class is the
+    # facility's instrument grounding (:attr:`SiteFacility.is_instrument_grounded`).
+    record_relpath: str
+    record_citation: str
+    record_source: Literal["document", "connector", "reference", "assumption"] = "document"
+
+    # --- Wastewater identity --------------------------------------------------
+    # The facility's own NPDES permits, by the federal id. Empty = ``[open]``, never "no discharge".
+    npdes_permits: tuple[str, ...] = ()
+    npdes_citation: str | None = None
+
+    @model_validator(mode="after")
+    def _citations_present(self) -> _IndustrialFacility:
+        for name in (
+            "classification",
+            "classification_citation",
+            "record_relpath",
+            "record_citation",
+        ):
+            if not getattr(self, name).strip():
+                raise ValueError(
+                    f"{name} is empty — {type(self).__name__} is named and grounded by an instrument, "
+                    f"and each of the four says which one"
+                )
+        if bool(self.npdes_permits) != (self.npdes_citation is not None):
+            raise ValueError(
+                "npdes_permits and npdes_citation must be set together (or both left empty/None "
+                "— the facility's outfalls are [open], which is not the same as 'no discharge')"
+            )
+        return self
+
+
+class PaperMill(_IndustrialFacility):
     """A paper mill's identity on the public record (#2418).
 
     The block a :class:`SiteFacility` of kind ``paper_mill`` carries in place of the data-center
@@ -461,45 +509,9 @@ class PaperMill(BaseModel):
     this kind: it stays off the profile until an instrument is held.
     """
 
-    model_config = ConfigDict(extra="forbid", frozen=True)
 
-    # What the instrument calls the facility, as printed (a SIC or NAICS line, or the body's own
-    # description), and where. This is the basis for `kind=paper_mill`.
-    classification: str
-    classification_citation: str
-
-    # --- The grounding instrument ---------------------------------------------
-    # The committed extraction the mill's documented water facts are READ from (relative to
-    # ``settings.extracted_dir``): the issued discharge permit. Its provenance class is the
-    # facility's instrument grounding (:attr:`SiteFacility.is_instrument_grounded`).
-    record_relpath: str
-    record_citation: str
-    record_source: Literal["document", "connector", "reference", "assumption"] = "document"
-
-    # --- Wastewater identity --------------------------------------------------
-    # The mill's own NPDES permits, by the federal id. Empty = ``[open]``, never "no discharge".
-    npdes_permits: tuple[str, ...] = ()
-    npdes_citation: str | None = None
-
-    @model_validator(mode="after")
-    def _citations_present(self) -> PaperMill:
-        for name in (
-            "classification",
-            "classification_citation",
-            "record_relpath",
-            "record_citation",
-        ):
-            if not getattr(self, name).strip():
-                raise ValueError(
-                    f"{name} is empty — a paper_mill is named and grounded by an instrument, "
-                    f"and each of the four says which one"
-                )
-        if bool(self.npdes_permits) != (self.npdes_citation is not None):
-            raise ValueError(
-                "npdes_permits and npdes_citation must be set together (or both left empty/None "
-                "— the mill's outfalls are [open], which is not the same as 'no discharge')"
-            )
-        return self
+class SteamElectricStation(_IndustrialFacility):
+    """A steam electric generating station documented by its NPDES record."""
 
 
 class SiteFacility(BaseModel):
@@ -567,6 +579,7 @@ class SiteFacility(BaseModel):
     installation: FederalInstallation | None = None
     # The ``paper_mill`` block (#2418). Set exactly when ``kind`` is ``paper_mill``.
     mill: PaperMill | None = None
+    station: SteamElectricStation | None = None
     operator: str | None = None
     operator_citation: str | None = None
     end_use: DcEndUse | None = None
@@ -746,6 +759,7 @@ class SiteFacility(BaseModel):
         """
         blocks: tuple[tuple[FacilityKind, str, object], ...] = (
             (FacilityKind.FEDERAL_INSTALLATION, "installation", self.installation),
+            (FacilityKind.STEAM_ELECTRIC_STATION, "station", self.station),
             (FacilityKind.PAPER_MILL, "mill", self.mill),
         )
         for kind, field_name, block in blocks:
@@ -790,8 +804,7 @@ class SiteFacility(BaseModel):
                 "an installation's load lives in installation.load_mw (or stays [open]), and "
                 "its water in the record at installation.record_relpath"
                 if self.kind is FacilityKind.FEDERAL_INSTALLATION
-                else "a mill has no IT load, and what its permit states about its water is in "
-                "the record at mill.record_relpath"
+                else "the facility's water use belongs in its own industrial record"
             )
             raise ValueError(
                 f"a {kind_name} facility carries no data-center dimensions; got {set_fields} — {where}"
@@ -1092,7 +1105,7 @@ class SiteFacility(BaseModel):
         A **paper mill** (#2418) is graded the same way, on the record its block points at: an
         issued discharge permit, committed and extracted.
         """
-        block = self.installation or self.mill
+        block = self.installation or self.mill or self.station
         if block is not None:
             return block.record_source in ("document", "connector")
         return self.it_load_grounding in (
