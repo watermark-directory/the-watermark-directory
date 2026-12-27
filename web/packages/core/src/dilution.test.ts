@@ -142,4 +142,26 @@ describe("the discharge finding — the river is already effluent ([verified])",
     expect(discharge.effluentPct).toBe(93);
     expect(discharge.rows).toHaveLength(3);
   });
+
+  it("counts a stream once when two plants discharge to it", async () => {
+    const lima = assim("Lima WWTP", "Ottawa River", 28.6229, 0.2);
+    const two = {
+      ...BUILDOUT,
+      campus_routed_discharge: null,
+      assimilative: [...BUILDOUT.assimilative, lima],
+    };
+    const { buildDilution } = await loadDilution(makeBundle([two]));
+    const { discharge } = buildDilution();
+    expect(discharge.rows).toHaveLength(4); // both plants keep their row
+    expect(discharge.wwtpCfs).toBeCloseTo(37.44, 2); // and both discharges count
+    expect(discharge.naturalCfs).toBeCloseTo(1.01, 2); // the Ottawa's 0.20 cfs does not count twice
+    expect(discharge.effluentPct).toBe(97);
+  });
+
+  it("takes the larger flow when a stream is cited at two", async () => {
+    const lower = assim("Lima WWTP", "Ottawa River", 28.6229, 0.5);
+    const two = { ...BUILDOUT, assimilative: [...BUILDOUT.assimilative, lower] };
+    const { buildDilution } = await loadDilution(makeBundle([two]));
+    expect(buildDilution().discharge.naturalCfs).toBeCloseTo(1.31, 2); // 0.5 + 0.03 + 0.78
+  });
 });
