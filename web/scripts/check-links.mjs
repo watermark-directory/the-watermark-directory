@@ -2,15 +2,21 @@
 // crawls output links, so an emitted href that 404s — e.g. a deep-link into a
 // bundle-gated route that isn't generated in the CI sites build — passes
 // CI silently. This walks the built `dist/`, collects every emitted internal
-// (root-relative) href/src, and asserts each resolves to a generated page or a
-// static asset. Exits non-zero on any unresolved link.
+// href/src, and asserts each resolves to a generated page or a static asset. Exits
+// non-zero on any unresolved link.
+//
+// A document-relative href is resolved the way a browser does it, against the URL its page
+// is SERVED at (`…/study/fiscal/`, trailing slash and all). They were skipped until #2516, on
+// the assumption that Astro only emits root-relative ones; authored prose does not, and two
+// dead links between study chapters shipped through a green check.
 //
 // Run after `astro build`:  node scripts/check-links.mjs  (npm run check:links)
 
 import { readdirSync, statSync, readFileSync, existsSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 
-const DIST = "dist";
+// Overridable so the guard can be watched failing on a synthetic tree (checkLinks.test.ts).
+const DIST = process.env.CHECK_LINKS_DIST || "dist";
 // Astro emits files at the dist root and prefixes hrefs with `base`; strip it
 // back off before resolving against the on-disk tree.
 const BASE = (process.env.BASE_PATH || "").replace(/\/+$/, "");
@@ -87,19 +93,29 @@ function decodeEntities(s) {
     .replace(/&amp;/g, "&");
 }
 
+/** The URL path a built file is served at: `a/index.html` → `/a/`, `404.html` → `/404`. */
+function servedPath(from) {
+  return `${BASE}/${from.split(sep).map(encodeURIComponent).join("/")}`.replace(/(?:index)?\.html$/, "");
+}
+
 for (const file of htmlFiles(DIST)) {
-  const html = readFileSync(file, "utf8");
+  // A script's body is code, not markup: an `href="${…}"` in a template literal is no link.
+  const html = readFileSync(file, "utf8").replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, "$1");
   const from = relative(DIST, file);
   for (const m of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
     const raw = decodeEntities(m[1].trim());
     if (!raw || EXTERNAL.test(raw) || raw.startsWith("//")) continue; // external / anchor-only
-    if (!raw.startsWith("/")) continue; // document-relative — Astro emits root-relative; skip
     if (raw.startsWith("/api/")) continue; // runtime Pages Function route, not a static file
-    const target = raw.split(/[?#]/)[0];
-    if (!target || target === "/") continue;
+    const written = raw.split(/[?#]/)[0];
+    if (!written || written === "/") continue;
+    const target = written.startsWith("/")
+      ? written
+      : new URL(written, `http://site${servedPath(from)}`).pathname;
     if (!resolves(target)) {
-      if (!broken.has(target)) broken.set(target, new Set());
-      broken.get(target).add(from);
+      // Name a relative link as it was written too: the resolved path is not in any source file.
+      const label = target === written ? target : `${target} (written "${written}")`;
+      if (!broken.has(label)) broken.set(label, new Set());
+      broken.get(label).add(from);
     }
   }
 }

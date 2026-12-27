@@ -49,6 +49,13 @@ base-aware: Lima routes get the `/bosc` prefix, network-global ones don't), keep
 `docs/**` source canonical. After a base/`LINK_MAP` change, clear
 `node_modules/.astro` (Astro caches markdown rehype output there).
 
+## Links in authored prose
+
+In a study note, link a sibling chapter as `./<chapter-id>`: `rehype-study-links.ts` resolves it
+to the chapter's route, and an id that is not in `STUDY_CHAPTERS` **fails `astro build`** (#2516).
+Everywhere else write a root-relative href. A page is served with a trailing slash, so a relative
+one resolves inside the page it sits on; `check:links` follows them and fails on a dead one.
+
 ## Readiness on the frontend
 
 The readiness block is computed in Python at every `watermark export`; the domain model is
