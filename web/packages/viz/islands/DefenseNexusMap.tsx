@@ -175,7 +175,8 @@ export default function DefenseNexusMap({ data }: { data: DefenseNexusData }): J
           <Map mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json" />
         </DeckGL>
 
-        <div className="deck-controls dn-controls">
+        <details open className="deck-controls dn-controls">
+          <summary>Map layers</summary>
           <strong>Basemap</strong>
           {(["imagery", "street"] as const).map((k) => (
             <label key={k}>
@@ -194,7 +195,7 @@ export default function DefenseNexusMap({ data }: { data: DefenseNexusData }): J
               <span className="dn-rule" /> measured gap
             </span>
           </div>
-        </div>
+        </details>
       </div>
 
       <div className="dn-tabs" role="group" aria-label="The three confirmed facts">

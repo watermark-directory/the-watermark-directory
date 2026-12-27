@@ -60,12 +60,7 @@ describe("network locator map, against the registry (#2034)", () => {
     }
   });
 
-  /**
-   * The schematic's accountability. The divide is traced to the county, not the ridge — so rather
-   * than assert its vertices, assert what it must never do: contradict the registry drawn beside
-   * it. Every Lake Erie-draining site belongs north of the line, every Ohio River-draining site
-   * south of it.
-   */
+  // Compare the generalized USGS divide with the sites' registered drainages.
   it("draws the divide so no site falls on the wrong side of its own drainage", () => {
     const wrong: string[] = [];
     const unchecked: string[] = [];
@@ -153,6 +148,22 @@ describe("registration — every marker lands in the state it is filed under", (
  */
 describe("map filter facets (#2038)", () => {
   const facets = networkMapFacets(model);
+
+  it("fits each selectable basin's closed outline and town markers", () => {
+    for (const { value, view } of facets[0].options) {
+      const outlines = model.basins.filter((b) => b.slug === value);
+      expect(outlines, value).toHaveLength(1);
+      expect(outlines[0].d.endsWith(" Z")).toBe(true);
+      expect(view, value).toBeDefined();
+      const { x, y, zoom } = view!;
+      expect(zoom).toBeGreaterThan(1);
+      const extent = (p: { x: number; y: number }) =>
+        Math.max(Math.abs(p.x / model.width - x), Math.abs(p.y / model.height - y)) * zoom;
+      expect(Math.max(...outlines[0].points.map(extent)), value).toBeLessThanOrEqual(0.43);
+      const towns = model.markers.filter((m) => m.basinMajor === value);
+      expect(Math.max(...towns.map(extent)), value).toBeLessThanOrEqual(0.37);
+    }
+  });
 
   it("offers exactly the three axes the markers carry data attributes for", () => {
     expect(facets.map((f) => f.key)).toEqual(["basin", "divide", "phase"]);

@@ -1,0 +1,247 @@
+---
+import MapZoom from "./MapZoom.astro";
+import RiverLabels from "./RiverLabels.astro";
+import { buildMaumeeMap } from "@watermark/charts/networkMap";
+import { withBase } from "@watermark/core/site";
+import { PHASE_INK, type DischargeRow } from "~/lib/basin";
+import { networkMapRows } from "~/lib/networkMap";
+
+interface Props {
+  outfalls: DischargeRow[];
+}
+const { outfalls } = Astro.props;
+const screened = new Set(outfalls.filter((o) => o.evidence === "verified").map((o) => o.slug));
+const map = buildMaumeeMap(networkMapRows());
+const phases = [...new Set(map.markers.map((m) => m.status))];
+const bar = (map.scale * 20) / 69;
+// One native radio per river. The highlighted path always includes its downstream reaches.
+const courseCss = map.rivers
+  .map((_, i) => `.basin-map-grid:has(#river-${i}:checked) [data-course="${i}"]{display:block}`)
+  .join("\n");
+---
+
+<figure class="basin-map-grid">
+  <style is:inline set:html={courseCss} />
+  <div class="basin-sheet">
+    <MapZoom width={800} height={map.height}>
+    <div class="basin-scroll">
+      <svg viewBox={map.viewBox} role="group" aria-label="Maumee basin rivers, subbasins and towns">
+        <defs>
+          <pattern id="basin-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+            <path d="M0 50 V0 H50" stroke="#627c73" stroke-opacity=".18" fill="none" />
+          </pattern>
+          <pattern id="basin-waves" width="18" height="6" patternUnits="userSpaceOnUse">
+            <rect width="18" height="6" fill="var(--map-lake)" />
+            <path d="M0 3 Q4.5 0 9 3 T18 3" fill="none" stroke="white" stroke-opacity=".55" />
+          </pattern>
+        </defs>
+        <g aria-hidden="true">
+          <rect width="100%" height="100%" fill="url(#basin-grid)" />
+          <path d={map.lake} fill="url(#basin-waves)" />
+          {map.subbasins.map((region) => (
+            <path d={region.d} class="unit" data-huc={region.huc8}>
+              <title>{region.name} · HUC {region.huc8}</title>
+            </path>
+          ))}
+          <path d={map.borders} class="borders" />
+          <path d={map.streams} class="streams" />
+          {map.rivers.map((river) => (
+            <path d={river.d} class="channel" data-river={river.name}><title>{river.name}</title></path>
+          ))}
+          {map.rivers.map((river, i) => (
+            <g class="trace" data-course={i}>
+              <path d={river.course} class="trace-edge" />
+              <path d={river.course} class="trace-line" />
+              <path d={river.course} class="trace-flow" />
+            </g>
+          ))}
+          <g text-anchor="middle">
+            <text data-map-label class="region" x="183" y="139">MICHIGAN</text>
+            <text data-map-label class="region" x="61" y="316" transform="rotate(-90 61 316)">INDIANA</text>
+            <text data-map-label class="region" x="689" y="635">OHIO</text>
+            <text data-map-label class="water lake" x="738" y="135">Lake Erie</text>
+            <RiverLabels prefix="basin" rivers={map.rivers} />
+            <g data-overview transform="translate(48 55)" fill="var(--ink)">
+              <text y="-16" class="north">N</text>
+              <path d="M0 -10 L-10 22 L0 15 L10 22 Z" fill="var(--bone-raised)" stroke="currentColor" stroke-width="1.5" />
+              <path d="M0 -10 L-10 22 L0 15 Z" />
+            </g>
+          </g>
+          <g data-overview class="scale" transform={`translate(32 ${map.height - 32})`}>
+            <text y="-7">0</text>
+            <text x={bar} y="-7" text-anchor="end">20 mi</text>
+            <rect width={bar} height="5" fill="var(--bone-raised)" stroke="currentColor" />
+            <rect width={bar / 2} height="5" />
+          </g>
+        </g>
+        {map.markers.map((m) => (
+          <g transform={`translate(${m.x} ${m.y})`}>
+            <a href={withBase(m.href)} class="pin" aria-label={`${m.place}, ${m.status}${screened.has(m.slug) ? ", dilution screen on record" : ""}`}>
+              <circle r="16" fill={PHASE_INK[m.status]} fill-opacity=".2" />
+              <circle r="9" fill={PHASE_INK[m.status]} stroke="var(--bone-raised)" stroke-width="3" />
+              <text text-anchor="middle" y="-18" class="town">{m.place}</text>
+              {screened.has(m.slug) && <path d="M0 13 l6 6 -6 6 -6 -6 Z" fill="var(--forest)" stroke="var(--bone-raised)" stroke-width="1.5" />}
+            </a>
+          </g>
+        ))}
+      </svg>
+    </div>
+    </MapZoom>
+    <div class="map-key">
+      {phases.map((phase) => <span><i style={`background:${PHASE_INK[phase]}`}></i>{phase}</span>)}
+      {screened.size > 0 && <span><i class="diamond"></i>Dilution screen on record</span>}
+      <span><i class="swatch"></i>Subbasin boundary</span>
+    </div>
+  </div>
+  <fieldset class="river-list">
+    <legend>Follow a river</legend>
+    <p>Choose a river to trace its path to Lake Erie.</p>
+    <label><input type="radio" name="river" checked />All waterways</label>
+    {map.rivers.map((river, i) => (
+      <label>
+        <input type="radio" name="river" id={`river-${i}`} />
+        {river.name}
+        <span>→ {river.into ?? "Lake Erie"}</span>
+      </label>
+    ))}
+    <div class="course-key">
+      <span>Downstream route</span>
+      <strong class="all">Maumee → Lake Erie</strong>
+      {map.rivers.map((river, i) => <strong data-course={i}>{river.names.join(" → ")}</strong>)}
+    </div>
+  </fieldset>
+  <figcaption>
+    <b>{map.markers.length} towns · {map.subbasins.length} subbasins</b>
+    <span>Markers show towns. A diamond indicates a screened outfall in the town’s record.</span>
+    <span>Generalized from USGS hydrography and watershed boundaries (HUC-8). Selected streams shown.</span>
+    {map.unplaced.length > 0 && <span>Without coordinates: {map.unplaced.map((m) => m.place).join(", ")}</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .basin-map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    margin: 0;
+    border: 1px solid var(--ink);
+    background: var(--bone-raised);
+  }
+  .basin-sheet { min-width: 0; }
+  .basin-scroll { container-type: inline-size; background: #f1f1e7; }
+  .basin-scroll svg { width: 100%; display: block; }
+  .unit { stroke: #52796e; stroke-width: 1.1; stroke-linejoin: round; fill: #b6d9cc; }
+  .unit[data-huc="04100004"] { fill: #dce5c9; }
+  .unit[data-huc="04100005"] { fill: #93c3bb; }
+  .unit[data-huc="04100006"] { fill: #c9dfbf; }
+  .unit[data-huc="04100007"] { fill: #c1ded4; }
+  .unit[data-huc="04100008"] { fill: #dee7c8; }
+  .unit[data-huc="04100009"] { fill: #a0d2cd; }
+  .borders { stroke: #506359; stroke-opacity: .65; stroke-width: 1; stroke-dasharray: 5 5; fill: none; }
+  .streams, .channel, .trace {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .streams { stroke: #5793a8; stroke-width: 1.1; opacity: .7; }
+  .channel { stroke: #247b9b; stroke-width: 2.6; }
+  .channel[data-river="Maumee"] { stroke: #125c83; stroke-width: 4.5; }
+  .trace, .course-key [data-course] { display: none; }
+  .trace-edge { stroke: white; stroke-width: 8; }
+  .trace-line { stroke: #004f83; stroke-width: 5.5; }
+  .trace-flow { stroke: #8bebff; stroke-width: 2; stroke-dasharray: 4 16; }
+  @media (prefers-reduced-motion: no-preference) {
+    .trace-flow { animation: flow 1.2s linear infinite; }
+  }
+  @keyframes flow { to { stroke-dashoffset: -20; } }
+  .region, .north, .scale { font: 600 13px var(--font-mono); fill: var(--ink-muted); }
+  .region { letter-spacing: .2em; }
+  .north { font-size: 16px; }
+  .town, .water {
+    paint-order: stroke;
+    stroke: var(--bone-raised);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+    fill: var(--ink);
+    font: 700 17px var(--font-sans);
+  }
+  .water { font: italic 600 16px Georgia, serif; fill: #124e68; stroke: #f6fbf0cc; pointer-events: none; }
+  .lake { font-size: calc(19px * var(--map-k, 1)); stroke: none; }
+  .pin:is(:hover, :focus-visible) .town { fill: var(--forest); text-decoration: underline; }
+  .map-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1.2rem;
+    padding: 1rem;
+    font-size: var(--fs-caption-rel);
+    color: var(--ink-muted);
+    border-top: 1px solid var(--line-2);
+  }
+  .map-key span { display: flex; gap: .5rem; align-items: center; }
+  .map-key span:has(i[style]) { text-transform: capitalize; }
+  .map-key i { width: 11px; height: 11px; clip-path: circle(); }
+  .map-key .diamond { background: var(--forest); transform: rotate(45deg) scale(.8); clip-path: none; }
+  .map-key .swatch { border: 1px solid #52796e; background: #c1ded4; clip-path: none; width: 16px; }
+  .river-list {
+    padding: 1.2rem;
+    margin: 0;
+    min-width: 0;
+    border: 0;
+    border-left: 1px solid var(--ink);
+  }
+  .river-list legend { float: left; padding: 0; font-size: var(--fs-h3-rel); font-weight: 700; }
+  .river-list p {
+    clear: both;
+    color: var(--ink-muted);
+    margin: 0 0 1rem;
+    padding-top: .35rem;
+    font-size: var(--fs-meta-rel);
+    line-height: 1.45;
+  }
+  .river-list label {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+    min-height: 2.5rem;
+    border-top: 1px solid var(--line-hair);
+    cursor: pointer;
+    font-size: var(--fs-meta-rel);
+    font-weight: 600;
+    padding: .45rem;
+  }
+  .river-list label:hover { background: var(--bone-sunk); }
+  .river-list label:has(:checked) { color: #124e68; background: #daedee; }
+  .river-list input { margin: 0; accent-color: #126485; }
+  .river-list label span { margin-left: auto; color: var(--ink-muted); font-weight: 400; font-size: var(--fs-caption-rel); }
+  .course-key { margin-top: 1.25rem; padding: 1rem; background: #163f46; color: white; }
+  .course-key span { font: 500 var(--fs-micro-rel) var(--bosc-mono); text-transform: uppercase; letter-spacing: .08em; color: #b4dedf; }
+  .course-key strong { display: block; margin-top: .4rem; line-height: 1.6; font-size: var(--fs-sm-rel); }
+  .river-list:has(input[id]:checked) .all { display: none; }
+  figcaption {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem .8rem;
+    padding: .8rem 1rem;
+    line-height: 1.5;
+    background: var(--bone-sunk);
+    border-top: 1px solid var(--line-2);
+    font-size: var(--fs-caption-rel);
+    color: var(--ink-muted);
+  }
+  figcaption b { color: var(--ink); }
+  .region { font-size: calc(13px * var(--map-k, 1)); }
+  .pin { transform: scale(var(--map-k, 1)); }
+  .streams, .channel, .trace path, .unit, .borders { vector-effect: non-scaling-stroke; }
+  @media (max-width: 1040px) {
+    .basin-map-grid { grid-template-columns: minmax(0, 1fr); }
+    .river-list { border-left: 0; border-top: 1px solid var(--ink); }
+    .river-list label { min-height: 2.25rem; }
+  }
+  @media (max-width: 700px) {
+    .basin-map-grid { margin-inline: -1rem; border-inline: none; }
+  }
+  @container (max-width: 560px) {
+    .town { font-size: 21px; }
+  }
+</style>

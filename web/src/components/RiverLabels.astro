@@ -1,0 +1,72 @@
+---
+import { type MapPath, riverGuide } from "@watermark/charts/networkMap";
+
+interface Props {
+  prefix: string;
+  rivers: readonly (MapPath & { name: string })[];
+}
+const { prefix, rivers } = Astro.props;
+
+// Choose a legible reach by its fractional distances along the flowline.
+// The optional fourth entry places the name on the opposite bank.
+// Keep the narrower gap along the Auglaize where the Ottawa runs alongside.
+type Reach = ["main" | "regional" | "local", number, number, ("below" | "tight")?];
+const reaches: Record<string, Reach> = {
+  Maumee: ["main", 0.05, 0.42],
+  "Great Miami": ["main", 0.27, 0.71],
+  Scioto: ["main", 0.38, 0.58],
+  Muskingum: ["main", 0.22, 0.68],
+  "St. Joseph": ["regional", 0.8, 0.18],
+  "St. Marys": ["regional", 0.78, 0.36, "below"],
+  Auglaize: ["regional", 0.38, 0.66, "tight"],
+  Blanchard: ["regional", 0.74, 0.4],
+  Sandusky: ["regional", 0.62, 0.28],
+  Cuyahoga: ["regional", 0.02, 0.47],
+  Tuscarawas: ["regional", 0.96, 0.52],
+  "Little Miami": ["regional", 0.76, 0.32, "below"],
+  Hocking: ["regional", 0.26, 0.53, "below"],
+  Tiffin: ["local", 0.48, 0, "below"],
+  Ottawa: ["local", 0.3, 0.02, "below"],
+  "Little Auglaize": ["local", 0, 0.63],
+  "Flatrock Creek": ["local", 0.2, 0.94],
+  Portage: ["local", 0.18, 0.66],
+  Mohican: ["local", 0.82, 0.42, "below"],
+  Killbuck: ["local", 0.34, 0.84, "below"],
+};
+---
+
+{rivers.map(({ name, points }, i) => {
+  const guide = reaches[name];
+  if (!guide) return null;
+  const [tier, start, end, bank] = guide;
+  const path = riverGuide(points, start, end, !!bank);
+  const id = `${prefix}-guide-${i}`;
+  return (
+    <Fragment>
+      <defs><path id={id} d={path} /></defs>
+      <text class:list={["river-name", tier]} text-anchor="middle" dy={bank === "tight" ? ".67em" : bank ? "1.13em" : "-.4em"}>
+        <textPath href={`#${id}`} startOffset="50%">{name}</textPath>
+      </text>
+    </Fragment>
+  );
+})}
+
+<style>
+  .river-name {
+    display: none;
+    pointer-events: none;
+    font: italic 500 calc(14px * var(--map-k, 1)) Georgia, serif;
+    letter-spacing: .045em;
+    fill: #145576;
+    paint-order: stroke;
+    stroke: var(--bone-raised);
+    stroke-width: calc(3px * var(--map-k, 1));
+    stroke-linejoin: round;
+  }
+  .main { font-weight: 600; }
+  /* Thresholds use the expanded drawing width, so a phone needs more zoom
+     than a desktop to fit the same names at a readable size. */
+  @container (min-width: 560px) { .main { display: block; } }
+  @container (min-width: 1000px) { .regional { display: block; } }
+  @container (min-width: 1550px) { .local { display: block; } }
+</style>

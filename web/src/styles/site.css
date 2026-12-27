@@ -52,6 +52,11 @@
   --bosc-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --bosc-danger: var(--ev-gap-fg);
 
+  /* Cartography only. Water colours carry no evidence or project status. */
+  --map-lake: #a8d6e2;
+  --map-river: #478baa;
+  --map-paper: #e5e6db;
+
   --rail-w: 15rem;
   --topbar-h: 3.5rem;
 }
@@ -1637,6 +1642,42 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
 }
 .deck-controls strong:first-child { margin-top: 0; }
 .deck-controls label { display: block; cursor: pointer; padding: var(--sp-1) 0; }
+/* Keep the basemap visible behind a collapsible layer list, particularly on phones. */
+details.deck-controls, .deck-controls.imagery-scrubber {
+  background: var(--bone-raised);
+  border: 1px solid var(--bosc-ink);
+  max-height: calc(100% - 7.5rem);
+  max-width: min(18rem, calc(100% - 24px));
+  accent-color: var(--bosc-forest);
+  overscroll-behavior: contain;
+}
+details.deck-controls { padding: 0; }
+details.deck-controls[open] { width: min(14rem, calc(100% - 24px)); padding-bottom: .6rem; }
+.deck-controls summary {
+  position: sticky;
+  top: 0;
+  background: var(--bosc-ink);
+  color: var(--bone-raised);
+  padding: .6rem .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.deck-controls summary:focus-visible { outline-offset: -3px; outline-color: var(--forest-on-ink); }
+.deck-controls summary::marker { color: var(--forest-on-ink); }
+details.deck-controls :is(strong, .dn-key) { margin-inline: .75rem; }
+details.deck-controls strong, .imagery-scrubber strong { font-family: var(--bosc-mono); color: var(--bosc-muted); }
+details.deck-controls label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-inline: .35rem;
+  padding: .35rem .4rem;
+  min-height: 2rem;
+  line-height: 1.25;
+}
+details.deck-controls label:hover { background: var(--bone-sunk); }
+details.deck-controls label:has(input:checked) { background: var(--forest-tint); color: var(--bosc-forest-dark); }
+details.deck-controls input { margin: 0; flex: none; }
 /* Imagery time-slider scrubber (#72): a wider control bar for the dated aerials. */
 .imagery-scrubber { max-width: 18rem; }
 .imagery-scrubber input[type="range"] { display: block; width: 100%; margin: 0.2rem 0; }
@@ -1646,9 +1687,12 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
   bottom: 12px;
   left: 12px;
   z-index: 2;
-  max-width: 340px;
-  background: rgba(255, 255, 255, 0.98);
-  border: 1px solid var(--td-card-line);
+  max-width: min(340px, calc(100% - 24px));
+  max-height: 55%;
+  overflow: auto;
+  background: var(--bone-raised);
+  border: 1px solid var(--bosc-ink);
+  border-top: 3px solid var(--bosc-forest);
   padding: var(--sp-3) var(--sp-4);
   border-radius: 0;
   font-size: var(--fs-sm);

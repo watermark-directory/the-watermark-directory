@@ -1,0 +1,156 @@
+---
+interface Props {
+  width: number;
+  height: number;
+  enabled?: boolean;
+}
+const { width, height, enabled = true } = Astro.props;
+---
+
+<div class="map-frame" style={`--aspect:${width} / ${height}`}>
+  {enabled && (
+    <div class="zoom" hidden role="group" aria-label="Map zoom">
+      <button type="button" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+      <button type="button" aria-label="Fit whole map" title="Fit whole map">100%</button>
+      <button type="button" aria-label="Zoom in" title="Zoom in">+</button>
+    </div>
+  )}
+  {enabled && <noscript><label><input type="checkbox" /> Enlarge map</label></noscript>}
+  <div class="map-viewport"><slot /></div>
+</div>
+
+<script>
+  const levels = [1, 1.5, 2, 3, 4, 6];
+  for (const controls of document.querySelectorAll<HTMLElement>(".map-frame .zoom")) {
+    controls.hidden = false;
+    const frame = controls.parentElement!;
+    const viewport = frame.querySelector<HTMLElement>(".map-viewport")!;
+    const surface = viewport.firstElementChild as HTMLElement;
+    const [minus, fit, plus] = controls.querySelectorAll("button");
+    let scale = 1;
+
+    // Enlarge the geography, keeping lettering and town symbols close to their printed size.
+    const designWidth = surface.querySelector("svg")!.viewBox.baseVal.width;
+    new ResizeObserver(() => {
+      surface.style.setProperty("--map-k", String(Math.min(1, designWidth / surface.clientWidth)));
+    }).observe(surface);
+
+    // Suppress fragments of labels along the edges as the reader pans.
+    const edges = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle("clipped", entry.intersectionRatio < 0.99);
+      }
+    }, { root: viewport, threshold: 0.99 });
+    for (const name of surface.querySelectorAll(".river-name, [data-map-label]")) edges.observe(name);
+
+    function zoom(next: number, center?: { x: number; y: number }) {
+      const x = center?.x ?? (viewport.scrollLeft - surface.offsetLeft + viewport.clientWidth / 2) / surface.offsetWidth;
+      const y = center?.y ?? (viewport.scrollTop - surface.offsetTop + viewport.clientHeight / 2) / surface.offsetHeight;
+      scale = next;
+      surface.style.width = `${Math.round(scale * 100)}%`;
+      viewport.classList.toggle("magnified", scale > 1);
+      surface.style.setProperty("--zoom-width", surface.style.width);
+      viewport.scrollLeft = surface.offsetLeft + x * surface.offsetWidth - viewport.clientWidth / 2;
+      viewport.scrollTop = surface.offsetTop + y * surface.offsetHeight - viewport.clientHeight / 2;
+      fit.textContent = surface.style.width;
+      minus.disabled = scale <= 1;
+      plus.disabled = scale >= levels[levels.length - 1];
+    }
+    // Automatic fits can fall between two manual steps.
+    minus.addEventListener("click", () => zoom(levels.findLast((n) => n < scale) ?? 1));
+    fit.addEventListener("click", () => zoom(1));
+    plus.addEventListener("click", () => zoom(levels.find((n) => n > scale) ?? scale));
+
+    const form = frame.closest("figure")?.querySelector("form");
+    const basins = form?.querySelector('[data-axis="basin"]');
+    function fitBasin() {
+      const data = basins?.querySelector<HTMLInputElement>("input:checked")?.dataset.view;
+      if (!data) return zoom(1);
+      const view = JSON.parse(data);
+      zoom(view.zoom, view);
+    }
+    basins?.addEventListener("change", fitBasin);
+    if (basins) fitBasin();
+    form?.addEventListener("reset", () => zoom(1));
+
+    // Native scrolling handles touch, trackpads and arrow keys. Also allow mouse dragging
+    // on the background, leaving links and their focus/preview behaviour untouched.
+    viewport.addEventListener("pointerdown", (event) => {
+      if (scale <= 1 || event.pointerType !== "mouse" || event.button !== 0 || (event.target as Element).closest("a")) return;
+      event.preventDefault();
+      const x = event.clientX + viewport.scrollLeft;
+      const y = event.clientY + viewport.scrollTop;
+      viewport.onpointermove = (move) => {
+        // A click belongs to the basin. Once a drag starts, capture the
+        // release on the viewport so it cannot activate the shape below.
+        if (!viewport.hasPointerCapture(event.pointerId)) {
+          if (Math.hypot(move.clientX - event.clientX, move.clientY - event.clientY) < 5) return;
+          viewport.setPointerCapture(event.pointerId);
+        }
+        viewport.scrollLeft = x - move.clientX;
+        viewport.scrollTop = y - move.clientY;
+      };
+    });
+    const endPan = () => { viewport.onpointermove = null; };
+    viewport.addEventListener("pointerup", endPan);
+    viewport.addEventListener("pointercancel", endPan);
+    viewport.addEventListener("pointerleave", endPan);
+    viewport.addEventListener("lostpointercapture", endPan);
+  }
+</script>
+
+<style>
+  .map-frame { position: relative; }
+  .map-viewport { position: relative; aspect-ratio: var(--aspect); width: 100%; overflow: auto; }
+  .map-viewport :global(.clipped) { visibility: hidden; }
+  .magnified :global([data-overview]) { display: none; }
+  .magnified { cursor: grab; user-select: none; }
+  .magnified:active { cursor: grabbing; }
+  .zoom:not([hidden]) {
+    position: absolute;
+    right: .75rem;
+    top: .75rem;
+    z-index: 3;
+    display: flex;
+    background: var(--bone-raised);
+    border: 1px solid var(--line-2);
+    box-shadow: 0 2px 5px #142f2414;
+  }
+  .zoom button {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font: 500 1.25rem var(--font-sans);
+  }
+  .zoom button:nth-child(2) {
+    min-width: 3.4rem;
+    border-inline: 1px solid var(--line-2);
+    font: 600 .75rem var(--font-mono);
+  }
+  .zoom button:disabled { opacity: .35; cursor: default; }
+  .zoom button:enabled:hover { background: var(--forest-tint); }
+  .zoom button:focus-visible { outline-offset: -3px; }
+  /* Width must settle before we re-center, even with the site's reduced-motion overrides. */
+  .map-viewport > :global(*) { transition-property: none; }
+  @media (max-width: 700px) {
+    .zoom:not([hidden]) {
+      position: static;
+      justify-content: flex-end;
+      border: 0;
+      border-bottom: 1px solid var(--line-2);
+      box-shadow: none;
+    }
+    .zoom::before {
+      content: "Map zoom";
+      margin: auto auto auto .85rem;
+      font: 600 var(--fs-meta-rel) var(--font-sans);
+    }
+    .zoom button { min-width: 2.75rem; min-height: 2.75rem; }
+    .zoom button:first-child { border-left: 1px solid var(--line-2); }
+  }
+  .map-frame:has(input:checked) .map-viewport > :global(*) { width: 200%; }
+</style>

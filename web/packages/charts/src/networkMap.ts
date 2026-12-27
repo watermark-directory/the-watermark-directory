@@ -1,11 +1,8 @@
 /**
  * Network locator-map geometry (#2034, epic #2033) — the projection behind the homepage map.
  *
- * Pure + SSR, in the idiom of its neighbour `charts.ts`: this module owns the *geometry*, the
- * `NetworkMap.astro` component is a thin SVG template over it, and there is **no client JS**.
- * `@watermark/viz` quarantines deck.gl/MapLibre so the otherwise zero-framework site never loads
- * it, and the map's first mount is `/` — a network-global page. A locator does not need pan/zoom,
- * and buying it with several hundred KB of JS on the front door is the wrong trade.
+ * Project sites and local geography at build time. The SVG works without client
+ * scripts. A small DOM enhancer adds marker previews and cluster zoom.
  *
  * ## The projection
  *
@@ -20,18 +17,15 @@
  *
  * ## Why the outline is projected rather than drawn
  *
- * The state border and the continental divide ship below as coarse lat/lon vertex lists and go
+ * The state border, county mesh, rivers and continental divide are lat/lon vertex lists and go
  * through the **same** {@link project} as the markers.
  *
- * This is the point of the module. A hand-drawn SVG path and a projected dot can disagree, and
- * the failure mode is a site rendering visually outside its own state — a map wrong in exactly
- * the way a map must not be. `basin.astro`'s schematic avoids this only by hand-placing its
- * markers too (a `MAP_XY` table keyed by slug), which does not survive 38 sites and does not
- * move when a site is registered. Projecting both through one function makes the whole class of
- * error impossible by construction.
+ * The Maumee basin view uses the same projector with a local frame. Both maps
+ * take their town coordinates from the registry and their river junctions
+ * from the same generalized flowlines.
  *
- * The geometry is still **simplified** — ~40 vertices for a border with thousands, a divide
- * traced to the county rather than the ridge — and every surface that renders it is required to
+ * The geometry is still **simplified** — generalized county and watershed
+ * boundaries — and every surface that renders it is required to
  * caption it as such. Simplified is not the same as misregistered, and only the second one is a
  * defect.
  *
@@ -51,12 +45,15 @@
  *
  * - `clusterRadius` folds nearby **non-open** sites into one numbered square
  *   ({@link NetworkMapCluster}). An open site is never folded — it is the one a reader can enter,
- *   and its badge is the map's at-rest label. Members keep their true `x, y`, so the zoomed view
+ *   and it gets priority when placing labels. Members keep their true `x, y`, so the zoomed view
  *   (the client enhancer) draws them where they really are.
  * - Every marker's `hitHalf` is capped at half its nearest neighbour's Chebyshev distance, so two
  *   click targets can never overlap — a tap opens the site under the finger, not its neighbour.
  */
 import type { DivideKey } from "@watermark/core/placement";
+import ohio from "./ohio.json";
+import watersheds from "./basins.json";
+import maumee from "./maumee.json";
 
 /**
  * The build-phase vocabulary, restated rather than imported.
@@ -82,7 +79,7 @@ export interface MappableSite {
   slug: string;
   /** Display name of the place, e.g. "Lima". */
   place: string;
-  /** Switcher badge — the site's codename, or its three-letter mono. */
+  /** Short label fitted beside the marker. */
   badge: string;
   /** Receiving-water / sub-basin subline, e.g. "Ottawa River · Lima, OH". */
   basin: string;
@@ -111,24 +108,9 @@ export interface NetworkMapMarker extends MappableSite {
   point: { lat: number; lon: number };
   x: number;
   y: number;
-  /**
-   * Where this marker's always-on badge goes — or that it cannot be drawn at all (#2044).
-   *
-   * Only `open` markers carry a badge at rest; the others reveal one on hover, transiently, and
-   * are never placed. Where the network clusters, a default-above badge collides: Sidney's square
-   * sits in Troy-Piqua's label, and at the compact instance's scale that renders as a codename
-   * with a box through it.
-   *
-   * A single "flip it below" pass does NOT converge — it moved Bowling Green's badge straight into
-   * Findlay's. So placement is greedy over a stable order: try above, then below, and if neither
-   * is clear of every marker square and every already-placed label, emit `"none"`.
-   *
-   * `"none"` is the honest terminal state, not a failure. The site keeps its marker, its link, its
-   * tooltip and its accessible name — only the painted codename is withheld, because two codenames
-   * drawn through each other name neither site. Resolved here rather than nudged in CSS because it
-   * depends on where sites actually are, which changes whenever one is registered.
-   */
-  badgePlacement: "above" | "below" | "none";
+  /** The label may be withheld in a dense group. Its link and accessible name remain. */
+  badgePlacement: "above" | "below" | "left" | "right" | "none";
+  badgeBox?: Box;
   /**
    * Half-width of this marker's square click target, in viewBox units: 13, or half the Chebyshev
    * distance to the nearest other marker or cluster centre when that is less, so no two targets
@@ -177,6 +159,10 @@ export interface NetworkMapModel {
   unplaced: readonly MappableSite[];
   /** The Ohio border, closed. */
   outline: MapPath;
+  /** Internal Ohio county lines, as one compound SVG path. */
+  countyLines: string;
+  /** The southern border follows the Ohio River. */
+  ohioRiver: MapPath;
   /** The Michigan/Indiana border west of Ohio — open, because Indiana continues off-frame. */
   frame: MapPath;
   /**
@@ -193,8 +179,10 @@ export interface NetworkMapModel {
   divide: MapPath;
   /** Lake Erie, closed along the frame's top edge — its far shore is off-frame. */
   lake: MapPath;
+  /** USGS watershed groups in the same projection as the site markers. */
+  basins: readonly (MapPath & { slug: string })[];
   /** The major rivers, simplified, each named. Context only: no site is placed against them. */
-  rivers: readonly (MapPath & { name: string })[];
+  rivers: readonly (MapPath & { name: string; basin: string })[];
   /** Clusters, when `clusterRadius` was asked for; empty otherwise. */
   clusters: readonly NetworkMapCluster[];
   /**
@@ -203,7 +191,7 @@ export interface NetworkMapModel {
    */
   stateLabels: readonly { code: string; label: string; x: number; y: number }[];
   bounds: MapBounds;
-  /** Degrees of latitude per SVG unit — lets a caller size a marker in real terms if it wants. */
+  /** SVG units per degree of latitude — lets a caller size a marker in real terms if it wants. */
   scale: number;
 }
 
@@ -232,21 +220,6 @@ export const STANDARD_PARALLEL = 40.2;
 /** Padding inside the viewBox, in SVG units, so edge markers have room for their labels. */
 const PAD = 16;
 
-/*
- * Label-placement geometry, in viewBox units, derived from the glyph rather than guessed.
- *
- * All of it is sized to the COMPACT instance, which is the larger of the two renderings: it hangs
- * a 10px badge at `y − RING − 3` with `RING` = 8, over a marker of half-width 5. Reserving a
- * little more room than the full-size instance needs costs at most a label placed below where it
- * would also have fit above; reserving less would let a codename be drawn through a square.
- */
-const MARKER_HALF = 5.5;
-const BADGE_TEXT_H = 10;
-const BADGE_CHAR_W = 6.2;
-/** Baseline offset from the marker centre, above and below. */
-const BADGE_UP = 11;
-const BADGE_DOWN = 18;
-
 interface Box {
   x0: number;
   x1: number;
@@ -256,103 +229,50 @@ interface Box {
 
 const hits = (a: Box, b: Box): boolean => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 
-const badgeBox = (m: { x: number; badge: string }, baselineY: number): Box => {
-  const halfW = Math.max(12, (m.badge.length * BADGE_CHAR_W) / 2);
-  return { x0: m.x - halfW, x1: m.x + halfW, y0: baselineY - BADGE_TEXT_H, y1: baselineY + 2 };
-};
-
-/**
- * Greedy label placement over the markers that carry an always-on badge.
- *
- * Every marker square is an obstacle from the start — including the ones whose own badges only
- * appear on hover — and each label that lands becomes one too, so no two placed labels can
- * overlap. Order is by `y` then `x`: stable, independent of registry order, and it resolves a
- * vertical cluster top-down the way a reader scans it.
- */
-function placeBadges(markers: NetworkMapMarker[], clusters: readonly NetworkMapCluster[] = []): void {
-  const occupied: Box[] = [
-    ...markers.map((m) => ({
-      x0: m.x - MARKER_HALF,
-      x1: m.x + MARKER_HALF,
-      y0: m.y - MARKER_HALF,
-      y1: m.y + MARKER_HALF,
-    })),
-    // A cluster's numbered square is drawn at its centroid, where no single member sits.
-    ...clusters.map((c) => ({ x0: c.x - c.half, x1: c.x + c.half, y0: c.y - c.half, y1: c.y + c.half })),
-  ];
-
-  for (const m of [...markers].sort((a, b) => a.y - b.y || a.x - b.x)) {
-    // Only `open` markers are labelled at rest; the rest reveal a badge on hover, transiently,
-    // and a transient label is allowed to overlap whatever it lands on.
-    if (!m.open) continue;
-    const above = badgeBox(m, m.y - BADGE_UP);
-    const below = badgeBox(m, m.y + BADGE_DOWN);
-    if (!occupied.some((b) => hits(above, b))) {
-      m.badgePlacement = "above";
-      occupied.push(above);
-    } else if (!occupied.some((b) => hits(below, b))) {
-      m.badgePlacement = "below";
-      occupied.push(below);
-    } else {
-      m.badgePlacement = "none";
+/** Greedy placement, with readable sites first. Use the same boxes for layout and rendering.
+ * Reserve the ink halo as well as the letters and keep every label inside the frame. */
+function placeBadges(
+  markers: NetworkMapMarker[],
+  clusters: readonly NetworkMapCluster[],
+  width: number,
+  height: number,
+): void {
+  const occupied: Box[] = [...markers, ...clusters].map((m) => {
+    const r = "half" in m ? m.half + 1 : m.open ? 8 : 5;
+    return { x0: m.x - r, x1: m.x + r, y0: m.y - r, y1: m.y + r };
+  });
+  const compact = width < 550;
+  const order = [...markers].sort((a, b) => Number(b.open) - Number(a.open) || a.y - b.y || a.x - b.x);
+  for (const m of order) {
+    if (m.clusterId || (compact && !m.open)) continue;
+    const font = compact ? 11 : m.open ? 15 : 13;
+    const w = Math.ceil(m.badge.length * font * 0.55) + 5;
+    const h = font + 3;
+    const gap = m.open ? 9 : 6;
+    const candidates = {
+      above: [m.x - w / 2, m.y - gap - h],
+      below: [m.x - w / 2, m.y + gap],
+      right: [m.x + gap, m.y - h / 2],
+      left: [m.x - gap - w, m.y - h / 2],
+    };
+    for (const side of Object.keys(candidates) as (keyof typeof candidates)[]) {
+      const [x0, y0] = candidates[side];
+      const box = { x0, y0, x1: x0 + w, y1: y0 + h };
+      if (x0 < 6 || y0 < 6 || box.x1 > width - 6 || box.y1 > height - 6) continue;
+      if (occupied.some((other) => hits(box, other))) continue;
+      m.badgePlacement = side;
+      m.badgeBox = box;
+      occupied.push(box);
+      break;
     }
   }
 }
 
 const K = Math.cos((STANDARD_PARALLEL * Math.PI) / 180);
 
-/**
- * The Ohio border, clockwise from the northwest corner — ~40 vertices for a boundary with many
- * thousands. Lake Erie's shore, the Pennsylvania meridian, the Ohio River, and the Indiana line.
- *
- * Coarse on purpose: this is presentational geography at ~1px per 0.01°, and its job is to let a
- * reader place a marker in a state, not to survey one. It is captioned as simplified wherever it
- * renders. See the module note on why it is projected rather than drawn.
- */
-const OHIO: readonly (readonly [number, number])[] = [
-  [41.7, -84.8], // NW corner — the Ohio/Indiana/Michigan tripoint
-  [41.72, -84.35],
-  [41.73, -83.85],
-  [41.73, -83.45], // the Michigan line meets Maumee Bay
-  [41.62, -83.32], // Toledo / the bay shore
-  [41.68, -83.1],
-  [41.6, -82.95], // Port Clinton
-  [41.53, -82.73], // Marblehead
-  [41.44, -82.68], // Sandusky Bay
-  [41.4, -82.5], // Huron
-  [41.42, -82.2], // Lorain
-  [41.49, -81.94],
-  [41.51, -81.7], // Cleveland
-  [41.58, -81.45],
-  [41.75, -81.28], // Fairport Harbor
-  [41.86, -80.95],
-  [41.92, -80.75], // Ashtabula
-  [41.98, -80.52], // Conneaut — the Pennsylvania line meets the lake
-  [41.35, -80.52], // south along the Pennsylvania meridian
-  [40.64, -80.52], // the meridian meets the Ohio River at East Liverpool
-  [40.52, -80.63],
-  [40.16, -80.7], // Steubenville
-  [39.92, -80.75],
-  [39.72, -80.87],
-  [39.55, -81.03],
-  [39.42, -81.45], // Marietta
-  [39.22, -81.72],
-  [39.03, -81.92],
-  [38.85, -82.15], // Gallipolis
-  [38.68, -82.3],
-  [38.42, -82.6], // the southern tip, at the Kentucky/West Virginia meeting
-  [38.6, -82.85],
-  [38.73, -83.0], // Portsmouth
-  [38.63, -83.3],
-  [38.61, -83.65], // the Ohio Brush Creek mouth
-  [38.79, -84.05],
-  [38.92, -84.28],
-  [39.1, -84.51], // Cincinnati
-  [39.1, -84.82], // the Indiana line meets the Ohio River
-  [39.5, -84.81], // north along the Indiana line
-  [40.2, -84.8],
-  [41.0, -84.8],
-];
+// The state, county mesh and shared water edges use the same Census geometry.
+// Source, derivation and license are included in ohio.json.
+const OHIO = [...ohio.north, ...ohio.shore, ...ohio.east, ...ohio.river, ...ohio.west];
 
 /**
  * The Michigan/Indiana border, running west from Ohio's northwest corner to the frame edge.
@@ -368,31 +288,8 @@ const INDIANA_EDGE: readonly (readonly [number, number])[] = [
   [41.76, -85.45],
 ];
 
-/**
- * The Lake Erie / Ohio River continental divide — the network's real organizing geography, and
- * the axis `placement.ts` already sorts every basin along.
- *
- * Traced to the county, not the ridge. Its accountability is the test rather than the vertex
- * list: `networkMap.test.ts` asserts every `erie`-draining site lands north of this line and
- * every `ohio`-draining one south, using each site's own registry basin. A schematic that
- * contradicted the registry it is drawn beside would be worse than no line at all.
- */
-const DIVIDE: readonly (readonly [number, number])[] = [
-  [40.45, -84.8],
-  [40.38, -84.4],
-  [40.3, -84.0],
-  [40.36, -83.7],
-  [40.5, -83.4],
-  [40.68, -83.05],
-  [40.78, -82.7],
-  [40.88, -82.35],
-  [40.97, -82.0],
-  [41.02, -81.75],
-  [41.0, -81.52], // Akron sits astride the divide at the Portage Path; the line passes just south
-  [41.1, -81.15],
-  [41.22, -80.8],
-  [41.32, -80.52],
-];
+/** The Ohio segment of the divide shares the generalized USGS basin edges. */
+const DIVIDE = watersheds.divide;
 
 /**
  * Lake Erie, as a closed polygon: the Ohio shore (the same vertices as {@link OHIO}'s, so the two
@@ -400,93 +297,88 @@ const DIVIDE: readonly (readonly [number, number])[] = [
  * the Michigan shore into Maumee Bay. The far (Ontario) shore is off-frame, so the polygon closes
  * on the frame — "the lake continues", which is true.
  */
-const LAKE_ERIE: readonly (readonly [number, number])[] = [
-  ...OHIO.slice(3, 18), // Maumee Bay → Conneaut, the shared shore
-  [42.03, -80.4], // the frame's top edge, east
-  [42.03, -83.18], // the frame's top edge, west, near the Detroit River mouth
+const LAKE_ERIE = [
+  ...ohio.shore, // Maumee Bay → Conneaut, the shared shore
+  [42.04, -80.36], // the frame's top edge, east
+  [42.04, -83.18], // the frame's top edge, west, near the Detroit River mouth
   [41.9, -83.3], // Monroe, MI
   [41.73, -83.45], // back into Maumee Bay
 ];
 
-/**
- * The major rivers — the network's sites are, after all, watershed points. ~6–8 vertices each,
- * traced town to town; captioned as simplified wherever they render, like the border.
- *
- * `drains` is the side of the continental divide the river belongs to, and the test holds every
- * vertex the divide spans to that side. That is why the Great Miami starts at Sidney and the
- * Scioto at Prospect rather than at their true headwaters: the divide here is traced to the
- * county, and a headwater drawn across it would show a river flowing over a ridge.
- */
-export const RIVERS: readonly {
-  name: string;
-  drains: DivideKey;
-  vertices: readonly (readonly [number, number])[];
-}[] = [
-  {
-    name: "Maumee",
-    drains: "erie",
-    vertices: [
-      [41.08, -85.14], // Fort Wayne — the St. Joseph / St. Marys confluence
-      [41.285, -84.36], // Defiance
-      [41.39, -84.13], // Napoleon
-      [41.41, -83.87], // Grand Rapids
-      [41.5, -83.72], // Waterville
-      [41.56, -83.65], // Maumee / Perrysburg
-      [41.69, -83.47], // the mouth at Toledo
-    ],
-  },
-  {
-    name: "Sandusky",
-    drains: "erie",
-    vertices: [
-      [40.81, -82.98], // Bucyrus
-      [40.83, -83.28], // Upper Sandusky
-      [41.11, -83.18], // Tiffin
-      [41.35, -83.12], // Fremont
-      [41.45, -82.98], // into Sandusky Bay
-    ],
-  },
-  {
-    name: "Great Miami",
-    drains: "ohio",
-    vertices: [
-      [40.28, -84.16], // Sidney
-      [40.15, -84.24], // Piqua
-      [40.04, -84.2], // Troy
-      [39.76, -84.19], // Dayton
-      [39.51, -84.4], // Middletown
-      [39.4, -84.56], // Hamilton
-      [39.11, -84.81], // the Ohio River, west of Cincinnati
-    ],
-  },
-  {
-    name: "Scioto",
-    drains: "ohio",
-    vertices: [
-      [40.45, -83.19], // Prospect
-      [40.1, -83.11], // Dublin
-      [39.96, -83.01], // Columbus
-      [39.6, -82.95], // Circleville
-      [39.33, -82.98], // Chillicothe
-      [39.07, -83.01], // Piketon
-      [38.73, -83.0], // the Ohio River at Portsmouth
-    ],
-  },
-  {
-    name: "Muskingum",
-    drains: "ohio",
-    vertices: [
-      [40.8, -81.52], // Massillon — the Tuscarawas
-      [40.65, -81.45], // Bolivar
-      [40.49, -81.45], // New Philadelphia
-      [40.27, -81.6], // Newcomerstown
-      [40.27, -81.86], // Coshocton — the Muskingum proper begins
-      [39.94, -82.01], // Zanesville
-      [39.65, -81.85], // McConnelsville
-      [39.42, -81.45], // the Ohio River at Marietta
-    ],
-  },
+/** Shared USGS centerlines for the basin and locator, plus other Ohio waterways. */
+const muskingumTributaries = new Set(["Tuscarawas", "Walhonding", "Mohican", "Killbuck"]);
+export const RIVERS = [
+  ...maumee.rivers.map((river) => ({ ...river, drains: "erie", basin: "maumee" })),
+  ...ohio.rivers.map((river) => ({
+    ...river,
+    basin: muskingumTributaries.has(river.name) ? "muskingum" : river.name.toLowerCase().replaceAll(" ", "-"),
+  })),
 ];
+
+/** Every tributary ends at a vertex of its receiving river. Follow only the
+ * downstream portion of that river, keeping one continuous course to Lake Erie. */
+function downstream(start: (typeof maumee.rivers)[number]) {
+  const names = [start.name];
+  const vertices = [...start.vertices];
+  let current = start;
+  while (current.into) {
+    const parent = maumee.rivers.find((r) => r.name === current.into);
+    if (!parent || names.includes(parent.name))
+      throw new Error(`Invalid downstream link for ${current.name}`);
+    const [lat, lon] = vertices[vertices.length - 1];
+    const join = parent.vertices.findIndex(([y, x]) => y === lat && x === lon);
+    if (join < 0) throw new Error(`Disconnected confluence for ${current.name}`);
+    vertices.push(...parent.vertices.slice(join + 1));
+    names.push(parent.name);
+    current = parent;
+  }
+  return { names, vertices };
+}
+
+export function buildMaumeeMap(sites: readonly MappableSite[]) {
+  const width = 800;
+  const bounds = { minLon: -85.56, maxLon: -83.12, minLat: 40.34, maxLat: 42.095 };
+  const { project, height, scale } = projector(bounds, width);
+  const line = (vertices: number[][]) => toPath(vertices, project, false).d;
+  const members = sites.filter((site) => site.basinMajor === "maumee");
+  return {
+    viewBox: `0 0 ${width} ${round(height)}`,
+    scale,
+    height,
+    markers: members.flatMap((site) =>
+      site.point ? [{ ...site, ...project(site.point.lat, site.point.lon) }] : [],
+    ),
+    unplaced: members.filter((site) => !site.point),
+    subbasins: maumee.subbasins.map(({ name, huc8, vertices }) => ({
+      name,
+      huc8,
+      d: toPath(vertices, project, true).d,
+    })),
+    streams: maumee.streams.map(line).join(" "),
+    rivers: maumee.rivers.map((river) => {
+      const route = downstream(river);
+      return {
+        name: river.name,
+        into: river.into,
+        ...toPath(river.vertices, project, false),
+        course: line(route.vertices),
+        names: [...route.names, "Lake Erie"],
+      };
+    }),
+    lake: toPath(
+      LAKE_ERIE,
+      (lat, lon) => {
+        const p = project(lat, lon);
+        return lat === MAP_BOUNDS.maxLat ? { x: p.x, y: 0 } : p;
+      },
+      true,
+    ).d,
+    // State boundaries in the same geographic frame as the larger locator.
+    borders:
+      line([...ohio.west, ...ohio.north, ohio.shore[0]]) +
+      toPath([...INDIANA_EDGE, [41.76, bounds.minLon - 0.1]], project, false).d,
+  };
+}
 
 /** Build-phase depth, most advanced first — a cluster takes its most advanced member's fill. */
 const PHASE_RANK: Record<MapPhase, number> = { live: 0, building: 1, queued: 2, tracking: 3 };
@@ -581,7 +473,7 @@ export function projector(
 const round = (n: number): number => Math.round(n * 100) / 100;
 
 function toPath(
-  vertices: readonly (readonly [number, number])[],
+  vertices: readonly (readonly number[])[],
   project: (lat: number, lon: number) => { x: number; y: number },
   close: boolean,
 ): MapPath {
@@ -616,14 +508,25 @@ export function buildNetworkMap(
       continue;
     }
     const { x, y } = project(s.point.lat, s.point.lon);
-    markers.push({ ...s, point: s.point, x, y, badgePlacement: "above", hitHalf: HIT_HALF_MAX });
+    markers.push({ ...s, point: s.point, x, y, badgePlacement: "none", hitHalf: HIT_HALF_MAX });
   }
 
   const clusters = opts.clusterRadius ? clusterMarkers(markers, opts.clusterRadius) : [];
-  placeBadges(markers, clusters);
+  placeBadges(markers, clusters, width, height);
   sizeHits(markers, clusters);
 
   const divide = toPath(DIVIDE, project, false);
+  // Carry the lake through the projection padding so the edge never reads as a shore.
+  const lake = toPath(
+    LAKE_ERIE,
+    (lat, lon) => {
+      const p = project(lat, lon);
+      return bounds.maxLat === MAP_BOUNDS.maxLat && lat === bounds.maxLat
+        ? { x: lon === MAP_BOUNDS.maxLon ? width : p.x, y: 0 }
+        : p;
+    },
+    true,
+  );
 
   /**
    * Indiana only.
@@ -643,10 +546,13 @@ export function buildNetworkMap(
     markers,
     unplaced,
     outline: toPath(OHIO, project, true),
+    countyLines: ohio.counties.map((line) => toPath(line, project, false).d).join(" "),
+    ohioRiver: toPath(ohio.river, project, false),
     frame: toPath(INDIANA_EDGE, project, false),
     divide,
-    lake: toPath(LAKE_ERIE, project, true),
-    rivers: RIVERS.map((r) => ({ name: r.name, ...toPath(r.vertices, project, false) })),
+    lake,
+    basins: watersheds.basins.map(({ slug, vertices }) => ({ slug, ...toPath(vertices, project, true) })),
+    rivers: RIVERS.map((r) => ({ name: r.name, basin: r.basin, ...toPath(r.vertices, project, false) })),
     clusters,
     stateLabels,
     bounds,
@@ -655,9 +561,87 @@ export function buildNetworkMap(
 }
 
 /**
- * The latitude of the divide at a given longitude, by linear interpolation between its vertices —
- * the predicate behind the drainage test, and the honest way to ask "is this site north or south
- * of the line as drawn" without eyeballing a rendered SVG.
+ * Center and scale as fractions of the unzoomed map. Fit the whole mapped
+ * basin even when a second filter dims some towns. Include town centroids
+ * outside their receiving watershed. Some units extend beyond the map frame.
+ */
+export function basinView(model: NetworkMapModel, basin: string) {
+  const markers = model.markers.filter((m) => m.basinMajor === basin);
+  const outline = model.basins.find((b) => b.slug === basin);
+  const points = [
+    ...markers,
+    ...(outline?.points ?? []),
+    ...model.rivers.filter((r) => r.basin === basin).flatMap((r) => r.points),
+  ];
+  if (!points.length) return undefined;
+  const xs = points.map((p) => p.x / model.width);
+  const ys = points.map((p) => p.y / model.height);
+  const left = Math.min(...xs);
+  const right = Math.max(...xs);
+  const top = Math.min(...ys);
+  const bottom = Math.max(...ys);
+  const x = (left + right) / 2;
+  const y = (top + bottom) / 2;
+  // A boundary needs less breathing room than a marker with a town name.
+  const radius = Math.max(
+    0,
+    ...markers.map((m) => Math.max(Math.abs(m.x / model.width - x), Math.abs(m.y / model.height - y))),
+  );
+  const zoom = Math.max(1, Math.min(4, 0.86 / Math.max(right - left, bottom - top), 0.37 / radius));
+  return { x, y, zoom: Math.floor(zoom * 100) / 100 };
+}
+
+/**
+ * Smooth a chosen reach into a single curve for lettering. Distances along the
+ * projected channel keep the same reach on both maps regardless of resolution.
+ * Reversing the interval lets the text read upright on westward stretches.
+ */
+export function riverGuide(points: MapPath["points"], start: number, end: number, below = false): string {
+  const distance = [0];
+  for (let i = 1; i < points.length; i++) {
+    distance.push(distance[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+  }
+  const length = distance[distance.length - 1];
+  if (!length) return "";
+  const sample = (fraction: number) => {
+    const target = length * fraction;
+    const i = distance.findIndex((d, j) => j > 0 && d >= target && d > distance[j - 1]);
+    const a = points[i - 1];
+    const b = points[i];
+    const f = (target - distance[i - 1]) / (distance[i] - distance[i - 1]);
+    return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+  };
+  const a = sample(start);
+  const b = sample(end);
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const span = Math.hypot(dx, dy);
+  if (!span) return "";
+  // In the local frame the chord is horizontal, and positive height points to
+  // the chosen bank. Fit the bend by least squares, limiting letter rotation.
+  const nx = (below ? -dy : dy) / span;
+  const ny = (below ? dx : -dx) / span;
+  const reach = points.flatMap((p, i) => {
+    const f = distance[i] / length;
+    if (f < Math.min(start, end) || f > Math.max(start, end)) return [];
+    const x = p.x - a.x;
+    const y = p.y - a.y;
+    const t = (x * dx + y * dy) / (span * span);
+    return t > 0 && t < 1 ? [{ height: x * nx + y * ny, weight: 4 * t * (1 - t) }] : [];
+  });
+  const sum = reach.reduce((s, p) => s + p.height * p.weight, 0);
+  const squares = reach.reduce((s, p) => s + p.weight ** 2, 0);
+  const bend = Math.max(-span / 8, Math.min(span / 8, squares ? sum / squares : 0));
+  // Clear the outermost meander. The SVG adds the final gap in font units
+  // so the space between lettering and water stays readable as the map zooms.
+  const shift = Math.max(0, ...reach.map((p) => p.height - bend * p.weight));
+  const point = (t: number, h: number) => `${round(a.x + t * dx + h * nx)},${round(a.y + t * dy + h * ny)}`;
+  return `M${point(0, shift)} Q${point(0.5, shift + 2 * bend)} ${point(1, shift)}`;
+}
+
+/**
+ * Latitude at the first crossing of a meridian, walking the divide west to east.
+ * Some meridians cross more than once where the watershed doubles back.
  *
  * Returns `null` outside the divide's longitude span, where the question has no answer.
  */
