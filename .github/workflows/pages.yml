@@ -135,6 +135,11 @@ jobs:
         with:
           name: site-dist
           path: web/dist
+          # `.well-known/` starts with a dot, and upload-artifact drops hidden paths unless told
+          # not to: production 404'd on both discovery files we advertise (#2517). They are the
+          # only hidden files in web/dist, which gets them from the committed web/public/. Any
+          # other dotfile added there would now be published too.
+          include-hidden-files: true
           retention-days: 1
 
   deploy:
@@ -155,6 +160,18 @@ jobs:
         with:
           name: site-dist
           path: web/dist
+
+      # Stop before anything ships if the hand-off lost a discovery file (#2517). The list is
+      # whatever web/public/.well-known/ commits, so a file added there is covered here and in
+      # the post-deploy check below. An empty or missing directory leaves the glob unexpanded,
+      # which fails too.
+      - name: The discovery files survived the hand-off
+        run: |
+          set -euo pipefail
+          for src in web/public/.well-known/*; do
+            built="web/dist/.well-known/$(basename "$src")"
+            cmp "$src" "$built" || { echo "::error::${built} is missing or differs from ${src}" >&2; exit 1; }
+          done
 
       # Provision Wrangler via mise — the repo's declared mechanism (web/mise.toml [tools]
       # `npm:wrangler = "4"`), the SAME pin the local `dev:stack` uses. It is deliberately
@@ -218,4 +235,29 @@ jobs:
               sleep 15
             done
             [[ -n "$ok" ]] || { echo "::error::${url} is missing a Function secret — see deploy/SECRETS.md" >&2; exit 1; }
+          done
+      # The same files, as served (#2517). We advertise them in robots.txt, llms.txt and every
+      # page's <head>, and a deploy without them is otherwise green. Same two hosts and the same
+      # brief retry as the secrets check. Redirects are not followed: the advertised URL itself
+      # must answer 200, and with JSON, so an HTML fallback page does not pass.
+      - name: Verify the discovery files are served
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          for url in ${DEPLOYMENT_URL:+"$DEPLOYMENT_URL"} "$SITE_URL"; do
+            for src in web/public/.well-known/*; do
+              target="${url%/}/.well-known/$(basename "$src")"
+              ok=""
+              for attempt in 1 2 3; do
+                code="$(curl -sS -m 30 -o "$body" -w '%{http_code}' "$target" || true)"
+                if [[ "$code" == "200" ]] && jq -es 'length > 0' "$body" > /dev/null; then ok=1; break; fi
+                echo "${target} HTTP ${code}, or not JSON (attempt ${attempt}/3); retrying in 15s" >&2
+                sleep 15
+              done
+              [[ -n "$ok" ]] || { echo "::error::${target} is not being served" >&2; exit 1; }
+              echo "ok    ${target}"
+            done
           done

@@ -1,5 +1,6 @@
-// Validation guard for the ChatGPT-plugin discovery files (#1578):
-//   web/public/.well-known/ai-plugin.json  — the plugin manifest
+// Validation guard for the discovery files (#1578, #2517):
+//   web/public/.well-known/mcp.json        — the MCP server manifest
+//   web/public/.well-known/ai-plugin.json  — the ChatGPT plugin manifest
 //   web/public/openapi.yaml                — the OpenAPI 3 spec it points at
 //
 // Asserts both parse, carry the required fields, are internally consistent (the manifest's
@@ -17,10 +18,37 @@ import { parse as parseYaml } from "yaml";
 const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../public");
 const readPublic = (rel: string): string => readFileSync(path.join(publicDir, rel), "utf8");
 
-const ORIGIN = "https://watermark.directory";
+// The live origin comes from wrangler.toml, never a literal here: the literal said the bare
+// `watermark.directory`, which has no DNS record, and so did every file it was checking (#2517).
+const webDir = path.resolve(publicDir, "..");
+const readWeb = (rel: string): string => readFileSync(path.join(webDir, rel), "utf8");
+const ORIGIN = readWeb("wrangler.toml").match(/^APP_BASE_URL\s*=\s*"([^"]+)"/m)?.[1] ?? "";
 
 // biome-ignore lint/suspicious/noExplicitAny: parsed JSON/YAML documents are structurally asserted below.
 type Any = any;
+
+describe("the advertised origin", () => {
+  it("is declared in wrangler.toml", () => {
+    expect(ORIGIN).toMatch(/^https:\/\/[a-z0-9.-]+$/);
+  });
+
+  it.each([
+    "public/.well-known/mcp.json",
+    "public/.well-known/ai-plugin.json",
+    "public/openapi.yaml",
+    "src/pages/llms.txt.ts",
+    "src/pages/network/connect.astro",
+  ])("is the only watermark.directory host %s links to", (rel) => {
+    const origins = readWeb(rel).match(/https?:\/\/(?:[a-z0-9-]+\.)*watermark\.directory/g) ?? [];
+    expect(origins.length).toBeGreaterThan(0);
+    expect([...new Set(origins)]).toEqual([ORIGIN]);
+  });
+
+  it("carries the MCP endpoint in mcp.json", () => {
+    const manifest: Any = JSON.parse(readPublic(".well-known/mcp.json"));
+    expect(manifest.mcpServers["watermark-directory"].url).toBe(`${ORIGIN}/api/mcp`);
+  });
+});
 
 describe("ai-plugin.json manifest", () => {
   const manifest: Any = JSON.parse(readPublic(".well-known/ai-plugin.json"));
