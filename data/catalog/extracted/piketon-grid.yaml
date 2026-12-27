@@ -7,9 +7,9 @@ producer:
   source: >-
     The PUCO Docketing Information System case records and full filing indexes for OPSB Case Nos.
     26-0746-EL-BGN ("PORTS Energy Center", Portsmouth Gas DevCo, LLC; 103 filings) and
-    26-1070-EL-BGN ("PORTS-Pike Energy Center II"; 3 filings), read in a browser 2026-12-17. DIS
-    puts every filing behind a reCAPTCHA and refuses scripted retrieval, so no filing's bytes are
-    held; the record is the docket, not the documents.
+    26-1070-EL-BGN ("PORTS-Pike Energy Center II"; 3 filings), read in a browser 2026-12-17.
+    December 27 follow-up reviewed the October 23 letter and four Center I filings.
+    See data/research/piketon-generation-2026-12-27/manifest.yaml for filenames and hashes.
 license: Public record (state siting docket)
 access_tier: public
 site_scope: site:piketon
@@ -29,11 +29,11 @@ tags:
 - piketon
 - pike-county
 notes: >-
-  Issue #1282. A docket record, not a read of any filing: [verified] for what DIS lists (filing,
+  Issue #1282. Docket index and Center II capacity update. [verified] for what DIS lists (filing,
   date, page count, DocID) and for DIS's own summaries of the two ALJ entries. Establishes: the
   evidentiary hearing is 2027-01-06 (the OPSB bulletin's printed "2026" was a typo); the procedural
   schedule; who has sought intervention (Pike County by notice, the Ohio Environmental Council, the
   City of Athens, a ~28-person landowner group, two pro se petitioners); four sealed filings,
   including a third-party system impact study; and that 26-1070-EL-BGN exists, filed by the same
-  applicant, still at pre-application. Center II's capacity is not on the docket and stays
-  [reference]. `capture_priority` lists the filings to hand-download first.
+  applicant, still at pre-application. Center II proposes up to 5 GW
+  [verified] in the October 23 letter. Remaining capture priorities are in the docket record.

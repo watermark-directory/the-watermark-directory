@@ -1,0 +1,71 @@
+meta:
+  topic: Piketon off-site WP groundwater history, 2004–2025
+  model: GPT-6
+  generated_at: '2026-12-27T18:04:27.404397+00:00'
+  method: DOE analytical data query and annual report table review
+  provenance:
+    tools_used: [web, curl, pdftotext, python]
+    is_error: false
+  findings: findings.md
+proposals: []
+service:
+  url: https://pegasis.ports.pppo.gov/server/rest/services/Portal_Content/Analytical_Data_EXT_080620/MapServer/1/query
+  where: "STA_NAME IN ('WP-01G','WP-02G','WP-03G','WP-04G','WP-05G','WP-06G','WP-07G')"
+  outFields: '*'
+  orderByFields: OBJECTID ASC
+  returnGeometry: false
+  f: json
+  resultRecordCount: 1000
+  resultOffset: 0 to 10000 in increments of 1000
+  distinct_objectids: 10060
+  export: analyses.csv
+  export_sha256: 76f428fda941c6186cad594c9e0ab9f4c7ab5e2441a8739f629df02495873df2
+reports:
+  - year: 2025
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2025%20GW%20Report%20D1R0%2002232026%20FINAL.pdf
+    sha256: 61bcb6af4d1bc7d499a79aec7a70d369da77a6b1a51b6f4216f364674a7f0547
+  - year: 2024
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2024%20GW%20Report%20D1R1%2003252025.pdf
+    sha256: f535f0609c117d610d874d70012d54782fa5f1724807589fef7aebfcbb58738e
+  - year: 2023
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2023%20GW%20Report%20all%2003202024.pdf
+    sha256: 35455c3a03dfadfce7af4e809f72dfc7fc7a9b74e77a0eb3b578f6dec695bf00
+  - year: 2022
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2022%20GW%20Report%20D1R1%2003232023.pdf
+    sha256: adb1504528c52fb0fddc4663878af5673d87b22ca1d2e00a0b83da32573fba80
+  - year: 2021
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2021%20GW%20Report%2003242022.pdf
+    sha256: 1cbdbcabdd5a940eebbd615dbb9c05dea755cc25a86147e35f63e7b5f8fca743
+  - year: 2020
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2020%20GW%20Report%2003242021.pdf
+    sha256: f1e2b820f346cf54b712fb09eba15ea460ef913c7bb2ec11f21ab4276145d32c
+  - year: 2019
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2019%20GW%20Report.pdf
+    sha256: d2e16aae8ebfefb55e7d20df3ceab25cffa8a350578174243171a1b675b326bf
+  - year: 2018
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2018%20GW%20Report%20D1R2%2003282019.pdf
+    sha256: df1ba88ce27bcb20c4118aa1c5855db17f256fcf865df896514d1a0442d472f3
+  - year: 2017
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2017%20GW%20Report%20D1R1%2003142018.pdf
+    sha256: e6eae04da5c804c1051ba1fc5f0f9b68a8768f51eb815983d5ad84e7908e319a
+  - year: 2016
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2016%20GW%20Report%20D1R1%20March%202017.pdf
+    sha256: e388d37e1d9d3236107928e19fd6205f0adc87261cf227bdb56c75dcb25d05bb
+  - year: 2015
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2015%20GW%20Report%20D1R1%20all%2003162016.pdf
+    sha256: 0829f3193a36144f9a1c26dc03d13a8376412af0a0886eddbf3b8ca8e6d2da08
+  - year: 2014
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2014%20GW%20Report%20txt%20only%2003192015.pdf
+    sha256: d751a72021a32f9149e0954a02ea820667787cfb2c903e327a3777e80c6a78f0
+  - year: 2013
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2013%20GW%20Report%20all%20D1R1%2003202014.pdf
+    sha256: fc82f4946ff31247090e43efd8da7be7bf86a00969b1afa8897758b67021d9a3
+  - year: 2012
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2012%20GW%20Report.pdf
+    sha256: 380482cb8c974b5ed87a9e52432702466021dd4cff92fc0807fb4e69a2efc2ee
+  - year: 2011
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2011%20GW%20Report.pdf
+    sha256: c8ff914b134c4721ec6b30ede7168d9de24b826abe5528a05967cc07f4ed5560
+  - year: 2010
+    url: https://pegasis.ports.pppo.gov/pegasis/attachments/2010%20GW%20Report.pdf
+    sha256: d5cf4d0b3a3a48596c2d30a65d433e9b6b36b9946f54641b19fda6a23ce37aef
