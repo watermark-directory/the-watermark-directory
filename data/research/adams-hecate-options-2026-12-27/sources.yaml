@@ -1,0 +1,35 @@
+issuer: Adams County Recorder, Ohio
+portal: https://adams.dts-oh.com/PaxWorld/
+accessed: '2026-12-27'
+index_through: '2026-12-22'
+instruments:
+  2024-757:
+    file: 2024-757-Stuart-memorandum.pdf
+    recorded: '2024-03-18'
+    pages: 7
+    locator: OR 635 pp. 253–259, map p. 257
+    sha256: 719da6090141bd2ff93b6592e2fbdb7e69a89105cc3d500cae82384c1e916f72
+  2024-756:
+    file: 2024-756-Killen-memorandum.pdf
+    recorded: '2024-03-18'
+    pages: 9
+    locator: OR 635 pp. 244–252, map p. 248
+    sha256: 969784858853fb6f6c7a7a9fd9fc6148d062d3d4741b09c2a436fbef761b8af0
+  2026-2657:
+    file: 2026-2657-Killen-release.pdf
+    recorded: '2026-07-30'
+    pages: 3
+    locator: pp. 1–2, recitals A–C and §2
+    sha256: 2d74d60541af40a0c6089765ad019d5ccd6e525396c941429a1ae9e94c7638d0
+  2024-1262:
+    file: 2024-1262-Stuart-deed.pdf
+    recorded: '2024-04-29'
+    pages: 11
+    locator: OR 638 pp. 72–82, Parcel D on PDF pp. 9–10
+    sha256: 058ebbe9045b7a873651359783fc46ef5c321f5c3fdf3ce869b23f4cc7ed87c2
+  2024-1261:
+    file: 2024-1261-Separate-right-of-first-refusal.pdf
+    recorded: '2024-04-29'
+    pages: 29
+    locator: OR 638 pp. 43–71, parties on PDF p. 1
+    sha256: c66b088437184f429029e7a0a4c09f4dd5dab9d97018684e5a8c577f4e5c3852
