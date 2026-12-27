@@ -32,9 +32,23 @@ describe("renderBody — light markdown", () => {
   });
 
   it("renders `[text](url)` markdown links", () => {
-    expect(renderBody("see [the policy](../extracted/x.yaml) now", index)).toBe(
-      '<p>see <a href="../extracted/x.yaml">the policy</a> now</p>',
+    expect(renderBody("see [the policy](https://example.org/x.pdf) now", index)).toBe(
+      '<p>see <a href="https://example.org/x.pdf">the policy</a> now</p>',
     );
+  });
+
+  it("sends a link into the corpus tree to the committed file, at whatever depth it was written", () => {
+    const source = "https://github.com/watermark-directory/the-watermark-directory/blob/main/data";
+    expect(renderBody("[p](../extracted/aedg/x.yaml)", index)).toBe(
+      `<p><a href="${source}/extracted/aedg/x.yaml">p</a></p>`,
+    );
+    expect(renderBody("[p](../../reference/fort-wayne/x.geojson)", index)).toBe(
+      `<p><a href="${source}/reference/fort-wayne/x.geojson">p</a></p>`,
+    );
+  });
+
+  it("renders a link to a vaulted source document as its text: its bytes are not in git", () => {
+    expect(renderBody("the [plan set](../documents/plans/4091289.pdf)", index)).toBe("<p>the plan set</p>");
   });
 
   it("resolves `[[wiki links]]` via the index; flags unresolved ones", () => {

@@ -70,7 +70,8 @@ runs the full gate (Biome + types + vitest + build + link check + route check),
 too (see [`web/mise.toml`](mise.toml)).
 
 The last two steps read `dist/` rather than the source, and answer opposite questions.
-[`check-links.mjs`](scripts/check-links.mjs) proves every emitted href **resolves**;
+[`check-links.mjs`](scripts/check-links.mjs) proves every emitted href **resolves**,
+a document-relative one against the URL its page is served at;
 [`check-routes.mjs`](scripts/check-routes.mjs) holds nine budgets on the shape of the build —
 route depth, machine exhaust kept out of the URL space, document page weight, breadcrumb
 coverage, one permalink per routable document, search coverage, contextual-leaf reachability,

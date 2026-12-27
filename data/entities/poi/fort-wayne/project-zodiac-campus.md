@@ -69,7 +69,7 @@ from the committed parcel geometry — is what `watermark imagery search/pull` c
 
 Geometry and identity are the Allen County, IN CAMA parcels listed in `parcels` (the county
 iMap `QueryLayers` Parcel_Poly layer, owner-of-record joined), committed verbatim as
-[`bosc-parcels.geojson`](../../reference/fort-wayne/bosc-parcels.geojson). The campus grouping is
+[`parcel-assemblage.geojson`](../../reference/fort-wayne/parcel-assemblage.geojson). The campus grouping is
 an analyst composite, not a county object; member parcels are not yet broken out as atomic POIs.
 
 **The assemblage tells the story.** The block was bought in **two waves** — four parcels in

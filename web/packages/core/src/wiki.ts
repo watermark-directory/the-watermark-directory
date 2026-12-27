@@ -114,6 +114,25 @@ function safeHref(url: string): boolean {
   return !scheme || /^(?:https?|mailto)$/i.test(scheme[1]);
 }
 
+/** The committed corpus, as published: the same fallback `rehype-doc-links` sends a corpus link to. */
+const CORPUS_SOURCE = "https://github.com/watermark-directory/the-watermark-directory/blob/main/data/";
+
+/**
+ * Where a link into the corpus tree goes, `null` when there is nowhere to send it, or the
+ * destination unchanged when it is not one (#2516).
+ *
+ * An entity note cites its file as `../extracted/aedg/x.yaml`, a path in the repo and not in the
+ * site, so published as written it 404s. Everything up to the collection root is dropped rather
+ * than resolved: the notes were authored a level higher than they now sit, so their `../` count
+ * is wrong. A source document's bytes are in the artifact vault and not in git, so a link to
+ * one has no page on GitHub and renders as its text alone.
+ */
+function corpusHref(url: string): string | null {
+  const m = url.match(/^(?:\.\.\/)+((documents|extracted|reference|site)\/.+)$/);
+  if (!m) return url;
+  return m[2] === "documents" ? null : `${CORPUS_SOURCE}${m[1]}`;
+}
+
 /**
  * Inline markdown on an already-HTML-escaped string: code spans, `[[wiki links]]`,
  * `[text](url)` links, then `**bold**` and `*italic*`. Code spans are lifted out first and
@@ -137,9 +156,10 @@ function inlineMd(escaped: string, index: Map<string, WikiTarget>): string {
       ? `<a href="${t.url}">${inner}</a>`
       : `<span class="wikilink-missing" title="unresolved wiki link">${inner}</span>`;
   });
-  h = h.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (_m, text: string, url: string) =>
-    safeHref(url) ? `<a href="${url}">${text}</a>` : text,
-  );
+  h = h.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (_m, text: string, url: string) => {
+    const href = safeHref(url) ? corpusHref(url) : null;
+    return href === null ? text : `<a href="${href}">${text}</a>`;
+  });
   h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   h = h.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
   return h.replace(
