@@ -2,7 +2,6 @@
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 import SwitcherRow from "./SwitcherRow.astro";
-import AuthShell from "@watermark/viz/islands/AuthShell.tsx";
 import {
   comingSoonSiteTabs,
   networkTabs,
@@ -472,17 +471,7 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
         <Icon name="ask" size={15} /> <span class="topbar-ask-label">Ask</span>
       </a>
     </nav>
-    {
-      authEnabled && (
-        <AuthShell
-          cognitoDomain={cognitoDomain}
-          clientId={cognitoClientId}
-          loginHref={withBase("/account/login")}
-          logoutHref={withBase("/account/logout")}
-          client:idle
-        />
-      )
-    }
+    {authEnabled && <span id="account-chip-root" style="display: contents"></span>}
     <div class="search">
       <Icon name="search" size={15} class="search-icon" />
       <input
@@ -504,6 +493,15 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
     <label for="bosc-nav-toggle" class="nav-burger" aria-label="Toggle navigation"><Icon name="menu" size={22} /></label>
   </div>
 </header>
+
+<script>
+  // Keep the client-only account control in a shared chunk. Hydrating a separate
+  // island on every static document repeats the island runtime across the corpus.
+  const root = document.getElementById("account-chip-root");
+  if (root) {
+    import("../scripts/mountAccount").then(({ mountAccount }) => mountAccount(root));
+  }
+</script>
 
 <script is:inline>
   // Chrome dropdowns (#1319): native <details> don't know about one another, so opening

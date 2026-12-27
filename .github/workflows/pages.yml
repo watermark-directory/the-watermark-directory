@@ -138,9 +138,41 @@ jobs:
           path: data/cache/embeddings
           key: embedding-vectors-${{ runner.os }}-newest
           restore-keys: embedding-vectors-${{ runner.os }}-
+      # Direct upload builds Astro here, before Pages has access to runtime bindings.
+      - name: Read public sign-in settings from Wrangler
+        working-directory: web
+        run: |
+          uv run --no-sync python - <<'PY'
+          import os, re, tomllib
+          from pathlib import Path
+
+          config = tomllib.loads(Path("wrangler.toml").read_text())["vars"]
+          if config["AUTH_ENABLED"] == "true":
+              if os.environ["SITE_URL"].rstrip("/") != config["APP_BASE_URL"] or os.environ["BASE_PATH"] not in ("", "/"):
+                  raise SystemExit("The site origin must match the Cognito callback origin at the domain root")
+              with open(os.environ["GITHUB_ENV"], "a") as env:
+                  for key, pattern in [("COGNITO_CLIENT_ID", r"[a-zA-Z0-9]+"), ("COGNITO_DOMAIN", r"[a-z0-9.-]+")]:
+                      value = config[key]
+                      if not re.fullmatch(pattern, value):
+                          raise SystemExit(f"Invalid {key}")
+                      print(f"PUBLIC_{key}={value}", file=env)
+          PY
       - name: Build the site (-> web/dist)
         working-directory: web
         run: pnpm run build
+      - name: Verify built sign-in, callback and logout pages
+        working-directory: web
+        run: |
+          set -euo pipefail
+          if [[ -n "${PUBLIC_COGNITO_CLIENT_ID:-}" ]]; then
+            for page in login logout; do
+              grep -Fq "$PUBLIC_COGNITO_CLIENT_ID" "dist/account/$page/index.html"
+              grep -Fq "$PUBLIC_COGNITO_DOMAIN" "dist/account/$page/index.html"
+            done
+            grep -Fq '/oauth2/authorize' dist/account/login/index.html
+            grep -Fq '/api/account/token' dist/account/callback/index.html
+            grep -Fq 'logout_uri' dist/account/logout/index.html
+          fi
       # Keyed on the files' own content, and saved only when the build changed them: the exporter
       # leaves a file alone when it has nothing new, so an unchanged corpus adds no cache entry
       # (the repo sits at its Actions cache limit, where each new entry evicts another).

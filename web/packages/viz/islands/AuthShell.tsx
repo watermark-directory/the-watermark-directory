@@ -6,28 +6,19 @@
  * On logout: clears sessionStorage, calls /api/account/logout (clears the
  * HttpOnly refresh cookie), then redirects to the Cognito /logout endpoint.
  *
- * Config is injected as props from Header.astro using PUBLIC_* build-time env vars.
+ * The header loads this component only when the public Cognito settings are present.
  */
 import { useEffect, useState } from "react";
 import { type AuthUser, clearIdToken, clearPkceVerifier, currentUser } from "@watermark/viz/auth";
 
 interface Props {
-  /** Cognito Hosted UI domain — PUBLIC_COGNITO_DOMAIN. */
-  cognitoDomain: string;
-  /** Cognito app client ID — PUBLIC_COGNITO_CLIENT_ID. */
-  clientId: string;
   /** Base URL path to /account/login (base-aware). */
   loginHref: string;
   /** Base URL path to /account/logout (base-aware). */
   logoutHref: string;
 }
 
-export default function AuthShell({
-  cognitoDomain: _cognitoDomain,
-  clientId: _clientId,
-  loginHref,
-  logoutHref,
-}: Props): JSX.Element | null {
+export default function AuthShell({ loginHref, logoutHref }: Props): JSX.Element | null {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [ready, setReady] = useState(false);
 

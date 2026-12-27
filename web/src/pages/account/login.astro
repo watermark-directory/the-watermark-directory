@@ -50,10 +50,11 @@ const callbackPath = withBase("/account/callback");
 
         sessionStorage.setItem("watermark_pkce_cv", verifier);
 
-        // Carry the requested destination through the OAuth round-trip.
-        const params = new URLSearchParams(location.search);
-        const next = params.get("next") || "/";
-        const state = btoa(JSON.stringify({ next }));
+        // Bind the response to this tab and keep the destination out of the OAuth URL.
+        const state = base64urlEncode(crypto.getRandomValues(new Uint8Array(32)));
+        sessionStorage.setItem("watermark_oauth_state", state);
+        const next = new URLSearchParams(location.search).get("next") || "/";
+        sessionStorage.setItem("watermark_login_next", next);
 
         const origin = location.origin;
         const redirectUri = origin + callbackPath;
