@@ -125,9 +125,38 @@ jobs:
       # runs in web/ so the watermarkBundle plugin's export + astro build resolve there.
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
+      # Embedding vectors for text that has not changed since the last deploy. Computing them was
+      # 93% of the export work inside the build step, and most deploys change no passage at all.
+      # The exporter keys each vector by its text + model (watermark.site.vector_cache), so a
+      # restored file from ANY earlier deploy is safe: whatever does not match is re-embedded, and
+      # a missing cache only makes the build slow. Hence the prefix match: `key` never hits by
+      # itself, and restore-keys takes the newest. The path is Settings.embedding_cache_dir.
+      - name: Restore the embedding vectors
+        id: vectors
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/embeddings
+          key: embedding-vectors-${{ runner.os }}-newest
+          restore-keys: embedding-vectors-${{ runner.os }}-
       - name: Build the site (-> web/dist)
         working-directory: web
         run: pnpm run build
+      # Keyed on the files' own content, and saved only when the build changed them: the exporter
+      # leaves a file alone when it has nothing new, so an unchanged corpus adds no cache entry
+      # (the repo sits at its Actions cache limit, where each new entry evicts another).
+      - name: Fingerprint the embedding vectors
+        id: vectors-now
+        run: echo "key=embedding-vectors-${RUNNER_OS}-${HASH}" >> "$GITHUB_OUTPUT"
+        env:
+          HASH: ${{ hashFiles('data/cache/embeddings/**/*.npz') }}
+      - name: Save the embedding vectors
+        if: >-
+          hashFiles('data/cache/embeddings/**/*.npz') != '' &&
+          steps.vectors-now.outputs.key != steps.vectors.outputs.cache-matched-key
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/embeddings
+          key: ${{ steps.vectors-now.outputs.key }}
 
       # Hand the built assets to the deploy job (Functions come from source at checkout).
       - name: Upload the build

@@ -647,6 +647,14 @@ class Settings(BaseSettings):
         return self.shared_cache_dir / "bulk"
 
     @property
+    def embedding_cache_dir(self) -> Path:
+        """Bundle embedding vectors, keyed by content (``watermark.site.vector_cache``).
+
+        ``.github/workflows/pages.yml`` persists this path between deploys — move them together.
+        """
+        return self.shared_cache_dir / "embeddings"
+
+    @property
     def rsei_cache_dir(self) -> Path:
         """Cached EPA RSEI bulk tables (the big .gz files). Regenerable, not committed."""
         return self.cache_dir / "rsei"
