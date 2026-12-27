@@ -11,11 +11,9 @@
 # (DIS) publishes it: the case-record header and the full filing index (date, page count, DIS
 # DocID, DIS's own one-line summary, filer), read in a browser on 2026-12-17. It is [verified] for
 # what DIS lists — that a filing with that summary, date and page count exists — and for the
-# content of DIS's own summaries (the two ALJ entries are summarized at length by DIS itself). It
-# is NOT a read of any filing's contents: no filing's bytes are held. DIS serves the docket pages
-# to a browser but puts every document (ViewImage.aspx) behind a reCAPTCHA, and refuses scripted
-# retrieval outright (application-firewall page; cf. data/documents/grid/puco-26-1165-el-pip/
-# filename-map.yaml). Capturing the filings is a hand download — see `capture_priority`.
+# content of DIS's own summaries (the two ALJ entries are summarized at length by DIS itself).
+# The December 27 follow-up read five PDFs. See data/research/piketon-generation-2026-12-27/
+# for the filing comparison, checksums and 17 subsequent index entries.
 meta:
   subject: >-
     OPSB certificate case for the PORTS Energy Center — the behind-the-meter gas generation for the
@@ -119,19 +117,14 @@ sibling_case:
     - {date: '2026-10-23', pages: 3, doc_id: cc78a1e3-19e9-485a-ac9d-50ffbe02e290, summary: PORTS-Pike Energy Center II pre-application letter}
     - {date: '2026-11-03', pages: 14, doc_id: 6ebb409e-45f4-43dd-9ab9-32b9cef6e17a, summary: PORTS II Notice of Compliance with 4906-3-03(B)(1)-(B2)}
   capacity:
-    tag: '[open]'
+    tag: '[verified]'
     statement: >-
-      The docket confirms the case exists and who filed it. It does not state a capacity in any
-      summary; the "up to 5,000 MW" figure comes only from the SaveOhioParks/BEN workshop deck
-      (data/extracted/piketon/data-centers.md) and stays [reference] until the pre-application
-      letter is read.
+      Up to 5 GW of simple- and combined-cycle natural gas generation, proposed.
+      October 22 letter filed October 23, A1001001A26J23B43811C04432.pdf p. 1,
+      corroborated by A1001001A26L04B35557J04224.pdf p. 7 n. 20.
 
 # --- What to capture first (hand download from DIS; each sits behind a reCAPTCHA) -----------------
 capture_priority:
-  - {doc_id: 86b5b5b6-6d72-40bd-9f93-675634e93f62, what: Application Narrative (Public), pages: 176, why: 'the project as applied for — MW, units, fuel, water, siting'}
-  - {doc_id: 9c052899-9283-43ab-88d4-af323f26223a, what: Staff Report of Investigation, pages: 60, why: Staff's findings and recommended conditions}
-  - {doc_id: 027693d9-6a6c-4a62-8850-fe4ab824b3b8, what: 'Exhibit K Hydrology Report', pages: 37, why: 'the water hook the register marks [open]'}
-  - {doc_id: fdbf9121-3862-4b10-95ca-684964586729, what: Exhibit I Preliminary Stormwater Management Plan, pages: 3, why: water}
   - {doc_id: 739fa06d-43ed-48b4-b102-c9563268ebb5, what: Exhibit A Preliminary Site Plan, pages: 4, why: footprint / places domain}
   - {doc_id: 5db493ef-c75b-48cb-8e5f-7aadc35c2f05, what: Exhibit C Manufacturer's Specifications, pages: 3, why: turbine model / count}
   - {doc_id: 17eda15a-ac9e-4c45-a5c2-ff15afb436b3, what: Exhibit E Economic Impact Report (Public), pages: 25, why: jobs / tax}
@@ -143,7 +136,7 @@ capture_priority:
   - {doc_id: 9e719665-7024-482e-8c56-0881dbbfd692, what: Staff Data Request No. 4 responses, pages: 10, why: Staff's questions}
   - {doc_id: 2b334c64-230c-49a8-875a-ca49bac75897, what: Notice of Intervention of Pike County, pages: 5, why: the county's posture (it also holds the Pike 2040 term sheet)}
   - {doc_id: 56789455-93f0-443b-8079-03e7e52ba2cd, what: Local public hearing transcript 2026-12-10, pages: 145, why: public record of the hearing}
-  - {doc_id: 447a4650-377c-4718-a2ce-13a01d78ef55, what: 26-1070 pre-application notification letter, pages: 3, why: Center II's stated size}
+  - {doc_id: 447a4650-377c-4718-a2ce-13a01d78ef55, what: 26-1070 pre-application notification letter, pages: 3, why: compare with the October 23 filing}
 
 # --- The full filing index of 26-0746-EL-BGN, newest first, as DIS lists it ------------------------
 filings:

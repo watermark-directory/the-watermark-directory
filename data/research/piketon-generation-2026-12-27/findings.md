@@ -9,8 +9,10 @@ still lists only three preliminary filings. No second full application was liste
 ## Source documents
 
 [verified] These links are the View Document targets on the individual PUCO filing records.
-Page counts come from the earlier docket index. [open] Direct requests returned rejection
-pages and the browser failed to export the PDFs. Only the metadata was reviewed.
+I checked each supplied PDF against its electronic filing stamp. The [manifest](manifest.yaml)
+records exact filenames, page counts and SHA-256 digests. Below, citations use printed pages
+except for Exhibit I, which uses PDF sheets. [verified] describes the filed design or staff
+assessment. Actual use and final approvals remain [open].
 
 | Filing | Pages | Question to resolve |
 |---|---:|---|
@@ -20,11 +22,81 @@ pages and the browser failed to export the PDFs. Only the metadata was reviewed.
 | [Staff report, December 4](https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26L04B35557J04224) | 60 | Which water commitments did staff independently evaluate? Identify unresolved studies and recommended conditions. |
 | [Energy Center II letter, October 23](https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26J23B43811C04432) | 3 | Does the second phase share utilities or drainage works? Check capacity and footprint against the first application. |
 
-[inference] A storm hydrograph cannot establish daily process water consumption. An outlet
-shown on a drainage plan alone cannot identify the wastewater receiver. Keep both plants'
-operating water balances open. Neither the [Artemis](https://ohioepa.commentinput.com/?id=QaUK73CA4)
-nor [Dutch Run](https://ohioepa.commentinput.com/?id=E6SYecFCt) fill notice establishes a
-one-to-one match to an OPSB case. Check site boundaries and legal applicants before joining them.
+## What the five filings establish
+
+### Operating water
+
+[verified] The public narrative (pp. 1, 11–13, 42) proposes up to 1.77 GW of simple-cycle
+generation. Staff (pp. 7–9, 22, 47) describes 48 air-cooled turbines and expects no process
+cooling water or blowdown. Staff recommends a water conservation finding subject to certificate
+conditions. These are design projections.
+
+| Flow | Filed basis [verified] | Remaining question [open] |
+|---|---|---|
+| Domestic supply | 1,200 gallons/day for the control building. Staff also calls this typical operating use. | Which of Pike Water Inc., Piketon or DOE will supply it? |
+| Sanitary return | Separately estimated at 1,200 gallons/day to Piketon or DOE treatment. | Which system accepted the flow and at what connection? |
+| Fire protection | 2,000 gallons/minute for up to two hours, or 240,000 gallons per design event. Routine tests drain to the customer's storm system. Emergency runoff would be contained and assessed for disposal. | Test frequency and volume, storage and refill rate. |
+| Equipment washing | Intermittent. Sumps and oil/water separation precede offsite handling. | Volume per wash, frequency and disposal records. |
+
+[inference] The two daily figures describe supply and return for the same use. Adding them
+would double count demand. Subtracting two estimates cannot establish zero consumption.
+The narrative expected utility selection by September, but the December staff report still
+lists alternatives. Neither a dedicated withdrawal nor a final wastewater receiver is established.
+
+[verified] The October 22 letter filed October 23 (p. 1) describes up to 5 GW of simple- and
+combined-cycle generation for Energy Center II. Staff corroborates it on p. 7, note 20.
+[open] No cooling method or water budget appears in the letter. Obtain the combined-cycle
+heat rejection design and seasonal makeup, evaporation and blowdown estimates separately.
+
+### Groundwater monitoring
+
+[verified] Staff p. 30 records ten monitoring wells identified by the applicant within the
+disturbance limits. Staff assumed a link to remediation at the former diffusion plant.
+The applicant discussed closure or relocation with DOE and planned to request action after
+final design. Staff recommended well setbacks, a Phase II environmental site assessment and
+a soils management plan (p. 50, proposed conditions 21–23). [open] Identify well owners,
+monitoring purposes, any approved changes and how comparable sampling would continue.
+These wells establish neither a water supply nor approval for closures.
+
+### Revised footprint
+
+[verified] Staff pp. 23–24 and 32 report revised permanent impacts following removal of the
+northernmost laydown yard. Staff p. 23, note 40 cites the applicant's November 17 response.
+The August narrative baseline is on pp. 37–38 and 75–78.
+
+| Resource | August proposal | December revision |
+|---|---:|---:|
+| Streams | 61,393 linear ft | 42,950 linear ft including 2,775 ft of Big Run |
+| Wetlands | 6.15 acres | 5.757 acres |
+| Open water | 5.78 acres | 5.6 acres |
+
+[inference] The proposed stream impact fell by 18,443 feet (30.0%). Staff p. 38 still uses
+6.15 wetland acres. Prefer the explicitly updated estimate on p. 23 pending the revised map.
+The August stream classes sum to 61,394 feet, one foot above the published total. Use the
+printed total without changing a class. Do not add these lengths to agency feature counts.
+
+### Flooding and drainage
+
+[verified] Exhibit K (pp. iii, 5, 15–16, 26–27) models existing conditions across a broader
+development including data centers. Stantec applied 5.57 inches over 24 hours (1% annual
+chance, SCS Type II) in a two-dimensional HEC-RAS model. It identifies potential depths
+above two feet near Little Beaver Creek, the Scioto and tributaries. The model was uncalibrated
+and omits further infiltration during routing. These are modeled hazards, not observations.
+Staff p. 24 reports no FEMA mapped 100-year floodplain overlap for the plant. [inference]
+The two findings address different boundaries and different types of flooding.
+
+[verified] Exhibit I sheets 1–2, general note 3 and assumptions 2 and 5, use a preliminary
+10-year, 10-minute intensity of 4.8 inches/hour. Both allow flooded pipes on lower pads when
+pond levels exceed pipe crowns. Both mark a tentative outfall. The narrative p. 12 and staff
+p. 9 describe ponds without outlets to receiving streams. Staff proposed condition 46 (p. 54)
+calls for post-construction stormwater management under OHC000006. The narrative (p. 37)
+commits to providing the detailed stormwater pollution prevention plan to OPSB staff.
+
+[open] Determine whether the marks denote pipe ends at the ponds or conveyance beyond them.
+Obtain final grading, pond stage-storage and outlet curves, overflow routes and post-grading
+routing for the same events. The preliminary layouts and existing-terrain model cannot
+demonstrate downstream performance after construction. Neither the [Artemis](https://ohioepa.commentinput.com/?id=QaUK73CA4)
+nor [Dutch Run](https://ohioepa.commentinput.com/?id=E6SYecFCt) notice alone maps a fill case to an OPSB case.
 
 ## Additions to 26-0746-EL-BGN
 

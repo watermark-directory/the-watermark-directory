@@ -133,10 +133,10 @@ would double-count wherever the parcels overlap `[inference]`. The total control
   - OPSB states it has no authority over the data center itself.
 - **The docket** (DIS, read 2026-12-17) — the full record is
   `data/extracted/grid/piketon/opsb-26-0746-el-bgn.docket.yaml`. It is `[verified]` for what DIS
-  lists; **no filing's contents have been read**, because DIS puts every document behind a
-  reCAPTCHA. It shows:
+  lists. The [December 27 review](../../research/piketon-generation-2026-12-27/findings.md)
+  covers five filing PDFs and the expanded index of 120 Center I filings.
   - the case opened 2026-07-08; the application was filed 2026-08-31 and made effective
-    2026-10-15; **103 filings** so far;
+    2026-10-15; **103 filings** at the December 17 snapshot;
   - the **evidentiary hearing is 2027-01-06**, at the PUCO in Columbus, per DIS's summary of the
     2026-10-22 ALJ entry. The bulletin's printed "Jan. 6, 2026" was a typo;
   - the rest of the schedule: the Staff Report (60 pp.) was filed 2026-12-04; 13 applicant
@@ -150,16 +150,12 @@ would double-count wherever the parcels overlap `[inference]`. The total control
   - **four filings are sealed**: the application narrative (121 pp.), the economic impact report,
     a waiver motion, and a third-party system impact study.
 - **The 9.2 GW total vs. the 1.77 GW case.** The March announcement put generation at ~9.2 GW of
-  gas `[reference]`. Only 1.77 GW is in an OPSB case that has been read.
+  gas `[reference]`. The Center I narrative (p. 1) proposes up to 1.77 GW [verified].
 - **A second plant is on the docket: OPSB 26-1070-EL-BGN, "PORTS-Pike Energy Center II"**
   `[verified]`. Same applicant, Portsmouth Gas DevCo; opened 2026-10-15. It is still at the
   pre-application stage: two pre-application letters and one compliance notice, with no application
-  filed. **Its size is not on the docket.** The "up to 5,000 MW" figure comes only from an advocacy
-  deck, "PORTS Testimony and Commenting Workshop" (SaveOhioParks / BEN, Dec. 2026, slides 9 and 25)
-  `[reference]`; both groups oppose the certificate. The pre-application letter is what would
-  settle the size.
-- The same deck gives Center I as 1,700 MW. OPSB's bulletin gives a 1,770 MW maximum; use OPSB's
-  figure.
+  filed as of December 27. The October 22 letter filed October 23 (p. 1) proposes up to
+  **5 GW** of simple- and combined-cycle generation [verified] (Staff Report p. 7, note 20).
 - **Air PTI for the gas plants:** none found `[open]`. The S-1 says the air and wastewater permits
   for the gas plants belong to their developer/owner, not SB Energy. SB Energy's own air permits are
   for backup generators only `[verified]` (as stated).
@@ -249,16 +245,31 @@ and Dutch Run (263162A) [verified]. The extent of any shared footprint is [open]
   treatment plant as Fluor-BWXT Portsmouth Outfall 003. Campus connections to either system
   remain [open]. Village permit 0PB00031 covers a separate facility. Capacity adequacy is
   [open] without project flows and available treatment capacity.
-- **Withdrawal, consumption and return flows [open].** Obtain the service agreement and
-  phased water balances for the data center and each generator. Check the OPSB 26-746-EL-BGN
-  narrative and Staff Report alongside Exhibit K (hydrology) and Exhibit I (stormwater).
-  The docket confirms the filings [verified]. Their contents remain [open].
+- **Energy Center I [verified].** The narrative (pp. 11–13, 42) and Staff Report (pp. 7–9,
+  22, 47) describe air-cooled simple-cycle generation without process cooling water. Typical
+  domestic demand and sanitary return are each estimated at 1,200 gallons/day. Pike Water Inc.,
+  Piketon and DOE are supply candidates. Piketon and DOE are sanitary alternatives. Fire
+  protection requires up to 240,000 gallons per design event. Equipment washing is intermittent.
+  Final service arrangements, wash volume and net consumption remain [open].
+- **Energy Center II [open].** The October letter gives no cooling or water balance. Keep
+  Center I estimates separate from Center II and the data centers.
 - **Receiver [open].** Keep `receiving_water: null`. The May application's watershed codes
   describe drainage geography. They cannot identify an operating discharge point [inference].
 
 ### Hydrology screen
 
-`[open]` — no disclosed draw, so no screen. The backdrop gages are pinned in the profile: Scioto at
+[verified] Staff pp. 23–24 and 32 revise proposed permanent impacts after removal of the
+northernmost laydown yard to 42,950 stream feet (including 2,775 feet of Big Run), 5.757
+wetland acres and 5.6 open-water acres. Staff p. 38 retains the earlier 6.15 wetland acres.
+
+[verified] Exhibit K (pp. iii, 15, 26–27) models existing conditions for a 100-year storm.
+Exhibit I (sheets 1–2) assumes a 10-year storm for preliminary drainage and marks tentative
+outfalls. The narrative (p. 12) and staff (p. 9) describe no pond outlet to a receiving stream.
+Final routing and post-construction performance remain [open]. See the
+[filing comparison](../../research/piketon-generation-2026-12-27/findings.md) and
+[source filenames and hashes](../../research/piketon-generation-2026-12-27/manifest.yaml).
+
+[open] No confirmed direct draw for a low-flow comparison. Backdrop gages are Scioto at
 Piketon 03237020 and Scioto at Higby 03234500.
 
 ## 5 — Local / financial instruments
@@ -279,11 +290,8 @@ Piketon 03237020 and Scioto at Higby 03234500.
 
 ## Instruments to pull (priority order)
 
-1. **OPSB 26-746-EL-BGN filings.** The docket is indexed. The filings themselves need a hand
-   download from DIS, which puts each one behind a reCAPTCHA. The docket record's
-   `capture_priority` lists them in order: the application narrative, the Staff Report, the
-   Exhibit K hydrology report, the site plan, the two ALJ entries, and the 26-1070 pre-application
-   letter.
+1. **OPSB 26-746-EL-BGN.** Pull the November 17 response cited in staff note 40, revised
+   impact maps, Exhibit A and final pond routing. Obtain any Energy Center II cooling design.
 2. **The FAST-41 dashboard and initiation notice.** The permit list and schedule (still 403).
 3. **Ohio EPA eDocs: 401 application 556681545** and its attachments, especially the antidegradation
    analysis. Capturing it from the agency is what would make §4 `[verified]`.
