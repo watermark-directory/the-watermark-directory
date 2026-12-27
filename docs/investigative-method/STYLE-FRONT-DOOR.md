@@ -85,9 +85,9 @@ Everything the other two registers forbid still applies here. Plain does not mea
   users, seamless, leverage*. That list stands.
 - **No verdicts, in either direction.** The front door never says a project is harmful,
   secret, or safe. It says the records are public and shows you where.
-- **No editorial headline rewrites.** A site home's hero (Lima's "A 340-acre data center,
-  built to be invisible.") is that site's documentary headline. It makes claims, and those
-  claims are cited on the page it sits on. Front-door rules cover the orienting copy
+- **No editorial headline rewrites.** A site home's hero (Lima's "A 335-acre data center,
+  on land bought by a shell company.") is that site's documentary headline. It makes claims, so
+  each one matches a study chapter and carries that chapter's tag and citation (#2511). Front-door rules cover the orienting copy
   around it — the Start-here path, the partial-build notes, the meta descriptions.
 
 ## Where the register applies

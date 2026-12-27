@@ -17,7 +17,7 @@ import { withBase, withSite } from "./site";
 /**
  * The withholding stack — Ch. 5 anchor ("Why you had to dig for this"), the
  * close. Grounded in `data/extracted/legal/prr-mandamus/records-withholding-map.yaml`:
- * seven lawful-looking layers (R.C. 4582.58 shield, NDA §6(f) / RDA §9.13
+ * seven layers (R.C. 4582.58 shield, NDA §6(f) / RDA §9.13
  * developer-notice, CRA §22 indemnity, ORC 121.22(G)(8) closed sessions, the
  * withheld cost-benefit item 4, blank-figure production, the SWCD 149.433 /
  * 1333.61 branch). The clauses and statutes are [verified] from committed
@@ -78,7 +78,7 @@ export const OPACITY_TEARDOWN: TeardownRecord = {
     read: "The single analysis that would weigh the 75% / 15-year abatement against the public return was not produced. Items 5–15 came in a later batch; item 4 — the one that scores whether the deal pays — is the one still withheld. The deciding number is the one the record won't show.",
   },
   reveal: {
-    lead: "No single refusal hides this deal — a stack of seven lawful-looking layers does, from a statutory non-record shield to closed sessions to a production that returns the deciding figures ",
+    lead: "No single refusal accounts for what is missing — seven layers do, from a statutory non-record shield to closed sessions to a production that returns the deciding figures ",
     key: "blank or not at all",
     tail: ". Each layer stands on its own; the audit can call the whole an engineered system only as argument, not as record. And yet — read together, the thin record still reassembles the project. That reassembly is the point of the story.",
   },

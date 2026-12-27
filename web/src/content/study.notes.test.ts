@@ -34,6 +34,7 @@ import type {
   FacilityItem,
   GridProfile,
   ScenarioResult,
+  WaterBudgetFeed,
 } from "@watermark/core/feeds";
 import { STUDY_CHAPTERS, studyStatusSummary } from "@watermark/core/study";
 
@@ -542,6 +543,24 @@ const PINS: Pin[] = [
     },
   },
 
+  // --- water-supply: the campus's share of city production, the Lima home's lead finding (#2511) ---
+  {
+    note: "lima/water-supply",
+    claim: "20.7 % of the 18.92 MGD",
+    expected: () => {
+      const { budget } = lima<WaterBudgetFeed>("water-budget");
+      return `${budget.campus_share_pct} % of the ${budget.gross_production_mgd} MGD`;
+    },
+  },
+  {
+    note: "lima/water-supply",
+    claim: "960.9 days to 761.8 days",
+    expected: () => {
+      const { budget } = lima<WaterBudgetFeed>("water-budget");
+      return `${budget.drought_reserve_days_baseline} days to ${budget.drought_reserve_days_buildout} days`;
+    },
+  },
+
   // --- heat: the criterion, the ambient, and the headroom between them ---
   {
     note: "lima/heat",
@@ -565,19 +584,18 @@ const PINS: Pin[] = [
 
 /**
  * Figures the notes quote that this file deliberately does NOT pin, and why. Recorded so the
- * absence reads as a decision rather than an oversight — both are legitimately un-pinnable
+ * absence reads as a decision rather than an oversight — it is legitimately un-pinnable
  * from `web/`, not merely unwritten:
  *
- *  - **The reservoir + drought-reserve set** (water-supply: 14.4 BG, 3.92 MGD, 20.7 %,
- *    960.9 → 761.8 days). Not in the content bundle at all. Its regenerable source is
- *    `docs/HYDROLOGY.md`, at the repo root — reaching it would make this test depend on a
- *    tree outside `web/`, breaking the standalone/offline contract the frontend keeps.
- *  - **The declared acreages** (project + stormwater: 335 / 195 / 115 acres). Same reason:
- *    they live in the committed extraction `data/extracted/plans/bosc-site-footprint.yaml`,
- *    which the export does not project into a feed.
+ *  - **The declared acreages** (project + stormwater: 335 / 195 / 115 acres). They live in the
+ *    committed extraction `data/extracted/plans/bosc-site-footprint.yaml`, which the export does
+ *    not project into a feed. Reaching it would make this test depend on a tree outside `web/`,
+ *    breaking the standalone/offline contract the frontend keeps.
  *
- * The cross-note check below is what those two get instead: it cannot catch the SOURCE
- * moving, but it does catch the two notes drifting apart from each other.
+ * The cross-note check below is what those get instead: it cannot catch the SOURCE moving, but
+ * it does catch the notes drifting apart from each other. The headline acreage is also stated
+ * outside the study, on the Lima home and in the story, so those surfaces are checked with it:
+ * the home said 340 and the study 335 with nothing to notice (#2511).
  */
 const CROSS_NOTE_CLAIMS: { claim: string; notes: string[] }[] = [
   { claim: "115 acres", notes: ["lima/project", "lima/stormwater"] },
@@ -591,6 +609,19 @@ describe(`study notes — cross-note agreement (${CROSS_NOTE_CLAIMS.length} figu
     CROSS_NOTE_CLAIMS.map((c) => [c.claim, c] as const),
   )("%s — every note that states it states the same value", (_claim, c) => {
     expect(c.notes.filter((id) => !note(id).body.includes(c.claim))).toEqual([]);
+  });
+});
+
+/** Where the headline acreage is stated outside the study, relative to `web/`. */
+const ACREAGE_SURFACES = [
+  "src/pages/network/[site]/index.astro",
+  "src/content/walk/lima/project-bosc/_home.mdx",
+  "src/content/walk/lima/project-bosc/water.mdx",
+];
+
+describe("the Lima home and story state the study's acreage", () => {
+  it.each(ACREAGE_SURFACES)("%s", (path) => {
+    expect(readFileSync(join(process.cwd(), path), "utf-8")).toMatch(/335(\*\*)?-acre/);
   });
 });
 

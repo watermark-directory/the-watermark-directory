@@ -37,6 +37,7 @@ chapters remain portable across sites and on-brand (watermark-design).
 | `<ChapterDoors doors={[{ label, blurb, path }]} />` | the "Explore this in the library" grid (paths are site-relative) |
 | `<RecordTeardown record={…} />` | a primary-source teardown |
 | `<EvidenceTag kind="verified\|inference\|open">…</EvidenceTag>` | an inline evidence pill |
+| `<Cite record="…">…</Cite>` | a link from a claim to its source (`record`, `document` or `dataset`); a source this site does not hold fails the build |
 | `<FigureStat stat={…} />` | one figure treatment (grounded vs modeled vs withheld) |
 
 Markdown is rendered as prose by default, so short passages need no wrapper — reach for

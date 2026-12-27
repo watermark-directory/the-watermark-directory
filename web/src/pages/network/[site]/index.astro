@@ -8,10 +8,12 @@
  * contributor feeds Lima doesn't have — building them would mean fabricating). Real feeds throughout.
  */
 import Base from "~/layouts/Base.astro";
+import EvidenceTag from "~/components/EvidenceTag.astro";
 import FigureStat from "~/components/FigureStat.astro";
 import HomeFindings from "~/components/HomeFindings.astro";
 import PartialSiteHome from "~/components/PartialSiteHome.astro";
 import StoryTeaser from "~/components/story/StoryTeaser.astro";
+import Cite from "~/components/study/Cite.astro";
 import { isReferenceSite } from "@watermark/core/readiness";
 import { hasFeed, loadFeed, loadManifest } from "@watermark/core/bundle";
 import type { DocumentCollectionItem } from "@watermark/core/feeds";
@@ -27,6 +29,7 @@ import {
 import type { FigureStatData } from "@watermark/core/viz";
 import { studyStatusSummary } from "@watermark/core/study";
 import { activeWalk, chapterHref } from "@watermark/core/walk";
+import { buildWaterBudget } from "@watermark/core/waterBudget";
 import { withBase, withSite, withStory } from "@watermark/core/site";
 
 // One `network/[site]/…` route per selectable site (#724/#734); Lima alone today.
@@ -52,6 +55,12 @@ const story = activeWalk();
 const nChapters = story?.chapters.length ?? 0;
 const comingSoonStory = comingSoonWalks(slug)[0];
 const nLeads = count("leads");
+
+// The hero's water finding: the campus's modeled makeup as a share of what the city plant would
+// then produce. This is the study's water chapter's finding, read from the same feed. The 7Q10
+// multiple is NOT a substitute for it: that is a worst-case bound, and Lima never withdraws from
+// the river at low flow (#2511).
+const waterShare = isReferenceSite(slug) ? (buildWaterBudget()?.campusSharePct ?? null) : null;
 
 // The impact study — the site's PRIMARY artifact (the promotion pass): the home leads with
 // it, and its door carries the verdict rollup, never a fabricated completeness claim. The door
@@ -107,12 +116,27 @@ const stats: FigureStatData[] = [
   <div class="home home--live">
     <div class="home-hero">
       <div class="home-kicker">Public record · {dateline}</div>
-      <h1>A 340-acre data center,<br />built to be invisible.</h1>
+      <h1>A 335-acre data center, on land bought by a shell company.</h1>
+      {/* Every claim here restates a study chapter and carries that chapter's tag (#2511). */}
+      {waterShare !== null && (
+        <p class="home-lead">
+          Its cooling would take about a fifth
+          (<span class="td-key">{waterShare}%</span>) of what Lima's water plant would then
+          produce <EvidenceTag kind="inference" />. That is
+          <a href={withSite("/study/water-supply")}>our model, and the study shows the working</a>.
+        </p>
+      )}
       <p class="home-lead">
-        A Delaware shell. Withheld land prices. 114 backup generators. A consumptive cooling
-        loss that dwarfs a river running at <span class="td-key">0.2 cfs</span>. The record was
-        made thin on purpose — here it's reassembled in the open, and
-        <strong>every figure is checkable.</strong>
+        The developer of record is
+        <Cite document="aedg/data-center-updates/google-to-build-data-center-in-lima-ohio-with-500-million-capital-investment.html">Google</Cite> <EvidenceTag kind="verified" />.
+        The deeds name a Delaware shell,
+        <Cite record="recorder/202508130008300.deed.yaml">Bistrozzi LLC</Cite> <EvidenceTag kind="verified" />,
+        and the sale-price forms released for two of the farms
+        <Cite record="aedg/seller-land-packets.land.yaml">have blank price lines</Cite> <EvidenceTag kind="verified" />.
+        The county stormwater application declares
+        <Cite document="legal/prr-mandamus/prr-production-2026-06-12-aswcd/Parent Records Request.pdf">a 335-acre parcel</Cite> <EvidenceTag kind="verified" />,
+        and the state air permit authorizes
+        <Cite record="permits/4132514.epa.yaml">114 backup generators</Cite> <EvidenceTag kind="verified" />.
       </p>
       <div class="home-hero-meta">
         <a class="home-leads-pill" href={withSite("/leads")}>
