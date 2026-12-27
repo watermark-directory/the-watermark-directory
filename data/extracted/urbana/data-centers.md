@@ -53,7 +53,8 @@ Champaign County — there is no evidentiary link.
   2026-07-30). These are a developer's claims, not findings.
 - **Power:** serving utility AES Ohio (Dayton Power & Light), PJM **DAY** zone. `[verified]` The
   **MW load is not disclosed.** The profile carries only an `[inference]` floor-area screening
-  bracket, and no PJM or TEAC large-load entry was found (#1353). Full record:
+  bracket. A PJM large-load request near AES Ohio's Urbana Substation, 300 MW by 6/2030, is
+  probably this campus `[inference]` but names no customer (corrected 2026-12-26). Full record:
   [`datacenter-facility.md`](datacenter-facility.md) §4 and
   [`facility-power-instrument-search.md`](facility-power-instrument-search.md).
 - **Status: NOT BUILT, and not permitted.** The site plan was rejected as "incomplete"
@@ -107,7 +108,7 @@ Champaign County — there is no evidentiary link.
 | USACE JDs + OEPA §401 WQC ("Urbana Brand I": substation, "industrial warehouse") | in corpus (`permits/highland55/`) | `[verified]` |
 | OEPA air PTI (emergency gensets) | none found in ECHO ICIS-AIR at the site (#1353) | `[verified]` negative |
 | NPDES construction stormwater NOI | not found | `[open]` |
-| PJM / AES Ohio large-load or interconnection | none found for Champaign County (#1353) | `[verified]` negative |
+| PJM / AES Ohio large-load or interconnection | `Dayton-2025-006`, near Urbana Substation: 150 MW by 10/2026, 300 MW by 6/2030; customer unnamed (corrects #1353) | `[verified]`; the campus link is `[inference]` |
 | Ohio SOS: Thor SPEs + registered agents | not pulled (403 from this environment) | `[open]` |
 | Ohio water-withdrawal registry | campus absent (a searched absence); City plants present | `[verified]` |
 
@@ -476,7 +477,8 @@ is deleted.
 - The Urbana Township Trustees' 2026-10-05 hearing outcome is still not published on
   urbanatownship.com/public-notices. The page now headlines a **2026-12-21 5:00 p.m.** meeting
   with no stated subject.
-- No construction-stormwater NOI, air PTI or interconnection instrument for the campus.
+- No construction-stormwater NOI, air PTI or interconnection instrument for the campus. (Corrected
+  2026-12-26: a PJM request that is probably the campus's dates from 2025-07-08.)
 
 ### Instruments to pull (added 2026-12-18)
 
@@ -501,3 +503,19 @@ is deleted.
 - <https://www.peakofohio.com/local-news/46917/> (2026-11-04)
 - <https://everysettlement.com/data-center-lawsuit-tracker/> (tertiary; a pointer, never a source)
 - <https://urbanaohio.com/mayors--directors.html>
+
+## Update 2026-12-26 — PJM did carry an Urbana request
+
+The #1353 search recorded, as `[verified]`, that no AES Ohio request at PJM named Urbana. **That was
+wrong.** PJM's [2025-07-08 deck](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250708/20250708-item-05---dayton-supplemental-projects.pdf), slide 6, carries need `Dayton-2025-006`: a customer near AES
+Ohio's Urbana Substation asking for **150 MW by 10/2026 and 300 MW by 6/2030** `[verified]`.
+
+- It is probably this campus `[inference]`: the star on PJM's map falls about 0.1 mile from the Thor
+  parcels. The filing names no customer.
+- It is a request. No later Dayton deck read carries it, so whether it is still live is `[open]`.
+- The floor-area bracket (34.5 to 115 MW) is unchanged. It is a computing load, and the request is a
+  grid total for an unnamed customer.
+
+The evidence and its limits are in
+[`facility-power-instrument-search.md`](facility-power-instrument-search.md) §1a. New lead:
+`URB-PJM-NEED`.
