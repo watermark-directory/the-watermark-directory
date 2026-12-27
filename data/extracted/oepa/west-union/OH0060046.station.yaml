@@ -4,9 +4,11 @@ meta:
   agency: Ohio EPA
   retrieved: '2026-12-27'
   fact_sheet:
+    path: data/documents/oepa/west-union/0IB00022.fs.pdf
     url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00022.fs.pdf
     sha256: 9fbb22bf5a3bc8a512dc84ddea08e8774b283616db50a56f7219f3ccafb00b8f
     public_notice: '2019-08-13'
+    comment_period_ends: '2019-09-13'
     identity_page: 1
     classification_page: 7
     discharge_pages: [7]
@@ -19,11 +21,40 @@ meta:
     locator: Dayton Power and Light J.M. Stuart and Killen Stations, discussion preceding Table 9
 facility_name: Killen Station
 npdes_id: OH0060046
+permit_no: 0IB00022*HD
+applicant: AES Ohio Generation, LLC
+receiving_water: Ohio River
+stream_network: Mississippi River
 classification: coal-fired steam electric generating plant
 sic: '4911'
 discharge_context: >-
   Generation ended in May 2018. The ash pond overflow (001) discharged to the Ohio River near mile 389.3. The fact sheet reports that the ash pond still received small service flows and the river and well withdrawals were idle.
 coal_boilers_permanently_shut_down_by: '2018-06-01'
+current_permit:
+  permit_no: 0IB00022*ID
+  permittee: Kingfisher Development LLC
+  facility: Kingfisher Killen LLC
+  action_date: '2024-12-12'
+  effective: '2025-01-01'
+  expires: '2029-12-31'
+  outfalls: ['001', '003', '004']
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00022.pdf
+  sha256: f3ddaf1608deadc4b23b16d665cbc0be440a038b6296f46249e4e2fd357b9dc5
+  pages: [1, 2, 6]
+  note: >-
+    Outfall 001 carries stormwater from the former collection basins and ash ponds, sampled
+    quarterly when it discharges. Outfalls 003 and 004 carry stormwater from the former plant.
+ash_pond_closure:
+  permit_to_install: '1567883'
+  approved: '2024-07-22'
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3074514
+  sha256: 1350d77fb22ffcbecec18bb9f95afbd191c0032fdfbf7cc793f0880982033282
+  review_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3073264
+  review_sha256: 2833ad47700a8020e8f66aa32a6ec3d1cc0356c660d32b49eadcf1062729e613
+  review_pages: [1, 2]
+  note: >-
+    Bottom ash moves to the fly ash pond, which is closed in place under a clay cover. Site
+    drainage is directed to outfall 001. The permit requires a certified completion report.
 scope: >-
-  Historical steam generation only. Current permit coverage, land ownership and reuse
-  of station infrastructure by any new project remain [open] in this record.
+  The station's steam generation, its discharge permit and the approved ash pond closure. Land
+  ownership and reuse of station infrastructure by any new project remain [open] in this record.

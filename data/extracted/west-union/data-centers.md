@@ -670,6 +670,16 @@ documents two former steam generating stations on distinct reaches of the Ohio R
 
 Ohio EPA [reported on p. 15](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/sip/SO2/2019_SO2_annual_emissions_final.pdf#page=16)
 that both stations had permanently shut down all coal boilers by June 1, 2018 [verified].
-The closure applies to coal generation. Current discharge terms and any transfer of
-intakes to another project remain [open]. The [leads board](../../site/west-union/leads.yaml)
-tracks the two permit histories separately.
+The closure applies to coal generation. Both discharge permits have since been reissued to
+Kingfisher Development LLC [verified]:
+
+- **Stuart**, [0IB00049\*SD, pp. 1 and 7](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00049.pdf),
+  2026-02-01 to 2031-01-31: outfalls 003, 010, 012, 013 and 019. The cooling outfalls 001 and
+  002 are not listed.
+- **Killen**, [0IB00022\*ID, pp. 1, 2 and 6](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00022.pdf),
+  2025-01-01 to 2029-12-31: outfalls 001, 003 and 004, all for stormwater. Ohio EPA approved the
+  ash pond closure plan on 2024-07-22 (Permit to Install 1567883).
+
+When 001 and 002 left the Stuart permit, whether the Killen closure is finished, and any
+transfer of intakes to another project remain [open]. The
+[leads board](../../site/west-union/leads.yaml) tracks the two stations separately.

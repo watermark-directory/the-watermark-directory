@@ -4483,13 +4483,17 @@ _WEST_UNION = SiteProfile(
                 "a vendor microsite, which is why the operator is [verified] while the LOAD "
                 "below is not. The unsigned County draft dated 2026-10-30 names Amazon Data "
                 "Services, Inc. as developer (west-union/county/development-agreement.pdf). "
-                "The USACE Nationwide Permit "
-                "39 verification (2026-02-18) names **68 Yards, LLC**, and the Ohio EPA "
-                "construction-stormwater coverage **0GC04922*AG** (issued 2026-06-08, 535.0 ac "
-                "disturbance, 1022 Ginger Ridge Rd, Manchester) names **Derek Harmon / Buck "
-                "Canyon LLC**. Whether those two are the same interest, affiliates, or "
-                "applicant-vs-landowner is [open] — the Ohio SoS chain that would relate them is "
-                "unpulled (#1950). See data/extracted/west-union/data-centers.md."
+                "Two Ohio EPA permits for the site are now held by Amazon. Isolated wetland "
+                "permit 252171W moved from **68 Yards, LLC** to Amazon Data Services effective "
+                "2026-11-06 (Ohio EPA letter, 2026-11-12), and construction-stormwater coverage "
+                "**0GC04922** (issued 2026-06-08 as *AG, 535.0 ac disturbance, 1022 Ginger Ridge "
+                "Rd, Manchester) moved from **Derek Harmon** to Amazon Data Services, Inc. "
+                "effective 2026-11-20 as *BG (Ohio EPA letter, 2026-12-08) — "
+                "data/research/adams-stuart-killen-2026-12-27/findings.md. 68 Yards, LLC is also "
+                "the name on the USACE Nationwide Permit 39 verification (2026-02-18), and no "
+                "transfer of that one is held. How the prior holders relate to each other, or to "
+                "Amazon, is [open]: the Ohio SoS chain is unpulled (#1950), and a permit transfer "
+                "does not show affiliation. See data/extracted/west-union/data-centers.md."
             ),
             end_use=DcEndUse.HYPERSCALE,
             end_use_citation=(
@@ -4563,6 +4567,16 @@ _WEST_UNION = SiteProfile(
             key="stuart-station",
             kind=FacilityKind.STEAM_ELECTRIC_STATION,
             facility_type="coal-fired steam-electric generating station",
+            # The company that ran the station, not today's permit holder. An ended facility's
+            # operator is who operated it.
+            operator="Dayton Power & Light",
+            operator_citation=(
+                "Ohio EPA NPDES fact sheet for 0IB00049*ND (OH0004316, public notice 2011-12-14), "
+                "p. 1, names Dayton Power & Light J. M. Stuart Station as applicant; p. 8 says the "
+                "station was jointly owned with Cincinnati Gas & Electric and Columbus Southern "
+                "Electric. The current discharge permit, 0IB00049*SD, is held by Kingfisher "
+                "Development LLC — data/extracted/oepa/west-union/OH0004316.station.yaml [verified]"
+            ),
             disclosure_citation="[verified] Ohio EPA OH0004316 renewal fact sheet, pp. 7-8.",
             status=FacilityLifecycle.DECOMMISSIONED,
             status_reached=FacilityLifecycle.OPERATING,
@@ -4589,6 +4603,13 @@ _WEST_UNION = SiteProfile(
             key="killen-station",
             kind=FacilityKind.STEAM_ELECTRIC_STATION,
             facility_type="coal-fired steam electric generating plant",
+            operator="AES Ohio Generation, LLC",
+            operator_citation=(
+                "Ohio EPA NPDES fact sheet for 0IB00022*HD (OH0060046, public notice 2019-08-13), "
+                "p. 1: applicant for the Killen Generation Station, formerly a Dayton Power and "
+                "Light plant. The current discharge permit, 0IB00022*ID, is held by Kingfisher "
+                "Development LLC — data/extracted/oepa/west-union/OH0060046.station.yaml [verified]"
+            ),
             disclosure_citation="[verified] Ohio EPA OH0060046 renewal fact sheet, p. 7.",
             status=FacilityLifecycle.DECOMMISSIONED,
             status_reached=FacilityLifecycle.OPERATING,

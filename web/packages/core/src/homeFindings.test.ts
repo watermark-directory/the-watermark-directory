@@ -167,8 +167,9 @@ describe("home findings — the shapes a place can take", () => {
       expect(station.reached).toBe("operating");
       expect(station.note).toContain("decommissioned");
       expect(station.figures).toEqual([]);
-      expect(station.sources).toHaveLength(1);
+      expect(station.sources.map((s) => s.label)).toEqual(["Stage", "Operator"]);
     }
+    expect(stations.map((s) => s.operator)).toEqual(["Dayton Power & Light", "AES Ohio Generation, LLC"]);
   });
 
   it.each(FACILITY_ENDED)("reports a %s project and computes nothing for it", (status) => {

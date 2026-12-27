@@ -34,6 +34,7 @@ from watermark.models import (
     LineItem,
     MarkupLine,
     NpdesExtraction,
+    NpdesFactSheetRecord,
     NpdesTranscription,
     OPCSummary,
     OrderExtraction,
@@ -193,9 +194,11 @@ class Corpus:
     """
 
     deeds: list[tuple[str, DeedExtraction]] = field(default_factory=list)
-    # Both envelopes declare `.permit`, which is all either consumer (`timeline._npdes_events`,
+    # Every envelope exposes `.permit`, which is all either consumer (`timeline._npdes_events`,
     # `entities._graph`) touches — the union costs them nothing.
-    permits: list[tuple[str, NpdesExtraction | NpdesTranscription]] = field(default_factory=list)
+    permits: list[tuple[str, NpdesExtraction | NpdesTranscription | NpdesFactSheetRecord]] = field(
+        default_factory=list
+    )
     general_permits: list[tuple[str, GeneralPermitExtraction]] = field(default_factory=list)
     # Files the loader could not take in: claimed-then-invalid, and (under the `UNPARSED`
     # sentinel, #2084) never-parsed. They are still dropped from the typed buckets —
@@ -415,7 +418,8 @@ _MANUAL_READ_KINDS = {"order": "order_manual"}
 def _classify(data: Any) -> str:
     """Identify an extraction by its top-level keys (shape, not filename).
 
-    Returns ``deed`` / ``npdes`` / ``npdes_transcribed`` / ``npdes_dmr`` / ``general_permit`` /
+    Returns ``deed`` / ``npdes`` / ``npdes_transcribed`` / ``npdes_fact_sheet`` /
+    ``npdes_dmr`` / ``general_permit`` /
     ``sos`` / ``epa`` / ``wetland`` / ``plan`` / ``order`` / ``inspection`` /
     ``progress_report`` / ``engineering`` / ``order_manual`` / ``opc_page`` /
     ``opc_detail_legacy`` /
@@ -543,6 +547,12 @@ def _classify(data: Any) -> str:
         return "opc_detail_legacy"
     if "sub_estimates" in data:
         return "opc_summary"
+    # A record with no payload block names its own genre in `meta.kind`, as the records feed reads
+    # it (`site.records._META_KIND_TO_GROUP`). Last on both sides, so it cannot take a file that a
+    # payload block already claims, and tested by VALUE: many artifacts carry a `meta:` mapping.
+    meta = data.get("meta")
+    if isinstance(meta, dict) and meta.get("kind") == "npdes-renewal-fact-sheet":
+        return "npdes_fact_sheet"
     # `resolution:` is DELIBERATELY unclaimed (#2080). Thirty-two committed artifacts key one —
     # Sidney's council ordinances, Van Wert's, Bowling Green's township rezonings, West Union's
     # ACRWD board, Lima's Ordinance 155-13 — and every one is a hand-authored transcription with
@@ -619,8 +629,10 @@ def _load_legacy_opc_detail(rel: str, data: dict[str, Any], corpus: Corpus) -> N
         )
 
 
-def validate_npdes(kind: str, data: Any) -> NpdesExtraction | NpdesTranscription:
-    """Validate a ``permit:``-keyed payload against the envelope ``kind`` names.
+def validate_npdes(
+    kind: str, data: Any
+) -> NpdesExtraction | NpdesTranscription | NpdesFactSheetRecord:
+    """Validate a permit payload against the envelope ``kind`` names.
 
     The single place that decides render-vs-transcription, so no second reader of a
     ``*.npdes.yaml`` off disk can ever disagree with the corpus loader about what a permit is —
@@ -636,6 +648,8 @@ def validate_npdes(kind: str, data: Any) -> NpdesExtraction | NpdesTranscription
         return NpdesExtraction.model_validate(data)
     if kind == "npdes_transcribed":
         return NpdesTranscription.model_validate(data)
+    if kind == "npdes_fact_sheet":
+        return NpdesFactSheetRecord.model_validate(data)
     raise ValueError(f"validate_npdes called with kind={kind!r}, not a permit kind")
 
 
@@ -687,7 +701,7 @@ def load_corpus(
         try:
             if kind == "deed":
                 corpus.deeds.append((rel, DeedExtraction.model_validate(data)))
-            elif kind in ("npdes", "npdes_transcribed"):
+            elif kind in ("npdes", "npdes_transcribed", "npdes_fact_sheet"):
                 corpus.permits.append((rel, validate_npdes(kind, data)))
             elif kind == "general_permit":
                 corpus.general_permits.append((rel, GeneralPermitExtraction.model_validate(data)))

@@ -447,27 +447,30 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Which Stuart outfalls remain authorized after the coal boilers closed?
+  title: When did Stuart’s cooling outfalls close, and have the two pond outfalls been moved?
   detail: >-
-    Ohio EPA described once-through cooling discharges to Little Threemile Creek in
-    2011. Its air report places permanent coal boiler shutdown by June 1, 2018.
-    ECHO lists KINGFISHER STUART under the same federal permit number, OH0004316.
-    Pull the latest issued permit, transfer orders and outfall schedule from Ohio EPA
-    under OH0004316 and 0IB00049. Check the receiving water and authorized use of
-    each surviving outfall before attributing any discharge to redevelopment.
-  source: 'data/extracted/oepa/west-union/OH0004316.station.yaml · data/reference/echo/ohio-brush-creek-wwtp.all-npdes.yaml (OH0004316)'
+    Ohio EPA's current permit, 0IB00049*SD, runs from 2026-02-01 to 2031-01-31 and is held by
+    Kingfisher Development LLC. It lists outfalls 003, 010, 012, 013 and 019, all for
+    stormwater, with landfill leachate at 013 and 019 (pp. 1, 7). The once-through cooling
+    outfalls 001 and 002 described in 2011 are not on that list. It says 012 and 013 are being
+    relocated under Permit to Install 1469734. OPEN — request from Ohio EPA the permit versions
+    between 2011 and 2026, to date the removal of 001 and 002; the transfer to Kingfisher; and
+    Permit to Install 1469734 with any completion report.
+  source: 'data/extracted/oepa/west-union/OH0004316.station.yaml · data/research/adams-stuart-killen-2026-12-27/findings.md'
   note: The nearby Stuart Substation load request does not establish reuse of the station.
 
 - id: KILLEN-ASH-POND
   kind: question
   status: unanswered
   tag: open
-  title: What happened to Killen’s ash pond overflow after generation ceased?
+  title: Has Killen’s ash pond closure been finished, and what does outfall 001 discharge now?
   detail: >-
-    In 2019 Ohio EPA described residual flows to the pond and overflow through
-    outfall 001 to the Ohio River. ECHO lists KINGFISHER KILLEN LLC under OH0060046.
-    Pull the latest Ohio EPA permit and closure orders under OH0060046 and 0IB00022,
-    then compare the outfall schedule with discharge monitoring reports for 001.
-    Establish whether monitoring continued, changed or ended.
-  source: 'data/extracted/oepa/west-union/OH0060046.station.yaml · data/reference/echo/ohio-brush-creek-wwtp.all-npdes.yaml (OH0060046)'
+    Ohio EPA approved the closure plan on 2024-07-22 (Permit to Install 1567883): bottom ash
+    moves to the fly ash pond, which is closed in place under a clay cover, with drainage
+    directed to outfall 001. The current discharge permit, 0IB00022*ID, runs from 2025-01-01 to
+    2029-12-31 and is held by Kingfisher Development LLC. It keeps 001 for stormwater from the
+    former basins and ash ponds, sampled quarterly when it discharges (pp. 1, 2, 6). OPEN —
+    request from the Ohio EPA Southeast District the certified completion report that the
+    permit to install requires, and pull the discharge monitoring reports for 001.
+  source: 'data/extracted/oepa/west-union/OH0060046.station.yaml · data/research/adams-stuart-killen-2026-12-27/findings.md'
   note: The 2019 description of idle intakes says nothing about current withdrawal rights.
