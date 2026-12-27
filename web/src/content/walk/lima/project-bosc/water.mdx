@@ -2,7 +2,7 @@
 step: 4
 slug: water
 title: "What it does to the water"
-skill: "Reading an NPDES permit · the 7Q10 low-flow screen"
+skill: "Reading an NPDES permit · the drought low flow (7Q10)"
 anchor: "NPDES dilution + the cooling-draw screen"
 anchorRecordRels:
   - oepa/oepa-2PH00006-american-ii-fact-sheet.npdes.yaml
@@ -34,7 +34,9 @@ A data center cools itself with water, and the water it gives back is not
 the water it takes — evaporation is a permanent loss to the basin. Before
 asking what the campus removes, read what the receiving streams can spare.
 Ohio EPA already wrote it down, in the low-flow number it uses to set the
-limits on every discharge.
+limits on every discharge. That number is the drought low flow, or
+[7Q10](/wiki/concepts/7q10/): the lowest seven-day average flow a stream is
+expected to see about once in ten years.
 </Prose>
 
 <RecordTeardown record={NPDES_TEARDOWN} layout="split" />
@@ -46,8 +48,8 @@ limits on every discharge.
       <span class="dil-tag dil-tag--verified" title="Read directly from the Ohio EPA NPDES fact sheets (the feed's assimilative rows) and the cited water balance.">[verified] · fact-sheet discharge</span>
     </div>
     <p class="dil-framing">
-      Before the campus takes a drop, read what the river already carries. At design low flow the three
-      county WWTPs discharge <strong>{dilution.discharge.wwtpCfs} cfs</strong> of treated effluent into
+      Before the campus takes a drop, read what the river already carries. At design low flow the
+      wastewater plants in the table below discharge <strong>{dilution.discharge.wwtpCfs} cfs</strong> of treated effluent into
       streams whose <em>natural</em> low flow totals just <strong>{dilution.discharge.naturalCfs} cfs</strong>{dilution.discharge.campusFm2Cfs > 0 ? (
         <> — and the campus adds its own routed <strong>{dilution.discharge.campusFm2Cfs} cfs</strong> discharge.</>
       ) : (
@@ -69,8 +71,8 @@ limits on every discharge.
       </div>
     </div>
     <table class="dtable">
-      <caption>The three county WWTP discharges vs their receiving streams' cited 7Q10 — each already runs undiluted at design low flow.</caption>
-      <thead><tr><th scope="col">Discharger</th><th scope="col">Receiving stream</th><th scope="col">Discharge</th><th scope="col">7Q10</th></tr></thead>
+      <caption>Each wastewater plant's discharge beside the cited drought low flow (7Q10) of the stream it empties into. Every discharge is larger than the stream's own flow.</caption>
+      <thead><tr><th scope="col">Discharger</th><th scope="col">Receiving stream</th><th scope="col">Discharge</th><th scope="col">Drought low flow (7Q10)</th></tr></thead>
       <tbody>
         {dilution.discharge.rows.map((r) => (
           <tr>
@@ -253,7 +255,7 @@ neither.
   **309 acres** of former CAUV farmland are the graded stormwater footprint — the construction-stormwater
   coverage (facility 2GC08468, Turner Construction) was modified to 309.2 acres in June 2026 — graded
   to discharge into **Pike Run**, a headwater tributary of the same Ottawa
-  system the 7Q10 above describes. Two on-site isolated wetlands, **0.33 acres**
+  system the low flow above describes. Two on-site isolated wetlands, **0.33 acres**
   of Category-1 (0.29 forested, 0.04 not), were authorized for fill on 2025-08-12, the loss
   offset by credits bought at the Pearson Metropark mitigation bank a county away (eDoc
   3788677).

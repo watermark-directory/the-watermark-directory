@@ -3,6 +3,7 @@ import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import rehypeDocLinks from "@watermark/core/rehype-doc-links";
+import rehypeReaderText from "@watermark/core/rehype-reader-text";
 import rehypeStudyLinks from "@watermark/core/rehype-study-links";
 import { SITE_BASE } from "@watermark/core/routes";
 import { exportedSiteSlugs } from "@watermark/core/sites";
@@ -17,7 +18,8 @@ import { watermarkBundle } from "./plugins/watermark-bundle";
 //
 // The rehype plugin rewrites the migrated `docs/` narrative's in-repo links into
 // the new IA (issue #69) without editing the source — see rehype-doc-links.ts. Its peer
-// resolves the sibling-chapter links in the study notes, and throws on a dead one (#2516).
+// resolves the sibling-chapter links in the study notes, and throws on a dead one (#2516). The
+// third prints the essays and dataset READMEs without the project's tracker numbers (#2521).
 const base = process.env.BASE_PATH || "";
 const site = process.env.SITE_URL || undefined;
 // The live site is physically re-rooted under /network/<id> (was /bosc, #307 PR 2) so future
@@ -60,10 +62,7 @@ export default defineConfig({
     // `.prose pre` styles a light code block), so pin a light theme so fenced
     // code matches inline code and the rest of the page (#106).
     shikiConfig: { theme: "github-light" },
-    rehypePlugins: [
-      [rehypeDocLinks, { base: limaBase }],
-      [rehypeStudyLinks, { base }],
-    ],
+    rehypePlugins: [[rehypeDocLinks, { base: limaBase }], [rehypeStudyLinks, { base }], rehypeReaderText],
   },
   vite: {
     plugins: [

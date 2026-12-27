@@ -11,6 +11,7 @@
  */
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { type OpenQuestionItem, siteOpenQuestions } from "@watermark/core/feeds";
+import { leadPart } from "@watermark/core/readerParts";
 import { withBase, withSite } from "@watermark/core/site";
 import {
   type StudyChapterDef,
@@ -22,6 +23,7 @@ import {
   studyToc,
 } from "@watermark/core/study";
 import EvidenceTag from "~/components/EvidenceTag.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import SiteNeeds from "~/components/SiteNeeds.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 
@@ -31,6 +33,8 @@ interface Props {
   slug: string;
 }
 const { slug } = Astro.props as Props;
+/** A lead by its title. The id stays the link's target and is never the label (#2521). */
+const leadTitle = (id: string): string => leadPart(id, slug)?.text ?? "Open lead";
 
 // The rollup: every chapter but this one, with its rendered gaps and curated lead joins.
 // `na` chapters are watch states, not asks — the strip already says so; they stay off the
@@ -106,7 +110,7 @@ const openQuestions = hasFeed("open-questions", slug)
               <div class="mis-gapacts">
                 {(g.leadIds ?? []).map((id) => (
                   <a class="mis-leadlink" href={withSite(`/leads#${id}`)}>
-                    Tracked as <span class="mis-leadid">{id}</span> →
+                    Open lead: {leadTitle(id)} →
                   </a>
                 ))}
                 <a class="mis-submit" href={withSite("/submit")}>
@@ -123,7 +127,7 @@ const openQuestions = hasFeed("open-questions", slug)
               <div class="mis-gapacts">
                 {r.leadIds.map((id) => (
                   <a class="mis-leadlink" href={withSite(`/leads#${id}`)}>
-                    <span class="mis-leadid">{id}</span> →
+                    {leadTitle(id)} →
                   </a>
                 ))}
               </div>
@@ -144,9 +148,13 @@ const openQuestions = hasFeed("open-questions", slug)
           <li class="mis-oqrow">
             <EvidenceTag kind="open" />
             <span class="mis-oqbody">
-              <span class="mis-oqq">{q.question}</span>
+              <span class="mis-oqq"><ReaderText text={q.question} slug={slug} /></span>
               <span class="mis-oqsrc">
-                {q.origin === "hypothesis" ? (q.hypothesis_label ?? "hypothesis matrix") : q.source}
+                {q.origin === "hypothesis" ? (
+                  (q.hypothesis_label ?? "hypothesis matrix")
+                ) : (
+                  <Fragment>Source: <ReaderText text={q.source} slug={slug} /></Fragment>
+                )}
               </span>
             </span>
           </li>
@@ -253,10 +261,6 @@ const openQuestions = hasFeed("open-questions", slug)
   .mis-submit:hover {
     text-decoration: underline;
   }
-  .mis-leadid {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-  }
   .mis-oqlist {
     list-style: none;
     margin: 0;
@@ -280,9 +284,8 @@ const openQuestions = hasFeed("open-questions", slug)
   }
   .mis-oqsrc {
     display: block;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    color: var(--bosc-faint);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
     margin-top: 2px;
   }
   .mis-oqfoot {

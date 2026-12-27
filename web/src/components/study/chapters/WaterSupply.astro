@@ -19,6 +19,8 @@
  * narrative texture (e.g. Lima's off-stream reservoirs) belongs to the annex page and the
  * per-site MDX slot, not here.
  */
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { buildCoolingReconciliation, RECONCILE_OUTCOME_META } from "@watermark/core/coolingReconciliation";
 import type { CoolingModel, ProvenancedValue, ScenarioResult } from "@watermark/core/feeds";
@@ -240,15 +242,19 @@ const facilityName = facility?.name ?? "the proposed facility";
             ))}
           </ul>
           <p class="wsrec-src">
-            {recon.source} · reconciled as of {recon.asof}
+            <ReaderText text={recon.source} note /> · reconciled as of {recon.asof}
           </p>
         </section>
       )}
 
       {showScreen && drawV && lowV && worst && (
+        <Fragment>
+        <p class="wsup-term">
+          The screen below uses the river's <LowFlowTerm />.
+        </p>
         <BulletChart
           kicker="The headline screen · draw vs design low flow"
-          title={`At the 7Q10 design low flow, the ${worst.scenario.name} cooling draw is ~${drawRatio}× the ${riverName}`}
+          title={`At the drought low flow (7Q10), the ${worst.scenario.name} cooling draw is ~${drawRatio}× the ${riverName}`}
           scaleLabel="scale · cubic feet per second"
           unit="cfs"
           rows={[
@@ -260,14 +266,15 @@ const facilityName = facility?.name ?? "the proposed facility";
               evidenceNote: readerText(drawV.citation) ?? drawV.source ?? undefined,
             },
             {
-              label: `${riverLabel} 7Q10 design low flow`,
+              label: `${riverLabel} drought low flow (7Q10)`,
               value: lowV.value as number,
               evidence: grounded(lowV) ? "verified" : "inference",
               evidenceNote: readerText(lowV.citation) ?? lowV.source ?? undefined,
             },
           ]}
-          note={`The modeled ${worst.scenario.name} draw (${fmt(drawV)}) against the cited 7Q10 (${fmt(lowV)}) is a basin-scale worst-case bound, not a withdrawal claim — the full derivation, the site's supply arrangement, and the live gauge sit in the hydrology annex below.`}
+          note={`The modeled ${worst.scenario.name} draw (${fmt(drawV)}) against the cited drought low flow (${fmt(lowV)}) is a basin-scale worst-case bound, not a withdrawal claim — the full derivation, the site's supply arrangement, and the live gauge sit in the hydrology annex below.`}
         />
+        </Fragment>
       )}
 
       {
@@ -292,13 +299,19 @@ const facilityName = facility?.name ?? "the proposed facility";
         })
       }
 
+      {!showScreen && candidates.some((s) => s.receiving_7q10) && (
+        <p class="wsup-term">
+          The figures below include the river's <LowFlowTerm />.
+        </p>
+      )}
+
       {candidates.map((s) => {
         const river = s.receiving_water_name ?? riverLabel;
         const stats: FigureStatData[] = [
           toStat("Cooling demand", s.scenario.cooling_demand),
           toStat("Consumptive loss", s.consumptive_loss),
         ];
-        if (s.receiving_7q10) stats.push(toStat(`${river} 7Q10`, s.receiving_7q10));
+        if (s.receiving_7q10) stats.push(toStat(`${river} drought low flow (7Q10)`, s.receiving_7q10));
         return (
           <section class="wsup-scenario">
             {/* The scenario name is a feed key ("baseline", "buildout"); as a heading it reads in sentence case. */}
@@ -536,6 +549,11 @@ const facilityName = facility?.name ?? "the proposed facility";
     background: var(--bosc-bg);
     padding: 16px 20px;
     margin: 1.2rem 0;
+    max-width: 660px;
+  }
+  .wsup-term {
+    font-size: var(--fs-sm-rel);
+    color: var(--bosc-muted);
     max-width: 660px;
   }
   .wsup-bracket-title {

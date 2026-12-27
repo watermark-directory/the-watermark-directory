@@ -108,6 +108,16 @@ describe("citeDataset", () => {
 });
 
 describe("citeCorpusPath", () => {
+  it("cites nothing for a site this build carries no bundle for, and does not throw", () => {
+    for (const path of [
+      "data/reference/rsei/inventory.yaml",
+      "data/extracted/x/y.yaml",
+      "data/documents/x.pdf",
+    ]) {
+      expect(citeCorpusPath(path, "no-such-site")).toBeNull();
+    }
+  });
+
   it("dispatches on the corpus root", () => {
     expect(citeCorpusPath(`data/extracted/${LIMA_PERMIT}`, "lima")?.kind).toBe("record");
     expect(citeCorpusPath(`data/documents/${LIMA_DOC}`, "lima")?.kind).toBe("document");

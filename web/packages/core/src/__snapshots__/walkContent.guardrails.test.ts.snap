@@ -58,7 +58,7 @@ exports[`story spine parity snapshot (#742) > the Lima project-bosc spine is sta
     {
       "anchor": "NPDES dilution + the cooling-draw screen",
       "live": true,
-      "skill": "Reading an NPDES permit · the 7Q10 low-flow screen",
+      "skill": "Reading an NPDES permit · the drought low flow (7Q10)",
       "slug": "water",
       "step": 4,
       "studySection": "water-supply",

@@ -1787,7 +1787,7 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
         });
         if (s) stats.push(s);
       }
-      const floor = pvStat("Receiving low flow (7Q10)", worst.receiving_7q10, "verified", {
+      const floor = pvStat("Drought low flow (7Q10)", worst.receiving_7q10, "verified", {
         basis: "grounded",
         sub: worst.receiving_water_name ?? undefined,
       });

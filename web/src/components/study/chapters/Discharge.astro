@@ -15,6 +15,8 @@
  *
  * gap / na delegate to the generic section; the shell's gap panels carry the asks.
  */
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { AssimilativeCheck, DilutionFlag, RseiInventory, ScenarioResult } from "@watermark/core/feeds";
 import { fmtRanged } from "@watermark/core/format";
@@ -68,8 +70,8 @@ const burden = [...(rsei?.facilities ?? [])]
         A real impact study screens the project's discharge against the assimilative capacity of
         the receiving stream — how much pollutant that stream can take before it breaches a
         criterion — at the stream's cited design low flows. The design flow matches the
-        criterion type: chronic aquatic-life dilution at the 7Q10, and acute dilution at the
-        1Q10, which is the sharper single-day design low flow. It also sets that discharge
+        criterion type. Chronic aquatic-life dilution is read at the <LowFlowTerm />. Acute
+        dilution is read at the 1Q10, the same statistic for a single day. It also sets that discharge
         beside what the county's TRI reporters already release. These are screening bands. They
         are not a permit determination.
       </p>
@@ -81,7 +83,7 @@ const burden = [...(rsei?.facilities ?? [])]
             <thead>
               <tr>
                 <th>Discharge → receiving water</th>
-                <th>Design 7Q10</th>
+                <th>Drought low flow (7Q10)</th>
                 <th>Discharge</th>
                 <th>Chronic</th>
                 <th>Credited</th>
@@ -98,7 +100,7 @@ const burden = [...(rsei?.facilities ?? [])]
                   </td>
                   <td>
                     {fmtRanged(r.design_low_flow)}
-                    {r.design_low_flow.citation && <span class="dis-cite">{r.design_low_flow.citation}</span>}
+                    {r.design_low_flow.citation && <span class="dis-cite"><ReaderText text={r.design_low_flow.citation} note /></span>}
                   </td>
                   <td>{fmtRanged(r.discharge)}</td>
                   <td class:list={["dis-flag", `dis-flag--${r.flag}`]}>

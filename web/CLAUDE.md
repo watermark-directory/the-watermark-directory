@@ -56,6 +56,17 @@ to the chapter's route, and an id that is not in `STUDY_CHAPTERS` **fails `astro
 Everywhere else write a root-relative href. A page is served with a trailing slash, so a relative
 one resolves inside the page it sits on; `check:links` follows them and fails on a dead one.
 
+## Words a reader can follow
+
+Residents are the main audience, so project shorthand is never a label on a page (#2521). Print
+a feed string of our own prose or citation through `ReaderText.astro`: a file path becomes the
+document's title, a lead id the lead's title, a tracker number words, and **each still links to
+what it named**. `@watermark/core/readerParts` holds the rules; `rehype-reader-text` applies the
+tracker half to the essays and dataset READMEs at build. Transcribed text is the source's own and
+goes through neither. On its first mention on a page the 7Q10 is `LowFlowTerm.astro`, and after
+that "drought low flow (7Q10)". `check:reader-text` reads `dist/` and fails on a tracker number or
+a lead id in our prose, and on a raw path on the record hub, the leads board or the gap inventory.
+
 ## Readiness on the frontend
 
 The readiness block is computed in Python at every `watermark export`; the domain model is

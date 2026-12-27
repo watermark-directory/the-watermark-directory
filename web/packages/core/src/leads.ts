@@ -72,7 +72,7 @@ export interface ClosedLead {
 export const RECENTLY_CLOSED: ClosedLead[] = [
   {
     title: "NPDES construction-stormwater coverage located — 2GC08468*AG, effective 2025-11-10",
-    meta: "closes #143 + #154 · sourced 2026-06-16",
+    meta: "closed two leads · sourced 2026-06-16",
   },
   {
     title: "County wastewater universe (PRR items 5–15) produced",

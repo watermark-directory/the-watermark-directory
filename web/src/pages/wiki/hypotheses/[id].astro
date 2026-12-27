@@ -13,6 +13,7 @@
 import type { GetStaticPaths } from "astro";
 import Base from "~/layouts/Base.astro";
 import EvidenceTag from "~/components/EvidenceTag.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import Icon from "~/components/Icon.astro";
 import { getHypotheses, hasFeed, loadFeed } from "@watermark/core/bundle";
 import { SIGNAL_META, type Signal } from "@watermark/core/directory";
@@ -139,7 +140,7 @@ const toc = [
                       {fields.map(([k, v]) => (
                         <div class="hyp-field">
                           <dt>{prettyKey(k)}</dt>
-                          <dd>{v}</dd>
+                          <dd><ReaderText text={v} slug={c.site} note /></dd>
                         </div>
                       ))}
                     </dl>
@@ -147,8 +148,8 @@ const toc = [
                   {c.citations.length > 0 &&
                     c.citations.map((cit) => (
                       <div class="hyp-cite">
-                        {cit.source && <span class="hyp-cite-src">{cit.source}</span>}
-                        {cit.note && <span class="hyp-cite-note">{cit.note}</span>}
+                        {cit.source && <span class="hyp-cite-src"><ReaderText text={cit.source} slug={c.site} /></span>}
+                        {cit.note && <span class="hyp-cite-note"><ReaderText text={cit.note} slug={c.site} note /></span>}
                       </div>
                     ))}
                 </li>

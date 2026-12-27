@@ -7,6 +7,7 @@
  * chapter's content. Only the `[open]` pill spends evidence color.
  */
 import type { StudyGapFinding } from "@watermark/core/study";
+import { leadPart } from "@watermark/core/readerParts";
 import { withSite } from "@watermark/core/site";
 import EvidenceTag from "../EvidenceTag.astro";
 
@@ -31,7 +32,7 @@ const { gap } = Astro.props as Props;
       // and the board present one ask, never a duplicate.
       (gap.leadIds ?? []).map((id) => (
         <a class="studygap-lead" href={withSite(`/leads#${id}`)}>
-          Tracked as <span class="studygap-leadid">{id}</span> →
+          Open lead: {leadPart(id)?.text ?? "see the leads board"} →
         </a>
       ))
     }
@@ -105,10 +106,6 @@ const { gap } = Astro.props as Props;
   }
   .studygap-lead:hover {
     text-decoration: underline;
-  }
-  .studygap-leadid {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
   }
   .studygap-inventory {
     align-self: center;

@@ -102,10 +102,10 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     expect(m.facilityKey).toBe("project-bosc");
     const labels = m.stats.map((s) => s.label);
     expect(labels).toContain("Worst-case consumptive draw");
-    expect(labels).toContain("Receiving low flow (7Q10)");
+    expect(labels).toContain("Drought low flow (7Q10)");
     // The draw is modeled ⇒ [inference]; the floor is cited ⇒ [verified]. Never swapped.
     expect(m.stats.find((s) => s.label.startsWith("Worst-case"))?.evidence).toBe("inference");
-    expect(m.stats.find((s) => s.label.startsWith("Receiving"))?.evidence).toBe("verified");
+    expect(m.stats.find((s) => s.label.startsWith("Drought"))?.evidence).toBe("verified");
     expect(m.caveats.join(" ")).toMatch(/worst-case/i);
     expect(m.gaps).toEqual([]); // cooling disclosed — no bracket ask
   });

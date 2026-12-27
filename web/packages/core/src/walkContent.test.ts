@@ -42,7 +42,7 @@ const LIMA_SPINE: WalkChapterSpine[] = [
     step: 4,
     slug: "water",
     title: "What it does to the water",
-    skill: "Reading an NPDES permit · the 7Q10 low-flow screen",
+    skill: "Reading an NPDES permit · the drought low flow (7Q10)",
     anchor: "NPDES dilution + the cooling-draw screen",
     anchorRecordRels: ["oepa/oepa-2PH00006-american-ii-fact-sheet.npdes.yaml"],
     live: true,

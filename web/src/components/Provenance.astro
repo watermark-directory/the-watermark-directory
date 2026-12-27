@@ -1,6 +1,7 @@
 ---
 import { evidenceKind, formatCitedPages, type Citation } from "@watermark/core/feeds";
 import EvidenceTag from "./EvidenceTag.astro";
+import ReaderText from "./ReaderText.astro";
 
 interface Props {
   citation?: Citation | null;
@@ -15,7 +16,7 @@ const pages = formatCitedPages(citation?.page, citation?.pages);
 
 <div class="provenance">
   {citation && <EvidenceTag kind={evidenceKind(citation)} title={citation.note ?? undefined} />}
-  {citation?.source && <code>{citation.source}{pages ? ` ${pages}` : ""}</code>}
+  {citation?.source && <span><ReaderText text={citation.source} />{pages ? ` ${pages}` : ""}</span>}
   {citation?.confidence && <span> · {citation.confidence} confidence</span>}
-  {also.length > 0 && <span> · also: {also.map((s) => <code>{s}</code>)}</span>}
+  {also.length > 0 && <span> · also: {also.map((s, i) => <Fragment>{i > 0 && " · "}<ReaderText text={s} /></Fragment>)}</span>}
 </div>

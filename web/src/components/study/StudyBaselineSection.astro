@@ -8,6 +8,7 @@
  * sources all come off the feed row (`@watermark/core/study` `studyBaseline`). A chapter with
  * no baseline defined renders nothing at all; the caller does not mount this.
  */
+import ReaderText from "~/components/ReaderText.astro";
 import { siteRouteOffered } from "@watermark/core/readiness";
 import { withSite } from "@watermark/core/site";
 import { STUDY_BASELINE_ANCHOR, type StudyBaselineModel } from "@watermark/core/study";
@@ -106,7 +107,7 @@ const annex =
   {
     b.sources.length > 0 && (
       <p class="studybase-sources">
-        <span class="studybase-sourcelabel">Read from</span> {b.sources.join(" · ")}
+        <span class="studybase-sourcelabel">Read from</span> <ReaderText text={b.sources.join(" · ")} />
       </p>
     )
   }

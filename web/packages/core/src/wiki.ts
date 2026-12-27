@@ -17,6 +17,7 @@ import {
   type PersonItem,
 } from "./feeds";
 import { escapeHtml } from "./format";
+import { splitTrackerRefs, TRACKER_URL, withoutTrackerRefs } from "./readerText";
 import { withBase, withSite } from "./site";
 import { TAXONOMY } from "./taxonomy";
 
@@ -179,6 +180,28 @@ export function renderInline(text: string, index: Map<string, WikiTarget> = new 
   return inlineMd(escapeHtml(text), index);
 }
 
+/** Markdown that is not plain prose: a code span, a wiki link, a link (its label is group 1), a URL. */
+const MD_TOKEN = /`[^`]+`|\[\[[^\]]+\]\]|\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))+\)|https?:\/\/\S+/g;
+
+/**
+ * Body prose with each tracker number as linked words, still markdown (#2521). Code, wiki links and
+ * URLs are left as written; inside a link's label the words carry no link of their own.
+ */
+function trackerWords(text: string): string {
+  const linked = (s: string): string =>
+    splitTrackerRefs(s)
+      .map((p) => (p.issue ? `[${p.text}](${TRACKER_URL}${p.issue})` : p.text))
+      .join("");
+  let out = "";
+  let at = 0;
+  for (const m of text.matchAll(MD_TOKEN)) {
+    const token = m[1] === undefined ? m[0] : `[${withoutTrackerRefs(m[1])}]${m[0].slice(m[1].length + 2)}`;
+    out += linked(text.slice(at, m.index)) + token;
+    at = m.index + m[0].length;
+  }
+  return out + linked(text.slice(at));
+}
+
 /**
  * Render a markdown-ish body to a block of HTML — `##`–`######` headings, `- `/`* `
  * bullet lists (soft-wrapped items folded into one `<li>`), and paragraphs (soft wraps
@@ -188,6 +211,7 @@ export function renderInline(text: string, index: Map<string, WikiTarget> = new 
  * constructs the corpus bodies actually use.
  */
 export function renderBody(body: string, index = wikiIndex()): string {
+  const inline = (text: string): string => inlineMd(escapeHtml(trackerWords(text)), index);
   const out: string[] = [];
   for (const block of body.split(/\n\s*\n/)) {
     const lines = block.replace(/\s+$/, "").split("\n");
@@ -197,12 +221,12 @@ export function renderBody(body: string, index = wikiIndex()): string {
     const head = lines[0].match(/^\s*(#{2,6})\s+(.*)$/);
     if (head) {
       const level = Math.min(head[1].length, 4);
-      out.push(`<h${level}>${inlineMd(escapeHtml(head[2].trim()), index)}</h${level}>`);
+      out.push(`<h${level}>${inline(head[2].trim())}</h${level}>`);
       const rest = lines
         .slice(1)
         .map((l) => l.trim())
         .filter(Boolean);
-      if (rest.length) out.push(`<p>${inlineMd(escapeHtml(rest.join(" ")), index)}</p>`);
+      if (rest.length) out.push(`<p>${inline(rest.join(" "))}</p>`);
       continue;
     }
 
@@ -214,7 +238,7 @@ export function renderBody(body: string, index = wikiIndex()): string {
         if (m) items.push(m[1].trim());
         else if (items.length) items[items.length - 1] += ` ${line.trim()}`;
       }
-      const lis = items.map((it) => `<li>${inlineMd(escapeHtml(it), index)}</li>`).join("");
+      const lis = items.map((it) => `<li>${inline(it)}</li>`).join("");
       out.push(`<ul>${lis}</ul>`);
       continue;
     }
@@ -224,7 +248,7 @@ export function renderBody(body: string, index = wikiIndex()): string {
       .map((l) => l.trim())
       .filter(Boolean)
       .join(" ");
-    out.push(`<p>${inlineMd(escapeHtml(text), index)}</p>`);
+    out.push(`<p>${inline(text)}</p>`);
   }
   return out.join("\n");
 }

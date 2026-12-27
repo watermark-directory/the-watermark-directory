@@ -14,6 +14,22 @@ const index = new Map<string, WikiTarget>([
 ]);
 
 describe("renderBody — light markdown", () => {
+  it("replaces a tracker number without breaking code, a link or a URL around it", () => {
+    expect(renderBody("[issue #1451](https://example.org/report)", index)).toBe(
+      '<p><a href="https://example.org/report">The tracking issue</a></p>',
+    );
+    expect(renderBody("run `fix #1451` now", index)).toBe("<p>run <code>fix #1451</code> now</p>");
+    expect(renderBody("- [plan](https://example.org/x#1451)", index)).toBe(
+      '<ul><li><a href="https://example.org/x#1451">plan</a></li></ul>',
+    );
+  });
+
+  it("turns a tracker number into linked words and leaves a lot number alone", () => {
+    expect(renderBody("confirmed (`x`, #360). See #1451 on Lot #7658", index)).toBe(
+      '<p>confirmed (<code>x</code>). See <a href="https://github.com/watermark-directory/the-watermark-directory/issues/1451">the tracking issue</a> on Lot #7658</p>',
+    );
+  });
+
   it("renders `##` blocks as headings (## → h2, capped at h4)", () => {
     expect(renderBody("## How she appears", index)).toBe("<h2>How she appears</h2>");
     expect(renderBody("### Sub", index)).toBe("<h3>Sub</h3>");

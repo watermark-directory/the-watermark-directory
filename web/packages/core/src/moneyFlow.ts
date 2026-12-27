@@ -27,6 +27,7 @@ import { hasFeed, loadFeed } from "./bundle";
 import { craProfilesFromFeed, economicScenarios, ledgerConstants } from "./econScenarios";
 import { priceCorner } from "./econLedger";
 import type { RecordItem } from "./feeds";
+import { withoutTrackerRefs } from "./readerText";
 
 export { fmtUsd, fmtUsdFull, fmtUsdM } from "./money";
 
@@ -150,6 +151,7 @@ export function buildAbatementPerJob(): AbatementPerJob | null {
 
   const profiles: AbatementProfile[] = corners.map((p) => ({
     ...p,
+    note: withoutTrackerRefs(p.note),
     perJobUsd: priceCorner(constants, p).abatementPerJobUsd,
   }));
   const vals = profiles.map((p) => p.perJobUsd);

@@ -10,6 +10,7 @@
  * `studyModules`). The trigger line is the part a chapter does not have — it states which
  * record puts this question at THIS site, so a reader can see why the section is here.
  */
+import ReaderText from "~/components/ReaderText.astro";
 import { type StudyModuleModel, studyModuleAnchor } from "@watermark/core/study";
 import FigureStat from "~/components/FigureStat.astro";
 import StudyGap from "./StudyGap.astro";
@@ -37,7 +38,7 @@ const { module: m } = Astro.props as Props;
         {m.trigger.sources.length === 1 ? "source" : "sources"} for that record
       </summary>
       <ul>
-        {m.trigger.sources.map((s) => <li>{s}</li>)}
+        {m.trigger.sources.map((s) => <li><ReaderText text={s} /></li>)}
       </ul>
     </details>
   </div>

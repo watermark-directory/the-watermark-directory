@@ -13,6 +13,7 @@
  *
  * No-JS: filtering is radio inputs + `:checked` sibling CSS (the same pattern as Open leads).
  */
+import ReaderText from "~/components/ReaderText.astro";
 import Base from "~/layouts/Base.astro";
 import Icon from "~/components/Icon.astro";
 import SectionLocked from "~/components/SectionLocked.astro";
@@ -132,11 +133,11 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
                 )}
                 <div class="contact-foot">
                   <span class="contact-source" title="Where this contact is documented">
-                    <Icon name="repo" size={11} /> {c.source}
+                    <Icon name="repo" size={11} /> <ReaderText text={c.source} slug={slug} />
                   </span>
                   {c.issue && (
-                    <a class="contact-gh" href={`https://github.com/watermark-directory/the-watermark-directory/issues/${c.issue}`} rel="noopener noreferrer" title="Linked tracking issue">
-                      #{c.issue}
+                    <a class="contact-gh" href={`https://github.com/watermark-directory/the-watermark-directory/issues/${c.issue}`} rel="noopener noreferrer">
+                      Tracking issue
                     </a>
                   )}
                 </div>

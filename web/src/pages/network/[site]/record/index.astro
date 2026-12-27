@@ -3,6 +3,7 @@ import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
 import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { hasFeed, loadFeed, loadManifest } from "@watermark/core/bundle";
 import type { DocumentCollectionItem, MeetingItem, RecordItem, TimelineEntry } from "@watermark/core/feeds";
 import { flaggedRecords, isoDate, recentEvents, recordSpan } from "@watermark/core/hubLede";
@@ -273,7 +274,7 @@ const bands = BANDS.map((b) => ({ ...b, doors: doors.filter((d) => d.band === b.
                     {e.title}
                   </a>
                   <span class="hublede-item-m">
-                    {e.category.replace(/_/g, " ")} · {e.source}
+                    {e.category.replace(/_/g, " ")} · <ReaderText text={e.source} slug={slug} />
                   </span>
                 </span>
               </li>

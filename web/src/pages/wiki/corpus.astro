@@ -11,6 +11,7 @@
  * is always emitted (a mirror is never empty), but the page still gates on its presence so a build
  * without it degrades gracefully.
  */
+import ReaderText from "~/components/ReaderText.astro";
 import Base from "~/layouts/Base.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { type KindGroup, groupByKind, summarizeByKind, topByDegree } from "@watermark/core/corpusIndex";
@@ -86,7 +87,7 @@ const toc = groups.map((g) => ({ anchor: g.kind, label: `${g.label} · ${g.nodes
               {hubs.map((n) => (
                 <li class="cx-hub">
                   <span class="cx-hub-deg">{n.links_in + n.links_out}</span>
-                  <span class="cx-hub-label">{n.label}</span>
+                  <span class="cx-hub-label"><ReaderText text={n.label} /></span>
                   <span class="cx-hub-kind" data-mod={n.kind}>{n.kind}</span>
                 </li>
               ))}
@@ -117,7 +118,7 @@ const toc = groups.map((g) => ({ anchor: g.kind, label: `${g.label} · ${g.nodes
                       {g.nodes.map((n) => (
                         <tr>
                           <td class="cx-c-label">
-                            <span class="cx-node-label">{n.label}</span>
+                            <span class="cx-node-label"><ReaderText text={n.label} /></span>
                             <span class="cx-node-id">{n.id}</span>
                           </td>
                           <td class="cx-c-num">{n.links_in}</td>

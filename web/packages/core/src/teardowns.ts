@@ -407,7 +407,7 @@ export const AIR_TEARDOWN: TeardownRecord = {
  * [inference], NOT as a record read.
  */
 export const NPDES_TEARDOWN: TeardownRecord = {
-  title: "NPDES fact sheet — the 7Q10 screen",
+  title: "NPDES fact sheet: the drought low flow (7Q10)",
   docName: "Ohio EPA · American II WWTP · permit 2PH00006 (Dug Run)",
   source: {
     file: "2PH00006 — American II fact sheet",
@@ -419,12 +419,12 @@ export const NPDES_TEARDOWN: TeardownRecord = {
   },
   extraction: [
     { label: "Receiving water", value: "Dug Run · impaired" },
-    { label: "7Q10 design low flow", value: "0.78 cfs" },
-    { label: "1Q10 (driest week)", value: "0.6 cfs" },
+    { label: "Drought low flow (7Q10)", value: "0.78 cfs" },
+    { label: "1Q10 (lowest single day)", value: "0.6 cfs" },
     { label: "Summer 30Q10", value: "0.96 cfs" },
     { label: "Stated acute dilution", value: "1.3 : 1" },
-    { label: "Ottawa mainstem 7Q10", value: "0.2 cfs" },
-    { label: "Ottawa 1Q10 (driest week)", value: "0 cfs · nearly dry", warn: true },
+    { label: "Ottawa mainstem drought low flow", value: "0.2 cfs" },
+    { label: "Ottawa 1Q10 (lowest single day)", value: "0 cfs · nearly dry", warn: true },
   ],
   reveal: {
     lead: "Ohio EPA sizes every discharge against the stream's design low flow — and the Ottawa this project discharges into runs at just ",
@@ -433,10 +433,10 @@ export const NPDES_TEARDOWN: TeardownRecord = {
   },
   check: {
     tag: "verified",
-    sub: "fact-sheet 7Q10",
+    sub: "fact-sheet low flow",
     verify: "Open the fact sheet · permit 2PH00006",
     verifyHref: withSite("/record/records/"),
-    method: "How the 7Q10 screen works",
+    method: "How the low-flow screen works",
     methodHref: withBase("/docs/hydrology"),
   },
   connect: [
