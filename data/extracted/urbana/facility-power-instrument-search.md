@@ -29,7 +29,7 @@ collectively:
 
 | Serving substation | Location (county) | Disclosed load ramp (verbatim) | Filing |
 |---|---|---|---|
-| Eldean | **Piqua, OH** (Miami Co.) | 12/2027 45 MW · 12/2028 205 MW · 12/2029 440 MW · 12/2030 600 MW (+ a 365→600→870→1140 MW→1400 MW alt.) | 20260203 item 06 (Dayton-2025-007) |
+| Eldean | **Piqua, OH** (Miami Co.) | 12/2027 45 MW · 12/2028 205 MW · 05/2029 365 MW · 12/2029 600 MW · 05/2030 870 MW · 11/2031 1140 MW · 05/2033 **1400 MW** (replaces 12/2029 440 MW and 12/2030 600 MW, both struck out) | 20260203 item 06 (Dayton-2025-007) |
 | Stuart | **Adams County, OH** | 11/2028 100 MW · 07/2029 400 MW · 10/2030 700 MW · 10/2031 1100 MW · 03/2032 **1300 MW** | 20260203 item 06 (Dayton-2026-001) |
 | Darby | **Marysville, OH** (Union Co.) | 5/2030 270 MW · 11/2031 540 MW · 5/2033 800 MW | **uncited** — in neither committed deck |
 | Airport | **Tipp City, OH** (Miami Co.) | 03/2028 20 MW · 03/2029 160 MW · 03/2030 300 MW | **uncited** — in neither committed deck |
@@ -56,6 +56,10 @@ The filings' own text names each request "in the vicinity of its **[substation]*
 > to Wilmington. Only the source attribution was wrong. The Darby and Airport rows are from
 > neither committed deck and their filing is **not** re-established here — treat those two
 > rows as uncited pending a read of the cycle that carries them.
+>
+> **Eldean row corrected 2026-12-26.** It had listed the ramp to 1,400 MW as an alternative to the
+> one ending at 600 MW. The deck's image strikes out the 440 and 600 MW rows and replaces them; the
+> text layer drops the strikethrough. The 2026-05-08 deck carries only the new schedule.
 
 ### 1b. Interconnection queue (generation) — Champaign County
 

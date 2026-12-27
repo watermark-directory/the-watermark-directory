@@ -2,8 +2,11 @@ meta:
   subject: >-
     City of Piqua (Miami County, Ohio) instruments for the "Project Klondike" data-center campus
     of J5 LLC d/b/a Shaytura LLC: the TIF ordinance, the authorizing resolution, the TIF
-    agreement, the school compensation agreement, and the development agreement with its two
-    amendments.
+    agreement, the school compensation agreement, the development agreement with its two
+    amendments, the water and wastewater agreement, the electric services agreement with its
+    resolution, the AES Ohio franchise ordinance and the 2024 non-disclosure agreement. Two
+    non-instruments the City publishes beside them are here too: Meta's fact sheet and the City's
+    2025-11-03 presentation.
   site_relation: >-
     Piqua is the host city of the Troy · Piqua site (`troy-piqua`). The `troy-piqua/` collection
     is the site attribution (#1405).
@@ -13,17 +16,18 @@ meta:
     numeric id). "signed Feb 2026", "No metadata", "April 2026", "August 2026" and the numeric
     suffixes are the CITY's file-name words. They are not findings; the instrument dates below
     are read from the documents. The bytes are held in the vault, not in git; see ../vault.yaml.
-  retrieved: '2026-12-23'
+  retrieved: '2026-12-23 (seven files) and 2026-12-26 (six files); see each fetched_at'
   source: >-
     piquaoh.gov Document Center (https://piquaoh.gov/DocumentCenter/View/<id>), fetched
-    2026-12-23. sha256 and byte counts were recomputed from the held files and match the fetch
+    2026-12-23 and 2026-12-26. sha256 and byte counts were recomputed from the held files and match the fetch
     record.
   content_verified: >-
     Every instrument date, number, vote and signatory below is read from the page image, never
-    from the filename. Six files are scans with no text layer; the Second Amendment carries an
-    OCR layer over a scan, which drops the day of the month the image shows. `status` records
-    what the signature pages show. Structured terms are in
-    data/extracted/troy-piqua/incentive-instruments.yaml.
+    from the filename. Nine files are scans with no text layer; the Second Amendment and the
+    electric services agreement carry an OCR layer over a scan, and both layers garble or drop
+    the handwritten day of the month the image shows. The fact sheet and the presentation have
+    native text. `status` records what the signature pages show. Structured terms are in
+    data/extracted/troy-piqua/incentive-instruments.yaml and data/extracted/troy-piqua/city-commission/.
 documents:
 - filename: TIF Ordinance No. O-18-25 - No metadata_202605220857151431.pdf
   canonical: 2025-11-03-piqua-ordinance-O-18-25-tif.pdf
@@ -163,3 +167,111 @@ documents:
   status: >-
     Executed; signatures undated; not notarized. City: Rick Byron, Interim City Manager; approved
     as to form by Jessica Stiltner. Company: Pamela A. Gregorski, President. Cites no resolution.
+- filename: Water and Wastewater Agreement City-Klondike signed Feb 2026 - A1 - No metadata.pdf
+  canonical: 2026-01-23-piqua-j5-water-and-wastewater-agreement.pdf
+  instrument_date: '2026-01-23'
+  instrument_date_basis: >-
+    "made and entered into as of January 23, 2026 ('Effective Date')" (PDF page 0). The
+    signatures on PDF pages 13 and 36 are undated; the date of signing is not on the document.
+  document_center_id: 3717
+  source_url: https://piquaoh.gov/DocumentCenter/View/3717
+  sha256: b9fd60ba2f9569fc4a7a2aa908fe482bda874826b975a49526c2d9552669cb18
+  bytes: 6435507
+  pages: 39
+  fetched_at: '2026-12-26T16:34:23Z'
+  cites: >-
+    Water and Wastewater Agreement, City of Piqua and J5 LLC d/b/a Shaytura LLC (capacity
+    allocations in Exhibit B, customer-funded infrastructure in Exhibit C, effluent limits in
+    Exhibit D, rates in Exhibit E, and Addendum 1 on construction and escrow).
+  status: >-
+    Executed twice, once for the agreement and once for Addendum 1; signatures undated; not
+    notarized. City: L. Paul Oberdorfer, City Manager; approved as to form by Jessica Stiltner,
+    Law Director (printed "Stilner" under both signatures). Company: Pamela A. Gregorski,
+    President.
+- filename: Electric Service Agreement - J5 and Piqua.pdf
+  canonical: 2026-08-03-piqua-j5-electric-services-agreement-with-resolution-R-80-26.pdf
+  instrument_date: '2026-08-03'
+  instrument_date_basis: >-
+    "dated as of the 3 day of August, 2026", the day and month handwritten into blanks (PDF page
+    2); the City's signature is dated August 3, 2026 (PDF page 16) and J5's July 22, 2026 (PDF
+    page 15). The file opens with Resolution R-80-26, passed July 7, 2026 (PDF page 1).
+  document_center_id: 3974
+  source_url: https://piquaoh.gov/DocumentCenter/View/3974
+  sha256: e7e7137055bd860b31b05963a858b086b18bf69098800fe914444d98aa4243b9
+  bytes: 7894701
+  pages: 22
+  fetched_at: '2026-12-26T16:34:25Z'
+  cites: >-
+    Resolution No. R-80-26 (authorizes the agreement) and the Electric Services Agreement, City of
+    Piqua and J5, LLC d/b/a Shaytura LLC (construction power, 10 MW maximum). Document stamp
+    INB3962252.
+  status: >-
+    Signed resolution and executed agreement. Resolution: signed by James D. Vetter, Mayor; passed
+    3-1, Commissioner Simmons nay and Commissioner Wead excused. Agreement: Pamela A. Gregorski,
+    President, for J5; Rick Byron, Interim City Manager, for the City; approved as to form by
+    Jessica Stiltner. The fiscal officer's certificate is blank and unsigned.
+- filename: Signed Ordinance No. O-7-26.pdf
+  canonical: 2026-08-18-piqua-ordinance-O-7-26-aes-ohio-franchise.pdf
+  instrument_date: '2026-08-18'
+  instrument_date_basis: '"PASSED: 8-18-26", handwritten on the signature page (PDF page 4)'
+  document_center_id: 3975
+  source_url: https://piquaoh.gov/DocumentCenter/View/3975
+  sha256: 23e945ecda441cdffc47098986b4b58aae21975009ecf3d65b9964a0a2e427f6
+  bytes: 434228
+  pages: 5
+  fetched_at: '2026-12-26T16:34:26Z'
+  cites: >-
+    Ordinance No. O-7-26 (limited franchise to The Dayton Power and Light Company d/b/a AES Ohio
+    to serve the J5 LLC facility only; 30-year initial term).
+  status: >-
+    Signed ordinance. Signed by James D. Vetter, Mayor; passed 4-1, Commissioner Simmons nay.
+    AES Ohio's written acceptance, which Section 10 requires within 60 days of passage, is not in
+    the file; nor is the Exhibit A it cites for the facility's description. Sheets footed "Page
+    45-49 of 115".
+- filename: NDA - No metadata.pdf
+  canonical: 2024-07-03-piqua-improvement-corporation-j5-nondisclosure-agreement.pdf
+  instrument_date: '2024-07-03'
+  instrument_date_basis: '"as of July 3, 2024", printed on the one page (PDF page 0)'
+  document_center_id: 3714
+  source_url: https://piquaoh.gov/DocumentCenter/View/3714
+  sha256: d6a1eca71c3f3a3b3426c62fb6c45d7aa6a3e999bf6ed3e13b4b5c02c2e9b75e
+  bytes: 344557
+  pages: 1
+  fetched_at: '2026-12-26T16:34:26Z'
+  cites: >-
+    Single Party Non-Disclosure Agreement for the benefit of J5, LLC and its affiliates, given by
+    the Piqua Improvement Corporation.
+  status: >-
+    Signed by the recipient only, as the form provides: Chris Schmesing, Executive Director, Piqua
+    Improvement Corporation. The City of Piqua is not a party.
+- filename: Meta_Piqua_3pg.pdf
+  canonical: 2026-09-21-meta-piqua-data-center-fact-sheet.pdf
+  instrument_date: null
+  instrument_date_basis: >-
+    [open] The fact sheet prints no date. 2026-09-21 in the canonical name is the PDF's own
+    creation date, which is file metadata and not a date of issue.
+  document_center_id: 3973
+  source_url: https://piquaoh.gov/DocumentCenter/View/3973
+  sha256: 76ca37313825bae2fc61b6451245fa53c3b3dd53f4abbdc3e4a567c6078beaa8
+  bytes: 1361750
+  pages: 3
+  fetched_at: '2026-12-26T16:34:34Z'
+  cites: "\"Proposed Meta Data Center Project in Piqua\", Meta's own fact sheet, linked from the City's project page."
+  status: >-
+    Not an instrument. A company's promotional statement about its own proposal: [reference] for
+    every figure and design claim in it. It does not name J5 LLC or Shaytura LLC and states no MW.
+- filename: City Commission 11-3-2025.pdf
+  canonical: 2025-11-03-piqua-commission-presentation-data-center.pdf
+  instrument_date: '2025-11-03'
+  instrument_date_basis: >-
+    "November 3, 2025", printed on the title slide (PDF page 0, native text).
+  document_center_id: 3279
+  source_url: https://piquaoh.gov/DocumentCenter/View/3279
+  sha256: 26899a811da11ea561f30621ac926c6f2f1b915a7a7615a3ff3d9808bf154047
+  bytes: 1308402
+  pages: 23
+  fetched_at: '2026-12-26T16:34:36Z'
+  cites: City staff slides on the site, its history, the project and the key deal points.
+  status: >-
+    Not an instrument. The City's own presentation: [reference] for its projections. It names no
+    end user.

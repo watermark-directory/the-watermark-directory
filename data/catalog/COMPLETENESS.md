@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-26T17:43:32.707196+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-26T19:09:23.277987+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **388** catalogued datasets — **333** reviewed.
-- **374** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **265** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **389** catalogued datasets — **334** reviewed.
+- **375** present · **7** stale · **7** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **266** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -67,7 +67,7 @@ Snapshot reconciled: **2026-12-26T17:43:32.707196+00:00**. Regenerate with `wate
 | extracted | springfield | 2 | 2 | 0 | 0 |
 | extracted | tiffin | 2 | 2 | 0 | 0 |
 | extracted | toledo | 3 | 3 | 0 | 0 |
-| extracted | troy-piqua | 3 | 3 | 0 | 0 |
+| extracted | troy-piqua | 4 | 4 | 0 | 0 |
 | extracted | urbana | 2 | 2 | 0 | 0 |
 | extracted | van-wert | 4 | 4 | 0 | 0 |
 | extracted | violet-township | 1 | 1 | 0 | 0 |
@@ -155,7 +155,7 @@ Snapshot reconciled: **2026-12-26T17:43:32.707196+00:00**. Regenerate with `wate
 | springfield | 85 | 65 | 20 |
 | tiffin | 80 | 55 | 25 |
 | toledo | 84 | 59 | 25 |
-| troy-piqua | 84 | 63 | 21 |
+| troy-piqua | 85 | 64 | 21 |
 | urbana | 82 | 62 | 20 |
 | van-wert | 87 | 68 | 19 |
 | violet-township | 76 | 46 | 30 |

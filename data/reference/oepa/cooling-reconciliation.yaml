@@ -704,8 +704,12 @@ candidates:
         the initial two buildings — [reported], not officially disclosed (the City page and Data Center
         Dynamics state capacity figures ''weren''t shared'') — sitting just above (~3%) the top of this
         screening bracket, within the screening estimate''s uncertainty (a ~3% gap, not rounding), not
-        a reconciliation. Replace with the disclosed load when the 40-yr AES Ohio franchise ordinance''s
-        load schedule, an air permit, or a PJM interconnection filing surfaces it.'
+        a reconciliation. Replace with the disclosed load when an air permit or a grid filing that names
+        this campus surfaces it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW
+        by 05/2033 and is probably this campus [inference], but it names no customer and is a total grid
+        request, so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio franchise ordinance (O-7-26),
+        once expected to carry a load schedule, is now held and states no MW; the 10 MW in the 2026-08-03
+        Electric Services Agreement is construction power only.'
       confidence: medium
       asof: null
       low: null
@@ -745,12 +749,12 @@ candidates:
     reserved_makeup:
       value: 2.0
       unit: MGD
-      source: reference
-      citation: '[verified summary] RESERVATION CEILING, not metered use: the negotiated City of Piqua
-        Water & Wastewater Agreement (effective 2026-01-23) reserves up to 500,000 GPD (Tier I) scaling
-        to 2.0 MGD (Tier II / full operation) — ~30% of Piqua''s ~6.75 MGD permitted intake. From secondary
-        summaries (Miami Valley Today; civiccapacity.com); the executed agreement text is a C2 pull target
-        (#1486/#1688). A reserved capacity ceiling, NOT a withdrawal record.'
+      source: document
+      citation: '[verified] RESERVATION CEILING, not metered use: the executed City of Piqua Water & Wastewater
+        Agreement (as of 2026-01-23), Exhibit B, PDF page 17, reserves 500,000 GPD (Tier I) rising to
+        2,000,000 GPD and 500,000,000 gallons a year (Tier II, cumulative) — ~30% of the 6.75 MGD water
+        plant. The yearly figure averages 1.37 MGD, so 2.0 MGD is a peak-day ceiling. A reserved capacity,
+        NOT a withdrawal record. data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml'
       confidence: high
       asof: '2026-01-23'
       low: null
@@ -758,11 +762,12 @@ candidates:
     reserved_blowdown:
       value: 1.0
       unit: MGD
-      source: reference
-      citation: '[verified summary] RESERVATION CEILING, not metered discharge: ~1.0 MGD reserved wastewater
-        under the same Water & Wastewater Agreement (Miami Valley Today; civiccapacity.com) — a reserved
-        capacity that bundles domestic sewage (so it OVER-states cooling blowdown and the back-solved
-        CoC is a lower bound). Executed agreement text is a C2 pull target (#1486/#1688).'
+      source: document
+      citation: '[verified] RESERVATION CEILING, not metered discharge: 1,000,000 GPD and 250,000,000
+        gallons a year of reserved wastewater at Tier II under the same executed agreement, Exhibit B,
+        PDF page 17. The exhibit gives one figure and does not split out domestic sewage. The back-solved
+        CoC is only a ratio of two reservation ceilings and does not bound the operating CoC in either
+        direction. data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml'
       confidence: high
       asof: '2026-01-23'
       low: null
@@ -778,8 +783,8 @@ candidates:
       unit: ratio
       source: derived
       citation: 'back-solved CoC = reserved makeup 2 MGD / reserved wastewater 1 MGD ([inference]: the
-        ratio of two RESERVATION CEILINGS, not metered use — a bracket, and an upper-bound shape only,
-        never a headline consumptive)'
+        ratio of two RESERVATION CEILINGS, not metered use — a screening bracket on that ratio, not a
+        bound on the operating CoC, never a headline consumptive)'
       confidence: medium
       asof: null
       low: 1.7
@@ -795,7 +800,6 @@ candidates:
     facility: Project Klondike
     subject: cooling-water account — reconcile the reserved 2 MGD makeup vs the closed-loop claim
     records_sought:
-    - executed water & wastewater service agreement (the instrument text, not a summary)
     - metered water-service use (actual makeup withdrawal vs the reserved ceiling)
     - cooling-tower blowdown / low-volume-wastewater discharge record — a facility-own INDIVIDUAL NPDES
       permit + DMR on a direct-discharge path, or the industrial-user (IU) / pretreatment permit + sewer-use
@@ -810,8 +814,8 @@ candidates:
     rationale: A disclosed reservation ceiling (2 MGD) is disproportionate to the closed_loop_dry (source=reference)
       low-water claim and contradicts it — but a reservation is a ceiling, not a metered use, and not
       a discharge/withdrawal instrument, so it sharpens the standing water lead (#1486) without licensing
-      a re-archetype. Pull the executed instrument + metered use to resolve which framing governs the
-      consumptive screen.
+      a re-archetype. The executed instrument is held; pull metered use to resolve which framing governs
+      the consumptive screen.
     epic_ref: '#1688 (C2); #1486'
     tag: '[open]'
   corroborators:

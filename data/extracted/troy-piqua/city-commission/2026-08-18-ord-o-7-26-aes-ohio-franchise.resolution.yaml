@@ -1,0 +1,131 @@
+# City of Piqua Ordinance O-7-26, the AES Ohio franchise for the J5 LLC campus, passed 2026-08-18
+#
+# WHAT IT IS. The City runs its own electric utility and may shut out others. This ordinance makes
+# one exception: AES Ohio may serve one customer, J5 LLC, on one site.
+#
+# IT IS CONDITIONAL. Section 10 voids it unless AES Ohio accepts in writing within 60 days of
+# passage. No acceptance is held or posted, so passage is [verified] and being IN FORCE is [open].
+#
+# IT CARRIES NO LOAD. The site's profile had expected a load schedule here. There is none: the
+# ordinance speaks of "the anticipated size of the electrical demand" and gives no number.
+#
+# Hand-read from page images (a scan with no text layer). `page` is the 0-based PDF page.
+# TAG VOCABULARY per CLAUDE.md: [verified] read on the page image; [inference] arithmetic or
+# reasoning from [verified] facts; [open] not established.
+
+as_of: "2026-12-26"
+site: troy-piqua
+strengthens: [record]
+
+source:
+  instrument: city-ordinance
+  file: "data/documents/troy-piqua/city-commission/Signed Ordinance No. O-7-26.pdf"
+  sha256: "23e945ecda441cdffc47098986b4b58aae21975009ecf3d65b9964a0a2e427f6"
+  content_verified: page-image
+  evidence: >-
+    City of Piqua Document Center id 3975, linked from the City's Data Center Project page, fetched
+    2026-12-26. Sheets footed "Page 45 of 115" to "Page 49 of 115". All five pages (p0-p4) were read
+    as images, by hand.
+
+resolution:
+  instrument: >-
+    City of Piqua Ordinance No. O-7-26 — a limited franchise to The Dayton Power and Light Company
+    d/b/a AES Ohio to provide electric service to J5 LLC's data-center facility, passed 2026-08-18
+  ordinance_no: O-7-26
+  body: Commission of the City of Piqua, Miami County, Ohio
+  body_kind: city_commission
+  subject_matter: electric_franchise
+  adopted: "2026-08-18"                       # [verified] "PASSED: 8-18-26", handwritten, p4
+  outcome: passed
+  vote: "4-1 (Vetter, DeBrosse, Walker, Wead yea; Simmons nay)"
+  motion: "offered by DeBrosse, seconded by Wead (handwritten)"
+  signed_by: "James D. Vetter, Mayor"
+  attested_by: "Kimberly Hughes, Clerk of Commission (read from a signature)"
+  authority: "Ohio Constitution, Art. XVIII, Section 4 (recitals, p0)"
+  title_verbatim: >-
+    An Ordinance approving a franchise between the Dayton Power and Light Company d/b/a AES Ohio, and
+    the City of Piqua to permit AES Ohio to construct, maintain, and operate electric utility
+    facilities within the City of Piqua, Ohio, for the provision of electric utility service to J5
+    LLC, for a period of 30 years, automatically renewing for successive 1 year terms thereafter.
+
+  acceptance:
+    tag: "[open]"
+    condition: >-
+      [verified] Section 10 (p4): AES Ohio must accept in writing within 60 days of passage, or the
+      ordinance is "null and void".
+    deadline: "[inference] 2026-10-17, sixty days after 2026-08-18"
+    held: >-
+      None. The City's project page links the ordinance and no acceptance (checked 2026-12-26). That
+      is an absence from one page, not evidence that AES Ohio failed to accept.
+
+  terms:
+    - id: SCOPE
+      tag: "[verified]"
+      section: "Section 1; recital"
+      page: "0-1"
+      value: >-
+        Service to "the Facility" only: 607.656 acres at the northeast corner of Farrington and
+        Washington Roads. If the Customer buys contiguous land for data-center use, the City "shall
+        upon request" approve AES Ohio for it too. Load that is not the Customer's, or not
+        data-center activity, is excluded.
+    - id: TERM
+      tag: "[verified]"
+      section: "Section 1"
+      page: 1
+      value: >-
+        30 years from the Effective Date, then one-year renewals unless either side objects 180 days
+        ahead.
+    - id: NO-GENERATION
+      tag: "[verified]"
+      section: "Section 1"
+      page: 1
+      value: >-
+        AES Ohio may not own, build or operate generation inside the City without the City's written
+        consent, "which City may withhold for any reason". The clause binds AES Ohio, not J5.
+    - id: ANNUAL-PAYMENT
+      tag: "[verified]"
+      section: "Section 6"
+      page: 3
+      amount_usd: 1000000
+      value: >-
+        AES Ohio pays the City $1,000,000 a year, "to be reimbursed by Customer", for administering
+        the franchise and for "forgone utility revenue and taxes". The first is due within 30 days
+        of the Acceptance Date. If it goes unpaid, termination is the City's only remedy
+        (Section 4(B), p2).
+    - id: LINE-RELOCATION
+      tag: "[verified]"
+      section: "Section 6"
+      page: 3
+      value: >-
+        AES Ohio moves its existing 69 kV line for about 5,000 feet, from near Experiment Farm and
+        Farrington Roads to near County Road 25-A south of Fox Drive, at no cost to the City.
+    - id: PENALTIES
+      tag: "[verified]"
+      section: "Section 4(A)"
+      page: 2
+      value: >-
+        $50,000 for each violation tied to the Facility; $1,000,000 for each other City customer AES
+        Ohio pursues or serves.
+    - id: TRANSMISSION-COST-RECITAL
+      tag: "[verified: recital]"
+      section: recital
+      page: 0
+      value: >-
+        "AES Ohio has confirmed to the City that the transmission investment necessary to serve the
+        Customer will not result in an increase in transmission costs for the residents and
+        businesses served by the City of Piqua". The confirmation itself is not attached.
+    - id: CUSTOMER-DESCRIBED
+      tag: "[verified: recital]"
+      section: recital
+      page: 0
+      value: "J5 LLC is called \"a hyperscale data center operator\". No parent or end user is named."
+
+  not_stated: >-
+    [verified] No megawatt figure, load schedule, in-service date, substation or voltage for the
+    campus appears in Sections 1-10 or the recitals.
+  exhibit_missing: >-
+    [verified] The recitals cite an Exhibit A describing the Facility. It is not in this PDF, whose
+    own first sheet is itself marked "EXHIBIT A".
+  corrects: >-
+    The site's record carried this as a 40-year franchise pending after first reading on 2026-07-07
+    [reference: Dayton Daily News, 2026-07-09]. It passed on 2026-08-18 with a 30-year term.

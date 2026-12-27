@@ -1,18 +1,25 @@
 # Troy–Piqua / Miami County, OH — Data-Center Activity Register
 
 Discover-and-pin register for the Troy–Piqua watershed point — the upper **Great Miami River**
-corridor. Status **as of 2026-07-02; updated 2026-07-13; deltas added 2026-11-02** (last section) (#1482 facility, #1483 parcels, #1485
+corridor. Status **as of 2026-07-02**, with dated updates through **2026-12-26** (last section) (#1482 facility, #1483 parcels, #1485
 leads board, #1486 water & regulatory watch, #1487 governance & opposition watch). Tags are BOSC evidentiary discipline: `[verified]` =
 on-record in a government/primary source (often two+), `[reported]` = credible secondary /
 investigative journalism, not officially confirmed, `[reference]`, `[inference]`, `[open]`.
-**Nothing here is in the BOSC corpus yet** — this records the *verified public record* and the
-specific primary instruments to *pull*. Every figure is cited; none is fabricated.
+Every figure is cited; none is fabricated.
+
+⚠️ **Sections 1 to 3 are a July 2026 reading of web pages and press, kept as written.** The City has
+since posted the signed instruments and they are now held. **Where the two differ, the instruments
+govern:** [`incentive-instruments.yaml`](incentive-instruments.yaml) for the tax and development
+agreements, and [`city-commission/`](city-commission/) for water, power and the NDA. The corrections
+are listed under *Update 2026-12-26*.
 
 ## Disambiguation guardrail
 
 The confirmed project is in the **City of Piqua**, Miami County, OH — upper Great Miami basin.
-The developer of record is a shell (J5 LLC / Shaytura LLC); the reported hyperscaler backer
-(Meta) is **not** officially confirmed and is tagged `[reported]`, never `[verified]`. `[verified]`
+The developer of record is J5 LLC, doing business as Shaytura LLC, and it is the only private party
+to any signed agreement. The City and Meta now both name **Meta** as the company behind the project
+(*Update 2026-12-26*). No filing showing who owns J5 LLC is held, so the two entity records stay
+separate.
 
 Two further disambiguation guards apply to the governance record (§ *Opposition / litigation*):
 
@@ -31,8 +38,8 @@ Two further disambiguation guards apply to the governance record (§ *Opposition
   competitors"). `[verified]` Source: piquaoh.gov/1673.
 - **Reported backer:** Meta Platforms (Facebook). `[reported]` — attribution originates with
   Hunterbrook's investigation, which traced J5 LLC's corporate filing to Meta's Menlo Park HQ
-  address (1601 Willow Road). Meta has not publicly confirmed; the City cites an NDA and has not
-  named the owner; DCD names only J5/Shaytura. **Do not assert Meta as verified.**
+  address (1601 Willow Road). At the time Meta had not confirmed it and the City had not named the
+  owner. **Superseded:** both now do; see *Update 2026-12-26*.
   - **Corporate-filing refresh (2026-07-11):** the prior Nevada-vs-Delaware ambiguity resolves as
     **Delaware-formed, Nevada-foreign-qualified** (not a contradiction — the two prior summaries
     were each describing a different filing layer). `[reported]` Manager named as **David Kling**
@@ -265,16 +272,19 @@ asserted above its tag. Next-check triggers:
 
 | Lead | Thread | Next check |
 | --- | --- | --- |
-| `WATER-AGREEMENT` | 2.0 MGD reserve vs. closed-loop FAQ — unreconciled | pull the executed 2026-01-23 agreement text |
-| `OHD000001` | general permit **withdrawn 2026-07-21** — individual NPDES is the only direct-discharge path | search DAM/eSuite for an individual NPDES or IU/pretreatment record naming J5 LLC / Shaytura LLC |
+| `WATER-AGREEMENT` | signed "consumed and evaporated" clause vs. the public no-water account | any amendment; metered use once service starts |
+| `OHD000001` | City determined no pretreatment permit is needed | the City's pretreatment annual report; an eSuite search for J5 LLC / Shaytura LLC |
 | `WWTP-WLA` | reserved 1.0 MGD wastewater vs. 1PD00008 headroom | extract the fact-sheet WLA table |
 | `CONSTRUCTION-SWPPP` | construction-stormwater NOI | re-sweep OEPA eSuite before earthwork |
-| `AIR-PTI` | backup-generator air PTI (confirmed-negative 2026-07-11) | re-run the eSuite/DAPC search |
+| `AIR-PTI` | generator air PTI (confirmed-negative 2026-07-11) | re-run the eSuite/DAPC search |
+| `AES-FRANCHISE-ACCEPTANCE` | franchise void without AES Ohio's written acceptance by 2026-10-17 | ask the City Clerk |
+| `CAMPUS-LOAD` | a PJM filing that appears to be this campus asks for 1,400 MW by 05/2033 | open the public letter in FERC ER27-852 (20261217-5158) |
+| `CHARTER-138-EFFECT` | 25 MW charter cap vs. a campus already under contract | the certified result and the City's statement |
 | `SAVE-PIQUA-SUIT` | opposition litigation (no suit as of 2026-07-11) | re-query Miami County Case Search |
 | `BALLOT-2027` | statewide ban amendment (failed 2026) | the 2027 signature cycle |
 | `TROY-UDC` | Troy's UDC data-center provisions (distinct thread) | Troy City Council adoption vote |
 | `OTCA-PAUSE` | statewide OTCA exemption pause | HB 975 vs. SB 374 resolution |
-| `KLONDIKE-J5` | Meta backer — `[reported]`, not primary-confirmed | independent, non-Hunterbrook instrument |
+| `KLONDIKE-J5` | Meta named by the City and by Meta; J5's ownership filing not held | J5 LLC formation / foreign-registration filings |
 | `KLONDIKE-J3` | adjacent J3 Development LLC common control (`[inference]`) | OpenCorporates / shared agent |
 | `KLONDIKE-DEED` | recorder deed instrument numbers | Miami County Recorder pull |
 
@@ -299,8 +309,8 @@ asserted above its tag. Next-check triggers:
    adjacent **J3 Development LLC** parcel (`N44-101772`, 93.1 ac) as a related SPE — same `M40-WA022`
    split lineage, different Cincinnati mailing; (b) pull the recorder **deed instrument numbers** for
    the J5 conveyances (the auditor shows sale date/amount but not the OR book/page or instrument #).
-4. **City of Piqua** — the executed Water & Wastewater Agreement (Jan 23, 2026) to reconcile the
-   2.0 MGD reservation vs. the closed-loop/domestic-only public messaging (#1486).
+4. **City of Piqua — DONE (2026-12-26).** The executed Water & Wastewater Agreement (Jan 23, 2026)
+   is held. It confirms the reservation and does not settle the cooling question.
 5. **OEPA air PTI** — re-check periodically for a backup generator PTI filing (SWDO, Miami County,
    entity "J5 LLC"); confirmed-negative as of 2026-07-11.
 6. **Ohio EPA / EPA ECHO** — the Piqua WWTP NPDES 1PD00008 fact sheet (committed reference), and —
@@ -448,3 +458,105 @@ every figure is `[reference]`, and neither is the **official** canvass (reported
   reports `[reference]` (read, not captured).
 - <https://www.wyso.org/government-politics-news/2026-11-04/piqua-voters-reject-data-centers-recall-city-commissioners>
 - <https://www.daytondailynews.com/local/piqua-and-trenton-voters-approved-bans-on-large-data-centers/article_31fd66e3-370d-5190-9115-413295a5e5da.html>
+
+## Update 2026-12-26 — the signed instruments
+
+The City's [Data Center Project page](https://piquaoh.gov/1673/Data-Center-Project) links thirteen
+documents, and all thirteen are now held (`data/documents/troy-piqua/city-commission/`, with
+provenance in `filename-map.yaml`). Everything below was read from the page images unless tagged
+otherwise.
+
+### What the instruments change
+
+| Topic | This register said | The instrument says |
+| --- | --- | --- |
+| Meta | `[reported]`, unconfirmed | The City's page and Meta's own fact sheet both name Meta. `[verified]` as their statements. J5's ownership filing is not held `[open]` |
+| AES Ohio franchise | 40 years, first reading only | Ordinance O-7-26 **passed 4-1 on 2026-08-18** for **30 years**. Void unless AES Ohio accepted within 60 days; no acceptance held `[open]` |
+| Construction power | 10 MW, ~$5.13M | Confirmed: 10 MW maximum, $5,132,888, executed 2026-08-03 `[verified]` |
+| Water reservation | 500,000 GPD to 2.0 MGD, from press | Confirmed, with a yearly limit of 500,000,000 gallons (1.37 MGD average) `[verified]` |
+| Wastewater reservation | ~1.0 MGD | 1,000,000 GPD and 250,000,000 gallons a year `[verified]` |
+| Pretreatment permit | expected to disclose the load | The City determined J5 is not a Significant Industrial User; none is expected `[verified]` |
+| NDA | signatory contested | Dated 2024-07-03, signed by the **Piqua Improvement Corporation**, not the City `[verified]` |
+| TIF | 100% of real property, "stacked" | 100% of the **increase** in value, and subordinate to the CRA `[verified]` |
+| CRA | `[verified]` | The CRA legislation is not held; the terms are recitals `[verified: recital]` |
+| PILOT | $735,000 per building for 15 years | Three tiers with a $1,470,000 floor in years 6-20 `[verified]` |
+| Permanent jobs | ~50+ | 50 in the City's 2025-11-03 slides; 100+ in Meta's later fact sheet `[reference]`. No agreement commits to a number in the pages read |
+| Utility infrastructure | ~$76M | $78M in the City's slides, ~$80M in Meta's fact sheet `[reference]`. The TIF agreement's estimate is $76,547,177 `[verified]` |
+| Execution date | all agreements signed 2026-01-23 | That is the effective date. Signatures run from October 2025 to February 2026, and some are undated `[verified]` |
+
+### The cooling conflict, sharper and still open
+
+- `[verified]` The signed agreement says "a significant amount of Water entering the Project ... will
+  be consumed and evaporated" (Section 6(f)).
+- `[verified]` J5 represented that its discharge would be "primarily of unpolluted non-contact cooling
+  water" (Section 2(d)).
+- `[reference]` Meta's fact sheet says a closed loop with dry coolers "requires no operational water
+  for cooling", with yearly use like "approximately two full-service restaurants".
+
+Neither side is a measurement, and the agreement names no equipment. The fact sheet is the later
+document and no amendment is held, so a design change is possible and not shown. `cooling_model`
+stays `UNKNOWN`. Do not describe the difference as a breach: nothing in the agreement requires the
+campus to use the water it reserves.
+
+⚠️ **Metered use is contractually confidential** (Section 12(l)). The City must hold a records request
+at least ten business days for J5 to contest it. The clause also says it does not override Ohio
+public-records law. `[verified]`
+
+### Load
+
+No City instrument states an operating load. The 10 MW is construction power `[verified]`.
+
+**PJM need `Dayton-2025-007` probably describes this campus** `[inference]`. AES Ohio reports "a
+datacenter customer request for service in the vicinity of its Eldean Substation in Piqua, OH".
+The filing names no customer. Read from the slide images `[verified]`:
+
+| Requested in service | First schedule (need meeting 2025-07-08) | Current schedule (2026-02-03, repeated 2026-05-08) |
+| --- | --- | --- |
+| 12/2027 | 45 MW | 45 MW |
+| 12/2028 | 205 MW | 205 MW |
+| 05/2029 | | 365 MW |
+| 12/2029 | 440 MW (struck out) | 600 MW |
+| 05/2030 | | 870 MW |
+| 12/2030 | 600 MW (struck out) | |
+| 11/2031 | | 1,140 MW |
+| 05/2033 | | 1,400 MW |
+
+The February deck strikes the 440 and 600 MW rows and adds the new ones in red, so the second
+schedule **replaces** the first and is not an alternative to it.
+
+Why it is probably this campus:
+
+- PJM's map marks the customer with a star. Fitted to the Census coordinates of seven towns on the
+  same map, the star's center falls about 0.15 mile from the J5 parcels. The seven towns fit to
+  within 0.45 mile, but the map draws its substations loosely: Eldean sits about a mile from its place
+  in the federal line layer. So the star is good to about a mile, not to a parcel `[inference]`.
+- Ordinance O-7-26 lets AES Ohio serve one customer in the City, J5 LLC, and says that customer
+  seeks to connect directly to the interstate transmission grid `[verified]`.
+- AES Ohio's construction service agreements for Piqua at the Federal Energy Regulatory Commission
+  (FERC) are with J5. FERC's index lists the public copies as "AES Ohio - J5 - Piqua CSA" (docket
+  ER26-3752, accession 20260910-5277) and "AES Ohio-J5-Piqua CSA" (ER27-852, 20261217-5158)
+  `[verified]`, index read 2026-12-26. FERC rejected the first by order of 2026-12-16
+  (20261216-3045), and AES filed the second the next day.
+
+⚠️ **The agreements themselves are unread.** FERC's file pages answer 401 from here, so whether they
+cite `Dayton-2025-007`, the Concord substation or a load is `[open]`. The public transmittal letter in
+20261217-5158 is the document to open. The full versions are filed as non-public.
+
+The May deck's plan has four phases with a new "Concord" substation near the customer and a new
+"Brown" substation to the east. It totals **$591.5M**, is projected in service 2032-06-30, and has the
+status "Conceptual". Two items, $8.4M and $14.8M of customer feeds, are marked "Paid by Customer"
+`[verified]`.
+
+⚠️ **1,400 MW is a request, not an approval, a contract or a use.** The 52.5 to 175 MW bracket in §3
+is unchanged. It screens the computing load of the two disclosed buildings from their floor area
+`[inference]`, while PJM's figure is a total grid request. Spread over those two buildings, 1,400 MW
+would be 2,000 watts per square foot, so it probably assumes a much larger campus `[inference]`. No
+instrument held describes one.
+
+Sources: [2026-02-03 deck, item 06](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260203/20260203-item-06---dayton-supplemental-projects.pdf),
+slide 3, and [2026-05-08 deck, item 05](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260508/20260508-item-05---dayton-supplemental-projects.pdf),
+slides 3-8, both held in `data/documents/grid/wilmington/`. The first schedule was also read in the
+[2025-07-08 deck, item 05](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250708/20250708-item-05---dayton-supplemental-projects.pdf),
+slide 7, which is not held. Line positions: the federal
+[transmission-line layer](https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0),
+read 2026-12-26.

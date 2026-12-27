@@ -489,7 +489,7 @@ STUDY_GAP_LEADS: Mapping[str, Mapping[str, tuple[str, ...]]] = {
         "water-supply": ("WATER-AGREEMENT",),
         "stormwater": ("CONSTRUCTION-SWPPP",),
         "air": ("AIR-PTI",),
-        "power": ("AIR-PTI",),
+        "power": ("AIR-PTI", "CAMPUS-LOAD"),
     },
     "urbana": {
         "water-supply": ("URB-WATER-METER",),
