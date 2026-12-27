@@ -1,12 +1,22 @@
 # Piketon / Pike Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Piketon watershed point (Scioto River at the DOE Portsmouth
-site, "PORTS"). Status **as of 2026-12-17** (#1282; first opened 2026-11-02). Tags are BOSC
+site, "PORTS"). Status **as of 2026-12-17**, water updated **2026-12-27** (#1282; first opened 2026-11-02). Tags are BOSC
 evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary
 source or a party's own self-report (leads only, never a finding), `[inference]` = arithmetic or
-pattern from cited inputs, `[open]` = not found in any public source yet. **Nothing here is in the
-BOSC corpus yet**; this records the public record and the primary instruments to *pull*. Nothing
-here is fabricated; every figure is cited or marked `[open]`.
+pattern from cited inputs, `[open]` = not found in any public source yet. Nothing here is fabricated;
+every figure is cited or marked `[open]`.
+
+**Part of this record is now in the BOSC corpus.** The [Piketon vault manifest](../../documents/piketon/vault.yaml)
+records 26 PDFs:
+
+- six OPSB filings: the Energy Center I public narrative, Exhibits I and K, the fourth data
+  response and the Staff Report, plus the Energy Center II letter;
+- DOE's 2025 environmental report, sixteen annual groundwater reports (2010–2025) and three well logs.
+
+The Village of Piketon permit (0PB00031) is held separately under `documents/oepa/piketon/`. The
+other instruments cited here are public links only, including the Ohio EPA fill notices, DOE's 2024
+environmental report, the S-1 and the DOE lease. "Instruments to pull" lists what to capture next.
 
 **The finding has moved from a designation to instruments.** On 2026-11-02 the only government
 record read was a FAST-41 press release. As of 2026-12-17 the record holds:
@@ -18,7 +28,7 @@ record read was a FAST-41 press release. As of 2026-12-17 the record holds:
 - an AEP 765-kV OPSB docket (26-0426-EL-BTX);
 - the developer's own SEC registration statement, which discloses 17 signed building leases.
 
-**No instrument grants a local approval, a water permit or an air permit for the campus.** The
+**No instrument reviewed here grants a local approval, a water permit or an air permit for the campus.** The
 S-1 itself says the project is still pending local approval.
 
 ## Disambiguation guardrail — run first, always
@@ -33,7 +43,7 @@ S-1 itself says the project is still pending local approval.
   "Huntington District data center" search. Do not attach it here.
 - **"Portsmouth" recurs in this project's own entity and project names**: Portsmouth Gas DevCo,
   Pike County Portsmouth DC LLC, the "Portsmouth Energy Project". These are all Pike County.
-- **Pike County, Ohio (FIPS 39131)** is the scope. The 401 application places the private land
+- **Pike County, Ohio (FIPS 39131)** is the scope. The May 401 application places the private land
   in **Seal Township**.
 
 ## 1 — SB Energy / "PORTS Technology Campus"
@@ -117,8 +127,8 @@ would double-count wherever the parcels overlap `[inference]`. The total control
 
 ## 2 — USACE (lead agency)
 
-- **No Huntington District public notice** for SB Energy, SE DC DevCo or a Pike County data center
-  was found `[open]`.
+- Ohio EPA identifies three Huntington District notices in its Artemis, Dutch Run and Bobo proceedings
+  [verified] (see §4). The Corps notices and maps themselves remain [open].
 - The 401 application attaches USACE **approved jurisdictional determinations 2026-354-SCR and
   2026-308-SCR**. They are cited only, not read `[reference]`.
 
@@ -133,10 +143,10 @@ would double-count wherever the parcels overlap `[inference]`. The total control
   - OPSB states it has no authority over the data center itself.
 - **The docket** (DIS, read 2026-12-17) — the full record is
   `data/extracted/grid/piketon/opsb-26-0746-el-bgn.docket.yaml`. It is `[verified]` for what DIS
-  lists; **no filing's contents have been read**, because DIS puts every document behind a
-  reCAPTCHA. It shows:
+  lists. The [December 27 review](../../research/piketon-generation-2026-12-27/findings.md)
+  covers five filing PDFs and the expanded index of 120 Center I filings.
   - the case opened 2026-07-08; the application was filed 2026-08-31 and made effective
-    2026-10-15; **103 filings** so far;
+    2026-10-15; **103 filings** at the December 17 snapshot;
   - the **evidentiary hearing is 2027-01-06**, at the PUCO in Columbus, per DIS's summary of the
     2026-10-22 ALJ entry. The bulletin's printed "Jan. 6, 2026" was a typo;
   - the rest of the schedule: the Staff Report (60 pp.) was filed 2026-12-04; 13 applicant
@@ -150,16 +160,12 @@ would double-count wherever the parcels overlap `[inference]`. The total control
   - **four filings are sealed**: the application narrative (121 pp.), the economic impact report,
     a waiver motion, and a third-party system impact study.
 - **The 9.2 GW total vs. the 1.77 GW case.** The March announcement put generation at ~9.2 GW of
-  gas `[reference]`. Only 1.77 GW is in an OPSB case that has been read.
+  gas `[reference]`. The Center I narrative (p. 1) proposes up to 1.77 GW [verified].
 - **A second plant is on the docket: OPSB 26-1070-EL-BGN, "PORTS-Pike Energy Center II"**
   `[verified]`. Same applicant, Portsmouth Gas DevCo; opened 2026-10-15. It is still at the
   pre-application stage: two pre-application letters and one compliance notice, with no application
-  filed. **Its size is not on the docket.** The "up to 5,000 MW" figure comes only from an advocacy
-  deck, "PORTS Testimony and Commenting Workshop" (SaveOhioParks / BEN, Dec. 2026, slides 9 and 25)
-  `[reference]`; both groups oppose the certificate. The pre-application letter is what would
-  settle the size.
-- The same deck gives Center I as 1,700 MW. OPSB's bulletin gives a 1,770 MW maximum; use OPSB's
-  figure.
+  filed as of December 27. The October 22 letter filed October 23 (p. 1) proposes up to
+  **5 GW** of simple- and combined-cycle generation [verified] (Staff Report p. 7, note 20).
 - **Air PTI for the gas plants:** none found `[open]`. The S-1 says the air and wastewater permits
   for the gas plants belong to their developer/owner, not SB Energy. SB Energy's own air permits are
   for backup generators only `[verified]` (as stated).
@@ -211,25 +217,69 @@ unnamed data center on the PORTS site that "has committed to funding" the work.
     River);
   - an Isolated Wetland Permit Level 1, an antidegradation analysis (2026-05-27), and ecological
     surveys of the "Woodburn Heights Parcels".
-- **The gas plant's water is documented, unread.** The OPSB application carries an **Exhibit K
-  Hydrology Report** (37 pp.) and an **Exhibit I Preliminary Stormwater Management Plan**
-  (3 pp.), both filed 2026-08-31 `[verified]` as filings on the docket. These are the first
-  water-specific instruments found for any part of the project. Their contents are `[open]` until
-  they are downloaded and read.
-- **Withdrawal / consumption / source:** `[open]`. The only statements are OpenAI's (2026-08-17),
-  that the project will use DOE's existing onsite water system and report usage once the design is
-  final, and the county fact sheet's "closed-loop cooling". Both are `[reference]`.
-- **Wastewater:** `[open]`. The Village of Piketon WWTW (NPDES 0PB00031, ~0.45–0.5 MGD, Scioto
-  River — `data/extracted/oepa/piketon/0PB00031.npdes.yaml`) is far too small for a campus of this
-  scale `[inference]`; it is context only. The county term sheet has SB Energy funding water and
-  wastewater infrastructure `[reference]`.
-- `data/sites.yaml` keeps `receiving_water: null`. The 401 HUCs put the private land in **Big
-  Beaver Creek and Big Run**, both Scioto tributaries. The Scioto mainstem remains the likely,
-  unconfirmed receiver for any discharge `[inference]`.
+
+### Proposed stream and wetland fill
+
+Ohio EPA lists three separate Section 401 reviews for the PORTS Technology Campus [verified].
+Each count describes proposed fill in the agency notice. Neither notice establishes operating
+water demand, a wastewater outfall or approval. Overlap with the May application is [open].
+Keep the applications separate until the impact maps and revisions can be reconciled.
+
+| Ohio EPA proceeding | Applicant and scope | Corps ID as printed by Ohio EPA | Proposed fill [verified] | Hearing [verified] |
+|---|---|---|---|---|
+| [Artemis 263101A1](https://ohioepa.commentinput.com/?id=QaUK73CA4) | Portsmouth Gas DevCo, LLC, power generation on Big Run Road | LRH-2026-00981-SCR | 104 streams, 56 wetlands | 2026-12-30 |
+| [Dutch Run 263162A](https://ohioepa.commentinput.com/?id=E6SYecFCt) | Portsmouth DevCo, LLC, power generation on Big Run Road | LRH-2026-00959-SCR | 200 streams, 74 wetlands | 2027-01-06 |
+| [Bobo 263102A1](https://ohioepa.commentinput.com/?id=rTN7UGjJb) | Portsmouth DevCo, LLC, six data center buildings near Bobo Road | 2026-LRH-00976-SCR | 417 streams, 16 wetlands | 2027-01-13 |
+
+All three hearings start at 6 p.m. at the OSU Endeavor Center, Room 160, 1862 Shyville Road,
+Piketon [verified]. The forms list close of business 2027-01-07 for Artemis and 2027-01-13 for Dutch Run [verified].
+Bobo's notice contains a seven-days-after-hearing placeholder. The
+[Buckeye Environmental Network calendar](https://benohio.org/ports-upcoming-water-permits-comment-periods/)
+lists 2027-01-20 for Bobo and an earlier 2027-01-06 cutoff for Artemis [reference].
+Confirm with Ohio EPA before relying on either disputed or missing deadline [open].
+
+The [Ohio EPA application index](https://epa.ohio.gov/divisions-and-offices/surface-water/permitting/water-quality-certification-and-isolated-wetland-permits)
+lists two Bobo archives (263102A1 and 263102A1_2) for review alongside Artemis (263101A1)
+and Dutch Run (263162A) [verified]. The extent of any shared footprint is [open].
+
+### Operating water
+
+- **Supply and cooling [reference].** OpenAI (2026-08-17) says the project is working with DOE
+  on using its existing system. It describes air-cooled, closed-loop data center cooling with
+  an initial fill, then domestic use, washdown, maintenance and landscaping. The
+  [campus FAQ](https://portscampus.com/faqs/) emphasizes employee use. Neither provides a
+  quantified water balance or establishes the gas plants' cooling design.
+- **Existing infrastructure [verified].** DOE's [2024 environmental report](https://www.energy.gov/sites/default/files/2025-11/PPPO%20Portsmouth%20ASER%202024%20-%2010.25%20submittal.pdf#page=34)
+  identifies X-608 and X-6609 in the Scioto River Valley buried aquifer as PORTS drinking
+  water well fields (pp. 2-13–2-14, Table 2.5). Section 5.2.1.1 identifies the X-6619 sewage
+  treatment plant as Fluor-BWXT Portsmouth Outfall 003. Campus connections to either system
+  remain [open]. Village permit 0PB00031 covers a separate facility. Capacity adequacy is
+  [open] without project flows and available treatment capacity.
+- **Energy Center I [verified].** The narrative (pp. 11–13, 42) and Staff Report (pp. 7–9,
+  22, 47) describe air-cooled simple-cycle generation without process cooling water. Typical
+  domestic demand and sanitary return are each estimated at 1,200 gallons/day. Pike Water Inc.,
+  Piketon and DOE are supply candidates. Piketon and DOE are sanitary alternatives. Fire
+  protection requires up to 240,000 gallons per design event. Equipment washing is intermittent.
+  Final service arrangements, wash volume and net consumption remain [open].
+- **Energy Center II [open].** The October letter gives no cooling or water balance. Keep
+  Center I estimates separate from Center II and the data centers.
+- **Receiver [open].** Keep `receiving_water: null`. The May application's watershed codes
+  describe drainage geography. They cannot identify an operating discharge point [inference].
 
 ### Hydrology screen
 
-`[open]` — no disclosed draw, so no screen. The backdrop gages are pinned in the profile: Scioto at
+[verified] Staff pp. 23–24 and 32 revise proposed permanent impacts after removal of the
+northernmost laydown yard to 42,950 stream feet (including 2,775 feet of Big Run), 5.757
+wetland acres and 5.6 open-water acres. Staff p. 38 retains the earlier 6.15 wetland acres.
+
+[verified] Exhibit K (pp. iii, 15, 26–27) models existing conditions for a 100-year storm.
+Exhibit I (sheets 1–2) assumes a 10-year storm for preliminary drainage and marks tentative
+outfalls. The narrative (p. 12) and staff (p. 9) describe no pond outlet to a receiving stream.
+Final routing and post-construction performance remain [open]. See the
+[filing comparison](../../research/piketon-generation-2026-12-27/findings.md) and
+[source filenames and hashes](../../research/piketon-generation-2026-12-27/manifest.yaml).
+
+[open] No confirmed direct draw for a low-flow comparison. Backdrop gages are Scioto at
 Piketon 03237020 and Scioto at Higby 03234500.
 
 ## 5 — Local / financial instruments
@@ -250,15 +300,12 @@ Piketon 03237020 and Scioto at Higby 03234500.
 
 ## Instruments to pull (priority order)
 
-1. **OPSB 26-746-EL-BGN filings.** The docket is indexed. The filings themselves need a hand
-   download from DIS, which puts each one behind a reCAPTCHA. The docket record's
-   `capture_priority` lists them in order: the application narrative, the Staff Report, the
-   Exhibit K hydrology report, the site plan, the two ALJ entries, and the 26-1070 pre-application
-   letter.
+1. **OPSB 26-746-EL-BGN.** Pull the November 17 response cited in staff note 40, revised
+   impact maps, Exhibit A and final pond routing. Obtain any Energy Center II cooling design.
 2. **The FAST-41 dashboard and initiation notice.** The permit list and schedule (still 403).
 3. **Ohio EPA eDocs: 401 application 556681545** and its attachments, especially the antidegradation
    analysis. Capturing it from the agency is what would make §4 `[verified]`.
-4. **USACE Huntington: the AJDs 2026-354-SCR and 2026-308-SCR**, and any Individual Permit notice.
+4. **USACE Huntington: the AJDs 2026-354-SCR and 2026-308-SCR**, and the §4 notices and impact maps.
 5. **Pike County commissioners: the term sheet and any PILOT / abatement resolution.** The Building
    1 lease presumes one.
 6. **Pike County recorder.** Options and deeds for Woodburn Heights, Green Eyes and Roe Farms.

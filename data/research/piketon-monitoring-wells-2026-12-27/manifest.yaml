@@ -1,0 +1,19 @@
+meta:
+  topic: Piketon PORTS I monitoring wells
+  model: GPT-6
+  generated_at: '2026-12-27T17:35:47Z'
+  method: Compared the applicant response, preliminary plans and staff footnotes with DOE Figure 6.3 and historical monitoring reports. No spatial match assumed.
+  provenance:
+    tools_used: [web, browser, pdfinfo, pdftotext, pdftoppm, pdfdetach]
+    is_error: false
+  findings: findings.md
+proposals: []
+sources:
+- filename: A1001001A26L01B02405H02956.pdf
+  pages: 10
+  sha256: a11b4ea459aff5bce95a9aabb004b5e504adefefc6823c31b732da1ec1cacd1e
+  url: https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26L01B02405H02956
+- url: https://www.energy.gov/sites/default/files/2026-11/Enclosure%20-%20%20Annual%20Site%20Environmental%20Report%20%E2%80%93%202025%20Rev%202%20%2810038230%29.pdf
+  sha256: 024b439519c6e44ade35698dd937e7cdb269467c293ef44c937f09dd6da1751f
+  figure: '6.3'
+prior_manifest: ../piketon-generation-2026-12-27/manifest.yaml

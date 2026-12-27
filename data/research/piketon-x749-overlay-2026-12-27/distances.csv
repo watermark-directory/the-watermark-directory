@@ -1,0 +1,19 @@
+feature,side_of_partial_trace,to_C701_ft,to_wall_ft,to_2025_TCE_polygon_ft
+2025 TCE footprint,north,115.4,78.8,0.0
+South Barrier Wall,north,25.3,0.0,78.8
+X749-EW01G,north,14.5,139.7,378.9
+X749-EW02G,north,117.4,66.3,199.7
+X749-EW03G,north,229.6,185.8,0.0
+X749-EW04G,north,176.1,139.6,0.0
+X749-EW05G,north,1236.8,1205.3,0.0
+X749-EW06G,north,1041.7,1012.4,0.0
+X749-EW07G,north,565.1,531.9,0.0
+X749-EW08G,north,384.5,486.4,10.4
+X749-EW09G,north,1748.0,1847.6,0.0
+WP-01G,south,58.4,93.8,177.1
+WP-02G,south,59.3,101.3,264.9
+WP-03G,south,87.9,208.5,459.9
+WP-04G,south,70.4,100.5,293.2
+WP-05G,south,53.2,321.1,519.3
+WP-06G,south,116.5,344.1,580.6
+WP-07G,south,224.6,404.8,656.3

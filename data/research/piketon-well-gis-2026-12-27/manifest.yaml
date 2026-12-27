@@ -1,0 +1,24 @@
+meta:
+  topic: PORTS I preliminary C701 comparison with DOE PEGASIS wells
+  model: GPT-6
+  generated_at: '2026-12-27T17:48:27Z'
+  method: Public GIS query, two-point registration of a partial preliminary drawing and well inventory comparison.
+  provenance:
+    tools_used: [web, curl, pdfdetach, pdftotext, pymupdf, shapely, pyproj, pyshp]
+    is_error: false
+  findings: findings.md
+proposals: []
+gis:
+  service: https://pegasis.ports.pppo.gov/server/rest/services/Portal_Content/GIS_Viewer_EXT_Pro/MapServer
+  layers: [5, 149]
+  query: {geometry: '-83.017,38.980,-82.975,38.999', inSR: 4326, geometryType: esriGeometryEnvelope, spatialRel: esriSpatialRelIntersects, outSR: 6551, outFields: '*', f: json}
+  results: wells.csv
+  applicant_geometry_received: false
+  confirmed_matches: null
+sources:
+- filename: A1001001A26L01B02405H02956.pdf
+  sha256: a11b4ea459aff5bce95a9aabb004b5e504adefefc6823c31b732da1ec1cacd1e
+  pages: [2, 3, 5]
+- url: https://pegasis.ports.pppo.gov/pegasis/attachments/2025%20GW%20Report%20D1R0%2002232026%20FINAL.pdf
+  sha256: 61bcb6af4d1bc7d499a79aec7a70d369da77a6b1a51b6f4216f364674a7f0547
+  pages: [57, 165]

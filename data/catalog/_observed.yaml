@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-27T02:06:20.422068+00:00'
+reconciled_at: '2026-12-27T19:39:36.842295+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -716,8 +716,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: baa3ce8ccc3ecb73589ad318d0cb94df1f844423faacc3f7edbc2fc28fb40a2f
-    size_bytes: 923538
+    sha256: e55b05292815fdbb0d92d573a189bb414242926981c3ee7d74491f5a0f362465
+    size_bytes: 927394
     lfs_materialized: true
     file_count: 38
     missing: []
@@ -908,8 +908,8 @@ entries:
         standing: uncheckable
       piketon:
         exists: true
-        sha256: 1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7
-        size_bytes: 19071
+        sha256: aeba0438356498af0808d5a88deaf66546227c44b60ebe110484e4d08750d841
+        size_bytes: 22927
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1246,8 +1246,8 @@ entries:
     site_scope: site:ottawa
   data-centers-piketon:
     exists: true
-    sha256: 1051e6c470d3b1be1d1315e915c0ee1cecb76376114db531dc06c4a9a5e2dcf7
-    size_bytes: 19071
+    sha256: aeba0438356498af0808d5a88deaf66546227c44b60ebe110484e4d08750d841
+    size_bytes: 22927
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -6236,8 +6236,8 @@ entries:
     site_scope: lima-legacy
   piketon-grid:
     exists: true
-    sha256: f19d07bad3cf9fc6ba467b3f7983b3646cd72e77cf49c79ef0a29390cc3015a9
-    size_bytes: 30513
+    sha256: 5c153d75993dbdfad79d4fa7a8509e325f712843b5c3dbf1f3ca6432435d671c
+    size_bytes: 29631
     lfs_materialized: true
     file_count: 1
     missing: []

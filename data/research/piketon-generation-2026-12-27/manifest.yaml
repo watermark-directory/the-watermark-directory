@@ -1,0 +1,39 @@
+meta:
+  topic: Piketon gas generation applications and hydrology
+  model: GPT-6
+  generated_at: '2026-12-27T09:26:04.061186+00:00'
+  method: PUCO docket index followed by review of five user-supplied filing PDFs.
+    Checked filing stamps, extracted text and rendered plan notes and rainfall table.
+    Source PDFs are recorded in data/documents/piketon/vault.yaml and stored outside Git.
+  provenance:
+    tools_used:
+    - browser
+    - web
+    - git
+    - pdfinfo
+    - pdftotext
+    - pdftoppm
+    is_error: false
+  findings: findings.md
+proposals: []
+sources:
+- filename: A1001001A26H31B55844D02882.pdf
+  pages: 37
+  sha256: cc75bf6cab788c5fbb50c4d32ccb5eadf5dd6a09a46d81e2a98fa3ec9e30d2ed
+  url: https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26H31B55844D02882
+- filename: A1001001A26H31B54552D02852.pdf
+  pages: 176
+  sha256: 37b34d051144b58e6c4a9901c4435099a6e20681f439380937633de77dcb573d
+  url: https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26H31B54552D02852
+- filename: A1001001A26L04B35557J04224.pdf
+  pages: 60
+  sha256: 9a46389d6d48ff2d94c4169cfddf8791e1bd42ec84bf20885227ba1dd4ffb622
+  url: https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26L04B35557J04224
+- filename: A1001001A26H31B55644F02876.pdf
+  pages: 3
+  sha256: ba71d135bdc67765583b49b268212255a2879d9345d64569a84508f340d42a44
+  url: https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26H31B55644F02876
+- filename: A1001001A26J23B43811C04432.pdf
+  pages: 3
+  sha256: 08f0cb71478b2d7b5610cb7dc27278913258e88fdd339664fa10a03e24e0634f
+  url: https://dis.puc.state.oh.us/ViewImage.aspx?CMID=A1001001A26J23B43811C04432
