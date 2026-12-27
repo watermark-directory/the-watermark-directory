@@ -44,6 +44,15 @@ def repo_offline_bundles_dir() -> Path:
     return _REPO_ROOT / "web" / "sites"
 
 
+def repo_vault_root() -> Path:
+    """The directory whose ``.yidam/config.toml`` declares the artifact vault.
+
+    Anchored at ``_REPO_ROOT`` like :func:`repo_fixtures_dir`: the file is committed repository
+    configuration, so relocating ``WATERMARK_DATA_DIR`` must not move where it is looked for.
+    """
+    return _REPO_ROOT
+
+
 def repo_aermod_dir() -> Path:
     """The repository's own AERMOD toolchain build (``.aermod/``, git-ignored).
 

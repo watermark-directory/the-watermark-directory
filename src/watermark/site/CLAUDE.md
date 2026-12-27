@@ -85,7 +85,9 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   along: false only on the reference build's rows for other sites' datasets, so a per-site
   listing there does not have to re-derive `owner_matches` in TypeScript.
 - **`objectstore.py`** backs the object-store CLI (serving real source bytes from R2), not the
-  bundle.
+  bundle. **Clearing a document does not upload it.** After a new clearance, run
+  `watermark objectstore sync --target remote --published`; `pages.yml` runs `objectstore preflight`
+  and refuses to deploy a build that offers a document the bucket does not hold.
 - The legacy Python SSG (`build.py` / `render.py` / `nav` / `templates/` / `assets/`, the
   `watermark site build|serve` CLI, the generated `web/` + `site/` trees) was **removed at the
   parity cutover** — the Astro `web/` is now the sole presentation tier.

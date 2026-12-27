@@ -28,7 +28,10 @@ from watermark.site.doc_serving import (
     offered_rels,
     probe_api,
     probe_store,
+    read_gate,
+    unuploaded,
 )
+from watermark.site.objectstore import RemoteHead
 
 
 # --- the /api/doc key ---------------------------------------------------------
@@ -295,3 +298,43 @@ def test_audit_is_green_when_every_offered_document_serves(tmp_path: Path) -> No
     assert result.ok
     assert (result.offered, result.served) == (1, 1)
     assert result.gate_only == []
+
+
+# --- before a deploy ----------------------------------------------------------
+def test_unuploaded_names_what_is_missing_stale_or_unanswerable() -> None:
+    tries: list[str] = []
+
+    def head(rel: str) -> RemoteHead | None:
+        tries.append(rel)
+        if rel == "down.pdf" or (rel == "flaky.pdf" and tries.count(rel) < 3):
+            raise httpx.ConnectError("no route")
+        return {
+            "ok.pdf": RemoteHead(10, "e"),
+            "old.pdf": RemoteHead(7, "e"),
+            "flaky.pdf": RemoteHead(10, "e"),
+            "unsized.pdf": RemoteHead(3, "e"),
+        }.get(rel)
+
+    sizes = dict.fromkeys(["ok.pdf", "old.pdf", "flaky.pdf", "down.pdf", "gone.pdf"], 10)
+    rels = ["ok.pdf", "old.pdf", "flaky.pdf", "down.pdf", "gone.pdf", "unsized.pdf"]
+    found = unuploaded(rels, sizes, head, concurrency=1)
+    assert [(f.rel, f.kind) for f in found] == [
+        ("old.pdf", "size-mismatch"),
+        ("down.pdf", "store-error"),
+        ("gone.pdf", "store-absent"),
+    ]
+
+
+@pytest.mark.parametrize("text", ["", "[]", "{}", '{"rels": []}', '{"rels": "a.pdf"}'])
+def test_read_gate_refuses_a_build_whose_list_is_unusable(tmp_path: Path, text: str) -> None:
+    """An empty list is refused too: checking nothing would read as a pass."""
+    gate = tmp_path / "published-documents.json"
+    gate.write_text(text, encoding="utf-8")
+    with pytest.raises(GateUnavailableError):
+        read_gate(gate)
+
+
+def test_read_gate_reads_a_built_list(tmp_path: Path) -> None:
+    gate = tmp_path / "published-documents.json"
+    gate.write_text('{"rels": ["a/b.pdf"]}', encoding="utf-8")
+    assert read_gate(gate) == {"a/b.pdf"}

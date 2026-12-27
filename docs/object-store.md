@@ -84,6 +84,7 @@ in `wrangler.toml`, so it flips without a redeploy.
 watermark objectstore sync --dry-run                 # list what would upload (sizes), upload nothing
 watermark objectstore sync --target local            # → watermark-documents-dev (the dev/preview bucket)
 watermark objectstore sync --target remote            # → watermark-documents (prod)
+watermark objectstore sync --target remote --published   # only what the public site offers: run before a deploy
 watermark objectstore sync --target local --collection recorder   # scope to one collection
 watermark objectstore sync --target remote --paths-from list.txt  # exactly these documents
 ```
@@ -93,15 +94,24 @@ Behaviour:
 - **Key** = the `data/documents` rel (the as-received chain-of-custody name).
 - **Incremental** — an object whose remote size + ETag already match is skipped, so a
   rerun with no changes uploads nothing.
-- **Only what this tree holds** — a document recorded in the vault but not hydrated here is
-  **reported and skipped**, and so is an unresolved Git-LFS pointer, which is never uploaded as a
-  130-byte stub. `watermark documents pull` then `watermark documents hydrate` brings the bytes
-  here; both take the same `--paths-from` list.
+- **Vault-aware** — most checkouts hold only the committed record of a source file, not its bytes.
+  A file that has to be uploaded and is not on disk is fetched from the
+  [artifact vault](artifact-vault.md) first, verified against the record, and placed under its
+  as-received name. One the bucket already holds at the recorded size is left alone, unread.
+- **Redacted sources are held back** — the original behind a redacted copy
+  (`data/site/redactions.yaml`) is never uploaded, to either bucket. A preview deployment serves
+  its bucket without consulting the publish gate, so the gate alone would not protect it.
+- **One failure does not stop the run** — a file that will not upload, or that the vault does not
+  supply, is named at the end and the command exits 1. Run it again: what uploaded is skipped.
+- **Pointers are never uploaded** — an unresolved Git-LFS pointer is **reported and skipped**, not
+  sent as a 130-byte stub. `watermark documents pull` then `watermark documents hydrate` replaces it
+  with the bytes.
 - **`--paths-from`** — one `data/`-relative path per line, such as `documents/oepa/permit.pdf` (a
   leading `data/` is accepted). It is the form `documents pull` and `documents hydrate` read, so one
   list serves all three. A path without `documents/`, or a name the catalog does not know, stops the
-  run before anything is sent (exit 2). A named document whose bytes are not here is listed, the
-  rest still upload, and the command exits 1.
+  run before anything is sent (exit 2). A named document that does not reach the bucket (a pointer
+  or a held-back original included) is listed, the rest still upload, and the command exits 1. It
+  cannot be combined with `--collection` or `--published`.
 - **Type-stamping** — each object gets its `Content-Type` plus `media_type` /
   `render_class` metadata (from the documents feed, #275), so `/api/doc` serves the right
   type without re-sniffing.
@@ -115,13 +125,16 @@ works only once the bytes are in this bucket, and pushing them to the
 were already deployed returned 404. So, for each batch you clear:
 
 ```sh
-watermark documents pull --paths-from list.txt       # only if the bytes are not already here
-watermark documents hydrate --paths-from list.txt
 watermark objectstore sync --target remote --paths-from list.txt --dry-run
 watermark objectstore sync --target remote --paths-from list.txt
 ```
 
-Upload before the deploy that publishes them. The gate keeps an uploaded document private until
+`--published` in place of `--paths-from` uploads everything cleared that the bucket lacks, with no
+list to keep. Either one fetches from the vault what is not on disk.
+
+Upload before the deploy that publishes them:
+[the deploy checks](#before-a-deploy--watermark-objectstore-preflight), and stops at a document that
+is not here. The gate keeps an uploaded document private until
 then, so uploading early exposes nothing on the production site.
 
 ## The dev loop
@@ -156,6 +169,37 @@ The Pages deploy (`.github/workflows/pages.yml`) carries the `DOCS` binding from
 `wrangler.toml`. Once the prod bucket is populated (`watermark objectstore sync --target
 remote`), the allowlist (C1) is in place, and a redaction pass (C2) has run, an operator
 flips `DOCS_ENABLED = "true"` to open `/api/doc` to the public for the allowlisted files.
+
+## Before a deploy — `watermark objectstore preflight`
+
+```sh
+watermark objectstore preflight                       # check web/dist/published-documents.json
+watermark objectstore preflight --gate <path>         # check another build's list
+```
+
+`pages.yml` runs this between downloading the build and handing it to Wrangler. It reads the list
+of documents **that build** would offer and asks the production bucket for each one. The deploy
+stops when an object is missing, is a different size than the committed record, or could not be
+asked about.
+
+The build cannot answer this itself. `published` comes from the allowlist and the size comes from
+the committed record, so a cleared document nobody uploaded renders as an ordinary download. On
+2026-12-24 production offered 572 documents and 99 of them answered 404, up from 37 of 436 a month
+earlier. The daily audit below had failed on every run in between, and nothing connected that to the
+next deploy.
+
+**Setup, once.** The check needs its own R2 token, because the deploy job had none:
+
+1. In the Cloudflare dashboard (R2 → Manage R2 API Tokens), create a token with **Object Read only**,
+   limited to `watermark-documents`.
+2. Store it on the GitHub environment `cloudflare-pages` as
+   `WATERMARK_DOCUMENTS_OBJECT_STORE_ACCESS_KEY_ID` and
+   `WATERMARK_DOCUMENTS_OBJECT_STORE_SECRET_ACCESS_KEY`. The account id is already there.
+
+Until both exist, **a deploy stops at this step.** That is deliberate: skipping when the token is
+missing would report nothing and deploy anyway. A build-only run does not need them.
+
+To take a document down in a hurry, turn `DOCS_ENABLED` off rather than waiting on a deploy.
 
 ## Checking that production actually serves it — `watermark objectstore audit`
 
@@ -205,18 +249,17 @@ source byte.
 #2149 asked whether populating the store belongs in CI "rather than a human's memory". The answer
 today is **no**, and the reason is not effort:
 
-- The sync needs the **real bytes**, so it cannot run on an `lfs: false` checkout. A workflow that
-  pulled them would move ~3.7 GB of metered Git-LFS bandwidth per run — which is a large part of why
-  this drifted in the first place.
+- The sync needs **write** access to the bucket production serves from. The deploy check needs only
+  read, so that is all CI holds.
 - The rel-keyed keyspace it fills is **being retired** (#2145): the corpus already lives in a
   content-addressed yidam vault, and `/api/doc` moves to resolving `rel → sha256`. Automating an
   upload path that is scheduled for deletion buys nothing.
-- After #2147 the working tree is filled **from the vault**, not from LFS. At that point a workflow
-  *can* hydrate cheaply, over the keyspace that is staying — so automation becomes worth building
-  exactly when it stops being expensive.
+- After #2147 the working tree is filled **from the vault**, not from LFS, so a workflow could now
+  fetch only what it uploads. That removes the cost, not the first two reasons.
 
-What replaces the memory in the meantime is the audit above: a human still runs the sync, but a red
-workflow names the files rather than a reader finding them. That is the part that was missing.
+What replaces the memory is the preflight: a human still runs the sync, and a deploy that needs one
+stops and names the files. The audit alone was not enough: it was red on every run for a month while
+the broken downloads went from 37 to 99.
 
 ### The gate is network-global; the `documents` feed is per-site
 
