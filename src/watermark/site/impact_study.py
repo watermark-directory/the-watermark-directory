@@ -1767,7 +1767,7 @@ def _compose_power(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
                 value=f"{_js_to_fixed(utility_share, 2)}%",
                 evidence="inference",
                 basis="modeled",
-                sub=f"~{_js_num(_js_round(campus_load))} MW disclosed campus draw",
+                sub=f"~{_js_num(_js_round(campus_load))} MW modeled campus draw",
             )
         )
     gaps = (

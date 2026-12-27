@@ -8,6 +8,7 @@
  * Lima's story onto another site. So a peer gets THIS instead: a real, degraded front door built
  * entirely from what the peer's own bundle carries —
  *   - a hero grounded in the registered story (no invented prose),
+ *   - the key findings, one block per facility and one for the place (`HomeFindings`, #2522),
  *   - "On the record so far": the sections that have real data, linked, with their counts,
  *   - "Help us source it": the sections still locked (the readiness gaps double as the needs
  *     list), each routing to the submissions seam — engage and solicit sources without the whole
@@ -15,6 +16,7 @@
  *   - the ask-the-record door.
  * Available vs locked is always explicit; nothing here is borrowed from another site.
  */
+import HomeFindings from "./HomeFindings.astro";
 import SiteNeeds from "./SiteNeeds.astro";
 import StoryTeaser from "./story/StoryTeaser.astro";
 import { loadManifest } from "@watermark/core/bundle";
@@ -27,13 +29,7 @@ import {
 } from "@watermark/core/readiness";
 import { studyStatusSummary } from "@watermark/core/study";
 import { withBase, withSite, withStory } from "@watermark/core/site";
-import {
-  FACILITY_STATUS_META,
-  type NetworkSite,
-  comingSoonWalks,
-  facilityStatus,
-  surfacedWalks,
-} from "@watermark/core/sites";
+import { type NetworkSite, comingSoonWalks, surfacedWalks } from "@watermark/core/sites";
 
 interface Props {
   slug: string;
@@ -52,7 +48,6 @@ const story = surfacedWalks(slug)[0];
 const comingSoonStory = comingSoonWalks(slug)[0];
 // The hero grounds in whichever story the site registers (readable or held) — never invented prose.
 const heroStory = story ?? comingSoonStory;
-const fac = FACILITY_STATUS_META[facilityStatus(slug)];
 
 // Section → its landing route + the feed whose row count is worth showing (omitted where a count
 // would mislead — `economy`/`environment` are object/geo reads, not a tally).
@@ -129,25 +124,25 @@ const study = studyStatusSummary(slug);
         ? heroStory.dek
         : `Public records about land, water, and power in ${site.place}, gathered in one place. Every number links to its source, and we say plainly what's still missing.`}
     </p>
-    <div class="psite-hero-meta">
-      <span class="psite-fac" style={`--fac:${fac.color};--fac-bg:${fac.bg}`}>
-        <span class="psite-fac-dot" style={`background:${fac.dot}`} aria-hidden="true"></span>
-        Facility · {fac.label}
-      </span>
-      {
-        needsCount > 0 ? (
+    {
+      needsCount > 0 && (
+        <div class="psite-hero-meta">
           <a class="psite-needs-pill" href="#needs">
             <span class="psite-needs-dot" aria-hidden="true" />
             {needsCount} {needsCount === 1 ? "section" : "sections"} need sources · help fill them
           </a>
-        ) : null
-      }
-    </div>
+        </div>
+      )
+    }
     <p class="psite-partial-note">
       We're <strong>still gathering records</strong> for this place. What we have is below. What
       we don't have yet is listed too, and you can help us find it.
     </p>
   </header>
+
+  {/* What the record found, per facility and for the place (#2522): the answer to "what is
+      happening here?", ahead of any door. */}
+  <HomeFindings slug={slug} place={site.place} />
 
   {/* The primary artifact — the impact study, ahead of the section cards (the promotion pass).
       For a thin peer this is THE reframe: what the site lacks stops being a deficit list and
@@ -258,11 +253,6 @@ const study = studyStatusSummary(slug);
   }
   .psite-lead { font-size: var(--fs-lg-rel); line-height: 1.55; color: #3a4036; margin: 0.8rem 0 0; max-width: 60ch; }
   .psite-hero-meta { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
-  .psite-fac {
-    display: inline-flex; align-items: center; gap: 7px; font-size: var(--fs-caption-rel); font-weight: 700;
-    color: var(--fac); background: var(--fac-bg); border: 1px solid var(--bosc-rule); padding: 4px 11px;
-  }
-  .psite-fac-dot { width: 7px; height: 7px; flex: 0 0 auto; }
   .psite-needs-pill {
     display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-caption-rel); font-weight: 700;
     color: var(--bosc-ink); background: var(--bosc-bg); border: 1px solid var(--bosc-ink); padding: 4px 12px;

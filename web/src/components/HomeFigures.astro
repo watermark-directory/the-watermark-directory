@@ -1,0 +1,50 @@
+---
+/** The headline-figure grid of a home findings block: value, words, evidence tag, and the page
+ *  each figure is published on. An unfilled slot prints its absence (`homeFindings.ts`). */
+import EvidenceTag from "~/components/EvidenceTag.astro";
+import type { HomeFigure } from "@watermark/core/homeFindings";
+import { withBase } from "@watermark/core/site";
+
+interface Props {
+  figures: readonly HomeFigure[];
+}
+const { figures } = Astro.props as Props;
+---
+
+{
+  figures.length > 0 && (
+    <ul class="hf-figures">
+      {figures.map(({ stat, missing, href, from }) => (
+        <li class="hf-figure">
+          <span class="hf-label">{stat.label}</span>
+          <span class:list={["hf-value", missing && "hf-value--missing"]}>
+            {stat.value}
+            {stat.unit && <span class="hf-unit">{stat.unit}</span>}
+          </span>
+          {stat.sub && <span class="hf-sub">{stat.sub}</span>}
+          {stat.source && <span class="hf-sub">Source: {stat.source}</span>}
+          <span class="hf-foot">
+            <EvidenceTag kind={stat.evidence} />
+            {href && <a href={withBase(href)}>{from} →</a>}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .hf-figures {
+    list-style: none; margin: 16px 0 0; padding: 0; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 16px 22px;
+  }
+  .hf-figure { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin: 0; border-top: 1px solid var(--bosc-rule); padding-top: 10px; }
+  .hf-label { font-size: var(--fs-micro); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--bosc-muted); }
+  .hf-value { font-family: var(--bosc-mono); font-size: 1.25rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+  .hf-value--missing { font-size: var(--fs-sm); font-weight: 400; color: var(--bosc-muted); }
+  .hf-unit { font-size: var(--fs-caption); font-weight: 400; color: var(--bosc-muted); margin-left: 0.4em; }
+  .hf-sub { font-size: var(--fs-caption); line-height: 1.4; color: var(--bosc-muted); }
+  .hf-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: auto; padding-top: 4px; font-size: var(--fs-caption); }
+  .hf-foot a { color: var(--bosc-forest); font-weight: 700; text-decoration: none; }
+  .hf-foot a:hover { text-decoration: underline; }
+</style>

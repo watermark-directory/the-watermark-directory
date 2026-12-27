@@ -106,6 +106,10 @@ Everything the other two registers forbid still applies here. Plain does not mea
 | not-found and coming-soon copy | `web/src/pages/404.astro`, `web/src/components/story/StoryComingSoon.astro` |
 | every page `description` and the site default | `description=` props, `SITE_DESCRIPTION` in `@watermark/core`'s `site.ts` |
 
+The key-findings block on a site home (`HomeFindings.astro`) is **not** front-door copy, though it
+sits between two surfaces that are. It states figures, so each one carries its evidence tag and a
+link to the page that publishes it.
+
 Meta descriptions are front door wherever they appear, even on a deep page: they are what a
 search result or a link preview shows to someone who has not clicked yet.
 
