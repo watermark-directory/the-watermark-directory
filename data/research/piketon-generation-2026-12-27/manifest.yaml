@@ -1,0 +1,10 @@
+meta:
+  topic: Piketon gas generation applications and hydrology
+  model: GPT-6
+  generated_at: '2026-12-27T09:19:55Z'
+  method: PUCO public docket metadata and viewer links compared with the December 17 index. PDF contents inaccessible.
+  provenance:
+    tools_used: [browser, web, git]
+    is_error: true
+  findings: findings.md
+proposals: []
