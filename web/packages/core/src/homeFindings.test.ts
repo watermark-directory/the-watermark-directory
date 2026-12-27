@@ -165,7 +165,8 @@ describe("home findings — the shapes a place can take", () => {
     for (const station of stations) {
       expect(station.kind).toBe("Steam electric generating station");
       expect(station.reached).toBe("operating");
-      expect(station.note).toContain("decommissioned");
+      // The generic ended-project note says "decommissioned" too, so match the station's own words.
+      expect(station.note).toContain("historical water use is excluded from campus demand");
       expect(station.figures).toEqual([]);
       expect(station.sources.map((s) => s.label)).toEqual(["Stage", "Operator"]);
     }
