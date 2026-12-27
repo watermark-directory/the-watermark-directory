@@ -14,18 +14,12 @@
  * 252 were unreachable by construction, at any deploy freshness, with the bytes present in R2 for
  * 24 of them.
  *
- * So the gate set is the **union across every site the build exports**. Two properties of that
- * choice are deliberate:
- *
- * - **Union, not intersection, and not "all committed bundles".** A rel is admitted if any
- *   exported site publishes it. The scope stops at the exported sites because that is exactly
- *   what the build offers a reader: a non-selectable site mints no pages, so admitting its
- *   documents would open bytes no page links, which is the opposite of default-deny.
- * - **`published` is per-rel, not per-site.** `data/site/published-documents.yaml` is one global
- *   allowlist, so a rel that two sites both carry gets the same flag from both. The union adds
- *   *reach*, never a second opinion about clearance.
+ * Include selectable site catalogs and the exact published editions linked from the
+ * standalone Adams County research page. Loading a queued site's bundle for that page
+ * must never grant access to the rest of its catalog.
  */
 
+import { adamsRecords, adamsSite } from "./adamsRecords";
 import { hasFeed, loadFeed, manifestOrNull } from "./bundle";
 import type { DocumentCollectionItem } from "./feeds";
 import { exportedSiteSlugs } from "./sites";
@@ -53,19 +47,17 @@ export function publishedRelsFrom(slugs: readonly string[], read: DocumentFeedRe
   return [...rels].sort();
 }
 
-/**
- * The gate set for this build — {@link publishedRelsFrom} bound to the real bundles.
- *
- * Build-time only (it reads the bundle from disk); `/published-documents.json` is its one caller,
- * and a test pins its shape against the committed `web/sites/` fixtures.
- */
+/** The research page and the gate share the exact same feed filter. */
+export function adamsSections() {
+  return adamsRecords(loadFeed<DocumentCollectionItem[]>("documents", adamsSite));
+}
+
 export function publishedRels(): string[] {
-  return publishedRelsFrom(exportedSiteSlugs(), (slug) =>
-    // `manifestOrNull` first: `hasFeed` THROWS on a site with no bundle. A selectable site
-    // without one already fails the build in `loadManifest`, so this guards against the gate
-    // silently emptying rather than describing a supported state.
+  const sites = publishedRelsFrom(exportedSiteSlugs(), (slug) =>
     manifestOrNull(slug) && hasFeed("documents", slug)
       ? loadFeed<DocumentCollectionItem[]>("documents", slug)
       : null,
   );
+  const research = adamsSections().flatMap((s) => s.records.map(({ entry }) => entry.rel));
+  return [...new Set([...sites, ...research])].sort();
 }

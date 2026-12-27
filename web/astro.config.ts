@@ -6,6 +6,7 @@ import rehypeDocLinks from "@watermark/core/rehype-doc-links";
 import rehypeReaderText from "@watermark/core/rehype-reader-text";
 import rehypeStudyLinks from "@watermark/core/rehype-study-links";
 import { SITE_BASE } from "@watermark/core/routes";
+import { adamsSite } from "@watermark/core/adamsRecords";
 import { exportedSiteSlugs } from "@watermark/core/sites";
 import { watermarkBundle } from "./plugins/watermark-bundle";
 
@@ -27,7 +28,7 @@ const site = process.env.SITE_URL || undefined;
 // there. SITE_BASE is the single source of truth (src/lib/routes.ts).
 const limaBase = `${base}${SITE_BASE}`;
 
-// The sites the build exports a content bundle for — DERIVED from the identity registry's
+// The sites receiving a full set of routes — DERIVED from the identity registry's
 // `selectable` flag (data/sites.yaml -> sites-registry.json), never a hand-kept list.
 //
 // `selectable` already means exactly this: "a site whose full build is deployed". It is the same
@@ -41,7 +42,8 @@ const limaBase = `${base}${SITE_BASE}`;
 // The filter itself now lives in `exportedSiteSlugs()` (#2149), because a third caller appeared:
 // `/published-documents.json` is a network-global asset that has to read every exported site's
 // bundle, and a filter spelled out at each call site is one that can differ at one of them.
-const exportSites = [...exportedSiteSlugs()];
+// The standalone Adams records page needs a feed without promoting the site to the switcher.
+const exportSites = [...new Set([...exportedSiteSlugs(), adamsSite])];
 
 export default defineConfig({
   site,

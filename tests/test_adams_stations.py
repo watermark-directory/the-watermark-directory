@@ -125,3 +125,9 @@ def test_station_records_pin_the_vaulted_bytes() -> None:
     for rel in STATION_RECORDS:
         sheet = safe_load((root / "data/extracted" / rel).read_text())["meta"]["fact_sheet"]
         assert held[sheet["path"]] == sheet["sha256"]
+
+
+def test_redacted_epa_copies_belong_to_adams_county() -> None:
+    rel = "oepa/west-union-redacted/edoc-1663359.redacted.pdf"
+    assert effective_corpus_scope(get_profile("west-union")).contains(rel)
+    assert not effective_corpus_scope(get_profile("lima")).contains(rel)

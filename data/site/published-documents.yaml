@@ -845,30 +845,17 @@ withhold:
     - oepa/fort-recovery/stormwater/edoc-4362715.pdf
     - oepa/fort-recovery/stormwater/edoc-4362716.pdf
     - oepa/fort-recovery/stormwater/edoc-4362721.pdf
-    # Adams County review, 2026-12-27. Keep the publication gate unchanged until release.
+    # Adams County review, 2026-12-27. Release 16 originals and 14 copies listed in redactions.yaml.
     # See data/research/adams-publication-review-2026-12-27/findings.md for page locations
     # and sources.yaml for the decision and digest of each file. Only the 16 originals in
     # cleared-paths.txt passed as received. Keep the other 23 originals withheld.
-    # review: { by: Codex, date: 2026-12-27, result: reviewed-awaiting-release, basis: per-file-review }
-    - oepa/west-union/0IB00022.fs.pdf
-    - oepa/west-union/0IB00022.pdf
-    - oepa/west-union/0IB00049.fs.pdf
-    - oepa/west-union/0IB00049.pdf
-    - oepa/west-union/2019_SO2_annual_emissions_final.pdf
+    # review: { by: Codex, date: 2026-12-27, result: partial-release, basis: per-file-review }
     - oepa/west-union/Construction.pdf
     - oepa/west-union/edoc-1663359.pdf
-    - oepa/west-union/edoc-1756014.pdf
     - oepa/west-union/edoc-3073264.pdf
-    - oepa/west-union/edoc-3074514.pdf
     - oepa/west-union/edoc-4072280.pdf
-    - oepa/west-union/edoc-4185790.pdf
-    - oepa/west-union/edoc-4185792.pdf
-    - oepa/west-union/edoc-4210457.pdf
-    - oepa/west-union/edoc-4390366.pdf
     - oepa/west-union/edoc-4399374.pdf
     - oepa/west-union/edoc-4399376.pdf
-    - oepa/west-union/edoc-4413867.pdf
-    - oepa/west-union/edoc-4414521.pdf
     - oepa/west-union/edoc-4459140.pdf
     - oepa/west-union/edoc-4463820.pdf
     - west-union/community/ACRWD Water Service Agreement Draft.pdf
@@ -877,9 +864,6 @@ withhold:
     - west-union/community/R_ADD NO. 1 TO PARTIAL PLAN APPROVAL.pdf
     - west-union/community/Traffic Study.pdf
     - west-union/diamond-capital/USAL_BC_2685577_2023.pdf
-    - west-union/diamond-capital/USAL_BC_2685577_2024.pdf
-    - west-union/diamond-capital/USAL_BC_2685577_2025.pdf
-    - west-union/diamond-capital/celanese-ltd.pdf
     - west-union/recorder/2023-1027.pdf
     - west-union/recorder/2024-1261.pdf
     - west-union/recorder/2024-1262.pdf

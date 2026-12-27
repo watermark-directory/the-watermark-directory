@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-27T20:49:42+00:00'
+  generated_at: '2026-12-27T21:12:22+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 61
-    bytes: 69684538
-    distinct_addresses: 61
+    artifacts: 70
+    bytes: 92862297
+    distinct_addresses: 70
 artifacts:
 - rel: documents/west-union/acrwd/finance/2024 Financial Statements.pdf
   sha256: 6e10ead77191a8101230e93ffd3b8b7f523272e32869b40f7b7a2fe38d6f7f2f
@@ -252,6 +252,11 @@ artifacts:
   bytes: 18152812
   media_type: application/pdf
   redistributable: true
+- rel: documents/west-union/diamond-capital-redacted/USAL_BC_2685577_2023.redacted.pdf
+  sha256: 87e4b29683b6f68a82d3ed0a917fe2151c9ad448541bcc028078f2b001396f33
+  bytes: 2384045
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/west-union/diamond-capital/USAL_BC_2685577_2023.pdf
   sha256: 787521c6e0f10e742fe541d4143f7fa9969a21d5cf4269505fc4dd28adfabfee
   bytes: 2183860
@@ -270,6 +275,46 @@ artifacts:
 - rel: documents/west-union/diamond-capital/celanese-ltd.pdf
   sha256: 397b4e9802e2248bc91885484ad950881cac021911a7e8eb119f4ea3f850f0ea
   bytes: 439489
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2023-1027.redacted.pdf
+  sha256: e5f1972833dc5b2b5595771f9acff56f4c86a399ec63ab12c257f97c5d75132a
+  bytes: 2823366
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-1261.redacted.pdf
+  sha256: 8538a33f089731791f53c2db251d94212e140f454c137ca1e961f57020df9129
+  bytes: 7308063
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-1262.redacted.pdf
+  sha256: c575588ec3ec465da6e096767049de0c42e71989205bb9c799b0b9903b5289b6
+  bytes: 1843096
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-1263.redacted.pdf
+  sha256: fa1f31b67f69b5f654b87a9988293e90162b83af76a79854f146280440429fe6
+  bytes: 2952513
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-756.redacted.pdf
+  sha256: 667da3e6e97e15b2c5bcf3ec741fdecbe2a9370ee55d9e634f41b4ec5e639831
+  bytes: 2120068
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-757.redacted.pdf
+  sha256: d11531afa986de8b3d5c14f76e69c9d92b6f4feea2ca4e2862e273e4206e5306
+  bytes: 1581424
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2026-2657.redacted.pdf
+  sha256: 7f9088ea191de2a1ff47e0dbfbe53969c0d82683b16b83d40742e4b37c3de435
+  bytes: 362897
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2026-4269.redacted.pdf
+  sha256: ed426826a82db960aac4ccdff74b5f1822991f16e3a5788b97486989b1c2ae31
+  bytes: 1802287
   media_type: application/pdf
   redistributable: true
 - rel: documents/west-union/recorder/2023-1027.pdf

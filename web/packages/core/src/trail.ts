@@ -310,7 +310,13 @@ const ROOT: TrailNode = {
     },
     "pre-launch": { label: "Pre-launch" },
     privacy: { label: "Privacy" },
-    research: { label: "Research", children: { hypotheses: { label: "The three hypotheses" } } },
+    research: {
+      label: "Research",
+      children: {
+        "adams-county": { label: "Adams County records" },
+        hypotheses: { label: "The three hypotheses" },
+      },
+    },
     search: { label: "Search" },
     // Dev-only since #1894 — `pages/showcase/[gallery].astro` emits nothing in a production build.
     // The declaration stays because the routes are still SERVED by `astro dev`, where the trail is

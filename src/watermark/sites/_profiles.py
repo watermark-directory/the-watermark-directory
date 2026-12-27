@@ -4372,6 +4372,8 @@ _SANDUSKY = SiteProfile(
 # has no existing data feeding it.
 _WEST_UNION = SiteProfile(
     slug="west-union",
+    # Redacted EPA copies are siblings of the agency's slug folder.
+    corpus_relpaths=("oepa/west-union-redacted",),
     basin="ohio-brush-creek",  # [verified] Ohio Brush Creek → Ohio River; HUC-8 05090201 "Ohio Brush-Whiteoak"
     # config knobs
     nwis_sites=[

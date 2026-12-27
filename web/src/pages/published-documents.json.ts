@@ -13,8 +13,7 @@ import { publishedRels } from "@watermark/core/docGate";
 // that resolved LIMA's bundle and the gate 404'd every other site's published documents, before R2
 // was ever asked. The comment here used to claim the catalog UI and the server gate "derive from
 // the same flag, so they never disagree": same flag, different scope, and they disagreed for 252
-// of 392 documents. See `docGate.ts` for the measurement and why the union stops at the exported
-// sites.
+// of 392 documents. See `docGate.ts` for the measurement and how standalone research downloads are scoped.
 export const GET: APIRoute = () => {
   return new Response(JSON.stringify({ rels: publishedRels() }), {
     headers: { "content-type": "application/json; charset=utf-8" },

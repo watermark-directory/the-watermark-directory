@@ -7,6 +7,7 @@
  * Sits at the network level; Research tab is active. With JS off the form
  * renders but the response pane is empty — a noscript callout explains why.
  */
+import { withBase } from "@watermark/core/site";
 import Base from "../layouts/Base.astro";
 import ParamForm from "../components/mcp/ParamForm.astro";
 import ResponseViewer from "../components/mcp/ResponseViewer.astro";
@@ -26,6 +27,7 @@ const ENDPOINT = "/api/mcp";
     <div class="mcp-page-header">
       <div class="mcp-eyebrow">MCP PLAYGROUND · PUBLIC TIER</div>
       <h1 class="mcp-h1">Query the corpus</h1>
+      <p><a href={withBase("/research/adams-county")}>Browse Adams County records for Stuart and Killen</a></p>
     </div>
 
     <hr class="mcp-divider" />
