@@ -845,11 +845,11 @@ withhold:
     - oepa/fort-recovery/stormwater/edoc-4362715.pdf
     - oepa/fort-recovery/stormwater/edoc-4362716.pdf
     - oepa/fort-recovery/stormwater/edoc-4362721.pdf
-    # Adams County vault intake, 2026-12-27. These 39 files were collected for research.
-    # The earlier collection reviews did not cover these scans, community copies, filings
-    # or permit materials. Keep them out of public downloads and passage search pending
-    # a page-level privacy review. The three previously recorded PDFs retain their status.
-    # review: PENDING — vault only.
+    # Adams County review, 2026-12-27. Keep the publication gate unchanged until release.
+    # See data/research/adams-publication-review-2026-12-27/findings.md for page locations
+    # and sources.yaml for the decision and digest of each file. Only the 16 originals in
+    # cleared-paths.txt passed as received. Keep the other 23 originals withheld.
+    # review: { by: Codex, date: 2026-12-27, result: reviewed-awaiting-release, basis: per-file-review }
     - oepa/west-union/0IB00022.fs.pdf
     - oepa/west-union/0IB00022.pdf
     - oepa/west-union/0IB00049.fs.pdf

@@ -1,0 +1,345 @@
+reviewed: '2026-12-27'
+reviewer: Codex
+revision: a5dbd2c4a
+root: data/documents
+documents:
+- disposition: Clear
+  title: Killen discharge fact sheet
+  rel: oepa/west-union/0IB00022.fs.pdf
+  sha256: 9fbb22bf5a3bc8a512dc84ddea08e8774b283616db50a56f7219f3ccafb00b8f
+  pages: 26
+  review_pages: 1, 5, 13–14
+  reason: Station address, regulator contact, intake diagram and map.
+  preview_passages: 26
+- disposition: Clear
+  title: Killen discharge permit
+  rel: oepa/west-union/0IB00022.pdf
+  sha256: f3ddaf1608deadc4b23b16d665cbc0be440a038b6296f46249e4e2fd357b9dc5
+  pages: 45
+  review_pages: 1, 11, 13–14, 28
+  reason: Director signature and agency contacts. Confidentiality provisions describe
+    reporting rules.
+  preview_passages: 45
+- disposition: Clear
+  title: Stuart discharge fact sheet
+  rel: oepa/west-union/0IB00049.fs.pdf
+  sha256: 9c6085be2897c5caa9518b33f399fcbea23f82bfe503b4348ef25c51fea0dd3d
+  pages: 65
+  review_pages: 1, 6–7, 10, 13–14
+  reason: Utility and station addresses, official contact, maps and engineering diagrams.
+  preview_passages: 65
+- disposition: Clear
+  title: Stuart discharge permit
+  rel: oepa/west-union/0IB00049.pdf
+  sha256: 785def0236dff20597b9ecc74c7d712f6d259bd6bc543df87ba94839dd6b09fa
+  pages: 46
+  review_pages: 1, 13–16, 30
+  reason: Director signature and regulator contacts. No marked confidential submission
+    located.
+  preview_passages: 46
+- disposition: Clear
+  title: Ohio SO₂ annual review
+  rel: oepa/west-union/2019_SO2_annual_emissions_final.pdf
+  sha256: 4c408a6783e168949ec413627e01676a1caeebb979661e043ba3eddd5de61510
+  pages: 24
+  review_pages: 1, 16, 24
+  reason: Agency transmittal, plant emissions and official contacts.
+  preview_passages: 23
+- disposition: Hold
+  title: Statewide construction register
+  rel: oepa/west-union/Construction.pdf
+  sha256: 27846fdc3653dd10a020b0b9b9d59c96be667a11568b930d237382f74efcb708
+  pages: 780
+  review_pages: 3, 6 and throughout
+  reason: Individual applicants appear alongside residential projects and mailing
+    addresses. Use a scoped extract of relevant corporate entries.
+  preview_passages: null
+- disposition: Redact
+  title: Modified orders and prior orders
+  rel: oepa/west-union/edoc-1663359.pdf
+  sha256: 13a74911790e2b8a82f5399ef548b12475179ddb407206b2fbb44f081c9501d8
+  pages: 39
+  review_pages: 11–12, 29
+  reason: Private respondent signature images recur in the attached orders. Preserve
+    the agency signature and typed roles.
+  preview_passages: null
+- disposition: Clear
+  title: Carter Hollow revocation
+  rel: oepa/west-union/edoc-1756014.pdf
+  sha256: 44cfca322bad86fe8a44024feaaf29bf86da6ac106abf74126a50991b49de23c
+  pages: 2
+  review_pages: 1–2
+  reason: Company addressee at a business suite and agency signature.
+  preview_passages: 2
+- disposition: Verify
+  title: Killen technical review
+  rel: oepa/west-union/edoc-3073264.pdf
+  sha256: 2833ad47700a8020e8f66aa32a6ec3d1cc0356c660d32b49eadcf1062729e613
+  pages: 2
+  review_pages: '1'
+  reason: Direct numbers beside the owner and consultant. Confirm business lines or
+    mask those numbers.
+  preview_passages: null
+- disposition: Clear
+  title: Killen ash pond closure approval
+  rel: oepa/west-union/edoc-3074514.pdf
+  sha256: 1350d77fb22ffcbecec18bb9f95afbd191c0032fdfbf7cc793f0880982033282
+  pages: 56
+  review_pages: 1–2, 36–56
+  reason: Agency approval, company address and technical plans. Map and drawing numbers
+    are engineering references. Some sheets appear clipped in the source.
+  preview_passages: 51
+- disposition: Redact
+  title: Stuart Pond 5 inspection
+  rel: oepa/west-union/edoc-4072280.pdf
+  sha256: c8cb9a44bb50d79744f9116546ceb1dcb9fcbb9e4c88ef916d02eb185e034e3b
+  pages: 28
+  review_pages: 1–2
+  reason: Private engineer DocuSign graphic and signed certification. Check the seal
+    and electronic signing details when preparing a copy.
+  preview_passages: null
+- disposition: Clear
+  title: Ginger Ridge water main approval
+  rel: oepa/west-union/edoc-4185790.pdf
+  sha256: fba3c15742c7cf74bee062d09ac7dc48f2f8d200f08a75504b12dbdeaf9c8f4f
+  pages: 2
+  review_pages: 1–2
+  reason: District postal box, agency email and official signature.
+  preview_passages: 2
+- disposition: Clear
+  title: Ginger Ridge water main application
+  rel: oepa/west-union/edoc-4185792.pdf
+  sha256: 8430bac0624ec9a85c9eeeac7c71efeb65dd0cea2493ceebc05218b4ead9f008
+  pages: 6
+  review_pages: 1–6
+  reason: Business email, public water system ID, invoice reference and fee. No payment
+    account or populated check number seen. Image-only PDF.
+  preview_passages: 0
+- disposition: Clear
+  title: Stuart stormwater inspection
+  rel: oepa/west-union/edoc-4210457.pdf
+  sha256: 51f46849f2acbd89367247660f6dda841ba0ad2deadea0f9a066c3034ba36d33
+  pages: 7
+  review_pages: 1–7
+  reason: Site and employer contacts, agency inspectors and site photos. No identifiable
+    bystanders seen.
+  preview_passages: 7
+- disposition: Clear
+  title: Buck Canyon wetland transfer
+  rel: oepa/west-union/edoc-4390366.pdf
+  sha256: 38488b33da6773ba2333b9dd5069cb2d3a7eac7f22132171ac843bed28727ff4
+  pages: 1
+  review_pages: '1'
+  reason: Corporate address, agency signature and official transfer terms.
+  preview_passages: 1
+- disposition: Redact
+  title: Stuart schedule modification request
+  rel: oepa/west-union/edoc-4399374.pdf
+  sha256: 6a6532e79b59f8301defff3497903e5dc8f5396f3c01388bca6efd532f1e708f
+  pages: 2
+  review_pages: '2'
+  reason: Private company signature and direct number. Mask the signature and resolve
+    the number.
+  preview_passages: null
+- disposition: Redact
+  title: Kingfisher annual schedule update
+  rel: oepa/west-union/edoc-4399376.pdf
+  sha256: eaf36bd300cadc14af2df2ab57da818fb780b6c974b9e07dada68accc34d4e65
+  pages: 6
+  review_pages: '3'
+  reason: Private company signature and direct number. Review both before releasing
+    the schedule.
+  preview_passages: null
+- disposition: Clear
+  title: Buck Canyon water quality application completeness
+  rel: oepa/west-union/edoc-4413867.pdf
+  sha256: 3622c8e94285ae1141cbba8e9008186009ff4064dd2629bf825c0dc7d0141c8d
+  pages: 2
+  review_pages: 1–2
+  reason: Business and government correspondence. Completeness does not imply final
+    approval.
+  preview_passages: 2
+- disposition: Clear
+  title: Buck Canyon stormwater transfer
+  rel: oepa/west-union/edoc-4414521.pdf
+  sha256: f81bcb7b21d5de71c050317e84dc82e9e0abf5fd46e18a9a34f715c30d5222b6
+  pages: 1
+  review_pages: '1'
+  reason: Names the former applicant but gives the project location, corporate address
+    and agency help line.
+  preview_passages: 1
+- disposition: Verify
+  title: Killen Title V renewal
+  rel: oepa/west-union/edoc-4459140.pdf
+  sha256: 4dd6ecfba731ff93f73a22448e909b2eb7acd7b68060c4c2e413eede7baa54d8
+  pages: 29
+  review_pages: '1'
+  reason: Named recipient at an off-site street address. Confirm it is a business
+    address or mask the delivery block.
+  preview_passages: null
+- disposition: Redact
+  title: Buck Canyon wetlands annual report
+  rel: oepa/west-union/edoc-4463820.pdf
+  sha256: b813e529b1b47b8a0b00a2e1d89f33743c70fc782ba28b74d1d1f16284587516
+  pages: 2
+  review_pages: '2'
+  reason: Consultant signature graphic and direct contact details. Check the phone
+    numbers.
+  preview_passages: null
+- disposition: Hold
+  title: Water service agreement draft
+  rel: west-union/community/ACRWD Water Service Agreement Draft.pdf
+  sha256: 317b5c9bc7f5093e3a1358ca8a3ef5cd9651cd97a1100d7f416b1dc8b9894d41
+  pages: 20
+  review_pages: 1–20, especially 10
+  reason: Confidential draft marking and NDA language. Seek a public agency release
+    of this exact version.
+  preview_passages: null
+- disposition: Hold
+  title: Parcel conveyance packet
+  rel: west-union/community/Info pertaining to 183-00-00-079.000.pdf
+  sha256: c23fa25a3b602a754ae21bcea08e6894e304e71fab4515fbf7238816f068bab8
+  pages: 5
+  review_pages: '1'
+  reason: Signed conveyance form with individual contact and address details. Seek
+    a screened auditor copy.
+  preview_passages: null
+- disposition: Verify
+  title: Tract 6 land acquisition agreement
+  rel: west-union/community/Land Acquistion and Easement Agreement.pdf
+  sha256: 59b9530c4a5b70a9de1648552162baf173888f84837fb363d269f945e6adafa0
+  pages: 13
+  review_pages: 6–7, 11
+  reason: The district president signed in an official role. Amazon and escrow blocks
+    are blank. Verify custodian release of this version and the scope of §8.
+  preview_passages: null
+- disposition: Verify
+  title: Partial plan approval addendum
+  rel: west-union/community/R_ADD NO. 1 TO PARTIAL PLAN APPROVAL.pdf
+  sha256: 19605dbbc8335fb013a2160c6e441b56ef7748af0a1350982972f20e00893cd9
+  pages: 3
+  review_pages: 1–3
+  reason: Agency form with work contacts. Obtain matching issuer or custodian evidence
+    for this community copy.
+  preview_passages: null
+- disposition: Hold
+  title: Traffic study
+  rel: west-union/community/Traffic Study.pdf
+  sha256: fca8120163c2d0423183734e3cf6eb6fbbbd50bf644d7a92c44cd1bba44208a6
+  pages: 64
+  review_pages: 4–6, 64
+  reason: Personal email in the forwarded thread. Obtain an authorized copy and verify
+    the existing blackouts and underlying text before reuse.
+  preview_passages: null
+- disposition: Redact
+  title: USAL Bancorp 2023
+  rel: west-union/diamond-capital/USAL_BC_2685577_2023.pdf
+  sha256: 787521c6e0f10e742fe541d4143f7fa9969a21d5cf4269505fc4dd28adfabfee
+  pages: 8
+  review_pages: '1'
+  reason: Reproduced private bank officer signature. Prefer a screened cover with
+    the ownership schedule on page 8 intact.
+  preview_passages: null
+- disposition: Clear
+  title: USAL Bancorp 2024
+  rel: west-union/diamond-capital/USAL_BC_2685577_2024.pdf
+  sha256: c872e0964f66fc16b311caadccb65b2738411eaee83ea34fa38906c1d3e6e00e
+  pages: 7
+  review_pages: 1, 3–7
+  reason: Fed public release, typed attestation and no confidentiality request. City-level
+    business disclosures and stakes, no private account details found.
+  preview_passages: 7
+- disposition: Clear
+  title: USAL Bancorp 2025
+  rel: west-union/diamond-capital/USAL_BC_2685577_2025.pdf
+  sha256: 85d6ad8ea452dbf0ee4bcd79b4cb9999c5444a4f52bd56d0bf2404f0099fe33f
+  pages: 7
+  review_pages: 1, 3–7
+  reason: Fed public release with typed attestation, business contacts and city-level
+    ownership information. No confidentiality request indicated.
+  preview_passages: 7
+- disposition: Clear
+  title: Celanese permit notice
+  rel: west-union/diamond-capital/celanese-ltd.pdf
+  sha256: 397b4e9802e2248bc91885484ad950881cac021911a7e8eb119f4ea3f850f0ea
+  pages: 18
+  review_pages: 1, 5, 12–17
+  reason: Illinois EPA notice, industrial location, official contacts and blank reporting
+    requirements.
+  preview_passages: 17
+- disposition: Redact
+  title: High Table deed
+  rel: west-union/recorder/2023-1027.pdf
+  sha256: 646469c9be2a9d647cccc179b9b678c0efc9968972a9873068913b82d8647fbe
+  pages: 8
+  review_pages: '2'
+  reason: Private grantor signature and acknowledgment.
+  preview_passages: null
+- disposition: Redact
+  title: Hamerkop right of first refusal
+  rel: west-union/recorder/2024-1261.pdf
+  sha256: c66b088437184f429029e7a0a4c09f4dd5dab9d97018684e5a8c577f4e5c3852
+  pages: 29
+  review_pages: 5–8
+  reason: Private execution and acknowledgment blocks. Inspect all counterparts.
+  preview_passages: null
+- disposition: Redact
+  title: Energy Strike deed
+  rel: west-union/recorder/2024-1262.pdf
+  sha256: 058ebbe9045b7a873651359783fc46ef5c321f5c3fdf3ce869b23f4cc7ed87c2
+  pages: 11
+  review_pages: '2'
+  reason: Private grantor signature and acknowledgment.
+  preview_passages: null
+- disposition: Redact
+  title: High Table and Energy Strike mortgage
+  rel: west-union/recorder/2024-1263.pdf
+  sha256: a267a94814790cc94d4ef19b4614a126f5b21fa32f7f1fd7c73d0a98cf4b37b9
+  pages: 23
+  review_pages: 1, 11
+  reason: Private signatures. Review borrower contact and collateral details as well.
+  preview_passages: null
+- disposition: Redact
+  title: Killen option memorandum
+  rel: west-union/recorder/2024-756.pdf
+  sha256: 969784858853fb6f6c7a7a9fd9fc6148d062d3d4741b09c2a436fbef761b8af0
+  pages: 9
+  review_pages: 3–4
+  reason: Both parties’ signature images and acknowledgment fields. Preserve the option
+    map on page 5.
+  preview_passages: null
+- disposition: Redact
+  title: Stuart option memorandum
+  rel: west-union/recorder/2024-757.pdf
+  sha256: 719da6090141bd2ff93b6592e2fbdb7e69a89105cc3d500cae82384c1e916f72
+  pages: 7
+  review_pages: 3–4
+  reason: Both parties’ signature images and acknowledgment fields. Preserve the option
+    map on page 5.
+  preview_passages: null
+- disposition: Redact
+  title: Killen option release
+  rel: west-union/recorder/2026-2657.pdf
+  sha256: 2d74d60541af40a0c6089765ad019d5ccd6e525396c941429a1ae9e94c7638d0
+  pages: 3
+  review_pages: '3'
+  reason: Private representative signature. The operative language is on pages 1–2.
+  preview_passages: null
+- disposition: Hold
+  title: Separate 174-2.005 deed
+  rel: west-union/recorder/2026-3625.pdf
+  sha256: cf5bd62bcc8dc8ec250df32aa929ed62a9b0085d75876578a18424db6336442d
+  pages: 2
+  review_pages: '1'
+  reason: Individual buyers’ mailing information and signed deed for a different property.
+    Retain for parcel exclusion research.
+  preview_passages: null
+- disposition: Redact
+  title: Diamond Capital assignment
+  rel: west-union/recorder/2026-4269.pdf
+  sha256: 7c43916e098cc0aab36019935f0c8dbbff6d62023658c050607bdb59865fd9b8
+  pages: 21
+  review_pages: 7–8
+  reason: Private lender and assignee signatures. Preserve typed officer roles and
+    check notices and collateral schedules before reuse.
+  preview_passages: null

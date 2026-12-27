@@ -1,0 +1,19 @@
+meta:
+  topic: Adams County privacy review of 39 vaulted PDFs
+  model: GPT-6 Codex
+  generated_at: '2026-12-27T21:04:22.075982+00:00'
+  method: Direct review of local PDFs with text screening and selected visual inspection.
+    No SDK run or publication.
+  provenance:
+    tools_used:
+    - Poppler
+    - pypdf
+    - PDFium
+    - Tesseract
+    - watermark passage preview
+    num_turns: 0
+    max_turns: 0
+    cost_usd: null
+    is_error: false
+  findings: findings.md
+proposals: []
