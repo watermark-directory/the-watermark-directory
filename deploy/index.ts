@@ -206,9 +206,12 @@ const submissionAttachmentsBucketDev = new cloudflare.R2Bucket("submission-attac
 // passage loading and search runtime bindings to the separate search review.
 const enablePassagesD1 = config.getBoolean("enablePassagesD1") ?? false;
 const enableAppD1 = config.getBoolean("enableAppD1") ?? false;
+// Cloudflare returns an explicit disabled mode on refresh. Keep replication
+// managed on both databases so a switch to automatic replicas remains visible.
 const passagesDb = enablePassagesD1 ? new cloudflare.D1Database("passages", {
     accountId,
     name: "watermark-passages",
+    readReplication: { mode: "disabled" },
 }, { protect: true }) : undefined;
 
 // Persisted user data must never be a target of the passage reload workflow.
@@ -216,6 +219,7 @@ const passagesDb = enablePassagesD1 ? new cloudflare.D1Database("passages", {
 const appDb = enableAppD1 ? new cloudflare.D1Database("app", {
     accountId,
     name: "watermark-app",
+    readReplication: { mode: "disabled" },
 }, { protect: true }) : undefined;
 
 // --- Submissions: private contact store (#242) --------------------------------
