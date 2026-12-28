@@ -51,17 +51,29 @@ The issue posed a fork: **export a passage feed into the bundle**, or **expose t
   Workers-AI query embed), so a bundle feed is a small, additive change.
 - **Scope is bounded by the public publish policy** (publish-by-default since 2026-12-17: every
   document except a new one with detected citizen PII; formerly the default-deny allowlist) (`data/site/published-documents.yaml`,
-  #280): the passage index covers only documents whose bytes are already served publicly. That
-  same default-deny allowlist that prevents leaking non-published source text *also* keeps the
-  feed small — the agent-side full-corpus index would have leaked non-published pages **and**
-  blown the size budget.
+  #280): the passage index covers only documents whose bytes are already served publicly. The
+  agent-side full-corpus index would have leaked non-published pages.
 
-### Size (why the allowlist scope fits)
+### Size, and where production ranks
 
-The full corpus is ~11,600 PDF pages (~80 MB of embeddings as JSON) — over Cloudflare's 25 MB
-per-file limit. The **published** set is the whole OEPA collection + the PRR bundle + a permit:
-~2,500 pages across every site → `passages.ndjson` ≈ 6 MB text (committed, ~1.5 MB packed);
-`passage-embeddings.ndjson` ≈ 7 MB. Both far under the limit; no sharding needed.
+Publish-by-default outgrew the original design. Measured on the committed artifact, 2026-12-27:
+
+| | |
+|---|---|
+| `data/site/passages.ndjson` | 66,461,659 bytes, 28,134 passages from 1,909 documents |
+| Lima's share, served as `/feeds/passages.json` | about 30 MB |
+
+- **The static feeds are sharded.** Cloudflare Pages refuses a file over 25 MiB, so
+  `/feeds/passages.json` and `/feeds/passage-embeddings.json` list shards of at most 8 MiB
+  (`web/src/lib/shardedFeed.ts`). They serve dev, preview and any deploy without the D1 binding.
+- **Production ranks in D1 (FTS5) and Vectorize** (`web/functions/api/_lib/passagesD1.ts`). Lima's
+  passage text alone measured about 175 MB of heap, over a Worker's 128 MB. The deploy workflow
+  loads both stores from `watermark passages-index`, and `web/scripts/sync-vectorize.mjs` deletes
+  the vectors of withdrawn documents.
+
+*Historical (the default-deny scope this was designed for, #1589):* the published set was ~2,500
+pages, ~6 MB of text and ~7 MB of vectors, with no sharding needed. The unscoped corpus was then
+estimated at ~11,600 pages and ~80 MB of vectors.
 
 ## 4. LFS independence — the committed artifact
 
@@ -104,7 +116,7 @@ forms as the row count changes — keeping the drift guard deterministic.
 
 `search_passages({ query, document_ids?, …governance knobs })` (`searchPassages.ts`) loads the
 `passages` feed, optionally filters to `document_ids`, ranks the pool with the shared hybrid
-kernel (BM25 + `passage-embeddings` vector RRF, via a `hybridSearch` that now takes an
+kernel (in production over D1 and Vectorize, see §3; otherwise BM25 + `passage-embeddings` vector RRF, via a `hybridSearch` that now takes an
 `embeddingsUrl` override pointing at `/feeds/passage-embeddings.json`), and returns page-cited
 hits `{ id, document_id, collection, title, page, section, text, score, citation }` inside the
 governed envelope. An over-cap excerpt is trimmed to the room left after its citation — the page

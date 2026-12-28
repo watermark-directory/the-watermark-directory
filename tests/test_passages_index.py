@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
 import sqlite3
 from pathlib import Path
+
+import pytest
 
 from watermark.site.feeds import PassageItem
 from watermark.site.passages_index import (
@@ -63,3 +66,29 @@ def test_the_script_loads_into_sqlite_and_fts_ranks() -> None:
     assert db.execute(
         "SELECT count(*) FROM passages_fts WHERE passages_fts MATCH '\"roundabout\"'"
     ).fetchone() == (0,)
+
+
+def test_unchanged_passages_are_not_encoded_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import numpy as np
+
+    from watermark.site import embeddings
+    from watermark.site.passages_index import doc_key, write_vectors
+
+    calls: list[int] = []
+
+    def fake(texts: list[str]) -> object:
+        calls.append(len(texts))
+        return np.ones((len(texts), 384), dtype=np.float32)
+
+    monkeypatch.setattr(embeddings, "_encode_texts", fake)
+    cache, out = tmp_path / "cache.npz", tmp_path / "v.ndjson"
+    rows = [_p("oepa/a.pdf", 1, "one"), _p("oepa/a.pdf", 2, "two")]
+    assert write_vectors(rows, out, cache) == 2
+    write_vectors([*rows, _p("oepa/b.pdf", 1, "three")], out, cache)
+    assert calls == [2, 1]
+    records = [json.loads(line) for line in out.read_text().splitlines()]
+    # Pinned in web/functions/_test/passagesD1.test.ts too: the Worker computes the same key.
+    assert doc_key("oepa/a.pdf") == "37d55f2576684c479c546e4264e21c7d6ec5b356"
+    assert records[2]["metadata"] == {"doc_key": doc_key("oepa/b.pdf")}

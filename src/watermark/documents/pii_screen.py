@@ -51,6 +51,10 @@ log = get_logger(__name__)
 TOOL_VERSION = "1"
 LEDGER_RELPATH = ("site", "pii-screen.yaml")
 
+#: Stands in for the sha256 of a file whose bytes cannot be established (unreadable, or a mangled
+#: Git-LFS pointer). It matches no ledger entry, so such a file is never published.
+UNIDENTIFIED = "unidentified"
+
 Result = Literal["baseline", "clean", "pii", "unreadable"]
 PUBLISHABLE_RESULTS: frozenset[str] = frozenset({"baseline", "clean"})
 
@@ -254,20 +258,34 @@ def _default_ocr_image(path: Path) -> str:
 
 
 def _sidecar_text(path: Path, documents_dir: Path) -> str | None:
-    """The committed ``<dir>-text/`` sidecar for a legacy binary, if one exists (#1757)."""
+    """The committed ``<dir>-text/`` sidecar for a legacy binary, if it transcribes these bytes.
+
+    ``None`` when there is no sidecar, and when ``text-sidecars.yaml`` pins it to other source
+    bytes (or its own text has been edited since). Screening stale text would record the NEW hash
+    as clean without anyone having read the new file.
+    """
+    from watermark.text_sidecars import load_manifest, sidecar_for_source
+
     try:
         rel = PurePosixPath(path.relative_to(documents_dir).as_posix())
     except ValueError:
         return None
-    for i in range(1, len(rel.parts)):
-        root = PurePosixPath(*rel.parts[:i])
-        rest = PurePosixPath(*rel.parts[i:])
-        candidate = (
-            documents_dir / root.parent / f"{root.name}-text" / rest.parent / f"{rest.name}.txt"
-        )
-        if candidate.is_file():
-            return candidate.read_text(encoding="utf-8", errors="replace")
-    return None
+    sidecar = sidecar_for_source(rel, documents_dir)
+    if sidecar is None:
+        return None
+    # The tree root is the ancestor of ``rel`` whose ``-text`` sibling holds the sidecar.
+    depth = next(i for i, (a, b) in enumerate(zip(rel.parts, sidecar.parts, strict=True)) if a != b)
+    manifest = load_manifest(documents_dir, PurePosixPath(*rel.parts[: depth + 1]))
+    entry = next((e for e in manifest.files if e.source == str(rel)), None) if manifest else None
+    target = documents_dir / sidecar
+    if (
+        entry is None
+        or entry.source_sha256 != sha256_of(path)
+        or (entry.sidecar_sha256 is not None and entry.sidecar_sha256 != sha256_of(target))
+    ):
+        log.warning("pii_screen.stale_sidecar", source=str(rel), sidecar=str(sidecar))
+        return None
+    return target.read_text(encoding="utf-8", errors="replace")
 
 
 def _outcome_from_pages(pages: list[str], method: str) -> ScreenOutcome:
@@ -397,7 +415,7 @@ class PiiLedger:
         and never cleared.
         """
         entry = self.entries.get(rel)
-        if entry is None:
+        if entry is None or sha256 == UNIDENTIFIED:
             return False
         if sha256 is not None and entry.sha256 != sha256:
             return False
@@ -465,7 +483,8 @@ def current_addresses(documents_dir: Path) -> dict[str, str]:
     """``documents``-relative rel → sha256 for every catalogued document.
 
     Vaulted files answer from the committed ``vault.yaml`` record (no bytes needed); git-tracked
-    files (``.txt``/``.htm``/``.md``…) are hashed from disk. The set is exactly the document
+    files (``.txt``/``.htm``/``.md``…) are hashed from disk, or :data:`UNIDENTIFIED` when they
+    cannot be read. The set is exactly the document
     catalog's, so the ledger and the publish flag key the same rels.
     """
     from watermark.site.documents import _current_sha, catalogued_rels, recorded_artifacts_for
@@ -473,9 +492,7 @@ def current_addresses(documents_dir: Path) -> dict[str, str]:
     recorded = recorded_artifacts_for(documents_dir)
     out: dict[str, str] = {}
     for rel in catalogued_rels(documents_dir):
-        sha = _current_sha(documents_dir / rel, recorded.get(rel))
-        if sha is not None:
-            out[rel] = sha
+        out[rel] = _current_sha(documents_dir / rel, recorded.get(rel))
     return out
 
 

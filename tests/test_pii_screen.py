@@ -142,3 +142,49 @@ def test_unscreened_lists_new_and_changed_documents() -> None:
     ledger = ps.PiiLedger(entries={"a.pdf": ps.LedgerEntry(sha256="x", result="baseline")})
     assert ps.unscreened({"a.pdf": "x", "b.pdf": "y"}, ledger) == ["b.pdf"]
     assert ps.unscreened({"a.pdf": "changed"}, ledger) == ["a.pdf"]
+
+
+def _legacy_doc(tmp_path: Path, *, source_sha: str | None = None) -> Path:
+    """``town/minutes/a.doc`` with a clean sidecar and the manifest binding the two."""
+    from watermark.text_sidecars import SidecarEntry, SidecarManifest, SidecarMeta, _write_manifest
+
+    source = tmp_path / "town" / "minutes" / "a.doc"
+    source.parent.mkdir(parents=True)
+    source.write_bytes(b"\xd0\xcf\x11\xe0 the received bytes")
+    sidecar = tmp_path / "town" / "minutes-text" / "a.doc.txt"
+    sidecar.parent.mkdir()
+    sidecar.write_text("The board approved the minutes of the previous regular meeting.")
+    entry = SidecarEntry(
+        source="town/minutes/a.doc",
+        sidecar="town/minutes-text/a.doc.txt",
+        source_sha256=source_sha or ps.sha256_of(source),
+        source_bytes=source.stat().st_size,
+        chars=60,
+        converter="test",
+        sidecar_sha256=ps.sha256_of(sidecar),
+    )
+    meta = SidecarMeta(
+        source_dir="town/minutes",
+        sidecar_dir="town/minutes-text",
+        policy="test",
+        converter_version="test",
+        generated_at="2026-12-27T00:00:00Z",
+        generated_by="test",
+        counts={},
+    )
+    _write_manifest(
+        sidecar.parent / "text-sidecars.yaml", SidecarManifest(meta=meta, files=[entry])
+    )
+    return source
+
+
+def test_a_sidecar_is_read_only_when_it_transcribes_these_bytes(tmp_path: Path) -> None:
+    current = _legacy_doc(tmp_path / "current")
+    assert ps.screen_file(current, documents_dir=tmp_path / "current").result == "clean"
+    stale = _legacy_doc(tmp_path / "stale", source_sha="0" * 64)
+    assert ps.screen_file(stale, documents_dir=tmp_path / "stale").result == "unreadable"
+
+
+def test_an_unidentified_file_is_never_cleared() -> None:
+    ledger = ps.PiiLedger({"a/x.txt": ps.LedgerEntry(sha256=ps.UNIDENTIFIED, result="clean")})
+    assert not ledger.allows("a/x.txt", ps.UNIDENTIFIED)

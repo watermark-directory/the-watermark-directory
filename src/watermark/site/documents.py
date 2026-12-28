@@ -319,20 +319,20 @@ def catalogued_rels(documents_dir: Path) -> list[str]:
     return sorted(walked | recorded)
 
 
-def _current_sha(path: Path, artifact: VaultArtifact | None) -> str | None:
-    """The bytes the publish decision is about: the vault record's address, else the file's hash.
+def _current_sha(path: Path, artifact: VaultArtifact | None) -> str:
+    """The bytes the publish decision is about: the vault record's address, else the file's own.
 
-    ``None`` only when neither the record nor a real file can answer (an unpulled LFS pointer
-    outside the record) — the ledger then decides on its entry alone.
+    An unrecorded Git-LFS pointer answers with the oid it carries, which is its content's sha256.
+    When nothing can answer, the result is :data:`~watermark.documents.pii_screen.UNIDENTIFIED`,
+    which no ledger entry matches: the document stays private and the build carries on.
     """
     if artifact is not None:
         return artifact.sha256
-    from watermark.documents.office import is_lfs_pointer
-    from watermark.documents.pii_screen import sha256_of
+    from watermark.documents.pii_screen import UNIDENTIFIED
+    from watermark.documents.vault import content_address
 
-    if path.is_file() and not is_lfs_pointer(path):
-        return sha256_of(path)
-    return None
+    address = content_address(path)
+    return address[0] if address is not None else UNIDENTIFIED
 
 
 def _document_stat(path: Path, recorded_bytes: int | None = None) -> tuple[int, bool, bool]:

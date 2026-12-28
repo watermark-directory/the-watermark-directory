@@ -147,6 +147,8 @@ database_name = "watermark-passages"
 database_id = "<from pulumi stack output passagesD1DatabaseId>"
 # Vectorize: no Pulumi resource exists, so create it once with wrangler:
 #   npx wrangler vectorize create watermark-passages --dimensions=384 --metric=cosine
+# The deploy creates its `doc_key` metadata index, which document_ids filters need
+# (scripts/sync-vectorize.mjs), so load the index with that script, never a bare `upsert`.
 [[vectorize]]
 binding = "PASSAGES_INDEX"
 index_name = "watermark-passages"

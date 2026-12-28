@@ -97,7 +97,7 @@ def passages_index_cmd(
     The full passage index no longer fits a Worker isolate, so production ranks it in D1 FTS5 and
     Vectorize. Apply the output with
     `wrangler d1 execute watermark-passages --remote --file <out>/passages.sql` and
-    `wrangler vectorize upsert watermark-passages --file <out>/passage-vectors.ndjson`
+    `node web/scripts/sync-vectorize.mjs watermark-passages <out>/passage-vectors.ndjson`
     (the deploy workflow does both).
     """
     from pathlib import Path

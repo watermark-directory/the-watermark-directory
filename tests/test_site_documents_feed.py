@@ -9,6 +9,7 @@ that document is actually catalogued (a stale ``source_path`` yields no link).
 from __future__ import annotations
 
 from pathlib import Path
+from unittest import mock
 
 import pytest
 
@@ -639,3 +640,18 @@ def test_the_committed_policy_publishes_every_screened_document() -> None:
     assert set(held) <= explicit
     # And every such rule names a document the corpus holds; a typo'd rel would fail open.
     assert explicit <= set(ledger.entries)
+
+
+def test_current_sha_reads_a_pointer_and_survives_an_unreadable_file(tmp_path: Path) -> None:
+    from watermark.documents.pii_screen import UNIDENTIFIED
+    from watermark.site.documents import _current_sha
+
+    pointer = tmp_path / "new.pdf"
+    pointer.write_text(
+        f"version https://git-lfs.github.com/spec/v1\noid sha256:{'a' * 64}\nsize 12\n"
+    )
+    assert _current_sha(pointer, None) == "a" * 64  # the content's identity, not None
+    locked = tmp_path / "locked.txt"
+    locked.write_text("x")
+    with mock.patch.object(Path, "open", side_effect=PermissionError):
+        assert _current_sha(locked, None) == UNIDENTIFIED

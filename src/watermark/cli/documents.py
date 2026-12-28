@@ -448,7 +448,8 @@ def documents_pii_screen_cmd(
         if missing:
             console.print(f"[red]Not a catalogued document:[/] {', '.join(missing)}")
             raise typer.Exit(2)
-        pending = sorted(wanted)
+        # A check asks what is still unscreened; a screen re-reads exactly what was named.
+        pending = sorted(wanted & set(pending)) if check else sorted(wanted)
 
     if check:
         console.print(f"{len(addresses)} document(s) catalogued · {len(pending)} unscreened")
@@ -469,6 +470,10 @@ def documents_pii_screen_cmd(
     updates: dict[str, dict[str, object]] = {}
     counts: dict[str, int] = {}
     for r in pending:
+        if addresses[r] == ps.UNIDENTIFIED:
+            console.print(f"[red]unidentified[/] {r} — its bytes cannot be read; left unpublished")
+            counts["unidentified"] = counts.get("unidentified", 0) + 1
+            continue
         if baseline:
             updates[r] = ps.entry_dict(addresses[r], None, today=today)
             counts["baseline"] = counts.get("baseline", 0) + 1

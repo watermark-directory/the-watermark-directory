@@ -10,17 +10,20 @@ Publish-by-default (2026-12-17) made the passage index too large to rank inside 
   100 KB statement limit, then rebuild the FTS index. Applied with
   ``wrangler d1 execute <db> --remote --file passages.sql``.
 * ``passage-vectors.ndjson`` — one Vectorize record per passage,
-  ``{"id": vec_id, "values": [...384], "metadata": {"document_id": ...}}``, encoded with the same
+  ``{"id": vec_id, "values": [...384], "metadata": {"doc_key": ...}}``, encoded with the same
   all-MiniLM-L6-v2 the Worker embeds queries with. Applied with
-  ``wrangler vectorize upsert <index> --file passage-vectors.ndjson``.
+  ``node web/scripts/sync-vectorize.mjs <index> passage-vectors.ndjson``, which upserts it and
+  deletes the vectors it no longer holds.
 
 The source is the committed corpus-global artifact (``data/site/passages.ndjson``), **filtered to
 the documents the publish policy clears right now** — so a document withheld after the artifact
 was built never reaches the public store, whatever the artifact still holds.
 
 ``vec_id`` is the hex sha1 of the passage id: Vectorize ids are capped at 64 bytes and a passage
-id (``<rel>#p<n>``) is not. Vectors for passages that no longer exist are not deleted here; the
-Worker joins every match back to D1 and drops one with no row.
+id (``<rel>#p<n>``) is not. ``doc_key`` is the same hash of the document id, for the same kind of
+reason: Vectorize filters on only the first 64 bytes of a metadata string, and many rels share
+that much. The Worker still joins every match back to D1 and drops one with no row, so a vector
+that outlives its passage is never served.
 """
 
 from __future__ import annotations
@@ -59,6 +62,11 @@ _COLUMNS = (
 def vec_id(passage_id: str) -> str:
     """The Vectorize key for a passage: hex sha1 of its id (40 chars, under the 64-byte cap)."""
     return hashlib.sha1(passage_id.encode("utf-8"), usedforsecurity=False).hexdigest()
+
+
+def doc_key(document_id: str) -> str:
+    """The Vectorize metadata key a ``document_ids`` filter matches: hex sha1 of the rel."""
+    return hashlib.sha1(document_id.encode("utf-8"), usedforsecurity=False).hexdigest()
 
 
 def _sql_literal(value: Any) -> str:
@@ -127,11 +135,11 @@ def published_passages(settings: Settings) -> list[PassageItem]:
     return kept
 
 
-def write_vectors(passages: list[PassageItem], path: Path) -> int:
-    """Encode every passage and write the Vectorize NDJSON; returns the vector count."""
+def write_vectors(passages: list[PassageItem], path: Path, cache_file: Path | None = None) -> int:
+    """Encode every passage not in ``cache_file``, write the Vectorize NDJSON, return the count."""
     from watermark.site.embeddings import _encode_rows
 
-    encoded = _encode_rows([{"id": p.id, "text": p.text} for p in passages])
+    encoded = _encode_rows([{"id": p.id, "text": p.text} for p in passages], cache_file)
     by_id = {p.id: p for p in passages}
     with path.open("w", encoding="utf-8") as fh:
         for row in encoded:
@@ -139,7 +147,7 @@ def write_vectors(passages: list[PassageItem], path: Path) -> int:
             record = {
                 "id": vec_id(p.id),
                 "values": row["embedding"],
-                "metadata": {"document_id": p.document_id},
+                "metadata": {"doc_key": doc_key(p.document_id)},
             }
             fh.write(json.dumps(record, separators=(",", ":")) + "\n")
     return len(encoded)
@@ -158,5 +166,7 @@ def write_index(
     vec_path: Path | None = None
     if vectors:
         vec_path = out_dir / "passage-vectors.ndjson"
-        write_vectors(passages, vec_path)
+        # Its own file, not a site's `passage-embeddings.npz`: a cache file is rewritten to hold
+        # exactly what its caller used, so two callers on one path would evict each other.
+        write_vectors(passages, vec_path, settings.embedding_cache_dir / "passages-index.npz")
     return sql_path, vec_path, len(passages)

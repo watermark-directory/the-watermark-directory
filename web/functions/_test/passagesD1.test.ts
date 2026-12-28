@@ -8,6 +8,8 @@ import { describe, expect, it } from "vitest";
 import { handleSearchPassages } from "@watermark/functions/api/_lib/mcpTools/searchPassages";
 import {
   type D1Like,
+  docKey,
+  FILTER_BATCH,
   ftsQuery,
   rankPassagesD1,
   type VectorizeLike,
@@ -45,20 +47,24 @@ const ROWS: Row[] = [
 
 const vec = (id: string) => `v-${id}`;
 
-function d1(): D1Like {
+function d1(rows: Row[] = ROWS): D1Like {
   const db = new DatabaseSync(":memory:");
   db.exec(SCHEMA);
   const ins = db.prepare(
     "INSERT INTO passages (id, vec_id, document_id, collection, title, page, section, method, text) VALUES (?, ?, ?, ?, ?, ?, NULL, 'pdf_text', ?)",
   );
-  for (const r of ROWS)
+  for (const r of rows)
     ins.run(r.id, vec(r.id), r.document_id, r.document_id.split("/")[0], r.document_id, r.page, r.text);
   db.exec("INSERT INTO passages_fts (passages_fts) VALUES ('rebuild')");
   return {
     prepare: (sql) => ({
-      bind: (...values) => ({
-        all: async <T>() => ({ results: db.prepare(sql).all(...(values as never[])) as T[] }),
-      }),
+      bind: (...values) => {
+        // D1's own ceiling, which node:sqlite does not share.
+        if (values.length > 100) throw new Error("too many SQL variables");
+        return {
+          all: async <T>() => ({ results: db.prepare(sql).all(...(values as never[])) as T[] }),
+        };
+      },
     }),
   };
 }
@@ -80,7 +86,7 @@ describe("rankPassagesD1", () => {
   it("ranks by FTS5 bm25 alone without the vector bindings", async () => {
     const { pool, byId } = await rankPassagesD1({ PASSAGES_DB: d1() }, "phosphorus limit", null);
     expect(pool[0].unit.id).toBe("oepa/2PE00000.pdf#p12");
-    expect(byId.get("oepa/2PE00000.pdf#p12")?.page).toBe(12);
+    expect(byId.get("oepa/2PE00000.pdf#p12")?.document_id).toBe("oepa/2PE00000.pdf");
   });
 
   it("fuses a semantic match the keywords miss", async () => {
@@ -102,7 +108,68 @@ describe("rankPassagesD1", () => {
   });
 });
 
+describe("document_ids", () => {
+  const others = Array.from({ length: 150 }, (_, i) => `oepa/other-${i}.pdf`);
+
+  it("takes more documents than D1 can bind parameters", async () => {
+    const docs = new Set([...others, "oepa/2PE00000.pdf"]);
+    const { pool } = await rankPassagesD1({ PASSAGES_DB: d1() }, "phosphorus", docs);
+    expect(pool.map((h) => h.unit.id)).toEqual(["oepa/2PE00000.pdf#p12"]);
+  });
+
+  it("is applied inside Vectorize, before topK, in batches under its filter limit", async () => {
+    const wanted = await docKey("aedg/PRR-01.pdf");
+    const filters: string[][] = [];
+    const index: VectorizeLike = {
+      query: async (_v, { filter }) => {
+        const keys = filter?.doc_key.$in ?? [];
+        filters.push(keys);
+        // Unfiltered, the requested document would not be among the candidates at all.
+        return { matches: keys.includes(wanted) ? [{ id: vec("aedg/PRR-01.pdf#p318"), score: 0.4 }] : [] };
+      },
+    };
+    const env = { PASSAGES_DB: d1(), PASSAGES_INDEX: index, AI };
+    const { pool } = await rankPassagesD1(env, "zzz", new Set([...others, "aedg/PRR-01.pdf"]));
+    expect(pool.map((h) => h.unit.id)).toEqual(["aedg/PRR-01.pdf#p318"]);
+    expect(filters.length).toBe(Math.ceil(151 / FILTER_BATCH));
+    for (const keys of filters) {
+      expect(JSON.stringify({ doc_key: { $in: keys } }).length).toBeLessThan(2048);
+    }
+  });
+
+  it("hashes a document id the way the loader does", async () => {
+    // hashlib.sha1(b"oepa/a.pdf").hexdigest(), pinned in tests/test_passages_index.py too.
+    expect(await docKey("oepa/a.pdf")).toBe("37d55f2576684c479c546e4264e21c7d6ec5b356");
+  });
+});
+
 describe("handleSearchPassages with D1 bound", () => {
+  it("pages through every keyword match before it returns a null cursor", async () => {
+    const many = Array.from({ length: 250 }, (_, i) => ({
+      id: `oepa/big.pdf#p${i + 1}`,
+      document_id: "oepa/big.pdf",
+      page: i + 1,
+      text: "phosphorus limit",
+    }));
+    const env = { PASSAGES_DB: d1(many) };
+    const seen = new Set<string>();
+    let cursor: string | null = null;
+    do {
+      const out = await handleSearchPassages(
+        { query: "phosphorus", deduplicate: "none", max_results: 100, max_tokens: 40_000, cursor },
+        "https://directory.example/api/mcp",
+        env,
+      );
+      const body = JSON.parse(out[0].text) as { results: { id: string }[]; next_cursor: string | null };
+      for (const r of body.results) {
+        expect(seen.has(r.id)).toBe(false);
+        seen.add(r.id);
+      }
+      cursor = body.next_cursor;
+    } while (cursor);
+    expect(seen.size).toBe(250);
+  });
+
   it("returns cited passages without touching the static feed", async () => {
     const out = await handleSearchPassages({ query: "phosphorus" }, "https://directory.example/api/mcp", {
       PASSAGES_DB: d1(),

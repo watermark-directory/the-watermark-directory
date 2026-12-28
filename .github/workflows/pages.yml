@@ -173,6 +173,11 @@ jobs:
             grep -Fq '/api/account/token' dist/account/callback/index.html
             grep -Fq 'logout_uri' dist/account/logout/index.html
           fi
+      # search_passages store (publish-by-default, 2026-12-17): the D1 SQL + Vectorize records the
+      # deploy job loads. Built here because this runner has Python and the embedding model; the
+      # committed data/site/passages.ndjson is the source, filtered to what the policy publishes.
+      - name: Build the passage search index
+        run: uv run watermark passages-index --out passages-index
       # Keyed on the files' own content, and saved only when the build changed them: the exporter
       # leaves a file alone when it has nothing new, so an unchanged corpus adds no cache entry
       # (the repo sits at its Actions cache limit, where each new entry evicts another).
@@ -190,11 +195,6 @@ jobs:
           path: data/cache/embeddings
           key: ${{ steps.vectors-now.outputs.key }}
 
-      # search_passages store (publish-by-default, 2026-12-17): the D1 SQL + Vectorize records the
-      # deploy job loads. Built here because this runner has Python and the embedding model; the
-      # committed data/site/passages.ndjson is the source, filtered to what the policy publishes.
-      - name: Build the passage search index
-        run: uv run watermark passages-index --out passages-index
       - name: Upload the passage search index
         uses: actions/upload-artifact@v4
         with:
@@ -269,8 +269,8 @@ jobs:
         run: mise exec -- pnpm install --frozen-lockfile
       # Reload the search_passages stores BEFORE the pages deploy, so the new Functions never
       # query an index older than the documents they publish. D1 is a full reload (schema is
-      # idempotent; rows cleared and re-inserted; FTS rebuilt); Vectorize is an upsert by vec_id —
-      # a stale vector with no D1 row is dropped at query time (passagesD1.ts).
+      # idempotent; rows cleared and re-inserted; FTS rebuilt); Vectorize is an upsert by vec_id,
+      # then a delete of the vectors the new index no longer holds (web/scripts/sync-vectorize.mjs).
       - name: Download the passage search index
         uses: actions/download-artifact@v4
         with:
@@ -283,7 +283,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           mise exec -- wrangler d1 execute watermark-passages --remote --yes --file ../passages-index/passages.sql
-          mise exec -- wrangler vectorize upsert watermark-passages --file ../passages-index/passage-vectors.ndjson
+          mise exec -- node scripts/sync-vectorize.mjs watermark-passages ../passages-index/passage-vectors.ndjson
 
       # Deploy with Wrangler direct-upload. Wrangler reads CLOUDFLARE_API_TOKEN /
       # CLOUDFLARE_ACCOUNT_ID from the env, and the project name + output dir (dist) from
