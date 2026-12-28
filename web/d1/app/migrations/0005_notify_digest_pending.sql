@@ -1,0 +1,1 @@
+ALTER TABLE user_prefs ADD COLUMN digest_pending INTEGER NOT NULL DEFAULT 0;

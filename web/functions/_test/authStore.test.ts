@@ -1,7 +1,5 @@
-// Unit tests for the Lakebase auth prefs + role-audit store (#1171) — exercised against a real
-// in-memory Postgres (pglite) with the committed migrations applied, so a schema/store drift fails.
-
-import { describe, expect, it } from "vitest";
+import type { AccountStore } from "@watermark/functions/api/_lib/appDb";
+import { expect, it } from "vitest";
 import {
   type AuditEntry,
   getPrefs,
@@ -12,7 +10,7 @@ import {
   unsubscribeCategory,
   writeAuditEntry,
 } from "@watermark/functions/api/_lib/authStore";
-import { type FakePg, fakePg } from "./_routeHarness";
+import { storeSuite } from "./_storeHarness";
 
 const NOW = "2026-07-04T12:00:00.000Z";
 
@@ -22,14 +20,14 @@ function notifs(
   return { sites: [], categories: [], frequency: "immediate" as const, email_verified: false, ...over };
 }
 
-async function count(db: FakePg, table: string): Promise<number> {
-  const rows = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM ${table}`);
+async function count(db: AccountStore, table: string): Promise<number> {
+  const rows = await db.query<{ n: number }>(`SELECT CAST(count(*) AS INTEGER) AS n FROM ${table}`);
   return rows[0].n;
 }
 
-describe("getPrefs", () => {
+storeSuite("getPrefs", (openStore) => {
   it("returns defaults when no row exists", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     const prefs = await getPrefs(db, "no-such-sub");
     expect(prefs.display_name).toBeUndefined();
     expect(prefs.notifications).toEqual({
@@ -41,9 +39,9 @@ describe("getPrefs", () => {
   });
 });
 
-describe("setNotifications / setDisplayName", () => {
+storeSuite("setNotifications / setDisplayName", (openStore) => {
   it("round-trips a stored profile + notifications", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setNotifications(
       db,
       "sub-1",
@@ -62,7 +60,7 @@ describe("setNotifications / setDisplayName", () => {
   });
 
   it("upserts a backing users row (FK for the prefs row)", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setNotifications(db, "sub-u", notifs(), NOW, "u@example.com");
     const users = await db.query<{ sub: string; email: string | null }>("SELECT sub, email FROM users");
     expect(users).toEqual([{ sub: "sub-u", email: "u@example.com" }]);
@@ -70,7 +68,7 @@ describe("setNotifications / setDisplayName", () => {
   });
 
   it("is idempotent — a second write updates in place, no duplicate rows", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setDisplayName(db, "sub-2", "First", NOW, "e@example.com");
     await setDisplayName(db, "sub-2", "Second", "2026-07-04T13:00:00.000Z");
     expect(await count(db, "user_prefs")).toBe(1);
@@ -78,7 +76,7 @@ describe("setNotifications / setDisplayName", () => {
   });
 
   it("a null email does not clobber a previously-known email", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setNotifications(db, "sub-3", notifs(), NOW, "keep@example.com");
     await setNotifications(db, "sub-3", notifs(), "2026-07-04T14:00:00.000Z"); // no email
     const users = await db.query<{ email: string | null }>("SELECT email FROM users WHERE sub = $1", [
@@ -88,7 +86,7 @@ describe("setNotifications / setDisplayName", () => {
   });
 
   it("setDisplayName(null) clears the name", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setDisplayName(db, "sub-4", "Named", NOW);
     await setDisplayName(db, "sub-4", null, "2026-07-04T15:00:00.000Z");
     expect((await getPrefs(db, "sub-4")).display_name).toBeUndefined();
@@ -96,7 +94,7 @@ describe("setNotifications / setDisplayName", () => {
 
   // Field-scoped writes: the two account endpoints touch disjoint columns and can't clobber.
   it("setNotifications does not clobber a stored display_name", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setDisplayName(db, "sub-5", "Keep Me", NOW);
     await setNotifications(db, "sub-5", notifs({ frequency: "daily" }), "2026-07-04T16:00:00.000Z");
     const prefs = await getPrefs(db, "sub-5");
@@ -105,7 +103,7 @@ describe("setNotifications / setDisplayName", () => {
   });
 
   it("setDisplayName does not clobber stored notifications", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setNotifications(db, "sub-6", notifs({ categories: ["tip"] }), NOW);
     await setDisplayName(db, "sub-6", "New Name", "2026-07-04T17:00:00.000Z");
     const prefs = await getPrefs(db, "sub-6");
@@ -114,9 +112,9 @@ describe("setNotifications / setDisplayName", () => {
   });
 });
 
-describe("unsubscribeCategory", () => {
+storeSuite("unsubscribeCategory", (openStore) => {
   it("removes a category from an existing prefs row and returns the remainder", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setNotifications(db, "sub-un", notifs({ categories: ["tip", "correction"] }), NOW);
     const remaining = await unsubscribeCategory(db, "sub-un", "tip", "2026-07-04T18:00:00.000Z");
     expect(remaining).toEqual(["correction"]);
@@ -124,7 +122,7 @@ describe("unsubscribeCategory", () => {
   });
 
   it("is a success no-op when the user has no prefs row — never materializes identity rows", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     const remaining = await unsubscribeCategory(db, "ghost-sub", "tip", NOW);
     expect(remaining).toEqual([]);
     expect(await count(db, "user_prefs")).toBe(0);
@@ -132,7 +130,7 @@ describe("unsubscribeCategory", () => {
   });
 
   it("is idempotent — removing an absent category leaves the rest intact", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await setNotifications(db, "sub-idem", notifs({ categories: ["correction"] }), NOW);
     const remaining = await unsubscribeCategory(db, "sub-idem", "tip", "2026-07-04T19:00:00.000Z");
     expect(remaining).toEqual(["correction"]);
@@ -148,16 +146,16 @@ const BASE_ENTRY: AuditEntry = {
   at: "2026-06-29T12:00:00.000Z",
 };
 
-describe("writeAuditEntry + listAuditEntries", () => {
+storeSuite("writeAuditEntry + listAuditEntries", (openStore) => {
   it("stores and reads back an entry", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await writeAuditEntry(db, BASE_ENTRY, "id-1");
     const entries = await listAuditEntries(db, "target-sub");
     expect(entries).toEqual([BASE_ENTRY]);
   });
 
   it("returns entries newest-first (SELECT ... ORDER BY at DESC)", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await writeAuditEntry(db, { ...BASE_ENTRY, at: "2026-06-29T10:00:00.000Z" }, "id-a");
     await writeAuditEntry(db, { ...BASE_ENTRY, at: "2026-06-29T12:00:00.000Z" }, "id-b");
     const entries = await listAuditEntries(db, "target-sub");
@@ -165,7 +163,7 @@ describe("writeAuditEntry + listAuditEntries", () => {
   });
 
   it("orders deterministically when timestamps tie (id tiebreak, stable across calls)", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     const at = "2026-06-29T12:00:00.000Z";
     await writeAuditEntry(db, { ...BASE_ENTRY, at }, "id-1");
     await writeAuditEntry(db, { ...BASE_ENTRY, at }, "id-2");
@@ -179,7 +177,7 @@ describe("writeAuditEntry + listAuditEntries", () => {
   });
 
   it("isolates entries by target sub", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     await writeAuditEntry(db, { ...BASE_ENTRY, target: "sub-a" }, "id-a");
     await writeAuditEntry(db, { ...BASE_ENTRY, target: "sub-b" }, "id-b");
     const forA = await listAuditEntries(db, "sub-a");
@@ -188,7 +186,7 @@ describe("writeAuditEntry + listAuditEntries", () => {
   });
 
   it("honors the limit (most recent N)", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     for (let i = 0; i < 5; i++) {
       await writeAuditEntry(db, { ...BASE_ENTRY, at: `2026-06-29T1${i}:00:00.000Z` }, `id-${i}`);
     }
@@ -197,12 +195,12 @@ describe("writeAuditEntry + listAuditEntries", () => {
   });
 
   it("returns [] when no entries exist", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     expect(await listAuditEntries(db, "nobody")).toEqual([]);
   });
 
   it("is best-effort — a write failure is swallowed, not thrown", async () => {
-    const db = await fakePg();
+    const db = await openStore();
     // A duplicate primary key would throw inside the INSERT; writeAuditEntry must absorb it.
     await writeAuditEntry(db, BASE_ENTRY, "dup");
     await expect(writeAuditEntry(db, BASE_ENTRY, "dup")).resolves.toBeUndefined();
