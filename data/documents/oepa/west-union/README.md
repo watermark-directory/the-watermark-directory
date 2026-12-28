@@ -104,7 +104,8 @@ The other 69 downloaded documents are not shelved. They are the application's fi
 and agency letters filed as separate uploads, and 21 of them are byte-identical copies from the
 November resubmission. The 41 pre-filing documents were not downloaded.
 
-**Two uploads are missing from the portal.** The resubmitted form lists Amazon's response to the
-incomplete letter and a Dieckbrader reservation letter. Neither was served on 2026-12-28.
+**Three uploads are missing from the portal.** The resubmitted form lists Amazon's response to the
+incomplete letter, a Dieckbrader reservation letter and a signed credit reservation agreement. None
+was served on 2026-12-28. The package holds only an unsigned copy of the agreement (PDF p. 758).
 
 `edoc-4289717` is withheld from the public site pending review.
