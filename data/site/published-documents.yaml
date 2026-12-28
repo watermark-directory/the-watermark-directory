@@ -37,7 +37,10 @@ withhold:
   #   - oepa/sidney/4298310.pdf
   #       (a landowner's home mailing address; withheld pending review 2026-10-27)
   #   - findlay/governance/Muryn-Thompson-1144_Redacted.pdf
-  #       (withheld pending a page screen that was never done; not a PII finding)
+  #       (withheld pending a page screen that was never done; pp. 6-10 were flagged as possibly
+  #       personal information. Not one of the four above: the operator was asked about it
+  #       separately on 2026-12-27 and chose to keep it public, still unscreened)
+  #       review: { by: operator, date: 2026-12-27, result: publish, basis: operator-decision }
   # review: { by: operator, date: 2026-12-17, result: publish, basis: public-records-policy }
   #
   # LICENCE — not PII. The Ohio Chamber report is `redistributable: false` in the vault record:
