@@ -524,6 +524,13 @@ globs:            # fnmatch globs over the data/documents rel, e.g.  - 'permits/
   # review: { by: goedelsoup, date: 2026-09-19, result: publish, basis: public-hearing-decision-file }
   - 'american-township/zoning/*'
 documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/foo.pdf
+  # 2026-12-28 · goedelsoup approved seven public records after digest and screen checks.
+  # Meeting minutes and agency filings retain incidental addresses and work contacts.
+  # This replaces the prior Wilmington ledger hold. Two Van Wert minutes, three Fort
+  # Recovery filings resume collection scope. Killen and Wilmington are exact grants.
+  # The seven matching overrides in pii-screen.yaml identify the exact source versions.
+  - "oepa/west-union/edoc-3073264.pdf"
+  - "wilmington/council/packet-2026-03-05/2026-02-19 City Council Minutes.docx"
   # The AEDG PRR-01 bundle — the full 328-page Port Authority public-records production.
   # Only pp. 317-327 (the six Tetra Tech OPC estimates) are the curated exhibit slice; the
   # rest is PAAC board minutes (pp. 1-90) and recorded real-estate instruments (pp. 91-295:
@@ -742,21 +749,6 @@ withhold:
     # collection review, which was written before page 7 was seen.
     # review: { by: goedelsoup, date: 2026-08-14, result: withhold, basis: aggregated-personal-contact-details }
     - van-wert/council/5.11.26.pdf
-    # The City's 2026-11-09 and 2026-11-23 minutes, ingested 2026-12-21 for the #1408 watch pass.
-    # Every page of both was rendered and OCR'd (no text layer). Unlike the earlier minutes in this
-    # collection, these PRINT public speakers' home addresses inline in the body: three private
-    # residents across the two files ("<name>, <street address>"), one per speaker, plus a forwarded
-    # e-mail on 11.9.26.pdf p. 10 carrying an Ohio Chamber of Commerce officer's work address (an
-    # institutional contact, not personal). It is NOT the 5.11.26 roster — no aggregation, each
-    # address incidental to a named speaker — so the Findlay basis does not apply on its face.
-    # WITHHELD PENDING HUMAN REVIEW anyway, in the conservative direction: the passage index would
-    # make each name+address pair searchable, which the collection note above says was never
-    # intended for speakers. Withhold is exposure control, not removal: the bytes stay vaulted,
-    # the filename-map rows and every citation to them survive, and the research agent still reads
-    # them. Clearing them is a two-line delete plus `watermark passages`, for a reviewer to decide.
-    # review: { by: claude-session, date: 2026-12-21, result: withhold-pending-review, basis: residential-addresses-in-body }
-    - van-wert/council/11.9.26.pdf
-    - van-wert/council/11.23.26.pdf
     # Ottawa Village "Verification of Lead Consumer Notice Issuance", eDoc docid 4251474,
     # published to the Ohio EPA portal 2026-08-27. Cleared boundary (the `oepa` collection's
     # standing auto-publish rule), carved back out on the screen that rule's own ⚠️ note demands
@@ -842,24 +834,11 @@ withhold:
     # entry does not publish the original.
     # review: { by: goedelsoup, date: 2026-12-24, result: withhold; publish the redacted copy }
     - bowling-green/commissioners/11052026-692.pdf
-    # AES Ohio's Fort Recovery Substation stormwater coverage, 2GC09030 (#2245), filed 2026-12-26.
-    # Cleared boundary (the `oepa` collection), held when filed because no one has decided to publish
-    # it. All four pages were read: business contacts only, but one AES employee's name, work e-mail
-    # and telephone are printed on the NOI and the map, and the number may be a personal mobile. No
-    # home address. Clearing them is a three-line delete plus `watermark passages` and an upload to
-    # the public download store. Ohio EPA serves the same files on its own portal.
-    # review: PENDING — withheld by default until the operator decides.
-    - oepa/fort-recovery/stormwater/edoc-4362715.pdf
-    - oepa/fort-recovery/stormwater/edoc-4362716.pdf
-    - oepa/fort-recovery/stormwater/edoc-4362721.pdf
-    # Adams County review, 2026-12-27. Release 16 originals and 14 copies listed in redactions.yaml.
-    # See data/research/adams-publication-review-2026-12-27/findings.md for page locations
-    # and sources.yaml for the decision and digest of each file. Only the 16 originals in
-    # cleared-paths.txt passed as received. Keep the other 23 originals withheld.
-    # review: { by: Codex, date: 2026-12-27, result: partial-release, basis: per-file-review }
+    # Adams County review, 2026-12-27, amended 2026-12-28 for the Killen technical review.
+    # Preserve the remaining 22 withheld originals and all 14 redaction pairs. See
+    # data/research/adams-publication-review-2026-12-27/ for the original review.
     - oepa/west-union/Construction.pdf
     - oepa/west-union/edoc-1663359.pdf
-    - oepa/west-union/edoc-3073264.pdf
     - oepa/west-union/edoc-4072280.pdf
     - oepa/west-union/edoc-4399374.pdf
     - oepa/west-union/edoc-4399376.pdf

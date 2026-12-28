@@ -7,6 +7,7 @@ import rehypeReaderText from "@watermark/core/rehype-reader-text";
 import rehypeStudyLinks from "@watermark/core/rehype-study-links";
 import { SITE_BASE } from "@watermark/core/routes";
 import { adamsSite } from "@watermark/core/adamsRecords";
+import { fortRecoverySite } from "@watermark/core/fortRecoveryRecords";
 import { exportedSiteSlugs } from "@watermark/core/sites";
 import { watermarkBundle } from "./plugins/watermark-bundle";
 
@@ -42,8 +43,8 @@ const limaBase = `${base}${SITE_BASE}`;
 // The filter itself now lives in `exportedSiteSlugs()` (#2149), because a third caller appeared:
 // `/published-documents.json` is a network-global asset that has to read every exported site's
 // bundle, and a filter spelled out at each call site is one that can differ at one of them.
-// The standalone Adams records page needs a feed without promoting the site to the switcher.
-const exportSites = [...new Set([...exportedSiteSlugs(), adamsSite])];
+// Research downloads need feeds without promoting queued sites to the switcher.
+const exportSites = [...new Set([...exportedSiteSlugs(), adamsSite, fortRecoverySite])];
 
 export default defineConfig({
   site,

@@ -16075,30 +16075,48 @@ documents:
     result: pii
     method: pdf-text
     pages: 2
-    screened_at: '2026-12-27'
-    tool_version: '1'
+    screened_at: '2026-12-28'
+    tool_version: '2'
     findings:
     - page: 1
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: goedelsoup
+      date: '2026-12-28'
+      basis: routine public business, contact details incidental to released record
+      review_id: d909e68d3129a81a162a5955470f8ad11f8c8d89025c9b08b16a93968dbcc238
   oepa/fort-recovery/stormwater/edoc-4362716.pdf:
     sha256: 9468ef52e4be5c1a0ff062fd819cb18e23c0865ead9c2c7728109764ae68b417
     result: clean
     method: pdf-text
     pages: 1
-    screened_at: '2026-12-27'
-    tool_version: '1'
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    override:
+      result: publish
+      by: goedelsoup
+      date: '2026-12-28'
+      basis: routine public business, contact details incidental to released record
+      review_id: c4472be6dd76a16f02a9e91c34801e2dc407e7cad34eb29d3ee6025bc29d0655
   oepa/fort-recovery/stormwater/edoc-4362721.pdf:
     sha256: 6759b7b5bc936142b1d2f226f18cd6c73cccba1478ff394dfbbf781f1549d730
     result: pii
     method: pdf-text
     pages: 1
-    screened_at: '2026-12-27'
-    tool_version: '1'
+    screened_at: '2026-12-28'
+    tool_version: '2'
     findings:
     - page: 1
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: goedelsoup
+      date: '2026-12-28'
+      basis: routine public business, contact details incidental to released record
+      review_id: 498ecfdf6469a36fca6c9f966ae50ac04e8dda6cfcaaa81704483dc58856676c
   oepa/greenville/1PD00005.pdf:
     sha256: e094bf1db3640724dff56c646acf52129a9178297d33001816d6427d55082c23
     result: baseline
@@ -19891,8 +19909,14 @@ documents:
     result: clean
     method: pdf-text
     pages: 2
-    screened_at: '2026-12-27'
-    tool_version: '1'
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    override:
+      result: publish
+      by: goedelsoup
+      date: '2026-12-28'
+      basis: routine public business, contact details incidental to released record
+      review_id: 961ff40c2aa16681bb7db2a0b3438c157939832c8787f0218b49bf752b141bee
   oepa/west-union/edoc-3074514.pdf:
     sha256: 1350d77fb22ffcbecec18bb9f95afbd191c0032fdfbf7cc793f0880982033282
     result: clean
@@ -26277,19 +26301,31 @@ documents:
     result: clean
     method: pdf-text+ocr
     pages: 6
-    screened_at: '2026-12-27'
-    tool_version: '1'
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    override:
+      result: publish
+      by: goedelsoup
+      date: '2026-12-28'
+      basis: routine public business, contact details incidental to released record
+      review_id: 8f89cec4bd881590bc20992a4816604621de1ec3c61beed2960cf43c4c10d72a
   van-wert/council/11.9.26.pdf:
     sha256: 16d444b5feb33ff1cbac0886d456bd53c2ccaed14dde7c93f7f61404a70eed2f
     result: unreadable
     method: pdf-text+ocr
     pages: 22
-    screened_at: '2026-12-27'
-    tool_version: '1'
+    screened_at: '2026-12-28'
+    tool_version: '2'
     unread_pages:
     - 6
     - 8
     - 10
+    override:
+      result: publish
+      by: goedelsoup
+      date: '2026-12-28'
+      basis: routine public business, scan backs on pages 6, 8 and 10 visually reviewed
+      review_id: 1bcd87b71080943fce762cde6ec4f63f98caa3e442eccb60e4a6d3d90d5c4086
   van-wert/council/26-05-028-draft-ordinance.pdf:
     sha256: 039823955abb314a99f96cab530d30292aec5bd37fdcfe82b6460aa78ef56d7a
     result: baseline
@@ -27155,12 +27191,13 @@ documents:
     method: native-docx
     pages: 1
     screened_at: '2026-12-28'
-    tool_version: '1'
+    tool_version: '2'
     override:
-      result: withhold
-      by: agent
+      result: publish
+      by: goedelsoup
       date: '2026-12-28'
-      basis: read-by-eye-public-comment-lists-residents-home-addresses-detector-missed
+      basis: routine public business, contact details incidental to released record
+      review_id: eeeea5edfc2e0000b62cf0a08d4b07d98741074126171d63ea8dbfc7aae3e40f
   wilmington/council/packet-2026-09-03/O-26-41 Re-Zoning  US 68.docx:
     sha256: 4893bebadcff8fc41599c6a642f48ce3d25676fd14c49d41eaa30b7def3aefde
     result: clean
