@@ -7,6 +7,7 @@ import { MCP_TOOLS } from "@watermark/core/mcpTools";
 import type { HybridRetrievalEnv } from "./hybridRetrieve";
 import { handleSearchCorpus } from "./mcpTools/searchCorpus";
 import { handleSearchPassages } from "./mcpTools/searchPassages";
+import { PassageInputError, type PassagesSearchEnv } from "./passagesD1";
 import {
   handleAggregateFacts,
   handleGetDocument,
@@ -118,7 +119,7 @@ function structuredFromContent(content: Array<{ type: string; text: string }>): 
 async function handleToolsCall(
   params: unknown,
   requestUrl: string,
-  env: HybridRetrievalEnv,
+  env: HybridRetrievalEnv & PassagesSearchEnv,
 ): Promise<unknown> {
   const p = (params ?? {}) as Record<string, unknown>;
   const name = p.name;
@@ -179,7 +180,7 @@ async function handleToolsCall(
 export async function dispatch(
   body: unknown,
   requestUrl: string,
-  env: HybridRetrievalEnv = {},
+  env: HybridRetrievalEnv & PassagesSearchEnv = {},
 ): Promise<JsonRpcResponse> {
   let req: JsonRpcRequest;
   try {
@@ -219,7 +220,12 @@ export async function dispatch(
     }
     return { jsonrpc: "2.0", id, result };
   } catch (e) {
-    const err = e instanceof McpError ? e : new McpError(RPC.INTERNAL_ERROR, "Internal error");
+    const err =
+      e instanceof PassageInputError
+        ? new McpError(RPC.INVALID_PARAMS, e.message)
+        : e instanceof McpError
+          ? e
+          : new McpError(RPC.INTERNAL_ERROR, "Internal error");
     return {
       jsonrpc: "2.0",
       id,
