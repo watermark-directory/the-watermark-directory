@@ -4,7 +4,7 @@
 // (which finds WHICH item is relevant; this finds WHICH PAGE says it). Hybrid BM25 + vector
 // (all-MiniLM-L6-v2) ranking via the shared retrieval kernel, degrading to BM25-only when the
 // Workers AI binding or the committed passage-embeddings feed is unavailable. The `passages`
-// feed only carries published documents (the default-deny publish allowlist, #280), so this
+// feed only carries published documents (the existing publication allowlist, #280), so this
 // never surfaces non-published source text.
 //
 // Response-size governance (#1581): rendered excerpts are fitted to an explicit budget
@@ -26,6 +26,8 @@ import {
   truncateToTokens,
 } from "../mcpGovern";
 import { type PassageRow, loadPassages } from "../passagesLoad";
+import { type PassagesSearchEnv, passageRows, type RankedRow, rankPassagesD1 } from "../passagesD1";
+import type { Hit } from "../retrieval";
 import type { AskUnit } from "../retrieval";
 import { prepare } from "../retrieval";
 
@@ -118,10 +120,44 @@ const EMPTY: Governed<PassageHit> = {
   next_cursor: null,
 };
 
+interface RankedPool {
+  pool: Hit[];
+  byId: Map<string, RankedRow>;
+  rowsFor: (ids: string[]) => Promise<Map<string, PassageRow>>;
+}
+
+/**
+ * The ranked pool, the document each hit belongs to, and a reader for the full rows of one page. With the D1 binding the ranking runs in D1 FTS5 +
+ * Vectorize (../passagesD1 — the full corpus no longer fits a Worker isolate); without it, the
+ * static `/feeds/passages.json` path ranks in memory, as for dev, preview and tests.
+ */
+async function rankPassages(
+  query: string,
+  docFilter: Set<string> | null,
+  env: HybridRetrievalEnv & PassagesSearchEnv,
+  requestUrl: string,
+): Promise<RankedPool | null> {
+  const db = env.PASSAGES_DB;
+  if (db) {
+    const ranked = await rankPassagesD1({ ...env, PASSAGES_DB: db }, query, docFilter);
+    return { ...ranked, rowsFor: (ids) => passageRows(db, ids) };
+  }
+  let rows = await loadPassages(requestUrl);
+  if (docFilter) rows = rows.filter((r) => docFilter.has(r.document_id));
+  if (rows.length === 0) return null;
+  // Rank the whole (filtered) pool at full depth so the hybrid RRF order is stable across cursor
+  // pages (same rationale as search_corpus), then render only the sliced window (+1 look-ahead).
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const prepared = prepare(rows.map(toUnit));
+  const embeddingsUrl = new URL("/feeds/passage-embeddings.json", requestUrl).toString();
+  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
+  return { pool, byId, rowsFor: async () => byId };
+}
+
 export async function handleSearchPassages(
   params: unknown,
   requestUrl: string,
-  env: HybridRetrievalEnv = {},
+  env: HybridRetrievalEnv & PassagesSearchEnv = {},
 ): Promise<Array<{ type: "text"; text: string }>> {
   const p = (params ?? {}) as SearchPassagesParams;
   const query = typeof p.query === "string" ? p.query.trim() : "";
@@ -135,17 +171,20 @@ export async function handleSearchPassages(
   });
   const offset = decodeCursorOffset(p.cursor);
 
-  let rows = await loadPassages(requestUrl);
   const docFilter = parseDocumentIds(p.document_ids);
-  if (docFilter) rows = rows.filter((r) => docFilter.has(r.document_id));
-  if (rows.length === 0) return governedContent(EMPTY);
-
-  // Rank the whole (filtered) pool at full depth so the hybrid RRF order is stable across cursor
-  // pages (same rationale as search_corpus), then render only the sliced window (+1 look-ahead).
-  const byId = new Map(rows.map((r) => [r.id, r]));
-  const prepared = prepare(rows.map(toUnit));
-  const embeddingsUrl = new URL("/feeds/passage-embeddings.json", requestUrl).toString();
-  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
+  // An explicitly malformed or empty pilot filter must never broaden the result set.
+  if (
+    env.PASSAGES_DB &&
+    p.document_ids !== undefined &&
+    (!Array.isArray(p.document_ids) ||
+      !docFilter ||
+      p.document_ids.some((id) => typeof id !== "string" || !id.trim()))
+  ) {
+    return governedContent(EMPTY);
+  }
+  const ranked = await rankPassages(query, docFilter, env, requestUrl);
+  if (!ranked) return governedContent(EMPTY);
+  const { pool, byId, rowsFor } = ranked;
 
   // Drop passages from a byte-identical duplicate document (its pages already appear under the
   // canonical) — but keep draft/final page variants (#1590). Full-pool pass before the cursor slice.
@@ -162,15 +201,19 @@ export async function handleSearchPassages(
     versions,
     access: {
       relOf: (h) => byId.get(h.unit.id)?.document_id,
-      textOf: (h) => byId.get(h.unit.id)?.text ?? "",
+      // Empty in the D1 pool, which carries ids only. Nothing is lost: the text decides whether an
+      // older version adds evidence, and the only variant collapsed here is byte-identical.
+      textOf: (h) => h.unit.text,
     },
     collapsibleVersions: PASSAGE_COLLAPSIBLE,
   });
 
   const window: PassageHit[] = [];
-  for (const h of deduped.slice(offset, offset + knobs.maxResults + 1)) {
-    const row = byId.get(h.unit.id);
-    if (!row) continue; // unreachable — every unit came from a row — but keeps the map lookup total
+  const page = deduped.slice(offset, offset + knobs.maxResults + 1);
+  const rows = await rowsFor(page.map((h) => h.unit.id));
+  for (const h of page) {
+    const row = rows.get(h.unit.id);
+    if (!row) continue; // gone only if the store was reloaded between the two reads
     window.push({
       id: row.id,
       document_id: row.document_id,
