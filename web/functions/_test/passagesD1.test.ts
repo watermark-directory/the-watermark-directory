@@ -112,6 +112,19 @@ describe("rankPassagesD1", () => {
     expect(pool.map((h) => h.unit.id)).toEqual(["p1", "p0", "p2"]);
   });
 
+  it("requires two content terms for longer queries, including scoped and stemmed hits", async () => {
+    const env = { PASSAGES_DB: d1() };
+    const ids = async (q: string, scope: Set<string> | null = null) =>
+      (await rankPassagesD1(env, q, scope)).pool.map((h) => h.unit.id);
+    expect(await ids("antarctic penguin migration cost")).toEqual([]);
+    expect(await ids("the cost cost of travel")).toEqual([ROWS[2].id]);
+    expect(await ids("summer sampling winter autumn")).toEqual([ROWS[1].id]);
+    expect(await ids("winter autumn summer sampling")).toEqual([ROWS[1].id]);
+    expect(await ids("winter summer autumn samples")).toEqual([ROWS[1].id]);
+    expect(await ids("winter summer autumn samples", new Set([ROWS[2].document_id]))).toEqual([]);
+    expect(await ids("summer sampling winter", new Set([ROWS[1].document_id]))).toEqual([ROWS[1].id]);
+  });
+
   it("ranks by FTS5 bm25 alone without the vector bindings", async () => {
     const { pool, byId } = await rankPassagesD1({ PASSAGES_DB: d1() }, "phosphorus limit", null);
     expect(pool[0].unit.id).toBe("oepa/2PE00000.pdf#p12");

@@ -70,7 +70,7 @@ export interface RankedRow {
 const MAX_PHRASES = 16;
 
 /** Reward adjacent words while retaining single-word matches for recall and pagination. */
-export function ftsQuery(query: string): string | null {
+function clauses(query: string) {
   // Pass raw terms to Porter. Matching only letters and numbers keeps quoted FTS operators inert.
   const words = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   const terms = new Set<string>();
@@ -88,8 +88,29 @@ export function ftsQuery(query: string): string | null {
     }
     previous = word;
   }
-  if (!terms.size) return null;
-  return [...terms, ...phrases].map((t) => `"${t}"`).join(" OR ");
+  return { terms: [...terms], phrases: [...phrases] };
+}
+
+function anyOf(words: string[]): string {
+  return words.map((t) => `"${t}"`).join(" OR ");
+}
+
+export function ftsQuery(query: string): string | null {
+  const { terms, phrases } = clauses(query);
+  return anyOf([...terms, ...phrases]) || null;
+}
+
+// Two terms either straddle the split or occur together in one half. Use a
+// separate MATCH so repeated clauses do not distort BM25 or the phrase boost.
+function twoOf(words: string[]): string {
+  const middle = Math.floor(words.length / 2);
+  const left = words.slice(0, middle);
+  const right = words.slice(middle);
+  const groups = [`(${anyOf(left)}) AND (${anyOf(right)})`];
+  for (const half of [left, right]) {
+    if (half.length >= 2) groups.push(twoOf(half));
+  }
+  return groups.join(" OR ");
 }
 
 function toHit(id: string, score: number): Hit {
@@ -112,17 +133,21 @@ interface Ranked {
 }
 
 async function keywordHits(db: D1Like, query: string, docFilter: Set<string> | null): Promise<Ranked> {
-  const match = ftsQuery(query);
+  const { terms, phrases } = clauses(query);
+  const match = anyOf([...terms, ...phrases]);
   if (!match) return { hits: [], rows: [] };
   const filter = docFilter ? " AND p.document_id IN (SELECT value FROM json_each(?))" : "";
+  // Keep short lookups permissive. Bound the extra FTS expression for pasted text.
+  const coverage = terms.length >= 3 && terms.length <= 16 ? twoOf(terms) : null;
+  const guard = coverage ? " AND p.rowid IN (SELECT rowid FROM passages_fts WHERE passages_fts MATCH ?)" : "";
   // rowid breaks ties, so equal scores keep one order from page to page.
   const sql =
     "SELECT p.id, p.document_id, -bm25(passages_fts) AS score " +
     "FROM passages_fts JOIN passages p ON p.rowid = passages_fts.rowid " +
-    `WHERE passages_fts MATCH ?${filter} ORDER BY score DESC, p.rowid`;
+    `WHERE passages_fts MATCH ?${guard}${filter} ORDER BY score DESC, p.rowid`;
   const { results } = await db
     .prepare(sql)
-    .bind(match, ...(docFilter ? [JSON.stringify([...docFilter])] : []))
+    .bind(match, ...(coverage ? [coverage] : []), ...(docFilter ? [JSON.stringify([...docFilter])] : []))
     .all<RankedRow & { score: number }>();
   return { hits: results.map((r) => toHit(r.id, r.score)), rows: results };
 }
