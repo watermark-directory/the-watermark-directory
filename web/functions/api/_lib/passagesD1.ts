@@ -51,6 +51,14 @@ export const VECTOR_DEPTH = 100;
 /** `doc_key`s per Vectorize filter: 40 hex chars each, against its 2,048-byte filter limit. */
 export const FILTER_BATCH = 40;
 
+// At most four concurrent Vectorize requests per scoped search.
+export const MAX_DOCUMENT_IDS = 4 * FILTER_BATCH;
+export class PassageInputError extends Error {}
+export function checkScopeSize(size: number): void {
+  if (size > MAX_DOCUMENT_IDS)
+    throw new PassageInputError("Use at most " + MAX_DOCUMENT_IDS + " document_ids per search");
+}
+
 const COLUMNS = "id, document_id, collection, title, page, section, method, text";
 
 /** What ranking needs to know about a passage; the rest is read by {@link passageRows}. */
@@ -192,7 +200,8 @@ export async function rankPassagesD1(
   env: PassagesSearchEnv & { PASSAGES_DB: D1Like },
   query: string,
   docFilter: Set<string> | null,
-): Promise<{ pool: Hit[]; byId: Map<string, RankedRow> }> {
+): Promise<{ pool: Hit[]; byId: Map<string, RankedRow>; hybrid: boolean }> {
+  checkScopeSize(docFilter?.size ?? 0);
   const [kw, vec] = await Promise.all([
     keywordHits(env.PASSAGES_DB, query, docFilter),
     vectorHits(env, query, docFilter),
@@ -200,5 +209,5 @@ export async function rankPassagesD1(
   const byId = new Map<string, RankedRow>();
   for (const r of [...kw.rows, ...vec.rows]) byId.set(r.id, r);
   const pool = vec.hits.length > 0 ? rrf(kw.hits, vec.hits, byId.size) : kw.hits;
-  return { pool, byId };
+  return { pool, byId, hybrid: vec.hits.length > 0 };
 }

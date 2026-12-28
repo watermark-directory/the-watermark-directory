@@ -248,3 +248,51 @@ it("never falls back to a broader static feed after D1 failure", async () => {
     fetchSpy.mockRestore();
   }
 });
+
+it("requires a restart across ranking changes, scope changes and legacy offsets", async () => {
+  const db = { PASSAGES_DB: d1() };
+  const hybrid = { ...db, AI, PASSAGES_INDEX: vectorize([vec(ROWS[2].id)]) };
+  const params = { query: "limit ammonia", deduplicate: "none", max_results: 1 };
+  for (const [a, b] of [
+    [db, hybrid],
+    [hybrid, db],
+  ]) {
+    const cursor = JSON.parse((await handleSearchPassages(params, endpoint, a))[0].text).next_cursor;
+    expect(cursor).toMatch(/^d1[.]/);
+    await expect(handleSearchPassages({ ...params, cursor }, endpoint, b)).rejects.toThrow("Restart");
+    await expect(
+      handleSearchPassages({ ...params, cursor, document_ids: [ROWS[0].document_id] }, endpoint, a),
+    ).rejects.toThrow("Restart");
+    await expect(handleSearchPassages({ ...params, cursor: "eyJvIjoxfQ" }, endpoint, a)).rejects.toThrow(
+      "Restart",
+    );
+  }
+});
+
+it("bounds scoped searches before calling any provider", async () => {
+  const ids = Array.from({ length: 401 }, (_, i) => "trial/" + i);
+  const query = vi.fn(async () => ({ matches: [] }));
+  const run = vi.fn(AI.run);
+  const db = d1();
+  const prepare = vi.spyOn(db, "prepare");
+  const env = { PASSAGES_DB: db, AI: { run }, PASSAGES_INDEX: { query } };
+  for (const n of [161, 401]) {
+    const result = await dispatch(
+      {
+        ...call,
+        params: { ...call.params, arguments: { ...call.params.arguments, document_ids: ids.slice(0, n) } },
+      },
+      endpoint,
+      env,
+    );
+    expect(result.error?.code).toBe(-32602);
+  }
+  expect(run).not.toHaveBeenCalled();
+  expect(query).not.toHaveBeenCalled();
+  expect(prepare).not.toHaveBeenCalled();
+  for (const n of [159, 160]) {
+    await rankPassagesD1(env, "limit", new Set(ids.slice(0, n)));
+    expect(query).toHaveBeenCalledTimes(4);
+    query.mockClear();
+  }
+});

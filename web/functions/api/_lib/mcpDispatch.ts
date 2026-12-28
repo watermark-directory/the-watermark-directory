@@ -7,7 +7,7 @@ import { MCP_TOOLS } from "@watermark/core/mcpTools";
 import type { HybridRetrievalEnv } from "./hybridRetrieve";
 import { handleSearchCorpus } from "./mcpTools/searchCorpus";
 import { handleSearchPassages } from "./mcpTools/searchPassages";
-import type { PassagesSearchEnv } from "./passagesD1";
+import { PassageInputError, type PassagesSearchEnv } from "./passagesD1";
 import {
   handleAggregateFacts,
   handleGetDocument,
@@ -220,7 +220,12 @@ export async function dispatch(
     }
     return { jsonrpc: "2.0", id, result };
   } catch (e) {
-    const err = e instanceof McpError ? e : new McpError(RPC.INTERNAL_ERROR, "Internal error");
+    const err =
+      e instanceof PassageInputError
+        ? new McpError(RPC.INVALID_PARAMS, e.message)
+        : e instanceof McpError
+          ? e
+          : new McpError(RPC.INTERNAL_ERROR, "Internal error");
     return {
       jsonrpc: "2.0",
       id,
