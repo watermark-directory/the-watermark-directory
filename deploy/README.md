@@ -6,8 +6,9 @@ different providers and credentials, lifecycles, and blast radius. Change the co
 editing [`index.ts`](index.ts) and running `pulumi up` (locally or via the
 [`deploy-infra` workflow](../.github/workflows/deploy-infra.yml)).
 
-Two providers: **Cloudflare** (the KV namespace + Turnstile widget + the Pages
-custom-domain attach) and **AWS** (the Route53 record — only when a custom domain is set).
+Production uses Cloudflare for Pages, KV, R2, D1 and Turnstile and AWS for Route 53,
+Cognito and state storage. See [D1 operations and recovery](D1.md) before a production
+preview or release. Production Pages configuration is currently preserved.
 
 ## What it manages
 
@@ -53,7 +54,7 @@ Gated on the `stories` toggle in [`features.yaml`](features.yaml) (defaults fals
 - **`cloudflare.HyperdriveConfig` — `STORIES_HYPERDRIVE`** — a pooled Postgres path from the
   Workers runtime to Databricks **Lakebase** (the `/api/stories` Functions can't open a raw
   Postgres socket; they go through Hyperdrive via postgres.js). Its origin is parsed from the
-  **secret** `storiesLakebaseUrl` connection string. Provisioned only when `stories=true`;
+  **secret** `storiesLakebaseUrl` connection string. Retained when a URL is configured and auth, stories or contacts are enabled;
   a `stories=true` with no `storiesLakebaseUrl` set fails `pulumi up` (a config guard).
 
   Set the secret out of band (Databricks issues a **short-lived OAuth token** as the Postgres
@@ -126,7 +127,7 @@ project by name, so the two don't fight.
 | --- | --- |
 | `storiesHyperdriveId` | `web/wrangler.toml` → `[[hyperdrive]]` `id` (STORIES_HYPERDRIVE); `not-configured` until `stories=true` |
 
-## Stack config (`Pulumi.prod.yaml`, committed — no secrets)
+## Stack config (`Pulumi.prod.yaml`, public settings and encrypted secrets)
 
 | Key | Default | Meaning |
 | --- | --- | --- |
@@ -135,6 +136,10 @@ project by name, so the two don't fight.
 | `siteDomain` | *(unset)* | the live subdomain, e.g. `watermark.example.org` — **late-bound** |
 | `route53ZoneId` | *(unset)* | the Route53 hosted-zone id that owns `siteDomain` |
 | `siteDomains` | `["the-watermark-directory.pages.dev"]` | preview hostnames for Turnstile (custom domain folded in automatically) |
+| `enableAppD1` | `false` | Track the protected private account database |
+| `enablePassagesD1` | `false` | Track the protected passage database independently of search rollout |
+| `preservePagesConfig` | `false` | Ignore changes to Pages deployment configurations |
+| `githubRepository` | unset | Repository owner and name for Pages routing |
 | `authEnabled` | `false` | set `true` to provision Cognito resources — **destructive to remove** |
 | `cognitoDomainPrefix` | `watermark-auth` | Hosted UI subdomain prefix (→ `<prefix>.auth.<region>.amazoncognito.com`) |
 | `cognitoRegion` | `us-east-1` | AWS region for the User Pool (must match the AWS provider region) |
@@ -142,7 +147,7 @@ project by name, so the two don't fight.
 Until `siteDomain` is set the stack manages KV + R2 + Turnstile only and the site stays on
 `watermark.pages.dev`. Until `authEnabled` is set the Cognito pool is not created (the
 JWKS_CACHE KV namespace is always created — it's cheap and needed before the auth wiring can
-be tested; auth prefs live in Lakebase, not KV, since #1171).
+be tested; production account preferences use D1).
 
 **The config namespace is the Pulumi project name — `watermark-deploy:`** ([`Pulumi.yaml`](Pulumi.yaml)),
 which is *not* the `bosc-deploy` S3 state prefix in the backend URL below. `pulumi config set`
@@ -152,8 +157,8 @@ committed — and never read.
 Provider auth: the Cloudflare **token** is never committed — supply it via
 `CLOUDFLARE_API_TOKEN` (or the `cloudflare:apiToken` Pulumi secret), scoped to **Workers
 KV Storage: Edit** + **Turnstile: Edit** + **Pages: Edit** (the last for the domain
-attach). AWS uses the standard credential chain (env / an OIDC role) and is only exercised
-when `siteDomain` + `route53ZoneId` are set.
+attach). AWS uses the standard credential chain (env / an OIDC role) for the backend and AWS resources.
+Include D1 and R2 read access for live previews.
 
 ## Secrets & rotation
 
@@ -180,10 +185,10 @@ run when `/api/ask` or `/api/submit` starts 500ing.
   `@pulumi/cloudflare` **and** `@pulumi/aws`).
 - The Pulumi CLI + the **S3 state backend** in the project's AWS account
   (`pulumi login s3://<bucket>/bosc-deploy`); Pulumi locks within the bucket, so no
-  DynamoDB table is needed. Secrets are encrypted with **awskms** (a small KMS key), not a
-  shared passphrase. A local `pulumi login --local` still works for dry runs.
+  DynamoDB table is needed. The existing production stack uses a passphrase. The example below
+  uses KMS only for new stacks. A local `pulumi login --local` still works for dry runs.
 
-## Bootstrap (one-time)
+## Bootstrap a new stack only
 
 ```bash
 # 0. Once per account: a state bucket + a KMS key for secret encryption.
@@ -212,7 +217,9 @@ pulumi stack output siteDomainStatus           # poll until "active"
 
 [`../.github/workflows/deploy-infra.yml`](../.github/workflows/deploy-infra.yml) runs
 `pulumi preview` on PRs that touch this directory (commenting the plan) and `pulumi up`
-on `main`. It needs:
+on `main` when enabled. Keep this workflow disabled for the existing production stack
+until its secrets provider and deploy permissions are explicitly configured.
+The example below assumes a new KMS-backed stack. It needs:
 
 - **`CLOUDFLARE_API_TOKEN`** (secret) — the Cloudflare provider token (KV + Turnstile +
   Pages edit).

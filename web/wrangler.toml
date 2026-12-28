@@ -130,28 +130,9 @@ preview_bucket_name = "watermark-submission-attachments-dev"
 # across all Pages Functions. Without it each degrades gracefully to BM25-only keyword retrieval.
 # The query is encoded at runtime with @cf/sentence-transformers/all-minilm-l6-v2 (384 dims),
 # the same model `bosc export` uses to precompute document vectors (skip with --no-embeddings).
-# Bound since 2026-12-17: search_passages needs it to embed the query for its Vectorize half.
-[ai]
-binding = "AI"
-
-# --- search_passages store: D1 FTS5 + Vectorize (publish-by-default, 2026-12-17) ----------
-# Publishing every document grew the passage index past what a Worker can hold in memory (Lima:
-# ~175 MB of heap against a 128 MB isolate cap), so search_passages ranks in these stores when
-# bound and falls back to the static /feeds/passages.json path only when not
-# (web/functions/api/_lib/passagesD1.ts). The deploy workflow reloads both from
-# `watermark passages-index` before every `wrangler pages deploy`.
-# D1: created by `pulumi up` (deploy/index.ts) — id from `pulumi stack output passagesD1DatabaseId`.
-[[d1_databases]]
-binding = "PASSAGES_DB"
-database_name = "watermark-passages"
-database_id = "<from pulumi stack output passagesD1DatabaseId>"
-# Vectorize: no Pulumi resource exists, so create it once with wrangler:
-#   npx wrangler vectorize create watermark-passages --dimensions=384 --metric=cosine
-# The deploy creates its `doc_key` metadata index, which document_ids filters need
-# (scripts/sync-vectorize.mjs), so load the index with that script, never a bare `upsert`.
-[[vectorize]]
-binding = "PASSAGES_INDEX"
-index_name = "watermark-passages"
+# Uncomment once `bosc export` has been run and the bundle (with ask-embeddings.json) is deployed:
+# [ai]
+# binding = "AI"
 
 # The ask endpoint is FAIL-CLOSED (#587): with ASK_ENABLED="true" but no budget KV bound it
 # returns 503 rather than allow unbounded paid model spend behind Turnstile alone. Bind a KV
@@ -220,14 +201,8 @@ index_name = "watermark-passages"
 # binding = "JWKS_CACHE"
 # id = "<from pulumi stack output jwksCacheKvNamespaceId>"
 #
-# AUTH prefs + role audit: per-user profile + notification prefs + the role-change audit trail
-# (Epic #921 / #1171). Moved OFF KV onto Databricks Lakebase (Postgres) — durable identity data, not
-# edge-ephemeral state, and the audit trail is append-only history meant to be queried across records
-# (see the Stories store block below for the Hyperdrive→Lakebase mechanics). Reuses the SAME Lakebase
-# instance + Hyperdrive config as Stories: bind `AUTH_HYPERDRIVE` to the same Hyperdrive `id` as
-# STORIES_HYPERDRIVE (one provisioned config over one database — see web/migrations/0004). Absent →
-# the account/audit endpoints return 503 (fail-closed, same as the old KV-absent path). Uncomment
-# alongside STORIES_HYPERDRIVE when the Lakebase milestone lands:
+# APP_DB is bound only in the production override below. AUTH_HYPERDRIVE
+# remains a legacy fallback. Without either binding, account storage returns 503.
 # [[hyperdrive]]
 # binding = "AUTH_HYPERDRIVE"
 # id = "<same as storiesHyperdriveId>"
@@ -284,3 +259,45 @@ preview_bucket_name = "watermark-documents-dev"
 # Optional per-IP write rate-limit (defaults 20 / 3600s in code); reuses the RATE_LIMIT KV:
 # STORIES_RATE_LIMIT_MAX = "20"
 # STORIES_RATE_LIMIT_WINDOW_SEC = "3600"
+
+# Production account storage only. Pages requires repeating non-inheritable bindings.
+[env.production.vars]
+GITHUB_OWNER = "watermark-directory"
+GITHUB_REPO = "the-watermark-directory"
+PRE_LAUNCH_ENABLED = "false"
+SUBMISSIONS_ENABLED = "true"
+ASK_ENABLED = "true"
+DOCS_ENABLED = "true"
+MCP_ENABLED = "true"
+RUM_ENABLED = "true"
+PUBLIC_RUM_ENABLED = "true"
+AUTH_ENABLED = "true"
+STORIES_ENABLED = "false"
+PUBLIC_STORIES_ENABLED = "false"
+CONTACTS_ENABLED = "false"
+PUBLIC_CONTACTS_ENABLED = "false"
+COGNITO_REGION = "us-east-2"
+COGNITO_USER_POOL_ID = "us-east-2_2d6JQGMLo"
+COGNITO_CLIENT_ID = "45rgjn6tneevilq2de14ctk9il"
+COGNITO_DOMAIN = "watermark-auth.auth.us-east-2.amazoncognito.com"
+APP_BASE_URL = "https://the.watermark.directory"
+
+[[env.production.kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "3149546b7a874aa99c3e94d31412815d"
+
+[[env.production.r2_buckets]]
+binding = "SUBMISSION_ATTACHMENTS"
+bucket_name = "watermark-submission-attachments"
+preview_bucket_name = "watermark-submission-attachments-dev"
+
+[[env.production.r2_buckets]]
+binding = "DOCS"
+bucket_name = "watermark-documents"
+preview_bucket_name = "watermark-documents-dev"
+
+[[env.production.d1_databases]]
+binding = "APP_DB"
+database_name = "watermark-app"
+database_id = "6c9a409e-a50a-4164-b2ae-5e202e72e09d"
+migrations_dir = "d1/app/migrations"

@@ -1,4 +1,4 @@
-# Committed stack config — NON-SECRET values only.
+# Committed stack config — public settings and encrypted values only.
 #
 # The config namespace is the Pulumi PROJECT name — `watermark-deploy` (Pulumi.yaml), not
 # the `bosc-deploy` S3 state prefix. A key set under any other namespace is accepted
@@ -18,7 +18,7 @@
 # Plain-text Pages vars (optional — omitting them leaves the var absent from the Pages project):
 #   pulumi config set watermark-deploy:notifyGithubUsers "goedelsoup"        # comma-sep logins for submit assignees
 #
-# Secrets written directly to the Cloudflare Pages project by `pulumi up`:
+# Pages secrets for use only when deployment config management is enabled:
 # Set these once — Pulumi owns writing them; no dashboard step required afterwards.
 # ROTATING one of them is not just a re-set: the ordering matters. See SECRETS.md.
 #   pulumi config set --secret watermark-deploy:anthropicApiKey   <key>            # Claude API — ask + extract
@@ -32,9 +32,8 @@
 #      Referenced in research.yml and agent-worker.yml.
 #   2. Local dev: add to .env (see .env.example).
 #
-# Feature toggles live in deploy/features.yaml — edit + `pulumi up` to activate.
-# Pulumi writes them as SUBMISSIONS_ENABLED, ASK_ENABLED, DOCS_ENABLED, MCP_ENABLED,
-# RUM_ENABLED, PUBLIC_RUM_ENABLED, and AUTH_ENABLED to the Pages project directly.
+# While preservePagesConfig is true, changes to deploy/features.yaml do not
+# update live Pages settings. See D1.md before changing ownership.
 #
 # First apply when the Pages project already exists (wrangler-created):
 #   pulumi import cloudflare:index/pagesProject:PagesProject site-project \
@@ -51,6 +50,10 @@
 # `cloudflare:apiToken` Pulumi secret); AWS uses the standard credential chain. Never
 # add a token/secret here.
 config:
+  # Preserve live Pages settings until secret ownership is reconciled.
+  watermark-deploy:preservePagesConfig: "true"
+  watermark-deploy:enableAppD1: "true"
+  watermark-deploy:enablePassagesD1: "true"
   # Preview hostnames the Turnstile widget may serve on; `siteDomain` is folded in
   # automatically when set, so this stays the pages.dev preview default.
   watermark-deploy:siteDomains:
@@ -59,12 +62,11 @@ config:
     - the.watermark.directory
   watermark-deploy:cloudflareAccountId: ee26c477941559ca2dcd8af81d232d54
   watermark-deploy:route53ZoneId: Z05836731KT50KWSPRWQG
-  # Canonical production origin. Drives APP_BASE_URL + the Cognito app-client callbackUrls
-  # (https://the.watermark.directory/account/callback) AND the Pages custom-domain + Route53
-  # CNAME (deploy/index.ts). The domain is already live, so BEFORE `pulumi up`: run
-  # `pulumi preview`, `pulumi import` the existing PagesDomain + DNS record if they aren't
-  # already managed here, and confirm the route53ZoneId above owns watermark.directory
-  # (skip/adjust if DNS is on Cloudflare, not Route53).
+  # The existing Pages domain and Route 53 CNAME were imported into prod on 2026-12-27.
+  # Match the public routing vars in web/wrangler.toml.
+  watermark-deploy:githubRepository:
+    owner: watermark-directory
+    name: the-watermark-directory
   watermark-deploy:siteDomain: the.watermark.directory
   watermark-deploy:tipsAppId:
     secure: v1:eYqJxiRYhiBze7ks:LBbsKxRT4Ri5bRnZB3PrxOD4bwYXzYI=

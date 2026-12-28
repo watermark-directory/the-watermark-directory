@@ -31,7 +31,7 @@ export const onRequestPost = async ({ request, env, params }: RequestContext): P
   const auth = await requireAuth(request, env);
   if (!auth.ok) return auth.response;
 
-  if (auth.ctx.role === "standard") {
+  if (auth.ctx.role !== "admin" && auth.ctx.role !== "site-admin") {
     return json(403, { error: "forbidden" });
   }
 
