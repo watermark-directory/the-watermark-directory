@@ -8,6 +8,7 @@
  */
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import HomeFigures from "~/components/HomeFigures.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { facilityFindings, placeFindings } from "@watermark/core/homeFindings";
 import { withBase, withSite } from "@watermark/core/site";
 import { FACILITY_STATUS_META } from "@watermark/core/sites";
@@ -39,7 +40,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
             </span>
             {reached && <span class="hf-reached">got as far as: {reached.label.toLowerCase()}</span>}
           </header>
-          {f.about && <p class="hf-about">{f.about}</p>}
+          {f.about && <p class="hf-about"><ReaderText text={f.about} /></p>}
           <dl class="hf-facts">
             <div>
               <dt>Operator</dt>

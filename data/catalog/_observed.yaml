@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-28T13:55:49.793712+00:00'
+reconciled_at: '2026-12-28T14:33:11.590753+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -484,8 +484,8 @@ entries:
     site_scope: lima-legacy
   bosc-site-footprint:
     exists: true
-    sha256: 07278f3c550d990b464828e6ab3752e681eaef2faa052dd53236359d9f9cf055
-    size_bytes: 149046
+    sha256: 2694ce09f93616b8869ea80909b257ac0343f7897b1e8fd524de45b15dd8647d
+    size_bytes: 149152
     lfs_materialized: true
     file_count: 11
     missing: []
@@ -586,8 +586,8 @@ entries:
         standing: uncheckable
       wilmington:
         exists: true
-        sha256: eeb1dfb45f0a0f4f92cd5a347a39a62dc8c4a2f74da0bd6ce9c0c330ca1520fd
-        size_bytes: 21780
+        sha256: b9f3265d31db25d7ecec86e0027f784b5c341a2a3999641841c9f391ce47efd9
+        size_bytes: 21886
         lfs_materialized: true
         file_count: 1
         asof: null

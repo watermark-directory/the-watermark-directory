@@ -12,6 +12,7 @@
  */
 import Base from "~/layouts/Base.astro";
 import FigureStat from "~/components/FigureStat.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import StudyGap from "~/components/study/StudyGap.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
@@ -70,14 +71,14 @@ const POINTERS: Record<string, { text: string; href?: string; link?: string }> =
         <span>Operator: {facility.operator ?? "not on the record"}</span>
         <span>End use: {facility.endUse ?? "not on the record"}</span>
       </p>
-      {facility.about && <p class="facstudy-about">{facility.about}</p>}
+      {facility.about && <p class="facstudy-about"><ReaderText text={facility.about} /></p>}
       {
         facility.sources.length > 0 && (
           <details class="facstudy-source">
             <summary>Where these facts come from</summary>
             {facility.sources.map((s) => (
               <p>
-                {s.label}: {s.text}{" "}
+                {s.label}: <ReaderText text={s.text} plain />{" "}
                 {s.links.map((l) => <a href={withSite(l.href)}>{l.label} →</a>)}
               </p>
             ))}

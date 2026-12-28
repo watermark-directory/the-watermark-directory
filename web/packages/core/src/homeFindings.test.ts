@@ -121,7 +121,7 @@ describe("home findings — the shapes a place can take", () => {
     expect(second.name).toBe("Ardent/TAC corridor");
     expect(second.operator).toBeNull();
     // "Confirmed" alone would hide that its rezoning lost at the polls.
-    expect(second.about).toMatch(/rejected its rezoning on 2026-11-03.*filed again/);
+    expect(second.about).toMatch(/rejected its rezoning on 2026-11-03 \[inference\].*filed again/);
     expect(first.about).toBeNull();
     expect(second.figures).toHaveLength(DATA_CENTER_SLOTS.length);
     for (const figure of second.figures) {

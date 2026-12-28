@@ -47,7 +47,8 @@ boundary_basis: >-
   GEOMETRY: the campus map rezoning is one of three ordinances a federal court ordered the City to
   redo for defective 30-day notice (Sharp v. City of Wilmington, S.D. Ohio 1:26-cv-00448, ruling
   ~2026-07-09/10 [reported]), and voters rejected all four of the four-tract rezoning
-  ordinances on 2026-11-03 [verified — Clinton County official canvass, 2026-11-16]; the tracts have
+  ordinances on 2026-11-03 [inference — about 80% voted No on each, [verified] in the Clinton
+  County official canvass of 2026-11-16; the ballot question has not been read]; the tracts have
   since been filed again for the same change. These are disclosed and petitioned footprints, not settled
   entitlements.
 
@@ -186,7 +187,8 @@ rezoning_corridor_zoning:
     both jurisdictions for different districts. Resolve the FROM-district from the ordinances,
     not from the press.) The instruments to pull are ordinances O-26-04 – O-26-07 themselves
     (#1471). ANSWERED 2026-12-28: the ordinance texts change RR (the City's Rural Residential) to
-    LI (Light Industrial). Voters rejected all four on 2026-11-03, and the City's December 2026
+    LI (Light Industrial). Voters rejected all four on 2026-11-03 [inference],
+    and the City's December 2026
     Planning Commission agendas list all four tracts as zoned RR again. The value stays null
     because no zoning map published since then has been read.
   confidence: null
