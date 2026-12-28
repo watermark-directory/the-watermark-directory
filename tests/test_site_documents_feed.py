@@ -9,7 +9,6 @@ that document is actually catalogued (a stale ``source_path`` yields no link).
 from __future__ import annotations
 
 from pathlib import Path
-from unittest import mock
 
 import pytest
 
@@ -560,98 +559,3 @@ def test_an_exhibit_whose_source_only_the_record_names_is_available(tmp_path: Pa
 
     available = {it.slug: it.available for it in export_exhibits(manifest, docs)}
     assert available == {"vaulted": True, "local": True, "nowhere": False}
-
-
-# --- publish-by-default (2026-12-17): withhold only new documents with detected citizen PII ---
-
-
-def _write_default_publish(tmp_path: Path, ledger: str, withhold: str = "") -> Path:
-    allow = tmp_path / "published-documents.yaml"
-    allow.write_text("default: publish\n" + withhold, encoding="utf-8")
-    (tmp_path / "pii-screen.yaml").write_text(ledger, encoding="utf-8")
-    return allow
-
-
-_LEDGER = """\
-documents:
-  a/baseline.pdf: {sha256: aaa, result: baseline}
-  a/clean.pdf: {sha256: bbb, result: clean}
-  a/pii.pdf: {sha256: ccc, result: pii}
-  a/unread.pdf: {sha256: ddd, result: unreadable}
-  a/released.pdf:
-    sha256: eee
-    result: pii
-    override: {result: publish, by: op, date: 2026-12-17, basis: false-positive}
-  a/caught.pdf:
-    sha256: fff
-    result: clean
-    override: {result: withhold, by: op, date: 2026-12-17, basis: missed-by-detector}
-"""
-
-
-def test_default_publish_follows_the_pii_ledger(tmp_path: Path) -> None:
-    al = load_publish_allowlist(_write_default_publish(tmp_path, _LEDGER))
-    assert al.default_publish
-    assert al.is_published("a/baseline.pdf", "aaa")  # the cutover corpus publishes
-    assert al.is_published("a/clean.pdf", "bbb")  # screened, nothing found
-    assert not al.is_published("a/pii.pdf", "ccc")  # new + citizen PII detected
-    assert not al.is_published("a/unread.pdf", "ddd")  # unread is not clean
-    assert al.is_published("a/released.pdf", "eee")  # a person released a false positive
-    assert not al.is_published("a/caught.pdf", "fff")  # a person caught a miss
-
-
-def test_default_publish_holds_back_unscreened_and_changed_bytes(tmp_path: Path) -> None:
-    al = load_publish_allowlist(_write_default_publish(tmp_path, _LEDGER))
-    assert not al.is_published("a/brand-new.pdf", "zzz")  # no entry: unscreened, waits
-    assert not al.is_published("a/baseline.pdf", "changed")  # new bytes are a new document
-    assert al.is_published("a/baseline.pdf", None)  # bytes unknown: the entry decides
-
-
-def test_default_publish_withhold_still_wins(tmp_path: Path) -> None:
-    allow = _write_default_publish(tmp_path, _LEDGER, "withhold:\n  - a/baseline.pdf\n")
-    al = load_publish_allowlist(allow)
-    assert not al.is_published("a/baseline.pdf", "aaa")
-    assert al.is_published("a/clean.pdf", "bbb")
-
-
-def test_default_publish_without_a_ledger_publishes_nothing(tmp_path: Path) -> None:
-    allow = tmp_path / "published-documents.yaml"
-    allow.write_text("default: publish\n", encoding="utf-8")
-    al = load_publish_allowlist(allow)
-    assert not al.is_published("a/anything.pdf", "aaa")  # fail-safe, never fail-open
-
-
-def test_the_committed_policy_publishes_every_screened_document() -> None:
-    from watermark.documents.pii_screen import load_ledger
-
-    repo = Path(__file__).resolve().parents[1]
-    site = repo / "data" / "site"
-    al = load_publish_allowlist(site / "published-documents.yaml")
-    assert al.default_publish
-    ledger = load_ledger(site / "pii-screen.yaml")
-    held = [
-        rel
-        for rel, entry in ledger.entries.items()
-        if entry.publishable and not al.is_published(rel, entry.sha256)
-    ]
-    # A document the ledger clears stays private only by a person's decision: a withhold rule, or a
-    # redacted copy published in its place.
-    explicit = set(al.withhold.documents) | {r.source for r in al.redactions}
-    assert set(held) <= explicit
-    # And every such rule names a document the corpus holds; a typo'd rel would fail open.
-    assert explicit <= set(ledger.entries)
-
-
-def test_current_sha_reads_a_pointer_and_survives_an_unreadable_file(tmp_path: Path) -> None:
-    from watermark.documents.pii_screen import UNIDENTIFIED
-    from watermark.site.documents import _current_sha
-
-    pointer = tmp_path / "new.pdf"
-    pointer.write_text(
-        f"version https://git-lfs.github.com/spec/v1\noid sha256:{'a' * 64}\nsize 12\n"
-    )
-    assert _current_sha(pointer, None) == "a" * 64  # the content's identity, not None
-    locked = tmp_path / "locked.txt"
-    locked.write_text("x")
-    with mock.patch.object(Path, "open", side_effect=PermissionError):
-        assert _current_sha(locked, None) == UNIDENTIFIED

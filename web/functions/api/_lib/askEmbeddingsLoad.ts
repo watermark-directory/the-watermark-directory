@@ -2,8 +2,8 @@
 // Parallel to askIndexLoad.ts; returns null when embeddings are absent so the
 // caller degrades gracefully to BM25-only retrieval.
 
+import { fetchWithTimeout } from "./http";
 import type { EmbeddingEntry } from "./retrieval";
-import { decodeEmbedding, fetchJsonArray, type WireEmbedding } from "./shardedJson";
 
 // Keyed by resolved URL so different embeddingsUrl values don't share a result.
 // Stores the in-flight promise to deduplicate concurrent requests for the same URL.
@@ -15,17 +15,11 @@ export function _resetAskEmbeddingsCache(): void {
 }
 
 async function _fetchEmbeddings(url: string): Promise<EmbeddingEntry[] | null> {
-  // Either a plain array or a shard index, rows float or int8-quantized (shardedJson.ts): the
-  // passage-embeddings feed outgrew Cloudflare's 25 MiB per-file limit once every document was
-  // published, and both feeds go through this loader.
-  const rows = await fetchJsonArray<WireEmbedding>(url, "embeddings");
-  if (!rows || rows.length === 0) return null;
-  const entries: EmbeddingEntry[] = [];
-  for (const row of rows) {
-    const embedding = decodeEmbedding(row);
-    if (embedding) entries.push({ id: row.id, embedding });
-  }
-  return entries.length > 0 ? entries : null;
+  const res = await fetchWithTimeout(url);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`ask-embeddings fetch failed: ${res.status}`);
+  const entries = (await res.json()) as EmbeddingEntry[];
+  return Array.isArray(entries) && entries.length > 0 ? entries : null;
 }
 
 /**

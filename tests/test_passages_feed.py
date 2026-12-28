@@ -538,28 +538,44 @@ def test_reference_export_emits_passages_and_embeddings_feeds(lima_bundle: Path)
     assert emb_ref["count"] == 0
 
 
-def test_sibling_site_passages_stay_inside_its_own_published_documents(
+def test_sibling_site_has_no_published_pdf_passages(site_bundle: Callable[[str], Path]) -> None:
+    """A peer that holds documents but has cleared none of them for publication still emits the feed
+    (schema-stable), empty."""
+    ref = _feed_ref(site_bundle("tiffin"), "passages")
+    assert ref["count"] == 0
+
+
+def test_a_peers_passages_are_only_its_own_published_documents(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """Publish-by-default (2026-12-17) gives a peer its own passages — Fort Wayne had none while the
-    allowlist was Lima-anchored. The scoping invariant is what must hold: every passage a sibling's
-    bundle carries belongs to a published PDF in that sibling's own documents feed, never Lima's."""
+    """Fort Wayne publishes two power orders (#1451), ten council papers (#1452), and a water rate
+    order, three city fact sheets and four water-tank permit papers (#1454), so its passages come
+    from those files and never from another site's half of the shared index. Three council papers and
+    three permit papers are scans with no text layer, so they are published but carry no passage."""
     bundle = site_bundle("fort-wayne")
     ref = _feed_ref(bundle, "passages")
-    assert ref["count"] > 0
     rows = [
         json.loads(line)
         for line in (bundle / ref["path"]).read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
-    docs_ref = _feed_ref(bundle, "documents")
-    own_published_pdfs = {
-        e["rel"]
-        for coll in json.loads((bundle / docs_ref["path"]).read_text(encoding="utf-8"))
-        for e in coll["entries"]
-        if e["published"] and e["render_class"] == "pdf"
+    assert len(rows) == ref["count"] == 167  # 87 power orders, 47 minutes, 33 water
+    assert {r["document_id"] for r in rows} == {
+        "grid/fort-wayne/ord_46276_042926.pdf",
+        "grid/fort-wayne/ord_46097_021925.pdf",
+        "fort-wayne/common-council/2023-12-19/12-12-23 Minutes.pdf",
+        "fort-wayne/common-council/2024-08-14/6-11-24 Minutes.pdf",
+        "fort-wayne/common-council/2024-08-14/6-25-24 Minutes.pdf",
+        "fort-wayne/common-council/2024-10-10/10-08-24 Minutes.pdf",
+        "fort-wayne/common-council/2025-07-09/6-24-25 Minutes.pdf",
+        "fort-wayne/common-council/2026-07-17/01-13-26 Minutes.pdf",
+        "fort-wayne/common-council/2026-07-17/06-23-26 Minutes.pdf",
+        "fort-wayne/iurc/ord_46311_061726.pdf",
+        "fort-wayne/city-utilities/FAQ-Adams-Center-Culvert-1-30-26.pdf",
+        "fort-wayne/city-utilities/FAQ-Adams-Center-Road-Water-Tower-Jan-26.pdf",
+        "fort-wayne/city-utilities/FAQ-East-Transmission-Main-Jan-2026.pdf",
+        "idem/fort-wayne/83931684.pdf",
     }
-    assert {r["document_id"] for r in rows} <= own_published_pdfs
 
 
 # --- index freshness (#2025) --------------------------------------------------------------------

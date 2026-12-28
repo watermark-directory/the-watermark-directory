@@ -79,31 +79,3 @@ def passages_cmd(
             "[yellow]0 passages — the published PDFs are unresolved Git-LFS pointers; "
             "run `git lfs pull` and re-run.[/]"
         )
-
-
-@app.command("passages-index")
-def passages_index_cmd(
-    out: str = typer.Option(
-        "data/cache/passages-index",
-        "--out",
-        help="Directory for passages.sql and passage-vectors.ndjson.",
-    ),
-    no_vectors: bool = typer.Option(
-        False, "--no-vectors", help="Write only the D1 SQL; skip encoding the Vectorize vectors."
-    ),
-) -> None:
-    """Write the D1 + Vectorize load files for `search_passages` (publish-by-default, 2026-12-17).
-
-    This command only builds artifacts. Stage them separately after publication review
-    and verify both search stores before approving a Pages release. See deploy/D1.md.
-    """
-    from pathlib import Path
-
-    from watermark.site.passages_index import write_index
-
-    settings = get_settings()
-    sql_path, vec_path, n = write_index(settings, Path(out), vectors=not no_vectors)
-    size = sql_path.stat().st_size / 1_048_576
-    console.print(f"[green]wrote[/] {n} passages → {sql_path} ({size:.1f} MiB)")
-    if vec_path is not None:
-        console.print(f"[green]wrote[/] {n} vectors → {vec_path}")

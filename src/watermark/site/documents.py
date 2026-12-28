@@ -44,7 +44,6 @@ from watermark.text_sidecars import in_sidecar_tree
 from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:  # vault imports this module lazily; a runtime import here would be circular
-    from watermark.documents.pii_screen import PiiLedger
     from watermark.documents.vault import VaultArtifact
 
 log = get_logger(__name__)
@@ -293,48 +292,6 @@ def _recorded_artifacts(documents_dir: Path) -> dict[str, VaultArtifact]:
     }
 
 
-def recorded_artifacts_for(documents_dir: Path) -> dict[str, VaultArtifact]:
-    """Public alias of :func:`_recorded_artifacts` for the PII screen (one keying, one source)."""
-    return _recorded_artifacts(documents_dir)
-
-
-def catalogued_rels(documents_dir: Path) -> list[str]:
-    """Every ``documents_dir``-relative rel the document catalog lists: the walk plus the vault record.
-
-    The same two witnesses and the same predicate as :func:`build_documents`, so the PII ledger
-    keys exactly the rels the publish flag is computed for.
-    """
-    walked = (
-        {
-            str(p.relative_to(documents_dir))
-            for p in documents_dir.rglob("*")
-            if p.is_file() and _catalogued(p.relative_to(documents_dir), documents_dir)
-        }
-        if documents_dir.is_dir()
-        else set()
-    )
-    recorded = {
-        rel for rel in _recorded_artifacts(documents_dir) if _catalogued(Path(rel), documents_dir)
-    }
-    return sorted(walked | recorded)
-
-
-def _current_sha(path: Path, artifact: VaultArtifact | None) -> str:
-    """The bytes the publish decision is about: the vault record's address, else the file's own.
-
-    An unrecorded Git-LFS pointer answers with the oid it carries, which is its content's sha256.
-    When nothing can answer, the result is :data:`~watermark.documents.pii_screen.UNIDENTIFIED`,
-    which no ledger entry matches: the document stays private and the build carries on.
-    """
-    if artifact is not None:
-        return artifact.sha256
-    from watermark.documents.pii_screen import UNIDENTIFIED
-    from watermark.documents.vault import content_address
-
-    address = content_address(path)
-    return address[0] if address is not None else UNIDENTIFIED
-
-
 def _document_stat(path: Path, recorded_bytes: int | None = None) -> tuple[int, bool, bool]:
     """Resolve ``(size_bytes, available, is_pointer)`` for a source file (#1347, #2147).
 
@@ -471,11 +428,7 @@ def build_documents(
                 suffix=suffix,
                 media_type=media_type,
                 render_class=render_class,
-                published=(
-                    allowlist.is_published(rel, _current_sha(path, artifact))
-                    if allowlist is not None
-                    else False
-                ),
+                published=allowlist.is_published(rel) if allowlist is not None else False,
                 available=available,
                 download_url=(
                     _download_url(rel, exhibit_links=exhibit_links, mirror_base_url=mirror_base_url)
@@ -585,40 +538,39 @@ class PublishScope:
 
 @dataclass(frozen=True)
 class PublishAllowlist:
-    """The public publish policy (epic #274 / C1 #280; publish-by-default since 2026-12-17).
+    """The public publish policy: publishable-by-default within reviewed scope, withhold
+    declaratively (epic #274 / C1 #280).
 
-    Two modes, chosen by the policy file's ``default:`` key:
+    A rel is **public** iff it falls inside a **cleared** boundary *and* is not on the
+    **withhold** denylist:
 
-    * **``default: publish``** (the live policy) — every document is public **unless** it is on the
-      ``withhold`` denylist, or the PII ledger (``data/site/pii-screen.yaml``,
-      :mod:`watermark.documents.pii_screen`) does not clear it at its current bytes. The ledger
-      clears the cutover ``baseline`` and screened-``clean`` documents; a new document with
-      detected citizen PII (``pii``), one the screen could not read (``unreadable``), or one never
-      screened at all stays private. This is what admits the whole corpus to the portal and the
-      web MCP corpus while still refusing to auto-publish a new file nobody has screened.
-    * **``default: review``** (legacy, and the default when the key is absent) — a rel is public
-      iff it falls inside a **cleared** boundary (``collections`` / ``globs`` / ``documents``,
-      incl. the auto-included exhibits) and is not withheld.
-
-    Withhold **wins over everything** in both modes. So does a **redaction**: a source with a
-    redacted copy (``data/site/redactions.yaml``) is refused with no withhold rule needed, whatever
-    its ledger entry says. The copy publishes in its place, once it is itself screened.
+    * **Cleared scope** — the fail-safe eligibility gate. The three flat fields name it with
+      the same three rule kinds as :class:`PublishScope`: exact ``documents`` rels (incl. the
+      curated exhibits, which are always auto-included so their existing download links keep
+      working), whole ``collections`` (first path segment), and ``globs``. A rel in **no**
+      cleared boundary is never public, so an unreviewed file stays private by default — a
+      boundary is cleared only after the C2 redaction/PII pass.
+    * **Publishable-by-default within scope** — inside a cleared boundary every file publishes;
+      you no longer have to restate each one.
+    * **Withhold** — the declarative opt-out. A withhold rule carves a rel (or subtree, or
+      glob) back out of a cleared boundary. Withhold **wins over everything**, including the
+      auto-included exhibits, so it is the authoritative way to keep a specific file off the
+      public surface.
+    * **Redacted** — a source with a redacted copy (``data/site/redactions.yaml``) is refused the
+      same way, with no withhold rule needed. The copy publishes in its place.
     """
 
     collections: frozenset[str] = frozenset()
     globs: tuple[str, ...] = ()
     documents: frozenset[str] = frozenset()  # cleared exact rels, incl. auto-included exhibits
-    withhold: PublishScope = PublishScope()  # declarative opt-out; wins over everything
+    withhold: PublishScope = PublishScope()  # declarative opt-out; wins over the cleared scope
     redactions: tuple[Redaction, ...] = ()  # each one's source is never public; its copy may be
-    default_publish: bool = False
-    screen: PiiLedger | None = None  # required for default_publish; None clears nothing
 
-    def is_published(self, rel: str, sha256: str | None = None) -> bool:
-        if any(rel == r.source for r in self.redactions) or self.withhold.matches(rel):
+    def is_published(self, rel: str) -> bool:
+        if any(rel == r.source for r in self.redactions):
             return False
-        if self.default_publish:
-            return self.screen is not None and self.screen.allows(rel, sha256)
-        return PublishScope(self.collections, self.globs, self.documents).matches(rel)
+        cleared = PublishScope(self.collections, self.globs, self.documents)
+        return cleared.matches(rel) and not self.withhold.matches(rel)
 
 
 def _str_list(value: Any) -> list[str]:
@@ -651,12 +603,7 @@ def _parse_scope(data: Any) -> tuple[list[str], list[str], list[str]]:
     return ([], [], [])
 
 
-def load_publish_allowlist(
-    path: Path,
-    *,
-    exhibit_sources: Iterable[str] = (),
-    ledger_path: Path | None = None,
-) -> PublishAllowlist:
+def load_publish_allowlist(path: Path, *, exhibit_sources: Iterable[str] = ()) -> PublishAllowlist:
     """Load the publish-policy YAML, auto-including the curated exhibits in the cleared scope.
 
     The file (``data/site/published-documents.yaml``, C1 / #280) carries the cleared scope as
@@ -674,7 +621,6 @@ def load_publish_allowlist(
     globs: list[str] = []
     documents: list[str] = list(exhibit_sources)
     withhold = PublishScope()
-    default_publish = False
     if path.is_file():
         try:
             data = safe_load(path.read_text(encoding="utf-8")) or {}
@@ -698,25 +644,11 @@ def load_publish_allowlist(
                 )
             wc, wg, wd = _parse_scope(withhold_raw)
             withhold = PublishScope(frozenset(wc), tuple(wg), frozenset(wd))
-            default = str(data.get("default") or "review").strip().lower()
-            if default not in {"publish", "review"}:
-                log.warning(
-                    "site.documents.bad_allowlist", path=str(path), error=f"default: {default!r}"
-                )
-            default_publish = default == "publish"
-    screen: PiiLedger | None = None
-    if default_publish:
-        from watermark.documents.pii_screen import load_ledger
-
-        resolved = ledger_path if ledger_path is not None else path.with_name("pii-screen.yaml")
-        screen = load_ledger(resolved)
     return PublishAllowlist(
         collections=frozenset(collections),
         globs=tuple(globs),
         documents=frozenset(documents),
         withhold=withhold,
-        default_publish=default_publish,
-        screen=screen,
         redactions=tuple(load_redactions(path.with_name(Path(REDACTIONS_RELPATH).name))),
     )
 

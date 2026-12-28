@@ -1,4 +1,4 @@
-// search_passages over Cloudflare D1 (FTS5) + Vectorize (publish-by-default, 2026-12-17).
+// search_passages over Cloudflare D1 (FTS5) + Vectorize.
 //
 // Publishing every document grew the passage index past what a Worker can hold: Lima's 12,373
 // passages measured ~175 MB of isolate heap for the text alone, against a 128 MB cap, before the
@@ -8,7 +8,7 @@
 //   * keyword — D1's SQLite FTS5 `bm25()` over `passages_fts` (porter + unicode61). EVERY match is
 //     ranked, as the static path does, so the cursor can reach the last one. Ranking carries only
 //     ids: the page text is what outgrew the isolate, and it is read for the returned page alone;
-//   * semantic — the query embedded with Workers AI (the same all-MiniLM-L6-v2 the index was built
+//   * semantic — the query embedded with Workers AI (the same BGE Small v1.5 with mean pooling the index was built
 //     with) and matched in Vectorize, top {@link VECTOR_DEPTH};
 //   * fused with the same Reciprocal Rank Fusion the static path uses, so the two paths rank alike.
 //
@@ -18,10 +18,9 @@
 // filter is applied inside Vectorize, before topK, through the `doc_key` metadata index: filtering
 // afterwards would let other documents use up all the candidates.
 //
-// The schema and the loader live in `watermark passages-index` (src/watermark/site/passages_index.py).
+// The local pilot uses src/watermark/site/passages_index.py and web/d1/passages/schema.sql.
 // Without PASSAGES_DB the caller falls back to the static `/feeds/passages.json` path.
 
-import { type AiEmbeddingBinding, EMBED_MODEL } from "./hybridRetrieve";
 import type { PassageRow } from "./passagesLoad";
 import { type Hit, rrf } from "./retrieval";
 
@@ -42,14 +41,22 @@ export interface VectorizeLike {
 
 export interface PassagesSearchEnv {
   PASSAGES_DB?: D1Like;
-  PASSAGES_INDEX?: VectorizeLike;
-  AI?: AiEmbeddingBinding;
+  PASSAGES_BGE_INDEX?: VectorizeLike;
+  AI?: { run(model: string, input: { text: string[]; pooling: "mean" }): Promise<{ data: number[][] }> };
 }
 
 /** Semantic candidates pulled from Vectorize before fusion (Vectorize caps topK at 100). */
 export const VECTOR_DEPTH = 100;
 /** `doc_key`s per Vectorize filter: 40 hex chars each, against its 2,048-byte filter limit. */
 export const FILTER_BATCH = 40;
+
+// At most four concurrent Vectorize requests per scoped search.
+export const MAX_DOCUMENT_IDS = 4 * FILTER_BATCH;
+export class PassageInputError extends Error {}
+export function checkScopeSize(size: number): void {
+  if (size > MAX_DOCUMENT_IDS)
+    throw new PassageInputError("Use at most " + MAX_DOCUMENT_IDS + " document_ids per search");
+}
 
 const COLUMNS = "id, document_id, collection, title, page, section, method, text";
 
@@ -132,37 +139,56 @@ async function vectorMatches(
     .slice(0, VECTOR_DEPTH);
 }
 
+// Bound the wait for optional ranking. The provider may finish after the deadline.
+const VECTOR_WAIT_MS = 2500;
+
 async function vectorHits(
   env: PassagesSearchEnv,
   query: string,
   docFilter: Set<string> | null,
 ): Promise<Ranked> {
-  if (!env.AI || !env.PASSAGES_INDEX || !env.PASSAGES_DB) return { hits: [], rows: [] };
+  if (!env.AI || !env.PASSAGES_BGE_INDEX) return { hits: [], rows: [] };
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const qv = (await env.AI.run(EMBED_MODEL, { text: [query] })).data[0];
-    if (!qv?.length) return { hits: [], rows: [] };
-    const matches = await vectorMatches(env.PASSAGES_INDEX, qv, docFilter);
-    if (matches.length === 0) return { hits: [], rows: [] };
-    const { results } = await env.PASSAGES_DB.prepare(
-      "SELECT id, document_id, vec_id FROM passages WHERE vec_id IN (SELECT value FROM json_each(?))",
-    )
-      .bind(JSON.stringify(matches.map((m) => m.id)))
-      .all<RankedRow & { vec_id: string }>();
-    const byVec = new Map(results.map((r) => [r.vec_id, r]));
-    const hits: Hit[] = [];
-    const rows: RankedRow[] = [];
-    for (const m of matches) {
-      const row = byVec.get(m.id);
-      if (!row || (docFilter && !docFilter.has(row.document_id))) continue;
-      hits.push(toHit(row.id, m.score));
-      rows.push(row);
-    }
-    return { hits, rows };
-  } catch (e) {
-    // The vector path is strictly additive, as in hybridRetrieve: degrade to keyword-only.
-    console.warn("passage vector search failed, using FTS only:", String(e));
+    const deadline = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Semantic deadline")), VECTOR_WAIT_MS);
+    });
+    return await Promise.race([semanticHits(env, query, docFilter), deadline]);
+  } catch {
+    // Provider errors can contain user input.
+    console.warn("Passage semantic retrieval unavailable, using keyword results");
     return { hits: [], rows: [] };
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+async function semanticHits(
+  env: PassagesSearchEnv,
+  query: string,
+  docFilter: Set<string> | null,
+): Promise<Ranked> {
+  if (!env.AI || !env.PASSAGES_BGE_INDEX || !env.PASSAGES_DB) return { hits: [], rows: [] };
+  const qv = (await env.AI.run("@cf/baai/bge-small-en-v1.5", { text: [query], pooling: "mean" })).data[0];
+  if (qv?.length !== 384 || !qv.every(Number.isFinite) || !qv.some((v) => v !== 0))
+    return { hits: [], rows: [] };
+  const matches = await vectorMatches(env.PASSAGES_BGE_INDEX, qv, docFilter);
+  if (matches.length === 0) return { hits: [], rows: [] };
+  const { results } = await env.PASSAGES_DB.prepare(
+    "SELECT id, document_id, vec_id FROM passages WHERE vec_id IN (SELECT value FROM json_each(?))",
+  )
+    .bind(JSON.stringify(matches.map((m) => m.id)))
+    .all<RankedRow & { vec_id: string }>();
+  const byVec = new Map(results.map((r) => [r.vec_id, r]));
+  const hits: Hit[] = [];
+  const rows: RankedRow[] = [];
+  for (const m of matches) {
+    const row = byVec.get(m.id);
+    if (!row || (docFilter && !docFilter.has(row.document_id))) continue;
+    hits.push(toHit(row.id, m.score));
+    rows.push(row);
+  }
+  return { hits, rows };
 }
 
 /**
@@ -174,7 +200,8 @@ export async function rankPassagesD1(
   env: PassagesSearchEnv & { PASSAGES_DB: D1Like },
   query: string,
   docFilter: Set<string> | null,
-): Promise<{ pool: Hit[]; byId: Map<string, RankedRow> }> {
+): Promise<{ pool: Hit[]; byId: Map<string, RankedRow>; hybrid: boolean }> {
+  checkScopeSize(docFilter?.size ?? 0);
   const [kw, vec] = await Promise.all([
     keywordHits(env.PASSAGES_DB, query, docFilter),
     vectorHits(env, query, docFilter),
@@ -182,5 +209,5 @@ export async function rankPassagesD1(
   const byId = new Map<string, RankedRow>();
   for (const r of [...kw.rows, ...vec.rows]) byId.set(r.id, r);
   const pool = vec.hits.length > 0 ? rrf(kw.hits, vec.hits, byId.size) : kw.hits;
-  return { pool, byId };
+  return { pool, byId, hybrid: vec.hits.length > 0 };
 }

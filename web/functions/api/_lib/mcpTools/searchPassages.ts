@@ -4,7 +4,7 @@
 // (which finds WHICH item is relevant; this finds WHICH PAGE says it). Hybrid BM25 + vector
 // (all-MiniLM-L6-v2) ranking via the shared retrieval kernel, degrading to BM25-only when the
 // Workers AI binding or the committed passage-embeddings feed is unavailable. The `passages`
-// feed only carries published documents (the publish policy, #280: publish-by-default since 2026-12-17, minus new documents with detected citizen PII), so this
+// feed only carries published documents (the existing publication allowlist, #280), so this
 // never surfaces non-published source text.
 //
 // Response-size governance (#1581): rendered excerpts are fitted to an explicit budget
@@ -19,6 +19,7 @@ import { type HybridRetrievalEnv, hybridSearch } from "../hybridRetrieve";
 import {
   type Governed,
   decodeCursorOffset,
+  encodeCursor,
   estimateTokens,
   govern,
   governedContent,
@@ -26,7 +27,14 @@ import {
   truncateToTokens,
 } from "../mcpGovern";
 import { type PassageRow, loadPassages } from "../passagesLoad";
-import { type PassagesSearchEnv, passageRows, type RankedRow, rankPassagesD1 } from "../passagesD1";
+import {
+  checkScopeSize,
+  PassageInputError,
+  type PassagesSearchEnv,
+  passageRows,
+  type RankedRow,
+  rankPassagesD1,
+} from "../passagesD1";
 import type { Hit } from "../retrieval";
 import type { AskUnit } from "../retrieval";
 import { prepare } from "../retrieval";
@@ -121,6 +129,7 @@ const EMPTY: Governed<PassageHit> = {
 };
 
 interface RankedPool {
+  hybrid?: boolean;
   pool: Hit[];
   byId: Map<string, RankedRow>;
   rowsFor: (ids: string[]) => Promise<Map<string, PassageRow>>;
@@ -169,9 +178,24 @@ export async function handleSearchPassages(
     max_tokens: p.max_tokens,
     max_tokens_per_result: p.max_tokens_per_result,
   });
-  const offset = decodeCursorOffset(p.cursor);
+  const dbCursor = typeof p.cursor === "string" && p.cursor.startsWith("d1.");
+  const restart = () =>
+    new PassageInputError("Passage ranking changed or cursor invalid. Restart without a cursor.");
+  if (dbCursor && !env.PASSAGES_DB) throw restart();
+  if (env.PASSAGES_DB && Array.isArray(p.document_ids)) checkScopeSize(p.document_ids.length);
+  const offset = decodeCursorOffset(dbCursor ? String(p.cursor).split(".")[2] : p.cursor);
 
   const docFilter = parseDocumentIds(p.document_ids);
+  // An explicitly malformed or empty pilot filter must never broaden the result set.
+  if (
+    env.PASSAGES_DB &&
+    p.document_ids !== undefined &&
+    (!Array.isArray(p.document_ids) ||
+      !docFilter ||
+      p.document_ids.some((id) => typeof id !== "string" || !id.trim()))
+  ) {
+    return governedContent(EMPTY);
+  }
   const ranked = await rankPassages(query, docFilter, env, requestUrl);
   if (!ranked) return governedContent(EMPTY);
   const { pool, byId, rowsFor } = ranked;
@@ -198,6 +222,31 @@ export async function handleSearchPassages(
     collapsibleVersions: PASSAGE_COLLAPSIBLE,
   });
 
+  // Offsets are valid only for the same ordered result set, including after provider recovery.
+  let prefix = "";
+  if (env.PASSAGES_DB) {
+    const key = JSON.stringify([
+      query,
+      docFilter ? [...docFilter].sort() : null,
+      deduplicate,
+      versionPolicy,
+      ranked.hybrid,
+      deduped.map((h) => h.unit.id),
+    ]);
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key));
+    prefix =
+      "d1." +
+      btoa(String.fromCharCode(...new Uint8Array(digest)))
+        .replaceAll("+", "-")
+        .replaceAll("/", "_")
+        .replaceAll("=", "") +
+      ".";
+    if (
+      p.cursor != null &&
+      (!offset || offset >= deduped.length || p.cursor !== prefix + encodeCursor(offset))
+    )
+      throw restart();
+  }
   const window: PassageHit[] = [];
   const page = deduped.slice(offset, offset + knobs.maxResults + 1);
   const rows = await rowsFor(page.map((h) => h.unit.id));
@@ -218,5 +267,6 @@ export async function handleSearchPassages(
     });
   }
   const governed = govern(window, { knobs, baseOffset: offset, shrink: shrinkPassageHit });
+  if (governed.next_cursor) governed.next_cursor = prefix + governed.next_cursor;
   return governedContent(governed);
 }

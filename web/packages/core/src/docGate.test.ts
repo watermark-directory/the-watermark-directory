@@ -110,18 +110,11 @@ describe("publishedRels, against the committed bundles", () => {
     expect(missing).toEqual([]);
   });
 
-  it("still withholds what the policy carves out (#2031, #1267)", () => {
-    // Publish-by-default (2026-12-17) keeps an explicit withhold list; today it holds the
-    // licence-limited files. The union must not launder a withhold into a publish.
-    expect(
-      rels.has(
-        "legal/datacenter-policy/The-State-of-Ohio-Data-Centers-2026-Ohio-Chamber-Research-Foundation-Final.pdf",
-      ),
-    ).toBe(false);
-    // The former contact-detail carve-outs were released on the operator's decision, so they now
-    // reach the gate like every other published document.
-    expect(rels.has("van-wert/council/5.11.26.pdf")).toBe(true);
-    expect(rels.has("findlay/reference/2026 Directory of Officials_202604131412522342.pdf")).toBe(true);
+  it("still withholds what the allowlist carves out (#2031, #1267)", () => {
+    // Two files are cleared by their collection and withheld by name, both for aggregated
+    // personal contact details. The union must not launder a withhold into a publish.
+    expect(rels.has("van-wert/council/5.11.26.pdf")).toBe(false);
+    expect(rels.has("findlay/reference/2026 Directory of Officials_202604131412522342.pdf")).toBe(false);
   });
 });
 

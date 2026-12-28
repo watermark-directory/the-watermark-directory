@@ -407,16 +407,8 @@ def documents_pii_screen_cmd(
         bool,
         typer.Option(
             "--check",
-            help="Fail if any catalogued document has no ledger entry at its current bytes; "
+            help="Check inventory version coverage, including baseline entries; "
             "write nothing. Needs no source bytes.",
-        ),
-    ] = False,
-    baseline: Annotated[
-        bool,
-        typer.Option(
-            "--baseline",
-            help="Record every UNSCREENED document as `baseline` (published, no screen). "
-            "The one-time cutover step — never the way to land a new document.",
         ),
     ] = False,
     rel: Annotated[
@@ -424,12 +416,10 @@ def documents_pii_screen_cmd(
         typer.Option("--rel", help="Screen (or re-screen) only these documents-relative rels."),
     ] = None,
 ) -> None:
-    """Screen new source documents for citizen PII and record the result (2026-12-17 policy).
+    """Record privacy screening results without changing the publication policy.
 
-    Every document is public unless its `data/site/pii-screen.yaml` entry is `pii` or `unreadable`,
-    or it has no entry at its current sha256. This screens exactly those unscreened documents
-    (their bytes must be hydrated: `watermark documents hydrate`), so run it after
-    `watermark documents manifest` and before `watermark passages` / `watermark export`.
+    Hydrate missing sources before screening. Use --rel for targeted reviews,
+    including a first screen of an existing baseline inventory entry.
     """
     from datetime import date
 
@@ -452,16 +442,18 @@ def documents_pii_screen_cmd(
         pending = sorted(wanted & set(pending)) if check else sorted(wanted)
 
     if check:
-        console.print(f"{len(addresses)} document(s) catalogued · {len(pending)} unscreened")
+        console.print(
+            f"{len(addresses)} document(s) catalogued · {len(pending)} missing or stale records"
+        )
         if not pending:
-            console.print("[green]PII ledger current[/]")
+            console.print("[green]Inventory current. Publication requires separate review.[/]")
             return
         for r in pending[:50]:
             console.print(f"[red]unscreened[/] {r}")
         if len(pending) > 50:
             console.print(f"[dim]… and {len(pending) - 50} more[/]")
         console.print(
-            "\n[red]Unscreened documents are NOT published.[/] Hydrate them and run "
+            "\n[red]Missing or stale review records.[/] Hydrate them and run "
             "`watermark documents pii-screen`."
         )
         raise typer.Exit(1)
@@ -471,18 +463,12 @@ def documents_pii_screen_cmd(
     counts: dict[str, int] = {}
     for r in pending:
         if addresses[r] == ps.UNIDENTIFIED:
-            console.print(f"[red]unidentified[/] {r} — its bytes cannot be read; left unpublished")
+            console.print(f"[red]unidentified[/] {r} — its bytes cannot be read; left unreviewed")
             counts["unidentified"] = counts.get("unidentified", 0) + 1
-            continue
-        if baseline:
-            updates[r] = ps.entry_dict(addresses[r], None, today=today)
-            counts["baseline"] = counts.get("baseline", 0) + 1
             continue
         file_path = documents_dir / r
         if not file_path.is_file():
-            console.print(
-                f"[yellow]absent[/] {r} — hydrate it first; left unscreened (unpublished)"
-            )
+            console.print(f"[yellow]absent[/] {r} — hydrate it first; left unscreened")
             counts["absent"] = counts.get("absent", 0) + 1
             continue
         outcome = ps.screen_file(file_path, documents_dir=documents_dir)
@@ -502,7 +488,7 @@ def documents_pii_screen_cmd(
     ps.write_ledger(
         path,
         {
-            "policy": "publish-by-default; withhold a new document only on detected citizen PII",
+            "policy": "review-only",
             "tool_version": ps.TOOL_VERSION,
             "documents": merged,
         },

@@ -341,7 +341,7 @@ export function retrieve(units: AskUnit[], query: string, k = 6): Hit[] {
 // --- Hybrid retrieval: vector search + Reciprocal Rank Fusion (#329) ---------------
 
 /** Cosine similarity between two vectors; returns 0 when lengths differ or either is the zero vector. */
-export function cosineScore(a: ArrayLike<number>, b: ArrayLike<number>): number {
+export function cosineScore(a: number[], b: number[]): number {
   if (a.length !== b.length) return 0;
   let dot = 0;
   let na = 0;
@@ -358,8 +358,7 @@ export function cosineScore(a: ArrayLike<number>, b: ArrayLike<number>): number 
 /** An id + precomputed embedding vector from the ask-embeddings index (#329). */
 export interface EmbeddingEntry {
   id: string;
-  /** A plain array from a fixture or float feed; a Float32Array once decoded from the wire. */
-  embedding: ArrayLike<number>;
+  embedding: number[];
 }
 
 /**

@@ -122,13 +122,6 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * leaves ~9.8 MB, about one more promotion's cost at these sites' ~8-11 MB, so the next one after
  * that should again expect to raise it. A corpus, not chrome.
  *
- * **Raised 510 → 540 MB on 2026-12-27**, at 5,938 files / 521 MB, when publish-by-default landed.
- * What got bigger is Lima's static `/feeds/passages.json` fallback: 6 MB → 30 MB, served as shards
- * because one file would breach the 25 MiB cap (`~/lib/shardedFeed`). Production ranks passages in
- * D1 + Vectorize (`passagesD1.ts`), since the full set no longer fits a Worker isolate; the static
- * copy stays the dev/preview path. Dropping it from production builds is the lever if this budget
- * is needed back. ⚠️ The FILE budget has 62 files left, so the next promotion will trip that one.
- *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -140,7 +133,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 540 * 1024 * 1024;
+const SIZE_BUDGET = 510 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */

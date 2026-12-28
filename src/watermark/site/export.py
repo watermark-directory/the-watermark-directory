@@ -746,8 +746,7 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
     contact_items = contacts_mod.export_contacts(
         site_scoped_path(settings.data_dir / "site" / "contacts.yaml", settings.site, is_dir=False),
     )
-    # The public publish policy (#280): publish-by-default since 2026-12-17, gated by the
-    # citizen-PII ledger (data/site/pii-screen.yaml) and the explicit withhold list.
+    # The default-deny public allowlist (#280): exhibits + the committed allowlist rules.
     # Only *whole-file* exhibits auto-include their source; a page-sliced exhibit publishes
     # its derivative slice, not the full bundle behind it (#1301).
     allowlist = documents_mod.load_publish_allowlist(

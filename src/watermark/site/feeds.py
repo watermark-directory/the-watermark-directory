@@ -1553,7 +1553,7 @@ class DocumentItem(BaseModel):
     # the leading bytes), not from hand-authored metadata (epic #274 / #275).
     media_type: str  # MIME, e.g. application/pdf, image/jpeg, text/html
     render_class: RenderClass  # what the viewer dispatches on
-    # Cleared for *public* serving by the publish policy (#280, publish-by-default); dev/preview
+    # Cleared for *public* serving by the default-deny allowlist (#280); dev/preview
     # serve everything regardless. The /api/doc Function enforces the same flag.
     published: bool
     available: bool  # locally present (not an unresolved Git-LFS pointer)
@@ -2386,8 +2386,8 @@ class PassageItem(BaseModel):
     """One page-level passage from a *published* source PDF — a page-cited excerpt (#1589).
 
     The unit the ``search_passages`` MCP tool returns instead of a whole extracted record: one
-    relevant permit page shouldn't require pulling the full extraction. Scoped to the public publish
-    policy (#280; publish-by-default since 2026-12-17) so no non-published source text ships.
+    relevant permit page shouldn't require pulling the full extraction. Scoped to the default-deny
+    public-publish allowlist (#280) so no non-published source text ever ships in the bundle.
 
     ``document_id`` is the source document's ``DocumentItem.rel`` (path relative to
     ``data/documents``) — the join key to the ``documents`` feed and ``get_document``. ``text`` is

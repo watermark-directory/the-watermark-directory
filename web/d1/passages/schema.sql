@@ -1,5 +1,5 @@
--- The search_passages store in Cloudflare D1 (publish-by-default, 2026-12-17).
--- Written by `watermark passages-index` at the head of every load, so it is idempotent; read by
+-- The search_passages store in Cloudflare D1.
+-- Written by the local search pilot at the head of every load, so it is idempotent; read by
 -- web/functions/api/_lib/passagesD1.ts and by its tests, which run it on node:sqlite.
 --
 -- `passages` holds the rows; `passages_fts` is an FTS5 index over their title + text, kept as an

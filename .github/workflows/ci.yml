@@ -243,10 +243,8 @@ jobs:
       #     ingest — not here. Catching it here means R2 credentials in Actions; a separate decision.
       - name: Vault manifest check
         run: uv run watermark documents manifest --check
-      # PII-ledger gate (publish-by-default, 2026-12-17): every catalogued document must carry a
-      # `data/site/pii-screen.yaml` entry at its current sha256. Needs no bytes — it compares the
-      # vault record to the ledger. An unscreened document is already unpublished (fail-safe);
-      # this makes the gap loud instead of silent. Fix: hydrate, `watermark documents pii-screen`.
+      # Verify catalog coverage at current digests. Baseline rows record inventory only.
+      # The existing publication allowlist and withholds remain authoritative.
       - name: PII ledger check
         run: uv run watermark documents pii-screen --check
 

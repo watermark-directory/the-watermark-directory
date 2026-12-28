@@ -1,13 +1,5 @@
 # Document publication review — the pre-publication checklist
 
-> **Superseded as the publish gate on 2026-12-17.** The public surface is now
-> **publish-by-default**: every document is public unless it is a *new* document in which the
-> automated citizen-PII screen (`watermark documents pii-screen`) found PII or could not read a
-> page. See [`published-documents.README.md`](../../data/site/published-documents.README.md).
-> This checklist is now the **manual review behind a ledger `override`**: use it to release a
-> screen false positive, or to withhold a document the detectors missed. The text below
-> describes the earlier default-deny model and is kept for that method.
-
 The gate that keeps the public document surface **default-deny honest** (epic #274 / C2).
 The object store holds the entire corpus, and dev/preview serve all of it — but a source
 document becomes **public** only after this review passes and its rel is added to
@@ -86,3 +78,20 @@ documents:
   — the standing audit of what the corpus contains and what's missing.
 - The root `CLAUDE.md` "Data discipline" section — chain of custody and the
   "evidence, not a leak to redact" rule.
+
+## Screening evidence for the review
+
+Run `uv run watermark documents pii-screen --check` to check catalog coverage
+against recorded digests. CI runs this check without hydrating the vault. A passing
+check can include baseline entries that have never been screened.
+
+After recording a new or changed source in the vault manifest, hydrate the file and
+run `uv run watermark documents pii-screen --rel <collection/file>`. Use the same
+command to review a baseline entry. Inspect the source, OCR gaps and any derivatives
+privately. Record the decision and basis without copying matched personal data.
+
+The ledger in `data/site/pii-screen.yaml` is advisory. A clean result or a historical
+override cannot expand the cleared scope. A finding also cannot remove an existing
+download. Use the publication policy's withhold rules for active restrictions and
+review previously published copies separately. Each change to a cleared boundary
+requires an explicit policy review. Search indexing and deployment are separate decisions.

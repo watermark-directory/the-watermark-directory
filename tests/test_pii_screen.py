@@ -1,4 +1,4 @@
-"""The citizen-PII screen (publish-by-default, 2026-12-17): detectors, reader, ledger."""
+"""The citizen-PII screen: detectors, reader, ledger."""
 
 from __future__ import annotations
 
@@ -187,4 +187,23 @@ def test_a_sidecar_is_read_only_when_it_transcribes_these_bytes(tmp_path: Path) 
 
 def test_an_unidentified_file_is_never_cleared() -> None:
     ledger = ps.PiiLedger({"a/x.txt": ps.LedgerEntry(sha256=ps.UNIDENTIFIED, result="clean")})
-    assert not ledger.allows("a/x.txt", ps.UNIDENTIFIED)
+    assert ps.unscreened({"a/x.txt": ps.UNIDENTIFIED}, ledger) == ["a/x.txt"]
+
+
+def test_review_evidence_does_not_expand_publication(tmp_path: Path) -> None:
+    from watermark.site.documents import load_publish_allowlist
+
+    policy = tmp_path / "published-documents.yaml"
+    policy.write_text("documents: [docs/allowed.pdf]\nwithhold:\n  documents: [docs/blocked.pdf]\n")
+    entries = {
+        f"docs/{name}.pdf": {
+            "sha256": "a" * 64,
+            "result": result,
+            "override": {"result": "publish"},
+        }
+        for name, result in [("baseline", "baseline"), ("clean", "clean"), ("blocked", "pii")]
+    }
+    ps.write_ledger(tmp_path / "pii-screen.yaml", {"documents": entries})
+    scope = load_publish_allowlist(policy, exhibit_sources=["docs/blocked.pdf"])
+    assert scope.is_published("docs/allowed.pdf")
+    assert not any(scope.is_published(rel) for rel in entries)

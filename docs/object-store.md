@@ -21,12 +21,7 @@ the dev loop works. The pieces:
 - **`/api/doc/<rel>` Pages Function** — streams a file from R2 and enforces the public
   publish allowlist server-side. *(B2 / #278 — pairs with the C1 allowlist.)*
 
-## Exposure model
-
-> **Since 2026-12-17 the public policy is publish-by-default.** Every document is public except a
-> new one in which the citizen-PII screen found PII or could not read a page, and the explicit
-> `withhold:` entries. See `data/site/published-documents.README.md`. The default-deny wording
-> below is historical.
+## Exposure model (default-deny in public)
 
 The object store serves **every** file in dev/preview so the viewer works on the whole
 corpus. The **public** site stays a default-deny allowlist
