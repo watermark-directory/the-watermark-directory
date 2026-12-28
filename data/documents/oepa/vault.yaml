@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-27T21:12:23+00:00'
+  generated_at: '2026-12-28T22:15:48+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 409
-    bytes: 1954857334
-    distinct_addresses: 401
+    artifacts: 414
+    bytes: 2055432006
+    distinct_addresses: 406
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -1910,6 +1910,31 @@ artifacts:
 - rel: documents/oepa/west-union/edoc-4210457.pdf
   sha256: 51f46849f2acbd89367247660f6dda841ba0ad2deadea0f9a066c3034ba36d33
   bytes: 2068132
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4289705.pdf
+  sha256: 4dc85d398db133615a80c15872697b24e3ac1f6973147d2165049d13fe2ce4b4
+  bytes: 356478
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4289717.pdf
+  sha256: 9b0e012afbcda3d8425b5ea65c7b5255623f11d1f077c2944bc60435b4030a92
+  bytes: 98948367
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4289753.pdf
+  sha256: 2ec9875873dcf8a147ae1b2c9f5477fe794c46a830f14e18ae5d8829ff520a9e
+  bytes: 601896
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4332211.pdf
+  sha256: 43bb0d6b04cc2b72afe3158c16e4647d4ddfa79bad932e621ab575cf5a801ac1
+  bytes: 311501
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/west-union/edoc-4344164.pdf
+  sha256: f259d437609d1041e84ca03903435c0ec6fbbe34ca8c927dbfb2c9d85e454a50
+  bytes: 356430
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/west-union/edoc-4390366.pdf

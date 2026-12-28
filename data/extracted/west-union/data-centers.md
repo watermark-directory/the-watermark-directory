@@ -19,6 +19,10 @@ strong but unfiled **`[inference]`** — see "The evidentiary spine" below, whic
 this register. Nothing here should be read as Amazon having disclosed a megawatt figure; it has
 not.
 
+> **SUPERSEDED IN PART, 2026-12-28.** Amazon has now stated a figure. Its signed federal permit
+> application says the campus is designed to use the **1,300 MW** "available and deliverable" to it
+> `[verified]`. See "Phase B application read 2026-12-28" at the end.
+
 When this register was first written, nothing in it was in the BOSC corpus. That has since
 changed: the Water District's file (`data/documents/west-union/acrwd/`), the USACE emails, the
 Ohio EPA Buck Canyon file and, as of 2026-11-03, **the County's draft development agreement with
@@ -47,8 +51,9 @@ Urbana/Thor graph onto Adams County; there is no evidentiary link to any of them
 ## The evidentiary spine: three names, no instrument joins them
 
 > **UPDATED 2026-12-28.** Amazon Data Services now holds both state permits below, so the operator
-> is named on filed instruments. **No instrument names the operator and the load together**, and that
-> is still the central gap. See "Update 2026-12-28".
+> is named on filed instruments. One of Amazon's own filings, the Phase B application, now names
+> **both the operator and the 1,300 MW** `[verified]`. No filing names Amazon as the customer in AES
+> Ohio's PJM request. See "Phase B application read 2026-12-28".
 
 The central fact about this project's public record is that **no single filed instrument names
 both the operator and the load.** Three separate names appear across three separate instruments:
@@ -449,6 +454,10 @@ this register's central finding is precisely that no instrument joins the two. C
 `load_share=None`, and the demand-pressure command skips cleanly rather than sizing a fabricated
 campus. Fill it in as `PERMIT`/`DISCLOSURE` when an instrument names **both** operator and load.
 
+> **UPDATED 2026-12-28.** An instrument now names both, but it states electrical capacity delivered
+> to the campus, and this field holds IT load. The field is still `None`, pending a decision on how
+> to model it.
+
 Downstream, `readiness.inquiry` also rose **`seeded` → `live`**: with a facility on the record the
 study's `project` and `balance` chapters became substantive (9 of 15, against a threshold of 8,
 with the record-keyed `assembly` chapter substantive). The chapters that flipped `na` → `gap`
@@ -518,8 +527,8 @@ Any one of these reopens this register:
   is executed first, it says no County rule adopted after its Effective Date applies to the
   project without Amazon's consent. Township zoning is not a County rule.
 - The **Commissioners' vote on the development agreement**, or its execution.
-- Any instrument that **names both AWS and the 1,300 MW load**, which would convert this
-  register's central `[inference]` into a `[verified]` link.
+- ~~Any instrument that **names both AWS and the 1,300 MW load**~~ — **met 2026-12-28** by the Phase B
+  application. Still watched: an instrument naming Amazon as the PJM `Dayton-2026-001` customer.
 
 ## Sources
 
@@ -717,7 +726,8 @@ Manchester Elementary School, and written comments close **2027-03-09** `[verifi
 ⚠️ **Do not add eighteen to the twelve buildings in the NWP 39 verification.** An interim traffic
 study dated February 2026 counts 8 buildings (2,430,000 sq ft) in 2030 and 18 (6,325,000 sq ft) at
 build-out in 2035 `[reference]`. Its total equals the 18-building row, so eighteen may be the whole
-campus `[inference]`. The application's site plan is not held.
+campus `[inference]`. The application's site plan is not held. *Settled later the same day: eighteen
+is the whole campus. See the next section.*
 
 **The state approved the water main.** Ohio EPA approved the Ginger Ridge plans on 2026-07-10 as
 [DDAGW-7197](../oepa/west-union/edoc-4185790.epa.yaml) `[verified]`. The District's
@@ -738,6 +748,59 @@ The 2024 price matches the press figure in §1. The conveyance form gives the in
 "Development as data center". The deeds are not held, and the copy did not come from the Auditor, so
 none of this is `[verified]`.
 
-**What did not change.** The load is still `[open]`. No document read here states a megawatt figure.
+**What did not change.** None of these five documents states a megawatt figure. The Phase B
+application, read afterwards, does.
 
 The [leads board](../../site/west-union/leads.yaml) carries what is still owed.
+
+## Phase B application read 2026-12-28
+
+The state portal holds Amazon's application for 262922A1. The
+[package](../oepa/west-union/edoc-4289717.epa.yaml), the
+[resubmitted form](../oepa/west-union/edoc-4344164.epa.yaml), the
+[Corps notice](../oepa/west-union/edoc-4289753.epa.yaml) and Ohio EPA's
+[incomplete letter](../oepa/west-union/edoc-4332211.epa.yaml) are extracted. Page numbers below are
+PDF pages of the package unless another document is named.
+
+**Amazon states the power figure itself.** Block 19 of the Corps form (p. 49), signed for Amazon Data
+Services on 2026-09-02, says the facility "is designed to fully utilize the 1,300 Megawatts (MW) of
+electrical capacity available and deliverable to the campus" `[verified]`. That matches the top of
+AES Ohio's PJM ramp. That Amazon is the unnamed PJM customer is still an `[inference]`, now a much
+stronger one. The figure is site electrical capacity. It is not an IT load, a signed supply contract
+or a date.
+
+**Eighteen buildings is the whole campus.** The project "expanded from fifteen to eighteen data center
+buildings" after the nationwide permit (p. 5) `[verified]`. That permit describes twelve. The site
+plan prints a **625-acre** limit of disturbance (p. 57), against 535 acres on the stormwater notice
+`[verified]`.
+
+**Phase B would fill 5,054 linear feet of stream and no wetland** (Table 6, p. 20) `[verified]`:
+
+| Stream | Fill (ft) | On site (ft) |
+|---|---|---|
+| Opossum Hollow | 3,250 | 4,042 |
+| Stream 20 | 1,499 | 1,499 |
+| Carter Hollow, perennial reach | 250 | 2,704 |
+| Elk Run, perennial reach | 55 | 738 |
+
+⚠️ With Phase A the total is **6,847 feet**, not 6,947. A 100-foot piece of Carter Hollow moved from
+Phase A to Phase B (p. 19). The application counts four streams. Ohio EPA's notice says five, perhaps
+because the form lists Stream 20 in two rows `[inference]`.
+
+**The rejected smaller layout would fill 305 feet.** Amazon says it would deliver 65% of capacity,
+leave about 8,300,000 cubic yards of soil to haul away and add 70 months (pp. 20-21). These are the
+applicant's claims `[verified]` as claims only. The pages read give no cost figures for them.
+
+**Mitigation would go to another watershed.** Amazon proposes 10,044 credits from the Dieckbrader bank
+in the Little Miami watershed (p. 25) `[verified]`. On 2026-11-09 Ohio EPA asked why that is better
+than options inside the Ohio Brush-Whiteoak watershed. The nationwide permit for Phase A records 4,281
+feet of credits reserved from The Nature Conservancy's program **inside** that watershed (p. 627,
+condition 10). The Corps' later notice says those 4,281 credits came from Dieckbrader. No document
+read explains the change `[open]`.
+
+**Still missing.** The form lists Amazon's reply to the incomplete letter and a credit reservation
+letter. The portal served neither on 2026-12-28. The credit agreement in the package is unsigned
+(p. 758).
+
+**What did not change.** The stage is still `confirmed`. Block 24 of the Corps form answers "No" to
+whether any work was complete as of 2026-09-02.

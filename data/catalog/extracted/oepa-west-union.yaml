@@ -33,6 +33,18 @@ storage:
 - relpath: extracted/oepa/west-union/edoc-4390366.epa.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/oepa/west-union/edoc-4289717.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/edoc-4289753.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/edoc-4332211.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/edoc-4344164.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
 - relpath: extracted/oepa/west-union/edoc-4413867.epa.yaml
   media_type: application/x-yaml
   lfs: false
@@ -86,6 +98,11 @@ notes: >-
   construction stormwater coverage (edoc-4414521) passed to Amazon Data Services in November 2026.
   Amazon's Section 401 application 262922A1 is administratively complete (edoc-4413867). Ohio EPA
   approved the Ginger Ridge water main, DDAGW-7197 (edoc-4185790; application edoc-4185792).
+
+  Also added 2026-12-28: the Phase B application itself. The package (edoc-4289717, a partial read of
+  759 pages) states 1,300 MW of site electrical capacity, eighteen buildings and 5,054 linear feet of
+  stream fill. The resubmitted form (edoc-4344164), the Corps notice (edoc-4289753) and Ohio EPA's
+  incomplete letter (edoc-4332211) are read in full.
 
   ---
   ALSO IN STORAGE, and a different instrument entirely: **NPDES permit 0PC00019*KD** (application

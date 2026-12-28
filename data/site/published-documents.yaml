@@ -844,6 +844,11 @@ withhold:
     - oepa/west-union/edoc-4399376.pdf
     - oepa/west-union/edoc-4459140.pdf
     - oepa/west-union/edoc-4463820.pdf
+    # The Buck Canyon Phase B application package (759 pages, 2026-12-28). Block 25 of the signed
+    # Corps form (PDF p. 50) gives two adjoining owners' street addresses, and one may be a home. It
+    # also carries signature images. Every page outside the delineation report was rendered.
+    # review: PENDING — withheld by default until the operator confirms or reverses.
+    - oepa/west-union/edoc-4289717.pdf
     - west-union/community/ACRWD Water Service Agreement Draft.pdf
     - west-union/community/Info pertaining to 183-00-00-079.000.pdf
     - west-union/community/Land Acquistion and Easement Agreement.pdf

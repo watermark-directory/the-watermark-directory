@@ -1,0 +1,34 @@
+doc_id: edoc-4289753-2ec98758
+source_path: data/documents/oepa/west-union/edoc-4289753.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+image_pages_read: [0, 1, 2, 6, 7, 8]
+dpi: 100
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "The applicant is requesting a DA permit to permanently discharge dredged and/or fill material into 1.409 acres of waters of the United States (0.06 acre of two [2] PEM wetlands and 6,847 linear feet [1.349 acres] of six [6] streams"
+action:
+  confidence: high
+  warnings:
+  - >-
+    The 6,847 linear feet is Phases A and B together. Phase B alone is 5,054.
+  - >-
+    The Corps says the notice rests on the applicant's information, which it had not verified, apart
+    from the extent of the waters.
+  agency: U.S. Army Corps of Engineers, Huntington District
+  program: Section 404 individual permit
+  permit_no: LRH-2025-00457-OHR-Elk Run
+  action: public notice
+  action_date: '2026-09-24'
+  expiration_date: '2026-10-24'
+  applicant: Amazon Data Services, Inc.
+  applicant_address: 1812 Boren Avenue, Seattle, WA 98101
+  contact_name: Robert Truedinger
+  project_name: Buck Canyon Data Center Project
+  site_address: East of Ginger Ridge Road and north of U.S. Route 52, Sprigg Township, OH
+  affected_resource: six streams and two wetlands, Phases A and B combined
+  note: >-
+    [verified] `expiration_date` is the end of the federal comment period. Phase A included 350 acres
+    of tree clearing and Phase B would add 105.
