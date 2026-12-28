@@ -245,7 +245,15 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
   study: {
     label: "The impact study",
     slash: true,
-    children: { [PARAM]: { label: humanize, fromTitle: true } },
+    children: {
+      // A second campus's study (#1837). `f` is a namespace with no landing.
+      f: {
+        label: "The impact study",
+        leafOnly: true,
+        children: { [PARAM]: { label: humanize, slash: true, fromTitle: true } },
+      },
+      [PARAM]: { label: humanize, fromTitle: true },
+    },
   },
   submit: { label: "Submit a tip or correction" },
   timeline: { label: "Timeline" },

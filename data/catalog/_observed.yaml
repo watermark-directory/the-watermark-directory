@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-27T21:00:17.642451+00:00'
+reconciled_at: '2026-12-28T15:41:18.459382+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -429,9 +429,9 @@ entries:
     site_scope: lima-legacy
   allen-boe-source-pdf:
     exists: true
-    sha256: null
+    sha256: 910ad6ff5d76b85d61044abdae221124c497b8b162c9b2b52228035062985c7d
     size_bytes: 5720421
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 17
     missing: []
     asof: null
@@ -484,8 +484,8 @@ entries:
     site_scope: lima-legacy
   bosc-site-footprint:
     exists: true
-    sha256: 5ecf811a2145f4fcd60c284df6c4bedde0ffe26e805ebb1599e1cfdfdb06e297
-    size_bytes: 148644
+    sha256: 2694ce09f93616b8869ea80909b257ac0343f7897b1e8fd524de45b15dd8647d
+    size_bytes: 149152
     lfs_materialized: true
     file_count: 11
     missing: []
@@ -586,8 +586,8 @@ entries:
         standing: uncheckable
       wilmington:
         exists: true
-        sha256: 7a3e3b397c56bfd5fe25847298e3a042a415cc57b08fec8d06280d6473edaa4e
-        size_bytes: 21378
+        sha256: b9f3265d31db25d7ecec86e0027f784b5c341a2a3999641841c9f391ce47efd9
+        size_bytes: 21886
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -716,8 +716,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 83c564551a86dc8b110936b5492ef86d67afedf8db597d6895d922c83341bfa3
-    size_bytes: 929330
+    sha256: 988682aaa826aec4fb692449b53084543419c394512b42a27aac5adac9155a6e
+    size_bytes: 933512
     lfs_materialized: true
     file_count: 38
     missing: []
@@ -1034,8 +1034,8 @@ entries:
         standing: uncheckable
       wilmington:
         exists: true
-        sha256: b916bb7a22ad183998c6560850efc3a2f64f934717ecd186acb329ab1a09dc52
-        size_bytes: 43162
+        sha256: 3d666fd318e1e4c0f2066364ee4ac0427f80ac0b7fe3ae79a0b0e61580e047e9
+        size_bytes: 47344
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1389,8 +1389,8 @@ entries:
     site_scope: site:west-union
   data-centers-wilmington:
     exists: true
-    sha256: b916bb7a22ad183998c6560850efc3a2f64f934717ecd186acb329ab1a09dc52
-    size_bytes: 43162
+    sha256: 3d666fd318e1e4c0f2066364ee4ac0427f80ac0b7fe3ae79a0b0e61580e047e9
+    size_bytes: 47344
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -4058,9 +4058,9 @@ entries:
         standing: uncheckable
   hydrology-ohio-principal-streams:
     exists: true
-    sha256: null
+    sha256: 6cdbc7b5096a17dfd9d003c9e8f0baa77aabb5baafe048a9fb8713eeafb91a8e
     size_bytes: 7337655
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 1
     missing: []
     asof: null
@@ -4329,8 +4329,8 @@ entries:
     site_scope: lima-legacy
   legal-datacenter-ballot-2026-11:
     exists: true
-    sha256: 4c39136c545b04e75c074afef2860dadf381b77a96106a4434b1a4cc3c6059cd
-    size_bytes: 63227
+    sha256: 353c9d838abc90bcacffba3f599448aab3e2f3bf212fb955e46bc40f5874130b
+    size_bytes: 64465
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -4790,9 +4790,9 @@ entries:
     site_scope: state:OH
   odd-tca-minutes:
     exists: true
-    sha256: null
+    sha256: b0a63ca19ddcb264175bbbd47438a7e77012316a0fe4c1700a0e45a2b6f1725d
     size_bytes: 1188175
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 6
     missing: []
     asof: null
@@ -4801,9 +4801,9 @@ entries:
     site_scope: state:OH
   odot-driveohio-cv-av:
     exists: true
-    sha256: null
+    sha256: d7088c0406bca54be57d6a3f4e9dbc867936645d78f4a7c928977d08a8d5059e
     size_bytes: 519135
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 1
     missing: []
     asof: null
@@ -7060,9 +7060,9 @@ entries:
     site_scope: site:shalersville
   subdivisions-sidney:
     exists: true
-    sha256: null
+    sha256: edfeff3d83f15689ea4fff5cb7769860b531af5817f3ee46196aad54e77b6220
     size_bytes: 315488
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 4
     missing: []
     asof: null
@@ -7137,9 +7137,9 @@ entries:
     site_scope: site:youngstown
   thermal:
     exists: true
-    sha256: null
+    sha256: 914f2576686459704ce56c416e57f6ebe1f1770fc24f4660fcdc4508da790c88
     size_bytes: 26861427
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 1
     missing: []
     asof: null
@@ -7268,9 +7268,9 @@ entries:
         standing: uncheckable
   usgs-published-low-flow:
     exists: true
-    sha256: null
+    sha256: 833a49530a8eefca62bb5a7b7724686306d7e913fd2e3491232a02a64e135c80
     size_bytes: 16615586
-    lfs_materialized: false
+    lfs_materialized: true
     file_count: 5
     missing: []
     asof: null

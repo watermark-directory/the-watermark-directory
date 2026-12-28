@@ -13,6 +13,7 @@ import {
   studyBaseline,
   studyChapterModel,
   studyModules,
+  studySiblings,
   studyStatusSummary,
   studyToc,
 } from "./study";
@@ -70,6 +71,46 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
       // sneaks a function or undefined-holed object in breaks the seam.
       expect(JSON.parse(JSON.stringify(m))).toEqual(m);
     }
+  });
+
+  // A second campus (#1837): the site-level screens describe the primary, so none may reach it.
+  it("a second campus's study answers for itself and carries nothing sized for the primary", () => {
+    const pairs = bundled.flatMap((slug) => studySiblings(slug).map((f) => [slug, f.key] as const));
+    // Stuart and Killen, West Union's retired stations, are on the record and get no study.
+    expect(pairs).toEqual([["wilmington", "ardent-tac-corridor"]]);
+    for (const [slug, key] of pairs) {
+      const labels = STUDY_CHAPTERS.flatMap((def) => {
+        const m = studyChapterModel(def.id, slug, key);
+        const where = `${slug}/${key}/${def.id}`;
+        expect(m.facilityKey, where).toBe(key);
+        expect(m.status, where).not.toBe("na");
+        if (m.status === "gap") expect(m.gaps.length, where).toBeGreaterThan(0);
+        for (const g of m.gaps) {
+          expect(g.missingRecord, `${where}: gap copy must be a noun phrase`).not.toMatch(/^no /i);
+          // The curated leads were reviewed against the main project.
+          expect(g.leadIds ?? [], where).toEqual([]);
+        }
+        expect(studyModules(slug, def.id, key), where).toEqual([]);
+        return m.stats.map((s) => s.label);
+      });
+      expect(labels.sort()).toEqual([
+        "Cooling",
+        "County employment",
+        "County-benchmark utility",
+        "Legislative instruments",
+      ]);
+      expect(studyStatusSummary(slug, key).total).toBe(STUDY_CHAPTERS.length);
+      for (const ch of studyToc(slug, key).flatMap((p) => p.chapters)) {
+        expect(ch.href).toBe(`/network/${slug}/study/f/${key}/#${ch.def.id}`);
+      }
+    }
+  });
+
+  it("refuses to compose a study for a facility that has none", () => {
+    expect(() => studyChapterModel("water-supply", "west-union", "killen-station")).toThrow(/no study/);
+    // The primary's own key is the site's study, not a second one.
+    const key = resolveStudyFacility("wilmington")?.key;
+    expect(studyChapterModel("power", "wilmington", key)).toEqual(studyChapterModel("power", "wilmington"));
   });
 
   // Local assessments (`watermark.site.study_modules`) — the same grammar as a chapter, plus

@@ -32,7 +32,7 @@ One `ImpactStudyItem` per chapter:
 | field | meaning |
 |---|---|
 | `chapter` | the study chapter id (`water-supply`, `fiscal`, …) |
-| `facility_key` | the resolved primary campus (`null` for a facility-less site-level study) |
+| `facility_key` | the resolved primary campus (`null` for a facility-less site-level study), or a further campus (§8) |
 | `lead_ids` | the chapter-level curated gap → lead joins (the annex "residual asks") |
 | `model` | the chapter's plain-JSON model, serialized with the frontend's own camelCase keys |
 
@@ -303,14 +303,44 @@ It is `partial` by scope: it counts deals, and reads no figure for the tax they 
 Every project-dependent chapter but `balance` now has a baseline. `balance` synthesizes the
 screens and has no state of its own; a test keeps a baseline off it.
 
-## 8. What deliberately did not change
+## 8. A second campus (contract 2.30.0)
+
+A place can hold more than one live data center. Wilmington has two: the Cosler Farm campus and
+the Ardent/TAC corridor. The site's own fifteen rows come first in the feed. Each further live
+data center then gets fifteen rows of its own, keyed by its `facility_key` (#1837). A reader
+matches the pair and never indexes the feed by `chapter` alone.
+
+**The sizing models still run on the primary alone.** The water scenarios, the load share, the
+dispersion runs, the drawdown screen and the flood overlay are site-level feeds that describe the
+primary campus. A second campus's chapters therefore take a separate path
+(`_sibling_chapter`, `siblingChapter` in `study.ts`) and read two things only:
+
+- its own `facility` row. `it_load_grounding` grades the load alone, so a documented cooling method
+  never passes an estimated load off as a filed one. A stated intake (`makeup_mgd`) is shown with its
+  citation and makes the water chapter `partial`, because no screen has been run on it;
+- facts about the place, labelled as the place's: county employment, the utility as a county
+  benchmark, and the count of the place's land and legislative instruments, which says it is not
+  sorted by project.
+
+Everything else is a `gap`. Its wording says what the record *ties to this project*, never that a
+document does not exist, because the site may hold one nobody has attributed.
+
+- **No leads, local assessments or baselines ride these rows.** The first two were reviewed
+  against the main project. The baseline is the place's, and it ships once.
+- **The `inquiry` domain reads the site's own rows only**, so a second campus's gaps cannot lower
+  it.
+- **An ended project, a mill or an installation beside a campus gets no study**, and `study.ts`
+  refuses to compose one for its key.
+
+Its page is `/study/f/<facility-key>/`, one page with a chapter per anchor. Running the models
+per facility is the rest of #1837, and waits for a second campus that discloses a load.
+
+## 9. What deliberately did not change
 
 - **No readiness coupling.** The study never locks; the projector consults the facility
   domain state only for the probes the frontend already ran (`facilityState`,
   `facilityLoadAvailable`), computed from the same `domain_states` inputs the manifest block
   gets — the shipped verdicts and the manifest readiness can never disagree.
-- **No multi-facility rows.** The primary campus only; the key is threaded so a second
-  campus later gets its own rows without a schema change.
 - **No prose.** Narrative stays in the per-site MDX slots (`web/src/content/study/`); the
   feed carries data.
 - **No catalog atom.** A pure projection over already-catalogued sources introduces no new

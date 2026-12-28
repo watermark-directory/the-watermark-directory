@@ -1,0 +1,160 @@
+---
+/**
+ * A second campus's impact study (#1837), at `/study/f/<facility-key>/`.
+ *
+ * One page, not fifteen. The sizing models run on a site's primary campus alone, so most of these
+ * chapters are a stated gap, and fifteen near-empty pages would hide that. Each chapter is an
+ * anchor (`studyHref(slug, chapter, key)`).
+ *
+ * It renders the chapter MODEL and nothing else. The bespoke chapter sections the site's own study
+ * mounts read site-level feeds, which describe the primary campus; mounting one here would print
+ * the primary's water or load under this project's name.
+ */
+import Base from "~/layouts/Base.astro";
+import FigureStat from "~/components/FigureStat.astro";
+import ReaderText from "~/components/ReaderText.astro";
+import StudyGap from "~/components/study/StudyGap.astro";
+import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
+import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
+import { facilityFindings } from "@watermark/core/homeFindings";
+import { withSite } from "@watermark/core/site";
+import { FACILITY_STATUS_META, siteForSlug, withSitePaths } from "@watermark/core/sites";
+import {
+  readerChapterModel,
+  resolveStudyFacility,
+  studyChapterModel,
+  studySiblings,
+  studyStatusSummary,
+  studyToc,
+} from "@watermark/core/study";
+
+export function getStaticPaths() {
+  return withSitePaths((slug) =>
+    studySiblings(slug).map((f) => ({ params: { facility: f.key }, props: { facilityKey: f.key } })),
+  );
+}
+
+const { slug, facilityKey } = Astro.props as { slug: string; facilityKey: string };
+const place = siteForSlug(slug)?.place ?? slug;
+const facility = facilityFindings(slug).find((f) => f.key === facilityKey)!;
+const stage = FACILITY_STATUS_META[facility.status];
+const primary = resolveStudyFacility(slug);
+const toc = studyToc(slug, facilityKey);
+const summary = studyStatusSummary(slug, facilityKey);
+const pad = (n: number): string => String(n).padStart(2, "0");
+
+// Front matter and annex say nothing per project: the method is the site study's, and every gap is
+// already on this page. They keep their place in the strip and get one line here.
+const POINTERS: Record<string, { text: string; href?: string; link?: string }> = {
+  method: { text: "The method is the same for every project here.", href: "/study/method", link: "Read it" },
+  missing: { text: "Every gap in this study is stated in its own chapter on this page." },
+};
+---
+
+<Base
+  title={`${facility.name}: the impact study`}
+  section="study"
+  trailLeaf={facility.name}
+  description={`What the public record can and cannot answer about ${facility.name} at ${place}.`}
+>
+  <article class="facstudy">
+    <header>
+      <div class="facstudy-eyebrow">The impact study · {place}</div>
+      <h1 class="facstudy-h1">{facility.name}</h1>
+      <p class="facstudy-dek">
+        This project has its own study because it is separate from
+        {primary ? <> {primary.name}, <a href={withSite("/study/")}>the main project studied here</a></> : <> the <a href={withSite("/study/")}>study of the place</a></>}.
+        No water, heat, air or grid figure from that study is repeated here, because none of them was worked out for this project.
+      </p>
+      <p class="facstudy-facts">
+        <span class="facstudy-stage" style={`color:${stage.color};background:${stage.bg}`}>{stage.label}</span>
+        <span>Operator: {facility.operator ?? "not on the record"}</span>
+        <span>End use: {facility.endUse ?? "not on the record"}</span>
+      </p>
+      {facility.about && <p class="facstudy-about"><ReaderText text={facility.about} /></p>}
+      {
+        facility.sources.length > 0 && (
+          <details class="facstudy-source">
+            <summary>Where these facts come from</summary>
+            {facility.sources.map((s) => (
+              <p>
+                {s.label}: <ReaderText text={s.text} />{" "}
+                {s.links.map((l) => <a href={withSite(l.href)}>{l.label} →</a>)}
+              </p>
+            ))}
+          </details>
+        )
+      }
+      <p class="facstudy-count">
+        {summary.data} of {summary.total} chapters on the record · {summary.partial} partial ·{" "}
+        {summary.gap} {summary.gap === 1 ? "gap" : "gaps"} named
+      </p>
+      <StudyVerdictStrip toc={toc} />
+    </header>
+
+    {
+      toc.map(({ part, chapters }) => (
+        <section class="facstudy-part">
+          <h2 class="facstudy-parth">Part {part.num} · {part.title}</h2>
+          {chapters.map((ch) => {
+            const model = readerChapterModel(studyChapterModel(ch.def.id, slug, facilityKey));
+            const pointer = POINTERS[ch.def.id];
+            // A gap panel states its reason verbatim, so the chip above it does not repeat it.
+            const reasons = model.status === "gap" ? [] : model.statusReasons;
+            return (
+              <section class="facstudy-ch" id={ch.def.id}>
+                <h3 class="facstudy-chh"><span class="facstudy-num">{pad(ch.num)}</span> {ch.def.title}</h3>
+                {pointer ? (
+                  <p class="facstudy-pointer">
+                    {pointer.text}{" "}
+                    {pointer.href && <a href={withSite(pointer.href)}>{pointer.link} →</a>}
+                  </p>
+                ) : (
+                  <>
+                    <StudyStatusChip status={model.status} reasons={reasons} />
+                    {model.stats.length > 0 && (
+                      <div class="facstudy-stats">{model.stats.map((s) => <FigureStat stat={s} />)}</div>
+                    )}
+                    {model.gaps.map((gap) => <StudyGap gap={gap} inventory={false} />)}
+                    {model.caveats.length > 0 && (
+                      <ul class="facstudy-caveats">{model.caveats.map((c) => <li>{c}</li>)}</ul>
+                    )}
+                  </>
+                )}
+              </section>
+            );
+          })}
+        </section>
+      ))
+    }
+  </article>
+</Base>
+
+<style>
+  .facstudy { max-width: 860px; }
+  .facstudy-eyebrow, .facstudy-parth {
+    font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); font-weight: 700;
+    letter-spacing: 0.8px; text-transform: uppercase; color: var(--bosc-muted);
+  }
+  .facstudy-h1 { font-size: 2.1rem; font-weight: 800; letter-spacing: -0.6px; line-height: 1.08; margin: 0.6rem 0 0; }
+  .facstudy-dek { font-size: var(--fs-body-rel); line-height: 1.6; max-width: 640px; margin: 0.9rem 0 0; }
+  .facstudy-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; font-size: var(--fs-sm-rel); margin: 1.1rem 0 0; }
+  .facstudy-about { font-size: var(--fs-sm-rel); line-height: 1.55; max-width: 640px; margin: 0.7rem 0 0; }
+  .facstudy-stage {
+    font-family: var(--bosc-mono); font-size: var(--fs-micro-rel); font-weight: 700;
+    text-transform: uppercase; border: 1px solid var(--bosc-rule); padding: 2px 8px;
+  }
+  .facstudy-source { font-size: var(--fs-sm-rel); margin: 0.8rem 0 0; max-width: 640px; }
+  .facstudy-source summary { cursor: pointer; color: var(--bosc-muted); font-weight: 700; }
+  .facstudy-source p { line-height: 1.5; overflow-wrap: anywhere; margin: 0.5rem 0; }
+  .facstudy-count { font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); color: var(--bosc-muted); margin: 1rem 0 0; }
+  .facstudy-part { border-top: 2px solid var(--bosc-ink); margin-top: 2.4rem; padding-top: 0.8rem; }
+  .facstudy-parth { margin: 0; }
+  .facstudy-ch { scroll-margin-top: 5rem; padding: 1.2rem 0; }
+  .facstudy-ch + .facstudy-ch { border-top: 1px solid var(--bosc-rule); }
+  .facstudy-chh { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.2px; margin: 0 0 0.5rem; }
+  .facstudy-num { font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); font-weight: 400; color: var(--bosc-faint); }
+  .facstudy-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; margin: 1rem 0; }
+  .facstudy-pointer, .facstudy-caveats { font-size: var(--fs-sm-rel); line-height: 1.55; color: var(--bosc-muted); margin: 0.6rem 0 0; }
+  .facstudy-caveats { padding-left: 1.1rem; }
+</style>

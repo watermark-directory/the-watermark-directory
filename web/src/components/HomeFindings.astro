@@ -8,6 +8,7 @@
  */
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import HomeFigures from "~/components/HomeFigures.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { facilityFindings, placeFindings } from "@watermark/core/homeFindings";
 import { withBase, withSite } from "@watermark/core/site";
 import { FACILITY_STATUS_META } from "@watermark/core/sites";
@@ -39,6 +40,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
             </span>
             {reached && <span class="hf-reached">got as far as: {reached.label.toLowerCase()}</span>}
           </header>
+          {f.about && <p class="hf-about"><ReaderText text={f.about} /></p>}
           <dl class="hf-facts">
             <div>
               <dt>Operator</dt>
@@ -147,6 +149,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
     font-size: var(--fs-micro); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--bosc-muted);
   }
   .hf-facts dd { margin: 2px 0 0; font-size: var(--fs-sm); line-height: 1.45; }
+  .hf-about { font-size: var(--fs-sm); line-height: 1.5; margin: 12px 0 0; max-width: 62ch; }
   .hf-note { font-size: var(--fs-sm); line-height: 1.5; color: var(--bosc-muted); margin: 12px 0 0; max-width: 62ch; }
   .hf-sources { margin: 16px 0 0; font-size: var(--fs-sm); }
   .hf-sources summary { cursor: pointer; font-size: var(--fs-caption); font-weight: 700; color: var(--bosc-muted); }

@@ -3,7 +3,9 @@ meta:
     City of Wilmington (Clinton County, Ohio) council legislation files on the Amazon Data
     Services, Inc. "Cosler Farm" campus (Ohio EPA campus code CMH165): two signed ordinances, the
     packet texts of one pending ordinance and one tabled resolution, a County Auditor's letter,
-    and two sets of council minutes.
+    and two sets of council minutes. Added 2026-12-28 (#1471): the packet texts of the four
+    Ardent/TAC corridor rezonings (O-26-04 to O-26-07) and of the Cosler Farm re-enactment
+    (O-26-41), the draft minutes of the 2026-02-19 votes, and the 2026-12-03 agenda.
   site_relation: >-
     Wilmington is the host city of the `wilmington` site. The `wilmington/` collection is the site
     attribution (#1405).
@@ -21,7 +23,8 @@ meta:
   retrieved: '2026-12-23'
   source: >-
     The City of Wilmington's public Google Drive legislation folders, fetched 2026-12-23 by Drive
-    file id (`https://drive.google.com/uc?export=download&id=<id>`). The folder each file sat in,
+    file id (`https://drive.google.com/uc?export=download&id=<id>`), and on 2026-12-28 for the seven
+    files whose `fetched_at` says so. The folder each file sat in,
     and the absence of O-25-73 from the signed and the failed/tabled/withdrawn folders, are per
     the City's Drive folder index as read that day; no file here prints its own folder.
   content_verified: >-
@@ -270,3 +273,149 @@ documents:
   status_note: >-
     Signed by the President of Council and the Clerk (p. 4). `signed` describes these minutes,
     not O-25-73, which they show only at first reading. Image-only scan.
+- filename: packet-2026-02-19/O-26-04 Rezoning- SR 730 LT Land Development.docx
+  canonical: 2026-02-19-wilmington-o-26-04-rezoning-lt-land-development-packet-text.docx
+  date: null
+  date_note: >-
+    No adoption date: "ADOPTED this ____ day of ____, 2026" is blank. The text recites a
+    Planning Commission review on 2025-12-02 and a public hearing on 2026-01-15.
+  drive_file_id: 1bMcNusWT6AkjbuiaH-3hkEI4Rz6Ys_rX
+  drive_folder: 2026-02-19 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1bMcNusWT6AkjbuiaH-3hkEI4Rz6Ys_rX
+  sha256: 192ec616421770c917a51a566308eeb1908ff949376fe8a381736e2c62b3d92b
+  bytes: 9864
+  pages: null
+  fetched_at: '2026-12-28T13:52:01Z'
+  cites: >-
+    Petitioner LT Land Development, LLC; 119.373 acres on SR 730; parcel 270131102000100; RR
+    (Rural Residential) to LI (Light Industrial). Section 1 prints the parcel number one digit
+    short.
+  status: proposed
+  status_note: >-
+    Packet text with the passage date and every signature blank. Passage is shown by the
+    2026-02-19 minutes, not by this file. Rejected by referendum on 2026-11-03
+    (../elections/20261103results.pdf).
+- filename: packet-2026-02-19/O-26-05 Rezoning- 1957 SR 730 Thompson.docx
+  canonical: 2026-02-19-wilmington-o-26-05-rezoning-thompson-packet-text.docx
+  date: null
+  date_note: >-
+    No adoption date: "ADOPTED this ____ day of ____, 2026" is blank. The text recites a
+    Planning Commission review on 2025-12-02 and a public hearing on 2026-01-15.
+  drive_file_id: 1rVxcSdvmiAZZHnRod-eh0ZyLAtiK3cYf
+  drive_folder: 2026-02-19 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1rVxcSdvmiAZZHnRod-eh0ZyLAtiK3cYf
+  sha256: 793327b1ad62f84beed4b11321dd4ff6d09f692f36b8ae4bf7de5869b8b9e68f
+  bytes: 9860
+  pages: null
+  fetched_at: '2026-12-28T13:52:01Z'
+  cites: >-
+    Petitioner Matthew Thompson; 65.29 acres at 1957 SR 730; RR to LI. The parcel number is
+    printed 27013301000000, one digit short of the staff report's 270130301000000.
+  status: proposed
+  status_note: >-
+    Packet text with the passage date and every signature blank. Passage is shown by the
+    2026-02-19 minutes, not by this file. Rejected by referendum on 2026-11-03
+    (../elections/20261103results.pdf).
+- filename: packet-2026-02-19/O-26-06 Rezoning- McGuinn Rd RLRoberts II.docx
+  canonical: 2026-02-19-wilmington-o-26-06-rezoning-roberts-packet-text.docx
+  date: null
+  date_note: >-
+    No adoption date: "ADOPTED this ____ day of ____, 2026" is blank. The text recites a
+    Planning Commission review on 2025-12-02 and a public hearing on 2026-01-15.
+  drive_file_id: 1ZFWIIh1R0XTsG48eTMSOdS4-Ni9lCWEm
+  drive_folder: 2026-02-19 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1ZFWIIh1R0XTsG48eTMSOdS4-Ni9lCWEm
+  sha256: 443ad4564d51c8de9c77580dccc6fff867cfd6cd797570e6003f687acf70b1f4
+  bytes: 9881
+  pages: null
+  fetched_at: '2026-12-28T13:52:01Z'
+  cites: >-
+    Petitioner June 11 2021 Ralph Larry Roberts II FT, as printed (the auditor's record has
+    2001); 191.12 acres on McGuinn Road; parcel 270130501000000; RR to LI. The recital calls the
+    land "Rombach Avenue"; the title says McGuinn Road.
+  status: proposed
+  status_note: >-
+    Packet text with the passage date and every signature blank. Passage is shown by the
+    2026-02-19 minutes, not by this file. Rejected by referendum on 2026-11-03
+    (../elections/20261103results.pdf).
+- filename: packet-2026-02-19/O-26-07 Rezoning- US 68 South- Webb.docx
+  canonical: 2026-02-19-wilmington-o-26-07-rezoning-webb-packet-text.docx
+  date: null
+  date_note: >-
+    No adoption date: "ADOPTED this ____ day of ____, 2026" is blank. The text recites a
+    Planning Commission review on 2025-12-02 and a public hearing on 2026-01-15.
+  drive_file_id: 1Zdk6dD9XyowwhYn9rsGS-mNNnJD9VmuC
+  drive_folder: 2026-02-19 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1Zdk6dD9XyowwhYn9rsGS-mNNnJD9VmuC
+  sha256: 827645cd1facef79057921dc9bbf902b830d48c627229aee4f30c914ce88f499
+  bytes: 9861
+  pages: null
+  fetched_at: '2026-12-28T13:52:01Z'
+  cites: >-
+    Petitioner Jack L. Webb, Trustee; 170.11 acres on US 68 South; RR to LI. The parcel number
+    is printed 2701305401000000, one digit too long.
+  status: proposed
+  status_note: >-
+    Packet text with the passage date and every signature blank. Passage is shown by the
+    2026-02-19 minutes, not by this file. Rejected by referendum on 2026-11-03
+    (../elections/20261103results.pdf).
+- filename: packet-2026-03-05/2026-02-19 City Council Minutes.docx
+  canonical: 2026-02-19-wilmington-city-council-minutes-draft.docx
+  date: '2026-02-19'
+  date_note: >-
+    Header "February 19, 2026"; body "met in regular session on Thursday, February 19, 2026".
+  drive_file_id: 1v4B3xI9jrILD-x0ZcjZJWV_kktnF6KKy
+  drive_folder: 2026-03-05 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1v4B3xI9jrILD-x0ZcjZJWV_kktnF6KKy
+  sha256: 1c09056f12839fec2274368a6f1f1af407ff5081e82f44ee31bdcffb15419430
+  bytes: 20876
+  pages: null
+  fetched_at: '2026-12-28T13:52:01Z'
+  cites: >-
+    Third readings and roll calls on O-26-04, O-26-05, O-26-06 and O-26-07. Each passed 5-2
+    (Wells, Earley, Knowles, Gherman and Tolliver aye; Schlabach and Snarr no).
+  status: proposed
+  status_note: >-
+    DRAFT minutes: the President's and Clerk's signature lines are blank, and the file sat in
+    the NEXT meeting's packet. The line recording the first vote ends "Ordinance O-26-24
+    passes", a misprint for O-26-04, whose reading and roll call it closes. The file prints
+    public commenters' home addresses; nothing on this shelf is cleared for the public site.
+- filename: packet-2026-09-03/O-26-41 Re-Zoning  US 68.docx
+  canonical: 2026-09-03-wilmington-o-26-41-rezoning-cosler-packet-text.docx
+  date: null
+  date_note: >-
+    No passage date: "Passed this ____ day of ____, 2026" is blank.
+  drive_file_id: 1kduEiIeZijHkvkXrEsL8pPwjq8GH8jE2
+  drive_folder: 2026-09-03 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1kduEiIeZijHkvkXrEsL8pPwjq8GH8jE2
+  sha256: 4893bebadcff8fc41599c6a642f48ce3d25676fd14c49d41eaa30b7def3aefde
+  bytes: 142548
+  pages: null
+  fetched_at: '2026-12-28T13:52:01Z'
+  cites: >-
+    The Cosler Farm re-enactment: petitioner June A. Cosler, 471.609 acres on US 68 S, parcel
+    270130201000000, RR to LI, replacing O-25-48. Section 5 declares an emergency. It is a
+    different ordinance, on a different parcel, from the four put to referendum.
+  status: proposed
+  status_note: >-
+    Packet text with blank dates and signatures. This file does not show passage; the 2026-09-03
+    vote is press-reported.
+- filename: packet-2026-12-03/2026-12-03 Council Agenda.docx
+  canonical: 2026-12-03-wilmington-city-council-agenda.docx
+  date: '2026-12-03'
+  date_note: >-
+    Agenda header names the December 3, 2026 regular meeting.
+  drive_file_id: 1j1UM-9peoMfXCIvx16vFbuU4x8wmxz-y
+  drive_folder: 2026-12-03 Regular Council (meeting packet)
+  source_url: https://drive.google.com/uc?export=download&id=1j1UM-9peoMfXCIvx16vFbuU4x8wmxz-y
+  sha256: bc655060b67d0c82153a08e23d219aefbbc9557d237f592586beaa83e814d190
+  bytes: 12550
+  pages: null
+  fetched_at: '2026-12-28T13:52:01Z'
+  cites: >-
+    Public-hearing notice for 2027-01-07, 7:00 pm, on re-zonings that include McGuinn Road
+    191.117 acres and McGuinn Road 120.217 acres. (The draft minutes of the meeting print the
+    second as 120.271.)
+  status: as-served
+  status_note: >-
+    Headed "DRAFT AGENDA". Byte-identical to the copy on the City's own website (council-agenda-3670f775.docx).

@@ -76,6 +76,7 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 air_permit_citation=fac.air_permit_citation,
                 air_permit_relpath=fac.air_permit_relpath,
                 it_load_citation=fac.it_load_citation,
+                it_load_grounding=fac.it_load_grounding,
                 # The disclosed backup fleet (#1771). The cited total ships as the record's own
                 # figure, marker and all — the frontend used to carry Lima's 313 MW / 114 gensets
                 # / 2,750 ekW as TS literals duplicating these very fields.
@@ -91,6 +92,8 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 cooling_model=fac.cooling_model,
                 cooling_model_source=fac.cooling_model_source,
                 cooling_model_citation=fac.cooling_model_citation,
+                makeup_mgd=fac.makeup_mgd,
+                makeup_citation=fac.makeup_citation,
                 parcels_relpath=parcels,
                 footprint_relpath=footprint,
             )

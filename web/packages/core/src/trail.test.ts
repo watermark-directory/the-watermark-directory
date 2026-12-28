@@ -30,6 +30,13 @@ describe("trailFor", () => {
     expect(render(trailFor("/network/fort-wayne/timeline"))).toBe("Directory › Fort Wayne › Timeline");
   });
 
+  it("names a second campus's study and skips the `f/` namespace (#1837)", () => {
+    const crumbs = trailFor("/network/wilmington/study/f/ardent-tac-corridor/", {
+      leaf: "Ardent/TAC corridor",
+    });
+    expect(render(crumbs)).toBe("Directory › Wilmington › The impact study › Ardent/TAC corridor");
+  });
+
   it("resolves the deepest content route in the build", () => {
     const crumbs = trailFor(`${SITE_BASE}/record/records/permits/4132514-epa-yaml`, {
       leaf: "Air permit-to-install 04-13251",

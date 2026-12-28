@@ -87,6 +87,7 @@ Every open site's home mounts `HomeFindings.astro` (#2522): one block per row of
 feed, then one for the place. `web/packages/core/src/homeFindings.ts` composes it from feeds that
 already ship, and **lifts each figure and its tag from the chapter that publishes it**. Never
 compute a figure there, and never add one up across facilities. A new `FacilityKind` reports its
-name, stage and operator until its figures are declared in `facilityFigures`. Only the primary
-facility links into the study, because `/study/f/<facility-key>/…` is reserved and unbuilt
-(#1837); `facilityStudyHref` is the line to change when it lands.
+name, stage and operator until its figures are declared in `facilityFigures`. A second live
+data center links to its own study at `/study/f/<facility-key>/` (#1837), one page with a chapter
+per anchor. That page renders the chapter model only: **never mount a bespoke chapter section
+there**, because those read site-level feeds that describe the primary campus.

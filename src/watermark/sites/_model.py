@@ -959,6 +959,14 @@ class SiteFacility(BaseModel):
         _require_together(
             ("makeup_mgd", self.makeup_mgd), ("makeup_citation", self.makeup_citation)
         )
+        # Every reader publishes this figure as document-grade: the water scenario, and a second
+        # campus's study. An assumed or press-reported intake must not reach them.
+        if self.makeup_citation is not None and not self.makeup_citation.startswith("[verified]"):
+            raise ValueError(
+                "makeup_mgd is an intake an instrument states, so makeup_citation must open with "
+                "[verified] and name that instrument; leave both None for an assumed or reported "
+                "figure"
+            )
         # The two sides of a stated water account must balance: consumption is makeup LESS the
         # return, so a return exceeding the intake makes the consumed share negative and
         # `buildout_scenario` would publish a campus that puts water back into the basin — as

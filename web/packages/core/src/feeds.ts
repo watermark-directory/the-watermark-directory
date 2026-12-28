@@ -1830,6 +1830,9 @@ export interface FacilityItem {
   air_permit_citation?: string | null;
   air_permit_relpath?: string | null;
   it_load_citation?: string | null;
+  /** The grade of the LOAD alone (2.30.0, #1837); null = the load is open. The manifest's `facility`
+   *  domain cannot stand in for it: a documented cooling method lifts that to `live` too. */
+  it_load_grounding?: "permit" | "disclosure" | "screening" | "reference" | null;
   // The disclosed backup fleet (#1771). `genset_total_mw` is the CITED total, transcribed from
   // the record — Lima's `~313 MW`, not the components' 313.5 product — with the transcription
   // marker as data. Null total = no total is on this fleet's record, so a consumer that needs
@@ -1850,6 +1853,9 @@ export interface FacilityItem {
   cooling_model: CoolingModel;
   cooling_model_source: "document" | "connector" | "reference" | "assumption";
   cooling_model_citation: string;
+  /** The cooling-water intake an instrument states for this facility (2.30.0, #1837). */
+  makeup_mgd?: number | null;
+  makeup_citation?: string | null;
   parcels_relpath?: string | null;
   footprint_relpath?: string | null;
 }

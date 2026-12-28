@@ -439,7 +439,7 @@ measures:
     signatures: {submitted: null, verified: null, required: null}
     standing: certified-to-ballot
     tag: '[reference]'
-    ordinance_numbers: '[open] — the four ordinances are not identified in any source reached'
+    ordinance_numbers: 'O-26-04, O-26-05, O-26-06, O-26-07 — see returns'
     the_one_that_was_refused:
       instrument: initiative ordinance, "Regulating Data Centers and Data Center Campuses"
       would_have_established: Chapter 1161 of Wilmington's zoning code
@@ -609,10 +609,12 @@ measures:
 #                            file's 2026-11-10 trigger says NOT to record an outcome from. Carried
 #                            here as RETURNS, with `outcome` left '[open]' until the official
 #                            canvass is certified.
+#   official-canvass       = the board's own "Official Canvass" report, with no signature or
+#                            certification statement on it
 #   press                  = no board record reached at all
-# Every row is '[reference]': each board report was read from boe.ohio.gov but NOT captured into
-# data/documents/, so none can be '[verified]' under this file's own rule. The first capture is
-# pull priority 0 below.
+# Every row but Wilmington's is '[reference]': the board report was read from boe.ohio.gov but NOT
+# captured into data/documents/, so it cannot be '[verified]' under this file's own rule.
+# Wilmington's official canvass was captured 2026-12-28. The rest are pull priority 0 below.
 returns:
   checked_on: '2026-11-17'
   rows:
@@ -691,25 +693,34 @@ returns:
 
     - community: Wilmington
       measure: FOUR referendums on City ordinances O-26-04, O-26-05, O-26-06, O-26-07
-      canvass: unofficial-canvass
-      report_title: Clinton County Unofficial Canvass — Summary Report — Final
-      report_time: '2026-11-03 23:01:17'
+      canvass: official-canvass
+      report_title: Clinton County Official Canvass - Summary Report
+      report_time: '2026-11-16 13:35:45'
       instrument_url: https://www.boe.ohio.gov/clinton/c/elecres/20261103results.pdf
+      instrument_file: data/documents/wilmington/elections/20261103results.pdf
+      precincts: 10 of 10
       contests:
-        - {ordinance: O-26-04, yes: 739, no: 2885}
-        - {ordinance: O-26-05, yes: 732, no: 2886}
-        - {ordinance: O-26-06, yes: 724, no: 2887}
-        - {ordinance: O-26-07, yes: 716, no: 2909}
+        - {ordinance: O-26-04, yes: 754, no: 2932}
+        - {ordinance: O-26-05, yes: 748, no: 2933}
+        - {ordinance: O-26-06, yes: 739, no: 2935}
+        - {ordinance: O-26-07, yes: 731, no: 2957}
+      supersedes: >-
+        The board's unofficial report of 2026-11-03 23:01:17, read here on 2026-11-17 at the same
+        address: O-26-04 739/2,885, O-26-05 732/2,886, O-26-06 724/2,887, O-26-07 716/2,909
+        (yes/no). The margins widened slightly; no result changed.
       resolves: >-
-        The four ordinance numbers, '[open]' in the measure above, are named by the board's
-        report: O-26-04 through O-26-07. '[reference]'
-      outcome: '[open] — unofficial NO majorities of ~80% on all four'
+        The four ordinance numbers the measure above first carried as '[open]': the board's report
+        names O-26-04 through O-26-07. '[verified]' The ordinance texts match them to the four
+        Ardent/TAC corridor tracts, not to the Amazon campus
+        (data/extracted/wilmington/data-centers.md, Update 2026-12-28).
+      outcome: NO majorities of ~80% on all four
       what_no_means: >-
         '[inference]' — on an Ohio municipal referendum the question is whether the ordinance
         shall be APPROVED, so a NO majority rejects it. The certified ballot language was not
         read; until it is, "the ordinances were rejected" is an inference from the referendum form,
-        not a quotation of the question.
-      tag: '[reference]'
+        not a quotation of the question. The City's own agendas point the same way: in December
+        2026 they list the tracts as zoned RR (Rural Residential) again.
+      tag: '[verified]'
 
     - community: Ashville
       measure: referendum on Village Resolution No. 06-2026 (EdgeConneX preliminary agreement)
@@ -778,8 +789,8 @@ returns:
 pulls:
   - priority: 0
     what: >-
-      CAPTURE the four board returns already read (Defiance's 2026-11-12 official certification;
-      the Champaign, Miami and Clinton unofficial canvasses, then each county's OFFICIAL
+      CAPTURE the three board returns read but not held (Defiance's 2026-11-12 official
+      certification; the Champaign and Miami unofficial canvasses; Clinton's is held), then each county's OFFICIAL
       certification as it posts) into data/documents/, and the Pickaway return once it posts.
       They are public web documents — no R.C. 149.43 request is needed — and each capture is
       the one step that turns its `returns` row from '[reference]' into '[verified]'.
@@ -830,7 +841,8 @@ standing_limits:
   no_verified_claims: >-
     This file contains none, by construction. Press, a court's news service, and a city's own
     web notice are all '[reference]'. The first captured certification converts its own measure
-    and nothing else.
+    and nothing else. EXCEPTION since 2026-12-28: Wilmington's returns row, whose official canvass
+    is held; the row's counts are '[verified]' and nothing else in this file is.
 
 next_check:
   set_on: '2026-09-16'

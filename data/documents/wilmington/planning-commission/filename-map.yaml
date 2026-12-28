@@ -1,0 +1,54 @@
+meta:
+  subject: >-
+    City of Wilmington (Clinton County, Ohio) Planning Commission agendas that list the four
+    Ardent/TAC corridor tracts for rezoning again after the 2026-11-03 referendums (#1471).
+  site_relation: >-
+    Wilmington is the host city of the `wilmington` site. The `wilmington/` collection is the site
+    attribution (#1405).
+  note: >-
+    As-received names, unchanged. Neither agenda names Ardent, TAC or a data center: both give the
+    proposed use as development and light industrial uses. An agenda shows that an application was
+    filed and listed. It does not show what the Commission decided.
+  retrieved: '2026-12-28'
+  source: >-
+    The City of Wilmington's website, wilmingtonohio.gov, whose meeting pages link these files.
+documents:
+- filename: planning-commission-agenda-2026-12-01-1-45689da4.pdf
+  canonical: 2026-12-01-wilmington-planning-commission-agenda-revised.pdf
+  date: '2026-12-01'
+  date_note: >-
+    Header "TUESDAY, December 1, 2026, 4:30 PM", 0-based p. 0.
+  source_url: https://storage.googleapis.com/proudcity/wilmingtonoh/2025/12/planning-commission-agenda-2026-12-01-1-45689da4.pdf
+  sha256: 1cba91ff9a0b24f0cbc047a5c1d202e94681bc78feddea68ffbae62578876462
+  bytes: 224574
+  pages: 2
+  fetched_at: '2026-12-28T13:46:58Z'
+  cites: >-
+    Items 4 and 5: LT Land Development, LLC, 120.217 acres, and June 11 2002 Ralph Larry Roberts
+    II FT (as printed), 191.117 acres, both on McGuinn Road, zoned RR, for RR to LI; applicants
+    William E. Peelle and Mary Moyer, Peelle Law Office. Both items print the same parcel
+    number, 285131102000000; the auditor has the Roberts tract as 285-13-02-02-0000-00.
+  status: as-served
+  status_note: >-
+    The later of two versions the City serves. The earlier
+    (planning-commission-agenda-2026-12-01-b37d63c3.pdf, sha256
+    17c1d7c7dd43f06febad5414b4119131daa80f458f4ad34fe1522d25eb554dbf, not filed) lists the same
+    two rezonings as items 10 and 11.
+- filename: planning-commission-agenda-2027-01-05-f93e3764.pdf
+  canonical: 2027-01-05-wilmington-planning-commission-agenda.pdf
+  date: '2027-01-05'
+  date_note: >-
+    The header prints "TUESDAY, January 5, 2026", a misprint for 2027: item 3 approves minutes
+    of November 10 and December 1, 2026, and 2027-01-05 is a Tuesday.
+  source_url: https://storage.googleapis.com/proudcity/wilmingtonoh/2026/11/planning-commission-agenda-2027-01-05-f93e3764.pdf
+  sha256: a6922f26fe000a85c7a86fcab9355fb4f25a75361a19f83396ee9680f733b39b
+  bytes: 202400
+  pages: 1
+  fetched_at: '2026-12-28T13:46:58Z'
+  cites: >-
+    Items 4 and 5: Matthew Thompson, 65.3230 acres at 1957 SR 730, parcel 285130301000000, and
+    Jack L. Webb, 170.109 acres on US 68 S, parcel 285130401000000, both zoned RR, for RR to LI;
+    agents William Peelle and Mary Moyer.
+  status: as-served
+  status_note: >-
+    Filed before the meeting was held.

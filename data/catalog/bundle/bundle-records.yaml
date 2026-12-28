@@ -418,6 +418,10 @@ notes: >-
   row, the later records joined to it and the comparison's standing. It reads committed
   extractions only, so it declares no new upstream here, and it is absent for a site with no
   ledger.
+  Since contract 2.30.0 (issue 1837) the `impact-study` feed also carries one set of study rows
+  for each further live data center a site profile names, keyed by its `facility_key`. Those rows
+  read that campus's own profile record only: no site-level model is attributed to it, and the
+  site's readiness is still computed from its own rows. No new upstream is declared.
   `watermark export` pre-flights this chain and warns when an upstream is downstream-stale;
   regenerate with `watermark catalog run bundle-records --site <slug>`.
   This dataset has a SECOND generated form: `web/sites/<slug>/`, the lean offline bundle the web

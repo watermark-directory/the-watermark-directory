@@ -1,7 +1,7 @@
 # Wilmington / Clinton Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wilmington watershed point (Lytle Creek → Todd Fork →
-**Little Miami**). Status **as of 2026-07-11; litigation and ballot updated 2026-11-02; Ohio EPA instruments and the *Sharp* intervention order added 2026-12-20**. Tags are BOSC evidentiary discipline:
+**Little Miami**). Status **as of 2026-07-11; litigation and ballot updated 2026-11-02; Ohio EPA instruments and the *Sharp* intervention order added 2026-12-20; the referendum result and the re-filed rezonings added 2026-12-28**. Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reported]` = credible secondary,
 `[reference]`, `[inference]`, `[open]`.
 
@@ -216,7 +216,7 @@ Confirm every entry is physically in **Clinton County, OH** (FIPS 39027). Traps 
   Residential**. Note the press describes the change as "Rural Residential → Light Industrial"
   while the county's pre-annexation district is S-R and the City has its own separate `RR`
   district — resolve the *from*-district from ordinances O-26-04 – O-26-07, not from the press
-  (#1471). The November 2026 referendum may moot them.
+  (#1471). The November 2026 referendum may moot them. *(Answered: see Update 2026-12-28.)*
 - `[reported]` A citizen **referendum** against the rezoning qualified for the **Nov 2026
   ballot** (1,529 signatures in ~25 days).
 - `[reported — wnewsj 2026-07-03]` **O-26-33** (conditional-use ordinance): final vote
@@ -590,3 +590,73 @@ commissioners' minutes check; the Recorder deed (grantor). The SOS pulls are #19
 - govinfo package USCOURTS-ohsd-1_26-cv-00448:
   <https://www.govinfo.gov/app/details/USCOURTS-ohsd-1_26-cv-00448>, in corpus as
   `data/documents/legal/wilmington/USCOURTS-ohsd-1_26-cv-00448-0.pdf`.
+
+## Update 2026-12-28 — the votes were on the Ardent/TAC tracts, and all four have been filed again
+
+The City's ordinance texts, its minutes and the county's official canvass are now in the corpus.
+They answer the question the 2026-11-17 update left open. Nothing above is deleted; this section
+names what it answers.
+
+### Which campus the votes reached `[verified]`
+
+**The four tracts of §2. Not the Amazon campus.** Each ordinance changes one tract from **RR (Rural
+Residential)** to **LI (Light Industrial)**, and each names its owner:
+
+| Ordinance | Petitioner | Acres | Council, 2026-02-19 | Yes | No | No share |
+|---|---|---|---|---|---|---|
+| O-26-04 | LT Land Development, LLC | 119.373 | 5–2 | 754 | **2,932** | 79.5% |
+| O-26-05 | Matthew Thompson | 65.29 | 5–2 | 748 | **2,933** | 79.7% |
+| O-26-06 | Ralph Larry Roberts II FT | 191.12 | 5–2 | 739 | **2,935** | 79.9% |
+| O-26-07 | Jack L. Webb, Trustee | 170.11 | 5–2 | 731 | **2,957** | 80.2% |
+
+- The counts are the Clinton County Board of Elections' **official canvass** (2026-11-16 13:35:45),
+  10 of 10 precincts. They replace the unofficial counts in the 2026-11-17 update. No result changed.
+- The votes in Council are from **draft** minutes, unsigned. They print the date as **2026-02-19**,
+  which settles §2's "2026-02-19/20". Schlabach and Snarr voted no each time.
+- **Cosler Farm is a different ordinance on a different parcel.** O-25-48 (2025) and its emergency
+  replacement **O-26-41** cover 471.609 ac on parcel 270130201000000. Neither was on the ballot.
+  O-26-41 is the number the 2026-11-02 update lacked. The copy held is an unsigned packet text.
+- §2's *from*-district is answered: the City's own **RR**, not the county's S-R.
+- `[inference]` **NO means rejected.** The ballot question itself has still not been read. The City's
+  later agendas support the reading: they list all four tracts as zoned RR.
+
+### The rezonings have been filed again `[verified]`
+
+| Tract | Acres | Planning Commission | Council hearing |
+|---|---|---|---|
+| Roberts, McGuinn Road | 191.117 | 2026-12-01 | 2027-01-07 |
+| LT Land Development, McGuinn Road | 120.217 | 2026-12-01 | 2027-01-07 |
+| Thompson, 1957 SR 730 | 65.323 | 2027-01-05 | not yet set |
+| Webb, US 68 S | 170.109 | 2027-01-05 | not yet set |
+
+- Same change, RR to LI. William Peelle and Mary Moyer act for the owners in all four.
+- The stated use is "development and light industrial uses". **No agenda names Ardent, TAC or a data
+  center.** That link rests on press `[reported]`.
+- `[open]` What the Planning Commission decided on 2026-12-01. No minutes are published.
+- ⚠️ Slips in the sources, matched here by owner, road and acreage: the December agenda prints one
+  parcel number for both McGuinn Road tracts; the January agenda's header says 2026; the 2026-12-03
+  draft minutes give the LT tract as 120.271 ac; the City's council agendas give the 1957 SR 730
+  address to O-26-04, while the ordinance texts give it to O-26-05.
+
+### What this means for §2's status
+
+The project stays on the record as **confirmed**: its February rezoning failed, no one has withdrawn
+it, and the owners are asking again. If the new applications are refused, it becomes **rejected**.
+
+### Instruments to pull (added 2026-12-28)
+
+- The 2026-12-01 and 2027-01-05 Planning Commission minutes, and Council's action after 2027-01-07.
+- The certified ballot language for the four referendums.
+
+This closes two pulls from the 2026-11-17 list: the four ordinances, and the official canvass.
+*Brooks* stays open.
+
+### Sources (added 2026-12-28)
+
+Provenance and sha256 for each file are in the `filename-map.yaml` beside it.
+
+- `data/documents/wilmington/elections/20261103results.pdf`: the official canvass, printed pp. 3–4.
+- `data/documents/wilmington/council/`: `packet-2026-02-19/` (the four ordinance texts),
+  `packet-2026-03-05/` (minutes of 2026-02-19), `packet-2026-09-03/` (O-26-41) and
+  `packet-2026-12-03/` (agenda with the hearing notice).
+- `data/documents/wilmington/planning-commission/`: agendas for 2026-12-01 and 2027-01-05.

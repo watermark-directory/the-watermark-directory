@@ -79,7 +79,7 @@ import { recordGroupPath, recordHref } from "./recordRoute";
 import { groupLabel } from "./records";
 import { LIMA_SLUG, siteBase, walkBase } from "./routes";
 import { comingSoonWalks, SITES, siteBadge, siteForSlug, siteState, type NetworkSite } from "./sites";
-import { STUDY_CHAPTERS, studyHref } from "./study";
+import { STUDY_CHAPTERS, studyHref, studySiblings } from "./study";
 import { NETWORK_NOUNS } from "./taxonomy";
 import type { TagKind } from "./teardown";
 
@@ -640,6 +640,17 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
         url: studyHref(slug, c.id),
         section: getSection("study").label,
         text: blob(c.dek, c.part),
+        kind: "Study",
+      });
+    }
+
+    // A second campus's study is one page (#1837).
+    for (const f of studySiblings(slug)) {
+      push({
+        title: `${f.name}: the impact study`,
+        url: studyHref(slug, undefined, f.key),
+        section: getSection("study").label,
+        text: blob(f.name, f.facility_type),
         kind: "Study",
       });
     }

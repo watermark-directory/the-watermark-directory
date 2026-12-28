@@ -19,6 +19,10 @@ from typing import Any, cast
 
 import pytest
 
+from watermark.config import Settings
+from watermark.site.export import _collection_feed, _study_statuses
+from watermark.site.facility import build_facility_feed
+from watermark.site.feeds import ImpactStudyItem
 from watermark.site.impact_study import (
     STUDY_GAP_LEADS,
     _fmt_mult,
@@ -32,7 +36,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.29.0"
+_CV = "2.30.0"
 
 _CHAPTER_IDS = [
     "method",
@@ -263,6 +267,154 @@ def test_power_labels_a_county_benchmark_utility_as_one(benchmark: bool) -> None
         ]
     else:
         assert labels[:2] == ["Serving utility", "Campus share of utility load"]
+
+
+def _two_campuses(**second: Any) -> tuple[dict[str, Any], dict[str, int]]:
+    """A primary with every site-level screen on file, and a second live data center."""
+    grid = {
+        "utility_profile": {"utility": "Test Power", "retail_sales_gwh": {"value": 14000.0}},
+        "ba_profile": {"ba": "PJM"},
+        "load_share": {
+            "campus_load_mw": {"value": 100.0},
+            "annual_consumption_gwh": {"value": 700.0},
+            "share_of_utility_pct": {"value": 5.0},
+        },
+        "note": "",
+    }
+    payloads: dict[str, Any] = {
+        "facility": [
+            _facility(),
+            _facility(
+                **{"key": "campus-y", "name": "Campus Y", "is_primary": False, "it_load_mw": None}
+                | second
+            ),
+        ],
+        "hydrology-scenarios": [_scenario()],
+        "grid": grid,
+        "dewatering": {"wells": []},
+        "records": [{"rel": "a", "group": "deeds"}, {"rel": "b", "group": "incentive-package"}],
+    }
+    counts = {
+        "facility": 2,
+        "hydrology-scenarios": 1,
+        "grid": 1,
+        "dewatering": 1,
+        "records": 2,
+    }
+    return payloads, counts
+
+
+def test_a_second_campus_gets_its_own_rows_and_none_of_the_primarys_figures() -> None:
+    """#1837: the site-level screens describe the primary, whatever else is on file."""
+    payloads, counts = _two_campuses(cooling_model="unknown")
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    assert [(r.facility_key, r.chapter) for r in rows] == [
+        (key, c) for key in ("campus-x", "campus-y") for c in _CHAPTER_IDS
+    ]
+    # The primary's study is what it is with no second campus beside it.
+    alone = build_impact_study(
+        payloads | {"facility": payloads["facility"][:1]},
+        site="testsite",
+        feed_counts=counts,
+        facility_domain="live",
+    )
+    assert rows[:15] == alone
+    first = {r.chapter: r.model for r in rows[:15]}
+    second = {r.chapter: r.model for r in rows[15:]}
+    assert first["groundwater"].status == "data"
+    assert any("Campus share" in s.label for s in first["power"].stats)
+    for chapter in ("water-supply", "discharge", "heat", "groundwater", "stormwater", "air"):
+        assert second[chapter].status == "gap", chapter
+        assert second[chapter].stats == []
+    assert [s.label for s in second["power"].stats] == ["County-benchmark utility"]
+    # The primary's `live` grade is not the second campus's.
+    assert second["project"].status == "partial"
+    assert second["assembly"].status == "partial"
+    assert "not sort" in second["assembly"].status_reasons[0]
+    # An incentive register is held for the place, so "none on the record" would be false.
+    assert "not sorted by project" in second["fiscal"].gaps[0].missing_record
+    for m in second.values():
+        assert all(not g.missing_record.lower().startswith("no ") for g in m.gaps)
+
+
+def test_a_second_campus_is_read_off_its_own_row() -> None:
+    payloads, counts = _two_campuses(
+        it_load_mw=80.0,
+        it_load_grounding="permit",
+        air_permit_citation="PTI P0",
+        genset_count=12,
+        cooling_model="closed_loop_dry",
+    )
+    rows = build_impact_study(
+        payloads, site="testsite", feed_counts=counts, facility_domain="seeded"
+    )
+    second = {r.chapter: r.model for r in rows[15:]}
+    assert second["project"].status == "data"
+    assert second["project"].stats[0].value == "80"
+    assert "cooling method is disclosed" in second["water-supply"].gaps[0].missing_record
+    assert "dispersion screen" in second["air"].gaps[0].missing_record
+    assert "has not been computed" in second["power"].status_reasons[0]
+
+
+@pytest.mark.parametrize("grade", ["screening", "reference"])
+def test_a_documented_cooling_method_does_not_ground_a_second_campus_load(grade: str) -> None:
+    payloads, counts = _two_campuses(
+        it_load_mw=80.0,
+        it_load_grounding=grade,
+        cooling_model="closed_loop_dry",
+        cooling_model_source="document",
+    )
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    project = {r.chapter: r.model for r in rows[15:]}["project"]
+    assert project.status == "partial"
+    load, cooling = project.stats
+    assert load.source == "screening estimate"
+    assert "no instrument grounds it" in (load.sub or "")
+    assert cooling.evidence == "verified"
+
+
+def test_a_filed_load_disclosure_grounds_a_second_campus_load() -> None:
+    payloads, counts = _two_campuses(it_load_mw=80.0, it_load_grounding="disclosure")
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    project = {r.chapter: r.model for r in rows[15:]}["project"]
+    assert project.status == "data"
+    assert project.stats[0].source == "filed disclosure"
+
+
+def test_a_second_campus_states_the_intake_its_own_record_carries() -> None:
+    """Sidney's real row beside another campus: 0.0126 MGD is contracted, the method is not known."""
+    items = build_facility_feed(Settings(site="sidney"))
+    assert items is not None
+    row = items[0].model_dump(mode="json") | {"is_primary": False}
+    payloads, counts = _two_campuses(**row)
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    water = {r.chapter: r.model for r in rows[15:]}["water-supply"]
+    assert water.status == "partial"
+    assert "not screened" in water.status_reasons[0]
+    (stat,) = water.stats
+    assert (stat.value, stat.unit, stat.evidence) == ("0.013", "MGD", "verified")
+    assert stat.source == row["makeup_citation"]
+    (gap,) = water.gaps
+    assert "ties no" not in gap.missing_record and "neither" not in gap.missing_record
+    assert "not the cooling method" in gap.missing_record
+
+
+@pytest.mark.parametrize(
+    "second",
+    [{"status": "decommissioned"}, {"kind": "paper_mill"}, {"kind": "federal_installation"}],
+)
+def test_only_a_live_data_center_gets_a_second_study(second: dict[str, Any]) -> None:
+    payloads, counts = _two_campuses(**second)
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    assert {r.facility_key for r in rows} == {"campus-x"}
+
+
+def test_inquiry_reads_the_sites_own_study_only() -> None:
+    """A second campus's gaps ship after the site's verdicts and must not overwrite them."""
+    payloads, counts = _two_campuses()
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    feed = _collection_feed("impact-study", ImpactStudyItem, rows)
+    assert _study_statuses([feed]) == {r.chapter: r.model.status for r in rows[:15]}
 
 
 def test_balance_synthesizes_the_screened_chapters() -> None:

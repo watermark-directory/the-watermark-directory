@@ -23,9 +23,12 @@ Three disciplines carry over verbatim (see the ``study.ts`` module header):
   watch state), never a lock; ``hasEnough`` semantics are deliberately not consulted.
 - **Verdicts measure the record, not the lifecycle.** A facility's
   ``investigation → live`` clock changes framing copy only.
-- **Multi-project forward-compat, no compute change.** Rows are keyed
-  ``(chapter, facility_key)`` and emit the resolved PRIMARY campus only; a second campus
-  later gets its own rows without rearchitecting.
+- **A second campus never borrows the primary's figures** (#1837). Rows are keyed
+  ``(chapter, facility_key)``: the site's own study first, then one full set per further
+  live data center (:func:`_sibling_campuses`). The sizing models still run on the primary
+  alone, and their feeds are site-level, so a sibling's chapters take a separate path
+  (:func:`_sibling_chapter`) that reads its own facility row and facts about the place, and
+  states a gap for the rest.
 
 The curated gap → lead joins (``STUDY_GAP_LEADS``) live here now — ONE owner (the TS copy
 retired with the feed cutover). Strictly curated, never a fuzzy keyword match; an id that
@@ -54,7 +57,7 @@ from watermark.site.feeds import (
 )
 from watermark.site.readiness import State
 from watermark.site.study_baseline import PlaceRecords, build_study_baselines
-from watermark.sites import FACILITY_ENDED, FacilityKind
+from watermark.sites import FACILITY_ENDED, FacilityKind, ItLoadGrounding
 
 # --- JS-parity primitives ---------------------------------------------------------------
 # The frontend formats every display string with JS semantics (`format.ts`, template
@@ -1296,13 +1299,15 @@ def _derive(
         # existence: an executed agreement, the act that authorized one, or only a draft. Beside
         # it, what the State's own registers say about each instrument (`local-incentives`).
         return fiscal_verdict(_fiscal_standing(ctx), _rows(ctx, "local-incentives"))
-    # balance: an aggregate verdict over the screened chapters (never fiscal's designed gap,
-    # never itself): all data ⇒ data; anything on the record ⇒ partial; nothing ⇒ gap.
-    statuses = [
-        s
-        for s in (_availability(_chapter(cid), ctx)[0] for cid in _SCREEN_CHAPTER_IDS)
-        if s != "na"
-    ]
+    return _balance_verdict([_availability(_chapter(cid), ctx)[0] for cid in _SCREEN_CHAPTER_IDS])
+
+
+def _balance_verdict(
+    screened: Sequence[StudyChapterStatus],
+) -> tuple[StudyChapterStatus, list[str]]:
+    """An aggregate verdict over the screened chapters (never fiscal's designed gap, never the
+    balance itself): all data ⇒ data; anything on the record ⇒ partial; nothing ⇒ gap."""
+    statuses = [s for s in screened if s != "na"]
     data = sum(1 for s in statuses if s == "data")
     partial = sum(1 for s in statuses if s == "partial")
     if statuses and data == len(statuses):
@@ -1918,6 +1923,229 @@ _COMPOSERS: Mapping[str, Callable[[_Ctx, dict[str, Any] | None], _Composition]] 
 }
 
 
+# --- a second campus (#1837) -----------------------------------------------------------------
+
+# What a chapter would need to screen a second campus. The site-level feeds these chapters read
+# for the primary (scenarios, load share, dispersion, drawdown, the flood overlay) describe the
+# primary, so a sibling never reads them. The wording says what the record TIES to the project,
+# never that a document does not exist: the site's record may hold one nobody has attributed.
+_SIBLING_MISSING: Mapping[str, str] = {
+    "water-supply": (
+        "a disclosed cooling method and a metered or contracted water quantity; the record "
+        "ties neither to this project."
+    ),
+    "discharge": "a discharge characterization for this project; the record ties none to it.",
+    "heat": "a disclosed heat load and discharge for this project; this study has not screened one.",
+    "groundwater": (
+        "a well survey and any dewatering record for this project; the record ties neither to it."
+    ),
+    "stormwater": (
+        "the site grading and drainage plan for this project; the record ties none to it."
+    ),
+    "air": (
+        "an air-permit application for this project's backup generators; the record ties none "
+        "to it."
+    ),
+}
+_SIBLING_WATER_METHOD_KNOWN = (
+    "a metered, contracted or permit-grounded water quantity; the cooling method is disclosed "
+    "for this project, but the record ties no quantity to it."
+)
+_SIBLING_WATER_STATED = (
+    "the record states a cooling-water intake for this project, but this study has not screened "
+    "it against the receiving water"
+)
+_SIBLING_WATER_METHOD_OPEN = (
+    "a record of how this project rejects heat; the record states how much water it takes in, "
+    "not the cooling method."
+)
+_SIBLING_FISCAL_NONE = (
+    "the incentive instruments and the exemption ledger for this project; the record ties "
+    "neither to it."
+)
+_SIBLING_FISCAL_UNSORTED = (
+    "the incentive instruments and the exemption ledger for this project; the incentive records "
+    "held for this place are not sorted by project."
+)
+_SIBLING_UNSORTED = (
+    "counted for the whole place — this study does not sort these instruments by project"
+)
+_SIBLING_POWER_NO_LOAD = (
+    "no load is on the record for this project, so there is nothing to size against the grid — "
+    "the backdrop describes the place"
+)
+_SIBLING_POWER_NOT_SIZED = (
+    "this project's share of the grid's load has not been computed — the backdrop describes "
+    "the place"
+)
+
+
+_GROUNDED_LOADS = (ItLoadGrounding.PERMIT.value, ItLoadGrounding.DISCLOSURE.value)
+
+
+def _sibling_campuses(ctx: _Ctx) -> list[dict[str, Any]]:
+    """The live data centers beside the primary facility, in feed order (`siblingCampuses`).
+
+    A data center only: the chapter copy asks for a campus's records, and a second installation
+    or mill has none. An ended project is excluded for the reason the primary is (#2418).
+    """
+    primary = _primary_row(ctx)
+    return [
+        r
+        for r in _rows(ctx, "facility")
+        if r is not primary
+        and r.get("status") not in _ENDED_STATUSES
+        and _row_kind(r) == FacilityKind.DATA_CENTER.value
+    ]
+
+
+def _sibling_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any]) -> StudyGap:
+    """A chapter's gap for a second campus, read off its own row alone (`siblingGap`)."""
+    if d.id == "air" and facility.get("air_permit_citation") and facility.get("genset_count"):
+        return _air_gap(d, ctx, facility)
+    if d.id == "fiscal":
+        held = _record_group_rows(ctx, _FISCAL_GROUPS) + _feed_rows(ctx, "local-incentives")
+        missing = _SIBLING_FISCAL_UNSORTED if held > 0 else _SIBLING_FISCAL_NONE
+    elif d.id == "water-supply" and facility.get("cooling_model") not in (None, "unknown"):
+        missing = _SIBLING_WATER_METHOD_KNOWN
+    else:
+        missing = _SIBLING_MISSING.get(d.id, d.gap.missing_record)
+    return d.gap.model_copy(update={"missing_record": missing})
+
+
+def _sibling_water(d: _ChapterDef, facility: dict[str, Any]) -> _Composition:
+    """The intake an instrument states for this campus, cited and unscreened.
+
+    ``verified`` is safe here: ``SiteFacility`` refuses a ``makeup_mgd`` whose citation is not.
+    """
+    stat = _pv_stat(
+        "Stated cooling-water intake",
+        {"value": facility.get("makeup_mgd"), "unit": "MGD"},
+        "verified",
+        basis="grounded",
+        source=facility.get("makeup_citation"),
+    )
+    method_open = facility.get("cooling_model") in (None, "unknown")
+    return _Composition(
+        stats=(stat,) if stat is not None else (),
+        gaps=(d.gap.model_copy(update={"missing_record": _SIBLING_WATER_METHOD_OPEN}),)
+        if method_open
+        else (),
+    )
+
+
+def _sibling_power(ctx: _Ctx, facility: dict[str, Any]) -> _Composition:
+    """The grid backdrop without the primary's load share.
+
+    The utility is labelled a county benchmark, as at Springfield: it serves the place, and
+    nothing on the record says it supplies this campus.
+    """
+    gp = _obj(ctx, "grid") or {}
+    has_load = facility.get("it_load_mw") is not None
+    return _Composition(
+        stats=(
+            StudyStat(
+                label="County-benchmark utility",
+                value=str((gp.get("utility_profile") or {}).get("utility")),
+                evidence="verified",
+                basis="grounded",
+                sub=str((gp.get("ba_profile") or {}).get("ba")),
+            ),
+        ),
+        gaps=()
+        if has_load
+        else (
+            _LOAD_INSTRUMENT_GAP.model_copy(
+                update={
+                    "missing_record": (
+                        "a load figure for this project, and the air permit or interconnection "
+                        "filing that grounds it."
+                    )
+                }
+            ),
+        ),
+    )
+
+
+def _sibling_chapter(
+    d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any]
+) -> tuple[StudyChapterStatus, list[str], _Composition]:
+    """One chapter of a second campus's study (`siblingChapter` in ``study.ts``).
+
+    ``ctx`` still holds the site's payloads, so every read here is either the campus's own row
+    or a fact about the place. Hand a site-level screen to this function and it publishes one
+    campus's water under another's name.
+    """
+    if d.derive == "data":
+        return ("data", [], _EMPTY)
+    if d.id == "project":
+        own = _Ctx(
+            site=ctx.site,
+            payloads=ctx.payloads,
+            counts=ctx.counts,
+            # The LOAD's own grade. A documented cooling method grounds a facility and says
+            # nothing about its megawatts.
+            facility_domain="live"
+            if facility.get("it_load_grounding") in _GROUNDED_LOADS
+            else "seeded",
+        )
+        status, reasons = _probe_or_data(d, own, facility)
+        return (status, reasons, _compose_project(own, facility))
+    if d.id == "water-supply" and facility.get("makeup_mgd") is not None:
+        return ("partial", [_SIBLING_WATER_STATED], _sibling_water(d, facility))
+    if d.id == "labor":
+        status, reasons = _availability(d, ctx)
+        return (status, reasons, _compose_labor(ctx, facility))
+    if d.id in ("assembly", "governance"):
+        status, reasons = _availability(d, ctx)
+        if status != "data":
+            return (status, reasons, _EMPTY)
+        return ("partial", [_SIBLING_UNSORTED], _COMPOSERS[d.id](ctx, facility))
+    if d.id == "power" and _feed_rows(ctx, "grid") > 0:
+        reason = (
+            _SIBLING_POWER_NO_LOAD
+            if facility.get("it_load_mw") is None
+            else _SIBLING_POWER_NOT_SIZED
+        )
+        return ("partial", [reason], _sibling_power(ctx, facility))
+    if d.id == "balance":
+        status, reasons = _balance_verdict(
+            [_sibling_chapter(_chapter(cid), ctx, facility)[0] for cid in _SCREEN_CHAPTER_IDS]
+        )
+        return (status, reasons, _EMPTY)
+    return ("gap", [_sibling_gap(d, ctx, facility).missing_record], _EMPTY)
+
+
+def _sibling_study(ctx: _Ctx, facility: dict[str, Any]) -> list[ImpactStudyItem]:
+    """The fifteen rows of a second campus's study.
+
+    No curated leads, local assessments or place baselines ride them. The leads and the
+    assessments were reviewed against the site's main project, and the baseline is the place's:
+    it ships once, on the site's own rows.
+    """
+    key = str(facility["key"])
+    items: list[ImpactStudyItem] = []
+    for d in _CHAPTERS:
+        status, reasons, composed = _sibling_chapter(d, ctx, facility)
+        gaps = [_sibling_gap(d, ctx, facility)] if status == "gap" else []
+        items.append(
+            ImpactStudyItem(
+                chapter=d.id,
+                facility_key=key,
+                model=StudyChapterModel(
+                    id=d.id,
+                    facility_key=key,
+                    status=status,
+                    status_reasons=reasons,
+                    stats=list(composed.stats),
+                    gaps=[*gaps, *composed.gaps],
+                    caveats=list(composed.caveats),
+                ),
+            )
+        )
+    return items
+
+
 # --- the projection entry point --------------------------------------------------------------
 
 
@@ -1952,6 +2180,9 @@ def build_impact_study(
     place: PlaceRecords | None = None,
 ) -> list[ImpactStudyItem]:
     """Project the assembled feeds into the ``impact-study`` rows — 15 chapters, always.
+
+    The site's own study comes first (its primary campus, or the place where it has none), then
+    15 more rows for each further live data center (#1837, :func:`_sibling_study`).
 
     ``payloads_by_feed`` maps feed name → serialized rows (collections) / object payload;
     ``feed_counts`` maps feed name → manifest row count (the status derivation reads counts,
@@ -2015,6 +2246,8 @@ def build_impact_study(
                 baseline=baselines.get(d.id),
             )
         )
+    for sibling in _sibling_campuses(ctx):
+        items.extend(_sibling_study(ctx, sibling))
     return items
 
 

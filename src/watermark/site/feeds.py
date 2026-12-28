@@ -38,6 +38,7 @@ from watermark.sites import (
     FacilityKind,
     FacilityLifecycle,
     GensetRatingBasis,
+    ItLoadGrounding,
 )  # the facility vocab (#1628 / #1664 / #1771)
 
 # --- bundle contract version ---------------------------------------------------
@@ -967,7 +968,14 @@ from watermark.sites import (
 #   carries `published: false`. A copy is Watermark's derivative, so a reader must not present
 #   it as the file as received. Additive field — MINOR, schema refresh required.
 # 2.29.0: facility.kind admits steam_electric_station (Ohio EPA NPDES fact sheets).
-CONTRACT_VERSION = "2.29.0"
+# 2.30.0: a second campus gets its own study (#1837). `impact-study` carries the site's own 15
+#   rows first, then 15 more per further live data center, keyed by its `facility_key`. The
+#   site's rows are unchanged. A reader must match `(chapter, facility_key)` and never index the
+#   feed by `chapter` alone. A second campus's rows read its own facility row and the place's
+#   records; no site-level screen is attributed to it. New on `facility[]`: `it_load_grounding`,
+#   the grade of that facility's load and nothing else, and `makeup_mgd` / `makeup_citation`, the
+#   cooling-water intake an instrument states. Additive fields — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.30.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1178,6 +1186,10 @@ class FacilityItem(BaseModel):
     air_permit_citation: str | None = None
     air_permit_relpath: str | None = None
     it_load_citation: str | None = None  # a NON-permit derivation basis (screening bracket)
+    # The grade of the LOAD alone (2.30.0, #1837); None = the load is [open]. The manifest's
+    # `facility` domain cannot stand in for it: a documented cooling method lifts that to `live`
+    # while the load is still a screening estimate.
+    it_load_grounding: ItLoadGrounding | None = None
     # --- disclosed backup generation (#1771) ----------------------------------
     # The air permit's genset fleet: the count, the per-engine rating, and the grade of that
     # rating (`draft_only` = on the draft, CBI-redacted in the issued permit — Lima;
@@ -1205,6 +1217,10 @@ class FacilityItem(BaseModel):
     # field to key on instead of regexing the citation (#1628 review).
     cooling_model_source: Literal["document", "connector", "reference", "assumption"]
     cooling_model_citation: str
+    # The cooling-water intake an instrument states for this facility (2.30.0, #1837), with its
+    # citation. None = the record states none.
+    makeup_mgd: float | None = None
+    makeup_citation: str | None = None
     parcels_relpath: str | None = (
         None  # resolved geometry link (only when the artifact exists on disk)
     )
@@ -1863,7 +1879,7 @@ class ImpactStudyItem(BaseModel):
     missing-impact-study epic's data spine, computed at export instead of at the frontend
     build. ``facility_key`` is the resolved primary campus (null for a facility-less site's
     site-level study — the frontend matches the pair exactly, so null never wildcards onto a
-    campus's rows). ``lead_ids`` are the chapter-level curated joins (the annex "residual
+    campus's rows), or on the rows after those a further live campus (2.30.0, #1837). ``lead_ids`` are the chapter-level curated joins (the annex "residual
     asks" register — distinct from the per-gap joins inside the model).
     """
 

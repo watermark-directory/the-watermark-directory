@@ -7,6 +7,7 @@ import {
   type ImpactStudyFeedRow,
   resolveStudyFacility,
   STUDY_CHAPTERS,
+  studySiblings,
 } from "./study";
 
 /**
@@ -44,13 +45,14 @@ describe(`impact-study parity — the shipped feed equals the TS derivation (${b
     }
   });
 
-  it.each(bundled)("%s — one row per chapter, keyed to the resolved primary facility", (slug) => {
+  it.each(bundled)("%s — one row per chapter per study, the site's own first", (slug) => {
     const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
-    expect(rows.map((r) => r.chapter)).toEqual(STUDY_CHAPTERS.map((c) => c.id));
-    const key = resolveStudyFacility(slug)?.key ?? null;
+    const keys = [resolveStudyFacility(slug)?.key ?? null, ...studySiblings(slug).map((f) => f.key)];
+    expect(rows.map((r) => [r.facility_key, r.chapter])).toEqual(
+      keys.flatMap((key) => STUDY_CHAPTERS.map((c) => [key, c.id])),
+    );
     for (const row of rows) {
-      expect(row.facility_key, `${slug}/${row.chapter}`).toBe(key);
-      expect(row.model.facilityKey, `${slug}/${row.chapter}`).toBe(key);
+      expect(row.model.facilityKey, `${slug}/${row.chapter}`).toBe(row.facility_key);
     }
   });
 
@@ -59,7 +61,7 @@ describe(`impact-study parity — the shipped feed equals the TS derivation (${b
     for (const row of rows) {
       // `composeStudyChapterModel` is the pre-feed derivation (verdict, reasons, stats down
       // to the formatted strings, gaps, caveats, lead joins) — byte-parity or it doesn't ship.
-      const composed = composeStudyChapterModel(row.chapter, slug);
+      const composed = composeStudyChapterModel(row.chapter, slug, row.facility_key ?? undefined);
       expect(canon(row.model), `${slug}/${row.chapter}`).toEqual(canon(composed));
     }
   });

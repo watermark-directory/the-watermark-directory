@@ -1,0 +1,32 @@
+meta:
+  subject: >-
+    Clinton County (Ohio) Board of Elections official canvass of the 2026-11-03 general election,
+    which carried four City of Wilmington zoning referendums (O-26-04 to O-26-07; #1471).
+  site_relation: >-
+    Wilmington is the host city of the `wilmington` site. The `wilmington/` collection is the site
+    attribution (#1405).
+  note: >-
+    As-received name, unchanged. The board serves this address in place: on 2026-11-17 the same URL
+    gave the "Unofficial Canvass - Summary Report - Final" of 2026-11-03. The sha256 below is
+    therefore the only thing that says which report is meant.
+  retrieved: '2026-12-28'
+  source: Clinton County Board of Elections, boe.ohio.gov/clinton.
+documents:
+- filename: 20261103results.pdf
+  canonical: 2026-11-16-clinton-county-official-canvass-2026-general.pdf
+  date: '2026-11-16'
+  date_note: >-
+    Header "Official Canvass - Summary Report", "2026-11-16 13:35:45", for "2026 GENERAL, Nov
+    03, 2026", 0-based p. 0.
+  source_url: https://www.boe.ohio.gov/clinton/c/elecres/20261103results.pdf
+  sha256: b8399cd62292c5db3913aeb3562bd710e07dd889633127c5f0412d78db485879
+  bytes: 853117
+  pages: 5
+  fetched_at: '2026-12-28T13:45:56Z'
+  cites: >-
+    Wilmington Referendum Ordinances O-26-04, O-26-05 and O-26-06 (0-based p. 2) and O-26-07
+    (0-based p. 3): 10 of 10 precincts, 7,383 registered voters, turnout 51.81%.
+  status: as-served
+  status_note: >-
+    The report's title says official canvass. It carries no signatures and no certification
+    statement, and it does not print the ballot question.

@@ -11,9 +11,8 @@
  * Four rules:
  *
  *  - **A facility's figures are its own.** A study row is read for a facility only when the row is
- *    keyed to it. Until the study covers every facility (#1837) that is the primary one, and
- *    another campus says "not computed" rather than borrowing the primary's water or power. The
- *    day a bundle ships rows for a second key, its figures appear with no change here.
+ *    keyed to it. A second campus has rows of its own (#1837), whose water and power read "not
+ *    computed" because the sizing models run on the primary alone.
  *  - **What a block leads with depends on the kind.** Only a kind in `STUDY_PROJECT_KINDS` can
  *    reach a campus figure, through {@link campusToSize}. An ended project, and a kind with no
  *    figures defined, is reported and not sized.
@@ -41,6 +40,7 @@ import { facetAvailable, facetOfferedAt } from "./readiness";
 import { readerText } from "./readerText";
 import {
   hasStudyRows,
+  loadGrounded,
   projectStats,
   readerChapterModel,
   STUDY_BASELINE_ANCHOR,
@@ -75,6 +75,9 @@ export interface FacilityFindings {
   /** "Data center", "Federal installation", "Paper mill". */
   kind: string;
   status: FacilityStatus;
+  /** A second campus's own description, printed beside its stage: the stage alone cannot say that a
+   *  live project lost its zoning (#1837). `null` for every other facility. */
+  about: string | null;
   /** Ended projects only: the furthest stage reached. */
   reached: FacilityStatus | null;
   /** `null` ⇒ not on the record. */
@@ -146,13 +149,11 @@ function fill(
     : missingFigure(slot.label, empty, href, from);
 }
 
-/**
- * A facility's study chapter, or `null` while no page is built for it. Only the primary's study
- * has pages; `/study/f/<facility-key>/…` is reserved and unbuilt (#1837). This is the one line to
- * change when those routes land.
- */
+/** A facility's study chapter: a page for the primary, an anchor on a second campus's one page
+ *  (#1837), `null` for a facility with no study (an ended station, a mill beside a campus). */
 export function facilityStudyHref(slug: string, facility: FacilityItem, chapterId: string): string | null {
-  return facility.is_primary ? studyHref(slug, chapterId) : null;
+  if (facility.is_primary) return studyHref(slug, chapterId);
+  return hasStudyRows(slug, facility.key) ? studyHref(slug, chapterId, facility.key) : null;
 }
 
 function dataCenterFigures(
@@ -161,6 +162,8 @@ function dataCenterFigures(
   rows: readonly FacilityItem[],
 ): Pick<FacilityFindings, "figures" | "note"> {
   const sized = campusToSize(rows)?.key === facility.key;
+  // A second campus's water and power are not missing from the record, they were never worked out.
+  const empty = (slot: FigureSlot) => (sized || slot.chapter === "project" ? NOT_ON_RECORD : NOT_COMPUTED);
   if (sized || hasStudyRows(slug, facility.key)) {
     return {
       figures: DATA_CENTER_SLOTS.map((slot) =>
@@ -168,20 +171,24 @@ function dataCenterFigures(
           slot,
           readerChapterModel(studyChapterModel(slot.chapter, slug, facility.key)).stats,
           facilityStudyHref(slug, facility, slot.chapter),
+          empty(slot),
         ),
       ),
-      note: null,
+      note: sized ? null : SIBLING_NOTE,
     };
   }
-  // No study row is keyed to this facility: say what its own row states, and compute nothing.
-  const own = projectStats(facility, facility.air_permit_citation != null);
+  // A bundle predating #1837 has no row for this facility: say what its own states, compute nothing.
+  const own = projectStats(facility, loadGrounded(facility));
   return {
     figures: DATA_CENTER_SLOTS.map((slot) =>
       slot.chapter === "project" ? fill(slot, own, null) : fill(slot, [], null, NOT_COMPUTED),
     ),
-    note: "The impact study here covers the site's main project so far. It has not worked out water or power for this one.",
+    note: SIBLING_NOTE,
   };
 }
+
+const SIBLING_NOTE =
+  "The water and power figures in this study are worked out for the site's main project. None has been worked out for this one.";
 
 const ENCLAVE_ROUTE = "/environment/enclave";
 
@@ -305,6 +312,7 @@ export function facilityFindings(slug: string): FacilityFindings[] {
       name: f.name,
       kind: kindWords.charAt(0).toUpperCase() + kindWords.slice(1),
       status: f.status,
+      about: !f.is_primary && hasStudyRows(slug, f.key) ? (f.facility_type ?? null) : null,
       reached: f.status_reached ?? null,
       operator: f.operator ?? null,
       // Forbidden on any other kind at the model level, so its absence there is not a gap.

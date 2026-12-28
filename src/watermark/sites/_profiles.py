@@ -3773,7 +3773,7 @@ _WILMINGTON = SiteProfile(
                 "conditional-use ordinance O-26-33 has its final vote 2026-07-16. A proposed campus whose "
                 "zoning basis is in remand is still a disclosed facility with pullable instruments, not a "
                 "reason to zero the domain out. Ardent/TAC (a second ~545-ac rezoning corridor, O-26-04-07, "
-                "5-2 on 2026-02-19/20) is now structured as this site's SECOND facility (below), its "
+                "passed 5-2 on 2026-02-19 and rejected by voters on 2026-11-03 [inference]) is now structured as this site's SECOND facility (below), its "
                 "investment / MW / instruments all [open]. See data/extracted/wilmington/data-centers.md."
             ),
             # Cooling archetype (#1054): HYBRID_ADIABATIC — the FAQs disclose DIRECT EVAPORATIVE cooling
@@ -3797,18 +3797,28 @@ _WILMINGTON = SiteProfile(
         ),
         SiteFacility(
             name="Ardent/TAC corridor",
-            status=FacilityLifecycle.CONFIRMED,  # rezoning O-26-04-07 passed 5-2 (2026-02-19/20)
+            # Stays CONFIRMED after the 2026-11-03 referendums: voters rejected the four rezoning
+            # ordinances, but the owners re-filed all four tracts within weeks and no one has
+            # withdrawn. It becomes REJECTED if the new applications are refused.
+            status=FacilityLifecycle.CONFIRMED,
             # No operator / end_use / IT-load / cooling on the record — the campus is known by its
             # rezoning ONLY, so every disclosed figure stays [open]. facility_type + its paired
-            # disclosure_citation record that the corridor exists and cite the rezoning; nothing more.
+            # disclosure_citation record that the corridor exists and where its zoning stands.
             facility_type=(
-                "second ~545-ac data-center rezoning corridor (Ardent / TAC) — investment / MW / "
-                "instruments all undisclosed"
+                "A second data-center corridor of about 545 acres (Ardent/TAC). Voters rejected its "
+                "rezoning on 2026-11-03 [inference], and the owners have filed again. Investment and power load "
+                "are undisclosed."
             ),
             disclosure_citation=(
-                "[reference] Ardent/TAC — a second ~545-ac data-center rezoning corridor, ordinance "
-                "O-26-04-07, passed 5-2 on 2026-02-19/20; investment / MW / cooling / air + "
-                "interconnection instruments all [open]. See data/extracted/wilmington/data-centers.md."
+                "[verified] Council rezoned four tracts to Light Industrial, 5-2 each, on 2026-02-19 "
+                "(O-26-04 to O-26-07). About 80% of votes on each ordinance were No on 2026-11-03 "
+                "(Clinton County official canvass, 2026-11-16). [inference] That rejects all four: the "
+                "ballot question itself has not been read. [verified] All four "
+                "tracts have been filed again for the same change (Planning Commission agendas, "
+                "2026-12-01 and 2027-01-05), and Council has set hearings on two of them for "
+                "2027-01-07. [reference] Only press reports name Ardent/TAC and a data center; the "
+                "new applications name neither. Investment, MW, cooling, air and interconnection "
+                "are [open]. See data/extracted/wilmington/data-centers.md."
             ),
         ),
     ),

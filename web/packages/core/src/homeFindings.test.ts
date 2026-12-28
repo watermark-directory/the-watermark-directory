@@ -120,12 +120,15 @@ describe("home findings — the shapes a place can take", () => {
     expect(first.figures.find((f) => f.stat.label.startsWith("Campus share"))?.missing).toBe(false);
     expect(second.name).toBe("Ardent/TAC corridor");
     expect(second.operator).toBeNull();
+    // "Confirmed" alone would hide that its rezoning lost at the polls.
+    expect(second.about).toMatch(/rejected its rezoning on 2026-11-03 \[inference\].*filed again/);
+    expect(first.about).toBeNull();
     expect(second.figures).toHaveLength(DATA_CENTER_SLOTS.length);
     for (const figure of second.figures) {
       expect(figure.missing, figure.stat.label).toBe(true);
       expect(figure.stat.evidence).toBe("open");
-      // `/study/f/<key>/…` is not built (#1837), so there is no page to send a reader to.
-      expect(figure.href).toBeNull();
+      // Its study is one page, with a chapter per anchor (#1837).
+      expect(figure.href).toMatch(/^\/network\/wilmington\/study\/f\/ardent-tac-corridor\/#/);
     }
     expect(second.figures.map((f) => f.stat.value)).toEqual([
       "not on the record",
