@@ -2,7 +2,7 @@
 
 The ledger never changes publication permissions. A baseline row records only an
 inventory digest. A clean row means the detectors found nothing in readable text.
-Flagged and unreadable files need review. Use the existing publication policy to
+Routine contact findings are informational. Use the existing publication policy to
 withhold documents or explicitly change a cleared boundary.
 
 An entry's ``override`` (``publish`` | ``withhold`` with ``by``/``date``/``basis``) records a
@@ -11,9 +11,8 @@ person's decision over the detector — a false positive released, or a miss cau
 **The ledger never carries the PII it found.** A finding records the page, the detector and a
 count; the matched text is not written anywhere, or the record of a withhold would republish it.
 
-Detectors look for *citizen* PII — a private individual's SSN, date of birth, personal email,
-personal phone, or a roster of home addresses. A name alone is not PII here: public records are
-made of names. Agency, firm and institutional contact details are not flagged.
+Keep ordinary contact and roster signals for context. Only high-risk patterns
+and gaps in readable evidence need individual review for changed publication inputs.
 """
 
 from __future__ import annotations
@@ -33,7 +32,7 @@ from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
-TOOL_VERSION = "1"
+TOOL_VERSION = "2"
 LEDGER_RELPATH = ("site", "pii-screen.yaml")
 
 #: Stands in for the sha256 of a file whose bytes cannot be established (unreadable, or a mangled
@@ -64,8 +63,36 @@ _LEGACY_SUFFIXES = frozenset({".doc", ".dot", ".xls", ".rtf"})
 
 _SSN_RE = re.compile(r"(?<![\d-])(\d{3})-(\d{2})-(\d{4})(?![\d-])")
 # A form/document number that happens to fit the SSN shape: "EPA 4104 (720-05-3910)", "Form …".
-_SSN_FORM_CONTEXT_RE = re.compile(r"(form|epa|no\.|number|#|permit|case|docket)[^\n]{0,14}$", re.I)
+_SSN_FORM_CONTEXT_RE = re.compile(r"(form|epa|permit|case|docket)[^\n]{0,14}$", re.I)
 _SSN_LABEL_RE = re.compile(r"\b(ssn|social\s+security|ss\s?#|soc\.?\s*sec)\b", re.I)
+
+
+# Only labelled identifiers use the looser formats. Ordinary dates, docket numbers,
+# separated table cells and four-digit account suffixes are common in public records.
+_LABELLED_SSN_RE = re.compile(
+    r"\b(?:ssn|social[ \t]+security|ss[ \t]*#|soc\.?[ \t]*sec\.?)"
+    r"(?:[ \t]*(?:number|no\.?))?[ \t:#=-]*(\d{3})[ \t]?(\d{2})[ \t]?(\d{4})(?!\d)",
+    re.I,
+)
+_ID_RE = re.compile(
+    r"\b(?:passport|driver['\u2019]?s?[ \t]+licen[cs]e|personal[ \t]+tax[ \t]+id|itin)"
+    r"(?:[ \t]+(?:number|no\.?))?[ \t:#=-]*(?=[A-Z0-9-]{6,20}\b)"
+    r"(?=[A-Z0-9-]*\d{4})[A-Z0-9-]+\b",
+    re.I,
+)
+_ACCOUNT_RE = re.compile(
+    r"\b(?:(?:bank|savings|checking)[ \t]+account(?:[ \t]+(?:number|no\.?))?"
+    r"|routing[ \t]+(?:number|no\.?)|(?:credit|debit)[ \t]+card(?:[ \t]+(?:number|no\.?))?)"
+    r"[ \t:#=-]*\d(?:[ -]?\d){6,18}\b",
+    re.I,
+)
+_MEDICAL_RE = re.compile(
+    r"\b(?:medical[ \t]+record[ \t]+(?:number|no\.?)|patient[ \t]+id)[ \t:#=-]*"
+    r"(?=[A-Z0-9-]*\d{4})[A-Z0-9-]{5,20}\b",
+    re.I,
+)
+_PRIVATE_KEY_RE = re.compile(r"-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----")
+INFORMATIONAL = frozenset({"personal-email", "personal-phone", "residential-roster", "dob"})
 
 _DOB_RE = re.compile(
     r"\b(d\.?\s?o\.?\s?b\.?|date\s+of\s+birth|birth\s?date|born\s+on)\b\W{0,6}"
@@ -154,7 +181,7 @@ class Finding:
     """One detector hit: where, what kind, how many. **Never** the matched text."""
 
     page: int  # 1-based; 0 for a file with no page structure
-    kind: str  # ssn | dob | personal-email | personal-phone | residential-roster
+    kind: str
     count: int
 
     def as_dict(self) -> dict[str, Any]:
@@ -171,7 +198,11 @@ def _ssn_hits(text: str) -> int:
         if _SSN_FORM_CONTEXT_RE.search(before) and not _SSN_LABEL_RE.search(before):
             continue
         hits += 1
-    return hits
+    return hits + sum(
+        1
+        for m in _LABELLED_SSN_RE.finditer(text)
+        if 0 < int(m[1]) < 900 and m[1] != "666" and m[2] != "00" and m[3] != "0000"
+    )
 
 
 def _email_hits(text: str) -> int:
@@ -196,6 +227,10 @@ def detect(text: str, *, page: int = 0) -> list[Finding]:
     """Every citizen-PII detector over one page's text."""
     counts = {
         "ssn": _ssn_hits(text),
+        "personal-id": len(_ID_RE.findall(text)),
+        "financial": len(_ACCOUNT_RE.findall(text)),
+        "medical-id": len(_MEDICAL_RE.findall(text)),
+        "private-key": len(_PRIVATE_KEY_RE.findall(text)),
         "dob": len(_DOB_RE.findall(text)),
         "personal-email": _email_hits(text),
         "personal-phone": len(_PERSONAL_PHONE_RE.findall(text)),

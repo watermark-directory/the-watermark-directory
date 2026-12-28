@@ -424,6 +424,7 @@ def documents_pii_screen_cmd(
     from datetime import date
 
     from watermark.documents import pii_screen as ps
+    from watermark.documents.publication_review import exceptions
 
     settings = get_settings()
     documents_dir = settings.documents_dir
@@ -478,11 +479,11 @@ def documents_pii_screen_cmd(
             counts["mismatch"] = counts.get("mismatch", 0) + 1
             continue
         updates[r] = ps.entry_dict(sha, outcome, today=today)
-        counts[outcome.result] = counts.get(outcome.result, 0) + 1
-        if outcome.result != "clean":
-            kinds = sorted({f.kind for f in outcome.findings})
-            detail = ", ".join(kinds) if kinds else f"unread pages {outcome.unread_pages}"
-            console.print(f"[yellow]{outcome.result}[/] {r} — {detail}")
+        reasons = exceptions(updates[r])
+        category = "informational" if outcome.findings and not reasons else outcome.result
+        counts[category] = counts.get(category, 0) + 1
+        if reasons:
+            console.print(f"[yellow]review[/] {r} — {', '.join(reasons)}")
 
     merged = ps.merge_entries(raw, updates, keep=addresses)
     ps.write_ledger(
@@ -495,3 +496,48 @@ def documents_pii_screen_cmd(
     )
     summary = " · ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "nothing to screen"
     console.print(f"[green]PII ledger written[/] ({len(merged)} entries): {summary}")
+
+
+@documents_app.command("review-exceptions")
+def review_exceptions_cmd(
+    base: Annotated[str, typer.Option(help="Git revision before this batch.")],
+    details: Annotated[
+        bool,
+        typer.Option(
+            "--details", help="Private terminal only. Show affected paths and evidence digests."
+        ),
+    ] = False,
+) -> None:
+    """Report only publication exceptions introduced since the base revision."""
+    from collections import Counter
+    from subprocess import CalledProcessError
+
+    from watermark.documents import pii_screen as ps
+    from watermark.documents.publication_review import check, review_id
+
+    data = get_settings().data_dir
+    try:
+        issues = check(data, base)
+    except (CalledProcessError, OSError, ValueError, KeyError, TypeError, AttributeError):
+        console.print(
+            "[red]Could not verify publication inputs. Check the base commit and manifests.[/]"
+        )
+        raise typer.Exit(1) from None
+    if not issues:
+        console.print("No new publication exceptions. Existing restrictions still apply.")
+        return
+    counts = Counter(reason for reasons in issues.values() for reason in reasons)
+    console.print(
+        f"[red]{len(issues)} publication exception(s)[/] · "
+        + ", ".join(f"{kind} {n}" for kind, n in sorted(counts.items()))
+    )
+    if details:
+        rows = ps.load_raw(ps.ledger_path(data))["documents"]
+        for rel, reasons in sorted(issues.items()):
+            digest = review_id(rows[rel]) if rel in rows else "derived text"
+            console.print(f"{rel} · {', '.join(reasons)} · {digest}", markup=False)
+    else:
+        console.print(
+            "Run documents review-exceptions with the same --base and --details privately."
+        )
+    raise typer.Exit(1)

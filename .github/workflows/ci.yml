@@ -248,6 +248,15 @@ jobs:
       - name: PII ledger check
         run: uv run watermark documents pii-screen --check
 
+      # Reuse unchanged reviews. Check new exposure against the actual PR base, not
+      # a moving origin/main. Never hydrate documents or print matching content here.
+      - name: Review publication exceptions
+        env:
+          REVIEW_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ "$REVIEW_BASE" =~ ^0+$ ]]; then REVIEW_BASE=HEAD^1; fi
+          uv run watermark documents review-exceptions --base "$REVIEW_BASE"
+
       # Passage-index drift, REPORTED and never gated (it moved here from the retired weekly
       # bundle-freshness sweep). Cheap and byte-independent: it compares the published SET, opening
       # no PDF. A rebuild is not attempted here on purpose — `watermark passages` needs the source

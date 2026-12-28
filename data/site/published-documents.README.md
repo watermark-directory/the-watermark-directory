@@ -65,8 +65,10 @@ verbatim. The public gate is **not** byte redaction — it is *exposure control*
 a separate file, never an edit to the source). A boundary
 is cleared in this file **only after a completed
 [document publication review](../../docs/legal/document-publication-review.md)** (#281)
-has confirmed it carries no material that shouldn't be republished (personal PII,
-sealed/NDA'd content). **Every cleared boundary must be traceable to that review** — record
+has confirmed the source and redistribution rights and isolated high-risk exceptions.
+Ordinary public-record names, signatures and meeting-minute addresses need no individual
+sign-off. Run `uv run watermark documents review-exceptions --base origin/main` before
+pushing a batch. Keep existing withholds until a specific decision replaces them. **Every cleared boundary must be traceable to that review** — record
 the reviewer + date with the entry. Because clearing now publishes a whole boundary by
 default, the review is a review of the **boundary**, not one file: clear a `collection` or
 `glob` only when you're satisfied every file it covers (including files that land in it
