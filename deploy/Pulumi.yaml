@@ -8,7 +8,6 @@ description: >-
 # State backend (decided #240): a self-managed **S3** bucket in the project's AWS
 # account — `pulumi login s3://<bucket>/bosc-deploy` — so state sits beside the Route53
 # zone this stack manages, with no third-party SaaS. Pulumi locks within the bucket, so
-# (unlike Terraform) no DynamoDB lock table is needed. Stack secrets — the Turnstile
-# secret output, any secret config — are encrypted with **awskms** (`pulumi stack init
-# prod --secrets-provider awskms://<key-arn>`), not a shared passphrase. No backend is
+# (unlike Terraform) no DynamoDB lock table is needed. Production secrets use the existing stack passphrase.
+# The README KMS bootstrap example is for a new stack only. No backend is
 # pinned in this file so a local `pulumi login --local` still works for dry runs.

@@ -154,7 +154,8 @@ const route53ZoneId = config.get("route53ZoneId");
 // Domains the Turnstile widget may be served on. The custom domain is folded in
 // automatically; the-watermark-directory.pages.dev is kept so preview deploys still validate.
 const previewDomains = config.getObject<string[]>("siteDomains") ?? ["the-watermark-directory.pages.dev"];
-const turnstileDomains = Array.from(new Set([...(siteDomain ? [siteDomain] : []), ...previewDomains]));
+// Cloudflare returns the widget hostnames in sorted order.
+const turnstileDomains = Array.from(new Set([...(siteDomain ? [siteDomain] : []), ...previewDomains])).sort();
 
 // --- Submissions: KV + Turnstile (#74/#240) ---------------------------------
 
@@ -201,6 +202,22 @@ const submissionAttachmentsBucketDev = new cloudflare.R2Bucket("submission-attac
     name: "watermark-submission-attachments-dev",
 });
 
+// Both D1 resources already exist in prod. This account release leaves
+// passage loading and search runtime bindings to the separate search review.
+const enablePassagesD1 = config.getBoolean("enablePassagesD1") ?? false;
+const enableAppD1 = config.getBoolean("enableAppD1") ?? false;
+const passagesDb = enablePassagesD1 ? new cloudflare.D1Database("passages", {
+    accountId,
+    name: "watermark-passages",
+}, { protect: true }) : undefined;
+
+// Persisted user data must never be a target of the passage reload workflow.
+// Provisioning and binding are separate steps. Wrangler owns the runtime binding.
+const appDb = enableAppD1 ? new cloudflare.D1Database("app", {
+    accountId,
+    name: "watermark-app",
+}, { protect: true }) : undefined;
+
 // --- Submissions: private contact store (#242) --------------------------------
 // KV namespace for the submitter contact field — stored out-of-band from the public issue,
 // keyed `contact:<issue-number>`, with a TTL (default 180 days). Optional: if not bound
@@ -220,6 +237,8 @@ const pagesDomain = siteDomain
           accountId,
           projectName: pagesProject,
           name: siteDomain,
+      }, {
+          protect: true,
       })
     : undefined;
 
@@ -237,7 +256,10 @@ const route53Record =
                   ttl: 300,
                   records: [`${pagesProject}.pages.dev`],
               },
-              { dependsOn: pagesDomain ? [pagesDomain] : [] },
+              {
+                  dependsOn: pagesDomain ? [pagesDomain] : [],
+                  protect: true,
+              },
           )
         : undefined;
 
@@ -283,6 +305,8 @@ const cognitoLogoutUrls = [
 const userPool = authEnabled
     ? new aws.cognito.UserPool("auth-pool", {
           name: "watermark-prod",
+          // Keep registration closed until public sign-up is enabled deliberately.
+          adminCreateUserConfig: { allowAdminCreateUserOnly: true },
           autoVerifiedAttributes: ["email"],
           usernameAttributes: ["email"],
           schemas: [
@@ -468,11 +492,9 @@ function parseLakebaseOrigin(url: string): cloudflare.types.input.HyperdriveConf
     };
 }
 
-// One Hyperdrive config over the one Lakebase, shared by Stories, auth prefs, AND the interactive
-// site-contacts surfaces (#contacts). Provisioned when ANY of those seams is live, so contacts can
-// ship before/without stories on the same database.
+// Retain a configured origin through the D1 pilot for rollback. Decommission separately.
 const storiesHyperdrive =
-    (features.stories || features.contacts) && storiesLakebaseUrl
+    (features.auth || features.stories || features.contacts) && storiesLakebaseUrl
         ? new cloudflare.HyperdriveConfig("stories-hyperdrive", {
               accountId,
               name: "watermark-stories",
@@ -516,6 +538,9 @@ const unsubSecret = config.getSecret("unsubSecret");
 // The notify Lambda reads subscribers directly from Lakebase (#1206). It runs outside the Workers
 // runtime, so it can't use the Hyperdrive binding — it opens its own Postgres connection using the
 // same connection-string secret Stories/auth already provisions.
+if (notifyEnabled && enableAppD1) {
+    throw new Error("The notify Lambda still reads Postgres. Keep notifyEnabled off during the D1 pilot.");
+}
 if (notifyEnabled && !storiesLakebaseUrl) {
     throw new Error(
         "notifyEnabled=true but watermark-deploy:storiesLakebaseUrl is not set in Pulumi config. " +
@@ -667,13 +692,17 @@ void notifyDigestPermission;
 // because wrangler applies them per-deployment (a future improvement could move them here).
 
 // Configuration guards — catch mismatches before writing env vars to Pages.
-if (features.ask && !anthropicApiKey) {
+// The live Pages secret values are write-only. During database provisioning
+// preserve the entire environment map, including keys absent from stack state.
+// Use explicit D1 targets as well so no Pages API write occurs.
+const preservePagesConfig = config.getBoolean("preservePagesConfig") ?? false;
+if (!preservePagesConfig && features.ask && !anthropicApiKey) {
     throw new Error(
         "features.yaml: ask=true but watermark-deploy:anthropicApiKey is not set in Pulumi config. " +
         "Run (from deploy/): ./rotate.sh set anthropicApiKey (reads the key on stdin, so it stays out of shell history and ps)",
     );
 }
-if (features.submissions && (!tipsAppId || !tipsAppPrivateKey)) {
+if (!preservePagesConfig && features.submissions && (!tipsAppId || !tipsAppPrivateKey)) {
     throw new Error(
         "features.yaml: submissions=true but watermark-deploy:tipsAppId / tipsAppPrivateKey is not set in Pulumi config. " +
         "Run (from deploy/): ./rotate.sh set tipsAppId, then ./rotate.sh set tipsAppPrivateKey " +
@@ -694,7 +723,14 @@ if ((features.stories || features.contacts) && !storiesLakebaseUrl) {
 }
 
 type PageEnvVar = { value: pulumi.Input<string>; type: pulumi.Input<string> };
+// Keep Wrangler's repository routing in both environments when updating the env map.
+const repository = config.getObject<{ owner: string; name: string }>("githubRepository");
+const routing: Record<string, PageEnvVar> = repository ? {
+    GITHUB_OWNER: { value: repository.owner, type: "plain_text" },
+    GITHUB_REPO: { value: repository.name, type: "plain_text" },
+} : {};
 const pageEnvVars: Record<string, PageEnvVar> = {
+    ...routing,
     // Feature toggles (features.yaml)
     PRE_LAUNCH_ENABLED:  { value: features.preLaunch   ? "true" : "false", type: "plain_text" },
     SUBMISSIONS_ENABLED: { value: features.submissions ? "true" : "false", type: "plain_text" },
@@ -728,9 +764,8 @@ if (authEnabled && userPool && userPoolClient && userPoolDomain) {
     pageEnvVars.COGNITO_USER_POOL_ID     = { value: userPool.id,          type: "plain_text" };
     pageEnvVars.COGNITO_CLIENT_ID        = { value: userPoolClient.id,    type: "plain_text" };
     pageEnvVars.COGNITO_DOMAIN           = { value: cognitoDomainFull,    type: "plain_text" };
-    // PUBLIC_* variants are consumed by the Astro build (build-time env injection)
-    pageEnvVars.PUBLIC_COGNITO_CLIENT_ID = { value: userPoolClient.id,    type: "plain_text" };
-    pageEnvVars.PUBLIC_COGNITO_DOMAIN    = { value: cognitoDomainFull,    type: "plain_text" };
+    // The direct-upload workflow derives PUBLIC_COGNITO_* from Wrangler before building Astro.
+    // Adding them here would only configure the Functions runtime.
 }
 
 // External secrets — only set when the operator has provisioned the Pulumi config secret
@@ -757,9 +792,10 @@ new cloudflare.PagesProject("site-project", {
         },
         preview: {
             failOpen: true,
+            envVars: repository ? routing : undefined,
         }
     },
-});
+}, preservePagesConfig ? { ignoreChanges: ["deploymentConfigs"] } : {});
 
 // ---------------------------------------------------------------------------
 // Outputs — wire these into the rest of the seam (see README + docs/)
@@ -794,6 +830,10 @@ export const submissionAttachmentsBucketDevName = submissionAttachmentsBucketDev
 // --- Submissions: contact store (#242) ---
 /** KV namespace id → `web/wrangler.toml` `[[kv_namespaces]]` `id` (SUBMISSION_CONTACT). */
 export const submissionContactKvNamespaceId = submissionContactKv.id;
+
+// search_passages D1 database — wire as PASSAGES_DB `database_id` in web/wrangler.toml.
+export const passagesD1DatabaseId = passagesDb?.uuid ?? "not-configured";
+export const appD1DatabaseId = appDb?.uuid ?? "not-configured";
 
 // --- Auth: Cognito (#924) ---
 /** Cognito User Pool id → `COGNITO_USER_POOL_ID` in wrangler.toml `[vars]`. */
