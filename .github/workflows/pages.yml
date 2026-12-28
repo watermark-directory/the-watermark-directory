@@ -18,8 +18,8 @@
 #
 # One-time setup before the first deploy (see docs/submissions-api.md):
 #   - Create the Cloudflare Pages project `the-watermark-directory` (production branch: main).
-#   - Repo secrets: CLOUDFLARE_API_TOKEN (token with "Cloudflare Pages: Edit") and
-#     CLOUDFLARE_ACCOUNT_ID.
+#   - cloudflare-pages environment secrets: CLOUDFLARE_API_TOKEN_NEXT (Pages Write) and
+#     CLOUDFLARE_ACCOUNT_ID. Run credentials_only before a release to check read access.
 #   - Repo var PUBLIC_TURNSTILE_SITE_KEY (public; from `pulumi stack output
 #     turnstileSiteKey`) — flips the /submit form from disabled-placeholder to live.
 #   - Optional repo vars PUBLIC_STRIPE_LINK_{FOLLOWER,CONTRIBUTOR,SUSTAINER,ONETIME}
@@ -38,6 +38,10 @@ name: Pages (manual)
 on:
   workflow_dispatch:
     inputs:
+      credentials_only:
+        description: "Check the Pages token and production bindings only (overrides deploy)"
+        type: boolean
+        default: false
       deploy:
         description: "Deploy to Cloudflare Pages after building (else build-only)"
         type: boolean
@@ -47,11 +51,48 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ${{ inputs.credentials_only && 'pages-credentials' || 'pages' }}
   cancel-in-progress: false
 
 jobs:
+  credentials:
+    if: ${{ inputs.credentials_only }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    environment:
+      name: cloudflare-pages
+      deployment: false
+    steps:
+      # No checkout, upload, live endpoint probes or response bodies in logs.
+      - name: Verify Pages project and production binding metadata
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_NEXT }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          : "${CLOUDFLARE_ACCOUNT_ID:?Missing Cloudflare account ID}"
+          : "${CLOUDFLARE_API_TOKEN:?Missing staged Pages token}"
+          project=the-watermark-directory
+          printf 'header = "Authorization: Bearer %s"\n' "$CLOUDFLARE_API_TOKEN" |
+            curl --disable --config - --fail --silent --show-error --max-time 30 \
+              "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${project}" |
+            jq -e --arg project "$project" '
+              .success == true and .result.name == $project and
+              .result.production_branch == "main" and
+              (.result.deployment_configs.production |
+                (.env_vars as $vars |
+                  all("TURNSTILE_SECRET_KEY", "ANTHROPIC_API_KEY", "TIPS_APP_ID", "TIPS_APP_PRIVATE_KEY";
+                      $vars[.].type == "secret_text")) and
+                (.kv_namespaces.RATE_LIMIT.namespace_id // "" | length > 0) and
+                (.d1_databases.APP_DB.id // "" | length > 0) and
+                .r2_buckets.DOCS.name == "watermark-documents" and
+                .r2_buckets.SUBMISSION_ATTACHMENTS.name == "watermark-submission-attachments")
+            ' >/dev/null
+          echo "Verified main, four encrypted bindings, RATE_LIMIT, APP_DB, DOCS and SUBMISSION_ATTACHMENTS."
+
   build:
+    if: ${{ !inputs.credentials_only }}
     runs-on: ubuntu-latest
     # SITE_URL is the CANONICAL origin: it becomes Astro `site`, which feeds <link
     # rel=canonical>, og:url, robots.txt and the sitemap. It must be the custom domain, never
@@ -205,7 +246,7 @@ jobs:
 
   deploy:
     # Only deploys when you tick the "deploy" input; otherwise the run is build-only.
-    if: ${{ inputs.deploy }}
+    if: ${{ inputs.deploy && !inputs.credentials_only }}
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -263,7 +304,7 @@ jobs:
         id: deploy
         working-directory: web
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_NEXT }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -o pipefail
@@ -282,7 +323,7 @@ jobs:
       # Retries briefly: a fresh deployment can take a few seconds to answer.
       - name: Verify the deployed endpoints have their secrets
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_NEXT }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
           SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
