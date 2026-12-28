@@ -1,3 +1,4 @@
+import { tokenize } from "@watermark/functions/api/_lib/retrieval";
 // Duplicate-cluster collapse kernel tests (#1590). Pure — no fetch/harness needed.
 // Exercises dedupeByCluster over a synthetic OEPA-permit triad (final/draft/fact-sheet) plus an
 // unclustered hit, across every deduplicate × version_policy combination.
@@ -212,4 +213,35 @@ describe("arg parsing", () => {
     expect(parseVersionPolicy("latest_only")).toBe("latest_only");
     expect(parseVersionPolicy("all")).toBe("all");
   });
+});
+
+it("uses all representative pages without rescanning irrelevant clusters or losing novel terms", () => {
+  const canonical = { rel: PERMIT, text: "generator" };
+  const later = { rel: PERMIT, text: "ratings" };
+  const duplicate = { rel: DRAFT, text: "rating" };
+  const other = { rel: FACT, text: "cooling" };
+  const unused = { rel: "unrelated", text: "other" };
+  const versions = versionMap({ duplicateOnly: true });
+  versions.set("unrelated", {
+    cluster: "other",
+    canonical: "unrelated",
+    isCanonical: true,
+    version: "final",
+  });
+  const seen: Item[] = [];
+  const result = dedupeByCluster([canonical, later, duplicate, other, unused], {
+    deduplicate: "canonical",
+    versionPolicy: "latest_with_relevant_older_evidence",
+    query: "generator rating cooling",
+    versions,
+    access: {
+      ...access,
+      tokensOf: (item) => {
+        seen.push(item);
+        return new Set(tokenize(item.text));
+      },
+    },
+  });
+  expect(result).toEqual([canonical, later, other, unused]);
+  expect(seen).not.toContain(unused);
 });
