@@ -399,3 +399,99 @@ def documents_sos_manifest_cmd(
         console.print(f"[red]{len(findings)} finding(s) against {MANIFEST_RELPATH}[/]")
         raise typer.Exit(1)
     console.print("[green]SOS pull manifest covers every unresolved SOS line[/]")
+
+
+@documents_app.command("pii-screen")
+def documents_pii_screen_cmd(
+    check: Annotated[
+        bool,
+        typer.Option(
+            "--check",
+            help="Check inventory version coverage, including baseline entries; "
+            "write nothing. Needs no source bytes.",
+        ),
+    ] = False,
+    rel: Annotated[
+        list[str] | None,
+        typer.Option("--rel", help="Screen (or re-screen) only these documents-relative rels."),
+    ] = None,
+) -> None:
+    """Record privacy screening results without changing the publication policy.
+
+    Hydrate missing sources before screening. Use --rel for targeted reviews,
+    including a first screen of an existing baseline inventory entry.
+    """
+    from datetime import date
+
+    from watermark.documents import pii_screen as ps
+
+    settings = get_settings()
+    documents_dir = settings.documents_dir
+    path = ps.ledger_path(settings.data_dir)
+    raw = ps.load_raw(path)
+    ledger = ps.load_ledger(path)
+    addresses = ps.current_addresses(documents_dir)
+    pending = ps.unscreened(addresses, ledger)
+    if rel:
+        wanted = {r.removeprefix("data/").removeprefix("documents/") for r in rel}
+        missing = sorted(wanted - set(addresses))
+        if missing:
+            console.print(f"[red]Not a catalogued document:[/] {', '.join(missing)}")
+            raise typer.Exit(2)
+        # A check asks what is still unscreened; a screen re-reads exactly what was named.
+        pending = sorted(wanted & set(pending)) if check else sorted(wanted)
+
+    if check:
+        console.print(
+            f"{len(addresses)} document(s) catalogued · {len(pending)} missing or stale records"
+        )
+        if not pending:
+            console.print("[green]Inventory current. Publication requires separate review.[/]")
+            return
+        for r in pending[:50]:
+            console.print(f"[red]unscreened[/] {r}")
+        if len(pending) > 50:
+            console.print(f"[dim]… and {len(pending) - 50} more[/]")
+        console.print(
+            "\n[red]Missing or stale review records.[/] Hydrate them and run "
+            "`watermark documents pii-screen`."
+        )
+        raise typer.Exit(1)
+
+    today = date.today()
+    updates: dict[str, dict[str, object]] = {}
+    counts: dict[str, int] = {}
+    for r in pending:
+        if addresses[r] == ps.UNIDENTIFIED:
+            console.print(f"[red]unidentified[/] {r} — its bytes cannot be read; left unreviewed")
+            counts["unidentified"] = counts.get("unidentified", 0) + 1
+            continue
+        file_path = documents_dir / r
+        if not file_path.is_file():
+            console.print(f"[yellow]absent[/] {r} — hydrate it first; left unscreened")
+            counts["absent"] = counts.get("absent", 0) + 1
+            continue
+        outcome = ps.screen_file(file_path, documents_dir=documents_dir)
+        sha = ps.sha256_of(file_path)
+        if sha != addresses[r]:
+            console.print(f"[red]address-mismatch[/] {r} — bytes on disk disagree with the record")
+            counts["mismatch"] = counts.get("mismatch", 0) + 1
+            continue
+        updates[r] = ps.entry_dict(sha, outcome, today=today)
+        counts[outcome.result] = counts.get(outcome.result, 0) + 1
+        if outcome.result != "clean":
+            kinds = sorted({f.kind for f in outcome.findings})
+            detail = ", ".join(kinds) if kinds else f"unread pages {outcome.unread_pages}"
+            console.print(f"[yellow]{outcome.result}[/] {r} — {detail}")
+
+    merged = ps.merge_entries(raw, updates, keep=addresses)
+    ps.write_ledger(
+        path,
+        {
+            "policy": "review-only",
+            "tool_version": ps.TOOL_VERSION,
+            "documents": merged,
+        },
+    )
+    summary = " · ".join(f"{n} {k}" for k, n in sorted(counts.items())) or "nothing to screen"
+    console.print(f"[green]PII ledger written[/] ({len(merged)} entries): {summary}")
