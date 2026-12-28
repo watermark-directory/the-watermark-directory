@@ -134,7 +134,9 @@ const openAt = records.map((record) => citedPages(record.citation)[0]).find((pag
 
 // A page mark is a link only where the bytes can actually be opened from THIS build: public
 // documents everywhere, everything in dev/preview. A gated source still prints its pages, as text.
-const openableRel = entry.available && (entry.published || import.meta.env.DEV) ? entry.rel : undefined;
+// The local Pages stack runs astro build, where DEV is false. Only its build opts in.
+const localPreview = import.meta.env.DEV || import.meta.env.PUBLIC_LOCAL_DOC_PREVIEW === "1";
+const openableRel = entry.available && (entry.published || localPreview) ? entry.rel : undefined;
 
 // Curated teardowns ("how we read it") for the records that are walk anchors. The switcher is
 // keyed on fixed ids, so only the first gets it; a second renders in the plain scroll layout.
@@ -227,8 +229,7 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
     {
       access === "dev-only" && !redaction && (
         <p class="docpage-gatenote">
-          Not on the public allowlist — viewable in dev/preview; the public site serves it only
-          after a redaction review.
+          This document is outside the current public download list.
         </p>
       )
     }
@@ -238,7 +239,7 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
         <h2 class="srcpage-part" id="source-head">
           {isCopy ? "The source · redacted copy" : "The source · as received"}
         </h2>
-        <DocViewer entry={entry} page={openAt} />
+        {openableRel ? <DocViewer entry={entry} page={openAt} /> : <p>Source file unavailable here.</p>}
       </section>
 
       <section class="srcpage-reads" id={READS_ANCHOR} aria-labelledby="reads-head">

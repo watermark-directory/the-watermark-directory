@@ -684,6 +684,13 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
 #   collections: []
 withhold:
   documents:
+    # Pending redistribution clearance. Vault records mark these files non-redistributable.
+    - "wapakoneta/reference/OWEA_2019-Wapakoneta.pdf"
+    - "wapakoneta/reference/dayton-development-coalition.pdf"
+    - "wapakoneta/reference/project-apollo-community-qa.pdf"
+    - "wapakoneta/reference/telephone-service-company.pdf"
+    - "wapakoneta/reference/waedc.pdf"
+    - "wapakoneta/reference/wapakoneta-city-schools.pdf"
     # Hancock County's 2026 Directory of Officials. Cleared boundary (the `findlay`
     # collection), carved back out: 17 pages listing every county office and all 18 townships'
     # trustees and fiscal officers with what are plainly PERSONAL mobile numbers — the
