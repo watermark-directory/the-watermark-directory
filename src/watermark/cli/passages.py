@@ -94,11 +94,8 @@ def passages_index_cmd(
 ) -> None:
     """Write the D1 + Vectorize load files for `search_passages` (publish-by-default, 2026-12-17).
 
-    The full passage index no longer fits a Worker isolate, so production ranks it in D1 FTS5 and
-    Vectorize. Apply the output with
-    `wrangler d1 execute watermark-passages --remote --file <out>/passages.sql` and
-    `node web/scripts/sync-vectorize.mjs watermark-passages <out>/passage-vectors.ndjson`
-    (the deploy workflow does both).
+    This command only builds artifacts. Stage them separately after publication review
+    and verify both search stores before approving a Pages release. See deploy/D1.md.
     """
     from pathlib import Path
 

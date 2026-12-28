@@ -174,7 +174,7 @@ jobs:
             grep -Fq 'logout_uri' dist/account/logout/index.html
           fi
       # search_passages store (publish-by-default, 2026-12-17): the D1 SQL + Vectorize records the
-      # deploy job loads. Built here because this runner has Python and the embedding model; the
+      # release operator stages separately. Built here because this runner has Python and the embedding model; the
       # committed data/site/passages.ndjson is the source, filtered to what the policy publishes.
       - name: Build the passage search index
         run: uv run watermark passages-index --out passages-index
@@ -267,23 +267,24 @@ jobs:
       - name: Install workspace dependencies (Functions build)
         working-directory: web
         run: mise exec -- pnpm install --frozen-lockfile
-      # Reload the search_passages stores BEFORE the pages deploy, so the new Functions never
-      # query an index older than the documents they publish. D1 is a full reload (schema is
-      # idempotent; rows cleared and re-inserted; FTS rebuilt); Vectorize is an upsert by vec_id,
-      # then a delete of the vectors the new index no longer holds (web/scripts/sync-vectorize.mjs).
+      # Verify the staged release without giving the Pages job D1 or Vectorize write duties.
+      # See deploy/D1.md. The fingerprint covers both artifacts and the selected bindings.
       - name: Download the passage search index
         uses: actions/download-artifact@v4
         with:
           name: passages-index
           path: passages-index
-      - name: Load the passage search index (D1 + Vectorize)
-        working-directory: web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Require a reviewed search generation
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          APPROVED: ${{ vars.PASSAGES_RELEASE_SHA256 }}
         run: |
-          mise exec -- wrangler d1 execute watermark-passages --remote --yes --file ../passages-index/passages.sql
-          mise exec -- node scripts/sync-vectorize.mjs watermark-passages ../passages-index/passage-vectors.ndjson
+          set -euo pipefail
+          test -n "$APPROVED" || { echo "::error::Search release pending review. See deploy/D1.md"; exit 1; }
+          actual=$(python3 deploy/check_passages.py web/wrangler.toml passages-index)
+          test "$actual" = "$APPROVED" || { echo "::error::Stage and verify this passage generation before release"; exit 1; }
 
       # Deploy with Wrangler direct-upload. Wrangler reads CLOUDFLARE_API_TOKEN /
       # CLOUDFLARE_ACCOUNT_ID from the env, and the project name + output dir (dist) from

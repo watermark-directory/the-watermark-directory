@@ -66,9 +66,9 @@ Publish-by-default outgrew the original design. Measured on the committed artifa
 - **The static feeds are sharded.** Cloudflare Pages refuses a file over 25 MiB, so
   `/feeds/passages.json` and `/feeds/passage-embeddings.json` list shards of at most 8 MiB
   (`web/src/lib/shardedFeed.ts`). They serve dev, preview and any deploy without the D1 binding.
-- **Production ranks in D1 (FTS5) and Vectorize** (`web/functions/api/_lib/passagesD1.ts`). Lima's
-  passage text alone measured about 175 MB of heap, over a Worker's 128 MB. The deploy workflow
-  loads both stores from `watermark passages-index`, and `web/scripts/sync-vectorize.mjs` deletes
+- **Planned production ranking uses D1 (FTS5) and Vectorize** (`web/functions/api/_lib/passagesD1.ts`). Lima's
+  passage text alone measured about 175 MB of heap, over a Worker's 128 MB. The [release process](../deploy/D1.md)
+  stages both stores from `watermark passages-index`, and `web/scripts/sync-vectorize.mjs` deletes
   the vectors of withdrawn documents.
 
 *Historical (the default-deny scope this was designed for, #1589):* the published set was ~2,500
