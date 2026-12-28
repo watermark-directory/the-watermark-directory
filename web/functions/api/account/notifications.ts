@@ -3,7 +3,7 @@
 //
 // `email_verified` is read-only (sourced from the live Cognito JWT); it cannot be PATCH'd.
 // Auth-gated: requires a valid Cognito Bearer token. Ships dark (AUTH_ENABLED kill switch).
-// The prefs store (Lakebase via AUTH_HYPERDRIVE) must be bound; absent → 503.
+// The prefs store (APP_DB or legacy AUTH_HYPERDRIVE) must be bound; absent → 503.
 
 import { requireAuth, type AuthEnv } from "../_lib/auth";
 import { type AuthDbEnv, resolveAuthDb } from "../_lib/authDb";

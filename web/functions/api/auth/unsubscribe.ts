@@ -4,7 +4,7 @@
 // On bad/expired token: returns 400.
 //
 // The UNSUB_SECRET must match the secret used by the Lambda to mint the token (E1 #938).
-// The prefs store (Lakebase via AUTH_HYPERDRIVE) must be bound (same store as the notifications prefs).
+// The prefs store (APP_DB or legacy AUTH_HYPERDRIVE) must be bound (same store as the notifications prefs).
 
 import { type AuthDbEnv, resolveAuthDb } from "../_lib/authDb";
 import { unsubscribeCategory, VALID_CATEGORIES } from "../_lib/authStore";

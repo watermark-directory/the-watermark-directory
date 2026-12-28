@@ -1,14 +1,5 @@
-// The Databricks Lakebase (Postgres) store for auth prefs + the role-change audit trail (#1171) —
-// the durable identity data that used to live in the AUTH_PREFS KV namespace (per-user profile +
-// notification prefs under `prefs:<sub>`, role-change records under `audit:role:<sub>:<at>`). It's
-// not edge-ephemeral state (no TTL, no need for edge locality), and the audit trail is append-only
-// history meant to be queried across records — so it belongs relationally, next to Stories (#1090).
-//
-// Kept driver-agnostic on the same `PgLike` slice as `storiesStore.ts`, so the same SQL runs against
-// postgres.js/Hyperdrive in production (`pg.ts`) and pglite in the test harness — the store never
-// imports a driver directly.
-
-import type { PgLike } from "./storiesStore";
+import { type Write, writeBatch } from "./appDb";
+import type { AccountStore } from "./appDb";
 
 export const VALID_CATEGORIES = ["tip", "correction", "new_source", "hypothesis"] as const;
 export type NotifCategory = (typeof VALID_CATEGORIES)[number];
@@ -57,7 +48,7 @@ interface PrefsRow {
  * returned `email_verified` is always the `false` default here — the route overwrites it from the
  * live JWT before responding, exactly as the KV path did.
  */
-export async function getPrefs(db: PgLike, sub: string): Promise<UserPrefs> {
+export async function getPrefs(db: AccountStore, sub: string): Promise<UserPrefs> {
   const rows = await db.query<PrefsRow>(
     "SELECT display_name, notif_sites, notif_categories, notif_frequency FROM user_prefs WHERE sub = $1",
     [sub],
@@ -82,12 +73,12 @@ export async function getPrefs(db: PgLike, sub: string): Promise<UserPrefs> {
 
 /** Upsert the backing `users` row (identity + FK target). `email` is opportunistic — a null never
  *  clobbers a previously-known email. Called inside the field-scoped prefs writers' transaction. */
-async function upsertUser(tx: PgLike, sub: string, now: string, email?: string): Promise<void> {
-  await tx.query(
+function upsertUser(sub: string, now: string, email?: string): Write {
+  return [
     `INSERT INTO users (sub, email, created_at, updated_at) VALUES ($1, $2, $3, $3)
      ON CONFLICT (sub) DO UPDATE SET email = COALESCE(EXCLUDED.email, users.email), updated_at = $3`,
     [sub, email ?? null, now],
-  );
+  ];
 }
 
 /**
@@ -98,20 +89,20 @@ async function upsertUser(tx: PgLike, sub: string, now: string, email?: string):
  * injected by the route (`email` = the caller's own JWT email). `email_verified` is never persisted.
  */
 export async function setDisplayName(
-  db: PgLike,
+  db: AccountStore,
   sub: string,
   displayName: string | null,
   now: string,
   email?: string,
 ): Promise<void> {
-  await db.begin(async (tx) => {
-    await upsertUser(tx, sub, now, email);
-    await tx.query(
+  await writeBatch(db, [
+    upsertUser(sub, now, email),
+    [
       `INSERT INTO user_prefs (sub, display_name, updated_at) VALUES ($1, $2, $3)
        ON CONFLICT (sub) DO UPDATE SET display_name = EXCLUDED.display_name, updated_at = EXCLUDED.updated_at`,
       [sub, displayName, now],
-    );
-  });
+    ],
+  ]);
 }
 
 /**
@@ -120,15 +111,15 @@ export async function setDisplayName(
  * is not a column (JWT-derived), so it's ignored here.
  */
 export async function setNotifications(
-  db: PgLike,
+  db: AccountStore,
   sub: string,
   notifications: UserPrefs["notifications"],
   now: string,
   email?: string,
 ): Promise<void> {
-  await db.begin(async (tx) => {
-    await upsertUser(tx, sub, now, email);
-    await tx.query(
+  await writeBatch(db, [
+    upsertUser(sub, now, email),
+    [
       `INSERT INTO user_prefs (sub, notif_sites, notif_categories, notif_frequency, updated_at)
        VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (sub) DO UPDATE SET
@@ -143,8 +134,8 @@ export async function setNotifications(
         notifications.frequency,
         now,
       ],
-    );
-  });
+    ],
+  ]);
 }
 
 /**
@@ -154,26 +145,28 @@ export async function setNotifications(
  * categories (idempotent — removing an absent category is fine).
  */
 export async function unsubscribeCategory(
-  db: PgLike,
+  db: AccountStore,
   sub: string,
   category: NotifCategory,
   now: string,
 ): Promise<NotifCategory[]> {
-  const rows = await db.query<{ notif_categories: string }>(
-    "SELECT notif_categories FROM user_prefs WHERE sub = $1",
-    [sub],
-  );
-  const row = rows[0];
-  if (!row) return []; // nothing subscribed → nothing to remove
-  const remaining = parseStringArray(row.notif_categories)
-    .filter((c): c is NotifCategory => VALID_CATEGORIES.includes(c as NotifCategory))
-    .filter((c) => c !== category);
-  await db.query("UPDATE user_prefs SET notif_categories = $1, updated_at = $2 WHERE sub = $3", [
-    JSON.stringify(remaining),
-    now,
-    sub,
-  ]);
-  return remaining;
+  // Compare and retry so two simultaneous unsubscribe links cannot undo each other.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const [row] = await db.query<{ notif_categories: string }>(
+      "SELECT notif_categories FROM user_prefs WHERE sub = $1",
+      [sub],
+    );
+    if (!row) return [];
+    const remaining = parseStringArray(row.notif_categories)
+      .filter((c): c is NotifCategory => VALID_CATEGORIES.includes(c as NotifCategory))
+      .filter((c) => c !== category);
+    const changed = await db.query(
+      "UPDATE user_prefs SET notif_categories = $1, updated_at = $2 WHERE sub = $3 AND notif_categories = $4 RETURNING sub",
+      [JSON.stringify(remaining), now, sub, row.notif_categories],
+    );
+    if (changed.length) return remaining;
+  }
+  throw new Error("Preferences changed during unsubscribe");
 }
 
 // --- role-change audit trail ----------------------------------------------------------------
@@ -204,7 +197,7 @@ interface AuditRow {
  * thrown — the Cognito role change that triggered it has already committed and must not roll back.
  * `id` is injected (the route mints the UUID) so the store stays pure/testable.
  */
-export async function writeAuditEntry(db: PgLike, entry: AuditEntry, id: string): Promise<void> {
+export async function writeAuditEntry(db: AccountStore, entry: AuditEntry, id: string): Promise<void> {
   try {
     await db.query(
       "INSERT INTO audit_log (id, actor, target, action, before, after, at) VALUES ($1, $2, $3, $4, $5, $6, $7)",
@@ -229,7 +222,11 @@ export async function writeAuditEntry(db: PgLike, entry: AuditEntry, id: string)
  * The `id` tiebreak keeps the order deterministic when two entries share a timestamp (else same-`at`
  * rows could reshuffle between calls and break the tail / pagination).
  */
-export async function listAuditEntries(db: PgLike, targetSub: string, limit = 20): Promise<AuditEntry[]> {
+export async function listAuditEntries(
+  db: AccountStore,
+  targetSub: string,
+  limit = 20,
+): Promise<AuditEntry[]> {
   const rows = await db.query<AuditRow>(
     "SELECT actor, target, action, before, after, at FROM audit_log WHERE target = $1 ORDER BY at DESC, id DESC LIMIT $2",
     [targetSub, limit],
