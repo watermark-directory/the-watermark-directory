@@ -104,11 +104,18 @@ const preparePassages = cachedPreparer((p: PassageRow): AskUnit => {
   return { id: p.id, feed: "passages", title: p.title, url: "", text: p.text };
 });
 
-/** The optional document_ids filter as a set of rels, or null when not supplied / empty. */
-function parseDocumentIds(v: unknown): Set<string> | null {
-  if (!Array.isArray(v)) return null;
-  const ids = v.filter((x): x is string => typeof x === "string" && x.length > 0);
-  return ids.length > 0 ? new Set(ids) : null;
+/** Only omission means unrestricted. An empty set fails closed before either backend runs. */
+function parseDocumentIds(value: unknown): Set<string> | null {
+  if (value === undefined) return null;
+  const ids = new Set<string>();
+  if (!Array.isArray(value)) return ids;
+  // Count submitted entries before deduplicating, as in the public tool schema.
+  checkScopeSize(value.length);
+  for (const id of value) {
+    if (typeof id !== "string" || !id.trim()) return new Set<string>();
+    ids.add(id);
+  }
+  return ids;
 }
 
 /**
@@ -184,20 +191,10 @@ export async function handleSearchPassages(
   const restart = () =>
     new PassageInputError("Passage ranking changed or cursor invalid. Restart without a cursor.");
   if (dbCursor && !env.PASSAGES_DB) throw restart();
-  if (env.PASSAGES_DB && Array.isArray(p.document_ids)) checkScopeSize(p.document_ids.length);
   const offset = decodeCursorOffset(dbCursor ? String(p.cursor).split(".")[2] : p.cursor);
 
   const docFilter = parseDocumentIds(p.document_ids);
-  // An explicitly malformed or empty pilot filter must never broaden the result set.
-  if (
-    env.PASSAGES_DB &&
-    p.document_ids !== undefined &&
-    (!Array.isArray(p.document_ids) ||
-      !docFilter ||
-      p.document_ids.some((id) => typeof id !== "string" || !id.trim()))
-  ) {
-    return governedContent(EMPTY);
-  }
+  if (docFilter?.size === 0) return governedContent(EMPTY);
   const ranked = await rankPassages(query, docFilter, env, requestUrl);
   if (!ranked) return governedContent(EMPTY);
   const { pool, byId, rowsFor } = ranked;

@@ -12,6 +12,7 @@ export interface ToolProperty {
   type: string;
   description: string;
   default?: unknown;
+  maxItems?: number;
   enum?: readonly string[];
   items?: { type: string; enum?: readonly string[] };
   properties?: Record<string, ToolProperty>;
@@ -636,9 +637,10 @@ export const MCP_TOOLS: readonly ToolSchema[] = [
         query: { type: "string", description: "Search query" },
         document_ids: {
           type: "array",
+          maxItems: 160,
           items: { type: "string" },
           description:
-            'Restrict to these documents by document_id / rel (e.g. "oepa/2PE00000.pdf"), as returned by search_corpus or get_documents. Leave blank to search all published documents.',
+            "Omit document_ids to search all published documents. Supply up to 160 document IDs from search_corpus or get_documents. An empty list or any invalid entry returns no results. Duplicate entries count toward the limit.",
         },
         ...PASSAGE_DEDUP_PROPS,
         ...GOVERNANCE_PROPS,

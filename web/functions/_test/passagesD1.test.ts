@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it, vi } from "vitest";
+import { MCP_TOOLS } from "@watermark/core/mcpTools";
 import { dispatch } from "@watermark/functions/api/_lib/mcpDispatch";
 import { handleSearchPassages } from "@watermark/functions/api/_lib/mcpTools/searchPassages";
 import {
@@ -224,17 +225,6 @@ describe("handleSearchPassages with D1 bound", () => {
   });
 });
 
-it("never expands a malformed D1 scope into an unrestricted search", async () => {
-  for (const document_ids of [null, [], 9, [""], ["oepa/2PE00000.pdf", false]]) {
-    const out = await handleSearchPassages(
-      { query: "phosphorus", document_ids },
-      "https://directory.example/api/mcp",
-      { PASSAGES_DB: d1() },
-    );
-    expect(JSON.parse(out[0].text).results).toEqual([]);
-  }
-});
-
 const call = {
   jsonrpc: "2.0",
   id: 3,
@@ -245,6 +235,33 @@ const call = {
   },
 };
 const endpoint = "https://directory.example/api/mcp";
+
+it("applies the same document limits and empty scopes before either backend runs", async () => {
+  const tool = MCP_TOOLS.find((t) => t.name === "search_passages");
+  expect(tool?.inputSchema.properties.document_ids.maxItems).toBe(160);
+  const prepare = vi.fn(() => {
+    throw new Error("unexpected database query");
+  });
+  const fetchSpy = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("unexpected fetch"));
+  try {
+    for (const env of [{}, { PASSAGES_DB: { prepare } }]) {
+      const scoped = (document_ids: unknown) =>
+        dispatch(
+          { ...call, params: { ...call.params, arguments: { ...call.params.arguments, document_ids } } },
+          endpoint,
+          env,
+        );
+      for (const ids of [null, [], 9, "one", [null], [""], ["   "], [ROWS[0].document_id, false]]) {
+        expect((await scoped(ids)).result).toMatchObject({ structuredContent: { results: [] } });
+      }
+      expect((await scoped(Array(161).fill(ROWS[0].document_id))).error?.code).toBe(-32602);
+    }
+    expect(prepare).not.toHaveBeenCalled();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  } finally {
+    fetchSpy.mockRestore();
+  }
+});
 
 it("routes the MCP request to D1 and keeps keyword results when AI fails or Vectorize stalls", async () => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});

@@ -487,3 +487,12 @@ describe("static passage index reuse", () => {
     expect(await envelope({ query })).toEqual(full);
   });
 });
+
+it("accepts 160 entries and only returns matching pages when IDs repeat or are unknown", async () => {
+  const id = PASSAGES[0].document_id;
+  const query = "phosphorus";
+  const document_ids = ["missing", ...Array(159).fill(id)];
+  const restricted = await envelope({ query, document_ids });
+  expect(restricted.results.map((r) => r.id)).toEqual([PASSAGES[0].id]);
+  expect((await envelope({ query })).results).toHaveLength(2);
+});

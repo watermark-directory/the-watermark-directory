@@ -101,6 +101,13 @@ forms as the row count changes — keeping the drift guard deterministic.
 
 ## 6. The tool
 
+Omit `document_ids` to search all published documents. Clients that send `[]`
+by default should omit the field instead. Both static and D1 search treat an
+explicit empty list, a non-array, or any non-string or blank entry as an empty
+scope. Unknown IDs match nothing. Valid IDs in the same list still match.
+The limit is 160 entries before deduplication. Larger lists return JSON-RPC
+`-32602` (invalid parameters).
+
 `search_passages({ query, document_ids?, …governance knobs })` (`searchPassages.ts`) loads the
 `passages` feed, optionally filters to `document_ids`, ranks the pool with the shared hybrid
 kernel (BM25 + `passage-embeddings` vector RRF, via a `hybridSearch` that now takes an
