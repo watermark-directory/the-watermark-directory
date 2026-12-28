@@ -37,7 +37,7 @@ import {
 } from "../passagesD1";
 import type { Hit } from "../retrieval";
 import type { AskUnit } from "../retrieval";
-import { prepare } from "../retrieval";
+import { cachedPreparer } from "../retrieval";
 
 // Passages collapse ONLY byte-identical duplicate documents (their pages are truly redundant). A
 // draft/final page variant is NOT collapsed — its pages legitimately differ and are both evidence.
@@ -100,9 +100,9 @@ function passageCitation(row: PassageRow): McpCitation {
 }
 
 /** Project a passage row into a retrieval unit for the BM25/vector kernel (id/title/text only). */
-function toUnit(p: PassageRow): AskUnit {
+const preparePassages = cachedPreparer((p: PassageRow): AskUnit => {
   return { id: p.id, feed: "passages", title: p.title, url: "", text: p.text };
-}
+});
 
 /** The optional document_ids filter as a set of rels, or null when not supplied / empty. */
 function parseDocumentIds(v: unknown): Set<string> | null {
@@ -151,13 +151,15 @@ async function rankPassages(
     const ranked = await rankPassagesD1({ ...env, PASSAGES_DB: db }, query, docFilter);
     return { ...ranked, rowsFor: (ids) => passageRows(db, ids) };
   }
-  let rows = await loadPassages(requestUrl);
-  if (docFilter) rows = rows.filter((r) => docFilter.has(r.document_id));
-  if (rows.length === 0) return null;
+  const rows = await loadPassages(requestUrl);
+  const prepared = preparePassages(rows, docFilter ? (r) => docFilter.has(r.document_id) : undefined);
+  if (!prepared.n) return null;
   // Rank the whole (filtered) pool at full depth so the hybrid RRF order is stable across cursor
   // pages (same rationale as search_corpus), then render only the sliced window (+1 look-ahead).
-  const byId = new Map(rows.map((r) => [r.id, r]));
-  const prepared = prepare(rows.map(toUnit));
+  const byId = new Map<string, PassageRow>();
+  for (const row of rows) {
+    if (!docFilter || docFilter.has(row.document_id)) byId.set(row.id, row);
+  }
   const embeddingsUrl = new URL("/feeds/passage-embeddings.json", requestUrl).toString();
   const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
   return { pool, byId, rowsFor: async () => byId };

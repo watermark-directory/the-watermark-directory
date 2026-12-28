@@ -51,14 +51,13 @@ export async function loadPassages(requestUrl: string, indexUrl?: string): Promi
   const hit = cache.get(url);
   if (hit) return hit;
   const res = await fetchWithTimeout(url);
-  if (res.status === 404) {
-    const empty: PassageRow[] = []; // feed absent (no published PDFs) → treat as empty, not a failure
-    cache.set(url, empty);
-    return empty;
-  }
-  if (!res.ok) throw new Error(`passages fetch failed: ${res.status}`);
-  const rows = (await res.json()) as PassageRow[];
+  if (!res.ok && res.status !== 404) throw new Error(`passages fetch failed: ${res.status}`);
+  const rows: PassageRow[] = res.status === 404 ? [] : ((await res.json()) as PassageRow[]);
   if (!Array.isArray(rows)) throw new Error("passages is not an array");
+  // Cold requests can finish out of order. Share the winning array identity for
+  // prepared-index reuse without sharing a request-bound fetch across requests.
+  const loaded = cache.get(url);
+  if (loaded) return loaded;
   cache.set(url, rows);
   return rows;
 }

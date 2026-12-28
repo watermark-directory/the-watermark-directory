@@ -7,8 +7,18 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { _resetAskEmbeddingsCache } from "@watermark/functions/api/_lib/askEmbeddingsLoad";
 import { _resetDocVersionsCache } from "@watermark/functions/api/_lib/docVersionsLoad";
 import { handleSearchPassages } from "@watermark/functions/api/_lib/mcpTools/searchPassages";
-import { _resetPassagesCache, type PassageRow } from "@watermark/functions/api/_lib/passagesLoad";
-import type { EmbeddingEntry } from "@watermark/functions/api/_lib/retrieval";
+import {
+  _resetPassagesCache,
+  loadPassages,
+  type PassageRow,
+} from "@watermark/functions/api/_lib/passagesLoad";
+import {
+  cachedPreparer,
+  type AskUnit,
+  type EmbeddingEntry,
+  prepare,
+  search,
+} from "@watermark/functions/api/_lib/retrieval";
 import { type FetchRoute, jsonResponse, routingFetch } from "./_routeHarness";
 
 const REQ = "https://directory.example/api/mcp";
@@ -426,5 +436,54 @@ describe("handleSearchPassages extraction method (#1966)", () => {
   it("reads a pre-1.54.0 bundle's method-less row as the text layer", async () => {
     const { results } = await envelope({ query: "phosphorus" });
     expect(results.every((r) => r.method === "pdf_text")).toBe(true);
+  });
+});
+
+describe("static passage index reuse", () => {
+  it("builds only included pages and preserves scope-specific BM25 statistics", () => {
+    const project = (p: PassageRow): AskUnit => ({
+      id: p.id,
+      feed: "passages",
+      title: p.title,
+      url: "",
+      text: p.text,
+    });
+    const spy = vi.fn(project);
+    const build = cachedPreparer(spy);
+    const include = (p: PassageRow) => p.document_id === PASSAGES[0].document_id;
+    const scoped = build(PASSAGES, include);
+    expect(spy).toHaveBeenCalledTimes(2);
+    const full = build(PASSAGES);
+    expect(full).toEqual(prepare(PASSAGES.map(project)));
+    expect(build(PASSAGES)).toBe(full);
+    expect(build(PASSAGES, () => true)).toBe(full);
+    expect(build(PASSAGES, include)).toEqual(scoped);
+    expect(search(scoped, "phosphorus", 3)).toEqual(
+      search(prepare(PASSAGES.filter(include).map(project)), "phosphorus", 3),
+    );
+    expect(build(PASSAGES, () => false).n).toBe(0);
+    expect(spy).toHaveBeenCalledTimes(3);
+    const changed = [{ ...PASSAGES[0], text: "replacement" }];
+    expect(search(build(changed), "phosphorus", 1)).toHaveLength(0);
+    expect(spy).toHaveBeenCalledTimes(4);
+  });
+
+  it("converges concurrent cold loads and isolates origins and reloads", async () => {
+    vi.stubGlobal("fetch", routingFetch([passagesRoute]));
+    const [a, b] = await Promise.all([loadPassages(REQ), loadPassages(REQ)]);
+    expect(a).toBe(b);
+    expect(await loadPassages("https://other.example/api/mcp")).not.toBe(a);
+    _resetPassagesCache();
+    expect(await loadPassages(REQ)).not.toBe(a);
+  });
+
+  it("keeps overlapping scopes independent from the full results", async () => {
+    const query = "phosphorus";
+    const full = await envelope({ query });
+    for (const page of [PASSAGES[2], PASSAGES[0], PASSAGES[2]]) {
+      const scoped = await envelope({ query, document_ids: [page.document_id] });
+      expect(scoped.results.map((r) => r.id)).toEqual([page.id]);
+    }
+    expect(await envelope({ query })).toEqual(full);
   });
 });
