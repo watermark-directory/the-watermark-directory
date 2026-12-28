@@ -227,8 +227,7 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
     {
       access === "dev-only" && !redaction && (
         <p class="docpage-gatenote">
-          Not on the public allowlist — viewable in dev/preview; the public site serves it only
-          after a redaction review.
+          This document is outside the current public download list.
         </p>
       )
     }
@@ -238,7 +237,7 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
         <h2 class="srcpage-part" id="source-head">
           {isCopy ? "The source · redacted copy" : "The source · as received"}
         </h2>
-        <DocViewer entry={entry} page={openAt} />
+        {openableRel ? <DocViewer entry={entry} page={openAt} /> : <p>Source file unavailable here.</p>}
       </section>
 
       <section class="srcpage-reads" id={READS_ANCHOR} aria-labelledby="reads-head">
