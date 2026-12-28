@@ -142,9 +142,9 @@ describe("check-routes guard 9 — every built route is reachable", () => {
 describe("check-routes guard 8 — the deploy budget", () => {
   it("fails over the file-count budget before Cloudflare does", () => {
     const pages: Record<string, string> = { ...REACHABLE };
-    for (let i = 0; i < 6_001; i++) pages[`p${i}`] = '<a href="/">home</a>';
+    for (let i = 0; i < 6_201; i++) pages[`p${i}`] = '<a href="/">home</a>';
     const out = runGuard(pages);
-    expect(out).toContain("over the 6,000-file budget");
+    expect(out).toContain("over the 6,200-file budget");
     expect(out).toContain("20,000");
   });
 

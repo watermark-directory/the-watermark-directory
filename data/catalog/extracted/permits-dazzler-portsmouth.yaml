@@ -1,5 +1,5 @@
 id: permits-dazzler-portsmouth
-title: Project Dazzler Permit Extractions (Scioto County §401 / wetland mitigation)
+title: Project Dazzler Permit Extractions (Scioto County §401 / isolated wetland / stormwater)
 scope: extracted
 status: reviewed
 producer:
@@ -41,6 +41,93 @@ storage:
 - relpath: extracted/permits/dazzler-permits/4081910.epa.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/permits/dazzler-permits/4132441.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4134594.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4143041.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4143049.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4150832.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4150833.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4150834.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4151012.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4151018.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4151739.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4151818.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4155021.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4171411.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4174481.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4174484.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4174488.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4207783.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4210308.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4210998.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4244402.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4248481.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4248482.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4258227.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4326324.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4326325.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4326327.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4330894.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4450898.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/permits/dazzler-permits/4450951.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
 refresh:
   cadence: static
 provenance: document
@@ -60,3 +147,8 @@ notes: >-
   Lima's Allen-County record — the same peer-exclusion fix as troy-piqua (1484) / Lima
   (1505). Homed to the portsmouth site (corpus_relpaths includes permits/dazzler-permits).
   The disclosed Project Dazzler operator/SiteFacility hunt is a follow-on.
+
+  ADDED 2026-12-28 (#2369): 29 Ohio EPA documents dated 2026-05-28 to 2026-12-18. They are the granted
+  isolated wetland permit (262431W) and 401 certification (252253A1), the review letters and
+  mitigation receipts, the Section 10 coordination form, three construction stormwater coverages with
+  one violation and its resolution, and the two 2026 annual reports.

@@ -20452,34 +20452,325 @@ documents:
     result: baseline
   permits/dazzler-permits/4071697.pdf:
     sha256: 0d66dcc0a541478a587dd0f1d0e4221499f7f300e5c45dc8ce5be317f9df9d47
-    result: baseline
+    result: unreadable
+    method: pdf-text+ocr
+    pages: 493
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    unread_pages:
+    - 19
+    - 27
   permits/dazzler-permits/4071709.pdf:
     sha256: 7b90a1cd22f9f797681b7e090dca718353ce4faacac02fe446ce99a58e768368
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/dazzler-permits/4071710.pdf:
     sha256: 9936f42a4c09ab66a61ac8198c369824d22c14435c986980dd1838158d5d0c74
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 34
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/dazzler-permits/4081890.pdf:
     sha256: 454d1d94d14756812c43a379997fc8bf418742ab841c6ae7cc59a7c286054084
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 7
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/dazzler-permits/4081896.pdf:
     sha256: 0d66dcc0a541478a587dd0f1d0e4221499f7f300e5c45dc8ce5be317f9df9d47
-    result: baseline
+    result: unreadable
+    method: pdf-text+ocr
+    pages: 493
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    unread_pages:
+    - 19
+    - 27
   permits/dazzler-permits/4081897.pdf:
     sha256: 4aa354b2cfc7e569ea29685e7acaaaf87147ea71b791f76a41f23477f015351d
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 5
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/dazzler-permits/4081903.pdf:
     sha256: 64a121581653c6770b3cda7ef0c4d6ff26a3b976bdc428debb80cd998c181609
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 29
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/dazzler-permits/4081908.pdf:
     sha256: 7b90a1cd22f9f797681b7e090dca718353ce4faacac02fe446ce99a58e768368
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/dazzler-permits/4081909.pdf:
     sha256: 9936f42a4c09ab66a61ac8198c369824d22c14435c986980dd1838158d5d0c74
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 34
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/dazzler-permits/4081910.pdf:
     sha256: 32a8b93d9b4ecc0f3368cea4b00844672045c48e6d8137aacbf20b285330cee3
-    result: baseline
+    result: clean
+    method: pdf-text
+    pages: 7
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4132441.pdf:
+    sha256: 586c66db7b3a5887d4f957221b3e14ed05f2872f973910cac78abbe5a5fda0b8
+    result: pii
+    method: pdf-text
+    pages: 67
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 27
+      kind: personal-email
+      count: 1
+    - page: 46
+      kind: personal-email
+      count: 1
+  permits/dazzler-permits/4134594.pdf:
+    sha256: 182fa9622723fd0f14c7c97061ebb8f51682c441cdb4ffcae804e36219a24748
+    result: pii
+    method: pdf-text
+    pages: 67
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 27
+      kind: personal-email
+      count: 1
+    - page: 46
+      kind: personal-email
+      count: 1
+  permits/dazzler-permits/4143041.pdf:
+    sha256: 4585ad6b902c247b8b0e7a711e27709a28390293b614229f14d86de23a3d2fac
+    result: clean
+    method: pdf-text
+    pages: 5
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4143049.pdf:
+    sha256: 406338b49e3e7d160c0c67e365548f8f31db23ac8ffcc94450591db695336942
+    result: clean
+    method: pdf-text
+    pages: 6
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4150832.pdf:
+    sha256: 7a840e3440cea67ab10cb3f699cb5a9e95ed7e2fb02a462f8445833dff62cab4
+    result: pii
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  permits/dazzler-permits/4150833.pdf:
+    sha256: 5e513c6147ab307c3f05b31d7fc210a44c165437d51af4d277f53c2feac6c257
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4150834.pdf:
+    sha256: 935f8f23971b025e169d463d542c523bb82f9620dad891732c7663854e7c39bf
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4151012.pdf:
+    sha256: 1ed70aa468253c71a42c7eeb248d3d92a075363af078b2ea487fa3c1e9acd6c0
+    result: pii
+    method: pdf-text+ocr
+    pages: 15
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 11
+      kind: personal-email
+      count: 1
+  permits/dazzler-permits/4151018.pdf:
+    sha256: 891ac87bbdc39df7066e2a74030009c46d8347a52e22bf65b6665449bf332712
+    result: clean
+    method: pdf-text+ocr
+    pages: 13
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4151739.pdf:
+    sha256: f8dc67b264b57a3c049c5c451e9982a3af621160c33cf87abd4abd0d82a60dce
+    result: pii
+    method: pdf-text+ocr
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: personal-email
+      count: 1
+  permits/dazzler-permits/4151818.pdf:
+    sha256: 38fa3a464e36699403535a6c98d7ec4dd01321b8e02f074b24f0f952cc3082a4
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4155021.pdf:
+    sha256: 1ec8d5cf73f82f345478d693208efafb775a988383dceada78be3ad939c92905
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4171411.pdf:
+    sha256: 51368959d9aff33592237d948155cbe55bba4613033374359548d5c0746bbf2f
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4174481.pdf:
+    sha256: a5aa796f59cf23ba2759c3ad922c65f0b69cecb838d3e46d711d0df6a94673a7
+    result: pii
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  permits/dazzler-permits/4174484.pdf:
+    sha256: 9285a8f66d4d58e7c65494154750a66e6e3dc9adcbd1e38aabb33112232e0be1
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4174488.pdf:
+    sha256: cc912d5ba5788f89a77958818d4ee3617344990369dd4c233de39ecfe58b4c1f
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4207783.pdf:
+    sha256: 8284ca6ccaa8e09c02ea8e70550a4dd1bccef64675300af778f7ea20dde8632e
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4210308.pdf:
+    sha256: edfab6975ad77635aa23b9724a0a38191c319ce7d4003db9171b53e5788b3354
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4210998.pdf:
+    sha256: e2d8294996f3c6e746527413b55ab8e98c4363b97bbaf23b120a4df527a124b2
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4244402.pdf:
+    sha256: f5583a25589811e5849467a694c872b5613403ebbcbdd803d66e581f1ac05908
+    result: clean
+    method: pdf-text
+    pages: 12
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4248481.pdf:
+    sha256: 780521abe43e57916e88c8c9ed951c77b2ba0329ca51265c6b33c7ec5bd64713
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4248482.pdf:
+    sha256: 7669036650fe3d4cb8b88a185c67495880c6ad7581f4a9fa1271f7d6cb9c3877
+    result: pii
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  permits/dazzler-permits/4258227.pdf:
+    sha256: 3c8bffd60ecbe4c75cc10cadbf48fa1ece6e2098e099c430a5b13eddafeb5e7b
+    result: pii
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  permits/dazzler-permits/4326324.pdf:
+    sha256: 100b8eb053e96e90edfae26961f5ba87ae360b029a25b70b739a98918aa94c1e
+    result: pii
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  permits/dazzler-permits/4326325.pdf:
+    sha256: d9db3854ca6c6cbd0776043deb28e8fc516b982ed5e1fec76816f7dbd9393976
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4326327.pdf:
+    sha256: 274ac8764d062ebbf78f05e6740df224c9bcd68c9019b6cd0d1645c5101b4660
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4330894.pdf:
+    sha256: bc583acc4eba1eafcdd43bf0b11e6e482d60b9cef2ee38766dfd2a9d8148a91e
+    result: clean
+    method: pdf-text
+    pages: 4
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4450898.pdf:
+    sha256: 0da6931ae4e9715a7d9fc3631b4673e310066d9db2bc39736b49cf5a63794810
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  permits/dazzler-permits/4450951.pdf:
+    sha256: 79207f1fd8988924dad49b28c20559f0b6a8a043cf1b01b6c453113ef41b271b
+    result: clean
+    method: pdf-text
+    pages: 40
+    screened_at: '2026-12-28'
+    tool_version: '2'
   permits/highland55/3938244.pdf:
     sha256: 802a59967424620c56238983770d6fc495b27a5d7b3c6571bde3c3e172c0aaf2
     result: baseline

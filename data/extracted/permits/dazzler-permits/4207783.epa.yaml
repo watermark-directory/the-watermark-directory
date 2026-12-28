@@ -1,0 +1,31 @@
+doc_id: 4207783-8284ca6c
+source_path: data/documents/permits/dazzler-permits/4207783.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "The Stream + Wetlands Foundation confirms receipt of an EFT payment in the amount of $440,300 on July
+  28, 2026. This payment, along with the previously received deposit, fulfills the payment requirements"
+action:
+  confidence: high
+  warnings:
+  - >-
+    $440,300 is the final payment, not the price. The deposit's amount is not stated, so the total is
+    [open].
+  agency: Stream + Wetlands Foundation, filed with Ohio EPA
+  program: Section 401 Water Quality Certification
+  permit_no: 252253A1
+  action: mitigation payment received
+  action_date: '2026-07-29'
+  applicant: Tilted Gate LLC
+  contact_name: Randy Barrera
+  project_name: Project Dazzler
+  affected_resource: jurisdictional Wetland P
+  note: >-
+    [verified] 5.2 acres of forested and 2.2 acres of non-forested credits, the 7.4 the certification
+    requires.

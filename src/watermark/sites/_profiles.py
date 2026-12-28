@@ -5207,10 +5207,12 @@ _PORTSMOUTH = SiteProfile(
                 "[verified] the applicant and permittee on Ohio EPA air PTI P0140356 (final, "
                 "2026-11-17), on every Ohio EPA / USACE wetland filing (permits/dazzler-permits/), "
                 "and a Delaware LLC registered in Ohio 2025-09-29 (SOS 202527204518; "
-                "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml). The 401 application's contact "
-                "is a google.com address [verified]; that Google is the end user is an "
-                "[inference] from it, and no instrument held names Google as owner, tenant or "
-                "party. The deed owner of the campus land is [open]."
+                "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml). Its stormwater applications give "
+                "its address as 1600 Amphitheatre Parkway, Mountain View, and its 2026-12-18 "
+                "wetland reports list Google as Construction Manager [verified] "
+                "(permits/dazzler-permits/4174481.epa.yaml, 4450898.epa.yaml). That Google is the "
+                "end user is an [inference] from those, and no instrument held names Google as "
+                "owner, tenant or party. The deed owner of the campus land is [open]."
             ),
             facility_type="data center campus (Tilted Gate LLC; four buildings permitted, two planned)",  # [verified] P0140356 permit description + Response 15
             # [verified] P0140356 Section C.1 (p. 60) and the authorization list (pp. 17, 23, 28),
