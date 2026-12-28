@@ -707,6 +707,13 @@ def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
         "oepa/west-union/0PC00019.npdes.yaml",
         "oepa/west-union/OH0004316.station.yaml",
         "oepa/west-union/OH0060046.station.yaml",
+        # The Ginger Ridge water main approval and application, the two November 2026 permit
+        # transfers to Amazon Data Services, and its pending Phase B 401 application.
+        "oepa/west-union/edoc-4185790.epa.yaml",
+        "oepa/west-union/edoc-4185792.epa.yaml",
+        "oepa/west-union/edoc-4390366.epa.yaml",
+        "oepa/west-union/edoc-4413867.epa.yaml",
+        "oepa/west-union/edoc-4414521.epa.yaml",
         # #1984: the same plant's 2024 ECHO DMR record (OH0028088), a connector pull that joins
         # to no single source document.
         "west-union/wwtp-oh0028088.dmr.yaml",

@@ -1,0 +1,31 @@
+doc_id: edoc-4390366-38488b33
+source_path: data/documents/oepa/west-union/edoc-4390366.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: [0]
+dpi: 100
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Ohio EPA has received a notice of intent to transfer the above referenced Isolated Wetland Level 2
+  Certification from 68 Yards, LLC, located in Sprigg Twp, Ohio, to Amazon Data Services, located in
+  Seattle, WA. The proposed transfer of this IWL-2 Certification is to proceed."
+action:
+  confidence: high
+  agency: Ohio EPA, Division of Surface Water
+  program: Isolated Wetland Permit (Level Two)
+  permit_no: 252171W
+  action: permit transfer approved
+  action_date: '2026-11-12'
+  applicant: Amazon Data Services
+  applicant_address: 1812 Boren Ave., Seattle, WA 98109
+  contact_name: Robert Truedinger
+  project_name: Buck Canyon Project
+  site_address: Sprigg Township, Adams County, OH
+  affected_resource: isolated wetlands
+  note: >-
+    [verified] The Level Two Isolated Wetland Permit granted to 68 Yards, LLC on 2026-06-08
+    (252171W.iwp.yaml) passed to Amazon Data Services effective 2026-11-06, with "all responsibility,
+    coverage, and liability". The letter cites an "agreement to transfer" that is not held. A
+    transfer shows who holds the permit. It does not show that the two companies are affiliated.

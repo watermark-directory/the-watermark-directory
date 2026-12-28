@@ -46,6 +46,10 @@ Urbana/Thor graph onto Adams County; there is no evidentiary link to any of them
 
 ## The evidentiary spine: three names, no instrument joins them
 
+> **UPDATED 2026-12-28.** Amazon Data Services now holds both state permits below, so the operator
+> is named on filed instruments. **No instrument names the operator and the load together**, and that
+> is still the central gap. See "Update 2026-12-28".
+
 The central fact about this project's public record is that **no single filed instrument names
 both the operator and the load.** Three separate names appear across three separate instruments:
 
@@ -133,8 +137,9 @@ both the operator and the load.** Three separate names appear across three separ
   **Red Stone Farm Mitigation Bank, Pike County**. `[reference]`
 - ⚠️ **The two wetland figures are not in conflict — they are two regulatory tracks.** 0.06 ac is
   the *federal* NWP 39 number; 0.74 ac is *state-jurisdiction isolated wetland*, which Ohio EPA
-  permits under R.C. 6111.02–.028, not the Corps. **Whether the state isolated-wetland permit
-  has issued is `[open]`.** Do not merge the two figures.
+  permits under R.C. 6111.02–.028, not the Corps. The state permit was **granted 2026-06-08** as
+  **252171W** `[verified]` ([`252171W.iwp.yaml`](../oepa/west-union/252171W.iwp.yaml)). Do not merge
+  the two figures.
 
 **Ohio EPA NPDES Construction Storm Water General Permit `0GC04922*AG` — issued 2026-06-08**
 `[verified]` (Ohio EPA DSW Construction NOI General Permit List, report date 2026-08-05)
@@ -197,7 +202,7 @@ both the operator and the load.** Three separate names appear across three separ
   and Village of West Union are separate systems; the West Union WWTP (`0PC00019` /
   `OH0028088`, design 0.7 MGD, discharging to Beasley Fork) is ~15 mi away and is almost
   certainly *not* the receiving POTW. Do not assume it. `[open]`
-- **Intake instrument: `[open]`.** An Ohio River withdrawal of this kind needs a constructed
+- **Intake instrument: `[open]`.** *(A draft water agreement is now held; see "Update 2026-12-28".)* An Ohio River withdrawal of this kind needs a constructed
   intake; no USACE Section 10 authorization, ODNR water-withdrawal registration, or Ohio River
   Valley Water Sanitation Commission record has been located. Site marketing separately claims
   **two on-site wells at 720,000 GPD each** and "permits to be obtained" for river withdrawal.
@@ -504,7 +509,9 @@ Any one of these reopens this register:
 - A **PJM `Dayton-2026-001` Solution-stage** presentation (scopes and costs the transmission).
 - An **OPSB certificate case** for the AES Ohio transmission solution, or for the Hecate Energy
   generation option at Stuart/Killen.
-- An **Ohio River intake authorization** or an ACRWD service agreement.
+- An **Ohio River intake authorization**, or a **signed** ACRWD service agreement (a draft is held).
+- **Ohio EPA's decision on 401 application 262922A1** (Phase B). Hearing **2027-03-02**; written
+  comments close **2027-03-09**.
 - A **2027 re-filing** of the Conserve Ohio 25 MW constitutional amendment.
 - **Adams County commissioners adopting rural zoning**, or Sprigg Township adopting zoning.
   ⚠️ Read any such adoption against **§5.6 of the draft development agreement**. If the agreement
@@ -683,3 +690,54 @@ Kingfisher Development LLC [verified]:
 When 001 and 002 left the Stuart permit, whether the Killen closure is finished, and any
 transfer of intakes to another project remain [open]. The
 [leads board](../../site/west-union/leads.yaml) tracks the two stations separately.
+
+## Update 2026-12-28
+
+Five Ohio EPA documents pulled on 2026-12-27 are now extracted. They change three things this
+register said.
+
+**Amazon holds the site's state permits.** `[verified]`
+
+| Permit | From | To | Effective | Source |
+|---|---|---|---|---|
+| Isolated wetland permit 252171W | 68 Yards, LLC | Amazon Data Services | 2026-11-06 | [letter, 2026-11-12](../oepa/west-union/edoc-4390366.epa.yaml) |
+| Construction stormwater 0GC04922 | Derek Harmon | Amazon Data Services, Inc. | 2026-11-20 | [letter, 2026-12-08](../oepa/west-union/edoc-4414521.epa.yaml) |
+
+A transfer does not show that the earlier holders were affiliated with each other or with Amazon.
+That stays `[open]`. So does the holder of the federal NWP 39 verification, for which no transfer is
+held.
+
+**A second round of stream fill is under review.** Amazon applied for a Section 401 water quality
+certification, [262922A1](../oepa/west-union/edoc-4413867.epa.yaml), which Ohio EPA found
+administratively complete on 2026-12-08 `[verified]`. The
+[public notice](https://ohioepa.commentinput.com/?id=DTRAKtiQM) (read 2026-12-28) describes eighteen
+data center buildings and fill in five streams. The hearing is **2027-03-02** at 6:00 p.m. at
+Manchester Elementary School, and written comments close **2027-03-09** `[verified]`.
+
+⚠️ **Do not add eighteen to the twelve buildings in the NWP 39 verification.** An interim traffic
+study dated February 2026 counts 8 buildings (2,430,000 sq ft) in 2030 and 18 (6,325,000 sq ft) at
+build-out in 2035 `[reference]`. Its total equals the 18-building row, so eighteen may be the whole
+campus `[inference]`. The application's site plan is not held.
+
+**The state approved the water main.** Ohio EPA approved the Ginger Ridge plans on 2026-07-10 as
+[DDAGW-7197](../oepa/west-union/edoc-4185790.epa.yaml) `[verified]`. The District's
+[application](../oepa/west-union/edoc-4185792.epa.yaml) describes 21,175 ft of 8-inch main with a
+master meter for "the planned data center" `[verified]`. Neither states a flow. The project summary
+sheet, which may, is missing from the PDF the agency serves `[open]`.
+
+**The land changed hands.** A community copy of the Auditor's certified file lists three sales of
+parcel 183-00-00-079.000 `[reference]`:
+
+| Date | Price | Parties shown |
+|---|---|---|
+| 2021-12-28 | $3,000,000 | none on the card |
+| 2024-03-27 | $2,650,000 | none on the card |
+| 2026-11-02 | $30,484,660 | Buck Canyon Properties LLC to Amazon Data Services, Inc. |
+
+The 2024 price matches the press figure in §1. The conveyance form gives the intended use as
+"Development as data center". The deeds are not held, and the copy did not come from the Auditor, so
+none of this is `[verified]`.
+
+**What did not change.** The load is still `[open]`. No document read here states a megawatt figure.
+
+The [leads board](../../site/west-union/leads.yaml) carries what is still owed.
