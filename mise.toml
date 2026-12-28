@@ -78,9 +78,9 @@ description = "Backend gate: ruff + format-check + Markdown lint + mypy + catalo
 # Every step RUNS, concurrently, and failures are aggregated at the end — the same contract as
 # `//web:check` (#2026), for the same reason. This was a `run = [...]` list, which mise aborts at
 # the first non-zero step: a formatting nit ended the gate before mypy or pytest had said
-# anything, so one run reported one problem and the next run reported the next. The seven steps
+# anything, so one run reported one problem and the next run reported the next. The eight steps
 # share nothing but the tree they read, so there is no order to keep; pytest is the long pole
-# (`-n auto` already uses every core) and the other six finish inside it.
+# (`-n auto` already uses every core) and the other seven finish inside it.
 #
 # Each step's output is captured and printed whole, in the fixed order below, so the report
 # reads the same on every run. To debug one step, run it on its own (`mise run test`,
@@ -120,6 +120,7 @@ start markdown pnpm exec markdownlint-cli2
 start types    uv run mypy
 start catalog  uv run watermark catalog check
 start sites    uv run watermark sites check
+start pii      uv run watermark documents pii-screen --check
 start tests    uv run pytest -n auto
 
 finish lint     "lint (ruff check)"                     || true
@@ -128,13 +129,14 @@ finish markdown "markdown (markdownlint-cli2)"          || true
 finish types    "types (mypy)"                          || true
 finish catalog  "catalog gate (#631)"                   || true
 finish sites    "sites registry (#1027)"                || true
+finish pii      "document PII ledger"                   || true
 finish tests    "tests (pytest -n auto)"                || true
 
 if [ -n "$failures" ]; then
   printf '\n\033[31mcheck FAILED\033[0m\n%s' "$failures"
   exit 1
 fi
-printf '\n\033[32mcheck passed\033[0m — all 7 steps.\n'
+printf '\n\033[32mcheck passed\033[0m — all 8 steps.\n'
 '''
 
 [tasks.test]

@@ -243,6 +243,10 @@ jobs:
       #     ingest — not here. Catching it here means R2 credentials in Actions; a separate decision.
       - name: Vault manifest check
         run: uv run watermark documents manifest --check
+      # Verify catalog coverage at current digests. Baseline rows record inventory only.
+      # The existing publication allowlist and withholds remain authoritative.
+      - name: PII ledger check
+        run: uv run watermark documents pii-screen --check
 
       # Passage-index drift, REPORTED and never gated (it moved here from the retired weekly
       # bundle-freshness sweep). Cheap and byte-independent: it compares the published SET, opening
