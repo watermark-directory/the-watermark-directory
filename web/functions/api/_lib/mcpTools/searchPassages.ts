@@ -37,7 +37,7 @@ import {
 } from "../passagesD1";
 import type { Hit } from "../retrieval";
 import type { AskUnit } from "../retrieval";
-import { cachedPreparer } from "../retrieval";
+import { cachedPreparer, tokenize } from "../retrieval";
 
 // Passages collapse ONLY byte-identical duplicate documents (their pages are truly redundant). A
 // draft/final page variant is NOT collapsed — its pages legitimately differ and are both evidence.
@@ -103,6 +103,18 @@ function passageCitation(row: PassageRow): McpCitation {
 const preparePassages = cachedPreparer((p: PassageRow): AskUnit => {
   return { id: p.id, feed: "passages", title: p.title, url: "", text: p.text };
 });
+
+// Units are immutable and shared by the static preparer. A feed change
+// releases these entries along with the old units. No query or user keys.
+const bodyTerms = new WeakMap<AskUnit, ReadonlySet<string>>();
+function passageTerms({ unit }: Hit): ReadonlySet<string> {
+  let terms = bodyTerms.get(unit);
+  if (!terms) {
+    terms = new Set(tokenize(unit.text));
+    bodyTerms.set(unit, terms);
+  }
+  return terms;
+}
 
 /** Only omission means unrestricted. An empty set fails closed before either backend runs. */
 function parseDocumentIds(value: unknown): Set<string> | null {
@@ -217,6 +229,7 @@ export async function handleSearchPassages(
       // Empty in the D1 pool, which carries ids only. Nothing is lost: the text decides whether an
       // older version adds evidence, and the only variant collapsed here is byte-identical.
       textOf: (h) => h.unit.text,
+      tokensOf: passageTerms,
     },
     collapsibleVersions: PASSAGE_COLLAPSIBLE,
   });

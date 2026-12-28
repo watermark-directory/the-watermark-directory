@@ -48,6 +48,8 @@ export interface DedupAccess<T> {
   relOf: (item: T) => string | null | undefined;
   /** The text used for the relevant-older-evidence term comparison. */
   textOf: (item: T) => string;
+  /** Optional reusable body tokens for immutable passages. Never include title terms. */
+  tokensOf?: (item: T) => ReadonlySet<string>;
 }
 
 export interface DedupOptions<T> {
@@ -107,23 +109,38 @@ export function dedupeByCluster<T>(pool: T[], opts: DedupOptions<T>): T[] {
       ? (canonicalRelByCluster.get(cluster) as string)
       : (firstMemberRelByCluster.get(cluster) as string);
 
-  // Pass 2 — representative text per cluster (concat of every item on the representative rel), so the
-  // evidence comparison sees the whole canonical version even when it's spread over several hits.
-  const repTokensByCluster = new Map<string, Set<string>>();
+  // Collect references, not concatenated text. Only inspect a representative if
+  // there is a candidate we might actually drop. Its pages may span many hits.
+  const representatives = new Map<string, T[]>();
   if (versionPolicy === "latest_with_relevant_older_evidence") {
-    const repTextByCluster = new Map<string, string[]>();
     for (const item of pool) {
       const r = resolve(item);
       if (!r || r.rel !== representativeRel(r.info.cluster)) continue;
-      const bucket = repTextByCluster.get(r.info.cluster) ?? [];
-      bucket.push(access.textOf(item));
-      repTextByCluster.set(r.info.cluster, bucket);
-    }
-    for (const [cluster, parts] of repTextByCluster) {
-      repTokensByCluster.set(cluster, new Set(tokenize(parts.join(" "))));
+      const bucket = representatives.get(r.info.cluster) ?? [];
+      bucket.push(item);
+      representatives.set(r.info.cluster, bucket);
     }
   }
-  const queryTerms = tokenize(query);
+  const queryTerms = [...new Set(tokenize(query))];
+  const tokensOf = (item: T) => access.tokensOf?.(item) ?? new Set(tokenize(access.textOf(item)));
+  const evidence = new Map<string, Set<string> | null>();
+  function representativeTerms(cluster: string): Set<string> | null {
+    const cached = evidence.get(cluster);
+    if (cached !== undefined) return cached;
+    const present = new Set<string>();
+    let hasText = false;
+    for (const item of representatives.get(cluster) ?? []) {
+      const tokens = tokensOf(item);
+      if (!tokens.size) continue;
+      hasText = true;
+      for (const term of queryTerms) if (tokens.has(term)) present.add(term);
+      if (present.size === queryTerms.length) break;
+    }
+    // No text is different from text that matches none of the query.
+    const result = hasText ? present : null;
+    evidence.set(cluster, result);
+    return result;
+  }
 
   const isEligible = (info: VersionInfo): boolean =>
     collapsibleVersions === null || (info.version !== null && collapsibleVersions.has(info.version));
@@ -154,12 +171,13 @@ export function dedupeByCluster<T>(pool: T[], opts: DedupOptions<T>): T[] {
     // latest_with_relevant_older_evidence: retain only when this member adds a query-relevant term
     // the representative lacks. No representative text to compare against ⇒ retain (never drop
     // unprovable-redundant evidence).
-    const repTokens = repTokensByCluster.get(r.info.cluster);
-    if (!repTokens || repTokens.size === 0) {
+    const repTokens = representativeTerms(r.info.cluster);
+    if (!repTokens) {
       out.push(item);
       continue;
     }
-    const candTokens = new Set(tokenize(access.textOf(item)));
+    if (repTokens.size === queryTerms.length) continue;
+    const candTokens = tokensOf(item);
     const addsEvidence = queryTerms.some((t) => candTokens.has(t) && !repTokens.has(t));
     if (addsEvidence) out.push(item);
   }
