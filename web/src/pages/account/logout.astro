@@ -30,6 +30,9 @@ const postLogoutPath = withBase("/");
         sessionStorage.removeItem("watermark_id_token");
         sessionStorage.removeItem("watermark_pkce_cv");
 
+        sessionStorage.removeItem("watermark_oauth_state");
+        sessionStorage.removeItem("watermark_login_next");
+
         // Clear the HttpOnly refresh token cookie server-side.
         try {
           await fetch("/api/account/logout", { method: "POST" });
@@ -59,7 +62,7 @@ const postLogoutPath = withBase("/");
   }
 
   .account-flow-msg {
-    font-size: var(--text-sm);
-    color: var(--bosc-ink-dim);
+    font-size: var(--fs-sm);
+    color: var(--bosc-muted);
   }
 </style>

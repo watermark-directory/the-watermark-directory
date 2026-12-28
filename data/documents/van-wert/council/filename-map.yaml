@@ -360,3 +360,65 @@ documents:
       - "The 26-07-039 annexation explained as a sanitary equalization basin at John Brown Rd/SR 30 connecting to Vision Park — an annexation 'discussed last fall' (p. 2)"
       - "THM water project: EPA report complete, construction estimated at $2,700,000 with ~$400,000 of gate replacement and diver work; Fleming authorised to advertise, bid and award as an emergency (p. 1)"
       - "Public comment against the campus on nuclear-energy and water-treatment grounds (pp. 2-4)"
+
+  # ── Third retrieval: 2026-12-21, issue 1408 ─────────────────────────────────
+  # The 2026-12-21 pass of the standing pre-construction watch
+  # (data/extracted/van-wert/regulatory-watch.yaml pass_2026_12_21). Located from the City's
+  # minutes index (https://vanwert.org/meeting-minutes/), which on 2026-12-21 listed these two as
+  # the newest posted minutes. Both are image-only scans with a zero-character text layer; they
+  # were OCR'd at 300 DPI and every figure quoted from them (acreages, ordinance numbers, vote
+  # splits, dates) was re-read visually from a page render before being written down. Page
+  # numbers below are 0-based PDF pages, as in the rows above.
+  #
+  # NOT COMMITTED from this window, checked and excluded on purpose: the 2026-10-12 and 2026-10-26
+  # minutes (posted, but their campus content — the annexation first readings and the 2026-10-26
+  # public hearing — is superseded by the passage record in 11.23.26.pdf), and the four
+  # first-reading ordinance PDFs 26-10-058..061 listed in regulatory-watch.yaml
+  # instruments_to_pull (unsigned first-reading copies; the as-passed text is still a records
+  # request, exactly as for the May ordinances).
+  - filename: 11.9.26.pdf
+    canonical: van-wert-council-minutes-2026-11-09-approved.pdf
+    type: council-minutes-approved
+    date: "2026-11-09"
+    content_verified: ocr        # body p.0: "MINUTES OF THE VAN WERT CITY COUNCIL / November 9, 2026"
+    approved: "2026-11-23"       # typed p.4: "Approved on: November 23, 2026"
+    pages: 22
+    bytes: 8825535
+    sha256: "16d444b5feb33ff1cbac0886d456bd53c2ccaed14dde7c93f7f61404a70eed2f"
+    source_url: "https://vanwert.org/wp-content/uploads/2026/12/11.9.26.pdf"
+    source_last_modified: "2026-12-14T14:25:16Z"
+    fetched_at: "2026-12-21"
+    text_layer: false
+    structure:
+      - "pp. 0-4 — the minutes (images); the approval page is p. 4"
+      - "pp. 5-11 — attachments: financial reports, the Main Street Van Wert 2026 highlights, a forwarded e-mail"
+      - "p. 12 — Ohio Chamber of Commerce letter to the Council President dated 2026-11-06 on Noise Ordinance 26-10-063"
+      - "pp. 13-21 — the Chamber's summary and its marked-up 'Ordinance No. 26-10-063, Exhibit A' (the CHAMBER'S proposed revisions, NOT the City's enacted text)"
+    carries:
+      - "Second reading advisory for Ords. 26-10-058, -059, -060, -061 (the 684.165-ac and 156.052-ac annexations and their I-2 conditional rezonings), each 'All concurred' (p. 3)"
+      - "Second reading advisory for Ord. 26-10-063 (noise): Ringwald, Johnson, Block, Agler, Moore and Hurless yes; Roberts no (p. 3)"
+      - "Streets and Alleys: the Ohio Chamber's input on the noise ordinance received; Block proposes to continue with the current draft and take any suggestions by later amendment; 'Other members of council agreed' (p. 2)"
+      - "Economic Development: 'No report.' (p. 2); an executive session 'for the purpose of economic development' 7:48-8:40 pm (p. 4)"
+      - "Mayor: THM warnings of 0.830 (June bill) and 0.810 (November bill) against a 0.800 limit, a THM project underway (p. 0)"
+  - filename: 11.23.26.pdf
+    canonical: van-wert-council-minutes-2026-11-23-approved.pdf
+    type: council-minutes-approved
+    date: "2026-11-23"
+    content_verified: ocr        # body p.0: "MINUTES OF THE VAN WERT CITY COUNCIL / November 23, 2026"
+    approved: "2026-12-14"       # typed p.5: "Approved on: December 14, 2026"
+    pages: 6
+    bytes: 2576191
+    sha256: "ca99b594b12067b19c573f5f431f59e497a15c50225559a0cdcb75ee0e76822d"
+    source_url: "https://vanwert.org/wp-content/uploads/2026/12/11.23.26.pdf"
+    source_last_modified: "2026-12-15T13:17:38Z"
+    fetched_at: "2026-12-21"
+    text_layer: false
+    structure:
+      - "pp. 0-5 — the minutes (images), no attachments; the signature/approval page is p. 5"
+    carries:
+      - "THE PASSAGE RECORD for the second annexation: Ords. 26-10-058 (expedited Type 1 annexation of 684.165 +/- ac from Ridge Township), 26-10-059 (I-2 conditional rezoning of the same 684.165 +/- ac), 26-10-060 (expedited Type 1 annexation of 156.052 +/- ac from Pleasant Township) and 26-10-061 (I-2 conditional rezoning of the same, 'upon annexation'), each on third and final reading, each 'All concurred; ordinance passed', each titled 'declaring an emergency'. No numeric tally (p. 4; read visually — OCR rendered the -061 district as 'J-2')"
+      - "Ord. 26-10-063 (Chapter 102 Noise) passed on third and final reading: Ringwald, Johnson, Block, Agler, Moore and Hurless yes; Roberts no (p. 4)"
+      - "THE INCENTIVE INSTRUMENT'S FORM: VWAED Director Brent Stevens 'to give an update on the CRA regarding QTS'; 'the term sheets for the benefits package are complete and passed off to Lincolnview for review'; asked what will come to Council, 'it will be the CRA document and any supporting documents. No term sheet will be provided at this time.' Lincolnview had no set approval date (pp. 1-2)"
+      - "SITE ACTIVITY, as reported to Council: 'Fencing has been installed and excavation has started on the QTS worksite'; the barn on the property to be removed by 2027-03-01 (p. 2)"
+      - "Public speaker Jody Huth asked for clarification on 'the generator test runs' under the noise ordinance (p. 0); Fleming to Davis that 'Diesel additives in backup equipment and routine testing is done for confirmation of healthy equipment and backup preparedness' (p. 3) — a City statement about backup equipment generally; it does not name the campus"
+      - "Charles Koch, 'representing property owners of the potential annexations', thanks Council before the final readings (p. 3). The owners are not named"

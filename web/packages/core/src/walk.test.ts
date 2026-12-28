@@ -46,7 +46,7 @@ describe("walkHref", () => {
   it("builds a /walk/<slug> route", () => {
     // The test name has said `/walk/` since it was written; #1972 made it true, by moving the
     // editorial walk off the `/stories/` namespace it shared with the reader-composed Walk.
-    expect(walkHref("who")).toBe("/network/american-sugar-creek-allen-co/walk/project-bosc/who");
+    expect(walkHref("who")).toBe("/network/lima/walk/project-bosc/who");
   });
 });
 

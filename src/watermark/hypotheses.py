@@ -1,8 +1,8 @@
-"""The boom-origin hypotheses — the third axis, as first-class data.
+"""The boom-origin hypotheses — the network's first research program, as first-class data.
 
-BOSC asks one question across a network of watershed-point sites: *what explains the
-data-center boom?* The platform holds several competing readings of that question — the
-**hypotheses**:
+The platform's subject is the place (#2416). Its first research program asks one question
+across the network's watershed-point sites: *what explains the data-center boom?* The platform
+holds several competing readings of that question — the **hypotheses**:
 
 * **H1 Water & Coercion** — compute lands where it can pull power and water; the CWA
   discharge backstop structurally compels municipal acceptance. The reference thesis,
@@ -37,7 +37,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field, computed_field
 
 from watermark.config import Settings, get_settings
@@ -45,6 +44,7 @@ from watermark.provenance import Confidence as Confidence
 from watermark.provenance import SourceKind as SourceKind
 from watermark.provenance import source_is_verified
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 # Signal strength of a site's nexus under a hypothesis (orthogonal to `tag`: `signal` is
 # how loud the nexus is, `tag` is whether the facts in the cell are documented or inferred).
@@ -171,7 +171,7 @@ HYPOTHESES: dict[str, Hypothesis] = {
             "water, and a data center's intake, discharge, and downstream effects are "
             "basin facts. Sites nest by drainage — two divides, nine basins. Lima is the "
             "live, fully-assembled reference. "
-            "A coercion sub-thesis (#903): in municipalities with declining populations, "
+            "A coercion sub-thesis: in municipalities with declining populations, "
             "the receiving WWTP may be running lean on influent — below the biological-treatment "
             "minimum that keeps it in NPDES compliance. A datacenter's high-volume, consistent "
             "discharge provides the flow buffer the plant needs, structurally compelling "
@@ -211,7 +211,7 @@ HYPOTHESES: dict[str, Hypothesis] = {
             "and the CHIPS build — enclaves where federal jurisdiction, clearance, and "
             "defense supply chains concentrate. Newly opened; most sites are not yet "
             "assessed, and a federal nexus is a signal, not a verdict. "
-            "A capture sub-thesis (#1663): the enclave is not only geography, it is an "
+            "A capture sub-thesis: the enclave is not only geography, it is an "
             "economic structure — federal payroll and prime-award obligations concentrated in "
             "one county, land held by the United States and therefore off the local tax rolls, "
             "and the abatement / PILOT / public-benefit instruments layered on the ground "
@@ -233,9 +233,9 @@ HYPOTHESES: dict[str, Hypothesis] = {
             "a CHIPS / federal semiconductor or defense-supply designation",
             "a documented authorization posture (FedRAMP / DoD IL clearance level)",
             "a federal-ownership QCEW employment / wage share the county's private-ownership "
-            "sector mix structurally cannot show (the ME-B blind spot, #1661)",
+            "sector mix structurally cannot show",
             "prime-award obligations resolving to a corridor entity by verified UEI, with the "
-            "defense-vs-civilian split of those dollars (#1662)",
+            "defense-vs-civilian split of those dollars",
             "a tax abatement, PILOT, or public-benefit agreement on defense-adjacent land — or "
             "federally-held acreage carrying assessed value but no local tax duty",
         ),
@@ -251,7 +251,7 @@ HYPOTHESES: dict[str, Hypothesis] = {
             "that pulls them in, and the capital and data flows the facilities sit on. The "
             "consumer-surveillance thesis — opening now, mostly under "
             "investigation, with Lima's abatement on record. "
-            "An end-use sub-thesis (#904): these facilities are infrastructure nodes in a "
+            "An end-use sub-thesis: these facilities are infrastructure nodes in a "
             "consumer surveillance apparatus — behavioral tracking, financial-transaction "
             "processing, or similar mass-scale surveillance of individual consumer activity, "
             "financed in part by the public subsidies the same communities provide."
@@ -294,7 +294,7 @@ def load_assessments(*, settings: Settings | None = None) -> list[HypothesisAsse
         return []
     cells: list[HypothesisAssessment] = []
     for path in sorted(root.rglob("*.yaml")):
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data = safe_load(path.read_text(encoding="utf-8")) or {}
         cells.append(HypothesisAssessment.model_validate(data))
     return cells
 

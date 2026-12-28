@@ -40,6 +40,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.site.feeds import ConceptItem
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.sites import CorpusScope
@@ -126,7 +127,7 @@ def load_lexicon(concepts_dir: Path) -> Lexicon:
     if not path.is_file():
         log.warning("term_backlog.lexicon_missing", path=str(path))
         return Lexicon()
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return Lexicon.model_validate(data)
 
 

@@ -1,0 +1,226 @@
+# City of Oregon + Oregon on the Bay Regional Economic Development Foundation → Capacity, LLC.
+# Purchase and Sale Agreement (Cedar Point Industrial Park), 2024-11-14, and its three amendments.
+# Parent: #1266 (toledo readiness). Register: data/extracted/toledo/data-centers.md §1.
+#
+# ⚠️ COUNTY-ADJACENT. The City of Oregon is a separate municipality in Lucas County, not the Toledo
+# point. This record documents a project in toledo's county, filed under toledo because that is
+# Lucas County's registered site. Adjacency is not identity.
+#
+# EXECUTED, NOT CLOSED. All four instruments are signed. Nothing in the corpus shows a Closing, a
+# deed, or an executed Economic Development Agreement, and Closing is conditioned on that agreement
+# (§11(H)). What happened to the contract after the 2026-11-03 charter amendment is [open].
+#
+# Read from page images. The PSA and the three amendments carry no text layer. Pages were rendered
+# and read, with a local tesseract pass used only as a reading aid; every figure, date and name
+# below was checked against the page image (a tesseract misread of "11(E)" as "11(H)" in the
+# Second Amendment was caught that way). Page numbers are 1-based PDF pages. Tags per CLAUDE.md.
+
+kind: purchase_and_sale_agreement
+source_path: data/documents/toledo/oregon/FULLY-EXEXCUTED-PSA_Capacity_Final_w-Exhibits_202411148.pdf
+subject: >-
+  Purchase and Sale Agreement (Cedar Point Industrial Park): the City of Oregon, Ohio and the Oregon
+  on the Bay Regional Economic Development Foundation sell ~168.452 acres (later 176.666) at Wynn
+  and Corduroy roads to Capacity, LLC, a Florida LLC, "for eventual use as a data center". Executed
+  2024-11-14, amended 2025-02-21, 2025-08-11 and 2026-01-29.
+status: >-
+  EXECUTED (PSA and all three amendments signed by every party). NOT CLOSED as far as the corpus
+  shows. Closing requires an Economic Development Agreement approved by Oregon City Council
+  (§11(H)), and none is known. [verified] as to execution; [open] as to closing and termination.
+
+as_of: '2026-12-18'
+site: toledo
+site_relation: county-adjacent
+strengthens: [record]
+issue: '1266'
+
+provenance:
+  source_path: data/documents/toledo/oregon/FULLY-EXEXCUTED-PSA_Capacity_Final_w-Exhibits_202411148.pdf
+  sha256: 006bc7b863860abd1e39ad3699ef751536179428b6bc898406d485431cd70d25
+  content_verified: page-image
+  evidence: >-
+    The City of Oregon's own publication of the executed instruments, linked from
+    https://oregonohio.org/oregon-industrial-park-information-on-data-centers/ and fetched
+    2026-12-18. DocuSign envelope IDs are printed on every page (PSA 719B14BF-DE1B-412C-8DCB-
+    95FC82E35D46; 1st amendment 167C708A-7D2D-47AE-82A6-4DD714E52206; 2nd 10830028-D87E-4A36-
+    9B28-953EA4EC696C; 3rd B747FBC8-C392-4D6B-918D-DF78425DDF85). See
+    data/documents/toledo/oregon/filename-map.yaml for URLs and the vault record for digests.
+  amendments:
+    - source_path: data/documents/toledo/oregon/First_Amendment_Fully_Executed.pdf
+    - source_path: data/documents/toledo/oregon/Second-Amendment-Fully-Executed.pdf
+    - source_path: data/documents/toledo/oregon/3rd-Amendment-City-OEDF-Executed.pdf
+
+parties:
+  seller_city: >-
+    CITY OF OREGON, OHIO, "an Ohio municipal corporation". Signed for the PSA by Michael J. Seferian,
+    Mayor, 13 NOV 2024, approved as to form by Melissa Purpura, Law Director (p. 19). Signed for the
+    Third Amendment by Steven R. Salander, Mayor (3rd amendment p. 6). [verified]
+  seller_foundation: >-
+    "OREGON ON THE BAY REGIONAL ECONOMIC DEVELOPMENT FOUNDATION, an Ohio non-profit corporation"
+    in the PSA's preamble (p. 1), but "OREGON ECONOMIC DEVELOPMENT FOUNDATION, an Ohio non-profit
+    corporation" on every signature page (p. 20; 1st amendment p. 4; 3rd amendment p. 7). Signed by
+    Timothy G. Pedro, President, Nov. 13, 2024 (p. 20). [verified] as to both names. Whether they
+    are one entity is [open]: the Ohio SOS record is not held.
+  buyer: >-
+    CAPACITY, LLC, "a Florida limited liability company" (p. 1). Signed by John D. Martin, Managing
+    Director, 11/14/2024 (p. 21); his initials "JDM" are on every page. On the Third Amendment the
+    buyer is "CAPACITY, LLC and/or any of its assigns" (3rd amendment p. 8). [verified]
+    ⚠️ Capacity's public letters to the City are signed by William Turner, Managing Director,
+    Capacity LLC, on Reston, Virginia letterhead (see ../../../documents/toledo/oregon/). The
+    instruments name John D. Martin, not Turner. Whether the Florida LLC and the letterhead are the
+    same entity is [open].
+  guarantors: >-
+    UPTERRA GROUP, LLC (John D. Martin, Managing Director) and HIGHGROUND COMMERCIAL INVESTMENTS,
+    LLC (H. Gabriel Uhrig, Managing Director), signing "solely for the purposes of agreeing to their
+    obligations in Section 11(J)" (p. 22). Those obligations (p. 10) are an indemnity: the Buyer and
+    the Guarantors hold the City and Foundation harmless against liens, claims and damage caused by
+    the Buyer's inspections, and that survives termination and Closing. They are NOT guarantors of
+    the purchase price. Both re-signed the 1st amendment (3/20/2025), the 2nd and the 3rd
+    (3/25/2026). [verified]
+    The Vantage term sheet (2026-08-25, §1(c)) cites a "zoning verification letter addressed to
+    Upterra Group, LLC dated October 22, 2025". [verified] as what the term sheet says. The letter
+    itself is not held.
+
+authorization:
+  - instrument: PSA
+    ordinance: '183-2024'
+    passed: '2024-11-04'
+    basis: >-
+      Recited in the 1st amendment (p. 1), Ord. 128-2025 (2nd amendment p. 1) and Ord. 020-2026
+      (3rd amendment p. 1). The ordinance itself is not held. [verified] as recited.
+  - instrument: First Amendment
+    ordinance: '056-2025'
+    passed: '2025-03-17'
+    basis: Recited in Ord. 128-2025 and the 3rd amendment (p. 3). Not held. [verified] as recited.
+  - instrument: Second Amendment
+    ordinance: '128-2025'
+    passed: '2025-08-11'
+    vote: 'Yeas 6, Nays 0, Abs. 1, as an emergency measure (2nd amendment p. 2)'
+    basis: The ordinance is bound into the amendment's PDF. [verified]
+  - instrument: Third Amendment
+    ordinance: '020-2026'
+    passed: '2026-02-09'
+    vote: >-
+      Yeas 3, Nays 2, Abs. 1. The emergency clause (Section 3) and the words "as an emergency" are
+      struck through on the signed ordinance (3rd amendment p. 2). [verified]
+    contested_majority: >-
+      The City bound its own legal opinion into the instrument (3rd amendment pp. 10-18): one of
+      seven members was excused and one abstained, so five voted; the Acting Law Director, Chynna L.
+      Fifer, concluded that 3 of 5 votes cast passed the ordinance as a non-emergency measure under
+      Robert's Rules and Codified Ordinance 111.09. The Ohio Attorney General's office replied on
+      2026-02-18 that it cannot advise a municipal law director and expressed no opinion (p. 12).
+      Charter §III-6 and C.O. 111.03(b) read "the affirmative vote of a majority of the members of
+      the Council present". [verified] as to what the documents say. Whether 3 votes was a majority
+      of six members PRESENT is a legal question the corpus does not answer. [open]
+    abstention: >-
+      The memorandum states: "the City Council member who abstained owns a piece of land that could
+      potentially be purchased for an economic development project discussed in Ordinance No.
+      20-2026" (3rd amendment p. 15). The member is not named in any held document. [verified] as
+      quoted; the member's identity and parcel are [open].
+
+terms:
+  - id: PSA-PROPERTY
+    section: '§1(A), p. 1-2; 3rd amendment §2(a), p. 3'
+    tag: '[verified]'
+    statement: >-
+      ~168.452 acres in the City of Oregon. City-owned parcel 4410395; Foundation-owned 4409984,
+      4410204, 4493263, 4493264; Foundation options on 4409967, 4409968, 4409969, 4409970, 4409971,
+      4493265, 4410114, 4409964, 4410111. The Third Amendment restates the property as ~176.666
+      acres and adds Foundation parcels 4475621, 4475624, 4475631, 4475637 (Wynnscape Drive, per
+      Ord. 020-2026's title).
+  - id: PSA-PURPOSE
+    section: 'Recital B, p. 1'
+    tag: '[verified]'
+    statement_verbatim: >-
+      "Buyer desires to acquire the Property … and intends to facilitate the pre-development and
+      construction of certain infrastructure improvements in and around the Property for eventual
+      use as a data center"
+  - id: PSA-PRICE
+    section: '§2, p. 2; 2nd amendment §2(a); 3rd amendment §2(b)'
+    tag: '[verified]'
+    statement: >-
+      $17,300,000 (PSA) → $17,400,000 (2nd amendment, 2025-08-11) → $18,000,000 (3rd amendment, for
+      four added properties). $100,000 deposit with Mercantile Title Agency, Cincinnati; $2,500 of it
+      is non-refundable "Independent Consideration" to the City (§2(c), p. 3). The 3rd amendment
+      moves the escrow to First American National Commercial Services.
+  - id: PSA-ONSITE-GAS
+    section: '§11(B)-(E), pp. 7-8'
+    tag: '[verified]'
+    statement: >-
+      As executed, the PSA is built around on-site natural-gas generation. Zoning must allow "a data
+      center development and corresponding onsite power generation" (§11(B), 270 days). Buyer must
+      secure permits and right-of-way "for installing a natural gas pipeline to the Property"
+      (§11(C), 270 days) and "emission permitting and state registration for onsite generation for
+      installing natural gas power modules on the Property" (§11(D), 360 days). §11(E) gave the
+      Buyer 360 days "to determine a site for a new natural gas power plant to service the Project,
+      obtain a Power Purchase Agreement … and secure behind-the-meter financing for the power plant".
+    note: >-
+      The 13abc report of 828 MW of on-site gas generation (2026-07-29) attributes it to Capacity's
+      website. The PSA does not state a MW figure. [verified] that the PSA contracts for on-site gas;
+      the 828 MW figure stays [reference].
+  - id: PSA-REFERENDUM
+    section: '§11(B), p. 7'
+    tag: '[verified]'
+    statement_verbatim: >-
+      "In the event voters appeal and reverse the zoning change through public referendum after the
+      Zoning Contingency Period but prior to Closing, then Buyer may terminate this Agreement and
+      Buyer shall receive a full refund of the Deposit (other than the Independent Consideration
+      …), or Buyer shall have the right to close on any parcels that prior to Closing are zoned or
+      rezoned Commercial-Industrial and Advanced Manufacturing … the Purchase Price shall be reduced
+      at an amount equivalent to $94,167.26 per acre for all parcels not in either zoning district."
+    note: >-
+      The contract anticipated a zoning REFERENDUM. It does not address a CHARTER AMENDMENT like
+      Issue 25. Whether Issue 25 triggers this clause, the EDA contingency, or neither is [open].
+      [inference] $94,167.26 × 168.452 ac ≈ $15.86M, below the $17.3M price, so the per-acre figure
+      is not simply price ÷ acreage.
+  - id: PSA-POWER-PATH
+    section: '2nd amendment §2(d), p. 4; 3rd amendment §2(d), p. 4'
+    tag: '[verified]'
+    statement: >-
+      §11(E) was replaced twice. The 2nd amendment deleted the gas-plant PPA contingency and
+      substituted a LOAD STUDY CONTINGENCY to 2026-03-31: "a Detailed Load Study with the local
+      electric utility provider to determine, in Buyer's sole and absolute opinion, that sufficient
+      power can be supplied to the Property". The 3rd amendment deleted that and substituted an
+      ELECTRIC INFRASTRUCTURE CONTINGENCY to 2026-09-30: easements, property and equipment "for the
+      local utility provider to construct a switchyard and associated transmission infrastructure to
+      serve the project". The pipeline and emissions contingencies (§11(C)-(D)) were NOT removed:
+      they were extended to 2026-03-31 and then to 2026-09-30.
+    note: >-
+      [inference] The written terms move from a behind-the-meter gas plant toward grid service
+      without dropping on-site gas. Capacity's 2026-09-09 letter says "Onsite natural gas turbines
+      are no longer being planned" ([reference]: a party's own statement, not an amendment).
+  - id: PSA-EDA
+    section: '§11(H), p. 9; 3rd amendment §2(e), p. 4'
+    tag: '[verified]'
+    statement: >-
+      Closing is conditioned on an Economic Development Agreement "in form and substance
+      satisfactory to the Buyer and the City", whose approval "is in the discretion of the City
+      Council". "Seller acknowledges that Buyer intends to sell the Property after Closing and Buyer
+      reserves the right to involve other parties in the negotiations … or substitute such parties
+      in its place". The 3rd amendment requires the EDA to include a preliminary site plan.
+    note: >-
+      This is the clause that put Vantage Data Centers at the table (term sheets of 2026-08-25 and
+      2026-09-22, see 2026-08-25-vantage-eda-term-sheets.parties.yaml). Capacity is the
+      intermediary and, by the contract's own words, intends to resell.
+  - id: PSA-ENVIRONMENTAL
+    section: '§11(F), p. 8'
+    tag: '[verified]'
+    statement: >-
+      Within 30 days the City was to apply for ODNR and EPA funding to remediate the Property per
+      Phase I and Phase II Environmental Site Assessments "performed prior to September 27, 2024".
+      The ESAs, and any funding application, are not held. [open]
+  - id: PSA-FIRST-AMENDMENT
+    section: '1st amendment pp. 1-2'
+    tag: '[verified]'
+    statement: >-
+      Extends the title commitment to 180 days for an ALTA survey, "Due to the discovery of some old
+      recorded and non-recorded easements".
+
+open:
+  - What became of the PSA after 2026-09-30, when the extended pipeline, emissions and electric
+    infrastructure contingencies lapsed, and after the 2026-11-03 charter amendment. No extension,
+    termination notice or deposit refund is held.
+  - The identity of the abstaining council member and the land they own (Ord. 020-2026).
+  - Whether Oregon on the Bay Regional Economic Development Foundation and Oregon Economic
+    Development Foundation are one entity, and whether Capacity, LLC (Florida; John D. Martin)
+    and the Reston, VA "Capacity LLC" (William Turner) are one entity (route — the Ohio and Florida SOS).
+  - Exhibit C's option prices and Exhibit B's depiction (pp. 35-36), which do not read cleanly.

@@ -34,7 +34,12 @@ storage:
   media_type: application/x-yaml
   lfs: false
 refresh:
-  cadence: on-demand
+  # On a clock since #2420. The committed roster prints the board's schedule verbatim: "Regular
+  # Meeting: 9:30 am Tuesday & Thursday" (data/reference/subdivisions/findlay/subdivisions.yaml).
+  # A body that meets at least monthly publishes at least monthly, so `monthly` is the slowest
+  # clock its own schedule allows. `last_refreshed` is the download manifest's own
+  # `meta.generated_at`.
+  cadence: monthly
   last_refreshed: '2026-08-01'
 provenance: connector
 tags:

@@ -95,8 +95,21 @@
           "title": "Ownership Name",
           "type": "string"
         },
+        "suppressed": {
+          "default": false,
+          "title": "Suppressed",
+          "type": "boolean"
+        },
         "annual_avg_employment": {
-          "$ref": "#/$defs/ProvenancedValue"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenancedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "establishments": {
           "anyOf": [
@@ -145,8 +158,7 @@
       },
       "required": [
         "ownership",
-        "ownership_name",
-        "annual_avg_employment"
+        "ownership_name"
       ],
       "title": "OwnershipEmployment",
       "type": "object"
@@ -305,8 +317,21 @@
           "title": "Sector Name",
           "type": "string"
         },
+        "suppressed": {
+          "default": false,
+          "title": "Suppressed",
+          "type": "boolean"
+        },
         "annual_avg_employment": {
-          "$ref": "#/$defs/ProvenancedValue"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenancedValue"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "establishments": {
           "anyOf": [
@@ -355,8 +380,7 @@
       },
       "required": [
         "naics",
-        "sector_name",
-        "annual_avg_employment"
+        "sector_name"
       ],
       "title": "SectorEmployment",
       "type": "object"

@@ -12,11 +12,11 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict, field_validator, model_validator
 
 from watermark.connectors.gis_schema import GisFloodSchema, GisParcelSchema, GisZoningSchema
 from watermark.hsg import DEFAULT_DRAINAGE_BASIS, DrainageCondition
+from watermark.yamlio import safe_load
 
 _YAML_PATH = Path(__file__).parents[3] / "data" / "sites.yaml"
 
@@ -70,7 +70,7 @@ _IDENTITY: dict[str, SiteEntry] | None = None
 def _get_identity() -> dict[str, SiteEntry]:
     global _IDENTITY
     if _IDENTITY is None:
-        raw = yaml.safe_load(_YAML_PATH.read_text(encoding="utf-8"))
+        raw = safe_load(_YAML_PATH.read_text(encoding="utf-8"))
         _IDENTITY = {e["slug"]: SiteEntry(**e) for e in raw.get("sites", [])}
     return _IDENTITY
 
@@ -106,22 +106,62 @@ class CoolingModelType(StrEnum):
 
 
 class FacilityLifecycle(StrEnum):
-    """A disclosed facility's real-world lifecycle stage (#1628) — the four-stage clock the
-    frontend's facility-status rail walks (``investigation → confirmed → construction → live``).
+    """A disclosed facility's real-world lifecycle stage (#1628, extended in #2418).
 
-    The 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/sites.ts``; the
-    frontend now reads this off the bundle instead of a hand-maintained per-slug dict. Distinct
-    from the SITE-BUILD status (how far along OUR website is) and from
-    :class:`watermark.facility.candidate.CandidateStatus` (the richer discovery-stage vocabulary a
-    swept candidate carries — mapped to this at promotion). ``investigation`` is the honest floor
-    for a site with **no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least
+    Five stages form the **progress line** the frontend's facility-status rail walks
+    (:data:`FACILITY_PROGRESS`): ``investigation → confirmed → construction → live →
+    operating``. Three more are **ended** stages (:data:`FACILITY_ENDED`): the project stopped,
+    and the stage says how. Until #2418 the line ended at ``live``, so the record had no way to
+    say a project was refused, pulled, or shut down, and a rejected project could only be left
+    off the model entirely.
+
+    ``live`` and ``operating`` are different claims. ``live`` is *in service*: energized and
+    running, in whole or in part (Findlay's 30 MW of a contracted 150). ``operating`` is the
+    disclosed build *complete* and in service, which is the point from which what was promised
+    at approval can be held against what happened (#2421). A stage is set on what an instrument
+    says; no profile was re-graded when ``operating`` was added.
+
+    An ended stage is one value in this enum and not a separate flag on purpose. Every reader
+    switches on ``status``, and a flag beside it is a field a reader can ignore: a rejected
+    project would go on rendering as ``confirmed`` wherever nobody thought to check. What the
+    flag would have preserved, how far the project got, is carried by
+    :attr:`SiteFacility.status_reached`, which an ended facility must state.
+
+    The 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/feeds.ts``; the
+    frontend reads this off the bundle. Distinct from the SITE-BUILD status (how far along OUR
+    website is) and from :class:`watermark.facility.candidate.CandidateStatus` (the discovery
+    vocabulary a swept candidate carries). ``investigation`` is the honest floor for a site with
+    **no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least
     ``confirmed`` (a project is on the record).
     """
 
     INVESTIGATION = "investigation"  # no disclosed project yet — the inferential floor
     CONFIRMED = "confirmed"  # a project is on the record (announced / approved / disclosed)
     CONSTRUCTION = "construction"  # under construction (grading/build permit, groundbreaking)
-    LIVE = "live"  # operational / energized
+    LIVE = "live"  # in service: energized and running, in whole or in part
+    OPERATING = "operating"  # the disclosed build is complete and in service (#2421 applies)
+    # --- ended: the project stopped, and this says how ---
+    WITHDRAWN = "withdrawn"  # the proponent pulled it before it operated
+    REJECTED = "rejected"  # a public body refused it before it operated
+    DECOMMISSIONED = "decommissioned"  # it ran, and has been shut down
+
+
+# The progress line, in order: the stages a project moves forward through. The rail walks it.
+FACILITY_PROGRESS: tuple[FacilityLifecycle, ...] = (
+    FacilityLifecycle.INVESTIGATION,
+    FacilityLifecycle.CONFIRMED,
+    FacilityLifecycle.CONSTRUCTION,
+    FacilityLifecycle.LIVE,
+    FacilityLifecycle.OPERATING,
+)
+# The ended stages, each with the progress stages it can have ended FROM. A project that never
+# ran is withdrawn or rejected from `confirmed` or `construction`; only one that ran can be
+# decommissioned. `investigation` is on neither list: it means there is no facility to end.
+FACILITY_ENDED: dict[FacilityLifecycle, tuple[FacilityLifecycle, ...]] = {
+    FacilityLifecycle.WITHDRAWN: (FacilityLifecycle.CONFIRMED, FacilityLifecycle.CONSTRUCTION),
+    FacilityLifecycle.REJECTED: (FacilityLifecycle.CONFIRMED, FacilityLifecycle.CONSTRUCTION),
+    FacilityLifecycle.DECOMMISSIONED: (FacilityLifecycle.LIVE, FacilityLifecycle.OPERATING),
+}
 
 
 class DcEndUse(StrEnum):
@@ -156,15 +196,31 @@ class FacilityKind(StrEnum):
     genset / cooling dimensions, and the data-center math refuses it by construction rather than
     modeling a base as if it were a campus: the IT-load triple must be ``[open]``, the cooling
     archetype must be ``off`` (there is no IT-load-driven cooling-water demand to derive), and the
-    per-archetype overrides must be unset. See :meth:`SiteFacility._installation_kind_consistent`.
+    per-archetype overrides must be unset. See :meth:`SiteFacility._kind_block_consistent`.
+
+    ``paper_mill`` (#2418) is the second non-data-center kind, added the same way and for the
+    same reason: an instrument puts one on the record at a registered site. Ohio EPA's NPDES
+    permit 2IA00004*AD authorizes First Quality Tissue Midwest to discharge to the Maumee at
+    Defiance, and its fact sheet calls the works "a paper mill", SIC 2621 "Papermills". The kind
+    is named in the instrument's words and no wider: an ``industrial_plant`` would be this
+    repo's generalization, and the next plant a permit grounds gets its own kind on its own
+    instrument. It carries a :class:`PaperMill` block and is refused the data-center dimensions
+    exactly as an installation is. A mill has no IT load, and the river water it takes in is
+    process water, not cooling makeup, so no campus model has anything of its to size.
+
+    A steam electric station carries its NPDES identity in the station block. Its historical
+    intake and discharges stay in the record even after generation ends.
 
     This is a **kind**, not a grade: an installation is graded on the same documentary-depth
     rule as a campus (:attr:`SiteFacility.is_instrument_grounded`) — a filed federal instrument
-    (a CERCLA §120 Federal Facility Agreement) grounds it the way an air permit grounds Lima.
+    (a CERCLA §120 Federal Facility Agreement) grounds it the way an air permit grounds Lima,
+    and an issued discharge permit grounds a mill.
     """
 
     DATA_CENTER = "data_center"  # the network's default subject (every campus)
     FEDERAL_INSTALLATION = "federal_installation"  # a federal enclave (WPAFB)
+    STEAM_ELECTRIC_STATION = "steam_electric_station"
+    PAPER_MILL = "paper_mill"  # a paper mill grounded by its own discharge permit (Defiance)
 
 
 class ItLoadGrounding(StrEnum):
@@ -192,24 +248,33 @@ class GensetRatingBasis(StrEnum):
     """How a facility's **per-engine** genset rating is grounded (#1771).
 
     The genset count is a verbatim permit disclosure everywhere it appears; the *rating* is not,
-    and the two disclosed fleets on the network are grounded differently in ways the backup figure
+    and the disclosed fleets on the network are grounded differently in ways the backup figure
     inherits. Carried as a typed grade — the ``it_load_source`` idiom — because every consumer of
     the backup number (the load report's chain step, the register it renders, the redaction
     callout) has to branch on it, and the alternative is regexing ``air_permit_citation`` prose.
 
-    * ``disclosed`` — the issued permit states the per-engine rating. Nothing on the network yet.
+    * ``disclosed`` — the issued permit states the per-engine rating (Sandusky: "3000 ekW" for
+      the 182 hall generators of final PTI P0137086, #1377 — no redaction).
     * ``draft_only`` — stated on the DRAFT public notice and **redacted as CBI in the issued
       permit** (Lima: ~2,750 ekW on eDocs 3987141/3987144, withheld from final 4132514 under an
       Ohio EPA trade-secret grant). Still a record figure — ``[verified: draft]`` — but the
       redaction is the story, not a footnote.
+    * ``draft_pending`` — stated on a DRAFT permit and **no final has issued** (Sidney: 2.75 MW
+      on draft PTI P0141118, eDoc 4330768, comment period closed 2026-12-18). A record figure —
+      ``[verified: draft]`` — but a different situation from ``draft_only``: nothing has been
+      redacted, because there is no issued permit to redact it. It must never render Lima's
+      "the issued permit withholds" story; and it is a grade with an expiry — when the final
+      issues it becomes ``disclosed`` (the final states the rating) or ``draft_only`` (it does
+      not), and which one is read off the final, not assumed here.
     * ``derived`` — the permit states no electrical rating at all and the figure is back-derived
-      (Fort Wayne: 26.4 MMBTU/hr heat input per engine at an assumed electrical efficiency).
+      (Fort Wayne: 3,015 kW of engine output per unit at an assumed generator efficiency).
       ``[inference]`` — a backup total resting on it is an inference too, never ``[verified]``.
     """
 
     DISCLOSED = "disclosed"  # the issued permit states the per-engine rating
     DRAFT_ONLY = "draft_only"  # on the draft; CBI-redacted in the issued permit (Lima)
-    DERIVED = "derived"  # no rating on the record — back-derived (Fort Wayne, heat input)
+    DRAFT_PENDING = "draft_pending"  # on the draft; no final issued yet (Sidney)
+    DERIVED = "derived"  # no rating on the record — back-derived (Fort Wayne, engine output)
 
 
 def _facility_slug(text: str, *, max_len: int = 64) -> str:
@@ -384,6 +449,71 @@ class FederalInstallation(BaseModel):
         return self
 
 
+class _IndustrialFacility(BaseModel):
+    """An industrial facility and the instrument documenting its water record."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    # What the instrument calls the facility, as printed (a SIC or NAICS line, or the body's own
+    # description), and where. This grounds the facility kind.
+    classification: str
+    classification_citation: str
+
+    # --- The grounding instrument ---------------------------------------------
+    # The committed extraction the facility's documented water facts are READ from (relative to
+    # ``settings.extracted_dir``): the permit or fact sheet. Its provenance class is the
+    # facility's instrument grounding (:attr:`SiteFacility.is_instrument_grounded`).
+    record_relpath: str
+    record_citation: str
+    record_source: Literal["document", "connector", "reference", "assumption"] = "document"
+
+    # --- Wastewater identity --------------------------------------------------
+    # The facility's own NPDES permits, by the federal id. Empty = ``[open]``, never "no discharge".
+    npdes_permits: tuple[str, ...] = ()
+    npdes_citation: str | None = None
+
+    @model_validator(mode="after")
+    def _citations_present(self) -> _IndustrialFacility:
+        for name in (
+            "classification",
+            "classification_citation",
+            "record_relpath",
+            "record_citation",
+        ):
+            if not getattr(self, name).strip():
+                raise ValueError(
+                    f"{name} is empty — {type(self).__name__} is named and grounded by an instrument, "
+                    f"and each of the four says which one"
+                )
+        if bool(self.npdes_permits) != (self.npdes_citation is not None):
+            raise ValueError(
+                "npdes_permits and npdes_citation must be set together (or both left empty/None "
+                "— the facility's outfalls are [open], which is not the same as 'no discharge')"
+            )
+        return self
+
+
+class PaperMill(_IndustrialFacility):
+    """A paper mill's identity on the public record (#2418).
+
+    The block a :class:`SiteFacility` of kind ``paper_mill`` carries in place of the data-center
+    dimensions. Like :class:`FederalInstallation` it holds **identifiers, not figures**: it says
+    which instrument names the facility a paper mill and where the committed extraction of that
+    instrument is. The intake, the discharge, the limits and the low flows are in the record at
+    ``record_relpath`` and are read from there. Copying them into a profile would make a second
+    copy that nothing reconciles.
+
+    ``classification`` is required because the kind is a claim. It is the instrument's own
+    words for what the facility is, with the page they are printed on. A mill known only from
+    an announcement, a register row or a press report has no such words to quote, and it is not
+    this kind: it stays off the profile until an instrument is held.
+    """
+
+
+class SteamElectricStation(_IndustrialFacility):
+    """A steam electric generating station documented by its NPDES record."""
+
+
 class SiteFacility(BaseModel):
     """A site's disclosed data-center facility power basis.
 
@@ -395,7 +525,7 @@ class SiteFacility(BaseModel):
       (IT ~= backup net of mechanical overhead), never a permit disclosure (#1697). Full power +
       air-dispatch basis. How firmly the backup itself is grounded varies and is declared, not
       assumed: ``genset_rating_basis`` grades the per-engine rating (Lima's survives only on the
-      draft the issued permit redacts; Fort Wayne's is back-derived from heat input), and
+      draft the issued permit redacts; Fort Wayne's is back-derived from engine output), and
       ``genset_total_mw`` carries the **cited** total where the record states one, transcribed
       rather than multiplied out (#1771).
     * **Site-plan-grounded** (Urbana Technology Hub, from the disclosed data-center site plan):
@@ -411,7 +541,10 @@ class SiteFacility(BaseModel):
       The base's water, wastewater and land are documented by federal instruments the campus
       models never read (a CERCLA §120 agreement, the DoD MIRTA land register, EPA TRI), and its
       load is ``[open]``. The data-center math refuses it by construction rather than sizing a
-      base as a campus — see :meth:`_installation_kind_consistent`.
+      base as a campus — see :meth:`_kind_block_consistent`.
+    * **Paper mill** (First Quality Tissue Midwest at Defiance, #2418): ``kind = paper_mill``
+      and a :class:`PaperMill` block, grounded by the mill's own issued NPDES permit. Refused
+      the same dimensions for the same reason.
 
     A site with no identified facility leaves ``SiteProfile.facility = None`` — the grid stack
     then emits the per-site grid backdrop (utility / BA / state denominators) **without**
@@ -432,11 +565,21 @@ class SiteFacility(BaseModel):
     name: str
     key: str = ""
     status: FacilityLifecycle
+    # For an ENDED facility only (#2418): the furthest progress stage it reached before it was
+    # withdrawn, rejected or decommissioned, and the citation for the ending itself. Both are
+    # required on an ended stage and forbidden on any other. "The county rejected it" is a
+    # claim about a public act, so it never rides on a code comment the way a progress stage's
+    # basis can; and without the stage reached, "rejected" would erase whether ground was broken.
+    status_reached: FacilityLifecycle | None = None
+    status_citation: str | None = None
     # What kind of facility this is (#1664). Defaults to ``data_center`` — every campus in the
     # network — so no existing profile changes. ``federal_installation`` swaps the data-center
     # dimensions for the ``installation`` block below.
     kind: FacilityKind = FacilityKind.DATA_CENTER
     installation: FederalInstallation | None = None
+    # The ``paper_mill`` block (#2418). Set exactly when ``kind`` is ``paper_mill``.
+    mill: PaperMill | None = None
+    station: SteamElectricStation | None = None
     operator: str | None = None
     operator_citation: str | None = None
     end_use: DcEndUse | None = None
@@ -460,6 +603,10 @@ class SiteFacility(BaseModel):
     it_load_mw: float | None = None  # central IT load (N+1 backup ~= IT, or floor-area screening)
     it_load_low_mw: float | None = None  # low end of the range
     it_load_high_mw: float | None = None  # high end
+    # Which part of the campus the IT load covers, when it is not the whole permitted build-out
+    # (a phased campus whose load is sized on the planned buildings only). Rides on the facility-draw
+    # citation so every standalone demand/grid record names its scope. ``None`` = the whole facility.
+    load_scope: str | None = None
     # The disclosing air permit + committed extraction, when the load is permit-grounded;
     # also the citation the genset/backup figures carry. ``None`` for a site whose load is
     # not permit-disclosed — then ``it_load_citation`` carries the derivation basis instead.
@@ -484,7 +631,7 @@ class SiteFacility(BaseModel):
     genset_mw: float | None = None  # MW each (ekW)
     # How the per-engine rating above is grounded (#1771) — travels with the pair, because the
     # count is a verbatim disclosure everywhere while the rating is not (Lima's survives only on
-    # the redacted permit's draft; Fort Wayne's is back-derived from heat input). Every consumer
+    # the redacted permit's draft; Fort Wayne's is back-derived from engine output). Every consumer
     # of the backup figure branches on this rather than parsing the permit citation's prose.
     genset_rating_basis: GensetRatingBasis | None = None
     # The **cited** backup total, MW — transcribed from the record, NOT computed here (#1771).
@@ -519,6 +666,11 @@ class SiteFacility(BaseModel):
     # site's own power-derived consumptive as the high bound (no Lima FM-2 leak).
     blowdown_mgd: float | None = None
     blowdown_citation: str | None = None
+    # True when ``blowdown_mgd`` is a documented CEILING (a capacity or reservation), not a
+    # measured or disclosed discharge (#2090 follow-up). A ceiling above a regulatory threshold
+    # does not establish that the actual discharge exceeds it, so threshold verdicts read off a
+    # ceiling are conditional (the thermal (O)(5) exemption reports ``None``, not ``False``).
+    blowdown_is_ceiling: bool | None = None
     # The intake peer of ``blowdown_mgd``: a cooling MAKEUP withdrawal the record states outright
     # — a contracted service quantity, a permitted withdrawal, an operator disclosure (#1995).
     # Sidney is the network's inverse case and the reason this exists: AWS discloses no MW and no
@@ -591,27 +743,33 @@ class SiteFacility(BaseModel):
         return data
 
     @model_validator(mode="after")
-    def _installation_kind_consistent(self) -> SiteFacility:
-        """A ``federal_installation`` carries its enclave block and **none** of the data-center
-        dimensions; a ``data_center`` carries no enclave block (#1664).
+    def _kind_block_consistent(self) -> SiteFacility:
+        """Each non-data-center kind carries its own block and **none** of the data-center
+        dimensions; a ``data_center`` carries no such block (#1664, #2418).
 
-        This is the structural half of the refusal. A base is a large power and water user, so
-        the tempting failure is to let it inherit the campus math and emit a plausible number:
-        an IT load standing in for the installation's load, the ``unknown`` cooling archetype
-        bracketing a nonexistent cooling-water demand, a genset fleet dispatched through AERMOD.
-        Every one of those would be fabricated. Forbidding the fields makes the enclave's load
-        ``[open]`` at the type level, which is what the record actually says, and pins the
-        cooling archetype to ``off`` so :func:`watermark.hydrology.cooling.derive_cooling_basis`
-        reports an explicit zero data-center cooling load rather than a bracket over silence.
+        This is the structural half of the refusal. A base or a mill is a large power and water
+        user, so the tempting failure is to let it inherit the campus math and emit a plausible
+        number: an IT load standing in for the facility's load, the ``unknown`` cooling
+        archetype bracketing a nonexistent cooling-water demand, a genset fleet dispatched
+        through AERMOD, a mill's river intake read as cooling makeup. Every one of those would
+        be fabricated. Forbidding the fields makes the load ``[open]`` at the type level, which
+        is what the record actually says, and pins the cooling archetype to ``off`` so
+        :func:`watermark.hydrology.cooling.derive_cooling_basis` reports an explicit zero
+        data-center cooling load rather than a bracket over silence.
         """
-        if (self.kind is FacilityKind.FEDERAL_INSTALLATION) != (self.installation is not None):
-            raise ValueError(
-                f"kind={self.kind.value} and installation="
-                f"{'set' if self.installation is not None else 'None'} disagree — a "
-                f"`federal_installation` carries a FederalInstallation block and a `data_center` "
-                f"carries none"
-            )
-        if self.kind is not FacilityKind.FEDERAL_INSTALLATION:
+        blocks: tuple[tuple[FacilityKind, str, object], ...] = (
+            (FacilityKind.FEDERAL_INSTALLATION, "installation", self.installation),
+            (FacilityKind.STEAM_ELECTRIC_STATION, "station", self.station),
+            (FacilityKind.PAPER_MILL, "mill", self.mill),
+        )
+        for kind, field_name, block in blocks:
+            if (self.kind is kind) != (block is not None):
+                raise ValueError(
+                    f"kind={self.kind.value} and {field_name}="
+                    f"{'set' if block is not None else 'None'} disagree — a `{kind.value}` "
+                    f"carries its `{field_name}` block and no other kind carries one"
+                )
+        if self.kind is FacilityKind.DATA_CENTER:
             return self
         # The data-center dimensions, by the name a profile would set them under.
         dc_only: tuple[tuple[str, object], ...] = (
@@ -620,6 +778,7 @@ class SiteFacility(BaseModel):
             ("it_load_high_mw", self.it_load_high_mw),
             ("it_load_citation", self.it_load_citation),
             ("it_load_source", self.it_load_source),
+            ("load_scope", self.load_scope),
             ("air_permit_citation", self.air_permit_citation),
             ("air_permit_relpath", self.air_permit_relpath),
             ("genset_count", self.genset_count),
@@ -632,23 +791,66 @@ class SiteFacility(BaseModel):
             ("gross_floor_area_sqft", self.gross_floor_area_sqft),
             ("disclosed_investment_usd", self.disclosed_investment_usd),
             ("blowdown_mgd", self.blowdown_mgd),
+            ("blowdown_is_ceiling", self.blowdown_is_ceiling),
             ("makeup_mgd", self.makeup_mgd),
             ("wue_l_per_kwh", self.wue_l_per_kwh),
             ("cycles_of_concentration", self.cycles_of_concentration),
             ("heat_reject_multiplier", self.heat_reject_multiplier),
         )
         set_fields = [n for n, v in dc_only if v is not None]
+        kind_name = self.kind.value
         if set_fields:
+            where = (
+                "an installation's load lives in installation.load_mw (or stays [open]), and "
+                "its water in the record at installation.record_relpath"
+                if self.kind is FacilityKind.FEDERAL_INSTALLATION
+                else "the facility's water use belongs in its own industrial record"
+            )
             raise ValueError(
-                f"a federal_installation facility carries no data-center dimensions; got "
-                f"{set_fields} — an installation's load lives in installation.load_mw (or stays "
-                f"[open]), and its water in the record at installation.record_relpath"
+                f"a {kind_name} facility carries no data-center dimensions; got {set_fields} — {where}"
             )
         if self.cooling_model is not CoolingModelType.OFF:
             raise ValueError(
-                f"a federal_installation facility must pin cooling_model=off (got "
+                f"a {kind_name} facility must pin cooling_model=off (got "
                 f"{self.cooling_model.value}) — there is no IT load to derive a cooling-water "
                 f"demand from, and `unknown` would publish a bracketed range over an absence"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _ended_stage_consistent(self) -> SiteFacility:
+        """An ended facility states how far it got and cites its ending; no other one may.
+
+        The two fields exist only to qualify an ended stage. On a progress stage they would be
+        a second, unchecked opinion about where the project stands.
+        """
+        allowed = FACILITY_ENDED.get(self.status)
+        if allowed is None:
+            stray = [
+                name
+                for name, value in (
+                    ("status_reached", self.status_reached),
+                    ("status_citation", self.status_citation),
+                )
+                if value is not None
+            ]
+            if stray:
+                raise ValueError(
+                    f"{stray} qualify an ended stage (withdrawn / rejected / decommissioned); "
+                    f"status={self.status.value} is a progress stage and carries neither"
+                )
+            return self
+        if self.status_reached not in allowed:
+            got = self.status_reached.value if self.status_reached else None
+            raise ValueError(
+                f"a {self.status.value} facility must state status_reached, one of "
+                f"{[s.value for s in allowed]} (got {got}) — the furthest stage it reached "
+                f"before it ended"
+            )
+        if not (self.status_citation or "").strip():
+            raise ValueError(
+                f"a {self.status.value} facility must cite the ending in status_citation — the "
+                f"vote, letter, notice or filing that says so"
             )
         return self
 
@@ -853,6 +1055,16 @@ class SiteFacility(BaseModel):
         return self.kind is FacilityKind.DATA_CENTER
 
     @property
+    def is_ended(self) -> bool:
+        """True once the project has stopped: withdrawn, rejected, or decommissioned (#2418).
+
+        An ended facility stays on the record, with everything the instruments said about it.
+        What it loses is a present tense: there is no load to size, so nothing that models a
+        campus may read it (:attr:`SiteProfile.campus`).
+        """
+        return self.status in FACILITY_ENDED
+
+    @property
     def has_disclosed_stack(self) -> bool:
         """True if the site discloses a documented genset stack geometry (not the CBI case)."""
         return self.genset_stack_citation is not None
@@ -889,10 +1101,13 @@ class SiteFacility(BaseModel):
         documenting the base's extent, supply wells and contaminant mass — grounds it exactly as an
         air permit grounds a campus. The grade is the *record's* provenance class, so an enclave
         seeded from a press description (``record_source="reference"``) still only SEEDS.
+
+        A **paper mill** (#2418) is graded the same way, on the record its block points at: an
+        issued discharge permit, committed and extracted.
         """
-        inst = self.installation
-        if inst is not None:
-            return inst.record_source in ("document", "connector")
+        block = self.installation or self.mill or self.station
+        if block is not None:
+            return block.record_source in ("document", "connector")
         return self.it_load_grounding in (
             ItLoadGrounding.PERMIT,
             ItLoadGrounding.DISCLOSURE,
@@ -933,6 +1148,24 @@ class DischargeReach(BaseModel):
                 f"downstream): {self.downstream_da_sqmi} <= {self.upstream_da_sqmi}"
             )
         return self
+
+
+class SanitaryTieIn(BaseModel):
+    """Inputs to the sanitary tie-in screen (#2090, `watermark.hydrology.tiein`).
+
+    A site carries this only when the record holds a DRAWN point of connection to a public sewer
+    (a reviewed georeference extraction) and the municipal POTW's filed overflow inventory to
+    screen it against. ``None`` on the profile means the screen does not apply, and
+    `screen_tie_in` refuses rather than borrowing another site's inputs.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    tie_in_relpath: str  # reviewed georeference extraction, relative to data_dir
+    overflow_inventory_relpath: str  # municipal POTW overflow inventory, relative to data_dir
+    receiving_potw_npdes: str  # the plant the record names as receiving the tie-in's flow
+    municipal_potw_npdes: str  # the plant whose overflow inventory is screened
+    named_outfall: str  # the overflow station the site's question names (Lima: CSO 037)
 
 
 class SiteProfile(BaseModel):
@@ -1110,6 +1343,12 @@ class SiteProfile(BaseModel):
     noaa_fallback_24h_depth_in: dict[int, float]
     parcels_relpath: str  # relative to settings.data_dir
     footprint_relpath: str  # relative to settings.data_dir
+    # How the stormwater screens name the modeled area and cite its acreage (#2330). Unset, both
+    # derive from the site (`storm_area_name` / `storm_area_citation` in `hydrology.stormwater`),
+    # so a peer's storm result never carries another site's campus name or parcel owner. Lima
+    # sets them to keep the wording its committed hydrology artifacts were written with.
+    storm_area_label: str | None = None
+    parcels_citation_note: str | None = None
     # The FEDERAL-LAND boundary (#1664), relative to settings.data_dir — committed GeoJSON pulled
     # from the DoD MIRTA site register by `watermark federal-land`. This is a THIRD land path,
     # deliberately not folded into `parcels_relpath`: a parcel assemblage is a county CAMA record
@@ -1152,6 +1391,8 @@ class SiteProfile(BaseModel):
     hydrology_reaches_relpath: str | None = None
     reach_nav_relpath: str | None = None
     routed_hydrograph_relpath: str | None = None
+    # The sanitary tie-in screen's inputs (#2090). None = no drawn tie-in on record for this site.
+    sanitary_tie_in: SanitaryTieIn | None = None
 
     # --- Per-site onboard reach outputs (point-specific writes; relative to data_dir) ----
     # The point-specific connector outputs `watermark onboard` writes. Lima keeps its legacy
@@ -1209,6 +1450,14 @@ class SiteProfile(BaseModel):
     # reach; folding the qualifier into the name instead would put "Great Miami River (Sidney
     # WWTP outfall, RM 128.68)" into every sentence that names the river.
     receiving_low_flow_key: str | None = None
+    # Which state's temperature criteria the receiving reach is read against (#2376) — a key of
+    # `thermal_criteria.CRITERIA_TABLES`. A criterion is a state standard, so this follows the
+    # REACH's state: Fort Wayne's Maumee is an Indiana water (327 IAC 2-1.5-8), not an Ohio one.
+    temperature_criteria: str = "ohio"
+    # An optional pin to one zone of that table, for a reach on a specifically tabulated mainstem
+    # (Ohio Table 35-11 (B)-(F), (I)-(L)). Unset, an Ohio reach takes its basin's general zone
+    # (`thermal_criteria.OHIO_BASIN_ZONES`), which is right for every tributary.
+    temperature_zone_id: str | None = None
 
     # --- Water-balance routing fallback (hydrology/balance.py) ---------------------------
     plant_receiving: dict[str, tuple[str, str]]  # fid -> (receiving water, citation)
@@ -1274,11 +1523,28 @@ class SiteProfile(BaseModel):
     # EIA-861/PUCO service-territory record for a site without corpus coverage.
     facilities: tuple[SiteFacility, ...] = ()
     serving_utility_citation: str
+    # The serving-utility BOUNDARY check this site's record actually holds — the instrument that
+    # places the site inside the utility's certified territory (a PUCO/IURC certified-territory
+    # map read, a PUCO Electric Service Areas point query, a filed tariff territory sheet). Empty
+    # = none recorded: the utility is identified (the county-grained EIA-861 file, a Census
+    # centroid, a city page) but not boundary-checked, and the grid note must say so rather than
+    # claim a formal confirmation (#2387 review). Set it only from what the citation records.
+    serving_utility_territory_check: str = ""
     # Default "reference" (EIA-861/PUCO service-territory record); only a corpus-grounded site
     # (Lima, from its air permit) overrides to "document".
     serving_utility_source: Literal["document", "connector", "reference", "assumption"] = (
         "reference"
     )
+    # True when ``eia861_utility_number`` names a COUNTY BENCHMARK utility, not the disclosed
+    # campus's own retail utility / load-serving entity. The EIA-861 service-territory file is
+    # county-grained, so the county's dominant IOU is a sound denominator for "how big is the
+    # local grid" but not a statement of who serves the campus: Springfield's 5C CMH01 connects
+    # through ATSI's Benjamin Substation tap while DP&L (#4922) is the Clark County benchmark.
+    # When set, ``watermark.grid.utility`` labels the utility value, its citation trail and the
+    # campus ``share_of_utility_pct`` as a share of the benchmark, and every reader says so. The
+    # ``serving_utility_citation`` must carry the WHY (which utility actually serves the campus,
+    # at what evidence register) — this flag only stops the label from contradicting it.
+    serving_utility_is_county_benchmark: bool = False
 
     # --- Air-quality met stations (watermark.air.connectors, #1179 → #1180 seam) ----------
     # The AERMET surface + upper-air observing stations a Tier-1 AERMOD run for this site draws
@@ -1459,9 +1725,17 @@ class SiteProfile(BaseModel):
         demand→price sensitivity, the basin activity summary) reads this; everything that asks
         "does this site have a documented facility at all" (readiness, the facility feed) keeps
         reading :attr:`facility`.
+
+        An **ended** data center is refused the same way (#2418). A rejected, withdrawn or
+        decommissioned project keeps its place on the record and its disclosed figures in the
+        facility feed, but a cooling demand, a genset dispatch or a demand-pressure estimate
+        for it would describe a load that is not coming. The refusal is here, in the one
+        accessor every campus model already reads, and not in each model.
         """
         fac = self.facility
-        return fac if fac is not None and fac.is_data_center else None
+        if fac is None or not fac.is_data_center or fac.is_ended:
+            return None
+        return fac
 
     @property
     def has_facility_power_basis(self) -> bool:
@@ -1474,6 +1748,13 @@ class SiteProfile(BaseModel):
         like no facility for that purpose — never a fabricated Lima-scale load — so those commands
         skip cleanly instead of crashing. A ``federal_installation`` never has one: its IT load is
         forbidden at the type level (#1664), so it falls out here without a special case.
+
+        Neither does a ``paper_mill``, and that is a decision, not an accident (#1446, decided
+        2026-12-24): **a facility with no IT load carries no demand-pressure feed.** The feed is
+        a demand-to-price sensitivity derived from megawatts. A mill's load is water and gas
+        first, and those are read from its instruments in the record. Nothing is written to this
+        feed for it, neither a zero nor a bracket. A feed for a water-first load would be a new
+        feed with its own design, not a second meaning for this one.
         """
         fac = self.campus
         return fac is not None and fac.it_load_mw is not None

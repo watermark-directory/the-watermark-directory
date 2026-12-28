@@ -17,6 +17,7 @@ import {
   type PersonItem,
 } from "./feeds";
 import { escapeHtml } from "./format";
+import { splitTrackerRefs, TRACKER_URL, withoutTrackerRefs } from "./readerText";
 import { withBase, withSite } from "./site";
 import { TAXONOMY } from "./taxonomy";
 
@@ -83,7 +84,7 @@ export function wikiIndex(): Map<string, WikiTarget> {
   if (hasFeed("people")) {
     for (const p of loadFeed<PersonItem[]>("people")) {
       add([p.slug, p.name, ...p.aliases], {
-        url: `${withSite("/site/people/")}${p.slug}/`,
+        url: `${withSite("/record/people/")}${p.slug}/`,
         label: p.name,
         kind: "person",
       });
@@ -93,27 +94,112 @@ export function wikiIndex(): Map<string, WikiTarget> {
   return index;
 }
 
+/** Holds a code span's place while the other inline rules run — a private-use character. */
+const CODE_SLOT = "\uE000";
+
+/**
+ * Whether a markdown link destination may become an `href`. Relative paths, fragments and
+ * queries carry no scheme and pass; of the schemes, only `http(s)` and `mailto` do. Anything
+ * else — `javascript:`, `data:`, `vbscript:` — is refused, because this HTML goes out through
+ * `set:html` and a README or a wiki body is text someone typed, not markup someone reviewed.
+ */
+function safeHref(url: string): boolean {
+  // A browser drops control characters from the front of a URL before it reads the scheme, so
+  // `\u0001javascript:` would pass a check that only looks for letters at the start. No real
+  // destination holds one; nor a code-span slot, which would put a tag inside the attribute.
+  for (const ch of url) {
+    const c = ch.charCodeAt(0);
+    if (c <= 0x20 || c === 0x7f || ch === CODE_SLOT) return false;
+  }
+  const scheme = url.match(/^([a-z][a-z0-9+.-]*):/i);
+  return !scheme || /^(?:https?|mailto)$/i.test(scheme[1]);
+}
+
+/** The committed corpus, as published: the same fallback `rehype-doc-links` sends a corpus link to. */
+const CORPUS_SOURCE = "https://github.com/watermark-directory/the-watermark-directory/blob/main/data/";
+
+/**
+ * Where a link into the corpus tree goes, `null` when there is nowhere to send it, or the
+ * destination unchanged when it is not one (#2516).
+ *
+ * An entity note cites its file as `../extracted/aedg/x.yaml`, a path in the repo and not in the
+ * site, so published as written it 404s. Everything up to the collection root is dropped rather
+ * than resolved: the notes were authored a level higher than they now sit, so their `../` count
+ * is wrong. A source document's bytes are in the artifact vault and not in git, so a link to
+ * one has no page on GitHub and renders as its text alone.
+ */
+function corpusHref(url: string): string | null {
+  const m = url.match(/^(?:\.\.\/)+((documents|extracted|reference|site)\/.+)$/);
+  if (!m) return url;
+  return m[2] === "documents" ? null : `${CORPUS_SOURCE}${m[1]}`;
+}
+
 /**
  * Inline markdown on an already-HTML-escaped string: code spans, `[[wiki links]]`,
- * `[text](url)` links, then `**bold**` and `*italic*`. Code spans are resolved first
- * so emphasis markers inside them are left alone; wiki links before markdown links so
- * `[[x]]` isn't mistaken for a `[x](y)`. The order is load-bearing — don't reshuffle.
+ * `[text](url)` links, then `**bold**` and `*italic*`. Code spans are lifted out first and
+ * put back last, so their contents stay literal: resolving them to `<code>` up front is not
+ * enough, since the emphasis rules that run afterwards would still match inside the tag.
+ * Wiki links run before markdown links so `[[x]]` isn't mistaken for a `[x](y)`. The order is
+ * load-bearing — don't reshuffle.
+ *
+ * A link destination may hold one level of balanced parentheses (`report_(2020).pdf`); one
+ * whose scheme `safeHref` refuses renders as its text alone, with no anchor.
  */
 function inlineMd(escaped: string, index: Map<string, WikiTarget>): string {
-  let h = escaped.replace(/`([^`]+)`/g, "<code>$1</code>");
+  const code: string[] = [];
+  let h = escaped.replaceAll(CODE_SLOT, "").replace(/`([^`]+)`/g, (_m, inner: string) => {
+    code.push(inner);
+    return `${CODE_SLOT}${code.length - 1}${CODE_SLOT}`;
+  });
   h = h.replace(/\[\[([^\]]+)\]\]/g, (_m, inner: string) => {
     const t = index.get(norm(inner));
     return t
       ? `<a href="${t.url}">${inner}</a>`
       : `<span class="wikilink-missing" title="unresolved wiki link">${inner}</span>`;
   });
-  h = h.replace(
-    /\[([^\]]+)\]\(([^)\s]+)\)/g,
-    (_m, text: string, url: string) => `<a href="${url}">${text}</a>`,
-  );
+  h = h.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (_m, text: string, url: string) => {
+    const href = safeHref(url) ? corpusHref(url) : null;
+    return href === null ? text : `<a href="${href}">${text}</a>`;
+  });
   h = h.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   h = h.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
-  return h;
+  return h.replace(
+    new RegExp(`${CODE_SLOT}(\\d+)${CODE_SLOT}`, "g"),
+    (_m, i: string) => `<code>${code[Number(i)]}</code>`,
+  );
+}
+
+/**
+ * Inline markdown for a one-line string — escaped, then `inlineMd`, with no block wrapper.
+ * For text that is markdown at its source but sits inside an element the page already owns:
+ * a collection description is the first paragraph of that collection's README, and printed
+ * raw it shows its `**bold**` and backticks. The index defaults to empty because such a line
+ * is not a wiki body; pass `wikiIndex()` to resolve `[[links]]`.
+ */
+export function renderInline(text: string, index: Map<string, WikiTarget> = new Map()): string {
+  return inlineMd(escapeHtml(text), index);
+}
+
+/** Markdown that is not plain prose: a code span, a wiki link, a link (its label is group 1), a URL. */
+const MD_TOKEN = /`[^`]+`|\[\[[^\]]+\]\]|\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))+\)|https?:\/\/\S+/g;
+
+/**
+ * Body prose with each tracker number as linked words, still markdown (#2521). Code, wiki links and
+ * URLs are left as written; inside a link's label the words carry no link of their own.
+ */
+function trackerWords(text: string): string {
+  const linked = (s: string): string =>
+    splitTrackerRefs(s)
+      .map((p) => (p.issue ? `[${p.text}](${TRACKER_URL}${p.issue})` : p.text))
+      .join("");
+  let out = "";
+  let at = 0;
+  for (const m of text.matchAll(MD_TOKEN)) {
+    const token = m[1] === undefined ? m[0] : `[${withoutTrackerRefs(m[1])}]${m[0].slice(m[1].length + 2)}`;
+    out += linked(text.slice(at, m.index)) + token;
+    at = m.index + m[0].length;
+  }
+  return out + linked(text.slice(at));
 }
 
 /**
@@ -125,6 +211,7 @@ function inlineMd(escaped: string, index: Map<string, WikiTarget>): string {
  * constructs the corpus bodies actually use.
  */
 export function renderBody(body: string, index = wikiIndex()): string {
+  const inline = (text: string): string => inlineMd(escapeHtml(trackerWords(text)), index);
   const out: string[] = [];
   for (const block of body.split(/\n\s*\n/)) {
     const lines = block.replace(/\s+$/, "").split("\n");
@@ -134,12 +221,12 @@ export function renderBody(body: string, index = wikiIndex()): string {
     const head = lines[0].match(/^\s*(#{2,6})\s+(.*)$/);
     if (head) {
       const level = Math.min(head[1].length, 4);
-      out.push(`<h${level}>${inlineMd(escapeHtml(head[2].trim()), index)}</h${level}>`);
+      out.push(`<h${level}>${inline(head[2].trim())}</h${level}>`);
       const rest = lines
         .slice(1)
         .map((l) => l.trim())
         .filter(Boolean);
-      if (rest.length) out.push(`<p>${inlineMd(escapeHtml(rest.join(" ")), index)}</p>`);
+      if (rest.length) out.push(`<p>${inline(rest.join(" "))}</p>`);
       continue;
     }
 
@@ -151,7 +238,7 @@ export function renderBody(body: string, index = wikiIndex()): string {
         if (m) items.push(m[1].trim());
         else if (items.length) items[items.length - 1] += ` ${line.trim()}`;
       }
-      const lis = items.map((it) => `<li>${inlineMd(escapeHtml(it), index)}</li>`).join("");
+      const lis = items.map((it) => `<li>${inline(it)}</li>`).join("");
       out.push(`<ul>${lis}</ul>`);
       continue;
     }
@@ -161,7 +248,7 @@ export function renderBody(body: string, index = wikiIndex()): string {
       .map((l) => l.trim())
       .filter(Boolean)
       .join(" ");
-    out.push(`<p>${inlineMd(escapeHtml(text), index)}</p>`);
+    out.push(`<p>${inline(text)}</p>`);
   }
   return out.join("\n");
 }

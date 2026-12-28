@@ -1,0 +1,35 @@
+id: toledo-oregon-capacity-vantage
+title: City of Oregon (Lucas Co.) — Capacity PSA and Vantage EDA term sheets
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    City of Oregon, Ohio — "Oregon Industrial Park: Information on Data Centers"
+    (oregonohio.org), the executed Purchase and Sale Agreement with Capacity, LLC and its three
+    amendments, and the Vantage / City EDA term sheets; read from page images (no text layer)
+license: public record (City of Oregon, Ohio)
+access_tier: public
+site_scope: site:toledo
+storage:
+- relpath: extracted/toledo/oregon/2024-11-14-capacity-psa.parties.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/toledo/oregon/2026-08-25-vantage-eda-term-sheets.parties.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- toledo
+- oregon-oh
+- county-adjacent
+- capacity-llc
+- vantage
+- purchase-and-sale-agreement
+- term-sheet
+notes: 'COUNTY-ADJACENT: the City of Oregon in Lucas County, not the Toledo point (#1266). The
+  PSA (2024-11-14, $17.3M for ~168.452 ac, amended to $18.0M / ~176.666 ac) and its amendments
+  are executed; the term sheets are non-binding proposals. Sources are vaulted under
+  documents/toledo/oregon/ (filename-map.yaml there). Not "Oregon" the state.'

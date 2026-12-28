@@ -5,6 +5,7 @@
  * profile stat-strip cell. The model/world boundary is always visible:
  * grounded → [verified], modeled → [inference], withheld → [open].
  */
+import ReaderText from "~/components/ReaderText.astro";
 import type { FigureStatData } from "@watermark/core/viz";
 import EvidenceTag from "./EvidenceTag.astro";
 
@@ -26,10 +27,10 @@ const { stat: s, size = "lg" } = Astro.props;
         <span class:list={["fs-value", s.warn && "is-warn"]}>{s.value}</span>
         {s.unit && <span class="fs-unit">{s.unit}</span>}
       </div>
-      {s.sub && <div class="fs-sub">{s.sub}</div>}
+      {s.sub && <div class="fs-sub"><ReaderText text={s.sub} /></div>}
       <div class="fs-foot">
         <EvidenceTag kind={s.evidence} />
-        {s.source && <span class="fs-source">{s.source}</span>}
+        {s.source && <span class="fs-source"><ReaderText text={s.source} /></span>}
       </div>
     </div>
   ) : (
@@ -39,7 +40,7 @@ const { stat: s, size = "lg" } = Astro.props;
         <span class:list={["fs-sm-value", s.warn && "is-warn"]}>{s.value}</span>
         <span class:list={["fs-dot", `fs-dot--${s.evidence}`]} title={s.evidence} />
       </div>
-      {s.sub && <div class="fs-sm-sub">{s.sub}</div>}
+      {s.sub && <div class="fs-sm-sub"><ReaderText text={s.sub} /></div>}
     </div>
   )
 }

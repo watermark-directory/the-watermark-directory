@@ -10,7 +10,9 @@
  * screened identically and never conflated — and the rows that resolve NO mixed temperature
  * (an unbounded rise, a dry 1Q10) are counted out loud, never silently filtered.
  */
-import { withSite } from "@watermark/core/site";
+import { readerText } from "@watermark/core/readerText";
+import { statDecimals } from "@watermark/core/format";
+import { withBase, withSite } from "@watermark/core/site";
 import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
 import { buildThermal } from "@watermark/core/thermal";
 import type { FigureStatData } from "@watermark/core/viz";
@@ -62,7 +64,8 @@ if (t?.headroomC != null) {
 if (t?.capacityMw != null) {
   stats.push({
     label: "Reach thermal capacity",
-    value: t.capacityMw.toFixed(1),
+    // Two significant figures below 1 MW (#2376): toFixed(1) showed Van Wert's 0.03 MW as "0.0".
+    value: t.capacityMw.toFixed(statDecimals(t.capacityMw)),
     unit: "MW",
     evidence: "inference",
     basis: "modeled",
@@ -71,7 +74,7 @@ if (t?.capacityMw != null) {
 }
 
 // Merge the composer's must-render caveats with the screen's own carried ones, first-seen order.
-const caveats = [...new Set([...model.caveats, ...(t?.caveats ?? [])])];
+const caveats = [...new Set([...model.caveats, ...(t?.caveats ?? []).map((c) => readerText(c))])];
 const overCriterion = meta?.permits_over_daily_max_criterion ?? [];
 ---
 
@@ -113,7 +116,11 @@ const overCriterion = meta?.permits_over_daily_max_criterion ?? [];
       {caveats.length > 0 && (
         <ul class="heat-caveats">
           {caveats.map((c) => (
-            <li>{c}</li>
+            <li>
+              {c.split("the 7Q10").map((run, i) => (
+                <Fragment>{i > 0 && <Fragment>the drought low flow (<a href={withBase("/wiki/concepts/7q10/")}>7Q10</a>)</Fragment>}{run}</Fragment>
+              ))}
+            </li>
           ))}
         </ul>
       )}
@@ -129,7 +136,7 @@ const overCriterion = meta?.permits_over_daily_max_criterion ?? [];
 
 <style>
   .heat-lead {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     max-width: 660px;
     margin: 0 0 1.2rem;
@@ -150,20 +157,20 @@ const overCriterion = meta?.permits_over_daily_max_criterion ?? [];
     margin: 0 0 1rem;
   }
   .heat-cohort code {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
   }
   .heat-caveats {
     margin: 0.8rem 0 0;
     padding-left: 1.1rem;
   }
   .heat-caveats li {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin-bottom: 0.4rem;
   }
   .heat-annexline {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     margin-top: 1rem;
   }

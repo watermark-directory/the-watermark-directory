@@ -8,7 +8,7 @@ name: research
 #
 # Bootstrap (one-time) — see docs/research-app.md:
 #   - Register + install the GitHub App; store secrets RESEARCH_APP_ID and
-#     RESEARCH_APP_PRIVATE_KEY, plus ANTHROPIC_API_KEY (the run needs a Claude key).
+#     RESEARCH_APP_PRIVATE_KEY_NEXT, plus ANTHROPIC_API_KEY_NEXT (the run needs a Claude key).
 #   - Set the repository variable RESEARCH_ENABLED=true — the on / kill switch. Until
 #     it is 'true' every run is skipped (not failed).
 #   - Optional variables: RESEARCH_TOPIC (the scheduled topic), RESEARCH_MAX_TURNS,
@@ -19,6 +19,10 @@ on:
     - cron: "17 8 * * 1" # weekly · Monday 08:17 UTC · topic from vars.RESEARCH_TOPIC
   workflow_dispatch:
     inputs:
+      credentials_only:
+        description: "Test GitHub and Claude access only (ignores topic and publishes nothing)"
+        type: boolean
+        default: false
       topic:
         description: "Research topic / question"
         required: true
@@ -36,11 +40,50 @@ permissions:
   contents: read
 
 jobs:
+  credentials:
+    if: github.event_name == 'workflow_dispatch' && inputs.credentials_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Mint a read-only token for this repository
+        id: probe
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
+        with:
+          app-id: ${{ secrets.RESEARCH_APP_ID }}
+          private-key: ${{ secrets.RESEARCH_APP_PRIVATE_KEY_NEXT }}
+          permission-contents: read
+          permission-issues: read
+          permission-pull-requests: read
+
+      - name: Check repository scope, contents, issues and pull requests
+        env:
+          GH_TOKEN: ${{ steps.probe.outputs.token }}
+        run: |
+          set -euo pipefail
+          gh api installation/repositories | jq -e --arg repo "$GITHUB_REPOSITORY" \
+            '.total_count == 1 and .repositories[0].full_name == $repo'
+          gh api "repos/$GITHUB_REPOSITORY/contents/README.md" --silent
+          gh api "repos/$GITHUB_REPOSITORY/issues?per_page=1" --silent
+          gh api "repos/$GITHUB_REPOSITORY/pulls?per_page=1" --silent
+
+      - name: Check Claude with a synthetic prompt
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_NEXT }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --max-time 30 https://api.anthropic.com/v1/messages \
+            -H "x-api-key: $ANTHROPIC_API_KEY" -H 'anthropic-version: 2023-06-01' \
+            -H 'content-type: application/json' \
+            -d '{"model":"claude-haiku-4-5-20251001","max_tokens":8,"messages":[{"role":"user","content":"Reply only OK"}]}' |
+            jq -e '.type == "message" and any(.content[]; .type == "text" and (.text | test("^OK[.!]?$"; "i")))'
+
   research:
     # Kill switch + maintainer-only slash command. The whole job is skipped (not
     # failed) unless RESEARCH_ENABLED is 'true'; for an issue comment it must also be
     # a maintainer's `/research <topic>`.
     if: >-
+      inputs.credentials_only != true &&
       vars.RESEARCH_ENABLED == 'true' &&
       (github.event_name != 'issue_comment' ||
        (startsWith(github.event.comment.body, '/research') &&
@@ -53,7 +96,7 @@ jobs:
         uses: actions/create-github-app-token@v1
         with:
           app-id: ${{ secrets.RESEARCH_APP_ID }}
-          private-key: ${{ secrets.RESEARCH_APP_PRIVATE_KEY }}
+          private-key: ${{ secrets.RESEARCH_APP_PRIVATE_KEY_NEXT }}
 
       - name: Checkout as the App (so the push + PR are the App's)
         uses: actions/checkout@v4
@@ -85,11 +128,14 @@ jobs:
             { echo "topic<<EOF"; echo "$topic"; echo "EOF"; } >> "$GITHUB_OUTPUT"
           fi
 
+      # No uv cache: it restores ~2.7 GB that holds none of the wheels, after which `uv sync`
+      # downloads every package anyway. Measured in ci.yml (#2429): setup 56 s -> 26 s per job.
+      # See .github/actions/setup-python-env/action.yml.
       - name: Set up uv + Python
         if: steps.topic.outputs.skip != 'true'
         uses: astral-sh/setup-uv@v5
         with:
-          enable-cache: true
+          enable-cache: false
 
       - name: Install dependencies
         if: steps.topic.outputs.skip != 'true'
@@ -99,7 +145,7 @@ jobs:
         if: steps.topic.outputs.skip != 'true'
         id: run
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_NEXT }}
           WATERMARK_HONEYCOMB_API_KEY: ${{ secrets.HONEYCOMB_API_KEY }}
           WATERMARK_OTEL_ENABLED: "true"
           WATERMARK_RESEARCH_MAX_TURNS: ${{ vars.RESEARCH_MAX_TURNS || '30' }}

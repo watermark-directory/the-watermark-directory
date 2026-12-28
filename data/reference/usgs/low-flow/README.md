@@ -43,6 +43,13 @@ The reviewed reads live in `../../hydrology/mainstem-gages.yaml` (per-gage `publ
 the derivation copies them forward into `../../hydrology/low-flow-7q10.derived.yaml` so a derived
 screening denominator is never displayed without the published statistic beside it.
 
+Table 1.1 also carries the impact study's **heat baseline** (#2419,
+`watermark.site.study_baseline`): the published low flows at each site's registered stream
+gages, shown for the place whether or not a project is disclosed there. It is read by
+`watermark.hydrology.published_low_flow`, which keeps the April-March year and every figure as
+printed, and raises on a row it cannot place. That reader finds **108** gage blocks in the
+committed CSV, not the 180 the file table above states; the difference is not reconciled.
+
 ## Gaps + caveats (read before citing)
 
 - **The two reports do not cover the same period and are not interchangeable.** Straub's statistics

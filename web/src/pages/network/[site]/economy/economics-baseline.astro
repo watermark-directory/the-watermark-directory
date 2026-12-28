@@ -8,7 +8,9 @@ import StudyAnnexBanner from "~/components/study/StudyAnnexBanner.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { LinePoint } from "@watermark/charts/charts";
 import {
+  NOT_DISCLOSED,
   employmentChange,
+  isSuppressed,
   rankByEmployment,
   reconcileEmployment,
   reportedSeries,
@@ -46,6 +48,7 @@ const orientation = (q: number | null): string =>
 
 // Ranked by jobs, with an unreported sector unranked at the tail rather than asserted to zero.
 const sectors = rankByEmployment(eb?.latest.sectors ?? []);
+const suppressedSectors = sectors.filter(isSuppressed).length;
 // Government ownership (QCEW own 1/2/3, #1661) — the federal/state/local slices the private-only
 // sector mix cannot show. Their sum plus the private sectors reconciles the all-ownership total;
 // the small residual is unclassified/suppressed private employment. Kept in own-code order so the
@@ -214,6 +217,14 @@ const energyCharts = [
           <h2 id="industry">Industry mix &amp; export-orientation</h2>
           <p>
             Employment by NAICS sector, {eb.latest.year}, ranked by jobs.
+            {suppressedSectors > 0 && (
+              <>
+                {" "}BLS withheld employment, pay and the location quotient for{" "}
+                <strong>{suppressedSectors}</strong> {suppressedSectors === 1 ? "sector" : "sectors"} to avoid
+                identifying an employer; those rows read <em>{NOT_DISCLOSED}</em> and are unranked — a withheld
+                figure is not a zero.
+              </>
+            )}
             {eb.latest.avg_annual_pay?.value != null && (
               <>
                 {" "}County-wide average annual pay is <strong>{usd(eb.latest.avg_annual_pay)}</strong>{" "}
@@ -230,10 +241,10 @@ const energyCharts = [
               {sectors.map((s) => (
                 <tr>
                   <td>{s.naics} · {s.sector_name}</td>
-                  <td>{num(s.annual_avg_employment)}</td>
+                  <td>{isSuppressed(s) ? <em>{NOT_DISCLOSED}</em> : num(s.annual_avg_employment)}</td>
                   <td>{num(s.establishments)}</td>
-                  <td>{usd(s.avg_annual_pay)}</td>
-                  <td>{orientation(lq(s.location_quotient))}</td>
+                  <td>{isSuppressed(s) ? <em>{NOT_DISCLOSED}</em> : usd(s.avg_annual_pay)}</td>
+                  <td>{isSuppressed(s) ? <em>{NOT_DISCLOSED}</em> : orientation(lq(s.location_quotient))}</td>
                 </tr>
               ))}
             </tbody>
@@ -246,7 +257,7 @@ const energyCharts = [
                 The industry table above is <strong>private-ownership</strong> employment (BLS QCEW). Federal,
                 state and local government carry no NAICS sector of their own, so they appear in <em>no</em> row
                 above — yet the county total counts them.
-                {federal?.annual_avg_employment.value != null && (
+                {federal?.annual_avg_employment?.value != null && (
                   <>
                     {" "}Federal civilian employment alone is <strong>{num(federal.annual_avg_employment)}</strong>{" "}
                     jobs{federal.avg_annual_pay?.value != null && <> at <strong>{usd(federal.avg_annual_pay)}</strong> average pay</>};
@@ -262,10 +273,10 @@ const energyCharts = [
                   {government.map((g) => (
                     <tr>
                       <td>{g.ownership_name}</td>
-                      <td>{num(g.annual_avg_employment)}</td>
+                      <td>{isSuppressed(g) ? <em>{NOT_DISCLOSED}</em> : num(g.annual_avg_employment)}</td>
                       <td>{num(g.establishments)}</td>
-                      <td>{usd(g.avg_annual_pay)}</td>
-                      <td>{orientation(lq(g.location_quotient))}</td>
+                      <td>{isSuppressed(g) ? <em>{NOT_DISCLOSED}</em> : usd(g.avg_annual_pay)}</td>
+                      <td>{isSuppressed(g) ? <em>{NOT_DISCLOSED}</em> : orientation(lq(g.location_quotient))}</td>
                     </tr>
                   ))}
                 </tbody>

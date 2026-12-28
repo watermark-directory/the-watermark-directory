@@ -34,6 +34,7 @@ from watermark.config import Settings, get_settings
 from watermark.hydrology.model import HydroFinding, ProvenancedValue, StormPlanInventory
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -94,7 +95,7 @@ def _odg_text(odg_path: Path) -> str:
 
 def _plan_meta(plan_yaml: Path) -> dict[str, str]:
     """Pull sheet metadata from the reviewed vision extraction (single source of truth)."""
-    data = yaml.safe_load(plan_yaml.read_text(encoding="utf-8")) or {}
+    data = safe_load(plan_yaml.read_text(encoding="utf-8")) or {}
     plan = data.get("plan", {}) if isinstance(data, dict) else {}
     engineer = None
     for party in plan.get("prepared_by") or []:
@@ -180,7 +181,7 @@ def load_inventory(*, settings: Settings | None = None) -> StormPlanInventory | 
     path = settings.data_dir / relpath
     if not path.exists():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     return StormPlanInventory.model_validate(data)
 
 

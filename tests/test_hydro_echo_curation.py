@@ -17,6 +17,7 @@ import yaml
 
 from watermark.config import Settings
 from watermark.hydrology.connectors import echo, echo_curation
+from watermark.yamlio import safe_load
 
 from .conftest import REPO_ROOT
 
@@ -338,3 +339,246 @@ def test_caveat_mode_records_without_touching_the_field(tmp_path: Path) -> None:
     assert row["receiving_water"] is None  # ECHO's value, verbatim
     assert row["receiving_water_documented"] == "Ottawa River"
     assert row["ottawa_discharge"] is False  # the derived flag follows ECHO, not the note
+
+
+# --- design-flow corrections (#2371) --------------------------------------------------
+
+
+def _flow_doc(**over: Any) -> dict[str, Any]:
+    correction: dict[str, Any] = {
+        "npdes_id": "OH0026069",
+        "frs_registry_id": "110000760659",
+        "facility": "LIMA WWTP",
+        "huc8": _HUC,
+        "design_flow_mgd": 9.0,
+        "echo_value": 18.5,
+        "issue": 2371,
+        "citation": "permit cover page",
+        "caveat": "design_flow_mgd is 18.5 in ECHO; corrected to 9.0 per permit.",
+    }
+    doc = _overlay_doc()
+    doc["corrections"] = []
+    doc["design_flow_corrections"] = [{**correction, **over}]
+    return doc
+
+
+def test_committed_design_flow_corrections_survive_a_repull() -> None:
+    settings = Settings(data_dir=REPO_ROOT / "data")
+    huc = "04100009"
+    facilities = [
+        _facility(
+            name="DEFIANCE WWTP",
+            frs_registry_id="110000544082",
+            npdes_id="OH0024899",
+            npdes_ids_all="OH0024899",
+            design_flow_mgd=12.0,
+            receiving_water="MAUMEE RIVER",
+            huc8=huc,
+            queried_huc8=huc,
+        ),
+        _facility(
+            name="TOLEDO BAY VIEW PARK WWTP",
+            frs_registry_id="110000556577",
+            npdes_id="OH0027740",
+            npdes_ids_all="OH0027740",
+            design_flow_mgd=None,
+            receiving_water="MAUMEE RIVER",
+            huc8=huc,
+            queried_huc8=huc,
+        ),
+    ]
+    curation = echo_curation.curate(
+        facilities, echo.MAUMEE, queried_huc8s=frozenset({huc}), settings=settings
+    )
+    assert {f.correction.npdes_id: f.outcome for f in curation.design_flows} == {
+        "OH0024899": "applied",
+        "OH0027740": "applied",
+    }
+    assert [f.design_flow_mgd for f in facilities] == [6.0, 130.0]
+
+
+def test_committed_inventory_carries_the_curated_design_flows() -> None:
+    potw = yaml.safe_load(
+        (REPO_ROOT / "data" / "reference" / "echo" / "maumee-wwtp.potw.yaml").read_text()
+    )
+    rows = {r["npdes_id"]: r for r in potw["facilities"]}
+    assert rows["OH0024899"]["design_flow_mgd"] == 6.0
+    assert rows["OH0024899"]["design_flow_echo"] == 12.0
+    assert rows["OH0027740"]["design_flow_mgd"] == 130.0
+    assert rows["OH0027740"]["design_flow_echo"] is None
+    assert rows["OH0027740"]["design_flow_source"] == "curated"
+    block = potw["meta"]["design_flow_curation"]["corrections"]
+    assert {c["npdes_id"] for c in block} == {"OH0024899", "OH0027740"}
+
+
+def test_write_inventory_emits_the_design_flow(tmp_path: Path) -> None:
+    settings = _settings_with(tmp_path, _flow_doc())
+    paths = echo.write_inventory(
+        [_huc_result([_facility()])], tmp_path / "out", basin=echo.MAUMEE, settings=settings
+    )
+    doc = yaml.safe_load(paths["potw"].read_text())
+    row = doc["facilities"][0]
+    assert row["design_flow_mgd"] == 9.0
+    assert row["design_flow_missing"] is False
+    assert row["design_flow_echo"] == 18.5
+    assert row["design_flow_citation"] == "permit cover page"
+    assert doc["meta"]["design_flow_curation"]["corrections"][0]["outcome"] == "applied"
+    assert _flow_doc()["design_flow_corrections"][0]["caveat"] in doc["meta"]["caveats"]
+
+
+def test_a_moved_design_flow_refuses_the_write(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    settings = _settings_with(tmp_path, _flow_doc())
+    results = [_huc_result([_facility(design_flow_mgd=20.0)])]
+    with pytest.raises(echo_curation.CurationError, match="design-flow conflict"):
+        echo.write_inventory(results, out, basin=echo.MAUMEE, settings=settings)
+    assert not out.exists()
+
+
+def test_a_caught_up_design_flow_is_superseded(tmp_path: Path) -> None:
+    settings = _settings_with(tmp_path, _flow_doc())
+    fac = _facility(design_flow_mgd=9.0)
+    curation = echo_curation.curate([fac], echo.MAUMEE, queried_huc8s=_SCOPE, settings=settings)
+    assert curation.design_flows[0].outcome == "superseded"
+    assert curation.design_flow_by_frs() == {}
+    assert fac.design_flow_mgd == 9.0
+
+
+def test_a_vanished_design_flow_facility_is_stale(tmp_path: Path) -> None:
+    settings = _settings_with(tmp_path, _flow_doc())
+    with pytest.raises(echo_curation.CurationError, match="stale design flow"):
+        echo_curation.curate([], echo.MAUMEE, queried_huc8s=_SCOPE, settings=settings)
+
+
+def test_one_facility_may_carry_one_correction_of_each_kind(tmp_path: Path) -> None:
+    doc = _flow_doc()
+    doc["corrections"] = _overlay_doc()["corrections"]
+    settings = _settings_with(tmp_path, doc)
+    fac = _facility()
+    curation = echo_curation.curate([fac], echo.MAUMEE, queried_huc8s=_SCOPE, settings=settings)
+    assert (fac.receiving_water, fac.design_flow_mgd) == ("Ottawa River", 9.0)
+    assert len(curation.by_frs()) == len(curation.design_flow_by_frs()) == 1
+
+    doc["design_flow_corrections"] *= 2
+    settings = _settings_with(tmp_path, doc)
+    with pytest.raises(echo_curation.CurationError, match="duplicate design-flow"):
+        echo_curation.load_overlay(echo.MAUMEE, settings=settings)
+
+
+def test_middletown_works_receivers_are_documented_not_written(tmp_path: Path) -> None:
+    """#2372: an industrial discharger to three waters keeps ECHO's null beside its receivers.
+
+    Writing "Great Miami River" into the field would let a screen read the six Dicks Creek
+    outfalls as mainstem discharges, and the permit states no design flow to correct, so the
+    entry is `caveat` mode and the inventory's `design_flow_mgd` stays null.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data")
+    works = _facility(
+        name="AK STEEL CORPORATION MIDDLETOWN WORKS",
+        frs_registry_id="110000392557",
+        npdes_id="OH0009997",
+        npdes_ids_all="OH0009997,OH0141038",
+        facility_type="NON-POTW",
+        design_flow_mgd=None,
+        county="BUTLER",
+        huc8="05080002",
+        queried_huc8="05080002",
+    )
+    # Every 05080002 correction needs its row in the pull, or it reads as stale (#464 added Dayton).
+    dayton = _facility(
+        name="DAYTON WWTP",
+        frs_registry_id="110002321069",
+        npdes_id="OH0024881",
+        npdes_ids_all="OH0024881",
+        design_flow_mgd=72.0,
+        county="MONTGOMERY",
+        huc8="05080002",
+        queried_huc8="05080002",
+    )
+    curation = echo_curation.curate(
+        [works, dayton], echo.GREAT_MIAMI, queried_huc8s=frozenset({"05080002"}), settings=settings
+    )
+    assert works.receiving_water is None
+    (entry,) = [a for a in curation.applied if a.correction.npdes_id == "OH0009997"]
+    assert entry.outcome == "documented"
+    fields = echo_curation.record_fields(entry)
+    assert fields["receiving_water_documented"] == (
+        "Great Miami River, Dicks Creek, North Branch Dicks Creek"
+    )
+    assert "1ID00001" in fields["receiving_water_citation"]
+    assert curation.design_flows == []
+
+    # The committed inventory carries exactly that, and nothing invented beside it.
+    inventory = safe_load(
+        (REPO_ROOT / "data/reference/echo/great-miami-wwtp.all-npdes.yaml").read_text("utf-8")
+    )
+    row = next(r for r in inventory["facilities"] if r["npdes_id"] == "OH0009997")
+    assert row["receiving_water"] is None and row["design_flow_mgd"] is None
+    assert row["receiving_water_documented"] == fields["receiving_water_documented"]
+    extraction = (
+        REPO_ROOT / "data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml"
+    ).read_text(encoding="utf-8")
+    assert f"receiving_water: {row['receiving_water_documented']}" in extraction
+
+
+def test_dayton_metro_plants_take_their_receiving_water_from_their_permits() -> None:
+    """#464: ECHO's nulls for the Dayton WRF and Tri-Cities North are filled from their permits.
+
+    Both are `field` corrections (each permit names one water), so both leave no_receiving_water
+    and screen; ECHO's null stays on the record as receiving_water_echo.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data")
+    plants = {
+        "OH0024881": ("110002321069", "DAYTON WWTP", 72.0, "05080002", "1PF00000"),
+        "OH0049646": (
+            "110000570757",
+            "TRI-CITIES NORTH REGIONAL WW AUTHORITY",
+            11.2,
+            "05080001",
+            "1PD00020",
+        ),
+    }
+    facilities = [
+        _facility(
+            name=name,
+            frs_registry_id=frs,
+            npdes_id=npdes,
+            npdes_ids_all=npdes,
+            design_flow_mgd=flow,
+            county="MONTGOMERY",
+            huc8=huc,
+            queried_huc8=huc,
+        )
+        for npdes, (frs, name, flow, huc, _) in plants.items()
+    ]
+    # A pull covering 05080002 must also carry Middletown Works, or its entry reads as stale.
+    middletown_works = _facility(
+        name="AK STEEL CORPORATION MIDDLETOWN WORKS",
+        frs_registry_id="110000392557",
+        npdes_id="OH0009997",
+        npdes_ids_all="OH0009997",
+        facility_type="NON-POTW",
+        design_flow_mgd=None,
+        county="BUTLER",
+        huc8="05080002",
+        queried_huc8="05080002",
+    )
+    curation = echo_curation.curate(
+        [*facilities, middletown_works],
+        echo.GREAT_MIAMI,
+        queried_huc8s=frozenset({"05080001", "05080002"}),
+        settings=settings,
+    )
+    by_npdes = {a.correction.npdes_id: a for a in curation.applied}
+    assert {f.receiving_water for f in facilities} == {"Great Miami River"}
+    inventory = safe_load(
+        (REPO_ROOT / "data/reference/echo/great-miami-wwtp.potw.yaml").read_text("utf-8")
+    )
+    rows = {r["npdes_id"]: r for r in inventory["facilities"]}
+    for npdes, (_, _, flow, _, permit) in plants.items():
+        assert by_npdes[npdes].outcome == "applied"
+        assert permit in by_npdes[npdes].correction.citation
+        row = rows[npdes]
+        assert row["receiving_water"] == "Great Miami River"
+        assert row["receiving_water_echo"] is None and row["receiving_water_source"] == "curated"
+        assert row["design_flow_mgd"] == flow  # the permit's design flow agrees with ECHO's

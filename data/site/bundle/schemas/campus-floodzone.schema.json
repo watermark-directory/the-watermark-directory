@@ -1,0 +1,52 @@
+{
+  "additionalProperties": false,
+  "description": "The finding as the bundle's ``campus-floodzone`` object feed (contract 2.16.0).\n\nThe finding plus the repo-relative path of the committed file it was read from, so the study\nchapter that carries it can cite the file without re-deriving the Lima-flat / peer-slugged\npath rule on the TypeScript side.",
+  "properties": {
+    "footprint": {
+      "title": "Footprint",
+      "type": "string"
+    },
+    "in_parcels_zones": {
+      "items": {
+        "type": "string"
+      },
+      "title": "In Parcels Zones",
+      "type": "array"
+    },
+    "nearby_buffer_m": {
+      "title": "Nearby Buffer M",
+      "type": "integer"
+    },
+    "nearby_zones": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Nearby Zones",
+      "type": "array"
+    },
+    "firm": {
+      "title": "Firm",
+      "type": "string"
+    },
+    "citation": {
+      "title": "Citation",
+      "type": "string"
+    },
+    "source_path": {
+      "title": "Source Path",
+      "type": "string"
+    }
+  },
+  "required": [
+    "footprint",
+    "in_parcels_zones",
+    "nearby_buffer_m",
+    "nearby_zones",
+    "firm",
+    "citation",
+    "source_path"
+  ],
+  "title": "CampusFloodzoneFeed",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

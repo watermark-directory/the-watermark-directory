@@ -26,14 +26,16 @@ import hashlib
 from collections.abc import Mapping
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
-from watermark.catalog import CatalogEntry, SiteScope, load_entries
+from watermark.catalog import CatalogEntry, SiteScope, allowed_days, load_entries
 from watermark.catalog.resolve import member_exists, site_members
 from watermark.config import Settings, get_settings
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 # The committed observed snapshot, at the catalog root (``load_entries`` skips root-level files).
 OBSERVED_RELNAME = "_observed.yaml"
@@ -87,18 +89,66 @@ def _parse_date(text: str) -> date | None:
     return None
 
 
+# Where a dataset stands against its own clock (#2420). The four are exhaustive and exclusive:
+#   current      on a clock, dated, inside its allowance
+#   overdue      on a clock, dated, past it — the one state `stale: true` ever meant
+#   undated      on a clock with no date to read it against; nobody can say
+#   uncheckable  on no clock at all (`on-demand` / `static` with no `ttl_days`)
+# `stale: false` covered the first, third and fourth alike, and every reader took it for the
+# first. The words are `watermark.staleness.Standing`'s where the meaning is the same.
+ClockStanding = Literal["current", "overdue", "undated", "uncheckable"]
+
+
+def clock_standing(
+    cadence: str, ttl_days: int | None, ref: str | None, today: date
+) -> ClockStanding:
+    """Reduce a dataset's cadence and its reference date to one :data:`ClockStanding`.
+
+    ``ref`` is the data's own ``meta.asof`` when it carries one, else the entry's declared
+    ``refresh.last_refreshed``. A date that does not parse measures nothing, so it is ``undated``
+    exactly as an absent one is.
+    """
+    allowance = allowed_days(cadence, ttl_days)
+    if allowance is None:
+        return "uncheckable"
+    ref_date = _parse_date(ref) if ref else None
+    if ref_date is None:
+        return "undated"
+    return "overdue" if (today - ref_date).days > allowance else "current"
+
+
+#: The ``meta`` keys a dataset states its own date under, in the order they are preferred.
+_ASOF_KEYS = ("asof", "last_refreshed")
+
+
 def _read_asof(path: Path) -> str | None:
-    """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one."""
+    """The data's own timestamp — ``meta.asof`` or ``meta.last_refreshed`` — if it carries one.
+
+    A member that cannot spell either key cannot carry one, so it is refused on its text and
+    never parsed. That was the whole cost of a reconcile: measured over the committed catalog,
+    961 YAML members were parsed in full to find the two that state a date, and parsing was 56 s
+    of a 59 s run.
+
+    Two things send a member to the parser. It names a key literally — or it contains a
+    backslash, because a double-quoted YAML scalar can spell a key with an escape
+    (``"\\x61sof"``) and the text would never show it. Refusing such a member would not be a
+    harmless miss: it would read as undated, freshness would fall back to the entry's own
+    ``refresh.last_refreshed``, and a dataset past its TTL by its own date would report fresh.
+    An escape is the only way a key can hide from the text, so the backslash rule closes it.
+    """
     if path.suffix.lower() not in (".yaml", ".yml"):
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        if "\\" not in text and not any(key in text for key in _ASOF_KEYS):
+            return None
+        data = safe_load(text)
     except Exception:  # a malformed/huge member is not worth crashing reconcile over
         return None
     if isinstance(data, dict):
         meta = data.get("meta")
         if isinstance(meta, dict):
-            for key in ("asof", "last_refreshed"):
+            for key in _ASOF_KEYS:
                 val = meta.get(key)
                 if isinstance(val, str):
                     return val
@@ -129,6 +179,7 @@ class ObservedSite(BaseModel):
     file_count: int
     asof: str | None = None  # this site's data timestamp — not the network's newest
     stale: bool = False
+    standing: ClockStanding | None = None  # this site's copy against the clock; see ObservedEntry
 
 
 class ObservedEntry(BaseModel):
@@ -150,7 +201,12 @@ class ObservedEntry(BaseModel):
     file_count: int  # materialized member count (a {site} template fans out)
     missing: list[str] = Field(default_factory=list)  # declared concrete relpaths absent on disk
     asof: str | None = None  # the data's own meta.asof/last_refreshed
-    stale: bool = False  # past refresh.ttl_days vs asof/last_refreshed (False when unknowable)
+    stale: bool = False  # past its allowance vs asof/last_refreshed (False when unknowable)
+    # What `stale: false` cannot say (#2420): whether the dataset was checked and is current, is
+    # on a clock with no date to read, or is on no clock at all. `stale` is exactly
+    # `standing == "overdue"`. ``None`` only in a snapshot written before the field existed, and
+    # a reader must treat that as unknown, never as current.
+    standing: ClockStanding | None = None
     # The entry's declared ``site_scope``, persisted so a consumer (e.g. ``catalog diff --site``)
     # can scope an entry whose catalog YAML no longer exists — a ``removed`` entry can't be
     # re-classified from the live catalog, so the last-observed ownership is the only record.
@@ -245,12 +301,9 @@ def _summarize(
 
     asof = next((a for a in (_read_asof(p) for _, p in found) if a), None)
     ref = asof or entry.refresh.last_refreshed
-    ttl = entry.refresh.ttl_days
-    stale = False
-    if ttl is not None and ref is not None:
-        ref_date = _parse_date(ref)
-        if ref_date is not None:
-            stale = (now - ref_date).days > ttl
+    # The cadence's own allowance when no `ttl_days` is typed (#2420): a scheduled entry is held
+    # to its schedule by declaring it, not only when a second field happens to be filled in.
+    standing = clock_standing(entry.refresh.cadence, entry.refresh.ttl_days, ref, now)
 
     return {
         "exists": member_exists(found, missing, has_storage=has_storage),
@@ -262,7 +315,8 @@ def _summarize(
         "lfs_materialized": not pointers,
         "file_count": len(found),
         "asof": asof,
-        "stale": stale,
+        "stale": standing == "overdue",
+        "standing": standing,
     }
 
 
@@ -377,4 +431,4 @@ def load_observed(*, settings: Settings | None = None) -> ObservedSnapshot | Non
     path = observed_path(settings=settings)
     if not path.exists():
         return None
-    return ObservedSnapshot.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")) or {})
+    return ObservedSnapshot.model_validate(safe_load(path.read_text(encoding="utf-8")) or {})

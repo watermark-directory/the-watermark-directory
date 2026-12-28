@@ -1,0 +1,41 @@
+meta:
+  subject: >
+    Canonical filename map for legal/wilmington/ — Sharp et al. v. City of Wilmington,
+    Ohio et al., U.S. District Court, Southern District of Ohio, Western Division (Cincinnati),
+    No. 1:26-cv-00448-JPH, the challenge to the City's data-center ordinances (issue #1471).
+  note: >
+    Per chain-of-custody rules (CLAUDE.md → Data discipline), source files keep their
+    as-received names. govinfo's United States Courts Opinions collection (USCOURTS) serves each
+    opinion granule under its granule ID, with that name in its Content-Disposition header, so
+    the granule ID is the as-received name. content_verified is from the document's own text
+    layer (the ECF footer + the signature date), NOT the filename or the govinfo metadata.
+  coverage: >
+    govinfo publishes only what the judge designates as a written opinion. On 2026-12-20 the
+    package USCOURTS-ohsd-1_26-cv-00448 held exactly ONE granule (this order, Doc. 22). The
+    ~2026-07-14 order on the preliminary-injunction motion is NOT in the package, and no free
+    copy was reachable (CourtListener refuses automated access with HTTP 403). It is a PACER pull,
+    still [open] under #1471. Absence here is a statement about govinfo, not about the docket.
+  package: https://www.govinfo.gov/app/details/USCOURTS-ohsd-1_26-cv-00448
+
+documents:
+  - docket_doc_no: "22"
+    filename: USCOURTS-ohsd-1_26-cv-00448-0.pdf
+    canonical: sdohio-1-26-cv-00448-doc022-order-granting-amazon-intervention-2026-06-09.pdf
+    type: federal-order
+    court: "U.S. District Court, Southern District of Ohio, Western Division"
+    case_no: "1:26-cv-00448-JPH"
+    judge: "Jeffery P. Hopkins"
+    filed: "2026-06-09"
+    pages: 2
+    source_url: https://www.govinfo.gov/content/pkg/USCOURTS-ohsd-1_26-cv-00448/pdf/USCOURTS-ohsd-1_26-cv-00448-0.pdf
+    sha256: "203541a45137786edc894026c7a35f575de445271a80f90f7a7b17f835a5ca06"
+    bytes: 262197
+    fetched_at: '2026-12-20T20:59:56Z'
+    content_verified: text-layer   # ECF footer "Doc #: 22 Filed: 06/09/26"; signed "June 9, 2026"
+    caption: "JESSICA SHARP, et al., Plaintiffs, v. CITY OF WILMINGTON, OHIO, et al., Defendants."
+    notes: >
+      Order GRANTING the Motion to Intervene (Doc. 13) of Proposed Intervenor Amazon Data
+      Services, Inc. as of right under Fed. R. Civ. P. 24(a)(2). Plaintiffs opposed (Doc. 20); the
+      Wilmington Defendants supported (Doc. 19). Sets the TRO / preliminary-injunction hearing on
+      Plaintiffs' motion (Doc. 5) for 2026-06-16, 10:00 a.m., Courtroom 7, Room 117. The govinfo
+      package metadata lists the parties; this order names only the lead plaintiff.

@@ -17,6 +17,7 @@ from rich.table import Table
 
 from watermark.cli._base import console, get_settings, oepa_app, wrote
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 
 @oepa_app.command(name="discover")
@@ -47,6 +48,7 @@ def discover(
     from datetime import UTC, datetime
 
     from watermark.config import Settings
+    from watermark.oepa import not_ohio_notice, site_in_ohio
     from watermark.oepa.discovery import discover_dam_documents
 
     if slug not in SITES:
@@ -55,6 +57,13 @@ def discover(
         )
 
     prof = SITES[slug]
+    # The strip below drops the state, and a bare county name is not unique across states
+    # (Fort Wayne's Allen County, IN searches as Lima's Allen County, OH) — refuse before it.
+    if not site_in_ohio(prof):
+        raise typer.BadParameter(
+            f"{not_ohio_notice(prof)} Use that state's own permit source.",
+            param_hint="slug",
+        )
     settings = get_settings()
     if offline:
         settings = Settings(civic_offline=True)
@@ -204,7 +213,7 @@ def fetch(
         mp = Path(manifest)
         if not mp.exists():
             raise typer.BadParameter(f"manifest not found: {mp}", param_hint="manifest")
-        data = yaml.safe_load(mp.read_text(encoding="utf-8")) or {}
+        data = safe_load(mp.read_text(encoding="utf-8")) or {}
         site_slug: str = slug or str(data.get("meta", {}).get("site", settings.site))
         for r in data.get("results", []):
             if all_statuses or r.get("status") == "new":
@@ -364,6 +373,7 @@ def portal(
     from datetime import UTC, datetime
 
     from watermark.config import Settings
+    from watermark.oepa import not_ohio_notice, site_in_ohio
     from watermark.oepa.portal import permit_crosswalk, sweep_portal
 
     if slug and county:
@@ -372,6 +382,14 @@ def portal(
         if slug not in SITES:
             raise typer.BadParameter(
                 f"unknown site {slug!r}; known: {sorted(SITES)}", param_hint="--site"
+            )
+        # --site derives a bare county ("ALLEN"), which names a county in more than one state.
+        # An explicit --county is the operator's own choice and is never second-guessed.
+        if not site_in_ohio(SITES[slug]):
+            raise typer.BadParameter(
+                f"{not_ohio_notice(SITES[slug])} Pass --county for an Ohio county, or use "
+                "that state's own permit source.",
+                param_hint="--site",
             )
         raw = SITES[slug].county_name or ""
         if not raw:

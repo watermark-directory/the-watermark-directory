@@ -70,3 +70,167 @@ documents:
     04195500 over 1951-97 — against a stated plant flow of 15.47 cfs (10 MGD). Those are the
     values that populate _BOWLING_GREEN.plant_receiving. Table 15 (p. 33) is the final effluent
     limit set. See data/extracted/oepa/bowling-green/2PD00009.fs.npdes.yaml.
+- filename: edoc-4225580.pdf
+  canonical_name: >-
+    Ohio EPA Notice of Violation, optimal water quality parameters (OAC 3745-81-82(G)), City
+    of Bowling Green PWS OH8700311, January-June 2026. 8 pp.
+  content_verified_date: '2026-08-11'   # letter date on p. 1 of the text layer
+  permit_id: OH8700311
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4225580
+  edoc_docid: 4225580
+  edoc_doc_type: NOV
+  edoc_program: DRINKING WATER
+  sha256: c14a2fdb9a43d56880b0f03f331b8788c6db0d2b4f87c44b5a067451db6118a7
+  bytes: 1221700
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    DRINKING WATER, the Maumee-side plant, not the WPC wastewater plant this shelf's other
+    documents concern (see meta.conflation_warning). Orthophosphate was outside its approved
+    range for 29 days.
+- filename: edoc-4260537.pdf
+  canonical_name: >-
+    Ohio EPA acceptance of the Optimal Water Quality Parameters Excursion Evaluation form,
+    City of Bowling Green PWS OH8700311, January-June 2026. 1 p.
+  content_verified_date: '2026-09-10'   # letter date on p. 1, read from the rendered page
+  permit_id: OH8700311
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4260537
+  edoc_docid: 4260537
+  edoc_doc_type: Plan - Long Term
+  edoc_program: DRINKING WATER
+  edoc_description: OPTIMAL WATER QUALITY PARAMETERS
+  sha256: 8d9839642139d82abd9395b57e902f5efc6bb6b5ada8b288e5417a142e85fc01
+  bytes: 210105
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text for the body; the letter date was read from the rendered page.
+  note: >-
+    Drinking water. Finds the proposed corrective action acceptable.
+- filename: edoc-4264733.pdf
+  canonical_name: >-
+    Public notice verification form, City of Bowling Green PWS OH8700311, for the January-June
+    2026 water-quality-parameter violation, with the notice as distributed. 5 pp.
+  content_verified_date: '2026-09-08'   # "Date PN received: 09.08.2026" stamped on the form
+  permit_id: OH8700311
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4264733
+  edoc_docid: 4264733
+  edoc_doc_type: Inspection or Compliance Review
+  edoc_program: DRINKING WATER
+  edoc_description: CORRESPONDENCE
+  sha256: b98e344403d1e2520de8c7dccd75a1fe5092bb4af8029f75a63b1a69f1b9676a
+  bytes: 1138804
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    Drinking water. Gives the City's own account of cause (a failed colorimeter).
+- filename: edoc-4267186.pdf
+  canonical_name: >-
+    Ohio EPA biosolids inspection report, Bowling Green WPCF, 2PD00009; inspection of
+    2026-07-14, letter of 2026-09-18. 22 pp.
+  content_verified_date: '2026-09-18'   # letter date on p. 1 of the text layer
+  permit_id: 2PD00009
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4267186
+  edoc_docid: 4267186
+  edoc_doc_type: Inspection or Compliance Review
+  edoc_program: NPDES
+  edoc_description: INSPECTION
+  sha256: d83ecee75035f202c12939becbe910ce56844d61a71ce48a578c19eb4a26e588
+  bytes: 3399052
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    A BIOSOLIDS inspection. It is not an effluent-compliance inspection and says nothing about
+    the surfactants limit.
+- filename: edoc-4291117.pdf
+  canonical_name: >-
+    NPDES renewal application (EPA Forms 1 and 2A), Bowling Green WPC, OH0024139 / 2PD00009,
+    Application APP289992680. 16 pp.
+  content_verified_date: '2026-10-07'   # "Electronically submitted ... on 10/07/2026" on p. 1 of the text layer
+  permit_id: 2PD00009
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4291117
+  edoc_docid: 4291117
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: NPDES
+  edoc_description: APP289992680
+  sha256: 377ac648f894271d7c3040bf464111a36da84ff3a0c6cf09e80051dbd10d3d2b
+  bytes: 629994
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text for the submission block on p. 1; the form body was not transcribed.
+  note: >-
+    The renewal the 2027-04-30 expiry required. Portal date 2026-10-19. Companion uploads
+    4291118, 4291119, 4291121, 4291122 and 4291123 are on the portal and are not shelved.
+- filename: edoc-4291124.pdf
+  canonical_name: >-
+    Ohio EPA "Evaluation for Reducing Discharge of Nutrients" questionnaire, Bowling Green
+    WPC, filed with APP289992680. 2 pp.
+  content_verified_date: '2026-10-07'   # submission date of the application it belongs to; the form itself was not separately dated
+  permit_id: 2PD00009
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4291124
+  edoc_docid: 4291124
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: NPDES
+  edoc_description: APP289992680
+  sha256: fb1db4dcc0a42a98a98137b732d56c924c28cc1d8487a46e7462d34b44560753
+  bytes: 398389
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    The City's own statement that periodic industrial slug loads of phosphorus and surfactants
+    interfere with treatment. It names no industrial user.
+- filename: edoc-4291126.pdf
+  canonical_name: >-
+    Donohue & Associates local limits report for the Bowling Green Water Pollution Control
+    Division, 2026-02-10, filed with APP289992680. 172 pp.
+  content_verified_date: '2026-02-10'   # date on the consultant's cover letter, p. 1 of the text layer
+  permit_id: 2PD00009
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4291126
+  edoc_docid: 4291126
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: NPDES
+  edoc_description: APP289992680
+  sha256: ae964a379f8f97f172ccf45f45063674ac45c15df5daf403bbe0c8dec7ee370a
+  bytes: 2672637
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text; skimmed for the cover letter and pretreatment ordinance, not transcribed.
+  note: >-
+    Not read in full. Nothing beyond its existence, author and date is relied on.
+- filename: edoc-4291127.pdf
+  canonical_name: >-
+    Donohue & Associates Technical Memorandum No. 1, Phosphorus Removal Alternatives
+    Evaluation, June 2026, FINAL DRAFT, filed with APP289992680. 60 pp.
+  content_verified_date: '2026-06'   # "June 2026 - FINAL DRAFT" on the title page; no day is stated
+  permit_id: 2PD00009
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4291127
+  edoc_docid: 4291127
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: NPDES
+  edoc_description: APP289992680
+  sha256: 360c00f24935817c228689546e7f6191447cd0422bf5983718c58b3509d39eea
+  bytes: 3058166
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    A final DRAFT. Cite it as one.

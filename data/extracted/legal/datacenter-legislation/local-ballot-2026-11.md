@@ -179,6 +179,7 @@ capture is the YAML's new pull **priority 0**.
 | Piqua | Charter §138, 25 MW | **4,061** (66.70%) | 2,027 | board's unofficial report |
 | Wilmington | Referendums O-26-04 … O-26-07 | 716–739 | **2,885–2,909** | board's unofficial report ("Final") |
 | Ashville | Referendum, Resolution 06-2026 | 331 | **1,469** (81.61%) | press only — board URL still served the pre-election zero report |
+| Oregon | Issue 25, charter amendment, 25 MW | ~60% | — | press only — the Lucas board's site is behind a bot challenge (2026-12-18) |
 
 - ⚠️ **Defiance's widely reported 3,823 / 2,083 is the unofficial count.** Cite the certification.
 - ⚠️ **Wilmington's NO is a rejection only by inference.** An Ohio municipal referendum asks
@@ -190,6 +191,10 @@ capture is the YAML's new pull **priority 0**.
   (YES 2,707 / NO 985; Eugene E. Fields, Jr. unopposed for the seat) and Piqua's Ward 1, 3 and 5
   commissioners (72.95%, 70.33%, 70.16% for recall; Piqua special election, unofficial). The
   board's report names **seats**, not incumbents.
+- **Oregon is press-only, but the project is no longer.** The vote rests on 13abc (2026-11-04) and
+  WTOL (2026-11-07, Vantage's reported withdrawal). The purchase agreement, its three amendments and
+  both EDA term sheets were captured from the City's own site on 2026-12-18, so the *project's* terms
+  are `[verified]` in `data/extracted/toledo/oregon/` while the *vote* stays `[reference]`.
 - **Everything else is press** — the Statehouse News Bureau's 2026-11-10 roundup reports Trenton,
   Hubbard, Conneaut, Grove City, Oregon (Issue 25), Upper Sandusky, Monroe and Sprigg townships
   (Adams County) and others, as single percentages that do not always say which side. That

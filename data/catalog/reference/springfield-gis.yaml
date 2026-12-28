@@ -1,0 +1,29 @@
+id: springfield-gis
+title: City of Springfield, Ohio Zoning Districts
+scope: reference
+status: reviewed
+producer:
+  kind: connector
+  command: --site springfield zoning --districts
+  connector_ref: watermark.hydrology.connectors.lima_gis
+  source: Clark County, Ohio ArcGIS Enterprise — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'
+  external_url: https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0
+license: Public records (local government open data)
+access_tier: public
+site_scope: site:springfield
+storage:
+- relpath: reference/springfield-gis/zoning-districts.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-21'
+provenance: connector
+tags:
+- zoning
+- springfield
+- clark-county
+- gis
+notes: The 30 zoning codes of the City of Springfield (Clark County, OH) over 16,268 polygons, pulled
+  2026-12-21 verbatim via the per-site gis_zoning field-map; polygon-only, city limits only. The layer
+  states no edit date; its own fields bound it at Edit_Date 2025-07-23 / Ord. 25-184 (2025-07-01).

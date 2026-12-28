@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import typer
+from rich.markup import escape
 from rich.table import Table
 
 from watermark.cli._base import (
@@ -242,7 +243,11 @@ def economics(
         table.add_row(
             s.naics,
             s.sector_name[:38],
-            f"{s.annual_avg_employment.value:,.0f}",
+            (
+                f"{s.annual_avg_employment.value:,.0f}"
+                if s.annual_avg_employment is not None
+                else "[dim]not disclosed[/]"
+            ),
             estabs,
             pay,
             (f"{lq:.2f}{tag}" if lq is not None else "—"),
@@ -409,10 +414,13 @@ def grid_cmd(
         )
         console.print(table)
     console.print(
-        f"\n[dim]Serving utility ({su.utility.value}) is corpus-grounded; RTO={su.rto.value} is "
-        "authoritative. The load denominators are EIA connector-sourced: state retail (shared "
-        "#91), per-utility retail (EIA-861), and RTO annual demand (EIA-930). "
-        "Source: corpus + EIA + the 2026-06-10 call.[/]"
+        # The utility's standing is the assembled fact's own source + citation, never a fixed
+        # attribution: a peer's identification can be a service-territory record at the
+        # watershed point, not a document naming the campus's service arrangement.
+        f"\n[dim]Serving utility ({su.utility.value}) — {su.utility.source}: "
+        f"{escape(su.utility.citation)} RTO={su.rto.value} is authoritative. The load "
+        "denominators are EIA connector-sourced: state retail (shared #91), per-utility retail "
+        "(EIA-861), and RTO annual demand (EIA-930).[/]"
     )
     if write:
         path = write_grid_profile(gp, settings=settings)
@@ -761,6 +769,52 @@ def usaspending_cmd(
 
     path = usaspending.write_inventory(inv, target)
     wrote(path)
+
+
+@app.command(name="local-incentives")
+def local_incentives(
+    offline: bool = typer.Option(
+        False, "--offline", help="Use cached register pulls only; never touch the network."
+    ),
+    out_dir: str | None = typer.Option(
+        None, "--out", help="Output directory (default: data/reference/odd-local-incentives)."
+    ),
+) -> None:
+    """Pull Ohio's CRA / enterprise zone / TIF registers for the network's counties -> CSV.
+
+    Reads the Ohio Department of Development's three public registers whole, keeps the rows in
+    counties that hold a registered site, and re-tests the reviewed site matches in
+    `site-instruments.yaml`. A match whose row is gone refuses the write.
+    """
+    from watermark.economics import local_incentives as li
+
+    settings = offline_settings("econ", offline)
+    home = li.dataset_dir(settings)
+    try:
+        matches = li.load_matches(home / li.MATCH_FILE)
+        registers = li.pull_registers(matches, settings=settings)
+        news = li.check_matches(registers, matches)
+    except li.MatchError as exc:
+        console.print(f"[red]Not written:[/] {escape(str(exc))}")
+        raise typer.Exit(1) from exc
+    paths = li.write_dataset(registers, Path(out_dir) if out_dir else home)
+
+    table = Table("register", "data date", "statewide", "workbook count", "shortfall")
+    for name, pull in registers.pulls.items():
+        table.add_row(
+            name,
+            pull.data_date,
+            str(pull.rows_returned),
+            f"{pull.workbook_count} {pull.workbook_count_of}",
+            str(pull.shortfall),
+        )
+    console.print(table)
+    for match in matches:
+        console.print(f"  {match.site}: {escape(match.instrument)} -> {match.status}")
+    for line in news:
+        console.print(f"[yellow]Re-review:[/] {escape(line)}")
+    for path in paths:
+        wrote(path)
 
 
 @app.command(name="lsc")

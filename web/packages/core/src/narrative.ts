@@ -141,20 +141,20 @@ export function slugForRepoPath(repoPath: string): string {
  * Legacy generated-page targets (repo-root-relative, as the docs link to the old
  * `web/` layout) → their new-IA routes. Used by the rehype link rewriter.
  */
-// Values are site-relative WITHOUT the /network/american-sugar-creek-allen-co prefix — the rehype-doc-links plugin prepends
-// the Lima base (`/network/american-sugar-creek-allen-co`, #307 PR 2) at build time, so prefixing here would double it.
+// Values are site-relative WITHOUT the /network/lima prefix — the rehype-doc-links plugin prepends
+// the Lima base (`/network/lima`, #307 PR 2) at build time, so prefixing here would double it.
 // Exception: network-global routes (`/wiki/…`) live at the site root and are NOT base-prefixed
 // (the plugin's GLOBAL_ROUTE guard passes them through), so they stay correct here too.
 export const LINK_MAP: Record<string, string> = {
   "entities.md": "/wiki/entities/",
   "timeline.md": "/timeline",
-  "meetings.md": "/site/legal",
-  "people/index.md": "/site/people/",
-  "places/index.md": "/site/people/",
-  "documents/index.md": "/site/documents/",
-  "exhibits.md": "/site/exhibits",
-  "records/index.md": "/site/records/",
-  "records/opc.md": "/site/records/opc/",
+  "meetings.md": "/record/legal",
+  "people/index.md": "/record/people/",
+  "places/index.md": "/record/people/",
+  "documents/index.md": "/record/documents/",
+  "exhibits.md": "/record/exhibits",
+  "records/index.md": "/record/records/",
+  "records/opc.md": "/record/records/opc/",
   "candidates.md": "/wiki/",
   "gis-map.md": "/environment/map",
   "economics-baseline.md": "/docs/economics",

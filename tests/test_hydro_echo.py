@@ -14,6 +14,7 @@ import pytest
 import yaml
 
 from watermark.config import Settings
+from watermark.connectors import _echo_http
 from watermark.hydrology.connectors import echo
 from watermark.hydrology.connectors._cache import CacheTrace, HydroOfflineError
 
@@ -56,6 +57,11 @@ def test_basin_registry_and_resolve() -> None:
     assert echo.resolve_basin("ohio-brush-creek") is echo.OHIO_BRUSH_CREEK
     assert list(echo.OHIO_BRUSH_CREEK_HUC8S) == ["05090201"]
     assert echo.OHIO_BRUSH_CREEK.file_stem == "ohio-brush-creek-wwtp"
+    # Little Scioto-Tygarts (#2256): the second direct-to-Ohio unit, above the Scioto confluence,
+    # where portsmouth's Dazzler footprint drains. Pinned for the same silent-0/0 reason.
+    assert echo.resolve_basin("little-scioto-tygarts") is echo.LITTLE_SCIOTO_TYGARTS
+    assert list(echo.LITTLE_SCIOTO_TYGARTS_HUC8S) == ["05090103"]
+    assert echo.LITTLE_SCIOTO_TYGARTS.file_stem == "little-scioto-tygarts-wwtp"
     # The Muskingum is all six HUC-8s of subregion 0504, enumerated from the USGS WBD service.
     # Pinned for the same reason as Ohio Brush Creek above — a typo reverts mansfield's and
     # coshocton's screen to 0/0 silently.
@@ -440,7 +446,7 @@ def test_a_still_building_qid_is_retried_not_cached_as_empty(
     # ECHO answers a QID it is still building with HTTP 200 and an empty page. Read as data, that
     # wrote the first Upper Wabash pull as 0 of 461 facilities (2026-12-15).
     replies = iter([_Resp(_WORKING), _Resp(_DONE)])
-    monkeypatch.setattr(echo.httpx, "get", lambda *a, **k: next(replies))
+    monkeypatch.setattr(_echo_http.httpx, "get", lambda *a, **k: next(replies))
     res = echo._get(_live_settings(tmp_path), "get_qid", {"qid": "9", "pageno": 1})
     assert res["Facilities"] == [{"x": "1"}]
 
@@ -448,7 +454,7 @@ def test_a_still_building_qid_is_retried_not_cached_as_empty(
 def test_a_qid_that_never_finishes_raises_and_caches_nothing(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(echo.httpx, "get", lambda *a, **k: _Resp(_WORKING))
+    monkeypatch.setattr(_echo_http.httpx, "get", lambda *a, **k: _Resp(_WORKING))
     settings = _live_settings(tmp_path)
     with pytest.raises(echo.EchoError, match="still building"):
         echo._get(settings, "get_qid", {"qid": "9", "pageno": 1})

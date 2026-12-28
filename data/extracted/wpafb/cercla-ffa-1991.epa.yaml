@@ -61,7 +61,8 @@ action:
     base's NPL listing on 1989-10-04 (54 Fed. Reg. 41021). Findings of Fact tie the contamination
     directly to the Miami Buried Valley Aquifer — the SAME sole-source aquifer designated at 53
     FR 15876 (see ssa-53fr15876.epa.yaml). This is the [verified] primary instrument behind the
-    WPAFB profile's TCE/PFAS-plume receiving-water dimension.
+    VOC/TCE half of the WPAFB profile's plume dimension. It predates the PFAS issue and says
+    nothing about PFAS; that half rests on later records (regulatory-watch.md).
 
 # --- verbatim finding block (extra fields; models allow extra="allow") ----------------------
 npl_listing_date: '1989-10-04'
@@ -92,10 +93,10 @@ epa_superfund_site_id: '0504939'   # per the issue's 2026-07-10 refresh (cumulis
 usgs_topo_basis: Dayton North (1965, photorev. 1981); Fairborn (1965, photorev. 1988); Yellow Springs (1968, photorev. 1975)
 
 relevance:
-  tags: [verified, cercla, superfund, ffa, ffa-section-120, tce, pfas, buried-valley-aquifer, wpafb, npl]
+  tags: [verified, cercla, superfund, ffa, ffa-section-120, tce, buried-valley-aquifer, wpafb, npl]
   note: >-
-    The [verified] federal instrument behind the WPAFB SiteProfile's TCE/PFAS-plume dimension
-    (previously [inference]/[reference]). The FFA's Findings of Fact place the plume on the same
+    The [verified] federal instrument behind the VOC/TCE half of the WPAFB SiteProfile's plume
+    dimension (previously [inference]/[reference]); it does not reach PFAS (corrected 2026-12-21). The FFA's Findings of Fact place the plume on the same
     Miami Buried Valley Aquifer that 53 FR 15876 designated a sole source — the two records
     together verify the WPAFB groundwater thesis end to end. Compliance history + the 2024-12-16
     EPA environmental-indicator revocation go to the standing-watch issue, not this ingest record.

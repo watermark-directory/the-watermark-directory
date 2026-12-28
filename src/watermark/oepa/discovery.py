@@ -29,13 +29,13 @@ from typing import Any, Literal
 from urllib.parse import parse_qs, unquote, urlparse
 
 import httpx
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.civic._http import BROWSER_HEADERS
 from watermark.config import Settings, get_settings
 from watermark.connectors import serper_search
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -149,19 +149,32 @@ def _sanitize_search_term(term: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+#: An NPDES id opens with the postal code of the state that issued it (``OH0026069``,
+#: ``IN0032191``, ``MIG580008``). The reference rows carry no state column, so this is the
+#: only field on them that says which state's permit a row is.
+_OHIO_NPDES_PREFIX = "OH"
+
+
 def _echo_reference_ids(basin: str, county: str, settings: Settings) -> list[str]:
-    """Return NPDES permit IDs for ``county`` from the committed ECHO reference YAML.
+    """Return **Ohio-issued** NPDES permit IDs for ``county`` from the committed ECHO reference.
 
     Loads ``data/reference/echo/{basin}-wwtp.potw.yaml`` and filters by county.
     Returns ``[]`` if the file doesn't exist or the county has no matches — never raises.
     ECHO stores county as ``"ALLEN"`` or ``"ALLEN COUNTY"``; both are matched.
+
+    The county alone is not enough. The file is a **basin** inventory and a basin crosses state
+    lines: the Maumee file holds 19 ``ALLEN`` rows, 15 of Allen County, Ohio and 4 of Allen
+    County, Indiana (Fort Wayne's own WWTP among them), and nothing on a row but the id says
+    which. An Indiana permit is no lead for a search of Ohio EPA's DAM, so the issuing state is
+    keyed here as well as at the callers — this function is handed a bare county by whoever
+    calls it, and cannot rely on having been asked about the right state.
     """
     ref_path = settings.data_dir / "reference" / "echo" / f"{basin}-wwtp.potw.yaml"
     if not ref_path.exists():
         log.info("oepa.echo.reference_missing", path=str(ref_path))
         return []
     try:
-        data = yaml.safe_load(ref_path.read_text(encoding="utf-8")) or {}
+        data = safe_load(ref_path.read_text(encoding="utf-8")) or {}
     except Exception as exc:
         log.warning("oepa.echo.reference_read_error", path=str(ref_path), error=str(exc))
         return []
@@ -173,7 +186,7 @@ def _echo_reference_ids(basin: str, county: str, settings: Settings) -> list[str
         fac_county = (fac.get("county") or "").upper()
         if fac_county.startswith(county_key):
             pid = fac.get("npdes_id")
-            if pid and str(pid) not in ids:
+            if pid and str(pid).startswith(_OHIO_NPDES_PREFIX) and str(pid) not in ids:
                 ids.append(str(pid))
 
     log.info("oepa.echo.county_ids", county=county, found=len(ids))

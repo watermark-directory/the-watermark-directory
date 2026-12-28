@@ -7,6 +7,7 @@ import {
   availableFacetPaths,
   domainPresent,
   facetAvailable,
+  FACETS_NOT_ON_REFERENCE,
   facilityLoadAvailable,
   facilityState,
   isAvailable,
@@ -76,10 +77,12 @@ describe("a partial peer (Fort Wayne)", () => {
     expect(sectionStatus("fort-wayne", "story")).toBe("locked");
   });
 
-  it("locks the network-global sections (reports/leads) for any peer", () => {
-    // reports + leads read the Lima-global narrative/audit — reference-only until a per-site feed.
+  it("locks reports for any peer, and opens leads once the site ships its own board", () => {
+    // reports reads the Lima-global narrative/audit — reference-only until a per-site feed.
     expect(sectionStatus("fort-wayne", "reports")).toBe("locked");
-    expect(sectionStatus("fort-wayne", "leads")).toBe("locked");
+    // leads was the same until a per-site feed existed; #1457 committed Fort Wayne's own board
+    // (data/site/fort-wayne/leads.yaml), so the section opens on that site's feed, not Lima's.
+    expect(sectionStatus("fort-wayne", "leads")).toBe("available");
   });
 
   it("locks the legal record it does not own (#1886)", () => {
@@ -97,7 +100,7 @@ describe("a partial peer (Fort Wayne)", () => {
     // retired the per-site walk, so it must never surface as a need. This is the assertion that
     // catches that expectation creeping back in through the needs UI.
     expect(lockedSections("fort-wayne").sort()).toEqual(
-      ["contacts", "exhibits", "leads", "legal", "people", "reports", "timeline"].sort(),
+      ["contacts", "exhibits", "legal", "people", "reports", "timeline"].sort(),
     );
     expect(sectionStatus("fort-wayne", "story")).toBe("locked");
     expect(lockedSections("fort-wayne")).not.toContain("story");
@@ -208,23 +211,21 @@ describe("lensStatus (#1913)", () => {
   });
 
   it("opens only what a stub-tier peer's record earns, and nothing else", () => {
-    // Coshocton: registered, committed bundle, still Stub tier. Backdrop, places and facility are
-    // all absent, so Land, Power, Environment and Economy stay shut — nothing is scaffolded for it.
+    // Fremont: registered, committed bundle, still Stub tier. Its floor is only `seeded` — the
+    // county feeds landed but the grid feed cannot, because two utilities serve the city and the
+    // profile names neither (#2375) — and it has no record, facility or places.
     //
-    // This asserted all FIVE locked until the City of Coshocton WWTP's NPDES permit `0PD00004`
-    // landed and lifted `record` absent → seeded, which is the one domain Disclosure gates on.
-    // The site is not swapped out because there is nowhere to swap to: after that ingest NO
-    // registered site has `record: absent`, so "every lens locked" is no longer a state the
-    // network can produce. What the test is really for survives, and is what is asserted here —
-    // a lens opens on its OWN domain's evidence and on nothing else, so one permit opens exactly
-    // one lens and leaves the other four shut.
-    expect(siteTier("coshocton")).toBe("stub");
-    expect(statuses("coshocton")).toEqual({
+    // Coshocton held this slot until its floor landed and lifted it to Backdrop. What the test is
+    // for is unchanged: a lens opens on its OWN domain's evidence and on nothing else. A seeded
+    // backdrop opens Economy and Environment; the absent record keeps Disclosure shut; Land and
+    // Power stay shut with nothing behind them. Nothing is scaffolded or borrowed from Lima.
+    expect(siteTier("fremont")).toBe("stub");
+    expect(statuses("fremont")).toEqual({
       land: "locked",
       power: "locked",
-      environment: "locked",
-      economy: "locked",
-      disclosure: "available",
+      environment: "available",
+      economy: "available",
+      disclosure: "locked",
     });
   });
 
@@ -477,12 +478,11 @@ describe("availableFacetPaths (#1894)", () => {
     }
   });
 
-  it("still emits the reference build, which opens every facet", () => {
+  it("still emits the reference build, which opens every facet but the ones declared not yet there", () => {
     for (const facet of Object.keys(RECORD_FACETS) as RecordFacet[]) {
-      expect(
-        availableFacetPaths(facet).map((p) => p.props.slug),
-        facet,
-      ).toContain("lima");
+      const slugs = availableFacetPaths(facet).map((p) => p.props.slug);
+      if (FACETS_NOT_ON_REFERENCE.has(facet)) expect(slugs, facet).not.toContain("lima");
+      else expect(slugs, facet).toContain("lima");
     }
   });
 
@@ -532,8 +532,8 @@ describe("siteRouteOffered (#1894)", () => {
   it("answers for a record facet the way the facet gate does, trailing slash or not", () => {
     for (const { props } of selectableSitePaths()) {
       const want = facetAvailable(props.slug, "people");
-      expect(siteRouteOffered(props.slug, "/site/people/"), props.slug).toBe(want);
-      expect(siteRouteOffered(props.slug, "/site/people"), props.slug).toBe(want);
+      expect(siteRouteOffered(props.slug, "/record/people/"), props.slug).toBe(want);
+      expect(siteRouteOffered(props.slug, "/record/people"), props.slug).toBe(want);
     }
   });
 
@@ -541,7 +541,7 @@ describe("siteRouteOffered (#1894)", () => {
     // A study reference may point at `/methodology`; a caller must be able to ask about any path
     // without special-casing. This is the ONE place that defaults open.
     expect(siteRouteOffered("fort-wayne", "/methodology")).toBe(true);
-    expect(siteRouteOffered("fort-wayne", "/site/")).toBe(true);
+    expect(siteRouteOffered("fort-wayne", "/record/")).toBe(true);
   });
 
   it("ignores a fragment or query on the way in", () => {
@@ -553,9 +553,9 @@ describe("siteRouteOffered (#1894)", () => {
       .find((slug) => !isAvailable(slug, "reports") && !facetAvailable(slug, "people"));
     expect(shut, "no site locks both reports and people — this asserts nothing").toBeDefined();
     expect(siteRouteOffered(shut as string, "/reports/the-load-and-the-grid#chain")).toBe(false);
-    expect(siteRouteOffered(shut as string, "/site/people/?q=x")).toBe(false);
+    expect(siteRouteOffered(shut as string, "/record/people/?q=x")).toBe(false);
     // …and the open answers still come back open, so the strip isn't over-matching.
     expect(siteRouteOffered("lima", "/reports/the-load-and-the-grid#chain")).toBe(true);
-    expect(siteRouteOffered("lima", "/site/people/?q=x")).toBe(true);
+    expect(siteRouteOffered("lima", "/record/people/?q=x")).toBe(true);
   });
 });

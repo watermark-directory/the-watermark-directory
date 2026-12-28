@@ -1,6 +1,6 @@
 # Onboarding — Hamilton · Middletown (hamilton-middletown)
 
-Living record for the Hamilton · Middletown watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Hamilton · Middletown watershed point (basin: great-miami), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 Hamilton · Middletown is the **lower Great Miami heavy-industry node** (Butler County) and the I-75 Cincinnati–Dayton corridor's southern anchor, near the Great Miami's Ohio River confluence — and it is the **established-industry comparator** that inverts every other Miami point: **Cleveland-Cliffs Middletown Works** (the former AK Steel integrated mill) anchors a legacy steel/paper/chemicals corridor of large *existing* water users + NPDES dischargers on the Great Miami **mainstem**, the foil to the speculative-greenfield headwaters. Three things distinguish it: the water posture flips (a large mainstem with real dilution capacity, not a headwater ditch — though over the same buried-valley sole-source aquifer, wider near the confluence); the grid is **split** (the City of Hamilton runs its own **municipal** electric utility — AMP, EIA-861S short-form — while Middletown is Duke Energy Ohio), both in PJM's **DEOK** zone (a *third* PJM zone for the network after AEP and DAY); and the seat is **Butler County (FIPS 39017)**, deliberately guarded as *not* Hamilton County / Cincinnati. (UTM 16N, like WPAFB — west of the 84°W meridian.)
 
@@ -60,7 +60,9 @@ Middletown Works is the #2 discharger by Score), so the **Great Miami 7Q10** is 
 
 **Proposals — all 5 manifest drafts + the named DC sweep filed** as sub-issues of #443 (none moot — the run
 knew the site was registered; the missing-artifacts work is done by this PR): the Great Miami 7Q10 + WWTP/
-Middletown Works NPDES (receiving-water inputs); ~~run the RSEI toxics inventory + corridor bbox (the
+Middletown Works NPDES (receiving-water inputs) **— Middletown Works DONE (#2372): permit 1ID00001*ND +
+fact sheet committed; outfall 011 to the Great Miami at RM 51.45, the rest to Dicks Creek; no design
+flow stated**; ~~run the RSEI toxics inventory + corridor bbox (the
 differentiator)~~ **DONE — RSEI pulled, AK Steel / Middletown Works confirmed as the #2 discharger**;
 verify the sole-source-aquifer designation; ~~resolve the split utility + pin the DEOK zone~~ **DONE —
 grid-profile pinned to Duke Energy Ohio #3542, PJM DEOK (Hamilton-muni #7977 split `[inference]`)**;
@@ -74,4 +76,4 @@ and the I-75-corridor data-center activity sweep.
 - [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md; verify Butler County OH, not Hamilton County).
 - [x] Self-research first pass reviewed (Phase 5, 2026-06-22; established-industry comparator on a mainstem; RSEI toxics now measured — AK Steel / Middletown Works is the #2 discharger by Score; all 5 manifest proposals + the DC sweep filed as sub-issues of #443).
 - [x] RSEI toxics inventory pulled and the serving utility pinned (2026-06-22; RSEI Butler Co 116 facilities / 91 scored; grid-profile = Duke Energy Ohio #3542, PJM DEOK / PUCO, Hamilton-muni #7977 split `[inference]`). Great Miami 7Q10 + basin-screen stay open above.
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'hamilton-middletown' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'hamilton-middletown' in data/sites.yaml, then run `watermark sites sync`; parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.

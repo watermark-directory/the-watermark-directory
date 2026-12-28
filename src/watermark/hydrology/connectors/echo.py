@@ -46,18 +46,16 @@ overriding it silently.
 
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, cast
 
-import httpx
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.config import Settings, get_settings
-from watermark.connectors import to_float, to_int, to_str
+from watermark.connectors import _echo_http, to_float, to_int, to_str
 from watermark.hydrology.connectors import echo_curation
 from watermark.hydrology.connectors._cache import CacheTrace, cached_get_traced
 from watermark.hydrology.connectors.echo_curation import Curation
@@ -234,6 +232,18 @@ HOCKING_HUC8S: dict[str, str] = {
 # its `data/sites.yaml` coordinate (2026-12-15). The rest of the Wabash is out of scope.
 WABASH_HUC8S: dict[str, str] = {
     "05120101": "Upper Wabash",
+}
+
+# Little Scioto-Tygarts (subregion 0509, Middle Ohio): the single HUC-8 cataloging unit 05090103,
+# from the same WBD service (2026-12-18: name "Little Scioto-Tygarts", states=KY,OH,WV, 2,610 km²).
+# Like Ohio Brush-Whiteoak it is a corridor unit spanning BOTH banks of the Ohio, not one
+# watershed: the Little Scioto (OH) and Tygarts Creek (KY) are siblings, each reaching the Ohio on
+# its own. The network point, portsmouth (Project Dazzler, Green Twp), was located inside it by a
+# WBD point query at its footprint, and its permits name two of its HUC-12s (050901030106 and
+# 050901030107; dazzler-permits/4081890.epa.yaml). It sits UPSTREAM of the Scioto confluence, so
+# no Scioto water reaches it and the Scioto inventory says nothing about its reach.
+LITTLE_SCIOTO_TYGARTS_HUC8S: dict[str, str] = {
+    "05090103": "Little Scioto-Tygarts",
 }
 
 
@@ -542,6 +552,28 @@ WABASH = Basin(
         "denominator applies here.",
     ),
 )
+LITTLE_SCIOTO_TYGARTS = Basin(
+    slug="little-scioto-tygarts",
+    huc8s=LITTLE_SCIOTO_TYGARTS_HUC8S,
+    watershed=(
+        "Little Scioto-Tygarts — 1 HUC-8 subbasin (05090103), subregion 0509 (Middle Ohio, "
+        "draining directly to the Ohio River above the Scioto confluence)"
+    ),
+    subject="Little Scioto-Tygarts-unit NPDES wastewater dischargers",
+    file_stem="little-scioto-tygarts-wwtp",
+    caveats=(
+        "SCOPE IS WIDER THAN ONE WATERSHED. HUC-8 05090103 is a WBD cataloging unit spanning both "
+        "banks of the Ohio River (states KY, OH, WV) — read each row's county. The Little Scioto "
+        "and Tygarts Creek are SIBLINGS, each reaching the Ohio on its own: a discharger on one is "
+        "neither upstream nor downstream of one on the other.",
+        "This unit reaches the Ohio ABOVE the Scioto confluence, so it is not part of the Scioto "
+        "basin and must never borrow a Scioto denominator.",
+        "NO GAGE IS REGISTERED FOR THIS UNIT. The Ohio River denominator (Greenup Dam, 03216600) is "
+        "scoped to ohio-brush-creek because it is conservative only for frontage BELOW the dam, and "
+        "part of this unit's frontage lies above it. A discharger here reports no_7q10 — "
+        "UNSCREENABLE, NEVER UNAFFECTED — until a gage is registered with its rationale.",
+    ),
+)
 BASINS: dict[str, Basin] = {
     b.slug: b
     for b in (
@@ -557,6 +589,7 @@ BASINS: dict[str, Basin] = {
         MAHONING,
         HOCKING,
         WABASH,
+        LITTLE_SCIOTO_TYGARTS,
     )
 }
 
@@ -710,32 +743,27 @@ def _get_traced(
 
     def fetch() -> Any:
         url = f"{settings.echo_base_url}/cwa_rest_services.{service}"
-        # ECHO throttles at 300 req/hr; back off and retry on 429 so a transient
-        # throttle mid-pull doesn't lose the (already-cached) earlier HUCs.
+        # ECHO throttles at ~300 req/hr: `_echo_http` paces every live request under one shared
+        # budget and backs off a 429 that gets through anyway, so a throttle mid-pull doesn't
+        # lose the (already-cached) earlier HUCs.
         #
         # A QID ECHO is still building answers HTTP 200 with `Message: "Working"` and an EMPTY
         # `Facilities` page. That is "not ready", not "no rows": returned from here it would be
         # cached and replayed as a finished, zero-row inventory (the first Upper Wabash pull,
         # 2026-12-15, wrote 0 of 461 that way). So it is retried on the same backoff, and an
         # answer still "Working" after the last attempt raises — nothing reaches the cache.
-        for attempt in range(settings.echo_max_retries):
-            last = attempt == settings.echo_max_retries - 1
-            wait = settings.echo_retry_base_s * (2**attempt)
-            resp = httpx.get(url, params=query, timeout=settings.hydro_request_timeout_s)
-            if resp.status_code == 429 and not last:
-                log.info("echo.throttled", service=service, attempt=attempt, wait_s=wait)
-                time.sleep(wait)
-                continue
-            resp.raise_for_status()
-            body = resp.json()
-            if _still_working(body):
-                if last:
-                    raise EchoError(f"ECHO {service} query still building after every retry")
-                log.info("echo.working", service=service, attempt=attempt, wait_s=wait)
-                time.sleep(wait)
-                continue
-            return body
-        return None  # unreachable: loop either returns or raises
+        return _echo_http.get_json(
+            _echo_http.EchoPolicy.from_settings(
+                settings, timeout_s=settings.hydro_request_timeout_s
+            ),
+            url,
+            query,
+            label=service,
+            not_ready=_still_working,
+            on_never_ready=lambda: EchoError(
+                f"ECHO {service} query still building after every retry"
+            ),
+        )
 
     # Namespace the cache key by service so get_facilities and get_qid don't collide.
     payload, trace = cached_get_traced(
@@ -960,6 +988,7 @@ def facility_record(
     *,
     basin: Basin = MAUMEE,
     correction: echo_curation.AppliedCorrection | None = None,
+    design_flow: echo_curation.AppliedDesignFlow | None = None,
 ) -> dict[str, Any]:
     """One facility as a YAML-ready mapping. ``None`` is a genuine ECHO null.
 
@@ -983,6 +1012,7 @@ def facility_record(
         **({"permit_status": fac.permit_status} if fac.permit_status is not None else {}),
         "design_flow_mgd": fac.design_flow_mgd,
         "design_flow_missing": fac.design_flow_mgd is None,
+        **(echo_curation.design_flow_record_fields(design_flow) if design_flow else {}),
         "receiving_water": fac.receiving_water,
         **(echo_curation.record_fields(correction) if correction else {}),
         "huc8": fac.huc8,
@@ -1052,6 +1082,7 @@ def _facilities_doc(
     ordered = sorted(facilities, key=lambda f: (f.huc8 or "", (f.name or "").upper()))
     curation = curation or Curation()
     by_frs = curation.by_frs()
+    flows = curation.design_flow_by_frs()
     present = {f.frs_registry_id for f in ordered if f.frs_registry_id}
 
     meta: dict[str, Any] = {
@@ -1073,11 +1104,19 @@ def _facilities_doc(
     block = echo_curation.meta_block(curation, present)
     if block is not None:
         meta["receiving_water_curation"] = block
+    flow_block = echo_curation.design_flow_meta_block(curation, present)
+    if flow_block is not None:
+        meta["design_flow_curation"] = flow_block
 
     return {
         "meta": meta,
         "facilities": [
-            facility_record(f, basin=basin, correction=by_frs.get(f.frs_registry_id or ""))
+            facility_record(
+                f,
+                basin=basin,
+                correction=by_frs.get(f.frs_registry_id or ""),
+                design_flow=flows.get(f.frs_registry_id or ""),
+            )
             for f in ordered
         ],
     }

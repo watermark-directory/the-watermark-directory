@@ -1,0 +1,38 @@
+id: subdivisions-cleveland
+title: Cuyahoga County Political-Subdivision Meeting-Records Registry (Cleveland)
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Hand-curated registry, scaffolded empty by `watermark onboard cleveland` (2026-12-22). No
+    Cuyahoga County roster is committed yet, so no body is enumerated and no discovery sweep
+    has run. When one lands, publishing blocks come from a read-only discovery pass
+    (`watermark --site cleveland subdivisions discover`) folded in by hand — discovery never
+    rewrites this file, so it is not a regenerator.
+license: Public records (local government open data)
+access_tier: public
+# A peer registry, slug-scoped like subdivisions-canton and deliberately not a `{site}`-templated
+# entry: each is grounded in its own county's roster and reviewed body by body. Empty is the
+# honest state until a roster lands, and it does not make `record` live.
+site_scope: site:cleveland
+storage:
+- relpath: reference/subdivisions/cleveland/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- cuyahoga-county
+- cleveland
+- meeting-records
+notes: >-
+  EMPTY SCAFFOLD (#2375). Next step: commit a Cuyahoga County directory of officials under
+  data/documents/cleveland/reference/, enumerate the meeting-holding bodies from it (the
+  Cleveland City Council at minimum, plus the townships around the watershed point and the Cuyahoga County Council), then run discovery and fold confirmed publishing blocks in by hand.
+  Cuyahoga County is a charter county with an elected executive and council
+  (since 2011), not a board of commissioners.

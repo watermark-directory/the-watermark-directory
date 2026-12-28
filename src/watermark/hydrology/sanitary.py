@@ -16,10 +16,9 @@ from __future__ import annotations
 
 from typing import Any
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import ProvenancedValue, SanitaryBasis, SanitaryPlant
+from watermark.yamlio import safe_load
 
 
 def _reference_path(settings: Settings) -> Any:
@@ -71,7 +70,7 @@ def load_sanitary_basis(*, settings: Settings | None = None) -> SanitaryBasis | 
     path = _reference_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     plants = [
         _plant_from_entry(str(name), entry)
         for name, entry in (data.get("plants") or {}).items()
@@ -91,4 +90,16 @@ def load_sanitary_basis(*, settings: Settings | None = None) -> SanitaryBasis | 
         ),
         decree_note=str(data.get("decree_note", "")).strip(),
         source_note=str(data.get("source_note", "")).strip(),
+        collection_system=_collection_system(data, settings),
     )
+
+
+def _collection_system(data: dict[str, Any], settings: Settings) -> str:
+    """The collection system's display name: the file's own, else the active site's county."""
+    from watermark.sites import active_profile
+
+    named = str(data.get("collection_system") or "").strip()
+    if named:
+        return named
+    county = (active_profile(settings).county_name or "").split(",")[0].strip()
+    return f"{county} collection system" if county else "the collection system"

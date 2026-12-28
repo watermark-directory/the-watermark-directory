@@ -25,6 +25,7 @@ from watermark.sites import (
     is_reference_site,
     site_scoped_path,
 )
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -164,7 +165,7 @@ def _subdivision_meeting_entities(graph: EntityGraph, *, settings: Settings | No
         if not relpath_in_scope(rel, scope):
             continue
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            data = safe_load(path.read_text(encoding="utf-8")) or {}
         except yaml.YAMLError:
             continue
         if not isinstance(data, dict):
@@ -237,7 +238,7 @@ def enrich_with_parcel_owners(
 
     defense = ref / "parcels.defense.yaml"
     if defense.is_file():
-        data = yaml.safe_load(defense.read_text(encoding="utf-8")) or {}
+        data = safe_load(defense.read_text(encoding="utf-8")) or {}
         army = data.get("army_controlled") or []
         if army:
             key = normalize_name("UNITED STATES")
@@ -259,7 +260,7 @@ def enrich_with_parcel_owners(
 
     cited = ref / "parcels.cited.yaml"
     if cited.is_file():
-        data = yaml.safe_load(cited.read_text(encoding="utf-8")) or {}
+        data = safe_load(cited.read_text(encoding="utf-8")) or {}
         by_pid = {
             re.sub(r"\D", "", str(p.get("parcel_no"))): p
             for p in (data.get("parcels") or [])
@@ -350,7 +351,14 @@ def enrich_with_lei(graph: EntityGraph, *, settings: Settings | None = None) -> 
     settings = settings or get_settings()
     from watermark.gleif import load_inventory as load_lei_inventory
 
-    inv = load_lei_inventory(settings.reference_dir)
+    # The SITE'S OWN records (#762), the same path `watermark.site.export` publishes as the `lei`
+    # feed. This read the reference build's flat file for every site, so the operator chain below
+    # (General Dynamics Land Systems, its GLEIF parent, and the `owned_by` edge between them) was
+    # folded into all 38 peer graphs: Fort Wayne, Portsmouth and the rest each published General
+    # Dynamics as an entity of their own record, and the defense cross-match then reported it as a
+    # matched contractor there. A watchlist is pinned per corridor (`data/reference/gleif/README.md`),
+    # and a site that has pinned none gets no LEI overlay.
+    inv = load_lei_inventory(site_scoped_path(settings.reference_dir, settings.site, is_dir=True))
     if inv is None:
         return graph
 
@@ -447,7 +455,7 @@ def enrich_with_rsei_ownership(
     wl_path = settings.entities_dir.joinpath(*_LEI_WATCHLIST_REL)
     if not wl_path.is_file():
         return graph
-    spec = yaml.safe_load(wl_path.read_text(encoding="utf-8")) or {}
+    spec = safe_load(wl_path.read_text(encoding="utf-8")) or {}
 
     lei_by_name = {normalize_name(r.legal_name): r for r in lei_inv.records}
     # crosswalk: RSEI parent_name (upper) -> the GLEIF record for that legal entity
@@ -583,7 +591,7 @@ def enrich_with_relation_classes(
     )
     if not path.is_file():
         return graph
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
 
     def _valid(cls: str, where: str) -> bool:
         if cls not in RELATION_CLASS_ORDER:

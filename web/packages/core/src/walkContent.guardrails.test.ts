@@ -65,6 +65,9 @@ const ALLOWED_LIB = new Set([
   // The heat side of the water chapter (#1719) — `dilution`'s peer: the same cooling load read
   // against the receiving water's temperature criterion instead of its low flow.
   "thermal",
+  // The supply side (#2511): the campus's share of city production, which the story's opener states
+  // in place of the 7Q10 comparison.
+  "waterBudget",
 ]);
 function isAllowedImport(spec: string): boolean {
   const lib = spec.match(/^(?:~\/lib|@watermark\/core)\/([A-Za-z0-9_]+)$/);

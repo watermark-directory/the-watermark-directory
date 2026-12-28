@@ -175,7 +175,9 @@ class AermodControl(BaseModel):
     ``terrain="FLAT"`` is the minimal screening assumption (the acceptance case); ``"ELEV"``
     needs AERMAP-processed receptor elevations and hill-height scales for every receptor
     (:mod:`watermark.air.aermod.terrain`, AQ-17). ``regulatory_default``
-    emits ``MODELOPT DFAULT`` (the EPA regulatory option set).
+    emits ``MODELOPT DFAULT`` (the EPA regulatory option set) — on an ``ELEV`` deck only:
+    ``FLAT`` is a non-default option that ``DFAULT`` silently overrides, so a flat deck is
+    written without it (``inp.control_pathway``).
     """
 
     model_config = ConfigDict(extra="forbid")

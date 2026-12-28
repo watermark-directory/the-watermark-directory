@@ -1,0 +1,19 @@
+meta:
+  topic: Diamond Capital, Campbell and Ohio power plant collateral
+  model: GPT-6 Codex
+  generated_at: '2026-12-27T20:34:03.478455+00:00'
+  method: Direct research and record comparison. No SDK run or issue publication.
+    Turn counters are unused.
+  provenance:
+    tools_used:
+    - web search
+    - Atlanta Fed public filings
+    - Trumbull tax map
+    - Recorder scans
+    - Poppler
+    num_turns: 0
+    max_turns: 0
+    cost_usd: null
+    is_error: false
+  findings: findings.md
+proposals: []

@@ -9,7 +9,7 @@
  *     formatted by `unit` — so a checkable number can never fork from the source.
  *   - the `① source` panel surfaces the record's real extraction (`sourceFields`),
  *     retiring the placeholder ghost.
- *   - `verify` deep-links to the exact `records` row (`/network/american-sugar-creek-allen-co/site/records/<group>#<rel>`)
+ *   - `verify` deep-links to the exact `records` row (`/network/lima/record/records/<group>#<rel>`)
  *     when that row is in the bundle; the row's `citation` is surfaced on the
  *     source card so the provenance is the library's own, not a restatement.
  *   - failing a records row, `verify` deep-links to the backing legal page.
@@ -31,6 +31,7 @@ import {
 } from "./feeds";
 import { legalBySlug } from "./legal";
 import { type BlockField, recordToBlock } from "./recordBlock";
+import { recordHref } from "./recordRoute";
 import { formatScalar } from "./records";
 import { withBase, withSite } from "./site";
 import type { TeardownConnect, TeardownRecord, TeardownRow, TeardownUnit } from "./teardown";
@@ -157,7 +158,7 @@ export function resolveTeardown(t: TeardownRecord): ResolvedTeardown {
     liveCitation = row.citation;
     check = {
       ...check,
-      verifyHref: withSite(`/site/records/${row.group}/${slugify(t.recordRel)}`),
+      verifyHref: withSite(recordHref(row)),
     };
     verifyResolved = true;
     extraction = t.extraction.map((r) => bindRow(r, row));
@@ -171,7 +172,7 @@ export function resolveTeardown(t: TeardownRecord): ResolvedTeardown {
     // 2. legal-backed → deep-link verify to the legal-history page.
     check = {
       ...check,
-      verifyHref: withSite(`/site/legal/${t.legalSlug}`),
+      verifyHref: withSite(`/record/legal/${t.legalSlug}`),
     };
     verifyResolved = true;
   }

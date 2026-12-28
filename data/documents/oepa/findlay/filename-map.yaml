@@ -111,3 +111,69 @@ documents:
     Certification, Collection System, Sludge Management, Self-Monitoring, Laboratory, Effluent /
     Receiving Water — with "Recommendations noted in report? N". Storm Water was not evaluated.
     The outfall 001 visual observation is clear on every column.
+- filename: edoc-4442163.pdf
+  canonical_name: >-
+    City of Findlay cover letter (City Engineer Jeremy D. Kalb, P.E.) to Ohio EPA, 2026-10-29,
+    enclosing the Strand Associates Combined Sewer Overflow Long Term Control Plan Amendment,
+    October 2026, with appendices. 785 pp.
+  content_verified_date: '2026-10-29'   # date on the City Engineer's cover letter, p. 1 of the text layer
+  permit_id: 2PD00008
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4442163
+  edoc_docid: 4442163
+  edoc_doc_type: Report
+  edoc_program: NPDES
+  edoc_description: COMPLIANCE SCHEDULE UPDATE
+  sha256: f96b6578ca3e0642e5dd4b92fa0883fe60a39755234a55165c001f824df19de4
+  bytes: 109801446
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text for the letter and report; Appendix E (the schedule, PDF p. 785) read from the
+    rendered page.
+  note: >-
+    The LTCP addendum the permit required by 2026-11-01. Its control result rests on
+    mitigating river intrusion and its schedule on Ohio EPA approval by 2026-12-31. The
+    modelled counts in it are design-year results and are not the DMR counts. Read in
+    data/extracted/findlay/watch/cso-sso-overflow-record.watch.yaml, pass_2026_12_24.
+- filename: edoc-4442161.pdf
+  canonical_name: >-
+    NPDES Permit Compliance Schedule Update, Findlay WPCF, 2PD00008*VD: "Submit Study Plan",
+    scheduled 11/01/2026, completed 10/29/2026. 1 p.
+  content_verified_date: '2026-10-29'   # "Date: 10/29/2026" on p. 1 of the text layer
+  permit_id: 2PD00008
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4442161
+  edoc_docid: 4442161
+  edoc_doc_type: Report
+  edoc_program: NPDES
+  edoc_description: COMPLIANCE SCHEDULE UPDATE
+  sha256: ae710ed1110d470aebbb1df1d8eae1bb6f379705d2a80c287506589f011ae225
+  bytes: 7746
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    Dates the filing of 4442163. The portal published both on 2026-12-16, seven weeks after
+    filing.
+- filename: edoc-4371604.pdf
+  canonical_name: >-
+    SSO 5-Day Notification, Findlay WPCF, 2PD00008*VD: a dry-weather sanitary overflow of an
+    estimated 500 gallons on 2026-10-26. 4 pp.
+  content_verified_date: '2026-10-27'   # "Date: October 27, 2026" on p. 1 of the text layer
+  permit_id: 2PD00008
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4371604
+  edoc_docid: 4371604
+  edoc_doc_type: Report
+  edoc_program: NPDES
+  sha256: f90540d8ea682c3df2a3b0bf0f1ec178e703f0cb48299d8ce0b14e30331e1c7b
+  bytes: 12246
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text; the checkbox columns were read from the text layer's layout.
+  note: >-
+    Cause as filed: a power company installing a pole hit the sewer line. The form marks the
+    destination as ground, not a receiving water.

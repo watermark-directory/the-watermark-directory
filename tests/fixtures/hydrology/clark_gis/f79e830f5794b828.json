@@ -1,0 +1,282 @@
+{
+  "params": {
+    "f": "json",
+    "returnGeometry": "false",
+    "where": "PIN='3300700004000071'",
+    "outFields": "PIN,PPOwner,TaxPayerName,TaxPayerStreet,TaxPayerCityStateZip,PPAddress,PPClassNumber,PPAcres,PPLandValue,PPImprValue,PPTotalValue,TAXID,Nbhd,PPSaleDate,PPAmount,ValidSale,PPClassCode,PPHasCAUV,Seller,Buyer,Legal1,Legal23,MapNumber",
+    "resultOffset": 0,
+    "resultRecordCount": 2000
+  },
+  "fetched_at": "2026-12-20T18:41:58.103509+00:00",
+  "payload": {
+    "objectIdFieldName": "OBJECTID_1",
+    "uniqueIdField": {
+      "name": "OBJECTID_1",
+      "isSystemMaintained": true
+    },
+    "globalIdFieldName": "",
+    "geometryType": "esriGeometryPolygon",
+    "spatialReference": {
+      "wkid": 4326,
+      "latestWkid": 4326
+    },
+    "fields": [
+      {
+        "name": "PIN",
+        "type": "esriFieldTypeString",
+        "alias": "PIN",
+        "sqlType": "sqlTypeOther",
+        "length": 19,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPOwner",
+        "type": "esriFieldTypeString",
+        "alias": "PPOwner",
+        "sqlType": "sqlTypeOther",
+        "length": 81,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "TaxPayerName",
+        "type": "esriFieldTypeString",
+        "alias": "TaxPayerName",
+        "sqlType": "sqlTypeOther",
+        "length": 40,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "TaxPayerStreet",
+        "type": "esriFieldTypeString",
+        "alias": "TaxPayerStreet",
+        "sqlType": "sqlTypeOther",
+        "length": 90,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "TaxPayerCityStateZip",
+        "type": "esriFieldTypeString",
+        "alias": "TaxPayerCityStateZip",
+        "sqlType": "sqlTypeOther",
+        "length": 37,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPAddress",
+        "type": "esriFieldTypeString",
+        "alias": "PPAddress",
+        "sqlType": "sqlTypeOther",
+        "length": 63,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPClassNumber",
+        "type": "esriFieldTypeInteger",
+        "alias": "PPClassNumber",
+        "sqlType": "sqlTypeOther",
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPAcres",
+        "type": "esriFieldTypeDouble",
+        "alias": "PPAcres",
+        "sqlType": "sqlTypeOther",
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPLandValue",
+        "type": "esriFieldTypeInteger",
+        "alias": "PPLandValue",
+        "sqlType": "sqlTypeOther",
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPImprValue",
+        "type": "esriFieldTypeInteger",
+        "alias": "PPImprValue",
+        "sqlType": "sqlTypeOther",
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPTotalValue",
+        "type": "esriFieldTypeInteger",
+        "alias": "PPTotalValue",
+        "sqlType": "sqlTypeOther",
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "TAXID",
+        "type": "esriFieldTypeString",
+        "alias": "Tax ID",
+        "sqlType": "sqlTypeOther",
+        "length": 3,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Nbhd",
+        "type": "esriFieldTypeString",
+        "alias": "Nbhd",
+        "sqlType": "sqlTypeOther",
+        "length": 8,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPSaleDate",
+        "type": "esriFieldTypeDate",
+        "alias": "PPSaleDate",
+        "sqlType": "sqlTypeOther",
+        "length": 8,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPAmount",
+        "type": "esriFieldTypeInteger",
+        "alias": "PPAmount",
+        "sqlType": "sqlTypeOther",
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "ValidSale",
+        "type": "esriFieldTypeString",
+        "alias": "ValidSale",
+        "sqlType": "sqlTypeOther",
+        "length": 4,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPClassCode",
+        "type": "esriFieldTypeString",
+        "alias": "PPClassCode",
+        "sqlType": "sqlTypeOther",
+        "length": 1,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "PPHasCAUV",
+        "type": "esriFieldTypeInteger",
+        "alias": "PPHasCAUV",
+        "sqlType": "sqlTypeOther",
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Seller",
+        "type": "esriFieldTypeString",
+        "alias": "Seller",
+        "sqlType": "sqlTypeOther",
+        "length": 40,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Buyer",
+        "type": "esriFieldTypeString",
+        "alias": "Buyer",
+        "sqlType": "sqlTypeOther",
+        "length": 40,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Legal1",
+        "type": "esriFieldTypeString",
+        "alias": "Legal1",
+        "sqlType": "sqlTypeOther",
+        "length": 60,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Legal23",
+        "type": "esriFieldTypeString",
+        "alias": "Legal23",
+        "sqlType": "sqlTypeOther",
+        "length": 89,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "MapNumber",
+        "type": "esriFieldTypeString",
+        "alias": "MapNumber",
+        "sqlType": "sqlTypeOther",
+        "length": 6,
+        "domain": null,
+        "defaultValue": null
+      }
+    ],
+    "features": [
+      {
+        "attributes": {
+          "PIN": "3300700004000071",
+          "PPOwner": "CMH01 HOLDINGS LP",
+          "TaxPayerName": "CMH01 HOLDINGS LP",
+          "TaxPayerStreet": "601 BENJAMIN DR ",
+          "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+          "PPAddress": "601 BENJAMIN DR SPRINGFIELD OH 45502",
+          "PPClassNumber": 399,
+          "PPAcres": 0,
+          "PPLandValue": 1082760,
+          "PPImprValue": 2280740,
+          "PPTotalValue": 3363500,
+          "TAXID": "330",
+          "Nbhd": "300C3000",
+          "PPSaleDate": 1717632000000,
+          "PPAmount": 3400000,
+          "ValidSale": "True",
+          "PPClassCode": "I",
+          "PPHasCAUV": 0,
+          "Seller": "REED ELSEVIER INC",
+          "Buyer": "CMH01 HOLDINGS LP",
+          "Legal1": "PT NW QRS SEC 4 & PT NE QR SEC 10",
+          "Legal23": null,
+          "MapNumber": "001002"
+        }
+      },
+      {
+        "attributes": {
+          "PIN": "3300700004000071",
+          "PPOwner": "CMH01 HOLDINGS LP",
+          "TaxPayerName": "CMH01 HOLDINGS LP",
+          "TaxPayerStreet": "601 BENJAMIN DR ",
+          "TaxPayerCityStateZip": "SPRINGFIELD OH 45502 ",
+          "PPAddress": "601 BENJAMIN DR SPRINGFIELD OH 45502",
+          "PPClassNumber": 399,
+          "PPAcres": 0,
+          "PPLandValue": 1082760,
+          "PPImprValue": 2280740,
+          "PPTotalValue": 3363500,
+          "TAXID": "330",
+          "Nbhd": "300C3000",
+          "PPSaleDate": 1717632000000,
+          "PPAmount": 3400000,
+          "ValidSale": "True",
+          "PPClassCode": "I",
+          "PPHasCAUV": 0,
+          "Seller": "REED ELSEVIER INC",
+          "Buyer": "CMH01 HOLDINGS LP",
+          "Legal1": "PT NW QRS SEC 4 & PT NE QR SEC 10",
+          "Legal23": null,
+          "MapNumber": "001002"
+        }
+      }
+    ]
+  }
+}

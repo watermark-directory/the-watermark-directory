@@ -1,0 +1,41 @@
+doc_id: 202526701982-63ceabc7
+source_path: data/documents/sos/youngstown/202526701982.pdf
+kind: sos
+pages_read:
+- 0
+- 1
+- 2
+- 3
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+dpi: 200
+source_text_excerpt: "DOC ID ----> 202526701982\n\n\nDOC ID ----> 202526701982\n \nLast Revised: 01/2022Page\
+  \ 1 of 3Form 521\nForm 521 Prescribed by:\nToll Free: 877.767.3453  |  Central Ohio: 614.466.3910  \n\
+  OhioSoS.gov  |  business@OhioSoS.gov \nFile online or for more information: OhioBusinessCentral.gov\n\
+  Statutory Agent Update \nFiling Fee: $25 \nForm Must Be Typed \n(CHECK ONLY ONE(1) BOX)\n(1) Subsequent\
+  \ Appointment of Agent (2) Change of Address of an Agent (3) Resignation of Agent\nReal Estate Investment\
+  \ Trust \n(153-LAG)\nBusiness Trust \n(153-LAG)\nPartnership (153-LAG)  \nLLC (153-LAG)  \nLP (155-AGR)\
+  \  \nCorp (155-AGR) \nCorp ("
+filing:
+  confidence: high
+  warnings: []
+  entity_name: GLORIOUS STAR LLC
+  filing_id: '202526701982'
+  filing_type: Subsequent Agent Appointment (Statutory Agent Update)
+  entity_type: domestic LLC
+  jurisdiction: Ohio
+  filing_date: '2025-09-24'
+  effective_date: '2025-09-24'
+  registered_agent: REGISTERED AGENTS INC
+  agent_address: 6545 Market Ave N Ste 100, Canton, OH 44721
+  organizer: ROBIN JONES
+  organizer_address: null
+  principal_address: null
+  officers: []
+  note: 'Form 521 Statutory Agent Update, subsequent appointment (171-LSA), registration 4862053. Agent
+    changed from Incorporating Services, Ltd. to Registered Agents Inc, 6545 Market Ave N Ste 100, Canton
+    OH 44721 (receipt: North Canton). Update signed ROBIN JONES; acceptance signed DAVID ROBERTS for the
+    agent. Reviewed 2026-12-17 against the page images; corrected where the model read past the page.'

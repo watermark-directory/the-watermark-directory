@@ -1,0 +1,728 @@
+{
+  "params": {
+    "layer": 0,
+    "envelope": "-83.84282,40.03593,-83.69711,40.13772",
+    "outFields": "FeatClass,Category,Own_Type,Own_Name,Loc_Own,Mang_Type,Mang_Name,Loc_Mang,Des_Tp,Loc_Ds,Unit_Nm,Loc_Nm,State_Nm,GIS_Acres,GAP_Sts,IUCN_Cat,Pub_Access,Date_Est,Src_Date,Agg_Src,GIS_Src,Comments",
+    "geometryPrecision": 6,
+    "resultOffset": 0,
+    "resultRecordCount": 1000
+  },
+  "fetched_at": "2026-12-23T14:46:49.513647+00:00",
+  "payload": {
+    "type": "FeatureCollection",
+    "crs": {
+      "type": "name",
+      "properties": {
+        "name": "EPSG:4326"
+      }
+    },
+    "features": [
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -83.742613,
+                40.096504
+              ],
+              [
+                -83.747573,
+                40.096838
+              ],
+              [
+                -83.74738,
+                40.102097
+              ],
+              [
+                -83.744022,
+                40.101823
+              ],
+              [
+                -83.743229,
+                40.100853
+              ],
+              [
+                -83.743055,
+                40.100632
+              ],
+              [
+                -83.743025,
+                40.10035
+              ],
+              [
+                -83.743084,
+                40.099981
+              ],
+              [
+                -83.743202,
+                40.099724
+              ],
+              [
+                -83.743202,
+                40.097437
+              ],
+              [
+                -83.742613,
+                40.096504
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Fee",
+          "Category": "Fee",
+          "Own_Type": "LOC",
+          "Own_Name": "CNTY",
+          "Loc_Own": "Champaign County",
+          "Mang_Type": "LOC",
+          "Mang_Name": "CNTY",
+          "Loc_Mang": "Champaign County",
+          "Des_Tp": "LREC",
+          "Loc_Ds": "Fairgrounds",
+          "Unit_Nm": "Champaign County Fairgrounds",
+          "Loc_Nm": "Champaign County Fairgrounds",
+          "State_Nm": "OH",
+          "GIS_Acres": 52,
+          "GAP_Sts": "4",
+          "IUCN_Cat": "Unassigned",
+          "Pub_Access": "OA",
+          "Date_Est": "",
+          "Src_Date": "2007/05/25",
+          "Agg_Src": "DU_PADUS2_0_CARL_2016_gdb",
+          "GIS_Src": "DU_CARL_db_2012_digitized_from_cntymap.gdb",
+          "Comments": ""
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -83.794058,
+                40.055811
+              ],
+              [
+                -83.794676,
+                40.055848
+              ],
+              [
+                -83.793946,
+                40.063194
+              ],
+              [
+                -83.791106,
+                40.063032
+              ],
+              [
+                -83.790053,
+                40.062972
+              ],
+              [
+                -83.789212,
+                40.062924
+              ],
+              [
+                -83.78946,
+                40.062214
+              ],
+              [
+                -83.79008,
+                40.05985
+              ],
+              [
+                -83.790409,
+                40.058557
+              ],
+              [
+                -83.791129,
+                40.055645
+              ],
+              [
+                -83.792026,
+                40.055699
+              ],
+              [
+                -83.792081,
+                40.055703
+              ],
+              [
+                -83.794058,
+                40.055811
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Fee",
+          "Category": "Fee",
+          "Own_Type": "STAT",
+          "Own_Name": "SDNR",
+          "Loc_Own": "Ohio Department of Natural Resources",
+          "Mang_Type": "STAT",
+          "Mang_Name": "SDNR",
+          "Loc_Mang": "Ohio Department of Natural Resources",
+          "Des_Tp": "SCA",
+          "Loc_Ds": "Wildlife Area",
+          "Unit_Nm": "Cedar Bog Dedicated Nature Preserve",
+          "Loc_Nm": "Cedar Bog DNP",
+          "State_Nm": "OH",
+          "GIS_Acres": 71,
+          "GAP_Sts": "2",
+          "IUCN_Cat": "V",
+          "Pub_Access": "OA",
+          "Date_Est": "",
+          "Src_Date": "2016/05/05",
+          "Agg_Src": "DU_PADUS2_0_CARL_2016_gdb",
+          "GIS_Src": "FeatureService:OIT_Services/ODNR_ODNR_Lands_Public_nolakes",
+          "Comments": "NATURAL AREAS"
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -83.749953,
+                40.106252
+              ],
+              [
+                -83.750459,
+                40.106285
+              ],
+              [
+                -83.750397,
+                40.106759
+              ],
+              [
+                -83.749911,
+                40.106723
+              ],
+              [
+                -83.749953,
+                40.106252
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Fee",
+          "Category": "Fee",
+          "Own_Type": "LOC",
+          "Own_Name": "CITY",
+          "Loc_Own": "City of Urbana",
+          "Mang_Type": "LOC",
+          "Mang_Name": "CITY",
+          "Loc_Mang": "City of Urbana",
+          "Des_Tp": "LP",
+          "Loc_Ds": "LP",
+          "Unit_Nm": "Barbara Howell Park",
+          "Loc_Nm": "Barbara Howell Park",
+          "State_Nm": "OH",
+          "GIS_Acres": 1,
+          "GAP_Sts": "4",
+          "IUCN_Cat": "Unassigned",
+          "Pub_Access": "OA",
+          "Date_Est": "",
+          "Src_Date": "2023/05/15",
+          "Agg_Src": "TPL_PADUS4_0Fee_ParkServe_DataShare_05152023",
+          "GIS_Src": "ParkServe_DataShare_05152023",
+          "Comments": ""
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -83.728432,
+                40.115168
+              ],
+              [
+                -83.738995,
+                40.11588
+              ],
+              [
+                -83.738975,
+                40.116197
+              ],
+              [
+                -83.740063,
+                40.116276
+              ],
+              [
+                -83.740063,
+                40.116652
+              ],
+              [
+                -83.738085,
+                40.116513
+              ],
+              [
+                -83.737947,
+                40.118214
+              ],
+              [
+                -83.736523,
+                40.118115
+              ],
+              [
+                -83.736206,
+                40.120944
+              ],
+              [
+                -83.726098,
+                40.120291
+              ],
+              [
+                -83.726375,
+                40.11774
+              ],
+              [
+                -83.728115,
+                40.117878
+              ],
+              [
+                -83.728432,
+                40.115168
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Fee",
+          "Category": "Fee",
+          "Own_Type": "LOC",
+          "Own_Name": "CITY",
+          "Loc_Own": "City of Urbana",
+          "Mang_Type": "LOC",
+          "Mang_Name": "CITY",
+          "Loc_Mang": "City of Urbana",
+          "Des_Tp": "LP",
+          "Loc_Ds": "LP",
+          "Unit_Nm": "Melvin Miller Park",
+          "Loc_Nm": "Melvin Miller Park",
+          "State_Nm": "OH",
+          "GIS_Acres": 124,
+          "GAP_Sts": "4",
+          "IUCN_Cat": "Unassigned",
+          "Pub_Access": "OA",
+          "Date_Est": "",
+          "Src_Date": "2023/05/15",
+          "Agg_Src": "TPL_PADUS4_0Fee_ParkServe_DataShare_05152023",
+          "GIS_Src": "ParkServe_DataShare_05152023",
+          "Comments": ""
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -83.757781,
+                40.112167
+              ],
+              [
+                -83.758875,
+                40.11227
+              ],
+              [
+                -83.758803,
+                40.113116
+              ],
+              [
+                -83.757822,
+                40.113044
+              ],
+              [
+                -83.757781,
+                40.112167
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Fee",
+          "Category": "Fee",
+          "Own_Type": "LOC",
+          "Own_Name": "CITY",
+          "Loc_Own": "City of Urbana",
+          "Mang_Type": "LOC",
+          "Mang_Name": "CITY",
+          "Loc_Mang": "City of Urbana",
+          "Des_Tp": "LREC",
+          "Loc_Ds": "LREC",
+          "Unit_Nm": "Gwynne Park",
+          "Loc_Nm": "Gwynne Park",
+          "State_Nm": "OH",
+          "GIS_Acres": 2,
+          "GAP_Sts": "4",
+          "IUCN_Cat": "Unassigned",
+          "Pub_Access": "OA",
+          "Date_Est": "",
+          "Src_Date": "2023/05/15",
+          "Agg_Src": "TPL_PADUS4_0Fee_ParkServe_DataShare_05152023",
+          "GIS_Src": "ParkServe_DataShare_05152023",
+          "Comments": ""
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -83.802701,
+                40.045362
+              ],
+              [
+                -83.802636,
+                40.045359
+              ],
+              [
+                -83.802512,
+                40.045354
+              ],
+              [
+                -83.800826,
+                40.045231
+              ],
+              [
+                -83.801075,
+                40.042466
+              ],
+              [
+                -83.801322,
+                40.040247
+              ],
+              [
+                -83.801571,
+                40.038005
+              ],
+              [
+                -83.801584,
+                40.037894
+              ],
+              [
+                -83.801648,
+                40.037316
+              ],
+              [
+                -83.801699,
+                40.036868
+              ],
+              [
+                -83.801702,
+                40.036845
+              ],
+              [
+                -83.801797,
+                40.036762
+              ],
+              [
+                -83.802038,
+                40.036589
+              ],
+              [
+                -83.802251,
+                40.036479
+              ],
+              [
+                -83.802763,
+                40.036262
+              ],
+              [
+                -83.803272,
+                40.036015
+              ],
+              [
+                -83.803896,
+                40.035683
+              ],
+              [
+                -83.804023,
+                40.035615
+              ],
+              [
+                -83.804075,
+                40.035587
+              ],
+              [
+                -83.803697,
+                40.038544
+              ],
+              [
+                -83.803669,
+                40.038795
+              ],
+              [
+                -83.803412,
+                40.041813
+              ],
+              [
+                -83.803049,
+                40.045376
+              ],
+              [
+                -83.802701,
+                40.045362
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Easement",
+          "Category": "Easement",
+          "Own_Type": "PVT",
+          "Own_Name": "PVT",
+          "Loc_Own": "",
+          "Mang_Type": "FED",
+          "Mang_Name": "NRCS",
+          "Loc_Mang": "",
+          "Des_Tp": "CONE",
+          "Loc_Ds": "WRP",
+          "Unit_Nm": "Wetlands Reserve Program (WRP), Champaign, OH",
+          "Loc_Nm": "WRP, Champaign, OH",
+          "State_Nm": "OH",
+          "GIS_Acres": 48,
+          "GAP_Sts": "2",
+          "IUCN_Cat": "V",
+          "Pub_Access": "XA",
+          "Date_Est": "1997",
+          "Src_Date": "2022/01/14",
+          "Agg_Src": "USGS_PADUS4_0Easement_NRCS_EasementsForPADUS_14Jan2022",
+          "GIS_Src": "EasementsForPADUS_14Jan2022.gdb/Ease_a_Public",
+          "Comments": "GENERAL PLANNING ONLY-not a legal representation of the easement boundary."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [
+            [
+              [
+                [
+                  -83.799256,
+                  40.048236
+                ],
+                [
+                  -83.799673,
+                  40.045225
+                ],
+                [
+                  -83.800826,
+                  40.045231
+                ],
+                [
+                  -83.802512,
+                  40.045354
+                ],
+                [
+                  -83.802636,
+                  40.045359
+                ],
+                [
+                  -83.802701,
+                  40.045362
+                ],
+                [
+                  -83.802254,
+                  40.048821
+                ],
+                [
+                  -83.801084,
+                  40.048756
+                ],
+                [
+                  -83.801137,
+                  40.048332
+                ],
+                [
+                  -83.799256,
+                  40.048236
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  -83.798837,
+                  40.052352
+                ],
+                [
+                  -83.799056,
+                  40.050551
+                ],
+                [
+                  -83.800511,
+                  40.050631
+                ],
+                [
+                  -83.800654,
+                  40.049619
+                ],
+                [
+                  -83.801633,
+                  40.049657
+                ],
+                [
+                  -83.801731,
+                  40.048937
+                ],
+                [
+                  -83.802188,
+                  40.048985
+                ],
+                [
+                  -83.801825,
+                  40.052505
+                ],
+                [
+                  -83.798837,
+                  40.052352
+                ]
+              ]
+            ],
+            [
+              [
+                [
+                  -83.800643,
+                  40.037909
+                ],
+                [
+                  -83.800712,
+                  40.03786
+                ],
+                [
+                  -83.801584,
+                  40.037894
+                ],
+                [
+                  -83.801571,
+                  40.038005
+                ],
+                [
+                  -83.801322,
+                  40.040247
+                ],
+                [
+                  -83.799343,
+                  40.041432
+                ],
+                [
+                  -83.798533,
+                  40.041384
+                ],
+                [
+                  -83.798776,
+                  40.040867
+                ],
+                [
+                  -83.800342,
+                  40.038231
+                ],
+                [
+                  -83.800643,
+                  40.037909
+                ]
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Easement",
+          "Category": "Easement",
+          "Own_Type": "PVT",
+          "Own_Name": "PVT",
+          "Loc_Own": "",
+          "Mang_Type": "FED",
+          "Mang_Name": "NRCS",
+          "Loc_Mang": "",
+          "Des_Tp": "CONE",
+          "Loc_Ds": "WRP",
+          "Unit_Nm": "Wetlands Reserve Program (WRP), Champaign, OH",
+          "Loc_Nm": "WRP, Champaign, OH",
+          "State_Nm": "OH",
+          "GIS_Acres": 53,
+          "GAP_Sts": "2",
+          "IUCN_Cat": "V",
+          "Pub_Access": "XA",
+          "Date_Est": "2000",
+          "Src_Date": "2022/01/14",
+          "Agg_Src": "USGS_PADUS4_0Easement_NRCS_EasementsForPADUS_14Jan2022",
+          "GIS_Src": "EasementsForPADUS_14Jan2022.gdb/Ease_a_Public",
+          "Comments": "GENERAL PLANNING ONLY-not a legal representation of the easement boundary."
+        }
+      },
+      {
+        "type": "Feature",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                -83.75123,
+                40.071329
+              ],
+              [
+                -83.751102,
+                40.072588
+              ],
+              [
+                -83.748334,
+                40.074782
+              ],
+              [
+                -83.744414,
+                40.074527
+              ],
+              [
+                -83.744774,
+                40.070909
+              ],
+              [
+                -83.75123,
+                40.071329
+              ]
+            ]
+          ]
+        },
+        "properties": {
+          "FeatClass": "Easement",
+          "Category": "Easement",
+          "Own_Type": "PVT",
+          "Own_Name": "PVT",
+          "Loc_Own": "",
+          "Mang_Type": "FED",
+          "Mang_Name": "NRCS",
+          "Loc_Mang": "",
+          "Des_Tp": "CONE",
+          "Loc_Ds": "WRP",
+          "Unit_Nm": "Wetlands Reserve Program (WRP), Champaign, OH",
+          "Loc_Nm": "WRP, Champaign, OH",
+          "State_Nm": "OH",
+          "GIS_Acres": 48,
+          "GAP_Sts": "2",
+          "IUCN_Cat": "V",
+          "Pub_Access": "XA",
+          "Date_Est": "2010",
+          "Src_Date": "2022/01/14",
+          "Agg_Src": "USGS_PADUS4_0Easement_NRCS_EasementsForPADUS_14Jan2022",
+          "GIS_Src": "EasementsForPADUS_14Jan2022.gdb/Ease_a_Public",
+          "Comments": "GENERAL PLANNING ONLY-not a legal representation of the easement boundary."
+        }
+      }
+    ]
+  }
+}

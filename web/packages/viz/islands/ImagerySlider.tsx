@@ -13,19 +13,23 @@ import { GeoJsonLayer } from "@deck.gl/layers";
 import { Map } from "react-map-gl/maplibre";
 import type { FeatureCollection, Geometry } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { UNPLACED_VIEW_STATE, type MapViewState } from "@watermark/viz/geoStyle";
 import { rasterTileLayer } from "./rasterTile";
 import type { ImageryAoiProps, ImageryFeed, WaybackRelease } from "@watermark/core/feeds";
 
-// The committed AOI centroid; also the fallback when no bbox is read from the feed.
-const FALLBACK_VIEW = { longitude: -84.1234, latitude: 40.7969, zoom: 13.2, pitch: 0, bearing: 0 };
-
-function viewForBbox(bbox: number[] | undefined): typeof FALLBACK_VIEW {
-  if (bbox?.length !== 4) return FALLBACK_VIEW;
-  const [minx, miny, maxx, maxy] = bbox;
-  return { ...FALLBACK_VIEW, longitude: (minx + maxx) / 2, latitude: (miny + maxy) / 2 };
-}
-
-export default function ImagerySlider({ src }: { src: string }): JSX.Element {
+/**
+ * `src` is the site's own imagery feed and `view` its opening viewport (`imageryViewState`), both
+ * resolved by the page for its slug, so the island and the page's static strip centre on the same
+ * place. With no `view` — a site with neither an AOI nor a registry point — it opens on
+ * `UNPLACED_VIEW_STATE`, never on another site's ground.
+ */
+export default function ImagerySlider({
+  src,
+  view,
+}: {
+  src: string;
+  view: MapViewState | null;
+}): JSX.Element {
   const [feed, setFeed] = useState<ImageryFeed | null>(null);
   const [i, setI] = useState(0);
 
@@ -45,7 +49,6 @@ export default function ImagerySlider({ src }: { src: string }): JSX.Element {
   const releases: WaybackRelease[] = feed?.meta?.wayback?.releases ?? [];
   const template = feed?.meta?.wayback?.tile_url_template ?? "";
   const aoi = feed?.features ?? [];
-  const view = useMemo(() => viewForBbox(aoi[0]?.properties?.bbox), [feed]);
   const idx = Math.min(i, Math.max(0, releases.length - 1));
   const current: WaybackRelease | undefined = releases[idx];
 
@@ -85,7 +88,7 @@ export default function ImagerySlider({ src }: { src: string }): JSX.Element {
       role="figure"
       aria-label="Aerial imagery of the site across time — before, during, and after construction (deck.gl); the dated releases are listed as text on this page."
     >
-      <DeckGL initialViewState={view} controller layers={layers}>
+      <DeckGL initialViewState={view ?? UNPLACED_VIEW_STATE} controller layers={layers}>
         <Map mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json" />
       </DeckGL>
 

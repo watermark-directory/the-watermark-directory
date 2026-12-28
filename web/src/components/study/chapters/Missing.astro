@@ -10,7 +10,8 @@
  * `studyGapLeads`) — the inventory can never disagree with the panels it aggregates.
  */
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
-import type { OpenQuestionItem } from "@watermark/core/feeds";
+import { type OpenQuestionItem, siteOpenQuestions } from "@watermark/core/feeds";
+import { leadPart } from "@watermark/core/readerParts";
 import { withBase, withSite } from "@watermark/core/site";
 import {
   type StudyChapterDef,
@@ -18,9 +19,11 @@ import {
   STUDY_STATUS_META,
   studyChapterModel,
   studyGapLeads,
+  studyModules,
   studyToc,
 } from "@watermark/core/study";
 import EvidenceTag from "~/components/EvidenceTag.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import SiteNeeds from "~/components/SiteNeeds.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 
@@ -30,6 +33,8 @@ interface Props {
   slug: string;
 }
 const { slug } = Astro.props as Props;
+/** A lead by its title. The id stays the link's target and is never the label (#2521). */
+const leadTitle = (id: string): string => leadPart(id, slug)?.text ?? "Open lead";
 
 // The rollup: every chapter but this one, with its rendered gaps and curated lead joins.
 // `na` chapters are watch states, not asks — the strip already says so; they stay off the
@@ -54,7 +59,8 @@ const rows: InventoryRow[] = studyToc(slug)
       href: ch.href,
       status: ch.status,
       reasons: ch.reasons,
-      gaps: m.gaps,
+      // A local assessment's asks are inventoried under the chapter that hosts it.
+      gaps: [...m.gaps, ...studyModules(slug, ch.def.id).flatMap((mod) => mod.gaps)],
       leadIds: studyGapLeads(slug, ch.def.id),
     };
   })
@@ -64,8 +70,13 @@ const gapTotal = rows.reduce((s, r) => s + r.gaps.length, 0);
 
 // The open questions the chapters DON'T claim — the site's board beyond this study's scope.
 const claimed = new Set(rows.flatMap((r) => [...r.leadIds, ...r.gaps.flatMap((g) => g.leadIds ?? [])]));
+// `siteOpenQuestions`, not the raw feed: the reference build's feed also carries every other
+// site's open hypothesis threads (it hosts the network matrix for the wiki board), and this
+// section is headed "the site's open questions".
 const openQuestions = hasFeed("open-questions", slug)
-  ? loadFeed<OpenQuestionItem[]>("open-questions", slug).filter((q) => !claimed.has(q.id))
+  ? siteOpenQuestions(loadFeed<OpenQuestionItem[]>("open-questions", slug), slug).filter(
+      (q) => !claimed.has(q.id),
+    )
   : [];
 ---
 
@@ -99,7 +110,7 @@ const openQuestions = hasFeed("open-questions", slug)
               <div class="mis-gapacts">
                 {(g.leadIds ?? []).map((id) => (
                   <a class="mis-leadlink" href={withSite(`/leads#${id}`)}>
-                    Tracked as <span class="mis-leadid">{id}</span> →
+                    Open lead: {leadTitle(id)} →
                   </a>
                 ))}
                 <a class="mis-submit" href={withSite("/submit")}>
@@ -116,7 +127,7 @@ const openQuestions = hasFeed("open-questions", slug)
               <div class="mis-gapacts">
                 {r.leadIds.map((id) => (
                   <a class="mis-leadlink" href={withSite(`/leads#${id}`)}>
-                    <span class="mis-leadid">{id}</span> →
+                    {leadTitle(id)} →
                   </a>
                 ))}
               </div>
@@ -137,9 +148,13 @@ const openQuestions = hasFeed("open-questions", slug)
           <li class="mis-oqrow">
             <EvidenceTag kind="open" />
             <span class="mis-oqbody">
-              <span class="mis-oqq">{q.question}</span>
+              <span class="mis-oqq"><ReaderText text={q.question} slug={slug} /></span>
               <span class="mis-oqsrc">
-                {q.origin === "hypothesis" ? (q.hypothesis_label ?? "hypothesis matrix") : q.source}
+                {q.origin === "hypothesis" ? (
+                  (q.hypothesis_label ?? "hypothesis matrix")
+                ) : (
+                  <Fragment>Source: <ReaderText text={q.source} slug={slug} /></Fragment>
+                )}
               </span>
             </span>
           </li>
@@ -165,13 +180,13 @@ const openQuestions = hasFeed("open-questions", slug)
 
 <style>
   .mis-lead {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     max-width: 660px;
     margin: 0 0 1.2rem;
   }
   .mis-h2 {
-    font-size: 1.1rem;
+    font-size: var(--fs-lg-rel);
     font-weight: 800;
     letter-spacing: -0.2px;
     border-top: 2px solid var(--bosc-ink);
@@ -201,25 +216,25 @@ const openQuestions = hasFeed("open-questions", slug)
   }
   .mis-num {
     font-family: var(--bosc-mono);
-    font-size: 0.74rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
   }
   .mis-chtitle {
     font-weight: 700;
-    font-size: 0.98rem;
+    font-size: var(--fs-body-rel);
   }
   .mis-gap {
     margin: 8px 0 10px 26px;
     max-width: 640px;
   }
   .mis-gapreq {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     font-weight: 600;
     margin: 0;
   }
   .mis-gapask {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin: 0.25rem 0 0;
@@ -232,7 +247,7 @@ const openQuestions = hasFeed("open-questions", slug)
   }
   .mis-leadlink,
   .mis-submit {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 600;
     text-decoration: none;
   }
@@ -245,10 +260,6 @@ const openQuestions = hasFeed("open-questions", slug)
   .mis-leadlink:hover,
   .mis-submit:hover {
     text-decoration: underline;
-  }
-  .mis-leadid {
-    font-family: var(--bosc-mono);
-    font-size: 0.72rem;
   }
   .mis-oqlist {
     list-style: none;
@@ -268,23 +279,22 @@ const openQuestions = hasFeed("open-questions", slug)
   }
   .mis-oqq {
     display: block;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.5;
   }
   .mis-oqsrc {
     display: block;
-    font-family: var(--bosc-mono);
-    font-size: 0.7rem;
-    color: var(--bosc-faint);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
     margin-top: 2px;
   }
   .mis-oqfoot {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     margin-top: 0.7rem;
   }
   .mis-needsdek {
-    font-size: 0.88rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     max-width: 660px;
     margin: 0 0 0.8rem;

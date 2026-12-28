@@ -1,0 +1,270 @@
+# Water and Wastewater Agreement, City of Piqua and J5 LLC d/b/a Shaytura LLC, as of 2026-01-23
+#
+# WHAT THIS SETTLES AND WHAT IT DOES NOT. It is the executed text behind the "2.0 MGD" figure the
+# site had only from press summaries. It fixes what the City must HOLD AVAILABLE. It does not say
+# what the campus will use, names no cooling equipment, and reports no metered gallon.
+#
+# TWO ACCOUNTS OF THE COOLING ARE NOW BOTH ON PAPER, AND THEY CONFLICT. In this agreement the
+# parties acknowledge that "a significant amount of Water" will be "consumed and evaporated", and
+# the City's pretreatment finding rests on J5's representation that its discharge will be primarily
+# non-contact cooling water. Meta's fact sheet, which the City links, says a closed loop with dry
+# coolers "requires no operational water for cooling". Neither is a measurement. This record does
+# not choose between them, and does not call the difference a breach of anything.
+#
+# Hand-read from page images (the PDF is a scan with no text layer). OCR was used to find pages and
+# never for a figure. `page` is the 0-based PDF page; the sheets print page + 1 through p13.
+# TAG VOCABULARY per CLAUDE.md: [verified] read on the page image; [inference] arithmetic or
+# reasoning from [verified] facts; [reference] a party's own account; [open] not established.
+
+kind: water_and_wastewater_agreement
+source_path: "data/documents/troy-piqua/city-commission/Water and Wastewater Agreement City-Klondike signed Feb 2026 - A1 - No metadata.pdf"
+subject: >-
+  Water and Wastewater Agreement between the City of Piqua, Ohio and J5 LLC d/b/a Shaytura LLC for
+  the 607-acre Project Klondike data-center campus: reserved capacity of 2,000,000 gallons of water
+  and 1,000,000 gallons of wastewater a day at Tier II, with the customer funding the infrastructure
+status: EXECUTED. Signatures undated; the "as of" Effective Date is 2026-01-23.
+
+as_of: "2026-12-26"
+site: troy-piqua
+strengthens: [record]
+issue: "1486"
+
+provenance:
+  sha256: "b9fd60ba2f9569fc4a7a2aa908fe482bda874826b975a49526c2d9552669cb18"
+  pages: 39
+  content_verified: page-image
+  image_pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 10, 11, 13, 17, 21, 22, 26, 33, 36]
+  evidence: >-
+    City of Piqua Document Center id 3717, linked from the City's Data Center Project page, fetched
+    2026-12-26. "signed Feb 2026", "A1" and "No metadata" are the City's file-name words.
+  pages_not_read_by_image: >-
+    p8, p9, p12, p14-p16, p18-p20, p23-p25, p27-p32, p34, p35, p37, p38. They were paged through in
+    OCR only. Nothing tagged [verified] below rests on them.
+
+parties:
+  city: City of Piqua, a municipal corporation of the State of Ohio (p0)
+  customer: >-
+    J5 LLC d/b/a Shaytura LLC, a Delaware limited liability company, "together with its affiliates
+    and their respective successors and assigns" (p0). No parent and no end user is named.
+
+execution:
+  tag: "[verified]"
+  pages: [13, 36]
+  city_signed_by: "L. Paul Oberdorfer, City Manager"
+  approved_as_to_form: "Jessica Stiltner, Law Director (printed \"Stilner\" under the signature)"
+  customer_signed_by: "Pamela A. Gregorski, President"
+  signatures_dated: false
+  notarized: false
+  note: "Signed twice by the same three people: the agreement (p13) and Addendum 1 (p36)."
+  authority: "Resolution No. R-114-25, adopted 2025-11-03 (Section 2(f), p2)"
+
+capacity_allocations:
+  tag: "[verified]"
+  section: "Exhibit B"
+  page: 17
+  what_it_is: >-
+    [verified] Capacity the City "agrees to reserve and hold for the Customer continuous use during
+    the Term" (Section 3(a), p3). A ceiling, never a use. The exhibit says the amounts "may vary
+    from Customer's actual usage". Tier II figures are cumulative: they include Tier I.
+  water:
+    - tier: I
+      delivery: "Q3 2026"
+      purpose: construction and startup
+      peak_gpm: 500
+      gallons_per_day: 500000
+      gallons_per_year: 50000000
+    - tier: II
+      delivery: "Q3 2028"
+      purpose: operations, with fire flow listed separately
+      peak_gpm: 2000
+      gallons_per_day: 2000000
+      gallons_per_year: 500000000
+      fire: {peak_gpm: 625, gallons_per_day: 300000}
+  wastewater:
+    - tier: I
+      peak_gpm: 250
+      gallons_per_day: 50000
+      gallons_per_year: 25000000
+    - tier: II
+      peak_gpm: 1000
+      gallons_per_day: 1000000
+      gallons_per_year: 250000000
+  face_inconsistency: >-
+    [inference] Tier I wastewater does not close on its own face: 50,000 gallons a day for 365 days
+    is 18,250,000 gallons, and the exhibit allows 25,000,000 a year. Carried as printed.
+  readings:
+    - tag: "[inference]"
+      value: >-
+        The yearly water allocation averages 1.37 MGD (500,000,000 / 365), below the 2.0 MGD daily
+        figure. So the daily number is a peak-day ceiling and the campus could not draw it every
+        day of a year inside the yearly one.
+    - tag: "[inference]"
+      value: >-
+        At Tier II the wastewater allocation is half the water allocation, on both the daily and
+        the yearly figures. If both were fully used, 250,000,000 gallons a year (0.68 MGD on
+        average) would not come back to the sewer. That is a ceiling on a ceiling, not a forecast.
+    - tag: "[inference]"
+      value: "2,000,000 gallons a day is 29.6% of the 6.75 MGD water plant (Recital E, p0)."
+
+cooling_language:
+  - id: CONSUMED-AND-EVAPORATED
+    tag: "[verified]"
+    section: "Section 6(f)"
+    page: 6
+    verbatim: >-
+      The City and Customer acknowledge that a significant amount of Water entering the Project from
+      the City's water meter will be consumed and evaporated and the resulting discharge amount of
+      Wastewater will be lower than the amount of Water entering the Project.
+    note: >-
+      The clause explains why sewer charges run on a separate discharge meter. It is a statement both
+      signatories acknowledged, not an engineering disclosure, and it names no equipment.
+  - id: NON-CONTACT-COOLING-WATER
+    tag: "[verified]"
+    section: "Section 2(d)"
+    page: 2
+    verbatim: >-
+      Based upon Customer's representations that Customer's proposed discharge to the Wastewater
+      System will consist primarily of unpolluted non-contact cooling water, the City has determined
+      that Customer is not a "Significant Industrial User" and will not fall under the Industrial
+      Pretreatment Program of the City
+    note: >-
+      The City also waives, for this customer, Code Section 51.16(A)(1)'s prohibition on discharging
+      unpolluted cooling water to the sewer. No pretreatment is required while the discharge stays
+      within Exhibit D.
+  - id: SEASONAL
+    tag: "[verified]"
+    section: "Exhibit B"
+    page: 17
+    verbatim: "Customer's anticipated water usage may vary seasonally and with changes in temperature"
+  - id: AGAINST-THE-PUBLIC-ACCOUNT
+    tag: "[reference]"
+    value: >-
+      Meta's fact sheet (Meta_Piqua_3pg.pdf, p1): "a closed-loop system with dry coolers, which
+      requires no operational water for cooling", with yearly use "comparable to approximately two
+      full-service restaurants". The City's project page likewise describes a closed loop with an
+      occasional top-off (read 2026-12-26). Both are later than this agreement. No amendment to it
+      is posted or held, so whether the design changed after January 2026 is [open].
+
+terms:
+  - id: TERM
+    tag: "[verified]"
+    section: "Section 8"
+    page: 6
+    value: >-
+      Runs until terminated. The Customer may terminate at any time, for any reason. No fixed end.
+  - id: SHORTAGE-CUTBACK
+    tag: "[verified]"
+    section: "Section 3(a)"
+    page: 3
+    value: >-
+      In a shortage the City may keep service for hospitals, nursing homes, clinics, schools,
+      government and fire. A required cut to this customer "may equal, and shall not exceed, any
+      then-current percentage reduction required for indoor residential water use".
+  - id: SHORTAGE-PRIORITY
+    tag: "[verified]"
+    section: "Section 5(a)"
+    page: 4
+    value: >-
+      Public health comes first: residential users, public buildings and health care "shall take
+      precedent". Under any shortage ordinance the Project gets a class with "no lower priority for
+      Water usage than indoor residential uses". Residential and commercial irrigation is expected
+      to be curtailed before industrial users such as the Customer.
+  - id: ALLOCATION-REVIEW
+    tag: "[verified]"
+    section: "Section 3(a)"
+    page: 3
+    value: >-
+      On either party's request, at least every five years, against actual usage and growth plans.
+      A change needs mutual agreement and an amendment.
+  - id: ADDITIONAL-TIERS
+    tag: "[verified]"
+    section: "Section 10"
+    page: 7
+    value: >-
+      The Customer "anticipates that it may develop the Property in a manner that would require
+      additional Tiers". The City agrees to serve them "in the same amounts per Tier", on 180 days'
+      notice; where the systems need work first, the parties negotiate and the Customer pays. So
+      2.0 MGD is not a cap on what the campus may later ask for.
+  - id: RATES
+    tag: "[verified]"
+    section: "Section 6(a), 6(e)"
+    page: "5-6"
+    value: >-
+      Rates "no higher than the lowest applicable" rate then charged. The Customer pays only for
+      water used and wastewater discharged, and no fee not listed in Exhibit E. No charge attaches
+      to capacity held and not used.
+  - id: REDUNDANT-SOURCES
+    tag: "[verified]"
+    section: "Section 4(a)-(b)"
+    page: "3-4"
+    value: >-
+      The Customer may, but need not, build backup water sources (rainwater, on-site storage), its
+      own treatment, and reuse of discharge water. The City will not object.
+  - id: USAGE-CONFIDENTIAL
+    tag: "[verified]"
+    section: "Section 12(l)"
+    page: "10-11"
+    value: >-
+      "data and information related to Customer's actual or projected consumption or usage" of the
+      reservations "shall be deemed Confidential Business Information". The City must redact it,
+      tell the Customer of a records request within two business days, and hold the records until
+      the Customer has had at least ten business days to act. The Customer bears the cost of any
+      suit to block release.
+    limit: >-
+      [verified] "Nothing in this Agreement shall be construed to conflict with the public record
+      laws of the State of Ohio" (p11). Whether metered use is a public record under R.C. 149.43 is
+      a question of law this record does not answer.
+  - id: EFFLUENT-LIMITS
+    tag: "[verified]"
+    section: "Exhibit D"
+    page: 26
+    unit: mg/L
+    limits:
+      arsenic: 2.5
+      cadmium: 1.5
+      chromium_total: 38.2
+      chromium_hexavalent: 6.0
+      copper: 50.2
+      cyanide_total: 14.8
+      cyanide_free: 11.9
+      lead: 14.4
+      mercury: 0.023
+      molybdenum: 10.0
+      nickel: 31.4
+      selenium: 2.7
+      silver: 1.2
+      zinc: 32.2
+
+infrastructure_cost:
+  tag: "[verified]"
+  section: "Exhibit C, Table 1, \"Infrastructure Cost to be Funded by Customer\""
+  pages: [21, 22]
+  rows:
+    - {tier: I, scope: "1, Washington Road", delivery: "Q3 2026", soft_usd: 386300, construction_usd: 2200000}
+    - {tier: II, scope: "1, Stillwell Road", delivery: "Q3 2027", soft_usd: 927035, construction_usd: 5888883}
+    - {tier: II, scope: "2, Farrington Road", delivery: "Q3 2027", soft_usd: 409358, construction_usd: 2333310}
+    - {tier: II, scope: "3, Washington Road (Tier II)", delivery: "Q3 2027", soft_usd: 323003, construction_usd: 1777760}
+    - {tier: II, scope: "4, Drake Road", delivery: "Q3 2027", soft_usd: 349840, construction_usd: 2000000}
+    - {tier: II, scope: "5, storage at Farrington Road", delivery: "Q3 2029", soft_usd: 1713000, construction_usd: 12600000}
+    - {tier: II, scope: "6, conveyance", delivery: "Q3 2027", soft_usd: 1308600, construction_usd: 8400000}
+    - {tier: II, scope: "7, wastewater, Drake Road", delivery: "Q3 2027", soft_usd: 744680, construction_usd: 4800000}
+    - {tier: II, scope: "8, wastewater, Washington Road", delivery: "Q3 2028", soft_usd: 709680, construction_usd: 4500000}
+  total: {soft_usd: 6871496, construction_usd: 44499953}
+  checks:
+    - "[inference] Both columns sum exactly to the printed totals; together they are $51,371,449."
+    - >-
+      [verified] Both totals are the ones the TIF Agreement's Exhibit C carries as the Company's
+      water and wastewater rows, which cite this table.
+    - >-
+      [verified] Table 1 delivers the storage tank in Q3 2029, a year after the Q3 2028 completion
+      date the same exhibit gives for Tier II. The exhibit does not explain it.
+  escrow: >-
+    [verified] An escrow account within 90 days of execution, then a $6,871,496 deposit for soft
+    costs within 30 days of its opening. Soft costs may not exceed that sum without the Customer's
+    written approval. Each scope is built only on the Customer's Notice to Proceed (Addendum 1, p33).
+
+open_items:
+  - Metered water use and discharge, once service starts. Section 12(l) makes it contractually confidential.
+  - Any amendment to this agreement, or an engineering record that names the cooling equipment.
+  - Whether the escrow was opened and funded, and which scopes have a Notice to Proceed.
+  - Whether the 8.7 MGD plant can take 1.0 MGD more without a permit change (lead WWTP-WLA).

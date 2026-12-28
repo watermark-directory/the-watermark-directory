@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
@@ -62,6 +63,7 @@ from watermark.models import (
     PlanExtraction,
     PretreatmentAnnualReport,
     PretreatmentExtraction,
+    Producer,
     ProgressReportExtraction,
     SectionSubtotals,
     SitePlan,
@@ -95,6 +97,47 @@ def _read_page(
     finally:
         if owns_pdf:
             pdf.close()
+
+
+class UnrecordedProducerError(RuntimeError):
+    """Raised when an extraction with no recorded producer is about to be written (#2469)."""
+
+
+def _producer(extractor: object) -> Producer | None:
+    """What just produced a read: the model the extractor asked for, and today's date (UTC).
+
+    Called AFTER the extractor returns, so ``response_model`` is the id that call's response
+    named. ``None`` when the extractor names no model at all — a stand-in injected by a test,
+    or a caller's own object. Nothing is filled in from ``Settings`` in that case: the pinned
+    default is what *would* have been asked for, not a record of what was, and an extraction
+    that says nothing is refused at the write (:func:`_require_producer`) rather than given a
+    producer it did not have.
+    """
+    model = getattr(extractor, "model", None)
+    if not isinstance(model, str) or not model:
+        return None
+    named = getattr(extractor, "response_model", None)
+    return Producer(
+        model=model,
+        response_model=named if isinstance(named, str) and named != model else None,
+        run_on=datetime.now(UTC).date(),
+    )
+
+
+def _require_producer(extraction: PageExtraction | DocExtraction) -> None:
+    """Refuse to write an extraction that does not say what produced it.
+
+    The committed corpus already holds extractions with no recorded producer, listed in
+    ``data/producer-unrecorded.yaml``. That list only shrinks. A new file joining it
+    is the state #2469 exists to end, so the write stops here instead of in CI.
+    """
+    if extraction.producer is None:
+        raise UnrecordedProducerError(
+            f"{extraction.doc_id}: this extraction records no producer (model id + run date), "
+            "so it will not be written. The extract stage records one whenever its extractor "
+            "names a model; an extractor that names none cannot produce a committed artifact. "
+            "Do not fill one in from the configured default."
+        )
 
 
 def extract_opc_page(
@@ -147,6 +190,7 @@ def extract_opc_page(
         dpi=dpi,
         estimate=estimate,
         source_text_excerpt=text[:600],
+        producer=_producer(extractor),
     )
     log.info(
         "extract.page.done",
@@ -248,6 +292,7 @@ def save_extraction(extraction: PageExtraction, *, settings: Settings | None = N
     :func:`_collection_dir`). Files with line items get a ``.detail.opc.yaml``
     suffix; subtotal-only ones get ``.opc.yaml``.
     """
+    _require_producer(extraction)
     settings = settings or get_settings()
     target = _collection_dir(extraction.source_path, settings)
     kind = "detail.opc" if extraction.estimate.has_line_items() else "opc"
@@ -866,6 +911,7 @@ def _extract_doc(
             # A raster source isn't rendered at a DPI — it's already an image (#703).
             "dpi": 0 if doc.is_image else dpi,
             "source_text_excerpt": text[:600],
+            "producer": _producer(extractor),
             spec.field: record,
         }
     )
@@ -1256,6 +1302,7 @@ def extract_plan(
         dpi=0,
         plan=plan,
         source_text_excerpt=content.label_text()[:600],
+        producer=_producer(extractor),
     )
     log.info(
         "extract.doc.done",
@@ -1888,6 +1935,7 @@ def save_doc_extraction(extraction: DocExtraction, *, settings: Settings | None 
     The artifact mirrors its source's collection (see :func:`_collection_dir`),
     named ``<stem>.<kind>.yaml``.
     """
+    _require_producer(extraction)
     settings = settings or get_settings()
     target = _collection_dir(extraction.source_path, settings)
     stem = Path(extraction.source_path).stem

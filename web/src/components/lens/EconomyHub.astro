@@ -1,4 +1,5 @@
 ---
+import { readerText } from "@watermark/core/readerText";
 /**
  * The **Economy** lens's hub body (#1915) — lifted verbatim out of the retired
  * `/network/<site>/economy/` index, whose route now 301s to `/lens/economy`.
@@ -13,6 +14,7 @@ import HubLede from "~/components/HubLede.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { EconomicBaseline } from "@watermark/core/feeds";
 import { buildGridBackdrop } from "@watermark/core/gridBackdrop";
+import { isSuppressed } from "@watermark/core/econBaseline";
 import { sectorEmployment, topSectors } from "@watermark/core/hubLede";
 import { facilityLoadAvailable, siteRouteOffered } from "@watermark/core/readiness";
 import { withBase, withSite } from "@watermark/core/site";
@@ -24,6 +26,10 @@ const eb = hasFeed("economics-baseline") ? loadFeed<EconomicBaseline>("economics
 const area = eb?.area_name ?? "the corridor";
 const jobs = sectorEmployment(eb);
 const sectorCount = eb?.latest.sectors?.length ?? 0;
+// A baseline whose sector sum is withheld (a QCEW disclosure-suppressed sector) is still a baseline:
+// state the published all-ownership total and say how much BLS withheld, never "not in the bundle".
+const withheldSectors = (eb?.latest.sectors ?? []).filter(isSuppressed).length;
+const countyJobs = eb?.latest.total_employment?.value ?? null;
 const num = (n: number): string => n.toLocaleString("en-US");
 
 // The lede (#1891): the section named its two baselines on cards and showed neither. A site
@@ -111,12 +117,12 @@ const related: { label: string; href: string; note: string }[] = [
   label="The ground, measured"
   absent={eb || grid
     ? null
-    : `${area} has neither a labor baseline nor a grid profile in its bundle yet, so this lens can't state what the deal would land on — and it won't state another county's. Both are connector-pulled from public series (BLS QCEW, US Census, EIA-861); they land the first time this site is exported with its FIPS and its serving utility resolved.`}
+    : `${area} has neither a labor baseline nor a grid profile in its bundle yet, so this page can't state what the deal would land on — and it won't state another county's. Both are connector-pulled from public series (BLS QCEW, US Census, EIA-861); they land the first time this site is exported with its FIPS and its serving utility resolved.`}
   cite={[
     eb && `Employment, pay, and location quotients: BLS QCEW + US Census, ${eb.latest.year}.`,
     // The DENOMINATOR's own citation (EIA-861), not `chain[0].cite` — a chain row's citation is
     // the document that identifies the utility, which on Lima is a paragraph of testimony.
-    utilityGwh && `Retail sales: ${utilityGwh.cite}.`,
+    utilityGwh && `Retail sales: ${readerText(utilityGwh.cite)}.`,
   ]
     .filter(Boolean)
     .join(" ")}
@@ -126,10 +132,28 @@ const related: { label: string; href: string; note: string }[] = [
   <p class="hublede-say">
     {jobs != null ? (
       <Fragment><span class="num">{num(Math.round(jobs))}</span> covered jobs across <span class="num">{sectorCount}</span> sectors in {area}</Fragment>
+    ) : eb ? (
+      <Fragment>
+        {countyJobs != null ? (
+          <Fragment><span class="num">{num(Math.round(countyJobs))}</span> covered jobs in {area} (all ownerships)</Fragment>
+        ) : (
+          <Fragment>{area}'s labor baseline states no covered-jobs total</Fragment>
+        )}
+        {withheldSectors > 0 && (
+          <Fragment>
+            {" "}— BLS withholds <span class="num">{withheldSectors}</span> of <span class="num">{sectorCount}</span>{" "}
+            private sectors to protect employers, so no sector-by-sector total is stated
+          </Fragment>
+        )}
+      </Fragment>
     ) : (
       <Fragment>{area}'s labor baseline is not in the bundle yet</Fragment>
     )}{grid && (
-      <Fragment>, on <strong>{grid.utilityName}</strong>'s wires inside {grid.baName}</Fragment>
+      grid.countyBenchmark ? (
+        <Fragment>, against <strong>{grid.utilityName}</strong> as the county-benchmark utility inside {grid.baName}</Fragment>
+      ) : (
+        <Fragment>, on <strong>{grid.utilityName}</strong>'s wires inside {grid.baName}</Fragment>
+      )
     )}. That's the denominator every megawatt and every job claim gets read against.
   </p>
   {
@@ -171,13 +195,13 @@ const related: { label: string; href: string; note: string }[] = [
   .econ-related {
     margin: 1rem 0 0;
     max-width: 52rem;
-    font-size: 0.79rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.6;
     color: var(--bosc-faint);
   }
   .econ-related-l {
     display: block;
-    font-size: 0.64rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     font-weight: 700;

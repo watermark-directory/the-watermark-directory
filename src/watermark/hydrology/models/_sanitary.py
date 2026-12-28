@@ -165,10 +165,13 @@ class SanitaryBasis(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     plants: list[SanitaryPlant]
-    campus_industrial: ProvenancedValue  # MGD, the BOSC FM-2 industrial discharge
+    campus_industrial: ProvenancedValue  # MGD, BOSC pump-station firm capacity (a ceiling)
     ii_remediation_musd: ProvenancedValue  # $M of documented I/I remediation
     decree_note: str = ""
     source_note: str = ""
+    # Who owns the collection system the decree binds — named in findings. From the file's own
+    # `collection_system`, else the site's county; never a hardcoded county.
+    collection_system: str = ""
 
     def plant(self, name: str) -> SanitaryPlant | None:
         return next((p for p in self.plants if p.plant == name), None)

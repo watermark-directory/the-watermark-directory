@@ -1,0 +1,41 @@
+meta:
+  subject: DERIVED 7Q10 at each USGS gauge registered on the xenia site profile
+  source: USGS NWIS daily discharge -> log-Pearson III (watermark.hydrology.lowflow_frequency); gauges
+    from SiteProfile.nwis_sites
+  discipline: 'DERIVED at-gauge statistics (source=derived), NOT cited regulatory 7Q10s and NOT screening
+    denominators: this file carries no receiving-water aliases and the basin screen never reads it. A
+    value here says what the river carries at the gauge. The regulator''s design low flow at a specific
+    outfall is permit-scoped and lives, cited, in ../low-flow-7q10.yaml. Never hand-edit; regenerate with
+    `watermark --site xenia derive-low-flows --site-gauges`.'
+  gaps: A gauge under `omitted` has no stated value, for the reason given there. The fit window is the
+    derivation's fixed 1980-2024 window, not the gauge's full period of record; station skew only (no
+    regional skew weighting); a gauge below a reservoir or a large outfall measures managed flow.
+  site: xenia
+  basin: little-miami
+gages:
+  '03240000':
+    seven_q10_cfs: 10.1
+    source: derived
+    gage_name: Little Miami River near Oldtown OH
+    period: 1980-01-01..2024-12-31
+    complete_years: 44
+    citation: LP3 7Q10 from USGS 03240000 (Little Miami River near Oldtown OH), 44 climatic years 1980-2024
+      (value AT THE GAUGE; not a cited regulatory 7Q10 and not bound to any outfall)
+    confidence: medium
+    basin_screen_key: Little Miami River near Oldtown
+  '03241500':
+    seven_q10_cfs: 2.16
+    source: derived
+    gage_name: Massies Creek at Wilberforce OH
+    period: 1980-01-01..2024-12-31
+    complete_years: 44
+    citation: LP3 7Q10 from USGS 03241500 (Massies Creek at Wilberforce OH), 44 climatic years 1980-2024
+      (value AT THE GAUGE; not a cited regulatory 7Q10 and not bound to any outfall)
+    confidence: medium
+omitted:
+  '03242050':
+    gage_name: Little Miami River near Spring Valley OH
+    period: 1980-01-01..1983-09-29
+    complete_years: 3
+    reason: 3 complete climatic years in the window, under the 20-year floor for a defensible LP3 7Q10
+      — no value is stated

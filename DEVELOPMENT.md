@@ -29,10 +29,23 @@ mise run export   # run watermark export → data/site/bundle/
 mise run dev -- … # run the watermark CLI
 ```
 
+`watermark export --offline --all` writes the **offline bundles** — a lean export of every
+registered site into the git-ignored `web/sites/<slug>/` tree the web gate reads. It sweeps in
+parallel — one process per site, `--jobs/-j` to change it (`0` = one per core capped at 8, the
+default; `1` = serial, which is the one to use under a profiler) — and takes a few seconds for
+the whole network. Results print in slug order either way. The tree is a build artifact: never
+commit it (`tests/test_offline_bundle.py` fails if one is tracked).
+
+**Read YAML through `watermark.yamlio.safe_load`, never `yaml.safe_load`.** It is the
+same safe loader backed by libyaml, about 8× faster, and parsing was 46 s of a 50 s Lima
+export before the switch. Ruff's `TID251` enforces it in `src/`; `tests/test_dev_loop_speed.py`
+guards it, along with the rule that importing `watermark.cli` must not load torch (import
+a heavy dependency inside the function that needs it, or every command pays for it).
+
 ### Frontend (Astro)
 
 ```bash
-mise run //web:check      # gate: Biome + Markdown + astro check + vitest + build + links
+mise run //web:check      # gate: Biome + Markdown + astro check + vitest + build + links (~25 s; steps run concurrently)
 mise run //web:dev        # astro dev server  → http://localhost:4321
 mise run //web:test       # vitest only
 mise run //web:lint       # biome ci
@@ -64,18 +77,59 @@ watermark catalog audit --apply  # apply inferred fields
 watermark catalog check          # gate — must pass before committing
 ```
 
+### The floor pull — unattended, into a pull request
+
+```bash
+watermark catalog floor --dry-run          # what would be pulled, for every site
+watermark catalog floor --site sidney      # pull one site's floor now
+watermark catalog floor                    # pull every site's
+```
+
+The floor is the four datasets keyed only by a site's county, state or utility number
+(`readiness.BACKDROP_FLOOR_FEEDS`): the economics baseline, consumer energy, the grid profile
+and the toxics inventory. They carry no curation and no overlay, so they are the ones safe to
+regenerate with nobody watching. [`floor-refresh.yml`](.github/workflows/floor-refresh.yml)
+runs the command on the 2nd of each month and opens a pull request with whatever changed
+(#2420). It never pushes to `main`.
+
+- **By the clock.** A dataset is pulled when the catalog says it is overdue, undated, or was
+  never pulled for that site. `--force` ignores the clock.
+- **A missing key is a skip, said out loud.** The economics baseline without
+  `WATERMARK_CENSUS_API_KEY` does not fail; it carries old figures forward and marks them
+  possibly stale. So a dataset whose key is absent is not run, and the report names it. The
+  workflow reads `WATERMARK_CENSUS_API_KEY` and `WATERMARK_EIA_API_KEY` from repository
+  secrets of the same names.
+- **A failure is loud.** Every site is attempted, the report lists each failure, and the
+  command exits 1. The workflow opens its pull request with what succeeded and then fails. A
+  pull that failed partway can have written some of its files, so the report sends the reader
+  to the diff for those datasets.
+- **Always from the default branch.** The workflow checks out the default branch even when a
+  manual run is started from another one, and refuses any change outside `data/reference/`
+  and the two catalog files, whether or not reference data changed.
+- **It does not advance a clock.** A pull rewrites data. It writes no `last_refreshed`.
+
 ### Staleness — a report, never a gate
 
 ```bash
 watermark corpus staleness          # which registers/watches have aged out of their cadence
-watermark corpus staleness --json   # the same reduction, machine-readable
-watermark corpus staleness -v       # include the current subjects
+watermark corpus staleness --json       # the same reduction, machine-readable
+watermark corpus staleness --markdown   # the same reduction, as an issue body
+watermark corpus staleness -v           # include the current subjects
 ```
 
 Once its arguments validate it exits 0 whatever it finds, on the `mise run yidam-vendor-status`
 precedent: the answer to "this register is 86 days old" is a human deciding whether the world
-moved, not a failed build. Nothing in CI consumes it and nothing should. (A bad `--kind` still
-fails the way any Typer misuse does — that is an invocation error, not a finding.)
+moved, not a failed build. Nothing in `ci.yml` consumes it and nothing should. (A bad `--kind`
+still fails the way any Typer misuse does — that is an invocation error, not a finding.)
+
+**It runs on a timer** (#2420). [`staleness-report.yml`](.github/workflows/staleness-report.yml)
+runs `--markdown` every Monday and rewrites one tracking issue, "Staleness report: what is
+overdue", with the result. It is its own workflow and adds no required check. An edited issue
+body notifies nobody, so the job also comments on the issue when something is overdue that was
+not on the previous run; that comment is how a person hears about it.
+
+It also lists the **catalog datasets on a schedule** that are overdue or carry no date, read
+through the catalog's own rule (`clock_standing`) and never re-derived.
 
 It measures every data-center register and standing watch on **three independently authored
 axes** — the date the file claims for itself, the last commit touching its path (`git log %aI`,
@@ -99,6 +153,23 @@ Two things it deliberately refuses to do. A **slug-scoped template** catalog ent
 no entry of their own — a template-only match resolves to `unknown`. And a watch's `next_check`
 **nested inside a thread** does not count: that is how `van-wert/water-watch.yaml` ran thirty days
 late against a trigger sitting on its first pull entry.
+
+### Producers: which model made an extraction
+
+```bash
+watermark corpus producers          # count committed extractions by the model each records
+watermark corpus producers --check  # exit 1 if they disagree with data/producer-unrecorded.yaml
+watermark corpus producers --json   # the same audit, machine-readable
+```
+
+Since #2469 the extract stage writes a `producer` block (model id + run date) on every
+extraction and refuses to save one without it. The 270 committed before that are listed in
+`data/producer-unrecorded.yaml`, with no model id attached to any. That list only shrinks and
+no command regenerates it. Unlike staleness this one has a `--check`, because its findings are
+not judgment calls: a new extraction with no producer, an entry whose file has since been
+re-run or removed, or a `producer` block that does not validate. `tests/test_producers.py`
+runs the same audit, so `mise run check` gates it. The re-run rule itself is in
+[`src/watermark/pipeline/CLAUDE.md`](src/watermark/pipeline/CLAUDE.md).
 
 ## CI
 
@@ -212,7 +283,8 @@ See [docs/onboarding.md](docs/onboarding.md) for the full runbook.
 
 ## Frontend
 
-The frontend is a self-contained Node project. It builds offline against the committed
-per-site bundles in `web/sites/` (no Python, no LFS, no API keys). See
+The frontend is a self-contained Node project. Its gate builds against the generated
+per-site bundles in `web/sites/` (`mise run //web:bundles`, which `//web:check` runs first —
+no source bytes, no API keys). See
 [web/README.md](web/README.md) for the Pages Functions (submit/ask/doc)
 local testing approach, the wrangler dev stack, and the Cloudflare deployment.

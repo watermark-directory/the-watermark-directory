@@ -1,18 +1,24 @@
 # Portsmouth / Scioto Co., OH — Data-Center Activity Register
 
-Discover-and-pin register for the Portsmouth watershed point (Ohio River below the Scioto
-confluence). Status **as of 2026-11-02** (#484). Tags are BOSC evidentiary discipline:
-`[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
+Discover-and-pin register for the Portsmouth watershed point (the Ohio River mainstem in Scioto
+County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-21** (#484, #2256). Tags
+are BOSC evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. Unlike most tracking-site registers, **this one rests
 partly on instruments the corpus already holds**: the Project Dazzler permit file under
-`data/documents/permits/dazzler-permits/` (extracted to `data/extracted/permits/dazzler-permits/`)
-and the Tilted Gate LLC SOS registration. Everything else is cited by URL. Nothing here is
+`data/documents/permits/dazzler-permits/` (extracted to `data/extracted/permits/dazzler-permits/`),
+the Tilted Gate LLC SOS registration, and Ohio EPA's final air permit-to-install P0140356
+(`data/extracted/oepa/portsmouth/P0140356.pti.yaml`). Everything else is cited by URL. Nothing here is
 fabricated; every figure is cited or marked `[open]`.
 
 **The finding is a permitted-in-progress campus with a Google contact on the filing, not a Google
 instrument.** The applicant on every permit document is Tilted Gate LLC. A Google email address
 appears on one of them. No instrument the corpus holds names Google as owner, tenant or party.
+
+**Open questions live on the leads board** (`data/site/portsmouth/leads.yaml`, #2256): the end
+user, the permit addressee, the deeds' contents, cooling, water source, interconnection, the
+stormwater NOV, which parcels carry which halls, why the roll and the recorder disagree, and the
+abatement terms. Each is a question, not a finding.
 
 ## Disambiguation guardrail — run first, always
 
@@ -32,6 +38,14 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
   shares the registered agent (CSC), the organizer (Michael Montfort) and the engineer (EMH&T) with
   the Lima-side entities (`docs/DOSSIER.md` §8). A shared fingerprint is an `[inference]` about the
   network; it does not move any Lima claim, and no Lima claim moves it.
+- **Not every Google–AEP Ohio filing is Dazzler.** RTO Insider (2026-11-24) reports a Google /
+  Ohio Power filing for 24 MW and ~$10M of transmission upgrades; it concerns a Google "CLB"
+  expansion and never mentions Franklin Furnace. It does not attach here.
+- **The site is above the Scioto confluence, not below it.** HUC8 05090103 (Little
+  Scioto–Tygarts) drains straight to the Ohio mainstem upstream of Portsmouth `[verified]`
+  (`4081890.epa.yaml`, `4081896.epa.yaml`). Scioto River gages and the Scioto basin screen say
+  nothing about this reach, so the site screens its own unit's inventory
+  (`little-scioto-tygarts`, #2256), which has no registered gage yet.
 
 ## 1 — Tilted Gate LLC / "Project Dazzler" (Green Twp, Scioto Co.)
 
@@ -47,26 +61,99 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 - **Google link:** the Ohio EPA 401 application lists the applicant contact as "Randy Barrera
   (`randybarrera@google.com`), DC Project Lead" `[verified]` (`4081890.epa.yaml`). That Google is
   the end user is an `[inference]` from that address. Press names Google outright `[reference]`.
-- **Power / MW:** `[open]`. No filing in the corpus states a load.
+- **Construction under way:** Green Township Fire Department says night operations began
+  2026-12-13, with Holder Construction as general contractor `[reference]` (Scioto Valley
+  Guardian relaying the department's post). Residents raised dust, truck traffic, noise and
+  lighting at an early-November commissioners' meeting `[reference]` (Herald-Dispatch).
+- **Power:** the footprint lies in **AEP Ohio** territory (Ohio Power Co, EIA-861 #14006, PJM AEP
+  zone) — the PUCO Electric Service Areas layer returns AEP Ohio and no co-op at
+  38.6067,−82.8392 `[verified]` (queried 2026-12-17). The developer says AEP is building a
+  substation alongside the campus `[reference]` (projectdazzler.com). **Interconnection MW
+  `[open]`**: no PUCO, OPSB or PJM filing for this site was found; tracker estimates of 100–450 MW
+  carry no source and are not used.
+- **Backup generation (the sizing evidence):** Ohio EPA final air PTI **P0140356** (facility
+  0773000253), issued 2026-11-17 to Tilted Gate LLC, permits **197 emergency diesel generators** —
+  186 × 2,750 eKW, 6 × 1,750 eKW, 5 × 1,000 eKW — and **32 cooling towers** `[verified]`
+  (`P0140356.pti.yaml`, read off the page images). Ohio EPA's Response to Comments says the
+  application covers "a potential full buildout of the campus, including all four data center
+  buildings": DC1 and DC2 are "the first two planned data center halls", east of Gallia Pike and
+  "expected to be air-cooled"; DC3 and DC4, west of Gallia Pike, are "entirely speculative at this
+  time and may be water-cooled if constructed" `[verified]` as the regulator's account. The 94
+  generators carrying DC1/DC2 equipment IDs total 258.5 MW and all 197 total 527.0 MW
+  `[inference]` (arithmetic; no total is stated). The profile's IT load, **~228 MW (207–248)**, is
+  an `[inference]` at the network's N+1 ratios over the DC1/DC2 basis; the redundancy
+  configuration is not on the record, and a 2N fleet would roughly halve it. Diesel storage is
+  1,156,000 gal `[verified]` (Response 20).
+
+### Land and ownership
+
+- **The holding:** 26 parcels stand in Tilted Gate LLC's name on the Scioto County auditor's roll,
+  712.9 ac planar, all in Green Township `[verified]`
+  (`data/reference/portsmouth/parcel-assemblage.geojson`). The Dazzler stormwater application's
+  own site coordinate lies inside it.
+- **The grantors:** the Recorder's index names Virginia Holding Corporation (deed 956/51, 25 pp)
+  and Norfolk Railway Company (956/75, 23 pp). Both deeds are dated 2025-12-30, were recorded
+  2026-01-29, and recite $1.00 consideration on the index `[verified]` as index entries
+  (`data/extracted/portsmouth/land-assembly.yaml`). The roll carries $99,430,875 on conveyance 71
+  and $8,899,000 on conveyance 72. Conveyance 72 prints no deed reference, so its match to the
+  Norfolk deed is provisional `[inference]`. **The index's $1.00 recited consideration is not
+  comparable to either roll amount**, and none of the three is the price until the deeds and
+  conveyance-fee statements are read. Seven other deeds, from individuals and New Steel International, bring smaller parcels
+  in.
+- **The roll and the index disagree:** on 2026-12-21 the Recorder's index showed deeds to Tilted
+  Gate for seven parcel IDs that the roll did not carry in its name `[verified]`. Why (a roll
+  lag, a later conveyance out, or a renumbering) is `[open]`, so the committed geometry is not
+  shown to be either a floor or the whole holding.
+- **Contractor of record:** a Notice of Commencement (2026R-4783, recorded 2026-08-03) names Holder
+  Construction Group LLC `[verified]` as an index entry. That corroborates the fire department's
+  account below.
+- **Whose campus:** the Recorder's index returned no entries for Google, Dazzler or Mikhail
+  Yakhnitskiy on a party-name search on 2026-12-21. No other county record was searched for
+  them. Whether Virginia Holding Corporation is a Norfolk Southern affiliate is `[open]`.
 
 ### Financial / tax instruments
 
-- **Abatement:** Scioto County commissioners approved a 75% / 15-year abatement with a $500k/yr
-  PILOT on 2026-01-22 `[reference]` (WSAZ). The CRA agreement and the commissioners' resolution
-  are `[open]`, not yet pulled.
-- **Litigation:** a suit alleges the CRA was created in an improper executive session
-  `[reference]`. Court, case number and status are `[open]`.
+- **Abatement:** Scioto County commissioners approved a CRA abatement on 2026-01-22 `[reference]`.
+  The terms conflict between secondary sources, so neither is preferred until the resolution is
+  read:
+
+  | source | terms | tag |
+  |---|---|---|
+  | WSAZ, 2026-01-22; Portsmouth Daily Times, 2026-08-29 | 75% on new improvements, 15 years, PILOT starting at $500k/yr | `[reference]` |
+  | Scioto County Daily News (commissioners quoted) | Google's flat-75% request **not** approved; PILOT "closer to a 50% effective rate"; land fully taxable; 3–0 vote; Google named as counterparty | `[reference]` |
+
+  The CRA agreement, the resolution number and whether Tilted Gate LLC is the signatory are
+  `[open]`.
+- **Litigation:** an Open Meetings Act suit, Patrick McDavid (Green Township resident) v. Scioto
+  County Board of Commissioners, Scioto County Common Pleas (Judge Mark Kuhn), e-filed
+  2026-02-18, alleges the CRA was created in improper executive sessions; a commissioner said a
+  loss could vacate the CRA `[reference]` (Portsmouth Daily Times, 2026-02-20 and 2026-02-23;
+  plaintiff's counsel spelled both "Curt" and "Kurt" Hartman). Case number, ruling and status
+  are `[open]` — the Common Pleas docket has not been searched.
 
 ### Water / hydrology hook
 
 - **Max withdrawal / consumption:** `[open]`. No figure is disclosed in the filings held.
-- **Water source:** `[open]`.
+- **Water source:** `[open]`. Commissioners say Google is considering full air-cooling, which
+  could drop the on-site water and wastewater plant it had considered; a county
+  sanitary-engineer capacity study tied to the Wheelersburg sewer system is under way, with
+  Google paying $255,814.53 of county costs to date `[reference]` (Scioto County Daily News,
+  undated, ~mid-October 2026). No supplier is named.
+- **Source-water proximity:** the Ohio EPA Isolated Wetland Permit is reported to note possible
+  effects on Portsmouth drinking-water wells and to lie ~0.4 mi from the Scioto Water Inc. Sugar
+  Camp source-protection area `[reference]` (Free Press, quoting the permit).
 - **Wastewater:** `[open]`. Whether the campus would discharge to Portsmouth's Lawson Run WWTP
   (NPDES 0PD00013, 6.5 MGD average design flow, Ohio River —
   `data/extracted/oepa/portsmouth/0PD00013.npdes.yaml`) is not stated anywhere; that plant is
   context, not the campus's path.
 - **Stormwater:** an NPDES construction general permit was "to be submitted 04/03/2026" per the
-  401 form `[verified]` (`4081890.epa.yaml`). Coverage itself is `[open]`.
+  401 form `[verified]` (`4081890.epa.yaml`). Ohio EPA's air permit states the Division of Surface
+  Water issued "a construction stormwater general permit (0GC04936*AG, issued June 10, 2026)"
+  `[verified]` as Ohio EPA's statement (P0140356, Responses 25–26). The eDocument portal indexes
+  three construction-stormwater coverages, "PROJECT DAZZLER MASS EXCAVATION PART 1 / 2 / 3"
+  (0GC04936, 0GC05003, 0GC05133), and a **Notice of Violation dated 2026-08-26** under Part 1 with
+  a response ("ROV or RTC") dated 2026-11-09 `[reference]` — portal index rows only; none of
+  those documents is read here.
 - **Aquatic resources:** USACE Huntington District's JD letter (2026-02-05, LRH-2025-00939-OHR)
   found 23.18 ac of 6 wetlands, 14,306 lf of 8 streams and a 6.52-ac open-water marina potentially
   jurisdictional `[verified]` (`4081903.epa.yaml`). The individual 404 public notice proposes fill
@@ -78,30 +165,95 @@ appears on one of them. No instrument the corpus holds names Google as owner, te
 
 `[open]`. With no disclosed draw, no screen against the Ohio River mainstem is run.
 
-### Regulatory record (status as of 2026-11-02)
+### Regulatory record (status as of 2026-12-17)
 
-- USACE §404 individual permit (LRH-2025-00939-OHR): public notice issued; **decision `[open]`**.
-- Ohio EPA 401 WQC + Level 3 Isolated Wetland Permit: applications filed (pre-application
-  2025-12-05; IWP 2026-02-13; 401 2026-04-14) `[verified]`; **decisions `[open]`**. An Ohio EPA
-  public hearing around 2026-05-07 is reported `[reference]`; the hearing notice is `[open]`.
-- Air PTI for emergency generators: `[open]` — none found.
+- USACE §404 individual permit (LRH-2025-00939-OHR): public notice issued, comments closed
+  2026-05-14 `[verified]` (`4081910.epa.yaml`; that extraction covers the original notice only).
+  A **revised** notice, LRH-2025-00939-OHR-rev, dated 2026-09-02 with comments to 2026-09-17,
+  names Timothy Chadwick of Tilted Gate LLC as applicant and adds a barge spudded at about
+  38.602451, −82.849234 on the right descending bank to offload construction materials
+  (limestone), with a jetty, ramp and conveyor, to the Wetland P fill `[reference]` — from a
+  third-party-hosted copy (Circle of Blue,
+  <https://www.circleofblue.org/wp-content/uploads/2026/09/MOD-Public-Notice_LRH-2025-00939-OHR-rev.pdf>),
+  not yet read in full or matched against the Corps' own publication. **Decision `[open]`.**
+- Ohio EPA applications filed (pre-application 2025-12-05; IWP 2026-02-13; 401 2026-04-14)
+  `[verified]`.
+  - **Isolated Wetland Permit No. 262431W**, reported issued 2026-06-10, authorizing 23.91 ac of
+    wetland impact with $3,906,680 in mitigation payments `[reference]` (Free Press, quoting the
+    permit — URL under Sources). It is a state permit for non-federal wetlands, so its acreage is
+    not comparable to the 3.12 ac in the federal notice.
+  - **§401 certification:** Ohio EPA states that the isolated wetland permit (262431W) and the
+    "Section 401 Water Quality Certification (252253A1)" were "both issued June 10, 2026"
+    `[verified]` as Ohio EPA's statement in the air permit (P0140356, Responses 25–26). The
+    certification's conditions are `[open]` until the instrument itself is read; the portal
+    indexes 401 records under DSW401252253A1 dated 2026-06-10 and later. Whether the barge
+    revision needed further state action is `[open]` (aggregator summary only).
+  - The public hearing is dated 2026-05-06 at Green Local Schools by the Free Press and around
+    2026-05-07 elsewhere `[reference]`; the hearing notice is `[open]`.
+- **Air PTI P0140356 — FINAL, issued 2026-11-17** `[verified]` (`P0140356.pti.yaml`). Draft
+  noticed 2026-08-14, hearing 2026-09-16, comments closed 2026-09-18. Synthetic minor for NSR:
+  NOx 225.70 / CO 126.20 tpy (federally enforceable) and PM10/PM2.5 7.60 tpy (state-only), by an
+  hours formula over all 197 engines; Title V major per Ohio EPA's write-up. Administered by the
+  Portsmouth Local Air Agency. The final cover letter is addressed to "Mikhail Yakhnitskiy,
+  Tilted Gate LLC, intersection of Morse Rd and Beech Rd SW, New Albany" — who that is and whose
+  site is at that address are `[open]`. The application's named contact and trade-secret
+  correspondent is Michael Montfort, at a Washington DC address with a `wsgr.com` email `[verified]`
+  (`data/documents/oepa/portsmouth/air/edoc-4087153.pdf`). Appeal
+  to ERAC `[open]`.
 
 ## Instruments to pull (priority order)
 
-1. **USACE LRH-2025-00939-OHR decision** and the **Ohio EPA 401 / IWP decisions** — whether the
-   fill is authorized.
-2. **Scioto County CRA agreement and the 2026-01-22 commissioners' resolution** — the abatement
-   terms, and the counterparty's name.
-3. **The CRA lawsuit docket** — court, number, status.
-4. **Recorder / auditor** — deed(s) into Tilted Gate LLC for the 792-ac assembly.
-5. **Ohio EPA air PTI search** for the Franklin Furnace address.
+1. **Ohio EPA eDocs: IWP 262431W and the §401 certification** — read the instruments the press
+   quotes, and get the 401 ID. Then the **USACE decision** on LRH-2025-00939-OHR(-rev) and the
+   revised notice itself.
+2. **Scioto County CRA agreement and the 2026-01-22 resolution** — settles the 75% vs ~50%
+   conflict and names the signatory.
+3. **Scioto County Common Pleas docket, McDavid v. Board of Commissioners** — case number,
+   status.
+4. ~~**Air PTI**~~ — pulled 2026-12-21: P0140356, final 2026-11-17 (see Regulatory record).
+   Next on the same portal: the **2026-08-26 NOV** under CGP 0GC04936 and its response, and the
+   401 / IWP instruments themselves.
+5. ~~**Recorder / auditor**~~ — index read 2026-12-21 (see Land and ownership). Next: the deed
+   **images** for 956/51 and 956/75 (a paid download), and the Notice of Commencement's plat
+   (2026R-4783).
+6. **AEP / PJM** — the substation the developer describes, and any TEAC need near Franklin
+   Furnace or Wheelersburg; that would state the load.
 
 ## Sources
 
+- `data/extracted/oepa/portsmouth/P0140356.pti.yaml` — Ohio EPA final air PTI P0140356 (sources
+  under `data/documents/oepa/portsmouth/air/`) `[verified]`.
 - `data/extracted/permits/dazzler-permits/` — ten extractions of the Project Dazzler 404 / 401 /
   JD / mitigation file (sources under `data/documents/permits/dazzler-permits/`).
+- `data/extracted/portsmouth/land-assembly.yaml` — the Recorder's index against the auditor's
+  roll `[verified]` as index entries; no deed image read.
+- `data/reference/portsmouth/parcel-assemblage.geojson` — the 26-parcel holding from Scioto
+  County's CAMA layer `[verified]`.
 - `data/extracted/permits/sos-tilted-gate-llc-2025-09-29.sos.yaml` — Ohio SOS foreign-LLC
   registration.
 - `docs/DOSSIER.md` §8 — the Tilted Gate thread.
 - <https://www.wsaz.com/2026/01/22/googles-request-tax-abatement-proposed-data-center-approved> —
   abatement approval `[reference]`.
+- <https://tims.dot.state.oh.us/ags/rest/services/Boundaries/PUCO_Electric_Service_Areas/MapServer/0>
+  — PUCO electric service areas (queried at the footprint, 2026-12-17) `[verified]`.
+- <https://sciotocountydailynews.com/scioto-county-commissioners-vote-yes-and-google-is-behind-the-franklin-furnace-data-center-campus>
+  — abatement terms as the commissioners describe them `[reference]`.
+- <https://sciotocountydailynews.com/big-changes-in-googles-data-center-water-plans> — air-cooling
+  and the Wheelersburg sewer study `[reference]`.
+- <https://www.portsmouth-dailytimes.com/news/scioto-county-resident-sues-commissioners/article_dc29bbe4-22d3-41d8-90f3-4e1f2a7349c0.html>
+  and
+  <https://www.portsmouth-dailytimes.com/news/attorney-for-plaintiff-comments-on-open-meetings-act-lawsuit/article_a7ac5dd7-b09a-46b1-8ff7-e3b83d9f1ef8.html>
+  — the Open Meetings Act suit `[reference]`.
+- <https://www.yahoo.com/news/us/articles/public-meeting-set-tilted-gate-184700270.html> —
+  Portsmouth Daily Times on the air PTI and abatement terms `[reference]`.
+- <https://freepress.org/article/ohio-epa-approved-google-s-wetland-destruction-permit-over-community-never-stopped-saying>
+  — IWP 262431W, as quoted `[reference]`.
+- <https://www.circleofblue.org/wp-content/uploads/2026/09/MOD-Public-Notice_LRH-2025-00939-OHR-rev.pdf>
+  — the revised USACE notice, third-party-hosted copy `[reference]`.
+- <https://sciotovalleyguardian.com/2026/12/13/green-township-fire-warns-of-night-construction-traffic-at-google-data-center-site/>
+  — night construction, Holder Construction `[reference]`.
+- <https://www.herald-dispatch.com/news/ohio_news/franklin-furnace-residents-raise-google-data-center-concerns-at-scioto-commission-meeting/article_42436ee4-3502-41c2-a699-fcab7e26d67e.html>
+  — residents' concerns `[reference]`.
+- <https://www.rtoinsider.com/152230-google-proposes-to-pay-100m-for-atts-in-aep-ohio-project/> —
+  the Google "CLB" filing, **not** this site.
+- <https://www.projectdazzler.com/> — the developer's own site `[reference]`.

@@ -1,0 +1,69 @@
+meta:
+  collection: documents/toledo
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-18T19:55:26+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 11
+    bytes: 14823673
+    distinct_addresses: 11
+artifacts:
+- rel: documents/toledo/oregon/3rd-Amendment-City-OEDF-Executed.pdf
+  sha256: b7ff718f0c0b76353d7004f7489eb06fa93d3a3d2219028810db9c8adb2abc6d
+  bytes: 1736589
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/Capacity-Letter-re-East-of-Wynn-Road-8.27.2026.pdf
+  sha256: 22b8f6ec2855b52e809392f473d0d29f813f259c5e5b2185db75a58c1bbb6759
+  bytes: 199726
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/Capacity-QA-Letter-Feb-27-2026.pdf
+  sha256: 9c84d3fd9da8b9da1dd9458ff736ba65102d08376ea209fff6dbca9ed74bdca9
+  bytes: 1693056
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/City-of-Oregon-Counter-Term-Sheet.pdf
+  sha256: 60fa9d36cd4bad5eda5af631f9bc0af78024ba0235d1a5c6ac5d06e04a684f09
+  bytes: 472494
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/FULLY-EXEXCUTED-PSA_Capacity_Final_w-Exhibits_202411148.pdf
+  sha256: 006bc7b863860abd1e39ad3699ef751536179428b6bc898406d485431cd70d25
+  bytes: 3872489
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/First_Amendment_Fully_Executed.pdf
+  sha256: 4e0ffc847e4ea41610376979df8d00bdc7d2a2b05065758d81a65f306869ab0e
+  bytes: 464942
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/Industry-of-Oregon-Northwest-Area.pdf
+  sha256: ffdd5ac928b2f761a36d0f6af62c24a4f44dc7f1f01f4924ab5bd9251036e9f3
+  bytes: 285081
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/Power-QA-9.9.2026.pdf
+  sha256: 6057972f276aaeccd56242d4838548d1b27ea46b71fabb3a691e94641674d82b
+  bytes: 1253529
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/Second-Amendment-Fully-Executed.pdf
+  sha256: fa51dd143837d15e6c25ade804cbeb488518bbeea80b9c0075cdaadca7ea67bd
+  bytes: 451200
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/Vantage-Presentation.pdf
+  sha256: ddd4ec361e45f824ff66ab90ddd5134d0e074dc9a8d4b0862a95f085cf43430c
+  bytes: 4006368
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/toledo/oregon/Vantage-Term-Sheet.pdf
+  sha256: 01c525979bfddb8ef60ab5b5e4786e343a7a8670192676495954946453fc9335
+  bytes: 388199
+  media_type: application/pdf
+  redistributable: true

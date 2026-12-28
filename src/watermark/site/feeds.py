@@ -26,7 +26,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field, model_validator
 
 from watermark.provenance import Confidence as Confidence
 from watermark.provenance import EvidenceRegister, source_is_verified
@@ -655,7 +655,9 @@ from watermark.sites import (
 #     345 kV line is permitted when the case is pending.
 #   * `tariffs` — a filed retail electric tariff sheet read verbatim at sheet-and-page level (a
 #     Schedule DCT, a Rate GT territory definition). It is neither an authorization nor an award:
-#     it is the price and the conditions a utility has on file for a class of load.
+#     it is the price and the conditions a utility has on file for a class of load. Also a
+#     commission's order approving one customer's contract terms under the rate statutes (#1451),
+#     or setting a utility's general rates, water included (#1454).
 #   * `agreements` — an executed instrument between a public body and a private party: a mutual
 #     NDA, a roadwork development agreement, an intergovernmental wastewater treatment agreement, a
 #     statutory Community Reinvestment Area agreement. `finance` (`award:`) is a grant or contract
@@ -779,7 +781,193 @@ from watermark.sites import (
 #   `authorization_windows` (every backup-generation window, as a set), `other_orders`, the
 #   statutory window beside the order window, and `uncaptured_extensions`. Additive for feed
 #   READERS; a pre-2.9 schema rejects the new keys — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.9.0"
+# 2.10.0: the `economics-baseline` feed stops publishing disclosure-suppressed QCEW cells as
+#   measured zeros (found in review of #2248). BLS withholds a cell that would identify an
+#   employer (`disclosure_code = N`) and writes `0` into its employment, wage and LQ columns; the
+#   connector read those by name and committed them as "0 jobs, LQ 0.0" with connector
+#   provenance — Pike County's 2024 mix carried ten such sectors. Each `latest.sectors[]` and
+#   `latest.government[]` row gains `suppressed: bool`, and `annual_avg_employment` widens to
+#   nullable: a suppressed row carries establishments (still published) and NO employment / pay /
+#   LQ, which the model enforces both ways. Additive for feed READERS of the new key, but a
+#   pre-2.10 economics-baseline.schema.json rejects the null employment — MINOR, schema refresh
+#   required.
+# 2.11.0: a `timeline` row can locate the record it rests on. Every row's citation named only
+#   the extraction YAML, with `page`/`pages` null, while reading `verified: true` (found in
+#   review of #2293). For the wastewater-compliance genres (enforcement orders, agency
+#   inspections, progress reports) the row gains `source_doc_rel` — the catalogued source
+#   document, the `RecordItem.source_doc_rel` join — and its citation carries the 1-based
+#   `page`/`pages` the extraction's envelope declares. A pageless source (a native Word letter,
+#   `pages_read: []`) and every other category keep null locators: none is invented. Additive
+#   for feed READERS; a pre-2.11 timeline.schema.json rejects the new key — MINOR, schema
+#   refresh required.
+# 2.12.0: `FacilityItem.genset_rating_basis` gains a fourth grade, `draft_pending` — a
+#   per-engine rating stated on a DRAFT air permit whose final has not issued (Sidney's draft
+#   PTI P0141118). It is not `draft_only`: that grade means the issued permit REDACTS the rating
+#   (Lima), and every consumer renders it as a withheld record — a claim that is false where
+#   there is no issued permit yet. Additive for feed READERS that treat the grade as an open
+#   string; a pre-2.12 facility.schema.json rejects the new enum member — MINOR, schema refresh
+#   required.
+# 2.13.0: adds the `water-budget` object feed (#1363) — the reservoir-drawdown budget
+#   (`watermark.hydrology.models.SupplyBudgetProfile`). The volume axis has so far reached the
+#   site only as `hydrology-scenarios`' "N x the Ottawa 7Q10" figure, which is the worst-case
+#   bound: the supply is off-stream upground storage, so the governing frame is the draw on
+#   that storage. The feed carries the supply system (`[reference]` — reservoirs, capacities,
+#   source rivers, plant capacity), the storage split by source river, the `WaterBudget`
+#   (`[inference]` — campus makeup and its share of gross demand, consumptive vs returned,
+#   drought-reserve days baseline -> buildout, the annual refill burden) and, when its storage
+#   total agrees with the supply system's, the sequent-peak `RefillAdequacy`. Gated on the
+#   supply file's own `meta.site`, and withheld for a site whose cooling basis is bracketed —
+#   so a peer never inherits another city's reservoirs. MINOR — one additive feed, fully
+#   back-compatible (a pre-2.13 bundle simply has no budget to render).
+# 2.14.0: the `grid` feed's `ServingUtility` gains `county_benchmark` — true when the EIA-861
+#   utility is the county's BENCHMARK, not the disclosed campus's own retail utility
+#   (`SiteProfile.serving_utility_is_county_benchmark`). Springfield is the first: DP&L #4922 is
+#   the Clark County benchmark while the 5C CMH01 campus connects through ATSI's Benjamin
+#   Substation tap (retail utility Ohio Edison, [inference]). Readers label the utility and the
+#   campus `share_of_utility_pct` as a share of the benchmark instead of the campus's supplier.
+#   Omitted from the dump when false, so no other site's feed bytes change. Additive for feed
+#   READERS; a pre-2.14 grid.schema.json (additionalProperties: false) rejects the key — MINOR,
+#   schema refresh required.
+# 2.15.0: an `impact-study` row gains `modules` — the LOCAL assessments attached to its chapter
+#   (`watermark.site.study_modules`). A local assessment is a class of screen that only some
+#   sites can carry (Lima's reservoir drawdown is the first), so it exists at a site only when
+#   a committed, cited record puts its subject there: no such record, no module, and the study
+#   stays silent instead of printing a gap for a question that does not arise. Each module
+#   carries its own verdict (`data | partial | gap`), the record that triggers it, and the same
+#   stats / gaps / caveats grammar a chapter uses; it never moves its host chapter's verdict.
+#   Omitted from the dump when empty, so no other site's feed bytes change. Additive for feed
+#   READERS; a pre-2.15 impact-study.schema.json (additionalProperties: false) rejects the key
+#   — MINOR, schema refresh required.
+# 2.16.0: adds the `campus-floodzone` object feed (#2373 follow-up) — the site's OWN committed
+#   FEMA finding (`watermark.hydrology.floodplain.CampusFloodzoneFeed`): the Special Flood Hazard
+#   Area zones that intersect the recorded campus PARCELS (`in_parcels_zones`), those within
+#   `nearby_buffer_m` of them, the FIRM and citation, plus `source_path`, the committed file it
+#   was read from. A parcel intersection, never a building-footprint one. The impact study's
+#   `stormwater` chapter reads it as an optional feed (baseline context, the rule `discharge`
+#   already applies to `rsei`) and carries it as a cited caveat. MINOR — one additive feed; a
+#   pre-2.16 bundle simply has no finding to render.
+# 2.17.0: the `air-dispersion` feed's `any_naaqs_exceeded` widens to `bool | null`, the rule the
+#   `air-scenarios` cap check has obeyed since 2.6. A row whose engine did not run (the AERMOD
+#   binary is absent in every committed export) holds no screens, and the old `false` there
+#   published "no standard exceeded" for a screen that never ran. `null` now means nothing was
+#   compared; `false` means at least one period was compared and none is over. Additive for feed
+#   READERS (no frontend code reads the field), but a pre-2.17 air-dispersion.schema.json rejects
+#   the null — MINOR, schema refresh required.
+# 2.18.0: an `air-dispersion` row can carry a result (the committed-run path). The export no
+#   longer calls the AERMOD engine — a concentration computed at export time exists only on a
+#   machine with the engine, and CI and production export without one, so no published row in the
+#   network ever held one. A row is now read from a COMMITTED RUN (`data/scenarios/air-dispersion/<site>/<pollutant>/`,
+#   written by `watermark air run`) and gains `run`: that run's manifest — the engine banner and
+#   binary hash, the hash of the deck it executed, the met pair's identity and how its surface
+#   characteristics were chosen, AERMOD's message summary, the date — plus `state` (`current` /
+#   `stale`) and `reasons`. A run whose deck no longer matches the one the current permit, fleet
+#   and profile generate is `stale`: the row keeps `run`, publishes no screens and reads
+#   `available: false`. `run` is null where no run is committed, and such a row's `note` now
+#   says that instead of "binary not located" (it no longer depends on the exporting machine).
+#   Three corrections ride along. (1) Per-period `exceeds_naaqs` is `bool | null` on both feeds'
+#   rows (`air-dispersion.screens[]`, `air-dispersion-field.periods[]`): null when there is no
+#   peak or no standard, never `false` beside a null peak. (2) The caveats of a row with no
+#   result describe the deck and open by saying nothing was run, instead of "each screened value
+#   is…" beside zero screens. (3) The fleet caveat tells units at the fleet's own permit rate
+#   (Portsmouth's P095-P186) from units rated separately. Additive for feed READERS of `run`; a
+#   pre-2.18 schema rejects the new key and the nulls — MINOR, schema refresh required.
+#   Each row also carries `standards` (the standard and statistic for every period that has one,
+#   run or no run), so a pollutant whose run is stale keeps its rows on the table with the peak
+#   withheld. `run.terrain` and the new `run.model_options` are AERMOD's own statement of what
+#   it ran (its plotfiles' MODELING OPTIONS USED line), never the deck's request;
+#   `run.warning_tally` lists its warnings by message code, and `run.plotfiles[].statistic` is
+#   each plotfile's own header.
+# 2.19.0: an `air-dispersion` row's `run` gains `parts`: how the committed run was executed.
+#   AERMOD is single-threaded, so `watermark air run` can run a deck as several executions at
+#   once, each over a subset of its receptors, and put the plotfile rows back in the order one
+#   execution writes them (`watermark.air.aermod.split`). The committed artifact is the same
+#   either way (the unsplit deck and one plotfile per period). `parts` is empty for one
+#   execution; otherwise it lists, per execution, its receptor count, the sha256 of the part deck
+#   it ran, of its own `aermod.out` and of each plotfile it wrote, and its own warning count. For
+#   such a run `run.output_sha256` is over the parts' `aermod.out` texts concatenated in part
+#   order, and `run.warnings` / `run.warning_tally` are the whole deck's as worked out from the
+#   parts' listings (a message every part repeats is counted as in the part that has most of it;
+#   an `RE`-pathway message, which one part holds, is summed). No value a reader renders moves.
+#   Additive for feed READERS; a pre-2.19 air-dispersion.schema.json rejects the new key — MINOR,
+#   schema refresh required.
+# 2.20.0: adds the `local-incentives` collection feed: what Ohio's CRA, enterprise zone and TIF
+#   registers say about each of a site's incentive instruments, one row per reviewed entry in
+#   `data/reference/odd-local-incentives/site-instruments.yaml` (`watermark.site.local_incentives`).
+#   A row carries the review status and the key it was matched on, the register's data date, the
+#   rate and term as listed, and every annual report as filed: tax paid and tax forgone under the
+#   source's own column names, a blank kept null. The impact study's `fiscal` chapter reads it, and
+#   can now reach `data`. A site with no reviewed entry ships no feed. MINOR: one additive feed; a
+#   pre-2.20 bundle has no register reading and its fiscal chapter reads as it did.
+# 2.21.0: a `local-incentives` row for a miss (`not_found`) gains what the miss rests on:
+#   `search_area`, `search_text`, `search_scope` and `search_county` as reviewed, plus
+#   `county_newest_date` (the latest date on any row the register holds for that county) and
+#   `instrument_adopted` (the date in the site's own register). All six are null on every other
+#   status. The fiscal chapter's sentence for a miss now says what was searched, and gives both
+#   dates where the county's newest row is the older. No verdict moves. Additive for feed READERS; a
+#   pre-2.21 local-incentives.schema.json rejects the new keys — MINOR, schema refresh required.
+# 2.22.0: `catalog[].observed.standing` (#2420) — where a dataset stands against its own clock:
+#   `current` (dated, inside its allowance), `overdue` (dated, past it), `undated` (on a schedule
+#   with no date to measure) or `uncheckable` (`on-demand` / `static`: on no schedule at all).
+#   `stale` is unchanged and equals `standing == "overdue"`. It exists because `stale: false`
+#   meant all of the other three, and the catalog pages rendered every one of them as "fresh":
+#   14 of 311 datasets could ever have read otherwise. `null` on a copy the site does not hold.
+#   Additive for feed readers; a pre-2.22 schema rejects the new key — MINOR, schema refresh
+#   required. A reader that finds no `standing` must show unknown, never fresh.
+# 2.23.0: `catalog[].last_changed` (#2420) — the date this site's own copy of a dataset last
+#   changed in the repository, from git (the newest commit over the site's files of it). Before
+#   it a site had no date of its own for any source: `last_refreshed` is one hand-typed value for
+#   the whole network and `observed.asof` is null on every row, because no committed dataset
+#   states its own date. It is a floor, not a check date (an identical re-pull leaves no commit),
+#   and it moves when a branch merges, like `corpus-index.updated`. `null` when git cannot say,
+#   including on a shallow clone, which is refused and not dated to HEAD.
+#   Also `catalog[].own`: whether the dataset is the site's own. It is false only on the
+#   reference build, which carries every site's rows for the network-global `/about/catalog`
+#   page; a per-site listing of "this site's sources" there had no way to leave out another
+#   site's parcel layer. Both additive for feed readers; a pre-2.23 schema rejects the new
+#   keys — MINOR, schema refresh required.
+# 2.24.0: the facility lifecycle does not end at `live` (#2418). `FacilityLifecycle` — the
+#   `status` of `facility[]`, `manifest.facility` and `network[].activity.facility_status` —
+#   gains `operating` (the disclosed build complete and in service; `live` now means in service
+#   in whole or in part) and three ENDED stages: `withdrawn`, `rejected`, `decommissioned`.
+#   `facility[].status_reached` / `status_citation` and `manifest.facility.status_reached` are
+#   set only on an ended stage: the furthest progress stage reached, and the citation for the
+#   ending. No committed profile uses a new stage yet, so no exported value changes.
+#   An ended data center is not a campus: `network[].activity.it_load_mw` is null for it while
+#   `has_disclosed_facility` stays true and `facility_status` carries the ended stage.
+#   A reader that switches on `status` must handle the four new members; one that floors an
+#   unrecognized stage to `investigation` would show a rejected project as never disclosed.
+#   Additive fields, a widened enum — MINOR, schema refresh required.
+# 2.25.0: a study chapter can carry its PLACE BASELINE (#2419). `impact-study[].baseline` is a
+#   new optional block beside `model`: what the record says about the place itself, from feeds
+#   that exist whether or not a project is disclosed. It never touches `model`, so every
+#   verdict, the `na` watch state and the `inquiry` readiness domain are unchanged. One chapter
+#   defines a baseline today, `air` (the county's TRI air releases, from the `rsei` feed); the
+#   other chapters' rows are byte-identical. Additive field — MINOR, schema refresh required.
+# 2.26.0: adds the `commitments` collection feed (#2421): a site's commitments ledger, one row per
+#   promise read off one of its incentive instruments (`data/extracted/<slug>/commitments.yaml`,
+#   `watermark.site.commitments`). A row carries the party, quantity, unit, place and period, its
+#   own evidence tag, what the record holds of the instrument (`instrument_held`, read from the
+#   site's register), every later record joined to it, and the comparison's `standing`:
+#   `matched` (the same measure, place and period), `inference` (a later record bears on it and
+#   one of the three does not match; the `*_matches` flags say which) or `open` (no later record
+#   is held; `holder` names who has the number). No field is a verdict. A site with no ledger
+#   ships no feed, and no other feed or readiness domain reads this one. MINOR: one additive feed.
+# 2.27.0: a second non-data-center facility kind (#2418). `FacilityKind` — the `kind` of
+#   `facility[]` — gains `paper_mill`: a mill grounded by its own issued discharge permit
+#   (Defiance's First Quality Tissue Midwest, Ohio EPA NPDES 2IA00004*AD). Like a
+#   `federal_installation` row it carries none of the data-center columns, which the model
+#   forbids for it. No field is added. A reader that switches on `kind` must handle the new
+#   member, and one that sizes a campus must refuse it: the frontend's `campusToSize` returns
+#   null for a `paper_mill` primary, and the study's project-dependent chapters read `na` with
+#   a sentence that names the kind. A pre-2.27 schema rejects the new value — MINOR, schema
+#   refresh required.
+# 2.28.0: a document can have a REDACTED PUBLIC COPY. `documents[].entries[].redaction` is a new
+#   optional block on both halves of the pair: `role` (`original` or `copy`), the `counterpart`
+#   rel, what was `removed` (by kind, never the content) and the `reason`. An `original` always
+#   carries `published: false`. A copy is Watermark's derivative, so a reader must not present
+#   it as the file as received. Additive field — MINOR, schema refresh required.
+# 2.29.0: facility.kind admits steam_electric_station (Ohio EPA NPDES fact sheets).
+CONTRACT_VERSION = "2.29.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -956,13 +1144,23 @@ class FacilityItem(BaseModel):
     key: str  # the facility's stable slug (unique within a site)
     name: str  # display identity, e.g. "Project BOSC"
     is_primary: bool  # the first/modeled campus (drives the water/power/air math)
-    status: FacilityLifecycle  # investigation | confirmed | construction | live
+    # The lifecycle stage (2.24.0 widened it): the progress line investigation | confirmed |
+    # construction | live | operating, or an ENDED stage withdrawn | rejected | decommissioned.
+    status: FacilityLifecycle
+    # Ended stages only (2.24.0, #2418): the furthest progress stage the project reached before
+    # it ended, and the citation for the ending. Both null on a progress stage. An ended row
+    # keeps its disclosed figures below as the record of what was proposed or once ran; no
+    # campus model reads them (`SiteProfile.campus` is None for it).
+    status_reached: FacilityLifecycle | None = None
+    status_citation: str | None = None
     # What KIND of facility this row is (#1664). Every row before the enclave seam was a
     # `data_center`, which is the default, so this discriminates rather than reclassifies. A
     # `federal_installation` row carries none of the data-center columns below (they are forbidden
     # at the model level, not merely absent) — its land/water/wastewater/toxics live in the
-    # `enclave` feed. A consumer must branch on this rather than reading an all-null IT load as
-    # "a campus that hasn't disclosed its MW yet".
+    # `enclave` feed. A `paper_mill` row (2.27.0, #2418) carries none of them either: what its
+    # discharge permit states is in the committed extraction `operator_citation` names. A
+    # consumer must branch on this rather than reading an all-null IT load as "a campus that
+    # hasn't disclosed its MW yet".
     kind: FacilityKind = FacilityKind.DATA_CENTER
     operator: str | None = None
     operator_citation: str | None = None
@@ -982,8 +1180,9 @@ class FacilityItem(BaseModel):
     it_load_citation: str | None = None  # a NON-permit derivation basis (screening bracket)
     # --- disclosed backup generation (#1771) ----------------------------------
     # The air permit's genset fleet: the count, the per-engine rating, and the grade of that
-    # rating (`draft_only` = on the draft, CBI-redacted in the issued permit — Lima; `derived` =
-    # no electrical rating on the record, back-derived from heat input — Fort Wayne). All None
+    # rating (`draft_only` = on the draft, CBI-redacted in the issued permit — Lima;
+    # `draft_pending` = on a draft whose final has not issued — Sidney; `derived` = no
+    # electrical rating on the record, back-derived — Fort Wayne, from engine output). All None
     # for a facility with no disclosed on-site generation.
     genset_count: int | None = None
     genset_mw: float | None = None  # MW each (ekW)
@@ -1025,6 +1224,9 @@ class FacilitySummary(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: FacilityLifecycle  # the PRIMARY campus's lifecycle stage — drives the site badge
+    # Set only when `status` is an ended stage (2.24.0): how far the project got, so the status
+    # rail can fill the steps it reached and stop there.
+    status_reached: FacilityLifecycle | None = None
     count: int  # number of disclosed facilities on the site
     primary_name: str
     primary_operator: str | None = None
@@ -1072,6 +1274,12 @@ class TimelineEntry(BaseModel):
     detail: str = ""
     source: str  # primary extraction path, relative to data/extracted
     also_sources: list[str] = Field(default_factory=list)
+    # The document the primary extraction was read from — a `data/documents`-relative path,
+    # joined on the same terms as `RecordItem.source_doc_rel` (set only when the envelope's
+    # `source_path` resolves to a catalogued file). `citation.source` stays the reviewed
+    # extraction and `citation.page`/`pages` locate the read within THIS document. None for a
+    # category whose builder carries no envelope, or a source the catalog does not hold.
+    source_doc_rel: str | None = None
     citation: Citation
 
 
@@ -1321,6 +1529,17 @@ class MeetingItem(BaseModel):
 
 
 # --- documents + exhibits feeds -----------------------------------------------
+class DocumentRedaction(BaseModel):
+    """One half of a source document and its redacted public copy."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    role: Literal["original", "copy"]  # which half THIS document is; an original is never published
+    counterpart: str  # the other half's rel
+    removed: str  # what was blacked out, by kind
+    reason: str
+
+
 class DocumentItem(BaseModel):
     """One source document in the catalog, addressed by its corpus path."""
 
@@ -1348,6 +1567,8 @@ class DocumentItem(BaseModel):
     canonical_document_id: str | None = None  # canonical member's rel (self if this is canonical)
     version: str | None = None  # "final" | "draft" | "fact_sheet" | "duplicate" | "v2" | …
     supersedes: list[str] = Field(default_factory=list)  # rels superseded (canonical member only)
+    # Set on both halves of a redacted pair (`data/site/redactions.yaml`), null otherwise.
+    redaction: DocumentRedaction | None = None
 
 
 class DocumentCollectionItem(BaseModel):
@@ -1515,6 +1736,126 @@ class StudyChapterModel(BaseModel):
     caveats: list[str] = Field(default_factory=list)
 
 
+StudyModuleStatus = Literal["data", "partial", "gap"]
+
+
+class StudyModuleTrigger(BaseModel):
+    """The committed record that puts a local assessment's subject at this site.
+
+    A module is evidence-triggered, never scaffolded: ``basis`` says in one sentence what is
+    on the record here (the reservoir system, the protected receptor), and ``sources`` cites
+    it. A trigger with no source is not a trigger — the model refuses it.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    basis: str
+    sources: list[str] = Field(min_length=1)
+
+
+class StudyModule(BaseModel):
+    """One local assessment attached to a study chapter (`watermark.site.study_modules`).
+
+    The chapter grammar, scoped to a question only some sites can ask. There is deliberately
+    no ``na``: a site the question does not arise at carries no module at all, so the three
+    states are *absent* (no row), ``gap`` (the subject is on the record and the screen is
+    not), and ``data`` / ``partial`` (screened). ``title`` and ``dek`` ride the feed because
+    the frontend keeps no registry of modules — it is a thin reader of this row.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    title: str
+    dek: str
+    trigger: StudyModuleTrigger
+    status: StudyModuleStatus
+    status_reasons: list[str] = Field(default_factory=list, serialization_alias="statusReasons")
+    stats: list[StudyStat] = Field(default_factory=list)
+    gaps: list[StudyGap] = Field(default_factory=list)
+    caveats: list[str] = Field(default_factory=list)
+
+
+StudyBaselineStatus = Literal["data", "partial", "gap"]
+
+
+class StudyBaselineColumn(BaseModel):
+    """One column of a baseline's supporting table."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    numeric: bool = False  # right-aligned, tabular figures
+
+
+class StudyBaselineTable(BaseModel):
+    """The rows behind a baseline's headline figures (the top reporters, the largest users).
+
+    Pre-formatted strings, like :class:`StudyStat.value`: the frontend renders the cells as
+    written and computes nothing from them. ``caption`` says what the rows are and how many of
+    how many are shown, so a top-five list never reads as the whole inventory.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    caption: str
+    columns: list[StudyBaselineColumn] = Field(min_length=1)
+    rows: list[list[str]] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _rows_match_columns(self) -> StudyBaselineTable:
+        width = len(self.columns)
+        if any(len(r) != width for r in self.rows):
+            raise ValueError(f"every baseline table row must have {width} cells")
+        return self
+
+
+class StudyBaseline(BaseModel):
+    """A chapter's PLACE BASELINE (#2419): what the record says about this place, project or not.
+
+    A study chapter asks two questions that used to be one. The **project screen** (the
+    chapter's ``model``) asks what a disclosed load would do; it cannot answer without a
+    project, and reads ``na``. The **place baseline** asks what the state of the place is now,
+    from records that exist whatever is or is not proposed there. This block is the second
+    answer. It rides beside ``model`` and never inside it, so a chapter's verdict is exactly
+    what it was: a baseline cannot raise a ``na`` chapter, and the ``inquiry`` readiness
+    domain, which counts verdicts, does not move on baseline content.
+
+    Composed once, in Python (:mod:`watermark.site.study_baseline`), from the bundle's own
+    feeds; the frontend is a thin reader with no second derivation, as for
+    :class:`StudyModule`. There is no ``na``: a chapter with no baseline DEFINED carries no
+    block at all, and that absence means "not built yet", never "nothing here". A defined
+    baseline whose record is thin at this site is a ``gap``, in the three-line gap grammar.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    title: str
+    dek: str
+    status: StudyBaselineStatus
+    status_reasons: list[str] = Field(default_factory=list, serialization_alias="statusReasons")
+    stats: list[StudyStat] = Field(default_factory=list)
+    table: StudyBaselineTable | None = None
+    gaps: list[StudyGap] = Field(default_factory=list)
+    caveats: list[str] = Field(default_factory=list)
+    # The records the figures are read from. Empty only on a `gap`, where there is none.
+    sources: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _shape_follows_status(self) -> StudyBaseline:
+        if self.status == "gap":
+            if self.stats or self.table is not None:
+                raise ValueError("a gap baseline carries no figures — it is the absence of them")
+            if not self.gaps:
+                raise ValueError("a gap baseline must name the missing record (a StudyGap)")
+        else:
+            if not self.stats:
+                raise ValueError(f"a {self.status} baseline must carry at least one figure")
+            if not self.sources:
+                raise ValueError(f"a {self.status} baseline must cite the record it reads")
+        return self
+
+
 class ImpactStudyItem(BaseModel):
     """One `impact-study` feed row — a chapter's model, keyed ``(chapter, facility_key)``.
 
@@ -1532,6 +1873,201 @@ class ImpactStudyItem(BaseModel):
     facility_key: str | None = None
     lead_ids: list[str] = Field(default_factory=list)
     model: StudyChapterModel
+    # The local assessments hosted by this chapter. Omitted when empty: a site with none
+    # ships byte-identical rows, and absence is the statement that none applies.
+    modules: list[StudyModule] = Field(default_factory=list, exclude_if=lambda v: not v)
+    # The chapter's place baseline (2.25.0, #2419). Omitted where no baseline is defined for
+    # the chapter, so those rows ship byte-identical. Unlike `modules` it rides a `na` row too:
+    # the place has a state whether or not a project is disclosed, which is the point.
+    baseline: StudyBaseline | None = Field(default=None, exclude_if=lambda v: v is None)
+
+
+# --- local-incentives feed (contract 2.20.0; `search_*` 2.21.0) ----------------
+IncentiveRegister = Literal["cra", "ez", "tif"]
+IncentiveMatchStatus = Literal["matched", "not_found", "not_expected", "outside_register"]
+
+
+class FiledTaxFigure(BaseModel):
+    """One tax figure on an annual report, as the local government filed it.
+
+    ``column`` is the source's own name for the field. It does not define ``cy`` or ``ytd``, so
+    neither is spelled out here. ``amount_usd`` is null where the source is blank: a blank is not
+    a zero, and no reader may treat it as one.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    property: Literal["real", "personal"]
+    measure: Literal["paid", "forgone"]
+    column: Literal["cy", "ytd", "previous year", "total"]
+    amount_usd: int | float | None
+
+
+class IncentiveAnnualReport(BaseModel):
+    """One year's report on an agreement. ``report_year`` is null where the source names none."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    report_year: int | None
+    figures: list[FiledTaxFigure]
+
+
+class LocalIncentiveItem(BaseModel):
+    """What the State's register says about one of a site's incentive instruments.
+
+    ``instrument`` is the id (or title) the site's own register uses. ``status`` is a reviewed
+    judgement: ``not_found`` is a fact about the register on ``register_data_date`` and never
+    evidence that the instrument does not exist or was not filed. The ``search_*`` fields say what
+    a miss rests on, and are null on every other status: ``search_area`` was looked up statewide,
+    and ``search_text`` in the register's one name column (the company on ``cra`` / ``ez``, the
+    project on ``tif``), statewide or, on a ``county`` scope, in ``search_county`` alone.
+    ``county_newest_date`` is the latest date on any row placed in that county and
+    ``instrument_adopted`` the date the site's own register gives. ``rate_pct`` and ``term_years``
+    are the listed real-property terms; the CRA register publishes no rate and the TIF register
+    no dollar figure. ``reports`` holds filings, not audits.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    instrument: str
+    register_kind: IncentiveRegister | None = Field(default=None, serialization_alias="register")
+    status: IncentiveMatchStatus
+    matched_on: str | None = None
+    search_area: str | None = None
+    search_text: list[str] | None = None
+    search_scope: Literal["statewide", "county"] | None = None
+    search_county: str | None = None  # the instrument's county, whatever the scope
+    county_newest_date: str | None = None
+    instrument_adopted: str | None = None
+    register_data_date: str | None = None
+    listed_name: str | None = None  # the company or project, as the register prints it
+    agreement_number: str | None = None
+    listed_date: str | None = None
+    rate_pct: int | float | None = None
+    term_years: int | float | None = None
+    # The first tax year the site's own instrument states for its exemption, with its cite.
+    # Null means no instrument on the record states one, which is not a finding that none began.
+    exemption_first_tax_year: int | None = None
+    exemption_first_tax_year_cite: str | None = None
+    reports: list[IncentiveAnnualReport] = Field(default_factory=list)
+    source_url: str | None = None
+    citation: Citation
+
+    @model_validator(mode="after")
+    def _dated(self) -> LocalIncentiveItem:
+        if self.status in ("matched", "not_found") and not (
+            self.register_kind and self.register_data_date
+        ):
+            raise ValueError(f"{self.instrument}: {self.status} names its register and data date")
+        if self.status == "matched" and not self.matched_on:
+            raise ValueError(f"{self.instrument}: a match names what it was matched on")
+        if self.status == "not_found" and not (self.search_area or self.search_text):
+            raise ValueError(f"{self.instrument}: a miss names what was searched")
+        if any(
+            (self.status == "not_found") != (where is not None)
+            for where in (self.search_scope, self.search_county)
+        ):
+            raise ValueError(f"{self.instrument}: a miss, and only a miss, names where it searched")
+        return self
+
+
+# --- commitments feed (contract 2.26.0, #2421) ---------------------------------
+# A site's commitments ledger as the frontend reads it. The ledger's own models and rules are in
+# `watermark.commitments`; these are the published row, with each joined record and what the
+# register holds of the instrument written out, so a reader needs no second feed to render one.
+CommitmentEvidence = Literal["verified", "reference", "inference", "open"]
+CommitmentStanding = Literal["matched", "inference", "open"]
+
+
+class CommitmentPeriod(BaseModel):
+    """The period a promise covers. ``text`` is the instrument's wording; a date is set only
+    where the instrument prints one."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    text: str
+    due: str | None = None
+    start: str | None = None
+    end: str | None = None
+    recurs: Literal["once", "annual"] = "once"
+
+
+class CommitmentRecord(BaseModel):
+    """One later record joined to a promise. ``quantity`` is a number the source prints and
+    ``value`` a reading that is not a number; a list of names carries neither a count nor a
+    figure, and no reader may supply one."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    what: str
+    quantity: int | float | None = None
+    value: str | None = None
+    unit: str | None = None
+    period: str
+    evidence: CommitmentEvidence
+    source: str  # repo-relative path of the source document
+    page: str | None = None
+    vintage: str
+    note: str | None = None
+
+
+class CommitmentItem(BaseModel):
+    """One promise from a site's commitments ledger, and how it stands against later records.
+
+    ``kind`` separates a ``commitment`` (a term read on an instrument's page, always
+    ``verified``) from a ``claim`` (a party's own account, never ``verified``).
+    ``instrument_held`` says what the record holds of that instrument (an executed copy, an
+    unexecuted form, a bill as introduced): a commitment read off an unsigned form is a term of
+    the form. ``standing`` is the comparison's, not the promise's. The three ``*_matches`` flags
+    are null on an ``open`` row and stated on every other. Nothing here says a covenant was kept
+    or broken.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    id: str
+    kind: Literal["commitment", "claim"]
+    party: str
+    owed_to: str | None = None
+    promise: str
+    quantity: int | float | None = None
+    unit: str
+    place: str
+    period: CommitmentPeriod
+    evidence: CommitmentEvidence
+    instrument: str  # the id the site's own register uses
+    instrument_kind: str | None = None  # the register's own word for it, e.g. taxpayer_agreement
+    instrument_held: str | None = None
+    instrument_held_note: str | None = None
+    source: str  # repo-relative path of the source document
+    page: str | None = None
+    standing: CommitmentStanding
+    unit_matches: bool | None = None
+    geography_matches: bool | None = None
+    period_matches: bool | None = None
+    basis: str
+    holder: str | None = None
+    records: list[CommitmentRecord] = Field(default_factory=list)
+    note: str | None = None
+    as_of: str
+    ledger: str  # repo-relative path of the reviewed ledger file the row is from
+
+    @model_validator(mode="after")
+    def _standing_is_carried_by_the_row(self) -> CommitmentItem:
+        flags = (self.unit_matches, self.geography_matches, self.period_matches)
+        if self.standing == "open":
+            if self.records or not self.holder or any(f is not None for f in flags):
+                raise ValueError(f"{self.id}: an open row joins no record and names its holder")
+        elif not self.records or any(f is None for f in flags):
+            raise ValueError(
+                f"{self.id}: a {self.standing} row joins a record and states its flags"
+            )
+        elif (self.standing == "matched") != all(flags):
+            raise ValueError(f"{self.id}: matched means unit, geography and period all match")
+        if (self.kind == "commitment") != (self.evidence == "verified"):
+            raise ValueError(f"{self.id}: a commitment is verified and a claim never is")
+        return self
 
 
 # --- corpus-index feed (issue #1573, epic #1560 workstream C) ------------------
@@ -1715,6 +2251,11 @@ class CatalogObserved(BaseModel):
     file_count: int = 0
     stale: bool = False
     asof: str | None = None
+    # Where this copy stands against its own clock (2.19.0, #2420). `stale: false` could not
+    # tell "checked and current" from "on a clock, undated" or "on no clock at all", and a reader
+    # showed all three as fresh. `None` = no verdict (an absent copy, or a snapshot written before
+    # the field); render that as unknown, never as current.
+    standing: Literal["current", "overdue", "undated", "uncheckable"] | None = None
 
 
 class CatalogNetworkObserved(BaseModel):
@@ -1757,9 +2298,21 @@ class CatalogItem(BaseModel):
     license: str | None = None
     access_tier: str  # public | keyed | throttled
     site_scope: str  # lima-legacy | slug-scoped | basin-shared
+    # Whether the dataset is this site's own (2.23.0). False only on the reference build, which
+    # carries the whole catalog as the network host: a row there for another site's parcel layer
+    # or another basin's dischargers is in the feed and is not one of Lima's sources. Decided by
+    # `watermark.catalog.sites.owner_matches`, so the frontend does not re-derive ownership.
+    own: bool = True
     cadence: str  # daily | weekly | monthly | quarterly | annual | on-demand | static
     ttl_days: int | None = None
+    # The DECLARED pull date: typed into the catalog entry, one value for every site that holds
+    # the dataset. It is what the standing is measured against, and it is not this site's own.
     last_refreshed: str | None = None
+    # THIS SITE's copy: the date (YYYY-MM-DD) of the newest commit that changed any of its files
+    # (2.23.0, #2420). Read from git, so nobody typed it. A floor, not a check date: a pull that
+    # returned identical bytes leaves no commit. `None` when git has no answer (an uncommitted
+    # file, a site holding no copy, a shallow clone); render that as no date, never as today.
+    last_changed: str | None = None
     tags: list[str] = Field(default_factory=list)
     storage: list[CatalogStorageFile] = Field(default_factory=list)
     # THIS SITE's observation (#2066). For a `slug-scoped` dataset that is the site's own file,
@@ -1999,7 +2552,10 @@ class DispersionPeriodField(BaseModel):
     values: list[float | None] = Field(default_factory=list)  # µg/m³, row-major; null = no receptor
     max_conc_ug_m3: float | None = None  # peak over the grid, when receptors are present
     naaqs_ug_m3: float | None = None  # the standard for this (pollutant, period), when one exists
-    exceeds_naaqs: bool = False  # peak > standard (screening only — a flag, not a violation)
+    # peak > standard (screening only — a flag, not a violation). Tri-state, like the screen's
+    # ``any_naaqs_exceeded``: ``None`` when there is no peak or no standard to compare, so a
+    # field nothing was modeled for never reads "not over".
+    exceeds_naaqs: bool | None = None
 
 
 class DispersionField(BaseModel):
@@ -2073,7 +2629,7 @@ class DispersionField(BaseModel):
                     values=values,
                     max_conc_ug_m3=peak,
                     naaqs_ug_m3=std,
-                    exceeds_naaqs=bool(std is not None and peak is not None and peak > std),
+                    exceeds_naaqs=(peak > std if std is not None and peak is not None else None),
                 )
             )
         return cls(

@@ -1,0 +1,30 @@
+id: data-centers-violet-township
+title: "Violet Township / Fairfield Co., OH — Data-Center Activity Register"
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Manual records check (2026-12-26): the ZAMD-26-2 hearing notice, October 5 draft and map, the
+    current zoning code, Zoning Commission and trustees' minutes 2026, Ohio EPA source water layer,
+    FEMA NFHL, USGS WBD, Census gazetteer, PUCO certified territory, local press — verify every
+    figure against its cited source before promoting status to reviewed.
+license: Curated from cited public sources
+access_tier: public
+site_scope: site:violet-township
+storage:
+- relpath: extracted/violet-township/data-centers.md
+  media_type: text/markdown
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+tags:
+- data-center
+- violet-township
+notes: >-
+  Opened for a registered tracking site (#2503) on a pending decision: the trustees' 2027-01-06
+  hearing on an overlay that would permit data centers in one subarea. No application, company or
+  parcel is found. The posted text is the October 5 draft; the November 17 version the Zoning
+  Commission recommended is not held. Residents' allegations about a landowner are deliberately not
+  recorded by name.

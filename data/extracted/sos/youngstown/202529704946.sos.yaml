@@ -1,0 +1,49 @@
+doc_id: 202529704946-ed59798f
+source_path: data/documents/sos/youngstown/202529704946.pdf
+kind: sos
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+dpi: 200
+source_text_excerpt: "DOC ID ----> 202529704946\n\n\nDOC ID ----> 202529704946\nPage 1 of 2Form 611 Last\
+  \ Revised: 01/2022\n(2)  Domestic Limited Liability Company \n  \n \nDomestic Limited Liability Company\
+  \ Certificate of \nAmendment or Restatement \nFiling Fee: $50 \n Form Must Be Typed \n (CHECK ONLY ONE\
+  \ (1) BOX)\n(1)  Domestic Limited Liability Company \n  \n \nAmendment (129-LAM) Restatement (142-LRA)\n\
+  Name of Limited Liability Company\nRegistration Number\nIf box (1) Amendment is checked, only complete\
+  \ sections that apply.  If box (2) Restatement is checked, all  \nsections below must be completed.\
+  \  \nPurpose\nForm 611 Prescribed b"
+filing:
+  confidence: high
+  warnings:
+  - 1052 Mahoning Ave NW, Warren OH 44483 is the cover letter's return address and the address the amendment
+    gives for member Glorious Sky, LLC; it is not stated to be the LLC's principal office.
+  - Certificate dated 2025-10-27; effective 2025-10-24.
+  entity_name: Glorious Star, LLC
+  filing_id: '202529704946'
+  filing_type: Certificate of Amendment (Form 611, 129-LAM)
+  entity_type: domestic LLC
+  jurisdiction: Ohio
+  filing_date: '2025-10-24'
+  effective_date: '2025-10-24'
+  registered_agent: null
+  agent_address: null
+  organizer: Ke Gao
+  organizer_address: null
+  principal_address: null
+  officers: []
+  note: 'Amendment to the Articles: the LLC remains member-managed; removes member Hashunion Inc. (Texas
+    corporation, 11281 Richmond Ave J109, Houston TX 77082); adds member Glorious Sky, LLC (1052 Mahoning
+    Ave NW, Warren OH 44483). Signed Ke Gao. Expedite Service 3 ($300). Receipt to Lee, Huang & Associates
+    PC, Houston. Reviewed 2026-12-17 against the page images; corrected where the model read past the
+    page.'

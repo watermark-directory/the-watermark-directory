@@ -6,8 +6,11 @@ producer:
   kind: manual
   source: >-
     Ohio DNR Water Well Locator (waterwells.ohiodnr.gov) — well-log export reconciled with the
-    sealing-report export, both pulled 2026-07-28. Not connector-regenerable: the live MapServer
-    now shows only the 1 active DEWATERING WELL (the 43 sealed wells dropped off the active layer).
+    sealing-report export, both pulled 2026-07-28. Not connector-regenerable: the public MapServer
+    layer the ohio_waterwells connector reads carries none of the 44 wells. It holds no Allen County
+    log completed after 2020-04-20, and its only Allen DEWATERING WELL row is object id 396233
+    (Marion Township, completed 1999-09-03), which is not a campus well. Checked live 2026-12-24:
+    no feature for record 3027949.
   external_url: https://waterwells.ohiodnr.gov/
 license: Ohio public record
 access_tier: public

@@ -6,6 +6,9 @@
 # model (watermark.hydrology.stormwater), sibling to lma1a.storm-inventory.yaml. Acreages are
 # applicant-declared on the permit form (high confidence); the 60" outfall diameter is
 # quoted verbatim in the engineer-of-record's emails.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a permit-
+# transcribed record, validated as SiteFootprint and run by the stormwater models.
+record_kind: permit
 site: 4110 N. Cole St., Lima OH (American / Sugar Creek Twp); OEPA Facility ID 0302022054
 citation_index: data/extracted/legal/prr-mandamus/bosc-prr-production-2026-06-12-aswcd.response-index.yaml
 parcel_acres:

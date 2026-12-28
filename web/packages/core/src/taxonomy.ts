@@ -3,7 +3,7 @@
  * noun the corpus models.
  *
  * Before this declaration existed, people, concepts, and hypotheses each rendered twice
- * (`/wiki/*` vs `/network/<site>/site/*`, or vs `/research/hypotheses`) with no stated
+ * (`/wiki/*` vs `/network/<site>/record/*`, or vs `/research/hypotheses`) with no stated
  * canonical and no cross-reference — a reader couldn't tell which page was authoritative for
  * "who is X", which is the exact failure mode the entity graph exists to prevent. This module
  * is the single statement of where each noun's record lives; the nav model (`nav.ts`), the
@@ -77,7 +77,7 @@ export const TAXONOMY: Record<NounKind, NounTaxonomy> = {
       "mean the same thing at every watershed point, and 75 of its 77 entries were byte-identical " +
       "in every site bundle. It therefore builds ONCE, here (#1892, superseding the per-site " +
       "render #1567 chose): a record's `[[wiki links]]` resolve to the wiki, and the retired " +
-      "`/site/concepts/` routes 301 to it. The per-site `concepts` feed survives for term " +
+      "`/record/concepts/` routes 301 to it. The per-site `concepts` feed survives for term " +
       "MATCHING only — a peer still never linkifies a term tagged for another site.",
   },
   hypothesis: {
@@ -98,7 +98,7 @@ export const TAXONOMY: Record<NounKind, NounTaxonomy> = {
     label: "People",
     anchor: "people",
     scope: "per-site",
-    index: "/site/people/",
+    index: "/record/people/",
     note:
       "A profile is curated from ONE site's record — roles, affiliations, and sources as they " +
       "appear in that corpus — so the site page is the canonical view and there is deliberately " +
@@ -114,7 +114,7 @@ export const NETWORK_NOUNS: NounTaxonomy[] = Object.values(TAXONOMY).filter(
 
 /**
  * A noun's canonical index route. A `per-site` noun needs the site whose record it reads
- * (`canonicalIndex("person", "fort-wayne")` → `/network/fort-wayne/site/people/`); a
+ * (`canonicalIndex("person", "fort-wayne")` → `/network/fort-wayne/record/people/`); a
  * `network-global` one ignores `slug` — there is exactly one build.
  */
 export function canonicalIndex(kind: NounKind, slug?: string): string {

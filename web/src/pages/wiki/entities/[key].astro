@@ -13,6 +13,7 @@
  * neighborhood carries each site's own reading — its role tallies, its sources, its edges — and any
  * field two sites read differently is printed as a disagreement rather than resolved out of sight.
  */
+import ReaderText from "~/components/ReaderText.astro";
 import type { GetStaticPaths } from "astro";
 import Base from "~/layouts/Base.astro";
 import ProfileHeader from "~/components/ProfileHeader.astro";
@@ -79,9 +80,9 @@ if (degree.total)
   });
 if (entity.parcels.length)
   stats.push({ label: "Parcels", value: String(entity.parcels.length), evidence: "verified" });
-// Role counts are per-site tallies and are NOT additive (the merge rule's point 6 — one
-// network-global reference source is read into every site's graph, so a sum would multiply one
-// appearance by the number of watershed points). A single-site party prints its own total; a
+// Role counts are per-site tallies and are NOT additive (the merge rule's point 6 — one source
+// can be read into more than one site's graph, so a sum can count one appearance once per
+// watershed point that reads it). A single-site party prints its own total; a
 // cross-site one prints no network figure at all and shows the tallies per site below.
 if (!multiSite && merged.readings[0].roleTotal)
   stats.push({
@@ -249,7 +250,7 @@ const roleLine = (roles: Record<string, number>): string =>
               <li>
                 <span class="rel-arrow">{r.rel} →</span>{" "}
                 {h ? <a href={h}>{label(r.dst)}</a> : <span>{label(r.dst)}</span>}
-                {r.source && <span class="card-meta"> ({r.source})</span>}
+                {r.source && <span class="card-meta"> (<ReaderText text={r.source} />)</span>}
                 {multiSite && <span class="card-meta"> — {sites.map(placeOf).join(", ")}</span>}
               </li>
             );
@@ -260,7 +261,7 @@ const roleLine = (roles: Record<string, number>): string =>
               <li>
                 {h ? <a href={h}>{label(r.src)}</a> : <span>{label(r.src)}</span>}{" "}
                 <span class="rel-arrow">→ {r.rel}</span>
-                {r.source && <span class="card-meta"> ({r.source})</span>}
+                {r.source && <span class="card-meta"> (<ReaderText text={r.source} />)</span>}
                 {multiSite && <span class="card-meta"> — {sites.map(placeOf).join(", ")}</span>}
               </li>
             );
@@ -285,8 +286,8 @@ const roleLine = (roles: Record<string, number>): string =>
           <p class="card-meta">
             This party is on the record at {merged.sites.length} sites. Each row is that site's own
             reading of it. Role tallies count appearances in that site's record and are deliberately
-            not added together — one network-global reference source is read into every site's
-            graph, so a sum would report the same appearance once per watershed point.
+            not added together: one source can be read into more than one site's graph, so a sum
+            could report the same appearance once per watershed point.
           </p>
           <ul class="neighborhood">
             {merged.readings.map((r) => (
@@ -355,7 +356,7 @@ const roleLine = (roles: Record<string, number>): string =>
           <h2 id="sources">Sources</h2>
           <ul>
             {entity.sources.map((s) => (
-              <li><code>{s}</code></li>
+              <li><ReaderText text={s} /></li>
             ))}
           </ul>
         </>
@@ -373,7 +374,7 @@ const roleLine = (roles: Record<string, number>): string =>
                     The href is the CURATING site's, not the ambient one: a profile is one site's
                     record of an individual, and this page is network-global. */}
                 Profile ({placeOf(site)} record):{" "}
-                <a href={`${siteHref(site, "/site/people/")}${person.slug}/`}>{person.name}</a>
+                <a href={`${siteHref(site, "/record/people/")}${person.slug}/`}>{person.name}</a>
               </li>
             ))}
           </ul>
@@ -410,7 +411,7 @@ const roleLine = (roles: Record<string, number>): string =>
                 {/* A peer's thread is deep-linked to the board that renders it — that site's own
                     leads board — rather than to the wiki board, which carries the canonical
                     build's rows and the network matrix's cells. */}
-                <a href={q.url}>{q.question}</a>
+                <a href={q.url}><ReaderText text={q.question} plain /></a>
                 {multiSite && <span class="card-meta"> — {placeOf(q.site)}</span>}
               </li>
             ))}

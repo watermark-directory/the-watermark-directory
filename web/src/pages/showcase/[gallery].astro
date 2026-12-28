@@ -23,7 +23,7 @@ const { gallery, title, kicker, h1 } = Astro.props as Gallery;
 
 <Base title={`${title} — component preview`} section="site" noindex>
   <div class="td-showcase">
-    <BackLink href={withSite("/site/")} label="The record" />
+    <BackLink href={withSite("/record/")} label="The record" />
     <div class="td-showcase-kicker">{kicker}</div>
     <h1>{h1}</h1>
     {gallery === "charts" && <ChartSet />}

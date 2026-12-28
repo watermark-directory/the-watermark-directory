@@ -4,9 +4,10 @@
  *
  *  1. **The discharge story — "the river is already effluent"** (`discharge`).
  *     What the campus discharges *into*: at design low flow the county WWTP
- *     discharges + the campus's routed FM-2 industrial discharge vastly exceed the
- *     streams' natural low flow — the Ottawa leaving Lima runs ~93% treated
- *     effluent. `[verified: document]` from the NPDES fact sheets (the feed's
+ *     discharges (plus the campus's routed industrial discharge, when a confirmed
+ *     route carries one) vastly exceed the streams' natural low flow — ~90% treated
+ *     effluent from the county plants alone. Lima carries no campus discharge since
+ *     its FM-2 to the City was re-graded `planned` (procured, never authorized). `[verified: document]` from the NPDES fact sheets (the feed's
  *     `assimilative` rows) + the cited water balance.
  *  2. **The consumptive-draw story** (`floors` + the draw model). What the campus
  *     takes *out of the basin*: the net evaporative loss (feed `consumptive_loss`),
@@ -19,7 +20,7 @@
  * dashboard renders — no fork): the buildout cooling demand / consumptive fraction /
  * consumptive loss, the assimilative discharge rows, `receiving_7q10`, and — since #1633 — the
  * cited **seasonal floors** (`receiving_summer_30q10` / `receiving_1q10`) and the campus's own
- * routed **industrial discharge** (`campus_routed_discharge`, Lima's FM-2). No Lima constant is
+ * routed **industrial discharge** (`campus_routed_discharge`; null for Lima). No Lima constant is
  * baked in here: a site whose feed carries no buildout scenario **locks** (`fromFeed: false`,
  * empty floors/rows) rather than rendering Lima's numbers as a fallback. NOT client-safe; the
  * island consumes the plain `DilutionData`.
@@ -55,10 +56,10 @@ export interface DischargeRow {
 export interface DilutionDischarge {
   /** WWTP discharges summed, cfs (from the feed's assimilative rows). */
   wwtpCfs: number;
-  /** Natural low flow of the receiving streams summed, cfs (feed). */
+  /** Natural low flow of the receiving streams summed, cfs (feed). Each stream counts once. */
   naturalCfs: number;
   /** The campus's own routed industrial discharge, cfs — the feed's `campus_routed_discharge`
-   *  (Lima's FM-2); 0 when the scenario's balance has no discharging demand node. */
+   *  — 0 when no confirmed route carries a documented campus flow (Lima: its FM-2 is `planned`). */
   campusFm2Cfs: number;
   /** Effluent share of the Ottawa leaving Lima at design low flow, % (derived). */
   effluentPct: number;
@@ -150,7 +151,8 @@ export function buildDilution(): DilutionData {
 
   // The discharge story (the river is already effluent): WWTP discharges + the receiving streams'
   // natural low flows from the feed's assimilative rows; the campus's own routed discharge from the
-  // feed's `campus_routed_discharge` (Lima's FM-2); the effluent share derives.
+  // feed's `campus_routed_discharge` (null ⇒ 0: no confirmed route carries a documented flow, as for
+  // Lima since its FM-2 was re-graded `planned`); the effluent share derives.
   const assim = buildout.assimilative ?? [];
   const rows: DischargeRow[] = assim.map((a) => ({
     discharger: a.discharger,
@@ -162,8 +164,13 @@ export function buildDilution(): DilutionData {
     rows.reduce((s, r) => s + r.dischargeCfs, 0),
     2,
   );
+  // Once per stream, not once per plant: Shawnee II and Lima both discharge to the Ottawa, and each
+  // row carries the river's same 0.20 cfs. Where a stream is cited at two flows the larger counts,
+  // because the reach further down already holds the water of the one above it.
+  const byStream = new Map<string, number>();
+  for (const r of rows) byStream.set(r.receiving, Math.max(byStream.get(r.receiving) ?? 0, r.lowFlowCfs));
   const naturalCfs = round(
-    rows.reduce((s, r) => s + r.lowFlowCfs, 0),
+    [...byStream.values()].reduce((s, flow) => s + flow, 0),
     2,
   );
   const campusFm2Cfs = round(buildout.campus_routed_discharge?.value ?? 0, 2);

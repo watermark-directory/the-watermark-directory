@@ -16,10 +16,26 @@ costs, plus the stylized facility→price-pressure sensitivity. Defers to the ro
   **`watermark.states`**'s `STATE_NAME` map (the three series are templated by state code). That
   module is the one home for per-state jurisdiction facts — the readable name and the retail PUC —
   shared with the grid stack, which used to keep its own copies (H2/#1645).
+- **`odod_local_incentives.py` + `local_incentives.py` — Ohio's CRA / EZ / TIF registers.** A
+  Tableau guest session, not an API, and its failures look like answers: an unknown filter name is
+  ignored (statewide rows come back), the EZ view defaults to report year 2021, EZ terms **sum over
+  report years** unless one is selected, and CRA annual figures carry no year. Every pull checks
+  each; don't add a filtered pull without its check. Scope is the registered Ohio sites' counties,
+  read off `SITES`. Which row is a site's own instrument is a reviewed judgement in
+  `data/reference/odd-local-incentives/site-instruments.yaml`, re-tested on every
+  `watermark local-incentives`: a lost match refuses the write. An exempted value is never turned
+  into tax forgone; the "foregone" fields are the filings' own. The reviewed matches publish as the **`local-incentives`**
+  bundle feed (`watermark.site.local_incentives`, contract 2.20.0), which the impact study's fiscal
+  chapter reads: `data` needs a matched agreement whose annual report names its year and files a
+  forgone figure, and a filed `0` counts only once the site's own register states (a `[verified]`
+  `TERM` entry, `begins: "tax year YYYY"`) that the exemption had begun. A blank is never a zero.
 - **`baseline.py` → `EconomicBaseline`.** QCEW across two trend years (default 2018/2023) folded
   with an optional ACS5 population series → the newest year's full sector mix (`latest`), the
   employment `trend`, `population` (omitted, not faked, when no Census key/fixture), and a
-  provenance `note`. LQ ≥ 1.2 marks an export-oriented sector. Persisted per-site to
+  provenance `note`. LQ ≥ 1.2 marks an export-oriented sector. A QCEW **disclosure-suppressed**
+  row (`disclosure_code = N`, BLS writes placeholder `0`s) is `suppressed: true` with
+  establishments only — the model refuses a suppressed slice carrying employment / pay / LQ and
+  a disclosed slice without employment, so a withheld cell can never serialize as "0 jobs". Persisted per-site to
   `baseline_relpath` (`data/reference/economics/<slug>/baseline.yaml`; Lima's is the un-slugged
   legacy path).
 - **`energy.py` → `ConsumerEnergyCosts` + `FacilityDemandPressure`.** Consumer costs are

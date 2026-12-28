@@ -1,0 +1,161 @@
+meta:
+  collection: youngstown/sec
+  note: 'Valor Energy Inc.''s (Nasdaq: VAI; SEC CIK 1711012; a Nevada corporation) own SEC filings on its
+    acquisition of Glorious Star, LLC, which holds the "Youngstown Computing Center" project at 1911
+    Logan Avenue, Youngstown. Valor is a public company, so its filings are the primary record of what it
+    has disclosed. A filing establishes what Valor told the SEC [verified as to the filing]. Its
+    descriptions of the project (energized, 18 MW, Ohio Edison supply) are the filer''s own
+    representations, and where a filing says "the Company believes" the claim is the company''s belief,
+    not an established fact. Fetched from EDGAR (www.sec.gov/Archives) by script on 2026-12-17 and kept
+    under their as-received EDGAR filenames; `sha256` and `bytes` are of the bytes as served, which run
+    ~110 bytes longer than the sizes the EDGAR index lists. The S-3/A of 2026-11-30 (accession
+    0001213900-26-124922) was read and not shelved: it is an exhibits-only amendment (auditor consent)
+    that does not mention the project. Added for #1292.'
+  source_index: https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001711012&type=8-K
+documents:
+- filename: ea0309444-8k_valor.htm
+  title: Valor Energy Inc. Form 8-K — entry into the Youngstown Computing Center Equity Transfer Agreement
+  type: sec-filing
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K
+  items: [1.01, 9.01]
+  date_of_report: '2026-10-18'
+  filed: '2026-10-22'
+  accession: 0001213900-26-111763
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026111763/ea0309444-8k_valor.htm
+  sha256: d5e85468c5eaf3fa7ce059470edc6f2868a25611f46a4c5382b1a013e346d40f
+  bytes: 34079
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+- filename: ea030944401ex10-1.htm
+  title: Exhibit 10.1 — Form of Youngstown Computing Center Equity Transfer Agreement (unsigned form)
+  type: sec-filing-exhibit
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K EX-10.1
+  filed: '2026-10-22'
+  accession: 0001213900-26-111763
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026111763/ea030944401ex10-1.htm
+  sha256: fe1f6dc0b2f667f921bd52832ca49a552d90c6d141da96f609261a713d5c5448
+  bytes: 51141
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+  note: 'A FORM: the signature blocks and the target''s Ohio registration number are blank. Carries the
+    project terms the 8-Ks summarize: §2.1 site (1911 Logan Ave, ~30,888 sq ft, electricity service
+    address 1775 Logan Ave); §2.2 the 23 kV / 18,000 kVA Ohio Edison connection, "not IT load"; seller
+    delivery items "completed and energized 18 MW high-performance computing center" and a land use
+    contract "valid through December 31, 2030"; rent prepaid to the (unnamed) landlord through
+    2026-12-31.'
+- filename: ea0311302-8k_valor.htm
+  title: Valor Energy Inc. Form 8-K — Amendment No. 1 to the Equity Transfer Agreement
+  type: sec-filing
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K
+  items: [1.01, 9.01]
+  date_of_report: '2026-11-03'
+  filed: '2026-11-09'
+  accession: 0001213900-26-117528
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026117528/ea0311302-8k_valor.htm
+  sha256: c5b379829959025e054cf843bfe17fdeb46b2803b6fee97ee91cf4b65bb6adf7
+  bytes: 39976
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+- filename: ea031130201ex10-1.htm
+  title: Exhibit 10.1 — Amendment No. 1 to the Youngstown Computing Center Equity Transfer Agreement (signed 2026-11-03)
+  type: sec-filing-exhibit
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K EX-10.1
+  filed: '2026-11-09'
+  accession: 0001213900-26-117528
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026117528/ea031130201ex10-1.htm
+  sha256: ef8b4a2eb5372605df93137651794c839244b5364bfaea5b316ece66b726f09f
+  bytes: 40068
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+  note: Signed /s/ Ke Gao (seller) and /s/ Ronggang Zhang (Valor CEO), both dated 11/3/2026. Drops the escrow for the $360,000 deposit.
+- filename: ea0311209-10q_valor.htm
+  title: Valor Energy Inc. Form 10-Q for the quarter ended 2026-09-30
+  type: sec-filing
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 10-Q
+  period_end: '2026-09-30'
+  filed: '2026-11-13'
+  accession: 0001213900-26-119867
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026119867/ea0311209-10q_valor.htm
+  sha256: 676ab6823f85cad76b0a82b3846bba302a798d8c688aeb2581f359a16f4aead1
+  bytes: 1457190
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+  note: 'Its subsequent-events note restates the Glorious Star agreement and amendment. The rest of the
+    report concerns Valor''s automobile leasing business; it names no other Ohio site.'
+- filename: ea0313058-8k_valor.htm
+  title: Valor Energy Inc. Form 8-K — completion of the Glorious Star, LLC acquisition
+  type: sec-filing
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K
+  items: [2.01, 7.01, 9.01]
+  date_of_report: '2026-11-16'
+  filed: '2026-11-20'
+  accession: 0001213900-26-122707
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026122707/ea0313058-8k_valor.htm
+  sha256: aa0d48411ca4bc97ba9327323bec461fce119d72d525283a25e493188c867534
+  bytes: 35200
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+- filename: ea031305801ex2-1.htm
+  title: Exhibit 2.1 — LLC Membership Interest Transfer Agreement, Ke Gao to Valor Energy Inc. (2026-11-16)
+  type: sec-filing-exhibit
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K EX-2.1
+  filed: '2026-11-20'
+  accession: 0001213900-26-122707
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026122707/ea031305801ex2-1.htm
+  sha256: 7658384fd6b0048a7ad82c53ce50b08fee3833fccfe5fca512f7a583dace21b4
+  bytes: 44322
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+  note: The transferor's notice address is 1911 Logan Ave, Youngstown, OH 44505; Ke Gao signs as the target's CEO.
+- filename: ea031305801ex99-1.htm
+  title: Exhibit 99.1 — unaudited pro forma condensed combined financial information
+  type: sec-filing-exhibit
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K EX-99.1
+  filed: '2026-11-20'
+  accession: 0001213900-26-122707
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026122707/ea031305801ex99-1.htm
+  sha256: 2e9fd29f9c551026e5c7ba7477367a9db70717c03f0b47dc25be886593a151f2
+  bytes: 87340
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+- filename: ea031305801ex99-2.htm
+  title: Exhibit 99.2 — Valor Energy press release, 2026-11-16 (furnished, not filed)
+  type: sec-filing-exhibit
+  filer: Valor Energy Inc. (CIK 1711012)
+  form: 8-K EX-99.2
+  filed: '2026-11-20'
+  accession: 0001213900-26-122707
+  url: https://www.sec.gov/Archives/edgar/data/1711012/000121390026122707/ea031305801ex99-2.htm
+  sha256: 60b396ff1d17a74a02f143e4de2b118e78c52c7fa09d13f3b123edc96ceb8550
+  bytes: 10483
+  content_type: text/html
+  fetched_at: '2026-12-17'
+  status: downloaded
+  content_verified: text
+  note: 'Furnished under Item 7.01, not filed: a party''s own announcement ([reference] for its plans, e.g.
+    the ~$700M / ~$200M-phase-1 investment). Says Ohio Edison supplies the 23 kV interconnection, "which
+    the Company believes is approved and energized".'

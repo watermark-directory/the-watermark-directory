@@ -70,7 +70,8 @@ runs the full gate (Biome + types + vitest + build + link check + route check),
 too (see [`web/mise.toml`](mise.toml)).
 
 The last two steps read `dist/` rather than the source, and answer opposite questions.
-[`check-links.mjs`](scripts/check-links.mjs) proves every emitted href **resolves**;
+[`check-links.mjs`](scripts/check-links.mjs) proves every emitted href **resolves**,
+a document-relative one against the URL its page is served at;
 [`check-routes.mjs`](scripts/check-routes.mjs) holds nine budgets on the shape of the build —
 route depth, machine exhaust kept out of the URL space, document page weight, breadcrumb
 coverage, one permalink per routable document, search coverage, contextual-leaf reachability,
@@ -82,10 +83,11 @@ failure branches are exercised against synthetic trees in
 [`src/lib/checkRoutes.test.ts`](src/lib/checkRoutes.test.ts), because a budget nobody has
 watched fail is only a guess that it works.
 
-In CI, the `frontend` job in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
-does the same against the sample bundle (pure Node — no uv/LFS). It's path-filtered:
-a `changes` gate runs it only when `web/` changed, so a backend-only PR skips
-it (and a frontend-only PR skips the Python `check` job). Don't add a trigger-level
+In CI, two parallel jobs in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
+do the same against the sample bundle (pure Node — no uv/LFS): `frontend` builds and runs
+the four `dist/` guards, `frontend-static` runs lint, types and tests. They're path-filtered:
+a `changes` gate runs them only when `web/` changed, so a backend-only PR skips
+them (and a frontend-only PR skips the Python `check` job). Don't add a trigger-level
 `paths:` filter to that workflow — `check` is a required status check, and skipping
 the *workflow* would leave it stuck pending; skipping a *job* via the gate reports
 success instead.
@@ -153,12 +155,19 @@ whatever a previous local `watermark export` had left on the machine. That direc
 CI and present on a working checkout, so the fall-through read as green there and red here.
 
 There is no fallback fixture: a plain `pnpm run build` with no override runs the Python export.
-For the offline, zero-Python build, opt in to the committed [`sites/`](sites/README.md) fixtures —
-which is exactly what `mise run //web:check` does:
+That sweep covers every selectable site (nine today), run concurrently and once per build —
+`WATERMARK_EXPORT_JOBS` sets how many at a time (default `min(cores, 6)`; `1` is serial). Each
+export passes `--no-mirror`, so a build never rewrites the checkout's shared `.yidam/` mirror;
+`watermark export` for the site you are working on is what refreshes it.
+For the offline build, opt in to the generated [`sites/`](sites/README.md) bundles — a lean
+export of every registered site, git-ignored, built by `mise run //web:bundles` in a few seconds.
+That is exactly what `mise run //web:check` does (it rebuilds them first):
 
 ```sh
-WATERMARK_SKIP_EXPORT=1 WATERMARK_BUNDLE_DIR=sites pnpm run build   # committed fixtures, offline
+mise run //web:bundles                                              # → web/sites/<slug>/ (generated)
+WATERMARK_SKIP_EXPORT=1 WATERMARK_BUNDLE_DIR=sites pnpm run build   # build against them, no per-site export
 watermark export                                                    # → data/site/bundles/<slug>/
+WATERMARK_EXPORT_JOBS=1 pnpm run build                              # plain build, exports serially
 WATERMARK_BUNDLE_DIR=/path/to/bundles pnpm run build                # or point anywhere
 ```
 
@@ -193,9 +202,13 @@ TOC rail, and the search index).
   quietly disappears from the grouping
   ([#1863](https://github.com/watermark-directory/the-watermark-directory/issues/1863)).
 
-- **Lima's record content is physically re-rooted under `/bosc`** so future sites are clean
-  siblings (`/gcp`, …). `/` redirects there (`public/_redirects`, a *temporary* 302 — the
-  root will host network content once a second site lands). The topbar **project switcher**
+- **Every site lives at `/network/<slug>`**, so sites are clean siblings; a site's URL id IS
+  its registry slug. Lima, the reference build, is `/network/lima`. It was re-rooted under
+  `/bosc` first, then `/network/american-sugar-creek-allen-co`; both 301 to the current shape
+  (`public/_redirects`, `LEGACY_SITE_URL_IDS` in `routes.ts`). A site's record is
+  `/network/<slug>/record/` (it was `…/site/`, also 301'd; the legacy document Function at
+  `functions/network/[site]/site/documents/` moves that prefix's landings itself, because
+  `_redirects` never reaches a route a Function serves). The topbar **project switcher**
   (a no-JS `<details>` on the brand mark) hops between sites, rendering each site's real
   `status`/`selectable` from the registry and the *current* site from the route
   (`siteForPath`). Four sites are selectable today — Lima, Urbana, Fort Wayne and
@@ -220,7 +233,7 @@ TOC rail, and the search index).
   (one build; the retired per-site `/site/concepts/*` routes 301 there, and a record's
   `[[wiki links]]` resolve there), and `/wiki/hypotheses/<id>/` (the `/research/hypotheses`
   scorecard is its declared *projection*, linked both ways). **People are per-site** —
-  `/network/<site>/site/people/`, profiles curated from that site's own record, with the wiki
+  `/network/<site>/record/people/`, profiles curated from that site's own record, with the wiki
   entity as the canonical spine; there is deliberately no `/wiki/people/`.
   The **entity** pages are the one wiki noun that reads more than the reference bundle
   ([#1906](https://github.com/watermark-directory/the-watermark-directory/issues/1906)): they are
@@ -306,7 +319,7 @@ mounted `client:only` so their JS (deck.gl + MapLibre, ~heavy) loads
 has a **server-rendered no-JS fallback** (a legend + feature table, or the entity
 list) that doubles as a plain data view.
 
-- **Corridor map** (`/bosc/watershed/map`, [#71](https://github.com/watermark-directory/the-watermark-directory/issues/71)) — [`packages/viz/islands/CorridorMap.tsx`](packages/viz/islands/CorridorMap.tsx), deck.gl `GeoJsonLayer`s over a MapLibre basemap with dated Esri Wayback aerials. Styled **entirely from the feed** (`color`/`role`/`radius`); the data is the geo feeds merged by the `/feeds/geo/corridor-map.geojson` endpoint.
+- **Corridor map** (`/bosc/watershed/map`, [#71](https://github.com/watermark-directory/the-watermark-directory/issues/71)) — [`packages/viz/islands/CorridorMap.tsx`](packages/viz/islands/CorridorMap.tsx), deck.gl `GeoJsonLayer`s over a MapLibre basemap with dated Esri Wayback aerials. Styled **entirely from the feed** (`color`/`role`/`radius`); the data is the **site's own** geo feeds merged by the per-site `/network/<id>/feeds/geo/corridor-map.geojson` endpoint (`mergedGeo(slug)`), and it opens on that site's registry viewport (`corridorViewState`).
 - **Entity graph** (`/wiki/graph`, [#73](https://github.com/watermark-directory/the-watermark-directory/issues/73)) — [`packages/viz/islands/EntityGraph.tsx`](packages/viz/islands/EntityGraph.tsx), a deck.gl `OrthographicView` over nodes/edges laid out at build time by `d3-force` (`/feeds/graph.json`, deterministic). Click a node → its wiki page; entity pages deep-link `/wiki/graph#<slug>` to focus a neighborhood.
 
 The islands are build-verified (bundle, mount, endpoint fetch); a quick **browser
@@ -376,8 +389,15 @@ web/                     # @watermark/site — the Astro app
   functions/             # @watermark/functions — Cloudflare Pages Functions (see functions/README.md)
     _test/               #   the route/store tests (underscore = excluded from Pages routing)
   public/_redirects      # Cloudflare 301/302s: / → /bosc (302) + old Lima URLs → /bosc/*
-  sites/                 # committed per-site content bundles (offline/CI build input)
+  sites/                 # GENERATED per-site offline bundles (git-ignored; `mise run //web:bundles`)
 ```
+
+## Licence
+
+The site's own content and the bundle feeds it reads are CC BY 4.0, and the code is MIT.
+See [`LICENSE-DATA.md`](../LICENSE-DATA.md) and [`LICENSE`](../LICENSE) at the repository
+root. Source documents and reference datasets keep their source's terms. The reader-facing
+statement is `/about/keeping`.
 
 ## Status / roadmap
 

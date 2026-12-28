@@ -72,9 +72,9 @@ carries the cost.
     </thead>
     <tbody>
       <tr>
-        <td>Collected · “Company Contribution”</td>
-        <td><strong>{fmtUsdFull(money.collectedUsd)}</strong></td>
-        <td class="mf-td-cite">{money.collectedCite}</td>
+        <td>Due under the agreement · “Company Contribution”</td>
+        <td><strong>{fmtUsdFull(money.contributionUsd)}</strong></td>
+        <td class="mf-td-cite">{money.contributionCite}</td>
       </tr>
       {money.opcItems.map((it) => (
         <tr class="mf-tr-item">
@@ -89,9 +89,9 @@ carries the cost.
         <td class="mf-td-cite">aedg/roundabouts.summary.opc.yaml (records feed)</td>
       </tr>
       <tr>
-        <td>First actual award · Eagle Bridge (N. Cole)</td>
-        <td><strong>~{fmtUsdFull(money.firstAward.usd)}</strong></td>
-        <td class="mf-td-cite">{money.firstAward.cite}</td>
+        <td>Upcoming award · Eagle Bridge (N. Cole)</td>
+        <td><strong>{fmtUsdFull(money.upcomingAward.usd)}</strong></td>
+        <td class="mf-td-cite">{money.upcomingAward.cite}</td>
       </tr>
       <tr>
         <td>§5.5 grant-refund <code>[inference]</code></td>
@@ -132,7 +132,7 @@ carries the cost.
         The abated <em>base</em> (how much of the ~{fmtUsd(a.capexUsd)} is taxable building, not exempt
         equipment) and the <em>job count</em> are the two unknowns; each profile is a credible reading of
         them. The <strong>defense-hardened</strong> row is a modeling <em>what-if</em>, not a finding —
-        the defense question itself stays <code>[open]</code> (#233).
+        the defense question itself stays <code>[open]</code>.
       </caption>
       <thead>
         <tr>
@@ -207,9 +207,9 @@ carries the cost.
 
 <ChapterDoors
   doors={[
-    { label: "The OPC record", blurb: "The full extraction — every roundabout's line items and subtotals.", path: "/site/records/" },
+    { label: "The OPC record", blurb: "The full extraction — every roundabout's line items and subtotals.", path: "/record/records/" },
     { label: "OPC scenario explorer", badge: "interactive", blurb: "Turn the contingency rate and pick intersections to re-derive the modeled program cost from the construction subtotals.", path: "/reports/opc-scenario" },
-    { label: "Legal history", blurb: "The Roadwork Development Agreement and the resolutions that adopted it.", path: "/site/legal/" },
+    { label: "Legal history", blurb: "The Roadwork Development Agreement and the resolutions that adopted it.", path: "/record/legal/" },
     { label: "The economics", blurb: "The abatement and public-cost picture the roadwork sits inside.", href: "/docs/economics" },
   ]}
 />

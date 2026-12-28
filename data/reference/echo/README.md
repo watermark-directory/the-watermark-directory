@@ -32,7 +32,9 @@ Akron and Shalersville — `04110002`), the **Mahoning** (`--basin mahoning`, Lo
 Youngstown — `05030103`, crossing into Pennsylvania), and the **Hocking** (`--basin hocking`,
 Lancaster and Athens — `05030204`). The **Upper Wabash** (`--basin wabash --bulk`, Fort
 Recovery — `05120101`, mostly in Indiana) is the one basin built from EPA's **bulk downloads**
-rather than the live service; see its section for why and for what that changes.
+rather than the live service; see its section for why and for what that changes. So is
+**Little Scioto–Tygarts** (`--basin little-scioto-tygarts --bulk`, Portsmouth / Project Dazzler
+— `05090103`, both banks of the Ohio above the Scioto confluence; #2256).
 
 **Every basin a registered site sits on now has a committed inventory, and two guards in
 `tests/test_shared_registries.py` keep it that way.** Until they were added, three basins
@@ -144,6 +146,17 @@ moved:
 
 Each pull prints an outcome table and records the applied set in every emitted file's
 `meta.receiving_water_curation`.
+
+**Design flows (#2371).** The same file carries `design_flow_corrections`, reconciled under the
+same rules, for a plant whose own permit states a design flow ECHO's `CWPTotalDesignFlowNmbr`
+contradicts. There is no caveat mode: the cited figure is written into `design_flow_mgd`, the row
+carries `design_flow_source: curated`, `design_flow_echo` (ECHO's figure in that pull) and
+`design_flow_citation`, and each file records the set in `meta.design_flow_curation`. Two entries
+today: **Defiance WWTP** (OH0024899), ECHO 12.0 MGD corrected to the permit's 6.0, and **Toledo
+Bay View** (OH0027740), ECHO null corrected to the permit's 130. The 2026-12-11 Maumee files were
+re-rendered with these two corrections rather than re-pulled, because ECHO's REST service
+answered 403 on 2026-12-22; their `meta.pull` date is unchanged for that reason, and the next
+pull re-applies the same values.
 
 Adding a basin's overlay is a new `curation/<basin>-wwtp.receiving-water.yaml` plus a
 catalog entry — no code change. A basin with no overlay pulls exactly as before.
@@ -668,6 +681,9 @@ so the published dates are the consumed archive's. A cached pair is reused unles
 `--refresh-bulk` is passed; one reused past the hydro cache window is recorded as
 `meta.pull.replayed: true`. To refresh, run
 `watermark npdes --basin wabash --bulk --refresh-bulk` (EPA republishes the files weekly).
+To rebuild every bulk-built basin at once (each whose catalog command carries `--bulk`), run
+`watermark npdes --bulk --all-bulk-basins`: it reads each archive member once for all of them
+and writes per-basin files identical to the one-basin runs.
 
 A row is a **selected ICIS permit record**, not a confirmed active surface-water discharge:
 the selection also admits Individual IU permits (non-NPDES, discharging to a POTW, e.g.
@@ -712,6 +728,51 @@ applies here.
 
 **Nothing.** No Wabash gage is registered, so every row reports `no_7q10` or
 `no_receiving_water`: unscreenable, not unaffected.
+
+## Little Scioto–Tygarts unit (`little-scioto-tygarts-wwtp.*`, #2256)
+
+The Portsmouth point (Project Dazzler, Green Twp), regrouped off `scioto` on 2026-12-18. Its
+footprint drains straight to the Ohio **above** the Scioto confluence, so the Scioto inventory
+never described its reach. One HUC-8, a corridor unit spanning both banks of the Ohio (WBD
+`states=KY,OH,WV`, 2,610 km²):
+
+| HUC-8 | subbasin |
+| --- | --- |
+| 05090103 | Little Scioto-Tygarts |
+
+**Built from the bulk downloads.** The live `get_qid` read timed out on both attempts on
+2026-12-18, so `watermark npdes --basin little-scioto-tygarts --bulk` read the cached archives
+from the Wabash build (published 2026-12-13, retrieved 2026-12-16). Everything the Upper Wabash
+section says about bulk membership and field agreement applies here unchanged.
+
+**2026-12-16 build** (files published 2026-12-13): 187 rows → **174 facilities** after FRS
+dedup (124 Kentucky permits, 50 Ohio), **30 POTW** (14 KY, 16 OH; 7 without a design flow).
+Three POTWs carry no `receiving_water`: Portsmouth Lawson Run WWTP (OH0027197), Ironton WWTP
+(OH0025852) and French Landing, LLC (OH0125059). Wheelersburg WWTP SD No 2 (OH0050016, 1.2 MGD)
+names Pine Creek. Raceland's general permit (KYG200027) carries a `design_flow_mgd` of 999.0 and
+receiving water `VARIOUS`, which is a placeholder, not a plant size.
+
+**2026-12-21 rebuild** (files published 2026-12-20, `--bulk --refresh-bulk`, Portsmouth's
+promotion review): 196 rows → **183 facilities** (126 KY, 57 OH). The POTW set is unchanged at
+**30** (16 OH, 14 KY; 7 without a design flow; the same three without a receiving water). EPA's
+newer files differ in nine added NON-POTW general-permit facilities, Deering Elem WWTP's and
+Worthington WWTP's `compliance_status` (now "No Violation Identified"), and Ironton WWTP's
+HUC-12 (050901030104 → 050901030105). No figure the screen reads changed.
+
+**The screen reads 0 of 30, and that is the honest result.** No gage is registered for this
+unit. The nine POTWs naming the `OHIO RIVER` do not match the Greenup Dam entry, which is
+scoped `basins: [ohio-brush-creek]` because its conservatism holds only for frontage **below**
+the dam (82.8604 W). This unit's frontage runs across the dam: six of those nine sit east of
+it, upstream (Ashland, South Point, Coal Grove, Worthington, and the two Greenup County plants),
+and so does the Portsmouth campus (82.8392 W). Three sit downstream (Sciotoville, New Boston,
+South Shore). The `basins:` scope is per basin, not per facility, so serving Greenup to this
+unit would overstate dilution for the six upstream plants. 27 rows report `no_7q10` and 3
+`no_receiving_water`: unscreenable, never unaffected, until an at-reach gage is registered with
+its rationale.
+
+Files: `little-scioto-tygarts-wwtp.all-npdes.yaml`, `little-scioto-tygarts-wwtp.potw.yaml`,
+`little-scioto-tygarts-wwtp.huc-counts.yaml`. There is no curated receiving-water overlay for
+this unit.
 
 ## Known gaps & caveats (read before using)
 
@@ -799,6 +860,14 @@ Regenerate: `watermark npdes --basin cuyahoga`
 | `reference/echo/cuyahoga-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/cuyahoga-wwtp.potw.yaml` | application/x-yaml | no |
 
+### `echo-great-miami-receiving-water` — Curated receiving-water overlay for the Great Miami ECHO NPDES inventory
+
+Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 1ID00001*ND and its bound fact sheet (Cleveland-Cliffs Steel Middletown Works), and permits 1PF00000*RD (City of Dayton WRF) and 1PD00020*OD (Tri-Cities North Regional WWA) · License: Public record (Ohio R.C. 149.43) — the cited permit and fact sheet are Ohio EPA records · Access: public · Site scope: basin:great-miami · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/curation/great-miami-wwtp.receiving-water.yaml` | application/x-yaml | no |
+
 ### `echo-great-miami-wwtp` — Great Miami-basin NPDES discharger inventory (EPA ECHO)
 
 Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:great-miami · Refresh: quarterly (ttl 180d), last 2026-12-11
@@ -835,6 +904,18 @@ Regenerate: `watermark npdes --basin little-miami`
 | `reference/echo/little-miami-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/little-miami-wwtp.potw.yaml` | application/x-yaml | no |
 
+### `echo-little-scioto-tygarts-wwtp` — Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)
+
+Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:little-scioto-tygarts · Refresh: quarterly (ttl 180d), last 2026-12-21
+
+Regenerate: `watermark npdes --basin little-scioto-tygarts --bulk`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/little-scioto-tygarts-wwtp.all-npdes.yaml` | application/x-yaml | no |
+| `reference/echo/little-scioto-tygarts-wwtp.huc-counts.yaml` | application/x-yaml | no |
+| `reference/echo/little-scioto-tygarts-wwtp.potw.yaml` | application/x-yaml | no |
+
 ### `echo-mahoning-wwtp` — Mahoning-basin NPDES discharger inventory (EPA ECHO)
 
 Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:mahoning · Refresh: quarterly (ttl 180d), last 2026-12-11
@@ -861,7 +942,7 @@ Regenerate: `watermark npdes --basin maumee`
 
 ### `echo-maumee-receiving-water` — Curated receiving-water overlay for the Maumee ECHO NPDES inventory
 
-Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 2PE00000*OD (Lima WWTP), Ohio EPA NPDES fact sheet 2PD00006 Table 12 (Van Wert WWTP), and the EPA ECHO detailed facility report for OH0135569 · License: U.S. Government work (public domain) — the cited permits and fact sheets are Ohio EPA records · Access: public · Site scope: basin:maumee · Refresh: on-demand
+Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyName — Ohio EPA NPDES permit 2PE00000*OD (Lima WWTP), Ohio EPA NPDES fact sheet 2PD00006 Table 12 (Van Wert WWTP), and the EPA ECHO detailed facility report for OH0135569; and to ECHO's CWPTotalDesignFlowNmbr — Ohio EPA fact sheet 2PD00013*VD (Defiance WWTP) and permit 2PF00000*OD (Toledo Bay View) · License: U.S. Government work (public domain) — the cited permits and fact sheets are Ohio EPA records · Access: public · Site scope: basin:maumee · Refresh: on-demand
 
 | file | type | lfs |
 | --- | --- | --- |

@@ -23,11 +23,11 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from watermark.config import Settings, get_settings
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 # Documented defaults — the cited value hard-coded so a data_dir missing the reference file still
 # runs, and the anchor a coupling test pins the committed YAML to. See tier0-parameters.yaml for
@@ -80,7 +80,7 @@ def _load_params(data_dir: str) -> _Tier0Params | None:
     path = Path(data_dir) / "reference" / "hydrology" / "tier0-parameters.yaml"
     if not path.is_file():
         return None
-    raw: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    raw: dict[str, Any] = safe_load(path.read_text(encoding="utf-8")) or {}
     return _Tier0Params(
         peak_factor=raw["runoff"]["peak_factor"]["value"],
         initial_abstraction_ratio=raw["runoff"]["initial_abstraction_ratio"]["value"],

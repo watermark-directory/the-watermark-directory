@@ -4,15 +4,17 @@ meta:
   version: v2312
   county_fips: '39021'
   facility_count: 12
-  scored_facility_count: 9
+  scored_facility_count: 10
   join: elements -> release -> submission -> facility (+ chemical, media)
   caveats:
   - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
     rows. Nothing is estimated by BOSC.
   - Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT
     a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).
-  - A facility with reported pounds but a zero Score released only non-modeled media/chemicals in the
-    modeled years — faithful to the data, not a gap.
+  - 'A facility with reported pounds but no modeled total (`scored: false`) released only non-modeled
+    media/chemicals in the modeled years — faithful to the data, not a gap.'
+  - 'Scores are rounded to 0.1, so a facility with a positive modeled total below 0.05 displays a Score
+    of 0.0 while carrying `scored: true` — it is modeled, and counted in `scored_facility_count`.'
   - RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction.
 county_fips: '39021'
 county_name: Champaign County, OH
@@ -29,8 +31,9 @@ facilities:
   fips: '39021'
   naics: '327112'
   water_releases: true
-  score: 373077.8
-  cancer_score: 372315.2
+  scored: true
+  score: 373077.9
+  cancer_score: 372315.1
   noncancer_score: 1450.2
   hazard: 214989485029.2
   pounds: 56195.0
@@ -202,11 +205,12 @@ facilities:
   fips: '39021'
   naics: '336413'
   water_releases: false
-  score: 8824.7
-  cancer_score: 8190.1
+  scored: true
+  score: 8824.8
+  cancer_score: 8190.2
   noncancer_score: 1408.6
-  hazard: 823833138.5
-  pounds: 1159499.7
+  hazard: 823833138.6
+  pounds: 1159499.5
   pounds_by_media:
     potw: 675434.0
     air: 310621.6
@@ -456,9 +460,10 @@ facilities:
   fips: '39021'
   naics: '332999'
   water_releases: false
-  score: 2988.9
+  scored: true
+  score: 2989.0
   cancer_score: 0.0
-  noncancer_score: 2548.7
+  noncancer_score: 2548.9
   hazard: 109216619.5
   pounds: 606759.0
   pounds_by_media:
@@ -607,10 +612,11 @@ facilities:
   fips: '39021'
   naics: '332111'
   water_releases: false
-  score: 2556.1
+  scored: true
+  score: 2556.3
   cancer_score: 133.0
-  noncancer_score: 789.6
-  hazard: 607533833558.2
+  noncancer_score: 789.8
+  hazard: 607533833558.1
   pounds: 1189288.5
   pounds_by_media:
     offsite: 946837.0
@@ -772,10 +778,11 @@ facilities:
   fips: '39021'
   naics: '336211'
   water_releases: false
-  score: 1704.5
+  scored: true
+  score: 1704.4
   cancer_score: 277.5
-  noncancer_score: 1678.9
-  hazard: 69817500337.6
+  noncancer_score: 1678.8
+  hazard: 69817500337.7
   pounds: 7206757.4
   pounds_by_media:
     offsite: 6586045.0
@@ -1050,9 +1057,10 @@ facilities:
   fips: '39021'
   naics: '335313'
   water_releases: false
-  score: 78.0
+  scored: true
+  score: 78.1
   cancer_score: 0.0
-  noncancer_score: 4.0
+  noncancer_score: 4.2
   hazard: 2837843175.5
   pounds: 4038621.0
   pounds_by_media:
@@ -1236,11 +1244,12 @@ facilities:
   fips: '39021'
   naics: '336413'
   water_releases: false
+  scored: true
   score: 37.7
-  cancer_score: 1.6
+  cancer_score: 1.7
   noncancer_score: 37.7
   hazard: 203994374.2
-  pounds: 52697.0
+  pounds: 52696.9
   pounds_by_media:
     offsite: 29374.6
     air: 23321.9
@@ -1422,9 +1431,10 @@ facilities:
   fips: '39021'
   naics: '333294'
   water_releases: false
-  score: 6.3
+  scored: true
+  score: 6.2
   cancer_score: 0.0
-  noncancer_score: 6.3
+  noncancer_score: 6.2
   hazard: 100676.0
   pounds: 208395.7
   pounds_by_media:
@@ -1537,6 +1547,7 @@ facilities:
   fips: '39021'
   naics: '332811'
   water_releases: false
+  scored: true
   score: 0.4
   cancer_score: 0.0
   noncancer_score: 0.4
@@ -1574,41 +1585,6 @@ facilities:
     score: 0.4
     pounds: 122240.0
   top_water_chemicals: []
-- facility_id: 43078CRNNT1000S
-  facility_number: '15400'
-  name: CORNNUTS INC
-  parent_name: CORNNUTS INC
-  federal_facility: false
-  latitude: 40.09286
-  longitude: -83.77168
-  street: 1000 S EDGEWOOD AVE
-  city: URBANA
-  state: OH
-  fips: '39021'
-  naics: '311919'
-  water_releases: false
-  score: 0.0
-  cancer_score: 0.0
-  noncancer_score: 0.0
-  hazard: 0.0
-  pounds: 39847.0
-  pounds_by_media:
-    potw: 39847.0
-  first_year: 1988
-  last_year: 1988
-  years:
-  - year: 1988
-    score: 0.0
-    cancer_score: 0.0
-    noncancer_score: 0.0
-    hazard: 0.0
-    pounds: 39847.0
-  top_chemicals:
-  - chemical: Sodium hydroxide (solution)
-    cas: 1310-73-2
-    score: 0.0
-    pounds: 39847.0
-  top_water_chemicals: []
 - facility_id: 4307WWDMNN7WEST
   facility_number: '58115'
   name: WEIDMANN ELECTRICAL TECHNOLOGY INC (0511005006)
@@ -1622,9 +1598,10 @@ facilities:
   fips: '39021'
   naics: '322120'
   water_releases: false
-  score: 0.0
+  scored: true
+  score: 0.1
   cancer_score: 0.0
-  noncancer_score: 0.0
+  noncancer_score: 0.1
   hazard: 41341.3
   pounds: 18799.4
   pounds_by_media:
@@ -1705,6 +1682,42 @@ facilities:
     score: 0.0
     pounds: 4065.4
   top_water_chemicals: []
+- facility_id: 43078CRNNT1000S
+  facility_number: '15400'
+  name: CORNNUTS INC
+  parent_name: CORNNUTS INC
+  federal_facility: false
+  latitude: 40.09286
+  longitude: -83.77168
+  street: 1000 S EDGEWOOD AVE
+  city: URBANA
+  state: OH
+  fips: '39021'
+  naics: '311919'
+  water_releases: false
+  scored: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 0.0
+  pounds: 39847.0
+  pounds_by_media:
+    potw: 39847.0
+  first_year: 1988
+  last_year: 1988
+  years:
+  - year: 1988
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 0.0
+    pounds: 39847.0
+  top_chemicals:
+  - chemical: Sodium hydroxide (solution)
+    cas: 1310-73-2
+    score: 0.0
+    pounds: 39847.0
+  top_water_chemicals: []
 - facility_id: 43078HWRDP504CH
   facility_number: '58894'
   name: FOX RIVER PAPER CO HOWARD PAPER DIV
@@ -1717,6 +1730,7 @@ facilities:
   fips: '39021'
   naics: '322121'
   water_releases: false
+  scored: false
   score: 0.0
   cancer_score: 0.0
   noncancer_score: 0.0

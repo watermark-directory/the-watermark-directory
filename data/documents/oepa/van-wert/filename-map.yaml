@@ -391,3 +391,167 @@ documents:
     The Q3 2026 TTHM MCL public notice was due for direct delivery to bill-paying customers by
     2026-10-16. The City posted it on its website by that date but did not deliver it directly. Read
     in water-watch.yaml `drinking_water_2026_10_27`.
+- filename: edoc-4325481.pdf
+  canonical_name: >-
+    NPDES Permit Compliance Schedule Update, Van Wert WWTP, 2PD00006*WD: "Begin Construction"
+    (event 3099), scheduled 08/01/2026, reported Overdue. 1 p.
+  content_verified_date: '2026-10-15'   # "Date: 10/15/2026" on p. 1 of the text layer
+  permit_id: 2PD00006
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4325481
+  edoc_docid: 4325481
+  edoc_doc_type: Report
+  edoc_program: NPDES
+  edoc_description: COMPLIANCE SCHEDULE UPDATE
+  sha256: 811dcae74ecd5d956fe656626af8797697d5b5f5219cf15b7232c1f9bded5228
+  bytes: 7904
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    The City states that its contractor started on 10/5/26. Published on the portal
+    2026-11-05.
+- filename: edoc-4328287.pdf
+  canonical_name: >-
+    Van Wert City PWS OH8100611, Operational Evaluation Level Report (OEL Form 5031) for TTHM,
+    third quarter 2026. 13 pp.
+  content_verified_date: '2026-10-05'   # distribution-section signature, p. 12 ("10/5/2026"); see note, the form carries more than one date
+  permit_id: OH8100611
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4328287
+  edoc_docid: 4328287
+  edoc_doc_type: Report
+  edoc_program: DRINKING WATER
+  sha256: 7acea6f43d8673647ea0d0526f5358fde5b2035935af9b6fb0ab1f6b8fe589a7
+  bytes: 216828
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text; the checkboxes on p. 2 were read from the rendered page.
+  note: >-
+    The form prints its August TTHM results in "mg/l"; the values (98.5, 80.7, 94.1, 92.6) are
+    plainly micrograms per litre. The as-served unit is an error on the face of the form and is
+    recorded, not corrected. ITS DATES DO NOT AGREE and are recorded as found: the production
+    section is signed 24 AUG 26 (p. 6) though its text describes events of 2026-09-24 (p. 2); the
+    distribution section is signed 10/5/2026 (p. 12), which is also the portal's index date; and
+    Ohio EPA's acceptance letter (edoc-4335482.pdf) says it received the report 2026-11-04.
+- filename: edoc-4335482.pdf
+  canonical_name: >-
+    Ohio EPA acceptance of Van Wert City's Q3 2026 OEL report, PWS OH8100611. 1 p.
+  content_verified_date: '2026-11-10'   # letter date on p. 1 of the text layer
+  permit_id: OH8100611
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4335482
+  edoc_docid: 4335482
+  edoc_doc_type: Inspection or Compliance Review
+  edoc_program: DRINKING WATER
+  edoc_description: CORRESPONDENCE
+  sha256: 36696cbc11ef4283746407b2947b8118b5f498532522e086a7c3f754e45eab5c
+  bytes: 272680
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text (p. 1 prose; the letterhead OCR is garbled and is not relied on).
+  note: >-
+    Carries the consulting engineer's 2026-11-07 email statement that the City had executed
+    the spray-aeration and sluice-gate contracts.
+- filename: edoc-4410446.pdf
+  canonical_name: >-
+    Ohio EPA Notice of Violation, "Failure to Comply with the June 17, 2024, Director's Final
+    Findings and Orders", Van Wert City PWS OH8100611. 2 pp.
+  content_verified_date: '2026-12-07'   # letter date on p. 1 of the text layer
+  permit_id: OH8100611
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4410446
+  edoc_docid: 4410446
+  edoc_doc_type: NOV
+  edoc_program: DRINKING WATER
+  sha256: 9a74a0daa274c5e933cd362490d43b68228bf115c5295110bb4367a0b3d2ee77
+  bytes: 286767
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    Order No. 13 of the 2024-06-17 orders: construction of the approved TTHM alternative was
+    not commenced by the extended deadline of 2026-11-09. The orders themselves are still not
+    in the corpus.
+- filename: edoc-4424096.pdf
+  canonical_name: >-
+    Ohio EPA Operational Evaluation Level Exceedance letter, TTHM, fourth quarter 2026, Van
+    Wert City PWS OH8100611. 2 pp.
+  content_verified_date: '2026-12-11'   # letter date on p. 1 of the text layer
+  permit_id: OH8100611
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4424096
+  edoc_docid: 4424096
+  edoc_doc_type: Inspection or Compliance Review
+  edoc_program: DRINKING WATER
+  edoc_description: CORRESPONDENCE
+  sha256: 802f028376c6cb0ee7b474d615862d0ac068a54c1ad6f93aacef605844948917
+  bytes: 398552
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text (prose; the letterhead OCR is garbled and is not relied on).
+  note: >-
+    The third consecutive quarterly OEL letter.
+- filename: edoc-4438452.pdf
+  canonical_name: >-
+    Ohio EPA Notice of Violation, TTHM maximum contaminant level, fourth quarter 2026 (0.082
+    mg/L against 0.080 mg/L), Van Wert City PWS OH8100611, with the public-notice form
+    enclosed. 4 pp.
+  content_verified_date: '2026-12-15'   # letter date on p. 1 of the text layer
+  permit_id: OH8100611
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4438452
+  edoc_docid: 4438452
+  edoc_doc_type: NOV
+  edoc_program: DRINKING WATER
+  sha256: f29e96bc3fad90f0e28ba6d0462fea1fdf57b1c6e8a0b1dd93b1d650fe667bd8
+  bytes: 717126
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text.
+  note: >-
+    Requires customer notice within 30 days.
+- filename: edoc-4463429.pdf
+  canonical_name: >-
+    Van Wert City PWS OH8100611, Operational Evaluation Level Report (OEL Form 5031) for TTHM,
+    fourth quarter 2026. 13 pp.
+  content_verified_date: '2026-12-14'   # signature date on the certification page, "14 DEC 26"
+  permit_id: OH8100611
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4463429
+  edoc_docid: 4463429
+  edoc_doc_type: Report
+  edoc_program: DRINKING WATER
+  sha256: 01aabd2303072251e10981f8524e2fb8a508aa7013fafa7495737a9121f1f396
+  bytes: 2832636
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text; the checkboxes on p. 3 were read from the rendered page.
+  note: >-
+    Reports the 2026-11-10 TTHM samples and a planned March 2027 spray-aeration installation.
+- filename: edoc-4450168.pdf
+  canonical_name: >-
+    Ohio EPA acceptance of Van Wert City's Q4 2026 OEL report, PWS OH8100611. 1 p.
+  content_verified_date: '2026-12-18'   # letter date on p. 1 of the text layer
+  permit_id: OH8100611
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4450168
+  edoc_docid: 4450168
+  edoc_doc_type: Inspection or Compliance Review
+  edoc_program: DRINKING WATER
+  edoc_description: CORRESPONDENCE
+  sha256: 59ce15dbb8b3b83f3a9e727e99fb82d433f9705001c2e2d80c457019a3825fa2
+  bytes: 250594
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  evidence: >-
+    native_text (p. 1 prose; the letterhead OCR is garbled and is not relied on).
+  note: >-
+    Accepted on the day it was received.

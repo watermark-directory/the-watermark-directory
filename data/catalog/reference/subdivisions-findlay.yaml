@@ -3,13 +3,12 @@ title: Hancock County Political-Subdivision Meeting-Records Registry (Findlay)
 scope: reference
 status: reviewed
 producer:
-  kind: connector
-  command: --site findlay subdivisions discover
-  connector_ref: watermark.civic.registry
+  kind: manual
   source: >-
     Hancock County, Ohio Directory of Officials 2026 (data/documents/findlay/reference/) for
-    every grounded fact, plus a live-web discovery sweep of all 32 bodies (2026-08-01) for the
-    publishing blocks.
+    every grounded fact, plus a read-only live-web discovery sweep of all 32 bodies
+    (`watermark --site findlay subdivisions discover`, 2026-08-01) whose publishing blocks were
+    folded in by hand — discovery never rewrites this file, so it is not a regenerator.
   external_url: https://co.hancock.oh.us/DocumentCenter/View/841/2026-Directory-of-Officials
 license: Public records (local government open data)
 access_tier: public

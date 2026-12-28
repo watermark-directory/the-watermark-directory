@@ -36,10 +36,11 @@ than shipping a dangling join (the drift-test discipline, moved to the producer)
 from __future__ import annotations
 
 import math
-from collections.abc import Callable, Mapping
+import re
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import ROUND_HALF_UP, Decimal
-from typing import Any
+from typing import Any, Literal
 
 from watermark.site.feeds import (
     ImpactStudyItem,
@@ -48,9 +49,12 @@ from watermark.site.feeds import (
     StudyChapterStatus,
     StudyEvidence,
     StudyGap,
+    StudyModule,
     StudyStat,
 )
 from watermark.site.readiness import State
+from watermark.site.study_baseline import PlaceRecords, build_study_baselines
+from watermark.sites import FACILITY_ENDED, FacilityKind
 
 # --- JS-parity primitives ---------------------------------------------------------------
 # The frontend formats every display string with JS semantics (`format.ts`, template
@@ -155,6 +159,23 @@ class _ChapterDef:
 
 
 _NA_REASON = "No disclosed project — this chapter is computed the day one is on the record."
+# The facility kinds whose primary row the study takes as its project (`STUDY_PROJECT_KINDS` in
+# `web/packages/core/src/facility.ts`; a test holds the two together). A kind not listed here
+# is refused: the chapters compute what a data-center campus would draw, and their gap sentences
+# ask for a campus's records. `federal_installation` is listed for a recorded reason and not
+# because a base is a campus: WPAFB's study hosts the enclave's own modules on that row
+# (#1664). A kind added to `FacilityKind` is refused until someone lists it here on purpose.
+_STUDY_PROJECT_KINDS = frozenset(
+    {FacilityKind.DATA_CENTER.value, FacilityKind.FEDERAL_INSTALLATION.value}
+)
+# How a refused kind is named in the sentence a reader sees.
+_KIND_LABELS = {
+    FacilityKind.PAPER_MILL.value: "a paper mill",
+    FacilityKind.STEAM_ELECTRIC_STATION.value: "a steam electric generating station",
+}
+# The ended lifecycle stages (#2418), as the `facility` feed spells them. Read from the model so
+# a stage added there cannot be missed here.
+_ENDED_STATUSES = frozenset(s.value for s in FACILITY_ENDED)
 
 # The chapters whose screens the balance chapter aggregates (feed-shaped verdicts only).
 # The record groups the two corpus-keyed chapters screen on (`study.ts` `ASSEMBLY_GROUPS` /
@@ -162,6 +183,30 @@ _NA_REASON = "No disclosed project — this chapter is computed the day one is o
 _ASSEMBLY_GROUPS = ("land-assembly", "deeds")
 _GOVERNANCE_GROUPS = ("local-legislation", "litigation")
 _FISCAL_GROUPS = ("incentive-package",)
+
+# What a register says the record HOLDS of each instrument (`incentive_instruments[].held`) —
+# a closed vocabulary, because the fiscal chapter's sentence is chosen from it. Membership in
+# `incentive-package` says a register exists; it does not say the executed agreement is in the
+# corpus. A register resting on a resolution in a board's minutes is a true record of the
+# AUTHORIZATION, and "the incentive instruments are on the record" printed over it asserts a
+# presence the record does not hold — the mirror of the false absence this rule first removed.
+FISCAL_HELD_EXECUTED = frozenset({"executed"})
+"""The executed agreement itself is in the corpus."""
+FISCAL_HELD_AUTHORIZED = frozenset(
+    {"signed-ordinance", "signed-resolution", "authorizing-act-only"}
+)
+"""The act that authorizes or enacts the incentive is on the record — as signed legislation, or
+as an adoption recorded in the body's own minutes — but no executed agreement is."""
+FISCAL_HELD_UNADOPTED = frozenset({"bill-as-introduced", "unexecuted-form", "proposed-text"})
+"""The instrument's TEXT is held, as a draft or a form, and nothing held shows it adopted."""
+FISCAL_HELD_ABSENT = frozenset({"recital-only", "not-held"})
+"""The register names the instrument and the record holds none of its text — it is known only
+from another document's recital, or not at all."""
+FISCAL_HELD_VOCAB = (
+    FISCAL_HELD_EXECUTED | FISCAL_HELD_AUTHORIZED | FISCAL_HELD_UNADOPTED | FISCAL_HELD_ABSENT
+)
+
+FiscalStanding = Literal["executed", "authorized", "unadopted", "absent"]
 
 _SCREEN_CHAPTER_IDS = (
     "water-supply",
@@ -276,7 +321,10 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
     _ChapterDef(
         id="stormwater",
         required_feeds=("reach-network",),
-        optional_feeds=("routed-hydrograph",),
+        # `campus-floodzone` is BASELINE context (#2373): the FEMA SFHA overlay of the campus
+        # parcels. Alone it reads "baseline context only" — the rule `discharge` applies to
+        # `rsei` — never `data`, because it screens no runoff.
+        optional_feeds=("routed-hydrograph", "campus-floodzone"),
         gap=StudyGap(
             would_screen=(
                 "the runoff a campus-scale impervious surface adds to the design storm, "
@@ -293,9 +341,13 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
         optional_feeds=("air-dispersion-field", "air-scenarios"),
         gap=StudyGap(
             would_screen="the dispersion footprint of the campus's permitted backup-generator fleet.",
-            missing_record="an air-permit application for this project — none is on the record.",
+            missing_record=(
+                "an air-permit application for this project's backup generators — none is on "
+                "the record."
+            ),
             producer="the state air permit application (PTI/Title V) and its emissions tables",
         ),
+        probe="air",
         project_dependent=True,
     ),
     # --- Part III · The economy ---
@@ -324,6 +376,7 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
     ),
     _ChapterDef(
         id="fiscal",
+        optional_feeds=("local-incentives",),
         gap=StudyGap(
             would_screen=(
                 "what tax revenue is being traded away and for how long, "
@@ -347,7 +400,7 @@ _CHAPTERS: tuple[_ChapterDef, ...] = (
             ),
         ),
         project_dependent=True,
-        # Curated-only, gap-first by design: no fiscal feed exists, and none is fabricated.
+        # The verdict is the site's own instruments first, the State's registers beside them.
         derive="fiscal",
     ),
     _ChapterDef(
@@ -396,7 +449,13 @@ _CHAPTER_IDS = frozenset(c.id for c in _CHAPTERS)
 # the study's gap panels and the annex inventory deep-link the board's own anchors, so the
 # study and the leads board present ONE set of asks. Strictly curated, never a fuzzy
 # keyword match (misattributing a gap is an evidentiary-discipline violation) — which is
-# why a site whose leads don't correspond to a study ask (urbana today) is simply absent.
+# why a site whose leads don't correspond to a study ask (findlay, mansfield, wapakoneta,
+# wpafb today) is simply absent, and why most chapters at a listed site carry no join.
+#
+# The test for an entry: the lead asks for the SAME instrument the chapter's gap names (its
+# `missing_record` or `producer`) — the water agreement, the air PTI, the construction NOI,
+# the CRA/TIF agreement. A lead that merely concerns the same subject (a permit lapse date,
+# a zoning clause about cooling, a discharge route for the heat chapter) is not one.
 STUDY_GAP_LEADS: Mapping[str, Mapping[str, tuple[str, ...]]] = {
     "lima": {
         "water-supply": ("FORCEMAIN-MGD", "LIMA-WWTP-SHARE", "H1-DRAW"),
@@ -407,6 +466,50 @@ STUDY_GAP_LEADS: Mapping[str, Mapping[str, tuple[str, ...]]] = {
         "air": ("PTI-313MW", "GH-160"),
         "power": ("PTI-313MW", "AEP-LYKA-OPSB"),
         "fiscal": ("PRR-04", "GH-35"),
+    },
+    "bowling-green": {
+        "groundwater": ("CONSTRUCTION-DEWATERING",),
+        "air": ("CAMPUS-BACKUP-GENSETS",),
+        "power": ("CAMPUS-BACKUP-GENSETS",),
+        "fiscal": ("CRA-AGREEMENT-COVENANTS",),
+    },
+    "portsmouth": {
+        "water-supply": ("COOLING", "WATER-SOURCE"),
+        "fiscal": ("CRA-TERMS",),
+    },
+    "sandusky": {
+        "water-supply": ("WATER-DRAW",),
+        "fiscal": ("TIF-AGREEMENT",),
+    },
+    "sidney": {
+        "water-supply": ("SIU-PERMIT", "COOLING-MODEL"),
+        "air": ("AIR-PTI",),
+    },
+    "springfield": {
+        "water-supply": ("WATER-300K",),
+    },
+    "troy-piqua": {
+        "water-supply": ("WATER-AGREEMENT",),
+        "stormwater": ("CONSTRUCTION-SWPPP",),
+        "air": ("AIR-PTI",),
+        "power": ("AIR-PTI", "CAMPUS-LOAD"),
+    },
+    "urbana": {
+        "water-supply": ("URB-WATER-METER",),
+    },
+    "van-wert": {
+        "air": ("AIR-PTI-YET-TO-APPLY",),
+        "power": ("AIR-PTI-YET-TO-APPLY", "AEP-LOAD-FIGURE"),
+        "fiscal": ("DEVELOPMENT-AGREEMENT",),
+    },
+    "west-union": {
+        "water-supply": ("ACRWD-SERVICE-AGREEMENT",),
+        "fiscal": ("COUNTY-CRA-JEDD-INSTRUMENTS",),
+    },
+    "wilmington": {
+        "water-supply": ("WIL-WATER-RESERVATION",),
+        "air": ("WIL-AIR-PTI",),
+        "power": ("WIL-AIR-PTI", "WIL-PJM-500MW"),
     },
 }
 
@@ -505,10 +608,365 @@ def _record_group_rows(ctx: _Ctx, groups: tuple[str, ...]) -> int:
     return sum(1 for r in _rows(ctx, "records") if r.get("group") in groups)
 
 
-def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
-    """The primary campus row (`resolveStudyFacility` with no key — the v1 emission)."""
+def _fiscal_standing(ctx: _Ctx) -> FiscalStanding | None:
+    """The best standing any registered instrument holds (`study.ts` ``fiscalStanding``).
+
+    ``None`` when the site has no ``incentive-package`` row at all. Otherwise the strongest of
+    ``executed`` > ``authorized`` > ``unadopted`` > ``absent`` across every instrument in every
+    register, read off the row's verbatim ``fields.incentive_instruments[].held``.
+
+    A register with NO ``incentive_instruments`` list is the older whole-document shape (Sidney,
+    Urbana), written before the vocabulary existed. It states its standing ONCE, as a top-level
+    ``instruments_held:`` in the same vocabulary — Urbana's does, because its only agreement is a
+    draft attached to the ordinance that authorizes it, and the default would have printed "the
+    incentive instruments are on the record" over that. With neither key it reads ``executed``,
+    which is what the rule said of it before and what Sidney's register is.
+
+    Two deliberate defaults, then, pulling opposite ways: silence in the older shape reads
+    ``executed``; a value OUTSIDE the vocabulary reads ``absent``, the floor, never the
+    flattering direction — a typo must not promote a draft to an agreement, or an absence to a
+    draft (``test_site_records_reach`` refuses one in a committed register).
+
+    ``absent`` is its own standing because a register can exist and hold nothing: every instrument
+    ``not-held`` or known only by recital. "On the record only as a proposed text" said of that
+    register would claim a text the record does not have.
+    """
+    rows = [r for r in _rows(ctx, "records") if r.get("group") in _FISCAL_GROUPS]
+    if not rows:
+        return None
+    best: FiscalStanding = "absent"
+    for r in rows:
+        fields = r.get("fields")
+        instruments = fields.get("incentive_instruments") if isinstance(fields, dict) else None
+        if not isinstance(instruments, list):
+            whole = fields.get("instruments_held") if isinstance(fields, dict) else None
+            if whole is None:
+                return "executed"
+            helds: list[Any] = [whole]
+        else:
+            helds = [i.get("held") if isinstance(i, dict) else None for i in instruments]
+        for held in helds:
+            if held in FISCAL_HELD_EXECUTED:
+                return "executed"
+            if held in FISCAL_HELD_AUTHORIZED:
+                best = "authorized"
+            elif held in FISCAL_HELD_UNADOPTED and best == "absent":
+                best = "unadopted"
+    return best
+
+
+_FISCAL_NO_ACCOUNTING = (
+    "no auditor's abatement report and no exemption ledger says what the trade cost"
+)
+_FISCAL_EXECUTED_HEAD = "the incentive instruments are on the record"
+_FISCAL_AUTHORIZED_HEAD = (
+    "the acts that authorize the incentives are on the record, but no executed agreement is"
+)
+
+# --- the State's registers (`local-incentives`, contract 2.20.0) ----------------------------
+# register -> (what the State calls the list, the instrument it lists, its article)
+_REGISTER_WORDS = {
+    "cra": ("community reinvestment area register", "CRA agreement", "a"),
+    "ez": ("enterprise zone register", "enterprise zone agreement", "an"),
+    "tif": ("TIF register", "TIF", "a"),
+}
+
+
+def _usd(amount: float) -> str:
+    """A filed amount: whole dollars bare, cents kept (`study.ts` ``usd``)."""
+    return f"${amount:,.0f}" if amount == int(amount) else f"${amount:,.2f}"
+
+
+def _filed(
+    report: Mapping[str, Any], measure: str, prop: str | None = None
+) -> list[dict[str, Any]]:
+    """The report's non-blank figures of one measure. A null is a blank, never a zero."""
+    return [
+        f
+        for f in report["figures"]
+        if f["measure"] == measure
+        and f["amount_usd"] is not None
+        and (prop is None or f["property"] == prop)
+    ]
+
+
+def _all_zero(report: Mapping[str, Any]) -> bool:
+    forgone = _filed(report, "forgone")
+    return bool(forgone) and all(f["amount_usd"] == 0 for f in forgone)
+
+
+def _report_qualifies(report: Mapping[str, Any], first_tax_year: int | None) -> bool:
+    """Whether one annual report states what an exemption forgave (`study.ts` ``reportQualifies``).
+
+    It must name its year and carry a forgone figure. A figure above zero is enough. A zero counts
+    only for a year AFTER the exemption's first tax year, because a zero filed before the exemption
+    began reads as "no cost" and says nothing. The first tax year itself does not count: the State
+    does not define which tax year its figure covers, and Ohio real property tax is generally paid
+    a year in arrears, so a zero filed for that year can still describe the year before it.
+    """
+    year = _figure_year(report)
+    forgone = _filed(report, "forgone")
+    if year is None or not forgone:
+        return False
+    if any(f["amount_usd"] > 0 for f in forgone):
+        return True
+    return _all_zero(report) and first_tax_year is not None and first_tax_year < year
+
+
+def _figure_year(report: Mapping[str, Any]) -> int | None:
+    """The year a report's forgone figure is about (`study.ts` ``figureYear``).
+
+    A "previous year" figure is about the year before its report. ``None`` where the report names
+    no year.
+    """
+    year = report.get("report_year")
+    if year is None:
+        return None
+    lag = 1 if any(f["column"] == "previous year" for f in _filed(report, "forgone")) else 0
+    return int(year) - lag
+
+
+def _figures_text(report: Mapping[str, Any]) -> str:
+    """The filed figures in the source's words; its column is named wherever it is not ``cy``."""
+    parts: list[str] = []
+    for measure in ("paid", "forgone"):
+        if not _filed(report, measure):
+            parts.append(f"tax {measure} left blank")
+            continue
+        for prop in ("real", "personal"):
+            seen: list[float] = []
+            for f in _filed(report, measure, prop):
+                if f["amount_usd"] in seen:
+                    continue  # the year and running columns agree: one figure, said once
+                seen.append(f["amount_usd"])
+                column = "" if f["column"] == "cy" else f' (its "{f["column"]}" column)'
+                parts.append(f"{_usd(f['amount_usd'])} {prop} property tax {measure}{column}")
+    return " and ".join([", ".join(parts[:-1]), parts[-1]])
+
+
+def _searched(row: Mapping[str, Any]) -> str:
+    """What a miss rests on, by kind of key (`study.ts` ``searched``).
+
+    The name terms themselves are the reviewer's search fragments, so the sentence names the
+    column they were looked for in. A search with one kind of key says ``only``: a name search
+    cannot see an agreement filed under another name.
+    """
+    name = "project name" if row["register"] == "tif" else "company name"
+    county = row.get("search_county") if row.get("search_scope") == "county" else None
+    area = row.get("search_area")
+    if not area:
+        if county:
+            return f"searched by {name} only, and only within {county} County"
+        return f"searched statewide by {name} only"
+    by_area = f"searched statewide by area number {area}"
+    if not row.get("search_text"):
+        return f"{by_area} only"
+    return f"{by_area} and{f', within {county} County only,' if county else ''} by {name}"
+
+
+def _county_quiet(row: Mapping[str, Any], instrument: str) -> str:
+    """Said only when the county's newest row predates the instrument (`study.ts` ``countyQuiet``).
+
+    The register then shows that county nothing so recent, which weakens the miss.
+    """
+    newest, adopted = row.get("county_newest_date"), row.get("instrument_adopted")
+    if not newest or not adopted or newest >= adopted:
+        return ""
+    return (
+        f"; the newest row there for {row['search_county']} County is dated {newest}, before the "
+        f"{instrument}'s adoption on {adopted}"
+    )
+
+
+def _register_sentence(row: Mapping[str, Any]) -> str | None:
+    """What the State's register adds about one instrument (`study.ts` ``registerSentence``).
+
+    Every sentence is dated, and says no more than the review did: a match is stated with the key
+    it rests on, a miss with what was searched, and a miss is a fact about the register on that date
+    whose reason is open.
+    """
+    if row["status"] not in ("matched", "not_found"):
+        return None
+    register, instrument, article = _REGISTER_WORDS[row["register"]]
+    asof = row["register_data_date"]
+    if row["status"] == "not_found":
+        return (
+            f"no row for the {instrument} is on the State's {register} [reference] as of {asof}, "
+            f"{_searched(row)}{_county_quiet(row, instrument)}; why it is absent is [open]"
+        )
+
+    # The key alone: what follows the semicolon is the reviewer's note on the source.
+    key = row["matched_on"].split(";")[0]
+    rate, term = row.get("rate_pct"), row.get("term_years")
+    terms = f", at an incentive rate of {_js_num(rate)}%" if rate is not None else ""
+    if term is not None:
+        terms += f"{'' if terms else ','} for {_js_num(term)} years"
+    listed = (
+        f"the State's {register} [reference], as of {asof}, lists {article} {instrument} matched to this "
+        f"site's on {key}{terms}"
+    )
+    if row["register"] == "tif":
+        return f"{listed}; that register publishes no dollar figure for any TIF"
+
+    first = row.get("exemption_first_tax_year")
+    dated = [
+        r
+        for r in row["reports"]
+        if r["report_year"] is not None and (_filed(r, "paid") or _filed(r, "forgone"))
+    ]
+    if not dated:
+        return f"{listed}; no annual report on it names a year and states a tax figure"
+    qualifying = [r for r in dated if _report_qualifies(r, first)]
+    report = max(qualifying or dated, key=lambda r: r["report_year"])
+    sentence = (
+        f"{listed}; the {report['report_year']} report on it shows {_figures_text(report)}, as "
+        "the local government filed them, not as an auditor reported them"
+    )
+    if not _all_zero(report):
+        return sentence
+    if qualifying:
+        return f"{sentence}, and the exemption began with tax year {first}"
+    if first is None:
+        began = "is not established on this record"
+    elif first == _figure_year(report):
+        # The one year the tightened rule exists for: the exemption had begun, on paper, but the
+        # State does not say which tax year its figure covers.
+        began = (
+            f"is {first}, the same year as that figure, and the State does not define which tax "
+            "year its figure covers"
+        )
+    else:
+        began = f"is {first}, too late for that report to cover it"
+    return (
+        f"{sentence}; the exemption's first tax year {began}, so the $0 does not show that the "
+        "exemption forgoes nothing"
+    )
+
+
+def fiscal_verdict(
+    standing: FiscalStanding | None, register_rows: Sequence[Mapping[str, Any]]
+) -> tuple[StudyChapterStatus, list[str]]:
+    """The fiscal verdict: the site's own record first, then the State's registers beside it.
+
+    Pure over the standing and the feed rows, so ``study.ts`` ``fiscalVerdict`` is held to the same
+    cases (``web/packages/core/src/study.fiscalRegister.fixture.json``).
+
+    ``data`` needs a reviewed match whose annual report qualifies (:func:`_report_qualifies`) AND
+    an instrument, or the act that authorized one, in the site's own record. A State row never
+    stands in for that record: where the site holds only a draft, or nothing, a listing leaves the
+    chapter a ``gap`` and a qualifying report lifts it to ``partial``, because a filed figure is on
+    the record even though the trade's terms are not.
+    """
+    matched = [r for r in register_rows if r["status"] == "matched"]
+    qualifies = any(
+        _report_qualifies(report, row.get("exemption_first_tax_year"))
+        for row in matched
+        for report in row["reports"]
+    )
+    register = [s for s in (_register_sentence(r) for r in register_rows) if s is not None]
+    status: StudyChapterStatus
+    if standing == "executed":
+        status = "data" if qualifies else "partial"
+        head = _FISCAL_EXECUTED_HEAD
+        if not qualifies:
+            head += f", but the accounting is not — {_FISCAL_NO_ACCOUNTING}"
+    elif standing == "authorized":
+        status = "data" if qualifies else "partial"
+        head = _FISCAL_AUTHORIZED_HEAD
+        if not qualifies:
+            head += f", and neither is the accounting — {_FISCAL_NO_ACCOUNTING}"
+    elif standing == "unadopted":
+        # A draft is not a trade. The register is real and stays citable, but nothing in it
+        # shows an incentive granted, so the chapter is still the finding.
+        status = "partial" if qualifies else "gap"
+        head = "an incentive instrument is on the record only as a proposed or unexecuted text" + (
+            ", and no auditor's abatement report is on the record"
+            if matched
+            else " — nothing held shows it adopted, and no fiscal accounting is on the record"
+        )
+    else:
+        # No register, or a register that names instruments and holds none of them (`absent`):
+        # either way the record has no instrument text to point at. Beside a matched State row
+        # "no fiscal accounting and no incentive instrument" would deny what the row shows.
+        status = "partial" if qualifies else "gap"
+        head = (
+            "no incentive instrument's own text is on the record, and no auditor's abatement "
+            "report is"
+            if matched
+            else "no fiscal accounting and no incentive instrument is on the record"
+        )
+    return (status, [head, *register])
+
+
+def _primary_row(ctx: _Ctx) -> dict[str, Any] | None:
     rows = _rows(ctx, "facility")
     return next((r for r in rows if r.get("is_primary")), rows[0] if rows else None)
+
+
+def _resolve_facility(ctx: _Ctx) -> dict[str, Any] | None:
+    """The primary campus row (`resolveStudyFacility` with no key — the v1 emission).
+
+    ``None`` when that project has ENDED (#2418). The study computes what a project would draw,
+    and a withdrawn, rejected or decommissioned one draws nothing: its project-dependent
+    chapters read ``na`` (:func:`_na_reason`) and no composer is handed its disclosed load.
+
+    A primary facility that is not a campus is refused too (#2418, :func:`_other_kind_row`). A
+    paper mill is on the record, and none of these chapters describes it.
+    """
+    row = _primary_row(ctx)
+    if row is not None and row.get("status") in _ENDED_STATUSES:
+        return None
+    if row is not None and _row_kind(row) not in _STUDY_PROJECT_KINDS:
+        return None
+    return row
+
+
+def _row_kind(row: dict[str, Any]) -> str:
+    """A facility row's kind; a row written before `kind` existed is a data center."""
+    return str(row.get("kind") or FacilityKind.DATA_CENTER.value)
+
+
+def _na_reason(ctx: _Ctx) -> str:
+    """Why a project-dependent chapter is not applicable (`studyNaReason` in ``study.ts``).
+
+    "No disclosed project" would be false of a project that ended: it is on the record, with a
+    citation for its ending. It would be false of a paper mill for the same reason. The three
+    cases share a verdict and not a sentence.
+    """
+    row = _ended_row(ctx)
+    if row is not None:
+        cited = f": {row['status_citation']}" if row.get("status_citation") else ""
+        return (
+            f"The project was {row['status']}{cited}. There is no load to compute this chapter "
+            "for; what was proposed stays on the facility record."
+        )
+    other = _other_kind_row(ctx)
+    if other is not None:
+        kind = _row_kind(other)
+        label = _KIND_LABELS.get(kind, f"a {kind.replace('_', ' ')}")
+        return (
+            f"The facility on this site's record, {other['name']}, is {label}, not a data "
+            "center. This chapter is computed for a data-center campus. What the facility's "
+            "own instruments state is on the facility record."
+        )
+    return _NA_REASON
+
+
+def _other_kind_row(ctx: _Ctx) -> dict[str, Any] | None:
+    """The primary facility row when it is a live project of a kind the study does not take."""
+    row = _primary_row(ctx)
+    if row is None or row.get("status") in _ENDED_STATUSES:
+        return None
+    return row if _row_kind(row) not in _STUDY_PROJECT_KINDS else None
+
+
+def _ended_row(ctx: _Ctx) -> dict[str, Any] | None:
+    """The primary facility row when its project has ended, else ``None``."""
+    row = _primary_row(ctx)
+    return row if row is not None and row.get("status") in _ENDED_STATUSES else None
+
+
+_AIR_PROGRAM = re.compile(r"\bair\b", re.IGNORECASE)
 
 
 def _chapter_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> StudyGap:
@@ -524,28 +982,8 @@ def _chapter_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> 
     to quantify at all (a federal enclave — WPAFB), so narrowing the gap to "no quantity" would
     assert a missing figure that the archetype says cannot exist.
     """
-    # Same rule on the air axis (#1998): the chapter's gap says "an air-permit application for
-    # this project — none is on the record", which stops being true the moment one is FILED. An
-    # application is not a permit and the chapter rightly stays `gap` — the dispersion screen
-    # needs the emission-unit inventory that only the draft carries — but telling a reader
-    # nothing has been filed, on a site whose own record holds the agency's acknowledgment
-    # letter, asserts an absence the corpus contradicts.
-    if d.id == "air" and _air_application_filed(ctx):
-        return d.gap.model_copy(
-            update={
-                "missing_record": (
-                    "a DRAFT permit or public notice — an air-permit application is on the "
-                    "record here, but the document that names the generator fleet has not issued."
-                ),
-                # The producer moves with the gap. Naming "the air permit application" as what
-                # would close this reads as a document nobody has requested, on a site where it
-                # was filed weeks ago — it sends a reader to the wrong instrument.
-                "producer": (
-                    "the Ohio EPA draft permit or public notice for the pending application, "
-                    "and its emission-unit inventory"
-                ),
-            }
-        )
+    if d.id == "air":
+        return _air_gap(d, ctx, facility)
     if (
         d.id == "water-supply"
         and facility is not None
@@ -563,22 +1001,86 @@ def _chapter_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> 
     return d.gap
 
 
-def _air_application_filed(ctx: _Ctx) -> bool:
-    """`study.ts` `airApplicationFiled` — the site's own record holds an air-program filing.
+def _air_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> StudyGap:
+    """`study.ts` `airGap` — which of three air records this site holds (#1998).
 
-    Read off the `permits-epa` record group and keyed on the agency naming its AIR division,
-    which is how the corpus distinguishes an air action from the surface-water and 401 actions
-    that share that group. Deliberately narrow: it answers "has anything been FILED", never "has
-    a permit issued" — those are different documents and only the second closes the chapter.
+    1. Nothing filed for the backup fleet: ``_ChapterDef.gap`` as written.
+    2. An application is pending and no instrument naming the fleet is on record.
+    3. A permit naming the fleet, draft or final, is on record. Nothing is missing from the
+       record; the dispersion screen itself has not been run, so neither field may send a
+       reader after a document.
+
+    State 3 is read off the facility row, never the permit records: a row that carries an
+    ``air_permit_citation`` and a disclosed genset fleet IS the statement that a permit names
+    the fleet, whichever agency issued it and however its custodian spells itself.
+    ``genset_rating_basis`` supplies draft-or-final: ``draft_pending`` is the one grade with no
+    issued permit (``GensetRatingBasis``). ``derived`` reads as issued, which holds for the one
+    fleet graded so (Fort Wayne's Title V); a fleet derived from a draft would need its own grade.
     """
+    if (
+        facility is not None
+        and facility.get("air_permit_citation")
+        and facility.get("genset_count") is not None
+    ):
+        instrument = (
+            "a DRAFT air permit naming the generator fleet is already on the record, with no "
+            "final issued."
+            if facility.get("genset_rating_basis") == "draft_pending"
+            else "the final air permit naming the generator fleet is already on the record."
+        )
+        return d.gap.model_copy(
+            update={
+                "missing_record": (
+                    f"a dispersion screen, which has not been run for this site — {instrument}"
+                ),
+                "producer": (
+                    "whoever runs a dispersion model on the emission units that permit names — "
+                    "an analysis step, not a records request"
+                ),
+            }
+        )
+    if _air_application_pending(ctx):
+        return d.gap.model_copy(
+            update={
+                "missing_record": (
+                    "a DRAFT permit or public notice — an air-permit application is on the "
+                    "record here, but the document that names the generator fleet has not issued."
+                ),
+                # The producer moves with the gap. Naming "the air permit application" as what
+                # would close this reads as a document nobody has requested, on a site where it
+                # is already filed — it sends a reader to the wrong instrument.
+                "producer": (
+                    "the state air agency's draft permit or public notice for the pending "
+                    "application, and its emission-unit inventory"
+                ),
+            }
+        )
+    return d.gap
+
+
+def _air_application_pending(ctx: _Ctx) -> bool:
+    """`study.ts` `airApplicationPending` — an air filing on record with no final permit yet.
+
+    Read off each permit record's own ``program``, ``action`` and ``permit_no``, not its
+    ``agency``: custodians spell the air division several ways, and some name none. A permit
+    number that has reached a final is not pending, so an issued permit for some other emitter
+    (Bowling Green's Apollo plant) never reads as an application for the campus's generators.
+    """
+    pending: set[str] = set()
+    final: set[str] = set()
     for r in _rows(ctx, "records"):
-        if r.get("group") != "permits-epa":
-            continue
         fields = r.get("fields")
-        agency = str((fields or {}).get("agency") or "") if isinstance(fields, dict) else ""
-        if "air pollution control" in agency.lower():
-            return True
-    return False
+        if r.get("group") not in ("permits-epa", "permits-idem") or not isinstance(fields, dict):
+            continue
+        if not _AIR_PROGRAM.search(str(fields.get("program") or "")):
+            continue
+        permit = str(fields.get("permit_no") or r.get("rel"))
+        action = str(fields.get("action") or "").lower()
+        if action.startswith(("final", "issued")):
+            final.add(permit)
+        elif action.startswith(("application", "draft")):
+            pending.add(permit)
+    return bool(pending - final)
 
 
 def _modelled_campus_draw(ctx: _Ctx) -> bool:
@@ -639,6 +1141,67 @@ def _facility_load_available(ctx: _Ctx) -> bool:
     return ctx.facility_domain == "live"
 
 
+def _dispersion_not_run(ctx: _Ctx) -> list[str]:
+    """`study.ts` `dispersionNotRun` — the air chapter's probe.
+
+    The chapter screens a dispersion footprint, and the ``air-dispersion`` feed exists the moment
+    a site has a facility and a wired permit: its rows carry the model deck's scope and the NAAQS
+    basis whether or not the engine ran. A row is a RUN only when it is ``available`` and holds
+    at least one screen. The chapter is ``data`` only when EVERY pollutant the site screens has
+    such a row: one current pollutant must not stand for a site whose other run went stale, since
+    the stale one may be the one over its standard. Otherwise it is ``partial`` and says which
+    pollutant's run is stale or absent. The inventory is named only where the ``air-scenarios``
+    feed carries it.
+    """
+    return dispersion_flags(
+        _rows(ctx, "air-dispersion"), has_inventory=_feed_rows(ctx, "air-scenarios") > 0
+    )
+
+
+def _plural_runs(pollutants: list[str]) -> str:
+    """``the NOx run is`` / ``the NOx and CO runs are`` — the subject of a flag sentence."""
+    names = " and ".join(pollutants)
+    return f"the {names} run is" if len(pollutants) == 1 else f"the {names} runs are"
+
+
+def dispersion_flags(rows: list[dict[str, Any]], *, has_inventory: bool) -> list[str]:
+    """`study.ts` `dispersionFlags` — why the air chapter is not ``data``; empty when it is.
+
+    Pure over the feed rows so the two languages can be held to one fixture
+    (``web/packages/core/src/study.airFlags.fixture.json``).
+    """
+    ran = [r for r in rows if r.get("available") and r.get("screens")]
+    if rows and len(ran) == len(rows):
+        return []
+    rest = [r for r in rows if not (r.get("available") and r.get("screens"))]
+    stale = [str(r.get("pollutant")) for r in rest if (r.get("run") or {}).get("state") == "stale"]
+    absent = [str(r.get("pollutant")) for r in rest if (r.get("run") or {}).get("state") != "stale"]
+    if not ran and not stale:
+        on_record = (
+            "the permit-basis emissions inventory and the dispersion model deck are"
+            if has_inventory
+            else "the dispersion model deck is"
+        )
+        return [
+            f"{on_record} on the record, but the dispersion engine has not been run — no "
+            "concentration is published"
+        ]
+    flags: list[str] = []
+    if stale:
+        flags.append(
+            f"{_plural_runs(stale)} stale: the inputs changed after modeling, so the "
+            "concentrations are withheld until a re-run"
+        )
+    if absent:
+        flags.append(f"{_plural_runs(absent)} not committed, so no concentration is published")
+    if ran:
+        screened = " and ".join(str(r.get("pollutant")) for r in ran)
+        flags.append(
+            f"the published screen covers only {screened}, which says nothing about the rest"
+        )
+    return flags
+
+
 # --- status derivation (`chapterAvailability`) ----------------------------------------------
 
 
@@ -693,6 +1256,8 @@ def _probes(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> list[
             "the record carries no legislative instrument and no minutes — the decision path "
             "has not been produced for this site"
         ]
+    if d.probe == "air":
+        return _dispersion_not_run(ctx)
     if d.probe == "power":
         if facility is None:
             return [
@@ -720,22 +1285,17 @@ def _derive(
     if d.derive == "data":
         return ("data", [])
     if d.derive == "fiscal":
-        # Gap-first by design — no fiscal FEED exists and none is fabricated — but not blind to the
-        # record any more (#1993). `incentive-package` is the one group whose definition is
+        # Not blind to the record (#1993). `incentive-package` is the one group whose definition is
         # sufficient on its own: a per-site register of the incentive and development instruments
         # for one campus. `agreements` deliberately does NOT gate here even though Lima's CRA
         # agreement sits in it, because that group also holds an NDA and an intergovernmental
         # treatment agreement — membership alone would not justify the claim, and a site whose only
         # `agreements` row was an NDA would flip on nothing.
-        if _record_group_rows(ctx, _FISCAL_GROUPS) > 0:
-            return (
-                "partial",
-                [
-                    "the incentive instruments are on the record, but the accounting is not — no "
-                    "auditor's abatement report and no exemption ledger says what the trade cost"
-                ],
-            )
-        return ("gap", ["no fiscal accounting and no incentive instrument is on the record"])
+        #
+        # The sentence then follows what the register says the record HOLDS, never the row's mere
+        # existence: an executed agreement, the act that authorized one, or only a draft. Beside
+        # it, what the State's own registers say about each instrument (`local-incentives`).
+        return fiscal_verdict(_fiscal_standing(ctx), _rows(ctx, "local-incentives"))
     # balance: an aggregate verdict over the screened chapters (never fiscal's designed gap,
     # never itself): all data ⇒ data; anything on the record ⇒ partial; nothing ⇒ gap.
     statuses = [
@@ -769,7 +1329,12 @@ def _availability(d: _ChapterDef, ctx: _Ctx) -> tuple[StudyChapterStatus, list[s
     """A chapter's verdict — feed presence + row counts + content probes (`chapterAvailability`)."""
     facility = _resolve_facility(ctx)
     if d.project_dependent and facility is None:
-        return ("na", [_NA_REASON])
+        return ("na", [_na_reason(ctx)])
+    # The project chapter is not project-dependent (with no project, it IS the gap). With an
+    # ended one it would otherwise read `data` over an empty composition, since the facility
+    # feed is present and the composer is handed nothing. Say what happened instead (#2418).
+    if d.id == "project" and (_ended_row(ctx) is not None or _other_kind_row(ctx) is not None):
+        return ("na", [_na_reason(ctx)])
     if d.derive is not None:
         return _derive(d, ctx, facility)
 
@@ -952,7 +1517,7 @@ def _compose_water_supply(ctx: _Ctx, facility: dict[str, Any] | None) -> _Compos
             if s is not None:
                 stats.append(s)
         floor = _pv_stat(
-            "Receiving low flow (7Q10)",
+            "Drought low flow (7Q10)",
             worst.get("receiving_7q10"),
             "verified",
             basis="grounded",
@@ -1005,6 +1570,61 @@ def _compose_discharge(ctx: _Ctx, _facility: dict[str, Any] | None) -> _Composit
             ),
         )
     )
+
+
+def _floodzone_caveat(fz: Mapping[str, Any]) -> str:
+    """`study.ts` `floodzoneCaveat` — the committed FEMA finding, worded as a PARCEL overlay.
+
+    The campus footprints on the record are whole recorded parcels (West Union's assemblage is
+    1,016 acres), not building pads, so an intersection says the parcels touch the Special Flood
+    Hazard Area — never that a structure sits in it. No site plan on the record places one.
+    """
+    inside = list(fz.get("in_parcels_zones") or [])
+    nearby = list(fz.get("nearby_zones") or [])
+    buffer_m = fz.get("nearby_buffer_m")
+
+    def zones(labels: list[str]) -> str:
+        return f"Zone{'s' if len(labels) > 1 else ''} {', '.join(labels)}"
+
+    if inside:
+        finding = (
+            f"the recorded campus parcels intersect the FEMA Special Flood Hazard Area "
+            f"({zones(inside)})"
+        )
+    elif nearby:
+        finding = (
+            "the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but "
+            f"{zones(nearby)} lie{'' if len(nearby) > 1 else 's'} within {buffer_m} m of them"
+        )
+    else:
+        finding = (
+            "the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none "
+            f"lies within {buffer_m} m of them"
+        )
+    return (
+        f"Floodplain [reference]: {finding}. This is a parcel overlay, not a building "
+        "footprint — the parcels are the whole recorded assemblage, and no site plan on the "
+        f"record places a structure on them. Source: {fz.get('firm')}; finding committed at "
+        f"{fz.get('source_path')}."
+    )
+
+
+def _compose_stormwater(ctx: _Ctx, _facility: dict[str, Any] | None) -> _Composition:
+    """The campus-floodplain caveat (`study.ts` `COMPOSERS.stormwater`, #2373).
+
+    Reference-register context, so a caveat and never a stat (the stat contract admits no
+    `reference` tag). Absent ⇒ the chapter is exactly what it was before the finding existed.
+    """
+    fz = _obj(ctx, "campus-floodzone")
+    if fz is None:
+        return _EMPTY
+    caveats = [_floodzone_caveat(fz)]
+    if _feed_rows(ctx, "reach-network") == 0:
+        caveats.append(
+            "Only the floodplain overlay of the campus parcels is on the record here — the "
+            "runoff screen renders the day the site's grading and drainage plan is produced."
+        )
+    return _Composition(caveats=tuple(caveats))
 
 
 def _thermal_chronic(screens: list[dict[str, Any]]) -> dict[str, Any] | None:
@@ -1062,7 +1682,9 @@ def _compose_heat(ctx: _Ctx, _facility: dict[str, Any] | None) -> _Composition:
         stats.append(
             StudyStat(
                 label="Reach thermal capacity",
-                value=_js_num(_js_round(capacity, 1)),
+                # Sub-1 MW takes two significant figures (#2376): Van Wert's 0.03 MW and
+                # Wilmington's 0.0013 MW both rendered "0", which reads as no capacity at all.
+                value=_js_num(_js_round(capacity, _stat_decimals(capacity))),
                 unit="MW",
                 evidence="inference",
                 basis="modeled",
@@ -1125,9 +1747,12 @@ def _compose_power(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
         and (share.get("annual_consumption_gwh") or {}).get("value") is not None
     ):
         campus_load = share["campus_load_mw"]["value"]
+    # A county-benchmark utility is a denominator, not the campus's supplier
+    # (`SiteProfile.serving_utility_is_county_benchmark`): both stats say so (`study.ts`).
+    benchmark = bool((gp.get("serving_utility") or {}).get("county_benchmark"))
     stats: list[StudyStat] = [
         StudyStat(
-            label="Serving utility",
+            label="County-benchmark utility" if benchmark else "Serving utility",
             value=str(utility_profile.get("utility")),
             evidence="verified",
             basis="grounded",
@@ -1137,11 +1762,15 @@ def _compose_power(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
     if campus_load is not None and utility_share is not None:
         stats.append(
             StudyStat(
-                label="Campus share of utility load",
+                label=(
+                    "Campus share of county-benchmark utility load"
+                    if benchmark
+                    else "Campus share of utility load"
+                ),
                 value=f"{_js_to_fixed(utility_share, 2)}%",
                 evidence="inference",
                 basis="modeled",
-                sub=f"~{_js_num(_js_round(campus_load))} MW disclosed campus draw",
+                sub=f"~{_js_num(_js_round(campus_load))} MW modeled campus draw",
             )
         )
     gaps = (
@@ -1172,11 +1801,29 @@ def _compose_fiscal(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
     investment = facility.get("disclosed_investment_usd") if facility is not None else None
     if investment is not None:
         disclosed = f"Disclosed investment: ${_js_to_fixed(investment / 1e9, 1)}B"
-        if _record_group_rows(ctx, _FISCAL_GROUPS) > 0:
+        standing = _fiscal_standing(ctx)
+        if fiscal_verdict(standing, _rows(ctx, "local-incentives"))[0] == "data":
+            # The accounting clauses below would deny the filed figure the verdict just stated.
             caveats.append(
-                f"{disclosed} — the operator's own figure, carried into the incentive "
-                "instruments as a recital. Those instruments ARE on the record; what is not is "
-                "the accounting that would price what the trade cost the taxing bodies."
+                f"{disclosed} — the operator's own figure, separate from the tax paid and tax "
+                "forgone filed with the State."
+            )
+        elif standing == "executed":
+            # No claim that the instruments RECITE this figure: that is a per-instrument fact
+            # this gate cannot see, and at Troy-Piqua the register says outright that none of
+            # the seven instruments carries the announced number.
+            caveats.append(
+                f"{disclosed} — the operator's own figure. The incentive instruments ARE on the "
+                "record; what is not is the accounting that would price what the trade cost the "
+                "taxing bodies."
+            )
+        elif standing == "authorized":
+            # Same gate as the derive, same reason: the caveat one line below the verdict must
+            # not claim the agreement the verdict just said is missing.
+            caveats.append(
+                f"{disclosed} — the operator's own figure. The acts that authorize the "
+                "incentives are on the record; the executed agreement that would fix the "
+                "trade's terms is not, and neither is the accounting that would price it."
             )
         else:
             caveats.append(
@@ -1264,6 +1911,7 @@ _COMPOSERS: Mapping[str, Callable[[_Ctx, dict[str, Any] | None], _Composition]] 
     "water-supply": _compose_water_supply,
     "discharge": _compose_discharge,
     "heat": _compose_heat,
+    "stormwater": _compose_stormwater,
     "labor": _compose_labor,
     "power": _compose_power,
     "fiscal": _compose_fiscal,
@@ -1300,6 +1948,8 @@ def build_impact_study(
     site: str,
     feed_counts: Mapping[str, int],
     facility_domain: State,
+    modules: Mapping[str, Sequence[StudyModule]] | None = None,
+    place: PlaceRecords | None = None,
 ) -> list[ImpactStudyItem]:
     """Project the assembled feeds into the ``impact-study`` rows — 15 chapters, always.
 
@@ -1308,13 +1958,27 @@ def build_impact_study(
     never presence); ``facility_domain`` is the readiness facility state
     (:func:`watermark.site.readiness.domain_states` — profile-graded, so it equals what the
     manifest will carry and what the frontend probe reads back out of it).
+
+    ``modules`` maps a host chapter id → the local assessments built for it
+    (:func:`watermark.site.study_modules.build_study_modules`). They ride their host's row and
+    never touch its verdict. A host in the ``na`` watch state carries none: nothing is screened
+    there, and a module's ask would scold a site that has no project to ask about.
     """
+    unknown = set(modules or {}) - _CHAPTER_IDS
+    if unknown:
+        raise ValueError(f"impact-study: modules hosted by unknown chapter(s) {sorted(unknown)}")
     _validate_curation(site, payloads_by_feed)
     ctx = _Ctx(
         site=site, payloads=payloads_by_feed, counts=feed_counts, facility_domain=facility_domain
     )
     facility = _resolve_facility(ctx)
     key = facility.get("key") if facility is not None else None
+    # The place baselines (#2419) are built from the feeds alone and attached to every row
+    # that defines one, whatever its verdict: the place has a state with or without a project.
+    baselines = build_study_baselines(payloads_by_feed, place)
+    unhosted = set(baselines) - _CHAPTER_IDS
+    if unhosted:
+        raise ValueError(f"impact-study: baselines for unknown chapter(s) {sorted(unhosted)}")
 
     items: list[ImpactStudyItem] = []
     for d in _CHAPTERS:
@@ -1347,6 +2011,8 @@ def build_impact_study(
                     gaps=gaps,
                     caveats=list(composed.caveats),
                 ),
+                modules=[] if status == "na" else list((modules or {}).get(d.id, ())),
+                baseline=baselines.get(d.id),
             )
         )
     return items

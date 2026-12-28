@@ -17,12 +17,15 @@ from watermark.models import (
     InspectionExtraction,
     NpdesExtraction,
     NpdesPermit,
+    NpdesTranscription,
     OrderExtraction,
+    OrderManualRead,
     ProgressReportExtraction,
 )
 from watermark.pipeline.corpus import Corpus
 from watermark.pipeline.timeline import _date_key, _zoning_events, build_timeline
 from watermark.sites import CorpusScope, effective_corpus_scope, get_profile
+from watermark.yamlio import safe_load
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -87,6 +90,43 @@ def test_build_timeline_orders_and_labels() -> None:
     assert "Acme LLC" in deed_events[0].parties
     cats = {e.category for e in events}
     assert {"deed_recorded", "npdes_public_notice", "npdes_comment_deadline"} <= cats
+
+
+def test_a_non_title_instrument_names_its_parties_not_question_marks() -> None:
+    """A lease, easement or mortgage read with the deed model keeps grantor/grantee empty (it
+    conveys no title, and the entity graph reads those as `conveyed_to`), so the timeline names its
+    role-pair parties instead of rendering "? → ?"."""
+
+    def _leasehold(no: str, **parties: str) -> tuple[str, DeedExtraction]:
+        deed = Deed.model_validate(
+            {
+                "instrument_type": "Lease",
+                "instrument_no": no,
+                "recording_date": "2013-10-04",
+                **parties,
+            }
+        )
+        return f"recorder/{no}.lease.yaml", DeedExtraction(
+            doc_id=no, source_path=f"/x/{no}.png", kind="deed", dpi=300, deed=deed
+        )
+
+    corpus = Corpus(
+        deeds=[
+            _leasehold("L1", lessor="Landlord Inc.", lessee="Tenant Corp."),
+            _leasehold("A1", assignor="Old Landlord", assignee="New Landlord"),
+            _leasehold("E1", easement_grantor="Servient Co.", easement_grantee="Dominant Co."),
+            _leasehold("M1", mortgagor="Borrower Inc.", mortgagee="Lender Corp."),
+            _leasehold("N1"),
+        ]
+    )
+    by_ref = {e.ref: e for e in build_timeline(corpus, include_curated=False)}
+    assert by_ref["L1"].title == "Lease L1: Landlord Inc. → Tenant Corp."
+    assert by_ref["L1"].parties == ("Landlord Inc.", "Tenant Corp.")
+    assert by_ref["A1"].title == "Lease A1: Old Landlord → New Landlord"
+    assert by_ref["E1"].title == "Lease E1: Servient Co. → Dominant Co."
+    assert by_ref["M1"].parties == ("Borrower Inc.", "Lender Corp.")
+    # No party fields at all still degrades to the old placeholder rather than inventing one.
+    assert by_ref["N1"].title == "Lease N1: ? → ?"
 
 
 def test_build_timeline_dedups_same_event_across_sources() -> None:
@@ -319,6 +359,176 @@ def test_order_events_ignore_a_disputed_case_no_when_deduping() -> None:
     assert event.also_sources == ("oepa/lima/edoc-463755.order.yaml",)
 
 
+def test_an_order_event_names_the_document_and_pages_its_envelope_declares() -> None:
+    """The row's citation must be able to locate the record, not only its extraction (#2293).
+
+    Carried verbatim off the envelope: the declared `source_path`, and `pages_read` as written
+    (0-based — the feed tier lifts it). A two-page read stays two pages; it is never collapsed
+    to one, and never widened to a range.
+    """
+    rel = "oepa/lima/edoc-4192703.order.yaml"
+    corpus = Corpus(
+        orders=[
+            (
+                rel,
+                OrderExtraction(
+                    doc_id="edoc-4192703-cf6d1893",
+                    source_path="data/documents/oepa/lima/edoc-4192703.pdf",
+                    kind="order",
+                    pages_read=[0, 3],
+                    dpi=150,
+                    order=EnforcementOrder(instrument="NOV", issued_date="2026-07-16"),
+                ),
+            )
+        ]
+    )
+    (event,) = build_timeline(corpus, include_curated=False)
+    assert event.source == rel  # the reviewed artifact is still the citable source
+    assert event.source_doc == "data/documents/oepa/lima/edoc-4192703.pdf"
+    assert event.source_pages == (0, 3)
+
+
+def test_a_pageless_manual_read_names_its_document_and_no_page() -> None:
+    """A native Word letter has no pages: `pages_read: []` is the truth and stays empty."""
+    corpus = Corpus(
+        orders=[
+            (
+                "oepa/lima/letter.order.yaml",
+                OrderManualRead(
+                    doc_id="letter",
+                    source_path="data/documents/oepa/lima/letter.doc",
+                    kind="order",
+                    pages_read=[],
+                    method="text extracted from the native Word letter (textutil)",
+                    order=EnforcementOrder(instrument="correspondence", issued_date="2011-12-09"),
+                ),
+            )
+        ]
+    )
+    (event,) = build_timeline(corpus, include_curated=False)
+    assert event.source_doc == "data/documents/oepa/lima/letter.doc"
+    assert event.source_pages == ()
+
+
+def test_a_collapsed_twin_keeps_the_primary_artifacts_own_locator() -> None:
+    """`source`, `source_doc` and `source_pages` describe ONE artifact — the surviving primary.
+
+    Folding the second capture's pages in would cite pages of a file the row does not name.
+    """
+
+    def capture(docid: str, pages: list[int]) -> tuple[str, OrderExtraction]:
+        return f"oepa/lima/{docid}.order.yaml", OrderExtraction(
+            doc_id=docid,
+            source_path=f"data/documents/oepa/lima/{docid}.pdf",
+            kind="order",
+            pages_read=pages,
+            dpi=150,
+            order=EnforcementOrder(
+                permit_no="2PE00000", instrument="correspondence", issued_date="2016-07-11"
+            ),
+        )
+
+    corpus = Corpus(orders=[capture("edoc-1914761", [0]), capture("edoc-463755", [0, 1])])
+    (event,) = build_timeline(corpus, include_curated=False)
+    assert event.source == "oepa/lima/edoc-1914761.order.yaml"
+    assert event.source_doc == "data/documents/oepa/lima/edoc-1914761.pdf"
+    assert event.source_pages == (0,)
+    assert event.also_sources == ("oepa/lima/edoc-463755.order.yaml",)
+
+
+def test_every_committed_lima_compliance_event_carries_its_envelopes_locator() -> None:
+    """Against the real corpus: each row's locator IS what its primary artifact declares.
+
+    Read back from the committed YAML rather than from the models, so a builder that dropped or
+    rewrote the locator cannot agree with itself. Covers both order envelopes (render receipt and
+    declared manual read) and the two sibling genres that share the pattern.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data", site="lima")
+    events = [
+        e
+        for e in build_timeline(settings=settings)
+        if e.category in {"enforcement_order", "agency_inspection", "compliance_progress_report"}
+    ]
+    assert len(events) > 40
+    for e in events:
+        raw = safe_load((settings.extracted_dir / e.source).read_text(encoding="utf-8"))
+        assert e.source_doc == raw["source_path"], e.source
+        assert list(e.source_pages) == raw["pages_read"], e.source
+    # The pageless case is real, not hypothetical: at least one committed order declares none.
+    assert any(not e.source_pages for e in events if e.category == "enforcement_order")
+
+
+def test_a_deed_and_a_permit_event_name_the_document_and_pages_read() -> None:
+    """The envelope's locator rides every genre's row, and both dates off one permit share it."""
+    rel_d, deed = _deed("recorder/1.deed.yaml", no="1", date="2025-08-13", grantor="A", grantee="B")
+    deed.source_path = "data/documents/recorder/1.pdf"
+    deed.pages_read = [0, 1, 2]
+    rel_p, permit = _permit("oepa/p.npdes.yaml", no="2PX", pn="2025-01-02", end="2025-02-03")
+    permit.source_path = "data/documents/oepa/p.pdf"
+    permit.pages_read = [4]
+    events = build_timeline(
+        Corpus(deeds=[(rel_d, deed)], permits=[(rel_p, permit)]), include_curated=False
+    )
+    by_cat = {e.category: e for e in events}
+    assert by_cat["deed_recorded"].source_doc == "data/documents/recorder/1.pdf"
+    assert by_cat["deed_recorded"].source_pages == (0, 1, 2)
+    for cat in ("npdes_public_notice", "npdes_comment_deadline"):
+        assert by_cat[cat].source_doc == "data/documents/oepa/p.pdf"
+        assert by_cat[cat].source_pages == (4,)
+
+
+def test_a_transcribed_permit_names_its_instrument_and_never_a_page() -> None:
+    """A hand transcription was never rendered: its envelope declares no pages, so none appear.
+
+    And when it names its instrument only under `sources`, the event carries no document either
+    — picking one of several sources as "the" document is a choice the artifact did not make.
+    """
+    permit = NpdesPermit(permit_no="2GX", facility_name="W", public_notice_date="2025-03-04")
+    named = NpdesTranscription(
+        source_path="data/documents/oepa/t.pdf",
+        sources=[{"path": "data/documents/oepa/t.pdf"}],
+        permit=permit,
+    )
+    unnamed = NpdesTranscription(
+        sources=[{"path": "data/documents/oepa/u.pdf"}],
+        permit=permit.model_copy(update={"permit_no": "2GY"}),
+    )
+    events = build_timeline(
+        Corpus(permits=[("oepa/t.npdes.yaml", named), ("oepa/u.npdes.yaml", unnamed)]),
+        include_curated=False,
+    )
+    by_ref = {e.ref: e for e in events}
+    assert (by_ref["2GX"].source_doc, by_ref["2GX"].source_pages) == (
+        "data/documents/oepa/t.pdf",
+        (),
+    )
+    assert (by_ref["2GY"].source_doc, by_ref["2GY"].source_pages) == ("", ())
+
+
+def test_every_committed_lima_deed_permit_action_and_plan_event_carries_its_locator() -> None:
+    """Against the real corpus, read back from the committed YAML (as for the compliance genres).
+
+    A hand-transcribed permit declares no `pages_read`, so an absent key must come through as no
+    pages rather than be defaulted into one.
+    """
+    settings = Settings(data_dir=REPO_ROOT / "data", site="lima")
+    cats = {
+        "deed_recorded",
+        "npdes_public_notice",
+        "npdes_comment_deadline",
+        "epa_permit_action",
+        "site_plan",
+    }
+    events = [e for e in build_timeline(settings=settings) if e.category in cats]
+    assert {e.category for e in events} == cats
+    for e in events:
+        raw = safe_load((settings.extracted_dir / e.source).read_text(encoding="utf-8"))
+        assert e.source_doc == (raw.get("source_path") or ""), e.source
+        assert list(e.source_pages) == (raw.get("pages_read") or []), e.source
+    # The pageless render is real too: one committed EPA action is a native file with no pages.
+    assert any(not e.source_pages for e in events if e.category == "epa_permit_action")
+
+
 def test_undated_order_contributes_nothing() -> None:
     corpus = Corpus(orders=[_order("oepa/lima/x.order.yaml", instrument="DFFO")])
     assert not build_timeline(corpus, include_curated=False)
@@ -352,6 +562,20 @@ def test_progress_report_dates_on_the_filing_and_joins_on_the_docket() -> None:
     assert event.date == "2017-07-31"  # the filing, not the period it covers
     assert event.ref == "progress-3:14-CV-02551-JZ-2017-01-01"
     assert "period 2017-01-01 \u2192 2017-06-30" in event.detail
+
+
+def test_a_request_letters_proposed_milestones_are_not_published_as_obligations() -> None:
+    """A respondent's request is not an order, and its milestones were imposed by nobody.
+
+    The county's 2011-12-09 extension letter reached the timeline with #2083. Its extraction
+    labels all four milestones ``Proposed:``; the row must say so rather than "4 obligation(s)".
+    An instrument that labels none is counted exactly as before.
+    """
+    events = build_timeline(settings=Settings(data_dir=REPO_ROOT / "data", site="lima"))
+    orders = {e.date: e for e in events if e.category == "enforcement_order"}
+    request = orders["2011-12-09"].detail
+    assert request.startswith("4 proposed obligation(s), none imposed by this instrument")
+    assert orders["2005-05-31"].detail.startswith("11 obligation(s);")
 
 
 def test_the_committed_lima_enforcement_arc_reaches_the_timeline() -> None:

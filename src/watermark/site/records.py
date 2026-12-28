@@ -35,7 +35,10 @@ What is deliberately *not* a record: the derived per-site models (``bosc-site-fo
 ``meeting-summaries.yaml``, so a record would double-count the same evidence), the standing
 watches, and the analysis digests (``kind:``/``subject:``/``provenance:``). Those are compiled
 *from* the record or *about* it; publishing them as records would float a site's record domain on
-its own scaffolding.
+its own scaffolding. Nor is a body's **public-information sheet** (``utility-fact-sheets``, #1454): an
+undated, unsigned question-and-answer page is what an agency says about itself, not an act, filing
+or report it is answerable for. Such an extraction is ``[reference]`` throughout and reaches readers
+through the leads and dossiers that cite it, so a site's record domain never rises on publicity.
 """
 
 from __future__ import annotations
@@ -207,6 +210,17 @@ _OPC_KEYS = frozenset({"estimate", "sub_estimates", "estimate_template"})
 #                   `no_cra_agreement`/`disclosed_economics`), and a single-site rule would leave
 #                   the other site unpublished. If a SINGLE executed development agreement is ever
 #                   extracted on its own, key it `parties:` so it lands in `agreements`, not here.
+#   `incentive_instruments`
+#                 — the same per-site register, keyed NEUTRALLY: a list with one entry per
+#                   instrument, each stating how much of it the corpus holds (`held:` — executed,
+#                   signed ordinance, authorizing act only, proposed text, not held). It exists
+#                   because `development_agreement` is a claim about content, and most campuses
+#                   have no development agreement: Bowling Green's whole package is a CRA agreement
+#                   known only from the resolution that authorized it, Springfield's is an
+#                   enterprise-zone ordinance, Fort Wayne's an Indiana ERA designation. Keying
+#                   those on `development_agreement:` would mean writing a hollow block to reach a
+#                   group, which is the fabrication the corpus rules forbid. A register MUST carry
+#                   one of the two keys; a new register uses this one.
 #   `parties`     — an executed instrument between a public body and a private party: a mutual
 #                   NDA, a roadwork development agreement, an intergovernmental wastewater
 #                   treatment agreement, a statutory Community Reinvestment Area agreement. No
@@ -232,6 +246,7 @@ _WHOLE_DOC_BLOCK_TO_GROUP: dict[str, str] = {
     "bill": "state-legislation",
     "retention_policy": "agency-policy",
     "development_agreement": "incentive-package",
+    "incentive_instruments": "incentive-package",
     "parties": "agreements",  # last — see the note above
 }
 # Genres a payload block cannot discriminate, because the artifact's identity lives in its
@@ -252,15 +267,24 @@ _WHOLE_DOC_BLOCK_TO_GROUP: dict[str, str] = {
 #     a "Permits —" heading would tell a reader a 29-mile 345 kV line is permitted when the case is
 #     pending. The group name is neutral about outcome and about currency, because one member
 #     exists precisely to RETIRE a completed 2021 project from a site's data-center load thread.
-#   tariffs — a filed retail electric tariff sheet read verbatim at sheet-and-page level (a
+#   tariffs — the terms on which a utility serves a class of load, or one customer. Three kinds:
+#     `tariff-posture`, a filed retail electric tariff sheet read verbatim at sheet-and-page level (a
 #     Schedule DCT, a Rate GT territory definition). NOT keyed on `terms:`, which collides
 #     tree-wide with two executed contracts and would misfile a treatment agreement as a tariff.
+#     `utility-contract-order`, a commission's order approving ONE customer's contract terms under
+#     the rate statutes (#1451, IURC 46276). It is the order, not the contract, so it is not an
+#     `agreements` member; a state utility commission is not a court, so it is not `litigation`.
+#     `utility-rate-order`, a commission's order setting a utility's general rates (#1454, IURC
+#     46311, Fort Wayne's water rates), so the group is not limited to electric service.
 _META_KIND_TO_GROUP: dict[str, str] = {
+    "npdes-renewal-fact-sheet": "permits-npdes",
     "grid-siting-project": "siting-cases",
     "opsb-siting-case": "siting-cases",
     "transmission-project": "siting-cases",
     "grid-interconnection-need": "siting-cases",
     "tariff-posture": "tariffs",
+    "utility-contract-order": "tariffs",
+    "utility-rate-order": "tariffs",
 }
 # Envelope keys that are provenance, not subject fields — rendered separately.
 _ENVELOPE = frozenset(
@@ -465,8 +489,16 @@ def _cited_pages(data: dict[str, Any]) -> tuple[int | None, list[int] | None]:
     extraction, or an envelope that never recorded one — yields ``(None, None)``: a page cite is
     never invented.
     """
-    raw = data.get("pages_read")
-    if not isinstance(raw, list):
+    return page_locator(data.get("pages_read"))
+
+
+def page_locator(raw: object) -> tuple[int | None, list[int] | None]:
+    """``(page, pages)`` from a raw 0-based ``pages_read`` — the one lift every feed shares.
+
+    Public because the timeline feed cites the same artifacts the records feed does, and two
+    conversions would be two chances for one extraction to be cited at two different pages.
+    """
+    if not isinstance(raw, list | tuple):
         return None, None
     # `bool` is an `int` subclass; a stray `true` in a YAML list must not become page 2.
     zero_based = sorted(
@@ -554,7 +586,7 @@ def _source_ref(data: dict[str, Any]) -> Any:
     return None
 
 
-def _normalize_source_rel(source_path: Any) -> str | None:
+def normalize_source_rel(source_path: Any) -> str | None:
     """Normalize an extraction ``source_path`` to a ``data/documents``-relative rel.
 
     The committed envelopes carry several shapes: repo-relative (``data/documents/...``
@@ -608,7 +640,7 @@ def export_records(
         page, pages = _cited_pages(rec.data)
 
         # Join to the real source document, but only when it's actually catalogued.
-        src_rel = _normalize_source_rel(_source_ref(rec.data))
+        src_rel = normalize_source_rel(_source_ref(rec.data))
         joined = doc_index.get(src_rel) if (doc_index is not None and src_rel) else None
         source_doc_rel = src_rel if joined is not None else None
         source_doc_render_class = joined[0] if joined is not None else None

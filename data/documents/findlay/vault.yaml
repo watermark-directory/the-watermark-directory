@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-30T18:07:53+00:00'
+  generated_at: '2026-12-23T17:26:32+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 165
-    bytes: 67974658
-    distinct_addresses: 165
+    artifacts: 166
+    bytes: 68196161
+    distinct_addresses: 166
 artifacts:
 - rel: documents/findlay/allen-township/meetings/01-02-2024.pdf
   sha256: 11f322258ab7df25ca9940c90682204b0412aeb7d23e2b20cea9abb1716c1991
@@ -780,6 +780,11 @@ artifacts:
 - rel: documents/findlay/hancock-county-commissioners/meetings/_06112026-367.pdf
   sha256: 5e24428992561f03395d94cca174a59ec2ab876be3dfa8d55fd5f9634beaf74e
   bytes: 439694
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/findlay/hancock-county-commissioners/meetings/_06182025-273.pdf
+  sha256: 8f38a1e3e0846409889d8b728c18019495515c17553fc4f984fc4c1afbf4ae82
+  bytes: 221503
   media_type: application/pdf
   redistributable: true
 - rel: documents/findlay/hancock-county-commissioners/meetings/_06182026-368.pdf

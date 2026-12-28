@@ -1,0 +1,103 @@
+# Indiana numeric TEMPERATURE water-quality criteria for streams in the GREAT LAKES SYSTEM
+# (327 IAC 2-1.5-8) — the Indiana peer of ohio-temperature-criteria.yaml, read by the thermal-
+# discharge screen (watermark.hydrology.thermal) for a site whose receiving reach is an Indiana
+# water (Fort Wayne's Maumee, which drains to Lake Erie; #2376). Selected per site by
+# SiteProfile.temperature_criteria = "indiana"; an Ohio reach is never read against this table,
+# nor an Indiana reach against Ohio's.
+#
+# These are PUBLISHED STATE STANDARDS, not facility facts — tagged `reference` when surfaced as
+# ProvenancedValues, never `verified`. Regenerable: re-transcribe from the cited rule if revised.
+#
+# WHAT THE RULE SAYS, AND HOW IT DIFFERS FROM OHIO'S (read before comparing the two):
+#   - 327 IAC 2-1.5-8(c)(4)(C) Table 8-5 "Maximum Instream Water Temperatures" is MONTHLY, with
+#     two columns: the St. Joseph River tributary to Lake Michigan upstream of the Twin Branch Dam,
+#     and "All Other Indiana Streams in the Great Lakes System". The Maumee is the second column.
+#   - It prints a MAXIMUM only — no seasonal-average criterion. So `average_f` is null throughout,
+#     and the screen's third design-ambient rung (the zone's average criterion) has nothing to
+#     stand on here: an Indiana reach takes its design ambient from an observed rung (a live NWIS
+#     reading or the reach's own reported in-stream DMR monitoring) or carries none. Ohio's average
+#     for the same river across the state line is NOT borrowed.
+#   - The maximum may be exceeded "during more than one percent (1%) of the hours in the twelve
+#     (12) month period ending with any month" never, and "by more than three (3) degrees
+#     Fahrenheit (one and seven-tenths (1.7) degrees Celsius)" never. The screen reads the table
+#     value itself as its daily maximum: the conservative reading, which spends none of that
+#     allowance.
+#   - Subsection (c) applies "outside of the applicable mixing zone". Indiana has no analogue of
+#     Ohio's OAC 3745-1-06 (O)(5) closed-cycle-blowdown exemption in this subsection, so the
+#     screen does not offer that off-ramp on an Indiana reach.
+#
+# A criterion here is a SCREENING threshold, exactly as in the Ohio file: T_mixed above it flags
+# the need for a permit-level thermal / CWA Section 316(a) analysis, NOT an automatic violation.
+
+source:
+  document: "Indiana Administrative Code Title 327 (Office of Water Quality), Article 2 — Water Quality Standards"
+  temperature_rule: "327 IAC 2-1.5-8(c)(4)(C), Table 8-5 — Maximum Instream Water Temperatures (Great Lakes system)"
+  applies_outside: "327 IAC 2-1.5-8(c) — minimum conditions in the surface waters outside of the applicable mixing zone"
+  related:
+    antidegradation_heat_de_minimis: >-
+      327 IAC 2-1.3-4(1)(B)(ii) — a new or increased heat loading to a stream (other than Lake
+      Michigan) is a de minimis lowering of water quality only if it does not exceed "the number
+      of British thermal units (BTUs) required to raise the temperature of the stream design flow
+      of the receiving stream by one (1) degree Fahrenheit". Recorded here as context; the screen
+      does not apply it.
+  urls:
+    - https://iar.iga.in.gov/code/current/327/2
+  retrieved: "2026-12-22"
+  rule_history: >-
+    327 IAC 2-1.5-8 filed Jan 14, 1997 (20 IR 1370); amended 2005, 2008, 2012 and Nov 5, 2021
+    (20211201-IR-327140058FRA); readopted filed Oct 18, 2024 (20241113-IR-327230810RFA).
+  note: >-
+    Screening reference only. The rule prints degF with a (degC) parenthetical; the degF integers
+    are stored verbatim and degC is derived in the loader.
+
+default_zone_hint: indiana_great_lakes_other_streams
+
+# Table 8-5 is indexed by calendar month — twelve periods, not Ohio's eighteen half-months.
+periods:
+  - {key: jan, label: "January",   month: 1,  day_start: 1, day_end: 31}
+  - {key: feb, label: "February",  month: 2,  day_start: 1, day_end: 29}
+  - {key: mar, label: "March",     month: 3,  day_start: 1, day_end: 31}
+  - {key: apr, label: "April",     month: 4,  day_start: 1, day_end: 30}
+  - {key: may, label: "May",       month: 5,  day_start: 1, day_end: 31}
+  - {key: jun, label: "June",      month: 6,  day_start: 1, day_end: 30}
+  - {key: jul, label: "July",      month: 7,  day_start: 1, day_end: 31}
+  - {key: aug, label: "August",    month: 8,  day_start: 1, day_end: 31}
+  - {key: sep, label: "September", month: 9,  day_start: 1, day_end: 30}
+  - {key: oct, label: "October",   month: 10, day_start: 1, day_end: 31}
+  - {key: nov, label: "November",  month: 11, day_start: 1, day_end: 30}
+  - {key: dec, label: "December",  month: 12, day_start: 1, day_end: 31}
+
+zones:
+  - id: indiana_great_lakes_other_streams
+    rule: "327 IAC 2-1.5-8(c)(4)(C) Table 8-5 (All Other Indiana Streams in the Great Lakes System)"
+    name: "All other Indiana streams in the Great Lakes system"
+    basin: lake_erie
+    description: >-
+      Every Indiana stream in the Great Lakes system except the St. Joseph River tributary to Lake
+      Michigan upstream of the Twin Branch Dam. Covers the Maumee and its Indiana tributaries.
+    average_f:   [null, null, null, null, null, null, null, null, null, null, null, null]
+    daily_max_f: [50,   50,   60,   70,   80,   90,   90,   90,   90,   78,   70,   57]
+
+  - id: indiana_st_joseph_lake_michigan
+    rule: "327 IAC 2-1.5-8(c)(4)(C) Table 8-5 (St. Joseph River Tributary to Lake Michigan Upstream of the Twin Branch Dam)"
+    name: "St. Joseph River (Lake Michigan tributary) upstream of the Twin Branch Dam"
+    basin: lake_michigan
+    description: >-
+      Committed for completeness of the table; no network site discharges here. NOT the St. Joseph
+      River that joins the Maumee at Fort Wayne — that one is a Lake Erie water and takes the
+      other column.
+    average_f:   [null, null, null, null, null, null, null, null, null, null, null, null]
+    daily_max_f: [50,   50,   55,   65,   75,   85,   85,   85,   84,   70,   60,   50]
+
+transcription_notes:
+  - >-
+    Table 8-5, St. Joseph column, September: the rule prints "84 (29.4)". 84 degF is 28.9 degC;
+    29.4 degC is 85 degF. Stored as the printed degF (84), per this file's degF-is-primary rule;
+    the derived degC (28.9) therefore disagrees with the printed parenthetical. No network site
+    reads that column.
+  - >-
+    Table 8-5, other-streams column, October: printed "78 (25.5)"; 78 degF derives to 25.6 degC.
+    The rule's own parenthetical is truncated rather than rounded. Stored as 78.
+  - >-
+    Table 8-5, other-streams column, December: printed "57 (14.0)"; 57 degF derives to 13.9 degC.
+    Stored as 57; the 0.1 degC difference is the rule's rounding, not a transcription choice.

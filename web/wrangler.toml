@@ -14,10 +14,8 @@
 # below mirror deploy/features.yaml — keep the two in sync (Pulumi still owns provisioning).
 # https://developers.cloudflare.com/pages/functions/wrangler-configuration/#source-of-truth
 #
-# SECRETS (TIPS_APP_PRIVATE_KEY, TURNSTILE_SECRET_KEY, ANTHROPIC_API_KEY, HONEYCOMB_API_KEY,
-# the Cognito client secret, …) and DYNAMIC resource outputs (COGNITO_* IDs/domains,
-# PUBLIC_TURNSTILE_SITE_KEY) can't be committed here — set them with `wrangler pages secret
-# put <NAME>` / as Pages env vars out-of-band; Pages secrets persist across deploys.
+# Encrypted Pages secrets stay out of this file. The public Cognito client has no
+# client secret. The Pages build reads only its domain and ID from [vars].
 #
 # KV bindings and R2 bindings are also set here: they are wrangler-level bindings whose
 # namespace IDs come from `pulumi stack output` (wire them in after each first `pulumi up`).
@@ -65,8 +63,7 @@ PUBLIC_CONTACTS_ENABLED = "false"
 # token/refresh flow. Not secrets (COGNITO_CLIENT_ID also ships to the browser as
 # PUBLIC_COGNITO_CLIENT_ID). Pulumi still writes the same values to the project (deploy/index.ts)
 # — wrangler's copy wins on deploy; keep the two ids in sync with `pulumi stack output` if the
-# pool is recreated. The client SECRET stays a Wrangler secret; PUBLIC_COGNITO_* are build-time
-# CI vars (pages.yml), not runtime.
+# pool is recreated. The Pages workflow maps the domain and ID to PUBLIC_COGNITO_*.
 # NOTE: APP_BASE_URL is the live origin AND the OAuth redirect_uri base — it must match a
 # callbackUrl on the Cognito app client, which Pulumi derives from `siteDomain` (deploy/index.ts).
 # `siteDomain` is set to the.watermark.directory in deploy/Pulumi.prod.yaml — keep the two in sync;
@@ -210,9 +207,7 @@ index_name = "watermark-passages"
 # Functions (this is what made /api/submit 500 "endpoint is misconfigured"). Pulumi still
 # writes the same values to the project (deploy/index.ts) — harmless, wrangler's copy wins on
 # deploy. Keep the two ids in `[vars]` in sync with `pulumi stack output` if the pool is
-# recreated. The PUBLIC_COGNITO_* peers are BUILD-TIME (Astro import.meta.env) — set them as CI
-# repo vars in .github/workflows/pages.yml, not here (wrangler [vars] land at runtime, after the
-# build). COGNITO_CLIENT_SECRET is a real secret: `wrangler pages secret put` (persists).
+# recreated. The GitHub Actions build maps these two public values into Astro.
 # To activate auth: set authEnabled=true in Pulumi config + flip auth: true in features.yaml.
 # See deploy/Pulumi.prod.yaml for the full runbook and docs/auth.md for the auth layer.
 #

@@ -1,0 +1,454 @@
+# Capture / alias manifest — Dayton · WPAFB (Montgomery + Greene County) reference rosters, issue #1272.
+#
+# The grounded sources for the wpafb site's political-subdivision meeting-records registry
+# (data/reference/subdivisions/wpafb/subdivisions.yaml) — onboarding checklist item 5.
+#
+# ⚠️ TWO COUNTIES, TWO KINDS OF ANCHOR.
+#   · Montgomery County publishes no consolidated directory of officials that this capture could
+#     reach. Its completeness anchor is the county Board of Elections elected-officials roster — the
+#     one county-published list that enumerates EVERY city, village, township and school board, by
+#     office title, seat count and office line. It prints NO cadence. Three more POSTs of the same
+#     form (district types CITIES / VILLAGES / TOWNSHIPS) are captured because they are what print
+#     each municipality's TYPE.
+#   · Greene County's Board of Elections publishes a 16-page "2026 ELECTED OFFICIALS LIST" PDF that
+#     prints each body's office AND its regular-meeting cadence (Findlay-style).
+#   · Cadences on the Montgomery side come from the county's boards-and-commissions application on
+#     go.mcohio.org (per-board "Meetings" field) and from body pages (Dayton, Huber Heights,
+#     Riverside, MVRPC, MCD, Montgomery SWCD). Fairborn and Beavercreek pages restate their cadence
+#     in fuller wording than the Greene PDF.
+#
+# ⚠️ NOT CAPTURED: www.mcohio.org (the Board of County Commissioners' own page) and
+# www.greenecountyohio.gov (Greene RPCC, Greene BCC) answered HTTP 403 with a Cloudflare challenge
+# page on 2026-12-21; the challenge was not solved. www.mclandbank.com returned an empty reply.
+#
+# ⚠️ The Montgomery BOE rosters are responses to a FORM POST, not a GET. The URL serves a 41 KB
+# selector. The capture is the ASP.NET page's answer to: GET the selector (session cookie), POST
+# back the district-type change (__EVENTTARGET=cmbDistrictCat — the drop-down auto-posts), then POST
+# with btnsubmit=Display Officials, carrying the page's own __VIEWSTATE / __EVENTVALIDATION each
+# time. The form state that matters is recorded in `request`; the viewstate is session noise.
+#
+# Bytes: each file is the response body as served. Where the server applied a Content-Encoding
+# (gzip/br) the stored file is the decoded body (curl --compressed), which is the resource's own
+# bytes — the .docx was re-fetched without compression and hashed identical.
+#
+# Filenames are DESCRIPTIVE, not as-served: the servers' basenames are route segments (`cnm.aspx`,
+# `board_view.cfm`, `index.php`, `Council`) that collide or carry no extension. The route is
+# `source_url`. `content_verified` is read from each capture's OWN text; only the BOE rosters and
+# the Planning Commission dates memo print a date of their own.
+#
+# evidence: html_capture = as-served HTML; pdf_capture / docx_capture = as-served document bytes.
+# ⚠️ .pdf and .docx are VAULTED suffixes (watermark.documents.vault.VAULTED_SUFFIXES): on commit the
+# two binaries go through `watermark documents manifest` / the vault, not git — the HTML is
+# git-tracked evidence like Wilmington's.
+meta:
+  subject: >-
+    Montgomery County and Greene County, Ohio — the official rosters and body pages that ground the
+    Dayton · WPAFB civic registry (onboarding item 5, issue #1272)
+  collection: wpafb/reference/
+  captured_by: 'issue #1272 (Dayton · WPAFB onboarding checklist item 5 — the civic registry)'
+  generated_at: '2026-12-21'
+  policy: non-destructive — as-served bytes, descriptive filenames (source_url is the route).
+
+documents:
+  - filename: montgomery-county-elected-officials.boe-ohio-gov.html
+    id: montgomery-boe-elected-officials-2026-12
+    title: "Montgomery County Board of Elections — Elected Officials (all officials, excluding central committee)"
+    issuer: "Montgomery County Board of Elections (via the Ohio SOS-hosted lookup.boe.ohio.gov)"
+    source_url: https://lookup.boe.ohio.gov/vtrapp/montgomery/cnm.aspx
+    landing_page: https://www.boe.ohio.gov/montgomery/elected-officials/
+    request:
+      method: POST
+      cmbDistrictCat: "X3"            # "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: 051a5ac34cd9b7d5b8b22f6223099d584b2a8d7406ed7d8ba0e114fed17e6cad
+    bytes: 980903
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:38:09Z'
+    content_verified: "2026-12-19"
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/19/26 12:35:23 AM".
+    evidence: html_capture
+    grounds: >-
+      Every office whose voters vote in Montgomery County: the county offices (three MONTGOMERY
+      COUNTY COMMISSIONER seats, office 451 W. THIRD ST. 11TH FLOOR), 17 cities'
+      council/commission and mayor titles, 5 villages, 10 townships (3 trustees + fiscal officer
+      each), 22 boards of education and 3 ESC governing boards, each with seat count, office
+      contact lines and website where printed. NO meeting cadence for any body.
+
+  - filename: montgomery-county-elected-officials-cities.boe-ohio-gov.html
+    id: montgomery-boe-cities-2026-12
+    title: "Montgomery County Board of Elections — Elected Officials, district type CITIES"
+    issuer: "Montgomery County Board of Elections"
+    source_url: https://lookup.boe.ohio.gov/vtrapp/montgomery/cnm.aspx
+    landing_page: https://www.boe.ohio.gov/montgomery/elected-officials/
+    request:
+      method: POST
+      cmbDistrictCat: "4"            # "CITIES"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: 4c5dacd86508cf2d0de5ba3e4095935e7038ab77806357ae518f905fa9d06af2
+    bytes: 329671
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:42:28Z'
+    content_verified: "2026-12-19"
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/19/26 12:35:23 AM".
+    evidence: html_capture
+    grounds: >-
+      The 17 municipalities the BOE files as CITIES — the source of `type: city` for titles that
+      do not say CITY (MORAINE COUNCIL, RIVERSIDE COUNCIL, OAKWOOD MAYOR/COUNCIL, SPRINGBORO
+      COUNCIL). No cadence.
+
+  - filename: montgomery-county-elected-officials-villages.boe-ohio-gov.html
+    id: montgomery-boe-villages-2026-12
+    title: "Montgomery County Board of Elections — Elected Officials, district type VILLAGES"
+    issuer: "Montgomery County Board of Elections"
+    source_url: https://lookup.boe.ohio.gov/vtrapp/montgomery/cnm.aspx
+    landing_page: https://www.boe.ohio.gov/montgomery/elected-officials/
+    request:
+      method: POST
+      cmbDistrictCat: "5"            # "VILLAGES"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: 1f0733709d61898aebd85eb2ec3b5a53f354d0f40220de8e87d91dc3f8e63311
+    bytes: 117099
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:42:30Z'
+    content_verified: "2026-12-19"
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/19/26 12:35:23 AM".
+    evidence: html_capture
+    grounds: >-
+      The 5 VILLAGES: Carlisle, Farmersville, New Lebanon, Phillipsburg, Verona. No cadence.
+
+  - filename: montgomery-county-elected-officials-townships.boe-ohio-gov.html
+    id: montgomery-boe-townships-2026-12
+    title: "Montgomery County Board of Elections — Elected Officials, district type TOWNSHIPS"
+    issuer: "Montgomery County Board of Elections"
+    source_url: https://lookup.boe.ohio.gov/vtrapp/montgomery/cnm.aspx
+    landing_page: https://www.boe.ohio.gov/montgomery/elected-officials/
+    request:
+      method: POST
+      cmbDistrictCat: "6"            # "TOWNSHIPS"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: aaed34cd6778ec27ab5fb7d3a936a517ea1b8100bad62ef3dad6398e3b01c77a
+    bytes: 144685
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:42:32Z'
+    content_verified: "2026-12-19"
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/19/26 12:35:23 AM".
+    evidence: html_capture
+    grounds: >-
+      The 10 TOWNSHIPS: Butler, Clay, Clearcreek, German, Harrison, Jackson, Jefferson, Miami,
+      Perry, Washington. No cadence.
+
+  - filename: montgomery-county-boards-directory.go-mcohio-org.html
+    id: montgomery-county-boards-2026-12
+    title: "Montgomery County, Ohio — Boards and Commissions directory"
+    issuer: "Board of Montgomery County Commissioners"
+    source_url: https://go.mcohio.org/applications/bcc/boards/
+    sha256: cc7465d7f613e60c5b4ef2c3d25cba7336302ad8caa498a9e671b916cc0f447a
+    bytes: 13112
+    content_type: text/html;charset=UTF-8
+    fetched_at: '2026-12-21T20:39:05Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The "Board of County Commissioners" and its three members, the Clerk of Commission, and
+      the directory of 40+ appointed boards (incl. Planning Commission, Port Authority, MVRPC
+      Executive Committee, WPAFB Airport Zoning, Flood Damage Prevention Variance). No cadence.
+
+  - filename: montgomery-county-planning-commission-board.go-mcohio-org.html
+    id: montgomery-planning-commission-board-2026-12
+    title: "Montgomery County — Board and Commission Details: Planning Commission"
+    issuer: "Board of Montgomery County Commissioners"
+    source_url: https://go.mcohio.org/applications/BCC/boards/board_view.cfm?bid=41
+    sha256: 228c3a6359e32f077e9bd8d6cf00fc5f7586e9ecc5eaf2c716378d380e055220
+    bytes: 20401
+    content_type: text/html;charset=UTF-8
+    fetched_at: '2026-12-21T20:40:48Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      ORC 713.22; eleven members appointed by BCC; Meetings "Second Thursday of each month, 8:30
+      AM"; contact 451 W. Third St. Dayton, OH 45422.
+
+  - filename: port-authority-board.go-mcohio-org.html
+    id: montgomery-port-authority-board-2026-12
+    title: "Montgomery County — Board and Commission Details: Port Authority (Dayton and Montgomery County)"
+    issuer: "Board of Montgomery County Commissioners"
+    source_url: https://go.mcohio.org/applications/BCC/boards/board_view.cfm?bid=42
+    sha256: a46c549d149b57f51d873569ffbbe47304a2a0ecf96b58547b11c887f0d3c2ab
+    bytes: 18749
+    content_type: text/html;charset=UTF-8
+    fetched_at: '2026-12-21T20:40:48Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      ORC 4582.21; nine members appointed by County and City of Dayton; Meetings "Monthly";
+      contact The Dayton Port, 8 N. Main Street.
+
+  - filename: wpafb-airport-zoning-board.go-mcohio-org.html
+    id: montgomery-wpafb-airport-zoning-board-2026-12
+    title: "Montgomery County — Board and Commission Details: WPAFB Airport Zoning"
+    issuer: "Board of Montgomery County Commissioners"
+    source_url: https://go.mcohio.org/applications/BCC/boards/board_view.cfm?bid=50
+    sha256: eb0c89338b63d5a79e4553f288ac65f408e32711b7709d05eb7838a7a541474a
+    bytes: 21214
+    content_type: text/html;charset=UTF-8
+    fetched_at: '2026-12-21T20:40:49Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      ORC 4563.03; function and four-county composition (three commissioners each of Montgomery,
+      Clark, Greene, Miami). Its Meetings field prints "4563.03" — no cadence. Contact 451 W.
+      Third St.
+
+  - filename: mvrpc-board.go-mcohio-org.html
+    id: montgomery-mvrpc-board-2026-12
+    title: "Montgomery County — Board and Commission Details: Miami Valley Regional Planning Commission - MVRPC - Executive Committee"
+    issuer: "Board of Montgomery County Commissioners"
+    source_url: https://go.mcohio.org/applications/BCC/boards/board_view.cfm?bid=32
+    sha256: 8f40d6dd5dac246e871d22554c5e7edcbe86375b54489b02af23abb14b480342
+    bytes: 30432
+    content_type: text/html;charset=UTF-8
+    fetched_at: '2026-12-21T20:40:50Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      ORC 713.21; Meetings "First Thursday, Monthly 8:30 PM (Full) 1st Thursday monthly
+      (Directors)"; contact 10 North Ludlow Street, Dayton, OH 45402.
+
+  - filename: montgomery-county-planning-commission-2026-dates.selectmcohio-com.docx
+    id: montgomery-planning-commission-dates-2026
+    title: "Montgomery County Planning Commission — 2026 Closing Dates for Case Submissions and Planning Commission Dates"
+    issuer: "Montgomery County Planning Commission (Planning Commission Secretary)"
+    source_url: https://www.selectmcohio.com/media/userfiles/subsite_116/files/2026%20Planning%20Commission%20and%20Submission%20Dates.docx
+    landing_page: https://www.selectmcohio.com/planning
+    sha256: 53acaf39830bdf45bb8d14ba1609b0b7a684db981a9a7438f64a1f5e9cca120b
+    bytes: 66559
+    content_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+    fetched_at: '2026-12-21T20:40:30Z'
+    content_verified: "2025-12-02"
+    content_verified_note: >-
+      The memo's own DATE line reads "December 2, 2025".
+    evidence: docx_capture
+    grounds: >-
+      Thirteen dated regular meetings (Thursdays, 2026-01-08 through 2027-01-07) and the
+      letterhead office 451 West Third Street, 10th Floor, Dayton, OH 45422-1110. A dated list,
+      not a standing rule.
+
+  - filename: montgomery-county-planning.selectmcohio-com.html
+    id: montgomery-planning-page-2026-12
+    title: "SelectMCOhio (Montgomery County) — Planning"
+    issuer: "Montgomery County Community & Economic Development"
+    source_url: https://www.selectmcohio.com/planning
+    sha256: 900c0b34e3be6904fac46d36e7021f4ea8483703b25d0549ebab8992d54fb9ee
+    bytes: 39044
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:40:22Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The Planning Commission "serves as the platting authority for unincorporated township
+      lands within the County" and advises townships on zoning amendments; links the 2026 dates
+      memo. No cadence.
+
+  - filename: mvrpc-board-of-directors.mvrpc-org.html
+    id: mvrpc-board-of-directors-2026-12
+    title: "Miami Valley Regional Planning Commission — Board of Directors"
+    issuer: "Miami Valley Regional Planning Commission"
+    source_url: https://www.mvrpc.org/our-members/meeting-center/board-directors
+    sha256: f1973e519725993117b8c9f0b475b2ff9149c6c11f3ba56221e633debc298fa8
+    bytes: 151457
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:40:36Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "The Board of Directors meets at the Dayton Area Board of Realtors (DABR) the first
+      Thursday of every month (subject to cancellation)." The member list; an upcoming-meeting
+      teaser (January 2027 board meeting CANCELED, 9:00 a.m. - 10:30 a.m.).
+
+  - filename: mcd-meetings-and-minutes.mcdwater-org.html
+    id: mcd-meetings-2026-12
+    title: "Miami Conservancy District — Board Meetings, Agendas and Minutes"
+    issuer: "Miami Conservancy District"
+    source_url: https://www.mcdwater.org/about-mcd/meetings-and-minutes
+    sha256: 25fded36f0f1381abed9b2d1cac0318e18d346f3415992dabe96dc7e5660ddb4
+    bytes: 85099
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T20:40:10Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Meeting location is MCD Headquarters, 38 E. Monument Ave., Dayton, OH 45402 unless
+      otherwise announced." No cadence (times are "announced on our news page"). Minutes links
+      for the Board of Directors, Board of Appraisers, Aquifer Preservation and River Corridor
+      Improvement subdistricts.
+
+  - filename: montgomery-swcd-home.montgomeryswcd-org.html
+    id: montgomery-swcd-home-2026-12
+    title: "Montgomery Soil & Water Conservation District — home page"
+    issuer: "Montgomery Soil & Water Conservation District"
+    source_url: https://www.montgomeryswcd.org/
+    sha256: 09babe860eb19fde2782053c657a9ed7b475f0e1fcea4e2cf13176abb87dd8d2
+    bytes: 230013
+    content_type: text/html;charset=utf-8
+    fetched_at: '2026-12-21T20:39:06Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Board meetings are held the first Wednesday of each month." The elected Board of
+      Supervisors; office 10025 Amity Road, Brookville, Ohio 45309.
+
+  - filename: dayton-city-commission-office.daytonohio-gov.html
+    id: dayton-city-commission-office-2026-12
+    title: "City of Dayton — City Commission Office"
+    issuer: "City of Dayton"
+    source_url: https://www.daytonohio.gov/159/City-Commission-Office
+    sha256: f4f32e074a4f553815723ccffc4be36f9d2a9946ad2fa5d53d936fe0ead7f6fa
+    bytes: 115503
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:40:22Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Meetings "6:00 p.m. on the first, third, and fifth Wednesday of the month" / "8:30 a.m. on
+      the second and fourth Wednesday of the month"; 101 W. Third St., Second Floor, Dayton, OH
+      45402.
+
+  - filename: huber-heights-council.hhoh-org.html
+    id: huber-heights-council-2026-12
+    title: "City of Huber Heights — Council"
+    issuer: "City of Huber Heights"
+    source_url: https://www.hhoh.org/279/Council
+    sha256: 47e67f7b836c0588ec111b10a23df89781d796e7e1a7c7adcddb698a15ca9359
+    bytes: 140925
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:41:09Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      City Council Meetings "6:00 p.m. 2nd and 4th Monday of every month (except for the 4th
+      Monday in June, July, August, and December and holidays)" at the City Governance Center,
+      6151 Brandt Pike; work sessions generally 1st and 3rd Tuesdays.
+
+  - filename: riverside-city-council.riversideoh-gov.html
+    id: riverside-city-council-2026-12
+    title: "City of Riverside — City Council"
+    issuer: "City of Riverside"
+    source_url: https://www.riversideoh.gov/government/city_council/index.php
+    sha256: 950e3d7ea1106b2a5070f50ccff53fd0514e88a885f429c913ca92e776f5cf60
+    bytes: 37458
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T20:39:33Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "The City Council holds Regular City Council Meetings on the first and third Mondays of
+      each month at 6:00 p.m. in the Council Chambers at City Hall, 5200 Springfield Street,
+      Suite 100, Riverside, OH 45431."
+
+  - filename: riverside-planning-commission.riversideoh-gov.html
+    id: riverside-planning-commission-2026-12
+    title: "City of Riverside — Planning Commission"
+    issuer: "City of Riverside"
+    source_url: https://www.riversideoh.gov/government/boards_commission/planning_commission/index.php
+    sha256: 17feb8b746ae401a3071a9c0710746e4f9d4f520c213870be02426d20bb040e4
+    bytes: 45555
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T20:39:47Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Powers (platting authority; land-use recommendations to Council), composition and members.
+      No cadence.
+
+  - filename: greene-county-elected-officials.boe-ohio-gov.pdf
+    id: greene-boe-elected-officials-2026-12
+    title: "Greene County Board of Elections — 2026 Elected Officials List"
+    issuer: "Greene County Board of Elections"
+    source_url: https://www.boe.ohio.gov/greene/c/upload/EO_ElectedOfficials.pdf
+    landing_page: https://www.boe.ohio.gov/greene/elected-officials/
+    sha256: c117a2e66dd971d7c32f479089734b406046d3bad69c7e951b71da2c3a90212f
+    bytes: 632328
+    content_type: application/pdf
+    fetched_at: '2026-12-21T20:38:50Z'
+    content_verified: null
+    content_verified_note: >-
+      The PDF prints no date beyond its "2026" title. Server Last-Modified: Mon, 07 Dec 2026
+      19:43:06 GMT; PDF metadata CreationDate 2026-12-07 (title "MASTER Elected Officials
+      List.xlsx") — metadata, not content, so recorded as_captured.
+    evidence: pdf_capture
+    grounds: >-
+      16 pages. Every Greene County city (Beavercreek, Bellbrook, Fairborn, Xenia), village (6),
+      township (12), board of education (7 + JVS + ESC) and the Board of Commissioners, EACH
+      with office address, "Regular Meetings" / "Work Sessions" cadence, website and
+      officeholders; plus courts and county offices. Disclaimer: "believed to be accurate, but
+      is not guaranteed".
+
+  - filename: fairborn-city-council.fairbornoh-gov.html
+    id: fairborn-city-council-2026-12
+    title: "City of Fairborn — City Council"
+    issuer: "City of Fairborn"
+    source_url: https://www.fairbornoh.gov/government/city_council/index.php
+    sha256: fe20c3544babd5d5ce1cb491b4eed38723e344bf9e7b983347fec174b49a57e7
+    bytes: 85600
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T20:39:32Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Regular Meetings "Start at 6 p.m." "Meetings are held the first and third Monday of each
+      month in Council Chambers, located at 44 W. Hebble Avenue. If the regular meeting falls on
+      a holiday, the meeting is on Tuesday."; work sessions 5 p.m. in the Fire Training Room.
+
+  - filename: fairborn-planning-board.fairbornoh-gov.html
+    id: fairborn-planning-board-2026-12
+    title: "City of Fairborn — Planning Board"
+    issuer: "City of Fairborn"
+    source_url: https://www.fairbornoh.gov/government/boards___committees/planning_board.php
+    sha256: 6f55ccf3becb3f6490a6280b911503406d14404ccc151211b8d51b1835b5e558
+    bytes: 84128
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T20:39:46Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Planning Board meets the 2nd Tuesday of each month and as needed in the Fairborn
+      Government Center Council Chambers located at 44 West Hebble Avenue Fairborn, Ohio 45324."
+
+  - filename: beavercreek-public-meetings.beavercreekohio-gov.html
+    id: beavercreek-public-meetings-2026-12
+    title: "City of Beavercreek — Public Meetings"
+    issuer: "City of Beavercreek"
+    source_url: https://www.beavercreekohio.gov/131/Public-Meetings
+    sha256: e9dff68e65504b62d2c377e84f77597889e4baad4d50d95adf174d0ed7b3dc41
+    bytes: 89844
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:41:38Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      City Council (2nd and 4th Monday 6 p.m.; work sessions 3rd Monday 5 p.m.), Planning
+      Commission (first Wednesday 6 p.m.), BZA (second Wednesday 6 p.m., as needed); all in
+      Council Chambers, 1368 Research Park Drive.
+
+  - filename: beavercreek-planning-commission.beavercreekohio-gov.html
+    id: beavercreek-planning-commission-2026-12
+    title: "City of Beavercreek — Planning Commission"
+    issuer: "City of Beavercreek"
+    source_url: https://www.beavercreekohio.gov/149/Planning-Commission
+    sha256: b9787c55f1cbe12d73dee229d38796022eae7014db2b2f7a1840ba51f82cf83d
+    bytes: 95534
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T20:39:47Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Meetings "6 p.m." "First Wednesday each month", City Hall, Council Chamber, 1368 Research
+      Park Drive; special workshops as needed.

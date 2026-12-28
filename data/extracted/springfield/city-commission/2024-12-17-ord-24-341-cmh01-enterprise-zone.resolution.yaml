@@ -1,0 +1,161 @@
+# City of Springfield Ordinance 24-341 — the 15-year, 100% Enterprise Zone abatement for CMH01 Holdings, passed 2024-12-17
+#
+# ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror
+# (watermark.site.corpus_records._title takes the leading YAML comment block's first `# ` line).
+#
+# WHAT THIS IS: the SIGNED ordinance authorizing the City Manager to enter an Enterprise Zone
+# Agreement (R.C. 5709.62) with CMH01 Holdings for the 5C Data Centers campus at 601 Benjamin Dr,
+# as the City posted it: ordinance (pp. 0-2) + the agreement FORM (pp. 3-10, unexecuted) +
+# Exhibit A, the company's application, signed 10/25/2024 (pp. 11-16). The file is a scan with NO
+# text layer; every figure below was read off the rendered page images. Page numbers are 0-based
+# PDF indices.
+#
+# TAG VOCABULARY: [verified] = read off the document's own page; [inference] = reasoned from
+# [verified] facts, labelled; [reference] = secondary, lead only; [open] = not established here.
+
+as_of: '2026-12-20'
+site: springfield
+strengthens: [record]
+
+source:
+  instrument: city-ordinance-signed
+  file: data/documents/springfield/city-commission/2024-12-17/Ordinance No.pdf
+  sha256: '631a346dd49467626c25b7b5184cfb1377fd8461da2ec6d098cb42b769f19b82'
+  content_verified: ocr_image
+  companion_file: data/documents/springfield/city-commission/2024-12-17/Meetings683Approved Minutes_2024123014402282.pdf
+  companion_sha256: '2733a5d4e1640828916c8ebecf29aa42db31ca996df10bb46402c9881a79ffcc'
+  read_note: >-
+    The ordinance scan carries no text layer at all (17 pages, zero extractable characters). It was
+    rendered with pypdfium2 and read visually, zoomed to 2.5x for the Exhibit A investment table.
+    The approved minutes of the same meeting are born digital and were read from their text layer.
+pages_read: [0, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 16]
+image_pages_read: [0, 2, 3, 4, 5, 10, 11, 12, 13, 14, 15, 16]
+
+resolution:
+  instrument: >-
+    City of Springfield Ordinance No. 24-341 — authorizing the City Manager to enter into an
+    Enterprise Zone Agreement with CMH01 Holdings Inc. (5C Data Centers, 601 Benjamin Dr): 100%
+    real-property exemption for 15 years
+  ordinance_no: '24-341'
+  body: City Commission of the City of Springfield, Ohio
+  body_kind: city_commission
+  subject_matter: tax_abatement
+  adopted: '2024-12-17'          # [verified] p. 2 "PASSED this 17th day of December, A.D., 2024", signed
+  outcome: passed
+  effective: >-
+    [inference] 2024-12-31 — Section 3 (p. 2): "shall take effect and be in force from and after
+    fourteen (14) days from the date of its passage"; the date is computed, not printed.
+  vote: >-
+    [verified] 5-0 — approved minutes of 2024-12-17, item 300-24 (Ordinance No. 24-341): "On
+    Motion of Dr. Estrop, seconded by Mrs. Houston, the Ordinance was passed. Yeas: Mrs. Brown,
+    Dr. Estrop, Mrs. Houston, Mrs. Tackett, Mr. Rue — Yeas 5, Nays 0".
+  signatures: >-
+    [verified] p. 2 — signed by the President and the Clerk of the City Commission. The attached
+    agreement (p. 10) is UNEXECUTED: the City Manager (Bryan Heck) / Law Director approval block
+    and the "CMH01 Holdings,LP — By: Steve Perez, President and CEO" block are blank, and both
+    notary blocks read "____ day of ______, 2024".
+
+  parties:
+    city: City of Springfield, Ohio, 76 E. High St., Springfield, OH 45503   # [verified] p. 3
+    enterprise_as_named_in_ordinance: CMH01 Holdings Inc.                     # [verified] pp. 0, 2
+    enterprise_as_named_in_agreement: >-
+      CMH01 Holdings, LP, 1500 Stanley St., Montreal QC, Canada, H3A 1N5     # [verified] p. 3
+    enterprise_as_named_in_application: CMH01 Holdings Inc., 1500 Stanley St., Montreal   # [verified] p. 11
+    contact: Benjamin Basson                                                  # [verified] p. 11
+    principal: Steve Perez                                                    # [verified] p. 12 (item 3); p. 16 "President and CEO"
+    school_district_notified: Clark-Shawnee Local School District            # [verified] p. 4 (recital k)
+  entity_name_conflict: >-
+    [verified] The ordinance names "CMH01 Holdings Inc." and the agreement "CMH01 Holdings, LP".
+    The air permit (P0137676) and the ATSI construction notice (24-0809-EL-BNR) both name
+    "CMH01 Holdings LP". Which entity the City actually contracted with turns on an executed
+    agreement this file does not contain. [open]
+
+  project:
+    site: 601 Benjamin Dr, Springfield, Ohio 45502            # [verified] p. 0 recital; p. 4 recital j
+    naics: '518210'                                           # [verified] p. 11 item 2.b
+    nature_of_business: Data center                           # [verified] p. 11 item 2.a
+    description_in_application: >-
+      [verified] p. 14 item 8, the company's words: "Existing data center was slated to be
+      shuttered by LexisNexis. 5CDC purchased the facility and plans to rehab it to attract
+      hyperscaler customers and construct a shell (147K sqft.), bringing over 200MW to the site in
+      partnership with FirstEnergy. This will create 200 construction jobs and 100 permanent jobs
+      at the site."
+    reasons_in_application: >-
+      [verified] p. 16 item 15.b: "Required to make project economics work and attract customers
+      away from core data center market in Dublin/New Albany, OH. Up to $1.32B investment
+      required into onsite substation, rehabbing the existing legacy facility and building new
+      ~150K sqft. structure onsite."
+    building: >-
+      [verified] p. 4 §2.d — expand the existing 67,000 sq ft facility by approximately 147,000 sq
+      ft to approximately 214,000 sq ft.
+    land: >-
+      [verified] p. 4 §2.f — "current and planned acquisition of approximately 40 acres of vacant
+      land". Which parcels is not stated. [open]
+    schedule: >-
+      [verified] p. 4 §2.e — begin November 2024, complete second quarter of 2025, "pending
+      exemption approval". The application (p. 14 item 9) says begin December 2024, complete
+      January 1, 2028. The two schedules disagree; neither is a commitment.
+
+  investment:
+    agreement_total_usd: '~1306250000'   # [verified] p. 4 §2.b "approximately $1,306,250,000"
+    phase_i_2024_2025_usd: 620750000     # [verified] p. 4
+    phase_ii_2028_usd: 685500000         # [verified] p. 4
+    agreement_minimum_usd: 16100000      # [verified] p. 5 §2.g, incl. a minimum $11,700,000 for improvements/additions/new construction
+    application_table:                   # [verified] p. 15 item 14 (minimum / maximum, USD)
+      acquisition_of_buildings: [3400000, 3400000]
+      additions_new_construction: [1000000, 413292000]
+      improvements_to_existing_buildings: [10700000, 10700000]
+      machinery_and_equipment: [1000000, 883000000]
+      furniture_and_fixtures: [0, 5000000]
+      inventory: [0, 5000000]
+      total_new_project_investment: [16100000, 1320392000]
+    current_investment_at_application_usd: 3400000    # [verified] p. 15 item 13.a, printed "$3.4M" (rounded as printed)
+    existing_taxable_value_usd: 1445000                # [verified] p. 15 item 12
+    totals_disagree: >-
+      [verified] The agreement's $1,306,250,000 and the application's maximum $1,320,392,000
+      differ by $14,142,000. Neither is wrong on its own page; the agreement figure is the one
+      the City adopted.
+
+  employment:
+    schedule: {2024: 8, 2025: 53, 2026: 64, 2027: 93, 2028: 100}   # [verified] p. 5 §3.a
+    payroll_2028_usd: 12688000                                       # [verified] p. 5 §3.a-b
+    retained_payroll_usd: 450000                                     # [verified] p. 15 item 11.b
+    current_ohio_employment: 8      # [verified] p. 12 item 5.d: 1 Site Manager, 6 Site Engineers/Operators/Technicians, 1 Other/Flex
+
+  incentive:
+    real_property_exemption: 100% for 15 years   # [verified] p. 4 recital k; p. 16 item 15.a "100 % for 15 years covering real property"
+    prior_enterprise_zone_agreement: >-
+      [verified] p. 13 item 6.b — "City of Springfield, Upon construction in 2005, 15-year
+      property tax abatement" (the previous owner's facility). [inference] This is the former
+      LexisNexis data center's own earlier abatement; the application does not name the earlier
+      enterprise.
+
+  minutes_discrepancy: >-
+    [verified] The approved 2024-12-17 minutes record Mr. Franzen as describing "a $3.3 billion
+    investment" and "100 new jobs creating $2.7 million in payroll", and identify the project as
+    "the 5CDC data center project at the Nextedge Industrial Park" that "plans to reuse the former
+    Lexis Nexis facility". The instrument says $1,306,250,000 and $12,688,000. The instrument
+    controls; the minutes figures are what the journal records a speaker saying and are not
+    promoted.
+
+  lexisnexis_link: >-
+    [verified] Exhibit A (p. 14) states 5CDC purchased the existing LexisNexis data center; the
+    City minutes say the same. The Clark County BOCC journal of 2026-07-08 records Cmsr.
+    Rittenhouse describing the data center "behind Melody Parks" as "the Lexus Nexus property",
+    whose owner "recently purchased an additional significant amount of land adjoining the
+    property". [inference] Both describe the 601 Benjamin Dr campus; the county journal's
+    adjoining-land remark is the lead (see leads.yaml), not an instrument.
+
+  what_this_instrument_does_not_establish:
+    - The executed agreement — the posted form is unsigned. [open]
+    - The 200 MW figure is the company's own description of its plan, not a utility commitment;
+      the utility record is the ATSI construction notice (grid/springfield). [reference-grade claim on a verified page]
+    - Any sales-tax exemption — that is a state Tax Credit Authority instrument, not this one.
+
+  confidence: high
+  warnings:
+    - scan_without_text_layer — every figure read off a page image
+    - agreement_unexecuted — the ordinance is signed; the attached agreement is the form
+    - entity_name_conflict — Inc. (ordinance, application) vs LP (agreement, air permit, OPSB notice)
+    - totals_disagree — agreement $1,306,250,000 vs application maximum $1,320,392,000
+    - minutes_figures_differ — $3.3 billion / $2.7 million in the minutes are not the instrument's

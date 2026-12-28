@@ -6,6 +6,10 @@
 # building/impervious/developed stay [open] pending a full site-plan / stormwater-permit extraction.
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   SR-55 & S US-68 (corner), Urbana Township, Champaign County, OH 43078 — the Highland55 /
   "Urbana Technology Hub" development, ~1.5 mi south of the City of Urbana. #1326 / lead #1263.

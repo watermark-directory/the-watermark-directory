@@ -1,0 +1,3789 @@
+meta:
+  subject: Ohio DNR Water Withdrawal Facilities Registration Program — Coshocton County,
+    OH
+  source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration
+    Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports)
+  source_url: https://services5.arcgis.com/ajRlmtxbNBjZggOT/arcgis/rest/services/Water_Withdrawal_Facility/FeatureServer/0
+  county: Coshocton
+  state: OH
+  since_year: 2015
+  facility_count: 31
+  active_count: 12
+  reporting_count: 19
+  use_type_counts:
+    Agriculture: 2
+    Golf Course: 2
+    Hydro Fracturing: 6
+    Industry: 7
+    Mineral Extraction: 6
+    Misc: 4
+    Power: 1
+    Public: 3
+  units: annual/monthly withdrawal + return values are million gallons (MG)
+  caveats:
+  - Withdrawal/return amounts are verbatim from the WWFRP annual-total tables; nothing
+    is inferred, normalized, or backfilled — a blank month is null.
+  - Capacities (total_capacity_mgd, *_capacity_mgd) are the REGISTERED capacity, not
+    the reported withdrawal (which lives on the annual series).
+  - Annual series are floored at 2015; the facility registry is kept in full. Older
+    years remain live at the source.
+  - Registration is self-reported; a use type is the registrant's declared primary
+    use. Any IT-load inversion from a withdrawal is [inference], never [verified].
+facilities:
+- registration_number: 00118
+  name: GE-COSHOCTON PLANT
+  county: COSHOCTON
+  primary_use_type: Industry
+  status: Inactive
+  total_capacity_mgd: 1.15
+  gw_wells: 1
+  gw_capacity_mgd: 1.15
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050400040301'
+  latitude: 40.2541666
+  longitude: -81.8666666
+  registration_date: '1990-01-01'
+  inactive_date: '2006-03-28'
+  last_annual_report_year: 2005
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '00137'
+  name: HICKORY FLAT GOLF COURSE
+  county: COSHOCTON
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 0.59
+  gw_wells: 4
+  gw_capacity_mgd: 0.59
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400011904
+  latitude: 40.2555555
+  longitude: -81.7430555
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2023
+  ground_water:
+  - year: 2023
+    total_mg: 1.9
+    count: 4
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.1
+      JUN: 0.3
+      JUL: 0.9
+      AUG: 0.6
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 2.13
+    count: 4
+    monthly_mg:
+      JAN: 0.01
+      FEB: 0.01
+      MAR: 0.04
+      APR: 0.05
+      MAY: 0.15
+      JUN: 0.46
+      JUL: 0.56
+      AUG: 0.55
+      SEP: 0.24
+      OCT: 0.03
+      NOV: 0.02
+      DEC: 0.01
+  - year: 2021
+    total_mg: 3.36
+    count: 1
+    monthly_mg:
+      JAN: 0.01
+      FEB: 0.01
+      MAR: 0.03
+      APR: 0.03
+      MAY: 0.03
+      JUN: 0.93
+      JUL: 0.94
+      AUG: 0.83
+      SEP: 0.52
+      OCT: 0.02
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2020
+    total_mg: 1.65
+    count: 1
+    monthly_mg:
+      JAN: 0.01
+      FEB: 0.01
+      MAR: 0.02
+      APR: 0.03
+      MAY: 0.03
+      JUN: 0.23
+      JUL: 0.63
+      AUG: 0.63
+      SEP: 0.03
+      OCT: 0.02
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2019
+    total_mg: 1.51
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.03
+      MAY: 0.03
+      JUN: 0.23
+      JUL: 0.53
+      AUG: 0.53
+      SEP: 0.13
+      OCT: 0.02
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 1.17
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.02
+      MAY: 0.02
+      JUN: 0.63
+      JUL: 0.23
+      AUG: 0.23
+      SEP: 0.02
+      OCT: 0.01
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 3.31
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.02
+      MAY: 0.23
+      JUN: 1.53
+      JUL: 0.53
+      AUG: 0.33
+      SEP: 0.63
+      OCT: 0.02
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2016
+    total_mg: 5.19
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.02
+      MAY: 0.02
+      JUN: 0.43
+      JUL: 2.03
+      AUG: 2.03
+      SEP: 0.63
+      OCT: 0.01
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.64
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.02
+      MAY: 0.02
+      JUN: 0.02
+      JUL: 0.02
+      AUG: 0.52
+      SEP: 0.02
+      OCT: 0.01
+      NOV: 0.0
+      DEC: 0.0
+  surface_water: []
+  returns:
+  - year: 2023
+    total_mg: 1.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.1
+      JUN: 0.3
+      JUL: 0.9
+      AUG: 0.6
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 1.64
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.01
+      MAR: 0.02
+      APR: 0.03
+      MAY: 0.03
+      JUN: 0.23
+      JUL: 0.63
+      AUG: 0.63
+      SEP: 0.03
+      OCT: 0.02
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2019
+    total_mg: 1.51
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.03
+      MAY: 0.03
+      JUN: 0.23
+      JUL: 0.53
+      AUG: 0.53
+      SEP: 0.13
+      OCT: 0.02
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 3.1
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.02
+      MAY: 0.02
+      JUN: 1.53
+      JUL: 0.53
+      AUG: 0.33
+      SEP: 0.63
+      OCT: 0.02
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2016
+    total_mg: 5.19
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.02
+      MAY: 0.02
+      JUN: 0.43
+      JUL: 2.03
+      AUG: 2.03
+      SEP: 0.63
+      OCT: 0.01
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.74
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.01
+      APR: 0.02
+      MAY: 0.02
+      JUN: 0.02
+      JUL: 0.02
+      AUG: 0.62
+      SEP: 0.02
+      OCT: 0.01
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 00249
+  name: APACHE AGGREGATE & PAVING
+  county: COSHOCTON
+  primary_use_type: Mineral Extraction
+  status: Inactive
+  total_capacity_mgd: 0.24
+  gw_wells: 1
+  gw_capacity_mgd: 0.24
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400030908
+  latitude: 40.2875
+  longitude: -81.8805555
+  registration_date: '1990-01-01'
+  inactive_date: '2009-06-01'
+  last_annual_report_year: 2008
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 00469
+  name: COSHOCTON CITY PWS
+  county: COSHOCTON
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 22.28
+  gw_wells: 9
+  gw_capacity_mgd: 22.28
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400030907
+  latitude: 40.2930555
+  longitude: -81.8763888
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 1178.38
+    count: 9
+    monthly_mg:
+      JAN: 103.36
+      FEB: 97.79
+      MAR: 105.42
+      APR: 103.7
+      MAY: 112.25
+      JUN: 106.04
+      JUL: 96.7
+      AUG: 94.54
+      SEP: 92.24
+      OCT: 90.79
+      NOV: 84.86
+      DEC: 90.69
+  - year: 2023
+    total_mg: 1064.21
+    count: 9
+    monthly_mg:
+      JAN: 87.18
+      FEB: 82.65
+      MAR: 85.98
+      APR: 81.84
+      MAY: 87.8
+      JUN: 89.33
+      JUL: 96.42
+      AUG: 93.7
+      SEP: 92.12
+      OCT: 91.25
+      NOV: 84.97
+      DEC: 90.97
+  - year: 2022
+    total_mg: 1026.35
+    count: 9
+    monthly_mg:
+      JAN: 89.78
+      FEB: 84.83
+      MAR: 88.2
+      APR: 83.19
+      MAY: 89.25
+      JUN: 84.21
+      JUL: 86.0
+      AUG: 88.48
+      SEP: 82.59
+      OCT: 84.83
+      NOV: 80.06
+      DEC: 84.93
+  - year: 2021
+    total_mg: 976.92
+    count: 1
+    monthly_mg:
+      JAN: 80.48
+      FEB: 76.11
+      MAR: 79.11
+      APR: 74.02
+      MAY: 85.85
+      JUN: 81.69
+      JUL: 88.37
+      AUG: 86.11
+      SEP: 80.48
+      OCT: 82.27
+      NOV: 77.66
+      DEC: 84.77
+  - year: 2020
+    total_mg: 932.08
+    count: 1
+    monthly_mg:
+      JAN: 79.6
+      FEB: 80.2
+      MAR: 80.72
+      APR: 75.3
+      MAY: 79.45
+      JUN: 77.54
+      JUL: 83.49
+      AUG: 78.84
+      SEP: 74.94
+      OCT: 73.61
+      NOV: 71.33
+      DEC: 77.06
+  - year: 2019
+    total_mg: 964.12
+    count: 1
+    monthly_mg:
+      JAN: 88.65
+      FEB: 86.43
+      MAR: 90.93
+      APR: 82.38
+      MAY: 80.1
+      JUN: 77.03
+      JUL: 77.03
+      AUG: 76.8
+      SEP: 77.77
+      OCT: 76.62
+      NOV: 73.15
+      DEC: 77.23
+  - year: 2018
+    total_mg: 1051.73
+    count: 1
+    monthly_mg:
+      JAN: 101.1
+      FEB: 84.79
+      MAR: 88.06
+      APR: 84.01
+      MAY: 95.56
+      JUN: 87.65
+      JUL: 91.0
+      AUG: 86.44
+      SEP: 83.58
+      OCT: 83.41
+      NOV: 80.74
+      DEC: 85.39
+  - year: 2017
+    total_mg: 1061.15
+    count: 1
+    monthly_mg:
+      JAN: 96.61
+      FEB: 84.41
+      MAR: 93.5
+      APR: 85.3
+      MAY: 90.65
+      JUN: 89.66
+      JUL: 87.48
+      AUG: 91.14
+      SEP: 86.39
+      OCT: 85.22
+      NOV: 82.97
+      DEC: 87.82
+  - year: 2016
+    total_mg: 1139.13
+    count: 1
+    monthly_mg:
+      JAN: 96.35
+      FEB: 94.79
+      MAR: 98.1
+      APR: 94.0
+      MAY: 95.8
+      JUN: 96.84
+      JUL: 99.19
+      AUG: 100.5
+      SEP: 91.61
+      OCT: 92.95
+      NOV: 84.07
+      DEC: 94.93
+  - year: 2015
+    total_mg: 2305.04
+    count: 1
+    monthly_mg:
+      JAN: 212.27
+      FEB: 194.33
+      MAR: 212.26
+      APR: 204.59
+      MAY: 211.92
+      JUN: 193.29
+      JUL: 192.81
+      AUG: 204.54
+      SEP: 198.86
+      OCT: 197.98
+      NOV: 178.49
+      DEC: 103.7
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 00583
+  name: WESTROCK CP, LLC
+  county: COSHOCTON
+  primary_use_type: Industry
+  status: Inactive
+  total_capacity_mgd: 14.0
+  gw_wells: 8
+  gw_capacity_mgd: 14.0
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400011904
+  latitude: 40.2791666
+  longitude: -81.8652777
+  registration_date: '1990-07-29'
+  inactive_date: '2017-04-05'
+  last_annual_report_year: 2016
+  ground_water:
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 2474.78
+    count: 1
+    monthly_mg:
+      JAN: 214.9
+      FEB: 220.0
+      MAR: 223.3
+      APR: 236.0
+      MAY: 222.6
+      JUN: 219.1
+      JUL: 219.0
+      AUG: 217.1
+      SEP: 217.2
+      OCT: 216.9
+      NOV: 199.7
+      DEC: 68.98
+  surface_water: []
+  returns: []
+- registration_number: '00675'
+  name: CSP-CONESVILLE ELECTRIC GENERATING STATION
+  county: COSHOCTON
+  primary_use_type: Power
+  status: Inactive
+  total_capacity_mgd: 372.91
+  gw_wells: 6
+  gw_capacity_mgd: 4.91
+  sw_intakes: 1
+  sw_capacity_mgd: 368.0
+  huc12: '050400040301'
+  latitude: 40.1833333
+  longitude: -81.8819444
+  registration_date: '1990-01-01'
+  inactive_date: '2020-04-01'
+  last_annual_report_year: 2020
+  ground_water:
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 458.29
+    count: 1
+    monthly_mg:
+      JAN: 61.47
+      FEB: 11.39
+      MAR: 13.35
+      APR: 29.76
+      MAY: 50.39
+      JUN: 43.77
+      JUL: 51.71
+      AUG: 47.24
+      SEP: 33.97
+      OCT: 34.0
+      NOV: 39.72
+      DEC: 41.52
+  - year: 2018
+    total_mg: 559.47
+    count: 1
+    monthly_mg:
+      JAN: 56.73
+      FEB: 28.39
+      MAR: 42.11
+      APR: 54.02
+      MAY: 25.39
+      JUN: 42.05
+      JUL: 59.4
+      AUG: 53.78
+      SEP: 34.32
+      OCT: 47.73
+      NOV: 36.52
+      DEC: 79.03
+  - year: 2017
+    total_mg: 478.52
+    count: 1
+    monthly_mg:
+      JAN: 39.14
+      FEB: 25.03
+      MAR: 54.31
+      APR: 46.66
+      MAY: 39.35
+      JUN: 46.55
+      JUL: 35.46
+      AUG: 52.79
+      SEP: 46.63
+      OCT: 41.49
+      NOV: 23.66
+      DEC: 27.45
+  - year: 2016
+    total_mg: 340.36
+    count: 1
+    monthly_mg:
+      JAN: 22.44
+      FEB: 20.88
+      MAR: 24.53
+      APR: 25.5
+      MAY: 28.41
+      JUN: 21.6
+      JUL: 22.58
+      AUG: 23.08
+      SEP: 53.97
+      OCT: 24.83
+      NOV: 22.03
+      DEC: 50.51
+  - year: 2015
+    total_mg: 589.86
+    count: 1
+    monthly_mg:
+      JAN: 75.6
+      FEB: 60.48
+      MAR: 66.96
+      APR: 64.8
+      MAY: 64.8
+      JUN: 64.8
+      JUL: 64.8
+      AUG: 41.04
+      SEP: 21.6
+      OCT: 21.6
+      NOV: 21.6
+      DEC: 21.78
+  surface_water:
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 20866.83
+    count: 1
+    monthly_mg:
+      JAN: 1774.8
+      FEB: 1606.3
+      MAR: 1722.4
+      APR: 1709.4
+      MAY: 1782.1
+      JUN: 1728.0
+      JUL: 1785.6
+      AUG: 1720.98
+      SEP: 1785.6
+      OCT: 1785.6
+      NOV: 1728.0
+      DEC: 1738.05
+  - year: 2018
+    total_mg: 21744.0
+    count: 1
+    monthly_mg:
+      JAN: 2743.0
+      FEB: 1514.0
+      MAR: 1780.0
+      APR: 1728.0
+      MAY: 1722.0
+      JUN: 1726.0
+      JUL: 1786.0
+      AUG: 1786.0
+      SEP: 1728.0
+      OCT: 1786.0
+      NOV: 1717.0
+      DEC: 1728.0
+  - year: 2017
+    total_mg: 21107.0
+    count: 1
+    monthly_mg:
+      JAN: 1786.0
+      FEB: 1613.0
+      MAR: 1780.0
+      APR: 1728.0
+      MAY: 1786.0
+      JUN: 1728.0
+      JUL: 1779.0
+      AUG: 1785.0
+      SEP: 1728.0
+      OCT: 1785.0
+      NOV: 1728.0
+      DEC: 1881.0
+  - year: 2016
+    total_mg: 20772.0
+    count: 1
+    monthly_mg:
+      JAN: 1678.0
+      FEB: 1630.0
+      MAR: 1786.0
+      APR: 1728.0
+      MAY: 1728.0
+      JUN: 1690.0
+      JUL: 1779.0
+      AUG: 1786.0
+      SEP: 1728.0
+      OCT: 1786.0
+      NOV: 1725.0
+      DEC: 1728.0
+  - year: 2015
+    total_mg: 20485.0
+    count: 1
+    monthly_mg:
+      JAN: 1724.0
+      FEB: 1460.0
+      MAR: 1776.0
+      APR: 1693.0
+      MAY: 1728.0
+      JUN: 1728.0
+      JUL: 1728.0
+      AUG: 1728.0
+      SEP: 1728.0
+      OCT: 1739.0
+      NOV: 1725.0
+      DEC: 1728.0
+  returns:
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 5545.05
+    count: 1
+    monthly_mg:
+      JAN: 509.95
+      FEB: 479.64
+      MAR: 347.51
+      APR: 425.7
+      MAY: 578.46
+      JUN: 478.2
+      JUL: 559.86
+      AUG: 480.3
+      SEP: 353.4
+      OCT: 353.4
+      NOV: 456.9
+      DEC: 521.73
+  - year: 2018
+    total_mg: 5706.4
+    count: 1
+    monthly_mg:
+      JAN: 530.4
+      FEB: 411.0
+      MAR: 498.8
+      APR: 725.1
+      MAY: 151.6
+      JUN: 450.0
+      JUL: 528.4
+      AUG: 585.6
+      SEP: 383.1
+      OCT: 567.0
+      NOV: 345.6
+      DEC: 529.8
+  - year: 2017
+    total_mg: 4090.4
+    count: 1
+    monthly_mg:
+      JAN: 506.2
+      FEB: 182.8
+      MAR: 401.5
+      APR: 339.0
+      MAY: 390.3
+      JUN: 465.0
+      JUL: 441.8
+      AUG: 173.7
+      SEP: 400.8
+      OCT: 355.3
+      NOV: 186.6
+      DEC: 247.4
+  - year: 2016
+    total_mg: 5764.5
+    count: 1
+    monthly_mg:
+      JAN: 591.8
+      FEB: 505.5
+      MAR: 475.2
+      APR: 553.8
+      MAY: 552.4
+      JUN: 486.0
+      JUL: 551.8
+      AUG: 620.6
+      SEP: 505.2
+      OCT: 133.0
+      NOV: 179.4
+      DEC: 609.8
+  - year: 2015
+    total_mg: 5954.3
+    count: 1
+    monthly_mg:
+      JAN: 559.2
+      FEB: 579.9
+      MAR: 908.9
+      APR: 609.0
+      MAY: 232.5
+      JUN: 247.5
+      JUL: 495.4
+      AUG: 392.5
+      SEP: 573.3
+      OCT: 542.5
+      NOV: 246.9
+      DEC: 566.7
+- registration_number: '00720'
+  name: RIVER GREENS GOLF COURSE
+  county: COSHOCTON
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 2.58
+  gw_wells: 2
+  gw_capacity_mgd: 2.58
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400011904
+  latitude: 40.2833333
+  longitude: -81.6944444
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 46.43
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 2.18
+      MAY: 1.89
+      JUN: 6.81
+      JUL: 8.5
+      AUG: 13.09
+      SEP: 8.0
+      OCT: 5.93
+      NOV: 0.03
+      DEC: 0.0
+  - year: 2023
+    total_mg: 31.6
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.31
+      MAY: 5.43
+      JUN: 8.34
+      JUL: 4.18
+      AUG: 1.28
+      SEP: 9.24
+      OCT: 2.73
+      NOV: 0.09
+      DEC: 0.0
+  - year: 2022
+    total_mg: 18.04
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.63
+      JUN: 2.19
+      JUL: 2.38
+      AUG: 6.5
+      SEP: 2.0
+      OCT: 3.5
+      NOV: 0.84
+      DEC: 0.0
+  - year: 2021
+    total_mg: 31.13
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.16
+      MAY: 4.23
+      JUN: 4.8
+      JUL: 5.58
+      AUG: 9.15
+      SEP: 4.4
+      OCT: 1.81
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 36.26
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 8.13
+      JUL: 11.75
+      AUG: 7.68
+      SEP: 6.66
+      OCT: 2.04
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 35.76
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 3.63
+      JUN: 5.85
+      JUL: 9.0
+      AUG: 9.0
+      SEP: 6.39
+      OCT: 1.89
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 25.71
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 5.13
+      JUN: 1.34
+      JUL: 11.32
+      AUG: 3.79
+      SEP: 2.83
+      OCT: 1.3
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 34.52
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.26
+      MAY: 2.42
+      JUN: 9.43
+      JUL: 4.3
+      AUG: 9.36
+      SEP: 5.89
+      OCT: 1.86
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 48.32
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.88
+      JUN: 11.78
+      JUL: 17.53
+      AUG: 7.93
+      SEP: 6.83
+      OCT: 2.12
+      NOV: 0.25
+      DEC: 0.0
+  - year: 2015
+    total_mg: 37.64
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 3.71
+      JUN: 3.28
+      JUL: 4.76
+      AUG: 16.01
+      SEP: 5.95
+      OCT: 3.93
+      NOV: 0.0
+      DEC: 0.0
+  surface_water: []
+  returns: []
+- registration_number: 00861
+  name: CONESVILLE COAL PREP COMPANY
+  county: COSHOCTON
+  primary_use_type: Industry
+  status: Inactive
+  total_capacity_mgd: 1.44
+  gw_wells: 2
+  gw_capacity_mgd: 1.44
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050400050605'
+  latitude: 40.1638888
+  longitude: -81.8722222
+  registration_date: '1990-01-01'
+  inactive_date: '2017-01-01'
+  last_annual_report_year: 2018
+  ground_water:
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 42.84
+    count: 1
+    monthly_mg:
+      JAN: 10.84
+      FEB: 6.56
+      MAR: 7.4
+      APR: 5.2
+      MAY: 3.18
+      JUN: 3.18
+      JUL: 3.02
+      AUG: 1.92
+      SEP: 0.36
+      OCT: 0.33
+      NOV: 0.49
+      DEC: 0.36
+  - year: 2015
+    total_mg: 94.3
+    count: 1
+    monthly_mg:
+      JAN: 10.6
+      FEB: 11.5
+      MAR: 11.4
+      APR: 5.9
+      MAY: 6.7
+      JUN: 7.5
+      JUL: 6.4
+      AUG: 7.4
+      SEP: 7.8
+      OCT: 6.6
+      NOV: 4.0
+      DEC: 8.5
+  surface_water: []
+  returns: []
+- registration_number: 01182
+  name: R & F COAL-BARTOLIC NORTH MINE
+  county: COSHOCTON
+  primary_use_type: Mineral Extraction
+  status: Inactive
+  total_capacity_mgd: 2.66
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 2
+  sw_capacity_mgd: 2.66
+  huc12: 050400011904
+  latitude: 40.2597222
+  longitude: -81.6986111
+  registration_date: '1991-01-09'
+  inactive_date: '1994-03-31'
+  last_annual_report_year: 1993
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 01183
+  name: R & F COAL-BARTOLIC SOUTH MINE
+  county: COSHOCTON
+  primary_use_type: Mineral Extraction
+  status: Inactive
+  total_capacity_mgd: 2.66
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 2
+  sw_capacity_mgd: 2.66
+  huc12: '050400050602'
+  latitude: 40.2388888
+  longitude: -81.6986111
+  registration_date: '1991-01-09'
+  inactive_date: '1994-03-31'
+  last_annual_report_year: 1993
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 01191
+  name: R & F COAL-WOLF MINE
+  county: COSHOCTON
+  primary_use_type: Mineral Extraction
+  status: Inactive
+  total_capacity_mgd: 5.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 8
+  sw_capacity_mgd: 5.0
+  huc12: '050400050602'
+  latitude: 40.2386111
+  longitude: -81.6680555
+  registration_date: '1991-01-09'
+  inactive_date: '1998-03-06'
+  last_annual_report_year: 1997
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 01192
+  name: R & F COAL-TAYLOR MINE
+  county: COSHOCTON
+  primary_use_type: Mineral Extraction
+  status: Inactive
+  total_capacity_mgd: 2.66
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 2
+  sw_capacity_mgd: 2.66
+  huc12: '050400050601'
+  latitude: 40.2347222
+  longitude: -81.7472222
+  registration_date: '1991-01-09'
+  inactive_date: '1994-03-31'
+  last_annual_report_year: 1993
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 01199
+  name: R & F COAL-DOWNING 36 MINE
+  county: COSHOCTON
+  primary_use_type: Mineral Extraction
+  status: Inactive
+  total_capacity_mgd: 5.32
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 4
+  sw_capacity_mgd: 5.32
+  huc12: 050400011804
+  latitude: 40.2916666
+  longitude: -81.6597222
+  registration_date: '1991-01-09'
+  inactive_date: '1993-03-03'
+  last_annual_report_year: 1992
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '01224'
+  name: WARSAW VILLAGE PWS
+  county: COSHOCTON
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 0.65
+  gw_wells: 2
+  gw_capacity_mgd: 0.65
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400030903
+  latitude: 40.3402777
+  longitude: -82.0055555
+  registration_date: '1991-01-14'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 26.13
+    count: 2
+    monthly_mg:
+      JAN: 1.96
+      FEB: 1.82
+      MAR: 1.97
+      APR: 2.07
+      MAY: 2.16
+      JUN: 2.2
+      JUL: 2.21
+      AUG: 2.27
+      SEP: 2.08
+      OCT: 2.15
+      NOV: 2.85
+      DEC: 2.39
+  - year: 2023
+    total_mg: 28.53
+    count: 2
+    monthly_mg:
+      JAN: 2.14
+      FEB: 2.25
+      MAR: 2.75
+      APR: 2.06
+      MAY: 2.45
+      JUN: 2.59
+      JUL: 2.73
+      AUG: 3.0
+      SEP: 2.74
+      OCT: 1.95
+      NOV: 1.89
+      DEC: 1.98
+  - year: 2022
+    total_mg: 29.59
+    count: 2
+    monthly_mg:
+      JAN: 2.9
+      FEB: 1.92
+      MAR: 2.23
+      APR: 2.06
+      MAY: 2.8
+      JUN: 2.99
+      JUL: 2.77
+      AUG: 2.98
+      SEP: 2.95
+      OCT: 2.03
+      NOV: 1.99
+      DEC: 1.97
+  - year: 2021
+    total_mg: 24.31
+    count: 1
+    monthly_mg:
+      JAN: 2.0
+      FEB: 1.84
+      MAR: 1.91
+      APR: 1.93
+      MAY: 2.3
+      JUN: 2.54
+      JUL: 2.0
+      AUG: 2.41
+      SEP: 1.97
+      OCT: 1.91
+      NOV: 1.72
+      DEC: 1.78
+  - year: 2020
+    total_mg: 25.06
+    count: 1
+    monthly_mg:
+      JAN: 2.0
+      FEB: 1.9
+      MAR: 2.43
+      APR: 1.89
+      MAY: 2.21
+      JUN: 1.82
+      JUL: 2.11
+      AUG: 2.35
+      SEP: 2.11
+      OCT: 2.31
+      NOV: 2.08
+      DEC: 1.85
+  - year: 2019
+    total_mg: 27.57
+    count: 1
+    monthly_mg:
+      JAN: 2.46
+      FEB: 2.35
+      MAR: 2.71
+      APR: 2.98
+      MAY: 2.48
+      JUN: 2.2
+      JUL: 2.75
+      AUG: 2.35
+      SEP: 1.81
+      OCT: 1.85
+      NOV: 1.69
+      DEC: 1.94
+  - year: 2018
+    total_mg: 32.41
+    count: 1
+    monthly_mg:
+      JAN: 3.32
+      FEB: 2.13
+      MAR: 2.12
+      APR: 2.12
+      MAY: 3.16
+      JUN: 2.97
+      JUL: 3.71
+      AUG: 2.91
+      SEP: 2.31
+      OCT: 2.41
+      NOV: 2.92
+      DEC: 2.33
+  - year: 2017
+    total_mg: 36.77
+    count: 1
+    monthly_mg:
+      JAN: 2.64
+      FEB: 2.61
+      MAR: 2.99
+      APR: 2.84
+      MAY: 3.14
+      JUN: 3.34
+      JUL: 3.68
+      AUG: 3.59
+      SEP: 3.33
+      OCT: 2.94
+      NOV: 2.57
+      DEC: 3.1
+  - year: 2016
+    total_mg: 29.3
+    count: 1
+    monthly_mg:
+      JAN: 2.15
+      FEB: 1.91
+      MAR: 2.0
+      APR: 2.06
+      MAY: 2.5
+      JUN: 2.91
+      JUL: 3.09
+      AUG: 2.88
+      SEP: 2.29
+      OCT: 2.35
+      NOV: 2.5
+      DEC: 2.66
+  - year: 2015
+    total_mg: 28.43
+    count: 1
+    monthly_mg:
+      JAN: 1.96
+      FEB: 1.83
+      MAR: 2.01
+      APR: 2.02
+      MAY: 2.66
+      JUN: 2.57
+      JUL: 2.98
+      AUG: 2.93
+      SEP: 2.56
+      OCT: 2.52
+      NOV: 2.16
+      DEC: 2.23
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 26.13
+    count: 1
+    monthly_mg:
+      JAN: 1.96
+      FEB: 1.82
+      MAR: 1.97
+      APR: 2.07
+      MAY: 2.16
+      JUN: 2.2
+      JUL: 2.21
+      AUG: 2.27
+      SEP: 2.08
+      OCT: 2.15
+      NOV: 2.85
+      DEC: 2.39
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 01384
+  name: WEST LAFAYETTE VILLAGE PWS
+  county: COSHOCTON
+  primary_use_type: Public
+  status: Inactive
+  total_capacity_mgd: 2.52
+  gw_wells: 4
+  gw_capacity_mgd: 2.52
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400011904
+  latitude: 40.2819444
+  longitude: -81.7555555
+  registration_date: '1991-06-20'
+  inactive_date: '2021-12-31'
+  last_annual_report_year: 2021
+  ground_water:
+  - year: 2021
+    total_mg: 24.41
+    count: 1
+    monthly_mg:
+      JAN: 6.5
+      FEB: 6.78
+      MAR: 6.26
+      APR: 4.87
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 72.73
+    count: 1
+    monthly_mg:
+      JAN: 6.51
+      FEB: 5.28
+      MAR: 5.62
+      APR: 5.51
+      MAY: 5.83
+      JUN: 6.22
+      JUL: 7.0
+      AUG: 6.89
+      SEP: 6.51
+      OCT: 5.91
+      NOV: 5.52
+      DEC: 5.93
+  - year: 2019
+    total_mg: 81.95
+    count: 1
+    monthly_mg:
+      JAN: 7.14
+      FEB: 6.93
+      MAR: 7.08
+      APR: 6.68
+      MAY: 7.28
+      JUN: 6.03
+      JUL: 6.58
+      AUG: 6.32
+      SEP: 6.26
+      OCT: 6.36
+      NOV: 7.19
+      DEC: 8.1
+  - year: 2018
+    total_mg: 77.48
+    count: 1
+    monthly_mg:
+      JAN: 6.92
+      FEB: 6.16
+      MAR: 6.4
+      APR: 6.45
+      MAY: 7.23
+      JUN: 6.25
+      JUL: 6.81
+      AUG: 6.21
+      SEP: 5.89
+      OCT: 6.17
+      NOV: 6.27
+      DEC: 6.72
+  - year: 2017
+    total_mg: 73.08
+    count: 1
+    monthly_mg:
+      JAN: 5.81
+      FEB: 5.36
+      MAR: 6.17
+      APR: 5.91
+      MAY: 6.28
+      JUN: 6.19
+      JUL: 6.14
+      AUG: 6.58
+      SEP: 6.37
+      OCT: 5.98
+      NOV: 5.84
+      DEC: 6.45
+  - year: 2016
+    total_mg: 72.6
+    count: 1
+    monthly_mg:
+      JAN: 6.28
+      FEB: 5.65
+      MAR: 5.83
+      APR: 5.71
+      MAY: 6.22
+      JUN: 6.46
+      JUL: 6.84
+      AUG: 6.2
+      SEP: 6.1
+      OCT: 5.82
+      NOV: 5.52
+      DEC: 5.97
+  - year: 2015
+    total_mg: 70.82
+    count: 1
+    monthly_mg:
+      JAN: 5.64
+      FEB: 5.33
+      MAR: 6.26
+      APR: 6.0
+      MAY: 6.14
+      JUN: 5.77
+      JUL: 5.73
+      AUG: 6.46
+      SEP: 6.19
+      OCT: 6.16
+      NOV: 5.48
+      DEC: 5.66
+  surface_water: []
+  returns:
+  - year: 2020
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 01682
+  name: WEN MAR FARMS
+  county: COSHOCTON
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 2.03
+  gw_wells: 8
+  gw_capacity_mgd: 2.03
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400011904
+  latitude: 40.2833333
+  longitude: -81.775
+  registration_date: '1992-09-28'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 183.86
+    count: 8
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.01
+      MAY: 0.03
+      JUN: 34.85
+      JUL: 59.13
+      AUG: 65.1
+      SEP: 24.7
+      OCT: 0.04
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 114.25
+    count: 8
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 28.64
+      JUL: 30.74
+      AUG: 6.74
+      SEP: 48.1
+      OCT: 0.03
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 105.6
+    count: 8
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 18.8
+      JUL: 35.5
+      AUG: 51.2
+      SEP: 0.1
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 119.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 12.4
+      JUL: 33.6
+      AUG: 57.6
+      SEP: 16.3
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 98.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 6.0
+      JUL: 58.4
+      AUG: 34.5
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 91.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 16.1
+      AUG: 35.9
+      SEP: 39.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 69.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 49.4
+      AUG: 19.6
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 78.45
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 3.95
+      JUL: 16.4
+      AUG: 49.0
+      SEP: 9.1
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 129.5
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 33.6
+      JUL: 62.0
+      AUG: 33.9
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 64.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 3.5
+      JUL: 0.0
+      AUG: 61.4
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  surface_water: []
+  returns: []
+- registration_number: 01929
+  name: DEWATERING-COSHOCTON, TUSCARAWAS COUNTY
+  county: COSHOCTON
+  primary_use_type: Misc
+  status: Inactive
+  total_capacity_mgd: 6.9
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 3
+  sw_capacity_mgd: 6.9
+  huc12: 050400011904
+  latitude: 40.2972222
+  longitude: -81.8291666
+  registration_date: '1997-04-22'
+  inactive_date: '1997-06-01'
+  last_annual_report_year: 1997
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 01980
+  name: WILEY ORGANICS
+  county: COSHOCTON
+  primary_use_type: Industry
+  status: Active
+  total_capacity_mgd: 1.08
+  gw_wells: 2
+  gw_capacity_mgd: 1.08
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050400040301'
+  latitude: 40.2611111
+  longitude: -81.8666666
+  registration_date: '1998-08-24'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 8.02
+    count: 2
+    monthly_mg:
+      JAN: 0.61
+      FEB: 0.6
+      MAR: 0.55
+      APR: 0.58
+      MAY: 0.56
+      JUN: 0.59
+      JUL: 0.57
+      AUG: 0.56
+      SEP: 0.62
+      OCT: 1.18
+      NOV: 0.91
+      DEC: 0.69
+  - year: 2023
+    total_mg: 7.85
+    count: 2
+    monthly_mg:
+      JAN: 0.72
+      FEB: 0.58
+      MAR: 0.51
+      APR: 0.54
+      MAY: 0.53
+      JUN: 0.49
+      JUL: 1.16
+      AUG: 0.77
+      SEP: 0.58
+      OCT: 0.7
+      NOV: 0.68
+      DEC: 0.59
+  - year: 2022
+    total_mg: 7.19
+    count: 2
+    monthly_mg:
+      JAN: 0.61
+      FEB: 0.93
+      MAR: 0.6
+      APR: 0.52
+      MAY: 0.68
+      JUN: 0.57
+      JUL: 0.19
+      AUG: 0.42
+      SEP: 0.64
+      OCT: 0.69
+      NOV: 0.77
+      DEC: 0.57
+  - year: 2021
+    total_mg: 7.36
+    count: 1
+    monthly_mg:
+      JAN: 0.65
+      FEB: 0.65
+      MAR: 0.87
+      APR: 0.59
+      MAY: 0.56
+      JUN: 0.55
+      JUL: 0.53
+      AUG: 0.55
+      SEP: 0.62
+      OCT: 0.56
+      NOV: 0.58
+      DEC: 0.65
+  - year: 2020
+    total_mg: 12.07
+    count: 1
+    monthly_mg:
+      JAN: 1.29
+      FEB: 1.31
+      MAR: 1.37
+      APR: 1.63
+      MAY: 1.36
+      JUN: 0.71
+      JUL: 1.15
+      AUG: 0.5
+      SEP: 0.55
+      OCT: 0.64
+      NOV: 0.85
+      DEC: 0.71
+  - year: 2019
+    total_mg: 12.27
+    count: 1
+    monthly_mg:
+      JAN: 1.12
+      FEB: 0.74
+      MAR: 0.65
+      APR: 1.34
+      MAY: 0.91
+      JUN: 1.43
+      JUL: 1.2
+      AUG: 0.55
+      SEP: 0.97
+      OCT: 0.95
+      NOV: 1.31
+      DEC: 1.1
+  - year: 2018
+    total_mg: 11.41
+    count: 1
+    monthly_mg:
+      JAN: 0.73
+      FEB: 0.6
+      MAR: 0.96
+      APR: 1.07
+      MAY: 1.06
+      JUN: 1.4
+      JUL: 1.15
+      AUG: 0.92
+      SEP: 0.81
+      OCT: 0.83
+      NOV: 0.78
+      DEC: 1.1
+  - year: 2017
+    total_mg: 10.49
+    count: 1
+    monthly_mg:
+      JAN: 0.92
+      FEB: 1.05
+      MAR: 0.78
+      APR: 0.83
+      MAY: 0.81
+      JUN: 0.75
+      JUL: 0.82
+      AUG: 0.98
+      SEP: 0.99
+      OCT: 0.91
+      NOV: 0.84
+      DEC: 0.81
+  - year: 2016
+    total_mg: 80.64
+    count: 1
+    monthly_mg:
+      JAN: 5.59
+      FEB: 5.86
+      MAR: 5.7
+      APR: 5.69
+      MAY: 5.93
+      JUN: 9.39
+      JUL: 7.82
+      AUG: 6.72
+      SEP: 9.38
+      OCT: 5.92
+      NOV: 6.97
+      DEC: 5.67
+  - year: 2015
+    total_mg: 68.09
+    count: 1
+    monthly_mg:
+      JAN: 6.96
+      FEB: 6.48
+      MAR: 6.99
+      APR: 6.32
+      MAY: 6.16
+      JUN: 5.24
+      JUL: 5.23
+      AUG: 6.01
+      SEP: 4.43
+      OCT: 5.58
+      NOV: 4.3
+      DEC: 4.39
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 8.02
+    count: 1
+    monthly_mg:
+      JAN: 0.61
+      FEB: 0.6
+      MAR: 0.55
+      APR: 0.58
+      MAY: 0.56
+      JUN: 0.59
+      JUL: 0.57
+      AUG: 0.56
+      SEP: 0.62
+      OCT: 1.18
+      NOV: 0.91
+      DEC: 0.69
+  - year: 2023
+    total_mg: 7.85
+    count: 1
+    monthly_mg:
+      JAN: 0.72
+      FEB: 0.58
+      MAR: 0.51
+      APR: 0.54
+      MAY: 0.53
+      JUN: 0.49
+      JUL: 1.16
+      AUG: 0.77
+      SEP: 0.58
+      OCT: 0.7
+      NOV: 0.68
+      DEC: 0.59
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 02139
+  name: NEWSCOMERSTOWN VILLAGE
+  county: COSHOCTON
+  primary_use_type: Misc
+  status: Inactive
+  total_capacity_mgd: 11.52
+  gw_wells: 4
+  gw_capacity_mgd: 11.52
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400011804
+  latitude: 40.2680555
+  longitude: -81.6291666
+  registration_date: '2004-12-16'
+  inactive_date: '2006-03-28'
+  last_annual_report_year: 2005
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 02179
+  name: MCWANE DUCTILE OHIO
+  county: COSHOCTON
+  primary_use_type: Industry
+  status: Active
+  total_capacity_mgd: 2.98
+  gw_wells: 3
+  gw_capacity_mgd: 2.98
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050400040301'
+  latitude: 40.247805
+  longitude: -81.860899
+  registration_date: '2006-09-26'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 15.13
+    count: 3
+    monthly_mg:
+      JAN: 0.51
+      FEB: 1.29
+      MAR: 1.01
+      APR: 1.31
+      MAY: 1.28
+      JUN: 0.97
+      JUL: 2.09
+      AUG: 1.68
+      SEP: 1.62
+      OCT: 1.28
+      NOV: 1.23
+      DEC: 0.86
+  - year: 2023
+    total_mg: 24.89
+    count: 3
+    monthly_mg:
+      JAN: 4.17
+      FEB: 3.42
+      MAR: 3.15
+      APR: 3.3
+      MAY: 2.78
+      JUN: 1.88
+      JUL: 1.48
+      AUG: 1.3
+      SEP: 0.99
+      OCT: 0.73
+      NOV: 1.11
+      DEC: 0.58
+  - year: 2022
+    total_mg: 20.31
+    count: 3
+    monthly_mg:
+      JAN: 1.58
+      FEB: 1.05
+      MAR: 1.14
+      APR: 1.42
+      MAY: 1.97
+      JUN: 1.68
+      JUL: 1.71
+      AUG: 1.56
+      SEP: 1.89
+      OCT: 2.17
+      NOV: 2.1
+      DEC: 2.04
+  - year: 2021
+    total_mg: 20.18
+    count: 1
+    monthly_mg:
+      JAN: 1.05
+      FEB: 1.12
+      MAR: 1.71
+      APR: 1.6
+      MAY: 2.2
+      JUN: 2.5
+      JUL: 1.43
+      AUG: 1.73
+      SEP: 1.26
+      OCT: 2.26
+      NOV: 1.86
+      DEC: 1.46
+  - year: 2020
+    total_mg: 17.16
+    count: 1
+    monthly_mg:
+      JAN: 2.36
+      FEB: 1.43
+      MAR: 0.98
+      APR: 1.05
+      MAY: 1.4
+      JUN: 1.64
+      JUL: 1.45
+      AUG: 1.61
+      SEP: 1.6
+      OCT: 1.5
+      NOV: 1.2
+      DEC: 0.94
+  - year: 2019
+    total_mg: 13.95
+    count: 1
+    monthly_mg:
+      JAN: 0.42
+      FEB: 0.06
+      MAR: 0.73
+      APR: 1.57
+      MAY: 2.42
+      JUN: 0.39
+      JUL: 1.0
+      AUG: 1.71
+      SEP: 1.59
+      OCT: 1.99
+      NOV: 1.28
+      DEC: 0.79
+  - year: 2018
+    total_mg: 7.57
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.31
+      MAY: 1.19
+      JUN: 1.04
+      JUL: 0.9
+      AUG: 0.67
+      SEP: 1.04
+      OCT: 0.81
+      NOV: 0.77
+      DEC: 0.84
+  - year: 2017
+    total_mg: 6.37
+    count: 1
+    monthly_mg:
+      JAN: 0.6
+      FEB: 0.35
+      MAR: 0.0
+      APR: 0.48
+      MAY: 0.67
+      JUN: 0.86
+      JUL: 0.3
+      AUG: 1.08
+      SEP: 0.62
+      OCT: 0.85
+      NOV: 0.52
+      DEC: 0.04
+  - year: 2016
+    total_mg: 8.3
+    count: 1
+    monthly_mg:
+      JAN: 0.58
+      FEB: 0.37
+      MAR: 0.62
+      APR: 0.63
+      MAY: 0.69
+      JUN: 1.0
+      JUL: 0.99
+      AUG: 0.82
+      SEP: 0.86
+      OCT: 0.86
+      NOV: 0.41
+      DEC: 0.47
+  - year: 2015
+    total_mg: 5.01
+    count: 1
+    monthly_mg:
+      JAN: 0.34
+      FEB: 0.23
+      MAR: 0.14
+      APR: 0.42
+      MAY: 0.31
+      JUN: 0.34
+      JUL: 0.32
+      AUG: 0.76
+      SEP: 0.95
+      OCT: 0.61
+      NOV: 0.34
+      DEC: 0.25
+  surface_water: []
+  returns: []
+- registration_number: 02195
+  name: COSHOCTON ETHANOL
+  county: COSHOCTON
+  primary_use_type: Industry
+  status: Active
+  total_capacity_mgd: 3.47
+  gw_wells: 3
+  gw_capacity_mgd: 3.47
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050400040301'
+  latitude: 40.214901
+  longitude: -81.866364
+  registration_date: '2007-08-16'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 167.5
+    count: 3
+    monthly_mg:
+      JAN: 7.53
+      FEB: 7.14
+      MAR: 16.22
+      APR: 12.24
+      MAY: 18.0
+      JUN: 17.3
+      JUL: 18.76
+      AUG: 10.36
+      SEP: 17.17
+      OCT: 15.59
+      NOV: 16.16
+      DEC: 11.03
+  - year: 2023
+    total_mg: 107.41
+    count: 3
+    monthly_mg:
+      JAN: 5.45
+      FEB: 10.13
+      MAR: 10.54
+      APR: 10.71
+      MAY: 6.31
+      JUN: 7.8
+      JUL: 8.68
+      AUG: 8.11
+      SEP: 11.52
+      OCT: 6.54
+      NOV: 10.59
+      DEC: 11.03
+  - year: 2022
+    total_mg: 30.46
+    count: 3
+    monthly_mg:
+      JAN: 7.86
+      FEB: 1.91
+      MAR: 5.26
+      APR: 3.01
+      MAY: 0.46
+      JUN: 0.21
+      JUL: 0.13
+      AUG: 1.11
+      SEP: 0.02
+      OCT: 2.17
+      NOV: 8.32
+      DEC: 0.0
+  - year: 2021
+    total_mg: 22.15
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 10.97
+      DEC: 11.18
+  - year: 2020
+    total_mg: 1.42
+    count: 1
+    monthly_mg:
+      JAN: 0.14
+      FEB: 0.09
+      MAR: 0.09
+      APR: 0.17
+      MAY: 0.12
+      JUN: 0.06
+      JUL: 0.15
+      AUG: 0.12
+      SEP: 0.11
+      OCT: 0.0
+      NOV: 0.08
+      DEC: 0.29
+  - year: 2019
+    total_mg: 107.15
+    count: 1
+    monthly_mg:
+      JAN: 17.07
+      FEB: 14.2
+      MAR: 14.52
+      APR: 14.05
+      MAY: 9.99
+      JUN: 11.63
+      JUL: 12.14
+      AUG: 12.94
+      SEP: 0.54
+      OCT: 0.06
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2018
+    total_mg: 190.71
+    count: 1
+    monthly_mg:
+      JAN: 12.13
+      FEB: 17.53
+      MAR: 17.99
+      APR: 13.22
+      MAY: 17.05
+      JUN: 17.94
+      JUL: 17.13
+      AUG: 19.27
+      SEP: 14.14
+      OCT: 15.08
+      NOV: 14.74
+      DEC: 14.49
+  - year: 2017
+    total_mg: 161.79
+    count: 1
+    monthly_mg:
+      JAN: 10.33
+      FEB: 11.64
+      MAR: 13.67
+      APR: 12.9
+      MAY: 9.3
+      JUN: 15.38
+      JUL: 16.84
+      AUG: 18.25
+      SEP: 13.98
+      OCT: 13.35
+      NOV: 12.56
+      DEC: 13.59
+  - year: 2016
+    total_mg: 152.6
+    count: 1
+    monthly_mg:
+      JAN: 9.4
+      FEB: 9.2
+      MAR: 10.2
+      APR: 12.3
+      MAY: 14.2
+      JUN: 10.9
+      JUL: 17.4
+      AUG: 16.5
+      SEP: 14.6
+      OCT: 13.4
+      NOV: 11.8
+      DEC: 12.7
+  - year: 2015
+    total_mg: 146.99
+    count: 1
+    monthly_mg:
+      JAN: 8.22
+      FEB: 9.54
+      MAR: 11.87
+      APR: 9.81
+      MAY: 13.26
+      JUN: 14.85
+      JUL: 13.94
+      AUG: 15.9
+      SEP: 13.32
+      OCT: 13.06
+      NOV: 10.25
+      DEC: 12.97
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: '02403'
+  name: MILL CREEK POND-ANADARKO
+  county: COSHOCTON
+  primary_use_type: Hydro Fracturing
+  status: Inactive
+  total_capacity_mgd: 1.3
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 1.3
+  huc12: '050400050202'
+  latitude: 40.394954
+  longitude: -81.901582
+  registration_date: '2012-08-23'
+  inactive_date: '2024-10-30'
+  last_annual_report_year: 2023
+  ground_water: []
+  surface_water:
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 02409
+  name: RAZOR LAKE SAND & GRAVEL (HYDRAULIC FRACTURING)
+  county: COSHOCTON
+  primary_use_type: Hydro Fracturing
+  status: Active
+  total_capacity_mgd: 1.55
+  gw_wells: 2
+  gw_capacity_mgd: 0.55
+  sw_intakes: 2
+  sw_capacity_mgd: 1.0
+  huc12: 050400011804
+  latitude: 40.273113
+  longitude: -81.63012
+  registration_date: '2012-09-11'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '02421'
+  name: TICE FARM
+  county: COSHOCTON
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 1.08
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 1.08
+  huc12: 050400030905
+  latitude: 40.315707
+  longitude: -81.982864
+  registration_date: '2012-09-27'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 20.3
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 5.1
+      JUN: 6.3
+      JUL: 6.8
+      AUG: 2.1
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 7.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.5
+      JUN: 1.0
+      JUL: 2.5
+      AUG: 2.9
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 12.54
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 3.92
+      JUL: 4.02
+      AUG: 4.6
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 13.58
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 8.49
+      AUG: 4.71
+      SEP: 0.29
+      OCT: 0.0
+      NOV: 0.09
+      DEC: 0.0
+  - year: 2020
+    total_mg: 36.45
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 3.64
+      MAY: 7.28
+      JUN: 7.15
+      JUL: 7.41
+      AUG: 8.45
+      SEP: 2.52
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 36.02
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 9.65
+      JUL: 11.1
+      AUG: 15.27
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 28.66
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 7.17
+      JUL: 9.55
+      AUG: 9.55
+      SEP: 2.39
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 24.34
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 5.91
+      JUN: 6.52
+      JUL: 7.65
+      AUG: 4.26
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 34.66
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 6.83
+      JUN: 7.35
+      JUL: 8.93
+      AUG: 11.55
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 27.05
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 2.5
+      JUL: 12.35
+      AUG: 12.2
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns:
+  - year: 2024
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2023
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+- registration_number: '02456'
+  name: DEVON ENERGY-J HILL 1H WATER XFER
+  county: COSHOCTON
+  primary_use_type: Hydro Fracturing
+  status: Inactive
+  total_capacity_mgd: 6.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 6.0
+  huc12: '050400050602'
+  latitude: 40.236
+  longitude: -81.7
+  registration_date: '2012-11-15'
+  inactive_date: '2012-12-01'
+  last_annual_report_year: 2012
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '02521'
+  name: EVERHART/ROCANDA WATER DEPOT
+  county: COSHOCTON
+  primary_use_type: Hydro Fracturing
+  status: Active
+  total_capacity_mgd: 2.8
+  gw_wells: 2
+  gw_capacity_mgd: 2.8
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050400011904
+  latitude: 40.272309
+  longitude: -81.69913
+  registration_date: '2013-02-26'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.77
+    count: 1
+    monthly_mg:
+      JAN: 0.18
+      FEB: 0.13
+      MAR: 0.13
+      APR: 0.09
+      MAY: 0.15
+      JUN: 0.04
+      JUL: 0.05
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  surface_water: []
+  returns: []
+- registration_number: '02574'
+  name: ATEX-WILLS CREEK
+  county: COSHOCTON
+  primary_use_type: Misc
+  status: Inactive
+  total_capacity_mgd: 3.6
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 3.6
+  huc12: '050400050604'
+  latitude: 40.210371
+  longitude: -81.71426
+  registration_date: '2013-05-06'
+  inactive_date: '2014-12-31'
+  last_annual_report_year: 2014
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '02575'
+  name: ATEX-MUSKINGUM RIVER
+  county: COSHOCTON
+  primary_use_type: Misc
+  status: Inactive
+  total_capacity_mgd: 14.4
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 4
+  sw_capacity_mgd: 14.4
+  huc12: '050400040301'
+  latitude: 40.187546
+  longitude: -81.88861
+  registration_date: '2013-05-06'
+  inactive_date: '2014-12-31'
+  last_annual_report_year: 2014
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 02639
+  name: 'PIONEER WATER SERV. - FENDERS #2'
+  county: COSHOCTON
+  primary_use_type: Hydro Fracturing
+  status: Inactive
+  total_capacity_mgd: 1.99
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 1.99
+  huc12: 050400030906
+  latitude: 40.439115
+  longitude: -81.807192
+  registration_date: '2013-07-22'
+  inactive_date: '2025-10-17'
+  last_annual_report_year: 2016
+  ground_water: []
+  surface_water:
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '02640'
+  name: 'PIONEER WATER SERV. - FENDERS #1'
+  county: COSHOCTON
+  primary_use_type: Hydro Fracturing
+  status: Inactive
+  total_capacity_mgd: 1.99
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 1.99
+  huc12: 050400030906
+  latitude: 40.435591
+  longitude: -81.807141
+  registration_date: '2013-07-22'
+  inactive_date: '2025-10-17'
+  last_annual_report_year: 2016
+  ground_water: []
+  surface_water:
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 02887
+  name: CLEVELAND-CLIFFS CORPORATION - COSHOCTON WORKS
+  county: COSHOCTON
+  primary_use_type: Industry
+  status: Active
+  total_capacity_mgd: 9.22
+  gw_wells: 6
+  gw_capacity_mgd: 9.22
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050400040301'
+  latitude: 40.208946
+  longitude: -81.880632
+  registration_date: '2014-12-22'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 585.1
+    count: 6
+    monthly_mg:
+      JAN: 56.84
+      FEB: 49.07
+      MAR: 40.39
+      APR: 42.25
+      MAY: 42.65
+      JUN: 44.63
+      JUL: 42.93
+      AUG: 50.26
+      SEP: 57.15
+      OCT: 57.7
+      NOV: 49.75
+      DEC: 51.48
+  - year: 2023
+    total_mg: 552.25
+    count: 6
+    monthly_mg:
+      JAN: 36.57
+      FEB: 40.89
+      MAR: 46.66
+      APR: 42.89
+      MAY: 51.46
+      JUN: 41.77
+      JUL: 34.34
+      AUG: 58.25
+      SEP: 45.78
+      OCT: 59.45
+      NOV: 48.96
+      DEC: 45.23
+  - year: 2022
+    total_mg: 491.2
+    count: 6
+    monthly_mg:
+      JAN: 40.68
+      FEB: 38.49
+      MAR: 38.76
+      APR: 36.66
+      MAY: 57.22
+      JUN: 42.95
+      JUL: 35.75
+      AUG: 50.74
+      SEP: 35.71
+      OCT: 36.43
+      NOV: 38.88
+      DEC: 38.93
+  - year: 2021
+    total_mg: 536.54
+    count: 1
+    monthly_mg:
+      JAN: 42.25
+      FEB: 42.94
+      MAR: 46.7
+      APR: 44.79
+      MAY: 41.15
+      JUN: 49.49
+      JUL: 37.06
+      AUG: 66.8
+      SEP: 40.4
+      OCT: 39.56
+      NOV: 43.9
+      DEC: 41.5
+  - year: 2020
+    total_mg: 584.32
+    count: 1
+    monthly_mg:
+      JAN: 39.82
+      FEB: 40.16
+      MAR: 68.24
+      APR: 41.28
+      MAY: 36.54
+      JUN: 39.9
+      JUL: 35.56
+      AUG: 92.07
+      SEP: 44.14
+      OCT: 44.88
+      NOV: 52.89
+      DEC: 48.84
+  - year: 2019
+    total_mg: 521.26
+    count: 1
+    monthly_mg:
+      JAN: 43.05
+      FEB: 49.97
+      MAR: 44.38
+      APR: 44.51
+      MAY: 44.37
+      JUN: 39.03
+      JUL: 45.61
+      AUG: 46.07
+      SEP: 41.38
+      OCT: 40.81
+      NOV: 37.85
+      DEC: 44.23
+  - year: 2018
+    total_mg: 529.45
+    count: 1
+    monthly_mg:
+      JAN: 46.39
+      FEB: 42.15
+      MAR: 50.35
+      APR: 52.56
+      MAY: 50.85
+      JUN: 43.09
+      JUL: 39.09
+      AUG: 39.1
+      SEP: 39.1
+      OCT: 45.78
+      NOV: 40.02
+      DEC: 40.97
+  - year: 2017
+    total_mg: 480.07
+    count: 1
+    monthly_mg:
+      JAN: 41.63
+      FEB: 36.78
+      MAR: 47.73
+      APR: 42.3
+      MAY: 47.89
+      JUN: 42.71
+      JUL: 30.0
+      AUG: 39.01
+      SEP: 34.23
+      OCT: 33.49
+      NOV: 40.69
+      DEC: 43.61
+  - year: 2016
+    total_mg: 482.01
+    count: 1
+    monthly_mg:
+      JAN: 35.59
+      FEB: 28.44
+      MAR: 37.7
+      APR: 38.01
+      MAY: 44.92
+      JUN: 44.68
+      JUL: 39.83
+      AUG: 49.64
+      SEP: 44.71
+      OCT: 43.06
+      NOV: 37.85
+      DEC: 37.58
+  - year: 2015
+    total_mg: 612.09
+    count: 1
+    monthly_mg:
+      JAN: 59.34
+      FEB: 60.49
+      MAR: 70.37
+      APR: 61.77
+      MAY: 50.46
+      JUN: 56.11
+      JUL: 50.19
+      AUG: 47.28
+      SEP: 45.11
+      OCT: 36.46
+      NOV: 34.04
+      DEC: 40.47
+  surface_water: []
+  returns:
+  - year: 2024
+    total_mg: 896.64
+    count: 1
+    monthly_mg:
+      JAN: 77.29
+      FEB: 70.87
+      MAR: 73.58
+      APR: 73.61
+      MAY: 78.52
+      JUN: 78.9
+      JUL: 62.87
+      AUG: 78.57
+      SEP: 82.15
+      OCT: 78.99
+      NOV: 73.36
+      DEC: 67.93
+  - year: 2023
+    total_mg: 849.7
+    count: 1
+    monthly_mg:
+      JAN: 62.46
+      FEB: 67.46
+      MAR: 77.06
+      APR: 70.38
+      MAY: 41.46
+      JUN: 81.83
+      JUL: 66.45
+      AUG: 86.61
+      SEP: 78.92
+      OCT: 79.64
+      NOV: 68.35
+      DEC: 69.08
+  - year: 2022
+    total_mg: 637.07
+    count: 1
+    monthly_mg:
+      JAN: 60.46
+      FEB: 62.21
+      MAR: 62.02
+      APR: 56.33
+      MAY: 51.04
+      JUN: 56.6
+      JUL: 40.99
+      AUG: 57.56
+      SEP: 51.45
+      OCT: 40.28
+      NOV: 49.21
+      DEC: 48.92
+  - year: 2021
+    total_mg: 670.13
+    count: 1
+    monthly_mg:
+      JAN: 54.29
+      FEB: 54.3
+      MAR: 57.52
+      APR: 65.95
+      MAY: 66.57
+      JUN: 63.46
+      JUL: 51.91
+      AUG: 64.16
+      SEP: 49.94
+      OCT: 47.58
+      NOV: 48.07
+      DEC: 46.38
+  - year: 2020
+    total_mg: 720.9
+    count: 1
+    monthly_mg:
+      JAN: 63.8
+      FEB: 67.14
+      MAR: 79.64
+      APR: 65.65
+      MAY: 56.45
+      JUN: 50.29
+      JUL: 43.83
+      AUG: 56.42
+      SEP: 56.44
+      OCT: 60.35
+      NOV: 61.75
+      DEC: 59.14
+  - year: 2019
+    total_mg: 721.55
+    count: 1
+    monthly_mg:
+      JAN: 64.07
+      FEB: 62.57
+      MAR: 64.49
+      APR: 62.44
+      MAY: 67.42
+      JUN: 56.51
+      JUL: 52.26
+      AUG: 60.67
+      SEP: 52.6
+      OCT: 62.53
+      NOV: 59.51
+      DEC: 56.48
+  - year: 2018
+    total_mg: 759.38
+    count: 1
+    monthly_mg:
+      JAN: 67.71
+      FEB: 62.39
+      MAR: 73.09
+      APR: 68.7
+      MAY: 70.47
+      JUN: 69.64
+      JUL: 52.18
+      AUG: 57.82
+      SEP: 57.93
+      OCT: 59.26
+      NOV: 57.93
+      DEC: 62.26
+  - year: 2017
+    total_mg: 662.1
+    count: 1
+    monthly_mg:
+      JAN: 57.37
+      FEB: 52.24
+      MAR: 63.76
+      APR: 64.75
+      MAY: 69.94
+      JUN: 57.7
+      JUL: 42.28
+      AUG: 48.53
+      SEP: 48.86
+      OCT: 53.58
+      NOV: 48.4
+      DEC: 54.69
+  - year: 2016
+    total_mg: 679.27
+    count: 1
+    monthly_mg:
+      JAN: 58.97
+      FEB: 58.93
+      MAR: 60.17
+      APR: 59.5
+      MAY: 57.18
+      JUN: 57.45
+      JUL: 52.79
+      AUG: 61.82
+      SEP: 59.81
+      OCT: 48.33
+      NOV: 48.43
+      DEC: 55.89
+  - year: 2015
+    total_mg: 700.54
+    count: 1
+    monthly_mg:
+      JAN: 59.64
+      FEB: 62.46
+      MAR: 74.5
+      APR: 67.69
+      MAY: 54.8
+      JUN: 56.9
+      JUL: 50.09
+      AUG: 47.15
+      SEP: 52.55
+      OCT: 57.09
+      NOV: 52.82
+      DEC: 64.85

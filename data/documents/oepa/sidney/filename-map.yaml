@@ -219,14 +219,13 @@ documents:
   content_type: application/pdf
   fetched_at: '2026-08-11T18:03:13+00:00'
   status: downloaded
-  content_verified: not-yet-read
+  content_verified: ocr (tesseract, 300 DPI) + rendered pp. 2, 3, 5, 9, 10, 11, 17 — read 2026-12-18
   note: >-
-    The application package on the same PTI, shelved in #1998 because the route was open and the
-    bytes are the record. UNREAD, and deliberately so: 18 pages with NO TEXT LAYER (pypdf returns
-    17 characters for the whole document), so it is a scan and needs a rendered/OCR read that is a
-    separate job. Nothing in the corpus cites it yet. It is the more likely of the two to carry a
-    design flow — a PTI application states one where a drawing set does not — so it is the next
-    thing to read for the WATER thread, not for the cooling question.
+    The application package on DSWPTI-260517 (DSW-7167): a print of Ohio EPA's ePlan web form plus
+    the agency's intake screen, 18 pp. with NO text layer. Read 2026-12-18 by OCR and on the render.
+    It states a future non-residential design flow of 0.401 MGD for the data-center campus, a
+    $1,632,475 estimated construction cost, and is signed by Brandon Oyer (2026-05-05). Extraction:
+    data/extracted/oepa/sidney/4158414.epa.yaml.
 - filename: 4160653.pdf
   edoc_id: '4160653'
   permit_id: DSWPTI-260517
@@ -250,8 +249,8 @@ documents:
     days before any discharge to waters of the state; condition AB puts operation
     and maintenance of the relocated sewer on the City of Sidney. The 20 MB approved
     plan set (eDoc 4158406) and the 2 MB application package (eDoc 4158414) are on
-    the same permit and were BOTH pulled in #1998 — the plan set is read, the application
-    package is shelved unread (no text layer). See regulatory-watch.yaml.
+    the same permit and were BOTH pulled in #1998. The plan set was read then; the application
+    package (no text layer) was read by OCR on 2026-12-18 (4158414.epa.yaml).
 - filename: 4109706.pdf
   edoc_id: '4109706'
   permit_id: DSW401252256W
@@ -852,3 +851,148 @@ documents:
     Ohio EPA (Director Anne M. Vogel) to NK Parts, 2023-12-28: NOI approved under OHR000007 for
     "NK Parts", 777 S Kuther Rd, Sidney; facility permit 1GR01785*AG, effective 2024-01-01, expires
     2027-05-31. Page 2 lists outfall 001 as "No Benchmark or Effluent Limit Monitoring Reqd". 2 pp.
+- filename: 4330768.pdf
+  edoc_id: '4330768'
+  permit_id: P0141118
+  canonical: oepa-air-pti-p0141118-cmh232-campus-draft-for-public-comment-2026-11-09.pdf
+  type: air-permit-draft
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4330768
+  sha256: 0d7a7614b40de1545cd91a8a654153f8da5723d782e6ed667c5f01eed05e1e91
+  bytes: 20170450
+  content_type: application/pdf
+  fetched_at: '2026-12-18T19:57:42.538088+00:00'
+  status: downloaded
+  content_verified: text-layer (OCR) + rendered pp. 2, 4, 35, 37
+  note: >-
+    Ohio EPA DAPC DRAFT Permit-to-Install P0141118 for "CMH232 Campus", 2852 W Millcreek Rd, Sidney
+    (facility 0375015024, application A0082227), issued in draft 2026-11-09 under Robert Hodanbosi's
+    cover letter to Laura Markman, Herndon VA. 190 emergency generators: 184 x 2.75 MW (132 MTU, 52
+    Cat), 4 x 1.60 MW, one 400 kW, one 250 kW, ULSD or HVO. Synthetic minor to avoid PSD; Title V
+    major. Public hearing 2026-12-15, Shelby County Fairgrounds; comments close 2026-12-18 11:59
+    p.m. Fetched from the MOVED portal host. 84 pp. Extraction:
+    data/extracted/oepa/sidney/4330768.epa.yaml.
+- filename: 4301738.pdf
+  edoc_id: '4301738'
+  permit_id: 1GC10596
+  canonical: oepa-1gc10596-sidney-data-center-campus-nov-rov-2026-10-29.pdf
+  type: npdes-construction-stormwater-nov
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4301738
+  sha256: 078b1f472a06633287dbcd58f4893c04668a3986e57e41d173cedab80d0e2cb4
+  bytes: 1627821
+  content_type: application/pdf
+  fetched_at: '2026-12-18T19:57:45.072951+00:00'
+  status: downloaded
+  content_verified: text-layer
+  note: >-
+    Ohio EPA DSW (Daniel Hoit, SWDO) Notice of Violation / Resolution of Violation to Robert
+    Truedinger, AWS, 2026-10-29, on construction-stormwater coverage 1GC10596*AG. Inspection
+    2026-10-27, prompted by an "Inadvertent discharge to stream" notification received 2026-10-23:
+    dewatering of a sanitary doghouse discharged sediment-laden water over unstabilized soil toward
+    a drainage ditch to an unnamed tributary of Mill Creek (ORC 6111.07(A); CGP OHC000006 Part
+    II.C). Resolved in the same letter; penalties not precluded. The Re: line reads "Bentleys
+    Backyard Storage", an as-printed carry-over. Portal doc type NOV. 11 pp. with photo log.
+- filename: 4301753.pdf
+  edoc_id: '4301753'
+  permit_id: 1GC10596
+  canonical: oepa-1gc10596-sidney-data-center-campus-nov-rov-2026-10-29-rov-copy.pdf
+  type: npdes-construction-stormwater-nov
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4301753
+  sha256: 3b943b087ec74d16020eafd4e455133bafe467286dd73c81ace5a0c2fb83884f
+  bytes: 1535057
+  content_type: application/pdf
+  fetched_at: '2026-12-18T19:57:54.444157+00:00'
+  status: downloaded
+  content_verified: text-layer
+  note: >-
+    A second rendering of the same 2026-10-29 NOV/ROV letter (portal doc type ROV or RTC), different
+    bytes from 4301738 but the same text as far as read. Both eDoc records are kept. 11 pp.
+- filename: 4355167.pdf
+  edoc_id: '4355167'
+  permit_id: DSW401262560W
+  canonical: oepa-262560w-cmh-232-level-two-iwp-incomplete-2026-11-16.pdf
+  type: isolated-wetland-permit-correspondence
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4355167
+  sha256: 9fe12fc52db4be7d78d1dc5e35534123bd347b488f87455967c936eb07d90f21
+  bytes: 339997
+  content_type: application/pdf
+  fetched_at: '2026-12-18T19:57:55.530847+00:00'
+  status: downloaded
+  content_verified: text-layer
+  note: >-
+    Ohio EPA DSW (Heather Allamon, 401/Wetlands) to Robert Truedinger, Amazon Data Services,
+    2026-11-16: the Level Two Isolated Wetland Permit application received 2026-10-27 is INCOMPLETE
+    under ORC 6111.026(B). Deficient: question 6 (a post-development stormwater plan) and the on-
+    site alternatives analysis (distinct alternatives with cost estimates). Technical comment: the
+    Wetland B ORAM is labelled "Wetland C". 3 pp.
+- filename: 4417947.pdf
+  edoc_id: '4417947'
+  permit_id: DSW401262560W
+  canonical: oepa-262560w-cmh-232-401-application-resubmitted-after-the-fact-2026-12-09.pdf
+  type: isolated-wetland-permit-application
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4417947
+  sha256: 3604311c71d4c22c074be9f92972a29bdc72fcdea02273e157663ac8c65883bb
+  bytes: 1835210
+  content_type: application/pdf
+  fetched_at: '2026-12-18T19:57:56.595887+00:00'
+  status: downloaded
+  content_verified: text-layer (native e-form) + rendered p. 1
+  note: >-
+    The resubmitted Section 401 / IWP application for CMH-232 (Application ID 540722745),
+    electronically submitted 2026-12-09 by Shannon Moore, Regional Environmental Manager. Section
+    2.E is checked YES for both "Is any portion of the activity complete now?" and "Is this an
+    'After-The-Fact' permit application?" (rendered p. 1). Its narrative: Wetland A, in the
+    construction parking lot, was filled by the contractor before the IWP issued; Amazon learned of
+    it 2026-11-19 and stopped work. Wetland A ORAM: 0.33 acre, Category 1 (p. 5). 67 pp.
+- filename: 4417950.pdf
+  edoc_id: '4417950'
+  permit_id: DSW401262560W
+  canonical: oepa-262560w-cmh-232-parking-lot-maps-and-aerials-2026-12-09.pdf
+  type: isolated-wetland-permit-application
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4417950
+  sha256: 7a5c3663e235c256e130554ffe1506fa9603a894783f67aac282b2e0059ebf5c
+  bytes: 97948376
+  content_type: application/pdf
+  fetched_at: '2026-12-18T19:58:17.107155+00:00'
+  status: downloaded
+  content_verified: text-layer
+  note: >-
+    Companion upload to the 2026-12-09 resubmission: CMH-232 Parking Lot site map, NWI map, historic
+    aerials (1994-2021) and NRCS hydric-soil report. 19 pp., 97.9 MB.
+- filename: 4462403.pdf
+  edoc_id: '4462403'
+  permit_id: 1PD00009
+  canonical: >-
+    City of Sidney WWTP Local Limit Calculations, Industrial Pretreatment Program technical
+    documents, November 2026, 1PD00009. 28 pp.
+  content_verified_date: '2026-12-14'   # engineer's date beside the seal on p. 2, read from the rendered page; the City's own signature is dated 11-16-26
+  type: pretreatment-local-limits
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462403
+  sha256: bd77aadae85f96c92e508140c1c1b51e18edd53784aac41f7a00ef300ff59d7e
+  bytes: 11662133
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  content_verified: >-
+    image only, no text layer; pp. 1-4 read from the rendered pages, the calculation tables
+    skimmed and not transcribed.
+  note: >-
+    Proposed local limits. The mass-balance page names six zinc dischargers and Amazon is not
+    among them.
+- filename: 4462401.pdf
+  edoc_id: '4462401'
+  permit_id: 1PD00009
+  canonical: >-
+    NPDES Permit Compliance Schedule Update, Sidney WWTP, 1PD00009*SD: "Eff Limits For
+    Pollutants", scheduled 01/01/2027, reported complete 12/17/2026. 1 p.
+  content_verified_date: '2026-12-17'   # "Date: 12/17/2026" on p. 1 of the text layer
+  type: compliance-schedule-report
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462401
+  sha256: 241d5769e13c9cc15351788aeb858a93b0b0bd6b967c34c32fd582409f8f97da
+  bytes: 7626
+  content_type: application/pdf
+  fetched_at: '2026-12-24'
+  status: downloaded
+  content_verified: >-
+    native_text.
+  note: >-
+    Dates the filing of 4462403.

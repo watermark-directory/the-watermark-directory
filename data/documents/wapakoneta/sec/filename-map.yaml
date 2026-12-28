@@ -32,3 +32,47 @@ documents:
     at least 19.9 MW by 2027-06-30; Duos "intends to develop Project Atlas as a 20 MW colocation
     compute center." Whether CTS Infrastructure LLC is the "Colocation Technology Services" that
     appeared before Wapakoneta Council is not established by this filing.'
+- filename: 0001079973-26-001549/ex99x2.htm
+  title: Duos Technologies Group, Inc. Third Quarter 2026 earnings call transcript (2026-11-16), filed as
+    an exhibit to Form 8-K (accession 0001079973-26-001549)
+  type: sec-filing
+  filer: Duos Technologies Group, Inc. (CIK 0001396536)
+  form: 8-K
+  exhibit: '99.2 (the document labels itself "Exhibit 99.1"; EDGAR lists it as the filing''s second EX-99.1, described "EXHIBIT 99.2")'
+  filed: '2026-11-17'
+  period_of_report: '2026-11-16'
+  accession: 0001079973-26-001549
+  source_url: https://www.sec.gov/Archives/edgar/data/1396536/000107997326001549/ex99x2.htm
+  sha256: f7d84a64e6897ec0d4a7a1f5084a68b4eddb65a0734c08f0f9121243056af903
+  bytes: 62742
+  content_type: text/html
+  fetched_at: '2026-12-20T11:06:32Z'
+  status: downloaded
+  content_verified: text
+  note: 'Fetched from EDGAR for #2184. EDGAR serves every exhibit as ex99xN.htm inside its accession
+    folder, so the received name is kept and the accession is the folder. A transcript Duos filed of
+    its own call: what Duos''s officers said on it is [verified] as to the filing. It names no Ohio town.
+    Recker, answering Ascendiant''s Ed Woo, says "There is one site where we have a final buy-in; I
+    believe that''s mid-December in Ohio. And that''s one of our larger sites."'
+- filename: 0001400253-26-000032/ex99x1.htm
+  title: Duos Technologies Group, Inc. investor presentation, Q3 2026 earnings update (November 2026),
+    filed as Exhibit 99.1 to Form 8-K (accession 0001400253-26-000032)
+  type: sec-filing
+  filer: Duos Technologies Group, Inc. (CIK 0001396536)
+  form: 8-K
+  exhibit: '99.1'
+  filed: '2026-11-18'
+  period_of_report: '2026-11-18'
+  accession: 0001400253-26-000032
+  source_url: https://www.sec.gov/Archives/edgar/data/1396536/000140025326000032/ex99x1.htm
+  sha256: b9c28c8152f473e5ff7c10f39ea26ca01f9fc6888d8759fa661d216fdd1f58b6
+  bytes: 24760
+  content_type: text/html
+  fetched_at: '2026-12-20T11:06:31Z'
+  status: downloaded
+  content_verified: text
+  note: 'Fetched from EDGAR for #2184. The slide images (image_001.jpg to image_014.jpg in the same
+    accession) were not fetched; this is the HTML text layer, whose slide text runs together, so a
+    figure is read with its label only where the pairing is unambiguous. It names no Ohio site. It
+    describes Duos as developing and operating "modular AI colocation sites of 1 to 20 megawatts"
+    and gives "Duos per MW Build $6.5M".'

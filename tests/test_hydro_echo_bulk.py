@@ -12,6 +12,7 @@ import hashlib
 import io
 import json
 import zipfile
+from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -299,3 +300,84 @@ def test_refresh_is_refused_offline(tmp_path: Path) -> None:
     settings = _settings(tmp_path, [], [], [])
     with pytest.raises(HydroOfflineError, match="refresh"):
         echo_bulk.fetch_basin_bulk("wabash", settings=settings, refresh=True, now=_NOW)
+
+
+def test_many_basins_in_one_pass_equal_each_basin_alone(tmp_path: Path) -> None:
+    # One pass over each member for many basins must change the cost, never a row. The data
+    # carries the cases a union could get wrong: a basin that overlaps both others (each gets
+    # the shared HUC-8), an ICIS permit filed twice under FRS ids in DIFFERENT basins (each
+    # basin keeps its own last row, as a lone pull would), a permit whose latest version is
+    # terminated, and a permit with no ICIS_PERMITS row at all.
+    wabash, lst = "05120101", "05090103"
+    settings = _settings(
+        tmp_path,
+        exporter=[
+            _exp("1", wabash, ""),
+            _exp("2", lst, ""),
+            _exp("3", lst, "", FAC_COUNTY="SCIOTO"),
+            _exp("9", "05080001", ""),  # in no basin asked for
+        ],
+        facilities=[
+            _fac("OH0000001", "1", "WABASH PLANT"),
+            _fac("OH0000002", "2", "LST PLANT"),
+            _fac("OH0000003", "1", "FILED IN WABASH"),
+            _fac("OH0000003", "3", "FILED AGAIN IN LST"),
+            _fac("OH0000004", "2", "NO PERMIT ROW"),
+            _fac("OH0000009", "9", "ELSEWHERE"),
+        ],
+        permits=[
+            _permit("OH0000001", "1", "EFF", FACILITY_TYPE_INDICATOR="POTW"),
+            _permit("OH0000002", "2", "TRM"),
+            _permit("OH0000002", "1", "EFF"),  # an older version listed after the latest
+            _permit("OH0000003", "1", "ADC", TOTAL_DESIGN_FLOW_NMBR="1.5"),
+            _permit("OH0000009", "1", "EFF"),
+        ],
+    )
+    both = echo.Basin(
+        slug="both",
+        huc8s={wabash: "Upper Wabash", lst: "Little Scioto-Tygarts"},
+        watershed="test",
+        subject="test",
+        file_stem="both-wwtp",
+    )
+    basins: list[echo.Basin | str] = ["wabash", "little-scioto-tygarts", both]
+
+    together = echo_bulk.fetch_basins_bulk(basins, settings=settings, now=_NOW)
+    alone = [echo_bulk.fetch_basin_bulk(b, settings=settings, now=_NOW) for b in basins]
+
+    assert [p.results for p in together] == [p.results for p in alone]
+    assert [p.pull_extra for p in together] == [p.pull_extra for p in alone]
+    # ...and the cases above did what they say, so the equality is not vacuous.
+    rows = {
+        p.results[0].huc8 if len(p.results) == 1 else "both": {
+            (f.npdes_id, f.name) for r in p.results for f in r.facilities
+        }
+        for p in together
+    }
+    assert rows[wabash] == {("OH0000001", "WABASH PLANT"), ("OH0000003", "FILED IN WABASH")}
+    assert rows[lst] == {("OH0000003", "FILED AGAIN IN LST")}
+    assert rows["both"] == {
+        ("OH0000001", "WABASH PLANT"),
+        ("OH0000003", "FILED AGAIN IN LST"),
+    }
+
+
+def test_many_basins_read_each_member_once(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    settings = _settings(
+        tmp_path,
+        exporter=[_exp("1", "05120101", "")],
+        facilities=[_fac("OH0000001", "1")],
+        permits=[_permit("OH0000001", "1", "EFF")],
+    )
+    reads: list[str] = []
+    real = echo_bulk._rows
+
+    def counting(
+        archive: echo_bulk.Archive, member: str, needed: tuple[str, ...]
+    ) -> Iterator[dict[str, str]]:
+        reads.append(member)
+        return real(archive, member, needed)
+
+    monkeypatch.setattr(echo_bulk, "_rows", counting)
+    echo_bulk.fetch_basins_bulk(["wabash", "little-scioto-tygarts"], settings=settings, now=_NOW)
+    assert sorted(reads) == ["ECHO_EXPORTER.csv", "ICIS_FACILITIES.csv", "ICIS_PERMITS.csv"]

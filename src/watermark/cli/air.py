@@ -10,6 +10,7 @@ parse args → ``get_settings()`` → call the library → render. Consistent wi
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import typer
 from rich.markup import escape
@@ -23,6 +24,9 @@ from watermark.cli._base import (
     repo_fixtures_dir,
     wrote,
 )
+
+if TYPE_CHECKING:
+    from watermark.air.aermod.dispersion import ConcentrationScreen
 
 
 def _air_settings(offline: bool) -> Settings:
@@ -42,9 +46,45 @@ def _no_facility(site: str) -> None:
     raise typer.Exit(0)
 
 
+def _no_permit(site: str) -> None:
+    """Exit cleanly for a campus whose air permit is not wired (``air_permit_relpath is None``).
+
+    The permit-basis emission factors refuse such a site (``emissions._permit_path`` raises
+    rather than resolve another site's permit), so a command that needs them stops here with the
+    same "nothing to model" exit the export path takes, instead of an uncaught traceback. A
+    disclosed fleet is not enough: Sandusky's PTI states 182 x 3000 ekW but counts emissions by
+    gallons burned, and no hourly fuel burn is on its record, so engine-hours do not convert to
+    tons (#1377; ``watermark.air.permit``).
+    """
+    console.print(f"[yellow]No wired air permit for '{site}' — nothing to model.[/]")
+    raise typer.Exit(0)
+
+
 def _g(value: float | None) -> str:
     """A rate for display — ``?`` when the deck's rate didn't parse (AQ-24), never a crash."""
     return f"{value:g}" if value is not None else "?"
+
+
+def _screens_table(screens: list[ConcentrationScreen]) -> Table:
+    """Each screened period against its standard. "under" is never a clearance: no background."""
+    table = Table(
+        "period", "statistic", "ambient peak (µg/m³)", "NAAQS", "% of NAAQS", "screen",
+        "in-property peak",
+    )  # fmt: skip
+    for s in screens:
+        naaqs = f"{s.naaqs_ug_m3:g} ({s.naaqs_species})" if s.naaqs_ug_m3 else "—"
+        pct = f"{s.pct_of_naaqs:g}%" if s.pct_of_naaqs is not None else "—"
+        if s.exceeds_naaqs is None:
+            verdict = "[dim]no standard[/]"
+        else:
+            verdict = "[red]OVER[/]" if s.exceeds_naaqs else "[green]under (no background)[/]"
+        if s.peak_at_domain_edge:
+            verdict += " [yellow](grid edge)[/]"
+        inside = f"{s.in_property_max_ug_m3:g}" if s.in_property_max_ug_m3 is not None else "—"
+        table.add_row(
+            s.averaging_period, s.statistic, f"{s.max_conc_ug_m3:g}", naaqs, pct, verdict, inside
+        )
+    return table
 
 
 @air_app.command(name="stations")
@@ -193,6 +233,47 @@ def aermet_cmd(
         wrote(path)
 
 
+@air_app.command(name="met")
+def met_cmd(
+    nlcd_dir: str = typer.Option(
+        ..., "--nlcd-dir", help="Directory holding the unpacked NLCD GeoTIFFs for the tower."
+    ),
+    asos_dir: str = typer.Option(
+        "", "--asos-dir", help="Directory holding the year's 12 monthly 1-minute ASOS files."
+    ),
+    work: str = typer.Option("", "--work", help="Scratch dir (default: <cache>/air/met/<site>)."),
+) -> None:
+    """Build this site's AERMET meteorology with the pinned toolchain (AERMINUTE, AERSURFACE,
+    AERMET) and write it, with how it was made, to data/reference/air/<site>/met/.
+
+    Every modelling input comes from the site's committed `met-inputs.yaml`; this verb takes
+    none. Needs `mise run aermod-build` and the network (or a warm cache) for the NOAA pulls.
+    """
+    from watermark.air import metbuild
+    from watermark.air.connectors.aermet import InsufficientMetCoverageError
+
+    settings = _air_settings(False)
+    work_dir = Path(work) if work else settings.air_cache_dir / "met" / settings.site
+    try:
+        built = metbuild.build_met(
+            settings,
+            work_dir=work_dir,
+            asos_dir=Path(asos_dir) if asos_dir else None,
+            nlcd_dir=Path(nlcd_dir),
+        )
+    except (metbuild.MetBuildError, InsufficientMetCoverageError, ValueError) as exc:
+        console.print(f"[red]refused:[/] {exc}")
+        raise typer.Exit(1) from exc
+    console.print(
+        f"[bold]AERMET {built.aermet_version}[/] {settings.site}: {built.hours} hours → "
+        f"{built.directory.relative_to(settings.data_dir.parent)}"
+    )
+    console.print(built.sfc_header)
+    if built.one_minute_hours is not None:
+        console.print(f"AERMINUTE supplied {built.one_minute_hours} hourly wind records")
+    console.print(f"AERMET messages: {built.warnings or 'none'}")
+
+
 @air_app.command(name="aermap")
 def aermap_cmd(
     center_lat: float = typer.Option(
@@ -301,8 +382,11 @@ def scenarios_cmd(
     from watermark.sites import active_profile
 
     settings = get_settings()
-    if active_profile(settings).campus is None:
+    campus = active_profile(settings).campus
+    if campus is None:
         _no_facility(settings.site)
+    elif campus.air_permit_relpath is None:
+        _no_permit(settings.site)
 
     results = []
     base = evaluate(baseline_scenario(settings=settings), settings=settings)
@@ -352,7 +436,11 @@ def scenarios_cmd(
             )
             return f"[{colour}]{e.tpy.value:g}{cum}[/] [dim]({e.pct_of_cap:g}% of cap)[/]"
 
-        if r.any_cap_exceeded is None:
+        if r.any_cap_exceeded is None and r.caps_known:
+            breach = (
+                "[yellow]UNDETERMINED — the permit supports no tonnage for a capped pollutant[/]"
+            )
+        elif r.any_cap_exceeded is None:
             breach = "[yellow]UNKNOWN — no wired air permit[/]"
         elif r.any_cap_exceeded:
             breach = f"[red]BREACH: {', '.join(r.breached_pollutants)}[/]"
@@ -445,12 +533,16 @@ def dispersion_cmd(
     from watermark.sites import active_profile
 
     settings = get_settings()
-    if active_profile(settings).campus is None:
+    campus = active_profile(settings).campus
+    if campus is None:
         _no_facility(settings.site)
     if pollutant not in POLLUTANTS:
         raise typer.BadParameter(f"unknown pollutant {pollutant!r}; known: {list(POLLUTANTS)}")
     if no2_conversion not in ("ARM2", "full"):
         raise typer.BadParameter(f"--no2-conversion must be ARM2 or full, not {no2_conversion!r}")
+    # After the option checks, so a bad flag is still an error on an unwired site (#2328 review).
+    if campus is not None and campus.air_permit_relpath is None:
+        _no_permit(settings.site)
 
     # The periods come from the NAAQS table itself (AQ-24); a pollutant with none (VOC) has
     # nothing to screen against, so it is refused rather than reported as "no exceedance".
@@ -486,25 +578,212 @@ def dispersion_cmd(
         console.print(
             f"\n[yellow]AERMOD engine/met unavailable[/] — deck + NAAQS basis resolved, no modeled "
             f"concentration. [dim]{escape(result.note)}[/]\n"
-            "[dim]Set WATERMARK_AERMOD_BIN + supply a canned AERMET met pair to run "
-            "(docs/AERMOD.md).[/]"
+            "[dim]This verb is the exploratory live run. The published result is the committed "
+            "run: `watermark air run` (docs/AERMOD.md).[/]"
         )
     else:
-        table = Table(
-            "period", "statistic", "ambient peak (µg/m³)", "NAAQS", "% of NAAQS", "screen",
-            "in-property peak",
-        )  # fmt: skip
-        for s in result.screens:
-            naaqs = f"{s.naaqs_ug_m3:g} ({s.naaqs_species})" if s.naaqs_ug_m3 else "—"
-            pct = f"{s.pct_of_naaqs:g}%" if s.pct_of_naaqs is not None else "—"
-            verdict = "[red]OVER[/]" if s.exceeds_naaqs else "[green]under[/]"
-            if s.peak_at_domain_edge:
-                verdict += " [yellow](grid edge)[/]"
-            inside = f"{s.in_property_max_ug_m3:g}" if s.in_property_max_ug_m3 is not None else "—"
-            table.add_row(
-                s.averaging_period, s.statistic, f"{s.max_conc_ug_m3:g}", naaqs, pct, verdict,
-                inside,
-            )  # fmt: skip
-        console.print(table)
+        console.print(_screens_table(result.screens))
     for c in result.caveats:
         console.print(f"[dim]· {escape(c)}[/]")
+
+
+@air_app.command(name="run")
+def run_cmd(
+    pollutant: str = typer.Option(
+        "",
+        "--pollutant",
+        help="One pollutant (NOx / CO); default: every pollutant the bundle publishes.",
+    ),
+    met: str = typer.Option(
+        "",
+        "--met-dir",
+        help="Dir holding <site>.sfc, <site>.pfl and met.yaml "
+        "(default: data/reference/air/<site>/met).",
+    ),
+    timeout: int = typer.Option(
+        21600, "--timeout", help="Seconds to let one AERMOD execution run (default 6 h)."
+    ),
+    parts: int = typer.Option(
+        0,
+        "--parts",
+        min=0,
+        help="How many AERMOD executions to run side by side, each over a subset of the deck's "
+        "receptors (default: 8, or the machine's core count if that is fewer). 1 runs the deck "
+        "as one execution. An operator option, not a modelling one: the rows do not depend on it.",
+    ),
+    check: bool = typer.Option(
+        False,
+        "--check",
+        help="Run nothing: report each committed run as current / stale / absent (exit 1 on stale).",
+    ),
+) -> None:
+    """Run the published AERMOD deck and write the committed run the bundle export reads.
+
+    Needs the engine (`mise run aermod-build`, or WATERMARK_AERMOD_BIN) and the site's AERMET
+    output pair with a met.yaml stating how the surface characteristics were chosen. Writes
+    data/scenarios/air-dispersion/<site>/<pollutant>/ — run.yaml, the deck, and AERMOD's own
+    plotfiles — and refuses to write anything AERMOD did not report as a clean run. The export
+    publishes that run only while its deck still matches the one the current permit, fleet and
+    profile generate; `--check` says whether it does, without an engine.
+
+    AERMOD is single-threaded, so by default the deck is run as several executions at once, each
+    holding a subset of its receptors, and their plotfile rows are put back in the order one
+    execution writes them (`--parts`; docs/AERMOD.md has what was measured). The artifact is the
+    same either way; its manifest records the parts.
+    """
+    import time
+
+    from watermark.air.aermod import runs
+    from watermark.air.aermod.dispersion import committed_calibration_dispersion
+    from watermark.air.aermod.engine import (
+        RawRun,
+        aermod_bin,
+        execute,
+        execute_parts,
+        met_snapshot,
+    )
+    from watermark.air.aermod.split import SplitError, SplitRun, default_parts, plan_split
+    from watermark.air.model import POLLUTANTS
+    from watermark.sites import active_profile
+
+    settings = get_settings()
+    campus = active_profile(settings).campus
+    if campus is None:
+        _no_facility(settings.site)
+    if pollutant and pollutant not in POLLUTANTS:
+        raise typer.BadParameter(f"unknown pollutant {pollutant!r}; known: {list(POLLUTANTS)}")
+    if campus is not None and campus.air_permit_relpath is None:
+        _no_permit(settings.site)
+    wanted = (
+        [p for p in POLLUTANTS if p == pollutant] if pollutant else list(runs.PUBLISHED_POLLUTANTS)
+    )
+
+    if check:
+        stale = False
+        for pol in wanted:
+            deck = runs.published_deck(pol, settings)
+            if deck is None:
+                console.print(f"{pol}: [yellow]no deck[/] (no rate or no NAAQS period)")
+                continue
+            record = runs.resolve_committed_run(deck, pol, settings).record
+            if record is None:
+                console.print(f"{pol}: [yellow]no committed run[/] — the feed row is unavailable")
+            elif record.state == "current":
+                console.print(
+                    f"{pol}: [green]current[/] — run {record.run_date.isoformat()}, "
+                    f"{escape(record.engine.version)}, deck {record.deck.sha256[:12]}"
+                )
+                drift = runs.engine_pin_drift(record)
+                if drift:
+                    console.print(f"  [yellow]· a different pinned build:[/] {escape(drift)}")
+            else:
+                stale = True
+                console.print(f"{pol}: [red]STALE[/] — run {record.run_date.isoformat()}")
+                for reason in record.reasons:
+                    console.print(f"  [dim]· {escape(reason)}[/]")
+        raise typer.Exit(1 if stale else 0)
+
+    binary = aermod_bin(settings)
+    if binary is None:
+        console.print(
+            "[red]refused:[/] no AERMOD engine. Build the pinned one with "
+            "`mise run aermod-build`, or set WATERMARK_AERMOD_BIN (docs/AERMOD.md)."
+        )
+        raise typer.Exit(1)
+    n_parts = parts or default_parts()
+    met_home = Path(met) if met else runs.met_dir(settings)
+    provenance = runs.load_met_provenance(met_home)
+    if provenance is None:
+        console.print(
+            f"[red]refused:[/] {escape(str(met_home / runs.MET_MANIFEST_NAME))} is missing. A run "
+            "is committed only with a stated account of its meteorology — at least how the "
+            "surface characteristics were chosen (docs/AERMOD.md)."
+        )
+        raise typer.Exit(1)
+
+    for pol in wanted:
+        deck = runs.published_deck(pol, settings)
+        if deck is None:
+            console.print(f"[yellow]{pol}: no deck (no rate or no NAAQS period) — skipped[/]")
+            continue
+        sfc, pfl = met_home / deck.surface_file, met_home / deck.profile_file
+        missing = [str(f) for f in (sfc, pfl) if not f.is_file()]
+        if missing:
+            console.print(f"[red]refused:[/] met file(s) not found: {escape(', '.join(missing))}")
+            raise typer.Exit(1)
+        plan = None
+        if n_parts > 1:
+            try:
+                plan = plan_split(deck.inp_text, n_parts)
+            except SplitError as exc:
+                console.print(
+                    f"[red]refused:[/] this deck cannot be run in {n_parts} parts: "
+                    f"{escape(str(exc))}. Run it as one execution with `--parts 1`."
+                )
+                raise typer.Exit(1) from exc
+        console.print(
+            f"[bold]AERMOD[/] {settings.site} {pol}: {len(deck.sources)} sources, "
+            f"{runs.expected_receptors(deck)} receptors, periods {list(deck.plotfiles)}, "
+            + (
+                f"{plan.parts} executions of {min(len(c) for c in plan.coords)}-"
+                f"{max(len(c) for c in plan.coords)} receptors each"
+                if plan is not None
+                else "one execution"
+            )
+            + f" [dim]({escape(str(binary))})[/] …"
+        )
+        # One copy of the met pair serves the whole run: every execution reads it, and the
+        # manifest's record of the pair is taken from it, so what is recorded is what was read
+        # even if `air met` replaces the site's files while AERMOD runs.
+        with met_snapshot({deck.surface_file: sfc, deck.profile_file: pfl}) as held:
+            began = time.monotonic()
+            executed: RawRun | SplitRun | None
+            if plan is None:
+                executed = execute(
+                    deck.inp_text,
+                    plotfiles=deck.plotfiles,
+                    met_paths=held,
+                    timeout_s=timeout,
+                    settings=settings,
+                )
+            else:
+                raws = execute_parts(
+                    plan.inp_texts,
+                    plotfiles=deck.plotfiles,
+                    met_paths=held,
+                    timeout_s=timeout,
+                    settings=settings,
+                )
+                executed = None if raws is None else SplitRun(plan=plan, parts=tuple(raws))
+            elapsed = time.monotonic() - began
+            if executed is None:  # the binary vanished between the probe and the run
+                console.print("[red]refused:[/] the AERMOD engine could not be located")
+                raise typer.Exit(1)
+            console.print(
+                f"  AERMOD ran for {elapsed:.0f} s of wall clock ({elapsed / 60:.1f} min)"
+            )
+            try:
+                run, out = runs.write_committed_run(
+                    deck,
+                    executed,
+                    pollutant=pol,
+                    surface_path=held[deck.surface_file],
+                    profile_path=held[deck.profile_file],
+                    met=provenance,
+                    settings=settings,
+                )
+            except runs.RunRefusedError as exc:
+                console.print(f"[red]refused:[/] {escape(str(exc))}")
+                raise typer.Exit(1) from exc
+        console.print(
+            f"  {escape(run.engine.version)} · {run.warnings} warning(s) · "
+            f"AERMET {escape(run.met.aermet_version)}"
+        )
+        wrote(out / runs.MANIFEST_NAME)
+        result = committed_calibration_dispersion(pollutant=pol, settings=settings)
+        if result is not None and result.screens:
+            console.print(_screens_table(result.screens))
+    console.print(
+        "[dim]No monitored background is added: a peak under a standard is a lower bound on the "
+        "ambient concentration, never a clearance.[/]"
+    )

@@ -9,6 +9,10 @@
 # the site plan. Source tags: reference = committed GIS reference dataset; connector = a live
 # public-data read; document = transcribed from a corpus instrument; assumption = a stated
 # modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   Middleton Township, Wood County, OH — the Meta Platforms "Bowling Green Data Center"
   (codename "Project Accordion"), north of SR-582 (Middleton Pike) between SR-25 (Dixie Highway)

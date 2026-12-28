@@ -53,5 +53,6 @@ but not vendored here.
   compliance/standing-watch pull, not this record-ingest.
 - **WPAFB PFAS NPDWR notification (2025-01-24)** for PWS OH2903412 (Area A) / OH2903312 (Area B)
   is robots-blocked (HTTP 403) — a manual pull.
-- OEPA NPDES fact sheets (receiving water + passby) for OH0024881 / OH0049646 are the #464/#463
-  verification/screen task.
+- OEPA NPDES permits for OH0024881 / OH0049646 are committed (#464; `data/extracted/oepa/wpafb/`):
+  both discharge to the Great Miami. Passby minimums remain the #463 task; neither modification
+  fact sheet states one.

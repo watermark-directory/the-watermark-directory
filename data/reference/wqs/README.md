@@ -68,4 +68,12 @@ Source: OAC 3745-1-35 Table 35-11 (inland streams/rivers, by geographic zone) + 
 | --- | --- | --- |
 | `reference/wqs/ohio-temperature-criteria.yaml` | application/x-yaml | no |
 
+### `wqs-temperature-indiana` — Indiana Water Quality Standards — Great Lakes system temperature criteria (327 IAC 2-1.5-8)
+
+Source: 327 IAC 2-1.5-8(c)(4)(C) Table 8-5 "Maximum Instream Water Temperatures" — verbatim transcription of both columns (degF primary, degC derived), read from the Indiana Administrative Code at iar.iga.in.gov on 2026-12-22 · License: Public record (Indiana Administrative Code publication) · Access: public · Site scope: site:fort-wayne · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/wqs/indiana-temperature-criteria.yaml` | application/x-yaml | no |
+
 <!-- catalog:end -->

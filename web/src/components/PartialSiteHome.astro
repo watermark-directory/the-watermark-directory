@@ -8,6 +8,7 @@
  * Lima's story onto another site. So a peer gets THIS instead: a real, degraded front door built
  * entirely from what the peer's own bundle carries —
  *   - a hero grounded in the registered story (no invented prose),
+ *   - the key findings, one block per facility and one for the place (`HomeFindings`, #2522),
  *   - "On the record so far": the sections that have real data, linked, with their counts,
  *   - "Help us source it": the sections still locked (the readiness gaps double as the needs
  *     list), each routing to the submissions seam — engage and solicit sources without the whole
@@ -15,6 +16,7 @@
  *   - the ask-the-record door.
  * Available vs locked is always explicit; nothing here is borrowed from another site.
  */
+import HomeFindings from "./HomeFindings.astro";
 import SiteNeeds from "./SiteNeeds.astro";
 import StoryTeaser from "./story/StoryTeaser.astro";
 import { loadManifest } from "@watermark/core/bundle";
@@ -27,13 +29,7 @@ import {
 } from "@watermark/core/readiness";
 import { studyStatusSummary } from "@watermark/core/study";
 import { withBase, withSite, withStory } from "@watermark/core/site";
-import {
-  FACILITY_STATUS_META,
-  type NetworkSite,
-  comingSoonWalks,
-  facilityStatus,
-  surfacedWalks,
-} from "@watermark/core/sites";
+import { type NetworkSite, comingSoonWalks, surfacedWalks } from "@watermark/core/sites";
 
 interface Props {
   slug: string;
@@ -52,17 +48,16 @@ const story = surfacedWalks(slug)[0];
 const comingSoonStory = comingSoonWalks(slug)[0];
 // The hero grounds in whichever story the site registers (readable or held) — never invented prose.
 const heroStory = story ?? comingSoonStory;
-const fac = FACILITY_STATUS_META[facilityStatus(slug)];
 
 // Section → its landing route + the feed whose row count is worth showing (omitted where a count
 // would mislead — `economy`/`environment` are object/geo reads, not a tally).
 const SECTION_ROUTE: Record<ReadinessSection, string> = {
-  record: "/site/",
+  record: "/record/",
   timeline: "/timeline",
-  people: "/site/people/",
-  places: "/site/places/",
-  exhibits: "/site/exhibits",
-  legal: "/site/legal/",
+  people: "/record/people/",
+  places: "/record/places/",
+  exhibits: "/record/exhibits",
+  legal: "/record/legal/",
   environment: "/lens/environment",
   economy: "/lens/economy",
   reports: "/reports/",
@@ -127,27 +122,27 @@ const study = studyStatusSummary(slug);
     <p class="psite-lead">
       {heroStory
         ? heroStory.dek
-        : `The ${site.place} record, assembled in the open from public documents — every figure checkable, every gap labeled.`}
+        : `Public records about land, water, and power in ${site.place}, gathered in one place. Every number links to its source, and we say plainly what's still missing.`}
     </p>
-    <div class="psite-hero-meta">
-      <span class="psite-fac" style={`--fac:${fac.color};--fac-bg:${fac.bg}`}>
-        <span class="psite-fac-dot" style={`background:${fac.dot}`} aria-hidden="true"></span>
-        Facility · {fac.label}
-      </span>
-      {
-        needsCount > 0 ? (
+    {
+      needsCount > 0 && (
+        <div class="psite-hero-meta">
           <a class="psite-needs-pill" href="#needs">
             <span class="psite-needs-dot" aria-hidden="true" />
             {needsCount} {needsCount === 1 ? "section" : "sections"} need sources · help fill them
           </a>
-        ) : null
-      }
-    </div>
+        </div>
+      )
+    }
     <p class="psite-partial-note">
-      This is an <strong>early build</strong> — the record here is partial. What's assembled is
-      below; what's missing is named, not hidden, and you can help close it.
+      We're <strong>still gathering records</strong> for this place. What we have is below. What
+      we don't have yet is listed too, and you can help us find it.
     </p>
   </header>
+
+  {/* What the record found, per facility and for the place (#2522): the answer to "what is
+      happening here?", ahead of any door. */}
+  <HomeFindings slug={slug} place={site.place} />
 
   {/* The primary artifact — the impact study, ahead of the section cards (the promotion pass).
       For a thin peer this is THE reframe: what the site lacks stops being a deficit list and
@@ -155,7 +150,7 @@ const study = studyStatusSummary(slug);
   <a class="psite-study" href={withSite("/study/")}>
     <span class="psite-study-eyebrow">The impact study</span>
     <span class="psite-study-title">
-      The study this community never received — assembled from its own public record.
+      The study this town would want before deciding — built from its own public records.
     </span>
     <span class="psite-study-count">
       {study.data} of {study.total} chapters on the record · {study.partial} partial ·{" "}
@@ -164,8 +159,7 @@ const study = studyStatusSummary(slug);
       }
     </span>
     <span class="psite-study-desc">
-      Where the record is silent, the silence is the finding — every gap names the public
-      record that would close it.
+      Where a record is missing, the study says so and names the document that would fill the gap.
     </span>
     <span class="psite-study-go">Open the study →</span>
   </a>
@@ -230,8 +224,8 @@ const study = studyStatusSummary(slug);
   <a class="psite-ask" href={withBase("/ask")}>
     <span class="psite-ask-mark" aria-hidden="true">✦</span>
     <span class="psite-ask-text">
-      <strong>Or ask the record what it already holds.</strong> Answers are drawn only from this
-      site's corpus, every claim cited — and where the record is thin, it says so.
+      <strong>Or just ask a question.</strong> Answers come only from the records we've gathered,
+      with a source for each one. If the records don't say, the answer tells you.
     </span>
     <span class="psite-ask-go">Ask the corpus →</span>
   </a>
@@ -239,7 +233,7 @@ const study = studyStatusSummary(slug);
   <div class="psite-foot">
     <span class="footer-pill"><span class="dot" aria-hidden="true"></span>provenance-first</span>
     <p>
-      <strong>Early build.</strong> Assembled from public records the developer didn't write.
+      <strong>Early build.</strong> Gathered from public records and published sources.
       Sourced figures carry their citation; gaps stay labeled and open. Nothing here is legal
       advice or a verdict — verify every figure against its cited source.
     </p>
@@ -251,36 +245,31 @@ const study = studyStatusSummary(slug);
   /* hero */
   .psite-hero { padding: 0.5rem 0 1.5rem; border-bottom: 1px solid var(--bosc-rule); }
   .psite-kicker {
-    font-family: var(--bosc-mono); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase;
+    font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); letter-spacing: 1px; text-transform: uppercase;
     color: var(--bosc-muted);
   }
   .psite-hero h1 {
     font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; line-height: 1.04; margin: 0.5rem 0 0;
   }
-  .psite-lead { font-size: 1.1rem; line-height: 1.55; color: #3a4036; margin: 0.8rem 0 0; max-width: 60ch; }
+  .psite-lead { font-size: var(--fs-lg-rel); line-height: 1.55; color: #3a4036; margin: 0.8rem 0 0; max-width: 60ch; }
   .psite-hero-meta { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; align-items: center; }
-  .psite-fac {
-    display: inline-flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700;
-    color: var(--fac); background: var(--fac-bg); border: 1px solid var(--bosc-rule); padding: 4px 11px;
-  }
-  .psite-fac-dot { width: 7px; height: 7px; flex: 0 0 auto; }
   .psite-needs-pill {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-caption-rel); font-weight: 700;
     color: var(--bosc-ink); background: var(--bosc-bg); border: 1px solid var(--bosc-ink); padding: 4px 12px;
     text-decoration: none;
   }
   .psite-needs-pill:hover { background: var(--bosc-ink); color: var(--bosc-bg); }
   .psite-needs-dot { width: 7px; height: 7px; background: var(--bosc-forest); flex: 0 0 auto; }
   .psite-partial-note {
-    font-size: 0.86rem; color: var(--bosc-muted); line-height: 1.5; margin: 16px 0 0; max-width: 62ch;
+    font-size: var(--fs-sm-rel); color: var(--bosc-muted); line-height: 1.5; margin: 16px 0 0; max-width: 62ch;
   }
   /* blocks */
   .psite-block { margin: 2.25rem 0; }
   .psite-block-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; }
   .psite-block-kicker {
-    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--bosc-ink);
+    font-size: var(--fs-caption-rel); font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase; color: var(--bosc-ink);
   }
-  .psite-block-note { font-size: 0.82rem; color: var(--bosc-faint); }
+  .psite-block-note { font-size: var(--fs-meta-rel); color: var(--bosc-faint); }
   .psite-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); gap: 14px; }
   .psite-card {
     display: flex; flex-direction: column; border: 1px solid var(--bosc-rule); background: var(--bosc-bg);
@@ -288,10 +277,10 @@ const study = studyStatusSummary(slug);
   }
   .psite-card--open:hover { border-color: var(--bosc-ink); }
   .psite-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .psite-card-label { font-size: 1rem; font-weight: 700; color: var(--bosc-ink); }
-  .psite-card-count { font-family: var(--bosc-mono); font-size: 0.9rem; color: var(--bosc-muted); }
-  .psite-card-desc { font-size: 0.82rem; color: var(--bosc-muted); line-height: 1.5; margin-top: 6px; flex: 1 1 auto; }
-  .psite-card-go { font-size: 0.78rem; font-weight: 700; color: var(--bosc-forest); margin-top: 12px; }
+  .psite-card-label { font-size: var(--fs-body-rel); font-weight: 700; color: var(--bosc-ink); }
+  .psite-card-count { font-family: var(--bosc-mono); font-size: var(--fs-sm-rel); color: var(--bosc-muted); }
+  .psite-card-desc { font-size: var(--fs-meta-rel); color: var(--bosc-muted); line-height: 1.5; margin-top: 6px; flex: 1 1 auto; }
+  .psite-card-go { font-size: var(--fs-caption-rel); font-weight: 700; color: var(--bosc-forest); margin-top: 12px; }
   /* ask */
   .psite-ask {
     display: flex; align-items: center; gap: 16px; margin: 2.25rem 0; padding: 18px 22px;
@@ -300,13 +289,13 @@ const study = studyStatusSummary(slug);
   .psite-ask-mark { font-size: 1.3rem; color: #7fb89a; flex: 0 0 auto; }
   .psite-ask-text { font-size: 0.92rem; line-height: 1.5; color: #cdd6cd; flex: 1 1 auto; }
   .psite-ask-text strong { color: var(--bosc-bg); }
-  .psite-ask-go { font-size: 0.82rem; font-weight: 700; color: #7fb89a; white-space: nowrap; flex: 0 0 auto; }
+  .psite-ask-go { font-size: var(--fs-meta-rel); font-weight: 700; color: #7fb89a; white-space: nowrap; flex: 0 0 auto; }
   /* foot */
   .psite-foot {
     display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid var(--bosc-rule);
     padding-top: 1.2rem; margin-top: 2.5rem;
   }
-  .psite-foot p { font-size: 0.82rem; color: var(--bosc-muted); line-height: 1.5; margin: 0; max-width: 70ch; }
+  .psite-foot p { font-size: var(--fs-meta-rel); color: var(--bosc-muted); line-height: 1.5; margin: 0; max-width: 70ch; }
   /* The primary-artifact card (the promotion pass) — the same register as the Lima home's
      band: forest structural rail on bone, square corners, no elevation. */
   .psite-study {
@@ -324,16 +313,16 @@ const study = studyStatusSummary(slug);
   .psite-study:hover .psite-study-title { color: var(--bosc-forest); text-decoration: underline; }
   .psite-study-eyebrow {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
     color: var(--bosc-muted);
   }
-  .psite-study-title { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.25px; line-height: 1.25; }
-  .psite-study-count { font-family: var(--bosc-mono); font-size: 0.74rem; color: var(--bosc-muted); }
-  .psite-study-desc { font-size: 0.88rem; line-height: 1.55; color: #3a4036; max-width: 620px; }
-  .psite-study-go { font-size: 0.85rem; font-weight: 700; color: var(--bosc-forest); margin-top: 4px; }
+  .psite-study-title { font-size: var(--fs-lg-rel); font-weight: 800; letter-spacing: -0.25px; line-height: 1.25; }
+  .psite-study-count { font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); color: var(--bosc-muted); }
+  .psite-study-desc { font-size: var(--fs-sm-rel); line-height: 1.55; color: #3a4036; max-width: 620px; }
+  .psite-study-go { font-size: var(--fs-sm-rel); font-weight: 700; color: var(--bosc-forest); margin-top: 4px; }
 
   @media (max-width: 640px) {
     .psite-hero h1 { font-size: 2rem; }

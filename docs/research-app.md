@@ -42,7 +42,7 @@ Create the App, then note its **App ID** and **generate a private key** (downloa
 ## 2. Install the App on the repo
 
 From the App's page → **Install App** → install on `watermark-directory/the-watermark-directory`, **Only select
-repositories → bosc**.
+repositories → the-watermark-directory**.
 
 ## 3. Store the secrets and variables
 
@@ -53,8 +53,13 @@ Repo → **Settings → Secrets and variables → Actions**.
 | Secret | Value |
 | --- | --- |
 | `RESEARCH_APP_ID` | the App ID from step 1 |
-| `RESEARCH_APP_PRIVATE_KEY` | the full contents of the `.pem` private key |
-| `ANTHROPIC_API_KEY` | a Claude API key (the run calls the model) |
+| `RESEARCH_APP_PRIVATE_KEY_NEXT` | the full contents of the `.pem` private key |
+| `ANTHROPIC_API_KEY_NEXT` | a Claude API key (the run calls the model) |
+
+The `_NEXT` secrets are active. The unsuffixed private key and Claude secret remain available for rollback.
+To test both active secrets, manually dispatch `research.yml` with `credentials_only=true` and
+`topic=check`. This uses a read-only installation token and one short Claude request. It runs
+independently of `RESEARCH_ENABLED` and skips the research job.
 
 **Variables:**
 

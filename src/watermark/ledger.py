@@ -29,12 +29,12 @@ from __future__ import annotations
 from collections.abc import Callable
 from typing import Any
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -154,7 +154,7 @@ def _load_cra(settings: Settings) -> dict[str, Any]:
     path = settings.extracted_dir.joinpath(*_CRA_REL)
     if not path.is_file():
         raise FileNotFoundError(f"CRA extraction not found: {path}")
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    return safe_load(path.read_text(encoding="utf-8")) or {}
 
 
 def _foregone(cra: dict[str, Any]) -> ForegoneTax:
@@ -277,6 +277,16 @@ def _fleet_phrase(settings: Settings, modeled: int, fleet: int, aux_ids: str | N
     if total is not None:
         approx = "~" if campus is not None and campus.genset_total_approximate else ""
         mw = f", {approx}{total:g} MW backup"
+    surplus = _permit_surplus_ids(settings)
+    if modeled > fleet and surplus:
+        # The permit rates more units alike than the profile counts (Portsmouth): the cap covers
+        # them, but they are not "rated separately", and the fleet is the profile's, not a hall's.
+        extra = modeled - fleet
+        apart = f"; {aux_ids} rated separately" if aux_ids else ""
+        return (
+            f"{modeled} diesel emergency gensets ({fleet} in the site profile's "
+            f"fleet{mw}, + {extra} more the permit's cap covers: {surplus} at the same rate{apart})"
+        )
     if modeled > fleet:
         extra = modeled - fleet
         unit = f" ({aux_ids})" if aux_ids else ""
@@ -312,7 +322,7 @@ def _air_cap_breach_headline(settings: Settings) -> tuple[str, str] | None:
     if not path.is_file():
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        data = safe_load(path.read_text(encoding="utf-8")) or {}
         if not data.get("caps_known"):
             return None
         fleet = int(data["fleet_size"])
@@ -363,7 +373,7 @@ def _permit_doc(settings: Settings) -> tuple[str, dict[str, Any]] | None:
     path = settings.extracted_dir / campus.air_permit_relpath
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return campus.air_permit_relpath, data
 
 
@@ -379,6 +389,21 @@ def _permit_auxiliary_ids(settings: Settings) -> str | None:
     except (KeyError, TypeError):
         return None
     return ", ".join(aux) or None
+
+
+def _permit_surplus_ids(settings: Settings) -> str | None:
+    """Id range(s) of the fleet's own rate row beyond the profile's count, e.g. ``"P095-P186"``."""
+    from watermark.air.emissions import load_emission_factors
+
+    if _permit_doc(settings) is None:
+        return None
+    try:
+        factors = load_emission_factors(basis="permit", load_regime="load", settings=settings)
+    except (KeyError, TypeError, ValueError):
+        return None
+    if factors is None:
+        return None
+    return ", ".join(a.unit_ids for a in factors.auxiliary if a.shares_fleet_rate) or None
 
 
 def _burden_air(settings: Settings) -> BurdenItem | None:
@@ -416,7 +441,7 @@ def _burden_roadwork(settings: Settings) -> BurdenItem | None:
     rda = settings.extracted_dir / "aedg" / "roadwork-development-agreement.rda.yaml"
     if not rda.is_file():
         return None
-    data = yaml.safe_load(rda.read_text(encoding="utf-8")) or {}
+    data = safe_load(rda.read_text(encoding="utf-8")) or {}
     contrib = _num(data["financial_terms"]["company_contribution_usd"])
     return BurdenItem(
         thread="roadwork (PAAC)",
@@ -435,7 +460,7 @@ def _burden_tmdl(settings: Settings) -> BurdenItem | None:
     tmdl = settings.reference_dir / "hydrology" / "maumee-tmdl-budget.yaml"
     if not tmdl.is_file():
         return None
-    data = yaml.safe_load(tmdl.read_text(encoding="utf-8")) or {}
+    data = safe_load(tmdl.read_text(encoding="utf-8")) or {}
     afg = data["future_growth_headroom"]["point_source_group_afg_spring_tp_metric_tons"]
     return BurdenItem(
         thread="wastewater x TMDL",
@@ -454,7 +479,7 @@ def _burden_sanitary(settings: Settings) -> BurdenItem | None:
     san = settings.extracted_dir / "commissioners" / "sanitary-economics.yaml"
     if not san.is_file():
         return None
-    data = yaml.safe_load(san.read_text(encoding="utf-8")) or {}
+    data = safe_load(san.read_text(encoding="utf-8")) or {}
     fig = data["figures"]
     return BurdenItem(
         thread="sanitary capital (BOSC)",
@@ -582,8 +607,9 @@ def build_ledger(settings: Settings | None = None) -> PublicLedger:
         "Delaware shell c/o Vorys (Scott Ziance). The PAAC minutes confirm the end user is Google.",
         "The abatement is not the only public channel: a parallel $14.5M Roadwork Development Agreement "
         "(PAAC/Bistrozzi) builds public roads the County then maintains forever, and RDA §5.5 lets State "
-        "629/ODOD grants refund the developer's 'contribution' — so public money may fund the private share "
-        "while the early actual award (Eagle Bridge ~$3.52M) runs far under the $14.5M collected.",
+        "629/ODOD grants refund the developer's 'contribution' — so public money may fund the private "
+        "share. The one construction figure in the PAAC minutes, an upcoming $3.52M Eagle Bridge award for "
+        "part of the program, is far under the $14.5M contribution.",
         "The school compensation the CRA keeps non-public surfaces in the Port Authority's own minutes as a "
         "proposed $200,000->$250,000/yr PILOT to Elida — evidence the deciding figure exists and is known, "
         "even as the executed agreement is withheld.",

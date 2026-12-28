@@ -162,6 +162,39 @@ def test_merge_leads_appends_new() -> None:
     assert any(m.issue == 9 for m in merged)
 
 
+def test_merge_leads_preserves_curated_lead_citing_an_issue() -> None:
+    # A curated board (bowling-green, findlay, …) cites its tracking issue in `issue`; the sync
+    # must not treat that as GitHub-owned and delete it when the issue isn't returned.
+    cited = _hand_curated("WATER-50K-VS-600K").model_copy(update={"issue": 2089})
+    merged = merge_leads([], [cited, _gh_lead(5)])
+    assert merged == [cited]
+
+
+def test_merge_leads_keeps_several_curated_leads_on_one_issue() -> None:
+    # Two curated leads tracked in the same issue are not collapsed into one GH-<n> mirror.
+    a = _hand_curated("A").model_copy(update={"issue": 1477})
+    b = _hand_curated("B").model_copy(update={"issue": 1477})
+    merged = merge_leads([_gh_lead(1477)], [a, b])
+    assert [m.id for m in merged] == ["A", "B"]
+
+
+def test_merge_leads_does_not_mirror_an_issue_a_curated_lead_cites() -> None:
+    cited = _hand_curated("CURATED").model_copy(update={"issue": 7})
+    merged = merge_leads([_gh_lead(7), _gh_lead(9)], [cited])
+    assert [m.id for m in merged] == ["CURATED", "GH-9"]
+
+
+def test_committed_boards_survive_an_empty_sync() -> None:
+    # Every committed curated lead survives a sync that returns nothing; only GH-<n> mirrors go.
+    from watermark.site.leads import export_leads
+
+    root = Path(__file__).parent.parent / "data" / "site"
+    for store in [root / "leads.yaml", *sorted(root.glob("*/leads.yaml"))]:
+        existing = export_leads(store)
+        merged = merge_leads([], existing)
+        assert merged == [item for item in existing if not item.id.startswith("GH-")], store
+
+
 def test_merge_leads_gh_sorted_by_issue_number() -> None:
     gh = [_gh_lead(20), _gh_lead(3), _gh_lead(11)]
     merged = merge_leads(gh, [])
@@ -190,3 +223,42 @@ def test_fixture_kind_mapping(fixture_issue_number: int, expected_kind: str) -> 
     lead = issue_to_lead(issue)
     assert lead is not None
     assert lead.kind == expected_kind
+
+
+def test_sync_reports_shadowed_mirrors_apart_from_closed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # A GH-42 mirror dropped because a curated lead now cites #42 (still open in the fixture) is
+    # "shadowed", not "closed"; GH-99, whose issue the fetch no longer returns, is the closed one.
+    import yaml
+    from typer.testing import CliRunner
+
+    from watermark.cli import app
+    from watermark.config import get_settings
+
+    store = tmp_path / "site" / "leads.yaml"
+    store.parent.mkdir(parents=True)
+    curated = _hand_curated("CURATED").model_copy(update={"issue": 42})
+    leads = [curated, _gh_lead(42), _gh_lead(99)]
+    store.write_text(
+        yaml.safe_dump({"leads": [item.model_dump(exclude_none=True) for item in leads]}),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("WATERMARK_DATA_DIR", str(tmp_path))
+    get_settings.cache_clear()
+    try:
+        result = CliRunner().invoke(
+            app,
+            ["--site", "lima", "leads", "sync", "--dry-run", "--fixture", str(_FIXTURE)],
+            terminal_width=200,
+        )
+    finally:
+        get_settings.cache_clear()
+    assert result.exit_code == 0, result.output
+    rows = {
+        line.split("│")[1].strip(): line.split("│")[2].strip()
+        for line in result.output.splitlines()
+        if line.count("│") >= 3
+    }
+    assert rows["GH-backed removed (closed)"] == "1"
+    assert rows["GH-backed shadowed by a curated lead"] == "1"

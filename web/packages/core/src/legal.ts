@@ -7,7 +7,7 @@
  * Like `lib/narrative.ts` / `lib/reference.ts`, this is the single source of truth
  * for which extracted docs are published, their slugs/titles/groups, and (via
  * `PUBLISHED_LEGAL`) the link-rewrite map the rehype plugin consults so intra-set
- * cross-links resolve to their `/network/american-sugar-creek-allen-co/site/legal/<slug>` routes. The source is read
+ * cross-links resolve to their `/network/lima/record/legal/<slug>` routes. The source is read
  * AS-IS — never moved or edited.
  *
  * Unlike every other record facet, this set has no bundle feed between it and the corpus — it is
@@ -20,7 +20,7 @@ import { corpusOwner } from "./corpusScope";
 export interface LegalDoc {
   /** Path under `data/extracted/` (the source markdown). */
   repo: string;
-  /** Route slug under `/network/american-sugar-creek-allen-co/site/legal/`. */
+  /** Route slug under `/network/lima/record/legal/`. */
   slug: string;
   title: string;
   /** Display group on the legal-history index. */
@@ -169,7 +169,7 @@ export function legalOwner(doc: LegalDoc): string {
  * The legal-history docs scoped to `slug` (#1886) — the peer of `scopedReference`.
  *
  * A doc surfaces on a site iff that site's corpus is the one it was extracted from. This is what
- * stops `/network/fort-wayne/site/legal/hearing-am` from rendering an **Ohio** Select-Committee
+ * stops `/network/fort-wayne/record/legal/hearing-am` from rendering an **Ohio** Select-Committee
  * hearing under an **Indiana** watershed point, and `withholding-map` /
  * `corpus-completeness-audit` — Allen-County-OH public-records artifacts — from reading as a
  * peer's own filings. A site with none of its own gets the section lock and the ask instead.

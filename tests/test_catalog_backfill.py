@@ -275,6 +275,27 @@ def test_written_yaml_has_no_null_or_empty_keys(tmp_path: Path) -> None:
     assert "ttl_days" not in text  # an unset optional is omitted, not null
 
 
+def test_a_dataset_can_differ_from_its_collections_producer(tmp_path: Path) -> None:
+    """One directory, three ways of being made: the station record and the AERMET output are
+    connector-produced by different commands, and the met inputs between them are hand-authored.
+    A collection-level hint alone would call the hand-authored file regenerable."""
+    settings = _settings(tmp_path)
+    for site in ("lima", "portsmouth"):
+        _write(settings, f"reference/air/{site}/met-stations.yaml")
+        _write(settings, f"reference/air/{site}/met-inputs.yaml")
+        _write(settings, f"reference/air/{site}/met/met.yaml")
+    backfill(scopes=("reference",), apply=True, settings=settings)
+    made = {e.id: e.producer for e in load_entries(settings=settings)}
+
+    assert made["air-met-stations"].command == "air stations"
+    assert (made["air-met-met"].command, made["air-met-met"].connector_ref) == (
+        "air met",
+        "watermark.air.metbuild",
+    )
+    assert made["air-met-inputs"].kind == "manual"
+    assert made["air-met-inputs"].command is None and made["air-met-inputs"].connector_ref is None
+
+
 # --- regression guard against the real committed catalog -----------------------------------
 def test_committed_catalog_is_in_sync_with_data_tree() -> None:
     """The committed stubs cover the data tree: a dry-run backfill creates/refreshes nothing.
@@ -294,3 +315,61 @@ def test_every_committed_entry_validates() -> None:
     entries = load_entries()
     assert len(entries) >= 60  # the bootstrapped reference + extracted stubs
     assert all(isinstance(e, CatalogEntry) for e in entries)
+
+
+def test_a_per_site_singleton_bundle_prefers_its_reviewed_match(tmp_path: Path) -> None:
+    """A ``{site}`` bundle whose members each match a different entry settles on a reviewed one.
+
+    Each lone per-site file is pinned by its own site's entry. When one of those is still
+    needs-review, the bundle must not adopt it: that would "refresh" a one-site entry with every
+    other site's files. The choice also used to depend on set order (PYTHONHASHSEED), so CI and a
+    laptop disagreed (#2271). The needs-review file sorts first here on purpose.
+    """
+    settings = _settings(tmp_path)
+    _write(settings, "extracted/youngstown/a-parcels.yaml")
+    _write(settings, "extracted/wilmington/b-screen.md", "# screen\n")
+    cat = settings.catalog_dir / "extracted"
+    cat.mkdir(parents=True)
+    pending = textwrap.dedent(
+        """\
+        id: youngstown-a
+        title: Youngstown a
+        scope: extracted
+        status: needs-review
+        producer:
+          kind: manual
+          source: county GIS
+        site_scope: site:youngstown
+        storage:
+        - relpath: extracted/youngstown/a-parcels.yaml
+          media_type: application/x-yaml
+        refresh:
+          cadence: on-demand
+        """
+    )
+    (cat / "youngstown-a.yaml").write_text(pending, encoding="utf-8")
+    (cat / "wilmington.yaml").write_text(
+        textwrap.dedent(
+            """\
+            id: wilmington
+            title: Wilmington
+            scope: extracted
+            status: reviewed
+            producer:
+              kind: manual
+              source: Ohio EPA
+            site_scope: site:wilmington
+            storage:
+            - relpath: extracted/wilmington/b-screen.md
+              media_type: text/markdown
+            refresh:
+              cadence: static
+            """
+        ),
+        encoding="utf-8",
+    )
+    actions = backfill(scopes=("extracted",), apply=True, settings=settings)
+    bundle = [a for a in actions if a.id == "a-parcels-b-screen"]
+    assert [a.action for a in bundle] == ["skip-reviewed"]
+    assert "'wilmington'" in (bundle[0].detail or "")
+    assert (cat / "youngstown-a.yaml").read_text(encoding="utf-8") == pending

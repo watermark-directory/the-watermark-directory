@@ -9,6 +9,8 @@ the grid-stress model (:mod:`watermark.grid`), the documented diesel backup flee
 Tier-0 pieces:
 
 - :mod:`watermark.air.model` — the provenance-tagged emission-factor models.
+- :mod:`watermark.air.permit` — a permit's caps and how it counts tons against them
+  (hours at load, or fuel use), read in the form the permit states them.
 - :mod:`watermark.air.emissions` — AP-42 §3.4 + permit factor loaders and their
   reconciliation.
 - :mod:`watermark.air.dispatch` — the reliability dispatch-trigger model (grid stress

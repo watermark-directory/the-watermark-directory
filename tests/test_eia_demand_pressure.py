@@ -319,3 +319,45 @@ def test_demand_pressure_resolves_the_dataset_state_not_ohio(
     dp = energy.derive_demand_pressure(costs=fw_costs, settings=econ_settings)
     assert "ELEC.SALES.IN-ALL.A" in dp.state_retail_sales_gwh.citation  # the IN series, not OH
     assert "Indiana retail" in dp.demand_share_pct.citation  # not "Ohio retail"
+
+
+def _caveat_for(slug: str) -> str:
+    """The facility-draw caveat a site's demand-pressure carries, derived offline from its
+    committed consumer-energy dataset."""
+    settings = Settings(site=slug, data_dir=REPO_ROOT / "data", econ_offline=True)
+    costs = load_consumer_energy(settings)
+    assert costs is not None
+    dp = derive_demand_pressure(costs=costs, settings=settings)
+    return next(c for c in dp.caveats if c.startswith("Facility draw"))
+
+
+def test_demand_pressure_caveat_names_a_screening_load_as_screening() -> None:
+    """A screening-grounded load (Wilmington: a floor-area bracket) must not be called an
+    air-permit IT load — that misstated the source in every non-permit site's committed file."""
+    from watermark.sites import SITES, ItLoadGrounding
+
+    campus = SITES["wilmington"].campus
+    assert campus is not None and campus.it_load_grounding is ItLoadGrounding.SCREENING
+    caveat = _caveat_for("wilmington")
+    assert "air-permit" not in caveat and "air permit" not in caveat
+    assert "SCREENING" in caveat and "not a disclosure" in caveat
+
+
+def test_demand_pressure_caveat_keeps_air_permit_for_a_permit_grounded_load() -> None:
+    """A permit-grounded load (Sandusky: final PTI P0137086) still says so."""
+    from watermark.sites import SITES, ItLoadGrounding
+
+    campus = SITES["sandusky"].campus
+    assert campus is not None and campus.it_load_grounding is ItLoadGrounding.PERMIT
+    assert "P0137086" in (campus.air_permit_citation or "")
+    caveat = _caveat_for("sandusky")
+    assert "air-permit" in caveat
+    assert "SCREENING" not in caveat
+
+
+def test_every_load_grounding_has_a_caveat_basis() -> None:
+    """A new ItLoadGrounding grade must get its own wording, never fall back to a fixed phrase."""
+    from watermark.economics.energy import _LOAD_BASIS
+    from watermark.sites import ItLoadGrounding
+
+    assert set(_LOAD_BASIS) == set(ItLoadGrounding)

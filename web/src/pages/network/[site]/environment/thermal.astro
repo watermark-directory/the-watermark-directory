@@ -1,4 +1,7 @@
 ---
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
+import ReaderText from "~/components/ReaderText.astro";
+import { readerText } from "@watermark/core/readerText";
 import { offeredFacetPaths, siteRouteOffered } from "@watermark/core/readiness";
 // Built only where the Environment/Land landing offers this door (#1908): the leaf route,
 // the door and the search row share ONE gate (`lenses.ts` declares it, `facetOffered` reads
@@ -32,6 +35,9 @@ import { CHRONIC_FLOW_LABEL, buildThermal, flowAt, warmestMixedC } from "@waterm
 const { slug } = Astro.props as { slug: string };
 const t = buildThermal();
 const meta = t?.meta ?? null;
+// The groundwater page is built only where its lens offers it (#2376: Van Wert and Wilmington were
+// the first thermal pages on sites without one, and linked a route that does not exist).
+const groundwaterOffered = siteRouteOffered(slug, "/environment/groundwater");
 // The chemistry companion is a `reports`-section page; a peer whose section is locked no longer
 // builds it (#1894), so the clause pointing at it is offered on the same terms the page is.
 const toxicsReport = siteRouteOffered(slug, "/reports/toxics-and-the-corridor")
@@ -78,7 +84,7 @@ if (t && t.headroomC != null) {
 }
 if (t && t.capacityMw != null) {
   headStats.push({
-    label: `Thermal capacity at ${CHRONIC_FLOW_LABEL}`,
+    label: `Thermal capacity at drought low flow (${CHRONIC_FLOW_LABEL})`,
     value: t.capacityMw.toFixed(2),
     unit: "MW",
     evidence: "inference",
@@ -101,10 +107,10 @@ const bulletRows = [
       ]
     : []),
   ...(t?.mixedRows ?? []).map((r) => ({
-    label: `${r.label} — mixed at ${CHRONIC_FLOW_LABEL}`,
+    label: `${r.label} — mixed at drought low flow (${CHRONIC_FLOW_LABEL})`,
     value: r.mixedC,
     // A modelled row's rise is amber ([inference]); a permittee's reported load is its own record.
-    fill: r.modelled ? "#9a6a14" : undefined,
+    fill: r.modelled ? "#855a0e" : undefined,
     evidence: (r.modelled ? "inference" : "verified") as "verified" | "inference",
     evidenceNote: r.modelled ? "modeled from the disclosed IT load" : "ECHO DMR reported record",
   })),
@@ -138,7 +144,7 @@ const pctOf = (f: number | null | undefined): string =>
   <article class="prose">
     <nav class="topic-switch" aria-label="Hydrology topics">
       <a href={withSite("/environment/hydrology")}>← Surface water balance</a>
-      <a href={withSite("/environment/groundwater")}>Groundwater</a>
+      {groundwaterOffered && <a href={withSite("/environment/groundwater")}>Groundwater</a>}
       <span class="topic-current">Thermal · §316(a)</span>
     </nav>
 
@@ -158,6 +164,9 @@ const pctOf = (f: number | null | undefined): string =>
     {
       t && meta && (
         <Fragment>
+          <p class="card-meta">
+            The capacity and the mixed temperatures below are worked out at the stream's <LowFlowTerm />.
+          </p>
           <div class="fs-grid">
             {headStats.map((st) => (
               <FigureStat stat={st} size="lg" />
@@ -200,12 +209,12 @@ const pctOf = (f: number | null | undefined): string =>
           {showBullet && t && t.criterionC != null && (
             <BulletChart
               kicker={`Bullet · fully-mixed temperature vs the criterion`}
-              title={`At the ${CHRONIC_FLOW_LABEL} design low flow, the ${river} has ${t.headroomC ?? "—"} °C of headroom to spend`}
+              title={`At the drought low flow (${CHRONIC_FLOW_LABEL}), the ${river} has ${t.headroomC ?? "—"} °C of headroom to spend`}
               scaleLabel="scale · degrees Celsius"
               unit="°C"
               marker={t.criterionC}
               rows={bulletRows}
-              note={`The red mark is Ohio's ${t.criterionC.toFixed(1)} °C daily-maximum criterion for this zone and season. Each bar is that discharge's fully-mixed temperature at the cited ${CHRONIC_FLOW_LABEL} — the permittees' bars from their own reported effluent temperature and flow, the modeled campus bars from its disclosed IT load, one per heat-partition scenario.`}
+              note={`The red mark is Ohio's ${t.criterionC.toFixed(1)} °C daily-maximum criterion for this zone and season. Each bar is that discharge's fully-mixed temperature at the cited drought low flow (${CHRONIC_FLOW_LABEL}) — the permittees' bars from their own reported effluent temperature and flow, the modeled campus bars from its disclosed IT load, one per heat-partition scenario.`}
             />
           )}
 
@@ -252,6 +261,9 @@ const pctOf = (f: number | null | undefined): string =>
             <strong>reported</strong> unit — ICIS carries temperature under parameter 00010 (°C){" "}
             <em>and</em> 00011 (°F), and this corridor uses both. <EvidenceTag kind="verified" />
           </p>
+          <p class="card-meta">
+            The last column mixes each discharge into the stream at that same flow.
+          </p>
           <div class="table-scroll">
             <table class="thermal-table">
               <thead>
@@ -261,7 +273,7 @@ const pctOf = (f: number | null | undefined): string =>
                   <th>Peak daily-max</th>
                   <th>Flow</th>
                   <th>Numeric limit</th>
-                  <th>Mixed at 7Q10</th>
+                  <th>Mixed at drought low flow (7Q10)</th>
                 </tr>
               </thead>
               <tbody>
@@ -374,7 +386,7 @@ const pctOf = (f: number | null | undefined): string =>
                         <th>Reaches the stream</th>
                         <th>In-stream heat</th>
                         <th>Effluent</th>
-                        <th>Mixed at 7Q10</th>
+                        <th>Mixed at drought low flow (7Q10)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -419,7 +431,7 @@ const pctOf = (f: number | null | undefined): string =>
                 <h3>Grading the model against the record</h3>
                 <div class={`screen-verdict verdict-${cal.verdict}`}>
                   <span class="verdict-tag">{VERDICT_LABELS[cal.verdict] ?? cal.verdict}</span>
-                  <p>{cal.note}</p>
+                  <p>{readerText(cal.note)}</p>
                 </div>
                 <p class="card-meta">
                   The verdict is about the <strong>model</strong>, not the facility. The derived
@@ -433,7 +445,7 @@ const pctOf = (f: number | null | undefined): string =>
               </Fragment>
             )}
 
-            {s.blowdown_exempt != null && (
+            {s.blowdown_exempt_note != null && (
               <p class="card-meta">
                 <strong>The closed-cycle off-ramp.</strong> {s.blowdown_exempt_note}
               </p>
@@ -453,7 +465,7 @@ const pctOf = (f: number | null | undefined): string =>
                   which here is the <strong>1Q10 = 0 cfs</strong> — a dry channel, where every limit
                   is crossed by construction and the honest answer is no temperature at all rather
                   than a fabricated one. So the <em>Crossed</em> column below is read at the
-                  warmest temperature this facility does resolve at the {CHRONIC_FLOW_LABEL}
+                  warmest temperature this facility does resolve at the drought low flow ({CHRONIC_FLOW_LABEL})
                   {warmest == null
                     ? "."
                     : s.scenarios.length > 0
@@ -507,7 +519,7 @@ const pctOf = (f: number | null | undefined): string =>
           <h2>How to read these numbers</h2>
           <ul class="caveats">
             {meta.caveats.map((c) => (
-              <li>{c}</li>
+              <li>{readerText(c)}</li>
             ))}
           </ul>
         </Fragment>
@@ -524,7 +536,7 @@ const pctOf = (f: number | null | undefined): string =>
               ; the chemistry side is in <a href={toxicsReport}>toxics and the corridor</a>
             </Fragment>
           ) : null}.
-          Source: <code>{meta?.source}</code>
+          Source: <ReaderText text={meta?.source ?? ""} note />
         </p>
       )
     }
@@ -540,7 +552,7 @@ const pctOf = (f: number | null | undefined): string =>
     align-items: baseline;
     flex-wrap: wrap;
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 6px;
@@ -572,7 +584,7 @@ const pctOf = (f: number | null | undefined): string =>
     overflow-x: auto;
   }
   .thermal-table {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
   }
   .thermal-table td:nth-child(n + 3) {
     font-family: var(--font-mono);
@@ -586,22 +598,22 @@ const pctOf = (f: number | null | undefined): string =>
   .cell-sub {
     display: block;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
   }
   /* Over the criterion is a breach of a constraint — the one place oxblood belongs. The evidence
      palette stays reserved for evidence register, so an exceedance is data-colored, not amber. */
   .thermal-table td.is-over {
-    color: var(--oxblood, #7b2d26);
+    color: var(--bosc-danger);
     font-weight: 700;
   }
   .thermal-table tr.is-critical td:first-child {
-    border-left: 3px solid var(--oxblood, #7b2d26);
+    border-left: 3px solid var(--bosc-danger);
     padding-left: 9px;
   }
   .monitor-only {
     font-family: var(--font-mono);
-    font-size: 0.76rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -619,7 +631,7 @@ const pctOf = (f: number | null | undefined): string =>
   .verdict-tag {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-weight: 700;
@@ -628,7 +640,7 @@ const pctOf = (f: number | null | undefined): string =>
   }
   .screen-verdict p {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: var(--fs-sm-rel);
   }
 
   .caveats {
@@ -636,7 +648,7 @@ const pctOf = (f: number | null | undefined): string =>
     padding-left: 1.1rem;
   }
   .caveats li {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     line-height: 1.5;
     margin-top: 4px;

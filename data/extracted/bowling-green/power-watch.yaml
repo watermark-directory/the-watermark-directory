@@ -9,6 +9,8 @@
 # The Apollo Power Generation Facility is certified, permitted and under construction, and the
 # parts of it that are still unwritten are all of the same kind: SEPARATE FILINGS THAT HAVE NOT
 # BEEN MADE. Two 16-inch gas laterals, a construction laydown yard, a Title V operating permit.
+# ⚠️ OVERTAKEN 2026-12-24: the laterals and the laydown yard WERE filed, between March and May 2026,
+# in dockets this watch could not open. See pass_2026_12_24. Only Title V is still unfiled.
 # Each is named in a captured primary record as a thing that WILL be filed, which is what makes
 # them watchable rather than speculative — the record tells us the filing is coming and what it
 # will be about.
@@ -27,8 +29,14 @@ meta:
   site: bowling-green
   captured_for: issue 1437 (epic 1433, readiness(bowling-green) — the power instrument)
   extracted_at: '2026-08-01'
-  checked_on: '2026-08-01'
-  previous_check: '2026-07-10'      # the discovery-sweep research recorded in the issue body
+  checked_on: '2026-12-24'
+  checked_on_scope: >-
+    The 2026-12-24 pass ran the eDoc air route, the OPSB docket (which opened in a rendered browser),
+    FERC eLibrary by filing description, and the Wood County construction-stormwater sweep, which no
+    longer returns the class of permit it was written to find. The Ohio Secretary of State route was
+    not retried and still carries 2026-08-01.
+  previous_check: '2026-08-01'      # before it the 2026-07-10 discovery sweep
+  previous_previous_check: '2026-07-10'      # the discovery-sweep research recorded in the issue body
   method: >-
     Three routes. (1) The OPSB Staff Report of Investigation for 25-0973-EL-BLN, captured from a
     news organization's mirror because the issuing docket system blocks automated retrieval, and
@@ -98,10 +106,203 @@ delta_since_previous_check:
       a Will-Power "STY Power Generation Facility" at 250 MW on the same accelerated LON track,
       approved 2026-06-25. Apollo is one instance of a repeated pattern, not a one-off.
 
+# ── The 2026-12-24 pass: the docket opened ───────────────────────────────────
+pass_2026_12_24:
+  ran_on: '2026-12-24'
+  previous_pass: '2026-08-01'
+  declared_next_check: '2026-11-05'
+  days_late: 49
+  how_the_docket_was_read:
+    tag: '[verified]'
+    statement: >-
+      dis.puc.state.oh.us still rejects a scripted request (245 bytes, "Request Rejected"), but its
+      case pages and PDFs opened in the app's rendered browser with no challenge. They were read on
+      screen. Late in the session one PDF returned the site's own error page
+      (DISError.aspx?CaptchaValidation=False), and reading stopped there. No workaround was tried.
+      A SECOND SITTING the same day read the filings the first had left, with no challenge.
+    consequence: >-
+      Every OPSB document below is cited by case and DocID. NONE is in the vault, because no byte
+      copy was taken. The record page for a document is
+      https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=<id>.
+  headline: >-
+    THE FILINGS THIS WATCH WAS WAITING FOR HAD ALREADY BEEN MADE. On 2026-08-01 it reported that no
+    lateral or laydown-yard filing had surfaced. Four sibling cases had been open since March and
+    May 2026. The block hid them, and the watch had said so: no inference from this docket's silence.
+  sibling_cases:
+    tag: '[verified]'
+    cases:
+    - case: 26-0236-EL-BLN
+      subject: Apollo Power Generation Facility, additional workspace and gen-tie corridor realignment
+      opened: '2026-03-20'
+      outcome: >-
+        Second certificate issued 2026-06-18, adding 11.55 acres of permanent workspace and
+        realigning the generation tie line (26-0624 Staff Report, p. 1, footnote 2).
+      staff_report: {date: '2026-06-11', docid: 6ed66fc8-8dae-411a-b9f0-9853a2ee7769, read: in full}
+      what_it_adds: >-
+        The gen-tie change adds 5.52 acres, taking the project from about 146.84 to 161.03 acres.
+        Output stays 350 MW net. The schedule is unchanged: about 150 MW around July 2027, the rest
+        around August 2027, construction complete by December 2027 (p. 2).
+    - case: 26-0274-GA-BLN
+      subject: Apollo North Pipeline Project laydown yard
+      opened: '2026-03-23'
+      outcome: Certificated 2026-04-24 (26-0624 Staff Report, p. 2, footnote 6).
+      staff_report: {date: '2026-04-17', docid: d070e868-2c0e-4d5a-942d-aeb18ccf9272, read: 'pp. 1-3'}
+      what_it_adds: >-
+        The filing calls it a PERMANENT laydown yard, on about 62 acres at Getz and Mercer Roads. The
+        first Staff Report had called it temporary. A neighbouring residential owner objected on
+        2026-04-14 to its scale and proximity. The applicant said it has no active plan for the yard
+        after construction, and Staff recommended a condition that it file one (pp. 1-2).
+    - case: 26-0275-GA-BLN
+      subject: Apollo North Pipeline Project
+      opened: '2026-03-26'
+      outcome: Certificate granted 2026-06-24 (26-0624 Staff Report, p. 1, footnote 1).
+      staff_report: {date: '2026-06-17', docid: 1c8c624e-cb3d-4b46-8e97-8c7e6a040c4d, read: 'pp. 1-7'}
+      application: {date: '2026-06-04', docid: 303b617b-4a0f-4025-add1-b152ad379702, read: 'pp. 1-10 of the public narrative'}
+      construction_notice: >-
+        Construction scheduled to begin on or about 2026-07-13 (letter of 2026-07-06, DocID
+        1136f8af-2a86-4c3f-9dd5-0869718bb961).
+    - case: 26-0624-GA-BLN
+      subject: Apollo South Pipeline Project
+      opened: '2026-05-27'
+      outcome: >-
+        Staff recommended automatic approval on 2026-08-25, with conditions. The applicant's
+        2026-09-08 letter files notice of upcoming construction under those conditions (DocID
+        1e0c5e53-8383-411d-bb2f-9cc42706e4ec) and says construction "has or will begin on or about
+        September 18, 2026". The complete list of 30 filings holds no separate approval entry, so
+        approval is [inference].
+      staff_report: {date: '2026-08-18', docid: 28f86143-62c9-42b3-89b2-6299a715db0e, read: in full}
+      what_it_adds: >-
+        22 conditions. No construction may start until all easements or land rights are secured (16).
+        Work in Stream 12 (North Branch Portage River) and Stream 15 (Needles Creek) needs ODNR
+        authorization, after a July survey found evidence of mussels (12). No in-water work in
+        perennial streams from March 15 through June 30 (10). About 0.1 acre of forested wetland would
+        be permanently converted (pp. 7-12).
+  gas_supply:
+    tag: '[verified] for both lines'
+    south_line: >-
+      Rover Pipeline. The South line is about 23.72 miles of 20-inch pipe, maximum operating
+      pressure 1,750 psig, from an interconnection with Rover Pipeline, LLC in Henry Township north
+      through Liberty and Plain Townships to the plant in Middleton Township. "When complete, the
+      pipeline would create a redundant gas supply for the Apollo Power Generation facility"
+      (26-0624 Staff Report, p. 1). Construction from the third quarter of 2026, in service in the
+      first quarter of 2027, restoration complete by the end of 2027 (p. 3).
+    north_line: >-
+      Nexus Gas Transmission. The North line is about 0.31 mile of 20-inch pipe, maximum operating
+      pressure 1,750 psig, plus a 200-foot, 16-inch interconnect at 1,440 psig. It "would interconnect
+      with Nexus Gas Transmission, LLC's existing 36-inch (Line 1) transmission pipeline in Middleton
+      Township" (26-0275 Staff Report, p. 1). Nexus builds the mainline tap, which is outside the
+      application, and operates the metering on the applicant's site.
+    corrects: >-
+      The Apollo Staff Report described two 16-inch laterals. Both lines as filed are 20-inch. Only the
+      North interconnect piping is 16-inch. An earlier note in this block, written before the 26-0275
+      filings were read, treated Nexus as a crossing only. That was true of the South line and wrong
+      for the plant.
+    crossings_are_not_supply: >-
+      The South line separately crosses two Nexus lines and one TC Energy line (26-0624 Staff Report,
+      p. 2). Those crossings supply nothing. Nexus is a source because of the North interconnection,
+      not because of them. TC Energy is not a source on any filing read.
+    interconnect_agreement: >-
+      By 2026-06-26 the applicant said it had "obtained an interconnect agreement with Rover Pipeline"
+      (26-0624 first data responses, question 6, DocID 154aef18-a42a-4e5a-86b7-6bd7acf96029).
+    still_open: >-
+      [open] Who sells the gas, how much is contracted, and on what terms. An interconnection names the
+      pipe, not the shipper or the volume. The capital cost is redacted.
+  land_and_objection:
+    tag: '[verified]'
+    statement: >-
+      The South route crosses 90 parcels. On 2026-06-30 Luidhardt Farms petitioned to intervene,
+      objecting to eminent domain. The applicant answered on 2026-07-02 that it would not use that
+      property and had voluntary agreements for every easement it needed (Staff Report, p. 3).
+    the_petition: >-
+      The petitioners' argument, not a finding (DocID c14ac1db-7ffe-4388-b130-8a9b9de86157): a private
+      pipeline to one data center is neither a "need" nor a "public necessity", and the application
+      listed 193 parcels without saying which had agreements. They asked for a briefing schedule, a
+      hearing date and suspension of the automatic approval. The petition names the customer as Meta.
+      That is the petitioners' statement, and the Staff Report does not repeat it.
+    the_answer: >-
+      The applicant said the farm is not on the route, that it had been listed because access was once
+      sought there, and that eminent domain is outside the Board's jurisdiction (DocID
+      fef2f892-dbf6-4ba4-945e-afbcf083e4ad, pp. 1-7). It filed a revised parcel list on 2026-07-27.
+    ruling: >-
+      [verified negative] The complete list of 30 filings in 26-0624, read 2026-12-24, holds no entry
+      ruling on the petition, no hearing and no suspension. Nothing here says why.
+  end_customer:
+    tag: '[verified] as Staff states it'
+    statement: '"The electric power to be generated is intended for a nearby data center customer" (26-0624 Staff Report, p. 1, footnote 2). Staff does not name it.'
+  condition_13_reports:
+    tag: '[verified]'
+    answers_trigger: '2026-11-05'
+    statement: >-
+      Filed on time. The third-quarter report of 2026-10-26 says "the Project reports no complaints
+      were submitted during the third quarter of 2026" (DocID
+      a15e5917-bebc-410c-8b13-e2a6fcdc1e86). The second quarter also reports none (2026-07-23, DocID
+      989350a0-a29e-46dd-8f44-4dc28331ee02). The FIRST quarter logs one: a neighbouring landowner, by
+      email, property value concerns; action "Met with landowner and reached agreement"; status "Open,
+      in resolution" (2026-04-29, DocID d748ccb2-188a-4bfd-a4e6-23705480291a). The two later reports do
+      not say how it closed. A zero in the operator's own log is what the operator received, not a
+      finding that nobody objected.
+  plant_construction_start:
+    tag: '[verified]'
+    statement: >-
+      The Condition 3 notice of 2026-01-30 says construction "will start on or about February 9, 2026"
+      (25-0973, DocID 15bca63c-f02a-4d35-82a6-f20c603bd783). Staff later wrote that construction "began
+      in February 2026 and is still ongoing" (26-0236 Staff Report, 2026-06-11, p. 1).
+  turbine_change_corrected:
+    tag: '[verified]'
+    statement: >-
+      The applicant corrected its own record on 2026-03-10 (25-0973, DocID
+      631035c8-9e79-4a68-827d-49a7c36aea89). The units first intended were RPS M170 packages built on
+      the NovaLT16 core by a third party, not LT16 units bought from Baker Hughes. The move to PGM 130
+      units came from long lead times for the electrical equipment the M170 needed, not the general
+      "supply chain" reason it had given Staff.
+  ownership:
+    tag: '[verified]'
+    statement: >-
+      The parentage this file carried as [reference] is now on the docket. A 2026-07-31 notice says
+      Will-Power OH, LLC and Will-Power Pipeline OH, LLC, "previously wholly-owned subsidiaries of
+      Williams Power Innovation, LLC, a subsidiary of The Williams Companies, Inc., are now
+      wholly-owned subsidiaries of Pantheon Power LLC", which is "a majority-owned and operated
+      subsidiary of The Williams Companies, Inc." (DocID 70941d92-365c-495c-aa07-7e69367a81ff, p. 1).
+      Who holds the minority of Pantheon Power is [open].
+  road_agreements:
+    tag: '[verified] that the county authorized them; [open] which project they serve'
+    statement: >-
+      The commissioners authorized road-use maintenance agreements with Will-Power OH, LLC for "a
+      power generation facility within Wood County": with Liberty Township (26-01304, 2026-11-03),
+      for the county (26-01324, 2026-11-05), and with Milton and Jackson Townships (26-01331 and
+      26-01332, 2026-11-10). Liberty is on the South pipeline route. Milton and Jackson are not among
+      the four townships the Staff Report names, so do not assume these two concern Apollo.
+    sources: data/documents/bowling-green/commissioners/ (11032026-689, 11052026-692, 11102026-695)
+  air_route:
+    tag: '[verified negative]'
+    statement: >-
+      eDoc facility 0387022027 returns the same three documents, newest 2026-06-02. No new Apollo air
+      instrument. Entity "*WILL-POWER*" returns 18. The new rows are Licking County siblings: NEO
+      draft P0140740 (2026-11-12), STY draft P0139969 (2026-09-22), Plato North P0140900 and Plato
+      South P0140901 (2026-08-04).
+  stormwater_route:
+    tag: '[verified] for the new permit; [open] for the old ones'
+    new_permit: >-
+      ECHO now lists OHGH00922, APOLLO NORTH PIPELINE, 21837 Mercer Road, permittee Will-Power
+      Pipeline OH, LLC, effective 2026-09-01, under master permit OHH000000. What that general
+      permit covers was not read.
+    old_permits: >-
+      The construction coverages this file cites (OHGC17963, OHGC18721, OHGC19094) can no longer be
+      retrieved. That is a federal data change, not a termination. See water-watch.yaml,
+      pass_2026_12_24.construction_stormwater_route.
+  still_open:
+  - Who sells the gas and how much is contracted, on either line.
+  - How the first-quarter 2026 complaint was closed.
+  - >-
+    UNREAD ON THE DOCKET, and nothing is inferred from them: the plant's application narrative and its
+    appendices, the four data-response sets in 25-0973, the 26-0236 narrative, the South line's
+    application narrative, and the large condition-compliance packages (up to 394 pages).
+
 # ── Watches: filings the record itself says are coming ────────────────────────
 promised_filings:
   - id: APOLLO-GAS-LATERALS
-    tag: '[open]'
+    tag: '[verified]'
+    status: FILED. 26-0275-GA-BLN (North, 2026-03-26) and 26-0624-GA-BLN (South, 2026-05-27). The text below is as written 2026-08-01 and its "none has surfaced" was a blocked docket, not an absence. See pass_2026_12_24.
     watch: The two 16-inch natural gas laterals serving Apollo
     what_the_record_says: >-
       "Natural gas supply for the BTM facility would come from two 16-inch diameter gas
@@ -127,7 +328,8 @@ promised_filings:
       - ECHO cwa_rest_services.get_facility_info for FIPS 39173, filtered to master permit OHC000000
       - FERC dockets, if any lateral is jurisdictional rather than intrastate
   - id: APOLLO-LAYDOWN-YARD
-    tag: '[open]'
+    tag: '[verified]'
+    status: FILED as 26-0274-GA-BLN and certificated 2026-04-24. See pass_2026_12_24.
     watch: The temporary construction laydown yard
     what_the_record_says: >-
       "The temporary construction laydown yard would be the subject of a future separate filing
@@ -152,6 +354,7 @@ promised_filings:
     where_to_look: Ohio EPA eDocument search, Entity Name "WILL-POWER", facility ID 0387022027
   - id: APOLLO-CONSTRUCTION-DATES
     tag: '[open]'
+    status: The START date is filed (on or about 2026-02-09). The completion and in-service dates are not due yet. See pass_2026_12_24.
     watch: The docketed construction-start, construction-complete and in-service dates
     what_the_record_says: >-
       OPSB Condition 3 requires the applicant to file each of those dates on the public docket as
@@ -161,7 +364,8 @@ promised_filings:
       Construction" footnote carried by three sibling Licking County projects — which may be a
       status signal or a table-maintenance lag, and is not read as either.
   - id: APOLLO-COMPLIANCE-REPORTS
-    tag: '[open]'
+    tag: '[verified]'
+    status: The 2026 quarterly complaint logs are on the docket. The third quarter's reports none. See pass_2026_12_24.
     watch: Quarterly complaint summaries and annual operational compliance reports
     what_the_record_says: >-
       OPSB Condition 13 requires quarterly complaint summary reports on the public docket
@@ -199,8 +403,8 @@ blocked_routes:
   - id: OPSB-DIS
     tag: '[verified]'
     route: PUCO/OPSB Docketing Information System — https://dis.puc.state.oh.us/
-    status: access-blocked to automated retrieval
-    checked: '2026-08-01'
+    status: access-blocked to automated retrieval; READABLE in a rendered browser since at least 2026-12-24
+    checked: '2026-12-24'
     evidence: >-
       A plain request returns a 245-byte page reading "The requested URL was rejected. Please
       consult with your administrator," with a support ID. A request carrying a full browser
@@ -263,6 +467,10 @@ open_leads:
   - id: APOLLO-SOS-REGISTRATIONS
     statement: Ohio SOS registrations for Will-Power OH, LLC and Liames, LLC — see blocked_routes/OHIO-SOS.
   - id: APOLLO-GAS-SUPPLIER
+    answered_2026_12_24: >-
+      [verified] The North line ties into Nexus Gas Transmission's 36-inch Line 1 (26-0275) and the
+      South line into Rover Pipeline (26-0624). Who sells the gas, and how much, is still [open]. See
+      pass_2026_12_24.gas_supply.
     statement: >-
       Who actually supplies the two 16-inch laterals. The permit record says only "third
       parties" and, negatively, that the pipelines serving Williams "are not owned by Williams"
@@ -317,6 +525,7 @@ open_leads:
       Whether anyone appealed the final PTI to the Environmental Review Appeals Commission within
       the 30-day window under R.C. 3745.04 (i.e. by roughly 2026-07-02).
   - id: APOLLO-CONSTRUCTION-START
+    answered_2026_12_24: '[verified] On or about 2026-02-09, by the Condition 3 notice of 2026-01-30. See pass_2026_12_24.plant_construction_start.'
     statement: >-
       The actual construction-start date, which Condition 3 requires to be docketed and which
       the OPSB gas case table's missing "Under Construction" footnote neither confirms nor denies.
@@ -331,30 +540,36 @@ open_leads:
 next_check:
   declared_on: '2026-09-16'
   declared_by: the standing-check-in sweep; the watch itself was not re-run
-  last_actually_checked: '2026-08-01'
+  last_actually_checked: '2026-12-24'
   dormant: false
   cadence: >-
     QUARTERLY, aligned to OPSB Condition 13's own calendar rather than to an arbitrary interval.
     Condition 13 requires quarterly complaint summary reports on the public docket by the last day
     of January, April, July and October, through construction and the first five years of
     operation — so the first week of the following month is when there is something new to look
-    for. Next: 2026-11-05.
+    for. Next: 2027-02-05.
   why_not_monthly: >-
-    Every dated obligation this watch tracks is quarterly or slower, and its single most
-    informative route (the OPSB docket) is access-blocked, so a monthly pass would re-confirm a
-    block eleven more times a year without reaching a new instrument. The eDoc air route moves
-    only when a permit action occurs, and the next scheduled one is the Title V application in
-    mid-2028.
+    Every dated obligation this watch tracks is quarterly or slower. The most informative route, the
+    OPSB docket, still rejects scripts, so no automated monthly check can read it. A rendered browser
+    has reached it since 2026-12-24 and can find new filings, but that is a manual read of a few
+    documents per sitting, and the quarterly filing schedule is what gives it something to find. The
+    eDoc air route moves only when a permit action occurs, and the next scheduled one is the Title V
+    application in mid-2028.
   dated_triggers:
   - date: '2026-11-05'
+    answered_on: '2026-12-24'
     what: >-
       The Condition 13 quarterly complaint summary due 2026-10-31. Also the routine re-run of the
       eDoc Entity Name "WILL-POWER" sweep and the Wood County construction-stormwater sweep.
     route: eDoc Entity "WILL-POWER", facility 0387022027; ECHO cwa_rest_services for FIPS 39173 under master OHC000000
     note: The complaint summary lands on the access-blocked docket; the check is whether that route has opened, not whether the filing exists.
   - date: '2027-02-05'
-    what: The Condition 13 quarterly complaint summary due 2027-01-31.
-    route: as above
+    what: >-
+      The Condition 13 quarterly complaint summary due 2027-01-31, and whether it closes the one
+      complaint logged in the first quarter of 2026. Also any new filing in 26-0624 (a ruling on the
+      Luidhardt petition, an in-service date) and in 26-0275, whose line was due in commercial
+      operation in the fourth quarter of 2026.
+    route: OPSB docket in a RENDERED browser, a few documents per sitting; eDoc facility 0387022027
   - date: '2027-07-15'
     what: >-
       The applicant's own OPSB schedule puts roughly 150 MW in service around July 2027 and the
@@ -363,7 +578,7 @@ next_check:
       and Condition 31 requires the BESS decommissioning plan, cost estimate and performance bond
       at least 30 days BEFORE the batteries are commissioned — so the bond filing precedes the
       in-service date and is the earlier signal.
-    route: OPSB docket (blocked); OPSB's own gas case-status table; eDoc
+    route: OPSB docket in a RENDERED browser (scripts are blocked); OPSB's own gas case-status table; eDoc
   - date: '2028-08-01'
     what: >-
       The Title V operating permit application. Final PTI P0139272 Standard Term 12 gives twelve
@@ -381,11 +596,10 @@ next_check:
     route: OPSB docket
   undated_triggers:
     statement: >-
-      Four watched filings have no date because nothing in the record gives them one. They are
-      checked opportunistically on each quarterly pass, not waited for.
+      Two watched filings have no date because nothing in the record gives them one. They are
+      checked opportunistically on each quarterly pass, not waited for. Two others that stood here,
+      the gas laterals and the laydown yard, were found filed on 2026-12-24.
     items:
-    - {id: APOLLO-GAS-LATERALS, signal: 'a new Will-Power OH, LLC OPSB filing, or a FERC docket if any lateral is jurisdictional; "APOLLO NORTH PIPELINE" already holds CGP coverage OHGC19094'}
-    - {id: APOLLO-LAYDOWN-YARD, signal: 'a separate OPSB filing; "APOLLO LAYDOWN" already holds CGP coverage OHGC18721'}
     - {id: META-LOAD-TRANSMISSION-CASE, signal: 'any transmission case would be a CHANGE OF POSTURE, since Conditions 15 and 16 bar interconnection and export without further approval — nothing is inferred from its absence'}
     - {id: APOLLO-CONSTRUCTION-DATES, signal: 'the "Under Construction" footnote appearing beside Apollo in an OPSB gas case-status table — which may equally be a table-maintenance lag, and is read as neither'}
   do_not:
@@ -398,3 +612,5 @@ next_check:
     Staff Report. That names the owner of a pipeline the site DRIVEWAY crosses — adjacency, not
     supply.
   - Treat the absence of a Title V permit before mid-2028 as a gap. It is the correct state.
+  - Read an interconnection with Nexus or Rover as a gas contract. It names the pipe, not who sells the gas or how much.
+  - Read Milton or Jackson Township road agreements as Apollo's. The county's resolutions do not say which facility.

@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-11-17T16:23:34+00:00'
+  generated_at: '2026-12-22T08:40:43+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 42
-    bytes: 22611967
-    distinct_addresses: 42
+    artifacts: 56
+    bytes: 29287437
+    distinct_addresses: 56
 artifacts:
 - rel: documents/wapakoneta/auglaize-commissioners/April 2, 2026_0.pdf
   sha256: f67b97945a919d4dafd3e33edc36bb5f85a0c231c5bb4642b26dd154a52f4fc0
@@ -102,6 +102,16 @@ artifacts:
   bytes: 28955
   media_type: application/pdf
   redistributable: true
+- rel: documents/wapakoneta/governance/10-19-2026-Agenda.pdf
+  sha256: 4ea9c321fafae7d92e2f6883b2af062e2aff20fb7c7f836ca3aada94b0f8e43a
+  bytes: 118950
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/10-19-2026-Minutes.pdf
+  sha256: c62403ae63ecd489aaa00053455bb94b057bb44a25f17067bfa554e8eb7341fe
+  bytes: 2179673
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/wapakoneta/governance/10-21-2024-Minutes.pdf
   sha256: 7e6b35253f5d6cba3000b5a6b5fa52d743e96f2ee2ca37aab8a51a8104e27323
   bytes: 25432
@@ -110,6 +120,11 @@ artifacts:
 - rel: documents/wapakoneta/governance/10-5-2026-Minutes.pdf
   sha256: 93ba9fd03f2c439d7bc06aed4da85126cf8b45ef8c8e8df3da35c11995a9baba
   bytes: 889919
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/11-02-2026-Agenda.pdf
+  sha256: c9585ea6ba4f238f04ea19f90d1c59a45e4887a245a78d5dbe78b6a2433467cc
+  bytes: 105311
   media_type: application/pdf
   redistributable: true
 - rel: documents/wapakoneta/governance/11-04-2019-Minutes.pdf
@@ -122,6 +137,16 @@ artifacts:
   bytes: 69524
   media_type: application/pdf
   redistributable: true
+- rel: documents/wapakoneta/governance/11-16-2026-Minutes(1).pdf
+  sha256: 56f3428ab6a98e1a3cdbf77c3211b8823af312e0f9b700510e2d860905ffe9eb
+  bytes: 208475
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/11-16-2026-Minutes.pdf
+  sha256: 402a3202dc213bc4905670715440953eb38cd02869e8eb0e28fac88c2fdd5fb8
+  bytes: 118563
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/wapakoneta/governance/11-17-2025-Minutes.pdf
   sha256: fb74be686e8d261e800c80b8ce7ca4d6036e11e9ed66579a157606f35cb78d0b
   bytes: 74816
@@ -132,14 +157,34 @@ artifacts:
   bytes: 63192
   media_type: application/pdf
   redistributable: true
+- rel: documents/wapakoneta/governance/11-2-2026-Minutes.pdf
+  sha256: 8b07d4d776af7a095a4be12b74682784cfce887b2ba3e875746f69ea99859728
+  bytes: 499654
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/wapakoneta/governance/11-21-2022-minutes.pdf
   sha256: b3414b3af22c7331053aa4ee6b8b79a1cf5b8c0d34978f650b9a1881fe816fa0
   bytes: 27925
   media_type: application/pdf
   redistributable: true
+- rel: documents/wapakoneta/governance/12-07-2026-Agenda.pdf
+  sha256: 911c11367d6be3151183f65db606b7e6aa71161ac6b68fd27628e2612dae2eef
+  bytes: 103523
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/12-07-2026-Minutes.pdf
+  sha256: 8163bc02e2695f0578d8057ac7b9af35127d2118fbc7bfa0ec4044cfd1eeff49
+  bytes: 1875389
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/wapakoneta/governance/12-15-2025-Minutes.pdf
   sha256: 2300b36613b323c2e9e38aae9a83d6727452d8b80467cec596a830bc35d42339
   bytes: 278524
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wapakoneta/governance/12-21-2026-Agenda.pdf
+  sha256: 16797b8d37cdab535cf96afcf4795ac47c5dba6be0623e49bf1cd943d3c23f9c
+  bytes: 186539
   media_type: application/pdf
   redistributable: true
 - rel: documents/wapakoneta/governance/2-19-2024-MInutes.pdf
@@ -215,6 +260,31 @@ artifacts:
 - rel: documents/wapakoneta/reference/OWEA_2019-Wapakoneta.pdf
   sha256: d162f51387e3c4910417e05f7316d9a314df8b1de3b4a221045bead65dd7f09d
   bytes: 2887120
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/dayton-development-coalition.pdf
+  sha256: 21e4a6c9f78c1e6749e4c49561f3a131c145e1880b1cd3789b2925dc6b0b8c91
+  bytes: 93548
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/project-apollo-community-qa.pdf
+  sha256: c9d34aadac052dcc60450f4b0e0d7e1b19ec4a887ed755d74b0d5a11330c49b7
+  bytes: 138707
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/telephone-service-company.pdf
+  sha256: 3ba19c2fd23ddb173953fc5bfbfa28882f70dcd1d254ac4e918f98c25b4a73fb
+  bytes: 235317
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/waedc.pdf
+  sha256: 33b028fa63d899c1425e9db3be341f56c07e5f90b780f5229cee5918c86e07f6
+  bytes: 761034
+  media_type: application/pdf
+  redistributable: false
+- rel: documents/wapakoneta/reference/wapakoneta-city-schools.pdf
+  sha256: 9fa4ed8062bfa321fcb221d64436acccb208c9d65f3a267c32a276ace551c250
+  bytes: 50787
   media_type: application/pdf
   redistributable: false
 - rel: documents/wapakoneta/sec/0001079973-26-001535.pdf

@@ -30,8 +30,9 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-import yaml
 from pydantic import BaseModel, ConfigDict
+
+from watermark.yamlio import safe_load
 
 _YAML_PATH = Path(__file__).parents[3] / "data" / "corpus-attribution.yaml"
 
@@ -69,7 +70,7 @@ def _load(path: Path) -> tuple[AttributionOverride, ...]:
             "so its absence would silently revert them. Restore the committed file (an empty "
             "`overrides:` list is how you say 'nothing is re-attributed')."
         )
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     rows = [AttributionOverride.model_validate(row) for row in data.get("overrides") or ()]
     seen: set[str] = set()
     for row in rows:

@@ -1,15 +1,17 @@
 """AERMET input emitter — surface + upper-air met → AERMET-ready files.
 
 Composes the ISD surface (:mod:`.isd`) and IGRA upper-air (:mod:`.igra`) pulls into the file
-set AERMET's Stage-1 extraction reads: the raw ISHD surface file, the raw IGRA upper-air
-file, and a control runstream (``aermet.inp``) wiring them through the data-driven stages
-(UPPERAIR / SURFACE extract + QA → MERGE).
+set AERMET reads: the raw ISHD surface file, the raw IGRA upper-air file, and a control
+runstream (``aermet.inp``) in the **two-stage** layout of AERMET 21112 and later — Stage 1 is
+the ``UPPERAIR`` and ``SURFACE`` pathways (extract + QA), Stage 2 is ``METPREP``. The old third
+stage (``MERGE``) no longer exists and the binary rejects it.
 
-**No fabricated meteorology.** The runstream stops at MERGE; the METPREP surface-
-characteristics inputs (albedo, Bowen ratio, roughness by sector/season) are site land-use
-values the modeller supplies — emitted only as a commented template, never invented. The
-final ``.SFC``/``.PFL`` files are produced by the AERMET **binary** (#1178) from these
-inputs; this emitter stages that run, it does not run it.
+**No fabricated meteorology.** ``METPREP`` needs surface characteristics (albedo, Bowen ratio,
+roughness by sector and month) that no NOAA record holds. Staged on its own, the runstream
+carries Stage 1 and leaves ``METPREP`` as a commented template. It is written for real only
+when the caller passes a :class:`MetPrep` naming a surface-characteristics file somebody
+produced and can account for (:mod:`watermark.air.metbuild`). The ``.sfc`` / ``.pfl`` pair is
+always the AERMET **binary's** output; this emitter stages that run, it does not stand in for it.
 """
 
 from __future__ import annotations
@@ -41,6 +43,24 @@ class InsufficientMetCoverageError(ValueError):
     Pass ``allow_incomplete=True`` (``--allow-incomplete``) to stage it anyway for a
     screening run; the shortfall is then written into the runstream header.
     """
+
+
+class MetPrep(BaseModel):
+    """What AERMET's Stage 2 (``METPREP``) is told, beyond the Stage-1 extracts.
+
+    Every field is a modelling input a published concentration inherits, so none has a default
+    that would let a run happen without somebody having stated it.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    aersurf_file: str  # AERSURFACE's output: FREQ_SECT / SECTOR / SITE_CHAR, included verbatim
+    nws_wind_height_m: float  # the ASOS anemometer's height (AERMET warns W71 if it disagrees)
+    adj_ustar: bool  # METHOD STABLEBL ADJ_U* (regulatory since AERMET 16216)
+    asos1min_file: str | None = None  # AERMINUTE's hourly winds, read on the SURFACE pathway
+    thresh_1min_m_s: float | None = None  # winds below this in the 1-minute data are calm
+    sfc_name: str
+    pfl_name: str
 
 
 class AermetInputs(BaseModel):
@@ -196,6 +216,7 @@ def write_aermet_inputs(
     timezone: str | None = None,
     allow_incomplete: bool = False,
     upperair_elevation_m: float | None = None,
+    metprep: MetPrep | None = None,
 ) -> AermetInputs:
     """Write the ISHD surface file, IGRA upper-air file, and the AERMET runstream.
 
@@ -246,6 +267,7 @@ def write_aermet_inputs(
         ua_dates=(ua_start, ua_end),
         coverage=coverage,
         upperair_elevation_m=upperair_elevation_m,
+        metprep=metprep,
     )
     if upperair_elevation_m is None:
         log.warning("aermet.upperair_elevation_missing", station=upperair.station_id)
@@ -334,8 +356,18 @@ def _runstream(
     ua_dates: tuple[str | None, str | None],
     coverage: SurfaceCoverage,
     upperair_elevation_m: float | None = None,
+    metprep: MetPrep | None = None,
 ) -> str:
-    """Assemble the AERMET Stage-1 → MERGE control file (data-driven stages only)."""
+    """Assemble the two-stage AERMET control file; ``METPREP`` is live only with ``metprep``."""
+    # AERMET matches the 1-minute file to the SURFACE station by comparing the two ids as TEXT,
+    # and AERMINUTE prints the WBAN as a bare integer. A five-digit id with a leading zero
+    # (KAOH 04850) therefore never matches: AERMET warns W40, then W56, and silently processes
+    # no 1-minute winds. The id is written without the zero whenever a 1-minute file is named.
+    # AERMOD and the ISHD check both compare station ids as integers, so nothing else changes.
+    asos1min = metprep.asos1min_file if metprep else None
+    sfc_id = aermet_surface_id(surface)
+    if asos1min:
+        sfc_id = sfc_id.lstrip("0") or "0"
     ua_elev_note = (
         []
         if upperair_elevation_m is not None
@@ -375,31 +407,54 @@ def _runstream(
         "   QAOUT     surface.qaout",
         _xdates(*sfc_dates),
         _loc(
-            aermet_surface_id(surface),
+            sfc_id,
             surface.latitude,
             surface.longitude,
             offset,
             surface.elevation_m,
         ),
+        *([f"   ASOS1MIN  {asos1min}"] if asos1min else []),
         "",
-        "MERGE",
-        "   SURFDATA  surface.qaout",
-        "   UADATA    upperair.qaout",
-        "   OUTPUT    merge.out",
-        _xdates(*sfc_dates),
-        "",
-        "** ---------------------------------------------------------------------------",
-        "** METPREP (SFC/PFL generation) needs site-specific surface characteristics -",
-        "** albedo, Bowen ratio, and roughness by sector/season from the site's land use.",
-        "** These are the modeller's inputs (#1178 engine + #1180 site facility land use);",
-        "** they are NOT emitted here to avoid fabricating meteorology. Template:",
-        "** METPREP",
-        "**    DATA      merge.out",
-        "**    FREQ_SECT  ANNUAL  <n_sectors>",
-        "**    SECTOR     1  <start_deg>  <end_deg>",
-        "**    SITE_CHAR  1  1  <albedo>  <bowen>  <roughness>   ** per sector/season",
-        "**    OUTPUT     " + f"{site_label}.sfc",
-        "**    PROFILE    " + f"{site_label}.pfl",
+        *(_metprep_lines(metprep, sfc_dates) if metprep else _metprep_template(site_label)),
         "",
     ]
     return "\n".join(lines)
+
+
+def _metprep_lines(metprep: MetPrep, dates: tuple[str | None, str | None]) -> list[str]:
+    """Stage 2. NWS data only, so ``REFLEVEL SUBNWS`` is required (AERMET E87 without it)."""
+    lines = [
+        "METPREP",
+        _xdates(*dates),
+        "   METHOD    REFLEVEL  SUBNWS",
+        "   METHOD    WIND_DIR  RANDOM",
+        f"   NWS_HGT   WIND  {metprep.nws_wind_height_m:.2f}",
+    ]
+    if metprep.adj_ustar:
+        lines.append("   METHOD    STABLEBL  ADJ_U*")
+    if metprep.asos1min_file and metprep.thresh_1min_m_s is not None:
+        lines.append(f"   THRESH_1MIN  {metprep.thresh_1min_m_s:g}")
+    lines += [
+        f"   AERSURF   {metprep.aersurf_file}",
+        f"   OUTPUT    {metprep.sfc_name}",
+        f"   PROFILE   {metprep.pfl_name}",
+    ]
+    return lines
+
+
+def _metprep_template(site_label: str) -> list[str]:
+    return [
+        "** ---------------------------------------------------------------------------",
+        "** METPREP (SFC/PFL generation) needs surface characteristics - albedo, Bowen",
+        "** ratio and roughness by sector and month for the land around the met tower.",
+        "** No NOAA record holds them and they are NOT emitted here: that would be",
+        "** fabricating meteorology. `watermark air met` writes this stage from an",
+        "** AERSURFACE run it can account for. Template:",
+        "** METPREP",
+        "**    XDATES     <as SURFACE>",
+        "**    METHOD     REFLEVEL  SUBNWS",
+        "**    NWS_HGT    WIND  <anemometer height, m>",
+        "**    AERSURF    <AERSURFACE output: FREQ_SECT / SECTOR / SITE_CHAR>",
+        "**    OUTPUT     " + f"{site_label}.sfc",
+        "**    PROFILE    " + f"{site_label}.pfl",
+    ]

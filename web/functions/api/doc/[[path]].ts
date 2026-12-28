@@ -1,7 +1,7 @@
 // GET /api/doc/<rel> — stream a source document from R2 (epic #274 / #278).
 // The single byte path for both dev (wrangler local R2) and prod. The public publish gate
 // (#280) is enforced HERE, server-side. Ships dark: DOCS_ENABLED must be "true". HTML docs
-// are served nosniff + inline (the viewer only ever loads them in a sandboxed iframe).
+// are served nosniff + inline with a `sandbox` CSP, so a direct visit runs no script either.
 // See docs/object-store.md.
 
 import { loadPublishedDocs } from "../_lib/docAllowlist";
@@ -41,13 +41,32 @@ interface RequestContext {
   params: { path?: string | string[] };
 }
 
+// Types a browser renders as an active document (scripts, event handlers, XSLT). Captured
+// third-party pages are evidence and keep their scripts byte for byte, so isolation belongs to
+// the response: DocViewer's sandboxed iframe covers the embedded view, and this header covers a
+// direct visit ("Open in a new tab"), which would otherwise run the capture on the site origin.
+// Not applied to PDFs, which a sandboxed document cannot hand to the browser's viewer.
+const ACTIVE_CONTENT_TYPES = new Set([
+  "text/html",
+  "application/xhtml+xml",
+  "image/svg+xml",
+  "text/xml",
+  "application/xml",
+]);
+
+function isActiveContentType(contentType: string): boolean {
+  return ACTIVE_CONTENT_TYPES.has(contentType.split(";")[0].trim().toLowerCase());
+}
+
 function baseHeaders(obj: R2Object): Headers {
   const h = new Headers();
-  h.set("content-type", docContentType(obj.httpMetadata?.contentType, obj.customMetadata?.["media-type"]));
+  const contentType = docContentType(obj.httpMetadata?.contentType, obj.customMetadata?.["media-type"]);
+  h.set("content-type", contentType);
   h.set("content-disposition", "inline");
   h.set("accept-ranges", "bytes");
   h.set("cache-control", "public, max-age=31536000, immutable");
-  h.set("x-content-type-options", "nosniff"); // HTML is only ever loaded in a sandboxed iframe
+  h.set("x-content-type-options", "nosniff");
+  if (isActiveContentType(contentType)) h.set("content-security-policy", "sandbox");
   if (obj.httpEtag) h.set("etag", obj.httpEtag);
   return h;
 }

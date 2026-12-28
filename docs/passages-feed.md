@@ -90,7 +90,10 @@ Two additive feeds (contract `1.26.0`), built as a post-pass over the assembled 
   is 1-indexed; `text` is the pypdf text-layer extraction verbatim. **Image-only pages are
   omitted** (no excerpt to index). `section` is required-but-nullable (matches the web `PassageRow`).
 - **`passage-embeddings`** — the all-MiniLM-L6-v2 vector companion (`{ id, embedding }`), the
-  passage-level peer of `ask-embeddings`, gated by `--no-embeddings` like it.
+  passage-level peer of `ask-embeddings`, gated by `--no-embeddings` like it. The export encodes
+  only text it has not encoded before: vectors are cached by content under
+  `data/cache/embeddings/<site>/` (`watermark.site.vector_cache`), which `pages.yml` carries
+  between deploys. Deleting that directory is always safe; it costs one slow export.
 
 Both are **always emitted** (empty when the committed artifact is absent or embeddings are skipped)
 via `_retrieval_collection_feed`, whose schema is **row-count-independent** (always the per-row

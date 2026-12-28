@@ -18,7 +18,7 @@ export function docApiUrl(rel: string): string {
 }
 
 /**
- * The site-relative **viewer-page** path for a document (`/site/documents/<rel>`). Callers wrap it
+ * The site-relative **viewer-page** path for a document (`/record/documents/<rel>`). Callers wrap it
  * in `withSite` / `withBasePath`; it carries no base of its own.
  *
  * Deliberately NOT `encodeURIComponent` per segment like `docApiUrl` above — the two have
@@ -36,7 +36,7 @@ export function docApiUrl(rel: string): string {
 export function docPagePath(rel: string): string {
   // `%` first so an existing escape can't be re-read as one; then the path-structural characters.
   const encoded = rel.replace(/%/g, "%25").replace(/#/g, "%23").replace(/\?/g, "%3F");
-  return `/site/documents/${encoded}`;
+  return `/record/documents/${encoded}`;
 }
 
 /** How a reader can reach a document's bytes, given the gate + local availability. */
@@ -56,4 +56,17 @@ export function docAccess(entry: Pick<DocumentEntry, "available" | "published">)
 /** The viewer tier to render. An unavailable file is always download-only (`other`). */
 export function viewerTier(entry: Pick<DocumentEntry, "available" | "render_class">): RenderClass {
   return entry.available ? entry.render_class : "other";
+}
+
+/**
+ * The event a "pages read" mark dispatches on `window` to move an open in-browser reader to a
+ * page. Declared here, in the dependency-free module, because the page script that fires it and
+ * the `PdfViewer` island that hears it are built separately and must agree on the name.
+ */
+export const DOC_PAGE_EVENT = "docview:page";
+
+/** `src` is the document's byte URL, so two readers on one page don't both scroll. */
+export interface DocPageEventDetail {
+  src: string;
+  page: number;
 }

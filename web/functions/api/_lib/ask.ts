@@ -24,6 +24,8 @@ export interface AskCitation {
    * an extracted-yaml path, and no unit's ever carries the `data/documents/` prefix. */
   doc_rel?: string | null;
   page?: number | null;
+  /** Every page the source was read from, when more than one (`AskUnit.pages`); `page` is the first. */
+  pages?: number[] | null;
   source_kind?: string | null;
   /** Derived evidence flag (record/connector-grounded) for the source badge (#213). */
   verified?: boolean;
@@ -114,6 +116,7 @@ function toCitation(hit: Hit, marker: number): AskCitation {
     source: u.source ?? null,
     doc_rel: u.doc_rel ?? null,
     page: u.page ?? null,
+    pages: u.pages ?? null,
     source_kind: u.source_kind ?? null,
     verified: u.verified ?? false,
   };

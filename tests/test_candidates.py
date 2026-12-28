@@ -41,20 +41,21 @@ def test_defense_contractors_load_and_match() -> None:
     assert dcl.match(["WILLIAM HARRIS"]) == {}
 
 
-def test_defense_feed_carries_match_provenance_disclaimer() -> None:
-    # The cross-match resolves against an entity graph whose LEI enrichment folds the JSMC
-    # operator chain (General Dynamics …) into every site, so "GENERAL DYNAMICS" bleeds onto
-    # peers with no local presence. The feed must ship a per-site provenance disclaimer so a
-    # reader can't misread a match as a site-local finding (#1660, ME-A). It travels on every
-    # bundle's feed — including a facility-less peer with no scan and no graph.
+def test_defense_feed_says_what_a_match_is_resolved_against() -> None:
+    # The contractor list is a national seed list on every bundle; a match is against the site's
+    # OWN graph. The note used to be a disclaimer (#1660, ME-A) that a match might only reflect
+    # the reference build's General Dynamics overlay, folded into every site's graph. That
+    # overlay is scoped to its own site now, so the note states the basis and warns of nothing.
+    # It still travels on every feed, including a facility-less peer with no scan and no graph.
     from watermark.site.candidates import MATCH_PROVENANCE_KEY, export_defense_contractors
 
     dcl = candidates.load_defense_contractors(ENTITIES)
     assert dcl is not None
     feed = export_defense_contractors(dcl)  # no egraph, no scan — the leanest peer
-    assert MATCH_PROVENANCE_KEY in feed.notes
     note = feed.notes[MATCH_PROVENANCE_KEY]
-    assert isinstance(note, str) and "General Dynamics" in note
+    assert isinstance(note, str) and "this site's own entity graph" in note
+    assert "General Dynamics" not in note
+    assert all(c.matched_entities == [] for c in feed.contractors)
 
 
 def test_defense_feed_joins_federal_awards() -> None:

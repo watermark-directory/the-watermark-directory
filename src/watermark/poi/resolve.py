@@ -23,7 +23,7 @@ from watermark.config import Settings, get_settings
 from watermark.hydrology.connectors.allen_gis import (
     Parcel,
     fetch_parcel,
-    normalize_parcel_id,
+    normalize_site_parcel_id,
     parcel_at_point,
 )
 from watermark.poi.connectors.census_geocoder import geocode_address
@@ -102,7 +102,7 @@ def resolve_value(kind: str, value: str, *, settings: Settings | None = None) ->
 
 
 def _resolve_parcel_id(value: str, settings: Settings) -> Resolution:
-    norm = normalize_parcel_id(value)
+    norm = normalize_site_parcel_id(value, settings=settings)
     parcel = fetch_parcel(norm, settings=settings)
     return Resolution(
         kind="parcel-id",

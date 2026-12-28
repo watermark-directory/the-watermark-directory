@@ -24,7 +24,9 @@ machinery; synchronous (``httpx``).
 from __future__ import annotations
 
 import datetime
+import itertools
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any, cast
@@ -263,6 +265,19 @@ def normalize_parcel_id(raw: str, *, rule: str = "dashless") -> str:
     return re.sub(r"\D", "", raw)
 
 
+def normalize_site_parcel_id(raw: str, *, settings: Settings | None = None) -> str:
+    """A parcel id under the ACTIVE site's ``id_normalize`` rule (dashless when none is wired).
+
+    The POI resolve/discover/curate path keys parcels by this, so a site that stores its ids
+    verbatim (Clark's letter-suffixed PINs, Champaign's ``K48-…``) keeps its identity instead of
+    being stripped to digits before the lookup and the merge decision (#1411). Lima's rule is
+    ``dashless``, so its keys are unchanged.
+    """
+    settings = settings or get_settings()
+    schema = active_profile(settings).gis_parcel
+    return normalize_parcel_id(raw, rule=schema.id_normalize if schema else "dashless")
+
+
 def _scope_where(where: str, schema: GisParcelSchema) -> str:
     """AND the schema's jurisdiction scope into a ``where`` clause (a no-op when unset).
 
@@ -293,6 +308,22 @@ def _query(params: dict[str, Any], *, settings: Settings, connector: str) -> dic
     return payload
 
 
+def _page_params(schema: GisParcelSchema, offset: int) -> dict[str, Any]:
+    """The paging params for one request — none at all for a layer that refuses them (#2256)."""
+    if not schema.supports_pagination:
+        return {}
+    return {"resultOffset": offset, "resultRecordCount": schema.page_size}
+
+
+def _refuse_truncation(page: dict[str, Any], schema: GisParcelSchema) -> None:
+    """Raise when an unpageable layer reports more rows than it returned (never truncate)."""
+    if not schema.supports_pagination and page.get("exceededTransferLimit"):
+        raise AllenGisError(
+            f"{schema.connector}: the layer cannot page and the result exceeds its "
+            f"{schema.page_size}-row cap — narrow the where clause"
+        )
+
+
 def query_parcels(
     where: str,
     *,
@@ -311,12 +342,12 @@ def query_parcels(
             {
                 "where": _scope_where(where, schema),
                 "outFields": fields,
-                "resultOffset": offset,
-                "resultRecordCount": schema.page_size,
+                **_page_params(schema, offset),
             },
             settings=settings,
             connector=schema.connector,
         )
+        _refuse_truncation(page, schema)
         features = page.get("features") or []
         parcels.extend(Parcel.from_attrs(f.get("attributes", {}), schema) for f in features)
         if max_records is not None and len(parcels) >= max_records:
@@ -331,7 +362,10 @@ def fetch_parcel(parcel_no: str, *, settings: Settings | None = None) -> Parcel 
     settings = settings or get_settings()
     schema = _parcel_schema(settings)
     normalized = normalize_parcel_id(parcel_no, rule=schema.id_normalize)
-    matches = query_parcels(f"{schema.id_field}='{normalized}'", settings=settings)
+    # Escape the literal: a verbatim-id site (#1411) passes the caller's string through
+    # unchanged, so a stray quote must not be able to widen the ArcGIS ``where`` predicate.
+    literal = normalized.replace("'", "''")
+    matches = query_parcels(f"{schema.id_field}='{literal}'", settings=settings)
     return matches[0] if matches else None
 
 
@@ -363,18 +397,119 @@ def _geojson_feature(parcel: Parcel, geometry: Any) -> dict[str, Any]:
     }
 
 
+def _ring_signed_area(ring: list[list[float]]) -> float:
+    """Shoelace signed area of a closed ring (positive = counter-clockwise, x right / y up)."""
+    return sum(x0 * y1 - x1 * y0 for (x0, y0, *_), (x1, y1, *_) in itertools.pairwise(ring)) / 2.0
+
+
+def _point_in_ring(pt: list[float], ring: list[list[float]]) -> bool:
+    """Ray-casting point-in-polygon test (boundary points may fall either way)."""
+    x, y = pt[0], pt[1]
+    inside = False
+    for (x0, y0, *_), (x1, y1, *_) in itertools.pairwise(ring):
+        if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
+            inside = not inside
+    return inside
+
+
+def _point_on_ring(pt: list[float], ring: list[list[float]], tol: float = 1e-9) -> bool:
+    """Whether ``pt`` lies within ``tol`` (coordinate units) of one of the ring's edges.
+
+    The test is a true distance, so it does not loosen on short edges: WGS84 parcel edges are a
+    tiny fraction of a degree, and a tolerance scaled to the edge would call interior points
+    boundary points. 1e-9 deg is about 0.1 mm on the ground.
+    """
+    x, y = pt[0], pt[1]
+    for (x0, y0, *_), (x1, y1, *_) in itertools.pairwise(ring):
+        dx, dy = x1 - x0, y1 - y0
+        length_sq = dx * dx + dy * dy
+        if length_sq == 0.0:  # a repeated vertex: its "edge" is a point
+            if math.hypot(x - x0, y - y0) <= tol:
+                return True
+            continue
+        # Clamp the projection to the segment, then measure the distance to that nearest point.
+        t = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / length_sq))
+        if math.hypot(x - (x0 + t * dx), y - (y0 + t * dy)) <= tol:
+            return True
+    return False
+
+
+def _ring_within(inner: list[list[float]], outer: list[list[float]]) -> bool:
+    """Every vertex of ``inner`` is inside or on ``outer``, and at least one is strictly inside.
+
+    Esri lets rings touch at a vertex, so a hole may share a point with its exterior's boundary;
+    testing one vertex alone misses that hole (or, the other way, claims a hole that only grazes
+    a neighbouring exterior's edge).
+    """
+    strictly = False
+    for pt in inner[:-1]:
+        if _point_on_ring(pt, outer):
+            continue
+        if not _point_in_ring(pt, outer):
+            return False
+        strictly = True
+    return strictly
+
+
+def esri_polygon_to_geojson(geometry: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Convert an Esri-JSON polygon (``{"rings": [...]}``) to an RFC-7946 Polygon/MultiPolygon.
+
+    Esri orders an exterior ring clockwise and a hole counter-clockwise; RFC 7946 wants the
+    opposite. Each ring is classified by its signed area, every hole is assigned to the smallest
+    exterior that holds all of its vertices, inside or on the boundary (an island may sit inside a
+    hole, and Esri lets rings touch at a vertex), and every ring is reversed into RFC-7946 winding. A hole no
+    exterior contains is kept as its own (reversed) exterior rather than dropped, so no surveyed
+    area silently disappears. ``None`` / an empty geometry stays ``None`` — never a fabricated shape.
+    """
+    rings = (geometry or {}).get("rings") or []
+    outers: list[list[list[list[float]]]] = []
+    holes: list[list[list[float]]] = []
+    for ring in rings:
+        if len(ring) < 4:
+            continue
+        if _ring_signed_area(ring) < 0:
+            outers.append([ring])
+        else:
+            holes.append(ring)
+    exteriors = list(outers)  # the classified exteriors only; an orphan never hosts a hole
+    for hole in holes:
+        # The SMALLEST containing exterior: Esri allows an island inside a hole, and ring order
+        # does not identify the parent, so the first match can be the island's outer ring.
+        hosts = [poly for poly in exteriors if _ring_within(hole, poly[0])]
+        host = min(hosts, key=lambda poly: abs(_ring_signed_area(poly[0])), default=None)
+        if host is None:
+            outers.append([hole])  # an orphan: keep its area as an exterior
+        else:
+            host.append(hole)
+    if not outers:
+        return None
+    # RFC 7946: exterior counter-clockwise, holes clockwise — Esri's winding reversed.
+    polys = [
+        [r[::-1] if (_ring_signed_area(r) < 0) == (i == 0) else r for i, r in enumerate(poly)]
+        for poly in outers
+    ]
+    if len(polys) == 1:
+        return {"type": "Polygon", "coordinates": polys[0]}
+    return {"type": "MultiPolygon", "coordinates": polys}
+
+
 def query_parcels_geojson(where: str, *, settings: Settings | None = None) -> dict[str, Any]:
     """Every parcel matching ``where`` as a WGS84 GeoJSON ``FeatureCollection`` (with geometry).
 
     Asks ArcGIS for ``f=geojson`` (so the server emits RFC-7946 geometry — no Esri-ring
-    conversion) reprojected to ``outSR=4326``, then re-keys each feature's properties through
+    conversion) reprojected to ``outSR=4326`` — or, for a schema whose ``geometry_format`` is
+    ``esri_json`` (a pre-10.4 server), ``f=json`` converted by :func:`esri_polygon_to_geojson`
+    — then re-keys each feature's properties through
     the schema decode (``Parcel.from_attrs``) so the committed file carries friendly names, not
     the layer's fully-qualified SDE field keys. Paged to completion like ``query_parcels``.
     """
     settings = settings or get_settings()
     schema = _parcel_schema(settings)
     fields = ",".join(schema.out_fields)
+    # A pre-10.4 ArcGIS Server cannot emit GeoJSON (#2256): ask for Esri JSON and convert.
+    esri = schema.geometry_format == "esri_json"
     features: list[dict[str, Any]] = []
+    seen: set[tuple[str | None, str]] = set()
     offset = 0
     while True:
         page = _query(
@@ -383,17 +518,29 @@ def query_parcels_geojson(where: str, *, settings: Settings | None = None) -> di
                 "outFields": fields,
                 "returnGeometry": "true",
                 "outSR": "4326",
-                "f": "geojson",
-                "resultOffset": offset,
-                "resultRecordCount": schema.page_size,
+                "f": "json" if esri else "geojson",
+                **_page_params(schema, offset),
             },
             settings=settings,
             connector=schema.connector,
         )
+        _refuse_truncation(page, schema)
         page_features = page.get("features") or []
         for ft in page_features:
-            parcel = Parcel.from_attrs(ft.get("properties", {}), schema)
-            features.append(_geojson_feature(parcel, ft.get("geometry")))
+            if esri:
+                parcel = Parcel.from_attrs(ft.get("attributes", {}), schema)
+                geometry = esri_polygon_to_geojson(ft.get("geometry"))
+            else:
+                parcel = Parcel.from_attrs(ft.get("properties", {}), schema)
+                geometry = ft.get("geometry")
+            feature = _geojson_feature(parcel, geometry)
+            # Some layers return a parcel twice with identical geometry (Clark repeats
+            # 3300700004000071, #1411); an exact repeat would double-count planar area. A split
+            # parcel's distinct polygons (Champaign's multipart Highland55) are kept.
+            key = (parcel.parcel_no, json.dumps(feature["geometry"], sort_keys=True))
+            if key not in seen:
+                seen.add(key)
+                features.append(feature)
         if not page.get("exceededTransferLimit") or not page_features:
             return {"type": "FeatureCollection", "features": features}
         offset += len(page_features)

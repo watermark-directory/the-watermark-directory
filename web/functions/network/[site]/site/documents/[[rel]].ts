@@ -14,17 +14,29 @@
 // old URL still resolves here: the legacy path hashes to the handle it was minted under, which is
 // the handle the pin preserves. So neither side of a move goes dead.
 //
-// ASSET-FIRST: this catch-all also covers the paths that are still real pages — the documents
-// index, the collection and container landings, `page-N`, and `catalog.json`. Rather than trying
-// to tell those apart by shape (91 documents genuinely sit at the same depth as a container
-// landing), it asks the asset server first and only redirects what actually 404s. No heuristics,
-// and a new landing route can be added later without touching this file.
+// LANDING-FIRST: the same prefix also held real pages — the documents index, the collection and
+// container landings, `page-N`, and `catalog.json`. The URL-shortening pass moved all of them to
+// `…/record/documents/…` (The record's own segment), so nothing real lives under this prefix any
+// more and the whole of it is legacy. Rather than telling a landing from a document by shape (91
+// documents genuinely sit at the same depth as a container landing), it asks the asset server
+// whether the SAME path exists under `/record/documents/` and, if so, 301s there; only what is
+// absent there too is treated as a document. No heuristics, and a new landing route needs no
+// change here.
+//
+// WHY THIS STAYS A FUNCTION AT THE OLD PATH: `_redirects` is not applied to a route a Function
+// serves, so the `/network/:site/site/* → /record/:splat` rule never reaches this prefix. This
+// file is the only thing that answers here, which is why it handles the landing move as well.
+//
+// A retired site id (Lima's `american-sugar-creek-allen-co`) resolves to its owner here, so an old
+// citation lands on `/network/lima/…` in one hop instead of chaining through a second 301.
 import { documentId } from "@watermark/core/documentId";
+import { siteBase, slugForSiteId } from "@watermark/core/routes";
 
 interface RequestContext {
   request: Request;
   params: { site?: string | string[]; rel?: string | string[] };
   next: () => Promise<Response>;
+  env?: { ASSETS?: { fetch(req: Request | string): Promise<Response> } };
 }
 
 /** Join a Pages catch-all param (string or string[]) back into a path, or "" when absent. */
@@ -61,26 +73,50 @@ export function relFromLegacyPath(raw: string): string | null {
   return rel;
 }
 
-/** The permalink a legacy rel redirects to, site-scoped. */
+/** The permalink a legacy rel redirects to, site-scoped (a retired site id resolves to its owner). */
 export function legacyRedirectTarget(site: string, rel: string): string {
-  return `/network/${site}/doc/${documentId(rel)}/`;
+  return `${siteBase(slugForSiteId(site))}/doc/${documentId(rel)}/`;
 }
 
-export const onRequest = async (ctx: RequestContext): Promise<Response> => {
-  // Ask for the real asset first: if this path is a landing, a page-N, or catalog.json, serve it.
-  const asset = await ctx.next();
-  if (asset.status !== 404) return asset;
+/**
+ * Where a legacy `…/site/documents/<rest>` landing lives now: the same rest under the site's
+ * `/record/documents/`, with the path's own encoding and trailing slash kept. `null` when the
+ * path isn't under this prefix (a defensive no-op: the route only matches that prefix).
+ */
+export function movedLandingPath(pathname: string, site: string): string | null {
+  const m = /^\/network\/[^/]+\/site\/documents(\/.*)?$/.exec(pathname);
+  if (!m) return null;
+  return `${siteBase(slugForSiteId(site))}/record/documents${m[1] ?? "/"}`;
+}
 
-  const site = joinParam(ctx.params.site);
-  const rel = relFromLegacyPath(joinParam(ctx.params.rel));
-  if (!site || !rel) return asset;
-
+function redirect(location: string): Response {
   return new Response(null, {
     status: 301,
     headers: {
-      location: legacyRedirectTarget(site, rel),
+      location,
       // The mapping is derived from the path and never changes for a given rel.
       "cache-control": "public, max-age=86400",
     },
   });
+}
+
+export const onRequest = async (ctx: RequestContext): Promise<Response> => {
+  const site = joinParam(ctx.params.site);
+  const url = new URL(ctx.request.url);
+  const moved = site ? movedLandingPath(url.pathname, site) : null;
+  if (!moved) return ctx.next();
+
+  // Is this a landing that moved? Ask for the asset at its new address.
+  const assets = ctx.env?.ASSETS;
+  if (assets) {
+    const there = await assets.fetch(new Request(new URL(moved, url).href, { method: "GET" }));
+    if (there.status !== 404) return redirect(moved + url.search);
+  }
+
+  const raw = joinParam(ctx.params.rel);
+  // The prefix itself and a bare collection were always landings, never documents.
+  if (!raw.replace(/\/+$/, "").includes("/")) return redirect(moved + url.search);
+  const rel = relFromLegacyPath(raw);
+  if (!rel) return new Response("Not found", { status: 404 });
+  return redirect(legacyRedirectTarget(site, rel));
 };

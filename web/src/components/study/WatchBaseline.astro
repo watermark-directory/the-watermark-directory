@@ -1,0 +1,114 @@
+---
+/**
+ * The Watch state's lower half (the missing-impact-study epic). A project-dependent chapter at
+ * a site with no disclosed project used to be two sentences and a nav — a dead end. It stays a
+ * Watch (nothing is screened, the verdict does not move), and below the panel it carries what
+ * the record ALREADY holds:
+ *
+ *  1. **The place baseline**, where one is defined for the chapter (#2419). It is the chapter's
+ *     own `baseline` block off the `impact-study` feed, the same block a site WITH a project
+ *     shows under its screen. This component used to compute an air baseline for itself, from
+ *     the `rsei` feed at render time; that read is gone, and a chapter with no baseline defined
+ *     gets no block. Nothing is borrowed from a neighbouring subject to fill it.
+ *  2. **The onward path** — the chapters in the same part this site can already answer — so the
+ *     page leads somewhere.
+ *
+ * Neither is in the chapter model: a Watch row carries no stats (`study.guardrails.test.ts`),
+ * and the baseline rides beside the model on the row, never inside it.
+ */
+import { withBase, withSite } from "@watermark/core/site";
+import { type StudyChapterDef, studyBaseline, studyToc } from "@watermark/core/study";
+import StudyBaselineSection from "./StudyBaselineSection.astro";
+import StudyStatusChip from "./StudyStatusChip.astro";
+
+interface Props {
+  def: StudyChapterDef;
+  slug: string;
+}
+const { def, slug } = Astro.props as Props;
+
+const baseline = studyBaseline(slug, def.id);
+
+// --- the onward path: same-part chapters this site can already answer -----------------------
+const answered = studyToc(slug)
+  .filter((p) => p.part.id === def.part)
+  .flatMap((p) => p.chapters)
+  .filter((ch) => ch.def.id !== def.id && (ch.status === "data" || ch.status === "partial"));
+---
+
+<p class="watch-action">
+  <a href={withSite("/submit")}>Know of a project proposed here? Submit the record →</a>
+</p>
+
+{baseline && <StudyBaselineSection baseline={baseline} slug={slug} chapterId={def.id} />}
+
+{
+  answered.length > 0 && (
+    <section class="watch-block">
+      <h2 class="watch-h2">What this study can already answer here</h2>
+      <ul class="watch-onward">
+        {answered.map((ch) => (
+          <li>
+            <a class="watch-onward-link" href={withBase(ch.href)}>
+              <span class="watch-onward-num">{String(ch.num).padStart(2, "0")}</span>
+              <span class="watch-onward-title">{ch.def.title}</span>
+              <StudyStatusChip status={ch.status} reasons={ch.reasons} compact />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .watch-action {
+    font-size: var(--fs-sm-rel);
+    margin: 0.9rem 0 0;
+  }
+  .watch-action a {
+    color: var(--bosc-forest);
+    font-weight: 600;
+  }
+  .watch-block {
+    border-top: 1px solid var(--bosc-rule);
+    margin-top: 1.8rem;
+    padding-top: 0.9rem;
+  }
+  .watch-h2 {
+    font-size: var(--fs-lg-rel);
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    margin: 0 0 0.6rem;
+  }
+  .watch-onward {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .watch-onward li {
+    border-bottom: 1px solid var(--bosc-rule);
+  }
+  .watch-onward-link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    padding: 10px 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  .watch-onward-num {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-faint);
+  }
+  .watch-onward-title {
+    flex: 1 1 12rem;
+    font-weight: 600;
+  }
+  .watch-onward-link:hover .watch-onward-title {
+    color: var(--bosc-forest);
+    text-decoration: underline;
+  }
+</style>

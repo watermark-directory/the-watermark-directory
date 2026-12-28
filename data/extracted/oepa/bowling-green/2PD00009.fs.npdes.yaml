@@ -209,7 +209,7 @@ permit:
   instream_conditions:
     citation: 'Fact Sheet 2PD00009, Page 30 of 35, "Table 12. Instream Conditions and Discharger Flow"'
     tag: '[verified]'
-    basis: USGS Gage #04195500, 1951-97, adjusted for drainage area
+    basis: 'USGS Gage #04195500, 1951-97, adjusted for drainage area'
     basis_footnote: >-
       "*Flow data from Low-Flow Characteristics of Stream in Ohio through Water Year 1997 and
       adjusted for drainage area"

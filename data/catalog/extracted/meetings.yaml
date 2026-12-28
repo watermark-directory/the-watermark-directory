@@ -19,7 +19,13 @@ storage:
   media_type: application/x-yaml
   lfs: false
 refresh:
-  cadence: on-demand
+  # On a clock since #2420. The one site holding a copy is Lima, whose council's schedule the
+  # committed roster prints verbatim: "1st & 4th Monday, 7:00 PM"
+  # (data/reference/subdivisions/subdivisions.yaml). A site whose roster prints no schedule should
+  # not inherit this clock without one. A body that meets at least monthly publishes at least
+  # monthly, so `monthly` is the slowest clock its own schedule allows. `last_refreshed` is the
+  # download manifest's own `meta.generated_at`.
+  cadence: monthly
   last_refreshed: '2026-06-08'
 provenance: connector
 tags:

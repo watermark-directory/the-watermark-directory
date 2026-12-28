@@ -42,6 +42,7 @@ from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
 from watermark.sites import SiteProfile, active_profile
 from watermark.states import state_name, state_puc
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -158,6 +159,16 @@ def _serving_utility(
         if prof.serving_utility_source == "document"
         else "identified from the EIA-861 service-territory file"
     )
+    benchmark = prof.serving_utility_is_county_benchmark
+    # A county benchmark is a denominator, not an identification of who serves the campus: the
+    # value says so where it is read, and the note says what every downstream share is against.
+    subject = (
+        f"The county-benchmark utility ({utility_name}) is {grounding} — it is NOT the "
+        "campus's retail utility (see the utility citation), so every figure struck against it "
+        "is a share of the county benchmark"
+        if benchmark
+        else f"Serving utility is {grounding}"
+    )
     rto_clause = (
         f"RTO={ba.rto_name} is authoritative"
         if ba.confirmed
@@ -165,7 +176,7 @@ def _serving_utility(
     )
     return ServingUtility(
         utility=CitedFact(
-            value=utility_name,
+            value=f"{utility_name} (county benchmark)" if benchmark else utility_name,
             source=prof.serving_utility_source,
             citation=prof.serving_utility_citation,
             confidence="high",
@@ -194,19 +205,42 @@ def _serving_utility(
             citation=reg_citation,
             confidence="high",
         ),
-        note=(
-            (
-                f"Serving utility is {grounding}; {rto_clause}. The retail "
-                f"service area is the utility's own ({reg_short}), not a PUC-certified IOU "
-                f"territory; it is confirmed against the EIA-861 service-territory file (#94)."
-            )
-            if is_public
-            else (
-                f"Serving utility is {grounding}; {rto_clause}. The retail "
-                f"service-territory boundary is formally confirmed against the EIA-861 territory "
-                f"file / {reg_short} map (#94)."
-            )
-        ),
+        note=f"{subject}; {rto_clause}. {_boundary_clause(prof, reg_short, is_public, benchmark)}",
+        county_benchmark=benchmark,
+    )
+
+
+def _boundary_clause(prof: SiteProfile, reg_short: str, is_public: bool, benchmark: bool) -> str:
+    """What the record says about WHERE the utility's boundary runs (#94, #2387 review).
+
+    A formal confirmation is claimed only when the profile records the check
+    (``serving_utility_territory_check``); otherwise the utility is identified — from the
+    county-grained EIA-861 file, a Census centroid or a city page — and the boundary is stated as
+    still to be confirmed. A county benchmark is never the campus's utility, so it says that.
+    """
+    check = prof.serving_utility_territory_check.strip()
+    if benchmark:
+        return (
+            f"The campus's own retail utility can be confirmed only against the {reg_short} "
+            f"service-territory map (#94), not this county-grained EIA-861 file."
+        )
+    area = (
+        f"The retail service area is the utility's own ({reg_short}), not a PUC-certified IOU "
+        f"territory; "
+        if is_public
+        else "The retail service-territory boundary "
+    )
+    if check:
+        return f"{area}{'it ' if is_public else ''}is formally confirmed: {check} (#94)."
+    against = (
+        "the EIA-861 service-territory file"
+        if is_public
+        else f"the EIA-861 territory file / {reg_short} map"
+    )
+    return (
+        f"{area}{'its boundary ' if is_public else ''}is NOT yet confirmed: no boundary check is "
+        f"recorded for this site (the utility is identified, not checked), so the site's place "
+        f"in the territory remains to be confirmed against {against} (#94)."
     )
 
 
@@ -395,8 +429,16 @@ def derive_grid_profile(*, settings: Settings | None = None) -> GridProfile:
             share_of_utility_pct=ProvenancedValue.derived(
                 round(_share(utility_retail.value, of="utility retail (EIA-861)"), 2),
                 "percent",
-                citation=f"campus {consumption_gwh:.0f} GWh / {utility_profile.utility} "
-                f"{utility_retail.value:,.0f} GWh (EIA-861 {vintages.utility} per-utility)",
+                citation=(
+                    f"campus {consumption_gwh:.0f} GWh / {utility_profile.utility} "
+                    f"{utility_retail.value:,.0f} GWh (EIA-861 {vintages.utility} per-utility)"
+                    + (
+                        " — share of the county-benchmark utility's retail sales, not of the "
+                        "campus's own retail utility"
+                        if prof.serving_utility_is_county_benchmark
+                        else ""
+                    )
+                ),
             ),
             share_of_ba_pct=ProvenancedValue.derived(
                 round(_share(ba_load.value, of="BA annual load (EIA-930)"), 3),
@@ -430,19 +472,35 @@ def derive_grid_profile(*, settings: Settings | None = None) -> GridProfile:
         if vintages is not None
         else ""
     )
+    # What part of the campus the load covers. The pages print the MW beside this note, and a full
+    # permitted build-out read as today's draw is the misreading it is here to stop (#1450).
+    campus = prof.campus
+    scope_note = (
+        f" What the campus load covers: {campus.load_scope}."
+        if campus is not None and campus.load_scope
+        else ""
+    )
     note = (
         f"Grid foundation layer (#94). The state, {utility_profile.utility}, and {ba_code} "
         f"denominators are now all connector-sourced — {state_label} retail from EIA (shared with "
         f"#91), per-utility retail from the EIA-861 file, and {ba_code} annual demand from EIA-930. "
-        "The campus is a single load equal to a material fraction of its serving utility's entire "
-        f"retail sales.{vintage_note}"
+        + (
+            "The campus is expressed against the county-benchmark utility's entire retail sales: "
+            f"{utility_profile.utility} is the county's EIA-861 benchmark, not the campus's own "
+            "retail utility, so the utility share is a sense of scale, not a share of the "
+            f"campus's supplier.{vintage_note}{scope_note}"
+            if prof.serving_utility_is_county_benchmark
+            else "The campus is a single load equal to a material fraction of its serving "
+            f"utility's entire retail sales.{vintage_note}{scope_note}"
+        )
         if load_share is not None
         else (
             "Grid foundation layer (#94): per-site grid backdrop only. This site has no "
-            "documented data-center facility, so there is no campus load to express as a "
-            "share — the utility/BA/state denominators are real connector-sourced data, but "
-            "the campus load share awaits the site's facility disclosure (the data-center "
-            "dimension onboarding does not capture)."
+            "disclosed campus load (no SiteFacility with an IT load on its profile), so there "
+            "is no load to express as a share. That is not a finding that no campus exists — "
+            "the site's register may document one whose load is undisclosed. The utility/BA/"
+            "state denominators are real connector-sourced data; the campus load share awaits "
+            "a disclosed load."
         )
     )
     return GridProfile(
@@ -488,7 +546,7 @@ def load_grid_profile(settings: Settings | None = None) -> GridProfile | None:
     path = settings.data_dir / active_profile(settings).grid_relpath
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     return GridProfile.model_validate(data)

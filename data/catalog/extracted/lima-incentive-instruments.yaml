@@ -1,0 +1,46 @@
+id: lima-incentive-instruments
+title: Lima — Project BOSC incentive and development instruments (the register)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    A register over instruments this corpus already holds, plus two school-board records fetched
+    2026-12-23. HELD ALREADY: the executed Allen County CRA No. 1 Agreement with Bistrozzi LLC and
+    Res. #548-25, the school-district notice resolution #494-25 and its notice letters (Allen
+    County public-records production of 2026-06-05, data/documents/legal/prr-mandamus/), and the
+    executed Roadwork Development Agreement with the Port Authority's board minutes
+    (data/documents/aedg/PRR-01-bundle.ocr.pdf). The register quotes their reviewed extractions
+    and re-keys nothing. NEW: the Apollo Career Center Board of Education records of proceedings
+    for 2025-05-19 and 2025-06-23, from the district's WordPress uploads
+    (data/documents/lima/apollo-career-center/filename-map.yaml), read from their text layers as a
+    dated negative. One row of the committed Ohio Department of Development grants export is
+    cited as a lead.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:lima
+storage:
+- relpath: extracted/lima/incentive-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- incentive-package
+- cra
+- tax-abatement
+- school-compensation
+- roadwork
+- development-agreement
+- project-bosc
+- bistrozzi
+- allen-county
+- lima
+notes: >-
+  The per-site register the impact study's fiscal chapter reads. Two instruments are held
+  executed (the 75% / 15-year-per-building CRA agreement and the $14,500,000 roadwork agreement);
+  the Elida school compensation agreement is not held, and the only figure for it is a proposed
+  $250,000 a year in the Port Authority's minutes. No document held states what the exemption
+  costs. Regenerate by re-reading the cited extractions and sources; nothing here is
+  machine-derived.

@@ -34,6 +34,7 @@ from watermark.air.aermod.ambient import local_m_to_lonlat
 from watermark.air.aermod.model import AermodSource, ReceptorGrid
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -273,7 +274,7 @@ def load_screening_terrain(
         raise TerrainMismatchError(
             f"{aermap_dir} has no {MANIFEST}: stage it with `watermark air aermap --screening`"
         )
-    doc = cast("dict[str, Any]", yaml.safe_load(manifest_path.read_text(encoding="utf-8")))
+    doc = cast("dict[str, Any]", safe_load(manifest_path.read_text(encoding="utf-8")))
     meta = doc.get("meta") or {}
     by_deck = {
         _key(float(p["deck_x"]), float(p["deck_y"])): (float(p["utm_x"]), float(p["utm_y"]))

@@ -13,7 +13,7 @@ import { reachAttenuationRows } from "~/lib/basin";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { RoutedHydrographNetwork } from "@watermark/core/feeds";
 import { isReferenceSite } from "@watermark/core/readiness";
-import { withBase } from "@watermark/core/site";
+import { siteHref } from "@watermark/core/site";
 
 // The water-flow view (#1235, epic #1237): the deck.gl FlowLayer island advecting GPU particles
 // down the real reach-network river centerlines, plus the always-rendered reach-attenuation table
@@ -33,7 +33,8 @@ const num = (v: number): string => v.toLocaleString("en-US", { maximumFractionDi
 const subject = isRef
   ? "the Ottawa River loop through Lima — its Muskingum–Cunge routed design-storm hydrograph"
   : `${site?.place}'s reach network`;
-const mapSrc = withBase("/feeds/flow.json");
+// This site's own flow feed — the network-root one was Lima's, whatever page fetched it.
+const mapSrc = siteHref(slug, "/feeds/flow.json");
 ---
 
 <Base title="Water flow" section="environment">

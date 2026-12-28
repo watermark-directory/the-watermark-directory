@@ -5,13 +5,23 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-09-16T13:59:47+00:00'
+  generated_at: '2026-12-23T17:26:32+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 54
-    bytes: 246904152
-    distinct_addresses: 52
+    artifacts: 56
+    bytes: 247559260
+    distinct_addresses: 54
 artifacts:
+- rel: documents/lima/apollo-career-center/PROCEEDS-051925.pdf
+  sha256: 3a0ff00f539afa84ebbd728ec5bae84c3ca4a284fc2d5ca9e324b58e52ce10f1
+  bytes: 360504
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lima/apollo-career-center/PROCEEDS-062325.pdf
+  sha256: 4a76f0cb6e494585409b6e5876a4f2455e9b0521de826c03bf835c4190a81f5c
+  bytes: 294604
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/lima/council/Meetings359Agenda_20260910134040666.pdf
   sha256: ea6c69b35eb72be2ab3fea5dbc9e85fa0b524d24749c1f6a395e8e4165c70f6e
   bytes: 277068

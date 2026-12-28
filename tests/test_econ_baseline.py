@@ -41,9 +41,11 @@ def test_qcew_connector_offline(econ_settings: Settings) -> None:
     # Manufacturing is a real, dominant, export-oriented sector here.
     mfg = next(s for s in ie.sectors if s.naics == "31-33")
     assert mfg.location_quotient is not None and mfg.location_quotient.value > 1.5
-    # Sectors are ranked by employment.
-    emps = [s.annual_avg_employment.value for s in ie.sectors]
+    # Disclosed sectors are ranked by employment; suppressed ones trail, unranked.
+    emps = [s.annual_avg_employment.value for s in ie.sectors if s.annual_avg_employment]
     assert emps == sorted(emps, reverse=True)
+    flags = [s.suppressed for s in ie.sectors]
+    assert flags == sorted(flags)  # every suppressed sector sits after every disclosed one
 
 
 def test_qcew_surfaces_wages(econ_settings: Settings) -> None:
@@ -62,7 +64,7 @@ def test_qcew_surfaces_wages(econ_settings: Settings) -> None:
     # (QCEW can report a nonzero avg pay on an emp-0 "Unclassified" slice — "$X pay, 0 jobs").
     for s in ie.sectors:
         assert s.avg_annual_pay is None or s.avg_annual_pay.value > 0
-        if s.annual_avg_employment.value == 0:
+        if s.annual_avg_employment is None or s.annual_avg_employment.value == 0:
             assert s.avg_annual_pay is None and s.avg_weekly_wage is None
 
 
@@ -110,7 +112,7 @@ def test_qcew_sets_asof_to_data_year(econ_settings: Settings) -> None:
     assert ie.avg_annual_pay is not None and ie.avg_annual_pay.asof == "2023"
     # Every sector value (employment, establishments, LQ) is tagged, not just the total.
     for s in ie.sectors:
-        assert s.annual_avg_employment.asof == "2023"
+        assert s.annual_avg_employment is None or s.annual_avg_employment.asof == "2023"
         assert s.establishments is None or s.establishments.asof == "2023"
         assert s.location_quotient is None or s.location_quotient.asof == "2023"
 
@@ -314,14 +316,16 @@ def test_qcew_surfaces_government_ownership_and_reconciles(econ_settings: Settin
     assert [g.ownership for g in ie.government] == ["1", "2", "3"]  # federal leads
     fed = ie.government[0]
     assert fed.ownership_name == "Federal Government"
+    assert fed.annual_avg_employment is not None
     assert fed.annual_avg_employment.value > 0 and fed.annual_avg_employment.verified
     assert fed.annual_avg_employment.asof == "2023"  # data year carried for staleness (#1107)
     assert fed.avg_annual_pay is not None and fed.avg_annual_pay.value > 0
     assert fed.location_quotient is not None  # government carries an LQ too
     # total (all ownerships) ≈ Σ private sectors + Σ government — the reconciliation the private
     # mix alone leaves open (the small residual is unclassified/suppressed private employment).
-    sec = sum(s.annual_avg_employment.value for s in ie.sectors)
-    gov = sum(g.annual_avg_employment.value for g in ie.government)
+    # (Suppressed sectors carry no employment, so ``sec`` is the disclosed floor.)
+    sec = sum(s.annual_avg_employment.value for s in ie.sectors if s.annual_avg_employment)
+    gov = sum(g.annual_avg_employment.value for g in ie.government if g.annual_avg_employment)
     total = ie.total_employment.value
     assert abs(total - (sec + gov)) / total < 0.02
     # Government is the bulk of what the private-only mix omits from the total.
@@ -343,8 +347,76 @@ def test_qcew_omits_pay_for_zero_employment_government_slice() -> None:
 
     with patch.object(qcew, "cached_get", lambda *a, **k: reduced):
         ie = fetch_county_industries(year=2023, fips="39003", settings=settings)
-    assert ie.government[0].annual_avg_employment.value == 0
+    emp = ie.government[0].annual_avg_employment
+    assert emp is not None and emp.value == 0  # a disclosed zero is a measurement, kept
     assert ie.government[0].avg_annual_pay is None  # "$83k pay, 0 jobs" would read as real
+
+
+_SUPPRESSED_CSV = (
+    "own_code,agglvl_code,industry_code,disclosure_code,annual_avg_emplvl,annual_avg_estabs,"
+    "avg_annual_pay,annual_avg_wkly_wage,lq_disclosure_code,lq_annual_avg_emplvl\n"
+    "0,70,10,,10588,598,63815,1227,,1.00\n"
+    "5,74,31-33,,893,34,47037,905,,1.03\n"
+    "5,74,11,N,0,8,0,0,N,0\n"  # BLS-withheld: the zeros are placeholders, not measurements
+    "5,74,23,,537,42,76637,1474,N,0\n"  # employment disclosed, LQ alone withheld
+    "1,71,10,N,0,6,0,0,N,0\n"  # a withheld government slice
+)
+
+
+def test_reduce_csv_drops_disclosure_suppressed_figures() -> None:
+    """A ``disclosure_code = N`` row is suppressed: QCEW writes ``0`` into its employment, wage
+    and LQ cells, and the reducer nulls them rather than reading the placeholders as numbers
+    (found in review of #2248). Establishments are still published and survive; a withheld LQ
+    (``lq_disclosure_code = N``) is dropped on its own."""
+    reduced = _reduce_csv(_SUPPRESSED_CSV)
+    by_naics = {s["naics"]: s for s in reduced["sectors"]}
+    ag = by_naics["11"]
+    assert ag["suppressed"] is True
+    assert ag["emp"] is None and ag["pay"] is None and ag["wkly"] is None and ag["lq"] is None
+    assert ag["estabs"] == 8.0
+    con = by_naics["23"]
+    assert con["suppressed"] is False and con["emp"] == 537.0 and con["lq"] is None
+    assert reduced["government"][0]["suppressed"] is True
+    assert reduced["total"]["suppressed"] is False and reduced["total"]["emp"] == 10588.0
+
+
+def test_qcew_publishes_suppressed_sector_as_not_disclosed_not_zero() -> None:
+    """End to end: a suppressed sector reaches the model as ``suppressed`` with establishments
+    only — never "0 jobs, LQ 0.0" with connector provenance — and ranks after every disclosed
+    sector. The same holds for a suppressed government slice."""
+    from unittest.mock import patch
+
+    from watermark.economics.connectors import qcew
+
+    reduced = _reduce_csv(_SUPPRESSED_CSV)
+    settings = Settings(data_dir=REPO_ROOT / "data")
+    with patch.object(qcew, "cached_get", lambda *a, **k: reduced):
+        ie = fetch_county_industries(year=2024, fips="39131", settings=settings)
+    assert [s.naics for s in ie.sectors] == ["31-33", "23", "11"]
+    ag = ie.sectors[-1]
+    assert ag.suppressed and ag.annual_avg_employment is None
+    assert ag.avg_annual_pay is None and ag.location_quotient is None
+    assert ag.establishments is not None and ag.establishments.value == 8.0
+    assert ie.sectors[1].location_quotient is None  # LQ withheld on its own
+    fed = ie.government[0]
+    assert fed.suppressed and fed.annual_avg_employment is None
+
+
+def test_suppressed_slice_cannot_carry_a_withheld_figure() -> None:
+    """The model refuses both failure directions: a suppressed slice carrying an employment
+    (or pay / LQ) figure, and a disclosed slice with no employment at all."""
+    from pydantic import ValidationError
+
+    from watermark.economics.model import SectorEmployment
+    from watermark.hydrology.model import ProvenancedValue
+
+    zero = ProvenancedValue.from_connector(0.0, "jobs", citation="BLS QCEW")
+    with pytest.raises(ValidationError, match="suppressed"):
+        SectorEmployment(naics="11", sector_name="Ag", suppressed=True, annual_avg_employment=zero)
+    with pytest.raises(ValidationError, match="disclosed"):
+        SectorEmployment(naics="11", sector_name="Ag")
+    ok = SectorEmployment(naics="11", sector_name="Ag", suppressed=True)
+    assert ok.annual_avg_employment is None
 
 
 def test_build_baseline_promotes_unit_caveat_out_of_prose(econ_settings: Settings) -> None:

@@ -15,11 +15,15 @@ into the entity graph and the `entities` / `relationships` feeds.
 
 ## Route
 
-The pinned acquisition route and the operator runbook are #1951. Scripted clients get
-**HTTP 403** from `businesssearch.ohiosos.gov`, and `businesssearch.ohiosos.com` no longer
-resolves. That makes the search a verified negative **route**, not a verified absence. A
-registration nobody could search for is *unsearched*, never *missing*. The network-wide list
-of entities awaiting a pull is #1953.
+The route and the operator runbook are [`docs/sos-runbook.md`](../../../docs/sos-runbook.md)
+(#1951). Scripted clients get **HTTP 403** from `businesssearch.ohiosos.gov`, and
+`businesssearch.ohiosos.com` no longer resolves. That makes the search a verified negative
+**route**, not a verified absence. A registration nobody could search for is *unsearched*, never
+*missing*. A person in a browser gets through, so every pull is a hand session.
+
+Every entity awaiting a pull is listed in [`pull-manifest.yaml`](pull-manifest.yaml) (#1953);
+`watermark documents sos-manifest` counts them, and `--check` fails on an unresolved SOS line
+anywhere in the record that the manifest does not cite.
 
 ## Layout — the site subdirectory is the attribution
 
@@ -57,8 +61,14 @@ are already scoped correctly:
 
 | Where | What | Scope |
 |---|---|---|
-| `permits/bistrozzi-permits/sos-<entity>-<filing-date>.pdf` | Lima's three Bistrozzi-site LLC filings (Tilted Gate, Magenta Capital, Bistrozzi Addition) | Lima (reference build) |
+| `permits/bistrozzi-permits/sos-<entity>-<filing-date>.pdf` | The three LLC filings received with the Lima pull (Tilted Gate, Magenta Capital, Bistrozzi Addition) | Magenta Capital and Bistrozzi Addition: Lima (reference build). **Tilted Gate: Portsmouth** |
 | `legal/web-vendor-audit/vendor-records/<vendor>-sos-*.pdf` | Allen County web-vendor corporate records | Lima (reference build) |
+
+Tilted Gate LLC is Portsmouth's campus holder (Project Dazzler), not a Lima entity, so its
+registration is read as Portsmouth's record and not Lima's. The PDF stays where it was received.
+The extraction's exact path, `permits/sos-tilted-gate-llc-2025-09-29.sos.yaml`, is listed in
+Portsmouth's `corpus_relpaths`, which also takes it out of Lima's whole-tree scope. Lima's
+register still names Tilted Gate as a sibling shell; that is a cross-citation, not a share.
 
 Every **new** pull lands here under `sos/<slug>/`, Lima's included (`sos/lima/`). Lima reads
 the whole tree minus its peers' prefixes, so `sos/lima/` reaches Lima exactly as the legacy

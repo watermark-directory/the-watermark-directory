@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { hasFeed, loadFeed } from "./bundle";
 import { LEGAL, scopedLegal } from "./legal";
-import { RECORD_FACETS, type RecordFacet, facetAvailable, facetStatus, sectionStatus } from "./readiness";
+import {
+  FACETS_NOT_ON_REFERENCE,
+  RECORD_FACETS,
+  type RecordFacet,
+  facetAvailable,
+  facetStatus,
+  sectionStatus,
+} from "./readiness";
 import { referenceContentKey } from "./reference";
 import { SITES } from "./sites";
 
@@ -42,6 +49,8 @@ function contentKey(slug: string, facet: RecordFacet): string {
       // their pages said. `referenceContentKey` is what actually renders — each README's declared
       // prose scope, the site's OWN resolved file paths, and its instance note.
       return referenceContentKey(slug);
+    case "commitments":
+      return feed("commitments");
   }
 }
 
@@ -93,7 +102,7 @@ describe("the record-facet declaration", () => {
  * collision that is understood but not yet fixed, and emptying it was the acceptance bar for the
  * one entry it ever held (#1905).
  *
- * That entry was `/site/reference/ — urbana and troy-piqua serve identical content`. Every
+ * That entry was `/record/reference/ — urbana and troy-piqua serve identical content`. Every
  * published dataset's README was written about **Allen County, OH (FIPS 39003)** while the
  * DATASETS behind them were genuinely per-site (`rsei-inventory` / `economics-baseline` are
  * `slug-scoped` — each site materializes its own title and its own county's data). The scoping was
@@ -122,15 +131,24 @@ describe("no two sites serve the same content at the same facet route", () => {
     // Re-run the check with the read the page used to do (the whole curated set for every site,
     // regardless of whose corpus it came from). Every peer pair collides, which is the failure the
     // assertion above is now standing guard over — not a property that happens to hold today.
-    const preFix = collisionsAt("/site/legal/", () => JSON.stringify(LEGAL.map((d) => d.slug)));
+    const preFix = collisionsAt("/record/legal/", () => JSON.stringify(LEGAL.map((d) => d.slug)));
     expect(preFix.length).toBe(SELECTABLE.length - 1);
-    expect(preFix[0]).toContain("/site/legal/");
+    expect(preFix[0]).toContain("/record/legal/");
   });
 });
 
 describe("facet gating on the committed bundles", () => {
-  it("opens every facet on the reference build", () => {
-    for (const facet of FACETS) expect(facetStatus("lima", facet)).toBe("available");
+  it("opens every facet on the reference build, but for the ones declared not yet there", () => {
+    for (const facet of FACETS) {
+      const want = FACETS_NOT_ON_REFERENCE.has(facet) ? "locked" : "available";
+      expect(facetStatus("lima", facet), facet).toBe(want);
+    }
+  });
+
+  it("opens the commitments facet only where a ledger is committed (#2421)", () => {
+    expect(facetAvailable("fort-wayne", "commitments")).toBe(true);
+    expect(facetAvailable("lima", "commitments")).toBe(true);
+    expect(facetAvailable("urbana", "commitments")).toBe(false);
   });
 
   it("locks legal on the peers that were serving Lima's filings", () => {

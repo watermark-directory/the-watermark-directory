@@ -16,6 +16,7 @@ import { PROTOCOL_VERSION, dispatch } from "@watermark/functions/api/_lib/mcpDis
 import { _resetAskEmbeddingsCache } from "@watermark/functions/api/_lib/askEmbeddingsLoad";
 import { _resetAskIndexCache } from "@watermark/functions/api/_lib/askIndexLoad";
 import { _resetDocVersionsCache } from "@watermark/functions/api/_lib/docVersionsLoad";
+import { _resetMcpSitesCache } from "@watermark/functions/api/_lib/mcpSite";
 import { getSession } from "@watermark/functions/api/_lib/mcpSession";
 import { _resetPassagesCache } from "@watermark/functions/api/_lib/passagesLoad";
 import type { AskUnit } from "@watermark/functions/api/_lib/retrieval";
@@ -97,7 +98,7 @@ const UNITS: AskUnit[] = [
     id: "records:oepa/permit.npdes.yaml",
     feed: "records",
     title: "NPDES permit — effluent limits",
-    url: "/network/lima/site/records/permit/",
+    url: "/network/lima/record/records/permit/",
     text: "the NPDES permit sets effluent limits for total phosphorus discharge from the facility",
     source: "data/documents/oepa/permit.pdf",
     page: 3,
@@ -266,6 +267,11 @@ function feedRoute(name: string, data: unknown): FetchRoute {
 
 const ROUTES: FetchRoute[] = [
   { test: (url) => url.pathname === "/ask-index.json", respond: () => jsonResponse(200, UNITS) },
+  // A blank-site search_corpus spans every site this manifest lists; Lima's index is the root one.
+  {
+    test: (url) => url.pathname === "/mcp-sites.json",
+    respond: () => jsonResponse(200, { sites: ["lima"] }),
+  },
   feedRoute("passages", PASSAGES),
   feedRoute("timeline", TIMELINE),
   feedRoute("entities", ENTITIES),
@@ -280,6 +286,7 @@ function resetCaches(): void {
   _resetAskEmbeddingsCache();
   _resetPassagesCache();
   _resetDocVersionsCache();
+  _resetMcpSitesCache();
 }
 
 beforeEach(() => {

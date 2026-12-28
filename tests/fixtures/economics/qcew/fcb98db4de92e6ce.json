@@ -1,0 +1,233 @@
+{
+  "params": {
+    "connector": "qcew",
+    "year": 2018,
+    "area": "39003",
+    "agg": "a",
+    "reduce": 2
+  },
+  "fetched_at": "2026-12-17T18:21:06.357829+00:00",
+  "payload": {
+    "total": {
+      "suppressed": false,
+      "emp": 50828.0,
+      "estabs": 2489.0,
+      "pay": 45251.0,
+      "wkly": 870.0
+    },
+    "sectors": [
+      {
+        "naics": "11",
+        "suppressed": true,
+        "emp": null,
+        "estabs": 19.0,
+        "pay": null,
+        "wkly": null,
+        "lq": null
+      },
+      {
+        "naics": "21",
+        "suppressed": true,
+        "emp": null,
+        "estabs": 3.0,
+        "pay": null,
+        "wkly": null,
+        "lq": null
+      },
+      {
+        "naics": "22",
+        "suppressed": false,
+        "emp": 138.0,
+        "estabs": 4.0,
+        "pay": 87965.0,
+        "wkly": 1692.0,
+        "lq": 0.72
+      },
+      {
+        "naics": "23",
+        "suppressed": false,
+        "emp": 1968.0,
+        "estabs": 208.0,
+        "pay": 51822.0,
+        "wkly": 997.0,
+        "lq": 0.78
+      },
+      {
+        "naics": "31-33",
+        "suppressed": false,
+        "emp": 9159.0,
+        "estabs": 142.0,
+        "pay": 70991.0,
+        "wkly": 1365.0,
+        "lq": 2.08
+      },
+      {
+        "naics": "42",
+        "suppressed": false,
+        "emp": 2222.0,
+        "estabs": 134.0,
+        "pay": 52244.0,
+        "wkly": 1005.0,
+        "lq": 1.09
+      },
+      {
+        "naics": "44-45",
+        "suppressed": false,
+        "emp": 5785.0,
+        "estabs": 381.0,
+        "pay": 26515.0,
+        "wkly": 510.0,
+        "lq": 1.05
+      },
+      {
+        "naics": "48-49",
+        "suppressed": false,
+        "emp": 1394.0,
+        "estabs": 82.0,
+        "pay": 48823.0,
+        "wkly": 939.0,
+        "lq": 0.77
+      },
+      {
+        "naics": "51",
+        "suppressed": false,
+        "emp": 508.0,
+        "estabs": 35.0,
+        "pay": 39360.0,
+        "wkly": 757.0,
+        "lq": 0.52
+      },
+      {
+        "naics": "52",
+        "suppressed": false,
+        "emp": 962.0,
+        "estabs": 140.0,
+        "pay": 56748.0,
+        "wkly": 1091.0,
+        "lq": 0.46
+      },
+      {
+        "naics": "53",
+        "suppressed": false,
+        "emp": 328.0,
+        "estabs": 78.0,
+        "pay": 28553.0,
+        "wkly": 549.0,
+        "lq": 0.42
+      },
+      {
+        "naics": "54",
+        "suppressed": false,
+        "emp": 1197.0,
+        "estabs": 172.0,
+        "pay": 54332.0,
+        "wkly": 1045.0,
+        "lq": 0.37
+      },
+      {
+        "naics": "55",
+        "suppressed": false,
+        "emp": 306.0,
+        "estabs": 16.0,
+        "pay": 69986.0,
+        "wkly": 1346.0,
+        "lq": 0.37
+      },
+      {
+        "naics": "56",
+        "suppressed": false,
+        "emp": 2889.0,
+        "estabs": 140.0,
+        "pay": 38862.0,
+        "wkly": 747.0,
+        "lq": 0.9
+      },
+      {
+        "naics": "61",
+        "suppressed": false,
+        "emp": 1000.0,
+        "estabs": 24.0,
+        "pay": 33769.0,
+        "wkly": 649.0,
+        "lq": 0.99
+      },
+      {
+        "naics": "62",
+        "suppressed": false,
+        "emp": 10250.0,
+        "estabs": 314.0,
+        "pay": 46490.0,
+        "wkly": 894.0,
+        "lq": 1.49
+      },
+      {
+        "naics": "71",
+        "suppressed": false,
+        "emp": 457.0,
+        "estabs": 37.0,
+        "pay": 11945.0,
+        "wkly": 230.0,
+        "lq": 0.56
+      },
+      {
+        "naics": "72",
+        "suppressed": false,
+        "emp": 4585.0,
+        "estabs": 214.0,
+        "pay": 15385.0,
+        "wkly": 296.0,
+        "lq": 0.95
+      },
+      {
+        "naics": "81",
+        "suppressed": false,
+        "emp": 1659.0,
+        "estabs": 212.0,
+        "pay": 25763.0,
+        "wkly": 495.0,
+        "lq": 1.06
+      },
+      {
+        "naics": "99",
+        "suppressed": false,
+        "emp": 0.0,
+        "estabs": 1.0,
+        "pay": 184680.0,
+        "wkly": 3552.0,
+        "lq": 0.0
+      }
+    ],
+    "government": [
+      {
+        "own": "1",
+        "name": "Federal Government",
+        "suppressed": false,
+        "emp": 321.0,
+        "estabs": 15.0,
+        "pay": 68210.0,
+        "wkly": 1312.0,
+        "lq": 0.33
+      },
+      {
+        "own": "2",
+        "name": "State Government",
+        "suppressed": false,
+        "emp": 979.0,
+        "estabs": 16.0,
+        "pay": 62573.0,
+        "wkly": 1203.0,
+        "lq": 0.61
+      },
+      {
+        "own": "3",
+        "name": "Local Government",
+        "suppressed": false,
+        "emp": 4534.0,
+        "estabs": 105.0,
+        "pay": 43470.0,
+        "wkly": 836.0,
+        "lq": 0.92
+      }
+    ]
+  }
+}

@@ -15,7 +15,7 @@ const LIMA_SPINE: WalkChapterSpine[] = [
     anchor: "The deed chain + the Bistrozzi Delaware shell cluster",
     anchorRecordRels: [
       "recorder/202508130008300.deed.yaml",
-      "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml",
+      "permits/sos-magenta-capital-llc-2025-10-17.sos.yaml",
     ],
     live: true,
   },
@@ -42,7 +42,7 @@ const LIMA_SPINE: WalkChapterSpine[] = [
     step: 4,
     slug: "water",
     title: "What it does to the water",
-    skill: "Reading an NPDES permit · the 7Q10 low-flow screen",
+    skill: "Reading an NPDES permit · the drought low flow (7Q10)",
     anchor: "NPDES dilution + the cooling-draw screen",
     anchorRecordRels: ["oepa/oepa-2PH00006-american-ii-fact-sheet.npdes.yaml"],
     live: true,
@@ -100,7 +100,7 @@ describe("buildWalk", () => {
     });
     // A chapter with two anchored records contributes both.
     expect(built.anchors["recorder/202508130008300.deed.yaml"].slug).toBe("who");
-    expect(built.anchors["permits/sos-tilted-gate-llc-2025-09-29.sos.yaml"].slug).toBe("who");
+    expect(built.anchors["permits/sos-magenta-capital-llc-2025-10-17.sos.yaml"].slug).toBe("who");
   });
 });
 

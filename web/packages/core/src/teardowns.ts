@@ -17,7 +17,7 @@ import { withBase, withSite } from "./site";
 /**
  * The withholding stack — Ch. 5 anchor ("Why you had to dig for this"), the
  * close. Grounded in `data/extracted/legal/prr-mandamus/records-withholding-map.yaml`:
- * seven lawful-looking layers (R.C. 4582.58 shield, NDA §6(f) / RDA §9.13
+ * seven layers (R.C. 4582.58 shield, NDA §6(f) / RDA §9.13
  * developer-notice, CRA §22 indemnity, ORC 121.22(G)(8) closed sessions, the
  * withheld cost-benefit item 4, blank-figure production, the SWCD 149.433 /
  * 1333.61 branch). The clauses and statutes are [verified] from committed
@@ -78,7 +78,7 @@ export const OPACITY_TEARDOWN: TeardownRecord = {
     read: "The single analysis that would weigh the 75% / 15-year abatement against the public return was not produced. Items 5–15 came in a later batch; item 4 — the one that scores whether the deal pays — is the one still withheld. The deciding number is the one the record won't show.",
   },
   reveal: {
-    lead: "No single refusal hides this deal — a stack of seven lawful-looking layers does, from a statutory non-record shield to closed sessions to a production that returns the deciding figures ",
+    lead: "No single refusal accounts for what is missing — seven layers do, from a statutory non-record shield to closed sessions to a production that returns the deciding figures ",
     key: "blank or not at all",
     tail: ". Each layer stands on its own; the audit can call the whole an engineered system only as argument, not as record. And yet — read together, the thin record still reassembles the project. That reassembly is the point of the story.",
   },
@@ -86,7 +86,7 @@ export const OPACITY_TEARDOWN: TeardownRecord = {
     tag: "verified",
     sub: "clauses cited · the “system” is argument",
     verify: "Open the withholding map & PRR analysis",
-    verifyHref: withSite("/site/legal/"),
+    verifyHref: withSite("/record/legal/"),
     method: "How to read a statutory exemption",
     methodHref: withBase("/methodology"),
   },
@@ -95,7 +95,7 @@ export const OPACITY_TEARDOWN: TeardownRecord = {
     {
       kind: "legal",
       label: "the PRR production analysis",
-      href: withSite("/site/legal/"),
+      href: withSite("/record/legal/"),
     },
     { kind: "entity", label: "Cynthia Leis", href: withBase("/wiki/entities/") },
     {
@@ -143,7 +143,7 @@ export const DEED_TEARDOWN: TeardownRecord = {
     tag: "verified",
     sub: "recorded instrument",
     verify: "Open the deed · instrument 202508130008300",
-    verifyHref: withSite("/site/records/"),
+    verifyHref: withSite("/record/records/"),
     method: "How we read a deed",
     methodHref: withBase("/methodology"),
   },
@@ -174,53 +174,60 @@ export const DEED_TEARDOWN: TeardownRecord = {
 };
 
 /**
- * Delaware shell cluster — Ch. 1 anchor part 2. Grounded in the three Ohio SoS
- * foreign-LLC registrations in the corpus (`sos-tilted-gate-llc`,
- * `sos-magenta-capital-llc`, `sos-bistrozzi-addition-llc`): Tilted Gate and
- * Magenta share the same registered agent (CSC) AND organizer (Michael
- * Montfort); all are Delaware; Bistrozzi/Bistrozzi Addition tie in through Vorys
- * and the Wilmington PMB. The overlaps are SIGNALS of common-control plumbing —
- * the check is honestly tagged [inference], not a verdict on ownership.
+ * Delaware shell cluster — Ch. 1 anchor part 2. Grounded in the Ohio SoS
+ * foreign-LLC registrations in the corpus (`sos-magenta-capital-llc`,
+ * `sos-bistrozzi-addition-llc`, and `sos-tilted-gate-llc`): Magenta and Tilted
+ * Gate share the same registered agent (CSC) AND organizer (Michael Montfort);
+ * all are Delaware; Bistrozzi/Bistrozzi Addition tie in through Vorys and the
+ * Wilmington PMB. The overlaps are SIGNALS of common-control plumbing — the
+ * check is honestly tagged [inference], not a verdict on ownership.
+ *
+ * Anchored on MAGENTA's filing, not Tilted Gate's. Tilted Gate LLC holds the
+ * Scioto County campus, so its registration is read as the Portsmouth site's
+ * record and is no longer a row in this site's `records` feed: a `recordRel`
+ * pointing at it resolved to nothing here. Magenta's filing is this site's own
+ * and carries the same agent and organizer, so it is the one this teardown
+ * opens. Tilted Gate stays in the teardown as the cross-site sibling it is.
  */
 export const SHELL_TEARDOWN: TeardownRecord = {
   title: "Delaware shell cluster — SoS filings",
   docName: "Ohio Secretary of State · foreign-LLC registrations · 2025–2026",
   source: {
-    file: "sos-tilted-gate-llc-2025-09-29.pdf",
-    pages: "Form 617 · read with Magenta + Bistrozzi Addition",
+    file: "sos-magenta-capital-llc-2025-10-17.pdf",
+    pages: "Form 617 · read with Bistrozzi Addition + Tilted Gate",
     collection: "Ohio Secretary of State · foreign-LLC filings",
     kind: "State filings · text-native",
     badge: "SoS",
-    note: "Three public SoS registrations read together; committed as provenance and available on request.",
+    note: "Three public SoS registrations read together; committed as provenance and available on request. Tilted Gate's is filed with the Portsmouth site's record.",
   },
   extraction: [
     { label: "Bistrozzi LLC", value: "Delaware · Wilmington PMB" },
     { label: "Bistrozzi Addition LLC", value: "DE · CT Corp · Ziance" },
-    { label: "Tilted Gate LLC", value: "DE · CSC · Montfort" },
     { label: "Magenta Capital LLC", value: "DE · CSC · Montfort" },
-    { label: "Shared agent + organizer", value: "Tilted Gate = Magenta" },
+    { label: "Tilted Gate LLC (Scioto Co. campus)", value: "DE · CSC · Montfort" },
+    { label: "Shared agent + organizer", value: "Magenta = Tilted Gate" },
     { label: "Common counsel", value: "Vorys · Ziance / Tangeman" },
   ],
   reveal: {
-    lead: "Four Delaware LLCs orbit the project, and two of them — Tilted Gate and Magenta Capital — share both the ",
+    lead: "Three Delaware LLCs orbit the project, and one of them — Magenta Capital — has the ",
     key: "same agent and organizer",
-    tail: ". That is a signal of common-control plumbing, not proof of beneficial ownership: it shows coordination, and it marks exactly where to look next. The story's entity graph draws the overlaps so you can see them at once.",
+    tail: " as Tilted Gate LLC, which holds a second campus in Scioto County. That is a signal of common-control plumbing, not proof of beneficial ownership: it shows coordination, and it marks exactly where to look next. The story's entity graph draws this site's side of the overlap.",
   },
   check: {
     tag: "inference",
     sub: "signals, not a verdict",
     verify: "Open the SoS filings",
-    verifyHref: withSite("/site/records/"),
+    verifyHref: withSite("/record/records/"),
     method: "Signals vs. verdicts",
     methodHref: withBase("/methodology"),
   },
   connect: [
-    { kind: "entity", label: "Tilted Gate LLC", href: withBase("/wiki/entities/") },
+    { kind: "entity", label: "Magenta Capital LLC", href: withBase("/wiki/entities/") },
     { kind: "entity", label: "Michael Montfort", href: withBase("/wiki/entities/") },
     { kind: "concept", label: "[[common-control-plumbing]]", href: withBase("/wiki/concepts/") },
     { kind: "graph", label: "the cluster", href: withBase("/wiki/graph") },
   ],
-  recordRel: "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml",
+  recordRel: "permits/sos-magenta-capital-llc-2025-10-17.sos.yaml",
 };
 
 /** Tetra Tech Opinion of Probable Cost — Ch. 4 anchor ("What it costs the public"). */
@@ -277,7 +284,7 @@ export const OPC_TEARDOWN: TeardownRecord = {
     tag: "verified",
     sub: "totals",
     verify: "Open exhibit · pp. 317–328",
-    verifyHref: withSite("/site/records/"),
+    verifyHref: withSite("/record/records/"),
     method: "Read the extraction method",
     methodHref: withBase("/methodology"),
   },
@@ -361,7 +368,7 @@ export const AIR_TEARDOWN: TeardownRecord = {
     tag: "open",
     sub: "per-engine ekW · trade secret",
     verify: "Open the permit · eDoc 4132514",
-    verifyHref: withSite("/site/records/"),
+    verifyHref: withSite("/record/records/"),
     method: "How a CBI redaction works",
     methodHref: withBase("/methodology"),
   },
@@ -400,7 +407,7 @@ export const AIR_TEARDOWN: TeardownRecord = {
  * [inference], NOT as a record read.
  */
 export const NPDES_TEARDOWN: TeardownRecord = {
-  title: "NPDES fact sheet — the 7Q10 screen",
+  title: "NPDES fact sheet: the drought low flow (7Q10)",
   docName: "Ohio EPA · American II WWTP · permit 2PH00006 (Dug Run)",
   source: {
     file: "2PH00006 — American II fact sheet",
@@ -412,12 +419,12 @@ export const NPDES_TEARDOWN: TeardownRecord = {
   },
   extraction: [
     { label: "Receiving water", value: "Dug Run · impaired" },
-    { label: "7Q10 design low flow", value: "0.78 cfs" },
-    { label: "1Q10 (driest week)", value: "0.6 cfs" },
+    { label: "Drought low flow (7Q10)", value: "0.78 cfs" },
+    { label: "1Q10 (lowest single day)", value: "0.6 cfs" },
     { label: "Summer 30Q10", value: "0.96 cfs" },
     { label: "Stated acute dilution", value: "1.3 : 1" },
-    { label: "Ottawa mainstem 7Q10", value: "0.2 cfs" },
-    { label: "Ottawa 1Q10 (driest week)", value: "0 cfs · nearly dry", warn: true },
+    { label: "Ottawa mainstem drought low flow", value: "0.2 cfs" },
+    { label: "Ottawa 1Q10 (lowest single day)", value: "0 cfs · nearly dry", warn: true },
   ],
   reveal: {
     lead: "Ohio EPA sizes every discharge against the stream's design low flow — and the Ottawa this project discharges into runs at just ",
@@ -426,10 +433,10 @@ export const NPDES_TEARDOWN: TeardownRecord = {
   },
   check: {
     tag: "verified",
-    sub: "fact-sheet 7Q10",
+    sub: "fact-sheet low flow",
     verify: "Open the fact sheet · permit 2PH00006",
-    verifyHref: withSite("/site/records/"),
-    method: "How the 7Q10 screen works",
+    verifyHref: withSite("/record/records/"),
+    method: "How the low-flow screen works",
     methodHref: withBase("/docs/hydrology"),
   },
   connect: [
@@ -478,7 +485,7 @@ export const RDA_TEARDOWN: TeardownRecord = {
     tag: "verified",
     sub: "executed text",
     verify: "Open RDA · §5.5, §9.13, §9.17",
-    verifyHref: withSite("/site/legal/"),
+    verifyHref: withSite("/record/legal/"),
     method: "Read the clause analysis",
     methodHref: withBase("/docs/economics"),
   },
@@ -564,7 +571,7 @@ export const ASSEMBLY_TEARDOWN: TeardownRecord = {
     tag: "verified",
     sub: "options + assignment dates",
     verify: "Open the deeds & land records",
-    verifyHref: withSite("/site/records/"),
+    verifyHref: withSite("/record/records/"),
     method: "How an option-to-assignment chain works",
     methodHref: withBase("/methodology"),
   },

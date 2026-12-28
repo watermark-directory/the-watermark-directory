@@ -37,8 +37,8 @@ import { type Prior, type UncertainOutcome, outcomeBand, sample, summarize } fro
  * platform's arithmetic, and {@link ratingBasis} says how firmly the per-engine rating under it
  * is grounded. Lima is `cited` + `draft_only` — the corpus states `~313 MW` (hence
  * {@link approximate}) and the rating behind it survives only on the draft the issued permit
- * redacts. Fort Wayne is `derived` + `derived` — 34 engines are a verbatim disclosure, but the
- * permit states heat input rather than an electrical rating, so both the rating and the total
+ * redacts. Fort Wayne is `derived` + `derived` — 174 engines are a verbatim disclosure, but the
+ * permit states engine output rather than an electrical rating, so both the rating and the total
  * resting on it are inferences and must never render as `[verified]`.
  */
 export interface BackupRecord {

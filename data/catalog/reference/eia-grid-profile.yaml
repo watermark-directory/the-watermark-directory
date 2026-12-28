@@ -40,6 +40,14 @@ notes: >-
   Michigan Power / Indiana; the Miami-basin sites WPAFB/Xenia = Dayton Power & Light / AES Ohio,
   #4922, PJM DAY zone). Fort Wayne's load_share is now populated from the IDEM-air-permit power
   basis (#360); a site with no documented facility carries the grid backdrop without a load share.
+  BOUNDARY WORDING (#2387): the serving-utility note claims the territory boundary "is formally
+  confirmed" only where the profile records the check (`SiteProfile.serving_utility_territory_check`,
+  e.g. a PUCO certified-territory map read) and names it. A utility identified from the
+  county-grained EIA-861 file, a Census centroid or a city page says the boundary is NOT yet
+  confirmed.
+  LOAD SCOPE (#1450): where a profile records which part of the campus its load covers
+  (`SiteFacility.load_scope`), the profile note states it. Fort Wayne's load is the whole permitted
+  campus and Portsmouth's the two planned buildings; neither is current demand.
   MIXED VINTAGE (#1644): the three load-share denominators publish on different schedules — the
   EIA seriesid state route runs ahead of the EIA-861 bulk file (`eia861_year`) and the EIA-930
   annual sum (`eia930_year`), so today's shares divide a campus figure by 2025 / 2024 / 2024
@@ -48,3 +56,9 @@ notes: >-
   to derive the block once the spread passes `grid_vintage_max_spread_years`. The utility
   `avg_price_cents_kwh` is a bundled-SSO COHORT price, NOT an all-sector or industrial rate —
   the qualification rides on the value's own citation.
+  COUNTY BENCHMARK (#1270): where `SiteProfile.serving_utility_is_county_benchmark` is set, the
+  EIA-861 utility is the county's benchmark, not the campus's own retail utility. The utility value
+  is suffixed `(county benchmark)`, `serving_utility.county_benchmark` is true, and the campus
+  `share_of_utility_pct` citation and profile note call it a share of the benchmark. Springfield
+  is the only such site (DP&L #4922 in Clark County; the 5C CMH01 campus taps ATSI's Benjamin
+  Substation, retail utility Ohio Edison [inference]). The key is omitted when false.

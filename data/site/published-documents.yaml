@@ -40,10 +40,86 @@ withhold:
   #       (withheld pending a page screen that was never done; not a PII finding)
   # review: { by: operator, date: 2026-12-17, result: publish, basis: public-records-policy }
   #
-  # LICENCE — not PII. These two are `redistributable: false` in the vault record: obtained
-  # under a licence to read, not to republish. Withholding them is a copyright question the PII
-  # rule does not reach; delete an entry only on a recorded licence that permits hosting.
+  # LICENCE — not PII. The Ohio Chamber report is `redistributable: false` in the vault record:
+  # obtained under a licence to read, not to republish. Withholding it is a copyright question the
+  # PII rule does not reach; delete the entry only on a recorded licence that permits hosting.
+  # The six `redistributable: false` PDFs in `wapakoneta/reference/` are NOT withheld: the operator
+  # cleared that collection by name on 2026-12-18 (#2184), OWEA deck included. They are listed and
+  # searchable, but their bytes are deliberately not pushed to the shared store
+  # (data/documents/wapakoneta/reference/filename-map.yaml).
   # review: { by: agent, date: 2026-12-17, result: withhold, basis: licence-not-redistributable }
   documents:
     - legal/datacenter-policy/The-State-of-Ohio-Data-Centers-2026-Ohio-Chamber-Research-Foundation-Final.pdf
-    - wapakoneta/reference/OWEA_2019-Wapakoneta.pdf
+    #
+    # CARRIED FROM main 2026-12-27 — documents a person reviewed AFTER the cutover and held back.
+    # Each is a file-level decision newer than the publish-by-default policy, so it stands on top of
+    # whatever the ledger says. Where a note below says "cleared boundary" or "collection", it is
+    # describing the default-deny model it was written under.
+    # The City's 2026-11-09 and 2026-11-23 minutes, ingested 2026-12-21 for the #1408 watch pass.
+    # Every page of both was rendered and OCR'd (no text layer). Unlike the earlier minutes in this
+    # collection, these PRINT public speakers' home addresses inline in the body: three private
+    # residents across the two files ("<name>, <street address>"), one per speaker, plus a forwarded
+    # e-mail on 11.9.26.pdf p. 10 carrying an Ohio Chamber of Commerce officer's work address (an
+    # institutional contact, not personal). It is NOT the 5.11.26 roster — no aggregation, each
+    # address incidental to a named speaker — so the Findlay basis does not apply on its face.
+    # WITHHELD PENDING HUMAN REVIEW anyway, in the conservative direction: the passage index would
+    # make each name+address pair searchable, which the collection note above says was never
+    # intended for speakers. Withhold is exposure control, not removal: the bytes stay vaulted,
+    # the filename-map rows and every citation to them survive, and the research agent still reads
+    # them. Clearing them is a two-line delete plus `watermark passages`, for a reviewer to decide.
+    # review: { by: claude-session, date: 2026-12-21, result: withhold-pending-review, basis: residential-addresses-in-body }
+    - van-wert/council/11.9.26.pdf
+    - van-wert/council/11.23.26.pdf
+    # Wood County Commissioners' minutes of 2026-11-05. Cleared boundary (the `bowling-green`
+    # collection), carved back out. The last page (p. 14) is a handwritten attendance roster on which two
+    # attendees gave a street address instead of a department. The minutes name one as a Wood County
+    # resident and the other as a solar developer's manager, so at least one address is probably a home.
+    #
+    # A copy with both addresses blacked out is published instead: see redactions.yaml, whose entry
+    # keeps this original off the public site by itself. This rule repeats it, so that deleting the
+    # entry does not publish the original.
+    # review: { by: goedelsoup, date: 2026-12-24, result: withhold; publish the redacted copy }
+    - bowling-green/commissioners/11052026-692.pdf
+    # Fort Recovery council minutes of 2026-06-15 (#2245). They name a child who attended for a
+    # youth-club project (council/filename-map.yaml, `pii_note`). The screen reads this file `clean`,
+    # because a name alone never trips it. Held on the note; the other 21 sets publish.
+    # review: { by: agent, date: 2026-12-27, result: withhold, basis: names-a-minor }
+    - fort-recovery/council/06+15+2026+COUNCIL+MINUTES.pdf
+    # AES Ohio's Fort Recovery Substation stormwater coverage, 2GC09030 (#2245), filed 2026-12-26.
+    # Cleared boundary (the `oepa` collection), held when filed because no one has decided to publish
+    # it. All four pages were read: business contacts only, but one AES employee's name, work e-mail
+    # and telephone are printed on the NOI and the map, and the number may be a personal mobile. No
+    # home address. Clearing them is a three-line delete plus `watermark passages` and an upload to
+    # the public download store. Ohio EPA serves the same files on its own portal.
+    # review: PENDING — withheld by default until the operator decides.
+    - oepa/fort-recovery/stormwater/edoc-4362715.pdf
+    - oepa/fort-recovery/stormwater/edoc-4362716.pdf
+    - oepa/fort-recovery/stormwater/edoc-4362721.pdf
+    # Adams County review, 2026-12-27. Release 16 originals and 14 copies listed in redactions.yaml.
+    # See data/research/adams-publication-review-2026-12-27/findings.md for page locations
+    # and sources.yaml for the decision and digest of each file. Only the 16 originals in
+    # cleared-paths.txt passed as received. Keep the other 23 originals withheld.
+    # review: { by: Codex, date: 2026-12-27, result: partial-release, basis: per-file-review }
+    - oepa/west-union/Construction.pdf
+    - oepa/west-union/edoc-1663359.pdf
+    - oepa/west-union/edoc-3073264.pdf
+    - oepa/west-union/edoc-4072280.pdf
+    - oepa/west-union/edoc-4399374.pdf
+    - oepa/west-union/edoc-4399376.pdf
+    - oepa/west-union/edoc-4459140.pdf
+    - oepa/west-union/edoc-4463820.pdf
+    - west-union/community/ACRWD Water Service Agreement Draft.pdf
+    - west-union/community/Info pertaining to 183-00-00-079.000.pdf
+    - west-union/community/Land Acquistion and Easement Agreement.pdf
+    - west-union/community/R_ADD NO. 1 TO PARTIAL PLAN APPROVAL.pdf
+    - west-union/community/Traffic Study.pdf
+    - west-union/diamond-capital/USAL_BC_2685577_2023.pdf
+    - west-union/recorder/2023-1027.pdf
+    - west-union/recorder/2024-1261.pdf
+    - west-union/recorder/2024-1262.pdf
+    - west-union/recorder/2024-1263.pdf
+    - west-union/recorder/2024-756.pdf
+    - west-union/recorder/2024-757.pdf
+    - west-union/recorder/2026-2657.pdf
+    - west-union/recorder/2026-3625.pdf
+    - west-union/recorder/2026-4269.pdf

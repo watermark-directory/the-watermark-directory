@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-11-03T20:46:06+00:00'
+  generated_at: '2026-12-27T21:12:22+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 35
-    bytes: 47173197
-    distinct_addresses: 35
+    artifacts: 70
+    bytes: 92862297
+    distinct_addresses: 70
 artifacts:
 - rel: documents/west-union/acrwd/finance/2024 Financial Statements.pdf
   sha256: 6e10ead77191a8101230e93ffd3b8b7f523272e32869b40f7b7a2fe38d6f7f2f
@@ -182,8 +182,183 @@ artifacts:
   bytes: 862160
   media_type: application/pdf
   redistributable: true
+- rel: documents/west-union/community/ACRWD Water Service Agreement Draft.pdf
+  sha256: 317b5c9bc7f5093e3a1358ca8a3ef5cd9651cd97a1100d7f416b1dc8b9894d41
+  bytes: 606570
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/community/Info pertaining to 183-00-00-079.000.pdf
+  sha256: c23fa25a3b602a754ae21bcea08e6894e304e71fab4515fbf7238816f068bab8
+  bytes: 245272
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/community/Land Acquistion and Easement Agreement.pdf
+  sha256: 59b9530c4a5b70a9de1648552162baf173888f84837fb363d269f945e6adafa0
+  bytes: 1898590
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/community/R_ADD NO. 1 TO PARTIAL PLAN APPROVAL.pdf
+  sha256: 19605dbbc8335fb013a2160c6e441b56ef7748af0a1350982972f20e00893cd9
+  bytes: 131177
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/community/Traffic Study.pdf
+  sha256: fca8120163c2d0423183734e3cf6eb6fbbbd50bf644d7a92c44cd1bba44208a6
+  bytes: 2583069
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/10-26-26-minutes.pdf
+  sha256: f675b09ff7a99521973aff1389d8a492886572f0f04f36cbace5d6a965b4117e
+  bytes: 521721
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-16-26-minutes.pdf
+  sha256: 780e00c8ad5d4eb371af26adb6d89e767a22836811eef2c5a758e83d889d351e
+  bytes: 586444
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-2-26-minutes-2.pdf
+  sha256: 09d6ef512035d046fc8f0c0ee83106d8e839d0194b7a496362ec67f25eecb364
+  bytes: 481877
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-23-26-minutes.pdf
+  sha256: 15b1c7ca12a49dceed4a0789bdf9fc07a38e26c492dad238bc7d3b9f0fcc47bd
+  bytes: 552996
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-30-26-minutes.pdf
+  sha256: 07f154ab40782913dd578d4dc4f6d1fd11db0acfc249b45a627a0351206d8b48
+  bytes: 468017
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/11-9-26-minutes.pdf
+  sha256: 52f9f059d091cde890c5f6b4ec718fe82ebf8a222a0969fbdf44d52d418a8f6f
+  bytes: 497560
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/12-14-26-minutes.pdf
+  sha256: 97863eeed65ff86280aeec64d95e101240a2de7503f6c7a6351de37ca005faee
+  bytes: 479329
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/county/12-7-26-minutes.pdf
+  sha256: 4c8147daf1d6d1889774b07c4d6470ee70d6c2d4cc500368d0a5a98f3a6ca9ab
+  bytes: 517079
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/west-union/county/development-agreement.pdf
   sha256: 337ca5dc5d76bd769b5ef6e0145bfe44cb9414e168d11257615d17ceab70537a
   bytes: 18152812
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/diamond-capital-redacted/USAL_BC_2685577_2023.redacted.pdf
+  sha256: 87e4b29683b6f68a82d3ed0a917fe2151c9ad448541bcc028078f2b001396f33
+  bytes: 2384045
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/diamond-capital/USAL_BC_2685577_2023.pdf
+  sha256: 787521c6e0f10e742fe541d4143f7fa9969a21d5cf4269505fc4dd28adfabfee
+  bytes: 2183860
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/diamond-capital/USAL_BC_2685577_2024.pdf
+  sha256: c872e0964f66fc16b311caadccb65b2738411eaee83ea34fa38906c1d3e6e00e
+  bytes: 1664490
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/diamond-capital/USAL_BC_2685577_2025.pdf
+  sha256: 85d6ad8ea452dbf0ee4bcd79b4cb9999c5444a4f52bd56d0bf2404f0099fe33f
+  bytes: 366689
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/diamond-capital/celanese-ltd.pdf
+  sha256: 397b4e9802e2248bc91885484ad950881cac021911a7e8eb119f4ea3f850f0ea
+  bytes: 439489
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2023-1027.redacted.pdf
+  sha256: e5f1972833dc5b2b5595771f9acff56f4c86a399ec63ab12c257f97c5d75132a
+  bytes: 2823366
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-1261.redacted.pdf
+  sha256: 8538a33f089731791f53c2db251d94212e140f454c137ca1e961f57020df9129
+  bytes: 7308063
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-1262.redacted.pdf
+  sha256: c575588ec3ec465da6e096767049de0c42e71989205bb9c799b0b9903b5289b6
+  bytes: 1843096
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-1263.redacted.pdf
+  sha256: fa1f31b67f69b5f654b87a9988293e90162b83af76a79854f146280440429fe6
+  bytes: 2952513
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-756.redacted.pdf
+  sha256: 667da3e6e97e15b2c5bcf3ec741fdecbe2a9370ee55d9e634f41b4ec5e639831
+  bytes: 2120068
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2024-757.redacted.pdf
+  sha256: d11531afa986de8b3d5c14f76e69c9d92b6f4feea2ca4e2862e273e4206e5306
+  bytes: 1581424
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2026-2657.redacted.pdf
+  sha256: 7f9088ea191de2a1ff47e0dbfbe53969c0d82683b16b83d40742e4b37c3de435
+  bytes: 362897
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder-redacted/2026-4269.redacted.pdf
+  sha256: ed426826a82db960aac4ccdff74b5f1822991f16e3a5788b97486989b1c2ae31
+  bytes: 1802287
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2023-1027.pdf
+  sha256: 646469c9be2a9d647cccc179b9b678c0efc9968972a9873068913b82d8647fbe
+  bytes: 518142
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2024-1261.pdf
+  sha256: c66b088437184f429029e7a0a4c09f4dd5dab9d97018684e5a8c577f4e5c3852
+  bytes: 3169161
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2024-1262.pdf
+  sha256: 058ebbe9045b7a873651359783fc46ef5c321f5c3fdf3ce869b23f4cc7ed87c2
+  bytes: 625659
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2024-1263.pdf
+  sha256: a267a94814790cc94d4ef19b4614a126f5b21fa32f7f1fd7c73d0a98cf4b37b9
+  bytes: 1797930
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2024-756.pdf
+  sha256: 969784858853fb6f6c7a7a9fd9fc6148d062d3d4741b09c2a436fbef761b8af0
+  bytes: 426392
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2024-757.pdf
+  sha256: 719da6090141bd2ff93b6592e2fbdb7e69a89105cc3d500cae82384c1e916f72
+  bytes: 266719
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2026-2657.pdf
+  sha256: 2d74d60541af40a0c6089765ad019d5ccd6e525396c941429a1ae9e94c7638d0
+  bytes: 79625
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2026-3625.pdf
+  sha256: cf5bd62bcc8dc8ec250df32aa929ed62a9b0085d75876578a18424db6336442d
+  bytes: 139888
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/west-union/recorder/2026-4269.pdf
+  sha256: 7c43916e098cc0aab36019935f0c8dbbff6d62023658c050607bdb59865fd9b8
+  bytes: 1263596
   media_type: application/pdf
   redistributable: true

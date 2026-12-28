@@ -1,0 +1,73 @@
+id: subdivisions-wilmington
+title: Clinton County OH political subdivisions — meeting-records registry (Wilmington)
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Nine as-served HTML captures committed under data/documents/wilmington/reference/ — the Clinton
+    County Board of Elections elected-officials roster, the county's Commissioners, County Boards
+    and Directory pages, the Regional Planning Commission's home page, and the City of
+    Wilmington's Public Meetings, Council, Planning Commission and BZA pages; publishing blocks
+    from a read-only discovery pass (`watermark --site wilmington subdivisions discover`,
+    2026-12-21) folded in by hand
+license: public record / public domain
+access_tier: public
+site_scope: site:wilmington
+storage:
+- relpath: reference/subdivisions/wilmington/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/wilmington/reference/filename-map.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/wilmington/reference/clinton-county-elected-officials.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/clinton-county-commissioners.co-clinton-oh-us.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/clinton-county-boards.co-clinton-oh-us.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/clinton-county-directory.co-clinton-oh-us.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/clinton-county-rpc-home.clintoncountyrpc-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/wilmington-public-meetings.wilmingtonohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/wilmington-city-council.wilmingtonohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/wilmington-planning-commission.wilmingtonohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wilmington/reference/wilmington-board-of-zoning-appeals.wilmingtonohio-gov.html
+  media_type: text/html
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-21'
+provenance: document
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- meetings
+- wilmington
+notes: >-
+  Onboarding checklist item 5 for Wilmington (#1277), waived at promotion on 2026-12-20 and filled
+  here. Clinton County publishes no directory of officials, so — as at Sidney — the grounded
+  sources are a LIST, and the completeness anchor is the county Board of Elections roster (a form
+  POST, recorded in the capture manifest), which names every city, village, township and school
+  board but prints no cadence. 32 bodies: the county board and four appointed boards (Port
+  Authority, RPC, Rural Zoning Commission, BZA), the City's Council, Planning Commission and BZA,
+  7 villages, 13 townships and the 4 school boards seated in the county. No City page prints a
+  standing cadence, so the three city rows carry `meeting_schedule: null`. ⚠️ The discovery
+  classifier's `granicus` on every city page is a false positive (ProudCity/WordPress config
+  keys) and is folded as `wordpress`. Neither county-run minutes route yields a document as of
+  2026-12-21: the commissioners' archive renders empty, and the Port Authority's minutes link
+  answers 301 to its own homepage.

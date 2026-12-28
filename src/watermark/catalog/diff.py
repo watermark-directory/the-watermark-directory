@@ -38,6 +38,7 @@ COMPARED_FIELDS: tuple[str, ...] = (
     "size_bytes",
     "asof",
     "stale",
+    "standing",
 )
 
 

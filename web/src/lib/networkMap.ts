@@ -10,7 +10,12 @@
  * Both the homepage band (#2036) and the `/network` mount (#2038) build from here, so the two
  * surfaces cannot drift into two maps of two different networks.
  */
-import { buildNetworkMap, type MappableSite, type NetworkMapModel } from "@watermark/charts/networkMap";
+import {
+  basinView,
+  buildNetworkMap,
+  type MappableSite,
+  type NetworkMapModel,
+} from "@watermark/charts/networkMap";
 import { basinForSlug, BASINS, DIVIDES } from "@watermark/core/placement";
 import { SITE_STATUS_META, SITES, sitePoint } from "@watermark/core/sites";
 
@@ -25,7 +30,8 @@ export function networkMapRows(): MappableSite[] {
   return SITES.map((s) => ({
     slug: s.slug,
     place: s.place,
-    badge: s.codename ?? s.mono,
+    // Keep qualifiers in the card and accessible name. The map labels the town.
+    badge: s.place.split(" · ")[0],
     basin: s.basin,
     basinMajor: s.basinMajor,
     // `groupSites` throws on an unplaceable basin and `placementViolations` enumerates them, so a
@@ -40,9 +46,13 @@ export function networkMapRows(): MappableSite[] {
   }));
 }
 
-/** The built model for the whole network, at a given viewBox width. */
-export function networkMapModel(width?: number): NetworkMapModel {
-  return buildNetworkMap(networkMapRows(), width === undefined ? {} : { width });
+/**
+ * The built model for the whole network, at a given viewBox width. `clusterRadius` folds nearby
+ * non-open sites into numbered squares — the homepage's compact instance asks for it, `/network`
+ * does not.
+ */
+export function networkMapModel(width?: number, opts: { clusterRadius?: number } = {}): NetworkMapModel {
+  return buildNetworkMap(networkMapRows(), { ...(width === undefined ? {} : { width }), ...opts });
 }
 
 /** One selectable value on a filter axis. */
@@ -50,6 +60,7 @@ export interface MapFacetOption {
   value: string;
   label: string;
   count: number;
+  view?: ReturnType<typeof basinView>;
 }
 
 /** One filter axis — a radio group over the markers. */
@@ -94,6 +105,7 @@ export function networkMapFacets(model: NetworkMapModel): MapFacet[] {
         value: b.slug,
         label: b.label,
         count: basinCounts.get(b.slug) ?? 0,
+        view: basinView(model, b.slug),
       })),
     },
     {

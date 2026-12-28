@@ -1,0 +1,102 @@
+doc_id: 200500005191-b2f15932
+source_path: data/documents/recorder/youngstown/200500005191/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/200500005191/p1_00.png
+- data/documents/recorder/youngstown/200500005191/p1_10.png
+- data/documents/recorder/youngstown/200500005191/p1_01.png
+- data/documents/recorder/youngstown/200500005191/p1_11.png
+- data/documents/recorder/youngstown/200500005191/p2_00.png
+- data/documents/recorder/youngstown/200500005191/p2_10.png
+- data/documents/recorder/youngstown/200500005191/p2_01.png
+- data/documents/recorder/youngstown/200500005191/p2_11.png
+- data/documents/recorder/youngstown/200500005191/p3_00.png
+- data/documents/recorder/youngstown/200500005191/p3_10.png
+- data/documents/recorder/youngstown/200500005191/p3_01.png
+- data/documents/recorder/youngstown/200500005191/p3_11.png
+- data/documents/recorder/youngstown/200500005191/p4_00.png
+- data/documents/recorder/youngstown/200500005191/p4_10.png
+- data/documents/recorder/youngstown/200500005191/p4_01.png
+- data/documents/recorder/youngstown/200500005191/p4_11.png
+- data/documents/recorder/youngstown/200500005191/p5_00.png
+- data/documents/recorder/youngstown/200500005191/p5_10.png
+- data/documents/recorder/youngstown/200500005191/p5_01.png
+- data/documents/recorder/youngstown/200500005191/p5_11.png
+- data/documents/recorder/youngstown/200500005191/p6_00.png
+- data/documents/recorder/youngstown/200500005191/p6_10.png
+- data/documents/recorder/youngstown/200500005191/p6_01.png
+- data/documents/recorder/youngstown/200500005191/p6_11.png
+- data/documents/recorder/youngstown/200500005191/p7_00.png
+- data/documents/recorder/youngstown/200500005191/p7_10.png
+- data/documents/recorder/youngstown/200500005191/p7_01.png
+- data/documents/recorder/youngstown/200500005191/p7_11.png
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+dpi: 200
+source_text_excerpt: ''
+read_method: 'Read from the Recorder''s page images: each page''s four tiles were stitched and read page by page, with
+  a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against
+  the page image. No vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 1696x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer
+    does not state it.'
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields
+    as a conveyance. The parties are in the role fields below.'
+  - The day on William Kowal's acknowledgment (page 6) is partly obscured by an ink mark; it reads as the 10th or another
+    day in the teens of February 2005. Lee C. Banks's acknowledgment (page 7) is dated February 14, 2005.
+  instrument_type: First Amendment to Easement Agreement for Access (Front Driveway)
+  instrument_no: '200500005191'
+  recording_date: '2005-02-16'
+  grantors: []
+  grantees: []
+  consideration: null
+  parcel_ids: []
+  county: Mahoning
+  easement_grantor: Parker-Hannifin Corporation
+  easement_grantee: Steel Forming, Inc.
+  parties_as_described: Steel Forming, Inc., a Delaware corporation, whose address is 1775 Logan Avenue, Youngstown,
+    Ohio 44501 ("Grantee"); Parker-Hannifin Corporation, an Ohio corporation, 6035 Parkland Boulevard, Cleveland, Ohio
+    44124 ("Grantor").
+  dated: '2005-02-15'
+  amends: Easement Agreement for Access (Front Driveway) dated as of August 21, 2001, instrument 200100031911, OR Book
+    5142, Page 1219.
+  purpose: The access roadway from Hubbard Road that was to end the 2001 front-driveway easement "shall not be constructed",
+    so Section 1 is replaced with a perpetual, non-exclusive easement for vehicular and pedestrian ingress and egress
+    over the Easement Area on Parker-Hannifin's land, with Quitclaim Covenants. Grantee must execute a release when the
+    easement terminates under Section 15.
+  maintenance: 'Adds to Section 3: if Parker-Hannifin discontinues its occupancy of Grantor''s Property and its use of
+    the Easement Area, it may require Steel Forming, on 30 days'' notice, to maintain the surface used exclusively by
+    Steel Forming.'
+  signers: 'Executed in counterparts: William Kowal, President, signed for Steel Forming, Inc. (a Delaware corporation),
+    and Lee C. Banks, Vice President and President, Hydraulics Group, signed for Parker-Hannifin Corporation, each on
+    a separate signature page.'
+  acknowledged: 'Cuyahoga County: William Kowal before Anna M. Black (February 2005); Lee C. Banks before Sharon L. Sieger,
+    February 14, 2005.'
+  prepared_by: Andrea L. Csomos, Esq., Baker & Hostetler LLP, 3200 National City Center, 1900 East 9th Street, Cleveland,
+    Ohio 44114
+  return_to: LandAmerica Title Insurance Corporation, 1300 East 9th Street, Suite 1201, Cleveland, OH 44114
+  recording: Filed for record 02-16-2005 at 02:19 pm, OR Book 5509, pages 348-354, Ronald V. Gerberry, Recorder; fee
+    72.00.
+  note: 'Turns the 2001 front-driveway easement into a perpetual one. Steel Forming, Inc. gives its own address as 1775
+    Logan Avenue. One of three instruments between Parker-Hannifin and Steel Forming recorded 2005-02-16 (200500005191,
+    200500005192, 200500005193), the day after the 2001 Logan Avenue lease''s amendment dated 2005-02-15 that assignment
+    201300029060 names. None of the three names the lease. Read from the Recorder''s page images: each page''s four tiles
+    were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid. Every figure, date
+    and name stated here was checked against the page image. No vision-model call. The images are the Recorder''s free
+    "UNOFFICIAL COPY" prints, not certified copies.'

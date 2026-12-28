@@ -1,0 +1,111 @@
+doc_id: 201300029057-fae750b7
+source_path: data/documents/recorder/youngstown/201300029057/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/201300029057/p1_00.png
+- data/documents/recorder/youngstown/201300029057/p1_10.png
+- data/documents/recorder/youngstown/201300029057/p1_01.png
+- data/documents/recorder/youngstown/201300029057/p1_11.png
+- data/documents/recorder/youngstown/201300029057/p2_00.png
+- data/documents/recorder/youngstown/201300029057/p2_10.png
+- data/documents/recorder/youngstown/201300029057/p2_01.png
+- data/documents/recorder/youngstown/201300029057/p2_11.png
+- data/documents/recorder/youngstown/201300029057/p3_00.png
+- data/documents/recorder/youngstown/201300029057/p3_10.png
+- data/documents/recorder/youngstown/201300029057/p3_01.png
+- data/documents/recorder/youngstown/201300029057/p3_11.png
+- data/documents/recorder/youngstown/201300029057/p4_00.png
+- data/documents/recorder/youngstown/201300029057/p4_10.png
+- data/documents/recorder/youngstown/201300029057/p4_01.png
+- data/documents/recorder/youngstown/201300029057/p4_11.png
+- data/documents/recorder/youngstown/201300029057/p5_00.png
+- data/documents/recorder/youngstown/201300029057/p5_10.png
+- data/documents/recorder/youngstown/201300029057/p5_01.png
+- data/documents/recorder/youngstown/201300029057/p5_11.png
+- data/documents/recorder/youngstown/201300029057/p6_00.png
+- data/documents/recorder/youngstown/201300029057/p6_10.png
+- data/documents/recorder/youngstown/201300029057/p6_01.png
+- data/documents/recorder/youngstown/201300029057/p6_11.png
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+dpi: 300
+source_text_excerpt: ''
+read_method: 'Read by eye from the Recorder''s page images: each page''s four tiles were stitched in memory and
+  read page by page, with no OCR text layer and no vision-model call. The images are the Recorder''s free "UNOFFICIAL
+  COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 2560x4200-pixel pages, which is a 8.5x14 in sheet at 300 dpi. The viewer
+    does not state it.'
+  - The execution day is handwritten in the grantor block and the notary block (page 2). Both read as 2, so the
+    date is recorded as ~2013-10-02.
+  - Consideration is stated only as "valuable consideration paid". The conveyance fee ($415.00) and permissive tax
+    ($1,245.00) stamped on page 1 are consistent with the $415,000 sale the Auditor records for 2013-10-04, but
+    the deed itself states no price.
+  - The deed names lots, not Auditor parcel numbers, so parcel_ids is empty. Lot-to-parcel matches are recorded
+    in `lot_to_auditor_parcel`.
+  instrument_type: Limited Warranty Deed
+  instrument_no: '201300029057'
+  recording_date: '2013-10-04'
+  grantors:
+  - Parker-Hannifin Corporation
+  grantees:
+  - Middlefield Industrial Complex, Inc.
+  consideration: null
+  parcel_ids: []
+  county: Mahoning
+  legal_description: 'Ten parcels in the City of Youngstown (Exhibit A). Parcel No. 1: City Lot 62366 in the Replat
+    of City Lot No. 14943 in the Replat of Parker Hannifin Plat No. 1 (Plat Vol. 108, p. 22), 1.0219 ac on Hubbard
+    Road. Parcel No. 2: part of Outlot 1309 in Great Lot 42, 0.484 ac on Hubbard Road. Parcels 3-9: City Lots 34662
+    (Florist Ave, 0.13 ac), 14933 (Tod Lane, 0.07 ac), 27685 (Logan Ave, 0.23 ac), 14931 (Logan Ave, 0.22 ac), 14925
+    (Logan Ave, 123.25 ft frontage, 0.59 ac), 14932 (Logan Ave, 0.18 ac) and 14934 (Logan Ave, 0.28 ac). Parcel
+    No. 10: City Lot 14942 in Parker Hannifin Plat No. 1 (Plat Vol. 101, p. 7), metes and bounds from the easterly
+    line of Logan Avenue, 9.8079 ac.'
+  property_addresses:
+  - 38 Hubbard Road, Youngstown, OH (Lot 62366)
+  - 40 Hubbard Road, Youngstown, OH (Lot 42)
+  - 26 Florist Street, Youngstown, OH (Lot 34662)
+  - 15 Tod Lane, Youngstown, OH (Lot 14933)
+  - Logan, Youngstown, OH (Lot 27685)
+  - Logan, Youngstown, OH (Lot 14931)
+  - 1775 Logan, Youngstown, OH (Lot 14925)
+  - Logan, Youngstown, OH (Lot 14932)
+  - Logan, Youngstown, OH (Lot 14934)
+  - 1775 Logan Avenue, Youngstown, OH (Lot 14942)
+  grantee_tax_mailing_address: 1052 Mahoning Avenue, Warren, Ohio 44483
+  grantor_signer: John Dedinsky, VP Supply Chain, Parker-Hannifin Corporation
+  executed: ~2013-10-02
+  prepared_by: Kenneth Cannata, 6035 Parkland Blvd., Cleveland, Ohio 44124-4141
+  recording: Filed for record 10-04-2013 at 04:12 pm, OR Book 6053, pages 2428-2433, Noralynn Palermo, Recorder;
+    recording fee 80.00
+  conveyance_stamp: Conveyance fee $415.00, receipt 3530, permissive tax $1,245.00, dated 10-04-13; stamped "ESCROW"
+    and approved by the Tax Map Dept.
+  lot_to_auditor_parcel:
+  - lot: '14942'
+    parcel: 53-011-0-628.00-0
+    basis: The Auditor's legal text for 628.00 reads LOT14942 ... RPLTPARKER-HANNIFINPL1 and gives 9.808 ac. This
+      deed's Parcel No. 10 is Lot 14942 in Parker Hannifin Plat No. 1, 9.8079 ac, addressed 1775 Logan Avenue.
+  - lot: '14925'
+    parcel: 53-011-0-293.00-0
+    basis: The Auditor's legal text for 293.00 reads LOT14925,123X205,LOGAN and gives 0.59 ac. This deed's Parcel
+      No. 7 is Lot 14925, 123.25 ft on Logan Avenue, 205.12 ft on its southerly line, 0.59 ac, addressed 1775 Logan.
+  note: 'Grantor: Parker-Hannifin Corporation, an Ohio corporation of Cuyahoga County. Grantee: Middlefield Industrial
+    Complex, Inc., an Ohio corporation. Subject to current-year taxes and easements and restrictions of record.
+    Recorded the same day as Middlefield''s mortgage to Parker Hannifin (201300029058), a lease from Middlefield
+    to Parker Hannifin (201300029059) and an assignment of lease to Middlefield (201300029060), per the Recorder''s
+    index. Those three instruments were not pulled. Read by eye from the Recorder''s page images: each page''s four
+    tiles were stitched in memory and read page by page, with no OCR text layer and no vision-model call. The images
+    are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'

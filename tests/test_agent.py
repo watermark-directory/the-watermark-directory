@@ -6,6 +6,7 @@ or hits the network.
 
 from __future__ import annotations
 
+import datetime as dt
 from pathlib import Path
 from typing import Any
 
@@ -17,7 +18,7 @@ from watermark.agent import tools, yidam_tools
 from watermark.agent.client import DEFAULT_SYSTEM_PROMPT, RESEARCH_SKILLS, ResearchAgent
 from watermark.agent.extractor import StructuredExtractor
 from watermark.config import Settings
-from watermark.models import Estimate, PageExtraction
+from watermark.models import Estimate, PageExtraction, Producer
 from watermark.pipeline.extract import save_extraction
 from watermark.tasks import PipelineTask
 
@@ -232,7 +233,13 @@ async def test_reconcile_estimate_happy_path(
     )
     path = save_extraction(
         PageExtraction(
-            doc_id="d", source_path="/x", page_index=0, pdf_page=1, dpi=300, estimate=estimate
+            doc_id="d",
+            source_path="/x",
+            page_index=0,
+            pdf_page=1,
+            dpi=300,
+            estimate=estimate,
+            producer=Producer(model="test-model", run_on=dt.date(2026, 12, 24)),
         ),
         settings=settings,
     )

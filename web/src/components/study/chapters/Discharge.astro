@@ -15,6 +15,8 @@
  *
  * gap / na delegate to the generic section; the shell's gap panels carry the asks.
  */
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { AssimilativeCheck, DilutionFlag, RseiInventory, ScenarioResult } from "@watermark/core/feeds";
 import { fmtRanged } from "@watermark/core/format";
@@ -68,8 +70,8 @@ const burden = [...(rsei?.facilities ?? [])]
         A real impact study screens the project's discharge against the assimilative capacity of
         the receiving stream — how much pollutant that stream can take before it breaches a
         criterion — at the stream's cited design low flows. The design flow matches the
-        criterion type: chronic aquatic-life dilution at the 7Q10, and acute dilution at the
-        1Q10, which is the sharper single-day design low flow. It also sets that discharge
+        criterion type. Chronic aquatic-life dilution is read at the <LowFlowTerm />. Acute
+        dilution is read at the 1Q10, the same statistic for a single day. It also sets that discharge
         beside what the county's TRI reporters already release. These are screening bands. They
         are not a permit determination.
       </p>
@@ -81,7 +83,7 @@ const burden = [...(rsei?.facilities ?? [])]
             <thead>
               <tr>
                 <th>Discharge → receiving water</th>
-                <th>Design 7Q10</th>
+                <th>Drought low flow (7Q10)</th>
                 <th>Discharge</th>
                 <th>Chronic</th>
                 <th>Credited</th>
@@ -98,7 +100,7 @@ const burden = [...(rsei?.facilities ?? [])]
                   </td>
                   <td>
                     {fmtRanged(r.design_low_flow)}
-                    {r.design_low_flow.citation && <span class="dis-cite">{r.design_low_flow.citation}</span>}
+                    {r.design_low_flow.citation && <span class="dis-cite"><ReaderText text={r.design_low_flow.citation} note /></span>}
                   </td>
                   <td>{fmtRanged(r.discharge)}</td>
                   <td class:list={["dis-flag", `dis-flag--${r.flag}`]}>
@@ -189,13 +191,13 @@ const burden = [...(rsei?.facilities ?? [])]
 
 <style>
   .dis-lead {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     max-width: 660px;
     margin: 0 0 1.2rem;
   }
   .dis-h2 {
-    font-size: 1.1rem;
+    font-size: var(--fs-lg-rel);
     font-weight: 800;
     letter-spacing: -0.2px;
     border-top: 1px solid var(--bosc-rule);
@@ -205,11 +207,11 @@ const burden = [...(rsei?.facilities ?? [])]
   .dis-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
   }
   .dis-table th {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -226,7 +228,7 @@ const burden = [...(rsei?.facilities ?? [])]
   .dis-cite {
     display: block;
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     line-height: 1.4;
     color: var(--bosc-faint);
     margin-top: 2px;
@@ -239,21 +241,21 @@ const burden = [...(rsei?.facilities ?? [])]
     white-space: nowrap;
   }
   .dis-flag--tight {
-    color: #9a6a14;
+    color: #855a0e;
   }
   .dis-flag--violation {
-    color: #9a6a14;
+    color: #855a0e;
     font-weight: 700;
   }
   .dis-note {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     max-width: 660px;
     margin: 0.7rem 0 0;
   }
   .dis-burden-meta {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     margin: 0 0 0.6rem;
   }
@@ -268,7 +270,7 @@ const burden = [...(rsei?.facilities ?? [])]
     padding-left: 1.1rem;
   }
   .dis-caveats li {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin-bottom: 0.4rem;

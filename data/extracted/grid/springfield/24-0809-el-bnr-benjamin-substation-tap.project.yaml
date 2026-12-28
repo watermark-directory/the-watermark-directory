@@ -1,0 +1,125 @@
+# Structured record — the ATSI 138 kV tap to the customer-owned Benjamin Substation (OPSB Case No.
+# 24-0809-EL-BNR), the transmission edge of the 5C Data Centers "CMH01" campus, 601 Benjamin Dr,
+# Springfield. Issue #1416 (serving utility + grid posture), epic #1270.
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + page)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source — do NOT assert
+meta:
+  subject: >-
+    The East Springfield-North Titus 138 kV tap to Benjamin Substation — ATSI's construction notice
+    for two new 138 kV retail delivery points to 5C Data Center USA, Inc., a ~200 MVA load addition
+    in two phases (Phase 1 up to 100 MVA; Phase 2 an eleven-breaker 138 kV switching station)
+  kind: opsb-siting-case
+  case_number: 24-0809-EL-BNR
+  captured_for: issue 1416 (epic 1270, readiness(springfield) — serving utility + grid posture)
+  extracted_at: '2026-12-20'
+  method: >-
+    Read from the notice's own born-digital text layer (pypdf). Page citations are 0-based PDF
+    page indices; the notice prints its own page numbers in the footer (PDF p. 1 = printed 1). The
+    PJM slides (Exhibit 4) are cited by PDF index; their own slide numbers are 6, 11, 12, 13.
+  sources:
+    primary:
+      - file: data/documents/grid/springfield/e-springfield-n-titus-cn.pdf
+        sha256: 7748ac5de313916e3067d868cb94e7e379ce11372a420695e620eb7ef78efea4
+        what: >-
+          ATSI Construction Notice, OPSB Case No. 24-0809-EL-BNR, dated 2024-09-30 — the APPLICANT'S
+          copy from FirstEnergy's transmission-projects page, not the DIS-stamped docket copy
+    secondary:
+      - url: https://www.firstenergycorp.com/about/transmission_projects/ohio.html
+        what: FirstEnergy's Ohio transmission-projects index, which links the notice
+
+docket_access_gap:
+  tag: '[open]'
+  statement: >-
+    The PUCO Docketing Information System refused the automated fetch (an F5 bot challenge), so
+    the docketed copy, its filing stamp, the Staff's disposition (an accelerated BNR notice is
+    automatically approved unless suspended), and any later filing in this docket were not read.
+    The applicant's copy carries the same case number on its cover; it does not prove what OPSB did
+    with it.
+
+applicant:
+  name: American Transmission Systems, Incorporated (ATSI), a FirstEnergy company   # [verified] p. 1
+  reference_number: 3215-1                                                          # [verified] p. 1
+
+customer:
+  name: 5C Data Center USA, Inc. ("Customer")       # [verified] p. 1
+  substation: >-
+    [verified] p. 1 — the new "Customer Substation, which will be owned by the Customer and known
+    as the Benjamin Substation".
+  land_owner: >-
+    [verified] p. 5 — "The Project is located entirely within property (Parcel No.
+    3300700004000071) owned by the Customer's holding entity CMH01 HOLDINGS LP. ATSI will obtain a
+    new easement from the Customer". This is the document that ties 5C Data Center USA, Inc. to
+    CMH01 Holdings LP; the air permit P0137676 names only CMH01 Holdings LP.
+  location: City of Springfield, Clark County, Ohio; "general manufacturing district zoned land"   # [verified] pp. 2, 6
+
+capacity:
+  load_addition: '[verified] pp. 2-3 — "The proposed load addition is approximately 200 MVA."'
+  delivery_points: two new 138 kV retail delivery points    # [verified] p. 2
+  phase_1:
+    scope: >-
+      [verified] p. 3 — "serving up to 100 MVA of load by installing a three-switch tap on the East
+      Springfield-North Titus 138 kV Transmission Line and building 0.02 miles of new 138 kV line to
+      the point of interconnection"; p. 1 — an approximately 115-foot (0.02 mi) tap; two existing
+      structures removed, four new laminated wood pole structures installed.
+    estimated_cost_notice_usd: 2608200     # [verified] p. 6 "$ 2,608,200. Costs will be allocated between ATSI, Ohio Edison and the Customer."
+    estimated_cost_pjm_usd: ~2470000       # [verified] p. 16, PJM slide "$2.47M"
+    pjm_in_service: '2025-03-01'           # [verified] p. 16 "Projected In-Service: 3/1/2025"
+    construction: 2025-01-06 to 2025-03-06 (anticipated)   # [verified] p. 5
+    line_length_conflict: >-
+      [verified] The notice says 0.02 mi / ~115 ft (pp. 1, 3); the PJM solution slide says
+      "approximately 0.1 miles of 138 kV line extension" (p. 16). Both are ATSI's figures; the
+      notice is the later, filing document.
+  phase_2:
+    scope: >-
+      [verified] p. 3 — "subject of a future OPSB submittal": serve the full 200 MVA by converting
+      the tap to a loop, "building a new eleven-breaker, breaker-and-a-half 138 kV substation and
+      installing three 30 MVAR capacitor banks"; p. 17 — loop the East Springfield-London 138 kV
+      line in and out of it too.
+    estimated_cost_pjm_usd: ~23600000      # [verified] p. 17 "$23.6M"
+    pjm_in_service: '2028-11-01'           # [verified] p. 17 "Projected In-Service: 11/1/2028"
+    filing: '[open] — the future OPSB submittal for Phase 2 is not in the corpus'
+  total_estimated_cost_pjm_usd: ~26070000  # [verified] p. 17 "$26.07M (Phase 1 and Phase 2)"
+  no_network_upgrades: >-
+    [verified] p. 3 — FE and PJM "did not identify any FE or PJM Planning Criteria violations
+    attributable to the load addition", so no system upgrades beyond the direct connection
+    facilities.
+
+pjm:
+  need_number: ATSI-2024-044                           # [verified] pp. 14-17
+  supplemental_project: s3524.1                        # [verified] p. 3
+  need_meeting: '2024-06-14'                           # [verified] p. 14, SRRTEP Committee - Western
+  solution_meeting: '2024-07-19'                       # [verified] p. 15
+  requested_in_service: '2026-09-25'                   # [verified] p. 14 (need slide); p. 15 "Forecasted In-Service"
+  problem_statement: >-
+    [verified] p. 14 — "A retail customer has requested a new 138 kV delivery point in the East
+    Springfield area. The anticipated load of the new customer connection is 200 MVA."
+
+grid_posture:
+  transmission_zone: >-
+    [verified] ATSI — every PJM slide is headed "ATSI Transmission Zone M-3 Process" (pp. 14-17),
+    and the tapped line is ATSI's.
+  retail_utility: >-
+    [inference] Ohio Edison (FirstEnergy). The notice calls both points "retail delivery points"
+    (p. 2) and allocates cost among "ATSI, Ohio Edison and the Customer" (p. 6); no other retail
+    utility is named. The certified-territory instrument (the PUCO service-territory map for 601
+    Benjamin Dr) is not in the corpus. [open]
+  backdrop_contradiction: >-
+    The Springfield site profile's county grid backdrop is Dayton Power & Light / AES Ohio
+    (EIA-861 #4922, PJM DAY), verified from EIA-861 for Clark County as a whole — a three-utility
+    county (DP&L, Duke Energy Ohio, Ohio Edison). Both are true at their own scale: the county
+    backdrop is DAY, and the campus load this notice serves lands in ATSI. Per issue #1416's own
+    discipline the demand-pressure feed stays on the county-verified default, with this caveat
+    attached in the profile's serving_utility_citation, until the territory instrument is pulled.
+  company_framing: >-
+    [verified that it was said] City Ord. 24-341 Exhibit A (p. 14) — the company's application:
+    "bringing over 200MW to the site in partnership with FirstEnergy". A company claim, consistent
+    with this notice's 200 MVA.
+
+what_this_record_does_not_establish:
+  - That Phase 1 was energized on 2025-03-01 — that is ATSI's forecast, not an in-service record. [open]
+  - The campus's actual or contracted demand — 200 MVA is the requested delivery capacity.
+  - Anything about Crusoe — the notice names only 5C Data Center USA, Inc.

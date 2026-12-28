@@ -2,11 +2,12 @@
 /**
  * The withholding stack (#224) — the Opacity chapter's spine. The seven layers of
  * Project BOSC's records-withholding architecture as an expandable lifecycle
- * diagram: each lawful-looking layer is a native `<details>` (no JavaScript) that
+ * diagram: each layer is a native `<details>` (no JavaScript) that
  * opens to its operative clause + the committed document it lives in. The clauses
  * are `[verified]`; the "engineered system" reading is argument, kept explicit in
  * the thesis + the mandamus / Select-Committee close. SSR-only, no-JS readable.
  */
+import ReaderText from "~/components/ReaderText.astro";
 import { STACK_CLOSE, STACK_THESIS, WITHHOLDING_STACK } from "@watermark/core/withholdingStack";
 import EvidenceTag from "./EvidenceTag.astro";
 ---
@@ -38,7 +39,7 @@ import EvidenceTag from "./EvidenceTag.astro";
                 {l.effect}
               </p>
               <div class="wstack-src">
-                <span aria-hidden="true">⌖</span> {l.instrument} · <code>{l.source}</code>
+                <span aria-hidden="true">⌖</span> {l.instrument} · <ReaderText text={l.source} />
               </div>
             </div>
           </details>

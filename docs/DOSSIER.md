@@ -140,7 +140,7 @@ the city, and not GIS-mapped. `[verified: data/reference/lima-gis/parcels.zoning
 Surface Water thread runs **2025-07 → 2026-02** — a Level-1 Isolated Wetland
 Permit (DSW401251760W: application → incomplete → approved), a mitigation-bank
 credit purchase, then a Level-2 IWP (DSW401252260W: application → incomplete →
-comments). `[verified: data/extracted/permits/*.epa.yaml]`
+comments → withdrawn by the applicant 2026-02-18). `[verified: data/extracted/permits/*.epa.yaml]`
 
 **Sanitary sewer:** Surface Water Permit-to-Install **DSWPTI-260294**, "BOSC-1A
 Private Sanitary Sewer Improvement Plan," 4110 N Cole St — application 2026-03-17,
@@ -290,8 +290,9 @@ than the relator's own Ohio comparable of ~$1M/job of revenue loss. Regenerate w
 - **Roadwork:** a parallel **$14.5M** Roadwork Development Agreement (PAAC/Bistrozzi)
   builds 4 roundabouts + 2 road rehabs the County then maintains in perpetuity; RDA
   **§5.5** lets State 629 / ODOD grants *refund* the developer's "contribution" — so
-  public money may fund the private share, while the actual award (Eagle Bridge
-  **~$3.52M**) runs far under the $14.5M collected. `[verified:
+  public money may fund the private share. The one construction figure in the minutes, an
+  **upcoming** Eagle Bridge award of **$3.52M**, is far under the $14.5M contribution and
+  covers part of the program. `[verified:
   data/extracted/aedg/roadwork-development-agreement.rda.yaml + paac-board-minutes.minutes.yaml]`
 - **Wastewater × TMDL:** a new data-center sanitary load enters a fully-allocated,
   reduction-bound Maumee watershed (point-source future-growth reserve only **~1.4–1.5
@@ -342,9 +343,10 @@ the County for perpetual maintenance**. Three clauses matter: **§5.5** refunds 
 grants can backfill the private contribution; **§9.17** exempts the company from any
 competitive **procurement**; and **§9.13** is a *third* records-withholding lever (after
 the NDA §6 and CRA §22), binding PAAC to **≥5 business days' notice to the developer**
-before answering any records request and to redact all it lawfully can. The first real
-construction award — **Eagle Bridge, ~$3.52M** (2026-04-23 PAAC minutes) — runs far below
-the $14.5M collected, sharpening the §5.5 refund question. `[verified:
+before answering any records request and to redact all it lawfully can. The one
+construction figure in the PAAC minutes is an **upcoming Eagle Bridge award of $3.52M**
+(2026-04-23). No signed contract is held, and the scope discussed was two of the four
+roundabouts, so it raises the §5.5 refund question without answering it. `[verified:
 data/extracted/aedg/roadwork-development-agreement.rda.yaml + paac-board-minutes.minutes.yaml]`
 
 **Drainage scope vs the design storm.** The six OPCs budget **$1,068,530** of

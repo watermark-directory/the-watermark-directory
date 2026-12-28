@@ -112,7 +112,7 @@ describe("charts geometry (#306)", () => {
         max: 100,
         refs: [
           { value: 100, label: "cap", color: "#7a2230" },
-          { value: 50, label: "draw", color: "#9a6a14", dash: "4 3" },
+          { value: 50, label: "draw", color: "#855a0e", dash: "4 3" },
           { value: 500, label: "over", color: "#1f6f4a" },
         ],
       },

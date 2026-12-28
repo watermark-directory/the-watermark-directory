@@ -36,6 +36,7 @@ from watermark.hydrology.aquifer import AquiferParameters
 from watermark.hydrology.connectors import ohio_waterwells as oww
 from watermark.hydrology.model import HydroFinding, ProvenancedValue
 from watermark.logging import get_logger
+from watermark.sites import ItLoadGrounding
 
 log = get_logger(__name__)
 
@@ -156,6 +157,11 @@ class DrawdownResult(BaseModel):
     caveats: list[str] = []
 
 
+# The IT-load groundings a DERIVED pumping stress may rest on: a wired air permit or a filed
+# primary-instrument disclosure. A screening bracket or an announced ceiling is on the record
+# but is not a figure an instrument states (`SiteFacility.is_instrument_grounded`, #1630).
+_INSTRUMENT_LOAD = (ItLoadGrounding.PERMIT, ItLoadGrounding.DISCLOSURE)
+
 # --- scenarios --------------------------------------------------------------------------
 
 
@@ -212,13 +218,84 @@ def cooling_makeup_scenario(
     )
 
 
+def _screenable_makeup(settings: Settings) -> tuple[ProvenancedValue, str] | None:
+    """The active site's cooling makeup that can stand as a pumping stress, with its basis line.
+
+    ``None`` when the site's own record gives the screen nothing to pump. A census is a county's
+    wells; the stress is the campus's. Committing a county's census used to be enough to publish
+    this screen for every site in it, whatever its cooling record said, and five of the ways that
+    went wrong are refused here by name:
+
+    * **no cooling-water load** — no disclosed facility, or a federal enclave (archetype ``off``).
+      The screen's whole text is about "the campus"; at such a site there is none to describe;
+    * **a load that cannot be derived** — a disclosed method with an IT load still ``[open]``
+      (West Union). :func:`~watermark.hydrology.cooling.derive_cooling_basis` raises there, and
+      that took the site's whole export down with it;
+    * **an undisclosed method** — ``makeup_demand`` then holds the evaporative UPPER-BOUND
+      ENVELOPE, which the basis itself tags ``assumption`` and labels "NOT an estimate", and
+      ``headline_makeup()`` returns ``None`` precisely so a caller cannot publish it as one.
+      Reading ``makeup_demand`` directly walked past that guard (#1997);
+    * **a makeup of zero** — a sealed dry loop. A Theis cone at ``Q = 0`` has no drawdown, but the
+      radius of influence does not depend on ``Q``, so the feed still counted "affected" domestic
+      wells around a well field pumping nothing;
+    * **a load no instrument states** — the derived makeup is linear in the IT load, so a load
+      that is a floor-area SCREENING bracket or an announced ceiling makes the stress one too,
+      and the screen's verdict is a threshold on the stress. Wilmington's 312 MW is such a
+      bracket ("NOT a disclosure", its own citation says); the 1.86 MGD derived from it read
+      "the aquifer cannot sustain this rate", at a campus whose FAQ projects about 6 million
+      gallons a year of cooling-water consumption (roughly 0.016 MGD). A derived stress needs a
+      permit- or disclosure-grounded load (#1626: a screening bracket is never collapsed with one).
+
+    A **stated** makeup is the first rung and is not subject to the method test: Sidney's method
+    is undisclosed and its contracted 0.0126 MGD is on the record. A stated quantity beats an
+    envelope; the envelope is the sweep, not the site.
+    """
+    from watermark.hydrology.cooling import derive_cooling_basis, underivable_reason
+    from watermark.hydrology.scenario import _stated_cooling_account
+    from watermark.sites import active_profile
+
+    stated = _stated_cooling_account(settings)
+    if stated is not None:
+        makeup = stated[0]
+        basis = f"Campus cooling makeup, STATED on the record — {makeup.citation}"
+    else:
+        refusal = underivable_reason(settings)
+        if refusal is not None:
+            log.info("drawdown.no_stress", site=settings.site, reason=refusal)
+            return None
+        headline = derive_cooling_basis(settings).headline_makeup()
+        if headline is None:
+            log.info(
+                "drawdown.no_stress",
+                site=settings.site,
+                reason="cooling method undisclosed: the bracket envelope is not an estimate",
+            )
+            return None
+        makeup = headline
+        basis = f"Campus cooling makeup ({makeup.source}) — {makeup.citation}"
+        facility = active_profile(settings).facility
+        if makeup.value > 0 and (
+            facility is None or facility.it_load_grounding not in _INSTRUMENT_LOAD
+        ):
+            log.info(
+                "drawdown.no_stress",
+                site=settings.site,
+                reason="the IT load behind the derived makeup is not stated by an instrument",
+            )
+            return None
+    if makeup.value <= 0:
+        log.info("drawdown.no_stress", site=settings.site, reason="no cooling-water makeup")
+        return None
+    return makeup, basis
+
+
 def site_cooling_makeup_scenario(
     params: AquiferParameters,
     *,
     settings: Settings | None = None,
     makeup_mgd: float | None = None,
     material: str | None = None,
-) -> DrawdownScenario:
+) -> DrawdownScenario | None:
     """The cooling-makeup scenario for the ACTIVE SITE (makeup from its cooling basis, or override).
 
     Resolves the campus cooling makeup (MGD + any committed uncertainty band), most-grounded
@@ -226,16 +303,17 @@ def site_cooling_makeup_scenario(
 
     1. an explicit ``makeup_mgd`` — a sensitivity sweep, no band;
     2. the facility's **stated** makeup, where the record carries one;
-    3. the active site's :func:`~watermark.hydrology.cooling.derive_cooling_basis` demand.
+    3. the active site's :func:`~watermark.hydrology.cooling.derive_cooling_basis` headline
+       makeup, where its method is disclosed.
 
-    Rung 2 matters here for the same reason it mattered there, and the consequence is larger.
-    Where the cooling method is undisclosed, ``makeup_demand`` holds the evaporative UPPER-BOUND
-    ENVELOPE, which the basis itself tags ``assumption`` and labels "NOT an estimate" — and
-    ``headline_makeup()`` returns ``None`` precisely so a caller cannot publish it as one. This
-    function read straight past that guard. At Sidney that meant screening a 3.59 MGD stress
-    (which dewaters the aquifer, 116 ft of apex drawdown) against a campus whose CONTRACTED
-    makeup is 0.0126 MGD — 285x smaller, on the record, and drawn from municipal surface water.
-    A stated quantity beats an envelope; the envelope is the sweep, not the site.
+    Rung 2 matters here for the same reason it mattered there, and the consequence is larger. At
+    Sidney the envelope meant screening a 3.59 MGD stress (which dewaters the aquifer, 116 ft of
+    apex drawdown) against a campus whose CONTRACTED makeup is 0.0126 MGD — 285x smaller, on the
+    record, and drawn from municipal surface water.
+
+    Returns ``None`` when rungs 2 and 3 give the screen nothing to pump — see
+    :func:`_screenable_makeup`. The explicit override always yields a scenario: a sweep is the
+    caller's own figure and is labelled as one.
     """
     settings = settings or get_settings()
     if makeup_mgd is not None:
@@ -247,16 +325,10 @@ def site_cooling_makeup_scenario(
             material=material,
             makeup_basis="Cooling makeup supplied as an explicit sensitivity override",
         )
-    from watermark.hydrology.cooling import derive_cooling_basis
-    from watermark.hydrology.scenario import _stated_cooling_account
-
-    stated = _stated_cooling_account(settings)
-    if stated is not None:
-        makeup = stated[0]
-        basis = f"Campus cooling makeup, STATED on the record — {makeup.citation}"
-    else:
-        makeup = derive_cooling_basis(settings).makeup_demand
-        basis = f"Campus cooling makeup ({makeup.source}) — {makeup.citation}"
+    resolved = _screenable_makeup(settings)
+    if resolved is None:
+        return None
+    makeup, basis = resolved
     return cooling_makeup_scenario(
         params,
         makeup_mgd=makeup.value,
@@ -444,19 +516,24 @@ def compute_drawdown(
 def load_drawdown(
     *, scenario: DrawdownScenario | None = None, settings: Settings | None = None
 ) -> DrawdownResult | None:
-    """Screen the active site's aquifer + census against a scenario (default: cooling makeup)."""
+    """Screen the active site's aquifer + census against a scenario (default: cooling makeup).
+
+    ``None`` when the site has no census of its own, and when it has one but its cooling record
+    gives the default scenario nothing to pump (:func:`_screenable_makeup`). A census alone is
+    the county's record, not a screen of this site.
+    """
     settings = settings or get_settings()
-    from watermark.hydrology.aquifer import load_aquifer_parameters
+    from watermark.hydrology.aquifer import load_aquifer_parameters, load_site_census
     from watermark.sites import active_profile
 
     params = load_aquifer_parameters(settings=settings)
     if params is None:
         return None
     profile = active_profile(settings)
-    slug = oww.county_slug(profile.county_name)
-    path = settings.data_dir / "reference" / "ohio-waterwells" / f"{slug}.csv"
-    inventory = oww.read_inventory(path, settings=settings) if path.is_file() else None
+    inventory = load_site_census(settings)
     scen = scenario or site_cooling_makeup_scenario(params, settings=settings)
+    if scen is None:
+        return None
     return compute_drawdown(
         params,
         scen,

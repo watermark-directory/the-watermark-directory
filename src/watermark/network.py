@@ -37,6 +37,7 @@ from watermark.hydrology.basin import (
 from watermark.logging import get_logger
 from watermark.rsei import RseiInventory
 from watermark.sites import SITES, DcEndUse, FacilityLifecycle, SiteFacility, get_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -170,7 +171,7 @@ def _load_model(path: Path, model: type[Any]) -> Any | None:
     if not path.is_file():
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load(path.read_text(encoding="utf-8"))
         return model.model_validate(data) if isinstance(data, dict) else None
     except Exception as exc:  # a malformed artifact shouldn't sink the whole synthesis
         log.warning("network.artifact.skip", path=str(path), error=str(exc)[:160])
@@ -179,7 +180,7 @@ def _load_model(path: Path, model: type[Any]) -> Any | None:
 
 def _topology(settings: Settings) -> dict[str, Any]:
     path = settings.reference_dir / Path(*_TOPOLOGY)
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+    data = safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
     return data if isinstance(data, dict) else {}
 
 
@@ -345,12 +346,23 @@ def _activity_summary(facility: SiteFacility | None, count: int) -> str:
     a facility whose IT load is entirely ``[open]`` (never the primary today, but guarded)."""
     if facility is None:
         return "no disclosed data-center facility"
+    if facility.is_ended:
+        # No load figure beside an ended project: whatever was disclosed is what was proposed
+        # or what once ran, and printing it here would read as a present demand.
+        return f"data-center project {facility.status.value} — no load to model"
     load = (
         f"IT load ~{facility.it_load_mw:g} MW"
         if facility.it_load_mw is not None
         else "IT load [open]"
     )
     extra = f" (+{count - 1} more campus)" if count > 1 else ""
+    if facility.it_load_mw is not None and facility.load_scope:
+        # The load covers a stated part of the campus, which need not be what is running. The status
+        # is the facility's, so it stays off the figure, and the scope is printed with it.
+        return (
+            f"disclosed facility ({facility.status.value}){extra} — IT load modeled at "
+            f"~{facility.it_load_mw:g} MW [inference], covering {facility.load_scope}"
+        )
     return f"disclosed facility ({facility.status.value}) — {load}{extra}"
 
 
@@ -384,6 +396,9 @@ def build_basin_network(
         # federal installation is a facility that is emphatically not that. Counting WPAFB's
         # enclave here would read as "disclosed data-center facility" on an Air Force base.
         facility = prof.campus
+        # The primary data center whether or not it is still a campus to size (#2418): an ended
+        # project has no load, but it has a stage, and "no disclosed facility" would be false.
+        subject = prof.facility if prof.facility and prof.facility.is_data_center else None
         dc_count = sum(1 for f in prof.facilities if f.is_data_center)
         nodes.append(
             WatershedNode(
@@ -401,13 +416,13 @@ def build_basin_network(
                 economy=_economy_of(base),
                 toxics=_toxics_of(inv),
                 activity=NodeActivity(
-                    has_disclosed_facility=facility is not None,
+                    has_disclosed_facility=subject is not None,
                     facility_count=dc_count,
-                    facility_status=facility.status if facility else None,
-                    operator=facility.operator if facility else None,
-                    end_use=facility.end_use if facility else None,
+                    facility_status=subject.status if subject else None,
+                    operator=subject.operator if subject else None,
+                    end_use=subject.end_use if subject else None,
                     it_load_mw=facility.it_load_mw if facility else None,
-                    summary=_activity_summary(facility, dc_count),
+                    summary=_activity_summary(subject, dc_count),
                 ),
             )
         )

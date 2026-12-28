@@ -133,6 +133,17 @@
           },
           "title": "Supersedes",
           "type": "array"
+        },
+        "redaction": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DocumentRedaction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -146,6 +157,40 @@
         "available"
       ],
       "title": "DocumentItem",
+      "type": "object"
+    },
+    "DocumentRedaction": {
+      "additionalProperties": false,
+      "description": "One half of a source document and its redacted public copy.",
+      "properties": {
+        "role": {
+          "enum": [
+            "original",
+            "copy"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "counterpart": {
+          "title": "Counterpart",
+          "type": "string"
+        },
+        "removed": {
+          "title": "Removed",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "counterpart",
+        "removed",
+        "reason"
+      ],
+      "title": "DocumentRedaction",
       "type": "object"
     }
   }

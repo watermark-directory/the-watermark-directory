@@ -19,12 +19,12 @@ from __future__ import annotations
 from collections.abc import Sequence
 from pathlib import Path
 
-import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 from watermark.logging import get_logger
 from watermark.people import split_frontmatter
 from watermark.site.feeds import ConceptItem
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -51,7 +51,7 @@ class ConceptFrontmatter(BaseModel):
 def parse_concept(path: Path) -> ConceptItem:
     """Parse and validate one ``<slug>.md`` concept into its feed item."""
     header, body = split_frontmatter(path.read_text(encoding="utf-8"))
-    data = yaml.safe_load(header) or {}
+    data = safe_load(header) or {}
     front = ConceptFrontmatter.model_validate(data)
     return ConceptItem(
         slug=front.slug or path.stem,
@@ -83,7 +83,7 @@ def load_concepts(concepts_dir: Path, *, site: str | None = None) -> list[Concep
             continue
         try:
             header, body = split_frontmatter(path.read_text(encoding="utf-8"))
-            data = yaml.safe_load(header) or {}
+            data = safe_load(header) or {}
             front = ConceptFrontmatter.model_validate(data)
             if front.sites and (site is None or site not in front.sites):
                 continue  # site-tagged concept; skip for this site

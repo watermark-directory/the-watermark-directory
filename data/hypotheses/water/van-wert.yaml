@@ -1,0 +1,20 @@
+site: van-wert
+hypothesis: water
+signal: watch
+tag: open
+sub_thesis: coercion
+group: coercion
+fields:
+  wwtp: "Not established — no sewer-use, pretreatment or NPDES instrument for the campus is on the record"
+  gap: "Not assessable until a receiving plant and a campus discharge figure are established."
+citations:
+  - source: data/reference/oepa/cooling-reconciliation.yaml
+    source_kind: derived
+    confidence: low
+    note: >-
+      B2 (#1682) outcome gap: the operator discloses an unverified ongoing draw of 0.0018 MGD,
+      consistent with a dry loop but a single-source self-report; the claim's "once operational"
+      wording excludes the initial closed-loop fill, a City-approved one-time withdrawal of
+      undisclosed volume. Open lead: the fill volume and the executed water & sewer agreement
+      (FILL-VOLUME; #1409, #1688).
+# open — a dry loop with a one-time fill would add little sanitary flow; nothing on record says otherwise.

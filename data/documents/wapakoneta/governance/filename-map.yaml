@@ -547,3 +547,158 @@ documents:
   note: >-
     p.2: third reading of Res. 2022-64; "Motion by Lee, second by Dunlap to adopt Res 2022-64. Vote
     – 7 yeas, 0 nays. Motion passed." Image-checked. The second reading was 11-07-2022 (not shelved).
+# Taken 2026-12-18 from the same library's 2026 folder (23654613). Three are image-only ("Microsoft:
+# Print To PDF", no text layer) and were read from the page rendered at ~115 DPI; the 11-16 minutes
+# carry a native text layer, checked against the render. Names are as received, including two the
+# City mislabeled (noted per entry). All three minutes carry residents' home addresses; the register
+# does not repeat them.
+- filename: 11-16-2026-Minutes.pdf
+  title: City Council agenda, 2026-11-16
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/6fa0c443-bc78-4a89-83dc-2d9d6c6e66ae/11-16-2026-Minutes.pdf
+  sha256: 402a3202dc213bc4905670715440953eb38cd02869e8eb0e28fac88c2fdd5fb8
+  bytes: 118563
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-18T14:12:14Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    **An agenda under a minutes filename.** The City's library lists it as "11-16-2026 Agenda", and
+    the page reads "AGENDA … DATE: NOVEMBER 16, 2026 7:30 PM at City Hall"; the uploaded file is
+    named 11-16-2026-Minutes.pdf. Kept as received. Guest petitions list "Ruslan Zinurov, Colocation
+    Technology Services – public meeting schedule announcement for proposed Wapakoneta data center"
+    and "Ron Volbert – data center".
+- filename: 11-16-2026-Minutes(1).pdf
+  title: City Council minutes, 2026-11-16
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/4c980366-7d81-4ceb-a6ac-e49197ecd890/11-16-2026-Minutes%281%29.pdf
+  sha256: 56f3428ab6a98e1a3cdbf77c3211b8823af312e0f9b700510e2d860905ffe9eb
+  bytes: 208475
+  pages: 4
+  content_type: application/pdf
+  fetched_at: '2026-12-18T14:12:15Z'
+  content_verified: text-layer
+  evidence: native_text
+  status: downloaded
+  note: >-
+    The "(1)" is in the uploaded name (the agenda above took the plain one). p.1: Ruslan Zinurov "of
+    Colocation Technology Services 909 Corporate Drive, CA" presents the engagement plan for
+    "Project Apollo" (website live, three webinars, a December open house, an offered tour of "an
+    existing Colocation facility"); residents oppose, one asks for a two-year pause and a
+    decommissioning agreement. p.3: Greve asks why citizens can't vote and why the City has not
+    restricted facility size; Doll points to a voter initiative via the Board of Elections.
+    Image-checked.
+- filename: 12-07-2026-Agenda.pdf
+  title: City Council agenda, 2026-12-07
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/6045c454-18f7-4f84-915d-5f441a521b26/12-07-2026-Agenda.pdf
+  sha256: 911c11367d6be3151183f65db606b7e6aa71161ac6b68fd27628e2612dae2eef
+  bytes: 103523
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-18T14:12:15Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    "DATE: DECEMBER 7, 2026 7:30 PM at Wapak High School". Twelve guest petitions, among them Ruslan
+    Zinurov, Doug Recker and Josh Bloomfield. Recker is listed but the minutes record no remarks by him.
+- filename: 12-07-2026-Minutes.pdf
+  title: City Council minutes, meeting headed 2026-12-08 (filed as 12-07)
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/273a3b7e-aa4d-4b52-bb77-29fe9e6496b1/12-07-2026-Minutes.pdf
+  sha256: 8163bc02e2695f0578d8057ac7b9af35127d2118fbc7bfa0ec4044cfd1eeff49
+  bytes: 1875389
+  pages: 5
+  content_type: application/pdf
+  fetched_at: '2026-12-18T14:12:15Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    **The date is in conflict.** The filename and the library both say 12-07, as does the agenda; the
+    page header reads "DECEMBER 8, 2026", and the body says Doll called the meeting to order "at
+    7:45pm on December 8, 2026 at Wapakoneta High School". Which is right is [open]. p.5 is blank.
+    pp.1-2: Zinurov (CTS) offers a community benefit plan of "50 million dollars over the next 10
+    years"; Dipan Patel "of Duos Tech" says Duos "would be responsible for operating the facility";
+    Bloomfield dates CTS / Duos's first contact to March 2026. p.4: the Law Director reports Duncan &
+    Allen retained to review "any development agreement for the data center proposal".
+- filename: 10-19-2026-Agenda.pdf
+  title: City Council agenda, 2026-10-19
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/7d4c52c3-d6d3-457a-9ecc-54df891cac15/10-19-2026-Agenda.pdf
+  sha256: 4ea9c321fafae7d92e2f6883b2af062e2aff20fb7c7f836ca3aada94b0f8e43a
+  bytes: 118950
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    "DATE: OCTOBER 19, 2026 7:30 PM at City Hall". Guest petitions include a resident on "data
+    center". No data-center ordinance is on it.
+- filename: 10-19-2026-Minutes.pdf
+  title: City Council minutes, 2026-10-19
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/a75db604-6f03-4901-a31e-6e3726a1eb9d/10-19-2026-Minutes.pdf
+  sha256: c62403ae63ecd489aaa00053455bb94b057bb44a25f17067bfa554e8eb7341fe
+  bytes: 2179673
+  pages: 6
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    Image-only ("Microsoft: Print To PDF"); read by OCR at 300 DPI. pp.3-4: three residents oppose the
+    project and one asks for a moratorium; SSD Price says "the six-week timeline noted at last council
+    meeting was in reference to the company's informational campaign to the public, not to a
+    decision-making timeline". p.5: Price says "there have been no negotiations or approvals, only
+    information gathering". p.6: Sheipline says councilors "will not move forward with a project if
+    the citizens of Wapakoneta are in opposition".
+- filename: 11-02-2026-Agenda.pdf
+  title: City Council agenda, 2026-11-02
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/8b5b451c-7066-4f7b-b65a-8cea61fed378/11-02-2026-Agenda.pdf
+  sha256: c9585ea6ba4f238f04ea19f90d1c59a45e4887a245a78d5dbe78b6a2433467cc
+  bytes: 105311
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    "DATE: NOVEMBER 2, 2026 7:30 PM at City Hall". No guest petitions are listed and no data-center
+    item is on it.
+- filename: 11-2-2026-Minutes.pdf
+  title: City Council minutes, 2026-11-02
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/5e158ff9-69a8-4348-9d23-baa3fc899a6c/11-2-2026-Minutes.pdf
+  sha256: 8b07d4d776af7a095a4be12b74682784cfce887b2ba3e875746f69ea99859728
+  bytes: 499654
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-20T12:57:29Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    Image-only; read by OCR at 300 DPI. The City's file name drops the zero the agenda's keeps
+    (11-2 against 11-02); both are kept as received. p.1: a resident plays an audio file of a data
+    center as a guest petition and asks for a decision timeline; President Doll answers that "a
+    formal ordinance would need to be presented to Council for consideration and it would be read
+    three times prior to a vote". p.2: she "tried again to share an audio file" under Miscellaneous
+    Business. The minutes record her heard twice, and answered by Doll, Dunlap and SSD Price.
+- filename: 12-21-2026-Agenda.pdf
+  title: City Council agenda, 2026-12-21
+  source_url: https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/5500/Cow/f599e703-9b6e-4178-97cb-8280bd19c0aa/12-21-2026-Agenda.pdf
+  sha256: 16797b8d37cdab535cf96afcf4795ac47c5dba6be0623e49bf1cd943d3c23f9c
+  bytes: 186539
+  pages: 2
+  content_type: application/pdf
+  fetched_at: '2026-12-22T08:38:18Z'
+  content_verified: image
+  evidence: rendered_scan
+  status: downloaded
+  note: >-
+    "DATE: DECEMBER 21, 2026 7:30 PM at Wapak High School". Image-only; read from the rendered page.
+    Ten guest petitions, among them Mike Burton, Josh Bloomfield and Alan Davis. No ordinance or
+    resolution on it names a data center, a development agreement, a rezoning or an annexation. The
+    server's last-modified time is 2026-12-21 20:34:44 GMT, the afternoon of the meeting. An agenda
+    shows what was scheduled, not what happened; no minutes were posted on 2026-12-22.

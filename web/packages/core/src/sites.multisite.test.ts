@@ -24,19 +24,25 @@ const WITH_DEFIANCE: NetworkSite[] = SITES.map((s) =>
 );
 
 describe("multi-site chrome parity (#746)", () => {
-  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green
+  const real = selectablePathsFrom(SITES); // Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky + Springfield + WPAFB + Portsmouth
   const withDef = selectablePathsFrom(WITH_DEFIANCE); // ...+ Defiance
 
-  it("today's build has exactly eight selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green)", () => {
+  it("today's build has exactly fourteen selectable sites (Lima + Urbana + Fort Wayne + Troy-Piqua + Sidney + Findlay + Van Wert + Bowling Green + Wapakoneta + Wilmington + Sandusky + Springfield + WPAFB + Portsmouth)", () => {
     expect(real.map((p) => p.props.slug).sort()).toEqual([
       "bowling-green", // promoted #1433
       "findlay", // promoted #1265
       "fort-wayne",
       "lima",
+      "portsmouth", // promoted #2256
+      "sandusky", // promoted #1283
       "sidney", // promoted #1992
+      "springfield", // promoted #1270
       "troy-piqua",
       "urbana",
       "van-wert", // promoted #1267
+      "wapakoneta", // promoted #2184
+      "wilmington", // promoted #1277
+      "wpafb", // promoted #1272
     ]);
   });
 
@@ -47,10 +53,16 @@ describe("multi-site chrome parity (#746)", () => {
       "findlay",
       "fort-wayne",
       "lima",
+      "portsmouth",
+      "sandusky",
       "sidney",
+      "springfield",
       "troy-piqua",
       "urbana",
       "van-wert",
+      "wapakoneta",
+      "wilmington",
+      "wpafb",
     ]);
     const def = withDef.find((p) => p.props.slug === "defiance");
     expect(def?.params.site).toBe(siteBase("defiance").replace("/network/", ""));
@@ -69,9 +81,7 @@ describe("multi-site chrome parity (#746)", () => {
     expect(siteForPathIn(SITES, "/network/defiance/environment")).toBeNull();
     expect(siteForPathIn(WITH_DEFIANCE, "/network/defiance/environment")?.slug).toBe("defiance");
     // Lima still routes to Lima, unaffected by any other site's presence.
-    expect(siteForPathIn(WITH_DEFIANCE, "/network/american-sugar-creek-allen-co/timeline")?.slug).toBe(
-      "lima",
-    );
+    expect(siteForPathIn(WITH_DEFIANCE, "/network/lima/timeline")?.slug).toBe("lima");
     expect(siteForPathIn(SITES, "/network/fort-wayne")?.slug).toBe("fort-wayne");
   });
 
@@ -103,7 +113,7 @@ describe("multi-site chrome parity (#746)", () => {
     // Fort Wayne is selectable — both resolvers return it.
     expect(siteForPathIn(SITES, "/network/fort-wayne")?.slug).toBe("fort-wayne");
     expect(currentSiteForPath("/network/fort-wayne")?.slug).toBe("fort-wayne");
-    expect(currentSiteForPath("/network/american-sugar-creek-allen-co/timeline")?.slug).toBe("lima");
+    expect(currentSiteForPath("/network/lima/timeline")?.slug).toBe("lima");
     // Off the network (the directory + cross-cutting globals) → no current site.
     expect(currentSiteForPath("/")).toBeNull();
     expect(currentSiteForPath("/about")).toBeNull();
@@ -116,7 +126,7 @@ describe("multi-site chrome parity (#746)", () => {
     // unbuilt tree); the overview is live, the unbuilt sections are locked markers.
     const base = siteBase("defiance");
     const links = tabs.map((t) => (t.kind === "link" ? t : null));
-    expect(links.map((t) => t?.label)).toEqual(["The site", "The story", "The record"]);
+    expect(links.map((t) => t?.label)).toEqual(["Overview", "The story", "The record"]);
     expect(links.map((t) => Boolean(t?.locked))).toEqual([false, true, true]);
     for (const t of links) expect(t?.href).toBe(base);
   });

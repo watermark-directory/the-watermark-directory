@@ -100,7 +100,7 @@ Regenerate: `watermark greenops aws`
 
 ### `greenops-factors` — GreenOps — eGRID carbon-intensity, WUE water & inference-energy factors
 
-Source: EPA eGRID (Emissions & Generation Resource Integrated Database) subregion file + hand-curated WUE benchmarks (AWS / EPRI / Uptime Institute / Macknick et al.) + hand-curated LLM inference-energy coefficients (Epoch AI / Jegham et al. / Google) · License: unspecified · Access: public · Site scope: basin-shared · Refresh: on-demand
+Source: EPA eGRID (Emissions & Generation Resource Integrated Database) subregion file + hand-curated WUE benchmarks (AWS / EPRI / Uptime Institute / Macknick et al.) + hand-curated LLM inference-energy coefficients (Epoch AI / Jegham et al. / Google) · License: unspecified · Access: public · Site scope: basin-shared · Refresh: annual, last 2026-07-04
 
 Regenerate: `watermark greenops egrid`
 

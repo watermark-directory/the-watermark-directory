@@ -15,10 +15,12 @@
 import Base from "~/layouts/Base.astro";
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import Icon from "~/components/Icon.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { SIGNAL_META, type Signal } from "@watermark/core/directory";
 import type { OpenQuestionItem } from "@watermark/core/feeds";
 import { KIND_META, STATUS_META } from "@watermark/core/leads";
+import { TRACKER_URL } from "@watermark/core/readerText";
 import { withBase } from "@watermark/core/site";
 import { openQuestionAnchor } from "@watermark/core/wiki";
 
@@ -26,8 +28,6 @@ const questions = hasFeed("open-questions") ? loadFeed<OpenQuestionItem[]>("open
 const leadQs = questions.filter((q) => q.origin === "lead");
 const hypQs = questions.filter((q) => q.origin === "hypothesis");
 
-const ghIssue = (n: number): string =>
-  `https://github.com/watermark-directory/the-watermark-directory/issues/${n}`;
 const signalMeta = (s?: string | null) => (s && s in SIGNAL_META ? SIGNAL_META[s as Signal] : undefined);
 
 const groups: { id: string; label: string; blurb: string; rows: OpenQuestionItem[] }[] = [];
@@ -101,21 +101,20 @@ const toc = groups.map((g) => ({ anchor: g.id, label: g.label }));
                         </span>
                       )}
                     </div>
-                    <p class="oq-q">{q.question}</p>
-                    <p class="oq-detail">{q.detail}</p>
+                    <p class="oq-q"><ReaderText text={q.question} note={q.origin === "hypothesis"} /></p>
+                    <p class="oq-detail"><ReaderText text={q.detail} note={q.origin === "hypothesis"} /></p>
                     <div class="oq-foot">
-                      <span class="oq-source">{q.source}</span>
+                      <span class="oq-source"><ReaderText text={q.source} /></span>
                       {q.issue && (
                         <a
                           class="oq-gh"
-                          href={ghIssue(q.issue)}
+                          href={`${TRACKER_URL}${q.issue}`}
                           rel="noopener noreferrer"
-                          title="Linked tracking issue"
                         >
-                          <Icon name="repo" size={11} /> #{q.issue}
+                          <Icon name="repo" size={11} /> Tracking issue
                         </a>
                       )}
-                      <span class="oq-id">{q.id}</span>
+                      <a class="oq-id" href={`#${openQuestionAnchor(q.id)}`}>Link to this question</a>
                     </div>
                   </li>
                 );
@@ -184,9 +183,8 @@ const toc = groups.map((g) => ({ anchor: g.id, label: g.label }));
   .oq-detail { margin: 0 0 0.6rem; color: var(--bosc-muted); font-size: var(--fs-meta); line-height: 1.55; }
   .oq-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .oq-source, .oq-id {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-nano);
-    color: var(--bosc-faint);
+    font-size: var(--fs-micro);
+    color: var(--bosc-muted);
   }
   .oq-id { margin-left: auto; }
   .oq-gh {

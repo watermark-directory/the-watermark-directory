@@ -137,7 +137,7 @@ def test_a_peak_on_the_grid_edge_is_flagged_as_a_lower_bound(
     assert res is not None and res.available and res.ambient_boundary is not None
     one = next(s for s in res.screens if s.averaging_period == "1")
     assert one.max_conc_ug_m3 == 50.0 and one.peak_at_domain_edge
-    assert one.in_property_max_ug_m3 == 999.0 and not res.any_naaqs_exceeded
+    assert one.in_property_max_ug_m3 == 999.0 and res.any_naaqs_exceeded is False
     assert any("outer ring" in c and "lower bound" in c for c in res.caveats)
     assert any(c.startswith("Ambient air starts at the facility parcel line") for c in res.caveats)
     assert any("1 March 2011" in c and "deliberately does not" in c for c in res.caveats)

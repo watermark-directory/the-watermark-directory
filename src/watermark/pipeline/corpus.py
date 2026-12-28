@@ -34,9 +34,11 @@ from watermark.models import (
     LineItem,
     MarkupLine,
     NpdesExtraction,
+    NpdesFactSheetRecord,
     NpdesTranscription,
     OPCSummary,
     OrderExtraction,
+    OrderManualRead,
     PageExtraction,
     PermitExtensionExtraction,
     PlanExtraction,
@@ -51,6 +53,7 @@ from watermark.sites import (
     active_profile,
     effective_corpus_scope,
 )
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -191,9 +194,11 @@ class Corpus:
     """
 
     deeds: list[tuple[str, DeedExtraction]] = field(default_factory=list)
-    # Both envelopes declare `.permit`, which is all either consumer (`timeline._npdes_events`,
+    # Every envelope exposes `.permit`, which is all either consumer (`timeline._npdes_events`,
     # `entities._graph`) touches — the union costs them nothing.
-    permits: list[tuple[str, NpdesExtraction | NpdesTranscription]] = field(default_factory=list)
+    permits: list[tuple[str, NpdesExtraction | NpdesTranscription | NpdesFactSheetRecord]] = field(
+        default_factory=list
+    )
     general_permits: list[tuple[str, GeneralPermitExtraction]] = field(default_factory=list)
     # Files the loader could not take in: claimed-then-invalid, and (under the `UNPARSED`
     # sentinel, #2084) never-parsed. They are still dropped from the typed buckets —
@@ -215,7 +220,10 @@ class Corpus:
     # an order IMPOSES, an inspection OBSERVES, and a progress report REPORTS AGAINST an order —
     # each model's docstring says why it must not share a bucket with the other two, and a reader
     # weighs them differently. `engineering` is the drawing-set genre (`record:`).
-    orders: list[tuple[str, OrderExtraction]] = field(default_factory=list)
+    # An order is read two ways — rendered (`OrderExtraction`) or by a person declaring the
+    # method (`OrderManualRead`, #2083). One bucket: the envelope says how the instrument was
+    # read, not what it is, and a chronology asks the second question.
+    orders: list[tuple[str, OrderExtraction | OrderManualRead]] = field(default_factory=list)
     inspections: list[tuple[str, InspectionExtraction]] = field(default_factory=list)
     progress_reports: list[tuple[str, ProgressReportExtraction]] = field(default_factory=list)
     engineering: list[tuple[str, EngineeringExtraction]] = field(default_factory=list)
@@ -316,7 +324,7 @@ def read_artifact_yaml(path: Path, rel: str) -> tuple[Any, str | None]:
     it is counted, named and (under ``strict``) raised on.
     """
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8")), None
+        return safe_load(path.read_text(encoding="utf-8")), None
     except yaml.YAMLError as exc:
         detail = str(exc).splitlines()[0]
         log.error(
@@ -381,15 +389,16 @@ def _is_manual_read(data: dict[str, Any]) -> bool:
     declares a ``method`` and then names nothing it read asserts none of this convention, and
     silently declining it is the drop this predicate exists to prevent.
 
-    **Neither envelope in `watermark.models` fits them, and this function does not invent one.**
+    **Their envelope is :class:`~watermark.models.ManualReadExtraction` (#2083).**
     :class:`~watermark.models.DocExtraction` requires ``dpi``; :class:`~watermark.models.
-    TranscribedExtraction` refuses ``doc_id``/``pages_read`` outright, on the stated grounds that
-    a partial render receipt is either a dead extractor's output or a false one. These are a third
-    thing that doctrine did not anticipate — an honest, declared, human read — so they stay
-    DECLINED and this predicate is what makes that decline *deliberate* rather than silent:
-    anything keying a genre payload that is neither a render nor one of these still routes to its
-    model and fails loudly, which is the #1994 guarantee. Modelling them is a genre decision
-    (a ``ManualReadExtraction`` envelope), not a loader one.
+    TranscribedExtraction` refuses ``doc_id``/``pages_read`` outright. Until #2083 no model fit
+    and every one of these was DECLINED. A manual read now routes to its genre's manual-read
+    model where one exists (:data:`_MANUAL_READ_KINDS` — today ``order:`` only) and is validated
+    there. A genre with no such model still declines, deliberately: a manual read of an
+    inspection is not an order, and routing it to a render model would reject a reviewed
+    artifact for a ``dpi`` it is right not to carry. Anything keying a genre payload that is
+    neither a render nor one of these still routes to its render model and fails loudly, which
+    is the #1994 guarantee.
     """
     return (
         "dpi" not in data
@@ -400,12 +409,20 @@ def _is_manual_read(data: dict[str, Any]) -> bool:
     )
 
 
+# The genres a declared manual read is MODELLED for, by render kind -> manual-read kind (#2083).
+# A positive list, like every arm of `_classify`: a genre joins it when a `ManualReadExtraction`
+# subclass for its payload is written, never by default.
+_MANUAL_READ_KINDS = {"order": "order_manual"}
+
+
 def _classify(data: Any) -> str:
     """Identify an extraction by its top-level keys (shape, not filename).
 
-    Returns ``deed`` / ``npdes`` / ``npdes_transcribed`` / ``npdes_dmr`` / ``general_permit`` /
+    Returns ``deed`` / ``npdes`` / ``npdes_transcribed`` / ``npdes_fact_sheet`` /
+    ``npdes_dmr`` / ``general_permit`` /
     ``sos`` / ``epa`` / ``wetland`` / ``plan`` / ``order`` / ``inspection`` /
-    ``progress_report`` / ``engineering`` / ``opc_page`` / ``opc_detail_legacy`` /
+    ``progress_report`` / ``engineering`` / ``order_manual`` / ``opc_page`` /
+    ``opc_detail_legacy`` /
     ``opc_summary``, or :data:`DECLINED`.
 
     **Every arm is a positive shape test, and that is the point.** This used to end
@@ -517,19 +534,25 @@ def _classify(data: Any) -> str:
         if isinstance(data.get(block), dict):
             # Same three-way discipline as the permit arm above. The render envelope is checked
             # FIRST because it is the only one satisfied by construction for extractor output;
-            # a declared manual read of page images has no envelope that fits and is DECLINED
-            # deliberately (see :func:`_is_manual_read`); anything else is MALFORMED, not a
-            # fourth genre, and routes to its model to fail loudly where `Corpus.rejected` names
+            # a declared manual read routes to its genre's manual-read model where one exists
+            # and is DECLINED where none does (see :func:`_is_manual_read`, #2083); anything
+            # else is MALFORMED, not a fourth genre, and routes to its model to fail loudly where `Corpus.rejected` names
             # it (#1994).
             if _has_render_envelope(data) or not _is_manual_read(data):
                 return kind
-            return DECLINED
+            return _MANUAL_READ_KINDS.get(kind, DECLINED)
     if "estimate" in data:
         return "opc_page"
     if "estimate_template" in data:
         return "opc_detail_legacy"
     if "sub_estimates" in data:
         return "opc_summary"
+    # A record with no payload block names its own genre in `meta.kind`, as the records feed reads
+    # it (`site.records._META_KIND_TO_GROUP`). Last on both sides, so it cannot take a file that a
+    # payload block already claims, and tested by VALUE: many artifacts carry a `meta:` mapping.
+    meta = data.get("meta")
+    if isinstance(meta, dict) and meta.get("kind") == "npdes-renewal-fact-sheet":
+        return "npdes_fact_sheet"
     # `resolution:` is DELIBERATELY unclaimed (#2080). Thirty-two committed artifacts key one —
     # Sidney's council ordinances, Van Wert's, Bowling Green's township rezonings, West Union's
     # ACRWD board, Lima's Ordinance 155-13 — and every one is a hand-authored transcription with
@@ -606,8 +629,10 @@ def _load_legacy_opc_detail(rel: str, data: dict[str, Any], corpus: Corpus) -> N
         )
 
 
-def validate_npdes(kind: str, data: Any) -> NpdesExtraction | NpdesTranscription:
-    """Validate a ``permit:``-keyed payload against the envelope ``kind`` names.
+def validate_npdes(
+    kind: str, data: Any
+) -> NpdesExtraction | NpdesTranscription | NpdesFactSheetRecord:
+    """Validate a permit payload against the envelope ``kind`` names.
 
     The single place that decides render-vs-transcription, so no second reader of a
     ``*.npdes.yaml`` off disk can ever disagree with the corpus loader about what a permit is —
@@ -623,6 +648,8 @@ def validate_npdes(kind: str, data: Any) -> NpdesExtraction | NpdesTranscription
         return NpdesExtraction.model_validate(data)
     if kind == "npdes_transcribed":
         return NpdesTranscription.model_validate(data)
+    if kind == "npdes_fact_sheet":
+        return NpdesFactSheetRecord.model_validate(data)
     raise ValueError(f"validate_npdes called with kind={kind!r}, not a permit kind")
 
 
@@ -674,7 +701,7 @@ def load_corpus(
         try:
             if kind == "deed":
                 corpus.deeds.append((rel, DeedExtraction.model_validate(data)))
-            elif kind in ("npdes", "npdes_transcribed"):
+            elif kind in ("npdes", "npdes_transcribed", "npdes_fact_sheet"):
                 corpus.permits.append((rel, validate_npdes(kind, data)))
             elif kind == "general_permit":
                 corpus.general_permits.append((rel, GeneralPermitExtraction.model_validate(data)))
@@ -690,6 +717,8 @@ def load_corpus(
                 corpus.plans.append((rel, PlanExtraction.model_validate(data)))
             elif kind == "order":
                 corpus.orders.append((rel, OrderExtraction.model_validate(data)))
+            elif kind == "order_manual":
+                corpus.orders.append((rel, OrderManualRead.model_validate(data)))
             elif kind == "inspection":
                 corpus.inspections.append((rel, InspectionExtraction.model_validate(data)))
             elif kind == "progress_report":

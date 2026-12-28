@@ -1,0 +1,265 @@
+doc_id: edoc-3919574-6c467f62
+source_path: data/documents/oepa/defiance/edoc-3919574.pdf
+kind: npdes
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+image_pages_read:
+- 0
+dpi: 150
+source_text_excerpt: "  \n \n \nFact Sheet for NPDES Permit Renewal, First Quality\
+  \ Tissue LLC, 2IA00004, 2025 \nPage 1 of 24 \n \nNational Pollutant Discharge Elimination\
+  \ System (NPDES) Permit Program \n \nFACT SHEET \n \nRegarding an NPDES Permit to\
+  \ Discharge to Waters of the State of Ohio \nfor First Quality Midwest Tissue, LLC\
+  \ \n \nPublic Notice No.: 215699 Ohio EPA Permit No.: 2IA00004*AD \nPublic Notice\
+  \ Date: 10/27/2025 Application No.: OH0151754 \nComment Period Ends: 11/26/2025\
+  \ \n \n \n Name and Address of Facility Where \nName and Address of Applicant: Discharge\
+  \ Occurs:                  \nFirst Quality Midwest Tissue, LLC Firs"
+permit:
+  confidence: high
+  warnings:
+  - discharge_address field has been used for the applicant mailing address (904 Woods
+    Avenue, Lock Haven, PA 17745), as the facility discharge address and facility
+    address are the same location (12050 Ashwood RD, Defiance, OH). No specific outfall
+    identifiers are listed on the pages provided. The OCR footer lists the permit
+    number as '2IA00004' but the header clearly shows '2IA00004*AD'; image confirms
+    the permit number is 2IA00004*AD.
+  facility_name: First Quality Midwest Tissue, LLC
+  permit_no: 2IA00004*AD
+  permit_action: renewal
+  applicant: First Quality Midwest Tissue, LLC
+  application_no: OH0151754
+  public_notice_no: '215699'
+  public_notice_date: '2025-10-27'
+  comment_period_end: '2025-11-26'
+  facility_address: First Quality Tissue Midwest, LLC, 12050 Ashwood RD, Defiance,
+    OH 43512, Defiance County
+  discharge_address: 904 Woods Avenue, Lock Haven, PA 17745
+  receiving_water: Maumee River
+  stream_network: Maumee River to Lake Erie
+  outfalls: []
+  note: null
+
+# --- reviewed augmentation (#2418 / #1446) ----------------------------------------------------
+# Fields the six-page text-primary read does not reach, and corrections to it. Every value is
+# transcribed from the page named in its own `page` key (1-based printed sheet, matching the
+# "Page N of 24" running foot, which equals the PDF page). The `permit:` block above is
+# `watermark extract --kind npdes` output produced by claude-sonnet-4-6 on 2026-12-24.
+
+review:
+  issues: [2418, 1446]
+  reviewed_on: '2026-12-24'
+  method: >-
+    Verbatim transcription from the PDF's embedded text layer (pypdf), page by page; this is a
+    digitally generated Ohio EPA document, not a scan. Every figure below was also checked
+    against a 108-dpi render of its page (pp. 6, 7, 12, 20, 23). Arithmetic is the document's
+    own; none is ours.
+  pipeline_block_corrections: >-
+    Four readings in the `permit:` block above are corrected here rather than edited there (the
+    block is the pipeline's own read of record). (1) `discharge_address` holds the APPLICANT's
+    mailing address (904 Woods Avenue, Lock Haven, PA 17745), as the block's own warning admits.
+    The address where discharge occurs is 12050 Ashwood RD, Defiance, OH 43512, the block's
+    `facility_address`. (2) `facility_name` is the applicant's name as the cover prints it,
+    "First Quality Midwest Tissue, LLC"; the same cover names the facility "First Quality
+    Tissue Midwest, LLC", which is also the permittee on the issued permit. Both are kept as
+    printed; see `names_as_printed`. (3) `stream_network` prints as exactly "Lake Erie" under
+    "Subsequent Stream Network"; the block renders it "Maumee River to Lake Erie". (4)
+    `permit_action: renewal` follows the running head, "Fact Sheet for NPDES Permit Renewal".
+    The body describes a mill that "is constructing", three "proposed" outfalls, an application
+    on Form 2D and limits compared against new source performance standards. The document does
+    not reconcile the two, so the action is treated as not settled by this document. (5)
+    `outfalls: []` is empty because the first six pages name none by number; they are on
+    pp. 7 and 17 and transcribed below.
+
+names_as_printed:
+  page: 1
+  applicant: First Quality Midwest Tissue, LLC
+  applicant_address: 904 Woods Avenue., Lock Haven, PA 17745
+  facility: First Quality Tissue Midwest, LLC
+  facility_address: 12050 Ashwood RD, Defiance, OH 43512, Defiance County
+  note: >-
+    The body also uses "First Quality Tissue, LLC", "First Quality Tissue" and, in a figure
+    caption, "First Quality LLC". The issued permit names the permittee First Quality Tissue
+    Midwest, LLC.
+
+public_notice:
+  page: 1
+  public_notice_no: '215699'
+  public_notice_date: '2025-10-27'
+  comment_period_ends: '2025-11-26'
+  ohio_epa_permit_no: 2IA00004*AD
+  application_no: OH0151754
+
+discharge_location:
+  page: 6
+  quote: "First Quality Tissue, LLC (First Quality Tissue) discharges to Maumee River at River Mile 70.8."
+  receiving_water: Maumee River
+  river_mile: 70.8
+  ohio_epa_river_code: '04-001'
+  hydrologic_unit_code: 04100005-02-08
+  county: Defiance
+  ecoregion: Huron-Erie Lake Plains
+  use_designations:
+  - Warmwater Habitat
+  - Agricultural Water Supply
+  - Industrial Water Supply
+  - Primary Contact Recreation
+
+facility_description:
+  page: 6
+  stage_quote: "First Quality Tissue is constructing a paper mill in Defiance, OH."
+  stage_as_of: '2025-10-27'
+  product_quote: "The facility will produce paper towels and related tissue products."
+  furnish: purchased bales of pulp
+  capacity_tons_per_day: 1040
+  capacity_quote: >-
+    "First Quality Tissue manufactures paper towels and related tissue products and has the
+    capacity to process 1040 tons per day."
+  processes: [Pulper, Blending, Paper Machine, Dewatering, Drying, Trimming, Rolling]
+  classification:
+    page: 7
+    sic: '2621'
+    sic_name: Papermills
+    effluent_guideline: 40 CFR 430, Subpart L (non-integrated mills where tissue papers are produced from purchased pulp)
+    quote: >-
+      "The process operations at First Quality Tissue are classified in the Standard Industrial
+      Classification (SIC) category 2621, Papermills."
+  note: >-
+    `stage_as_of` is the public notice date printed on p. 1; the fact sheet does not date the
+    statement itself. The capacity sentence is in the present tense while the sentence before it
+    says the mill is being constructed; both are kept as printed. The figure prints as "1040",
+    with no thousands separator. "Rolling" is the first line of p. 7.
+
+water_sources:
+  page: 7
+  process_water: Maumee River
+  potable_water: City of Defiance
+  sanitary_waste: City of Defiance collection system (proposed)
+  quote: >-
+    "First Quality Tissue obtains process water from the Maumee River and potable drinking water
+    from the City of Defiance."
+
+discharge:
+  page: 7
+  average_design_flow_mgd: 4.8
+  quote: "The average design flow of the treatment plant is 4.8 million gallons per day (MGD)."
+  treatment: [Equalization, Clarification, Aerated Stabilization Basin, Coagulant Addition, Dissolved Air Flotation]
+  outfalls:
+    page: 17
+    table: 'Table 1. Monitoring Stations, Wastewater Sources, Treatment Processes, Discharge Points, and Flow Rates'
+    rows:
+    - station: '001'
+      source: Process Water
+      receiving_stream: Maumee River
+      average_flow_mgd: 4.8
+    - station: '102'
+      source: Stormwater
+      receiving_stream: Unnamed Tributary to Maumee River
+      average_flow_mgd: null   # printed "varies"
+    - station: '103'
+      source: Stormwater
+      receiving_stream: Steven's Ditch
+      average_flow_mgd: null   # printed "varies"
+  note: >-
+    Page 7 calls the three outfalls "proposed" and cites a "Figure 3" flow schematic; the list
+    of figures on p. 3 has only Figures 1 and 2. Table 2 (p. 17) characterizes the effluent from
+    Form 2D and is footnoted "Values in table are based on data from similar plant"; it is not
+    transcribed, because it does not measure this facility.
+
+cooling_water_intake:
+  page: 12
+  design_intake_mgd: 8.3
+  actual_intake_mgd: 6.4
+  cooling_use_mgd: ~0.264
+  cooling_share_of_actual_intake: 4 percent
+  through_screen_velocity: less than 0.5 feet-per-second
+  quote: >-
+    "Proposed design intake flow rate - 8.3 MGD. Proposed actual intake flow rate - 6.4 MGD. ...
+    An estimated 0.264 MGD is proposed to be used for cooling purposes (4% of actual intake flow)."
+  internal_inconsistency: >-
+    Page 12 gives the design intake as "less than five-percent of the mean annual flow of the
+    Maumee River"; p. 13 rests the best-technology conclusion on "an intake flow of less than
+    one-percent of the Maumee River's mean annual flow". Both are kept as printed.
+  note: The `~` is the document's own "estimated".
+
+stream_design_flows:
+  page: 20
+  table: 'Table 5. Instream Conditions and Discharger Flow'
+  basis: USGS Gauge 04192500 DA ratio
+  q1_10_annual_cfs: 50
+  q7_10_annual_cfs: 60
+  q30_10_summer_cfs: 71
+  q30_10_winter_cfs: 204
+  q90_10_annual_cfs: 125
+  harmonic_mean_cfs: 409
+  mixing_assumption_average_pct: 25
+  mixing_assumption_maximum_pct: 100
+  discharger_flow_cfs: 7.4267
+  discharger_flow_basis: Proposed, NPDES application
+  note: >-
+    These are Ohio EPA's design low flows AT THIS OUTFALL (River Mile 70.8), by drainage-area
+    ratio from the gage below Defiance. They are a different section of river from the Defiance
+    WWTP's (River Mile 62.05; 7Q10 94.1 cfs in 2PD00013.fs.npdes.yaml) and are not
+    interchangeable with it.
+
+phosphorus:
+  page: 11
+  limit_monthly_mg_l: 0.5
+  expected_long_term_average_mg_l: 0.37
+  projected_effluent_load_critical_season_kg: 1028
+  proposed_average_discharge_flow_mg: 4.8   # printed "4.8 MG"
+  proposed_withdrawal_mgd: 6.4
+  assumed_instream_concentration_mg_l: 0.158
+  projected_influent_load_kg: 586
+  net_load_kg: 442
+  assigned_load_kg: 440
+  tmdl_future_growth_allocation_kg: 1400
+  critical_season: March through July
+  quote: >-
+    "The facility is proposing to withdrawal 6.4 MGD from the Maumee River, that has an assumed
+    instream concentration of 0.158 mg/L. The projected influent loading would be 586 kilograms.
+    Subtracting the projected effluent loading minus the influent loading equals a net load of
+    442 kilograms being added to the Maumee River. A value of 440 kilograms will be the assigned
+    load to the facility from the future growth allocation."
+  note: The arithmetic is Ohio EPA's, transcribed and not re-derived.
+
+effluent_guideline_basis:
+  page: 23
+  attachment: 'Attachment 1. Applicable Federal Effluent Limitation Guidelines'
+  guideline: 40 CFR 430.125 - NSPS (where tissue papers are produced from purchased pulp)
+  average_production_kkg_per_day: 943.5
+  quote: "Limits derived by multiplying applicable ELG by average production of 943.5 Kkg per day."
+  note: >-
+    943.5 Kkg (metric tons) per day is the production the guideline limits are computed on;
+    1040 tons per day (p. 6) is the stated capacity. The document does not state how the two
+    relate, and no conversion is made here.
+
+receiving_water_assessment:
+  pages: [7, 8]   # the listing is on p. 7, the quoted sentence on p. 8
+  assessment_unit: Snooks Run - Maumee River
+  listing: impaired for aquatic life and recreation on Ohio's 303(d) list
+  quote: >-
+    "First Quality Tissue is not expected to contribute to the non-attainment status of the
+    assessment unit."
+
+downstream_public_water_supply:
+  page: 13
+  quote: >-
+    "Since the City of Defiance operates a public water supply intake within ten miles
+    downstream from the First Quality discharge, an item in Part II of the permit requires the
+    development of notification procedures within six months after the effective date of the
+    permit."
+
+open_questions:
+- >-
+  Electrical load, gas use, steam, investment and employment are not stated.
+- >-
+  The antidegradation alternatives analysis and the application (Form 2D and its attachments)
+  are on the Ohio EPA portal under the same permit number and are not held.
+- >-
+  Whether the document is a first issuance or a renewal is not reconciled on its own face (see
+  `review.pipeline_block_corrections`, item 4).

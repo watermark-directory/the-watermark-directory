@@ -344,6 +344,11 @@ attribution_gap:
     - A Southwest Ohio Air Quality Agency permit-to-install for the campus, whose
       genset fleet would size the backup and imply the load independently.
     - A subsequent TEAC deck that splits Dayton-2025-002 or renames its customer.
+  checked_2026_12_24: >-
+    [verified negative] The first two routes were tried in part and name no customer: the Board's order in
+    25-0871, the Clinton substation application (26-0462) and AES's 2026 Long-Term Forecast Report
+    (26-0505-EL-FOR, the pages read). No case was found for the customer feeds. Detail in
+    data/extracted/wilmington/power-watch.yaml, pass_2026_12_24.
   what_can_be_said_now:
     tag: '[inference]'
     statement: >-
@@ -379,6 +384,14 @@ reconciliation_with_the_screening_bracket:
     `attribution_gap` above it is not tied to this campus by any record. The
     profile's it_load_source stays SCREENING. What changes is the citation, which
     now names this instrument instead of repeating a misplaced "1.5 GW".
+  requested_versus_forecast_2026_12_24:
+    tag: '[inference]'
+    statement: >-
+      AES itself forecasts less demand than customers request. Its January 2026 submission to PJM turns
+      6,335 MW of data-center capacity into 4,435 MW of demand, 70 percent, across its whole system
+      (PUCO 26-0505-EL-FOR, Henning testimony, Attachment MDH-2, p. 3 of 7; read on the docket, not in
+      the vault). Applied to 500 MW that is about 350 MW, still inside the derived facility-draw band. No
+      record applies the ratio to this load, and nothing here is changed by it.
 
 # --- Routes tried ------------------------------------------------------------
 blocked_and_negative_routes:

@@ -1,0 +1,67 @@
+accessed: '2026-12-27'
+pdfs:
+  USAL-2023.pdf:
+    source: https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/FRY6-Docs/2023/USAL_BC_2685577_2023.pdf
+    locator: 7–8
+    sha256: 787521c6e0f10e742fe541d4143f7fa9969a21d5cf4269505fc4dd28adfabfee
+    vault_rel: documents/west-union/diamond-capital/USAL_BC_2685577_2023.pdf
+  USAL-2024.pdf:
+    source: https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/FRY6-Docs/2024/USAL_BC_2685577_2024.pdf
+    locator: 5, 7
+    sha256: c872e0964f66fc16b311caadccb65b2738411eaee83ea34fa38906c1d3e6e00e
+    vault_rel: documents/west-union/diamond-capital/USAL_BC_2685577_2024.pdf
+  USAL-2025.pdf:
+    source: https://www.atlantafed.org/-/media/Project/Atlanta/FRBA/Documents/FRY6-Docs/2025/USAL_BC_2685577_2025.pdf
+    locator: 5–6
+    sha256: 85d6ad8ea452dbf0ee4bcd79b4cb9999c5444a4f52bd56d0bf2404f0099fe33f
+    vault_rel: documents/west-union/diamond-capital/USAL_BC_2685577_2025.pdf
+  2026-4269.pdf:
+    source: https://adams.dts-oh.com/PaxWorld/
+    locator: 1–4, 8, 10–11, 19–21
+    sha256: 7c43916e098cc0aab36019935f0c8dbbff6d62023658c050607bdb59865fd9b8
+    vault_rel: documents/west-union/recorder/2026-4269.pdf
+  2024-1263.pdf:
+    source: https://adams.dts-oh.com/PaxWorld/
+    locator: 1, 11
+    sha256: a267a94814790cc94d4ef19b4614a126f5b21fa32f7f1fd7c73d0a98cf4b37b9
+    vault_rel: documents/west-union/recorder/2024-1263.pdf
+  2024-1262.pdf:
+    source: https://adams.dts-oh.com/PaxWorld/
+    locator: '1'
+    sha256: 058ebbe9045b7a873651359783fc46ef5c321f5c3fdf3ce869b23f4cc7ed87c2
+    vault_rel: documents/west-union/recorder/2024-1262.pdf
+  2026-2657.pdf:
+    source: https://adams.dts-oh.com/PaxWorld/
+    locator: 1–2
+    sha256: 2d74d60541af40a0c6089765ad019d5ccd6e525396c941429a1ae9e94c7638d0
+    vault_rel: documents/west-union/recorder/2026-2657.pdf
+  Celanese.pdf:
+    source: https://epa.illinois.gov/content/dam/soi/en/web/epa/documents/public-notices/2013/celanese-ltd.pdf
+    locator: '1'
+    sha256: 397b4e9802e2248bc91885484ad950881cac021911a7e8eb119f4ea3f850f0ea
+    vault_rel: documents/west-union/diamond-capital/celanese-ltd.pdf
+county_map:
+  source: https://webgis.co.trumbull.oh.us/gisserver/rest/services/Maps/TaxParcels/MapServer/0
+  filter: PARCEL_ID IN ('25-900035','25-900039')
+  selected_fields:
+  - OBJECTID: 92565
+    PARCEL_ID: 25-900035
+    mlegalDescription: 6, 7, 8, 10        ^48.727 AC PER SURVEY ^NILES POWER PL SITE
+      W F  ^MACQUEEN                 ^
+    macres: 48.727
+    mlocStrName: WALNUT
+    InstumentDate: 5/5/2000 12:00:00 PM
+  - OBJECTID: 92566
+    PARCEL_ID: 25-900035
+    mlegalDescription: 6, 7, 8, 10        ^48.727 AC PER SURVEY ^NILES POWER PL SITE
+      W F  ^MACQUEEN                 ^
+    macres: 48.727
+    mlocStrName: WALNUT
+    InstumentDate: 5/5/2000 12:00:00 PM
+  - OBJECTID: 101218
+    PARCEL_ID: 25-900039
+    mlegalDescription: 7, 8 AND 9    19.63F^12.367 AC      ^NILES POWER PL SITE      ^DEFORD
+      & DAVIS           ^
+    macres: 12.367
+    mlocStrName: WALNUT
+    InstumentDate: 5/5/2000 12:00:00 PM

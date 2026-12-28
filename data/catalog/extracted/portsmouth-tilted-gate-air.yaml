@@ -1,0 +1,48 @@
+id: portsmouth-tilted-gate-air
+title: Portsmouth — Tilted Gate LLC (Project Dazzler) emergency generators and cooling towers, Ohio EPA air PTI P0140356 (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    The Ohio EPA DAPC permit-to-install chain for facility 0773000253 / permit P0140356 — Tilted
+    Gate's trade-secret justification letter with the public application (2026-03-31), Ohio
+    EPA's trade-secret determination (2026-04-16), the draft permit noticed for comment
+    (2026-08-14, with Ohio EPA's Permit Strategy Write-Up bound in) and the FINAL permit
+    (2026-11-17, with Response to Comments) — retrieved 2026-12-21 from Ohio EPA's eDocument
+    public portal (h14221.hylandcloudgov.com) through a County = SCIOTO x Program = AIR PERMIT
+    sweep; an entity-name search for "*TILTED*" did not return it
+    (data/documents/oepa/portsmouth/air/filename-map.yaml). The permit PDFs are scans with an
+    OCR layer; every figure in the extraction was read off the rendered page image. No vision
+    extraction pass was run.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:portsmouth
+storage:
+- relpath: extracted/oepa/portsmouth/P0140356.pti.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- air-permit
+- permits
+- emergency-generators
+- cooling-towers
+- data-center
+- synthetic-minor
+- portsmouth
+- scioto-county
+notes: >-
+  197 emergency diesel generators at Gallia Pike, Franklin Furnace (Green Township): 186 x 2,750
+  eKW, 6 x 1,750 eKW and 5 x 1,000 eKW (ratings stated in the issued permit although Tilted Gate
+  claimed them as trade secret in the application), plus 32 cooling towers. Facility-wide
+  synthetic-minor caps NOx 225.70 / CO 126.20 tpy (federally enforceable) and PM10/PM2.5 7.60 tpy
+  (state-only), by an hours formula; Title V major per Ohio EPA's write-up. Sized for four
+  buildings; Ohio EPA calls DC1-DC2 planned and DC3-DC4 "entirely speculative". This is the
+  instrument that grounds the Portsmouth SiteFacility (facility domain live). ⚠️ The cooling
+  towers' 5,160 gpm is a per-tower RECIRCULATION rate, not a withdrawal; the cooling-water source
+  is outside this permit. ⚠️ No Google entity appears anywhere in the chain; the applicant is
+  Tilted Gate LLC.

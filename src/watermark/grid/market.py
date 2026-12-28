@@ -42,6 +42,7 @@ from watermark.grid.model import CitedFact
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
 from watermark.sites import SiteProfile, active_profile, site_reference_path
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -340,7 +341,7 @@ def load_pjm_market(settings: Settings | None = None) -> PjmMarketReference | No
     path = _reference_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     return PjmMarketReference.model_validate(data)

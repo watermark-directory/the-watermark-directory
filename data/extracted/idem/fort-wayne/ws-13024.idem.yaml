@@ -1,0 +1,146 @@
+# Structured extraction of IDEM drinking-water construction permit WS-13024: the Adams Center Elevated
+# Storage Tank, Fort Wayne, IN, issued 2026-01-28.
+# Source bytes: four files under data/documents/idem/fort-wayne/ (see that directory's filename-map.yaml).
+#
+# Tag vocabulary: [verified] = stated in the document; [inference] = derived here with the stated
+# assumption; [open] = not stated in these documents. Pages are PDF pages, counted from 1.
+#
+# STORAGE IS NOT A DRAW. 2,000,000 gallons is what the tank holds, and 1,400 gpm is the rating of a pump
+# that turns the stored water over. Neither says how much water anyone uses.
+#
+# THE FOUR DOCUMENTS NAME NO DATA CENTER, not Google and not Hatchworks. They say nothing about cost or
+# who pays.
+meta:
+  subject: Adams Center Elevated Storage Tank — IDEM permit WS-13024 to build a 2,000,000-gallon water tank
+  kind: idem
+  source_path: data/documents/idem/fort-wayne/83931679.pdf
+  permit_number: WS-13024
+  permit_level: Permit for Public Water Supply Construction (327 IAC 8-3)
+  water_system: Fort Wayne – Three Rivers Filtration Plant, PWSID IN5202020
+  storage_gallons: 2000000
+  issued: 2026-01-28
+  effective: 2026-01-28
+  issuing_agency: Indiana DEM, Office of Water Quality, Drinking Water Permits Section
+  facility_ai_id: '110083'
+  extracted_at: '2026-12-25'
+  producer:
+    model: claude-opus-5-6
+    run_on: '2026-12-25'
+  method: >-
+    All nine pages were read. The permit, the letter and the e-mail are scans with no text layer and
+    were read as page images; the notice was read from its text layer. Page 6 of the permit is blank.
+    The facility_ai_id comes from the file cabinet's index entry, not from a document.
+  source_documents:
+  - data/documents/idem/fort-wayne/83931679.pdf   # the permit, 6 pp.
+  - data/documents/idem/fort-wayne/83948603.pdf   # the City's start-up e-mail, 1 p.
+  - data/documents/idem/fort-wayne/83905683.pdf   # IDEM's letter to the Mayor, 1 p.
+  - data/documents/idem/fort-wayne/83931684.pdf   # the public notice, 1 p.
+
+project:
+  tag: '[verified]'
+  source: 83931679.pdf, p. 1
+  permittee: Fort Wayne – Three Rivers Filtration Plant, addressed to its Water Engineering Manager
+  description: >-
+    "one new 2,000,000-gallon elevated storage tank equipped with both a PAX PWM400 mixer and two
+    horizontal split case booster pumps (each rated at 1400 gpm at 80 feet TDH) to promote turnover"
+  storage_gallons: 2000000
+  pumps:
+    count: 2
+    rating_gpm_each: 1400
+    head_feet: 80
+    purpose: to promote turnover of the stored water (p. 1; condition 12, p. 3)
+  water_mains: Condition 8 refers to "the new water storage tank and water mains". No length or size is given (p. 2).
+
+location:
+  tag: '[verified]'
+  source: 83948603.pdf, item 3
+  address: 5119 Adams Center Rd, Fort Wayne, IN 46805
+  note: >-
+    As the City's e-mail prints it. 46805 is also the ZIP code of the filtration plant's own address on
+    the permit (p. 1). The campus's address of record is 5801 Adams Center Road, 46806.
+  on_campus_land:
+    tag: '[open]'
+    statement: No document says who owns the tank site.
+
+timeline:
+  application_notice_to_mayor:
+    tag: '[verified]'
+    date: 2025-12-16
+    source: 83905683.pdf
+  plans_submitted:
+    tag: '[verified]'
+    date: 2025-12-16
+    edits: [2026-01-12, 2026-01-20]
+    source: 83931679.pdf, pp. 2-3
+  comment_period:
+    tag: '[verified]'
+    opened: 2025-12-16
+    closed: 2026-01-15
+    source: 83931684.pdf
+  issued:
+    tag: '[verified]'
+    date: 2026-01-28
+    source: 83931679.pdf, p. 1
+  construction_start_planned:
+    tag: '[verified]'
+    date: 2026-02-12
+    source: 83948603.pdf, item 5
+  completion_estimated:
+    tag: '[verified]'
+    date: 2027-05-28
+    duration_calendar_days: 470
+    source: 83948603.pdf, item 6
+    note: The date is the start date plus 470 days. It is the City's estimate on 2026-01-29, not a record of completion.
+  completion_actual:
+    tag: '[open]'
+    statement: >-
+      Not established. Web search results for the City's project page describe the tank as complete and
+      inspected, on a page last updated in October 2026. That is about seven months ahead of the estimate. The page
+      refuses automated reading, has not been read, and is not captured. The test results the permit
+      requires before the tank is used (condition 14) were not in the state's file on 2026-12-25.
+  void_if_not_started_by: February 2027 (83931679.pdf, p. 3)
+
+who_prepared_the_plans:
+  what_the_permit_says:
+    tag: '[verified]'
+    source: 83931679.pdf, pp. 2-3
+    statement: >-
+      Plans entitled "Adams Center Elevated Storage Tank" were certified by an engineer and "submitted
+      by EMH&T, Inc."
+  the_same_firm_on_the_campus:
+    tag: '[verified]'
+    source: wqc001454.idem.yaml (operator_identity.agent)
+    statement: EMH&T was Hatchworks LLC's agent on the Phase 3 water quality certification, WQC001454.
+  what_that_does_not_show:
+    tag: '[open]'
+    statement: >-
+      Who hired EMH&T for the tank. An engineering firm can work for the City and for a developer. The
+      permit names the City's filtration plant as permittee and no other client.
+
+conditions:
+  tag: '[verified]'
+  source: 83931679.pdf, pp. 1-3
+  count: 14
+  summary: >-
+    Standard construction terms: ten working days' notice before starting, no change to the approved
+    design without an amended permit, national design and lead limits, a sampling tap, locked hatches,
+    disinfection, and two clean sets of bacteria samples before the tank is used.
+
+review:
+  tag: '[verified]'
+  source: 83931679.pdf, p. 4
+  window: 15 days from issuance, or 18 if the notice came by U.S. Mail
+  forum: Indiana Office of Administrative Law Proceedings
+  petition_filed: null   # [open] not stated in these documents
+
+not_stated:
+  tag: '[open]'
+  items:
+  - who pays for the tank, or what it costs
+  - which customers it is meant to serve
+  - how much water the campus uses
+
+limitations:
+- The application, plans and specifications are not in the state's file under this permit number as of
+  2026-12-25. A search of the same water system's permits since 2023 found none for the East Transmission Main.
+- No funding agreement between the City and Google or Hatchworks is held.

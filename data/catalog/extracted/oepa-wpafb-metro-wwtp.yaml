@@ -1,0 +1,47 @@
+id: oepa-wpafb-metro-wwtp
+title: Ohio EPA NPDES Permit Extractions (Dayton WRF and Tri-Cities North, WPAFB reach)
+scope: extracted
+status: reviewed
+producer:
+  kind: extracted
+  source: Ohio EPA — NPDES permits 1PF00000*RD (application OH0024881, City of Dayton Water
+    Reclamation Facility) and 1PD00020*OD (application OH0049646, Tri-Cities North Regional
+    Wastewater Authority), Montgomery County, each with its modification fact sheet bound; retrieved
+    from the Ohio EPA DAM permit slots
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:wpafb
+storage:
+- relpath: extracted/oepa/wpafb/1PF00000.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/wpafb/1PD00020.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- npdes
+- permits
+- wastewater
+- wpafb
+- montgomery-county
+- great-miami
+notes: >-
+  ⚠️ THESE ARE THE METRO DISCHARGERS ON THE SITE'S REACH, NOT WRIGHT-PATTERSON'S OWN PERMIT. They
+  are filed under the wpafb site because the basin screen reads them for its Great Miami reach
+  (#464); nothing here says the base's sanitary flow is treated at either plant, which stays
+  `[open]` as the oepa-wpafb entry records. Both hand-read from digitally generated text layers,
+  so neither carries a render receipt.
+  **1PF00000*RD — City of Dayton WRF**, 2800 Guthrie Road, the basin's largest POTW: 72 MGD
+  average design flow, outfall to the Great Miami at RM 76.11; modified 2023-11-28 (effective
+  2024-02-01, expiring 2027-04-30) to drop the pentachlorophenol limits and add an SSO reporting
+  station. The modification letter names the existing permit "*QD" while the permit prints "*RD".
+  **1PD00020*OD — Tri-Cities North Regional WWA**, 3777 Old Needmore Road: 11.2 MGD, outfall to the
+  Great Miami at RM 86.45 (Exceptional Warmwater Habitat); modified effective 2026-11-01 (expiring
+  2027-02-28) to authorize a 17.3 MGD expansion not expected online until 2032. Its face-page dates
+  are enciphered by a substituted font in the text layer; the effective date is the cover
+  letter's. ECHO carried no receiving water for either; the great-miami curation overlay now
+  supplies it from these permits. Neither fact sheet states a stream low flow.

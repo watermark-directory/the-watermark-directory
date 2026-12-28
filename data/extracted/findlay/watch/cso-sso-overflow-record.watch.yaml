@@ -9,7 +9,7 @@
 # supplies the reported activity from the plant's own DMRs so the 2026-11-01 addendum can be read
 # against what the system is doing rather than against a 2018 evaluation.
 
-as_of: '2026-08-02'
+as_of: '2026-12-24'     # last pass; the 2023-June 2026 tables below were measured 2026-08-02 and are extended in pass_2026_12_24
 site: findlay
 issue: 'watermark-directory/the-watermark-directory#1461'
 epic: 'watermark-directory/the-watermark-directory#1265'
@@ -211,8 +211,112 @@ do_not_write:
     reporting (parameter 46529), which would be the input to such a normalization — that is an
     open analysis, not a finding.
 
+# --- the 2026-12-24 pass: the addendum was filed on time -----------------------------------------
+
+pass_2026_12_24:
+  ran_on: '2026-12-24'
+  previous_pass: '2026-08-02'
+  answers_trigger: '2026-11-01'
+  days_late: 53
+  routes_run:
+  - Ohio EPA eDocument portal, Secondary ID 2PD00008 (173 documents; control docid 3940058 served its 241,518 bytes)
+  - EPA ECHO get_dfr and get_effluent_chart (74062, 74063) for OH0025135, ICIS-NPDES extract 2026-12-18
+  echo_source:
+    pulled: '2026-12-24'
+    extract: ICIS-NPDES 2026-12-18
+    compliance_report: >-
+      https://echodata.epa.gov/echo/dfr_rest_services.get_dfr?output=JSON&p_id=OH0025135. Supplies
+      federal_record_lags, including the event IDs and the compliance_window counts.
+    effluent_charts: >-
+      https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0025135&start_date=07/01/2026&end_date=12/24/2026,
+      once with parameter_code=74062 (occurrences) and once with 74063 (volume). Supplies
+      overflow_series_extended, including the NODI codes.
+    captured_file: >-
+      None committed. Raw API responses are not kept in this repository, so the requests above are the
+      citation. ECHO serves only its current extract, so a later pull may differ.
+  ltcp_addendum:
+    tag: '[verified]'
+    answer: FILED. The City submitted the LTCP Amendment on 2026-10-29, three days before it was due.
+    evidence:
+    - data/documents/oepa/findlay/edoc-4442161.pdf, the schedule update ("Submit Study Plan", scheduled 11/01/2026, completed 10/29/2026)
+    - data/documents/oepa/findlay/edoc-4442163.pdf, the cover letter and the Strand Associates amendment (785 pp.)
+    published: '2026-12-16'
+    event_34099: >-
+      The "Submit Study Plan" event IS event 34099. Ohio EPA's 2026-08-17 inspection letter
+      (edoc-4232502.pdf) lists code 34099 with that name and the 11/01/2026 date. This file's
+      next_checks row called it a milestone summary report due beside the addendum. It is one
+      filing, not two.
+    what_the_plan_proposes:
+      tag: '[verified] as the plan states it; every figure is the consultant''s model or estimate'
+      typical_year: 2018, replacing 2011. Ohio EPA's acceptance is in the plan's Appendix B.
+      modelled_overflows_with_river_intrusion:
+        citation: Table 3, printed p. 6
+        volume_million_gallons: 56.0
+        events_by_station: {'004': 18, '005': 14, '006': 10, '010': 4, '011_sso': 1}
+        note: The report's prose gives 55.5 and about 55 MG for the same condition. Not reconciled.
+      modelled_overflows_without_river_intrusion:
+        citation: Table 4, printed p. 8
+        volume_million_gallons: 1.17
+        events_by_station: {'004': 4, '005': 3, '006': 3, '010': 4, '011_sso': 1}
+      cso_measures: >-
+        Flow monitors at five outfalls, flap gates, pipe inspection and cleaning, then lining and
+        repairs, to keep the Blanchard River out of the interceptor (printed p. 13). No storage or
+        treatment is proposed for the combined outfalls.
+      sso_measures: Stations 002, 003, 011 and 018 are said to require mitigation.
+      schedule_and_cost: >-
+        Appendix E (PDF p. 785) totals $8,800,000 in 2026 dollars through 2036: $6,700,000 sewer
+        lining and replacement, $800,000 CSO maintenance, $900,000 for SSO 011/025, $400,000 for SSO
+        002, and an operating change at SSO 003 at no cost. SSO 018, priced elsewhere in the plan at
+        $0.5 to 1 million, is not on the schedule.
+    what_the_result_depends_on: >-
+      The four-events-or-fewer result is the model WITHOUT river intrusion. It is reached only if
+      the intrusion is stopped. The schedule carries a footnote that it is "based on receiving EPA
+      approval by December 31, 2026", and that a later approval moves every date.
+    approval:
+      tag: '[open]'
+      statement: No Ohio EPA approval, comment or rejection is on the portal. The plan was published there only eight days before this pass, so the silence is not a negative.
+  federal_record_lags:
+    tag: '[verified]'
+    statement: >-
+      ECHO's 2026-12-18 extract still lists the 2026-11-01 study plan as an unreported schedule
+      violation (event 3601459989), beside the older one for the 2025-12-01 date (event
+      3601140533). The state portal shows the plan filed 2026-10-29. Do not cite the federal row as
+      a missed deadline.
+    compliance_window: >-
+      The window now ends 2026-09-30. Q3 2026 reads "Violation Identified". Seven of twelve quarters
+      are in noncompliance, none significant. Five inspections, no formal action.
+  overflow_series_extended:
+    tag: '[verified]'
+    window: July through November 2026, DMRs received through December
+    combined: >-
+      No combined outfall reported an overflow in any of the five months. Every row carries NODI
+      code C. The 2026 combined total therefore stays at 11 events and 7.50 MG through November.
+    sanitary_located: Station 018 reported one occurrence in July, making four there and eight across the located stations through November.
+    station_300: One occurrence in October, making two through November. Not additive with the row above.
+    volume: Parameter 74063 carries NODI C at every station for the five months.
+  october_line_strike:
+    tag: '[verified]'
+    statement: >-
+      The City reported a dry-weather sanitary overflow of about 500 gallons on 2026-10-26, after a
+      power company setting a pole hit a sewer line (edoc-4371604.pdf). The form marks the
+      destination as ground. Station 300 counts only overflows that reach waters of the state, so
+      whether this is its October occurrence is [open].
+  what_is_not_claimed:
+  - That the plan attains the level of control. That is Ohio EPA's determination, and it has not been made.
+  - That five months without a reported combined overflow is an improvement. The corpus still holds no rainfall normalization.
+  - Any comparison between the plan's modelled event counts and the DMR counts above. One is a design year, the other is what happened.
+  not_read: The 2026-07-06 SSO annual report (docids 4180262, 4180263), and the amendment's appendices apart from Appendix E.
+
 next_checks:
+- date: '2027-02-01'
+  what: >-
+    Ohio EPA's response to the LTCP Amendment, and whether approval came by the 2026-12-31 date the
+    plan's schedule assumes. Set about four weeks after that date for the portal's lag. Also the
+    December DMRs, which complete the 2026 overflow year.
+  lead: CSO-LTCP-2026-11-01
 - date: '2026-11-01'
+  answered_on: '2026-12-24'
+  answer: Filed 2026-10-29. See pass_2026_12_24.ltcp_addendum.
   what: >-
     The LTCP Addendum and the Municipal CSO Schedule milestone summary report (event 34099) are
     due. The addendum must list projects and an implementation schedule that will meet the LTCP's

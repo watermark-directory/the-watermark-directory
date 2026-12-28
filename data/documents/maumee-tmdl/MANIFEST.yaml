@@ -44,7 +44,7 @@ documents:
     content_verified_date: 2023-09-28   # "Date: September 28, 2023" in document body
 
   - filename: 2023.9.18_att_1_mwn-tmdl-tables.pdf
-    role: Decision Document Attachment #1 — Maumee Watershed Nutrient TMDL Tables
+    role: 'Decision Document Attachment #1 — Maumee Watershed Nutrient TMDL Tables'
     source_url: https://www.epa.gov/system/files/documents/2023-09/2023.9.18_att_1_mwn-tmdl-tables.pdf
     content_type: application/pdf
     byte_size: 976701
@@ -52,7 +52,7 @@ documents:
     content_verified_date: 2023-09      # footer reads "9/2023"; no day stated
 
   - filename: 2023.9.23_att_2_drp_discussion.pdf
-    role: Decision Document Attachment #2 — EPA Review of Dissolved Reactive Phosphorus Information
+    role: 'Decision Document Attachment #2 — EPA Review of Dissolved Reactive Phosphorus Information'
     source_url: https://www.epa.gov/system/files/documents/2023-09/2023.9.23_att_2_drp_discussion.pdf
     content_type: application/pdf
     byte_size: 707671
@@ -60,7 +60,7 @@ documents:
     content_verified_date: 2023-09      # footer "Attachment 2 Approval Maumee Watershed Nutrient TMDL 9/2023"
 
   - filename: 2023.9.23_att_3_considerations_on_cafos.pdf
-    role: Decision Document Attachment #3 — Concentrated Animal Feeding Operation (CAFO) Information
+    role: 'Decision Document Attachment #3 — Concentrated Animal Feeding Operation (CAFO) Information'
     source_url: https://www.epa.gov/system/files/documents/2023-09/2023.9.23_att_3_considerations_on_cafos.pdf
     content_type: application/pdf
     byte_size: 528576

@@ -4,14 +4,14 @@ version = "0.1.0"
 description = "Project BOSC — an agentic research platform for ingesting, extracting, and analyzing public-records source documents."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Proprietary" }
+license = { text = "MIT" }
 authors = [{ name = "Shawnee Smart Systems" }]
 keywords = ["research", "agentic", "document-extraction", "claude", "watermark"]
 
 dependencies = [
     "claude-agent-sdk>=0.1.0",
     "anthropic>=0.40.0",
-    "pydantic>=2.7",
+    "pydantic>=2.12",
     "pydantic-settings>=2.3",
     "pyyaml>=6.0",
     "typer>=0.12",
@@ -90,11 +90,20 @@ select = [
     "C4",            # comprehensions
     "SIM",           # simplify
     "RUF",           # ruff-specific
+    "TID251",        # banned-api — see [tool.ruff.lint.flake8-tidy-imports.banned-api]
 ]
 ignore = ["E501"]  # line length handled by formatter
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]
+"tests/*" = ["S101", "TID251"]
+"src/watermark/yamlio.py" = ["TID251"]   # the one sanctioned caller
+"scripts/*" = ["TID251"]                 # standalone scripts: no `watermark` import
+
+# YAML reads go through `watermark.yamlio.safe_load`, which selects libyaml's C loader — about
+# 8x faster than `yaml.safe_load`'s pure-Python one, and YAML parsing was 92% of an export.
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"yaml.safe_load".msg = "Use watermark.yamlio.safe_load (libyaml-backed, ~8x faster)."
+"yaml.load".msg = "Use watermark.yamlio.safe_load (libyaml-backed, ~8x faster)."
 
 [tool.mypy]
 python_version = "3.11"

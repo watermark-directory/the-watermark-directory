@@ -1,0 +1,258 @@
+---
+/**
+ * The reservoir-drawdown budget (#1363) — the OPERATING water constraint for a site supplied
+ * from off-stream storage, rendered from the `water-budget` feed's view (`@watermark/core/waterBudget`).
+ *
+ * The campus draws treated municipal water, so it does not deplete the river at low flow: it
+ * draws down shared reservoirs that the pump stations refill at high flow. This section states
+ * that budget first; the 7Q10 bullet the page renders after it is the worst-case BOUND.
+ *
+ * Two registers, never merged: reservoir capacities and sourcing are `[reference]` (the
+ * utility's own published figures); every budget figure is an `[inference]` modelled on them.
+ * SSR, no JS. Documentary: square corners, hairlines, mono for every number.
+ */
+import type { FigureStatData } from "@watermark/core/viz";
+import type { WaterBudgetView } from "@watermark/core/waterBudget";
+import BulletChart from "./charts/BulletChart.astro";
+import EvidenceTag from "./EvidenceTag.astro";
+import FigureStat from "./FigureStat.astro";
+
+interface Props {
+  budget: WaterBudgetView;
+  /** The documented route the campus's returns take to the public sewer, when on record. */
+  returnRoute?: string | null;
+  /** Link to the discharge side of the same water. */
+  dischargeHref?: string | null;
+}
+const { budget: b, returnRoute = null, dischargeHref = null } = Astro.props;
+
+const int = (n: number): string => Math.round(n).toLocaleString("en-US");
+const one = (n: number): string => n.toFixed(1);
+const two = (n: number): string => n.toFixed(2);
+const year = (iso: string): string => iso.slice(0, 4);
+
+// Quietening tints of the data ramp — one per source river, largest first.
+const RAMP = ["var(--data-1)", "var(--data-3)", "var(--data-4)", "var(--data-5)"];
+const tint = (i: number): string => RAMP[Math.min(i, RAMP.length - 1)] as string;
+
+const modelled = "modelled draw on reference storage";
+const stats: FigureStatData[] = [
+  ...(b.makeupMgd != null
+    ? [
+        {
+          label: "Campus makeup",
+          value: two(b.makeupMgd),
+          unit: "MGD",
+          evidence: "inference" as const,
+          basis: "modeled" as const,
+          sub: `${one(b.campusSharePct)}% of ${two(b.grossMgd)} MGD gross production`,
+          source: modelled,
+        },
+      ]
+    : []),
+  {
+    label: "Drought reserve · build-out",
+    value: int(b.reserveBuildoutDays),
+    unit: "days",
+    evidence: "inference",
+    basis: "modeled",
+    sub: `from ${int(b.reserveBaselineDays)} days today, zero refill`,
+    source: modelled,
+  },
+  {
+    label: "Reserve lost to the campus",
+    value: `−${int(b.reserveLostDays)}`,
+    unit: "days",
+    evidence: "inference",
+    basis: "modeled",
+    sub: "storage ÷ daily draw, before and after",
+    source: modelled,
+  },
+  {
+    label: "Annual refill burden",
+    value: two(b.refillBurdenBg),
+    unit: "BG / yr",
+    evidence: "inference",
+    basis: "modeled",
+    sub: "added volume the pump stations must recapture at high flow",
+    source: modelled,
+  },
+];
+---
+
+<section class="ddb" id="drawdown">
+  <h2>The operating constraint — reservoir drawdown</h2>
+  <p class="card-meta">
+    The campus is modelled as a <strong>treated-supply customer</strong>. Its makeup water does
+    not come out of the river at low flow; it comes out of
+    {b.reservoirCount} off-stream reservoir{b.reservoirCount === 1 ? "" : "s"} that are filled by
+    pumping when the rivers run high and drawn down through the dry months. So the constraint that
+    binds is how far the added draw shortens that shared storage, and how much more the pump
+    stations have to recapture each year.
+  </p>
+
+  <figure class="ddb-storage">
+    <div class="ddb-head">
+      <span class="ddb-kicker">Storage · by source river</span>
+      <span class="ddb-total"><b>{int(b.totalStorageMg)}</b> MG · {one(b.totalStorageBg)} BG</span>
+    </div>
+    <div class="ddb-bar" role="img" aria-label={b.rivers.map((r) => `${r.river} ${one(r.sharePct)} percent`).join(", ")}>
+      {b.rivers.map((r, i) => <span class="ddb-seg" style={`width:${r.sharePct}%; background:${tint(i)}`} />)}
+    </div>
+    <ul class="ddb-rivers">
+      {
+        b.rivers.map((r, i) => (
+          <li>
+            <span class="ddb-swatch" style={`background:${tint(i)}`} aria-hidden="true" />
+            <span class="ddb-river">{r.river}</span>
+            <span class="ddb-num">{int(r.capacityMg)} MG</span>
+            <span class="ddb-num ddb-share">{one(r.sharePct)}%</span>
+            <span class="ddb-detail">
+              {r.reservoirs.join(" · ")}
+              {r.pumpStations != null && ` — ${r.pumpStations} pump station${r.pumpStations === 1 ? "" : "s"}`}
+              {r.gage && <span class="ddb-gage"> · USGS {r.gage}</span>}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <figcaption class="ddb-foot">
+      <EvidenceTag kind="reference" title={b.capacityCitation ?? undefined} />
+      <span>
+        Capacities and sourcing are the utility's own published figures, not a document in this
+        record.
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="fs-grid">
+    {stats.map((st) => <FigureStat stat={st} size="lg" />)}
+  </div>
+
+  <BulletChart
+    kicker="Bullet · zero-refill drought reserve"
+    title={`With no refill at all, the campus shortens the reserve by ${int(b.reserveLostDays)} days`}
+    scaleLabel="scale · days of storage at the daily draw"
+    unit="days"
+    rows={[
+      {
+        label: `City alone${b.productionMgd != null ? ` · ${two(b.productionMgd)} MGD` : ""}`,
+        value: Math.round(b.reserveBaselineDays),
+        evidence: "inference",
+        evidenceNote: "total storage ÷ current municipal production",
+      },
+      {
+        label: `City + campus · ${two(b.grossMgd)} MGD`,
+        value: Math.round(b.reserveBuildoutDays),
+        fill: "#855a0e",
+        evidence: "inference",
+        evidenceNote: "total storage ÷ (municipal production + modelled campus makeup)",
+      },
+    ]}
+    note="A deliberately severe reading: every reservoir full, then not one gallon pumped back in. It is a measure of how much buffer the added draw removes, not a forecast that the reservoirs run dry."
+  />
+
+  {
+    b.refill && b.refill.scenarios.length > 0 && (
+      <div class="ddb-refill">
+        <h3>Does the record refill it?</h3>
+        <p class="card-meta">
+          The same demands run day by day against the refill rivers' gauge record,{" "}
+          {year(b.refill.periodStart)}–{year(b.refill.periodEnd)}: the storage each one would have
+          needed to ride out the worst dry spell on record, as a share of what the reservoirs hold.
+          {b.refill.supplyMultiple != null && (
+            <>
+              {" "}Over that record the rivers carried about{" "}
+              <strong>{one(b.refill.supplyMultiple)}×</strong> the annual demand, so the limit is
+              the dry spell, not the yearly volume.
+            </>
+          )}
+        </p>
+        <div class="ddb-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Demand</th>
+                <th class="num">MGD</th>
+                <th class="num">Storage needed</th>
+                <th class="num">Of capacity</th>
+                <th class="num">Worst spell</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              {b.refill.scenarios.map((s) => (
+                <tr>
+                  <td>{s.label}</td>
+                  <td class="num">{two(s.demand_mgd)}</td>
+                  <td class="num">{int(s.required_storage_mg)} MG</td>
+                  <td class="num">{one(s.pct_of_capacity)}%</td>
+                  <td class="num">
+                    {s.worst_spell_days != null ? `${int(s.worst_spell_days)} d` : "—"}
+                    {s.worst_spell_start && <span class="ddb-from"> from {s.worst_spell_start}</span>}
+                  </td>
+                  <td class:list={[!s.survives && "ddb-fails"]}>{s.survives ? "storage holds" : "storage exhausted"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="ddb-foot">
+          <EvidenceTag kind="inference" />
+          <span>
+            A screen over measured river flow, not an operating model: it knows nothing of pump
+            capacity, intake rules, or water-quality shutdowns, any of which can stop a refill the
+            river could otherwise supply.
+          </span>
+        </p>
+      </div>
+    )
+  }
+
+  <p class="card-meta">
+    <strong>What comes back does not come back here.</strong>
+    {b.makeupMgd != null && b.consumptiveMgd != null && b.returnMgd != null && (
+      <>
+        Of the {two(b.makeupMgd)} MGD modelled makeup, about {two(b.consumptiveMgd)} MGD evaporates
+        and roughly {two(b.returnMgd)} MGD returns as blowdown.{" "}
+      </>
+    )}
+    That return leaves through the public sewer and the treatment plants' outfalls, downstream of
+    the supply, so it never recharges the reservoirs it was drawn from.
+    {returnRoute && <> The leg the routing model carries: <span class="ddb-route">{returnRoute}</span>.</>}
+    {dischargeHref && <> <a href={dischargeHref}>Where the return goes →</a></>}
+  </p>
+</section>
+
+<style>
+  .ddb { margin: 0 0 1.6rem; }
+  .ddb-storage { border: 1px solid var(--bosc-rule); background: var(--bosc-bg); padding: var(--sp-5); margin: 0.9rem 0; }
+  .ddb-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-3); }
+  .ddb-kicker { font-size: var(--fs-micro); letter-spacing: 1.4px; text-transform: uppercase; color: var(--bosc-faint); font-weight: 700; }
+  .ddb-total { font-family: var(--bosc-mono); font-size: var(--fs-meta); color: var(--bosc-muted); }
+  .ddb-total b { color: var(--bosc-ink); font-size: var(--fs-body); }
+  .ddb-bar { display: flex; height: 22px; border: 1px solid var(--bosc-rule); }
+  .ddb-seg { display: block; height: 100%; }
+  .ddb-seg + .ddb-seg { border-left: 1px solid var(--bosc-bg); }
+  .ddb-rivers { list-style: none; margin: var(--sp-3) 0 0; padding: 0; }
+  .ddb-rivers li { display: grid; grid-template-columns: 10px minmax(7rem, 10rem) 6.5rem 3.5rem 1fr; align-items: baseline; gap: var(--sp-3); padding: 6px 0; border-top: 1px solid var(--bosc-rule); font-size: var(--fs-meta); }
+  .ddb-swatch { width: 10px; height: 10px; align-self: center; }
+  .ddb-river { font-weight: 600; color: var(--bosc-ink); }
+  .ddb-num { font-family: var(--bosc-mono); text-align: right; color: var(--bosc-ink); }
+  .ddb-share { color: var(--bosc-muted); }
+  .ddb-detail { color: var(--bosc-muted); }
+  .ddb-gage, .ddb-from, .ddb-route { font-family: var(--bosc-mono); font-size: var(--fs-caption); }
+  .ddb-from { color: var(--bosc-muted); }
+  .ddb-foot { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; margin: var(--sp-3) 0 0; font-size: var(--fs-caption); color: var(--bosc-muted); line-height: 1.45; }
+  .ddb-refill { margin: 1.4rem 0; }
+  .ddb-table { border: 1px solid var(--bosc-rule); overflow-x: auto; }
+  .ddb-table table { width: 100%; border-collapse: collapse; margin: 0; }
+  .ddb-table th, .ddb-table td { padding: 7px 10px; border: 0; border-top: 1px solid var(--bosc-rule); font-size: var(--fs-meta); text-align: left; }
+  .ddb-table thead th { border-top: 0; font-size: var(--fs-micro); letter-spacing: 0.5px; text-transform: uppercase; color: var(--bosc-faint); font-weight: 700; }
+  .ddb-table .num { text-align: right; font-family: var(--bosc-mono); white-space: nowrap; }
+  .ddb-fails { color: var(--bosc-danger); font-weight: 600; }
+  @media (max-width: 640px) {
+    .ddb-rivers li { grid-template-columns: 10px 1fr auto auto; }
+    .ddb-detail { grid-column: 2 / -1; }
+  }
+</style>

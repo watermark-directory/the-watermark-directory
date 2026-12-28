@@ -48,6 +48,7 @@ from watermark.catalog import (
 from watermark.config import Settings, get_settings
 from watermark.documents.vault import MANIFEST_NAME as VAULT_MANIFEST_NAME
 from watermark.sites import SITES
+from watermark.yamlio import safe_load
 
 # The scopes backfill scaffolds — the committed, reviewable artifact tree (issue #624). The
 # raw LFS-heavy ``documents`` tree and the derived/bundle/people/poi scopes are out of scope.
@@ -134,6 +135,18 @@ _PRODUCER_HINTS: dict[str, _ProducerHint] = {
     "reference/air/{site}": _ProducerHint(
         kind="connector", command="air stations", connector_ref="watermark.air.met_stations"
     ),
+    # The AERMET output and the control files written with it (`watermark air met`).
+    "reference/air/{site}/met": _ProducerHint(
+        kind="connector", command="air met", connector_ref="watermark.air.metbuild"
+    ),
+}
+
+# A dataset whose producer differs from its collection's. Keyed by entry id, because the
+# collection is a directory and these share one with files made another way.
+_PRODUCER_HINTS_BY_ID: dict[str, _ProducerHint] = {
+    # Hand-authored and cited: what `air met` reads, never what it writes. It sits beside the
+    # connector-produced station record, so the collection's hint would call it regenerable.
+    "air-met-inputs": _ProducerHint(kind="manual"),
 }
 
 
@@ -209,7 +222,7 @@ def _read_meta_source(path: Path) -> str | None:
     if path.suffix.lower() not in (".yaml", ".yml"):
         return None
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load(path.read_text(encoding="utf-8"))
     except Exception:  # a malformed/huge member is not worth crashing discovery over
         return None
     if isinstance(data, dict):
@@ -350,7 +363,7 @@ def _dataset(
     else:
         site_scope = "basin-shared"
 
-    hint = _producer_hint(scope, coll)
+    hint = _PRODUCER_HINTS_BY_ID.get(entry_id) or _producer_hint(scope, coll)
     kind: ProducerKind = hint.kind if hint else ("extracted" if scope == "extracted" else "manual")
     return DiscoveredDataset(
         id=entry_id,
@@ -478,17 +491,25 @@ def _match(
     """
     if ds.id in by_id:
         return by_id[ds.id]
-    for rel in ds._relpaths():
+    rels = sorted(ds._relpaths())  # a set: sort so the match never depends on hash order
+    for rel in rels:
         if rel in by_relpath:
             return by_relpath[rel]
-    for rel in ds._relpaths():
+    # A directory bundle of per-site singletons can match a different site-pinned entry for each
+    # member. Prefer a reviewed one, which backfill never rewrites: settling on a needs-review entry
+    # would "refresh" it with every other site's files (and, at 24 members, a stub id too long to be
+    # a filename). Which entry is first used to turn on PYTHONHASHSEED (#2271).
+    candidates: list[CatalogEntry] = []
+    for rel in rels:
         if "{site}" not in rel:
             continue
         pattern = re.compile("^" + re.escape(rel).replace(r"\{site\}", "[^/]+") + "$")
-        for committed_rel, entry in by_relpath.items():
+        for committed_rel in sorted(by_relpath):
             if pattern.match(committed_rel):
-                return entry
-    return None
+                candidates.append(by_relpath[committed_rel])
+    reviewed = [e for e in candidates if e.status == "reviewed"]
+    pool = reviewed or candidates
+    return pool[0] if pool else None
 
 
 def backfill(

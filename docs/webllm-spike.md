@@ -8,9 +8,15 @@ on the grounded Claude `/api/ask`. · **Scope:** Epic [#1560](https://github.com
 workstream D3.
 
 This is the decision artifact for [#1576](https://github.com/watermark-directory/the-watermark-directory/issues/1576).
-The runnable prototype is [`spikes/webllm-corpus-shell/`](../spikes/webllm-corpus-shell/) — a
-zero-build page (mirroring [`docs/deckgl-spike.md`](./deckgl-spike.md)'s UMD approach) that puts
-the two halves of `yidam export web` side by side against **241 real Lima mirror nodes**.
+The runnable prototype (`spikes/webllm-corpus-shell/`) has since been removed — the retrieval half
+shipped, as client-side lexical search, in the wiki's "ask this concept"
+([#1575](https://github.com/watermark-directory/the-watermark-directory/issues/1575):
+[`corpus_nodes.py`](../src/watermark/site/corpus_nodes.py),
+[`conceptAsk.ts`](../web/src/lib/conceptAsk.ts)), so this document is the retained decision record.
+The last commit to change the prototype, and so the one to recover it from, is
+[`3c45e9f58`](https://github.com/watermark-directory/the-watermark-directory/tree/3c45e9f58f703b8ffbfcc80a75959eca4df6c32a/spikes/webllm-corpus-shell).
+It was a zero-build page (mirroring [`docs/deckgl-spike.md`](./deckgl-spike.md)'s UMD approach) that
+put the two halves of `yidam export web` side by side against **241 real Lima mirror nodes**.
 
 ## Why we're looking at this
 
@@ -42,7 +48,7 @@ cost tangible against the real corpus (projected by `watermark corpus-mirror`, #
 The retrieval half is the recommended shape made concrete: production swaps the demo's lexical
 scorer for the committed **MiniLM / LanceDB index we already build** —
 [`watermark.site.yidam_index`](../src/watermark/site/yidam_index.py) — same nodes, same citations.
-The generation half exists so a reviewer _feels_ the download, the WebGPU requirement, and the
+The generation half existed so a reviewer could _feel_ the download, the WebGPU requirement, and the
 small-model hallucination.
 
 ## Axis 1 — bundle size
@@ -93,8 +99,8 @@ away:
 | Firefox | ✅ 141 — **Windows only** (2025); Mac/Linux still rolling out | ([MDN: WebGPU API compatibility](https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API#browser_compatibility)) |
 | Older / locked-down / enterprise browsers | ❌ | silent dead end |
 
-The prototype's top banner is a live WebGPU probe: on an unsupported browser the whole generation
-pane disables and only retrieval remains — which is precisely the production failure mode. A
+The prototype's top banner was a live WebGPU probe: on an unsupported browser the whole generation
+pane disabled and only retrieval remained — which is precisely the production failure mode. A
 feature that silently dies for the ~30% of visitors without WebGPU (skewed toward mobile and older
 devices) cannot be the default "ask" path. Retrieval degrades far better: the MiniLM embedder runs
 in WASM where WebGPU is absent.
@@ -102,7 +108,7 @@ in WASM where WebGPU is absent.
 ## Axis 3 — Swiss-03 / evidentiary fit (the decisive axis)
 
 This is where the WebLLM shell fails hardest, and it is not a styling problem — the widget can be
-made to look on-brand (the prototype is). It is a **grammar** problem.
+made to look on-brand (the prototype was). It is a **grammar** problem.
 
 - **The corpus is litigation evidence.** The platform's entire discipline is
   `[verified]` / `[inference]` / `[reference]` / `[open]` tagging and "never guess." The **risk
@@ -112,12 +118,12 @@ made to look on-brand (the prototype is). It is a **grammar** problem.
   invent `[n]` citations, and confabulate when the record is thin. A fabricated claim about a permit
   or a dollar figure would not be a cosmetic glitch here — it is a **chain-of-custody and
   defensibility failure**. That risk alone is disqualifying on an evidence platform; confirming it
-  empirically (the manual browser pass in the prototype README) would only sharpen a "no-go" that the
-  size and support axes already establish. Shipping a generator with that failure mode against
+  empirically (a manual WebGPU browser pass, not recorded as done) would only sharpen a "no-go" that
+  the size and support axes already establish. Shipping a generator with that failure mode against
   evidence contradicts the reason the platform exists.
 - **Swiss-03 spends the evidence palette on meaning, never on decoration.** A chat box that emits
   ungrounded prose fights that grammar; a retrieval surface that returns **cited nodes with
-  evidence chips** (what the demo's left pane does) _is_ the grammar — it points at the record
+  evidence chips** (what the demo's left pane did) _is_ the grammar — it points at the record
   instead of narrating over it.
 - **We already have the better answer.** `/api/ask` is grounded, cited, streaming, and cheap
   server-side. WebLLM's only genuine wins over it are (a) zero per-query API cost, (b) the
@@ -170,7 +176,8 @@ made to look on-brand (the prototype is). It is a **grammar** problem.
 Following the `docs/deckgl-spike.md` convention: the prototype's module script was syntax-checked,
 and the retrieval logic was exercised against the real `corpus.json` in Node — all four example
 questions return the correct grounded nodes. It was **not** opened in a WebGPU browser during the
-spike (no browser automation), so a reviewer should do the quick manual pass in the
-[prototype README](../spikes/webllm-corpus-shell/README.md) — that pass is the demonstration: it is
-where the 0.4–0.9 GB download and the small-model hallucination against the record become concrete,
-and where this recommendation earns its "no-go."
+spike (no browser automation). The prototype README asked a reviewer to do that pass by hand; **it is
+not recorded as done**, and the prototype has since been removed. So there is no recorded
+demonstration of the 0.4–0.9 GB download or the small-model hallucination: the sizes are the cited
+figures from Axis 1, the hallucination is the risk hypothesis from Axis 3, and the "no-go" rests on
+those and on Axis 2.

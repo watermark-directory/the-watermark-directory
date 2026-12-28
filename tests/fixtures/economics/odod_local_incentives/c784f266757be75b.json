@@ -1,0 +1,477 @@
+{
+  "params": {
+    "connector": "odod_local_incentives",
+    "workbook": "DSA-LocalTaxIncentives-EZPROD",
+    "view": "DSATaxIncentives-EZ",
+    "filters": {
+      "County ": "Clark,Clinton,Erie",
+      "Report Year": "2026"
+    },
+    "sheets": [
+      "DSA Tax Incentives - EZ-Export",
+      "#"
+    ]
+  },
+  "fetched_at": "2026-12-23T19:28:21.402161+00:00",
+  "payload": {
+    "sheets": {
+      "DSA Tax Incentives - EZ-Export": [
+        [
+          "Zone Number",
+          "Agreement Number",
+          "Agreement Date",
+          "Company Name",
+          "County ",
+          "School District",
+          "Organization",
+          ""
+        ],
+        [
+          "Grand Total",
+          "Total",
+          "Total",
+          "Total",
+          "Total",
+          "Total",
+          "Total",
+          ""
+        ],
+        [
+          "046",
+          "046-13-01",
+          "8/21/2013",
+          "NATIONAL TRAIL PARKS AND RECREATION DISTRICT",
+          "Clark",
+          "N/A",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "046",
+          "046-17-01",
+          "5/16/2017",
+          "Torpe America Corporation",
+          "Clark",
+          "Sprinfield City Schools",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "046",
+          "046-18-01",
+          "3/16/2018",
+          "New Method Packaging, LLC",
+          "Clark",
+          "Sprinfield City Schools",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "046",
+          "046-19-01",
+          "3/16/2018",
+          "East College Professionals, LLC",
+          "Clark",
+          "Sprinfield City Schools",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "046",
+          "046-19-02",
+          "11/22/2019",
+          "Sommer Enterprises, LLC",
+          "Clark",
+          "Springfield City Schools",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "046",
+          "046-21-001",
+          "10/29/2021",
+          "Gabriel Brothers, Inc.",
+          "Clark",
+          "Clark-Shawnee LSD",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "046",
+          "046-24-001",
+          "12/17/2024",
+          "CMH01 Holdings Inc.",
+          "Clark",
+          "Clark-Shawnee Local School District",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "046",
+          "046-25-01",
+          "2/13/2025",
+          "Topre America Corporation",
+          "Clark",
+          "District",
+          "City Of Springfield",
+          " "
+        ],
+        [
+          "074",
+          "074-17-01",
+          "12/21/2016",
+          "Allen Company",
+          "Clinton",
+          "Blanchester Local SD & Great Oaks Vocational SD",
+          "Village Of Blanchester",
+          " "
+        ],
+        [
+          "109",
+          "109-22-01",
+          "4/6/2022",
+          "Sunsport Properties, LLC & Buckeye Sports Center, Inc.",
+          "Erie",
+          "Huron City SD",
+          "City Of Huron",
+          " "
+        ],
+        [
+          "142",
+          "142-21-01",
+          "2/23/2021",
+          "Construction Equipment and Supply Ltd.",
+          "Erie",
+          "Sandusky City Schools",
+          "Ballville Township Et Al",
+          " "
+        ],
+        [
+          "164",
+          "164-18-01",
+          "3/8/2018",
+          "CertainTeed Corporation",
+          "Erie",
+          "Edison Local SD",
+          "Margaretta Township Et Al",
+          " "
+        ],
+        [
+          "164",
+          "164-18-02",
+          "9/19/2018",
+          "Strategic Weapons & Tactical Training, LLC",
+          "Erie",
+          "Perkins Local SD",
+          "Margaretta Township Et Al",
+          " "
+        ],
+        [
+          "164",
+          "164-20-01",
+          "5/6/2020",
+          "Firelands Regional Medical Center",
+          "Erie",
+          "Perkins Local SD",
+          "Margaretta Township Et Al",
+          " "
+        ],
+        [
+          "164",
+          "164-20-02",
+          "5/20/2020",
+          "Akzo Nobel Coatings Inc.",
+          "Erie",
+          "Huron City SD",
+          "Margaretta Township Et Al",
+          " "
+        ],
+        [
+          "194",
+          "194-18-01",
+          "10/24/2018",
+          "Speedway LLC",
+          "Clark",
+          "Greenon Local SD",
+          "Springfield Township Et Al",
+          " "
+        ],
+        [
+          "297",
+          "297-24-01",
+          "5/28/2024",
+          "Springfield Hospitality LLC",
+          "Clark",
+          "Northeastern Local School District",
+          "City Of Sylvania Et Al",
+          " "
+        ],
+        [
+          "344",
+          "344-12-01",
+          "1/6/2012",
+          "Yamada North America, Inc.",
+          "Clark",
+          "N/A",
+          "Village Of South Charleston",
+          " "
+        ],
+        [
+          "344",
+          "344-15-01",
+          "6/3/2015",
+          "YAMADA NORTH AMERICA, INC.",
+          "Clark",
+          "Southeastern Local Schools",
+          "Village Of South Charleston",
+          " "
+        ],
+        [
+          "391",
+          "391-17-01",
+          "3/2/2017",
+          "OHI Greenhouse, LLC",
+          "Clinton",
+          "Wilmington City SD",
+          "City Of Wilmington",
+          " "
+        ],
+        [
+          "391",
+          "391-22-01",
+          "1/21/2022",
+          "Polaris Industries, Inc.",
+          "Clinton",
+          "Wilmington City SD",
+          "City Of Wilmington",
+          " "
+        ],
+        [
+          "398",
+          "398-15-01",
+          "2/9/2015",
+          "Alkermes, Inc.",
+          "Clinton",
+          "Wilmington City Schools and Great Oaks Schools",
+          "Union Township",
+          " "
+        ],
+        [
+          "398",
+          "398-17-01",
+          "5/24/2017",
+          "Alkermes, Inc.",
+          "Clinton",
+          "Wilmington City Schools and Great Oaks Schools",
+          "Union Township",
+          " "
+        ],
+        [
+          "407",
+          "407-14-01",
+          "10/20/2014",
+          "S&S Realty Ltd",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-17-01",
+          "1/30/2017",
+          "Chris Andrews, LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-18-01",
+          "5/9/2018",
+          "Gundlach Sheet Metal Works, Inc.",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-01",
+          "12/13/2018",
+          "S & S Realty, LTD",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-02",
+          "12/31/2018",
+          "300 Water Street Properties, LTD",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-03",
+          "2/5/2019",
+          "Resort School, LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-05",
+          "3/13/2019",
+          "Huntley Building, LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-05",
+          "3/13/2019",
+          "Renaissance Too LLC (125 E. Water St.)",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-06",
+          "7/11/2019",
+          "Renaissance Too LLC (131 E. Water St.)",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-06",
+          "12/18/2019",
+          "Market Street Collective, LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-19-07",
+          "12/16/2019",
+          "Bay Boat Storage, Ltd.",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-20-01",
+          "4/22/2020",
+          "Feick Building LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-20-02",
+          "10/14/2020",
+          "Name One Yellowstone, LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-21-01",
+          "10/14/2020",
+          "Everwild Spirits LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-21-03",
+          "4/7/2021",
+          "RDMJD, LLC",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-22-01",
+          "12/1/2022",
+          "Aldreidge Restoration LLC",
+          "Erie",
+          "Sandusky City SD",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-23-01",
+          "6/6/2023",
+          "Firelands Federal Credit Union",
+          "Erie",
+          "Sandusky City SD",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-25-01",
+          "5/5/2025",
+          "Toft Dairy, Inc",
+          "Erie",
+          "Sandusky City Schools",
+          "Sandusky",
+          " "
+        ],
+        [
+          "407",
+          "407-26-01",
+          "1/5/2026",
+          "Lewco Inc. & Lane Street Realty, Ltd.",
+          "Erie",
+          "Sandusky City SD",
+          "Sandusky",
+          " "
+        ],
+        [
+          "408",
+          "408-17-01",
+          "12/19/2017",
+          "Fabmetals, Inc.",
+          "Clark",
+          "Tecumseh Local SD",
+          "City Of New Carlisle",
+          " "
+        ]
+      ],
+      "#": [
+        [
+          "43"
+        ]
+      ]
+    }
+  }
+}

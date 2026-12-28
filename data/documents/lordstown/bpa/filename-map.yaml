@@ -1,0 +1,37 @@
+meta:
+  collection: lordstown/bpa
+  note: Village of Lordstown Board of Public Affairs minutes, from https://www.lordstown.com/agendas/ (2026-12-19
+    search; see ../council/filename-map.yaml). The BPA governs the Village water utility, so it is where the Crescent
+    Dune (former GM plant) water agreement was negotiated. Kept under the as-received filenames.
+documents:
+- filename: May-19-2026-Minutes.pdf
+  title: Village of Lordstown Board of Public Affairs — record of proceedings, May 19, 2026
+  type: bpa-minutes
+  document_date: '2026-05-19'
+  date_basis: the document's own header
+  url: https://www.lordstown.com/wp-content/uploads/May-19-2026-Minutes.pdf
+  sha256: 5a3fc36ab60b74036f4fdbb18b67fefea064945227eed42aeb8cf2079b717eeb
+  bytes: 157356
+  pages: 15
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: text-layer
+  note: 'text layer. The Village solicitor on the Crescent Dune master funding agreement: a building''s potential
+    increased water use, represented at Planning Commission as fire suppression and domestic only, and a clause
+    preserving the data-center moratorium.'
+- filename: July-7-2026-Minutes.pdf
+  title: Village of Lordstown Board of Public Affairs — record of proceedings, July 7, 2026
+  type: bpa-minutes
+  document_date: '2026-07-07'
+  date_basis: the document's own header
+  url: https://www.lordstown.com/wp-content/uploads/July-7-2026-Minutes.pdf
+  sha256: e039c8169a9432b74df5716ba96da743e583c96d94bd8026ea43043328b445d0
+  bytes: 201066
+  pages: 32
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: text-layer
+  note: 'text layer. The solicitor: the master funding agreement waives nothing in the zoning ordinances or the
+    moratorium, relative to "what was approved in September of last year at site plan review".'

@@ -1,0 +1,18 @@
+{
+  "params": {
+    "connector": "odod_local_incentives",
+    "workbook": "DSA-LocalTaxIncentives-CRA_PROD",
+    "view": "DSATaxIncentives-CRA",
+    "filters": {
+      "County": "Clark,Clinton,Erie",
+      "Annual Report Year": "2021"
+    },
+    "sheets": [
+      "DSA Tax Incentives - CRA Drill Through-Export"
+    ]
+  },
+  "fetched_at": "2026-12-23T19:28:17.519847+00:00",
+  "payload": {
+    "sheets": {}
+  }
+}

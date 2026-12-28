@@ -117,3 +117,49 @@ corrections:
       reach as OH0027910 but ~2.5 mi south. Excluded from the effluent-dominance basin
       screen (no design flow, no mass limit). See data/extracted/van-wert/ONBOARDING.md
       (#379).
+
+# Design-flow corrections (#2371). ECHO's CWPTotalDesignFlowNmbr is the numerator of every
+# dilution ratio the basin screen computes, so a wrong one mis-screens the plant. Each entry is
+# the average design flow the plant's own Ohio EPA permit states, written into design_flow_mgd;
+# the ECHO value stays on the record as design_flow_echo.
+design_flow_corrections:
+  # ECHO carries 12 MGD for Defiance, twice the plant: the fact sheet, the issued permit and the
+  # permit's own instream-conditions table all state 6.0 MGD (c3ecc2c82, #392).
+  - npdes_id: OH0024899
+    frs_registry_id: '110000544082'
+    facility: DEFIANCE WWTP
+    huc8: '04100009'  # Lower Maumee
+    design_flow_mgd: 6.0
+    echo_value: 12.0
+    issue: 2371
+    citation: >-
+      Ohio EPA NPDES fact sheet 2PD00013*VD p. 7 — "The average design flow is 6.0 million
+      gallons per day (MGD)"; corroborated by the issued permit 2PD00013*VD Part II.H p. 30 and
+      fact sheet Table 15 p. 31 (data/documents/oepa/defiance/2PD00013.fs.pdf,
+      data/documents/oepa/defiance/2PD00013.pdf; data/extracted/oepa/defiance/2PD00013.fs.npdes.yaml)
+    caveat: >-
+      design_flow_mgd is 12.0 for OH0024899 (Defiance WWTP) in ECHO; corrected to 6.0 MGD, the
+      average design flow stated in Ohio EPA fact sheet 2PD00013*VD (p. 7), the issued permit
+      (Part II.H, p. 30) and the fact sheet's Table 15 (p. 31). 8.0 MGD is the secondary
+      treatment's peak hydraulic capacity and 14.0 MGD the primary's, neither of them a design
+      flow. Re-applied on every pull from
+      reference/echo/curation/maumee-wwtp.receiving-water.yaml (#2371).
+
+  # ECHO carries no design flow for Toledo's Bay View plant, the basin's largest, so the basin
+  # screen could not size it at all.
+  - npdes_id: OH0027740
+    frs_registry_id: '110000556577'
+    facility: TOLEDO BAY VIEW PARK WWTP
+    huc8: '04100009'  # Lower Maumee
+    design_flow_mgd: 130.0
+    echo_value: null
+    issue: 2371
+    citation: >-
+      Ohio EPA NPDES permit 2PF00000*OD sheet 4 — "Effluent loadings based on average design flow
+      of 130 MGD"; corroborated by the bound fact sheet's footnote a
+      (data/documents/oepa/toledo/2PF00000.pdf; data/extracted/oepa/toledo/2PF00000.npdes.yaml)
+    caveat: >-
+      design_flow_mgd is null for OH0027740 (Toledo Bay View WWTP) in ECHO; corrected to 130 MGD,
+      the average design flow on which Ohio EPA permit 2PF00000*OD computes its effluent
+      loadings (sheet 4), restated in the bound fact sheet. Re-applied on every pull from
+      reference/echo/curation/maumee-wwtp.receiving-water.yaml (#2371).

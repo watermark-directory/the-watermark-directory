@@ -10,6 +10,10 @@
 # the site-plan PDFs. Source tags: reference = committed GIS reference dataset; connector = a live
 # public-data read; document = transcribed from a corpus instrument; assumption = a stated
 # modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   1488 S US Route 68, at the US-68 S / SR-730 corner south-west of the City of Wilmington, Union
   Township / City of Wilmington, Clinton County, OH 45177 — the Amazon Data Services, Inc. "Cosler

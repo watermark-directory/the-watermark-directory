@@ -131,7 +131,7 @@ loads:
       disclosed to the city; completion projected April 2026
     serving_utility:
       tag: '[inference]'
-      value: City of Bowling Green municipal electric (EIA-861 utility #2054)
+      value: 'City of Bowling Green municipal electric (EIA-861 utility #2054)'
       confidence: high
       basis: >-
         Three independent signals, no single instrument. (1) [verified] The City of

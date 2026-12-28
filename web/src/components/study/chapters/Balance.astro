@@ -85,7 +85,7 @@ const FRAMES: Record<string, string> = {
 
 <style>
   .bal-lead {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     max-width: 660px;
     margin: 0 0 1.2rem;
@@ -98,7 +98,7 @@ const FRAMES: Record<string, string> = {
     flex-wrap: wrap;
     align-items: baseline;
     gap: 8px 14px;
-    font-size: 1.1rem;
+    font-size: var(--fs-lg-rel);
     font-weight: 800;
     letter-spacing: -0.2px;
     border-top: 2px solid var(--bosc-ink);
@@ -107,7 +107,7 @@ const FRAMES: Record<string, string> = {
   }
   .bal-partnum {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -135,7 +135,7 @@ const FRAMES: Record<string, string> = {
   }
   .bal-num {
     font-family: var(--bosc-mono);
-    font-size: 0.74rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     flex: 0 0 auto;
   }
@@ -148,13 +148,13 @@ const FRAMES: Record<string, string> = {
     flex: 1 1 auto;
     min-width: 0;
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.45;
     color: var(--bosc-faint);
   }
   .bal-verdictline {
     font-family: var(--bosc-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     margin: 1.1rem 0 0;
   }
@@ -173,7 +173,7 @@ const FRAMES: Record<string, string> = {
     padding-left: 1.1rem;
   }
   .bal-caveats li {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin-bottom: 0.4rem;

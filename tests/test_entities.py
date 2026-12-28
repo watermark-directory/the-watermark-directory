@@ -2,9 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
 
 from watermark.config import Settings
 from watermark.models import (
@@ -32,6 +37,7 @@ from watermark.pipeline.entities import (
     enrich_with_rsei_ownership,
     normalize_name,
 )
+from watermark.sites import SITES
 
 
 def test_normalize_merges_legal_variants() -> None:
@@ -253,16 +259,68 @@ def test_deed_person_reconciles_with_sos_organizer() -> None:
     assert ("BISTROZZI ADDITION", "organized_by", "SCOTT ZIANCE") in rels
 
 
+def test_a_post_formation_signer_is_not_recorded_as_organizer() -> None:
+    # An amendment's or agent update's signatory sits in ``organizer`` too (the field reads
+    # "organizer / authorized representative / signatory"); only the formation filing
+    # establishes who organized the LLC.
+    def filing(rel: str, filing_type: str, signer: str) -> tuple[str, SosExtraction]:
+        return rel, SosExtraction(
+            doc_id=rel,
+            source_path=f"/x/{rel}",
+            kind="sos",
+            dpi=200,
+            filing=BusinessFiling(
+                entity_name="Glorious Star, LLC",
+                filing_type=filing_type,
+                jurisdiction="Ohio",
+                organizer=signer,
+            ),
+        )
+
+    graph = build_entity_graph(
+        Corpus(
+            filings=[
+                filing("sos/a.sos.yaml", "Articles of Organization", "Ke Gao"),
+                filing(
+                    "sos/b.sos.yaml", "Certificate of Amendment (Form 611, 129-LAM)", "Haibin Zeng"
+                ),
+                filing(
+                    "sos/c.sos.yaml",
+                    "Subsequent Agent Appointment (Statutory Agent Update)",
+                    "Robin Jones",
+                ),
+            ]
+        )
+    )
+    rels = {(r.src, r.rel, r.dst) for r in graph.relationships}
+    assert ("GLORIOUS STAR", "organized_by", "KE GAO") in rels
+    assert ("GLORIOUS STAR", "signed_by", "HAIBIN ZENG") in rels
+    assert ("GLORIOUS STAR", "signed_by", "ROBIN JONES") in rels
+    assert not any(rel == "organized_by" and dst != "KE GAO" for _, rel, dst in rels)
+    zeng = graph.get("Haibin Zeng")
+    assert zeng is not None and "organizer" not in zeng.roles
+
+
 def _permit(
-    rel: str, *, no: str, facility: str, applicant: str, water: str
+    rel: str,
+    *,
+    no: str | None,
+    facility: str,
+    applicant: str,
+    water: str,
+    application_no: str | None = None,
 ) -> tuple[str, NpdesExtraction]:
     return rel, NpdesExtraction(
-        doc_id=no,
+        doc_id=no or application_no or rel,
         source_path=f"/x/{rel}",
         kind="npdes",
         dpi=150,
         permit=NpdesPermit(
-            permit_no=no, facility_name=facility, applicant=applicant, receiving_water=water
+            permit_no=no,
+            facility_name=facility,
+            applicant=applicant,
+            receiving_water=water,
+            application_no=application_no,
         ),
     )
 
@@ -397,6 +455,30 @@ def test_lei_enrichment_folds_in_ownership_chain(hydro_settings: Settings) -> No
     assert any(
         r.rel == "tenant_of" and r.src == gdls.key and r.dst == us.key for r in graph.relationships
     )
+
+
+def test_the_jsmc_operator_chain_stays_on_the_site_that_pinned_it(
+    hydro_settings_for: Callable[[str], Settings],
+) -> None:
+    """A peer's graph carries no LEI overlay it did not pin.
+
+    The enrichment read the reference build's flat ``reference/gleif/lei-records.yaml`` for every
+    site, so General Dynamics Land Systems, its GLEIF parent and the edge between them were folded
+    into all 38 peer graphs and published as entities of each peer's own record. Fort Wayne and
+    Portsmouth pin no watchlist, so they get none; Lima, which pinned it, keeps it.
+    """
+    for slug in ("fort-wayne", "portsmouth"):
+        peer = build_entity_graph(
+            enrich_parcels=True, enrich_lei=True, settings=hydro_settings_for(slug)
+        )
+        assert peer.get("General Dynamics Land Systems Inc.") is None, slug
+        assert peer.get("GENERAL DYNAMICS CORPORATION") is None, slug
+        assert all(e.lei is None for e in peer.entities.values()), slug
+
+    lima = build_entity_graph(
+        enrich_parcels=True, enrich_lei=True, settings=hydro_settings_for("lima")
+    )
+    assert lima.get("General Dynamics Land Systems Inc.") is not None
 
 
 def test_lei_enrichment_is_idempotent(hydro_settings: Settings) -> None:
@@ -648,3 +730,181 @@ def test_person_org_applicant_splits_into_principal_edge() -> None:
     # The person node is an individual, not the conflated corporate "Person, LLC".
     barrera = graph.get("Randy Barrera")
     assert barrera is not None and barrera.kind == "individual"
+
+
+def test_a_permitted_facility_is_a_facility_whatever_it_is_named() -> None:
+    """#1946 — `kind` comes from the permit role, never from sniffing the display name.
+
+    The name only refines `classification`, and only where it names an operator, so the
+    municipal-operator reading survives on the second axis.
+    """
+    corpus = Corpus(
+        permits=[
+            _permit(
+                "oepa/a.npdes.yaml",
+                no="2GC08872",
+                facility="QTS Data Center",
+                applicant="",
+                water="",
+            ),
+            _permit(
+                "oepa/b.npdes.yaml",
+                no="2PD00009",
+                facility="Bowling Green Water Pollution Control",
+                applicant="",
+                water="",
+            ),
+            _permit(
+                "oepa/c.npdes.yaml",
+                no="2PD00008",
+                facility="City of Findlay Water Pollution Control Center",
+                applicant="",
+                water="",
+            ),
+            _permit(
+                "oepa/d.npdes.yaml", no="2PD00006", facility="Van Wert WWTP", applicant="", water=""
+            ),
+            # A water word in a facility's name must not make it a receiving water.
+            _permit(
+                "oepa/e.npdes.yaml",
+                no="1PV00001",
+                facility="Mill Creek Estates",
+                applicant="",
+                water="",
+            ),
+            # No permit number yet (an application): keyed by name, still a facility.
+            _permit("oepa/f.npdes.yaml", no="", facility="Bosc", applicant="", water=""),
+        ]
+    )
+    graph = build_entity_graph(corpus)
+    got = {k: (e.kind, e.classification) for k, e in graph.entities.items()}
+    assert got == {
+        "npdes:2GC08872": ("facility", "facility"),
+        "npdes:2PD00009": ("facility", "facility"),
+        "npdes:2PD00008": ("facility", "government_local"),
+        "npdes:2PD00006": ("facility", "facility"),
+        "npdes:1PV00001": ("facility", "facility"),
+        "BOSC": ("facility", "facility"),
+    }
+
+
+def test_a_facilitys_kind_does_not_depend_on_which_variant_registered_first() -> None:
+    """Defiance read `government` only because its "City of" spelling was extracted first."""
+    variants = ["City of Defiance Water Pollution Control", "Defiance Water Pollution Control WWTP"]
+    for order in (variants, variants[::-1]):
+        corpus = Corpus(
+            permits=[
+                _permit(
+                    f"oepa/{i}.npdes.yaml", no="2PD00013", facility=name, applicant="", water=""
+                )
+                for i, name in enumerate(order)
+            ]
+        )
+        ent = build_entity_graph(corpus).entities["npdes:2PD00013"]
+        assert (ent.kind, ent.classification) == ("facility", "government_local")
+
+
+@pytest.mark.parametrize("slug", sorted(SITES))
+def test_no_exported_bundle_carries_a_permitted_facility_under_another_kind(
+    slug: str, site_bundle: Callable[[str], Path]
+) -> None:
+    """The #1946 acceptance, over what actually ships: every registered site's entity feed."""
+    feed = site_bundle(slug) / "feeds" / "entities.json"
+    if not feed.is_file():  # a site with no entity graph ships no feed
+        return
+    wrong = [
+        f"{slug}:{e['key']} ({e['kind']})"
+        for e in json.loads(feed.read_text())
+        if "facility" in (e.get("roles") or {}) and e["kind"] != "facility"
+    ]
+    assert not wrong, wrong
+
+
+def _permit_and_application() -> list[tuple[str, NpdesExtraction]]:
+    """An issued permit and a numberless application whose facility name is the same."""
+    return [
+        _permit(
+            "oepa/p.npdes.yaml",
+            no="2DP00130*AP",
+            facility="Bosc",
+            applicant="BISTROZZI LLC",
+            water="Allen POTW",
+            application_no="OHP000437",
+        ),
+        _permit(
+            "oepa/lima/app.npdes.yaml",
+            no=None,
+            facility="Bosc",
+            applicant="BISTROZZI LLC",
+            water="Allen POTW",
+            application_no="285104563",
+        ),
+    ]
+
+
+def test_a_linked_application_folds_into_its_permit_node_in_either_order() -> None:
+    """#2288: a recorded application->permit link, not the name, joins the two filings."""
+    links = {"285104563": "2DP00130"}
+    for order in (1, -1):
+        graph = build_entity_graph(
+            Corpus(permits=_permit_and_application()[::order]), application_links=links
+        )
+        node = graph.entities["npdes:2DP00130"]
+        assert node.sources == {"oepa/p.npdes.yaml", "oepa/lima/app.npdes.yaml"}
+        assert node.kind == "facility"
+        # No second, name-keyed node for the same facility.
+        assert [k for k, e in graph.entities.items() if "Bosc" in e.variants] == ["npdes:2DP00130"]
+        # The application's own operates edge hangs off the permit node.
+        assert {
+            (r.src, r.rel, r.dst, r.source) for r in graph.relationships if r.rel == "operates"
+        } >= {
+            (
+                graph.get("BISTROZZI LLC").key,
+                "operates",
+                "npdes:2DP00130",
+                "oepa/lima/app.npdes.yaml",
+            )  # type: ignore[union-attr]
+        }
+
+
+def test_an_unlinked_application_stays_on_its_own_node_even_with_the_same_name() -> None:
+    """A shared facility name is not evidence of identity: no recorded link, no merge."""
+    graph = build_entity_graph(Corpus(permits=_permit_and_application()), application_links={})
+    assert graph.entities["npdes:2DP00130"].sources == {"oepa/p.npdes.yaml"}
+    assert graph.entities["BOSC"].sources == {"oepa/lima/app.npdes.yaml"}
+    # A link keyed to a DIFFERENT application number does not apply either.
+    other = build_entity_graph(
+        Corpus(permits=_permit_and_application()), application_links={"999": "2DP00130"}
+    )
+    assert "BOSC" in other.entities
+
+
+def test_application_links_overlay_requires_citations_and_a_known_permit(tmp_path: Path) -> None:
+    from watermark.config import Settings
+    from watermark.pipeline.entities._graph import load_application_links
+
+    profiles = tmp_path / "entities" / "profiles"
+    profiles.mkdir(parents=True)
+    (profiles / "npdes-application-links.yaml").write_text(
+        "links:\n"
+        "  - {application_no: '1', permit_no: 2DP00130, citations: [{document: d.pdf}]}\n"
+        "  - {application_no: '2', permit_no: 2DP00130}\n"
+        "  - {application_no: '3', permit_no: 9XX99999, citations: [{document: d.pdf}]}\n",
+        encoding="utf-8",
+    )
+    corpus = Corpus(permits=_permit_and_application())
+    got = load_application_links(corpus, settings=Settings(data_dir=tmp_path))
+    assert got == {"1": "2DP00130"}  # uncited and unknown-permit entries are dropped
+
+
+def test_the_committed_lima_application_link_is_cited_and_applied() -> None:
+    """The one committed link folds Lima's Bosc application into the 2DP00130 node."""
+    graph = build_entity_graph()
+    node = graph.entities["npdes:2DP00130"]
+    assert "oepa/lima/edoc-4116201.npdes.yaml" in node.sources
+    assert "BOSC" not in graph.entities
+    # The Long Term Control Plan notice records no permit and no link: it is not merged.
+    assert not any(
+        "oepa/lima/edoc-3170365.npdes.yaml" in e.sources and k.startswith("npdes:")
+        for k, e in graph.entities.items()
+    )

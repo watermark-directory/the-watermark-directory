@@ -1,0 +1,376 @@
+meta:
+  subject: Ohio EPA eDocument portal sweep — *FIRST QUALITY*
+  county: null
+  program: ''
+  entity: '*FIRST QUALITY*'
+  permit_id: null
+  doc_types: all
+  generated_at: '2026-12-24'
+  counts:
+    documents: 39
+    permits: 2
+  coverage:
+    truncated: false
+    rows_served: 39
+    pages_walked: 1
+    total_pages: 1
+    note: 'complete: the walk exhausted the reported pages.'
+crosswalk:
+- permit_id: 2GP00044
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  documents: 5
+- permit_id: 2IA00004
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  documents: 22
+results:
+- docid: '4048647'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Permit - Long Term
+  doc_date: 3/18/2026
+  program: SURFACE WATER PERMIT TO INSTALL
+  county: DEFIANCE
+  permit_id: DSWPTI-260150
+  description: APPROVAL OR ACKNOWLEDGEMENT
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4048647
+- docid: '4048648'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Permit - Long Term
+  doc_date: 3/18/2026
+  program: SURFACE WATER PERMIT TO INSTALL
+  county: DEFIANCE
+  permit_id: DSWPTI-260150
+  description: APPROVAL OR ACKNOWLEDGEMENT
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4048648
+- docid: '4048657'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Permit - Long Term
+  doc_date: 12/23/2025
+  program: SURFACE WATER PERMIT TO INSTALL
+  county: DEFIANCE
+  permit_id: DSWPTI-260150
+  description: APPLICATION AND SUPPORT
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4048657
+- docid: '3918421'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 12/1/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2GP00044
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3918421
+- docid: '3918422'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 12/1/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2GP00044
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3918422
+- docid: '3918423'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 12/1/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2GP00044
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3918423
+- docid: '3919574'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 12/1/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPROVAL OR ACKNOWLEDGEMENT - PTF281414120
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3919574
+- docid: '3919577'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 12/1/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPROVAL OR ACKNOWLEDGEMENT - PTF281414120
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3919577
+- docid: '3919628'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 12/1/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2GP00044
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3919628
+- docid: '3949773'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Permit - Short Term
+  doc_date: 12/1/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2GP00044
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3949773
+- docid: '3756579'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/29/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: APPROVAL OR ACKNOWLEDGEMENT - P0138493
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3756579
+- docid: '3756581'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/29/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: APPROVAL OR ACKNOWLEDGEMENT - P0138493
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3756581
+- docid: '3730325'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/21/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: APPROVAL OR ACKNOWLEDGEMENT - P0138024
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3730325
+- docid: '3728904'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 7/18/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3728904
+- docid: '3728906'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 7/18/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3728906
+- docid: '3721755'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721755
+- docid: '3721758'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721758
+- docid: '3721759'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721759
+- docid: '3721760'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721760
+- docid: '3721761'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721761
+- docid: '3721768'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721768
+- docid: '3721769'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721769
+- docid: '3721770'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721770
+- docid: '3721771'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721771
+- docid: '3721772'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721772
+- docid: '3721773'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721773
+- docid: '3721774'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721774
+- docid: '3721775'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 7/15/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: APPLICATION AND SUPPORT - APP281414119
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3721775
+- docid: '3676066'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Long Term
+  doc_date: 6/13/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: DRAFT FOR PUBLIC COMMENT - P0138024
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3676066
+- docid: '3570689'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 4/30/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3570689
+- docid: '3570690'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 4/30/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3570690
+- docid: '3570691'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 4/30/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3570691
+- docid: '3570692'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 4/30/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3570692
+- docid: '3570693'
+  entity: FIRST QUALITY TISSUE MIDWEST LLC
+  doc_type: Permit - Short Term
+  doc_date: 4/30/2025
+  program: NPDES
+  county: DEFIANCE
+  permit_id: 2IA00004
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3570693
+- docid: '3556522'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Trade Secret Correspondence
+  doc_date: 4/24/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3556522
+- docid: '3555339'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Permit - Long Term
+  doc_date: 4/23/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: CORRESPONDENCE - P0138024
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3555339
+- docid: '3556523'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Trade Secret Correspondence
+  doc_date: 4/21/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3556523
+- docid: '3556524'
+  entity: FIRST QUALITY TISSUE MIDWEST, LLC
+  doc_type: Trade Secret Correspondence
+  doc_date: 4/21/2025
+  program: AIR PERMIT
+  county: DEFIANCE
+  permit_id: 0320012019
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3556524
+- docid: '3895790'
+  entity: FIRST QUALITY COLLISION CENTER
+  doc_type: Inspection or Compliance Review
+  doc_date: 8/5/2002
+  program: RCRA C - HAZARDOUS WASTE
+  county: WASHINGTON
+  permit_id: OHD033948548
+  description: LETTER OF COMPLIANCE OR ACKNOWLEDGEMENT
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3895790

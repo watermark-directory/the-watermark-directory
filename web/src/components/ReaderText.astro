@@ -1,0 +1,28 @@
+---
+/**
+ * One string of our own prose or citation, in words a resident can follow (#2521).
+ *
+ * A file path prints as the document's title, a lead id as the lead's title, and a tracker number
+ * as words. Each one links to the thing it named, so a figure is still checkable. What becomes
+ * what, and why, is in `@watermark/core/readerParts`.
+ *
+ * Emits phrasing content only and adds no wrapper, so it can sit in a `<p>` or a `<span>`.
+ */
+import { withoutLinks, readerParts } from "@watermark/core/readerParts";
+import { readerText } from "@watermark/core/readerText";
+
+interface Props {
+  text: string;
+  /** The site whose record the text cites. Defaults to the site being rendered. */
+  slug?: string;
+  /** An analyst's working note: also swap model field names and work-package codes for words. */
+  note?: boolean;
+  /** Print the words with no links: for text already inside a link. */
+  plain?: boolean;
+}
+const { text, slug, note = false, plain = false } = Astro.props;
+const parts = readerParts(note ? readerText(text) : text, slug);
+const shown = plain ? withoutLinks(parts) : parts;
+---
+
+{shown.map((p) => (p.href ? <a href={p.href} title={p.path}>{p.text}</a> : p.path ? <span title={p.path}>{p.text}</span> : p.text))}

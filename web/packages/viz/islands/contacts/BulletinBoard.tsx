@@ -20,7 +20,7 @@ const input: CSSProperties = {
   fontSize: "0.85rem",
   padding: "0.4rem 0.5rem",
   border: "1px solid var(--bosc-rule)",
-  background: "var(--bosc-paper)",
+  background: "var(--bosc-surface)",
   borderRadius: 0,
 };
 const btn: CSSProperties = {
@@ -28,7 +28,7 @@ const btn: CSSProperties = {
   cursor: "pointer",
   color: "var(--bosc-forest)",
   border: "1px solid var(--bosc-rule)",
-  background: "var(--bosc-paper)",
+  background: "var(--bosc-surface)",
   padding: "0.4rem 0.7rem",
 };
 const label: CSSProperties = {

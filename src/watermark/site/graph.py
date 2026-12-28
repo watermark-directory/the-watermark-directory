@@ -10,25 +10,54 @@ from __future__ import annotations
 
 from watermark.pipeline.entities import EntityGraph
 from watermark.pipeline.timeline import TimelineEvent
-from watermark.site.feeds import Citation, EntityNode, RelationshipEdge, TimelineEntry
+from watermark.site.feeds import (
+    Citation,
+    EntityNode,
+    RelationshipEdge,
+    RenderClass,
+    TimelineEntry,
+)
+from watermark.site.records import normalize_source_rel, page_locator
 
 
-def export_timeline(events: list[TimelineEvent]) -> list[TimelineEntry]:
-    """Export the assembled chronology as :class:`TimelineEntry` items (data peer of render)."""
-    return [
-        TimelineEntry(
-            date=e.date,
-            category=e.category,
-            title=e.title,
-            ref=e.ref,
-            parties=list(e.parties),
-            detail=e.detail,
-            source=e.source,
-            also_sources=list(e.also_sources),
-            citation=Citation(source=e.source, source_kind="document"),
+def export_timeline(
+    events: list[TimelineEvent],
+    *,
+    doc_index: dict[str, tuple[RenderClass, bool]] | None = None,
+) -> list[TimelineEntry]:
+    """Export the assembled chronology as :class:`TimelineEntry` items (data peer of render).
+
+    A row's citation is the records feed's citation for the same artifact: ``source`` is the
+    reviewed extraction, ``page``/``pages`` the 1-based locator lifted from the pages the
+    artifact's envelope declares it read, and ``source_doc_rel`` the document itself — joined
+    through ``doc_index`` on the same terms as a record (#276), so it is set only when the
+    declared ``source_path`` resolves to a catalogued file and never names a document the
+    bundle cannot serve. An event whose builder carries no envelope locator (``source_doc``
+    empty, ``source_pages`` empty) gets none of the three: nothing is derived here.
+
+    The pages are the pages the READ consulted, as on a record — a superset of wherever the
+    one dated fact sits, and never narrowed to a single page the envelope did not name.
+    """
+    out: list[TimelineEntry] = []
+    for e in events:
+        page, pages = page_locator(e.source_pages)
+        src_rel = normalize_source_rel(e.source_doc)
+        catalogued = doc_index is not None and src_rel is not None and src_rel in doc_index
+        out.append(
+            TimelineEntry(
+                date=e.date,
+                category=e.category,
+                title=e.title,
+                ref=e.ref,
+                parties=list(e.parties),
+                detail=e.detail,
+                source=e.source,
+                also_sources=list(e.also_sources),
+                source_doc_rel=src_rel if catalogued else None,
+                citation=Citation(source=e.source, source_kind="document", page=page, pages=pages),
+            )
         )
-        for e in events
-    ]
+    return out
 
 
 def export_entities(graph: EntityGraph) -> list[EntityNode]:

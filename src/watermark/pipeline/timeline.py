@@ -15,10 +15,16 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, replace
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.models import (
+    Deed,
+    NpdesExtraction,
+    NpdesFactSheetRecord,
+    NpdesTranscription,
+)
 from watermark.pipeline.corpus import (
     Corpus,
     iter_meeting_artifacts,
@@ -58,6 +64,12 @@ class TimelineEvent:
     parties: tuple[str, ...] = ()
     detail: str = ""
     also_sources: tuple[str, ...] = ()  # other artifacts reporting the same event
+    # What the PRIMARY artifact declares it was read from, verbatim off its envelope (#2083
+    # review): the `source_path` and the 0-based `pages_read`. Empty where a builder has no
+    # envelope to read them from, and `()` pages is also the true value for a pageless source
+    # (a native Word letter) — a locator is carried, never derived. See :func:`_read_from`.
+    source_doc: str = ""
+    source_pages: tuple[int, ...] = ()
 
     @property
     def sort_key(self) -> tuple[tuple[int, int, int], str]:
@@ -90,12 +102,38 @@ def _dedup(events: list[TimelineEvent]) -> list[TimelineEvent]:
     return out
 
 
+# A recorded lease, assignment of lease, easement or mortgage is read with the `deed:` model but
+# conveys no title, so its parties sit in these named fields and `grantors`/`grantees` stay
+# empty — the entity graph reads those as a conveyance (`conveyed_to`). The timeline names the
+# parties from whichever pair the instrument carries.
+_NON_TITLE_PARTY_PAIRS: tuple[tuple[str, str], ...] = (
+    ("lessor", "lessee"),
+    ("assignor", "assignee"),
+    ("easement_grantor", "easement_grantee"),
+    ("mortgagor", "mortgagee"),
+)
+
+
+def _deed_parties(d: Deed) -> tuple[list[str], list[str]]:
+    """The (from, to) parties of a recorded instrument: grantor/grantee, else a non-title pair."""
+    if d.grantors or d.grantees:
+        return list(d.grantors), list(d.grantees)
+    extra = d.model_extra or {}
+    for src, dst in _NON_TITLE_PARTY_PAIRS:
+        a, b = extra.get(src), extra.get(dst)
+        if isinstance(a, str) and isinstance(b, str) and a.strip() and b.strip():
+            return [a.strip()], [b.strip()]
+    return [], []
+
+
 def _deed_events(corpus: Corpus) -> list[TimelineEvent]:
     events: list[TimelineEvent] = []
     for rel, ex in corpus.deeds:
         d = ex.deed
-        parties = tuple(d.grantors) + tuple(d.grantees)
-        arrow = f"{', '.join(d.grantors) or '?'} → {', '.join(d.grantees) or '?'}"
+        source_doc, source_pages = _read_from(ex)
+        senders, receivers = _deed_parties(d)
+        parties = tuple(senders) + tuple(receivers)
+        arrow = f"{', '.join(senders) or '?'} → {', '.join(receivers) or '?'}"
         bits = [f"{len(d.parcel_ids)} parcel(s)"]
         if d.consideration is not None:
             bits.append(f"consideration {d.consideration:,}")
@@ -105,6 +143,8 @@ def _deed_events(corpus: Corpus) -> list[TimelineEvent]:
                 category="deed_recorded",
                 title=f"{d.instrument_type or 'Deed'} {d.instrument_no or ''}: {arrow}".strip(),
                 source=rel,
+                source_doc=source_doc,
+                source_pages=source_pages,
                 ref=d.instrument_no or "",
                 parties=parties,
                 detail="; ".join(bits),
@@ -117,6 +157,7 @@ def _npdes_events(corpus: Corpus) -> list[TimelineEvent]:
     events: list[TimelineEvent] = []
     for rel, ex in corpus.permits:
         p = ex.permit
+        source_doc, source_pages = _permit_read_from(ex)
         parties = tuple(x for x in (p.applicant, p.facility_name) if x)
         label = f"NPDES {p.permit_no or '?'} ({p.facility_name or '?'})"
         if p.public_notice_date:
@@ -126,6 +167,8 @@ def _npdes_events(corpus: Corpus) -> list[TimelineEvent]:
                     category="npdes_public_notice",
                     title=f"{label} — public notice",
                     source=rel,
+                    source_doc=source_doc,
+                    source_pages=source_pages,
                     ref=p.permit_no or "",
                     parties=parties,
                     detail=f"action {p.permit_action or '?'}; receiving {p.receiving_water or '?'}",
@@ -138,6 +181,8 @@ def _npdes_events(corpus: Corpus) -> list[TimelineEvent]:
                     category="npdes_comment_deadline",
                     title=f"{label} — comment period ends",
                     source=rel,
+                    source_doc=source_doc,
+                    source_pages=source_pages,
                     ref=p.permit_no or "",
                     parties=parties,
                 )
@@ -151,6 +196,7 @@ def _epa_events(corpus: Corpus) -> list[TimelineEvent]:
         a = ex.action
         if not a.action_date:
             continue
+        source_doc, source_pages = _read_from(ex)
         parties = tuple(x for x in (a.applicant, a.contact_name, a.contact_firm) if x)
         label = f"{a.program or 'EPA action'} {a.permit_no or ''}".strip()
         events.append(
@@ -159,6 +205,8 @@ def _epa_events(corpus: Corpus) -> list[TimelineEvent]:
                 category="epa_permit_action",
                 title=f"{label} — {a.action or 'correspondence'} ({a.project_name or '?'})",
                 source=rel,
+                source_doc=source_doc,
+                source_pages=source_pages,
                 ref=a.permit_no or "",
                 parties=parties,
                 detail=f"affected {a.affected_resource}" if a.affected_resource else "",
@@ -173,6 +221,7 @@ def _plan_events(corpus: Corpus) -> list[TimelineEvent]:
         p = ex.plan
         if not p.date:
             continue
+        source_doc, source_pages = _read_from(ex)
         parties = tuple(fm.name for fm in p.prepared_by)
         label = (
             f"{p.discipline or 'Site plan'} ({p.phase})"
@@ -185,6 +234,8 @@ def _plan_events(corpus: Corpus) -> list[TimelineEvent]:
                 category="site_plan",
                 title=f"{label} — {p.project_name or '?'}",
                 source=rel,
+                source_doc=source_doc,
+                source_pages=source_pages,
                 ref=p.sheet_id or "",
                 parties=parties,
             )
@@ -234,6 +285,64 @@ def _flagged_caveat(warnings: list[str]) -> str:
     return next((_clip(w, 140) for w in warnings if _WARNING_FLAG in w), "")
 
 
+def _obligation_count(requirements: list[str | None]) -> str:
+    """How many obligations an instrument carries — and whether anyone IMPOSED them.
+
+    The enforcement category deliberately admits correspondence, so an "order" here may be a
+    respondent's own request: the county's 2011 extension letter lists four milestones, each
+    transcribed as ``Proposed: …``, and none of them was ordered by anybody on that date. A
+    bare "4 obligation(s)" on that row publishes a proposal as a duty. The count therefore
+    carries the artifact's OWN label forward. It reads only the leading word the transcriber
+    wrote and infers nothing: an obligation not so labelled is counted as imposed, as before.
+    """
+    proposed = sum(1 for r in requirements if _flat(r).lower().startswith("proposed"))
+    if proposed == len(requirements):
+        return f"{proposed} proposed obligation(s), none imposed by this instrument"
+    if proposed:
+        return f"{len(requirements)} obligation(s), {proposed} of them proposed"
+    return f"{len(requirements)} obligation(s)"
+
+
+class _Envelope(Protocol):
+    """What both receipts — a render (`DocExtraction`) and a declared manual read — carry."""
+
+    source_path: str
+    pages_read: list[int]
+
+
+def _read_from(ex: _Envelope) -> tuple[str, tuple[int, ...]]:
+    """The document and pages an artifact's own envelope says it was read from.
+
+    An event used to carry only the extraction's path, so the published citation was marked
+    verified while naming neither the record nor a page — a citation that cannot locate what it
+    rests on. Both are already on the envelope; this carries them forward **as declared** and
+    decides nothing: the pages stay 0-based and unsorted-as-written here (the feed tier lifts
+    them to a 1-based locator, exactly as it does for the records feed), an empty `pages_read`
+    stays empty, and a multi-page read stays a list. No page is ever inferred from the event —
+    the envelope records which pages the READ consulted, not which one a given date sits on.
+    """
+    return ex.source_path, tuple(ex.pages_read)
+
+
+def _permit_read_from(
+    ex: NpdesExtraction | NpdesTranscription | NpdesFactSheetRecord,
+) -> tuple[str, tuple[int, ...]]:
+    """The same, for the one genre filed under three envelopes.
+
+    A rendered permit declares its pages. A hand transcription (`NpdesTranscription`) was never
+    rendered and its envelope declares **no** `pages_read` — and may name its instrument only in
+    `sources`, leaving `source_path` unset. Both absences are carried as absences: the event
+    names the primary instrument when the file names one, and never a page. A fact-sheet record
+    declares the page that prints the notice dates (1-based, lowered here to the 0-based form).
+    """
+    if isinstance(ex, NpdesFactSheetRecord):
+        sheet = ex.meta.fact_sheet
+        return sheet.path, (sheet.identity_page - 1,)
+    if isinstance(ex, NpdesTranscription):
+        return ex.source_path or "", ()
+    return _read_from(ex)
+
+
 def _order_events(corpus: Corpus) -> list[TimelineEvent]:
     """Dated enforcement instruments — consent decrees, DFFOs, NOVs, closure letters (#1746).
 
@@ -258,12 +367,13 @@ def _order_events(corpus: Corpus) -> list[TimelineEvent]:
             continue
         parties = tuple(x for x in (o.respondent, o.agency) if x)
         instrument = _clip(o.instrument) or "enforcement instrument"
+        source_doc, source_pages = _read_from(ex)
         title = f"{o.agency or 'Agency'} {instrument} — {_clip(o.respondent) or '?'}"
         if o.case_no:
             title = f"{title} ({_clip(o.case_no, 40)})"
         bits = []
         if o.obligations:
-            bits.append(f"{len(o.obligations)} obligation(s)")
+            bits.append(_obligation_count([ob.requirement for ob in o.obligations]))
         if o.penalty_usd is not None:
             bits.append(f"civil penalty {o.penalty_usd:,}")
         if o.supersedes:
@@ -283,6 +393,8 @@ def _order_events(corpus: Corpus) -> list[TimelineEvent]:
                 ref=(f"order-{o.permit_no or '?'}-{o.issued_date}-{_flat(o.instrument).lower()}"),
                 parties=parties,
                 detail="; ".join(bits),
+                source_doc=source_doc,
+                source_pages=source_pages,
             )
         )
     return events
@@ -316,6 +428,7 @@ def _inspection_events(corpus: Corpus) -> list[TimelineEvent]:
         i = ex.inspection
         if not i.inspection_date:
             continue
+        insp_doc, insp_pages = _read_from(ex)
         kind = i.type_code or _clip(i.inspection_type) or "inspection"
         kind_ref = i.type_code or _flat(i.inspection_type).lower() or "inspection"
         # Institutions, not the named inspectors: `parties` feeds the entity-facing surfaces, and
@@ -346,6 +459,8 @@ def _inspection_events(corpus: Corpus) -> list[TimelineEvent]:
                 ),
                 parties=parties,
                 detail="; ".join(bits),
+                source_doc=insp_doc,
+                source_pages=insp_pages,
             )
         )
     return events
@@ -368,6 +483,7 @@ def _progress_report_events(corpus: Corpus) -> list[TimelineEvent]:
         parties = tuple(x for x in (pr.respondent, pr.agency) if x)
         instrument = _clip(pr.instrument) or "enforcement instrument"
         paragraph = f" \u00b6{pr.paragraph}" if pr.paragraph else ""
+        report_doc, report_pages = _read_from(ex)
         bits = []
         if pr.period_start or pr.period_end:
             bits.append(f"period {pr.period_start or '?'} \u2192 {pr.period_end or '?'}")
@@ -391,6 +507,8 @@ def _progress_report_events(corpus: Corpus) -> list[TimelineEvent]:
                 ),
                 parties=parties,
                 detail="; ".join(bits),
+                source_doc=report_doc,
+                source_pages=report_pages,
             )
         )
     return events

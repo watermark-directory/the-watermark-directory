@@ -1,0 +1,44 @@
+meta:
+  subject: >-
+    Apollo Career Center (Lima, Ohio) Board of Education records of proceedings for the two
+    regular meetings either side of the Elida school board's 2025-05-20 approval of a payment by
+    Bistrozzi, LLC and the Allen County Commissioners' 2025-06-24 school-district notice.
+  site_relation: >-
+    Apollo Career Center is the joint vocational school district named in Allen County CRA No. 1's
+    school-district notice for the Project BOSC campus (`lima`). The `lima/` collection is the site
+    attribution (#1405).
+  note: >-
+    Per chain-of-custody rules (CLAUDE.md → Data discipline) each file keeps its as-received name:
+    the basename of the URL path the district serves it under. The server sends no
+    Content-Disposition name. The bytes are held in the vault, not in git; see ../vault.yaml.
+  retrieved: '2026-12-23'
+  source: >-
+    district.apollocareercenter.com WordPress uploads (HTTP 200, application/pdf, 2026-12-23),
+    linked from the district's board-minutes page.
+  content_verified: >-
+    Each meeting date is read from the document's own header ("Regular Meeting / May 19, 2025";
+    "Regular Meeting / June 23, 2025"), not from the filename. Both are born-digital with a full
+    text layer.
+  finding: >-
+    A DATED NEGATIVE. Neither record carries an item on a tax abatement, a Community Reinvestment
+    Area, a compensation agreement, a data center or Bistrozzi. Two meetings were read, not the
+    board's whole record. Read in data/extracted/lima/incentive-instruments.yaml.
+documents:
+- filename: PROCEEDS-051925.pdf
+  canonical: 2025-05-19-apollo-career-center-board-record-of-proceedings.pdf
+  meeting_date: '2025-05-19'
+  source_url: https://district.apollocareercenter.com/wp-content/uploads/2025/06/PROCEEDS-051925.pdf
+  sha256: 3a0ff00f539afa84ebbd728ec5bae84c3ca4a284fc2d5ca9e324b58e52ce10f1
+  bytes: 360504
+  pages: 12
+  fetched_at: '2026-12-23'
+  cites: No item on the abatement, a compensation agreement or the company.
+- filename: PROCEEDS-062325.pdf
+  canonical: 2025-06-23-apollo-career-center-board-record-of-proceedings.pdf
+  meeting_date: '2025-06-23'
+  source_url: https://district.apollocareercenter.com/wp-content/uploads/2025/07/PROCEEDS-062325.pdf
+  sha256: 4a76f0cb6e494585409b6e5876a4f2455e9b0521de826c03bf835c4190a81f5c
+  bytes: 294604
+  pages: 7
+  fetched_at: '2026-12-23'
+  cites: No item on the abatement, a compensation agreement or the company.

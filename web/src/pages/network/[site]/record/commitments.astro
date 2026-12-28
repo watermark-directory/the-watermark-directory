@@ -1,0 +1,420 @@
+---
+import { availableFacetPaths } from "@watermark/core/readiness";
+// The declared facet gate at the ROUTE (#1894): the page is built only where the site has a
+// commitments ledger of its own (#2421). A site without one builds nothing here, and the record
+// index drops the door, so the absence reads as "not written yet" and never as an empty ledger.
+export function getStaticPaths() {
+  return availableFacetPaths("commitments");
+}
+import Base from "~/layouts/Base.astro";
+import EvidenceTag from "~/components/EvidenceTag.astro";
+import HubLede from "~/components/HubLede.astro";
+import {
+  amountParts,
+  byInstrument,
+  citeText,
+  mismatches,
+  recordReading,
+  rowAnchor,
+  sentence,
+  siteCommitments,
+  STANDINGS,
+  standingKind,
+  standingTally,
+  whenText,
+} from "@watermark/core/commitments";
+
+// ⚠️ `Astro.props` FIRST, and the slug passed EXPLICITLY (#2005): see `exhibits.astro`.
+const { slug } = Astro.props as { slug: string };
+const rows = siteCommitments(slug);
+const groups = byInstrument(rows);
+const tally = standingTally(rows);
+const nCommitments = rows.filter((r) => r.kind === "commitment").length;
+const nClaims = rows.length - nCommitments;
+const asOf = rows[0]?.as_of ?? null;
+const plural = (n: number, one: string, many: string): string => `${n === 1 ? one : many}`;
+---
+
+<Base title="Commitments" section="site" rail={false}>
+  <div class="hub cmt">
+    <div class="hub-head">
+      <div>
+        <div class="hub-eyebrow">The record · commitments</div>
+        <h1>Commitments</h1>
+        <p class="hub-lead">
+          What each party promised in this site's incentive paperwork, and what a later public
+          record shows. Every promise is read from the page it is printed on.
+        </p>
+      </div>
+      <span class="hub-count">{rows.length} {plural(rows.length, "promise", "promises")}</span>
+    </div>
+
+    <HubLede
+      label="How the promises stand"
+      absent={null}
+      cite={`This page restates our reviewed reading of the site's incentive documents, and is refused if the two disagree.${asOf ? ` Last reviewed ${asOf}.` : ""}`}
+    >
+      <p class="hublede-say">
+        <span class="num">{nCommitments}</span>
+        {plural(nCommitments, "commitment", "commitments")}
+        {nClaims > 0 && (
+          <>
+            {" "}and <span class="num">{nClaims}</span> {plural(nClaims, "claim", "claims")}
+          </>
+        )}. A commitment is a term we read on a document's page. A claim is something a party
+        said that we could not read as a term. Each is set beside any later public record that
+        bears on it:
+      </p>
+      <div class="hublede-chips">
+        {
+          tally.map((t) => (
+            <span class="hublede-chip">
+              {t.label} <span class="hublede-chip-n">{t.count}</span>
+            </span>
+          ))
+        }
+      </div>
+    </HubLede>
+
+    <dl class="cmt-key">
+      {
+        STANDINGS.map((s) => (
+          <div>
+            <dt>
+              <EvidenceTag kind={standingKind(s.standing)} label={s.label} title={s.gloss} />
+            </dt>
+            <dd>{s.gloss}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="cmt-rule">
+      Nothing here says a promise was kept or broken. A row shows a difference, or that nobody
+      has published the number. Whether a difference matters is for the document's own terms.
+    </p>
+
+    <section aria-labelledby="cmt-all">
+      <h2 class="hub-subhead" id="cmt-all">Every promise, at a glance</h2>
+      <div class="srcclock-scroll">
+        <table class="srcclock-table">
+          <thead>
+            <tr>
+              <th scope="col">Promise</th>
+              <th scope="col">Who promised</th>
+              <th scope="col">How much</th>
+              <th scope="col">When</th>
+              <th scope="col">Standing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((r) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`#${rowAnchor(r)}`}>{r.promise}</a>
+                    {r.kind === "claim" && <span class="srcclock-from">a claim, not a commitment</span>}
+                  </th>
+                  <td>{r.party}</td>
+                  <td>
+                    {amountParts(r).figure && <span class="cmt-amount">{amountParts(r).figure} </span>}
+                    {amountParts(r).words}
+                  </td>
+                  <td class="cmt-when">{whenText(r)}</td>
+                  <td>
+                    <EvidenceTag kind={standingKind(r.standing)} label={r.standing} />
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {
+      groups.map((g) => (
+        <section class="cmt-group" aria-label={g.label}>
+          <h2 class="hub-subhead">
+            {g.label} <span class="cmt-held">{g.held}</span>
+          </h2>
+          {g.heldNote && <p class="cmt-heldnote">On the copy we hold: {sentence(g.heldNote)}</p>}
+          {g.rows.map((r) => (
+            <article class="cmt-row" id={rowAnchor(r)}>
+              <header class="cmt-row-head">
+                <h3>{r.promise}</h3>
+                <span class="cmt-tags">
+                  <span class="cmt-kind">{r.kind}</span>
+                  <EvidenceTag kind={r.evidence} />
+                </span>
+              </header>
+              <dl class="cmt-facts">
+                <div>
+                  <dt>Who promised</dt>
+                  <dd>
+                    {r.party}
+                    {r.owed_to && <span class="cmt-to"> to {r.owed_to}</span>}
+                  </dd>
+                </div>
+                <div>
+                  <dt>How much</dt>
+                  <dd>
+                    {amountParts(r).figure && <span class="cmt-amount">{amountParts(r).figure} </span>}
+                    {amountParts(r).words}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Where</dt>
+                  <dd>{r.place}</dd>
+                </div>
+                <div>
+                  <dt>When</dt>
+                  <dd>{r.period.text}</dd>
+                </div>
+                <div>
+                  <dt>Read on</dt>
+                  <dd class="cmt-src">{citeText(r.source, r.page)}</dd>
+                </div>
+              </dl>
+
+              <div class="cmt-later">
+                <h4>What a later record shows</h4>
+                {r.records.length === 0 ? (
+                  <p class="cmt-none">No later record is held.</p>
+                ) : (
+                  <ul>
+                    {r.records.map((rec) => (
+                      <li>
+                        <span class="cmt-period">{rec.period}</span>
+                        <span>
+                          {sentence(rec.what)}
+                          {recordReading(rec) && <> Reads: {sentence(recordReading(rec) ?? "")}</>}
+                          <EvidenceTag kind={rec.evidence} />
+                          <span class="cmt-vintage">
+                            {rec.vintage} · {citeText(rec.source, rec.page)}
+                          </span>
+                          {rec.note && <span class="cmt-recnote">{rec.note}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div class="cmt-standing">
+                <h4>
+                  How it stands <EvidenceTag kind={standingKind(r.standing)} label={r.standing} />
+                </h4>
+                <p>{r.basis}</p>
+                {mismatches(r).length > 0 && (
+                  <p class="cmt-mismatch">
+                    The later record is not the same in: <strong>{mismatches(r).join(", ")}</strong>.
+                  </p>
+                )}
+                {r.holder && (
+                  <p class="cmt-holder">
+                    <strong>Who holds the number.</strong> {r.holder}
+                  </p>
+                )}
+                {r.note && <p class="cmt-note">{r.note}</p>}
+              </div>
+            </article>
+          ))}
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  /* Square, ruled, no fill (design system): a promise is a block between hairlines, with what
+     was promised above and what a later record shows below. Mono carries every figure, page
+     and file name. The only colour is the evidence palette on the tags. */
+  .cmt-key {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--sp-3) var(--sp-5);
+    margin: 1.4rem 0 0;
+  }
+  .cmt-key div {
+    border-top: 1px solid var(--bosc-rule);
+    padding-top: var(--sp-2);
+  }
+  .cmt-key dt {
+    margin: 0;
+  }
+  .cmt-key dd {
+    margin: var(--sp-1) 0 0;
+    font-size: var(--fs-meta);
+    line-height: 1.5;
+    color: var(--bosc-muted);
+  }
+  .cmt-rule {
+    margin: 1.2rem 0 0;
+    max-width: 46rem;
+    font-size: var(--fs-meta);
+    line-height: 1.55;
+    color: var(--bosc-ink);
+    border-left: 2px solid var(--bosc-ink);
+    padding-left: var(--sp-3);
+  }
+  .cmt-amount {
+    font-family: var(--bosc-mono);
+    font-weight: 600;
+  }
+  .cmt-when,
+  .cmt-src,
+  .cmt-period,
+  .cmt-vintage {
+    font-family: var(--bosc-mono);
+  }
+  .cmt-when {
+    white-space: nowrap;
+  }
+  .cmt-group {
+    margin-top: 2.4rem;
+  }
+  .cmt-held {
+    font-family: var(--bosc-mono);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--bosc-faint);
+    margin-left: var(--sp-2);
+  }
+  .cmt-heldnote {
+    margin: 0.7rem 0 0;
+    max-width: 46rem;
+    font-size: var(--fs-meta);
+    line-height: 1.55;
+    color: var(--bosc-muted);
+  }
+  .cmt-row {
+    border-top: 1px solid var(--bosc-ink);
+    margin-top: 1.6rem;
+    padding-top: var(--sp-3);
+    scroll-margin-top: 5rem;
+  }
+  .cmt-row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+  }
+  .cmt-row-head h3 {
+    margin: 0;
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    max-width: 40rem;
+  }
+  .cmt-tags {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-meta);
+  }
+  .cmt-kind {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+  }
+  .cmt-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--sp-3) var(--sp-5);
+    margin: var(--sp-3) 0 0;
+  }
+  .cmt-facts dt {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bosc-faint);
+  }
+  .cmt-facts dd {
+    margin: var(--sp-1) 0 0;
+    font-size: var(--fs-meta);
+    line-height: 1.5;
+    color: var(--bosc-ink);
+    overflow-wrap: anywhere;
+  }
+  .cmt-to {
+    color: var(--bosc-muted);
+  }
+  .cmt-later,
+  .cmt-standing {
+    margin-top: var(--sp-4);
+    border-top: 1px solid var(--bosc-rule);
+    padding-top: var(--sp-3);
+  }
+  .cmt-later h4,
+  .cmt-standing h4 {
+    margin: 0;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bosc-faint);
+  }
+  .cmt-standing h4 :global(.evidence) {
+    margin-left: var(--sp-2);
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-family: var(--bosc-sans, inherit);
+    font-size: var(--fs-caption);
+  }
+  .cmt-later ul {
+    list-style: none;
+    margin: var(--sp-2) 0 0;
+    padding: 0;
+  }
+  .cmt-later li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--sp-3);
+    padding: var(--sp-2) 0;
+    font-size: var(--fs-meta);
+    line-height: 1.5;
+  }
+  .cmt-later li + li {
+    border-top: 1px solid var(--bosc-rule);
+  }
+  .cmt-later li :global(.evidence) {
+    margin-left: var(--sp-2);
+  }
+  .cmt-period {
+    color: var(--bosc-ink);
+    font-weight: 600;
+  }
+  .cmt-vintage,
+  .cmt-recnote {
+    display: block;
+    margin-top: var(--sp-1);
+    font-size: var(--fs-caption);
+    color: var(--bosc-faint);
+    overflow-wrap: anywhere;
+  }
+  .cmt-recnote {
+    font-family: inherit;
+    color: var(--bosc-muted);
+  }
+  .cmt-none {
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-meta);
+    color: var(--bosc-muted);
+  }
+  .cmt-standing p {
+    margin: var(--sp-2) 0 0;
+    max-width: 46rem;
+    font-size: var(--fs-meta);
+    line-height: 1.6;
+    color: var(--bosc-ink);
+  }
+  .cmt-standing .cmt-mismatch,
+  .cmt-standing .cmt-note {
+    color: var(--bosc-muted);
+  }
+</style>

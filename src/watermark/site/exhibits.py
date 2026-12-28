@@ -17,10 +17,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from watermark.logging import get_logger
 from watermark.site.feeds import ExhibitItem
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -64,7 +63,7 @@ def build_exhibits(manifest_path: Path, documents_dir: Path, exhibits_dir: Path)
     if not manifest_path.exists():
         log.info("site.exhibits.no_manifest", path=str(manifest_path))
         return []
-    raw = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
+    raw = safe_load(manifest_path.read_text(encoding="utf-8")) or {}
     entries: list[dict[str, Any]] = raw.get("exhibits") or []
 
     exhibits_dir.mkdir(parents=True, exist_ok=True)
@@ -127,7 +126,7 @@ def export_exhibits(manifest_path: Path, documents_dir: Path) -> list[ExhibitIte
 
     if not manifest_path.exists():
         return []
-    raw = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
+    raw = safe_load(manifest_path.read_text(encoding="utf-8")) or {}
     entries: list[dict[str, Any]] = raw.get("exhibits") or []
     recorded = _recorded_artifacts(documents_dir)
     items: list[ExhibitItem] = []

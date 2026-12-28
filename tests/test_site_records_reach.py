@@ -11,7 +11,9 @@ were fields read off an instrument.
 
 from __future__ import annotations
 
+import functools
 import json
+import re
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any, get_args
@@ -19,6 +21,7 @@ from typing import Any, get_args
 import pytest
 import yaml
 
+from watermark import yamlio
 from watermark.site.documents import build_doc_index, export_documents
 from watermark.site.feeds import RecordGroup
 from watermark.site.records import (
@@ -37,12 +40,20 @@ BASELINE = Path(__file__).parent / "fixtures" / "site" / "records-baseline.json"
 DOCUMENTS = REPO_ROOT / "data" / "documents"
 
 
+@functools.cache
 def _committed() -> dict[str, dict[str, Any]]:
-    """Every committed extraction, by rel-path, parsed once."""
+    """Every committed extraction, by rel-path, parsed once per process.
+
+    The cache is what makes "once" true. Uncached, each call re-parsed the whole tree, and one
+    test below calls this per census member: twelve whole-corpus parses, 99 s, which made its
+    shard the slowest job in CI. Read through ``yamlio`` for the same reason ``src/`` is: the
+    libyaml loader builds the same objects about 8x faster. **Treat the result as read-only**:
+    every caller shares this one mapping.
+    """
     out: dict[str, dict[str, Any]] = {}
     for path in sorted(EXTRACTED.rglob("*.yaml")):
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue
         if isinstance(data, dict):
@@ -74,8 +85,17 @@ def test_no_committed_extraction_changes_group() -> None:
         ("bill", "state-legislation", 2),
         ("retention_policy", "agency-policy", 1),
         ("development_agreement", "incentive-package", 2),
+        # The neutral register key: seven promoted sites whose package is not a development
+        # agreement (a CRA agreement held only as its authorizing resolution, an enterprise-zone
+        # ordinance, an Indiana ERA designation, a TIF). Bowling Green, Fort Wayne, Lima,
+        # Sandusky, Springfield, Troy-Piqua, Wilmington.
+        ("incentive_instruments", "incentive-package", 7),
         # 8th (#1983): the County's DRAFT development agreement with Amazon Data Services.
-        ("parties", "agreements", 8),
+        # 9th-10th (#1266): the City of Oregon's executed PSA with Capacity, LLC and the
+        # non-binding Vantage / City EDA term sheets (the latter carries a top-level `status:`).
+        # 11th-13th: Piqua's water, electric-service and non-disclosure agreements for Project
+        # Klondike, posted by the City and read 2026-12-26.
+        ("parties", "agreements", 13),
     ],
 )
 def test_each_new_key_claims_exactly_its_genre(key: str, group: str, expected: int) -> None:
@@ -99,6 +119,36 @@ def test_each_new_key_claims_exactly_its_genre(key: str, group: str, expected: i
         assert not off, f"`{key}:` reached {off}, not {group}"
 
 
+def test_every_register_states_each_instruments_standing_in_the_closed_vocabulary() -> None:
+    """`incentive_instruments[].held` picks the fiscal chapter's sentence, so it cannot be prose.
+
+    The projector reads an unknown value as ``absent`` (never the flattering direction), which
+    is safe and silent: a register that MEANT ``executed`` and wrote ``executed (2026)`` would
+    publish its site as a gap with nothing to say why. Refused here instead, at the diff.
+    """
+    from watermark.site.impact_study import FISCAL_HELD_VOCAB
+
+    off: dict[str, list[str]] = {}
+    seen = 0
+    for rel, data in _committed().items():
+        whole = data.get("instruments_held")
+        if whole is not None:  # the older whole-document shape states its standing once
+            seen += 1
+            if whole not in FISCAL_HELD_VOCAB:
+                off.setdefault(rel, []).append(f"instruments_held: {whole!r}")
+        instruments = data.get("incentive_instruments")
+        if instruments is None:
+            continue
+        assert isinstance(instruments, list) and instruments, f"{rel}: empty register"
+        for instrument in instruments:
+            seen += 1
+            held = instrument.get("held") if isinstance(instrument, dict) else None
+            if held not in FISCAL_HELD_VOCAB:
+                off.setdefault(rel, []).append(f"{instrument.get('id')}: {held!r}")
+    assert seen > 0
+    assert not off, f"`held:` outside {sorted(FISCAL_HELD_VOCAB)}: {off}"
+
+
 def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
     """The `meta.kind` values, and how many committed files each claims."""
     census: dict[str, list[str]] = {}
@@ -110,9 +160,12 @@ def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
     assert {k: len(v) for k, v in sorted(census.items())} == {
         "grid-interconnection-need": 1,
         "grid-siting-project": 4,
-        "opsb-siting-case": 1,
-        "tariff-posture": 2,
-        "transmission-project": 1,
+        "npdes-renewal-fact-sheet": 2,
+        "opsb-siting-case": 2,  # + Springfield 24-0809-EL-BNR (#1416)
+        "tariff-posture": 3,  # + Fort Wayne, IURC 46097 (#1451)
+        "transmission-project": 2,
+        "utility-contract-order": 1,  # Fort Wayne, IURC 46276 (#1451)
+        "utility-rate-order": 1,  # Fort Wayne water, IURC 46311 (#1454)
     }
     for kind, rels in census.items():
         for rel in rels:
@@ -189,7 +242,7 @@ def test_machinery_and_derived_models_never_classify(pattern: str) -> None:
     hits = list(EXTRACTED.rglob(pattern))
     assert hits, f"no committed file matches {pattern} — the guard is watching nothing"
     for path in hits:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = yamlio.safe_load(path.read_text(encoding="utf-8"))
         assert _classify(data) is None, path
 
 
@@ -218,13 +271,38 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     """
     items = export_records(EXTRACTED, doc_index=build_doc_index(export_documents(DOCUMENTS)))
     stems = [i.rel for i in items if i.title == Path(i.rel).stem]
-    unjoined = [i.rel for i in items if i.source_doc_rel is None]
+    # The station histories combine two agency PDFs per record. Check both direct
+    # citations in the exported fields, since a single local join cannot cover both.
+    unjoined = []
+    for item in items:
+        if item.source_doc_rel is not None:
+            continue
+        meta = item.fields.get("meta")
+        if not isinstance(meta, dict) or meta.get("kind") != "npdes-renewal-fact-sheet":
+            unjoined.append(item.rel)
+            continue
+        assert item.group == "permits-npdes"
+        for source, page in (("fact_sheet", "classification_page"), ("shutdown", "pdf_page")):
+            citation = meta[source]
+            assert citation["url"].startswith(
+                "https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/"
+            )
+            assert re.fullmatch(r"[0-9a-f]{64}", citation["sha256"])
+            assert citation[page] > 0
     assert len(stems) <= 1, stems
     # The ceiling is the connector-only and DMR records that have no single source document, plus
     # `grid/van-wert/van-wert-haviland-138kv.project.yaml`, whose 612-page OPSB Letter of
-    # Notification is deliberately uncommitted — a page cite is never invented.
-    assert len(unjoined) <= 14, unjoined
+    # Notification is deliberately uncommitted — a page cite is never invented — and
+    # `grid/piketon/opsb-26-0746-el-bgn.docket.yaml`, a DIS docket INDEX of 103 filings whose bytes
+    # sit behind a reCAPTCHA: it has no single source document, so it cannot be joined to one.
+    # `grid/sandusky/sandusky-south-substation-26-0527.project.yaml` joins to nothing for the same
+    # reason: its 134-page Letter of Notification is vaulted, not catalogued as a single downloadable source.
+    # `portsmouth/land-assembly.yaml` (#2256) is a compiled register over the Recorder's index and the
+    # CAMA roll, like Bowling Green's and Urbana's: it cites many instruments and joins to none.
+    # `west-union/wwtp-oh0028088.dmr.yaml` (#1984) is an ECHO DMR pull, the same shape as its peers.
+    assert len(unjoined) <= 18, unjoined
     assert "grid/van-wert/van-wert-haviland-138kv.project.yaml" in unjoined
+    assert "grid/piketon/opsb-26-0746-el-bgn.docket.yaml" in unjoined
 
 
 def test_every_record_group_is_reachable_and_labelled() -> None:

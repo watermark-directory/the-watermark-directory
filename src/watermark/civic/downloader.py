@@ -41,6 +41,7 @@ from watermark.civic.layout import meetings_dir
 from watermark.civic.models import MeetingDoc, Subdivision
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -275,7 +276,7 @@ def write_manifest(report: DownloadReport, out_path: Path) -> Path:
     by_url: dict[str | None, dict[str, Any]] = {}
     source_pages: list[str] = []
     if out_path.exists():
-        existing = yaml.safe_load(out_path.read_text(encoding="utf-8")) or {}
+        existing = safe_load(out_path.read_text(encoding="utf-8")) or {}
         if isinstance(existing, dict):
             for prior in existing.get("documents", []):
                 by_url[prior.get("source_url")] = prior

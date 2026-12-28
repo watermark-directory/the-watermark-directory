@@ -7,9 +7,9 @@
       "**/*.astro",
       "**/*.js",
       "**/*.mjs",
-      "!**/node_modules/**",
-      "!**/dist/**",
-      "!**/.astro/**"
+      "!**/node_modules",
+      "!**/dist",
+      "!**/.astro"
     ]
   },
   "formatter": {

@@ -30,7 +30,6 @@ from pathlib import Path
 from typing import Any
 
 import httpx
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
@@ -42,6 +41,7 @@ from watermark.greenops.model import (
 )
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 from ._fetch import greenops_cached_get
 from ._readme import write_reference_yaml
@@ -349,4 +349,4 @@ def write_anthropic_usage(
 
 def load_anthropic_usage(path: Path) -> AnthropicUsageReport:
     """Load a committed :class:`AnthropicUsageReport` YAML."""
-    return AnthropicUsageReport.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return AnthropicUsageReport.model_validate(safe_load(path.read_text(encoding="utf-8")))

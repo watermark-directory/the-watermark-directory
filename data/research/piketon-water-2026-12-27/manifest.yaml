@@ -1,0 +1,10 @@
+meta:
+  topic: Piketon PORTS water supply, discharge and proposed fill
+  model: GPT-6
+  generated_at: '2026-12-27T08:49:53Z'
+  method: Manual comparison of agency notices, DOE report, project statements and committed register.
+  provenance:
+    tools_used: [web, git]
+    is_error: false
+  findings: findings.md
+proposals: []

@@ -62,8 +62,9 @@ describe("gridLoad — the load baseline is feed-sourced, not a second copy (#16
   });
 
   it("a site with no grid feed yields no baseline — it never inherits Lima's utility", () => {
-    // Coshocton is a registered stub with no committed floor data at all.
-    expect(buildGridBaseline("coshocton")).toBeNull();
+    // Fremont's county floor landed (#2375) but not its grid feed: two utilities serve the city
+    // and the profile names neither, so there is no baseline to borrow.
+    expect(buildGridBaseline("fremont")).toBeNull();
   });
 });
 
@@ -89,9 +90,23 @@ describe("gridLoad — the backup figure renders at the grade its record earns (
   });
 
   it("a back-derived rating pulls the total down to an assumption, cited or not", () => {
-    // Fort Wayne: 34 engines are verbatim, but the permit states heat input, not an electrical
+    // Fort Wayne: 174 engines are verbatim, but the permit states engine output, not an electrical
     // rating — so the MW resting on it is the platform's inference and must not read [verified].
     expect(backupRegister({ ...lima, ratingBasis: "derived" })).toBe("assumption");
+  });
+
+  it("a pending draft is a document for the rating, but its multiplied total is an assumption", () => {
+    // Sidney: the draft states the per-engine rating and no fleet total, and no final has issued.
+    const sidney: BackupRecord = {
+      ...lima,
+      backupMw: 506,
+      totalBasis: "derived",
+      approximate: false,
+      nEngines: 184,
+      ratingBasis: "draft_pending",
+    };
+    expect(backupRegister(sidney)).toBe("assumption");
+    expect(fmtBackupMw(sidney)).toBe("506 MW");
   });
 
   it("a total this platform multiplied out is an assumption, however good the rating", () => {

@@ -245,8 +245,19 @@ leads:
     was not found either (the download category returns 404), so the posting date and agenda are
     unknown. ⚠️ §5.6 vests the project against County rules adopted after the Effective Date, so
     the date of execution decides which rules apply.
+    UPDATE 2026-12-23: the linking page is found (adamscountyoh.gov/development-agreement-proposed/,
+    still titled "PROPOSED", listing date 2026-11-02), and the Commissioners' minutes were read
+    from 2026-10-26 through 2026-12-14, the latest posted. The agreement was presented on
+    2026-11-02 and not voted. On 2026-11-09 counsel said it "would be contingent upon an incentive
+    agreement", and Commissioner Jones "stated the board would not be signing the proposed
+    development agreement today". On 2026-12-07 the Board said "there is not an updated
+    agreement" and "nothing has been signed". No resolution approving it appears in those eight
+    meetings. One act did pass: Res. 2026-492 (2026-11-23, Jones and Hayslip aye, Moore Holt
+    absent) approving a Wastewater Treatment Plant Agreement with Amazon Data Services, which is
+    not attached to the minutes and is not held.
   source: >-
-    data/documents/west-union/county/filename-map.yaml ·
+    data/documents/west-union/county/filename-map.yaml (the draft; the minutes of 10-26-26 to
+    12-14-26) ·
     data/extracted/west-union/county/2026-10-30-amazon-data-services-development-agreement.parties.yaml
     (DA-EXECUTED, DA-POSTING-CONTEXT)
   note: >-
@@ -281,10 +292,28 @@ leads:
     "acceptable to Developer". Not held: the CRA resolution and agreement (term, percentage), the
     JEDD contract, Sprigg Township's amending resolution, and any school-board notice or
     compensation agreement.
+    SEARCHED 2026-12-23, AND WHERE IT STOPPED: the Commissioners' minutes of the eight regular
+    sessions from 2026-10-26 to 2026-12-14 carry no CRA resolution, no JEDD contract and no
+    incentive agreement at any reading. They carry four executive sessions on "Confidential
+    Business Information of an Applicant for Economic Development Assistance" (Res. 2026-473,
+    2026-493, 2026-513 and 2026-532; the third with the Sprigg Township Trustees). Counsel said on
+    2026-11-09 that "An incentive agreement would require a public meeting", and on 2026-11-30
+    the Board said there is no "updated business plan or incentive plan" and that one "will be
+    shared with the public". So as of 2026-12-14 the incentive is under negotiation and
+    unadopted. There is no instrument to register, which is why this site carries no incentive
+    register, and the producer of the gap is the Adams County Board of Commissioners. The search
+    stopped at the County's posted minutes: Sprigg Township's and the Village of Manchester's own
+    records were not searched, and the three Ohio Tax Credit Authority minutes read (2023-09-25,
+    2025-10-27, 2026-03-02) carry no Adams County item.
   source: >-
     data/extracted/west-union/county/2026-10-30-amazon-data-services-development-agreement.parties.yaml
-    (DA-CRA-JEDD, DA-INCENTIVES-CONTINGENCY, DA-CRA-JEDD-INSTRUMENTS)
-  note: OWED RECORD — County, Sprigg Township and Village of Manchester records.
+    (DA-CRA-JEDD, DA-INCENTIVES-CONTINGENCY, DA-CRA-JEDD-INSTRUMENTS) ·
+    data/documents/west-union/county/filename-map.yaml (the minutes of 10-26-26 to 12-14-26)
+  note: >-
+    OWED RECORD — County, Sprigg Township and Village of Manchester records. The request that
+    would be needed: R.C. 149.43 to the Adams County Commissioners for any CRA resolution or
+    agreement, JEDD contract and incentive term sheet for the project, and for the Wastewater
+    Treatment Plant Agreement approved by Res. 2026-492.
 
 - id: ODOT-PROJECT-GALAXY-TIS
   kind: question
@@ -342,3 +371,106 @@ leads:
     "FOIA-released" until the request record is in hand.
   source: data/documents/usace/west-union/filename-map.yaml (meta.gap, meta.route)
   note: OWED RECORD — FOIA to USACE Huntington District, Regulatory Division.
+
+# The Village WWTP under the 1993 injunction (#1984; seeded from the consent order's open_targets) ----
+- id: WWTP-89-CIV-228-DOCKET
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'Was the 1993 injunction on the Village''s sewage plant ever lifted? Only the Adams County court docket can say'
+  detail: >-
+    State ex rel. Fisher v. Village of West Union, Adams County C.P. 89-CIV-228, entered
+    1993-06-29, put the Village WWTP and sewer system under a state water-pollution injunction:
+    interim effluent limits, a court-ordered duty to eliminate every sanitary-sewer overflow and
+    bypass, and a construction schedule ending 1995-05-01, with stipulated penalties on each
+    milestone. The court retained jurisdiction, and unlike the Allen County peer decree the order
+    has no termination test, so it does not end by its own terms. The Ohio AG publishes only the
+    entered order. OPEN — request from the Adams County Clerk of Courts the full docket of
+    89-CIV-228: the 1989 Complaint (the only place the alleged violations are itemized), the
+    Art. VII milestone reports, any stipulated-penalty demand, and any motion or entry to
+    terminate or modify the order.
+  source: 'data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 1 and 4)'
+  issue: 1984
+  note: The order never names a receiving water; Beasley Fork comes from the Ohio EPA NPDES service.
+- id: WWTP-1992-FACILITIES-PLAN
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'What did the court order built? The 1992 Facilities Plan and the 1993 permit''s final limits sit with Ohio EPA'
+  detail: >-
+    Art. V of the 1993 order requires the Village to build what its Facilities Plan, submitted to
+    Ohio EPA on 1992-05-26, describes, and binds the plant to permit 0PC00019*CD's final effluent
+    limits after 1994-10-03 without reproducing them. Neither is in the corpus, so the interim
+    Appendix "A" table cannot be compared to the final standard, and nothing states the plant's
+    capacity before or after the work. (The 0.6 MGD interim loading basis and today's 0.7 MGD
+    design flow are different quantities 30 years apart, not evidence of an expansion.) OPEN —
+    request from the Ohio EPA Southeast District the 1992 Facilities Plan, its approval, and
+    permit 0PC00019*CD as issued in force in 1993.
+  source: 'data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 2 and 3) · data/extracted/oepa/west-union/0PC00019.npdes.yaml'
+  issue: 1984
+- id: OHIO-AG-CONSENT-ORDER-LIBRARY
+  kind: question
+  status: unanswered
+  tag: open
+  title: 'The Ohio AG''s published consent orders have no index, so nobody knows which other sites have one'
+  detail: >-
+    The 1993 West Union order came from the Ohio Attorney General's Environmental Enforcement
+    Section, which serves its consent orders as flat files with no index or listing endpoint.
+    Enumerating them needs a discovery step, and several registered sites likely have
+    instruments there. OPEN — ask the AG's Environmental Enforcement Section for an index of its
+    published consent orders, or build the discovery step.
+  source: 'data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 6)'
+  issue: 1984
+- id: WWTP-2024-EXCEEDANCES
+  kind: signal
+  status: unanswered
+  tag: open
+  title: 'The Village plant reported 21 permit-limit exceedances in 2024 and reads as in significant noncompliance'
+  detail: >-
+    The first ECHO pull for the West Union WWTP (OH0028088) shows, for 2024, 21 ECHO-flagged
+    effluent exceedances across carbonaceous BOD, total suspended solids, ammonia, E. coli and
+    peracetic acid, and an
+    ECHO significant-noncompliance status ("Effluent - Non-monthly Average Limit"). Flow averaged
+    0.483 MGD, 69% of the 0.7 MGD design; the monthly-average flow reached 0.724 MGD in
+    January, and the highest reported daily maximum was 1.57 MGD in September. These are the
+    permittee's own reported values. They do not show whether the 1993 injunction was satisfied
+    or is still in force, and they are not evidence about the Buck Canyon campus, whose discharge
+    the County draft agreement routes to a County-owned plant (COUNTY-AS-NPDES-APPLICANT). OPEN —
+    request from the Ohio EPA Southeast District the plant's notices of violation, any compliance
+    schedule or Director's Final Findings and Orders since 2020, and its sanitary-sewer-overflow
+    reports; pull ECHO's formal enforcement history for OH0028088.
+  source: 'data/extracted/west-union/wwtp-oh0028088.dmr.yaml · data/extracted/regulatory/west-union/west-union-consent-order-1993.order.yaml (open_targets 5)'
+  issue: 1984
+  note: 'The 2024 window only; earlier years are not pulled.'
+
+- id: STUART-OUTFALLS
+  kind: question
+  status: unanswered
+  tag: open
+  title: When did Stuart’s cooling outfalls close, and have the two pond outfalls been moved?
+  detail: >-
+    Ohio EPA's current permit, 0IB00049*SD, runs from 2026-02-01 to 2031-01-31 and is held by
+    Kingfisher Development LLC. It lists outfalls 003, 010, 012, 013 and 019, all for
+    stormwater, with landfill leachate at 013 and 019 (pp. 1, 7). The once-through cooling
+    outfalls 001 and 002 described in 2011 are not on that list. It says 012 and 013 are being
+    relocated under Permit to Install 1469734. OPEN — request from Ohio EPA the permit versions
+    between 2011 and 2026, to date the removal of 001 and 002; the transfer to Kingfisher; and
+    Permit to Install 1469734 with any completion report.
+  source: 'data/extracted/oepa/west-union/OH0004316.station.yaml · data/research/adams-stuart-killen-2026-12-27/findings.md'
+  note: The nearby Stuart Substation load request does not establish reuse of the station.
+
+- id: KILLEN-ASH-POND
+  kind: question
+  status: unanswered
+  tag: open
+  title: Has Killen’s ash pond closure been finished, and what does outfall 001 discharge now?
+  detail: >-
+    Ohio EPA approved the closure plan on 2024-07-22 (Permit to Install 1567883): bottom ash
+    moves to the fly ash pond, which is closed in place under a clay cover, with drainage
+    directed to outfall 001. The current discharge permit, 0IB00022*ID, runs from 2025-01-01 to
+    2029-12-31 and is held by Kingfisher Development LLC. It keeps 001 for stormwater from the
+    former basins and ash ponds, sampled quarterly when it discharges (pp. 1, 2, 6). OPEN —
+    request from the Ohio EPA Southeast District the certified completion report that the
+    permit to install requires, and pull the discharge monitoring reports for 001.
+  source: 'data/extracted/oepa/west-union/OH0060046.station.yaml · data/research/adams-stuart-killen-2026-12-27/findings.md'
+  note: The 2019 description of idle intakes says nothing about current withdrawal rights.

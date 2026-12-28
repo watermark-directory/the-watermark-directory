@@ -20,8 +20,9 @@
  *
  * The feeds under (3)/(4) are git-ignored. The watermarkBundle Vite plugin runs
  * `watermark --site <slug> export` in buildStart so they exist before Astro reads them.
- * For the offline `//web:check` gate, set WATERMARK_BUNDLE_DIR=sites — the
- * committed fixtures are an explicit opt-in, not a silent fallback.
+ * The offline `//web:check` gate sets WATERMARK_BUNDLE_DIR=sites instead: the lean per-site
+ * bundles under `web/sites/`, likewise generated and git-ignored (`watermark export --offline
+ * --all`, which the gate runs first). An explicit opt-in, not a silent fallback.
  */
 import { AsyncLocalStorage } from "node:async_hooks";
 import { existsSync, readFileSync } from "node:fs";
@@ -229,9 +230,9 @@ export function bundleDir(slug: string = activeSite()): string {
   const dir = resolveBundleDir(slug);
   if (dir !== null) return dir;
   throw new Error(
-    `No content bundle found for site "${slug}". Run \`npm run build\` (plugin exports ` +
-      `automatically) or set WATERMARK_BUNDLE_DIR=sites to use the committed ` +
-      `fixtures. Looked in:\n  ${candidatePaths(slug).join("\n  ")}`,
+    `No content bundle found for site "${slug}". Run \`pnpm run build\` (the plugin exports ` +
+      `automatically), or build the offline bundles with \`mise run //web:bundles\` and set ` +
+      `WATERMARK_BUNDLE_DIR=sites. Looked in:\n  ${candidatePaths(slug).join("\n  ")}`,
   );
 }
 

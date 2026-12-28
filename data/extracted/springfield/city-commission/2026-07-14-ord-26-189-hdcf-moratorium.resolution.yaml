@@ -1,0 +1,108 @@
+# City of Springfield Ordinance 26-189 — six-month moratorium on High-Density Computing Facilities over 25 MW, passed 2026-07-14
+#
+# ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror.
+#
+# WHAT THIS IS: the SIGNED ordinance (3 pp., a scan with a garbled OCR layer) plus the approved,
+# signed minutes of the meeting that passed it on second reading. The ordinance number "26-189"
+# is handwritten and read off the page-0 image; the OCR layer renders it "Iip-1 ^". Page numbers
+# are 0-based PDF indices.
+#
+# TAG VOCABULARY: [verified] / [inference] / [reference] / [open] as in ENRICHMENT.md.
+
+as_of: '2026-12-20'
+site: springfield
+strengthens: [record]
+
+source:
+  instrument: city-ordinance-signed
+  file: data/documents/springfield/city-commission/2026-07-14/Ordinance No.pdf
+  sha256: '5b44f504a978e2d6a2c215d95d1489e505d68565e84570d08a777e02dba09373'
+  content_verified: ocr_image
+  companion_file: data/documents/springfield/city-commission/2026-07-14/Meetings888Approved Minutes_20260727175427812.pdf
+  companion_sha256: '29f62b5460ac992d122db05917fe02db3bac9cd9f171c2ec788889ef56f98f4a'
+  read_note: >-
+    Ordinance text read from its OCR layer and checked against the rendered pages; the number,
+    the passage date and the signatures read off the images (pp. 0, 2). The minutes are born
+    digital; their text layer repeats the whole document on every page, so the item was located
+    on the rendered page (p. 1, under "6. SECOND READING ORDINANCE(S)").
+pages_read: [0, 1, 2]
+image_pages_read: [0, 2]
+
+resolution:
+  instrument: >-
+    City of Springfield Ordinance No. 26-189 — a six-month moratorium on the establishment,
+    development, processing, review and approval of High-Density Computing Facilities (aggregate
+    power demand over 25 MW) within the City
+  ordinance_no: '26-189'          # [verified] p. 0 image, handwritten
+  agenda_item: '159-26'           # [verified] minutes p. 1
+  body: City Commission of the City of Springfield, Ohio
+  body_kind: city_commission
+  subject_matter: development_moratorium
+  introduced: null                # [open] — first-reading date not established from a captured record; the 7/14 minutes list it as a SECOND reading
+  adopted: '2026-07-14'           # [verified] p. 2 "PASSED this 14 day of July, A.D., 2026", signed by the President and the Acting Clerk
+  outcome: passed
+  readings: second                # [verified] minutes p. 1, "6. SECOND READING ORDINANCE(S)"
+  vote: >-
+    [verified] 5-0 — minutes p. 1: "On Motion of Mrs. Tackett, seconded by Mr. Wallace, the
+    Ordinance passed. Yeas: Mr. Ricketts, Mr. Rigsbee, Mrs. Tackett, Mr. Wallace, Mr. Rue — Yeas
+    5, Nays 0".
+  emergency: false                # [verified] Section 6 — ordinary 14-day effective date, no emergency clause
+
+  definition_verbatim: >-
+    "High-Density Computing Facilities" means any facility with aggregate power demand exceeding
+    25 MW, primarily engaged in large-scale cloud computing, server hosting, artificial
+    intelligence processing, cryptocurrency mining, block-chain processing, co-location services,
+    or similar digital infrastructure operations utilizing substantial computing power, cooling
+    systems, utility infrastructure backup power generation, or on-site energy systems.
+  definition_source: p. 0, first recital; the term "further includes any associated or accessory
+    infrastructure … including substations, cooling infrastructure, backup power generation, fuel
+    storage systems, utility infrastructure, water infrastructure, fiber infrastructure"
+
+  scope:
+    what_is_paused: >-
+      [verified] Section 2 (p. 1): "the processing, review, consideration, approval, issuance,
+      advancement, or furtherance of any application, request, filing, permit, rezoning, variance,
+      planned unit development, site plan, utility coordination request, or development proposal
+      associated with the construction, establishment, expansion, conversion, or operation of any
+      newly proposed High-Density Computing Facility … within the City of Springfield".
+    tolling: >-
+      [verified] Section 3 — suspends and tolls any time period prescribed by law within which a
+      City body must act on an application or site plan, while the moratorium is in effect.
+    newly_proposed_only: >-
+      [verified] The operative noun is "newly proposed". [inference] The 5C CMH01 campus — air
+      permit issued 2025-07-09, ATSI tap under construction from January 2025 — is not "newly
+      proposed" on any reading of those records; whether "expansion" of an existing facility (the
+      Phase 2 substation, any further building) is caught is not answered by the text. [open]
+    geography: within the City of Springfield only (corporate limits). [verified] Section 2.
+
+  clock:
+    effective: >-
+      [inference] 2026-07-28 — Section 6: "shall take effect and be in force from and after
+      fourteen (14) days from the date of passage"; computed from the verified passage date.
+    duration: six (6) months from the effective date   # [verified] title + recital p. 1
+    lapses: >-
+      [inference] on or about 2027-01-28, unless extended. No extension was found in the City's
+      approved minutes through 2026-12-01 or the 2026-12-15 draft minutes and agenda (searched
+      2026-12-20). A dated negative, not proof of absence.
+
+  stated_rationale: >-
+    [verified] Recitals: regional development pressure; energy, water and infrastructure demand;
+    and H.B. 646 "currently" pending in the General Assembly, which "may provide guidance". The
+    moratorium allows the Commission, Planning Board, City Manager and Community Development to
+    study the Codified Ordinances (Section 4).
+
+  publication: >-
+    [verified] p. 2 — the clerk's publication certificate (Springfield News-Sun) is BLANK on the
+    posted copy. Publication date [open].
+
+  what_this_instrument_does_not_establish:
+    - Any application it actually paused — no City record names one. [open]
+    - That Crusoe (or any named operator) is covered — the ordinance names no one.
+    - The resident charter-amendment petition (7.5 MW threshold) — a separate instrument, not filed
+      in this corpus. [open]
+
+  confidence: high
+  warnings:
+    - ordinance_number_handwritten — OCR layer garbles it; read off the image
+    - effective_and_lapse_dates_computed — not printed on the instrument
+    - publication_certificate_blank

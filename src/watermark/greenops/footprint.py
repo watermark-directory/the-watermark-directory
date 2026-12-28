@@ -80,6 +80,7 @@ from watermark.greenops.model import (
     combine_basis,
 )
 from watermark.hydrology.model import ProvenancedValue
+from watermark.yamlio import safe_load
 
 # The rationale stamped on every placeholder figure — so a reader (and the frontend)
 # can tell a modeled seed from a wired source at a glance.
@@ -1167,7 +1168,7 @@ def footprint_reference_path(settings: Settings | None = None) -> Path:
 
 def load_footprint(path: Path) -> GreenopsReport:
     """Load a committed :class:`GreenopsReport` YAML (the artifact #1084's builder lifts)."""
-    data = yaml.safe_load(path.read_text())
+    data = safe_load(path.read_text())
     return GreenopsReport.model_validate(data)
 
 

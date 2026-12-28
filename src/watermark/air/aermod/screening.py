@@ -62,6 +62,21 @@ _LAYOUT_WHY = (
 
 
 @dataclass(frozen=True)
+class DeckUnitGroup:
+    """One group of permitted units the deck models beyond the profile's own fleet.
+
+    ``shares_fleet_rate`` separates the two things such a group can be (AQ-15,
+    :class:`watermark.air.model.AuxiliaryUnits`): units of the fleet's OWN permit row that the
+    profile does not count (Portsmouth's P095-P186 — same rate, covered by the cap), and units
+    the permit rates in a row of their own (Lima's P115). Only the second is "rated separately".
+    """
+
+    unit_ids: str  # the permit's own id range, e.g. "P095-P186"
+    count: int
+    shares_fleet_rate: bool
+
+
+@dataclass(frozen=True)
 class ScreeningDeck:
     """A built screening deck and what it models, for the callers that report on it."""
 
@@ -72,7 +87,10 @@ class ScreeningDeck:
     stack: GensetStackParams
     unit_rate_g_s: float  # one identical-fleet unit's rate (g/s)
     fleet_rate_g_s: float  # every modeled source summed (g/s)
-    auxiliary_ids: list[str]  # source ids of the separately-rated units
+    auxiliary_ids: list[str]  # source ids of every unit beyond the profile's own fleet
+    # Those units by permit row — which share the fleet's rate and which are rated separately.
+    auxiliary_groups: list[DeckUnitGroup] = field(default_factory=list)
+    fleet_units: int = 0  # the profile's identical fleet (``genset_count``)
     # The met-profile base (``ME PROFBASE``) — the AERMET surface station's elevation, or None
     # when no station is wired and the deck carries a placeholder (AQ-18).
     profile_base_elev_m: float | None = None
@@ -200,6 +218,7 @@ def build_screening_run(
         (sid, ef.per_engine_hour.value, rate_cite) for sid in _fleet_ids(fleet, basis=basis)
     ]
     aux_ids: list[str] = []
+    aux_groups: list[DeckUnitGroup] = []
     caps_known = campus.air_permit_relpath is not None
     for aux in auxiliary_units_for(factors, settings, caps_known):
         rate = aux.per_engine_hour.get(pollutant)
@@ -207,7 +226,13 @@ def build_screening_run(
             continue
         ids = _auxiliary_ids(aux, {p[0] for p in planned})
         aux_ids += ids
-        cite = f"permit {aux.unit_ids} {pollutant} (rated separately; {rate.citation})"
+        aux_groups.append(
+            DeckUnitGroup(
+                unit_ids=aux.unit_ids, count=len(ids), shares_fleet_rate=aux.shares_fleet_rate
+            )
+        )
+        how = "at the fleet's own rate" if aux.shares_fleet_rate else "rated separately"
+        cite = f"permit {aux.unit_ids} {pollutant} ({how}; {rate.citation})"
         planned += [(sid, rate.value, cite) for sid in ids]
 
     cols, rows, positions = array_positions(len(planned), spacing_m)
@@ -288,6 +313,8 @@ def build_screening_run(
         unit_rate_g_s=sources[0].emission_g_s.value,
         fleet_rate_g_s=round(sum(s.emission_g_s.value for s in sources), 6),
         auxiliary_ids=aux_ids,
+        auxiliary_groups=aux_groups,
+        fleet_units=fleet,
         profile_base_elev_m=profile_base_elev_m,
         met_stations=met,
         surface_file=surface_file,

@@ -1,11 +1,12 @@
 ---
 /**
- * Study §III — The fiscal trade (the missing-impact-study epic, PR4). The gap-first chapter
- * by design: the abatement is granted BEFORE any study exists, no fiscal feed exists, and
- * none is fabricated. What renders is the shape of the analysis a real study would contain —
- * four named blanks, each an [open] line waiting on a public record — plus whatever
+ * Study §III — The fiscal trade (the missing-impact-study epic, PR4). The abatement is granted
+ * BEFORE any study exists, so what renders is the shape of the analysis a real study would
+ * contain: four named blanks, each an [open] line waiting on a public record, plus whatever
  * documented fact the record already carries (the composer's caveats, e.g. a disclosed
- * investment figure in the [reference] register). The shell's gap panel carries the asks.
+ * investment figure in the [reference] register). What the State's incentive registers say about
+ * the site's instruments rides the verdict's own reasons in the chapter header, and the shell's
+ * gap panel carries the asks. This component lists no instruments.
  */
 import type { StudyChapterDef, StudyChapterModel } from "@watermark/core/study";
 import EvidenceTag from "~/components/EvidenceTag.astro";
@@ -77,7 +78,7 @@ const BLANKS: { question: string; instrument: string }[] = [
 
 <style>
   .fis-lead {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     max-width: 660px;
     margin: 0 0 1.2rem;
@@ -92,12 +93,12 @@ const BLANKS: { question: string; instrument: string }[] = [
   }
   .fis-blank dt {
     font-weight: 700;
-    font-size: 0.98rem;
+    font-size: var(--fs-body-rel);
     letter-spacing: -0.15px;
   }
   .fis-blank dd {
     font-family: var(--bosc-mono);
-    font-size: 0.76rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.5;
     color: var(--bosc-faint);
     margin: 0.35rem 0 0;
@@ -107,7 +108,7 @@ const BLANKS: { question: string; instrument: string }[] = [
     padding-left: 1.1rem;
   }
   .fis-caveats li {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     line-height: 1.55;
     color: var(--bosc-muted);
     margin-bottom: 0.4rem;

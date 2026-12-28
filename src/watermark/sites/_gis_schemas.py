@@ -1627,3 +1627,394 @@ ADAMS_PARCEL_SCHEMA = GisParcelSchema(
         ),
     ),
 )
+
+
+# Erie County, OH parcels (Sandusky · Perkins Twp watershed point; #1375). The county GIS
+# (Erie County GIS Advisory Board, `arcgis.eriecounty.oh.gov`) self-hosts an anonymous ArcGIS
+# Server whose `WMAS/Parcels` MapServer layer 0 is the auditor CAMA join: owner AND deeded name,
+# owner/taxpayer mailing, situs, tax district, school district, class + Ohio CAMA land use
+# ("741-COUNTY TAX INCREMENT FINANCING (5709.78)" — a "<code>-<label>" string, so `leading_int`),
+# acreage, appraised land/improvement, last sale, conveyance number and instrument. It replaces the
+# owner-redacted OGRIP statewide view this site used to scope to `County='Erie'`, whose Erie slice
+# is `CurrentTo` 2023-06-29 — BEFORE the 2023 KBI → Aligned transfer, so it could never name the
+# owner of record. ⚠️ The live service is on the `arcgisdev` instance: the `arcgis` / `arcgis1`
+# instances list the same `WMAS` folder empty or "not started" (probed 2026-12-18), and the
+# county's own AGOL item "ErieOH_Parcels" (owner ECGISAB_Admin) points at `arcgisdev`. Field names
+# confirmed from the live layer-0 `?f=json` + the 2509 Hayes Ave record (2026-12-18).
+ERIE_PARCEL_SCHEMA = GisParcelSchema(
+    connector="erie_gis",
+    reference_dir="sandusky-gis",
+    page_size=2000,
+    out_fields=(
+        "Parcel_Number",
+        "Parcel_Number_No_Dash",
+        "FullAddress",
+        "Owner_Contact_Name",
+        "Owner_Contact_Address",
+        "Owner_Contact_City",
+        "Owner_Contact_State",
+        "Owner_Contact_ZipCode",
+        "Deeded_Name",
+        "Land_Use",
+        "Acres",
+        "Total_Appraised_Land",
+        "Total_Appraised_Improvement",
+        "Tax_District",
+        "School_District",
+        "Neighborhood",
+        "SaleDate",
+        "SaleAmount",
+        "Valid_Sale",
+        # Not mapped onto ``Parcel`` — requested so the recorded response carries the deed
+        # locator and the auditor's class/legal text verbatim for citation.
+        "Class",
+        "Legal_Description",
+        "Conveyance_Number",
+        "Instrument",
+        "Deed_Volume",
+        "Deed_Page",
+        "Tax_Year",
+    ),
+    id_field="Parcel_Number_No_Dash",  # dashed auditor form "32-01325.000" -> "3201325000"
+    owner_field="Owner_Contact_Name",
+    owner_2_field="",
+    deeded_owner_field="Deeded_Name",
+    situs_fields=("FullAddress",),  # pre-assembled situs incl. city/state/ZIP
+    owner_addr_fields=(
+        "Owner_Contact_Address",
+        "Owner_Contact_City",
+        "Owner_Contact_State",
+        "Owner_Contact_ZipCode",
+    ),
+    land_use_field="Land_Use",
+    acres_field="Acres",
+    market_land_field="Total_Appraised_Land",
+    market_improvement_field="Total_Appraised_Improvement",
+    market_total_field="",  # no total column; never summed into one here
+    cauv_field="",
+    tax_district_field="Tax_District",
+    school_field="School_District",
+    neighborhood_field="Neighborhood",
+    sale_date_field="SaleDate",  # esriFieldTypeDate (epoch-millis)
+    sale_amount_field="SaleAmount",
+    valid_sale_field="Valid_Sale",
+    id_normalize="dashless",
+    date_decode="epoch_millis",
+    land_use_decode="leading_int",  # "741-COUNTY TAX INCREMENT FINANCING (5709.78)" -> 741
+    deed_id_regex=r"\b\d{2}-\d{5}\.\d{3}\b",  # dashed Erie auditor form, e.g. 32-01325.000
+    meta=GisMeta(
+        subject="Erie County, Ohio parcels (county GIS WMAS/Parcels — auditor CAMA join)",
+        source="Erie County, Ohio GIS (arcgis.eriecounty.oh.gov, arcgisdev instance) — "
+        "WMAS/Parcels MapServer layer 0 (auditor CAMA + geometry)",
+        source_url=(
+            "https://arcgis.eriecounty.oh.gov/arcgisdev/rest/services/WMAS/Parcels/MapServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the county CAMA join; null means the service had no value.",
+            "Served from the county's `arcgisdev` ArcGIS Server instance: the production "
+            "`arcgis`/`arcgis1` instances listed the WMAS services empty or not started on "
+            "2026-12-18. The county's own AGOL item 'ErieOH_Parcels' points at this instance.",
+            "SaleDate/SaleAmount/Conveyance_Number/Instrument are the CAMA's LAST-SALE fields and need not "
+            "describe the conveyance that put the current owner on the roll — read them against "
+            "Deeded_Name, never as that conveyance.",
+            "Field names confirmed from the live layer-0 metadata + a Perkins Twp sample "
+            "(2026-12-18).",
+        ),
+    ),
+)
+
+
+# Perkins Township (Erie County, OH) zoning — the Sandusky watershed point's campus (#1283). The
+# township's districts are a parcel-level polygon layer on ArcGIS Online (one polygon per parcel,
+# `PROPERTYNU` the dashed Erie parcel number), rendered by the "Perkins Township Zoning" web map and
+# application. Field names, district counts and the 2509 Hayes read are from the live layer
+# (2026-12-21). Its currency is the caveat that matters: it was last edited in 2019.
+PERKINS_ZONING_SCHEMA = GisZoningSchema(
+    connector="perkins_gis_zoning",
+    reference_dir="sandusky-gis",  # shared with the Erie parcel + NFHL flood schemas
+    page_size=1000,  # the layer's maxRecordCount
+    object_id_field="OBJECTID",
+    parcel_field="PROPERTYNU",  # dashed Erie parcel number, e.g. 32-01325.000
+    zoning_field="Zoning",
+    http_method="GET",
+    id_normalize="verbatim",  # stored dashed, as the Erie auditor prints it
+    meta=GisMeta(
+        subject="Perkins Township, Erie County, Ohio zoning districts (parcel-level)",
+        source="ArcGIS Online hosted feature service 'Perkins_Zoning' (services3/r00vmm8eIzAwdHlO, "
+        "owner account MSherlund_ECGISAB), layer 0 'Perkins Zoning', the layer of the 'Perkins "
+        "Township Zoning' web map and application",
+        source_url=(
+            "https://services3.arcgis.com/r00vmm8eIzAwdHlO/arcgis/rest/services/"
+            "Perkins_Zoning/FeatureServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the Perkins Township zoning layer.",
+            "CURRENCY: editingInfo.dataLastEditDate is 2019-05-23. The layer predates the "
+            "Aligned transfer, so its owner field (`OwnName`) is stale: parcel 32-01325.000 at "
+            "2509 Hayes reads '2509 HAYES LLC', not Aligned. Take owners from the Erie auditor "
+            "layer (ERIE_PARCEL_SCHEMA), never from this one.",
+            "Parcel 32-01325.000 reads I-2. That agrees with the trustees' 2025-03-25 written "
+            "answers (I-2 Heavy Industrial), but a 2019 map cannot show a later change; the "
+            "minutes are the current record.",
+            "Township coverage only: 5,707 polygons over 15 district codes (A, C-1, C-2, I-1, I-2, "
+            "MA, P-B-O, P.U.D., R-1, R-1A, R-1B, R-2, R-3, R-R, RD) plus one polygon whose code "
+            "is blank. The City of Sandusky's districts are not in it.",
+            "Native CRS is Ohio North state plane (WKID 102722 / 3734); request outSR=4326.",
+            "Right-state guard: Perkins Township, ERIE County OHIO (Sandusky 44870). Not the "
+            "Perkins Townships of other states.",
+            "Field names confirmed from the live layer-0 metadata + queries (2026-12-21).",
+        ),
+    ),
+)
+
+
+# Clark County, OH parcels (Springfield watershed point; #1411). The county's ArcGIS Online org
+# (orgId VYdZ1CPI3COqRVej, the org behind the "Clark County Ohio GeoHub") hosts the auditor CAMA
+# join as `parcel_joined` FeatureServer layer 0 — the same vendor shape as Champaign's CCEO
+# `parcel_joined` and Van Wert's `parcel_joinedVWOH`, with Van Wert's semantics on the class code:
+# the numeric Ohio CAMA use code is **PPClassNumber** (111 ag / 399 ind / 511 res); `PPClassCode`
+# is the coarse class LETTER. The PIN is a 16-digit id stored verbatim (a few carry a trailing
+# letter, e.g. "…034T", which a dashless normalize would strip into another parcel's id). The
+# layer was re-published 2026-12-19 (dataLastEditDate), unlike the self-hosted
+# `ago.clarkcountyohio.gov/ccoarcgis` MapServers that list the same parcels under older item
+# dates. Field names confirmed from the live layer-0 `?f=json` + the 601 Benjamin Dr record
+# (2026-12-20); WKID 3735 as served (NAD83 Ohio South ftUS) — the right-state guard against the
+# same-named Clark County, IN / NV / WA layers that surface first in an AGOL search.
+CLARK_PARCEL_SCHEMA = GisParcelSchema(
+    connector="clark_gis",
+    reference_dir="springfield-gis",
+    page_size=2000,  # the layer's maxRecordCount
+    out_fields=(
+        "PIN",
+        "PPOwner",
+        "TaxPayerName",
+        "TaxPayerStreet",
+        "TaxPayerCityStateZip",
+        "PPAddress",
+        "PPClassNumber",
+        "PPAcres",
+        "PPLandValue",
+        "PPImprValue",
+        "PPTotalValue",
+        "TAXID",
+        "Nbhd",
+        "PPSaleDate",
+        "PPAmount",
+        "ValidSale",
+        # Not mapped onto ``Parcel`` — requested so the recorded response carries the auditor's
+        # class, CAUV flag, last-sale parties and legal text verbatim for citation.
+        "PPClassCode",
+        "PPHasCAUV",
+        "Seller",
+        "Buyer",
+        "Legal1",
+        "Legal23",
+        "MapNumber",
+    ),
+    id_field="PIN",  # 16 digits, e.g. "3300700004000071"
+    owner_field="PPOwner",
+    owner_2_field="",
+    deeded_owner_field="",  # TaxPayerName is the billing name, not a deeded-name slot
+    situs_fields=("PPAddress",),  # pre-assembled situs incl. city/state/ZIP
+    owner_addr_fields=("TaxPayerStreet", "TaxPayerCityStateZip"),  # PPOwnerAddress1-3 are null
+    land_use_field="PPClassNumber",
+    acres_field="PPAcres",
+    market_land_field="PPLandValue",
+    market_improvement_field="PPImprValue",
+    market_total_field="PPTotalValue",
+    cauv_field="",  # PPHasCAUV is a 0/1 flag, not a value — unmapped, like Clinton/Van Wert
+    tax_district_field="TAXID",  # the auditor taxing district, e.g. "300" twp / "330" city
+    school_field="",
+    neighborhood_field="Nbhd",
+    sale_date_field="PPSaleDate",  # esriFieldTypeDate (epoch-millis)
+    sale_amount_field="PPAmount",
+    valid_sale_field="ValidSale",  # a "True"/"False" string, stored verbatim
+    id_normalize="verbatim",
+    date_decode="epoch_millis",
+    land_use_decode="int",
+    deed_id_regex=r"\b\d{16}[A-Z]?\b",  # 3300700004000071, or a suffixed 3050700016207034T
+    meta=GisMeta(
+        subject="Clark County, Ohio parcels (county AGOL parcel_joined — auditor CAMA join)",
+        source="Clark County, Ohio ArcGIS Online org (VYdZ1CPI3COqRVej, Clark County Ohio "
+        "GeoHub) — parcel_joined FeatureServer layer 0 (auditor CAMA + geometry)",
+        source_url=(
+            "https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/"
+            "parcel_joined/FeatureServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the county CAMA join; null means the service had no value.",
+            "PPAcres reads 0 for parcels inside the City of Springfield (601 Benjamin Dr, and city "
+            "lots generally): it is 'not carried', not zero acres. Measure planar acreage from the "
+            "geometry and report it as a separate figure; never sum a 0 into an acreage.",
+            "PPSaleDate / PPAmount / Seller / Buyer are the CAMA's LAST-SALE fields; they are null "
+            "on many parcels and need not describe the conveyance that put the current owner on "
+            "the roll. Read them against PPOwner, never as that conveyance.",
+            "Owner mailing is the TAXPAYER address (TaxPayerStreet / TaxPayerCityStateZip); the "
+            "PPOwnerAddress1-3 fields are null on the rows sampled.",
+            "PPHasCAUV is a 0/1 flag, not a CAUV value — cauv_value is always null here.",
+            "The layer returns some parcels twice (same OBJECTID, e.g. 3300700004000071, once with "
+            "CityName null) — de-duplicate by PIN before counting.",
+            "Right-county guard: Clark County OHIO (FIPS 39023), situs cities Springfield / Enon / "
+            "New Carlisle / South Charleston OH, WKID 3735. Not Clark County IN / NV / WA.",
+            "Field names + samples confirmed from the live layer-0 metadata + queries "
+            "(2026-12-20); dataLastEditDate 2026-12-19.",
+        ),
+    ),
+)
+
+
+# City of Springfield, Ohio zoning (Springfield / CMH01, #1270). The City's own districts are a
+# MapServer on the county's ArcGIS Enterprise (``WMAS/City_Zoning`` layer 0 "Springfield City
+# Zoning"; layer 1 is the frozen "pre 2025 Changes" copy). Polygon-only (no parcel id), city limits
+# only. The county's ``FS/Zoning`` layer is its unincorporated-township complement; a profile holds
+# one ``gis_zoning``, and this one is registered because the CMH01 data-hall parcel lies in the City.
+SPRINGFIELD_ZONING_SCHEMA = GisZoningSchema(
+    connector="springfield_gis",
+    reference_dir="springfield-gis",  # shared with the Clark parcel + NFHL flood schemas
+    page_size=1000,  # the layer's maxRecordCount
+    object_id_field="OBJECTID",
+    parcel_field=None,  # polygon-only layer: no parcel id to join on (the Findlay/Wilmington case)
+    zoning_field="Zone",
+    http_method="GET",
+    id_normalize="verbatim",
+    meta=GisMeta(
+        subject="City of Springfield, Ohio zoning districts (catalog)",
+        source="Clark County, Ohio ArcGIS Enterprise (ago.clarkcountyohio.gov/ccoarcgis) — "
+        "WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'",
+        source_url=(
+            "https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the City zoning layer's Zone field (e.g. 'CITY I-LI'); "
+            "Zonedesc carries the pre-code-update label (e.g. 'CITY M-1') and is not requested.",
+            "Codes are kept exactly as the layer spells them. It carries variants of one "
+            "district ('CITY C-DT' and 'CITY_C-DT'; a bare 'R-HD' beside 'CITY R-HD') and 78 "
+            "'TWP'-prefixed polygons inside the City layer; neither is merged or explained here.",
+            "Polygon-only layer (no parcel id): the district catalog is supported; per-parcel "
+            "zoning joins are not.",
+            "Coverage is Springfield CITY LIMITS ONLY. Unincorporated Clark County townships "
+            "carry their district on the county's FS/Zoning FeatureServer layer 0 instead "
+            "(TOWNSHIP / ZONING / ZONINGDESC), which is not wired here.",
+            "CURRENCY: the layer reports no editing info. Its own fields bound it: the latest "
+            "Edit_Date is 2025-07-23 and the latest Ord_Date01 is 2025-07-01 (Ord. 25-184). A "
+            "map amendment passed after mid-2025 may not be drawn yet; read a district against "
+            "the ordinance, not the layer alone.",
+            "Right-place guard: City of Springfield, CLARK County OHIO (FIPS 39023). Not "
+            "Springfield IL / MO / MA, and not Springfield Township.",
+            "Field names, counts (16,268 polygons, 30 districts) and the date bounds confirmed "
+            "from the live layer-0 metadata + statistics queries (2026-12-21).",
+        ),
+    ),
+)
+
+
+# Scioto County, Ohio (Portsmouth / Project Dazzler, #2256) — the county's OWN auditor-CAMA join, on
+# the Scioto County Engineer's ArcGIS Server ("OneView" — the map the Auditor's site links to),
+# ``OneView/ParcelDocuments`` MapServer layer 0 ``SciotoParcels``. It replaces the OGRIP statewide
+# view for this site: that layer carries no owner at all and, at the Dazzler footprint, still
+# served a 2023 snapshot (06-1044.000, mailed to Norfolk VA) of a parcel the county has since
+# renumbered. Two server limits shape the schema: ArcGIS Server 10.3 cannot emit ``f=geojson``
+# (``geometry_format="esri_json"``) and the layer reports ``supportsPagination: false``.
+SCIOTO_PARCEL_SCHEMA = GisParcelSchema(
+    connector="scioto_gis",
+    reference_dir="portsmouth-gis",
+    page_size=1000,  # the layer's maxRecordCount; it cannot page past it
+    out_fields=(
+        "SciotoParcels.PinAnno",
+        "SciotoParcels.OwnerName",
+        "SciotoParcels.DeededOwner",
+        "SciotoParcels.StreetAddressFull",
+        "SciotoParcels.LocCity",
+        "SciotoParcels.LocZipCode",
+        "SciotoParcels.OwnerStreetNumber",
+        "SciotoParcels.OwnerStreetName",
+        "SciotoParcels.OwnerStreetSuffix",
+        "SciotoParcels.OwnerCity",
+        "SciotoParcels.OwnerState",
+        "SciotoParcels.OwnerZipcode",
+        "SciotoParcels.ClassificationId",
+        "SciotoParcels.Acres",
+        "SciotoParcels.MktLandValue",
+        "SciotoParcels.MktImprValue",
+        "SciotoParcels.MktTotalValue",
+        "SciotoParcels.CAUVValue",
+        "SciotoParcels.District",
+        "SciotoParcels.SchDist",
+        "SciotoParcels.NeighborhoodCode",
+        "SciotoParcels.SaleDate",
+        "SciotoParcels.SaleAmount",
+        "SciotoParcels.ValidSale",
+        # Not mapped onto ``Parcel`` — requested so the recorded response carries the deed
+        # locator, the sale's parcel count and the legal text verbatim for citation.
+        "SciotoParcels.NumberOfPropertiesInSale",
+        "SciotoParcels.DeedVolume",
+        "SciotoParcels.DeedPage",
+        "SciotoParcels.Conveyance",
+        "SciotoParcels.InstumentDate",
+        "SciotoParcels.LegalDescription",
+        "SciotoParcels.TaxPayerName",
+        "SciotoParcels.ActiveYear",
+    ),
+    id_field="SciotoParcels.PinAnno",  # dashed auditor form, e.g. "06-1041.000"
+    owner_field="SciotoParcels.OwnerName",
+    owner_2_field="",
+    deeded_owner_field="SciotoParcels.DeededOwner",
+    situs_fields=(
+        "SciotoParcels.StreetAddressFull",
+        "SciotoParcels.LocCity",
+        "SciotoParcels.LocZipCode",
+    ),
+    owner_addr_fields=(
+        "SciotoParcels.OwnerStreetNumber",
+        "SciotoParcels.OwnerStreetName",
+        "SciotoParcels.OwnerStreetSuffix",
+        "SciotoParcels.OwnerCity",
+        "SciotoParcels.OwnerState",
+        "SciotoParcels.OwnerZipcode",
+    ),
+    land_use_field="SciotoParcels.ClassificationId",
+    acres_field="SciotoParcels.Acres",
+    market_land_field="SciotoParcels.MktLandValue",
+    market_improvement_field="SciotoParcels.MktImprValue",
+    market_total_field="SciotoParcels.MktTotalValue",
+    cauv_field="SciotoParcels.CAUVValue",
+    tax_district_field="SciotoParcels.District",  # "06" = Green Township
+    school_field="SciotoParcels.SchDist",
+    neighborhood_field="SciotoParcels.NeighborhoodCode",
+    sale_date_field="SciotoParcels.SaleDate",  # esriFieldTypeDate (epoch-millis)
+    sale_amount_field="SciotoParcels.SaleAmount",
+    valid_sale_field="SciotoParcels.ValidSale",  # "Y"/"N", stored verbatim
+    id_normalize="verbatim",
+    date_decode="epoch_millis",
+    land_use_decode="int",
+    geometry_format="esri_json",
+    supports_pagination=False,
+    deed_id_regex=r"\b\d{2}-\d{4}\.\d{3}\b",  # dashed Scioto auditor form, e.g. 06-1041.000
+    meta=GisMeta(
+        subject="Scioto County, Ohio parcels (county engineer OneView — auditor CAMA join)",
+        source="Scioto County Engineer ArcGIS Server (sciotocountyengineer.org, OneView) — "
+        "OneView/ParcelDocuments MapServer layer 0 SciotoParcels (auditor CAMA + geometry)",
+        source_url=(
+            "https://www.sciotocountyengineer.org/arcgis/rest/services/OneView/"
+            "ParcelDocuments/MapServer/0"
+        ),
+        caveats=(
+            "Values are verbatim from the county CAMA join; null means the service had no value.",
+            "Acres reads 0 for many town lots (the Franklin Furnace village parcels on Poplar / "
+            "Pine / Maple / Walnut St and Ironton Ave): 'not carried', not zero acres. Measure "
+            "planar acreage from the geometry and report it separately; never sum a 0 in.",
+            "SaleDate / SaleAmount / NumberOfPropertiesInSale / DeedVolume / DeedPage / "
+            "Conveyance are the CAMA's LAST-SALE fields. A multi-parcel sale repeats its TOTAL "
+            "price on every parcel in it — never sum SaleAmount across parcels. The parcel count "
+            "is the count at the time of sale and need not match today's parcel set (splits and "
+            "combinations follow).",
+            "The grantor is NOT on this layer. A parcel's last sale says who bought, not from whom.",
+            "ArcGIS Server 10.3: no f=geojson (geometry arrives as Esri rings in WKID 4326 on "
+            "request and is converted client-side) and no pagination (maxRecordCount 1000).",
+            "Right-county guard: Scioto County OHIO (FIPS 39145), Green Township = district 06, "
+            "native WKID 3857. Not Scioto Township (Pickaway / Delaware / Jackson / Pike).",
+            "Field names + samples confirmed from the live layer-0 metadata + queries "
+            "(2026-12-21).",
+        ),
+    ),
+)

@@ -233,8 +233,9 @@ def evaluate(
     summer_30q10, one_q10 = seasonal_low_flows(low_flow_key, settings=settings)
     receiving_live = _receiving_live(settings=settings, live=live)
 
-    # The campus's own routed industrial discharge (Lima's FM-2), read portably off the demand
-    # node's return flow — the same grounded figure the balance already carries (#1633).
+    # The campus's own routed industrial discharge, read portably off the demand node's return
+    # flow — the same grounded figure the balance carries (#1633). None when no confirmed route
+    # carries a documented flow (Lima, since FM-2 was re-graded `planned`).
     demand = next(iter(balance.by_role("demand")), None)
     campus_routed_discharge = demand.return_flow if demand is not None else None
 

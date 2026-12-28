@@ -29,6 +29,10 @@ POLLUTANTS: tuple[Pollutant, ...] = ("NOx", "CO", "PM10", "PM2.5", "SO2", "VOC")
 # engineered around, and the focus of the reconciliation and cap-exceedance check.
 CAPPED_POLLUTANTS: tuple[Pollutant, ...] = ("NOx", "CO")
 
+# Every pollutant a permit's own cap and rate table are read for. Fort Wayne's 2026 permit caps
+# VOC beside NOx and CO (#1450); a permit that states no VOC limit simply yields none.
+PERMIT_LIMIT_POLLUTANTS: tuple[Pollutant, ...] = (*CAPPED_POLLUTANTS, "VOC")
+
 FactorBasis = Literal["ap42", "permit"]
 
 # Engine load regime. A diesel genset's per-hour emissions depend on load: readiness
@@ -70,6 +74,11 @@ class AuxiliaryUnits(BaseModel):
     count: int
     per_engine_hour: dict[Pollutant, ProvenancedValue]
     note: str = ""
+    # True for units of the identical fleet's OWN rate row that the site profile does not count
+    # (Portsmouth: the permit rates P001-P186 alike, the profile models 94 of them). They are
+    # covered by the cap and counted, but they are not "rated separately" and must not be
+    # described so.
+    shares_fleet_rate: bool = False
 
 
 class GensetEmissionFactors(BaseModel):
@@ -92,6 +101,9 @@ class GensetEmissionFactors(BaseModel):
     note: str = ""
     # Units the permit rates separately from the identical fleet (permit basis only).
     auxiliary: list[AuxiliaryUnits] = []
+    # Capped pollutants the permit supports no per-engine figure for, each with the reason
+    # (permit basis only). Such a pollutant is absent from ``factors``; nothing stands in.
+    not_computable: dict[Pollutant, str] = {}
 
     def factor(self, pollutant: Pollutant) -> EmissionFactor | None:
         """The factor for a pollutant, or ``None`` if this basis does not ground it."""

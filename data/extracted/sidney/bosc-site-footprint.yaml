@@ -7,6 +7,10 @@
 # full site-plan / stormwater-permit extraction.
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   Northwest corner of S Vandemark Road & W Millcreek Road, Clinton Township / City of Sidney
   corporate limits, Shelby County, OH 45365 — the AWS "Project Galaxy" data-center campus, auditor

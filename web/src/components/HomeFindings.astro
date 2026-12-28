@@ -1,0 +1,166 @@
+---
+/**
+ * The key findings on a site home (#2522): one block per facility on the record, then one for the
+ * place itself. A place with no facility shows the place block alone.
+ *
+ * Mounted by both home layouts. Everything comes from `@watermark/core/homeFindings`, which lifts
+ * each figure and its tag from the page that publishes it; this file only lays them out.
+ */
+import EvidenceTag from "~/components/EvidenceTag.astro";
+import HomeFigures from "~/components/HomeFigures.astro";
+import { facilityFindings, placeFindings } from "@watermark/core/homeFindings";
+import { withBase, withSite } from "@watermark/core/site";
+import { FACILITY_STATUS_META } from "@watermark/core/sites";
+
+interface Props {
+  slug: string;
+  place: string;
+}
+const { slug, place } = Astro.props as Props;
+
+const facilities = facilityFindings(slug);
+const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
+---
+
+<section class="hf" aria-labelledby="hf-h">
+  <h2 class="hf-h" id="hf-h">What the record shows</h2>
+
+  {
+    facilities.map((f) => {
+      const stage = FACILITY_STATUS_META[f.status];
+      const reached = f.reached ? FACILITY_STATUS_META[f.reached] : null;
+      return (
+        <article class="hf-block">
+          <header class="hf-head">
+            <h3 class="hf-name">{f.name}</h3>
+            <span class="hf-kind">{f.kind}</span>
+            <span class="hf-stage" style={`color:${stage.color};background:${stage.bg}`}>
+              {stage.label}
+            </span>
+            {reached && <span class="hf-reached">got as far as: {reached.label.toLowerCase()}</span>}
+          </header>
+          <dl class="hf-facts">
+            <div>
+              <dt>Operator</dt>
+              <dd>{f.operator ?? <>not on the record <EvidenceTag kind="open" /></>}</dd>
+            </div>
+            {f.endUse !== undefined && (
+              <div>
+                <dt>End use</dt>
+                <dd>{f.endUse ?? <>not on the record <EvidenceTag kind="open" /></>}</dd>
+              </div>
+            )}
+          </dl>
+          {f.note && <p class="hf-note">{f.note}</p>}
+          <HomeFigures figures={f.figures} />
+          {f.sources.length > 0 && (
+            <details class="hf-sources">
+              <summary>Where these facts come from</summary>
+              <dl>
+                {f.sources.map((s) => (
+                  <div>
+                    <dt>{s.label}</dt>
+                    <dd>
+                      {s.text}
+                      {s.links.map((l) => (
+                        <a class="hf-sourcelink" href={withSite(l.href)}>{l.label} →</a>
+                      ))}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
+          )}
+        </article>
+      );
+    })
+  }
+
+  <article class="hf-block">
+    <header class="hf-head">
+      <h3 class="hf-name">{place}</h3>
+      <span class="hf-kind">
+        {facilities.length > 0 ? "The place itself" : "The place itself · no facility on the record"}
+      </span>
+    </header>
+    <HomeFigures figures={here.figures} />
+    <div class="hf-lists">
+      <div>
+        <h4 class="hf-listh">Open questions</h4>
+        {
+          here.questions.length > 0 ? (
+            <>
+              <ul class="hf-list">
+                {here.questions.map((q) => (
+                  <li><a href={withBase(`${here.leadsHref}#${q.id}`)}>{q.question}</a></li>
+                ))}
+              </ul>
+              <a class="hf-more" href={withBase(here.leadsHref)}>
+                {here.questionTotal > here.questions.length
+                  ? `See all ${here.questionTotal} open questions →`
+                  : "See the open leads →"}
+              </a>
+            </>
+          ) : (
+            <p class="hf-empty">No open questions are listed for this place yet.</p>
+          )
+        }
+      </div>
+      <div>
+        <h4 class="hf-listh">Latest dated events</h4>
+        {
+          here.events.length > 0 ? (
+            <>
+              <ul class="hf-list">
+                {here.events.map((e) => (
+                  <li>
+                    <span class="hf-date">{e.date}</span>
+                    {e.source ? <a href={withSite(e.source.href)}>{e.title}</a> : e.title}
+                    <EvidenceTag kind={e.evidence} />
+                  </li>
+                ))}
+              </ul>
+              {here.timelineHref && (
+                <a class="hf-more" href={withBase(here.timelineHref)}>See the timeline →</a>
+              )}
+            </>
+          ) : (
+            <p class="hf-empty">No dated events are on this place's record yet.</p>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</section>
+
+<style>
+  .hf { margin: 1.8rem 0; display: grid; gap: 14px; }
+  .hf-h { margin: 0; font-size: var(--fs-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bosc-muted); }
+  .hf-block { border: 1px solid var(--bosc-rule); border-top: 3px solid var(--bosc-ink); background: var(--bosc-bg); padding: 18px 22px; min-width: 0; }
+  .hf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .hf-name { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
+  .hf-kind, .hf-reached { font-family: var(--bosc-mono); font-size: var(--fs-caption); color: var(--bosc-muted); }
+  .hf-stage { font-size: var(--fs-caption); font-weight: 700; border: 1px solid var(--bosc-rule); padding: 2px 9px; }
+  .hf-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 12px 0 0; }
+  .hf-facts > div { min-width: 0; max-width: 34rem; }
+  .hf-facts dt, .hf-listh, .hf-sources dt {
+    font-size: var(--fs-micro); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--bosc-muted);
+  }
+  .hf-facts dd { margin: 2px 0 0; font-size: var(--fs-sm); line-height: 1.45; }
+  .hf-note { font-size: var(--fs-sm); line-height: 1.5; color: var(--bosc-muted); margin: 12px 0 0; max-width: 62ch; }
+  .hf-sources { margin: 16px 0 0; font-size: var(--fs-sm); }
+  .hf-sources summary { cursor: pointer; font-size: var(--fs-caption); font-weight: 700; color: var(--bosc-muted); }
+  .hf-sources dl { margin: 10px 0 0; display: grid; gap: 10px; }
+  .hf-sources dd { margin: 2px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+  .hf-sourcelink { display: block; margin-top: 4px; color: var(--bosc-forest); }
+  .hf-more { color: var(--bosc-forest); font-weight: 700; text-decoration: none; }
+  .hf-more:hover { text-decoration: underline; }
+  .hf-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 32px; margin-top: 20px; }
+  .hf-listh { margin: 0 0 8px; }
+  .hf-list { list-style: none; margin: 0 0 8px; padding: 0; }
+  .hf-list li { margin: 0; padding: 8px 0; border-top: 1px solid var(--bosc-rule); font-size: var(--fs-sm); line-height: 1.45; overflow-wrap: anywhere; }
+  .hf-list a { color: var(--bosc-ink); }
+  .hf-date { display: block; font-family: var(--bosc-mono); font-size: var(--fs-caption); color: var(--bosc-muted); }
+  .hf-more { font-size: var(--fs-caption); }
+  .hf-empty { margin: 0; font-size: var(--fs-sm); color: var(--bosc-muted); }
+</style>

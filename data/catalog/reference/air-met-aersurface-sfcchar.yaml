@@ -1,0 +1,33 @@
+id: air-met-aersurface-sfcchar
+title: AERSURFACE Surface Characteristics (per site)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: air met
+  connector_ref: watermark.air.metbuild
+  source: EPA AERMET 26135 with AERMINUTE and AERSURFACE 26135 (built from EPA SCRAM source by `mise run
+    aermod-build`) over NOAA NCEI ISD hourly surface observations, IGRA v2 soundings, 1-minute ASOS winds
+    and NLCD 2021, for the stations in the site's met-stations.yaml.
+license: U.S. public domain (NOAA / EPA / USGS)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/air/{site}/met/aersurface-sfcchar.txt
+  media_type: text/plain
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+tags:
+- air
+- aermet
+- meteorology
+- dispersion
+- reference
+- aersurface
+notes: 'Albedo, Bowen ratio and surface roughness length at the met tower by month and 30-degree sector,
+  as AERSURFACE derived them from NLCD 2021 land cover, impervious surface and tree canopy, and as AERMET
+  read them. A modelling choice with evidentiary weight: [derived], AERSURFACE at the met tower, decided
+  by the project owner on 2026-12-23. Written by `watermark --site <slug> air met`; never hand-edited.
+  See data/reference/air/README.md and docs/AERMOD.md.'

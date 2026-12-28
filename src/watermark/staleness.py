@@ -21,6 +21,8 @@ independent axes**, each authored in a different place:
    is ``meta.checked_on`` / ``as_of``.
 2. **committed** — the last commit date for the path, from git. Independent of the file's *content*
    entirely, so it catches a register whose prose date was never advanced when the file was edited.
+   Unavailable on a shallow clone, which would answer with HEAD's date for every path: the axis
+   reads ``None`` there and the report says so (:attr:`StalenessReport.shallow_history`).
 3. **expected** — the cadence, from somewhere else again: the catalog entry for a register
    (``data/catalog/<scope>/<id>.yaml``, reviewed separately), and a *dated trigger* for a watch.
 
@@ -36,6 +38,18 @@ date, a cadence expressed as English, a watch with no top-level ``next_check`` �
 its subject must not report a clean one. ``on-demand`` and ``static`` get their own standing,
 ``uncheckable``, and their own section of the report, because ten entries declaring a cadence that
 can never be overdue is a finding and not a pass.
+
+Datasets, and who has to remember to ask (#2420)
+------------------------------------------------
+Registers and watches were the whole report until the catalog could put a dataset on a clock
+(``watermark.catalog.reconcile.clock_standing``). The report now carries those too
+(:attr:`StalenessReport.datasets`): every catalog entry on a schedule that is ``overdue`` or
+``undated``, read through that one rule and never re-derived here.
+
+:func:`render_markdown` writes the report as an issue body. A scheduled workflow
+(``.github/workflows/staleness-report.yml``) keeps one tracking issue current with it, because the
+2026-09-16 discovery above had no cause but a person asking. It is still a report: the workflow
+posts, nothing fails, and ``ci.yml`` does not know it exists.
 """
 
 from __future__ import annotations
@@ -48,24 +62,16 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from watermark.catalog import CatalogEntry, load_entries
+from watermark.catalog import CADENCE_DAYS as CADENCE_DAYS
+from watermark.catalog import UNCHECKABLE_CADENCES as UNCHECKABLE_CADENCES
+from watermark.catalog import CatalogEntry, allowed_days, load_entries
+from watermark.catalog.reconcile import ClockStanding, _parse_date, clock_standing, load_observed
 from watermark.config import Settings, get_settings
+from watermark.yamlio import safe_load
 
-# A cadence that can never be overdue. Declared, valid, and un-checkable — named as such rather
-# than silently satisfied. `static` is a vendored snapshot; `on-demand` is a standing decision that
-# the upstream does not move on a clock.
-UNCHECKABLE_CADENCES = frozenset({"on-demand", "static"})
-
-# Days a cadence allows before its subject is overdue, when the entry declares no explicit
-# `ttl_days`. Deliberately generous — this is a report, and a false overdue costs a reader's
-# attention, which is the only thing it has.
-CADENCE_DAYS: dict[str, int] = {
-    "daily": 2,
-    "weekly": 10,
-    "monthly": 45,
-    "quarterly": 120,
-    "annual": 400,
-}
+# `UNCHECKABLE_CADENCES` and `CADENCE_DAYS` live in `watermark.catalog` (#2420): the catalog's own
+# reconcile reads the same table, so a cadence means one allowance on every surface. Re-exported
+# here because this module's callers and tests name them from it.
 
 # A watch with an unlapsed future trigger is current until that trigger passes; there is no
 # interval to compare against, so the allowance is "not yet".
@@ -119,6 +125,26 @@ def parse_prose_status_date(text: str) -> date | None:
     return dates[-1] if dates else None
 
 
+def _is_shallow(repo_root: Path) -> bool:
+    """Whether ``repo_root``'s history is truncated (``git clone --depth N``).
+
+    ``False`` when git cannot answer (missing binary, not a repository): the date read fails on
+    its own there and already reports ``None``.
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "rev-parse", "--is-shallow-repository"],
+            cwd=repo_root,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return proc.returncode == 0 and proc.stdout.strip() == "true"
+
+
 def _git_last_commit_date(path: Path, *, repo_root: Path) -> date | None:
     """The author date of the last commit touching ``path``, or ``None`` if git cannot say.
 
@@ -128,7 +154,16 @@ def _git_last_commit_date(path: Path, *, repo_root: Path) -> date | None:
 
     ``None`` on any failure (not a repo, path never committed, git absent) and the caller reports
     ``unknown``. A reporter that treated "git could not answer" as "today" would invert.
+
+    **A shallow clone is such a failure, though git does not call it one.** Its boundary commit
+    lists every path in the tree, so ``git log -1 -- <path>`` succeeds and answers with the
+    boundary's date — HEAD's, at depth 1 — for every file. That is the inversion exactly: a
+    register carrying no date of its own would be aged from the day of the checkout and reported
+    ``current``, and every subject would diverge from its declared date by the same amount. The
+    same hazard, and the same answer, as :func:`watermark.site.corpus_index._git_commit_dates`.
     """
+    if _is_shallow(repo_root):
+        return None
     try:
         proc = subprocess.run(
             ["git", "log", "-1", "--format=%aI", "--", str(path)],
@@ -282,9 +317,7 @@ def _reduce(
 
 def _allowed_days(entry_cadence: str, ttl_days: int | None) -> int | None:
     """The day allowance for a cadence — an explicit ``ttl_days`` wins over the default table."""
-    if ttl_days is not None:
-        return ttl_days
-    return CADENCE_DAYS.get(entry_cadence)
+    return allowed_days(entry_cadence, ttl_days)
 
 
 class _CatalogIndex:
@@ -349,7 +382,7 @@ def _sidecar_date(path: Path) -> date | None:
     import yaml
 
     try:
-        loaded = yaml.safe_load(sidecar.read_text()) or {}
+        loaded = safe_load(sidecar.read_text()) or {}
     except yaml.YAMLError:
         return None
     if not isinstance(loaded, dict):
@@ -505,7 +538,7 @@ def watch_subjects(*, settings: Settings, today: date, repo_root: Path) -> list[
         relpath = str(path.relative_to(settings.data_dir))
         reasons: list[str] = []
         try:
-            loaded = yaml.safe_load(path.read_text()) or {}
+            loaded = safe_load(path.read_text()) or {}
         except yaml.YAMLError as exc:
             out.append(
                 _reduce(
@@ -598,6 +631,59 @@ def watch_subjects(*, settings: Settings, today: date, repo_root: Path) -> list[
     return out
 
 
+class DatasetClock(BaseModel):
+    """One catalog dataset that is on a schedule, and where it stands against it today."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: str
+    cadence: str
+    allowed_days: int
+    ref: str | None = None  # the data's own `meta.asof`, else the declared `last_refreshed`
+    age_days: int | None = None
+    standing: ClockStanding
+
+    @property
+    def key(self) -> str:
+        return f"dataset:{self.id}"
+
+
+def dataset_clocks(*, settings: Settings, today: date) -> list[DatasetClock]:
+    """Every catalog dataset on a schedule, measured against ``today``.
+
+    The verdict is :func:`~watermark.catalog.reconcile.clock_standing`'s, the rule reconcile and
+    the published catalog feed already use, so this report cannot disagree with them. The date
+    is the committed snapshot's ``asof`` (the data's own timestamp, which ``catalog check`` keeps
+    in step with the files) or the entry's declared ``last_refreshed``. Recomputed for ``today``
+    on purpose: the snapshot's own ``standing`` is as of the last reconcile, and a dataset goes
+    overdue by the calendar moving, not by anyone running a command.
+
+    Entries on no clock (``on-demand`` / ``static`` with no ``ttl_days``) are left out. The
+    catalog page already counts them; here they would bury the list a person has to act on.
+    """
+    snapshot = load_observed(settings=settings)
+    observed = snapshot.entries if snapshot else {}
+    out: list[DatasetClock] = []
+    for entry in load_entries(settings=settings):
+        allowance = allowed_days(entry.refresh.cadence, entry.refresh.ttl_days)
+        if allowance is None:
+            continue
+        obs = observed.get(entry.id)
+        ref = (obs.asof if obs else None) or entry.refresh.last_refreshed
+        ref_date = _parse_date(ref) if ref else None
+        out.append(
+            DatasetClock(
+                id=entry.id,
+                cadence=entry.refresh.cadence,
+                allowed_days=allowance,
+                ref=ref,
+                age_days=(today - ref_date).days if ref_date else None,
+                standing=clock_standing(entry.refresh.cadence, entry.refresh.ttl_days, ref, today),
+            )
+        )
+    return sorted(out, key=lambda d: d.id)
+
+
 class StalenessReport(BaseModel):
     """The whole report — every subject, plus the rollups the reader actually reads."""
 
@@ -605,6 +691,14 @@ class StalenessReport(BaseModel):
 
     asof: date
     subjects: list[Subject]
+    # Catalog datasets on a schedule (#2420). Empty in a report built before the catalog had a
+    # clock, and in one built with `datasets=False`.
+    datasets: list[DatasetClock] = Field(default_factory=list)
+    # The checkout's git history is truncated, so axis 2 (`committed`) is `None` on EVERY subject
+    # — not because no path was ever committed, but because a shallow clone would have dated them
+    # all to its boundary commit. Carried on the report so a reader is told once, at the top,
+    # rather than left to infer it from a column of blanks.
+    shallow_history: bool = False
 
     def of_kind(self, kind: Kind) -> list[Subject]:
         return [s for s in self.subjects if s.kind == kind]
@@ -630,6 +724,21 @@ class StalenessReport(BaseModel):
     def divergent(self) -> list[Subject]:
         return [s for s in self.subjects if s.divergence is not None]
 
+    def datasets_with(self, standing: ClockStanding) -> list[DatasetClock]:
+        return [d for d in self.datasets if d.standing == standing]
+
+    @property
+    def overdue_keys(self) -> list[str]:
+        """A stable name for everything overdue, so two reports can be compared.
+
+        The tracking issue's body is rewritten on every run and an edit notifies nobody. The
+        workflow compares this list with the last one it posted and comments only on what is
+        newly overdue, which is the one change a person needs to be told about.
+        """
+        keys = [f"{s.kind}:{s.relpath}" for s in self.with_standing("overdue")]
+        keys += [d.key for d in self.datasets_with("overdue")]
+        return sorted(keys)
+
 
 def build_report(
     *,
@@ -643,4 +752,148 @@ def build_report(
     repo_root = repo_root or settings.data_dir.parent
     subjects = register_subjects(settings=settings, today=today, repo_root=repo_root)
     subjects += watch_subjects(settings=settings, today=today, repo_root=repo_root)
-    return StalenessReport(asof=today, subjects=subjects)
+    return StalenessReport(
+        asof=today,
+        subjects=subjects,
+        datasets=dataset_clocks(settings=settings, today=today),
+        shallow_history=_is_shallow(repo_root),
+    )
+
+
+# --- the report as an issue body ------------------------------------------------------------
+
+# The line the workflow reads back out of the issue it posted last time. One line, machine-read,
+# and invisible in the rendered issue.
+OVERDUE_MARKER = "staleness-overdue"
+_KEY_SEP = " | "
+# A GitHub issue body holds 65,536 characters. A table that long is not being read anyway.
+_MAX_ROWS = 60
+
+
+def _cell(text: object) -> str:
+    """One Markdown table cell: no pipe can split it and no newline can end the row."""
+    return str(text).replace("|", "\\|").replace("\n", " ").strip() or "—"
+
+
+def _table(headers: list[str], rows: list[list[str]]) -> list[str]:
+    out = ["| " + " | ".join(headers) + " |", "| " + " | ".join("---" for _ in headers) + " |"]
+    out += ["| " + " | ".join(row) + " |" for row in rows[:_MAX_ROWS]]
+    if len(rows) > _MAX_ROWS:
+        out += ["", f"…and {len(rows) - _MAX_ROWS} more. Run the command for the full list."]
+    return out
+
+
+def parse_overdue_marker(body: str) -> list[str] | None:
+    """The overdue keys a previously rendered body recorded, or ``None`` if it recorded none.
+
+    ``None`` and ``[]`` are different answers. ``[]`` is a report that found nothing overdue;
+    ``None`` is a body this module did not write (a hand-edited issue, an older format), and a
+    caller must not read that as "nothing was overdue before".
+    """
+    match = re.search(rf"<!-- {OVERDUE_MARKER}:(.*?)-->", body, flags=re.DOTALL)
+    if match is None:
+        return None
+    return [k.strip() for k in match.group(1).split(_KEY_SEP.strip()) if k.strip()]
+
+
+def render_markdown(report: StalenessReport) -> str:
+    """The report as one Markdown document, written to be an issue body.
+
+    Ordered by what a person can act on: overdue first, then what nothing can measure, then a
+    count of what is on no clock at all. Deterministic for a given report, so a run that finds
+    nothing new rewrites the issue to the same words apart from the date.
+    """
+    overdue = sorted(report.with_standing("overdue"), key=lambda s: (-(s.age_days or 0), s.relpath))
+    unknown = sorted(report.with_standing("unknown"), key=lambda s: s.relpath)
+    late = sorted(report.datasets_with("overdue"), key=lambda d: (-(d.age_days or 0), d.id))
+    undated = report.datasets_with("undated")
+    current = len(report.with_standing("current")) + len(report.datasets_with("current"))
+
+    lines = [
+        f"_As of {report.asof.isoformat()}. Written by `watermark corpus staleness --markdown`. "
+        "A scheduled workflow rewrites this text on every run, so an edit made here is lost._",
+        "",
+        "This is a report, not a gate. Nothing fails when something is listed. Each row is a "
+        "question for a person: did the world move since this was last checked?",
+        "",
+    ]
+    if report.shallow_history:
+        lines += [
+            "> **Shallow clone.** Git history was truncated on the run that wrote this, so no "
+            "subject has a commit date and the standings below rest on declared dates only.",
+            "",
+        ]
+
+    lines += [f"## Overdue ({len(overdue) + len(late)})", ""]
+    if not overdue and not late:
+        lines += ["Nothing on a clock is past it.", ""]
+    if overdue:
+        lines += ["### Registers and watches", ""]
+        lines += _table(
+            ["Subject", "Kind", "Age", "Why"],
+            [
+                [
+                    f"`{_cell(s.relpath)}`",
+                    s.kind,
+                    f"{s.age_days} days" if s.age_days is not None else "—",
+                    _cell("; ".join(s.reasons)),
+                ]
+                for s in overdue
+            ],
+        )
+        lines.append("")
+    if late:
+        lines += ["### Datasets", ""]
+        lines += _table(
+            ["Dataset", "Cadence", "Last refreshed", "Age", "Allowed"],
+            [
+                [
+                    f"`{_cell(d.id)}`",
+                    d.cadence,
+                    _cell(d.ref),
+                    f"{d.age_days} days",
+                    f"{d.allowed_days} days",
+                ]
+                for d in late
+            ],
+        )
+        lines.append("")
+
+    lines += [f"## Cannot be told ({len(unknown) + len(undated)})", ""]
+    if not unknown and not undated:
+        lines += ["Everything on a clock has a date to read it against.", ""]
+    if unknown:
+        lines += [
+            "### Registers and watches with no cadence or no readable date",
+            "",
+            *_table(
+                ["Subject", "Kind", "Why"],
+                [[f"`{_cell(s.relpath)}`", s.kind, _cell("; ".join(s.reasons))] for s in unknown],
+            ),
+            "",
+        ]
+    if undated:
+        lines += [
+            "### Datasets on a schedule with no date",
+            "",
+            "Each declares a cadence and carries neither a `meta.asof` in its data nor a "
+            "`refresh.last_refreshed`. Give it the date of its last pull, never one typed to "
+            "clear this list.",
+            "",
+            ", ".join(f"`{d.id}`" for d in undated[: _MAX_ROWS * 2]),
+            "",
+        ]
+
+    uncheckable = report.uncheckable
+    lines += [
+        "## On no clock",
+        "",
+        f"{len(uncheckable)} register(s) and watch(es) declare a cadence that can never be "
+        "overdue (`on-demand` or `static`). That is a decision when someone made it and a "
+        "default when nobody did; this report cannot tell which.",
+        "",
+        f"For comparison, {current} subject(s) and dataset(s) are on a clock and inside it.",
+        "",
+        f"<!-- {OVERDUE_MARKER}: {_KEY_SEP.join(report.overdue_keys)} -->",
+    ]
+    return "\n".join(lines) + "\n"

@@ -17,6 +17,7 @@ from pathlib import Path
 
 import pytest
 
+from watermark import yamlio
 from watermark.config import Settings
 from watermark.economics.baseline import load_baseline
 from watermark.economics.energy import load_consumer_energy
@@ -109,6 +110,40 @@ def test_effective_corpus_scope_defaults_to_own_slug_not_lima() -> None:
     assert lima.contains("legal/prr-mandamus/cra-agreement.cra.yaml")
 
 
+def test_tilted_gates_registration_is_portsmouths_record_not_limas() -> None:
+    """One file, homed by its exact path, and nothing beside it moves.
+
+    Tilted Gate LLC is Portsmouth's campus holder. Its Ohio registration was received with the
+    Lima pull and its extraction sits flat in ``permits/``, where Lima's whole-tree scope claimed
+    it, so the LLC was a party in Lima's records and entity graph. The source byte stays put; the
+    read is Portsmouth's. The two filings shelved beside it are not Portsmouth's and stay Lima's.
+    """
+    from watermark.sites import SITES, effective_corpus_scope
+
+    tilted_gate = "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml"
+    assert (REPO_ROOT / "data" / "extracted" / tilted_gate).is_file()
+
+    # The source PDF travels with its read: the same scope bounds the `documents` catalog, so a
+    # document left behind would sit in Lima's catalog as a permit nobody had read.
+    source = "permits/bistrozzi-permits/sos-tilted-gate-llc-2025-09-29.pdf"
+    for rel in (tilted_gate, source):
+        claimed_by = [s for s in SITES if effective_corpus_scope(SITES[s]).contains(rel)]
+        assert claimed_by == ["portsmouth"], rel
+    # ...and it is one document, not the shelf: the rest of the Bistrozzi folder stays Lima's.
+    assert effective_corpus_scope(SITES["lima"]).contains(
+        "permits/bistrozzi-permits/sos-magenta-capital-llc-2025-10-17.pdf"
+    )
+
+    lima = effective_corpus_scope(SITES["lima"])
+    portsmouth = effective_corpus_scope(SITES["portsmouth"])
+    for beside in (
+        "permits/sos-magenta-capital-llc-2025-10-17.sos.yaml",
+        "permits/sos-bistrozzi-addition-llc-2026-04-08.sos.yaml",
+    ):
+        assert lima.contains(beside)
+        assert not portsmouth.contains(beside)
+
+
 def test_site_attributed_subtrees_reach_their_own_site() -> None:
     """#1405 — no ``<collection>/<slug>`` directory may fall outside its eponymous site's scope.
 
@@ -171,7 +206,7 @@ def test_extraction_reaches_the_site_its_source_is_filed_under() -> None:
     offenders: list[str] = []
     for path in sorted(extracted.rglob("*.yaml")):
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue  # schema validity is test_extracted_yaml_valid.py's job, not this one's
         if not isinstance(doc, dict):
@@ -245,7 +280,7 @@ def test_star_slug_exclusions_are_real_attribution_not_name_collision() -> None:
         slug = rel_segments[1]
         examined += 1
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = yamlio.safe_load(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             continue  # schema validity is test_extracted_yaml_valid.py's job, not this one's
         if not isinstance(doc, dict):
@@ -382,7 +417,7 @@ def test_cooling_basis_does_not_leak_lima_fm2_for_other_site(
     assert "CMAR" not in (fw_high.citation or "")
     assert "FM2" not in (fw_high.citation or "") and "FM-2" not in (fw_high.citation or "")
     assert "no disclosed blowdown" in (fw_high.citation or "")
-    # Lima still traces its cross-check to the disclosed FM-2 discharge (per its facility).
+    # Lima still traces its cross-check to the County CMAR RFQ's pump-station capacity.
     lima = derive_cooling_basis(settings=lima_settings)
     assert "CMAR" in (lima.consumptive_high.citation or "")
     assert lima.it_load.value == pytest.approx(275.0)
@@ -395,15 +430,16 @@ def test_power_basis_traces_to_the_active_facilitys_permit_not_lima(
     # #360/#607: Fort Wayne's power basis (the first non-Lima facility) must carry ITS OWN IDEM
     # permit + derived figures, never Lima's hardcoded P0138965 / 313 MW / 114 x 2.75 MW.
     fw = derive_power_basis(settings=fw_settings)
-    assert fw is not None and fw.it_load.value == pytest.approx(90.0)
-    assert fw.backup_power.value == pytest.approx(102.0, abs=0.1)  # 34 x 3.0
+    assert fw is not None and fw.it_load.value == pytest.approx(445.0)
+    assert fw.backup_power.value == pytest.approx(504.6, abs=0.1)  # 174 x 2.9
     blob = (
         " ".join(str(getattr(fw, f).citation or "") for f in ("backup_power", "it_load"))
         + fw.cooling_overhead_note
         + fw.generation_note
         + fw.method
     )
-    assert "003-47378" in (fw.it_load.citation or "")  # the IDEM Title V permit
+    assert "003-48840" in (fw.it_load.citation or "")  # the IDEM operating permit in force (#1450)
+    assert "not current demand" in (fw.it_load.citation or "") + (fw.facility_draw.citation or "")
     for lima_literal in ("P0138965", "313", "114 x", "2.75", "250-300"):
         assert lima_literal not in blob, f"Lima literal {lima_literal!r} leaked into Fort Wayne"
     # Lima still carries its own permit.

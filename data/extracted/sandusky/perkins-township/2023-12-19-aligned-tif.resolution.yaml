@@ -1,0 +1,165 @@
+# Perkins Township Trustees, 2023-12-19 — Resolution 2023-214, "Approve a Tax Increment Finance
+# Agreement with Aligned Data Centers". Issue #1382, epic #1283.
+#
+# TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
+#   [verified]  — printed in the township's own minutes.
+#   [reference] — a statement MADE at the meeting by a party or a promoter; the minutes verify
+#                 it was SAID, not that it is so.
+#   [inference] — reasoned from [verified] facts, labelled.
+#   [open]      — not established by any captured source.
+#
+# READ THE PROVENANCE SPLIT. The act (the TIF agreement approved 3-0) is [verified]. The terms
+# (70-30, no bonds, the $475,000 one-time payment) are township STAFF describing the agreement at
+# the meeting; they are [verified] as the township's own statements of its terms, and remain
+# unconfirmed against the executed agreement, which is not in hand.
+
+as_of: '2026-12-18'
+site: sandusky
+strengthens: [record]
+issue: 'watermark-directory/the-watermark-directory#1382'
+epic: 'watermark-directory/the-watermark-directory#1283'
+
+source:
+  instrument: township-trustees-minutes
+  file: data/documents/sandusky/perkins-township/12-19-23-Regular-Session-Meeting.pdf
+  sha256: 3cc7de17ed5c657142acba67b8eb333d999644d17bdc703a1d5c5798beb42dfa
+  url: https://www.perkinstownship.com/wp-content/uploads/2024/02/12-19-23-Regular-Session-Meeting.pdf
+  content_verified: text-layer
+  note: Born-digital (Microsoft Word export, 7 pages); the text layer is the document, not OCR.
+pages_read: [0, 1, 2, 5, 6]          # 0-based; "pN" and printed_page below are the printed "Page N of M"
+
+resolution:
+  instrument: >-
+    Perkins Township Trustees Resolution 2023-214 — Approve a Tax Increment Finance Agreement
+    with Aligned Data Centers, 2023-12-19
+  resolution_no: '2023-214'                    # [verified] p1
+  body: Board of Trustees, Perkins Township, Erie County, Ohio
+  body_kind: township_trustees
+  subject_matter: tax_increment_financing
+  statute: >-
+    [open] — the minutes name no R.C. section. They describe "new authority that is available to
+    cities and townships, and not counties"; which section the agreement was made under is for
+    the agreement to say.
+  meeting_date: '2023-12-19'
+  meeting_kind: regular
+  adopted: '2023-12-19'                        # [verified]
+  title_verbatim: Approve a Tax Increment Finance Agreement with Aligned Data Centers
+  outcome: approved
+
+  vote:
+    motion_verbatim: >-
+      "to approve a tax increment finance agreement with Aligned Data Centers, 2509 Hayes
+      Avenue, Perkins Township"
+    motion_moved_by: Jeffrey Ferrell
+    motion_seconded_by: Timothy Coleman
+    presiding: Jeffrey Ferrell, Chairman
+    roll_call_recorded: true
+    tally_verbatim: "Roll call: Mr. Lang, aye; Mr. Coleman, aye; Mr. Ferrell, aye. Resolution adopted."  # p3
+    present: [James Lang, Timothy Coleman, Jeffrey Ferrell]
+    note: >-
+      Before the motion the chairman disputed campaign literature claiming he had already
+      granted the agreement; the administrator confirmed it had not been approved before this
+      meeting (p1). That is the township's record that 2023-12-19 is the adoption date.
+
+  appearances:
+    - David Robinson, Vice Chair of Aligned Data Centers (remote)
+    - Jennifer Roth, Tucker, Ellis LLP, Aligned's legal counsel (remote)
+    - Kip Wahlers, Ice Miller, LLP, the Township's legal counsel (remote; also rendered "Kip
+      Walters" on p2 — both spellings are the minutes')
+    - Todd Boggs, Superintendent, Perkins Local Schools
+    - Mike Spafford, Treasurer, Perkins Local Schools
+    - Eric Wobser and Nico Samaniego, Greater Sandusky Partnership
+
+  terms:
+    - id: TIF-SPLIT
+      tag: '[verified]'
+      statement_verbatim: >-
+        "Mr. Boyle mentioned that the previous agreement was an 80-20 agreement, where this one
+        is a 70-30 agreement which is more favorable to the Township and school districts."
+      speaker: Administrator Boyle
+      printed_page: 1
+      note: >-
+        Which side of 70-30 is the exempted share is not stated. "The previous agreement" is
+        most likely the earlier proposal for the same Hayes Avenue property that Boyle had just
+        reviewed, which "would have required annexation to the City of Sandusky", and which the
+        chairman later calls "the negotiations with Lewco" (p2) [inference — the minutes do not
+        name the counterparty of "the previous agreement" in the same sentence].
+    - id: NO-BONDS
+      tag: '[verified]'
+      statement_verbatim: >-
+        "The property owners continue to pay property taxes. There is no risk to the Township
+        since there are no bonds to be issued."
+      speaker: Administrator Boyle
+      printed_page: 1
+    - id: EXISTING-TAXES-CONTINUE
+      tag: '[verified]'
+      statement_verbatim: >-
+        "Director Byington clarified that the owners will continue to pay the taxes that have
+        been paid in the past. It is the taxes on the new development that will be deferred."
+      speaker: Director (later Assistant Administrator) Angela Byington
+      printed_page: 1
+    - id: ONE-TIME-PAYMENT
+      tag: '[verified]'
+      statement_verbatim: >-
+        "There is a one-time payment of $475,000 to offset the pilot payments which will not be
+        received until 2025. $300,000 will be to Perkins Local Schools, $150,000 to the Township,
+        and $25,000 to EHOVE."
+      speaker: Director Angela Byington
+      printed_page: 1
+      amounts_usd:
+        total: 475000
+        perkins_local_schools: 300000
+        perkins_township: 150000
+        ehove_career_center: 25000
+      arithmetic: '300,000 + 150,000 + 25,000 = 475,000 [inference]: the parts sum to the total.'
+      note: >-
+        Supersedes the ~$325k carried from press in #1283. Who pays the $475,000 is not stated in
+        this sentence; the context is the developer's agreement [inference].
+
+  disclosures:
+    - id: BILLION-DOLLAR-CHARACTERIZATION
+      tag: '[reference]'
+      statement_verbatim: >-
+        "Mr. Coleman noted that with the future phases this is potentially a billion-dollar
+        investment in our community. Mr. Robinson added that with the electronics that will go
+        into the buildings, it is a multiple of two times that or more."
+      printed_page: 2
+      note: A trustee's and the developer's characterization; no instrument states a figure.
+    - id: AUDITOR-CONSULTED
+      tag: '[verified]'
+      statement_verbatim: >-
+        "The Township has had discussions with the Erie County Auditor regarding the tax
+        ramifications and the residents are not negatively affected."
+      speaker: Administrator Boyle
+      printed_page: 2
+      note: That the discussions occurred is the township's statement; the conclusion is its view.
+    - id: LARGEST-PROJECT
+      tag: '[reference]'
+      statement_verbatim: >-
+        "This project with Aligned is going to be the biggest project in the history of Erie
+        County and does not involve annexation."
+      speaker: Chairman Ferrell
+      printed_page: 2
+    - id: FIRE-STATION-DEBT
+      tag: '[verified]'
+      statement_verbatim: >-
+        "Mr. Ferrell said even though we may have some debt on this, with the new development of
+        Aligned Data and selling of the two properties, the yearly payments should not be a
+        financial problem."
+      resolution_no: '2023-227'
+      printed_page: 6
+      note: >-
+        Said on Res. 2023-227 (Fund 4913, Capital Projects – Fire Station), adopted 3-0 the same
+        day. The chairman links the township's planned fire-station borrowing to revenue from the
+        Aligned development. That the revenue will arrive as expected is [open].
+
+  open:
+    - The executed TIF agreement (statutory basis, term, percentage, service-payment schedule).
+    - Who makes the $475,000 one-time payment, and whether it was paid.
+    - Which share is exempt under the "70-30" split.
+
+  confidence: high
+  warnings:
+    - >-
+      Minutes summarize the meeting; they are not a transcript. Terms stated by staff are their
+      description of an agreement this corpus does not hold.

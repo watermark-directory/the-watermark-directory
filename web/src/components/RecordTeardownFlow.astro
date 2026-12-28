@@ -1,0 +1,70 @@
+---
+/**
+ * The Record Teardown with its layout switcher — the curated "how we read it" flow for a record
+ * that is a walk anchor (design "Record Screen", #193).
+ *
+ * Lifted out of the record leaf so the same flow renders wherever the record does: on its source
+ * document's page (the unified page) and on a record-only leaf. One feed, one component, never a
+ * fork between the two addresses.
+ *
+ * The switcher is no-JS: sr-only radios drive which panel shows, keyed on FIXED ids in
+ * `site.css` (`#flow-split`, …). That makes it one-per-page — a page with a second teardown must
+ * render the others with a bare `<RecordTeardown layout="scroll" />`, which the unified page does.
+ */
+import type { TeardownRecord } from "@watermark/core/teardown";
+import RecordTeardown from "./RecordTeardown.astro";
+
+interface Props {
+  teardown: TeardownRecord;
+}
+const { teardown } = Astro.props;
+const hasAnnotated = Boolean(teardown.pins?.length);
+---
+
+<div class="rec-handoff">
+  <span class="rec-handoff-mark" aria-hidden="true">↓</span>
+  <p class="rec-handoff-text">
+    <strong>How we read it.</strong> The block above is the answer; the teardown below is the working
+    — the same record, slowed down so the figure can be checked.
+  </p>
+</div>
+
+<div class="rec-flow" id="the-teardown">
+  <input class="rec-flow-radio" type="radio" id="flow-split" name="rec-flow" checked />
+  <input class="rec-flow-radio" type="radio" id="flow-scroll" name="rec-flow" />
+  {hasAnnotated && <input class="rec-flow-radio" type="radio" id="flow-annotated" name="rec-flow" />}
+  <div class="rec-flow-head">
+    <span class="rec-part is-forest">The teardown · run on this id</span>
+    <div class="rec-flow-seg" role="group" aria-label="Teardown layout">
+      <span class="rec-flow-flow">flow</span>
+      <label for="flow-split">Split</label>
+      <label for="flow-scroll">Scroll</label>
+      {hasAnnotated && <label for="flow-annotated">Annotated</label>}
+    </div>
+  </div>
+  <div class="rec-flow-panel rec-flow-panel--split">
+    <RecordTeardown record={teardown} layout="split" anchors />
+  </div>
+  <div class="rec-flow-panel rec-flow-panel--scroll">
+    <RecordTeardown record={teardown} layout="scroll" />
+  </div>
+  {
+    hasAnnotated && (
+      <div class="rec-flow-panel rec-flow-panel--annotated">
+        <RecordTeardown record={teardown} layout="annotated" />
+      </div>
+    )
+  }
+</div>
+<p class="rec-flow-note">
+  Same five beats, {hasAnnotated ? "three" : "two"} shapes: <b>split</b> for a clean two-column
+  source, <b>scroll</b> for the vertical reflow{hasAnnotated ? ", and " : ". "}
+  {
+    hasAnnotated && (
+      <Fragment>
+        <b>annotated</b> for the redaction-heavy artifact.{" "}
+      </Fragment>
+    )
+  }
+  The flow is a choice on the screen — the record data never changes.
+</p>

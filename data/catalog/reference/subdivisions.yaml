@@ -3,11 +3,12 @@ title: Allen County Political-Subdivision Meeting-Records Registry
 scope: reference
 status: reviewed
 producer:
-  kind: connector
-  command: subdivisions discover
-  connector_ref: watermark.civic.registry
-  source: Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors; Govt-Structure)
-    + live-web discovery of publishing blocks
+  kind: manual
+  source: >-
+    Allen County county-published rosters (Township Trustees & Fiscal Officers; Mayors;
+    Govt-Structure) for every grounded fact, plus a read-only live-web discovery pass
+    (`watermark subdivisions discover`) whose publishing blocks were folded in by hand —
+    discovery never rewrites this file, so it is not a regenerator.
 license: Public records (local government open data)
 access_tier: public
 # Lima/Allen-County-only registry (#1250/#1251): the 24 Allen County meeting-holding bodies. It is

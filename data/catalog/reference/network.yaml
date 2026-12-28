@@ -4,7 +4,7 @@ scope: reference
 status: reviewed
 producer:
   kind: derived
-  command: network
+  command: basin-network --write
   connector_ref: watermark.network
   source: Registered watermark.sites SiteProfiles + per-node committed artifacts (economics, grid, RSEI, low-flow
     screen) joined over a curated cited basin topology
@@ -41,10 +41,18 @@ notes: topology.yaml is curated/cited; basin-network.yaml is the computed, regen
   now carries the primary campus's disclosed lifecycle — `facility_status` / `operator` / `end_use` /
   `facility_count` (#1628) — so the pure frontend basin/directory builders read data-center status off
   this feed instead of a hardcoded per-slug dict; regenerate basin-network.yaml after a facilities change.
+  Where a profile states what its load covers (`SiteFacility.load_scope`), the activity summary prints the
+  figure as modeled, with that scope, since it is not what the campus draws today (issue 1450).
   Each node's `grid.avg_price_cents_kwh` is the EIA-861 bundled standard-service-offer COHORT price
   (#1644) — comparable node-to-node because every node reads the same cohort definition, but NOT an
   all-sector average and NOT an industrial/data-center rate. The `activity` block counts DATA-CENTER
   campuses only (issue 1664) — it reads `SiteProfile.campus`, not `.facility`, so a `federal_installation`
   facility (WPAFB's enclave) is excluded rather than reported as "disclosed data-center facility" with an
   open IT load. A node's `facility_count` is therefore its campus count, not its facility count; the
-  enclave surfaces through the site bundle's own `enclave` feed instead.
+  enclave surfaces through the site bundle's own `enclave` feed instead. An ENDED data-center
+  project (issue 2418 — `facility_status` withdrawn / rejected / decommissioned) is the one case where
+  the block reads past `campus` — it is still the node's disclosed data-center activity, so
+  `has_disclosed_facility` stays true and `facility_status` / `operator` / `end_use` carry it, while
+  `it_load_mw` is null and `summary` prints no load, because there is no campus left to size. The
+  lifecycle vocabulary itself widened in the same change (`operating`, and the three ended stages); no
+  registered profile uses a new stage, so basin-network.yaml is unchanged by it.

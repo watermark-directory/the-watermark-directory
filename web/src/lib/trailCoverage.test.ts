@@ -48,7 +48,7 @@ describe("breadcrumb coverage", () => {
     // Guard against a vacuous pass: an empty crawl would make the assertion below assert nothing.
     expect(patterns.length).toBeGreaterThan(80);
     expect(patterns).toContain("/");
-    expect(patterns).toContain("/network/*/site/records/*/*");
+    expect(patterns).toContain("/network/*/record/records/*/*");
   });
 
   it("declares a trail for every page template", () => {

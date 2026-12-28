@@ -45,6 +45,7 @@ from watermark.hydrology.model import (
     ChannelFormingDischarge,
     DesignStorm,
     DischargePeak,
+    DocumentaryFootprint,
     HsgDrainageBasis,
     HydroFinding,
     Hydrograph,
@@ -73,7 +74,8 @@ from watermark.hydrology.solver.routing import (
 )
 from watermark.hydrology.solver.runoff import simulate_runoff
 from watermark.logging import get_logger
-from watermark.sites import active_profile
+from watermark.sites import active_profile, site_scoped_path
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -104,14 +106,52 @@ def _footprint_path(settings: Settings) -> Path:
     return settings.data_dir / active_profile(settings).footprint_relpath
 
 
-def load_site_footprint(settings: Settings | None = None) -> SiteFootprint | None:
-    """The document-cited ASWCD earth-disturbance footprint, or ``None`` if uncommitted."""
+def storm_area_name(settings: Settings) -> str:
+    """The name a storm result gives its modeled area: the site's own, never another site's."""
+    prof = active_profile(settings)
+    if prof.storm_area_label:
+        return prof.storm_area_label
+    if prof.facility is not None:
+        return f"{prof.facility.name} site ({prof.place})"
+    return f"{prof.place} site"
+
+
+def storm_area_citation(path: Path, settings: Settings) -> str:
+    """The citation on the modeled acreage: the committed geometry file and what it records."""
+    note = active_profile(settings).parcels_citation_note or (
+        "recorded ownership holding; see the file's bosc:provenance"
+    )
+    return f"{path.name} ({note})"
+
+
+def load_footprint_record(
+    settings: Settings | None = None,
+) -> SiteFootprint | DocumentaryFootprint | None:
+    """The committed footprint record as what it declares itself to be, or ``None`` if absent.
+
+    ``record_kind: documentary`` validates as :class:`DocumentaryFootprint`; anything else,
+    including a record that declares nothing, is held to the whole :class:`SiteFootprint` schema,
+    so a malformed model-ready record raises rather than being read as documentary.
+    """
     settings = settings or get_settings()
     path = _footprint_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
+    if isinstance(data, dict) and data.get("record_kind") == "documentary":
+        return DocumentaryFootprint.model_validate(data)
     return SiteFootprint.model_validate(data)
+
+
+def load_site_footprint(settings: Settings | None = None) -> SiteFootprint | None:
+    """The model-ready (permit-transcribed) footprint, or ``None`` when there is none to run on.
+
+    ``None`` covers both an uncommitted footprint and a documentary one: a recorded-ownership
+    holding with ``[open]`` development acreage is evidence, not a calibration, so callers take
+    the same full-buildout / held-out path for it as for a missing file.
+    """
+    record = load_footprint_record(settings)
+    return record if isinstance(record, SiteFootprint) else None
 
 
 def _scenario_tc_hr(impervious_fraction: float, *, settings: Settings) -> float:
@@ -190,7 +230,7 @@ def run_storm_scenario(
 
     acres = geo.parcels_total_acres(path, settings=settings)
     area = ProvenancedValue.from_document(
-        acres, "acre", citation=f"{path.name} (recorded Bistrozzi parcel footprints)"
+        acres, "acre", citation=storm_area_citation(path, settings)
     )
     hsg = _resolve_hsg(path, settings=settings, live=live)
 
@@ -243,7 +283,7 @@ def run_storm_scenario(
         )
 
     runoff = StormRunoff(
-        name="BOSC data-center campus",
+        name=storm_area_name(settings),
         area=area,
         hsg=hsg.pre_hsg,
         hsg_drainage=hsg,
@@ -413,7 +453,13 @@ def manning_full_pipe_cfs(
 
 
 def _discharge_path(settings: Settings) -> Path:
-    return settings.data_dir / "reference" / "hydrology" / "bosc-stormwater-discharge.yaml"
+    """The active site's discharge screen: flat for the reference site, ``<slug>/`` for a peer.
+
+    Un-slugged, the first peer to commit a permit-kind footprint would have written its screen
+    over the reference site's on ``watermark --site <peer> stormwater-discharge --write``.
+    """
+    flat = settings.data_dir / "reference" / "hydrology" / "bosc-stormwater-discharge.yaml"
+    return site_scoped_path(flat, settings.site, is_dir=False)
 
 
 # Extra zero-padded tail (hr) so a routed reach's lag never clips the peak off the horizon
@@ -761,7 +807,9 @@ def screen_campus_discharge(
     settings = settings or get_settings()
     footprint = load_site_footprint(settings)
     if footprint is None:
-        raise FileNotFoundError(f"site footprint not committed: {_footprint_path(settings)}")
+        path = _footprint_path(settings)
+        why = "is a documentary record" if path.is_file() else "is not committed"
+        raise FileNotFoundError(f"no model-ready site footprint: {path} {why}")
 
     prof = active_profile(settings)
     parcels = _parcels_path(settings)
@@ -930,7 +978,7 @@ def screen_campus_discharge(
         footprint_area=ProvenancedValue.from_document(
             round(acres, 1),
             "acre",
-            citation=f"{parcels.name} (recorded Bistrozzi parcel footprints)",
+            citation=storm_area_citation(parcels, settings),
         ),
         impervious_acres=footprint.impervious_acres,
         developed_acres=footprint.developed_acres,
@@ -1366,5 +1414,5 @@ def load_discharge_screen(settings: Settings | None = None) -> CampusDischargeSc
     path = _discharge_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return CampusDischargeScreen.model_validate(data)

@@ -3,19 +3,32 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { loadFeed } from "./bundle";
+import AIR_FLAG_CASES from "./study.airFlags.fixture.json";
+import FISCAL_REGISTER_CASES from "./study.fiscalRegister.fixture.json";
 import {
+  type DispersionRow,
   chapterAvailability,
   chapterNumber,
+  dispersionFlags,
+  dispersionNotRun,
+  hasDispersionRun,
   type ChapterStatus,
+  type FiscalStanding,
+  fiscalVerdict,
+  type RegisterRow,
   IMPACT_STUDY_FEED,
   type ImpactStudyFeedRow,
+  resolveStudyFacility,
   STUDY_CHAPTERS,
   STUDY_PARTS,
   statDecimals,
   studyChapter,
+  studyCoverLocalLine,
+  studyCoverSummary,
   studyChapterModel,
   studyGapLeads,
   studyHref,
+  studyPreview,
   studyStatusSummary,
   studyToc,
 } from "./study";
@@ -23,7 +36,8 @@ import {
 // The study reads the committed per-site bundles (`web/sites/<slug>/`), so these verdicts run
 // against real reference data — the three pinned fixtures already exercise data / partial /
 // gap (fort-wayne's zero-row hydrology-scenarios and unknown cooling; urbana's screening-only
-// facility), and defiance is the facility-less backdrop case. No synthetic fixtures needed.
+// facility), and defiance is the backdrop case with no campus: its one facility is a paper mill
+// (#2418), which the study does not take as its project. No synthetic fixtures needed.
 
 const statusOf = (id: string, slug: string): ChapterStatus =>
   chapterAvailability(studyChapter(id), slug).status;
@@ -59,7 +73,7 @@ describe("study registry — invariants", () => {
   it("numbers chapters continuously and builds site-rooted hrefs", () => {
     expect(chapterNumber(STUDY_CHAPTERS[0].id)).toBe(1);
     expect(chapterNumber(STUDY_CHAPTERS[STUDY_CHAPTERS.length - 1].id)).toBe(STUDY_CHAPTERS.length);
-    expect(studyHref("lima")).toBe("/network/american-sugar-creek-allen-co/study/");
+    expect(studyHref("lima")).toBe("/network/lima/study/");
     expect(studyHref("fort-wayne", "water-supply")).toBe("/network/fort-wayne/study/water-supply");
   });
 });
@@ -73,11 +87,11 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     ["heat", "data"], // the merged thermal feed
     ["groundwater", "data"], // drawdown + dewatering both on the record
     ["stormwater", "data"], // the routed reach network (reference-only today)
-    ["air", "data"],
+    ["air", "data"], // the committed dispersion run is published (stale ⇒ back to partial)
     ["labor", "data"],
     ["power", "data"], // instrument-grounded load ⇒ demand pressure renders
-    ["fiscal", "gap"], // designed gap: no abatement instrument on the record anywhere yet
-    ["balance", "data"], // every screened chapter is on the record
+    ["fiscal", "partial"], // the incentive register is on the record; the accounting is not
+    ["balance", "data"], // it synthesizes the screened chapters, and all of them stand
     ["missing", "data"],
   ] as const)("%s → %s", (id, expected) => {
     expect(statusOf(id, "lima")).toBe(expected);
@@ -88,16 +102,26 @@ describe("study verdicts — lima (reference: the data-dominant strip)", () => {
     expect(m.facilityKey).toBe("project-bosc");
     const labels = m.stats.map((s) => s.label);
     expect(labels).toContain("Worst-case consumptive draw");
-    expect(labels).toContain("Receiving low flow (7Q10)");
+    expect(labels).toContain("Drought low flow (7Q10)");
     // The draw is modeled ⇒ [inference]; the floor is cited ⇒ [verified]. Never swapped.
     expect(m.stats.find((s) => s.label.startsWith("Worst-case"))?.evidence).toBe("inference");
-    expect(m.stats.find((s) => s.label.startsWith("Receiving"))?.evidence).toBe("verified");
+    expect(m.stats.find((s) => s.label.startsWith("Drought"))?.evidence).toBe("verified");
     expect(m.caveats.join(" ")).toMatch(/worst-case/i);
     expect(m.gaps).toEqual([]); // cooling disclosed — no bracket ask
   });
 
-  it("fiscal renders as the finding even on the reference build", () => {
+  it("fiscal is partial on the reference build: the instruments, not the accounting", () => {
+    // `gap` -> `partial` when Lima's incentive register landed (an `incentive-package` row for
+    // the executed CRA agreement and the roadwork agreement). The chapter-level gap panel is
+    // composed only at `gap`, so the ask now reads from the status reason.
     const m = studyChapterModel("fiscal", "lima");
+    expect(m.status).toBe("partial");
+    expect(m.statusReasons.join(" ")).toMatch(/the accounting is not/);
+    expect(m.stats).toEqual([]);
+  });
+
+  it("fiscal still renders as the finding where no instrument exists (van-wert)", () => {
+    const m = studyChapterModel("fiscal", "van-wert");
     expect(m.status).toBe("gap");
     expect(m.gaps[0]?.missingRecord).toMatch(/abatement/);
   });
@@ -119,7 +143,9 @@ describe("study verdicts — fort-wayne (live campus, thin water record)", () =>
     ["project", "data"], // Title V permit grounds the load
     ["discharge", "partial"], // baseline burden (rsei) only — no project discharge screen
     ["heat", "gap"],
-    ["groundwater", "data"], // the drawdown screen is on the record
+    // No screen: the only census this network holds is ODNR's, and Allen County, INDIANA is not
+    // in it. This read "data" while the site borrowed Allen County, OHIO's wells by county name.
+    ["groundwater", "gap"],
     // §II·7 un-gated by #1806: fort-wayne committed its own navigated reach network (the
     // Three Rivers confluence), so the chapter reads its geometry instead of the designed
     // gap. The routed-hydrograph stays absent (geometry-grade table, no cited catchments).
@@ -151,15 +177,20 @@ describe("study verdicts — urbana (confirmed project, screening-only record)",
   it("fiscal carries the disclosed investment as a [reference]-register caveat, not a stat", () => {
     const m = studyChapterModel("fiscal", "urbana");
     // `gap` -> `partial` at #1993, which publishes Urbana's incentive register as
-    // `incentive-package`. The chapter is still gap-FIRST — no fiscal feed exists and none is
-    // fabricated — but it can no longer assert "no fiscal instrument is on the record" beside a
+    // `incentive-package`. The chapter is still gap-FIRST, but it can no longer assert "no fiscal instrument is on the record" beside a
     // records feed showing exactly that instrument. What it now says is missing is the
     // ACCOUNTING: no auditor's abatement report, no exemption ledger. Still no stat: the
     // disclosed investment stays a [reference]-register caveat.
+    //
+    // And it does not say "the incentive instruments are on the record" either: the register
+    // states `instruments_held: authorizing-act-only`. Both ordinances are on the minutes; the
+    // one agreement is the draft attached to its ordinance, and no CRA agreement exists.
     expect(m.status).toBe("partial");
-    expect(m.statusReasons.join(" ")).toMatch(/the accounting is not/);
+    expect(m.statusReasons.join(" ")).toMatch(/the acts that authorize the incentives are on the record/);
+    expect(m.statusReasons.join(" ")).toMatch(/neither is the accounting/);
     expect(m.stats).toEqual([]);
     expect(m.caveats.join(" ")).toMatch(/\$1\.0B/);
+    expect(m.caveats.join(" ")).not.toMatch(/ARE on the record/);
   });
 
   it("water-supply is a gap (zero scenario rows), never a lock", () => {
@@ -167,10 +198,70 @@ describe("study verdicts — urbana (confirmed project, screening-only record)",
   });
 });
 
-describe("study verdicts — defiance (facility-less backdrop: the study still exists)", () => {
+describe("fiscal — the sentence follows what the register holds, never the row's existence", () => {
+  // An `incentive-package` row says a register exists. Whether the EXECUTED agreement is in the
+  // corpus is a per-instrument fact the register states (`incentive_instruments[].held`), and
+  // "the incentive instruments are on the record" printed over a resolution in a board's minutes
+  // would assert a presence the record does not hold. One row per state, on committed bundles.
+  const EXECUTED = /the incentive instruments are on the record, but the accounting is not/;
+  const AUTHORIZED = /the acts that authorize the incentives are on the record, but no executed agreement is/;
+  const NOTHING = /no fiscal accounting and no incentive instrument is on the record/;
+
+  it.each([
+    ["lima", "partial", EXECUTED], // executed CRA and roadwork agreements
+    ["troy-piqua", "partial", EXECUTED], // executed TIF, school and development agreements
+    ["sidney", "partial", EXECUTED], // the older whole-document register, silent on standing
+    ["urbana", "partial", AUTHORIZED], // the older register, stating `instruments_held`
+    ["wilmington", "partial", AUTHORIZED], // signed ordinances; the agreements are proposed texts
+    ["springfield", "partial", AUTHORIZED], // signed ordinance; the agreement form is unexecuted
+    ["sandusky", "partial", AUTHORIZED], // resolutions on the trustees' minutes
+    ["bowling-green", "partial", AUTHORIZED], // the county's authorizing resolution
+    ["fort-wayne", "partial", AUTHORIZED], // adoption on the council's minutes
+    ["van-wert", "gap", NOTHING],
+    ["west-union", "gap", NOTHING],
+    ["findlay", "gap", NOTHING],
+    ["portsmouth", "gap", NOTHING],
+    ["wpafb", "gap", NOTHING],
+  ] as const)("%s → %s", (slug, status, reason) => {
+    const m = studyChapterModel("fiscal", slug);
+    expect(m.status).toBe(status);
+    expect(m.statusReasons[0]).toMatch(reason);
+  });
+
+  // The State's registers follow, in the same words as `impact_study.py` (one shared fixture).
+  it.each(FISCAL_REGISTER_CASES.cases.map((c) => [c.name, c] as const))("register: %s", (_name, c) => {
+    const got = fiscalVerdict(c.standing as FiscalStanding | null, c.rows as RegisterRow[]);
+    expect(got).toEqual({ status: c.status, reasons: c.reasons });
+  });
+
+  it("no site reads `data`: the one filed report shows $0 and no first tax year is on record", () => {
+    const m = studyChapterModel("fiscal", "springfield");
+    expect(m.status).toBe("partial");
+    expect(m.statusReasons[1]).toMatch(/\$90,671 real property tax paid and \$0 real property tax forgone/);
+    expect(m.statusReasons[1]).toMatch(/does not show that the exemption forgoes nothing$/);
+  });
+
+  it("the caveat never claims an instrument recites the operator's figure", () => {
+    // Whether an executed instrument carries the announced number is a per-instrument fact the
+    // standing gate cannot see; Troy-Piqua's register says none of its seven instruments does.
+    for (const slug of ["lima", "troy-piqua", "sidney"]) {
+      expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/as a recital/);
+    }
+  });
+
+  it("the caveat never claims the agreement the verdict said is missing", () => {
+    for (const slug of ["wilmington", "springfield", "sandusky", "bowling-green", "fort-wayne", "urbana"]) {
+      expect(studyChapterModel("fiscal", slug).caveats.join(" "), slug).not.toMatch(/ARE on the record/);
+    }
+  });
+});
+
+describe("study verdicts — defiance (a paper mill and no campus: the study still exists)", () => {
   it.each([
     ["method", "data"],
-    ["project", "gap"], // "no disclosed project" IS the front-matter finding
+    // A mill is on the record under its own permit, so "no disclosed project" (a gap) would be
+    // false. The chapter is a Watch that names the mill (#2418).
+    ["project", "na"],
     ["water-supply", "na"], // project-dependent ⇒ watch state, not a scolding gap
     ["discharge", "partial"], // the receiving water's existing burden is real content
     ["heat", "na"],
@@ -192,6 +283,57 @@ describe("study verdicts — defiance (facility-less backdrop: the study still e
     expect(m.stats.find((s) => s.label.startsWith("Campus share"))).toBeUndefined();
     expect(m.gaps).toEqual([]); // no facility ⇒ no instrument ask either
   });
+
+  it("names the mill in every Watch, and sizes nothing from it", () => {
+    expect(resolveStudyFacility("defiance")).toBeNull();
+    const { status, reasons } = chapterAvailability(studyChapter("project"), "defiance");
+    expect(status).toBe("na");
+    expect(reasons).toEqual([
+      "The facility on this site's record, First Quality Tissue Midwest, is a paper mill, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.",
+    ]);
+    for (const id of ["water-supply", "heat", "air", "fiscal"]) {
+      expect(chapterAvailability(studyChapter(id), "defiance").reasons).toEqual(reasons);
+      expect(studyChapterModel(id, "defiance").stats).toEqual([]);
+    }
+  });
+});
+
+describe("stormwater — the campus floodplain finding (#2373)", () => {
+  // Three committed cases: West Union's parcels intersect a Special Flood Hazard Area, Urbana's
+  // touch none within 50 m, and WPAFB has a facility but no committed finding at all. The
+  // composer runs through `chapterAvailability` (the TS derivation the parity gate referees).
+  it("an SFHA parcel intersection rides as a cited caveat on a baseline-only partial", () => {
+    const { status, reasons } = chapterAvailability(studyChapter("stormwater"), "west-union");
+    expect(status).toBe("partial");
+    expect(reasons).toEqual(["baseline context only — the project-side record has not been produced"]);
+    const m = studyChapterModel("stormwater", "west-union");
+    expect(m.stats).toEqual([]); // reference-register context: a caveat, never a stat
+    expect(m.caveats[0]).toMatch(
+      /recorded campus parcels intersect the FEMA Special Flood Hazard Area \(Zone /,
+    );
+    expect(m.caveats[0]).toMatch(/parcel overlay, not a building footprint/);
+    expect(m.caveats[0]).toContain("data/reference/hydrology/west-union/campus-floodzone.yaml");
+  });
+
+  it("a clean parcel screen is stated as one, never as an intersection", () => {
+    expect(statusOf("stormwater", "urbana")).toBe("partial");
+    const caveat = studyChapterModel("stormwater", "urbana").caveats[0];
+    expect(caveat).toMatch(/intersect no FEMA Special Flood Hazard Area, and none lies within 50 m/);
+    expect(caveat).toContain("data/reference/hydrology/urbana/campus-floodzone.yaml");
+  });
+
+  it("a site with no committed finding is unchanged — the designed gap, no caveat", () => {
+    const m = studyChapterModel("stormwater", "wpafb");
+    expect(m.status).toBe("gap");
+    expect(m.caveats).toEqual([]);
+  });
+
+  it("the finding never demotes a screened chapter (lima keeps its data verdict)", () => {
+    expect(statusOf("stormwater", "lima")).toBe("data");
+    expect(studyChapterModel("stormwater", "lima").caveats[0]).toContain(
+      "data/reference/hydrology/campus-floodzone.yaml",
+    );
+  });
 });
 
 describe("the curated gap→lead joins never drift off the board", () => {
@@ -211,14 +353,16 @@ describe("the curated gap→lead joins never drift off the board", () => {
     }
     // `studyGapLeads` is the thin reader of those rows (the annex's residual-asks register).
     expect(studyGapLeads("lima", "fiscal")).toEqual(["PRR-04", "GH-35"]);
-    expect(studyGapLeads("urbana", "fiscal")).toEqual([]);
+    expect(studyGapLeads("findlay", "fiscal")).toEqual([]);
   });
 
-  it("a chapter's rendered gaps carry the curated joins (lima fiscal → the withheld CBA)", () => {
-    const m = studyChapterModel("fiscal", "lima");
-    expect(m.gaps[0]?.leadIds).toEqual(["PRR-04", "GH-35"]);
+  it("a chapter's rendered gaps carry the curated joins (van-wert fiscal → the CRA agreement)", () => {
+    // Lima's fiscal chapter left `gap` when its incentive register landed, and a `partial`
+    // chapter composes no chapter-level gap panel; Van Wert's instrument does not exist yet.
+    const m = studyChapterModel("fiscal", "van-wert");
+    expect(m.gaps[0]?.leadIds).toEqual(["DEVELOPMENT-AGREEMENT"]);
     // Uncurated sites keep clean panels — never a borrowed or fuzzy-matched join.
-    const u = studyChapterModel("fiscal", "urbana");
+    const u = studyChapterModel("fiscal", "findlay");
     expect(u.gaps[0]?.leadIds ?? []).toEqual([]);
   });
 });
@@ -242,6 +386,83 @@ describe("studyToc / studyStatusSummary — the cover strip's model", () => {
     expect(lima.data).toBeGreaterThan(lima.gap); // the reference build reads data-dominant
     const defiance = studyStatusSummary("defiance");
     expect(defiance.na).toBeGreaterThan(0); // watch states, not scolding gaps
+  });
+});
+
+describe("studyCoverSummary — the cover's fallback standfirst", () => {
+  it("restates the verdicts: one line per verdict in use, every chapter named once", () => {
+    const toc = studyToc("urbana");
+    const lines = studyCoverSummary(toc);
+    const flat = toc.flatMap((p) => p.chapters);
+    // every chapter appears under exactly its own verdict — nothing added, nothing dropped
+    expect(lines.flatMap((l) => l.chapters.map((c) => c.def.id)).sort()).toEqual(
+      flat.map((c) => c.def.id).sort(),
+    );
+    for (const line of lines) {
+      expect(line.chapters.length).toBeGreaterThan(0);
+      for (const ch of line.chapters) expect(ch.status).toBe(line.status);
+      expect(line.text).toContain(String(line.chapters.length));
+    }
+    expect(new Set(lines.map((l) => l.status)).size).toBe(lines.length);
+  });
+
+  it("omits a verdict no chapter carries", () => {
+    const lines = studyCoverSummary(studyToc("defiance"));
+    const used = new Set(studyToc("defiance").flatMap((p) => p.chapters.map((c) => c.status)));
+    expect(lines.map((l) => l.status).sort()).toEqual([...used].sort());
+  });
+});
+
+describe("studyCoverLocalLine — the cover's line on local assessments", () => {
+  it("lists exactly the modules the contents list, and nothing for a site with none", () => {
+    const toc = studyToc("lima");
+    const line = studyCoverLocalLine(toc);
+    expect(line?.modules).toEqual(toc.flatMap((p) => p.chapters.flatMap((c) => c.modules)));
+    expect(line?.modules.map((m) => m.id)).toEqual(["reservoir-drawdown"]);
+    expect(line?.text).toContain("1 assessment applies");
+    // silence, never "none apply here"
+    expect(studyCoverLocalLine(studyToc("findlay"))).toBeNull();
+  });
+});
+
+describe("studyPreview — a not-yet-promoted site's study, from the shipped rows only", () => {
+  it("reads defiance's shipped verdicts: the same counts the cover would show", () => {
+    const preview = studyPreview("defiance");
+    expect(preview).not.toBeNull();
+    expect(preview?.summary).toEqual(studyStatusSummary("defiance"));
+    expect(preview?.toc.flatMap((p) => p.chapters)).toHaveLength(STUDY_CHAPTERS.length);
+    expect(preview?.hasFacility).toBe(false);
+    // Not a campus, and not nothing: the landing page names what is on the record.
+    expect(preview?.otherFacility).toEqual({
+      name: "First Quality Tissue Midwest",
+      label: "a paper mill",
+    });
+    expect(studyPreview("wpafb")?.otherFacility ?? null).toBeNull();
+  });
+
+  it("agrees with the shipped feed chapter by chapter, for every non-selectable bundle", () => {
+    for (const slug of ["defiance", "toledo", "west-union", "fremont", "youngstown"]) {
+      const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+      const chapters = studyPreview(slug)?.toc.flatMap((p) => p.chapters) ?? [];
+      expect(chapters.length, slug).toBe(STUDY_CHAPTERS.length);
+      for (const ch of chapters) {
+        const shipped = rows.filter((r) => r.chapter === ch.def.id).map((r) => r.model.status);
+        expect(shipped, `${slug}/${ch.def.id}`).toContain(ch.status);
+      }
+    }
+  });
+
+  it("carries reasons in reader wording — no tracker reference reaches the landing page", () => {
+    for (const slug of ["defiance", "west-union", "piketon", "youngstown"]) {
+      for (const ch of studyPreview(slug)?.toc.flatMap((p) => p.chapters) ?? []) {
+        for (const reason of ch.reasons) expect(reason, `${slug}/${ch.def.id}`).not.toMatch(/#\d{2,4}\b/);
+      }
+    }
+  });
+
+  it("is null for a registered site with no bundle — nothing shipped, nothing shown", () => {
+    expect(studyPreview("newark")).toBeNull();
+    expect(studyPreview("no-such-site")).toBeNull();
   });
 });
 
@@ -317,6 +538,12 @@ describe("the impact-study feed seam — a shipped feed is preferred wholesale",
     expect(m.statusReasons).toEqual(["from the shipped feed"]);
     expect(m.status).toBe("data");
   });
+
+  it("voids the preview when a chapter has no shipped row — it never composes one", () => {
+    // This bundle ships ONE chapter. `studyToc` would compose the other fourteen; a preview,
+    // which no parity gate covers, shows nothing instead.
+    expect(studyPreview("seamtest")).toBeNull();
+  });
 });
 
 describe("statDecimals — one decimal at or above 1, two significant figures below (#1995/#1267)", () => {
@@ -354,5 +581,82 @@ describe("statDecimals — one decimal at or above 1, two significant figures be
     expect(statDecimals(0.0146)).toBe(3);
     expect(statDecimals(-0.0146)).toBe(3);
     expect(statDecimals(0.00061)).toBe(5);
+  });
+});
+
+describe("the air chapter is `data` only on a dispersion run", () => {
+  const NOT_RUN = "the dispersion engine has not been run — no concentration is published";
+
+  it("a row is a run only when it is available and holds a screen", () => {
+    expect(hasDispersionRun([])).toBe(false);
+    expect(hasDispersionRun([{ available: false, screens: [] }])).toBe(false);
+    expect(hasDispersionRun([{ available: true, screens: [] }])).toBe(false);
+    expect(hasDispersionRun([{ available: false, screens: [{}] }])).toBe(false);
+    expect(
+      hasDispersionRun([
+        { available: false, screens: [] },
+        { available: true, screens: [{}] },
+      ]),
+    ).toBe(true);
+  });
+
+  // Both sites carry a committed run. The chapter follows the feed, whichever state it is in:
+  // a run that goes stale (a permit correction made on a machine with no engine) empties the
+  // screens, and the chapter must then say why it is partial.
+  it.each(["lima", "portsmouth"])("%s is `data` exactly while its committed run is published", (slug) => {
+    const ran = hasDispersionRun(loadFeed<DispersionRow[]>("air-dispersion", slug));
+    const m = studyChapterModel("air", slug);
+    expect(m.status).toBe(ran ? "data" : "partial");
+    // A published run leaves nothing to explain; an unpublished one names what IS on the record.
+    expect(dispersionNotRun(slug)).toEqual(
+      ran
+        ? []
+        : [
+            `the permit-basis emissions inventory and the dispersion model deck are on the record, but ${NOT_RUN}`,
+          ],
+    );
+    expect(m.statusReasons).toEqual(dispersionNotRun(slug));
+  });
+
+  // The rule is written twice (here and in `impact_study.py` `dispersion_flags`); this fixture
+  // is the referee, read by both suites. Its one-stale-one-current case is the one no committed
+  // bundle holds: a current CO run must not leave the chapter `data` while NOx is withheld.
+  it.each(AIR_FLAG_CASES.cases)("air flags: $name", ({ rows, has_inventory, flags }) => {
+    expect(dispersionFlags(rows as DispersionRow[], has_inventory)).toEqual(flags);
+  });
+
+  it("one stale pollutant makes the chapter partial and names it", () => {
+    const mixed = AIR_FLAG_CASES.cases.find((c) => c.name === "NOx stale, CO current");
+    const flags = dispersionFlags(mixed?.rows as DispersionRow[], true);
+    expect(flags).not.toEqual([]);
+    expect(flags[0]).toContain("the NOx run is stale");
+    expect(hasDispersionRun(mixed?.rows as DispersionRow[])).toBe(true); // which is why "any row" was wrong
+  });
+
+  it("a site with no dispersion feed names the deck alone if asked, and stays a gap", () => {
+    expect(dispersionNotRun("sandusky")).toEqual([
+      `the dispersion model deck is on the record, but ${NOT_RUN}`,
+    ]);
+    expect(studyChapterModel("air", "sandusky").status).toBe("gap"); // the probe is never reached
+  });
+});
+
+describe("the air gap says which record is held (#1998)", () => {
+  const FINAL = "the final air permit naming the generator fleet is already on the record.";
+  const DRAFT = "a DRAFT air permit naming the generator fleet is already on the record";
+  const NOTHING = "an air-permit application for this project's backup generators — none is on the record.";
+
+  // Portsmouth left this list when its permit was wired: its chapter is `partial` (above), not a gap.
+  it.each([
+    ["sandusky", FINAL],
+    ["fort-wayne", FINAL], // IDEM Title V, not Ohio EPA
+    ["springfield", FINAL],
+    ["sidney", DRAFT],
+    ["bowling-green", NOTHING], // the issued permit on record is another emitter's
+    ["findlay", NOTHING],
+  ])("%s", (slug, expected) => {
+    const m = studyChapterModel("air", slug);
+    expect(m.status).toBe("gap");
+    expect(m.gaps[0]?.missingRecord).toContain(expected);
   });
 });

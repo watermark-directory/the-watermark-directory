@@ -1,0 +1,108 @@
+doc_id: 200100031912-5a4b798b
+source_path: data/documents/recorder/youngstown/200100031912/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/200100031912/p1_00.png
+- data/documents/recorder/youngstown/200100031912/p1_10.png
+- data/documents/recorder/youngstown/200100031912/p1_01.png
+- data/documents/recorder/youngstown/200100031912/p1_11.png
+- data/documents/recorder/youngstown/200100031912/p2_00.png
+- data/documents/recorder/youngstown/200100031912/p2_10.png
+- data/documents/recorder/youngstown/200100031912/p2_01.png
+- data/documents/recorder/youngstown/200100031912/p2_11.png
+- data/documents/recorder/youngstown/200100031912/p3_00.png
+- data/documents/recorder/youngstown/200100031912/p3_10.png
+- data/documents/recorder/youngstown/200100031912/p3_01.png
+- data/documents/recorder/youngstown/200100031912/p3_11.png
+- data/documents/recorder/youngstown/200100031912/p4_00.png
+- data/documents/recorder/youngstown/200100031912/p4_10.png
+- data/documents/recorder/youngstown/200100031912/p4_01.png
+- data/documents/recorder/youngstown/200100031912/p4_11.png
+- data/documents/recorder/youngstown/200100031912/p5_00.png
+- data/documents/recorder/youngstown/200100031912/p5_10.png
+- data/documents/recorder/youngstown/200100031912/p5_01.png
+- data/documents/recorder/youngstown/200100031912/p5_11.png
+- data/documents/recorder/youngstown/200100031912/p6_00.png
+- data/documents/recorder/youngstown/200100031912/p6_10.png
+- data/documents/recorder/youngstown/200100031912/p6_01.png
+- data/documents/recorder/youngstown/200100031912/p6_11.png
+- data/documents/recorder/youngstown/200100031912/p7_00.png
+- data/documents/recorder/youngstown/200100031912/p7_10.png
+- data/documents/recorder/youngstown/200100031912/p7_01.png
+- data/documents/recorder/youngstown/200100031912/p7_11.png
+- data/documents/recorder/youngstown/200100031912/p8_00.png
+- data/documents/recorder/youngstown/200100031912/p8_10.png
+- data/documents/recorder/youngstown/200100031912/p8_01.png
+- data/documents/recorder/youngstown/200100031912/p8_11.png
+- data/documents/recorder/youngstown/200100031912/p9_00.png
+- data/documents/recorder/youngstown/200100031912/p9_10.png
+- data/documents/recorder/youngstown/200100031912/p9_01.png
+- data/documents/recorder/youngstown/200100031912/p9_11.png
+- data/documents/recorder/youngstown/200100031912/p10_00.png
+- data/documents/recorder/youngstown/200100031912/p10_10.png
+- data/documents/recorder/youngstown/200100031912/p10_01.png
+- data/documents/recorder/youngstown/200100031912/p10_11.png
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+dpi: 200
+source_text_excerpt: ''
+read_method: 'Read from the Recorder''s page images: each page''s four tiles were stitched and read page by page, with
+  a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against
+  the page image. No vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer
+    does not state it.'
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields
+    as a conveyance. The parties are in the role fields below.'
+  - The same two individuals signed for both parties (see `signers`). The instrument does not say how they held office
+    in both companies; that Steel Forming Inc. was then a Parker-Hannifin affiliate is an inference from the signatures,
+    not a statement of the record.
+  instrument_type: Easement Agreement for Utilities (Electricity Lines)
+  instrument_no: '200100031912'
+  recording_date: '2001-08-24'
+  grantors: []
+  grantees: []
+  consideration: 10
+  parcel_ids: []
+  county: Mahoning
+  easement_grantor: Parker-Hannifin Corporation and Steel Forming Inc.
+  easement_grantee: each other (reciprocal)
+  parties_as_described: Parker-Hannifin Corporation, an Ohio corporation; Steel Forming Inc., a California corporation.
+  dated: '2001-08-21'
+  legal_description: 'Easement area (Exhibit C): a fifty-foot-wide strip of 89,466.80 square feet, on Lots 14942 and
+    14943. Exhibit A: Lot 14943 (16.9674 acres, "SFI''s Property"). Exhibit B: Lot 14942 (9.8079 acres, "Parker''s Property").'
+  purpose: Reciprocal, perpetual, non-exclusive easements for the electric supply lines, poles, cables and equipment
+    that each party's property carries for the other, up to each line's "Distribution Point" (where it begins to serve
+    only the granting party's property).
+  term: Perpetual, runs with the land.
+  signers: Signed for Parker-Hannifin Corporation by Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant
+    Secretary, and for Steel Forming Inc. by the same Michael J. Hiemstra, Vice President, and Thomas L. Meyer, Assistant
+    Secretary. Both acknowledgments were taken on August 21, 2001 in Cuyahoga County by James M. Donchess, Notary Public.
+  recording: Recorded 08-24-2001 at 3:12 pm (Recorder index row), OR Book 5142, pages 1229-1238.
+  note: 'One of six easement agreements recorded with deed 200100031908, the same afternoon. In 2001 the two lots shared
+    electric supply lines; this is the instrument that governs them. No lease is named or attached. Read from the Recorder''s
+    page images: each page''s four tiles were stitched and read page by page, with a local tesseract OCR pass used only
+    as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call.
+    The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'

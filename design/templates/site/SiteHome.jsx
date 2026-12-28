@@ -97,7 +97,7 @@ function SiteHome({ onOpenRecord }) {
       {/* provenance footer */}
       <div style={{ padding: "14px 44px", background: "var(--bone-sunk)", borderTop: "1px solid var(--line-faint)", display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 700, color: "var(--forest)", background: "var(--forest-tint)", padding: "3px 11px" }}><span style={{ width: 6, height: 6, background: "var(--forest)" }} />provenance-first</span>
-        <div style={{ fontSize: 13, color: "var(--ink-muted)", lineHeight: 1.5 }}><b style={{ color: "#3a4036" }}>Pre-launch.</b> Assembled from public records the developer didn't write. Sourced figures carry citations; open leads stay labeled as inference until corroborated. Nothing here is a verdict — verify every figure against its cited source.</div>
+        <div style={{ fontSize: 13, color: "var(--ink-muted)", lineHeight: 1.5 }}><b style={{ color: "#3a4036" }}>Still being added to.</b> Gathered from public records and published sources, including the developer's own filings. Sourced figures carry citations; open leads stay labeled as inference until corroborated. Nothing here is a verdict — verify every figure against its cited source.</div>
       </div>
     </div>
   );

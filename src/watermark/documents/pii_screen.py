@@ -44,6 +44,7 @@ from typing import Any, Literal
 import yaml
 
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -63,6 +64,8 @@ OcrImage = Callable[[Path], str]
 _MIN_READABLE_CHARS = 20
 
 _IMAGE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp"})
+# Captured data and scripts: already text, with no document structure for `office` to unwrap.
+_PLAIN_TEXT_SUFFIXES = frozenset({".json", ".js", ".vtt", ".csv", ".xml"})
 _LEGACY_SUFFIXES = frozenset({".doc", ".dot", ".xls", ".rtf"})
 
 
@@ -296,7 +299,8 @@ def screen_file(
     """Screen one source file for citizen PII.
 
     PDFs are read page by page from the text layer, with OCR for any page whose layer is empty or
-    broken. Office/HTML/text formats use :mod:`watermark.documents.office`; legacy binaries their
+    broken. Office/HTML/text formats use :mod:`watermark.documents.office`; captured data and
+    scripts (``.json``, ``.js``, ``.vtt``, …) are read as they are; legacy binaries use their
     committed text sidecar; images are OCR'd. Anything else (audio, video, archives) is
     ``unreadable`` — withheld until a person screens it.
     """
@@ -308,6 +312,9 @@ def screen_file(
     if suffix in NATIVE_TEXT_SUFFIXES:
         text, method = read_native_text(path, suffix=suffix)
         return _outcome_from_pages([text], f"native-{method}")
+    if suffix in _PLAIN_TEXT_SUFFIXES:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        return _outcome_from_pages([text], "plain-text")
     if suffix in _LEGACY_SUFFIXES:
         sidecar = _sidecar_text(path, documents_dir) if documents_dir is not None else None
         if sidecar is None:
@@ -404,7 +411,7 @@ def ledger_path(data_dir: Path) -> Path:
 def load_raw(path: Path) -> dict[str, Any]:
     if not path.is_file():
         return {}
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     return data if isinstance(data, dict) else {}
 
 

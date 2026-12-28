@@ -18,7 +18,6 @@ if TYPE_CHECKING:
     from watermark.sites import CorpusScope
 
 _MAX_CHUNK_CHARS = 4_000
-_CORPUS_HOME = "lima"
 
 
 def _chunk_id(*parts: str) -> str:
@@ -264,12 +263,12 @@ def _corpus_scope(site: str) -> CorpusScope:
     falls back to that same default (``(slug,)``, or whole-tree for the corpus home) so the
     iterator never raises on an ad-hoc ``watermark index --site`` value.
     """
-    from watermark.sites import SITES, CorpusScope, effective_corpus_scope
+    from watermark.sites import SITES, CorpusScope, effective_corpus_scope, is_reference_site
 
     profile = SITES.get(site)
     if profile is not None:
         return effective_corpus_scope(profile)
-    return CorpusScope(include=None) if site == _CORPUS_HOME else CorpusScope(include=(site,))
+    return CorpusScope(include=None) if is_reference_site(site) else CorpusScope(include=(site,))
 
 
 def iter_extracted_chunks(extracted_dir: Path, *, site: str) -> Iterator[Chunk]:

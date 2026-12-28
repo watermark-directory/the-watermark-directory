@@ -3,9 +3,7 @@ import { hasInteractive, INTERACTIVE_REPORTS, reportUrl } from "./reports";
 
 describe("reports registry (#584)", () => {
   it("reportUrl builds the companion path for the given site (not Lima-pinned)", () => {
-    expect(reportUrl("the-economic-ledger", "lima")).toBe(
-      "/network/american-sugar-creek-allen-co/reports/the-economic-ledger",
-    );
+    expect(reportUrl("the-economic-ledger", "lima")).toBe("/network/lima/reports/the-economic-ledger");
     expect(reportUrl("the-economic-ledger", "fort-wayne")).toBe(
       "/network/fort-wayne/reports/the-economic-ledger",
     );

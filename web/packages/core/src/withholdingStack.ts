@@ -2,7 +2,7 @@
  * The withholding stack (#224) — Project BOSC's layered records-withholding
  * architecture, the Opacity chapter's spine. Grounded layer-for-layer in
  * `data/extracted/legal/prr-mandamus/records-withholding-map.yaml` (`the_stack[]`):
- * seven lawful-looking layers along the records lifecycle, each with its operative
+ * seven layers along the records lifecycle, each with its operative
  * clause and the committed document it lives in.
  *
  * Discipline (held from the source): every clause / statute is `[verified]` from a
@@ -109,25 +109,25 @@ export const WITHHOLDING_STACK: WithholdingLayer[] = [
 
 /** The thesis (argument), kept explicit — the layers are document; the “system” is the read. */
 export const STACK_THESIS =
-  "No single refusal hides this deal. Each layer is individually lawful-looking; read together along the records lifecycle, they keep the deal's substance non-public. Calling the whole an engineered system is argument — every clause below is [verified] from a committed document; the characterization is the read.";
+  "No single refusal accounts for what is missing. Each layer rests on its own clause, statute, or gap in what was produced; read together along the records lifecycle, they keep parts of the deal non-public. Calling the whole an engineered system is argument — every clause below is [verified] from a committed document; the characterization is the read.";
 
 /** The close — the mandamus spine + the Select-Committee through-line (links are
  *  curated to legal pages that the build resolves; check-links guards them). */
 export const STACK_CLOSE = {
   lead: "This is the spine of the records case: the County did not merely decline one request — it agreed in advance to notify and minimize (NDA §6, RDA §9.13), indemnified its own withholding (CRA §22), deliberated in closed session (G)(8), and produced the deciding records blank or not at all — all behind the R.C. 4582.58 shield.",
-  tail: "It is why the same record went to the Ohio Select Committee on Data Centers — where the case against the very confidentiality regime behind layer 6, R.C. 9.66(D), is made on the record: communities asked to subsidize a developer the public is not allowed to name.",
+  tail: "It is why the same record went to the Ohio Select Committee on Data Centers — where the case against the very confidentiality regime behind layer 6, R.C. 9.66(D), is made on the record: communities asked to subsidize a developer before its name is public. Here the county voted the abatement in July 2025, and Google was publicly named in March 2026.",
   links: [
     {
       label: "the full withholding map",
-      href: withSite("/site/legal/withholding-map"),
+      href: withSite("/record/legal/withholding-map"),
     },
     {
       label: "the mandamus production analysis",
-      href: withSite("/site/legal/prr-production"),
+      href: withSite("/record/legal/prr-production"),
     },
     {
       label: "the Select-Committee testimony",
-      href: withSite("/site/legal/written-testimony"),
+      href: withSite("/record/legal/written-testimony"),
     },
   ],
 };

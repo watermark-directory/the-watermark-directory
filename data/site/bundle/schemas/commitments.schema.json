@@ -1,0 +1,412 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "commitments feed",
+  "type": "array",
+  "items": {
+    "additionalProperties": false,
+    "description": "One promise from a site's commitments ledger, and how it stands against later records.\n\n``kind`` separates a ``commitment`` (a term read on an instrument's page, always\n``verified``) from a ``claim`` (a party's own account, never ``verified``).\n``instrument_held`` says what the record holds of that instrument (an executed copy, an\nunexecuted form, a bill as introduced): a commitment read off an unsigned form is a term of\nthe form. ``standing`` is the comparison's, not the promise's. The three ``*_matches`` flags\nare null on an ``open`` row and stated on every other. Nothing here says a covenant was kept\nor broken.",
+    "properties": {
+      "id": {
+        "title": "Id",
+        "type": "string"
+      },
+      "kind": {
+        "enum": [
+          "commitment",
+          "claim"
+        ],
+        "title": "Kind",
+        "type": "string"
+      },
+      "party": {
+        "title": "Party",
+        "type": "string"
+      },
+      "owed_to": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Owed To"
+      },
+      "promise": {
+        "title": "Promise",
+        "type": "string"
+      },
+      "quantity": {
+        "anyOf": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Quantity"
+      },
+      "unit": {
+        "title": "Unit",
+        "type": "string"
+      },
+      "place": {
+        "title": "Place",
+        "type": "string"
+      },
+      "period": {
+        "$ref": "#/$defs/CommitmentPeriod"
+      },
+      "evidence": {
+        "enum": [
+          "verified",
+          "reference",
+          "inference",
+          "open"
+        ],
+        "title": "Evidence",
+        "type": "string"
+      },
+      "instrument": {
+        "title": "Instrument",
+        "type": "string"
+      },
+      "instrument_kind": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Instrument Kind"
+      },
+      "instrument_held": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Instrument Held"
+      },
+      "instrument_held_note": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Instrument Held Note"
+      },
+      "source": {
+        "title": "Source",
+        "type": "string"
+      },
+      "page": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Page"
+      },
+      "standing": {
+        "enum": [
+          "matched",
+          "inference",
+          "open"
+        ],
+        "title": "Standing",
+        "type": "string"
+      },
+      "unit_matches": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Unit Matches"
+      },
+      "geography_matches": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Geography Matches"
+      },
+      "period_matches": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Period Matches"
+      },
+      "basis": {
+        "title": "Basis",
+        "type": "string"
+      },
+      "holder": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Holder"
+      },
+      "records": {
+        "items": {
+          "$ref": "#/$defs/CommitmentRecord"
+        },
+        "title": "Records",
+        "type": "array"
+      },
+      "note": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Note"
+      },
+      "as_of": {
+        "title": "As Of",
+        "type": "string"
+      },
+      "ledger": {
+        "title": "Ledger",
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "kind",
+      "party",
+      "promise",
+      "unit",
+      "place",
+      "period",
+      "evidence",
+      "instrument",
+      "source",
+      "standing",
+      "basis",
+      "as_of",
+      "ledger"
+    ],
+    "title": "CommitmentItem",
+    "type": "object"
+  },
+  "$defs": {
+    "CommitmentPeriod": {
+      "additionalProperties": false,
+      "description": "The period a promise covers. ``text`` is the instrument's wording; a date is set only\nwhere the instrument prints one.",
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "due": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Due"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "recurs": {
+          "default": "once",
+          "enum": [
+            "once",
+            "annual"
+          ],
+          "title": "Recurs",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "CommitmentPeriod",
+      "type": "object"
+    },
+    "CommitmentRecord": {
+      "additionalProperties": false,
+      "description": "One later record joined to a promise. ``quantity`` is a number the source prints and\n``value`` a reading that is not a number; a list of names carries neither a count nor a\nfigure, and no reader may supply one.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "what": {
+          "title": "What",
+          "type": "string"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "period": {
+          "title": "Period",
+          "type": "string"
+        },
+        "evidence": {
+          "enum": [
+            "verified",
+            "reference",
+            "inference",
+            "open"
+          ],
+          "title": "Evidence",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "page": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page"
+        },
+        "vintage": {
+          "title": "Vintage",
+          "type": "string"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "id",
+        "what",
+        "period",
+        "evidence",
+        "source",
+        "vintage"
+      ],
+      "title": "CommitmentRecord",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+id: bowling-green-incentive-instruments
+title: Bowling Green — Meta Project Accordion incentive instruments (the register)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    A register over two instruments this corpus already holds: the Wood County Commissioners'
+    journal carrying Resolution 23-01249 (2023-09-28) and the Middleton Township minutes of
+    2023-09-20 (data/documents/bowling-green/{commissioners,middleton-township}/filename-map.yaml).
+    The register quotes their reviewed extractions and re-keys nothing. No new source was fetched
+    for this site: the executed CRA agreement and the three school compensation agreements are
+    not published.
+license: Public record (Ohio county commissioners' journal; township trustees' minutes)
+access_tier: public
+site_scope: site:bowling-green
+storage:
+- relpath: extracted/bowling-green/incentive-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- incentive-package
+- cra
+- tax-abatement
+- school-compensation
+- project-accordion
+- liames
+- wood-county
+- bowling-green
+notes: >-
+  The per-site register the impact study's fiscal chapter reads. Deliberately thin: the one
+  instrument on the record, a 75% / 15-year CRA agreement with Liames LLC, is held only as the
+  resolution that authorized it. The agreement, the area boundary and the three school
+  compensation agreements are open, each with its custodian named. Regenerate by re-reading the
+  cited extractions; nothing here is machine-derived.

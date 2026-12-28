@@ -38,11 +38,12 @@ from pathlib import Path
 
 from watermark.catalog import CatalogEntry
 from watermark.config import Settings
+from watermark.sites import REFERENCE_SITE
 
 # The reference build keeps its reference/extracted files un-slugged, so an entry's un-templated
 # storage IS that site's copy; every other site's lives under its `{site}` expansion. A storage
 # convention, not a site-axis exception — see `watermark.sites.is_reference_site`.
-REFERENCE_LAYOUT_SITE = "lima"
+REFERENCE_LAYOUT_SITE = REFERENCE_SITE
 
 
 def _resolved(entry: CatalogEntry, slug: str) -> list[tuple[str, bool]]:

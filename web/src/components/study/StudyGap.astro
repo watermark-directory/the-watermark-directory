@@ -7,6 +7,7 @@
  * chapter's content. Only the `[open]` pill spends evidence color.
  */
 import type { StudyGapFinding } from "@watermark/core/study";
+import { leadPart } from "@watermark/core/readerParts";
 import { withSite } from "@watermark/core/site";
 import EvidenceTag from "../EvidenceTag.astro";
 
@@ -31,7 +32,7 @@ const { gap } = Astro.props as Props;
       // and the board present one ask, never a duplicate.
       (gap.leadIds ?? []).map((id) => (
         <a class="studygap-lead" href={withSite(`/leads#${id}`)}>
-          Tracked as <span class="studygap-leadid">{id}</span> →
+          Open lead: {leadPart(id)?.text ?? "see the leads board"} →
         </a>
       ))
     }
@@ -52,7 +53,7 @@ const { gap } = Astro.props as Props;
   }
   .studygap-eyebrow {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -60,7 +61,7 @@ const { gap } = Astro.props as Props;
     margin-bottom: 10px;
   }
   .studygap-req {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     font-weight: 700;
     line-height: 1.45;
     letter-spacing: -0.15px;
@@ -74,7 +75,7 @@ const { gap } = Astro.props as Props;
   }
   .studygap-producer {
     font-family: var(--bosc-mono);
-    font-size: 0.74rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.5;
     color: var(--bosc-faint);
     margin: 0.6rem 0 0;
@@ -86,7 +87,7 @@ const { gap } = Astro.props as Props;
     margin-top: 14px;
   }
   .studygap-submit {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 700;
     color: var(--bosc-bg);
     background: var(--bosc-ink);
@@ -98,7 +99,7 @@ const { gap } = Astro.props as Props;
   }
   .studygap-lead {
     align-self: center;
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 600;
     color: var(--bosc-forest);
     text-decoration: none;
@@ -106,13 +107,9 @@ const { gap } = Astro.props as Props;
   .studygap-lead:hover {
     text-decoration: underline;
   }
-  .studygap-leadid {
-    font-family: var(--bosc-mono);
-    font-size: 0.72rem;
-  }
   .studygap-inventory {
     align-self: center;
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 600;
     color: var(--bosc-muted);
     text-decoration: none;

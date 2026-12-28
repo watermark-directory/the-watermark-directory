@@ -18,7 +18,16 @@
 import type { EconOwnership, EconSector, EconTrendPoint, ProvenancedValue } from "./feeds";
 
 /** An employment-carrying row — the shape a private sector and a government slice share. */
-export type EmploymentRow = Pick<EconSector | EconOwnership, "annual_avg_employment">;
+export type EmploymentRow = Pick<EconSector | EconOwnership, "annual_avg_employment" | "suppressed">;
+
+/** What a withheld QCEW cell reads as. Never "0" and never a bare "—", which reads as "no data
+ *  collected": BLS measured it and declined to publish it to protect an employer. */
+export const NOT_DISCLOSED = "not disclosed";
+
+/** Whether BLS withheld this row's employment, pay and LQ (QCEW `disclosure_code = N`). */
+export function isSuppressed(row: Pick<EmploymentRow, "suppressed">): boolean {
+  return row.suppressed === true;
+}
 
 /**
  * Rank rows by employment, largest first. Rows whose employment is **absent** sort last, in their

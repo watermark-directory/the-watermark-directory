@@ -21,9 +21,12 @@ action:
   - The permit names the Southwest District Office as the responsible DSW district, while air-program
     jurisdiction for Shelby County is Northwest District Office — the two programs split districts for
     the same county, which matters when searching for the still-open air PTI.
-  - 'Ohio EPA staff on this permit (Brandon Oyer, transmitting; Tony Nosko P.E., PTI Unit) are recorded
-    in `note`, NOT in contact_name: the contact fields feed applicant-representation edges in the entity
-    graph, and a regulator is not the applicant''s representative.'
+  - 'Ohio EPA staff on this permit (Tony Nosko P.E., PTI Unit) are recorded in `note`, NOT in contact_name:
+    the contact fields feed applicant-representation edges in the entity graph, and a regulator is not the
+    applicant''s representative. CORRECTED 2026-12-18: Brandon Oyer, read here until then as the Ohio EPA
+    staff member transmitting the permit, is the plan SUBMITTER. "Plans Received on 5/22/2026 From:
+    Brandon Oyer" names who sent the plans, and the application package (eDoc 4158414, p. 17) is signed
+    "Applicant Name: Brandon Oyer". His affiliation is [open]; see 4158414.epa.yaml.'
   - 'Applicant address variance, recorded as printed on each document: this PTI prints ''1812 Boren Ave,
     Seattle, WA 98101'' for Amazon Data Services, Inc., while the stormwater NOI, the coverage approval
     and the 401 application all print ''410 Terry Ave N, Seattle, WA 98109'' for the same company, and
@@ -52,5 +55,6 @@ action:
     sewer on the City of Sidney — which the Development Agreement independently provides for at §3.7.2
     on dedication and acceptance. Appealable to the Environmental Review Appeals Commission within 30
     days under R.C. 3745.04. The 20 MB approved plan set (eDoc 4158406) and the application package (eDoc
-    4158414) are on the same permit and are deliberately not in the corpus. Ohio EPA staff of record:
-    Brandon Oyer (transmittal) and Tony Nosko, P.E., PTI Unit. The permit names no applicant-side contact.'
+    4158414) are on the same permit; both have since been read (4158406.plan.yaml, 4158414.epa.yaml).
+    Ohio EPA staff of record: Tony Nosko, P.E., PTI Unit. Plans were submitted by Brandon Oyer, the
+    application''s signer (not Ohio EPA staff, as this note read until 2026-12-18).'

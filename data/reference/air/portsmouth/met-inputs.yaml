@@ -1,0 +1,71 @@
+# The modelling inputs to portsmouth's AERMET meteorology that no NOAA observation supplies.
+# Hand-authored and reviewed: every value carries its citation or its basis. Read by
+# `watermark --site portsmouth air met`, which takes no options of its own.
+site: portsmouth
+year: 2023
+tower:
+  latitude: 38.36531
+  longitude: -82.5548
+  datum: NAD83
+  citation: >-
+    NCEI HOMR station record for WBAN 03860, location from 1996-09-01 ("ASOS CM", WGS84; the
+    record's remark says the ASOS box is designated the centroid of the station); the NWS "ASOS Sites by
+    Equipment" list (sheet "DCP LatLong": 38.365312, -82.5548) agrees. It is the sensor
+    group's position, not the anemometer mast's, and is entered as NAD83, which differs from
+    WGS84 by about a metre
+anemometer:
+  height_m: 7.92
+  citation: >-
+    26 ft: AERMET 26135's own ASOS table (mod_surface.f90, KHTS: 26.00 ft / 7.92 m), which
+    AERMET checks NWS_HGT against (W71); the NWS "ASOS Sites by Equipment" list of 2025-03-18
+    (sheet "Wind Tower Height") agrees
+ifw:
+  commissioned: 2007-01-26
+  citation: >-
+    NWS "Ice Free Wind Installation Dates for NWS and FAA owned ASOS sites" (IFW_stat.pdf, data
+    as of 2009-10-27): HTS HUNTINGTON WV 1/26/2007; NCEI HOMR shows the same change of sensor
+surface_characteristics:
+  method: aersurface-at-met-tower
+  standing: '[derived]'
+  decided: 'project owner, 2026-12-23: option A of docs/AERMOD.md'
+  nlcd_year: 2021
+  nlcd_archive: https://gaftp.epa.gov/Air/aqmg/nlcd/2011-2021_2021ed/2021/2021_R03_DC-DE-MD-PA-VA-WV.zip
+  roughness_radius_km: 1.0
+  sectors: 12
+  temporal: MONTHLY
+  airport: true
+  airport_basis: >-
+    the tower stands on the airfield of Huntington Tri-State Airport, so developed land within
+    1 km is read as runway and apron rather than buildings; applied to every sector, not
+    sector by sector - an assumption
+  moisture: DRY
+  moisture_basis: >-
+    2023 precipitation for Wayne County WV was 38.86 in, below the 30th percentile (44.64 in)
+    of 1991-2020, which the AERSURFACE User's Guide (EPA-454/B-26-007, 3.2.8) classes as DRY;
+    NOAA NCEI Climate at a Glance county series WV-099. Classed on the annual total, where the
+    guide recommends seasonal or monthly
+  snow: false
+  snow_basis: >-
+    no winter month of 2023 had snow on the ground more than half the time (the User's Guide's
+    criterion, 3.2.8): days with snow depth of 1 in or more at Huntington Tri-State Airport
+    (USW00003860) were 0 / 0 / 0 for Jan / Feb / Dec 2023 (ACIS)
+  arid: false
+  arid_basis: the Ohio valley at Huntington is not an arid region
+  seasons_basis: >-
+    winter Dec-Feb, spring Mar-May, summer Jun-Aug, autumn Sep-Nov (User's Guide Table 3-2).
+    No West Virginia DEP or Ohio EPA assignment was found
+aermet:
+  adj_ustar: true
+  adj_ustar_basis: >-
+    EPA's regulatory option for the stable boundary layer since AERMET 16216 and the 2017
+    revision of Appendix W; it addresses over-prediction for low-level releases in light winds
+  one_minute_winds: true
+  thresh_1min_m_s: 0.5
+  one_minute_basis: >-
+    Appendix W 8.4.2(a): 1-minute ASOS winds "should be used, in most cases"; 0.5 m/s is the
+    threshold EPA recommends for them (AERMINUTE User's Guide; EPA memo of 2013-03-08)
+notes:
+- >-
+  Huntington surface data with Wilmington mixing heights is also Ohio EPA's default
+  meteorology for Scioto County (Engineering Guide 69, rev. 2018-11-14, Table 1). The airport
+  is 36.6 km from the facility, in another state; whether it represents the site is [open].

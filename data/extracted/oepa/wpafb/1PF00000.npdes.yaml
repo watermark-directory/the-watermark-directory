@@ -1,0 +1,84 @@
+# City of Dayton Water Reclamation Facility — Ohio EPA NPDES permit 1PF00000*RD (application
+# OH0024881), as modified 2023-11-28 (effective 2024-02-01, expiring 2027-04-30), with the
+# modification's fact sheet (public notice 192689) bound at the back.
+#
+# Hand-read from the committed PDF's embedded text layer (Creator "Acrobat PDFMaker 23 for Word";
+# digitally generated, not scanned). No page was rendered and sent to a vision model, so this
+# file carries no render receipt (watermark.models.TranscribedExtraction).
+#
+# PAGE CITATIONS ARE 0-BASED PDF PAGE INDEXES. Index 0 is the Form EPA 4429 modification letter;
+# the permit proper runs from index 1 (printed "Page 1", "Total Pages: 45"); the fact sheet
+# starts at index 46.
+#
+# Scope (#464): what ECHO lacks for OH0024881 (receiving water) and what the basin screen needs.
+# The Part I limit tables are indexed, not transcribed.
+source_path: data/documents/oepa/wpafb/1PF00000.pdf
+meta:
+  subject: City of Dayton WRF — NPDES permit 1PF00000*RD as modified 2023 + modification fact sheet
+  site: wpafb
+  captured_for: '#464 — ECHO carries a null receiving water for OH0024881, the basin''s largest POTW'
+  extracted_at: '2026-12-22'
+  method: pypdf text-layer read over the committed source PDF; values transcribed and page-cited.
+  sources:
+    permit:
+      path: data/documents/oepa/wpafb/1PF00000.pdf
+      sha256: 1de63886150dff4fffbf7467f32e4b85d8351938c9e9d6bb8535f49703b0e431
+      url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PF00000.pdf
+  crosswalk: >-
+    State permit number resolved through the Ohio EPA eDocument portal (`watermark oepa portal
+    --county MONTGOMERY --entity Dayton`, 2026-12-22): entity DAYTON WWTP -> 1PF00000. The face
+    page confirms "Ohio EPA Permit No. 1PF00000*RD / Application No. OH0024881" (PDF page 1).
+  not_in_this_corpus:
+    renewal_fact_sheet: >-
+      The bound fact sheet covers only the 2023 modification (pentachlorophenol, an SSO
+      reporting station, housekeeping). It carries no stream low-flow table, so no 7Q10 or
+      harmonic mean for the Great Miami at this outfall is stated here. The renewal fact sheet
+      behind 1PF00000*RD is not committed.
+permit:
+  tag: '[verified]'
+  confidence: high
+  warnings:
+  - >-
+    The modification letter names the "Existing Permit No.: 1PF00000*QD" (PDF page 0) while the
+    permit it attaches and the fact sheet both print 1PF00000*RD (PDF pages 1, 46). Transcribed
+    as printed; the suffix letters are Ohio EPA's own revision markers.
+  facility_name: City of Dayton Water Reclamation Facility
+  permit_no: 1PF00000*RD
+  application_no: OH0024881
+  permit_action: modification
+  permit_action_source: Form EPA 4429 "Modification of National Pollutant Discharge Elimination System (NPDES) Permit" (PDF page 0).
+  permittee: City of Dayton
+  facility_address: 2800 Guthrie Road, Dayton, Ohio, Montgomery County
+  public_notice_no: '192689'
+  public_notice_date: '2023-12-05'
+  comment_period_end: '2024-01-04'
+  receiving_water: Great Miami River
+  receiving_water_source: >-
+    Face page: "to discharge from the City of Dayton Water Reclamation Facility located at 2800
+    Guthrie Road ... to the Great Miami River" (PDF page 1); fact sheet "Receiving Water: Great
+    Miami River" (PDF page 46).
+  river_mile: 76.11
+  river_mile_source: '"The Dayton WRF discharges to the Great Miami River at River Mile 76.11" (PDF page 49).'
+  river_code: 14-001
+  huc: 05080002 01 05
+  uses: Warmwater Habitat, Agricultural Water Supply, Industrial Water Supply, Primary Contact Recreation (PDF page 49)
+  stream_network: Ohio River
+  stream_network_source: Fact sheet "Subsequent Stream Network:" line (PDF page 46).
+  issue_date: '2023-11-28'
+  effective_date: '2024-02-01'
+  expiration_date: '2027-04-30'
+  total_pages: 45
+  design_flow_mgd: 72
+  design_flow_source: >-
+    "Effluent loadings based on average design flow of 72 MGD" (Part I.A station 001 notes, PDF
+    page 4); "The average design flow is 72 million gallons per day (MGD)" (fact sheet, PDF page
+    50). Agrees with ECHO's CWPTotalDesignFlowNmbr for OH0024881.
+  service_area: Dayton, Trotwood, Northridge, Clayton, Moraine and Oakwood; service population approximately 257,850 (PDF page 50)
+  modification_changes:
+  - Pentachlorophenol effluent limits removed from Part I.A items 1 and 2 and Part II item J.
+  - Pentachlorophenol measuring frequency reduced from 1/month to 1/quarter.
+  - Monitoring station 1PF00000399 added, for SSO occurrences from satellite collection systems.
+  - Compliance schedule updated; sludge footnote, No Exposure Certification date and mercury units corrected.
+  data_tables_present:
+  - Part I, A — final effluent limitations, outfall 001 (from PDF page 2)
+  - Fact sheet Table 1 — pentachlorophenol monitoring results at outfall 001 (PDF page 54)

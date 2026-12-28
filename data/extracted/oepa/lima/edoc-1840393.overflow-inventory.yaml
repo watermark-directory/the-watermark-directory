@@ -1,0 +1,140 @@
+# The City of Lima WWTP collection-system overflow inventory, as the City filed it with Ohio EPA in
+# its 2022 NPDES renewal application (EPA Form 3510-1 / Form 2A, Application ID 256207483,
+# submitted 2022-05-18). Issue #2090.
+#
+# WHY THIS EXISTS. edoc-1840393.npdes.yaml (the reviewed read of this application) names CSO outfall
+# 037 and lists the outfall numbers, and notes that the application carries "coordinates and
+# receiving ditch per point" — but it never transcribed them. #2090 needs them as GEOMETRY: the
+# question is whether the campus's sanitary tie-in lies anywhere near the City's overflow points,
+# and a street name cannot answer that. This file is that table, and nothing else.
+#
+# HOW IT WAS READ. The PDF is an Ohio EPA eBusiness Center form rendered to PDF with a NATIVE text
+# layer (not a scan, not OCR). Every row was taken from the text layer and then checked
+# row-by-row against a 150-DPI render of its page (0-based pages 6, 7, 8, 10, 11). No digit
+# disagreed. The text-layer warning in the root CLAUDE.md is about OCR'd scans; it is recorded
+# here that this source is not one, and that the image check was done anyway.
+#
+# TAG VOCABULARY: [verified] printed in the document · [inference] reasoned and labelled ·
+# [open] not established here.
+
+doc_id: edoc-1840393-overflow-inventory
+source_path: data/documents/oepa/lima/edoc-1840393.pdf
+kind: npdes_overflow_inventory
+pages_read: [6, 7, 8, 10, 11]
+image_pages_read: [6, 7, 8, 10, 11]
+dpi: 150
+text_method: pdf_text (native eBusiness form text layer), each row checked against the render
+source_text_excerpt: >-
+  For the overflows or bypasses that are "specifically constructed", complete the following
+  table. Station Number / Discharge Point Description / Latitude Deg. / Longitude Deg. / Receiving
+  Water / Treatment Description … 333 Lewis Ave. & Burch Ave. 40.774167 -84.129167 SS to Pike Run
+  Ditch n/a … 037 North Sore @ Cole 40.744167 -84.137778 Ottawa River
+
+overflow_inventory:
+  facility: City of Lima WWTP
+  npdes_id: OH0026069
+  ohio_epa_permit: 2PE00000
+  application_id: '256207483'
+  submitted: '2022-05-18'
+  datum_note: >-
+    The form gives decimal degrees with no stated datum. [inference] Treated as NAD83/WGS84, which
+    differ here by about a metre — far below the distances this inventory is used for.
+  final_effluent:
+    station: '001'
+    latitude: 40.723333
+    longitude: -84.129444
+    receiving_water: Ottawa River
+    page: 6
+  # kind: constructed_sso = Form 2A Part II "overflows or bypasses … specifically constructed to
+  # provide hydraulic relief to the collection system" (the SSO relief points); cso = Part III
+  # combined-sewer overflow outfalls. Both lists are reproduced in the order printed.
+  points:
+  - {station: '302', kind: constructed_sso, description: "MH#14 at Lost Creek Golf Course", latitude: 40.736389, longitude: -84.071389, receiving_water: Lost Creek, page: 7}
+  - {station: '303', kind: constructed_sso, description: "700 S Glenwood", latitude: 40.732778, longitude: -84.137222, receiving_water: SS to Ottawa River, page: 7}
+  - {station: '304', kind: constructed_sso, description: "West side of Pears Ave. at Kennuke Ave.", latitude: 40.732500, longitude: -84.138889, receiving_water: SS to Ottawa River, page: 7}
+  - {station: '305', kind: constructed_sso, description: "Lakewood Ave & Maplewood Drive", latitude: 40.733889, longitude: -84.140833, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '306', kind: constructed_sso, description: "516 S Pears", latitude: 40.734444, longitude: -84.138889, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '307', kind: constructed_sso, description: "418 S Pears (MH 0-10)", latitude: 40.735278, longitude: -84.138889, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '308', kind: constructed_sso, description: "418 S Pears (MH 0-9)", latitude: 40.735556, longitude: -84.138889, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '309', kind: constructed_sso, description: "235 S Pears", latitude: 40.737500, longitude: -84.138611, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '310', kind: constructed_sso, description: "1938 W Elm", latitude: 40.737500, longitude: -84.141389, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '311', kind: constructed_sso, description: "1861 Wendell", latitude: 40.734610, longitude: -84.142350, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '313', kind: constructed_sso, description: "S. Cable Rd. at Lakewood Ave", latitude: 40.733889, longitude: -84.146944, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '314', kind: constructed_sso, description: "S. Cable Rd. at Wendell Ave.", latitude: 40.734722, longitude: -84.146944, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '316', kind: constructed_sso, description: "Dale Dr. & Idlewild Dr.", latitude: 40.741944, longitude: -84.144722, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '317', kind: constructed_sso, description: "380 N Dale Dr", latitude: 40.743333, longitude: -84.142778, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '318', kind: constructed_sso, description: "Dale Dr. & West Wayne St.", latitude: 40.743889, longitude: -84.142222, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '319', kind: constructed_sso, description: "Dale Dr. & University Ave.", latitude: 40.745000, longitude: -84.142222, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '320', kind: constructed_sso, description: "Columbia at Allentown (SE of intersection)", latitude: 40.758333, longitude: -84.147500, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '321', kind: constructed_sso, description: "1379 N Cable Road Lift Station", latitude: 40.748056, longitude: -84.145278, receiving_water: Dug Run Ditch, page: 7}
+  - {station: '322', kind: constructed_sso, description: "1700 Allentown Road Lift Station", latitude: 40.746944, longitude: -84.138056, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '323', kind: constructed_sso, description: "Rosedale at Ellison", latitude: 40.745000, longitude: -84.131111, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '324', kind: constructed_sso, description: "Woodlawn at Ellison", latitude: 40.745556, longitude: -84.132500, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '325', kind: constructed_sso, description: "Woodlawn at Feeman Ave.", latitude: 40.751111, longitude: -84.132500, receiving_water: SS to Dug Run Ditch, page: 7}
+  - {station: '326', kind: constructed_sso, description: "Northwold St. at O'Connor Ave.", latitude: 40.756944, longitude: -84.121111, receiving_water: SS to Haver Ditch, page: 7}
+  - {station: '327', kind: constructed_sso, description: "1330 Melrose Ave", latitude: 40.758333, longitude: -84.122500, receiving_water: SS to Haver Ditch, page: 7}
+  - {station: '329', kind: constructed_sso, description: "Metcalf St. at Lane Ave", latitude: 40.762778, longitude: -84.113611, receiving_water: SS to Pike Run Ditch, page: 7}
+  - {station: '330', kind: constructed_sso, description: "Metcalf St. at Ford Ave.", latitude: 40.763611, longitude: -84.113611, receiving_water: SS to Pike Run Ditch, page: 7}
+  - {station: '331', kind: constructed_sso, description: "Burch & Ford", latitude: 40.763889, longitude: -84.111944, receiving_water: SS to Pike Run Ditch, page: 7}
+  - {station: '332', kind: constructed_sso, description: "2032 Burch Ave", latitude: 40.767778, longitude: -84.114722, receiving_water: SS to Pike Run Ditch, page: 7}
+  - {station: '333', kind: constructed_sso, description: "Lewis Ave. & Burch Ave.", latitude: 40.774167, longitude: -84.129167, receiving_water: SS to Pike Run Ditch, page: 7}
+  - {station: '334', kind: constructed_sso, description: "Lewis Blvd. & Metcalf St.", latitude: 40.766111, longitude: -84.114722, receiving_water: SS to Pike Run Ditch, page: 8}
+  - {station: '335', kind: constructed_sso, description: "Celia Place & Northern Ave.", latitude: 40.765556, longitude: -84.111944, receiving_water: SS to Pike Run Ditch, page: 8}
+  - {station: '336', kind: constructed_sso, description: "Karen St. & Lewis Blvd. (N Intersection)", latitude: 40.767500, longitude: -84.111667, receiving_water: SS to Pike Run Ditch, page: 8}
+  - {station: '337', kind: constructed_sso, description: "Karen St. and Lane Ave.", latitude: 40.763333, longitude: -84.110278, receiving_water: Pike Run Ditch, page: 8}
+  - {station: '338', kind: constructed_sso, description: "West Street Lift Station", latitude: 40.762778, longitude: -84.108333, receiving_water: Pike Run Ditch, page: 8}
+  - {station: '002', kind: cso, description: "Collett Street", latitude: 40.732222, longitude: -84.118333, receiving_water: Ottawa River, page: 10}
+  - {station: '003', kind: cso, description: "Heindel Street", latitude: 40.732778, longitude: -84.116944, receiving_water: Ottawa River, page: 10}
+  - {station: '003', kind: cso, description: "Heindel Street", latitude: 40.732778, longitude: -84.116944, receiving_water: Ottawa River, page: 10}
+  - {station: '004', kind: cso, description: "McDonel Avenue", latitude: 40.733889, longitude: -84.110278, receiving_water: Ottawa River, page: 10}
+  - {station: '005', kind: cso, description: "Central Avenue", latitude: 40.736111, longitude: -84.102500, receiving_water: Ottawa River, page: 10}
+  - {station: '006', kind: cso, description: "Lover's Lane", latitude: 40.740278, longitude: -84.093333, receiving_water: Ottawa River, page: 10}
+  - {station: '007', kind: cso, description: "S. Central/Ottawa River", latitude: 40.736111, longitude: -84.102222, receiving_water: Ottawa River, page: 10}
+  - {station: '008', kind: cso, description: "Timberlake Sewer", latitude: 40.736111, longitude: -84.102500, receiving_water: Ottawa River, page: 10}
+  - {station: '009', kind: cso, description: "Oxford and Collett", latitude: 40.728056, longitude: -84.122778, receiving_water: Ottawa River, page: 10}
+  - {station: '011', kind: cso, description: "Burch & O'Conner Ave", latitude: 40.757222, longitude: -84.111667, receiving_water: Pike Run, page: 11}
+  - {station: '012', kind: cso, description: "McDonel @ O'conner", latitude: 40.757222, longitude: -84.110278, receiving_water: Pike Run, page: 11}
+  - {station: '013', kind: cso, description: "Metcalf @ O'Conner", latitude: 40.757222, longitude: -84.113333, receiving_water: Pike Run, page: 11}
+  - {station: '014', kind: cso, description: "Metcalf & Tremont", latitude: 40.754167, longitude: -84.113333, receiving_water: Pike Run, page: 11}
+  - {station: '015', kind: cso, description: "Metcalf @ Runyan", latitude: 40.756111, longitude: -84.113333, receiving_water: Pike Run, page: 11}
+  - {station: '016', kind: cso, description: "Metcalf @ Ashton", latitude: 40.755278, longitude: -84.113333, receiving_water: Pike Run, page: 11}
+  - {station: '033', kind: cso, description: "Nixon @ Kunneke", latitude: 40.732778, longitude: -84.135556, receiving_water: Ottawa River, page: 11}
+  - {station: '034', kind: cso, description: "Judkins @ Kunneke", latitude: 40.732778, longitude: -84.134167, receiving_water: Ottawa River, page: 11}
+  - {station: '035', kind: cso, description: "Lakewood @ Charles", latitude: 40.733889, longitude: -84.122778, receiving_water: Ottawa River, page: 11}
+  - {station: '037', kind: cso, description: "North Sore @ Cole", latitude: 40.744167, longitude: -84.137778, receiving_water: Ottawa River, page: 11}
+  - {station: '038', kind: cso, description: "West Street @ O'Connor", latitude: 40.757222, longitude: -84.108611, receiving_water: Pike Run, page: 11}
+
+  findings:
+    - >-
+      [verified] 54 rows: 34 specifically-constructed SSO relief points (stations 302-338) and 20
+      CSO rows (002-038). CSO 003 "Heindel Street" is printed TWICE with identical coordinates
+      (page 10); both rows are kept as printed, so the distinct CSO outfalls number 19.
+    - >-
+      [verified] The northernmost point in the City's entire overflow inventory is SSO relief
+      point 333, "Lewis Ave. & Burch Ave.", at 40.774167, -84.129167, discharging to Pike Run
+      Ditch. No City overflow point lies north of latitude 40.774167.
+    - >-
+      [verified] No row is labelled with the consent-decree BASIN it belongs to. The form lists
+      points; Appendix A of the decree lists basins (Cole St. among them); nothing in this
+      application maps one onto the other. Which of these points, if any, relieve the Cole St.
+      basin is not answerable from this document.
+
+open_after_this_pull:
+  - what: The Cole St. SSO basin's boundary (tributary area polygon)
+    status: '[open]'
+    note: >-
+      Not in this application, not in the consent decree's Appendix A as read, and not in the
+      corpus. The City's Long-Term Control Plan / SSO basin sewershed maps are the record that
+      would carry it.
+  - what: Which overflow points belong to which consent-decree basin
+    status: '[open]'
+    note: See `findings`. Do not assign a point to the Cole St. basin by street name.
+
+confidence: high
+warnings:
+  - >-
+    "North Sore @ Cole" is the City's own typo for North Shore Dr. at Cole St. (the 2016-2021
+    progress reports read "North Shore Dr. & Cole St."). Kept as printed.
+  - >-
+    The SSO "Receiving Water" column mixes "SS to <ditch>" (via storm sewer) and bare ditch names.
+    Kept as printed; the difference is the City's and is not interpreted here.

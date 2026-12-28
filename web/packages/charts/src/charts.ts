@@ -217,7 +217,7 @@ export interface LinePoint {
 }
 /** A horizontal reference line — the convention the comp's water stories are built on:
  *  a draw/limit/level threshold drawn dashed with a right-aligned colored label
- *  (oxblood `LIMIT` for a cap, amber `#9a6a14` for a modeled draw, `FOREST` for a
+ *  (oxblood `LIMIT` for a cap, amber `#855a0e` for a modeled draw, `FOREST` for a
  *  static level). The seam is reusable; the hydrology figures that consume it (FDC,
  *  hydrograph, cumulative-vs-cap, drawdown) await time-series data the bundle doesn't
  *  carry yet. */

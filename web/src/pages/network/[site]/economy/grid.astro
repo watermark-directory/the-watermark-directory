@@ -1,4 +1,5 @@
 ---
+import { readerText } from "@watermark/core/readerText";
 import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
 /**
@@ -87,13 +88,29 @@ const kappaBand =
                 <td>{row.label}</td>
                 <td>
                   <strong>{row.value}</strong>
-                  <span class="gb-cite">{row.cite}</span>
+                  <span class="gb-cite">{readerText(row.cite)}</span>
                 </td>
                 <td><EvidenceTag kind={row.verified ? "verified" : "reference"} /></td>
               </tr>
             ))}
           </tbody>
         </table>
+
+        {/* A county benchmark is a denominator, not the campus's supplier
+            (SiteProfile.serving_utility_is_county_benchmark): the chain row's citation names who
+            actually serves the campus, and every utility share below is a share of the benchmark. */}
+        {backdrop.countyBenchmark && (
+          <div class="callout callout--open">
+            <p class="callout-title">{backdrop.utilityName} is a county benchmark, not the campus's utility</p>
+            <p>
+              The EIA-861 service-territory file is county-grained. {backdrop.utilityName} is the
+              benchmark utility for this county; the disclosed campus is served by a different
+              retail utility, named with its evidence register in the citation above. So the
+              campus share of utility sales below is a share of the <strong>benchmark</strong>'s
+              retail sales — a sense of scale, not a share of the campus's supplier.
+            </p>
+          </div>
+        )}
 
         <h2 id="denominators">What those systems already carry</h2>
         <p>
@@ -116,7 +133,7 @@ const kappaBand =
               <tr>
                 <td>
                   {d.label}
-                  <span class="gb-cite">{d.cite}</span>
+                  <span class="gb-cite">{readerText(d.cite)}</span>
                 </td>
                 <td>{gwh(d.gwh)} GWh/yr</td>
                 {backdrop.campus && (
@@ -148,7 +165,7 @@ const kappaBand =
             {backdrop.avgPriceCentsKwh.toFixed(2)}¢/kWh. That is a cohort price — the customers who
             never shopped for a competitive supplier, which skews residential — not the utility's
             all-sector average, and not the rate a large industrial or data-center load pays.
-            {backdrop.avgPriceCite && <span class="gb-cite">{backdrop.avgPriceCite}</span>}
+            {backdrop.avgPriceCite && <span class="gb-cite">{readerText(backdrop.avgPriceCite)}</span>}
           </p>
         )}
 
@@ -164,10 +181,10 @@ const kappaBand =
           </div>
         ) : (
           <p>
-            The disclosed campus draws <strong>~{Math.round(backdrop.campus.loadMw)} MW</strong>,
+            The campus load is modeled at <strong>~{Math.round(backdrop.campus.loadMw)} MW</strong>,
             which at a {backdrop.campus.loadFactor} load factor is
             <strong> ~{gwh(backdrop.campus.annualGwh)} GWh/yr</strong> — the numerator of every
-            share in the table above. That draw is itself an <code>[inference]</code>.
+            share in the table above. That figure is itself an <code>[inference]</code>.
             {loadReport && (
               <Fragment>
                 {" "}The <a href={loadReport}>load report</a> walks the chain that produces it.
@@ -176,7 +193,7 @@ const kappaBand =
           </p>
         )}
 
-        {backdrop.note && <p class="gb-note">{backdrop.note}</p>}
+        {backdrop.note && <p class="gb-note">{readerText(backdrop.note)}</p>}
 
         <h2 id="demand-pressure">The campus against consumer prices</h2>
         {pressure === null ? (
@@ -240,10 +257,10 @@ const kappaBand =
             {pressure.caveats && pressure.caveats.length > 0 && (
               <>
                 <h3>Carried caveats</h3>
-                <ul>{pressure.caveats.map((c) => <li>{c}</li>)}</ul>
+                <ul>{pressure.caveats.map((c) => <li>{readerText(c)}</li>)}</ul>
               </>
             )}
-            {pressure.method && <p class="gb-note">Method: {pressure.method}</p>}
+            {pressure.method && <p class="gb-note">Method: {readerText(pressure.method)}</p>}
           </>
         )}
       </>
@@ -258,12 +275,12 @@ const kappaBand =
     display: block;
     margin-top: 0.2rem;
     font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.35;
-    color: var(--ink-2, #55524a);
+    color: var(--bosc-muted);
   }
   .gb-note {
-    font-size: 0.85rem;
-    color: var(--ink-2, #55524a);
+    font-size: var(--fs-sm-rel);
+    color: var(--bosc-muted);
   }
 </style>

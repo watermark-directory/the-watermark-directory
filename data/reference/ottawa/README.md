@@ -65,7 +65,7 @@ Per-site onboarding tree for the Ottawa watershed point (basin: maumee), scaffol
 
 ## Known gaps & caveats
 
-- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` + `web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).
+- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - **Parcel** GIS is wired (`PUTNAM_PARCEL_SCHEMA` — the county's self-hosted `Parcels/Parcels` layer 0, owner + auditor CAMA values on one layer). Two traps on it, both found while committing the assemblage:
   - The **`District` and `Class` columns are unreliable**. Both read `0` on *both* campus parcels while the neighbouring IL 1536 reads `District 32` / `Class 3`, so a `District = 32` filter **silently drops the campus**. Filter on `PIN` or on the populated `CLASS_1` column — never on `District` or `Class`.
   - The wired layer **lags its own sibling on ownership**. `Parcels/ParcelsJoined` carries conveyances layer 0 has not picked up (237 N Pratt St: `HEEBSH`/2021-06-30 on layer 0 vs `FAWCETT`/2026-06-02 on ParcelsJoined; IL 1542: `MELISA WAY LLC` vs `MEYER PROPERTIES LLC`). For **both** campus parcels the two services **agree**, so the committed record is corroborated across both and unaffected. ParcelsJoined is not the wired source because it is thinner where it matters — no appraised values, no sale date/amount, acreage rounded to 2 dp — and it keys on `Parcel2` (dashless) / `Parcel` (dashed), so a PIN-shaped query against `Parcel` returns **zero rows rather than an error**. Re-checking the two owners against ParcelsJoined on each re-pull is the standing follow-up.
@@ -74,7 +74,7 @@ Per-site onboarding tree for the Ottawa watershed point (basin: maumee), scaffol
 
 ## Regenerate
 
-- Reach connectors: `watermark onboard ottawa`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+- Reach connectors: `watermark onboard ottawa`  (or the per-connector commands, with the site selected: `watermark --site ottawa derive-low-flows`, `watermark --site ottawa nasa-power --write`, etc.)
 - `parcel-assemblage.geojson`, in two steps (the Mansfield/Sidney reviewed-assemblage recipe — the campus has **two unrelated owners**, so the `parcels --owner` path cannot pull it in one call):
   1. `watermark.hydrology.connectors.allen_gis.query_parcels_geojson("PIN IN ('322220000000','322260000000')", settings=Settings(site="ottawa"))` pulls the geometry + the base props (`parcel_id` / `owner` / `situs_address` / `owner_mailing_address` / `transfer_date`) through the `putnam_gis` connector, along with the schema's full `out_fields` in the cached raw response.
   2. The remaining CAMA columns — the ones outside `PUTNAM_PARCEL_SCHEMA.out_fields`, because changing that tuple would move the connector cache key the #420 param-stability guard pins (`LEGALDESC`, `LOT`, `PURCOD`, `HALFTAX`) — are read as a second cached request against the same layer, plus `planar_acres` (measured with `watermark.hydrology.geo.parcels_total_acres`) and the detailed `bosc:provenance`. `auditor_url` is **derived** as `https://auditor.putnamcountyohio.gov/Parcel?Parcel=<PIN>` and **asserted equal** to the layer's own `PARCELURL` column on both parcels, so it is the layer's citation rather than a constructed one. The connector's `transfer_date` is renamed `last_sale_date` in the same step, matching the other committed assemblages.

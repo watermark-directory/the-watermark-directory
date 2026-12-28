@@ -1,0 +1,694 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boards and Commissions | Montgomery County</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@800&display=swap');
+
+
+/* Style the body */
+body {
+	height: 100%;
+    font-family: 'Open Sans', sans-serif;
+    font-size:1em;
+    margin: 0;
+    padding: 0;
+
+}
+
+
+/* Style the navigation bar links */
+a {
+  color: #2a6297;
+  text-decoration: none;
+}
+
+/* Change color on hover */
+a:hover {
+  color: #bf2c37;
+  text-decoration: underline;
+}
+
+
+@media screen and (min-width: 800px) {
+  .wrapper {
+    flex: 1;
+	flex-wrap:wrap;
+  }
+
+
+.wrapper {
+  display: flex;
+  flex-wrap:wrap;
+  flex-direction: row;
+  min-height: 100vh;
+
+}
+	
+	
+.left_column {
+  background: #1768b5;
+  max-width: 300px;
+  min-width: 150px;
+  border-right:solid 1px #144271;
+}
+
+
+/* Style the top navigation bar */
+.navbar {
+  display: flex;
+  background-color: #1768b5;
+  flex-direction: column;
+  max-width: 300px;
+  min-width: 150px;
+}
+
+/* Style the navigation bar links */
+.navbar a {
+  color: white;
+  padding: 14px 20px;
+  text-decoration: none;
+  text-align: left;
+}
+
+/* Change color on hover */
+.navbar a:hover {
+  background-color: #FFF;
+  color: black;
+}
+
+.right_column {
+  background: white;
+  flex: 1;
+  vertical-align:top;
+  min-height: 100%;
+
+}
+
+
+
+
+/* Header/logo Title */
+.header {
+  padding: 1px;
+  text-align: center;
+  background-color: #144271;
+  border-bottom:solid 3px #5191cd;
+  color:#FFF;
+  text-decoration:none;
+}
+
+/* Style the navigation bar links */
+.header a {
+  color: white;
+  text-decoration: none;
+}
+
+/* Change text color on hover */
+.header a:hover {
+  background-color: #D3D3D3;
+  color: #f9a13a;
+  text-decoration:none;
+}
+
+
+.heading_title{
+	text-transform: uppercase;
+	font-weight:bold;
+	font-size: 1em;
+}
+
+
+
+.main_content {
+  background: white;
+  flex: 1;
+  vertical-align:top;
+  padding-left:15px;
+  margin-right:15px;
+
+
+}
+
+
+button.image-button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+	
+	
+.sr-only {   /*use this to hide text visually.  For example text Label for an image button*/
+  position: absolute;
+  left: -9999px;
+}
+	
+	
+.green.button {
+  display: inline-block;
+  background-color: #2e7d32; /* dark green */
+  color: #ffffff;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 4px;
+  text-decoration: none; /* removes underline for <a> */
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+	
+	
+.green.button:hover {
+  background-color: #256628;
+}
+
+.green.button:active {
+  background-color: #1b4d1d;
+}
+	
+.green.button:focus {
+  outline: 3px solid #ffbf47;   /* high-contrast focus ring */
+  outline-offset: 2px;
+}
+
+
+/* Department Title Section - Column container */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Create two unequal columns that sits next to each other */
+/* Sidebar/left column */
+.side {
+  max-width: 200px;
+  background-color: #4f8bc9;
+  padding: 20px;
+}
+
+
+/* Create two equal columns for the page title and optional image */
+.sub_header_column {
+  flex: 50%;
+  padding-top: 10px;
+  height:125px;
+  vertical-align:top;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+
+.page_title{
+	text-transform: uppercase;
+	font-weight:bold;
+	font-size:1.7em;
+	margin-top:-0.4em;
+	margin-bottom:0.25em;
+
+}
+
+
+.page_subtitle{
+	font-weight:normal;
+	font-size:1.5em;
+	margin-top:-0.4em;
+	margin-bottom:30px;
+
+}
+
+
+
+.page_logo{
+	font-weight:normal;
+	font-size:1.5em;
+	margin-top:-0.4em;
+	margin-bottom:30px;
+
+}
+
+
+
+.headline{
+	color:black;
+	font-weight:bold;
+	font-size: 1.5em;
+}
+
+.subhead1{
+
+	color:#e21a23;
+	font-size: 1.3em;
+	font-weight:bold;
+
+}
+
+
+
+.subhead2 {
+	color:#4f8bc9;
+	font-weight:bold;
+	font-size: 1em;
+
+}
+
+.red{
+color:#e21a23;
+
+}
+
+
+.blue{
+color:#4f8bc9;
+}
+	
+	
+/* Footer */
+.footer {
+  padding: 2px;
+  text-align: center;
+  background-color: #144271;
+  border-top: solid 2px #4f8bc9;
+  color:#FFF;
+  font-size:12px;
+}
+
+</style>
+
+<link rel="stylesheet" href="accessibility.css">
+</head>
+
+
+
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="wrapper">
+
+<div class="left_column">
+  <div style="background-color:#144271; height:10px;">&nbsp;</div>
+<div align="center" style="padding-top:15px; padding-bottom:15px; background-image: linear-gradient(#144271,  #144271, #1c4c7d, #2f69a0, #1768b5);">
+  <a href="https://www.mcohio.org"><img src="https://go.mcohio.org/applications/images/mc_logo.png" width="128" height="113" alt="Montgomery County, Ohio logo" longdesc="County Logo"></a><br/>
+  
+ </div>
+
+
+  <!-- Navigation Bar -->
+    <div class="navbar">
+	  <a href="https://go.mcohio.org/applications/BCC/boards/">Boards & Commissions</a>
+	  <a href="https://www.mcohio.org/685/Board-of-County-Commissioners">BCC Home</a>
+	  <a href="https://www.mcohio.org">Montgomery County Home</a>
+    </div>
+</div>
+  
+  
+<div class="right_column">
+
+  <!-- Header -->
+
+<div class="header">
+<a href="https://go.mcohio.org"><p style="text-align: center;" class="heading_title">Montgomery County, Ohio:  The Birthplace of Innovation</p></a>
+</div>
+
+  
+  
+<div class="main_content" id="main-content" role="main" tabindex="-1"> 
+
+<div class="row">
+      <div class="sub_header_column">
+           <h1 class="page_title">Boards and Commissions</h1>
+                 <p class="page_subtitle">Board of County Commissioners</p>
+      </div>
+      
+     <div class="sub_header_column" style="text-align:right;">
+
+      </div>
+</div>
+
+   
+ 
+
+<div class="board-intro">
+<div>
+			
+		<p>The Montgomery County Commissioners play a crucial role in shaping our community's current and future initiatives and appoint members to more than 40 boards, commissions, and committees. These community boards are pillars of local government, encompassing every aspect of local government from economic development to human services. Montgomery County believes citizen involvement drives positive change and this platform serves as a testament to our commitment to transparency, accessibility, and community collaboration. </p>
+
+		<p>We invite you to explore the boards listed below and discover a wealth of information about the purpose, membership, and activities of each. Members are volunteers and we thank them for their continued dedication to the community.  </p>
+
+		<p>If you have questions or need additional information, please contact Mary Zoeller, Clerk of Commission, at 937-225-6491 or <a href="mailto:zoellerm@mcohio.org">zoellerm@mcohio.org</a>. </p>
+	
+
+		<br/><br/>
+			
+
+
+
+
+ <h2>Boards and commissions directory</h2>
+<ul class="board-directory">
+
+    
+    
+    
+	
+	
+		
+		<li><a href="board_view.cfm?bid=7">9-1-1 Program Review Committee</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=4">Alcohol Drug Addiction Mental Health Services - ADAMHS</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=13">Arts and Cultural District</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=8">Board of Health - Public Health - Dayton & Montgomery County</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=9">Board of Revisions</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=12">Community Development Advisory Committee</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=14">Community Improvement Corp - CIC</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=15">Convention Facilities Authority (CFA)</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=11">County Corp</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=16">Data Processing</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=17">Dayton Metro Library</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=18">District 4 Public Works Integrating Committee</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=19">ED/GE Advisory Committee</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=20">Family and Children First Council - FCFC</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=21">Flood Damage Prevention Variance</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=53">Fort McKinley Community Reinvestment Area (CRA) Housing Council </a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=22">Greater Dayton Foreign Trade Zone</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=23">Greater Dayton Premier Management - GDPM (formerly Dayton Metro Housing Authority -  DMHA)</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=24">Greater Dayton Regional Transit Authority - GDRTA</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=25">Housing Advisory - HAB</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=26">Human Services Levy Council</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=27">Investment Advisory Committee - IAC</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=29">Law Library Resources</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=30">Local Correction Planning No. Two</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=31">Miami Valley Community Action Partnership-CAP</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=32">Miami Valley Regional Planning Commission - MVRPC - Executive Committee</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=33">Microfilming</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=34">MonDay Facility Governing</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=35">Montgomery County Developmental Disabilities Services - DDS</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=37">Montgomery County Local Emergency Planning Committee</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=38">Montgomery County Reentry Council</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=39">Office of Emergency Management Executive Committee</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=40">Ombudsman</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=41">Planning Commission</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=42">Port Authority (Dayton and Montgomery County)</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=43">Preschool Promise Advisory</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=44">Public Defender Commission</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=45">Records Commission</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=46">Residential Appeals</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=47">Sinclair Community College (Warren and Montgomery County Community College District)</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=5">Solid Waste Advisory Committee - SWAC</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=6">Solid Waste Management Policy Committee - SWMPC</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=48">Transportation Improvement District - TID</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=49">Veterans Service Commission</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=51">Water Services Appeals</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=52">Workforce Investment</a></li>
+        
+     
+	
+	
+		
+		<li><a href="board_view.cfm?bid=50">WPAFB Airport Zoning</a></li>
+        
+     
+	</ul>
+	
+<p>&nbsp;</p>
+
+
+</div>
+<aside aria-label="County commissioners">
+			
+      <img src="images/Rice.jpg" alt=""><br/><strong>Carolyn Rice</strong><br/>Commission President<br/><br/>
+      <img src="images/Dodge.jpg" alt=""><br/><strong>Judy Dodge</strong><br/>County Commissioner<br/><br/>			
+      <img src="images/McDonald.jpg" alt=""><br/><strong>Mary McDonald</strong><br/>County Commissioner<br/><br/>
+      
+      
+</aside>
+</div>
+
+   
+   
+<p>&nbsp;</p>
+
+
+                         
+  
+    
+</div>
+</div>
+</div>
+
+
+<!-- Footer -->
+
+
+
+<div class="footer">
+  <p>&copy; Copyright  2026. Montgomery County, Ohio</p>
+</div>
+ 
+
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>

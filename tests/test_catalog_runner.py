@@ -175,3 +175,44 @@ def test_execute_carries_fresh_and_virtual_through_without_spawning() -> None:
     report = execute_plan(steps, site="lima", execute=lambda argv: (calls.append(argv), 0)[1])
     assert calls == []
     assert [r.status for r in report.results] == ["fresh", "virtual"]
+
+
+# --- the plan reads the clock, and this site's own copy (#2420) ------------------------------
+def test_plan_runs_an_undated_scheduled_entry(tmp_path: Path) -> None:
+    """A cadence with no date gives nothing to call fresh. The plan used to skip it as "fresh"."""
+    settings = _settings(tmp_path)
+    _data(settings, "reference/a.yaml")
+    _entry(
+        settings, "a", command="pull-a", relpath="reference/a.yaml", refresh="  cadence: annual\n"
+    )
+    (step,) = plan("a", settings=settings)
+    assert step.action == "run"
+    assert step.reason.startswith("undated")
+
+
+def test_plan_says_an_entry_on_no_clock_is_not_fresh_just_unscheduled(tmp_path: Path) -> None:
+    settings = _settings(tmp_path)
+    _data(settings, "reference/a.yaml")
+    _entry(settings, "a", command="pull-a", relpath="reference/a.yaml")  # on-demand
+    (step,) = plan("a", settings=settings)
+    assert step.action == "skip-fresh"
+    assert step.reason.startswith("on no clock")
+
+
+def test_plan_runs_a_per_site_dataset_this_site_never_pulled(tmp_path: Path) -> None:
+    """Another site's copy must not make this site's missing one "fresh" (#2066)."""
+    settings = _settings(tmp_path)
+    _data(settings, "reference/sidney/a.yaml")
+    body = (
+        "id: a\ntitle: T\nscope: reference\nsite_scope: slug-scoped\n"
+        "producer:\n  kind: connector\n  command: pull-a\n  source: x\n"
+        "storage:\n- relpath: reference/{site}/a.yaml\n  media_type: application/x-yaml\n"
+        "refresh:\n  cadence: on-demand\n"
+    )
+    path = settings.catalog_dir / "reference" / "a.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(body, encoding="utf-8")
+    (held,) = plan("a", site="sidney", settings=settings)
+    (absent,) = plan("a", site="troy-piqua", settings=settings)
+    assert held.action == "skip-fresh"
+    assert absent.action == "run" and absent.reason.startswith("missing")

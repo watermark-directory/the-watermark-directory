@@ -1,0 +1,133 @@
+meta:
+  subject: NASA POWER climate normals — Fort Recovery · Mercer loop point
+  source: NASA POWER (AWS Open Data s3://nasa-power), climatology point API
+  title: NASA/POWER Source Native Resolution Climatology Climatologies
+  point:
+    latitude: 40.412
+    longitude: -84.776
+  elevation_m: 278.55
+climatology:
+  latitude: 40.412
+  longitude: -84.776
+  elevation_m: 278.55
+  source_title: NASA/POWER Source Native Resolution Climatology Climatologies
+  parameters:
+  - parameter: PRECTOTCORR
+    units: mm/day
+    longname: Precipitation Corrected
+    monthly:
+      JAN: 2.11
+      FEB: 2.11
+      MAR: 2.6
+      APR: 3.19
+      MAY: 3.66
+      JUN: 3.73
+      JUL: 3.08
+      AUG: 3.0
+      SEP: 2.54
+      OCT: 2.61
+      NOV: 2.48
+      DEC: 2.3
+    annual: 2.79
+  - parameter: T2M
+    units: C
+    longname: Temperature at 2 Meters
+    monthly:
+      JAN: -3.4
+      FEB: -2.06
+      MAR: 3.62
+      APR: 10.31
+      MAY: 16.29
+      JUN: 21.14
+      JUL: 23.14
+      AUG: 22.51
+      SEP: 18.83
+      OCT: 11.67
+      NOV: 4.88
+      DEC: -0.71
+    annual: 10.58
+  - parameter: T2M_MAX
+    units: C
+    longname: Temperature at 2 Meters Maximum
+    monthly:
+      JAN: 17.29
+      FEB: 21.57
+      MAR: 27.37
+      APR: 27.1
+      MAY: 32.56
+      JUN: 39.24
+      JUL: 39.65
+      AUG: 35.28
+      SEP: 35.95
+      OCT: 32.1
+      NOV: 25.23
+      DEC: 20.78
+    annual: 39.65
+  - parameter: T2M_MIN
+    units: C
+    longname: Temperature at 2 Meters Minimum
+    monthly:
+      JAN: -26.41
+      FEB: -26.11
+      MAR: -16.62
+      APR: -6.3
+      MAY: -4.4
+      JUN: 4.92
+      JUL: 7.77
+      AUG: 7.85
+      SEP: 2.51
+      OCT: -3.04
+      NOV: -12.14
+      DEC: -21.72
+    annual: -26.41
+  - parameter: RH2M
+    units: '%'
+    longname: Relative Humidity at 2 Meters
+    monthly:
+      JAN: 86.16
+      FEB: 84.61
+      MAR: 80.6
+      APR: 77.09
+      MAY: 77.98
+      JUN: 77.76
+      JUL: 75.74
+      AUG: 73.11
+      SEP: 71.97
+      OCT: 74.14
+      NOV: 79.48
+      DEC: 85.73
+    annual: 78.68
+  - parameter: WS2M
+    units: m/s
+    longname: Wind Speed at 2 Meters
+    monthly:
+      JAN: 4.09
+      FEB: 3.93
+      MAR: 3.77
+      APR: 3.84
+      MAY: 3.11
+      JUN: 2.57
+      JUL: 2.13
+      AUG: 2.05
+      SEP: 2.34
+      OCT: 3.08
+      NOV: 3.49
+      DEC: 3.74
+    annual: 3.17
+  - parameter: ALLSKY_SFC_SW_DWN
+    units: MJ/m^2/day
+    longname: All Sky Surface Shortwave Downward Irradiance
+    monthly:
+      JAN: 6.1
+      FEB: 9.36
+      MAR: 12.85
+      APR: 17.26
+      MAY: 19.91
+      JUN: 22.28
+      JUL: 22.35
+      AUG: 20.04
+      SEP: 16.1
+      OCT: 10.97
+      NOV: 7.43
+      DEC: 5.24
+    annual: 14.18

@@ -22,15 +22,17 @@ def test_shawnee_held_out_unless_promoted(hydro_settings: Settings) -> None:
     comparison = hyp_stage.run_hypotheses(settings=hydro_settings, live=False)
     by_name = {h.hypothesis.name: h for h in comparison.hypotheses}
 
-    # Default confirmed routing holds Shawnee II's FM-3 out.
+    # Default confirmed routing holds Shawnee II's FM-3 (theorized) and FM-2 (planned) out.
     confirmed = by_name["buildout-confirmed"]
-    assert any("shawnee" in r.via.lower() for r in confirmed.excluded_theorized)
+    assert any("shawnee" in r.via.lower() for r in confirmed.excluded)
+    assert any(r.via == "bosc-fm2" and r.status == "planned" for r in confirmed.excluded)
     assert all("shawnee" not in r.via.lower() for r in confirmed.routing_applied)
+    assert [r.via for r in confirmed.routing_applied] == ["bosc-fm1"]
 
-    # The what-if promotes it: Shawnee II joins the built routes, nothing held out.
+    # The what-if promotes FM-3 only: Shawnee II joins the built routes; FM-2 stays held out.
     fm3 = by_name["buildout-with-fm3"]
     assert any("shawnee" in r.via.lower() for r in fm3.routing_applied)
-    assert not fm3.excluded_theorized
+    assert [r.via for r in fm3.excluded] == ["bosc-fm2"]
 
 
 def test_level_is_carried(hydro_settings: Settings) -> None:

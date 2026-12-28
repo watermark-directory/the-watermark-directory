@@ -4,7 +4,7 @@
 # hallucination-bait that retrieves corpus vocabulary is still refused. Complements
 # the deterministic fixture tier (askEval.test.ts) that always runs in ci.yml.
 #
-# The ANTHROPIC_API_KEY secret must be provisioned; if it is absent the
+# The ANTHROPIC_API_KEY_NEXT secret must be provisioned; if it is absent the
 # describe.skipIf guard in askEval.live.test.ts skips all tests gracefully.
 
 name: Ask faithfulness (live)
@@ -51,5 +51,5 @@ jobs:
       - name: Live faithfulness eval
         run: pnpm test -- src/lib/askEval.live.test.ts
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY_NEXT }}
           ASK_EVAL_MODEL: ${{ inputs.model || 'claude-opus-4-8' }}

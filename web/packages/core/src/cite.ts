@@ -10,11 +10,12 @@
  * Three things a figure can cite, and exactly three:
  *
  *  - a **record** — a reviewed structured extraction, addressed by its `data/extracted/` rel and
- *    routed at `/site/records/<group>/<id>` (the same `slugify(rel)` the record screens mint);
+ *    rendered on its source document's page at `/doc/<handle>/#<id>`, or at its own leaf
+ *    `/record/records/<group>/<id>/` when it has no source page (`recordRoute` decides);
  *  - a **document** — a source file in the immutable corpus, addressed by its `data/documents/`
  *    rel and routed at `/doc/<handle>/` (`documentId`, #1887);
  *  - a **reference dataset** — an outside authoritative publication, addressed by its published
- *    slug and routed at `/site/reference/<slug>`.
+ *    slug and routed at `/record/reference/<slug>`.
  *
  * **Resolution is per site and never optimistic.** Every resolver reads the *active site's own*
  * bundle and returns `null` when the target is not on that site's record: a rel absent from the
@@ -33,13 +34,14 @@
  * NOT client-safe (reads the bundle through `bundle.ts`) — pages resolve at build and render the
  * plain objects.
  */
-import { activeSite, hasFeed, loadFeed } from "./bundle";
+import { activeSite, hasFeed, loadFeed, manifestOrNull } from "./bundle";
 import { docPermalinkForRel } from "./documentId";
 import { isRoutableDoc } from "./docRouting";
 import type { EvidenceKind } from "./evidence";
-import { evidenceKind, slugify, type DocumentCollectionItem, type RecordItem } from "./feeds";
+import { evidenceKind, type DocumentCollectionItem, type RecordItem } from "./feeds";
 import { facetAvailable } from "./readiness";
 import { groupLabel } from "./records";
+import { recordGroupPath, recordHref } from "./recordRoute";
 import { scopedReference } from "./reference";
 
 /** What a citation points at. Exactly three kinds — see the module header. */
@@ -100,15 +102,43 @@ function siteRecords(slug?: string): RecordItem[] {
   return hasFeed("records", slug) ? loadFeed<RecordItem[]>("records", slug) : [];
 }
 
-/** The site's routable documents, or [] when the facet is locked / the feed is absent. */
-function siteDocuments(slug?: string): { rel: string; name: string; collection: string }[] {
-  if (!facetAvailable(site(slug), "documents")) return [];
-  if (!hasFeed("documents", slug)) return [];
-  return loadFeed<DocumentCollectionItem[]>("documents", slug).flatMap((collection) =>
-    collection.entries
-      .filter(isRoutableDoc)
-      .map((entry) => ({ rel: entry.rel, name: entry.name, collection: collection.title })),
-  );
+interface CitedDocument {
+  rel: string;
+  name: string;
+  collection: string;
+}
+
+/** Per-site indexes by rel. A page can resolve hundreds of paths against thousands of rows. */
+const recordIndex = new Map<string, ReadonlyMap<string, RecordItem>>();
+const documentIndex = new Map<string, ReadonlyMap<string, CitedDocument>>();
+
+function recordByRel(rel: string, slug?: string): RecordItem | undefined {
+  const key = site(slug);
+  let index = recordIndex.get(key);
+  if (!index) {
+    index = new Map(siteRecords(slug).map((r) => [r.rel, r]));
+    recordIndex.set(key, index);
+  }
+  return index.get(rel);
+}
+
+/** The site's routable documents by rel; empty when the facet is locked / the feed is absent. */
+function documentByRel(rel: string, slug?: string): CitedDocument | undefined {
+  const key = site(slug);
+  let index = documentIndex.get(key);
+  if (!index) {
+    const open = facetAvailable(key, "documents") && hasFeed("documents", slug);
+    const collections = open ? loadFeed<DocumentCollectionItem[]>("documents", slug) : [];
+    index = new Map(
+      collections.flatMap((collection) =>
+        collection.entries
+          .filter(isRoutableDoc)
+          .map((e) => [e.rel, { rel: e.rel, name: e.name, collection: collection.title }] as const),
+      ),
+    );
+    documentIndex.set(key, index);
+  }
+  return index.get(rel);
 }
 
 /**
@@ -116,12 +146,12 @@ function siteDocuments(slug?: string): { rel: string; name: string; collection: 
  * `null` when this site's record domain is locked or the rel isn't on its own record.
  */
 export function citeRecord(rel: string, slug?: string): CitedSource | null {
-  const record = siteRecords(slug).find((r) => r.rel === rel);
+  const record = recordByRel(rel, slug);
   if (!record) return null;
   return {
     kind: "record",
     key: rel,
-    href: `/site/records/${record.group}/${slugify(record.rel)}`,
+    href: recordHref(record, site(slug)),
     label: record.title,
     detail: groupLabel(record.group).replace(/ —.*$/, ""),
     evidence: evidenceKind(record.citation),
@@ -139,7 +169,7 @@ export function citeRecord(rel: string, slug?: string): CitedSource | null {
  * learns the record exists at all.
  */
 export function citeDocument(rel: string, slug?: string): CitedSource | null {
-  const entry = siteDocuments(slug).find((d) => d.rel === rel);
+  const entry = documentByRel(rel, slug);
   if (!entry) return null;
   return {
     kind: "document",
@@ -163,7 +193,7 @@ export function citeDataset(datasetSlug: string, slug?: string): CitedSource | n
   return {
     kind: "reference",
     key: dataset.slug,
-    href: `/site/reference/${dataset.slug}`,
+    href: `/record/reference/${dataset.slug}`,
     label: dataset.title,
     detail: "Reference dataset",
     evidence: "reference",
@@ -177,6 +207,8 @@ export function citeDataset(datasetSlug: string, slug?: string): CitedSource | n
  * which correctly prefers the nested `hydrology/wbd` dataset over a bare `hydrology` one.
  */
 export function citeCorpusPath(path: string, slug?: string): CitedSource | null {
+  // A registered site this build carries no bundle for publishes no page to cite.
+  if (manifestOrNull(slug) === null) return null;
   if (path.startsWith(EXTRACTED_PREFIX)) return citeRecord(path.slice(EXTRACTED_PREFIX.length), slug);
   if (path.startsWith(DOCUMENTS_PREFIX)) return citeDocument(path.slice(DOCUMENTS_PREFIX.length), slug);
   if (!path.startsWith(REFERENCE_PREFIX)) return null;
@@ -299,7 +331,7 @@ export function citeGroups(groups: readonly string[], slug?: string): CitedGroup
     .map((group) => ({
       group,
       label: groupLabel(group).replace(/ —.*$/, ""),
-      href: `/site/records/${group}/`,
+      href: recordGroupPath(group),
       count: records.filter((r) => r.group === group).length,
     }))
     .filter((g) => g.count > 0);

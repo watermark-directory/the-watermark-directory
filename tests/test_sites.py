@@ -297,12 +297,26 @@ def test_readiness_clean_for_lima() -> None:
     assert profile_readiness("lima") == []
 
 
-def test_grid_knobs_complete_flags_incomplete_and_passes_lima() -> None:
+def test_grid_knobs_complete_flags_incomplete_and_passes_lima(monkeypatch) -> None:  # type: ignore[no-untyped-def]
     """B3/#1639: the grid-knob readiness check locks an incomplete grid identity, passes Lima."""
     from watermark.sites import grid_knobs_complete
 
-    # Portsmouth is a stub: no serving utility (#0), no LMP zone → grid identity incomplete.
-    gaps = grid_knobs_complete("portsmouth")
+    # A stub built here, not borrowed from a registered site: a real stub's grid gets pinned when
+    # it is onboarded (Portsmouth was this fixture until its AEP Ohio pin), and the test must not
+    # move with it. No serving utility (#0), no LMP zone → grid identity incomplete.
+    stub = SITES["lima"].model_copy(
+        update={
+            "slug": "gridstub",
+            "eia861_utility_number": 0,
+            "serving_utility_citation": "[open] serving utility pending",
+            "lmp_usd_mwh": 0.0,
+            "lmp_citation": "[open] PJM pricing zone pending",
+            "lmp_pnode_id": 0,
+            "lmp_pnode_name": "",
+        }
+    )
+    monkeypatch.setitem(SITES, "gridstub", stub)
+    gaps = grid_knobs_complete("gridstub")
     assert set(gaps) >= {"eia861_utility_number", "serving_utility_citation", "lmp"}
     # Lima's grid identity is complete (AEP Ohio #14006, pinned AEP LMP zone).
     assert grid_knobs_complete("lima") == []
@@ -583,9 +597,10 @@ def test_gis_connectors_refuse_a_schemaless_site() -> None:
 
     from watermark.hydrology.connectors import allen_gis
 
-    assert SITES["springfield"].gis_parcel is None  # an Ohio site with no parcel schema wired yet
+    # An Ohio site with no parcel schema wired yet (Springfield was, until #1411 wired Clark County).
+    assert SITES["xenia"].gis_parcel is None
     with pytest.raises(allen_gis.AllenGisError, match="no parcel GIS schema"):
-        allen_gis.fetch_parcel("12-34", settings=Settings(site="springfield"))
+        allen_gis.fetch_parcel("12-34", settings=Settings(site="xenia"))
 
 
 def test_toxic_corridors_defined_for_defiance_and_bryan() -> None:
@@ -1418,21 +1433,49 @@ def test_lima_carries_the_cited_backup_total_not_the_product() -> None:
     assert lima.genset_rating_basis is GensetRatingBasis.DRAFT_ONLY
 
 
+def test_sidney_reads_its_fleet_from_a_draft_and_grades_it_pending() -> None:
+    """Sidney's fleet is on a DRAFT air permit with no final issued — its own grade, not Lima's.
+
+    ``draft_only`` says the issued permit redacted what its draft stated; rendering Sidney under
+    it would publish a redaction that has not happened. ``draft_pending`` is the honest grade,
+    and it has an expiry: the final regrades it. The draft states no fleet total and no load, so
+    the total stays absent and the IT band is this profile's derivation over 184 x 2.75 MW — the
+    six smaller units the draft also lists are deliberately outside that product.
+    """
+    from watermark.sites import GensetRatingBasis, ItLoadGrounding
+
+    sidney = SITES["sidney"].facility
+    assert sidney is not None
+    assert sidney.genset_count == 184 and sidney.genset_mw == 2.75
+    assert sidney.genset_rating_basis is GensetRatingBasis.DRAFT_PENDING
+    assert sidney.genset_total_mw is None and sidney.genset_total_citation is None
+    assert sidney.it_load_grounding is ItLoadGrounding.PERMIT
+    assert sidney.air_permit_citation is not None and "DRAFT" in sidney.air_permit_citation
+    assert "4330768" in sidney.air_permit_citation
+    backup = sidney.genset_count * sidney.genset_mw
+    assert backup == 506.0
+    assert sidney.it_load_low_mw is not None and sidney.it_load_high_mw is not None
+    assert sidney.it_load_low_mw < sidney.it_load_mw < sidney.it_load_high_mw < backup
+
+
 def test_fort_wayne_declares_a_derived_rating_and_no_cited_total() -> None:
-    """Fort Wayne's permit states heat input, not an electrical rating, and states no total.
+    """Fort Wayne's permit states engine output, not an electrical rating, and states no total.
 
     So its rating is graded ``derived`` and ``genset_total_mw`` stays None — a consumer that
-    needs a total derives it and must label it derived. Fabricating a "cited" 102 MW here would
+    needs a total derives it and must label it derived. Fabricating a "cited" 505 MW here would
     launder this platform's arithmetic into a disclosure.
     """
     from watermark.sites import GensetRatingBasis
 
     fw = SITES["fort-wayne"].facility
     assert fw is not None
-    assert fw.genset_count == 34 and fw.genset_mw == 3.0
+    assert fw.genset_count == 174 and fw.genset_mw == 2.9
     assert fw.genset_rating_basis is GensetRatingBasis.DERIVED
+    assert fw.genset_mw < 3.015  # a generator cannot deliver more than its engine puts in
     assert fw.genset_total_mw is None and fw.genset_total_citation is None
     assert fw.genset_total_approximate is False
+    # The load covers the whole permitted campus, and the profile has to say so.
+    assert fw.load_scope is not None and "not current demand" in fw.load_scope
 
 
 def test_a_cited_backup_total_must_reconcile_with_its_own_fleet() -> None:
@@ -1552,7 +1595,7 @@ def test_facility_feed_carries_the_backup_fleet_across_the_seam() -> None:
     assert lima.genset_total_citation and "313 MW" in lima.genset_total_citation
 
     fw = (build_facility_feed(Settings(site="fort-wayne")) or [])[0]
-    assert fw.genset_count == 34 and fw.genset_mw == 3.0
+    assert fw.genset_count == 174 and fw.genset_mw == 2.9
     assert fw.genset_rating_basis is GensetRatingBasis.DERIVED
     assert fw.genset_total_mw is None and fw.genset_total_citation is None
 
@@ -1839,3 +1882,21 @@ def test_bowling_green_assemblage_is_one_holding_and_three_other_claims() -> Non
     assert any("`parcel_role`, NOT `role`" in c for c in prov["caveats"])
     assert any("THE WINDOW WAS STILL OPEN" in c and "2026-08-06" in c for c in prov["caveats"])
     assert any("LIMES" in c and "one letter" in c for c in prov["caveats"])
+
+
+def test_sandusky_zoning_schema_is_the_perkins_layer_and_says_it_is_dated() -> None:
+    """Sandusky's campus sits in Perkins Township, whose parcel-level zoning layer exists and is
+    now wired (#1283), replacing ``zoning_url="TODO"`` / ``gis_zoning=None``. The layer is dated
+    (last edited 2019-05-23, before the Aligned transfer), so its owner field is stale; the schema
+    records that, and that the I-2 it shows for 32-01325.000 agrees with the 2025 minutes."""
+    from watermark.sites import PERKINS_ZONING_SCHEMA
+
+    z = SITES["sandusky"].gis_zoning
+    assert z is not None and z is PERKINS_ZONING_SCHEMA
+    assert z.connector == "perkins_gis_zoning" and z.reference_dir == "sandusky-gis"
+    assert z.parcel_field == "PROPERTYNU" and z.id_normalize == "verbatim"
+    assert z.out_fields == ("OBJECTID", "PROPERTYNU", "Zoning")
+    assert "Perkins_Zoning/FeatureServer/0" in z.meta.source_url
+    assert SITES["sandusky"].zoning_url == z.meta.source_url  # profile endpoint matches schema
+    assert any("2019-05-23" in c and "stale" in c for c in z.meta.caveats)
+    assert any("I-2" in c and "2025-03-25" in c for c in z.meta.caveats)

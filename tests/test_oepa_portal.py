@@ -13,9 +13,14 @@ import pytest
 
 from watermark.config import Settings
 from watermark.oepa.portal import (
+    LEGACY_PORTAL_HOST,
+    PORTAL_URL,
+    VIEW_DOCUMENT_URL,
     PortalDoc,
+    PortalUnavailableError,
     _hidden_fields,
     _parse_rows,
+    _require_search_form,
     _search_form,
     _split_entity_and_doc_type,
     permit_crosswalk,
@@ -48,6 +53,31 @@ def test_hidden_fields_scrapes_all_three_postback_tokens(page: str) -> None:
 
 def test_hidden_fields_on_a_page_without_them_is_empty() -> None:
     assert _hidden_fields("<html><body>no form here</body></html>") == {}
+
+
+# The notice the retired host serves on every path since the move (2026-12-18), abridged.
+_MOVED_PAGE = (
+    "<!DOCTYPE html><html><head><title>Ohio EPA eDocument Search - Portal Moved</title></head>"
+    "<body><h1>eDocument Search Has Moved</h1><a href='https://h14221.hylandcloudgov.com/"
+    "publicportal/edochome.aspx'>Go to the New eDocument Search Portal</a></body></html>"
+)
+
+
+def test_a_moved_portal_is_refused_not_read_as_zero_rows() -> None:
+    with pytest.raises(PortalUnavailableError, match="portal moved"):
+        _require_search_form(_MOVED_PAGE)
+
+
+def test_a_page_without_a_form_is_refused(page: str) -> None:
+    with pytest.raises(PortalUnavailableError, match="NOT a zero-row result"):
+        _require_search_form("<html><body>Request Rejected</body></html>")
+    assert "__VIEWSTATE" in _require_search_form(page)
+
+
+def test_the_portal_urls_no_longer_point_at_the_retired_host() -> None:
+    assert not PORTAL_URL.startswith(LEGACY_PORTAL_HOST)
+    assert not VIEW_DOCUMENT_URL.startswith(LEGACY_PORTAL_HOST)
+    assert "{docid}" in VIEW_DOCUMENT_URL
 
 
 # ---------------------------------------------------------------------------
@@ -358,3 +388,26 @@ def test_search_portal_returns_only_the_rows(
     assert [d.docid for d in search_portal(settings=civic_settings, county="CHAMPAIGN")] == [
         d.docid for d in docs
     ]
+
+
+def test_the_sweep_cache_is_keyed_by_portal_host(
+    monkeypatch: pytest.MonkeyPatch, civic_settings: Settings
+) -> None:
+    """A cached sweep from a retired host must not be replayed after the portal moves."""
+    from watermark.oepa.portal import PORTAL_HOST, sweep_portal
+
+    seen: dict[str, Any] = {}
+
+    def fake_cached_get(connector: str, params: dict[str, Any], *a: Any, **k: Any) -> Any:
+        seen.update(params)
+        return {
+            "rows": [],
+            "total_pages": 1,
+            "pages_walked": 1,
+            "rows_served": 0,
+            "truncated": False,
+        }
+
+    monkeypatch.setattr("watermark.oepa.portal.cached_get", fake_cached_get)
+    sweep_portal(county="SHELBY", program="AIR PERMIT", settings=civic_settings)
+    assert seen["host"] == PORTAL_HOST

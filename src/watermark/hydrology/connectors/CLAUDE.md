@@ -28,13 +28,26 @@ GIS, FEMA NFHL, ORC, LSC). Defers to the root [`CLAUDE.md`](../../../../CLAUDE.m
 - **The one exception: a national bulk ARCHIVE is not a `cached_get` response** (`echo_bulk.py`,
   #2245, as `watermark.rsei` before it). EPA's ECHO Exporter and ICIS-NPDES zips are ~810 MB
   together: no committed fixture can stand in for them, and `cached_get`'s JSON-payload cache
-  cannot hold them. They stream to `data/cache/hydrology/echo-bulk/` with a sidecar (URL,
-  `Last-Modified`, `retrieved_at`, sha256), and the discipline `cached_get` gives is kept by
-  hand: offline with no cached archive raises `HydroOfflineError`; a cached archive is used only
-  if it still hashes to its sidecar (so the published provenance is the consumed archive's);
+  cannot hold them. They live in the **shared bulk store** (`watermark.connectors.bulk`, under
+  `settings.bulk_cache_dir` = the MAIN checkout's `data/cache/bulk/`, so every worktree and every
+  site reuses one copy; RSEI's ~447 MB zip shares it) with a sidecar (URL, `Last-Modified`,
+  `retrieved_at`, sha256), and the discipline `cached_get` gives is kept by hand: offline with
+  no cached archive raises `HydroOfflineError`; a cached archive is used only if it still hashes to its sidecar (so the published provenance is the consumed archive's);
   a reuse past `hydro_cache_ttl_hours` marks the pull `replayed`; and `--refresh-bulk` forces a
   fresh download. Tests build tiny stand-in zips in `tmp_path` instead of replaying a recording.
+  **Many basins read the archives ONCE** (`echo_bulk.fetch_basins_bulk`, `watermark npdes --bulk
+  --all-bulk-basins`, the peer of `rsei.build_inventories`): membership is kept per basin, so each
+  basin's rows are exactly its lone `fetch_basin_bulk` pull (which is now a one-basin call of it);
+  only the cost changes. `--all-bulk-basins` takes its basin list from the catalog entries whose
+  `npdes` command carries `--bulk`, and reconciles every curation overlay before writing any file.
   Don't extend this exception to an ordinary JSON/CSV endpoint.
+- **Every live ECHO request goes through `watermark.connectors._echo_http.get_json`** (inside the
+  connector's `fetch`, with an `EchoPolicy.from_settings(settings, timeout_s=...)`). It lives in the
+  neutral package because `connectors/federal.py` spends the same budget.
+  ECHO throttles at ~300 requests/hour, a window no short backoff outlasts, so each request first
+  takes a slot from one rolling-hour budget file under `settings.shared_cache_dir`
+  (`echo_hourly_budget`; shared by every process and worktree) and a 429 that still gets through
+  waits `Retry-After`, capped at `echo_retry_max_s`. Don't write a second retry loop.
 - **A replayed fixture is a *dated* reading, not a current one** (WS-21, #1621). A connector
   that mints a `ProvenancedValue` calls `_cache.cached_get_traced` (not `cached_get`) and uses
   the returned `CacheTrace` twice: `asof` gets the payload's own **observation** timestamp where
@@ -70,8 +83,22 @@ GIS, FEMA NFHL, ORC, LSC). Defers to the root [`CLAUDE.md`](../../../../CLAUDE.m
   or `stale` (the record is gone from a pull that covered it) — rather than paper over it.
   `superseded` (upstream caught up and now says the same thing) is **not** a refusal: the
   write proceeds on upstream's own value and the run reports the entry as retirable.
-  `mode: caveat` records a correction without touching the field. Reuse this
+  `mode: caveat` records a correction without touching the field. The same overlay carries
+  `design_flow_corrections` (#2371) under the same rules, for a design flow the plant's own
+  permit contradicts; the record keeps ECHO's figure as `design_flow_echo`. Reuse this
   shape for any other connector that needs a reviewed correction; don't invent a second one.
+- **`padus.py` places protected areas near a campus; `padus_curation.py` says which are
+  groundwater-fed.** The connector reads USGS PAD-US for the units within a search radius of the
+  site's recorded parcels and measures the edge-to-edge distance in the site's UTM zone. PAD-US
+  carries **no hydrology**, so a unit's `groundwater_dependence` comes only from the site's cited
+  overlay (`data/reference/padus/curation/<slug>.groundwater-dependence.yaml`), the
+  `echo_curation` shape reused. PAD-US mints `OBJECTID`/`GlobalID` **per edition**, so an entry
+  is pinned by unit name + state + feature class plus the acreage and local designation seen at
+  review, and a `stale`, `conflict` or `ambiguous` pin refuses the write. Never classify a unit
+  from its name, and never raise an entry above the standing its citations bear (a journal
+  abstract or agency page is `reference`). The edition is cited from the layer's own
+  `copyrightText`; the un-suffixed `Protection_Mechanism_Category` service on the same host is
+  still v3.0.
 - **Water temperature lives under TWO NPDES parameter codes, and a permit uses one or the
   other** (`echo_dmr.py`, #1718): **00010** is degrees Celsius, **00011** degrees Fahrenheit.
   Both are live in the same Lima corridor — the WWTP (OH0026069) reports 00010 while the Lima

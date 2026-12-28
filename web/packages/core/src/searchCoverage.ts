@@ -78,7 +78,19 @@ export interface CoverageFamily {
 
 export const COVERAGE_FAMILIES: CoverageFamily[] = [
   {
-    pattern: "^/network/[^/]+/site/documents/.*/page-\\d+/$",
+    pattern: "^/network/[^/]+/record/records/[^/]+/[^/]+/$",
+    label: "Record leaves",
+    verdict: "represented",
+    note:
+      "A record renders on its source document's page, at its own anchor " +
+      "(`@watermark/core/recordRoute`); its old leaf here is a forwarding stub that says where it " +
+      "went. The record is indexed (kind `Record`) at the address it actually renders at, and the " +
+      "document page under it is indexed by its handle. The few records with no source document " +
+      "keep a real page at this shape and ARE still indexed directly — the pattern cannot tell " +
+      "the two apart, so those leave the denominator with the stubs rather than being counted twice.",
+  },
+  {
+    pattern: "^/network/[^/]+/record/documents/.*/page-\\d+/$",
     label: "Paginated document listings",
     verdict: "represented",
     note:
@@ -185,7 +197,7 @@ export const COVERAGE_FAMILIES: CoverageFamily[] = [
  *    is not selectable, so every built copy said the site has no federal enclave. Now `getStaticPaths`
  *    reads the same gate and the pages don't exist.
  *  - **−13 rows, no routes.** The same walk indexed the record facets past their own `facetStatus`,
- *    so a locked `/site/legal/` or `/site/reference/` on a peer had a row pointing at its lock. Those
+ *    so a locked `/record/legal/` or `/record/reference/` on a peer had a row pointing at its lock. Those
  *    routes still build — a lock is a real destination with a real ask — but they are misses again,
  *    which they always were before #1915 covered them by accident.
  *  - **−5 routes.** `/about/data` retired to `/about/catalog` (one feed had two addresses, and only

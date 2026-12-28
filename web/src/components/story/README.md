@@ -14,7 +14,7 @@ and chapter nav — so a chapter body is *just the content*, never the chrome.
 step: 4                       # 1-based reading position
 slug: water                   # must match the filename
 title: "What it does to the water"
-skill: "Reading an NPDES permit · the 7Q10 low-flow screen"
+skill: "Reading an NPDES permit · the drought low flow (7Q10)"
 anchor: "NPDES dilution + the cooling-draw screen"   # human description of what it tears down
 anchorRecordRels:             # library record rels → the "↩ seen in the walk" backlinks
   - oepa/oepa-2PH00006-american-ii-fact-sheet.npdes.yaml
@@ -37,6 +37,7 @@ chapters remain portable across sites and on-brand (watermark-design).
 | `<ChapterDoors doors={[{ label, blurb, path }]} />` | the "Explore this in the library" grid (paths are site-relative) |
 | `<RecordTeardown record={…} />` | a primary-source teardown |
 | `<EvidenceTag kind="verified\|inference\|open">…</EvidenceTag>` | an inline evidence pill |
+| `<Cite record="…">…</Cite>` | a link from a claim to its source (`record`, `document` or `dataset`); a source this site does not hold fails the build |
 | `<FigureStat stat={…} />` | one figure treatment (grounded vs modeled vs withheld) |
 
 Markdown is rendered as prose by default, so short passages need no wrapper — reach for

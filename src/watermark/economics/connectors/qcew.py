@@ -13,6 +13,14 @@ military is in neither the total nor any ownership row (see ``model.QCEW_COVERAG
 QCEW already publishes the **location quotient** (``lq_annual_avg_emplvl``): a slice's
 county employment share over its national share, i.e. its export-orientation — the closest
 county-level proxy for an import/export ratio (no clean county trade series exists).
+
+**Disclosure suppression (#2248 review).** BLS withholds a cell that would identify an employer: the
+row's ``disclosure_code`` is ``N`` ("not disclosed") and QCEW writes ``0`` into its employment,
+wage and LQ columns. Those zeros are placeholders, not measurements — reading them by name as
+numbers published suppressed sectors as "0 jobs, LQ 0.0" with connector provenance. The reducer
+therefore carries the disclosure code and nulls every withheld figure at the door; only
+``annual_avg_estabs`` (which BLS still publishes on a suppressed row) survives. The LQ carries its
+own ``lq_disclosure_code`` and is honoured independently.
 """
 
 from __future__ import annotations
@@ -86,17 +94,32 @@ _GOV_OWN: dict[str, str] = {
 }
 
 
+_NOT_DISCLOSED = "N"  # QCEW disclosure_code / lq_disclosure_code: the cell is withheld
+
+
 def _row_figures(row: dict[str, Any], *, with_lq: bool = False) -> dict[str, Any]:
     """Pull the employment / establishments / wage (and optional LQ) figures from a CSV row,
-    selected **by name** (issue #1109), shared by the total, sector, and government branches."""
-    figures = {
-        "emp": to_float(row.get("annual_avg_emplvl", "")),
+    selected **by name** (issue #1109), shared by the total, sector, and government branches.
+
+    A row whose ``disclosure_code`` is ``N`` is **suppressed** (#2248 review): QCEW writes ``0`` into
+    its employment, wage and LQ cells, and those zeros are placeholders, so they are dropped to
+    ``None`` here and the row is marked ``suppressed``. Establishments are still published on a
+    suppressed row and are kept. The LQ is also dropped when its own ``lq_disclosure_code`` is
+    ``N``, independently of the row.
+    """
+    suppressed = (row.get("disclosure_code") or "").strip() == _NOT_DISCLOSED
+    figures: dict[str, Any] = {
+        "suppressed": suppressed,
+        "emp": None if suppressed else to_float(row.get("annual_avg_emplvl", "")),
         "estabs": to_float(row.get("annual_avg_estabs", "")),
-        "pay": to_float(row.get("avg_annual_pay", "")),
-        "wkly": to_float(row.get("annual_avg_wkly_wage", "")),
+        "pay": None if suppressed else to_float(row.get("avg_annual_pay", "")),
+        "wkly": None if suppressed else to_float(row.get("annual_avg_wkly_wage", "")),
     }
     if with_lq:
-        figures["lq"] = to_float(row.get("lq_annual_avg_emplvl", ""))
+        lq_withheld = suppressed or (
+            (row.get("lq_disclosure_code") or "").strip() == _NOT_DISCLOSED
+        )
+        figures["lq"] = None if lq_withheld else to_float(row.get("lq_annual_avg_emplvl", ""))
     return figures
 
 
@@ -142,7 +165,10 @@ def fetch_county_industries(
     settings = settings or get_settings()
     fips = fips or settings.econ_fips
     area_name = area_name or active_profile(settings).county_name
-    params = {"connector": "qcew", "year": year, "area": fips, "agg": "a"}
+    # ``reduce`` versions the reduced payload shape: v2 carries the disclosure code (#2248 review). A
+    # pre-v2 cache entry stored suppressed cells as measured zeros, so it must never be served —
+    # bumping the key makes every old entry (cache or fixture) a miss instead of a silent replay.
+    params = {"connector": "qcew", "year": year, "area": fips, "agg": "a", "reduce": 2}
 
     def fetch() -> Any:
         url = f"{settings.qcew_base_url}/{year}/a/area/{fips}.csv"
@@ -184,12 +210,16 @@ def fetch_county_industries(
             return None
         return ProvenancedValue.from_connector(float(val), unit, citation=cite, asof=asof)
 
-    def _wage_fields(row: dict[str, Any]) -> dict[str, ProvenancedValue | None]:
-        """The establishments / pay / weekly-wage / LQ figures shared by a sector or government
-        row. Pay is omitted when employment rounds to 0 — surfacing "$X pay, 0 jobs" would read
-        as real (#1109) — while establishments and the LQ keep a reported value (incl. 0)."""
+    def _wage_fields(row: dict[str, Any]) -> dict[str, Any]:
+        """The employment / establishments / pay / weekly-wage / LQ figures shared by a sector or
+        government row. Pay is omitted when employment rounds to 0 — surfacing "$X pay, 0 jobs"
+        would read as real (#1109) — while establishments and the LQ keep a reported value
+        (incl. 0). A suppressed row (#2248 review) carries ``None`` for every withheld figure already,
+        so it surfaces as ``suppressed`` with establishments only."""
         has_jobs = float(row.get("emp") or 0.0) > 0
         return {
+            "suppressed": bool(row.get("suppressed")),
+            "annual_avg_employment": _conn(row, "emp", "jobs"),
             "establishments": _conn(row, "estabs", "establishments"),
             "avg_annual_pay": _pay(row, "pay", "USD/year") if has_jobs else None,
             "avg_weekly_wage": _pay(row, "wkly", "USD/week") if has_jobs else None,
@@ -215,21 +245,27 @@ def fetch_county_industries(
 
     sectors: list[SectorEmployment] = []
     for s in payload.get("sectors") or []:
-        emp = s.get("emp")
-        if emp is None:
+        # A suppressed sector is kept (its establishments are published, and its absence from
+        # the mix would read as "no such industry here"); an unsuppressed row with no employment
+        # figure is upstream drift and is skipped rather than invented.
+        if s.get("emp") is None and not s.get("suppressed"):
             continue
         naics = str(s.get("naics", ""))
         sectors.append(
             SectorEmployment(
                 naics=naics,
                 sector_name=_SECTOR_NAMES.get(naics, naics),
-                annual_avg_employment=ProvenancedValue.from_connector(
-                    float(emp), "jobs", citation=cite, asof=asof
-                ),
                 **_wage_fields(s),
             )
         )
-    sectors.sort(key=lambda x: x.annual_avg_employment.value, reverse=True)
+    # Ranked by employment; suppressed sectors are unranked and trail in NAICS order — never
+    # ranked as zero (a stable sort keeps the CSV's NAICS order among them).
+    sectors.sort(
+        key=lambda x: (
+            x.annual_avg_employment is None,
+            -(x.annual_avg_employment.value if x.annual_avg_employment else 0.0),
+        )
+    )
 
     # Government ownership (own 1/2/3, agglvl 71) — the federal/state/local slices the private
     # sector mix cannot show, closing the total-vs-sectors reconciliation (#1661). Kept in own-code
@@ -237,16 +273,12 @@ def fetch_county_industries(
     # county's single largest employer, yet carries no NAICS sector of its own.
     government: list[OwnershipEmployment] = []
     for g in payload.get("government") or []:
-        emp = g.get("emp")
-        if emp is None:
+        if g.get("emp") is None and not g.get("suppressed"):
             continue
         government.append(
             OwnershipEmployment(
                 ownership=str(g.get("own", "")),
                 ownership_name=str(g.get("name", "")),
-                annual_avg_employment=ProvenancedValue.from_connector(
-                    float(emp), "jobs", citation=cite, asof=asof
-                ),
                 **_wage_fields(g),
             )
         )

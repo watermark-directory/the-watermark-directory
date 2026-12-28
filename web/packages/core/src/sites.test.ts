@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { loadFeed, loadManifest } from "./bundle";
+import { FACILITY_ENDED, FACILITY_PROGRESS } from "./facility";
 import type { DocumentCollectionItem } from "./feeds";
 import { placementViolations } from "./placement";
 import {
@@ -10,6 +11,8 @@ import {
   comingSoonSites,
   comingSoonWalks,
   FACILITY_STAGES,
+  FACILITY_STATUS_META,
+  facilityReached,
   facilityStageIndex,
   facilityStatus,
   facilityStatusOrNull,
@@ -41,16 +44,17 @@ describe("sites registry — the Watermark network (#304)", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
     const selectable = SITES.filter((s) => s.selectable);
     expect(selectable.some((s) => s.slug === ACTIVE_SITE_SLUG)).toBe(true);
-    // Lima moved to an early build state (#1256): still selectable, now `building` (not `live`).
     // A selectable site is either `live` or `building` — never `queued`/`tracking`.
     for (const s of selectable) expect(["live", "building"]).toContain(s.status);
     expect(activeSite().slug).toBe(ACTIVE_SITE_SLUG);
   });
 
-  it("keeps Lima selectable in its early build state (#1256): status `building`", () => {
+  it("keeps Lima selectable and `live`", () => {
     const lima = SITES.find((s) => s.slug === ACTIVE_SITE_SLUG);
     expect(lima?.selectable).toBe(true);
-    expect(lima?.status).toBe("building");
+    // `building` was a hold (#1256) while its story was hidden. The story surfaces again and every
+    // readiness domain is live, so the front door no longer calls the most complete site a draft.
+    expect(lima?.status).toBe("live");
   });
 
   it("promotes Fort Wayne to selectable (live facility + story ready, #741)", () => {
@@ -88,20 +92,22 @@ describe("sites registry — the Watermark network (#304)", () => {
     const sid = SITES.find((s) => s.slug === "sidney");
     expect(sid?.selectable).toBe(true);
     expect(sid?.status).toBe("live");
-    // Same readiness shape as Troy-Piqua and Urbana, and promoted on the same reasoning. Sidney
+    // Promoted on the same reasoning as Troy-Piqua and Urbana. Sidney
     // reaches it by a different route: its `inquiry` is live off a study its OWN corpus grounds
     // (the executed City instruments, #1380), never off an authored walk — #1947 was closed
     // precisely because the walk it asked for was not what the domain measures.
+    //
+    // It was promoted at `case`, level with Troy-Piqua, with `facility: seeded` as a deliberate
+    // resting state: the eDocument portal then returned ZERO air-permit documents for the campus.
+    // That zero ended on 2026-11-09, when Ohio EPA issued DRAFT air PTI P0141118 (eDoc 4330768).
+    // The draft states the standby fleet (184 x 2.75 MW), which is an instrument under #1630, so
+    // the facility domain is `live` and the tier is `reference`. The grade is `draft_pending`:
+    // no final has issued, and the IT load the fleet implies is this platform's inference.
     const sidReadiness = loadManifest("sidney").readiness;
-    expect(sidReadiness).toEqual(loadManifest("troy-piqua").readiness);
-    expect(sidReadiness?.tier).toBe("case");
+    expect(sidReadiness?.tier).toBe("reference");
     expect(sidReadiness?.domains).toEqual({
       backdrop: "live",
-      // A deliberate resting state, not a gap to close: Ohio EPA's eDocument portal returns ZERO
-      // air-permit documents for this campus under any of its three filed names while the same
-      // query shape returns 19 Amazon air-permit documents statewide, so the zero is a zero. No
-      // instrument grounds the load and no document discloses the cooling design (#1630).
-      facility: "seeded",
+      facility: "live",
       places: "live",
       record: "live",
       inquiry: "live",
@@ -142,7 +148,6 @@ describe("sites registry — the Watermark network (#304)", () => {
     // #1630's grounding paths are therefore closed by instruments rather than by an unsuccessful
     // search, so reaching for `live` here would mean re-grading a documented negative.
     const vwtReadiness = loadManifest("van-wert").readiness;
-    expect(vwtReadiness).toEqual(loadManifest("sidney").readiness);
     expect(vwtReadiness).toEqual(loadManifest("troy-piqua").readiness);
     expect(vwtReadiness?.tier).toBe("case");
     expect(vwtReadiness?.domains).toEqual({
@@ -169,7 +174,6 @@ describe("sites registry — the Watermark network (#304)", () => {
     // gas plant beside it (OPSB 25-0973-EL-BLN) is a separate OPSB-permitted facility.
     const bgnReadiness = loadManifest("bowling-green").readiness;
     expect(bgnReadiness).toEqual(loadManifest("van-wert").readiness);
-    expect(bgnReadiness).toEqual(loadManifest("sidney").readiness);
     expect(bgnReadiness).toEqual(loadManifest("troy-piqua").readiness);
     expect(bgnReadiness?.tier).toBe("case");
     expect(bgnReadiness?.domains).toEqual({
@@ -183,12 +187,12 @@ describe("sites registry — the Watermark network (#304)", () => {
 
   it("routes every site under /network/<slug>; Lima uses its canonical watershed name", () => {
     for (const s of SITES) {
-      if (s.slug === ACTIVE_SITE_SLUG) expect(s.href).toBe("/network/american-sugar-creek-allen-co");
+      if (s.slug === ACTIVE_SITE_SLUG) expect(s.href).toBe("/network/lima");
       else expect(s.href).toBe(`/network/${s.slug}`);
     }
   });
 
-  it("comingSoonSites() is every non-selectable site (not Lima, Urbana, Fort Wayne, Troy-Piqua, Sidney, Findlay, Van Wert, or Bowling Green), each carrying a tracking issue", () => {
+  it("comingSoonSites() is every non-selectable site (not Lima, Urbana, Fort Wayne, Troy-Piqua, Sidney, Findlay, Van Wert, Bowling Green, Wapakoneta, Wilmington, Sandusky, Springfield, WPAFB, or Portsmouth), each carrying a tracking issue", () => {
     const soon = comingSoonSites();
     expect(soon.some((s) => s.slug === ACTIVE_SITE_SLUG)).toBe(false);
     expect(soon.some((s) => s.slug === "fort-wayne")).toBe(false); // Fort Wayne is now selectable (#741)
@@ -197,26 +201,26 @@ describe("sites registry — the Watermark network (#304)", () => {
     expect(soon.some((s) => s.slug === "findlay")).toBe(false); // Findlay is now selectable (#1265)
     expect(soon.some((s) => s.slug === "van-wert")).toBe(false); // Van Wert is now selectable (#1267)
     expect(soon.some((s) => s.slug === "bowling-green")).toBe(false); // Bowling Green is now selectable (#1433)
+    expect(soon.some((s) => s.slug === "wapakoneta")).toBe(false); // Wapakoneta is now selectable (#2184)
+    expect(soon.some((s) => s.slug === "wilmington")).toBe(false); // Wilmington is now selectable (#1277)
+    expect(soon.some((s) => s.slug === "sandusky")).toBe(false); // Sandusky is now selectable (#1283)
+    expect(soon.some((s) => s.slug === "springfield")).toBe(false); // Springfield is now selectable (#1270)
+    expect(soon.some((s) => s.slug === "wpafb")).toBe(false); // WPAFB is now selectable (#1272)
+    expect(soon.some((s) => s.slug === "portsmouth")).toBe(false); // Portsmouth is now selectable (#2256)
     expect(soon.map((s) => s.slug)).toEqual([
       "defiance",
       "toledo",
       "bryan",
       "ottawa",
-      "springfield",
       "xenia",
-      "wpafb",
       "hamilton-middletown",
       "greenville",
-      "wilmington",
       "west-union",
       "new-albany",
       "columbus",
       "coshocton",
       "piketon",
-      "sandusky",
       "mansfield",
-      "portsmouth",
-      "wapakoneta",
       "newark",
       "zanesville",
       "fremont",
@@ -233,6 +237,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "canton",
       "shalersville",
       "fort-recovery",
+      "violet-township",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
   });
@@ -303,9 +308,9 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 43 sites across 12 basins", () => {
-    expect(SITES.length).toBe(43);
-    expect(groupSites("basin").length).toBe(12);
+  it("the full network the selector depicts — 44 sites across 13 basins", () => {
+    expect(SITES.length).toBe(44);
+    expect(groupSites("basin").length).toBe(13);
   });
 });
 
@@ -356,7 +361,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
     expect(groups.find((g) => g.label === "Indiana")?.sites.map((s) => s.slug)).toEqual(["fort-wayne"]);
     expect(groups.find((g) => g.label === "Ohio")?.tag).toBe("OH");
   });
-  it("by basin: the twelve basins nested under four regions (design 'Site Selector')", () => {
+  it("by basin: the thirteen basins nested under four regions (design 'Site Selector')", () => {
     const groups = groupSites("basin");
     // Region order (maumee → the two miamis → southeastern → northeast), basins within each.
     expect(groups.map((g) => g.label)).toEqual([
@@ -369,6 +374,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
       "Muskingum",
       "Hocking",
       "Ohio Brush Creek",
+      "Little Scioto–Tygarts",
       "Sandusky",
       "Cuyahoga",
       "Mahoning",
@@ -403,14 +409,44 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
   });
 });
 
-describe("facility-status rail — the 4-stage facility clock (#401)", () => {
-  it("orders the lifecycle investigation → confirmed → construction → live", () => {
+describe("facility-status rail — the facility clock (#401, five stages since #2418)", () => {
+  it("orders the progress line investigation → confirmed → construction → live → operating", () => {
     expect(FACILITY_STAGES.map((s) => s.status)).toEqual([
       "investigation",
       "confirmed",
       "construction",
       "live",
+      "operating",
     ]);
+    expect(FACILITY_STAGES.map((s) => s.status)).toEqual([...FACILITY_PROGRESS]);
+  });
+
+  it("captions `live` as in service, now that `operating` follows it", () => {
+    const short = Object.fromEntries(FACILITY_STAGES.map((s) => [s.status, s.short]));
+    expect(short.live).toBe("In service");
+    expect(short.operating).toBe("Operating");
+  });
+
+  it("has a label for every stage, the ended ones included", () => {
+    for (const status of [...FACILITY_PROGRESS, ...FACILITY_ENDED]) {
+      expect(FACILITY_STATUS_META[status].label).toBeTruthy();
+    }
+    // An ended stage takes the ink: not the forest signal, and not a warning color.
+    for (const status of FACILITY_ENDED) {
+      expect(FACILITY_STATUS_META[status].color).not.toBe(FACILITY_STATUS_META.live.color);
+      expect(FACILITY_STATUS_META[status].color).not.toBe(FACILITY_STATUS_META.construction.color);
+    }
+  });
+
+  it("gives an ended stage no step of its own on the rail", () => {
+    for (const status of FACILITY_ENDED) expect(facilityStageIndex(status)).toBe(-1);
+    expect(facilityStageIndex(null)).toBe(-1);
+    expect(facilityStageIndex("operating")).toBe(4);
+  });
+
+  it("reports no stage reached for a project that has not ended", () => {
+    expect(facilityReached("lima")).toBeNull(); // under construction
+    expect(facilityReached("toledo")).toBeNull(); // no disclosed facility
   });
 
   it("places each known facility on the right step of the rail", () => {
@@ -469,9 +505,10 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
   });
 
   it("reports nulls — not zeros — for a registered site with no committed bundle", () => {
-    // Tiffin is registered (tracked upstream of the Sandusky point) but carries no profile, so it
-    // has never been exported. (Lordstown held this role until the 2026-11-02 sweep gave it one.)
-    expect(siteRollup("tiffin")).toEqual({ documents: null, records: null, tier: null });
+    // Bucyrus is registered (tracked at the Sandusky headwaters) but carries no profile, so it has
+    // never been exported. (Lordstown held this role until the 2026-11-02 sweep gave it a bundle,
+    // then Tiffin until its 2026-12-18 backdrop onboard, #1287.)
+    expect(siteRollup("bucyrus")).toEqual({ documents: null, records: null, tier: null });
   });
 
   it("sums the network over built sites only, holding the unbuilt out of every tier", () => {
@@ -480,19 +517,21 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     // Every registered site is counted exactly once — either at a tier, or as unbuilt.
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBeGreaterThan(0);
-    // Four now: Lima, Findlay (#1466), and — since #1971 dropped the retired `story` domain from
-    // the tier vector — fort-wayne and wpafb. Neither of those two gained a source; both already
+    // Eight now: Lima, Findlay (#1466), Sidney (its draft air permit, 2026-12-20), Sandusky (its final
+    // air PTI P0137086, #1377), Springfield (its final air FEPTIO P0137676, #1414), Portsmouth (its
+    // final air PTI P0140356 and the Tilted Gate parcel holding, #2256), and — since
+    // #1971 dropped the retired `story` domain from the tier vector — fort-wayne and wpafb. Neither of those two gained a source; both already
     // carried all four record-bearing domains live, and the only thing holding them at `case` was
     // a domain that measured whether someone had authored a walk. (#1457 was literally an issue to
     // flip fort-wayne to `reference` by committing a leads YAML.) The READINESS tier is domain
     // activation, so sites reaching it is the model working, not a backdoor — `is_reference_site`,
     // the network-global-host ROLE, is a different axis and stays Lima's alone (asserted below).
-    expect(net.byTier.reference).toBe(4);
+    expect(net.byTier.reference).toBe(8);
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
         .sort(),
-    ).toEqual(["findlay", "fort-wayne", "lima", "wpafb"]);
+    ).toEqual(["findlay", "fort-wayne", "lima", "portsmouth", "sandusky", "sidney", "springfield", "wpafb"]);
     // The sums are the per-site rollups, so the ledger and the scorecard can never disagree.
     const built = SITES.map((s) => siteRollup(s.slug)).filter((r) => r.tier !== null);
     expect(net.documents).toBe(built.reduce((n, r) => n + (r.documents ?? 0), 0));
@@ -502,13 +541,13 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
 });
 
 describe("siteForPath — the switcher's current-site resolution (#316)", () => {
-  it("resolves the live Lima build for /network/american-sugar-creek-allen-co and any page beneath it", () => {
+  it("resolves the live Lima build for /network/lima and any page beneath it", () => {
     for (const p of [
-      "/network/american-sugar-creek-allen-co",
-      "/network/american-sugar-creek-allen-co/",
-      "/network/american-sugar-creek-allen-co/site/",
-      "/network/american-sugar-creek-allen-co/environment/map",
-      "/network/american-sugar-creek-allen-co/timeline",
+      "/network/lima",
+      "/network/lima/",
+      "/network/lima/record/",
+      "/network/lima/environment/map",
+      "/network/lima/timeline",
     ]) {
       expect(siteForPath(p)?.slug).toBe("lima");
     }
@@ -517,7 +556,7 @@ describe("siteForPath — the switcher's current-site resolution (#316)", () => 
   it("resolves Urbana as a selectable site for /network/urbana and pages beneath it", () => {
     expect(siteForPath("/network/urbana")?.slug).toBe("urbana");
     expect(siteForPath("/network/urbana/")?.slug).toBe("urbana");
-    expect(siteForPath("/network/urbana/site/")?.slug).toBe("urbana");
+    expect(siteForPath("/network/urbana/record/")?.slug).toBe("urbana");
   });
 
   it("keeps coming-soon sites on the neutral network tier (only selectable sites resolve)", () => {
@@ -546,8 +585,8 @@ describe("siteForPath — the switcher's current-site resolution (#316)", () => 
   });
 
   it("strips a non-root Astro base before matching", () => {
-    expect(siteForPath("/app/network/american-sugar-creek-allen-co/site/", "/app")?.slug).toBe("lima");
+    expect(siteForPath("/app/network/lima/record/", "/app")?.slug).toBe("lima");
     expect(siteForPath("/app/network/bryan", "/app")).toBeNull(); // coming-soon → neutral, even with a base
-    expect(siteForPath("/network/american-sugar-creek-allen-co/site/", "/")?.slug).toBe("lima"); // base "/" is a no-op
+    expect(siteForPath("/network/lima/record/", "/")?.slug).toBe("lima"); // base "/" is a no-op
   });
 });

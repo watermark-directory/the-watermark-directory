@@ -108,16 +108,23 @@ RSEI.
 
 ## Caveats / gaps
 
-- A facility with reported **pounds but a zero Score** released only non-modeled
-  media/chemicals in the modeled years — that is faithful to the data, not a gap, and
-  every county inventory carries some.
+- A facility with reported **pounds but no modeled total** (`scored: false`) released
+  only non-modeled media/chemicals in the modeled years — that is faithful to the data,
+  not a gap, and every county inventory carries some.
+- `scored` is taken from the **unrounded** modeled total. Scores are rounded to 0.1, so a
+  facility whose positive total is below 0.05 displays `score: 0.0` with `scored: true`:
+  it *was* modeled and counts toward `scored_facility_count`. Never read "modeled or
+  not" off `score > 0`.
 - RSEI covers **TRI reporters only**. Small/unpermitted sources and non-TRI chemicals
   are out of scope by construction.
 - The Score reflects the *modeling vintage* and population layer of `v2.3.12`; absolute
   values are comparable **within** this version, not across RSEI versions.
 - The bulk archive (`RSEIv2312_Public_Release_Data.zip` ~447 MB; `elements` ~1.2 GB
-  unzipped) is **not** committed — it caches under the git-ignored `data/cache/rsei/`
-  and tables are streamed straight out of the zip. Only this curated YAML is committed.
+  unzipped) is **not** committed — it downloads once into the shared, git-ignored bulk store
+  (the main checkout's `data/cache/bulk/rsei/`, reused by every worktree) and tables are
+  streamed straight out of the zip. Only this curated YAML is committed.
+- `watermark rsei --all-sites` regenerates every registered site's inventory in **one** pass
+  over the archive (each per-site file is identical to a single-county run).
 - v2.3.12 no longer carries a facility `NPDESPermit`, so receiving-water joins to an
   [ECHO NPDES inventory](../echo/README.md) go through coordinate matches rather than a
   permit key.
@@ -148,7 +155,7 @@ Regenerate: `watermark rsei`
 
 ### `rsei-inventory` — {county_state} RSEI Toxic-Release Inventory (EPA RSEI Public Data Set v2.3.12)
 
-Source: EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data), version v2312 · License: U.S. Government work (public domain) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+Source: EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data), version v2312 · License: U.S. Government work (public domain) · Access: public · Site scope: slug-scoped · Refresh: annual, last 2026-07-04
 
 Regenerate: `watermark rsei`
 

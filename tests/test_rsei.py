@@ -254,3 +254,108 @@ def test_water_chemical_breakdown_reconciles(tmp_path: Path) -> None:
     assert ineos.top_water_chemicals[0].cas == "7664-41-7"
     assert "Ammonia" in ineos.top_water_chemicals[0].chemical
     assert ineos.top_chemicals[0].cas != "7664-41-7"
+
+
+def test_rollup_totals_unrounded_years_before_rounding() -> None:
+    """A score spread thinly across years must not floor to 0.0 (CodeRabbit on #2253).
+
+    Each year's score (0.04) rounds to 0.0 on its own, but the facility total (0.2) and the
+    per-chemical score (aggregated before rounding) are positive — the totals must agree with
+    the chemical breakdown, not with the sum of the rounded years.
+    """
+    fac = rsei.RseiFacility(facility_id="TRI1", facility_number="1", name="Thin Co", fips="39043")
+    years = range(2018, 2023)
+    score_fy = {("1", yr): [0.04, 0.03, 0.01, 0.04] for yr in years}
+    pounds_fy = {("1", yr): 0.04 for yr in years}
+    rsei._rollup(
+        {"1": fac},
+        pounds_fy,
+        {("1", "water"): 0.2},
+        {("1", "99"): 0.2},
+        {},
+        {},
+        score_fy,
+        {("1", "99"): 0.2},
+        {"99": {"name": "Zinc compounds", "cas": None, "category": None}},
+    )
+    # Per-year entries stay rounded to 0.1 ...
+    assert [y.score for y in fac.years] == [0.0] * 5
+    assert [y.pounds for y in fac.years] == [0.0] * 5
+    # ... but the totals are rounded once, from the unrounded per-year values.
+    assert fac.score == 0.2
+    assert fac.cancer_score == 0.1
+    assert fac.noncancer_score == 0.1
+    assert fac.hazard == 0.2
+    assert fac.pounds == 0.2
+    assert fac.top_chemicals[0].score == 0.2
+
+
+def test_thin_positive_modeled_total_counts_as_scored(tmp_path: Path) -> None:
+    """A modeled total of 0.03 rounds to a 0.0 Score but is still a modeled Score.
+
+    ``scored_facility_count`` and the GIS layer read the rollup's unrounded signal: counting
+    ``score > 0`` would drop this facility into the caveat for facilities that released only
+    non-modeled media/chemicals, which is false for it.
+    """
+    from watermark.site.gismap import merge_rsei_layer
+
+    thin = rsei.RseiFacility(
+        facility_id="TRI1",
+        facility_number="1",
+        name="Thin Co",
+        fips="39003",
+        latitude=40.7,
+        longitude=-84.1,
+    )
+    unmodeled = rsei.RseiFacility(
+        facility_id="TRI2",
+        facility_number="2",
+        name="Unmodeled Co",
+        fips="39003",
+        latitude=40.8,
+        longitude=-84.2,
+    )
+    rsei._rollup(
+        {"1": thin, "2": unmodeled},
+        {("1", 2020): 5.0, ("2", 2020): 7.0},
+        {("1", "air"): 5.0, ("2", "offsite"): 7.0},
+        {("1", "99"): 5.0, ("2", "98"): 7.0},
+        {},
+        {},
+        {("1", 2020): [0.03, 0.01, 0.02, 0.5]},
+        {("1", "99"): 0.03},
+        {"99": {"name": "Zinc compounds"}, "98": {"name": "Toluene"}},
+    )
+    assert thin.score == 0.0  # displays as 0.0 ...
+    assert thin.scored is True  # ... but is a modeled Score
+    assert unmodeled.score == 0.0 and unmodeled.scored is False
+
+    settings = Settings(data_dir=tmp_path / "data", rsei_offline=True)
+    target = rsei.CountyTarget("39003", "Allen County")
+    inv = rsei._inventory(settings, target, {"1": thin, "2": unmodeled})
+    assert inv.meta["facility_count"] == 2
+    assert inv.meta["scored_facility_count"] == 1
+
+    # The signal survives the committed YAML round trip.
+    path = rsei.write_inventory(inv, tmp_path)
+    reread = rsei.RseiInventory.model_validate(rsei.safe_load(path.read_text(encoding="utf-8")))
+    assert {f.name: f.scored for f in reread.facilities} == {
+        "Thin Co": True,
+        "Unmodeled Co": False,
+    }
+
+    fc, _ = merge_rsei_layer({"type": "FeatureCollection", "features": []}, inv, settings=settings)
+    props = {f["properties"]["label"].split("</b>")[0][3:]: f["properties"] for f in fc["features"]}
+    assert props["Thin Co"]["scored"] is True
+    assert "no modeled Score" not in props["Thin Co"]["label"]
+    assert props["Thin Co"]["radius"] > props["Unmodeled Co"]["radius"]
+    assert props["Unmodeled Co"]["scored"] is False
+    assert "no modeled Score" in props["Unmodeled Co"]["label"]
+
+
+def test_legacy_inventory_without_scored_reads_rounded_score() -> None:
+    """A pre-``scored`` file falls back to the rounded Score — the only reading it allows."""
+    base = {"facility_id": "T", "facility_number": "1", "name": "X", "fips": "39003"}
+    assert rsei.RseiFacility.model_validate({**base, "score": 3.2}).scored is True
+    assert rsei.RseiFacility.model_validate({**base, "score": 0.0}).scored is False
+    assert rsei.RseiFacility.model_validate({**base, "scored": True, "score": 0.0}).scored is True

@@ -174,9 +174,10 @@ both the operator and the load.** Three separate names appear across three separ
   `Dayton-2025-009` (Airport Substation, Tipp City — 300 MW by 3/2030) reached **Solution** at
   **$25.8M** with an in-service date of 2029-12-31. **The largest of the three loads is the one
   with no published solution.** `[verified]`
-- The deck also carries `Dayton-2025-007` (**Eldean Substation, Piqua**) with two ramp tables
-  topping out at **1,400 MW by 05/2033** — that is the **Troy-Piqua** site's load, not this one.
-  Noted here only to keep the two apart; it belongs in the troy-piqua register. `[verified]`
+- The deck also carries `Dayton-2025-007` (**Eldean Substation, Piqua**), a ramp to
+  **1,400 MW by 05/2033** that replaces an earlier one. `[verified]` It is not this site's load. It is
+  probably the **Troy-Piqua** campus's, though the filing names no customer `[inference]`; see the
+  troy-piqua register.
 
 ### Water / hydrology hook
 
@@ -656,3 +657,29 @@ the draft. That the County entered into it is `[open]`.
 - Adams County, Ohio — draft development agreement (retrieved 2026-11-03) —
   <https://adamscountyoh.gov/download/295/development-agreement/34171/development-agreement.pdf>.
   The County page that links it was not found (404). See `data/documents/west-union/county/filename-map.yaml`.
+
+## Station records reviewed 2026-12-27
+
+West Union tracks three facilities. Buck Canyon remains the only campus. Ohio EPA
+documents two former steam generating stations on distinct reaches of the Ohio River.
+
+| Station | Historical water record [verified] | Source |
+|---|---|---|
+| J. M. Stuart | The intake was at river mile 404.7. Outfalls 001 and 002 carried once-through cooling water to Little Threemile Creek, which enters the Ohio near mile 405.7. | [OH0004316, 2011, pp. 7–9](../oepa/west-union/OH0004316.station.yaml) |
+| Killen | Generation ended in May 2018. In 2019 the intakes were idle and the ash pond still received service flows. Its overflow reached the Ohio at the station near mile 389.3. | [OH0060046, 2019, p. 7](../oepa/west-union/OH0060046.station.yaml) |
+
+Ohio EPA [reported on p. 15](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/sip/SO2/2019_SO2_annual_emissions_final.pdf#page=16)
+that both stations had permanently shut down all coal boilers by June 1, 2018 [verified].
+The closure applies to coal generation. Both discharge permits have since been reissued to
+Kingfisher Development LLC [verified]:
+
+- **Stuart**, [0IB00049\*SD, pp. 1 and 7](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00049.pdf),
+  2026-02-01 to 2031-01-31: outfalls 003, 010, 012, 013 and 019. The cooling outfalls 001 and
+  002 are not listed.
+- **Killen**, [0IB00022\*ID, pp. 1, 2 and 6](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00022.pdf),
+  2025-01-01 to 2029-12-31: outfalls 001, 003 and 004, all for stormwater. Ohio EPA approved the
+  ash pond closure plan on 2024-07-22 (Permit to Install 1567883).
+
+When 001 and 002 left the Stuart permit, whether the Killen closure is finished, and any
+transfer of intakes to another project remain [open]. The
+[leads board](../../site/west-union/leads.yaml) tracks the two stations separately.

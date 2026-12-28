@@ -9,12 +9,14 @@ omitted here and supplied by the :class:`SiteProfile` model defaults — only th
 
 from __future__ import annotations
 
-from watermark.facility.screening import ceiling_screen, floor_area_screen, investment_screen
+from watermark.facility.screening import ceiling_screen, floor_area_screen
 from watermark.sites._gis_schemas import (
     ADAMS_PARCEL_SCHEMA,
     ALLEN_IN_PARCEL_SCHEMA,
     CHAMPAIGN_PARCEL_SCHEMA,
+    CLARK_PARCEL_SCHEMA,
     CLINTON_PARCEL_SCHEMA,
+    ERIE_PARCEL_SCHEMA,
     FINDLAY_ZONING_SCHEMA,
     FORT_WAYNE_ZONING_SCHEMA,
     LIMA_FLOOD_SCHEMA,
@@ -26,11 +28,14 @@ from watermark.sites._gis_schemas import (
     MIDDLETON_ZONING_SCHEMA,
     NATIONAL_NFHL_FLOOD_SCHEMA,
     OHIO_STATEWIDE_PARCEL_SCHEMA,
+    PERKINS_ZONING_SCHEMA,
     PIQUA_ZONING_SCHEMA,
     PUTNAM_PARCEL_SCHEMA,
     RICHLAND_PARCEL_SCHEMA,
+    SCIOTO_PARCEL_SCHEMA,
     SHELBY_PARCEL_SCHEMA,
     SIDNEY_ZONING_SCHEMA,
+    SPRINGFIELD_ZONING_SCHEMA,
     VAN_WERT_PARCEL_SCHEMA,
     WILMINGTON_ZONING_SCHEMA,
     WOOD_PARCEL_SCHEMA,
@@ -44,8 +49,11 @@ from watermark.sites._model import (
     FederalInstallation,
     GensetRatingBasis,
     ItLoadGrounding,
+    PaperMill,
+    SanitaryTieIn,
     SiteFacility,
     SiteProfile,
+    SteamElectricStation,
 )
 
 # The live reference build. Every value reproduces the pre-#325 hardcoded default exactly —
@@ -112,6 +120,8 @@ _LIMA = SiteProfile(
     },
     parcels_relpath="reference/periplus/bosc-parcels.geojson",
     footprint_relpath="extracted/plans/bosc-site-footprint.yaml",
+    storm_area_label="BOSC data-center campus",
+    parcels_citation_note="recorded Bistrozzi parcel footprints",
     corridor_geo_relpath="reference/periplus",  # the frozen Periplus corridor study area + centerline
     dewatering_wellfield_relpath="reference/ohio-waterwells/lima-campus-dewatering.csv",
     # The Ottawa River reach bracketing the campus: gains from the Lima gage (upstream, 128 sq mi)
@@ -132,6 +142,13 @@ _LIMA = SiteProfile(
     hydrology_reaches_relpath="reference/hydrology/reaches.yaml",
     reach_nav_relpath="reference/hydrology/reach-nav.yaml",
     routed_hydrograph_relpath="reference/hydrology/routed-hydrograph.yaml",
+    sanitary_tie_in=SanitaryTieIn(
+        tie_in_relpath="extracted/permits/4230061.tie-in.yaml",
+        overflow_inventory_relpath="extracted/oepa/lima/edoc-1840393.overflow-inventory.yaml",
+        receiving_potw_npdes="OH0023841",  # American-Bath (Allen County) — eDoc 4116228
+        municipal_potw_npdes="OH0026069",  # City of Lima WWTP — 2022 Form 2A inventory
+        named_outfall="037",
+    ),
     # per-site onboard reach outputs (Lima = legacy un-slugged paths)
     climatology_relpath="reference/hydrology/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/atlas14-corridor-ddf.yaml",
@@ -200,7 +217,9 @@ _LIMA = SiteProfile(
             "Ohio EPA fact sheet 2PH00006: peak hydraulic capacity 3.6 MGD",
         ),
     ],
-    campus_dry_weather_mgd=2.5,  # documented FM-2 industrial discharge (fallback dry base)
+    # BOSC pump-station firm capacity (County CMAR RFQ, Res #137-26) — a procured ceiling on the
+    # campus's total wastewater, not an FM-2 flow (FM-2 is `planned`, #2090 follow-up)
+    campus_dry_weather_mgd=2.5,
     # grid / facility (the disclosed Lima campus; serving-utility provenance = the corpus)
     facilities=(
         SiteFacility(
@@ -245,10 +264,12 @@ _LIMA = SiteProfile(
                 "size CBI-redacted in the final permit under an Ohio EPA trade-secret grant "
                 "(OAC 3745-49-03, 2025-10-08; data/extracted/permits/3859883.epa.yaml)."
             ),
-            blowdown_mgd=2.5,  # documented FM-2 industrial discharge, as a blowdown upper bound
+            blowdown_mgd=2.5,  # BOSC pump-station firm capacity, as a blowdown upper bound
+            blowdown_is_ceiling=True,  # a capacity ceiling, not a disclosed discharge
             blowdown_citation=(
-                "bosc-fm2 2.5 MGD industrial discharge (CMAR RFQ §A.6), taken as cooling "
-                "blowdown upper bound"
+                "BOSC pump station 2.5 MGD firm capacity at full build-out (County CMAR RFQ "
+                "§A.6, Res #137-26) — a procured ceiling on the campus's total wastewater, "
+                "taken as cooling blowdown upper bound"
             ),
             # Cooling archetype (#1054): makes the platform's historical implicit assumption
             # EXPLICIT — [inference] the air permit lists 36 cooling towers (consistent with an
@@ -278,6 +299,7 @@ _LIMA = SiteProfile(
         ),
     ),
     serving_utility_source="document",
+    serving_utility_territory_check="PUCO map named as the formal confirmation in the cited relator appendix, with AEP Ohio's tariff threshold and Allen County minutes",
     serving_utility_citation=(
         "relator data appendix (data/extracted/legal/select-committee-2026/relator-testimony/"
         "bosc-data-appendix-2026-06-01.md): the 25 MW threshold 'matches the AEP Ohio tariff'; "
@@ -389,7 +411,7 @@ _FINDLAY = SiteProfile(
     # `cropland` pre-cover but not enough to adopt Ottawa's `developed_campus`: a use class is not
     # an impervious fraction, and a wind campus is mostly pervious ground around turbine pads and
     # access drives. Needs the OEPA Rule-5 / CGP construction-stormwater NOI or a site plan — the
-    # same instrument that would let load_site_footprint() validate and the discharge screen run.
+    # same instrument that would make the footprint a `permit` record and let the discharge screen run.
     pre_cover="TODO",
     post_cover="TODO",
     developed_pervious_cover="TODO",
@@ -413,9 +435,9 @@ _FINDLAY = SiteProfile(
     # 403, Kofile CountyFusion = login-gated). See the geojson's `bosc:provenance`.
     parcels_relpath="reference/findlay/parcel-assemblage.geojson",
     # The footprint record is documentary, not a permit transcription: like every peer's (Sidney,
-    # Ottawa, Wilmington, Van Wert) it deliberately does NOT validate as `SiteFootprint` — no
-    # Rule-5/CGP earth-disturbance permit for the hub is in the corpus, so the discharge screen
-    # stays held out rather than run on invented acreages.
+    # Ottawa, Wilmington, Van Wert) it declares `record_kind: documentary`, so load_site_footprint()
+    # reads it as "no model-ready footprint" — no Rule-5/CGP earth-disturbance permit for the hub
+    # is in the corpus, so the discharge screen stays held out rather than run on invented acreages.
     footprint_relpath="extracted/findlay/bosc-site-footprint.yaml",
     # per-site onboard reach outputs (slug-scoped — never clobber Lima)
     climatology_relpath="reference/hydrology/findlay/nasa-power-climatology.yaml",
@@ -570,6 +592,7 @@ _FINDLAY = SiteProfile(
     # +300 MW — is NOT inlined there: `GridProfile` is an `extra="forbid"` model of connector-
     # pulled denominators that the next run rewrites, so the posture lives as cited corpus
     # records under data/extracted/grid/findlay/ and this citation points at them (#1464).
+    serving_utility_territory_check="PUCO certified-territory map (cited)",
     serving_utility_citation=(  # [reference] not Lima's corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory map; "
         "AEP Ohio serving Findlay corroborated by the City of Findlay (AEP smart-meter notice); "
@@ -636,15 +659,20 @@ _FINDLAY = SiteProfile(
 # $2B "Project Zodiac" campus (700+ ac, SE Fort Wayne, served by I&M, operational Dec 2025) — see
 # data/extracted/fort-wayne/datacenter-facility.md. The Hatchworks=Google link is [verified] (no longer
 # inference): the IDEM §401 WQC001454 record names the applicant verbatim as "Google Data Center"
-# (data/extracted/idem/fort-wayne/wqc001454.idem.yaml). The `facility` power basis is now populated from
-# the committed IDEM Title V air-permit extraction (data/extracted/idem/fort-wayne/47378f.idem.yaml,
-# #360): 34 diesel gensets → ~90 MW IT (genset_mw DERIVED from heat input). The grid `load_share` in
+# (data/extracted/idem/fort-wayne/wqc001454.idem.yaml). The `facility` power basis is populated from
+# the operating air permit as modified 2026-06-01 (data/extracted/idem/fort-wayne/48840f.idem.yaml,
+# #1450): 174 diesel gensets → ~445 MW IT for the full permitted campus (genset_mw DERIVED from the
+# stated engine output). The grid `load_share` in
 # grid-profile.yaml is still null — it's now derivable (derive_grid_profile reads the power basis) but
 # regenerating it needs a live EIA-861 pull for I&M (#9324) + Indiana state retail (WATERMARK_EIA_API_KEY);
 # offline it falls back to Ohio denominators, so the regen is a keyed follow-up.
 _FORT_WAYNE = SiteProfile(
     slug="fort-wayne",
     basin="maumee",  # [verified] St. Joseph + St. Marys form the Maumee at Fort Wayne; HUC-8 04100005
+    # The Maumee at Fort Wayne is an INDIANA water draining to Lake Erie: its temperature criterion
+    # is 327 IAC 2-1.5-8 Table 8-5 ("All Other Indiana Streams in the Great Lakes System"), not
+    # Ohio's 3745-1-35 — Ohio's own Maumee zone (I) begins at the state line (#2376).
+    temperature_criteria="indiana",
     # config knobs
     nwis_sites=[
         "04182900",  # [verified] Maumee River at Fort Wayne IN (mainstem, the receiving reach)
@@ -752,55 +780,67 @@ _FORT_WAYNE = SiteProfile(
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
     # Facility CONFIRMED — Google "Project Zodiac" $2B campus (#360, data/extracted/fort-wayne/
     # datacenter-facility.md). Power basis populated from the committed IDEM Title V air-permit
-    # extraction (data/extracted/idem/fort-wayne/47378f.idem.yaml).
+    # extraction (data/extracted/idem/fort-wayne/48840f.idem.yaml).
     facilities=(
         SiteFacility(
             name="Project Zodiac",
             status=FacilityLifecycle.LIVE,  # operating data center on an issued IDEM Title V permit
             operator="Hatchworks LLC (Project Zodiac) — 'a stationary data center'",
             operator_citation=(
-                "[verified] IDEM Title V air permit 003-47378-00530 (issued 2024-09-06) names the "
-                "operator as 'a stationary data center' (SIC 7374); developer entity Hatchworks LLC."
+                "[verified] IDEM Title V air permit 003-47378-00530 (issued 2024-09-06, modified "
+                "2026-06-01) names the operator as 'a stationary data center' (SIC 7374); developer "
+                "entity Hatchworks LLC."
             ),
             # end_use left [open] — the permit discloses a stationary data center, not the workload
             # type or the ultimate operator identity (the GCP attribution is [inference], not on record).
-            # Project Zodiac (Hatchworks LLC) — IDEM Title V air permit 003-47378-00530. The permit
-            # discloses heat input (26.4 MMBTU/hr per engine), NOT an electrical rating, so genset_mw
-            # is DERIVED (heat-input x efficiency), unlike Lima's disclosed ekW. genset_count is verbatim.
-            genset_count=34,  # [verified] "Thirty-four (34) diesel-fired emergency generators, Gen 1..34" (A.2)
-            genset_mw=3.0,  # [inference] 26.4 MMBTU/hr HHV / engine at ~38-43% electrical eff -> ~2.9-3.3 MWe
-            # [inference] the rating is back-derived from heat input — the permit states no
-            # electrical rating at all, so any backup total resting on it is an inference too.
+            # The fleet is the one the operating permit in force covers: IDEM Significant Permit
+            # Modification 003-48840-00530, issued 2026-06-01 (#1450). It replaced the 2024 permit's
+            # 34 engines, rated by heat input only.
+            genset_count=174,  # [verified] Gen 1-34 (approved 2024) + Gen 35-174 (approved 2025), A.2
+            # [inference] The permit states ENGINE output, "4,043 Bhp (3,015 kW)", not what the
+            # generator delivers. 3.015 MW x ~0.96 generator efficiency [assumption] = ~2.9 MWe, so
+            # the basis stays `derived`: `disclosed` is for a stated electrical rating.
+            genset_mw=2.9,
             genset_rating_basis=GensetRatingBasis.DERIVED,
-            # No genset_total_mw: unlike Lima's ~313 MW, no backup TOTAL is stated on this record
-            # (the ~102 MW below is this profile's own arithmetic). A consumer that needs one
-            # derives it from the components and must label it derived — never [verified].
-            it_load_mw=90.0,  # [inference] N+1: IT ~= 0.88 x backup (Lima 275/313 convention); 34 x 3.0 ~= 102 MW backup
-            it_load_low_mw=80.0,
-            it_load_high_mw=100.0,
+            # air_permit_relpath stays unwired, and the old reason is gone: the 2026 permit counts
+            # tons by hours at load (D.1.3-D.1.5), which the air model can evaluate, and
+            # 48840f.idem.yaml carries the rates in the shape it reads. Wiring it publishes the
+            # air-scenario and dispersion feeds for this site, whose stack geometry and terrain have
+            # not been reviewed. That is its own change; until then the cap standing reads unknown.
+            # No genset_total_mw: the permit states no backup TOTAL (~505 MW is this profile's own
+            # arithmetic). A consumer that needs one derives it and must label it derived.
+            it_load_mw=445.0,  # [inference] N+1: IT ~= 0.88 x backup (Lima 275/313 convention); 174 x 2.9 ~= 505 MW
+            it_load_low_mw=405.0,  # [inference] 0.80 x 504.6 (Lima's 250/313 low ratio)
+            it_load_high_mw=485.0,  # [inference] 0.96 x 504.6 (Lima's 300/313 high ratio)
+            load_scope=(
+                "the whole permitted campus (174 generators); not current demand. The 34 generators "
+                "approved in 2024 account for ~87 MW of it; the 140 others were cleared to operate on "
+                "2026-06-01, and how many are built is not on the record"
+            ),  # [verified] units and dates, 003-48840-00530 A.2 + p. 5; [inference] the 87 MW share
             air_permit_citation=(
-                "IDEM Title V air permit 003-47378-00530 (issued 2024-09-06), committed "
-                "data/extracted/idem/fort-wayne/47378f.idem.yaml: 34 diesel emergency gensets "
-                "(Gen 1-34), each 26.4 MMBTU/hr heat input (A.2), operator 'a stationary data center' "
-                "(SIC 7374, 650-area phone). genset_mw/it_load are DERIVED from heat input (no disclosed "
-                "ekW); refine if the engine nameplate surfaces in the application or the 003-48739 "
-                "significant modification (data/documents/idem/fort-wayne/48739d.pdf)."
+                "IDEM Significant Permit Modification 003-48840-00530 (issued 2026-06-01), the Title V "
+                "operating permit as modified, committed data/extracted/idem/fort-wayne/"
+                "48840f.idem.yaml: 174 diesel emergency generators (Gen 1-174), each a rated maximum "
+                "of 4,043 Bhp (3,015 kW) engine output (A.2). genset_mw and it_load are DERIVED: no "
+                "electrical rating (ekW), backup total or computing load is stated."
             ),
-            # No disclosed cooling/industrial blowdown (the air permit doesn't cover discharge) → None,
-            # so the cooling back-solve uses the power-derived consumptive as the high bound (no Lima leak).
-            # Cooling archetype (#1054): [open] the facility is confirmed (IDEM Title V, §401)
-            # but no water-cooling method is on record — the Title V permit covers the gensets,
-            # not the cooling plant. `unknown` ⇒ a bracketed range (closed_loop_dry…evaporative_
-            # tower), never a defaulted evaporative headline (#1057). Refine when the cooling
-            # method surfaces (utility water contract, wastewater permit, or the 003-48739 mod).
-            cooling_model=CoolingModelType.UNKNOWN,
-            cooling_model_source="assumption",
+            # No disclosed cooling/industrial blowdown VOLUME → None, so the cooling back-solve uses
+            # the power-derived consumptive as the high bound (no Lima leak).
+            # Cooling archetype (#1054): documented since the 2026 permits. The towers' 6,000 gpm is
+            # a RECIRCULATION rate, never a withdrawal; the state's response calls it "water usage",
+            # and the permit's own term is the one followed.
+            cooling_model=CoolingModelType.EVAPORATIVE_TOWER,
+            cooling_model_source="document",
             cooling_model_citation=(
-                "cooling method not disclosed: IDEM Title V 003-47378-00530 covers the emergency "
-                "gensets only, no cooling-system disclosure on record for Project Zodiac"
+                "[verified] IDEM 003-48840-00530 (data/extracted/idem/fort-wayne/48840f.idem.yaml): 64 "
+                "cooling towers, each at a 6,000 gpm maximum recirculation rate (A.3), and IDEM's "
+                "account of them (p. 135): part of the water evaporates, the rest recirculates, and "
+                "blowdown is replaced with municipal water from the City's Three Rivers plant. "
+                "Neither the volume drawn nor the volume discharged is stated [open]."
             ),
         ),
     ),
+    serving_utility_territory_check="Indiana IURC certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Indiana Michigan Power Co #9324, an AEP subsidiary) + "
         "Indiana IURC certified-territory; I&M serves the Fort Wayne area (Google Project Zodiac campus)"
@@ -1128,6 +1168,7 @@ _VAN_WERT = SiteProfile(
             ),
         ),
     ),
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory; AEP Ohio "
         "serving the City of Van Wert corroborated by the Van Wert County AEP Ohio electric-aggregation program"
@@ -1239,6 +1280,7 @@ _TOLEDO = SiteProfile(
     passby_secondary_cfs=0.0,
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
     facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "
         "company) + PUCO certified-territory; Toledo Edison serves the Toledo metro"
@@ -1365,8 +1407,72 @@ _DEFIANCE = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
-    facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    # grid / facility. No data-center facility is on the record here, so the grid stack still emits
+    # the backdrop with no campus share. What IS on the record is a paper mill (#2418, #1446):
+    # Ohio EPA issued First Quality Tissue Midwest an individual NPDES permit on 2025-12-01. It is
+    # registered on that instrument and on nothing else. The enterprise zone agreement
+    # (060-26-01) is a register row whose text is not held, so no investment or job figure is
+    # carried, and no air permit or Ohio DNR withdrawal registration is held either. A data
+    # center found here later would be a SECOND facility, of kind `data_center`.
+    facilities=(
+        SiteFacility(
+            name="First Quality Tissue Midwest",
+            key="first-quality-tissue-midwest",
+            kind=FacilityKind.PAPER_MILL,
+            # [verified] the fact sheet, printed p. 6: "First Quality Tissue is constructing a
+            # paper mill in Defiance, OH." The fact sheet does not date the sentence; its public
+            # notice date is 2025-10-27. Nothing held says the mill has started up, and the
+            # permit's own conditions run from when "the discharge has commenced".
+            status=FacilityLifecycle.CONSTRUCTION,
+            operator="First Quality Tissue Midwest, LLC",
+            operator_citation=(
+                "Ohio EPA NPDES permit 2IA00004*AD (Application No. OH0151754), action date "
+                "2025-12-01, p. 1: the permittee authorized to discharge from its wastewater "
+                "treatment works at 12050 Ashwood Road, Defiance — data/extracted/oepa/defiance/"
+                "edoc-3919577.npdes.yaml [verified]"
+            ),
+            # Pinned `off` because there is no IT load to derive a cooling-water demand from. It
+            # is a statement about the MODEL's scope, not about the mill, so it travels as an
+            # assumption; the SiteFacility validator requires `off` for a paper mill. The mill
+            # does take cooling water (about 0.264 MGD of a 6.4 MGD expected intake, permit
+            # p. 11), and that figure is read from the record, never from this archetype.
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation=(
+                "not a data-center facility: a paper mill has no IT-load-driven cooling-water "
+                "demand to derive, so the data-center cooling model reports an explicit zero "
+                "rather than a bracket. The mill's own intake and discharge are stated in its "
+                "NPDES permit — see data/extracted/oepa/defiance/edoc-3919577.npdes.yaml"
+            ),
+            mill=PaperMill(
+                classification="SIC 2621, Papermills",
+                classification_citation=(
+                    "Ohio EPA fact sheet for NPDES permit 2IA00004*AD (Public Notice No. 215699, "
+                    '2025-10-27), printed p. 7: "The process operations at First Quality Tissue '
+                    "are classified in the Standard Industrial Classification (SIC) category "
+                    '2621, Papermills", regulated under 40 CFR 430 Subpart L; and p. 6: "First '
+                    'Quality Tissue is constructing a paper mill in Defiance, OH" — '
+                    "data/extracted/oepa/defiance/edoc-3919574.npdes.yaml [verified]"
+                ),
+                record_relpath="oepa/defiance/edoc-3919577.npdes.yaml",
+                record_citation=(
+                    "Ohio EPA NPDES permit 2IA00004*AD, Authorization to Discharge issued to First "
+                    "Quality Tissue Midwest, LLC, action date 2025-12-01, effective 2026-01-01, "
+                    "expires 2030-12-31, signed by the Director: discharge to the Maumee River at "
+                    "River Mile 70.8 (p. 1), final effluent limits on a 4.8 MGD basis (pp. 2-3), a "
+                    "cooling water intake structure designed to withdraw 8.3 MGD (p. 11) "
+                    "[verified]"
+                ),
+                npdes_permits=("OH0151754",),
+                npdes_citation=(
+                    'Ohio EPA NPDES permit 2IA00004*AD, p. 1: "Application No: OH0151754" — the '
+                    "same id EPA ECHO carries for the facility "
+                    "(data/reference/echo/maumee-wwtp.all-npdes.yaml) [verified]"
+                ),
+            ),
+        ),
+    ),
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "
         "company; the largest IOU in Defiance County) + PUCO certified-territory; the City of "
@@ -1478,7 +1584,18 @@ _BRYAN = SiteProfile(
     # discharge to Prairie Creek (tagged `assumption`). (lat_min, lat_max, lon_min, lon_max)
     toxic_corridor_bbox=(41.46, 41.49, -84.57, -84.52),
     # balance (per-WWTP receiving waters pending the site's NPDES fact sheets)
-    plant_receiving={},  # [open] pending Bryan-area WWTP NPDES fact sheets
+    plant_receiving={
+        "bryan-wwtp": (
+            "Pigeon Run at its confluence with Prairie Creek, River Mile 11.01",
+            "Ohio EPA NPDES fact sheet bound in permit 2PD00018 (data/documents/oepa/bryan/"
+            "2PD00018.pdf), printed p. 7 — outfall 2PD00018002 to Pigeon Run right before its "
+            "confluence with Prairie Creek at RM 11.01, Ohio EPA river code 04-633, HUC "
+            "04100006-04-03, Prairie Creek Warmwater Habitat; Table 11 (printed p. 31) annual "
+            "7Q10 0.17 cfs / 1Q10 0.15 cfs / harmonic mean 1.28 cfs (USGS 04185000, 1990-2023), "
+            "average design flow 3.1 MGD (4.7964 cfs) — 0.035:1 at the outfall. Structured read "
+            "data/extracted/oepa/bryan/2PD00018.npdes.yaml (fact_sheet.stream_design_flows)",
+        ),
+    },  # [verified: OEPA 2PD00018 fact sheet] (#408)
     abstraction_gage="04185000",  # [inference] the Tiffin-at-Stryker mainstem gage (receiving reach below Bryan)
     # refill (the water-balance supply model is not yet designed for Bryan)
     supply_gage_primary="TODO",  # [open] refill supply gage — pending the site's water-balance model
@@ -1681,6 +1798,7 @@ _OTTAWA = SiteProfile(
     # (~1,700 ac at Buffalo, announced March 2026) and owns the obvious search terms — it is not
     # this county. One check stays [open]: the paywalled Toledo Blade article of 2025-12-13.
     facilities=(),  # [verified] no disclosed facility — see data/extracted/ottawa/data-centers.md
+    serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory: AEP Ohio "
         "serves the incorporated Village of Ottawa; rural Putnam County is served by cooperatives "
@@ -1862,10 +1980,12 @@ _URBANA = SiteProfile(
                 "comparable to a standard office building') argue against the max-density liquid-AI "
                 "archetype, so the band is bounded well below GB200-class rack densities. Replace with "
                 "the disclosed load when a PJM interconnection application or an air permit surfaces it. "
-                "RETAINED after a documented NEGATIVE search (#1353, 2026-07-10): the AES Ohio (Dayton) "
-                "PJM TEAC large-load customer requests name Piqua/Adams/Marysville/Tipp City/"
-                "Jeffersonville/Wilmington — NOT Champaign County/Urbana; the only Champaign PJM-queue "
-                "item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA ECHO ICIS-AIR shows no "
+                "RETAINED after a search for a naming instrument (#1353, 2026-07-10; PJM half corrected "
+                "2026-12-26): PJM need Dayton-2025-006 asks for 150 MW by 10/2026 and 300 MW by 6/2030 "
+                "near AES Ohio's Urbana Substation and is probably this campus [inference], but it names "
+                "no customer and is a total grid request, so it is not adopted here (lead URB-PJM-NEED). "
+                "The only Champaign generation "
+                "queue item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA ECHO ICIS-AIR shows no "
                 "campus air permit at the SR-55/US-68 site (7 pre-existing Urbana sources only). No MW "
                 "was disclosed at the Feb-2026 city meeting; no figure fabricated. NB: the 100 MW->1.3 GW "
                 "AES Ohio figure is ADAMS COUNTY (Stuart substation) and the ~500 MW figure is Thor's "
@@ -1946,35 +2066,49 @@ _SPRINGFIELD = SiteProfile(
     ],
     nasa_power_lat=39.9242,  # [verified] Springfield, OH city centroid (39deg55'27"N 83deg48'32"W)
     nasa_power_lon=-83.8089,
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (final FEPTIO
+    # P0137676, #1414). Nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/springfield/met-stations.yaml: Wright-Patterson AFB (KFFO, 28.7 km — a
+    # nearer station, 724295-63888 at 12.4 km, was passed over for 2023 recovery of 79.9%, below
+    # AERMET's per-quarter floor) + the Wilmington, OH radiosonde (55.1 km). Representativeness is
+    # [open].
+    air_surface_station="745700-13840",
+    air_upperair_station="USM00072426",
     rsei_fips="39023",  # [verified] Clark County, OH
     econ_fips="39023",
     eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — EIA-861 2024 Service_Territory, Clark Co [verified]
-    parcels_url="TODO",  # [open] pending the Clark County, OH GIS REST endpoint discovery
-    zoning_url="TODO",  # [open] pending the City of Springfield, OH GIS REST endpoint discovery
+    parcels_url=(  # [verified] Clark County AGOL auditor-CAMA parcels (#1411)
+        "https://services3.arcgis.com/VYdZ1CPI3COqRVej/arcgis/rest/services/parcel_joined/FeatureServer/0"
+    ),
+    # [verified] the City's own districts (WMAS/City_Zoning layer 0, #1270). City limits only:
+    # the six township holding parcels sit on the county FS/Zoning layer instead (not wired).
+    zoning_url="https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0",
     floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
         "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     ),
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Springfield ~83.81 degW; zone 17 spans 84-78 degW)
-    gis_parcel=None,  # [open] pending Clark County, OH parcel-layer discovery
-    gis_zoning=None,  # [open] pending City of Springfield zoning-layer discovery
+    gis_parcel=CLARK_PARCEL_SCHEMA,  # [verified] owner + CAMA on one county layer (#1411)
+    gis_zoning=SPRINGFIELD_ZONING_SCHEMA,  # [verified] City districts, catalog-only (#1270)
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "springfield-gis"}),
     design_lat=39.9242,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-83.8089,
     corridor_name="Mad River buried-valley corridor",  # [inference] the Mad River valley reach at Springfield
-    dominant_hsg="B",  # [inference] Mad River buried-valley outwash sand & gravel (well-drained valley fill)
+    dominant_hsg="B",  # [verified] SSURGO over the committed CMH01 holding (#1411) — plurality, drained basis
     hsg_citation=(
-        "Clark County / Springfield sits on the Mad River buried-valley aquifer - glacial "
-        "outwash sand & gravel, a US-EPA designated sole-source aquifer tapped directly by the "
-        "Springfield municipal well field - so the valley fill is well-drained HSG B, the "
-        "INVERSE of the Maumee lake-plain Black Swamp clays (HSG D); [inference] pending an "
-        "SSURGO area-weighted confirmation (onboard SSURGO needs a footprint)"
+        "USDA NRCS SSURGO via Soil Data Access, 8x8 grid over the committed CMH01 HOLDINGS LP "
+        "holding (data/reference/springfield/parcel-assemblage.geojson, 2026-12-20): of 35 "
+        "points, 31 rated - B 14 (45%), B/D 8 (26%), C/D 6 (19%), C 3 (10%). B is the plurality "
+        "and holds on a drained basis (B + B/D = 71%); undrained the duals split B 14 / D 14, a "
+        "tie, so B is a drained-condition reading, not a raw majority. [verified] - confirms the "
+        "prior [inference] of Mad River buried-valley outwash (HSG B), the inverse of the Maumee "
+        "lake-plain clays (HSG D). See data/extracted/springfield/bosc-site-footprint.yaml"
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/springfield/parcel-assemblage.geojson",  # [open] commit the site's own geometry
-    footprint_relpath="extracted/springfield/bosc-site-footprint.yaml",  # [open] pending an identified site
+    parcels_relpath="reference/springfield/parcel-assemblage.geojson",  # [verified] CMH01 HOLDINGS LP holding (#1411)
+    footprint_relpath="extracted/springfield/bosc-site-footprint.yaml",  # [verified] recorded ownership holding (#1411)
     climatology_relpath="reference/hydrology/springfield/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/springfield/atlas14-corridor-ddf.yaml",
     baseline_relpath="reference/economics/springfield/baseline.yaml",
@@ -1988,18 +2122,40 @@ _SPRINGFIELD = SiteProfile(
         0.0,
         0.0,
     ),  # [open] pending an identified corridor on the Mad River
-    plant_receiving={},  # [open] pending the Springfield-area WWTP NPDES fact sheet(s)
+    # The instrument is in hand (#1415): NPDES 1PE00007*VD, City of Springfield WWTP, 965 Dayton
+    # Ave, discharges to the Mad River at RM 25.35 plus CSOs mostly to Buck Creek
+    # (data/extracted/oepa/springfield/1PE00007.npdes.yaml) [verified]. It is NOT keyed in here
+    # yet because the key must be a watch-item id from data/reference/springfield/watch-items.geojson
+    # (the routed balance joins on it, as Findlay's does), and that layer is not committed for
+    # Springfield. Keying it to an invented id would be a lookup that matches nothing. [open]
+    plant_receiving={},
     abstraction_gage="03269500",  # [verified] Mad River near Springfield OH
     supply_gage_primary="03269500",  # [verified] Mad River near Springfield
     supply_gage_secondary="03268100",  # [verified] Buck Creek bl CJ Brown Reservoir (the second supply water)
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum
     passby_secondary_cfs=0.0,  # [open]
     # 5C Data Centers USA / Vultr "CMH01" at PrimeOhio Corporate Park — the facility domain (#1412).
-    # FAQ-grounded (as Urbana #1327 is site-plan-grounded / Sidney #1378 investment-grounded): the
-    # City of Springfield 5C FAQ + JobsOhio DISCLOSE a max load, a footprint and an investment, but
-    # no air permit is pinned yet — that's #1414, which upgrades the grounding mode and fills the
-    # genset/air fields. The IT load is therefore a DISCLOSURE-anchored bracket, not a permit figure:
-    # it_load_citation grounds it and the disclosed interconnection/air-permit MW stays [open].
+    # PERMIT-GROUNDED since #1414: Ohio EPA FINAL FEPTIO P0137676 (Facility 0812105048), issued
+    # 2025-07-09 to CMH01 Holdings LP at 601 Benjamin Dr and administered by RAPCA, authorizes 48
+    # emergency diesel generators B004-B051, each "2,000 kW Baudouin generator", beside three
+    # existing 2 MW Kohler units (B001-B003) kept under Permit-by-Rule. `genset_count` is the
+    # identical data-hall fleet the PTIO authorizes (48 x 2.0 MW = 96 MW) — the air model, the
+    # AERMOD source list and the ledger read it as exactly that; the three PBR units carry a
+    # different authorization and are NOT in it (no rate group for them is on this permit). The wired permit makes `is_instrument_grounded` True, so the facility domain
+    # reads `live`. The IT load is DERIVED [inference] from that backup at the network's N+1 ratios
+    # (the Sandusky/Fort Wayne convention); the redundancy configuration is not on the record. The
+    # City FAQ's 150 MW max load and the ~900 MW buildout are NOT supported by this fleet and stay
+    # [open]. `air_permit_relpath` is deliberately NOT wired, and the reason is the permit, not the
+    # reader (`watermark.air.permit` reads this extraction's cap). P0137676 counts NOx by gallons:
+    # 155.47 lb per 1,000 gal x rolling fuel use, plus a fixed 32.71 tons for the three Kohler
+    # units, against 99.1 tpy (f)(1)a.). It states no per-engine lb/hr rate and no hourly fuel
+    # burn, so engine-hours do not convert to tons: the permit-basis tonnage is not computable from
+    # it. A burn rate could only be supplied by assumption (the 854,064 gal / 4,320 hr ratio rests
+    # on reading the hours limit as fleet-combined, which the permit does not say; the 4.71
+    # g/kW-hr the factor was converted from needs the unreconciled 2,000 kW vs 2.64 MW rating) —
+    # an evidentiary choice held for review, not made here. The factor itself is in the
+    # extraction's prose only; a structured `nox_emission_factors_lb_per_gal` block is the
+    # re-extraction step. Wired as it stands the scenario would carry a cap and no tonnage.
     facilities=(
         SiteFacility(
             name='5C Data Centers "CMH01"',
@@ -2007,7 +2163,9 @@ _SPRINGFIELD = SiteProfile(
             operator="5C Data Centers USA, Inc. (anchor tenant Vultr)",
             operator_citation=(
                 "[verified] City of Springfield 5C FAQ (springfieldohio.gov/5c-data-center-faqs) — 5C "
-                "Data Centers USA, Inc., anchor tenant Vultr, 601 Benjamin Drive, PrimeOhio Corporate Park."
+                "Data Centers USA, Inc., anchor tenant Vultr, 601 Benjamin Drive, PrimeOhio Corporate Park. "
+                "The air permit's holder is CMH01 Holdings LP (P0137676); Ohio EPA's application notice "
+                "209816 reads '5C Data Centers is applying'. CMH01's corporate tie to 5C is [open] (#1954)."
             ),
             end_use=DcEndUse.COLOCATION,
             end_use_citation=(
@@ -2015,28 +2173,35 @@ _SPRINGFIELD = SiteProfile(
                 "powers the hall; its anchor TENANT Vultr owns and runs the compute (a named tenant, "
                 "not an owner-operated hyperscale campus). City of Springfield 5C FAQ."
             ),
-            it_load_mw=100.0,  # central = midpoint of the disclosed 50->150 MW corridor; NOT the 900 MW buildout
-            it_load_low_mw=50.0,  # [verified] disclosed first tranche — 50 MW / 24,000-GPU AMD MI355X supercluster (2025-12)
-            it_load_high_mw=150.0,  # [verified] disclosed "up to 150 MW max load" ceiling (City of Springfield 5C FAQ)
-            it_load_source=ItLoadGrounding.REFERENCE,
-            it_load_citation=(
-                "[verified/inference] DISCLOSURE-anchored bracket — NOT an air-permit figure (the "
-                "disclosed interconnection/air-permit MW stays [open] until the Ohio EPA Air PTI lands, "
-                "#1414). Anchored on two disclosed hard figures: the City of Springfield 5C FAQ "
-                "'up to 150 MW max load' (springfieldohio.gov/5c-data-center-faqs) as the HIGH, and the "
-                "announced first tranche — a 50 MW / 24,000-GPU AMD MI355X supercluster (2025-12) — as "
-                "the LOW; the 100 MW central is the midpoint of that disclosed 50-150 MW corridor. The "
-                "register (data/extracted/springfield/data-centers.md, hydrology hook) treats the 150 MW "
-                "max as the IT-load screening input. The ~900 MW ultimate buildout (datacentermap "
-                "facility 'CMH01') and the 75/200 MW interim-phase figures are [open] — unconfirmed by "
-                "any primary instrument and DELIBERATELY EXCLUDED from this band; the air permit settles "
-                "the stack. Crusoe (75 MW, parcel undisclosed) is a SEPARATE register and is not blended "
-                "in. Replace with the disclosed load when the Ohio EPA Air PTI or a PJM interconnection "
-                "filing names 5C's MW."
+            # [verified] final FEPTIO P0137676: B004-B051 "2,000 kW Baudouin generator" (Section C.1,
+            # printed pp. 17-18, image). The three existing 2 MW Kohler engines B001-B003 "remain
+            # authorized under PBR" (Response to Comments, PDF p. 3, image) — a separate
+            # authorization, so outside the identical fleet this field counts.
+            genset_count=48,
+            genset_mw=2.0,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            # No genset_total_mw: no backup TOTAL is stated anywhere on the record; 96 MW is this
+            # profile's own arithmetic (48 x 2.0) and must be labelled derived wherever it renders.
+            it_load_mw=84.0,  # [inference] N+1 convention IT ~= 0.88 x backup (96 MW) — the Fort Wayne ratio
+            it_load_low_mw=77.0,  # [inference] 0.80 x 96 (Lima's 250/313 low ratio)
+            it_load_high_mw=92.0,  # [inference] 0.96 x 96 (Lima's 300/313 high ratio)
+            air_permit_citation=(
+                "Ohio EPA FINAL Air Permit-to-Install and Operate (FEPTIO) P0137676 (Facility "
+                "0812105048, application A0078823), issued and effective 2025-07-09, expiring "
+                "2030-07-09, to CMH01 Holdings LP, 601 Benjamin Dr; processed by RAPCA. Committed "
+                "data/extracted/oepa/springfield/P0137676.ptio.yaml: 48 emergency ULSD generators "
+                "B004-B051 at 2,000 kW each (the Response to Comments calls the engines '2.64 MW' — "
+                "unreconciled; the equipment table's kW rating is carried) + 3 existing 2 MW Kohler "
+                "units under Permit-by-Rule; synthetic minor to avoid Title V and NOx RACT — NOx 99.1 "
+                "tpy, 4,320 operating hours and 854,064 gal ULSD per rolling 12 months for B004-B051. "
+                "IT load is DERIVED [inference] at the network's N+1 ratios over the 96 MW permitted "
+                "fleet (the 6 MW of PBR Kohler units excluded; with them, 102 MW and ~82-98 MW); a 2N "
+                "fleet would roughly halve it, and the redundancy configuration is not on the record. "
+                "The City FAQ's 'up to 150 MW max load' (the prior HIGH) and a 50 MW first tranche "
+                "[reference] bracket this band; ~900 MW stays [open]. A PTIO authorizes installation, "
+                "not what is built, and lapses 2027-01-09 unless construction has begun or been "
+                "contracted ([open])."
             ),
-            # No air permit pinned yet (#1414) and no genset figures ingested → genset_count / genset_mw /
-            # air_permit_citation stay None: the register's "3 existing + 16 planned diesel gensets" is a
-            # FAQ CLAIM, not an extracted permit — #1414 fills these and flips the grounding to a PTI.
             facility_type=(
                 'data-center campus (5C Data Centers USA, Inc. / anchor tenant Vultr, "CMH01") — '
                 "601 Benjamin Drive, PrimeOhio Corporate Park; under construction"
@@ -2087,15 +2252,25 @@ _SPRINGFIELD = SiteProfile(
             ),
         ),
     ),
-    serving_utility_citation="EIA-861 2024 Service_Territory: Clark County, OH is served by Dayton Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; the Springfield city LSE is DP&L #4922. [verified]",
-    lmp_usd_mwh=46.42,  # connector-sourced DAY-zone 2025 day-ahead annual mean [verified]
+    # The COUNTY backdrop stays DP&L #4922 (issue #1416's own discipline: keep the feed on the
+    # county-verified default until the territory instrument is pulled), but the CAMPUS is not on
+    # it: ATSI's OPSB construction notice 24-0809-EL-BNR (2024-09-30) taps an ATSI 138 kV line for
+    # two "retail delivery points" to 5C's own Benjamin Substation, ~200 MVA in two phases, costs
+    # allocated among "ATSI, Ohio Edison and the Customer" (PDF pp. 2-6) — PJM zone ATSI, not DAY.
+    serving_utility_citation="EIA-861 2024 Service_Territory: Clark County, OH is served by Dayton Power & Light (#4922), Duke Energy Ohio (#3542) and Ohio Edison — no AEP; DP&L #4922 is carried here as the COUNTY BENCHMARK LSE, not as the campus's retail utility, and every DP&L-denominated figure on this page (the campus share of utility sales included) is a share of that benchmark. [verified] CAVEAT — the 5C CMH01 campus at 601 Benjamin Dr is served off ATSI's East Springfield-North Titus 138 kV line through the customer-owned Benjamin Substation (OPSB 24-0809-EL-BNR, ~200 MVA, PJM need ATSI-2024-044), so its load lands in PJM ATSI; the retail utility is Ohio Edison [inference — named in the notice's cost allocation; the PUCO territory map is open].",
+    serving_utility_is_county_benchmark=True,  # DP&L #4922 is the Clark County benchmark, not 5C CMH01's LSE (ATSI Benjamin Substation tap; Ohio Edison [inference])
+    # The LMP is the CAMPUS's pricing zone (grid.market labels it so), and the campus connects on
+    # ATSI's 138 kV line under PJM need ATSI-2024-044 [verified, OPSB 24-0809-EL-BNR] — so ATSI, not
+    # the county-benchmark DAY zone (DAY's 2025 mean was $46.42/MWh, pnode 34508503).
+    lmp_usd_mwh=45.84,  # connector-sourced ATSI-zone 2025 day-ahead annual mean (the Toledo pull, #387)
     lmp_citation=(
-        "PJM Data Miner 2 da_hrl_lmps, DAY zone (pnode 34508503), 2025 day-ahead annual mean "
-        "$46.42/MWh (8760 h); connector-sourced 2026-07-01 (watermark lmp) — city LSE is AES Ohio "
-        "(DP&L) #4922; EIA-861 shows no AEP in Clark County, OH [verified]"
+        "PJM Data Miner 2 da_hrl_lmps, ATSI zone (FirstEnergy, pnode 116013753), 2025 day-ahead "
+        "annual mean $45.84/MWh (8760 h); connector-sourced 2026-06-21 for Toledo (watermark lmp). "
+        "The CMH01 campus load lands in ATSI (OPSB 24-0809-EL-BNR, PJM need ATSI-2024-044) "
+        "[verified]; the county-benchmark LSE DP&L #4922 sits in DAY (2025 mean $46.42/MWh)"
     ),
-    lmp_pnode_id=34508503,  # [verified] PJM DAY zone (AES Ohio / Dayton Power & Light, Clark County)
-    lmp_pnode_name="DAY",
+    lmp_pnode_id=116013753,  # [verified] PJM ATSI zone — the campus's interconnection zone
+    lmp_pnode_name="ATSI",
     county_name="Clark County, OH",  # [verified]
 )
 
@@ -2163,7 +2338,20 @@ _XENIA = SiteProfile(
         0.0,
         0.0,
     ),  # [open] pending an identified corridor (incl. the WPAFB plume overlay)
-    plant_receiving={},  # [open] pending the Xenia-area WWTP NPDES fact sheet(s)
+    plant_receiving={
+        "xenia-ford-road-wwtp": (
+            "Little Miami River",
+            # The one Xenia-area plant whose permit AND fact sheet are in the corpus. The cited
+            # 7Q10 at this outfall (11.50 cfs) is permit-bound in low-flow-7q10.yaml.
+            "NPDES 1PD00015*OD / OH0028193 (City of Xenia Ford Road WWTP); → Little Miami River "
+            "at River Mile 77.03; design flow 3.6 MGD [verified — "
+            "data/extracted/oepa/xenia/1PD00015.npdes.yaml]",
+        ),
+        # [open] Xenia Glady Run WWTP (OH0028207, 4.0 MGD) and Greene Co. Beavercreek WRRF
+        # (OH0025381, 10.6 MGD): ECHO's receiving_water is null for both and neither permit is in
+        # the corpus. The Ford Road fact sheet names their streams (Glady Run, Beaver Creek) as
+        # WLA context only — not a substitute for each plant's own permit (#458).
+    },
     abstraction_gage="03240000",  # [verified] Little Miami River near Oldtown OH
     supply_gage_primary="03240000",  # [verified] Little Miami River near Oldtown
     supply_gage_secondary="03241500",  # [verified] Massies Creek at Wilberforce (the local tributary)
@@ -2234,8 +2422,12 @@ _WPAFB = SiteProfile(
         "(May 4, 1988), FRL-3369-5, SDWA 1424(e); the Dayton municipal + WPAFB production well fields "
         "draw on it - data/extracted/wpafb/ssa-53fr15876.epa.yaml] - so the valley fill is "
         "well-drained HSG A/B, the INVERSE of the Maumee lake-plain Black Swamp clays (HSG D); the "
-        "HSG A/B letter itself stays [inference] pending an SSURGO area-weighted confirmation "
-        "(onboard SSURGO needs a footprint)"
+        "HSG A/B letter itself stays [inference]. SSURGO does NOT confirm it: grid-sampled over the "
+        "only committed geometry, the DoD MIRTA enclave boundary (reference/wpafb/federal-land."
+        "geojson), on 2026-12-21 the dominant group flips with grid density (grid 8: B, 6 rated "
+        "points; grid 12: C, 16; grid 16: C 9 / B/D 8 / B 6 / C/D 4 of 27 rated, of 70 sampled) "
+        "- most points fall on unrated urban/made land. No stable dominant group, so no letter is "
+        "substituted; there is no development footprint here for a stormwater scenario to need one"
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
@@ -2276,10 +2468,24 @@ _WPAFB = SiteProfile(
             "NPDES OH0026638 (Western Regional WRF, Montgomery Co.); → Great Miami River; design "
             "flow 20.0 MGD [connector — EPA ECHO CWA, great-miami-wwtp.potw.yaml]",
         ),
-    },  # [connector] Fairborn WRC (at-base Mad River) + Western Regional WRF (Great Miami); the
-    # City of Dayton WRF (OH0024881, 72 MGD) and Tri-Cities North Regional WWA (OH0049646, 11.2
-    # MGD) are the larger metro dischargers but ECHO returned no receiving_water — [open] pending
-    # their OEPA permit fact sheets. Regulatory passby minimums also pending the fact sheets.
+        "dayton-wrf": (
+            "Great Miami River",
+            # NPDES OH0024881 = Ohio EPA 1PF00000*RD (City of Dayton WRF), 72 MGD, outfall at Great
+            # Miami RM 76.11. ECHO carries no receiving water; the great-miami overlay supplies it.
+            "NPDES 1PF00000*RD / OH0024881 (City of Dayton WRF); → Great Miami River at RM 76.11; "
+            "design flow 72 MGD [verified — data/extracted/oepa/wpafb/1PF00000.npdes.yaml] (#464)",
+        ),
+        "tri-cities-north": (
+            "Great Miami River",
+            # NPDES OH0049646 = Ohio EPA 1PD00020*OD (Tri-Cities North Regional WWA), 11.2 MGD
+            # (17.3 MGD authorized, not online before 2032), outfall at Great Miami RM 86.45.
+            "NPDES 1PD00020*OD / OH0049646 (Tri-Cities North Regional WWA); → Great Miami River at "
+            "RM 86.45; design flow 11.2 MGD [verified — data/extracted/oepa/wpafb/1PD00020.npdes.yaml] (#464)",
+        ),
+    },  # [connector] Fairborn WRC (at-base Mad River) + Western Regional WRF (Great Miami);
+    # [verified] Dayton WRF + Tri-Cities North from their own permits (#464). [open] Neither
+    # modification fact sheet states a stream low flow, so no cited 7Q10 exists at any of the four
+    # outfalls; the screen uses the derived mainstem proxies. Regulatory passby minimums [open].
     abstraction_gage="03270000",  # [verified] Mad River near Dayton OH
     supply_gage_primary="03270000",  # [verified] Mad River near Dayton (the buried-valley supply reach)
     supply_gage_secondary="03270500",  # [verified] Great Miami River at Dayton (the well-field mainstem)
@@ -2467,7 +2673,28 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
         0.0,
         0.0,
     ),  # [open] pending the identified corridor (the Middletown Works + Hamilton industrial reach)
-    plant_receiving={},  # [open] pending the Hamilton/Middletown WWTP + industrial NPDES fact sheet(s)
+    plant_receiving={
+        "hamilton-wrf": (
+            "Great Miami River",
+            # The permit's authorization sentence names the Great Miami alone. ECHO lists
+            # "GREAT MIAMI RIVER, TWO MILE CREEK" for the permit as a whole (the second is an
+            # SSO station's water), which the basin screen rightly refuses as a compound.
+            "NPDES 1PE00002*OD / OH0025445 (City of Hamilton Water Reclamation Facility); → Great "
+            "Miami River (no river mile printed); design flow 32.0 MGD [verified — "
+            "data/extracted/oepa/hamilton-middletown/1PE00002.npdes.yaml]",
+        ),
+        "middletown-wwtp": (
+            "Great Miami River",
+            "NPDES 1PE00003*RD / OH0026522 (City of Middletown WWTP); → Great Miami River; design "
+            "flow 26 MGD [verified — data/extracted/oepa/hamilton-middletown/1PE00003.npdes.yaml]",
+        ),
+        # [open] Neither permit binds a fact sheet, so there is no CITED 7Q10 at either outfall —
+        # only the derived at-gauge values (03274000 Hamilton, 03272100 Middletown). [verified] The
+        # Middletown Works industrial permit (OH0009997 = Ohio EPA 1ID00001*ND, #2372) discharges to
+        # three waters — outfall 011 to the Great Miami at RM 51.45, the rest to Dicks Creek and
+        # its North Branch — and states no design flow, so it is not a plant_receiving entry
+        # (data/extracted/oepa/hamilton-middletown/1ID00001.npdes.yaml).
+    },
     abstraction_gage="03274000",  # [verified] Great Miami River at Hamilton OH
     supply_gage_primary="03274000",  # [verified] Great Miami River at Hamilton
     supply_gage_secondary="03272100",  # [verified] Great Miami River at Middletown (the Works reach)
@@ -2493,8 +2720,8 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
 # **manufacturing** county (Hobart commercial food equipment HQ in Troy, auto parts) rather than
 # Butler's heavy steel, and a second muni-power story: **Piqua runs its own municipal electric
 # utility** (AMP member, Great Miami hydro), Troy/Miami County otherwise AES Ohio (DP&L #4922,
-# confirmed #830 — and the Klondike campus's disclosed intended long-term utility via a proposed
-# 40-yr franchise, first reading only / pending adoption). The site
+# confirmed #830 — and the Klondike campus's intended long-term utility under a
+# 30-yr franchise, Ord. O-7-26, passed 2026-08-18). The site
 # also carries a distinct second supply water — the **Stillwater River** (gage 03265000). Both cities
 # sit west of the 84 degW meridian, so this is a **UTM 16N** site (like WPAFB / Hamilton-Middletown).
 # IT load undisclosed → floor-area SCREENING bracket off the disclosed 700k sq ft (#1641 D2).
@@ -2511,7 +2738,7 @@ _TROY_PIQUA = SiteProfile(
     nasa_power_lon=-84.2033,
     rsei_fips="39109",  # [verified] Miami County, OH
     econ_fips="39109",
-    eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — county-dominant IOU AND the Klondike campus's disclosed intended long-term utility (40-yr franchise ordinance PENDING adoption, first reading only, #830) [verified]; Piqua muni #15095 (full-form, not 861S) serves the city + construction power — see serving_utility_citation
+    eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — county-dominant IOU AND the Klondike campus's intended long-term utility (30-yr franchise, Ord. O-7-26, passed 2026-08-18; AES acceptance not held) [verified]; Piqua muni #15095 (full-form, not 861S) serves the city + construction power — see serving_utility_citation
     parcels_url=(  # [verified] Miami County AGOL parcel_joined layer 0 (auditor CAMA + geometry, #1483)
         "https://services3.arcgis.com/wCWf4EGMg4PzHwzA/arcgis/rest/services/"
         "parcel_joined/FeatureServer/0"
@@ -2605,9 +2832,9 @@ _TROY_PIQUA = SiteProfile(
     # air-permit one (contrast Lima / Fort Wayne): the disclosed non-power attributes (type /
     # 700k sqft / ~$1B) are populated, but the MW load is NOT disclosed — it is a floor-area
     # SCREENING bracket ([inference], see it_load_citation), never presented as a disclosure.
-    # cooling_model stays UNKNOWN (deliberately not picked) — the City's closed-loop FAQ and the
-    # 2.0 MGD water-agreement reservation conflict, and resolving that tension is #1486's job,
-    # not this one. See data/extracted/troy-piqua/data-centers.md.
+    # cooling_model stays UNKNOWN (deliberately not picked) — the executed water agreement and
+    # the later public closed-loop account conflict, and neither is a measurement or an equipment
+    # record. See cooling_model_citation.
     facilities=(
         SiteFacility(
             name="Project Klondike",
@@ -2615,11 +2842,14 @@ _TROY_PIQUA = SiteProfile(
             operator="J5 LLC dba Shaytura LLC (developer of record)",
             operator_citation=(
                 "[verified] City of Piqua project page (piquaoh.gov/1673); approved by the Piqua City "
-                "Commission 4-0 on 2025-11-03. Developer of record J5 LLC dba Shaytura LLC; the Meta "
-                "attribution is [reported], not confirmed."
+                "Commission 4-0 on 2025-11-03. J5 LLC dba Shaytura LLC is the party to every "
+                "instrument. The company behind it is Meta: the City's page says the company 'secured "
+                "site entitlements as J5 LLC' until it announced the project, under the heading 'Meta "
+                "Project Information' (read 2026-12-26), and Meta's own fact sheet calls it 'Proposed "
+                "Meta Data Center Project in Piqua' [verified as both parties' statements]. No held "
+                "instrument or corporate filing shows who owns J5 LLC, so that stays [open]."
             ),
-            # end_use left [open] — the developer of record is J5 LLC/Shaytura; the end user (Meta) is
-            # [reported] only, so the workload archetype is not on the record.
+            # end_use left [open] — Meta is named, but no source states the workload archetype.
             it_load_mw=_TROY_PIQUA_LOAD.central,  # [inference] SCREENING central (MW-midpoint); see it_load_citation
             it_load_low_mw=_TROY_PIQUA_LOAD.low,  # 700k sqft x 75 W/sqft whole-building IT density (low)
             it_load_high_mw=_TROY_PIQUA_LOAD.high,  # 700k sqft x 250 W/sqft whole-building IT density (high)
@@ -2642,8 +2872,13 @@ _TROY_PIQUA = SiteProfile(
                 "'weren't shared') — sitting just above (~3%) the top of this screening bracket, "
                 "within the screening estimate's uncertainty (a ~3% gap, not rounding), not a "
                 "reconciliation. Replace "
-                "with the disclosed load when the 40-yr AES Ohio franchise ordinance's load schedule, "
-                "an air permit, or a PJM interconnection filing surfaces it."
+                "with the disclosed load when an air permit or a grid filing that names this campus "
+                "surfaces it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW by "
+                "05/2033 and is probably this campus [inference], but it names no customer and is a "
+                "total grid request, so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio "
+                "franchise ordinance (O-7-26), once expected to carry a load "
+                "schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric "
+                "Services Agreement is construction power only."
             ),
             # No disclosed gensets or air permit (site-plan-grounded) → genset/backup basis and the
             # air-dispatch fleet model are absent; genset_count/genset_mw/air_permit_citation stay None.
@@ -2666,28 +2901,31 @@ _TROY_PIQUA = SiteProfile(
                 "data/extracted/troy-piqua/data-centers.md."
             ),
             # Cooling archetype (#1054): deliberately left UNKNOWN — a real, unresolved conflict
-            # between two public disclosures (not a case of "cooling method not disclosed"). #1486
-            # (the standing water & regulatory watch) owns reconciling it; never pick a side here.
+            # between an executed agreement and a later public account (not a case of "cooling method
+            # not disclosed"). Never pick a side here: neither one is a measurement or an equipment
+            # record, and what would settle it is metered use, an air permit or a plant spec.
             # B1 (#1681) RAN the A3 reconciliation harness on this conflict and KEPT UNKNOWN: the
             # reservation is a ceiling, not a discharge/withdrawal instrument, so it cannot re-pin
             # the archetype (see cooling_model_citation).
             cooling_model=CoolingModelType.UNKNOWN,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] UNRESOLVED, deliberately not picked: the City's public FAQ describes "
-                "closed-loop cooling with only an 'initial fill-up' + occasional top-offs "
-                "(domestic-only ongoing use), but the negotiated Water & Wastewater Agreement "
-                "(effective 2026-01-23) reserves up to 500,000 GPD (Tier I) scaling to 2.0 MGD "
-                "(Tier II / full operation) — these two public disclosures conflict. B1 (#1681) ran "
-                "the A3 cooling-cycling reconciliation harness (watermark cooling-reconcile, epic "
-                "#1676) on this conflict: outcome reservation_conflict — the reserved 2.0 MGD makeup "
-                "+ ~1.0 MGD wastewater back-solve to cycles-of-concentration ~2.0 (1.7-2.3), an "
-                "[inference] bracket in evaporative-tower territory, inconsistent with a dry sealed "
-                "loop's ~0. But a reservation is a CEILING, not a metered use and not a discharge/"
-                "withdrawal instrument, so per the epic's re-archetype gate it CANNOT re-pin the "
-                "archetype: UNKNOWN stays, and #1486 is restated as a quantified [open] gap (the 2.0 "
-                "MGD is an upper-bound ceiling, never a headline consumptive). Tracked at #1486 (the "
-                "standing water & regulatory watch); evidence packet "
+                "[reference] UNRESOLVED, deliberately not picked. The executed Water & Wastewater "
+                "Agreement (as of 2026-01-23) reserves 500,000 GPD (Tier I) rising to 2.0 MGD (Tier "
+                "II), and its parties acknowledge that 'a significant amount of Water ... will be "
+                "consumed and evaporated' (Exhibit B; Section 6(f)) [verified]. The City's project "
+                "page and Meta's fact sheet, both later, describe a closed loop; the fact sheet says "
+                "its dry coolers need 'no operational water for cooling'. B1 (#1681) ran the A3 "
+                "cooling-cycling reconciliation harness (watermark cooling-reconcile, epic #1676): "
+                "outcome reservation_conflict — the reserved 2.0 MGD makeup + 1.0 MGD wastewater "
+                "back-solve to cycles-of-concentration ~2.0 (1.7-2.3), an [inference] bracket in "
+                "evaporative-tower territory, inconsistent with a dry sealed loop's ~0. But a "
+                "reservation is a CEILING, not a metered use and not a discharge/withdrawal "
+                "instrument, and the evaporation clause names no equipment, so per the epic's "
+                "re-archetype gate neither can re-pin the archetype: UNKNOWN stays (the 2.0 MGD is an "
+                "upper-bound ceiling, never a headline consumptive). Agreement: "
+                "data/extracted/troy-piqua/city-commission/"
+                "2026-01-23-water-wastewater-agreement.parties.yaml; evidence packet "
                 "data/reference/oepa/cooling-reconciliation.yaml (row troy-piqua); see "
                 "data/extracted/troy-piqua/data-centers.md, 'Water / hydrology hook'."
             ),
@@ -2700,17 +2938,18 @@ _TROY_PIQUA = SiteProfile(
         "incl. Miami) is the county-dominant IOU (Troy + most of the county), and the City of "
         "Piqua - (OH) (#15095, Municipal, an AMP member) serves the City of Piqua. Pinned to "
         "DP&L #4922: it is both the county-dominant IOU AND the campus's disclosed intended "
-        "LONG-TERM serving utility — the Piqua Commission gave FIRST READING only (3-1, 2026-07-07) "
-        "to a 40-year AES Ohio franchise ordinance for permanent service; the ordinance is PENDING "
-        "adoption (not yet enacted), and the Piqua muni supplies only temporary construction power "
-        "(up to 10 MW) [verified: Dayton Daily News 2026-07-09; piquaoh.gov/228]. The #830 "
+        "LONG-TERM serving utility — Piqua Ordinance O-7-26, passed 4-1 on 2026-08-18, grants AES "
+        "Ohio a 30-year limited franchise to serve the J5 LLC campus only [verified: signed "
+        "ordinance]. It is void unless AES Ohio accepted in writing within 60 days, and no "
+        "acceptance is held [open]. The Piqua muni supplies only temporary construction power, up "
+        "to 10 MW, under the Electric Services Agreement of 2026-08-03 [verified: executed "
+        "agreement]. The #830 "
         "'municipal EIA-861S short-form' watch resolves NEGATIVE: Piqua #15095 files the FULL "
         "EIA-861 form (present in Sales_Ult_Cust — 10,943 customers, 281,641 MWh 2024; ABSENT from "
         "Short_Form_2024), so neither the backdrop nor the campus load basis rides the short-form "
         "path. The county geographic muni/IOU boundary split is [inference]; the #4922 pin and both "
-        "utility identities/forms are [verified]; the campus's long-term AES Ohio arrangement is "
-        "disclosed but its franchise ordinance is pending adoption (first reading only). See "
-        "data/extracted/troy-piqua/data-centers.md."
+        "utility identities/forms are [verified]. Both instruments are read in "
+        "data/extracted/troy-piqua/city-commission/."
     ),
     lmp_usd_mwh=46.42,  # connector-sourced DAY-zone 2025 day-ahead annual mean [verified]
     lmp_citation=(
@@ -2734,9 +2973,6 @@ _TROY_PIQUA = SiteProfile(
 # Miami buried-valley sole-source aquifer as Troy/Piqua (groundwater-dominated HSG A/B), and a
 # compressor/refrigeration-manufacturing town (Emerson/Copeland HQ) — the upstream sibling of the
 # Troy/Piqua manufacturing reach. Tracking -> onboarding (#481 / epic #440).
-# Neither floor area nor load disclosed → INVESTMENT SCREENING off the disclosed $3B campus
-# ($8.5-20M per MW-IT band; watermark.facility.screening — #1641 D2).
-_SIDNEY_LOAD = investment_screen(3_000_000_000)
 _SIDNEY = SiteProfile(
     slug="sidney",
     basin="great-miami",  # [verified] upper Great Miami River → Ohio River (HUC-8 05080001)
@@ -2747,6 +2983,13 @@ _SIDNEY = SiteProfile(
     ],
     nasa_power_lat=40.2842,  # [verified] Sidney, OH city centroid (40deg17'03"N 84deg09'21"W)
     nasa_power_lon=-84.1558,
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (draft PTI
+    # P0141118). Nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/sidney/met-stations.yaml: Dayton International (KDAY, 40.5 km — two
+    # nearer stations were passed over for 2023 recovery below AERMET's floor) + the
+    # Wilmington, OH radiosonde (ILN, 99.5 km). Representativeness is [open].
+    air_surface_station="724290-93815",
+    air_upperair_station="USM00072426",
     rsei_fips="39149",  # [verified] Shelby County, OH
     econ_fips="39149",
     eia861_utility_number=4922,  # Dayton Power & Light (AES Ohio) — EIA-861 2024 Service_Territory, Shelby Co [verified] (not 'City of Shelby' #17043, a Richland-Co muni)
@@ -2936,41 +3179,65 @@ _SIDNEY = SiteProfile(
             end_use_citation=(
                 "[verified] hyperscale data-center campus — Amazon Web Services (public disclosure)."
             ),
-            it_load_mw=_SIDNEY_LOAD.central,  # [inference] SCREENING central (MW-midpoint); see it_load_citation
-            it_load_low_mw=_SIDNEY_LOAD.low,  # $3B / ~$20M per MW-IT (capex-intensive / liquid-AI) whole-campus screen
-            it_load_high_mw=_SIDNEY_LOAD.high,  # $3B / ~$8.5M per MW-IT (capex-light / air-cooled) whole-campus screen
-            it_load_source=ItLoadGrounding.SCREENING,
-            it_load_citation=(
-                "[inference] SCREENING bracket — NOT a disclosure; the disclosed interconnection/"
-                "air-permit MW stays [open]. Re-checked 2026-07-31 (#1383) and still absent: Ohio "
-                "EPA's eDocument portal returns ZERO air-permit documents for Shelby County under "
-                "any of the three names this campus is filed as ('Sidney Data Center Campus', "
-                "'CMH-232', 'Amazon Data Services'), and EPA's FRS carries the site with NPDES as "
-                "its ONLY program system — while the same query shape returns 19 Amazon air-permit "
-                "documents statewide (including the Licking County CMH050 draft, public notice and "
-                "permit), so the zero is a zero and not a broken search. The state permits that HAVE "
-                "issued for this project — construction stormwater 1GC10596*AG, isolated-wetland "
-                "authorization 251911W, sanitary-sewer PTI DSWPTI-260517, the City's own road "
-                "wetland permit 252256W, and AES's adjacent transmission-reroute coverage "
-                "1GC11112*AG — carry no megawatt field at all. "
-                "See data/extracted/sidney/regulatory-watch.yaml. "
-                "AWS discloses NEITHER a gross floor area NOR a load for this campus, so "
-                "the floor-area screen used elsewhere in the network (Urbana #1327 / Troy-Piqua / "
-                "Bowling Green) has no input; this brackets instead off the ONE disclosed hard figure "
-                "— the $3 billion campus investment (sidneyoh.com/526; Data Center Dynamics Oct 2025) "
-                "— divided by a hyperscale critical-IT construction-cost band of ~$8.5-20M per MW-IT "
-                "([reference] industry cost norm, NOT a Sidney disclosure): $20M/MW -> 150 MW low, "
-                "~353 MW high ($8.5M/MW), ~251 MW central (MW-midpoint; watermark.facility.screening "
-                "— #1641 D2). $3B spans land + shell + all "
-                "phases (screen runs high) while it is a multi-year campus (near-term load runs low), "
-                "the two roughly offsetting to an order-of-magnitude ~150-350 MW. Corroborated (not a "
-                "second source): comparable disclosed AWS-Ohio hyperscale-campus interconnections sit "
-                "~100-250 MW/campus (interconnection.fyi [reference], a DIFFERENT Amazon campus in "
-                "Franklin County — not Sidney's figure). Replace with the disclosed load the moment an "
-                "OEPA air PTI or a PJM interconnection filing names this campus's MW."
+            # THE FLEET, from Ohio EPA draft air PTI P0141118 (eDoc 4330768, action date
+            # 2026-11-09) — a DRAFT. Grounding on it was a deliberate choice made after the
+            # 2026-12-18 pass found it (#1998): the draft is an agency instrument and names a
+            # fleet, which the investment screen this replaced never could. What it is NOT is an
+            # issued permit, and a final can differ from its draft, so every field below is
+            # graded to that and the rating carries `DRAFT_PENDING`, not Lima's `DRAFT_ONLY`.
+            #
+            # The draft lists 190 emergency generators. The model takes one count x one rating,
+            # so — Lima's precedent, which carries its 114 hall gensets and leaves the smaller
+            # HUBGEN out — `genset_count` is the 184 units the draft rates at 2.75 MW (132 MTU,
+            # P001-P112 + P165-P184; 52 Caterpillar, P113-P164). The six smaller units (P185 at
+            # 0.40 MW, P186 at 0.25 MW, P187-P190 at 1.60 MW each; 7.05 MW together) are named
+            # in the citation and excluded from the product. Restating the count as 190 would
+            # multiply six engines by a rating the draft does not give them.
+            genset_count=184,  # [verified: draft] 132 + 52 units rated 2.75 MW (eDoc 4330768)
+            genset_mw=2.75,  # [verified: draft] stated per-engine rating, both 2.75 MW groups
+            genset_rating_basis=GensetRatingBasis.DRAFT_PENDING,
+            # No genset_total_mw: the draft states no fleet total. 184 x 2.75 = 506 MW is this
+            # profile's arithmetic (513.05 MW with the six smaller units), so a consumer derives
+            # it and must label it derived — never [verified].
+            #
+            # IT load — [inference], the network's N+1 convention applied to the 506 MW above
+            # (Lima: 275 central / 250-300 over ~313 MW backup, i.e. ~0.88 with a 0.80-0.96 band).
+            # The draft carries NO load figure; these three numbers are derived, not read.
+            # ⚠️ They sit ABOVE the $3B investment screen this replaced (~150-353 MW, ~251
+            # central). The two are different inferences from different records and are not
+            # reconciled here: a draft fleet can be sized for full build-out or carry redundancy
+            # beyond N+1 (either would put the real load below this band), and a capex screen
+            # over an announced figure can run low. The divergence is reported, not smoothed.
+            it_load_mw=445.0,  # [inference] ~0.88 x 506 MW
+            it_load_low_mw=405.0,  # [inference] ~0.80 x 506 MW
+            it_load_high_mw=485.0,  # [inference] ~0.96 x 506 MW
+            air_permit_citation=(
+                "[verified: draft] Ohio EPA DRAFT air Permit-to-Install P0141118 (eDocument "
+                "4330768, action date 2026-11-09; facility ID 0375015024, application A0082227, "
+                "'CMH232 Campus'), committed data/extracted/oepa/sidney/4330768.epa.yaml. A DRAFT: "
+                "public hearing 2026-12-15, comment period closed 2026-12-18, and NO final permit "
+                "had issued when this was written — a final can differ from its draft, and at "
+                "Lima the issued permit redacted the per-engine rating its draft stated. The "
+                "draft lists 190 emergency generators fired on ULSD or HVO: 132 MTU units at "
+                "2.75 MW (P001-P112, P165-P184) and 52 Caterpillar units at 2.75 MW (P113-P164) "
+                "— the 184 carried as genset_count — plus six smaller units not in that product "
+                "(P185 0.40 MW, P186 0.25 MW, P187-P190 1.60 MW each). It states no fleet total "
+                "and NO operating or IT load: 506 MW (184 x 2.75) and the 405-485 MW IT band "
+                "(central 445) are [inference], the latter by the network's N+1 convention "
+                "(IT ~0.88 x backup, Lima's 275/313). That band sits above the ~150-353 MW "
+                "investment screen it replaced ($3B over a ~$8.5-20M per MW-IT [reference] cost "
+                "norm; watermark.facility.screening); the two are not reconciled. Also on the "
+                "draft and unresolved: the facility-wide NOx cap is stated twice, as 164.0 and as "
+                "165.0 tons per rolling 12 months; the printed address is 2852 W Millcreek Rd, "
+                "which matches no situs elsewhere in this record; and the applicant's legal "
+                "person is not established by the extraction ([open]). The air program files "
+                "this campus as 'CMH232 Campus' (no hyphen); the 401 program files it 'CMH-232'. "
+                "Re-read against the FINAL when it issues and regrade genset_rating_basis from "
+                "what the final states. See data/extracted/sidney/regulatory-watch.yaml."
             ),
-            # No disclosed gensets or air permit (site-plan-grounded) → genset/backup basis and the
-            # air-dispatch fleet model are absent; genset_count/genset_mw/air_permit_citation stay None.
+            # air_permit_relpath stays None (Fort Wayne's posture): the permit-basis air model
+            # reads Lima's extraction shape (per-engine lb/hr rate groups), and wiring a DRAFT's
+            # limits in as permit caps is a separate decision for the final.
             facility_type=(
                 'hyperscale data-center campus (Ohio EPA: "Sidney Data Center Campus" / "CMH-232"; '
                 'locally "Project Galaxy"; operator Amazon Web Services, Inc.; '
@@ -3023,10 +3290,11 @@ _SIDNEY = SiteProfile(
                 "data/extracted/sidney/regulatory-watch.yaml."
             ),
             # THE CONTRACTED WATER ACCOUNT (#1995) — both sides of it, stated in an executed
-            # instrument. This is the network's inverse case: no MW and no floor area are
-            # disclosed here, so the IT-load screen above is an [inference], while the GALLONS are
-            # [verified]. `buildout_scenario` therefore drives the water chapter from these rather
-            # than from that screen, which would stack an inference on an inference.
+            # instrument. This is the network's inverse case: no operating MW and no floor area
+            # are disclosed here, so the IT load above is an [inference] (N+1 over a draft
+            # fleet), while the GALLONS are [verified]. `buildout_scenario` therefore drives the
+            # water chapter from these rather than from that load, which would stack an
+            # inference on an inference.
             # ⚠️ 4,600,000 gal/yr is the WITHDRAWAL, not the consumption — the register carried it
             # as "projected cooling-water consumption" and `incentive-instruments.yaml`
             # (`corrections_to_the_register`) corrects it. Consumption is the DIFFERENCE, 3,440,000
@@ -3475,8 +3743,8 @@ _WILMINGTON = SiteProfile(
                 "PJM's 'Customer Service Lines from Clinton 1 & 2' ($20M, two ~2-mile 345 kV feeds to an "
                 "as-yet-unnamed customer substation, ISD 2028-12-31), whose affected-property table would "
                 "name the served parcels. "
-                "Full record: data/extracted/wilmington/data-centers.md. Discipline: this Clinton-County "
-                "thread is SELF-CONTAINED — do NOT bridge the Lima/Allen Bistrozzi land-assembly graph."
+                "Full record: data/extracted/wilmington/data-centers.md. This is a Clinton County "
+                "record, assembled on its own; it is not linked to any other site's land assembly."
             ),
             # 252 Tier-4 gensets are disclosed by COUNT only (no per-unit rating on the record), so no
             # backup figure can be formed without inventing the rating: genset_count/genset_mw stay None
@@ -3884,9 +4152,12 @@ _PIKETON = SiteProfile(
     passby_secondary_cfs=0.0,  # [open]
     facilities=(),  # [open] data-center dimension = SB Energy PORTS Technology Campus; pending a pinned facility
     serving_utility_citation=(
-        "AEP Ohio (Ohio Power Co #14006, PJM AEP zone) — the PORTS Technology Campus interconnect is "
-        "AEP Ohio ($4.2B in 765-kV transmission upgrades, SB-Energy-funded); South Central Power "
-        "Company co-op serves the surrounding rural Pike County territory, not the campus. [verified]"
+        "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PORTS load is AEP's: PJM TEAC need "
+        "AEP-2026-OH004 (2026-04-07) plans an 800 MW customer near Piketon on AEP's new Monza "
+        "345 kV station [verified]; AEP's 765-kV Piketon-area OPSB cases (Baku-Gavin "
+        "26-0426-EL-BTX et al.) are customer-funded per AEP [reference], and the $4.2B total is "
+        "announcement/county-fact-sheet only [reference]. South Central Power Company co-op serves "
+        "the surrounding rural Pike County territory, not the campus [reference]."
     ),
     lmp_usd_mwh=45.81,  # [reference] connector-sourced AEP-zone day-ahead annual mean (same PJM AEP zone as Lima)
     lmp_citation=(
@@ -3908,8 +4179,8 @@ _PIKETON = SiteProfile(
 # adjacent direct-Lake-Erie tributaries are 04100012 (Huron-Vermilion). Registered under the
 # network's `sandusky` branch (the Sandusky Bay estuary system), receiving water = Sandusky Bay,
 # NOT the Sandusky River — do not screen against a Sandusky-River 7Q10. Grid = FirstEnergy / PJM
-# ATSI (Ohio Edison #13998; Toledo Edison #18997 is the alternative — parcel-specific confirmation
-# is [open]). No committed Sandusky POTW inventory yet → basin screen degrades to empty.
+# ATSI (Ohio Edison #13998, named by FirstEnergy's OPSB 26-0527-EL-BLN substation filing for the
+# Aligned customer — see data/extracted/sandusky/data-centers.md §3).
 _SANDUSKY = SiteProfile(
     slug="sandusky",
     basin="sandusky",  # [verified as Sandusky-Bay estuary system] direct to Sandusky Bay → Lake Erie; NOT the Sandusky River mainstem (see note above)
@@ -3919,39 +4190,51 @@ _SANDUSKY = SiteProfile(
     ],
     nasa_power_lat=41.4489,  # [verified] City of Sandusky centroid (the Aligned parcel is in Perkins Twp just south, ~41.42/-82.71)
     nasa_power_lon=-82.7080,
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (final PTI
+    # P0137086, #1377). Nearest to the facility anchor with a full 2023 record, per
+    # data/reference/air/sandusky/met-stations.yaml: Lorain County Regional (KLPR, 46.2 km — a
+    # nearer station, ISD A07086-00468 at 15.5 km, was passed over for 2023 recovery of 93.1%,
+    # below AERMET's per-quarter floor) + the White Lake, MI radiosonde (154.0 km). Representativeness is
+    # [open], and on a Lake Erie shoreline site the lake breeze makes it a real question.
+    air_surface_station="725214-04849",
+    air_upperair_station="USM00072632",
     rsei_fips="39043",  # [verified] Erie County, OH
     econ_fips="39043",
-    eia861_utility_number=13998,  # [inference] Ohio Edison Co (FirstEnergy, PJM ATSI) — City of Sandusky aggregation points to Ohio Edison; Toledo Edison #18997 is the alternative; parcel-specific confirmation [open]
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) — B2/#1639
+    eia861_utility_number=13998,  # [verified] Ohio Edison Co (FirstEnergy, PJM ATSI) — the OPSB 26-0527-EL-BLN Letter of Notification (read, #1385) names Ohio Edison as co-applicant extending the retail feeds to Aligned NEO PropCo
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
-    parcels_url=(  # [reference] OGRIP Ohio statewide parcels public view, scoped to County='Erie'
-        "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/"
-        "OhioStatewidePacels_full_view/FeatureServer/0"
+    parcels_url=(  # [verified] Erie County GIS auditor-CAMA parcels (#1375; replaces the 2023 OGRIP slice)
+        "https://arcgis.eriecounty.oh.gov/arcgisdev/rest/services/WMAS/Parcels/MapServer/0"
     ),
-    zoning_url="TODO",  # [open] pending a Perkins Township / City of Sandusky zoning REST discovery
+    zoning_url=(  # [verified] Perkins Township parcel-level zoning (ArcGIS Online; last edited 2019)
+        "https://services3.arcgis.com/r00vmm8eIzAwdHlO/arcgis/rest/services/"
+        "Perkins_Zoning/FeatureServer/0"
+    ),
     floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
         "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
     ),
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Sandusky ~82.71 degW; zone 17 spans 84-78 degW)
-    gis_parcel=OHIO_STATEWIDE_PARCEL_SCHEMA.model_copy(
-        update={"reference_dir": "sandusky-gis", "query_scope": "County='Erie'"}
-    ),  # [reference] OGRIP scoped to Erie
-    gis_zoning=None,  # [open] pending a Perkins Twp / Sandusky zoning-layer discovery
+    gis_parcel=ERIE_PARCEL_SCHEMA,  # [verified] owner + CAMA on one county layer (#1375)
+    gis_zoning=PERKINS_ZONING_SCHEMA,  # [verified] layer exists; 2019-dated, see its caveats
     gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "sandusky-gis"}),
     design_lat=41.4489,  # [verified] city centroid = NOAA Atlas-14 point
     design_lon=-82.7080,
     corridor_name="Sandusky Bay / Lake Erie shoreline corridor",  # [inference] the direct-to-bay reach
-    dominant_hsg="C",  # [inference] Lake Erie lake-plain clays/silts near the shoreline
+    dominant_hsg="C/D",  # [verified] SSURGO over the committed Aligned parcel (#1375) — dual, recorded verbatim
     hsg_citation=(
-        "Sandusky / Perkins Township sits on the Lake Erie lake plain near Sandusky Bay — poorly-"
-        "drained lacustrine clays/silts (HSG C/D) typical of the shoreline; [inference] pending an "
-        "SSURGO area-weighted confirmation (onboard SSURGO needs a footprint)"
+        "[verified] USDA NRCS SSURGO via Soil Data Access, 8x8 grid sample over "
+        "reference/sandusky/parcel-assemblage.geojson (onboard ssurgo-hsg, 2026-12-18): of 28 "
+        "interior points only 10 carry a rated dominant component — C/D 8, D 2 — so C/D is the "
+        "dominant RATED group. The other 18 return no HSG: a spot check puts them on Udorthents, "
+        "loamy, 0-6% slopes (UdB), the cut-and-fill made land of the former KBI/GM bearing plant, "
+        "which SSURGO does not rate. The rating therefore describes the undisturbed margin, not "
+        "the fill that covers most of the parcel. Replaces the prior [inference] of a flat 'C'."
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/sandusky/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/sandusky/parcel-assemblage.geojson",  # [verified] Aligned NEO PropCo's one parcel, 128.66 ac (#1375)
     footprint_relpath="extracted/sandusky/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/sandusky/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/sandusky/atlas14-corridor-ddf.yaml",
@@ -3961,18 +4244,110 @@ _SANDUSKY = SiteProfile(
     demand_pressure_relpath="reference/eia/sandusky/demand-pressure.yaml",
     grid_relpath="reference/eia/sandusky/grid-profile.yaml",
     toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),  # [open] pending an identified corridor
-    plant_receiving={},  # [open] the Aligned site water/wastewater plan is undisclosed; Sandusky WWTP (3.8 MGD) → Sandusky Bay/Lake Erie
+    # [verified] The campus's sanitary sewage goes to the City of Sandusky WPC (#1384): Aligned's
+    # application for Ohio EPA PTI DSWPTI-251011 (issued 2025-10-22) names "Sandusky WWTP" as the
+    # receiving facility and its NPDES permit "2PF00001*QD", at a design flow of 0.0079 MGD for the
+    # NEO01 building. That plant discharges to Sandusky Bay (2PF00001*SD, committed). The 3.8 MGD
+    # carried here before had no source; the permit's own basis is 15.7 MGD average design flow.
+    # Water SUPPLY (Erie County) and any process/cooling draw stay [open]; the 2026-12-20 portal
+    # search found no permit discharging them. The key is not a watch-item id: Sandusky commits
+    # no watch-items.geojson yet, so this is the fallback receiving water only. No 7Q10
+    # screening: the bay is an embayment, not a reach.
+    plant_receiving={
+        "sandusky-wpc": (
+            "Sandusky Bay (Lake Erie), outfall 2PF00001001",
+            "Ohio EPA NPDES 2PF00001*SD, City of Sandusky WPC, Part II station table: outfall "
+            "001 discharges 'approximately 1900 feet north into Sandusky Bay' "
+            "(data/extracted/oepa/sandusky/2PF00001.npdes.yaml); the campus connects per Ohio "
+            "EPA PTI DSWPTI-251011 application, receiving facility 'Sandusky WWTP', NPDES "
+            "'2PF00001*QD', 0.0079 MGD design (data/extracted/sandusky/data-centers.md §4)",
+        ),
+    },
     abstraction_gage="04199000",  # [reference] Huron River at Milan (nearest active discharge gage; no gage on the site's own creeks)
     supply_gage_primary="TODO",  # [open] refill supply gage — pending the site's water-balance model
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] data-center dimension = Aligned NEO-01 campus; pending a pinned facility
+    # grid / facility — the Aligned NEO-01 campus (#1376), declared at the depth the record
+    # supports and no deeper. Identity, operator, land and the four documented incentive
+    # instruments are [verified] (data/extracted/sandusky/data-centers.md). The power basis is the
+    # FINAL Ohio EPA air PTI P0137086 (#1377, issued 2024-12-27; data/extracted/oepa/sandusky/
+    # P0137086.pti.yaml): 186 emergency ULSD generators, of which the 182 hall units (Groups 1-4)
+    # are each rated 3000 ekW IN THE ISSUED PERMIT — the network's first `disclosed` rating, no CBI
+    # redaction (contrast Lima's draft-only ~2,750 ekW). The four house units carry heat input
+    # only (14.14 mmBtu/hr) and are not counted. That wired permit makes `is_instrument_grounded`
+    # True, so the facility domain reads `live`. The permit is DIESEL BACKUP: it neither confirms
+    # nor rules out the withdrawn ~282 MW gas-engine claim, which stays unattributed. Still [open]:
+    # the cooling mechanism (the "air plus closed-loop water-glycol" line is the company's own
+    # press statement, [reference]), the end use (no tenant is named), and the redundancy
+    # configuration behind the IT load. `air_permit_relpath` is deliberately NOT wired. The reader
+    # (`watermark.air.permit`) now takes this permit's fuel-use formula and its lb/gal NOx factors
+    # as stated — Tables 1-2 (NOx) and, since the 2026-12-23 re-extraction, Tables 3-4 (CO) —
+    # and two things, both the permit's own, still stop a faithful scenario. (1) The permit
+    # counts gallons and states no hourly fuel burn; heat input is given for Groups 1, 2 and 5
+    # only and turning it into gal/hr needs a fuel heating value the permit does not state — an
+    # assumption held for review. (2) Groups 3-4 (140 of the 182 hall units) are licensed against
+    # three alternate engine models whose NOx factors differ, and the profile's 182-unit fleet
+    # spans Groups 1-4, whose factors run from 0.011 to 0.474 lb/gal at low load — the model
+    # refuses to rate that fleet at one group's figure.
+    facilities=(
+        SiteFacility(
+            name="Aligned NEO-01 (Perkins Township)",
+            status=FacilityLifecycle.CONFIRMED,  # [verified] development agreement 2023-11-14; groundbreaking May 2024 [reference]; energized capacity [open]
+            operator="Aligned Data Centers (NEO) Propco, LLC",
+            operator_citation=(
+                "[verified] the party named in Perkins Twp's development agreement, Res. 2023-184 "
+                "(trustees, 2023-11-14), at 2509 Hayes Avenue; Ohio Tax Credit Authority 75%/15-yr "
+                "Data Center Tax Exemption to the same entity (Governor's release, 2023-09-25). "
+                "ATSI / Ohio Edison's OPSB 26-0527-EL-BLN Letter of Notification names the customer "
+                "'Aligned Data Centers NEO PropCo LLC' [verified] as the applicants' statement (LoN "
+                "pp. 1-2, read #1385). The deed instrument (KBI -> Aligned) is [open]."
+            ),
+            facility_type="data center campus (Aligned NEO-01; tenant and end use not named)",  # [verified] the incentives are for a data center; type beyond that [open]
+            # [verified] final PTI P0137086, Section C: Groups 1-4 = 14 + 28 + 63 + 77 generators,
+            # each "3000 ekW", diesel-fired (printed pp. 33, 41, 49, 58). House units P183-P186 excluded.
+            genset_count=182,
+            genset_mw=3.0,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            # No genset_total_mw: no backup TOTAL is stated anywhere on the record; 546 MW is this
+            # profile's own arithmetic (182 x 3.0) and must be labelled derived wherever it renders.
+            it_load_mw=480.0,  # [inference] N+1 convention IT ~= 0.88 x backup (546 MW) — the Fort Wayne ratio
+            it_load_low_mw=437.0,  # [inference] 0.80 x 546 (Lima's 250/313 low ratio)
+            it_load_high_mw=524.0,  # [inference] 0.96 x 546 (Lima's 300/313 high ratio)
+            air_permit_citation=(
+                "Ohio EPA Air PTI P0137086 (Facility 0322022037), FINAL, issued 2024-12-27, committed "
+                "data/extracted/oepa/sandusky/P0137086.pti.yaml: 186 emergency ULSD generators — "
+                "182 hall units x 3000 ekW (Groups 1-4, rating stated in the issued permit) + 4 "
+                "house units at 14.14 mmBtu/hr; facility-wide synthetic-minor caps NOx 215.0 / CO "
+                "207.9 tpy (rolling 12 mo, fuel-use formula). Permitted build-out across four "
+                "buildings (NEO01 = 42 units; NEO02-NEO04 = 140, per Ohio EPA's write-up in the "
+                "draft); a PTI authorizes installation, not what is built. IT load is DERIVED "
+                "[inference] at the network's N+1 ratios; a 2N fleet would roughly halve it, and "
+                "the redundancy configuration is not on the record."
+            ),
+            disclosure_citation=(
+                "[verified] 2509 Hayes Ave, Perkins Twp, Erie Co. OH, zoned I-2 Heavy Industrial and "
+                "served water by Erie County (Perkins Twp trustees, 2025-03-25, written answers). "
+                "Incentive instruments, all [verified] from sha256-pinned minutes and the Governor's "
+                "release: Perkins TIF Res. 2023-214 (2023-12-19; 70/30; no bonds; $475,000 one-time "
+                "payment — $300k Perkins Local Schools, $150k township, $25k EHOVE), TIRC "
+                "continuation Res. 2025-37 (2025-03-25), development agreement Res. 2023-184, and "
+                "the Ohio TCA 75%/15-yr Data Center Tax Exemption (2023-09-25; 18 jobs, $1.6M "
+                "payroll). Floor area, investment, IT load, generation and cooling volume are all "
+                "[open] — the press figures (129 ac, ~$52M purchase, '>$200M', 4 buildings / first "
+                "~96 MW) are [reference] and not carried here. Serving utility Ohio Edison is "
+                "[verified] as the applicants' statement in OPSB 26-0527-EL-BLN's Letter of "
+                "Notification (LoN pp. 1-2, read #1385). See data/extracted/sandusky/data-centers.md."
+            ),
+        ),
+    ),
     serving_utility_citation=(
-        "FirstEnergy / PJM ATSI zone — City of Sandusky aggregation materials point to Ohio Edison "
-        "Co (#13998) as the distribution utility; The Toledo Edison Co (#18997) also serves parts of "
-        "Erie County. The utility serving the Aligned parcel specifically is [open] pending the "
-        "interconnection/PUCO filing. [inference]"
+        "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and "
+        "Ohio Edison's OPSB 26-0527-EL-BLN (new 345/138 kV Sandusky South Substation, Perkins Twp) "
+        "provides 'two 138 kV retail delivery points' for Aligned Data Centers NEO PropCo LLC "
+        "[verified] as the applicants' statement in the Letter of Notification (read, #1385; ~155 MVA "
+        "this phase). "
+        "Perkins Twp's 2025-03-25 minutes say Aligned 'worked with Ohio Edison on supply updates'."
     ),
     lmp_usd_mwh=45.84,  # [reference] connector-sourced PJM ATSI-zone day-ahead annual mean (committed ATSI fixture)
     lmp_citation=(
@@ -3997,6 +4372,8 @@ _SANDUSKY = SiteProfile(
 # has no existing data feeding it.
 _WEST_UNION = SiteProfile(
     slug="west-union",
+    # Redacted EPA copies are siblings of the agency's slug folder.
+    corpus_relpaths=("oepa/west-union-redacted",),
     basin="ohio-brush-creek",  # [verified] Ohio Brush Creek → Ohio River; HUC-8 05090201 "Ohio Brush-Whiteoak"
     # config knobs
     nwis_sites=[
@@ -4034,15 +4411,18 @@ _WEST_UNION = SiteProfile(
     design_lat=38.7945,  # [reference] village centroid = NOAA Atlas-14 point
     design_lon=-83.5452,
     corridor_name="Ohio Brush Creek corridor",  # [inference] the receiving-water design corridor
-    dominant_hsg="C",  # [inference] unglaciated Appalachian shale residuum (Latham/Rarden/Gilpin) → HSG C/D
+    dominant_hsg="D",  # [verified] SSURGO over the campus parcel, 17 of 23 grid points (#2374)
     hsg_citation=(
-        "Adams County, OH dominant hydrologic soil group C (grading to D) — [inference] far-southern "
-        "UNGLACIATED Appalachian uplands (Western Allegheny Plateau, MLRA 124): silt loams over slowly-"
-        "permeable acid-shale residuum with a perched seasonal water table (Latham/Rarden/Gilpin series; "
-        "NRCS OSDs), the classic HSG C/D signature — the INVERSE of the glacial-outwash HSG B valleys "
-        "(Urbana) and distinct from the Maumee lake-plain HSG D clays. Ohio Brush Creek floodplain "
-        "alluvium is better-drained (B/C). Pending an SSURGO area-weighted confirmation (Web Soil "
-        "Survey area OH001; onboard SSURGO step needs a footprint)."
+        "Buck Canyon campus parcel 1830000079000, Sprigg Township — SSURGO dominant hydrologic soil "
+        "group D at 17 of 23 grid points (B 3, C 3) over "
+        "data/reference/west-union/parcel-assemblage.geojson "
+        "(watermark.hydrology.connectors.ssurgo.dominant_hsg, grid_n=8, USDA NRCS Soil Data Access, "
+        "read 2026-12-22, #2374). No dual (A/D, B/D, C/D) rating at the dominant group. This "
+        "replaces the pre-geometry [inference] of HSG C (unglaciated Western Allegheny Plateau "
+        "shale residuum, MLRA 124): the survey reads the parcel one group wetter, the third peer "
+        "where the area-weighted pull has inverted the inferred group (Findlay, Sidney). The "
+        "parcel is the former DP&L landfill north of the retired J.M. Stuart Station, so the "
+        "surveyed group describes the mapped soil units, not any fill or cap placed since."
     ),
     pre_cover="TODO",  # [open] development land-cover scenario — pending an identified site
     post_cover="TODO",
@@ -4072,7 +4452,8 @@ _WEST_UNION = SiteProfile(
             "US EPA NPDES OH0028088 / Ohio EPA permit 0PC00019 (West Union WWTP); design 0.7 MGD "
             "(Municipality 0.5-1.0 MGD class); immediate receptor Beasley Fork (warmwater habitat), "
             "a tributary within the Ohio Brush Creek system — data/reference (Ohio EPA NPDES service) "
-            "[verified]",
+            "[verified]; actual mean 0.483 MGD, 69% of design (2024 DMR) — "
+            "data/extracted/west-union/wwtp-oh0028088.dmr.yaml [verified — ECHO DMR]",
         ),
     },
     abstraction_gage="03237500",  # [inference] the Ohio Brush Creek near West Union receiving-reach gage
@@ -4102,13 +4483,19 @@ _WEST_UNION = SiteProfile(
                 "carrying the county's Amazon project page and its 'Amazon Data Center Overview, "
                 "Adams County, Ohio' brochure (June 2026). That is the county's publication, not "
                 "a vendor microsite, which is why the operator is [verified] while the LOAD "
-                "below is not. ⚠️ No filed instrument names Amazon: the USACE Nationwide Permit "
-                "39 verification (2026-02-18) names **68 Yards, LLC**, and the Ohio EPA "
-                "construction-stormwater coverage **0GC04922*AG** (issued 2026-06-08, 535.0 ac "
-                "disturbance, 1022 Ginger Ridge Rd, Manchester) names **Derek Harmon / Buck "
-                "Canyon LLC**. Whether those two are the same interest, affiliates, or "
-                "applicant-vs-landowner is [open] — the Ohio SoS chain that would relate them is "
-                "unpulled (#1950). See data/extracted/west-union/data-centers.md."
+                "below is not. The unsigned County draft dated 2026-10-30 names Amazon Data "
+                "Services, Inc. as developer (west-union/county/development-agreement.pdf). "
+                "Two Ohio EPA permits for the site are now held by Amazon. Isolated wetland "
+                "permit 252171W moved from **68 Yards, LLC** to Amazon Data Services effective "
+                "2026-11-06 (Ohio EPA letter, 2026-11-12), and construction-stormwater coverage "
+                "**0GC04922** (issued 2026-06-08 as *AG, 535.0 ac disturbance, 1022 Ginger Ridge "
+                "Rd, Manchester) moved from **Derek Harmon** to Amazon Data Services, Inc. "
+                "effective 2026-11-20 as *BG (Ohio EPA letter, 2026-12-08) — "
+                "data/research/adams-stuart-killen-2026-12-27/findings.md. 68 Yards, LLC is also "
+                "the name on the USACE Nationwide Permit 39 verification (2026-02-18), and no "
+                "transfer of that one is held. How the prior holders relate to each other, or to "
+                "Amazon, is [open]: the Ohio SoS chain is unpulled (#1950), and a permit transfer "
+                "does not show affiliation. See data/extracted/west-union/data-centers.md."
             ),
             end_use=DcEndUse.HYPERSCALE,
             end_use_citation=(
@@ -4177,6 +4564,75 @@ _WEST_UNION = SiteProfile(
             ),
             cooling_model_source="reference",
         ),
+        SiteFacility(
+            name="J. M. Stuart Station",
+            key="stuart-station",
+            kind=FacilityKind.STEAM_ELECTRIC_STATION,
+            facility_type="coal-fired steam-electric generating station",
+            # The company that ran the station, not today's permit holder. An ended facility's
+            # operator is who operated it.
+            operator="Dayton Power & Light",
+            operator_citation=(
+                "Ohio EPA NPDES fact sheet for 0IB00049*ND (OH0004316, public notice 2011-12-14), "
+                "p. 1, names Dayton Power & Light J. M. Stuart Station as applicant; p. 8 says the "
+                "station was jointly owned with Cincinnati Gas & Electric and Columbus Southern "
+                "Electric. The current discharge permit, 0IB00049*SD, is held by Kingfisher "
+                "Development LLC — data/extracted/oepa/west-union/OH0004316.station.yaml [verified]"
+            ),
+            disclosure_citation="[verified] Ohio EPA OH0004316 renewal fact sheet, pp. 7-8.",
+            status=FacilityLifecycle.DECOMMISSIONED,
+            status_reached=FacilityLifecycle.OPERATING,
+            status_citation=(
+                "[verified] Ohio EPA, 2019 SO₂ annual emissions report, p. 15, Table 9 discussion. "
+                "All coal boilers at Stuart and Killen had permanently shut down by June 1, 2018. "
+                "Ohio EPA's 2011 NPDES fact sheet (OH0004316, pp. 7-9) describes an Ohio River "
+                "intake and once-through cooling discharges to Little Threemile Creek."
+            ),
+            station=SteamElectricStation(
+                classification="coal-fired steam-electric generating station",
+                classification_citation="[verified] Ohio EPA OH0004316 fact sheet, p. 8.",
+                record_relpath="oepa/west-union/OH0004316.station.yaml",
+                record_citation="[verified] Ohio EPA 2011 NPDES renewal fact sheet, pp. 1, 7-9.",
+                npdes_permits=("OH0004316",),
+                npdes_citation="[verified] Ohio EPA 2011 fact sheet, p. 1, application number.",
+            ),
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation="Historical station water use falls outside the campus cooling model.",
+        ),
+        SiteFacility(
+            name="Killen Station",
+            key="killen-station",
+            kind=FacilityKind.STEAM_ELECTRIC_STATION,
+            facility_type="coal-fired steam electric generating plant",
+            operator="AES Ohio Generation, LLC",
+            operator_citation=(
+                "Ohio EPA NPDES fact sheet for 0IB00022*HD (OH0060046, public notice 2019-08-13), "
+                "p. 1: applicant for the Killen Generation Station, formerly a Dayton Power and "
+                "Light plant. The current discharge permit, 0IB00022*ID, is held by Kingfisher "
+                "Development LLC — data/extracted/oepa/west-union/OH0060046.station.yaml [verified]"
+            ),
+            disclosure_citation="[verified] Ohio EPA OH0060046 renewal fact sheet, p. 7.",
+            status=FacilityLifecycle.DECOMMISSIONED,
+            status_reached=FacilityLifecycle.OPERATING,
+            status_citation=(
+                "[verified] Ohio EPA, 2019 SO₂ annual emissions report, p. 15, Table 9 discussion. "
+                "All coal boilers at Stuart and Killen had permanently shut down by June 1, 2018. "
+                "Ohio EPA's 2019 NPDES fact sheet (OH0060046, p. 7) reports idle intakes "
+                "and residual flows to the ash pond after generation ended in May 2018."
+            ),
+            station=SteamElectricStation(
+                classification="coal-fired steam electric generating plant",
+                classification_citation="[verified] Ohio EPA OH0060046 fact sheet, p. 7.",
+                record_relpath="oepa/west-union/OH0060046.station.yaml",
+                record_citation="[verified] Ohio EPA 2019 NPDES renewal fact sheet, pp. 1, 7.",
+                npdes_permits=("OH0060046",),
+                npdes_citation="[verified] Ohio EPA 2019 fact sheet, p. 1, application number.",
+            ),
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation="Historical station water use falls outside the campus cooling model.",
+        ),
     ),
     serving_utility_citation=(  # [reference] not corpus
         "Adams County, OH is predominantly served by Adams Rural Electric Cooperative, Inc. — EIA-861 "
@@ -4231,7 +4687,7 @@ _MANSFIELD = SiteProfile(
     rsei_fips="39139",  # [verified] Richland County, OH
     econ_fips="39139",
     eia861_utility_number=13998,  # [verified] Ohio Edison Co — EIA-861 2024 Service_Territory file
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) — B2/#1639
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) — B2/#1639
     rto_name="PJM Interconnection",
     # confirms Ohio Edison serves Richland County (Ohio Power Co/AEP #14006 also serves rural
     # Richland Co territory; City of Shelby is a separate Richland-County municipal utility, #17043
@@ -4601,9 +5057,9 @@ _BOWLING_GREEN = SiteProfile(
 )
 
 
-# Portsmouth / Scioto County — the network's lower-Scioto / Ohio-River-confluence node, registered
-# to HOME "Project Dazzler" (the hyperscale campus in Green Township, Scioto County — Google's LLC
-# on ~792-914 ac west of U.S. Route 52 near Franklin Furnace/Jr. Furnace, ~38.6067,-82.8392). The
+# Portsmouth / Scioto County — the network's Ohio-mainstem node in Scioto County, registered
+# to HOME "Project Dazzler" (the hyperscale campus in Green Township, Scioto County — Tilted Gate LLC's,
+# Google an [inference] from a filing contact, on ~792-914 ac west of U.S. Route 52 near Franklin Furnace/Jr. Furnace, ~38.6067,-82.8392). The
 # ten Dazzler §401/PTI wetland-mitigation filings landed FLAT in `data/extracted/permits/*.epa.yaml`
 # (their source PDFs are correctly under `data/documents/permits/dazzler-permits/`), so with no site
 # owning them they fell through Lima's whole-tree-minus-peers scope and rendered inside Lima's
@@ -4611,42 +5067,78 @@ _BOWLING_GREEN = SiteProfile(
 # this profile with `corpus_relpaths=("portsmouth", "permits/dazzler-permits")` (the extracted YAMLs
 # were relocated under that subdir to mirror the source, per the "extracted mirrors documents by
 # collection" rule) subtracts the Dazzler subtree from Lima and homes it here — the same fix pattern
-# as Troy/Piqua's #1484 relocation. Thin/registered-only for now (backdrop floor + hydrology/grid/GIS
-# knobs are follow-on onboarding, its own readiness epic); `record` is the one active domain.
+# as Troy/Piqua's #1484 relocation. Backdrop onboarded 2026-12-17 (`watermark onboard portsmouth`:
+# Atlas-14, NASA POWER, QCEW + ACS, RSEI, EIA consumer-energy + grid on AEP Ohio), so backdrop and
+# record are live. Facility is live on Ohio EPA's final air PTI P0140356 (2026-11-17, #2256);
+# places is live on the TILTED GATE LLC holding from Scioto County's own CAMA layer (26 parcels,
+# 712.9 ac planar, data/reference/portsmouth/parcel-assemblage.geojson, #2256).
 _PORTSMOUTH = SiteProfile(
     slug="portsmouth",
-    # [inference] Scioto County / lower-Scioto / Ohio-confluence region (subregion 0506). The Green
-    # Township footprint discharges directly to the OHIO RIVER mainstem below the Scioto confluence
-    # (~RM 348), not the Scioto River — the precise receiving-water HUC-12 is [open] pending the
-    # source-water/POTW screen. The basin slug is the regional grouping only; no committed POTW
-    # inventory exists yet, so the basin screen degrades to empty (correct, not a gap).
-    basin="scioto",
-    nwis_sites=["TODO"],  # [open] pending the receiving-reach gage (Ohio River / Little Scioto)
+    # The footprint's own drainage (#2256). The Dazzler filings place it in HUC8 05090103 (Little
+    # Scioto-Tygarts, Middle Ohio subregion 0509) — HUC-12s 050901030106 (Ginat Creek) and
+    # 050901030107 (Grays Branch-Ohio River) [verified] (permits/dazzler-permits/4081890.epa.yaml,
+    # 4081896.epa.yaml; a USGS WBD point query at the footprint agrees, 2026-12-18) — draining
+    # straight to the OHIO RIVER mainstem at about -82.84 degW, i.e. UPSTREAM of Portsmouth and the
+    # Scioto confluence (-83.0 degW) [inference from the coordinates]. No Scioto water reaches it,
+    # so it screens its own unit's inventory, not the Scioto's.
+    basin="little-scioto-tygarts",
+    nwis_sites=[
+        "03216600",  # [verified] Ohio River at Greenup Dam near Greenup KY — the at-reach mainstem gage
+        # ~5 km NW of the footprint; DA 62,000 mi²; DV since 1968-10, IV since 2015-10 (USGS site
+        # service, checked 2026-12-17)
+        "03216070",  # [verified] Ohio River at Ironton OH — the next mainstem gage upstream; DA
+        # 60,825 mi²; DV/IV since 2015-09 (USGS site service, checked 2026-12-17)
+    ],
     nasa_power_lat=38.606686,  # [verified] Dazzler footprint (permits/dazzler-permits/4081910.epa.yaml)
     nasa_power_lon=-82.839197,  # [verified] "approx. 38.606686 latitude, -82.839197 longitude"
+    # [derived] AERMET stations — owed since the facility carries a genset fleet (final PTI
+    # P0140356). Nearest to the anchor with a full 2023 record, per
+    # data/reference/air/portsmouth/met-stations.yaml: Huntington Tri-State (KHTS, 36.5 km,
+    # 99.7% recovery) + the Wilmington, OH radiosonde (ILN, 124.1 km). The record calls its
+    # anchor a substitution because no parcel geometry is committed yet; the point it uses is
+    # the stormwater application's own footprint coordinate above. Representativeness is [open].
+    air_surface_station="724250-03860",
+    air_upperair_station="USM00072426",
     rsei_fips="39145",  # [verified] Scioto County, OH (state 39 / county 145)
     econ_fips="39145",
-    eia861_utility_number=0,  # [open] pending the Scioto County serving-utility EIA-861 id
+    eia861_utility_number=14006,  # [verified] Ohio Power Co (AEP Ohio) — PUCO Electric Service Areas layer at the footprint
     eia_state="OH",
-    parcels_url="TODO",  # [open] pending the Scioto County OH parcel FeatureServer/MapServer REST endpoint
+    parcels_url=(  # [verified] Scioto County's own auditor-CAMA layer (county engineer OneView, #2256)
+        "https://www.sciotocountyengineer.org/arcgis/rest/services/OneView/"
+        "ParcelDocuments/MapServer/0"
+    ),
     zoning_url="TODO",  # [open] pending a Scioto County / Green Township zoning REST endpoint
-    floodzone_url="TODO",
+    floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28)
+        "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
+    ),
     gnis_default_state="OH",
     hydro_utm_epsg=32617,  # [verified] UTM 17N (Portsmouth area ~82.84 degW; zone 17 spans 84-78 degW)
     lsc_default_ga="136",
-    gis_parcel=None,  # [open] pending Scioto County OH parcel-layer discovery
+    # [verified] owner + CAMA + deed locator on one county layer (#2256). Replaces the OGRIP
+    # statewide view, which carries no owner and served a stale 2023 snapshot at the footprint.
+    gis_parcel=SCIOTO_PARCEL_SCHEMA,
     gis_zoning=None,
-    gis_flood=None,
+    gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "portsmouth-gis"}),
     design_lat=38.606686,  # [verified] Dazzler footprint = NOAA Atlas-14 point
     design_lon=-82.839197,
     corridor_name="TODO",  # [open] pending the receiving-water design corridor
-    dominant_hsg="TODO",  # [open] pending an SSURGO pull over the campus footprint
-    hsg_citation="TODO",
+    dominant_hsg="C",  # [verified] SSURGO over the committed TILTED GATE LLC holding (#2256) — majority
+    hsg_citation=(
+        "USDA NRCS SSURGO via Soil Data Access, 24x24 grid over the committed TILTED GATE LLC "
+        "holding (data/reference/portsmouth/parcel-assemblage.geojson, 2026-12-21): of 310 "
+        "points, 297 rated - C 166 (56%), B 82 (28%), C/D 35 (12%), A 14 (5%). C is the "
+        "majority on either drainage basis (drained C + C/D = 68%; undrained C 56% against D "
+        "12%). A 16x16 grid agrees (C 58% of 124). The onboard default 8x8 grid is too coarse "
+        "for a 713 ac holding: it ties B 8 / C 8 of 21 and its alphabetical tie-break reports B, "
+        "so `watermark onboard portsmouth` flags a difference that the denser grids resolve. "
+        "Both responses are recorded under tests/fixtures/hydrology/ssurgo/ "
+        "(5e460bd61f33d9d7, 992d057a4cf58e8d)."
+    ),
     pre_cover="TODO",
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/portsmouth/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/portsmouth/parcel-assemblage.geojson",  # [verified] TILTED GATE LLC holding, Scioto CAMA
     footprint_relpath="extracted/portsmouth/bosc-site-footprint.yaml",  # [open] pending the campus footprint
     climatology_relpath="reference/hydrology/portsmouth/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/portsmouth/atlas14-corridor-ddf.yaml",
@@ -4662,17 +5154,126 @@ _PORTSMOUTH = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] the disclosed Project Dazzler SiteFacility — pending the site-plan/permit hunt
-    # [open] grid identity unconfirmed — Scioto County serving utility + PJM pricing zone pending
-    # (eia861_utility_number=0). Honest [open] citations, not raw "TODO" (B3/#1639): the grid-knob
-    # readiness check flags this site's grid identity as incomplete so it locks rather than renders.
-    serving_utility_citation="[open] Scioto County serving-utility EIA-861 record pending — not yet confirmed",
-    lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the Scioto County serving-utility confirmation",
+    # grid / facility — the Tilted Gate LLC campus ("Project Dazzler", #2256), grounded on Ohio EPA
+    # FINAL air PTI P0140356 (Facility 0773000253, issued 2026-11-17; committed extraction
+    # oepa/portsmouth/P0140356.pti.yaml, every figure read off the page images). The permit's
+    # fleet is 197 emergency diesel generators in three rating groups and 32 cooling towers, sized
+    # for FOUR buildings — but Ohio EPA's own Response to Comments 15 calls DC1/DC2 "the first two
+    # planned data center halls" and DC3/DC4 "entirely speculative at this time". So the genset
+    # basis below is the 94 units that carry a DC1/DC2 equipment ID (all 2,750 eKW), not the
+    # full build-out; the 527.0 MW full-build-out sum is in the citation, labelled derived. That
+    # wired permit makes `is_instrument_grounded` True, so the facility domain reads `live`.
+    # Cooling is deliberately left UNKNOWN: the regulator's account is hedged ("expected to be
+    # air-cooled", "Ohio EPA's understanding") and the permit authorizes 32 towers for DC3/DC4.
+    # air_permit_relpath IS wired. P0140356 counts tons exactly as Lima's permit does — hours at
+    # <=25% and >25% load x a per-unit lb/hr rate (B.4.b)(1)) — and its Tables 1 and 2 (printed
+    # p. 54, read off the page image into the extraction's `per_engine_rates_lb_per_hr`) rate the
+    # three groups P001-P186 / P187-P192 / P193-P197. SCOPE, and it differs from the power basis
+    # above: the cap is "P001 through P197 combined", so the air model counts every permitted
+    # unit — this profile's 94, the 92 other Group-1 units at the same rate, and the two smaller
+    # ratings at theirs (197 modeled). That is the PERMITTED build-out the cap was written for,
+    # not the two planned buildings; a scenario's tonnage is what the full authorized fleet
+    # would emit at the stated hours, and says nothing about what is installed.
+    facilities=(
+        SiteFacility(
+            name="Tilted Gate LLC / Project Dazzler (Green Township)",
+            status=FacilityLifecycle.CONSTRUCTION,  # [verified] CGP 0GC04936*AG issued 2026-06-10 and "large-scale earthwork construction activity at the site" (P0140356 Responses 24-26); generators installed [open]
+            operator="Tilted Gate LLC",
+            operator_citation=(
+                "[verified] the applicant and permittee on Ohio EPA air PTI P0140356 (final, "
+                "2026-11-17), on every Ohio EPA / USACE wetland filing (permits/dazzler-permits/), "
+                "and a Delaware LLC registered in Ohio 2025-09-29 (SOS 202527204518; "
+                "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml). The 401 application's contact "
+                "is a google.com address [verified]; that Google is the end user is an "
+                "[inference] from it, and no instrument held names Google as owner, tenant or "
+                "party. The deed owner of the campus land is [open]."
+            ),
+            facility_type="data center campus (Tilted Gate LLC; four buildings permitted, two planned)",  # [verified] P0140356 permit description + Response 15
+            # [verified] P0140356 Section C.1 (p. 60) and the authorization list (pp. 17, 23, 28),
+            # read off the images: P001-P047 = DC1_G001..G047 and P048-P094 = DC2_G001..G047,
+            # each "2,750 eKW diesel fired emergency generator".
+            genset_count=94,
+            genset_mw=2.75,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            # No genset_total_mw: the permit states no backup TOTAL. 258.5 MW (94 x 2.75) and the
+            # 527.0 MW full build-out are this profile's own arithmetic and are labelled derived.
+            it_load_mw=227.5,  # [inference] N+1 convention IT ~= 0.88 x backup (258.5 MW) — the Fort Wayne ratio
+            it_load_low_mw=206.8,  # [inference] 0.80 x 258.5 (Lima's 250/313 low ratio)
+            it_load_high_mw=248.2,  # [inference] 0.96 x 258.5 (Lima's 300/313 high ratio)
+            load_scope=(
+                "planned DC1/DC2 only (P001-P094); not current demand and not the four-building "
+                'permitted build-out (DC3/DC4 "entirely speculative", Response 15)'
+            ),  # [verified] P0140356 authorization list + Response 15
+            air_permit_relpath="oepa/portsmouth/P0140356.pti.yaml",
+            air_permit_citation=(
+                "Ohio EPA Air PTI P0140356 (Facility 0773000253), FINAL, issued 2026-11-17 by the "
+                "Director, administered by the Portsmouth Local Air Agency; committed "
+                "data/extracted/oepa/portsmouth/P0140356.pti.yaml: 197 emergency diesel "
+                "generators — 186 x 2,750 eKW, 6 x 1,750 eKW, 5 x 1,000 eKW (ratings stated in "
+                "the issued permit) — and 32 cooling towers; facility-wide synthetic-minor caps "
+                "NOx 225.70 / CO 126.20 tpy (rolling 12 mo, hours formula). Ohio EPA calls DC1 and "
+                "DC2 'the first two planned data center halls' and DC3/DC4 'entirely speculative' "
+                "(Response 15), so the backup basis here is the 94 DC1/DC2 units = 258.5 MW "
+                "[inference, arithmetic]; all 197 units sum to 527.0 MW at permitted full "
+                "build-out [inference, arithmetic]. A PTI authorizes installation, not what is "
+                "built. IT load is DERIVED [inference] at the network's N+1 ratios; a 2N fleet "
+                "would roughly halve it, and the redundancy configuration is not on the record."
+            ),
+            disclosure_citation=(
+                "[verified] Gallia Pike, Franklin Furnace OH 45629, Green Twp, Scioto Co. — west of "
+                "U.S. 52, east of the Ohio River, south of County Road 7 (permits/dazzler-permits/"
+                "4071697.epa.yaml); DC1/DC2 east of Gallia Pike, DC3/DC4 permitted west of it "
+                "(P0140356 Response 15). The applicant describes a '~792-acre data center campus "
+                "(two buildings, ~1.7M sq ft)' on its 401 form [verified as the applicant's own "
+                "statement]. Diesel storage 1,156,000 gal (P0140356 Response 20) [verified]. "
+                "Cooling: Ohio EPA says DC1/DC2 'are expected to be air-cooled' and DC3/DC4 'may be "
+                "water-cooled if constructed', each of 32 towers at a 5,160 gpm maximum "
+                "recirculation rate [verified as the regulator's account; not a withdrawal]; the "
+                "cooling-water source is [open]. The CRA abatement terms, investment and MW "
+                "interconnection are [open] (press figures [reference] only). See "
+                "data/extracted/portsmouth/data-centers.md."
+            ),
+        ),
+    ),
+    serving_utility_territory_check="PUCO Electric Service Areas layer queried at the Dazzler footprint, 2026-12-17",
+    serving_utility_citation=(
+        "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service Areas layer "
+        "returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392 (queried "
+        "2026-12-17) [verified]. That AEP is building a substation alongside the campus is the "
+        "developer's own statement (projectdazzler.com) [reference]; no PUCO/OPSB/PJM filing "
+        "for it is found, and the campus load in MW is [open]."
+    ),
+    lmp_usd_mwh=45.81,  # connector-sourced AEP-zone 2025 day-ahead annual mean (same PJM AEP zone as Lima)
+    lmp_citation=(
+        "PJM Data Miner 2 da_hrl_lmps, AEP zone (pnode 8445784), 2025 day-ahead annual mean "
+        "$45.81/MWh (8760 h); connector-sourced 2026-06-21 (watermark lmp)"
+    ),
+    lmp_pnode_id=8445784,  # [verified] PJM AEP zone (same pnode as Lima and Piketon)
+    lmp_pnode_name="AEP",
     # Home the Dazzler filings here and off Lima: the relocated `permits/dazzler-permits/`
     # collection is filed by PROJECT, not by site, so no rule derives it (subtracted from Lima by
     # `_peer_scope_prefixes`, #1505). This site's own `portsmouth/` subtree is eponymous (#1405).
-    corpus_relpaths=("permits/dazzler-permits",),
+    #
+    # The second entry is ONE file, by its exact path: Tilted Gate LLC's Ohio foreign-LLC
+    # registration (DOC ID 202527204518, filed 2025-09-29). Its source PDF was received with the
+    # Lima pull and sits in `data/documents/permits/bistrozzi-permits/`, so the extraction landed
+    # flat in `permits/` and read as Lima's record: Tilted Gate LLC was a party in Lima's records,
+    # entities and corpus nodes. It is this site's campus holder (the applicant on PTI P0140356 and
+    # every Dazzler wetland filing, the owner of the 26-parcel holding), and this site's register
+    # says so in terms: "a sibling shell of the Lima Bistrozzi cluster, not evidence about Lima".
+    # The byte stays where it was received (chain of custody); the read moves here, and
+    # `_peer_scope_prefixes` takes it off Lima. Exact paths, never the `permits/sos-*` prefix:
+    # the Magenta Capital and Bistrozzi Addition filings beside it are not this site's.
+    #
+    # BOTH trees are named, because the same prefixes scope both: the extraction (which feeds
+    # records and the entity graph) and its source PDF (which the `documents` catalog lists).
+    # Homing only the extraction left Lima's catalog holding a permit document with no read,
+    # and this site holding a read with no document.
+    corpus_relpaths=(
+        "permits/dazzler-permits",
+        "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml",
+        "permits/bistrozzi-permits/sos-tilted-gate-llc-2025-09-29.pdf",
+    ),
     county_name="Scioto County, OH",  # [verified] FIPS 39145
 )
 
@@ -4829,7 +5430,7 @@ _AKRON = SiteProfile(
     nasa_power_lon=-81.519,  # the watershed point, NOT a facility location
     rsei_fips="39153",  # [verified] Summit County, OH
     econ_fips="39153",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=13998,  # [reference] Ohio Edison Co (FirstEnergy) — #2375; see serving_utility_citation
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -4867,7 +5468,14 @@ _AKRON = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] Ohio Edison Co (EIA-861 #13998, FirstEnergy, PJM ATSI zone): FirstEnergy's own "
+        "release on East Akron upgrades for 'about 12,000 Ohio Edison customers, including Summa "
+        "Akron City Hospital' (firstenergycorp.com, 2025-07-24) and the City of Akron's aggregation "
+        "notice pricing against 'the Ohio Edison price to compare' (2021-03-04). EIA-861 2024 Service "
+        "Territory lists five other utilities in Summit County (incl. the Cuyahoga Falls, Hudson and "
+        "Wadsworth munis); no source read says Ohio Edison serves the whole city (#2375)"
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Summit County, OH",  # [verified] FIPS 39153
@@ -4888,7 +5496,7 @@ _LORDSTOWN = SiteProfile(
     nasa_power_lon=-80.8548,  # the watershed point, NOT a facility location
     rsei_fips="39155",  # [verified] Trumbull County, OH
     econ_fips="39155",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=13998,  # [verified] Ohio Edison Co, EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -4926,7 +5534,13 @@ _LORDSTOWN = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] The Census place centroid falls in Ohio Edison Co (FirstEnergy)'s certified electric "
+        "territory (PUCO Electric_Certified_Territory MapServer layer 2, company id 22, "
+        "firstenergycorp.com/ohio_edison; queried 2026-12-19); EIA-861 2024 utility #13998, BA Code PJM. "
+        "The territory at the WATERSHED POINT, not a confirmed service arrangement for any proposed "
+        "data center."
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Trumbull County, OH",  # [verified] FIPS 39155
@@ -4947,8 +5561,11 @@ _YOUNGSTOWN = SiteProfile(
     nasa_power_lon=-80.6495,  # the watershed point, NOT a facility location
     rsei_fips="39099",  # [verified] Mahoning County, OH
     econ_fips="39099",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=13998,  # [verified] Ohio Edison Co, EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) —
+    # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
+    rto_name="PJM Interconnection",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
     floodzone_url="TODO",
@@ -4985,7 +5602,13 @@ _YOUNGSTOWN = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] The Census place centroid falls in Ohio Edison Co (FirstEnergy)'s certified electric "
+        "territory (PUCO Electric_Certified_Territory MapServer layer 2, company id 22, "
+        "firstenergycorp.com/ohio_edison; queried 2026-12-17); EIA-861 2024 utility #13998, BA Code PJM. "
+        "The territory at the WATERSHED POINT, not a confirmed service arrangement for any proposed "
+        "data center."
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Mahoning County, OH",  # [verified] FIPS 39099
@@ -5005,7 +5628,7 @@ _LANCASTER = SiteProfile(
     nasa_power_lon=-82.5993,  # the watershed point, NOT a facility location
     rsei_fips="39045",  # [verified] Fairfield County, OH
     econ_fips="39045",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=14006,  # [reference] Ohio Power Co (AEP Ohio) — #2375; see serving_utility_citation
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5043,7 +5666,13 @@ _LANCASTER = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    serving_utility_citation=(
+        "[reference] Ohio Power Co (AEP Ohio, EIA-861 #14006, PJM AEP zone): City of Lancaster "
+        "Temporary Ordinance No. 4-26 (2026-02-20) grants easements for 'Ohio Power Company to "
+        "construct additional electric infrastructure to serve the City and its residents'. South "
+        "Central Power Co (#18085) also serves part of the city — the City directs street-light "
+        "reports to AEP, South Central Power or the City — and how much is [open] (#2375)"
+    ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Fairfield County, OH",  # [verified] FIPS 39045
@@ -5163,6 +5792,79 @@ _FREMONT = SiteProfile(
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
     county_name="Sandusky County, OH",  # [verified] FIPS 39143
+)
+
+
+# Tiffin / Seneca County, the mid-Sandusky node (#1287, #497): the county seat on the Sandusky
+# River mainstem, between Bucyrus's headwaters reach and Fremont's mouth-ward one. No data
+# center is proposed here — the register's one instrument is the City's own twelve-month
+# moratorium (Res. 2026-42); see data/extracted/tiffin/data-centers.md.
+# Registration + backdrop onboard (2026-12-18): identity + the verifiable knobs; every other
+# field is an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile
+# gives `tiffin/` its own eponymous corpus scope, so the register never falls into Lima's scope.
+# NB "Tiffin" is also a RIVER in the Maumee basin (Bryan's subbasin, HUC-8 04100006) — unrelated
+# to this city, which drains to the Sandusky.
+_TIFFIN = SiteProfile(
+    slug="tiffin",
+    basin="sandusky",  # [verified] centroid in HUC-8 04100011 Sandusky (USGS WBD point query, 2026-12-18)
+    nwis_sites=[
+        "04197137",  # [verified] Sandusky River at Tiffin OH — live IV discharge (NWIS 00060, 2009-10-01 to present, read 2026-12-18); DA 966 mi², low flow regulated (USGS SIR 2024-5075 table 1)
+    ],
+    nasa_power_lat=41.1164,  # [verified] Census Gazetteer 2025 place centroid (Tiffin city, GEOID 3976778: 41.116422 / -83.179478)
+    nasa_power_lon=-83.1795,  # the watershed point, NOT a facility location
+    rsei_fips="39147",  # [verified] Seneca County, OH
+    econ_fips="39147",
+    eia861_utility_number=14006,  # [verified] Ohio Power Co (AEP Ohio) — the City's utilities page lists AEP as the electric utility; EIA-861 2024 Service_Territory carries #14006 in Seneca Co. (one of seven utilities there, so the county row alone would not pin the city)
+    eia_state="OH",
+    parcels_url="TODO",  # [open] pending the Seneca County parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,  # [verified] UTM 17N (~83.18 degW; zone 17 spans 84-78 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=41.1164,  # [verified] Census Gazetteer 2025 place centroid = NOAA Atlas-14 point
+    design_lon=-83.1795,
+    corridor_name="Sandusky River (Tiffin) corridor",  # [inference] the at-site mainstem reach (gage 04197137)
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/tiffin/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/tiffin/bosc-site-footprint.yaml",  # [open] pending an identified site
+    climatology_relpath="reference/hydrology/tiffin/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/tiffin/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/tiffin/baseline.yaml",
+    rsei_relpath="reference/rsei/tiffin/inventory.yaml",
+    consumer_energy_relpath="reference/eia/tiffin/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/tiffin/demand-pressure.yaml",
+    grid_relpath="reference/eia/tiffin/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},  # [open] Tiffin WPCC (OH0052949, 4.0 MGD in ECHO) — its receiving water and at-outfall design low flow await the Ohio EPA permit/fact sheet
+    abstraction_gage="04197137",  # [verified] Sandusky River at Tiffin (at-site reach)
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no facility: the City's administration told Council none is proposed in Tiffin or Seneca County (minutes, 2026-04-06)
+    serving_utility_citation=(
+        "City of Tiffin, 'Utilities' (tiffinohio.gov/residents/utilities, read 2026-12-18) lists "
+        "AEP as the electric utility [verified]; Ohio Power Co (EIA #14006) is the AEP operating "
+        "company carried for Seneca County in EIA-861 2024 Service_Territory. NOPEC is listed "
+        "separately as the aggregation supplier, which is generation supply, not the wires."
+    ),
+    lmp_usd_mwh=45.81,  # [reference] connector-sourced AEP-zone day-ahead annual mean (same PJM AEP zone as Lima)
+    lmp_citation=(
+        "PJM AEP-zone day-ahead annual-mean LMP applied to Tiffin (AEP Ohio, PJM AEP zone); "
+        "[reference] connector-sourced (#121)"
+    ),
+    lmp_pnode_id=8445784,  # [verified] PJM AEP zone (same pnode as Lima)
+    lmp_pnode_name="AEP",
+    county_name="Seneca County, OH",  # [verified] FIPS 39147
 )
 
 
@@ -5312,7 +6014,7 @@ _SHALERSVILLE = SiteProfile(
     econ_fips="39133",
     eia861_utility_number=13998,  # [verified] Ohio Edison Co, EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#13998), so pin the BA (Ohio Edison = PJM ATSI) —
+    ba_code="PJM",  # pin the BA explicitly (#13998 is now in SERVING_UTILITIES) (Ohio Edison = PJM ATSI) —
     # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
     rto_name="PJM Interconnection",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
@@ -5363,13 +6065,14 @@ _SHALERSVILLE = SiteProfile(
 )
 
 
-# Fort Recovery village / Mercer County (#2245). Registered 2026-12-15 for a community report of a
-# proposed data center near the Wabash with no public instrument behind it yet; see
+# Fort Recovery village / Mercer County (#2245). Registered 2026-12-15 on a community report. On
+# 2026-12-21 the mayor described a proposed 500 MW data center on ~218 acres in Recovery Township,
+# outside the village; no application, permit, deed or agreement has been found. See
 # data/extracted/fort-recovery/data-centers.md. The network's first WABASH point: the village sits
 # on the Wabash headwaters at the Ohio-Indiana line, draining Wabash -> Ohio R. -> Mississippi.
-# Registration only: identity + the verifiable knobs; every other field is an unfilled scaffold
-# TODO, `facilities=()` until an instrument is pinned. The profile gives `fort-recovery/` its own
-# eponymous corpus scope, so the register never falls into Lima's scope.
+# `facilities=()` until an instrument is pinned: press and a mayor's statement add no facility. The
+# profile gives `fort-recovery/` its own eponymous corpus scope, so the register never falls into
+# Lima's scope.
 _FORT_RECOVERY = SiteProfile(
     slug="fort-recovery",
     basin="wabash",  # [verified] centroid in HUC-8 05120101 Upper Wabash (USGS WBD point query, 2026-12-15)
@@ -5380,15 +6083,28 @@ _FORT_RECOVERY = SiteProfile(
     econ_fips="39107",
     eia861_utility_number=4922,  # [verified] Dayton Power & Light Co (AES Ohio), EIA-861 2024 Sales_Ult_Cust (Investor Owned, BA Code PJM)
     eia_state="OH",
-    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
-    zoning_url="TODO",
-    floodzone_url="TODO",
+    parcels_url=(  # [reference] OGRIP Ohio statewide parcels, scoped to County='Mercer' (39107)
+        "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/"
+        "OhioStatewidePacels_full_view/FeatureServer/0"
+    ),
+    zoning_url="TODO",  # [open] Recovery Township publishes no zoning layer found so far
+    floodzone_url=(  # [verified] FEMA NFHL S_FLD_HAZ_AR (national layer 28); study 39107C answers here
+        "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28"
+    ),
     gnis_default_state="OH",
     hydro_utm_epsg=32616,  # [verified] UTM 16N (~84.78 degW; zone 16 spans 90-84 degW)
     lsc_default_ga="136",
-    gis_parcel=None,
+    gis_parcel=OHIO_STATEWIDE_PARCEL_SCHEMA.model_copy(
+        # Mercer's OGRIP rows are owner-redacted and current to 2023-06-02. LocalParcelID is ten
+        # undashed digits (all 1,535 parcels around the village, 2026-12-25), hence the regex.
+        update={
+            "reference_dir": "fort-recovery-gis",
+            "query_scope": "County='Mercer'",
+            "deed_id_regex": r"\b\d{10}\b",
+        }
+    ),
     gis_zoning=None,
-    gis_flood=None,
+    gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "fort-recovery-gis"}),
     design_lat=40.4123,  # [verified] Census Gazetteer place centroid = NOAA Atlas-14 point
     design_lon=-84.7763,
     corridor_name="Upper Wabash corridor (Fort Recovery)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
@@ -5429,6 +6145,75 @@ _FORT_RECOVERY = SiteProfile(
 )
 
 
+# Violet Township / Fairfield County (#2503). Registered 2026-12-26 on a pending decision: zoning
+# case ZAMD-26-2 would make data centers a permitted use in one subarea of the US 33 corridor
+# overlay (trustees' hearing 2027-01-06). No application, company or parcel has been found; see
+# data/extracted/violet-township/data-centers.md. Same county as lancaster, different basin: the
+# centroid drains Sycamore Creek -> Walnut Creek -> Scioto, not the Hocking.
+# Registration only: identity + the verifiable knobs; every other field is an unfilled scaffold
+# TODO. The profile gives `violet-township/` its own eponymous corpus scope, so the register never
+# falls into Lima's scope.
+_VIOLET_TOWNSHIP = SiteProfile(
+    slug="violet-township",
+    basin="scioto",  # [verified] centroid in HUC-8 05060001 Upper Scioto (USGS WBD point query, 2026-12-26)
+    nwis_sites=["TODO"],  # [open] pending a receiving-reach gage with live IV discharge
+    nasa_power_lat=39.8763,  # [verified] Census Gazetteer county-subdivision centroid (2024_Gaz_cousubs_39)
+    nasa_power_lon=-82.7438,  # the watershed point, NOT a facility location
+    rsei_fips="39045",  # [verified] Fairfield County, OH
+    econ_fips="39045",
+    eia861_utility_number=18085,  # [verified] South Central Power Company, EIA-861 2024 Sales_Ult_Cust (Cooperative, BA Code PJM)
+    eia_state="OH",
+    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#18085), so pin the BA (South Central Power = Buckeye Power co-op member, PJM) —
+    # [verified] EIA-861 2024 Sales_Ult_Cust BA Code PJM
+    rto_name="PJM Interconnection",
+    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,  # [verified] UTM 17N (~82.74 degW; zone 17 spans 84-78 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.8763,  # [verified] Census Gazetteer county-subdivision centroid (2024_Gaz_cousubs_39) = NOAA Atlas-14 point
+    design_lon=-82.7438,
+    corridor_name="Upper Scioto corridor (Violet Township)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/violet-township/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/violet-township/bosc-site-footprint.yaml",  # [open] pending an identified site
+    climatology_relpath="reference/hydrology/violet-township/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/violet-township/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/violet-township/baseline.yaml",
+    rsei_relpath="reference/rsei/violet-township/inventory.yaml",
+    consumer_energy_relpath="reference/eia/violet-township/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/violet-township/demand-pressure.yaml",
+    grid_relpath="reference/eia/violet-township/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no application, company or parcel found; a zoning text names a use, not a facility
+    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_citation=(
+        "[reference] The Census county-subdivision centroid falls in South Central Power Company's certified electric territory "
+        "(PUCO Electric_Certified_Territory MapServer layer 2, company id 26, southcentralpower.com; queried "
+        "2026-12-26); EIA-861 2024 utility #18085, BA Code PJM. The territory at the WATERSHED "
+        "POINT, not a service arrangement for any project; no data center is proposed on the record."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    county_name="Fairfield County, OH",  # [verified] FIPS 39045
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -5464,10 +6249,12 @@ SITES: dict[str, SiteProfile] = {
     _LANCASTER.slug: _LANCASTER,
     _ATHENS.slug: _ATHENS,
     _FREMONT.slug: _FREMONT,
+    _TIFFIN.slug: _TIFFIN,
     _ASHVILLE.slug: _ASHVILLE,
     _CANTON.slug: _CANTON,
     _SHALERSVILLE.slug: _SHALERSVILLE,
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
+    _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so

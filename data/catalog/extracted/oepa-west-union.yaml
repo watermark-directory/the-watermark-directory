@@ -1,12 +1,13 @@
 id: oepa-west-union
-title: Ohio EPA Permit Extractions (West Union / Adams County — Buck Canyon)
+title: Ohio EPA Permit Extractions (West Union / Adams County)
 scope: extracted
 status: reviewed
 producer:
   kind: extracted
   source: Ohio EPA eDocument public portal (edocpub.epa.ohio.gov/publicportal) — the Buck Canyon
     file pulled 2026-08-17 by Entity Name search, 32 documents shelved at
-    data/documents/oepa/west-union/ with hashes in that collection's filename-map.yaml
+    data/documents/oepa/west-union/ with hashes in that collection's filename-map.yaml. Station records cite Ohio EPA's NPDES fact sheets and
+    SO₂ report by public URL, page and SHA256 in each extraction.
 license: Public record (Ohio R.C. 149.43)
 access_tier: public
 site_scope: site:west-union
@@ -15,6 +16,12 @@ storage:
   media_type: application/x-yaml
   lfs: false
 - relpath: extracted/oepa/west-union/0PC00019.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/OH0004316.station.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/OH0060046.station.yaml
   media_type: application/x-yaml
   lfs: false
 refresh:

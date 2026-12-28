@@ -1,0 +1,144 @@
+meta:
+  collection: documents/piketon
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-27T19:21:36+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 26
+    bytes: 256399313
+    distinct_addresses: 26
+artifacts:
+- rel: documents/piketon/doe/Enclosure -  Annual Site Environmental Report – 2025 Rev 2 (10038230).pdf
+  sha256: 024b439519c6e44ade35698dd937e7cdb269467c293ef44c937f09dd6da1751f
+  bytes: 10215545
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2010 GW Report.pdf
+  sha256: d5cf4d0b3a3a48596c2d30a65d433e9b6b36b9946f54641b19fda6a23ce37aef
+  bytes: 6387816
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2011 GW Report.pdf
+  sha256: c8ff914b134c4721ec6b30ede7168d9de24b826abe5528a05967cc07f4ed5560
+  bytes: 7308247
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2012 GW Report.pdf
+  sha256: 380482cb8c974b5ed87a9e52432702466021dd4cff92fc0807fb4e69a2efc2ee
+  bytes: 8779088
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2013 GW Report all D1R1 03202014.pdf
+  sha256: fc82f4946ff31247090e43efd8da7be7bf86a00969b1afa8897758b67021d9a3
+  bytes: 7205795
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2014 GW Report txt only 03192015.pdf
+  sha256: d751a72021a32f9149e0954a02ea820667787cfb2c903e327a3777e80c6a78f0
+  bytes: 751482
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2015 GW Report D1R1 all 03162016.pdf
+  sha256: 0829f3193a36144f9a1c26dc03d13a8376412af0a0886eddbf3b8ca8e6d2da08
+  bytes: 9953191
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2016 GW Report D1R1 March 2017.pdf
+  sha256: e388d37e1d9d3236107928e19fd6205f0adc87261cf227bdb56c75dcb25d05bb
+  bytes: 10530812
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2017 GW Report D1R1 03142018.pdf
+  sha256: e6eae04da5c804c1051ba1fc5f0f9b68a8768f51eb815983d5ad84e7908e319a
+  bytes: 11810191
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2018 GW Report D1R2 03282019.pdf
+  sha256: df1ba88ce27bcb20c4118aa1c5855db17f256fcf865df896514d1a0442d472f3
+  bytes: 10535097
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2019 GW Report.pdf
+  sha256: d2e16aae8ebfefb55e7d20df3ceab25cffa8a350578174243171a1b675b326bf
+  bytes: 12800327
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2020 GW Report 03242021.pdf
+  sha256: f1e2b820f346cf54b712fb09eba15ea460ef913c7bb2ec11f21ab4276145d32c
+  bytes: 17236965
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2021 GW Report 03242022.pdf
+  sha256: 1cbdbcabdd5a940eebbd615dbb9c05dea755cc25a86147e35f63e7b5f8fca743
+  bytes: 12102194
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2022 GW Report D1R1 03232023.pdf
+  sha256: adb1504528c52fb0fddc4663878af5673d87b22ca1d2e00a0b83da32573fba80
+  bytes: 11486604
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2023 GW Report all 03202024.pdf
+  sha256: 35455c3a03dfadfce7af4e809f72dfc7fc7a9b74e77a0eb3b578f6dec695bf00
+  bytes: 17068838
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2024 GW Report D1R1 03252025.pdf
+  sha256: f535f0609c117d610d874d70012d54782fa5f1724807589fef7aebfcbb58738e
+  bytes: 12916628
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/groundwater/2025 GW Report D1R0 02232026 FINAL.pdf
+  sha256: 61bcb6af4d1bc7d499a79aec7a70d369da77a6b1a51b6f4216f364674a7f0547
+  bytes: 13656278
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/well-logs/BSIA1-06B.pdf
+  sha256: 475a3c6e450cde6a5317c4fbfbb0767f5a86175fc284c7b92a5891faab392488
+  bytes: 85031
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/well-logs/BSIA1-06G.pdf
+  sha256: 305da01b4db63c1aa6ed1560192e3582dac809db20ad7125b94c0964fc85feca
+  bytes: 65492
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/well-logs/WP-01G.pdf
+  sha256: 66c5004b81a3cf0589da628c1eb447efc8a833f15d496abe5be30a168c947c91
+  bytes: 65241
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/opsb/A1001001A26H31B54552D02852.pdf
+  sha256: 37b34d051144b58e6c4a9901c4435099a6e20681f439380937633de77dcb573d
+  bytes: 36039652
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/opsb/A1001001A26H31B55644F02876.pdf
+  sha256: ba71d135bdc67765583b49b268212255a2879d9345d64569a84508f340d42a44
+  bytes: 2458076
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/opsb/A1001001A26H31B55844D02882.pdf
+  sha256: cc75bf6cab788c5fbb50c4d32ccb5eadf5dd6a09a46d81e2a98fa3ec9e30d2ed
+  bytes: 21968771
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/opsb/A1001001A26J23B43811C04432.pdf
+  sha256: 08f0cb71478b2d7b5610cb7dc27278913258e88fdd339664fa10a03e24e0634f
+  bytes: 281404
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/opsb/A1001001A26L01B02405H02956.pdf
+  sha256: a11b4ea459aff5bce95a9aabb004b5e504adefefc6823c31b732da1ec1cacd1e
+  bytes: 12297315
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/opsb/A1001001A26L04B35557J04224.pdf
+  sha256: 9a46389d6d48ff2d94c4169cfddf8791e1bd42ec84bf20885227ba1dd4ffb622
+  bytes: 2393233
+  media_type: application/pdf
+  redistributable: true

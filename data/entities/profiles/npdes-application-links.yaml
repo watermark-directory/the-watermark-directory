@@ -1,0 +1,49 @@
+meta:
+  subject: >-
+    NPDES application -> permit links — which numberless application the committed record
+    ties to which permit (#2288)
+  marker: application_links
+  what_this_is: >-
+    A new NPDES application carries `permit_no: null`: no number exists yet. The entity graph
+    (watermark.pipeline.entities._graph.load_application_links) folds an application into its
+    permit's `npdes:<base permit>` node ONLY where an entry below records the link and cites
+    the documents that establish it.
+  what_this_is_not: >-
+    NOT a name match. Two filings sharing a facility name are not evidence of one facility. An
+    application with no entry here keeps its own name-keyed node. An entry whose permit is not
+    in the corpus, or that names no citation, is dropped with a warning.
+  not_linked:
+    - application_no: 2PE000001076869
+      document: data/extracted/oepa/lima/edoc-3170365.npdes.yaml
+      reason: >-
+        City of Lima Long Term Control Plan antidegradation notice (2015-12-31). Its extraction
+        records that a permit number was once fabricated here and nulled; the notice names no
+        permit. It is custody (filed in the 2PE00000 drawer), not classification. No link is
+        recorded, so it stays on its own node.
+links:
+  - application_no: '285104563'
+    permit_no: 2DP00130
+    facility: Bosc (Project BOSC), 4110 N Cole St, Lima, OH
+    basis: >-
+      The Indirect Discharge Permit application form (Ohio EPA Form 4223, Application ID
+      285104563, submitted 2026-05-05) is one of the documents of the 2DP00130 application
+      package, and the same package's Sampling Report carries permit number 2DP00130*AP on its
+      own form header. The package manifest records both under permit 2DP00130 / APP285104563
+      with content-verified dates; the conveyance letter's reviewed record names
+      "permit application 2DP00130, APP285104563".
+    caveat: >-
+      The application form itself prints no permit number. Ohio EPA's public notice for
+      2DP00130*AP (extracted at data/extracted/oepa/2DP00130.npdes.yaml) carries a different
+      application identifier, OHP000437; this overlay does not reconcile the two. Page numbers
+      are as recorded in the cited reviewed files; the source PDFs were not re-read when this
+      link was written.
+    citations:
+      - document: data/documents/oepa/lima/edoc-4116201.pdf
+        record: data/documents/oepa/lima/2dp00130-app285104563-manifest.yaml
+        what: application form, Application ID 285104563, filed under permit_id 2DP00130
+      - document: data/documents/oepa/lima/edoc-4116204.pdf
+        record: data/documents/oepa/lima/2dp00130-app285104563-manifest.yaml
+        what: Sampling Report from the same package, form header permit 2DP00130*AP
+      - document: data/documents/oepa/lima/edoc-4116228.pdf
+        record: data/extracted/oepa/lima/2dp00130-conveyance-and-authorization.yaml
+        what: POTW authorization letter, reviewed as "permit application 2DP00130, APP285104563"

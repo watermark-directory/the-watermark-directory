@@ -1,0 +1,15 @@
+---
+/**
+ * The first mention of the 7Q10 on a page: plain words, the term, and what it means (#2521).
+ * Later mentions on the same page can use the short label, "drought low flow (7Q10)".
+ */
+import { withBase } from "@watermark/core/site";
+
+interface Props {
+  /** Open a sentence with it. */
+  start?: boolean;
+}
+const { start = false } = Astro.props;
+---
+
+<Fragment>{start ? "Drought" : "drought"} low flow (<a href={withBase("/wiki/concepts/7q10/")}>7Q10</a>), the lowest seven-day average flow a stream is expected to see about once in ten years</Fragment>

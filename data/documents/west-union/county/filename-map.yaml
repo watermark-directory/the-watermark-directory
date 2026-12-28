@@ -79,3 +79,125 @@ documents:
       "owner" / "record owner" of the site, which disagrees with the survey's Buck Canyon label.
       That is consistent with a conveyance yet to happen, or with form language, and the corpus
       does not resolve it.
+
+  # --- Added 2026-12-23: the Commissioners' own minutes, 2026-10-26 to 2026-12-14 ---------------
+  # Eight regular-session minutes, fetched to answer one question: has the Board acted on the
+  # development agreement, a Community Reinvestment Area or a JEDD? Through 2026-12-14 it has
+  # not. Each file keeps the basename of the URL path it was served under; the server's
+  # Content-Disposition header capitalizes the same name (`…-Minutes.pdf`). One basename carries
+  # an upload suffix (`11-2-26-minutes-2.pdf`), kept as received. Every meeting date is read from
+  # the minutes' own header line, never from the filename. All eight are born-digital with a
+  # full text layer. Listing source: the County's "Minutes" pages for October, November and
+  # December 2026 (categories 270, 271, 272 of its download manager).
+  #
+  # THE LINKING PAGE FOR THE DRAFT ABOVE WAS FOUND on 2026-12-23:
+  # https://adamscountyoh.gov/development-agreement-proposed/ — still titled "PROPOSED", with a
+  # listing date of 2026-11-02 for the file. That supersedes the `source:` note above, which
+  # recorded the page as not found on 2026-11-03; the note is left as written.
+  - filename: 10-26-26-minutes.pdf
+    canonical: 2026-10-26-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-10-26"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/270/october-2026/34163/10-26-26-minutes.pdf
+    served_filename: 10-26-26-Minutes.pdf
+    pages: 7
+    sha256: "f675b09ff7a99521973aff1389d8a492886572f0f04f36cbace5d6a965b4117e"
+    bytes: 521721
+    fetched_at: "2026-12-23"
+    carries:
+      - "No act on the project. Public comment only (p. 6): a resident asks about denying Amazon a tax abatement; Commissioner Moore Holt answers that 'forming a business agreement with Amazon is the only way to ensure restrictions on noise, jobs, water, funding to school districts, etc.'"
+  - filename: 11-2-26-minutes-2.pdf
+    canonical: 2026-11-02-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-11-02"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/271/november-2026/34179/11-2-26-minutes-2.pdf
+    served_filename: 11-2-26-Minutes.pdf
+    pages: 8
+    sha256: "09d6ef512035d046fc8f0c0ee83106d8e839d0194b7a496362ec67f25eecb364"
+    bytes: 481877
+    fetched_at: "2026-12-23"
+    carries:
+      - "THE PRESENTATION (p. 6): Economic Director Paul Worley presents 'a proposed development agreement between Adams County and Amazon Data Services, Inc. for public infrastructure improvements' — Amazon to fund about eight miles of Ginger Ridge Road improvements, 'Entrance B to the data center'. Commissioner Moore Holt 'noted no financial incentives have been requested in the proposed development agreement'. No vote."
+  - filename: 11-9-26-minutes.pdf
+    canonical: 2026-11-09-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-11-09"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/271/november-2026/34187/11-9-26-minutes.pdf
+    served_filename: 11-9-26-Minutes.pdf
+    pages: 8
+    sha256: "52f9f059d091cde890c5f6b4ec718fe82ebf8a222a0969fbdf44d52d418a8f6f"
+    bytes: 497560
+    fetched_at: "2026-12-23"
+    carries:
+      - "Res. 2026-473 (p. 6): executive session with counsel Pat Woodside and Economic Director Paul Worley 'to discuss Confidential Business Information of an Applicant for Economic Development Assistance in accordance with ORC 121.22 (G) (8)', 10:04 to 10:49 a.m., 3-0."
+      - "After it (p. 6), counsel states the agreement's main points: the County Engineer's office 'would receive $9,000,000 to complete road improvements on Ginger Ridge Road'; 'The development agreement would be contingent upon an incentive agreement'; 'An incentive agreement would require a public meeting.' Commissioner Jones 'stated the board would not be signing the proposed development agreement today.'"
+  - filename: 11-16-26-minutes.pdf
+    canonical: 2026-11-16-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-11-16"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/271/november-2026/34188/11-16-26-minutes.pdf
+    served_filename: 11-16-26-Minutes.pdf
+    pages: 7
+    sha256: "780e00c8ad5d4eb371af26adb6d89e767a22836811eef2c5a758e83d889d351e"
+    bytes: 586444
+    fetched_at: "2026-12-23"
+    carries:
+      - "No act on the project. Public comment on the proposed development agreement (p. 6)."
+  - filename: 11-23-26-minutes.pdf
+    canonical: 2026-11-23-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-11-23"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/271/november-2026/34193/11-23-26-minutes.pdf
+    served_filename: 11-23-26-Minutes.pdf
+    pages: 9
+    sha256: "15b1c7ca12a49dceed4a0789bdf9fc07a38e26c492dad238bc7d3b9f0fcc47bd"
+    bytes: 552996
+    fetched_at: "2026-12-23"
+    carries:
+      - "Res. 2026-492 (pp. 6-7): 'WASTEWATER TREATMENT PLANT AGREEMENT APPROVED/AMAZON' — approves and authorizes signing a Wastewater Treatment Plant Agreement between Adams County and Amazon Data Services 'pertaining to proposed water and wastewater treatment facilities within the county'. Moved Hayslip, seconded Jones; Moore Holt absent. The recital puts the project site at about 1,016 acres at about 1022 Ginger Ridge Road. The agreement itself is not attached to the minutes and is not held."
+      - "Res. 2026-493 (p. 7): executive session on 'Confidential Business Information of an Applicant for Economic Development Assistance, including proposed financial incentives and public infrastructure investments'."
+  - filename: 11-30-26-minutes.pdf
+    canonical: 2026-11-30-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-11-30"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/271/november-2026/34194/11-30-26-minutes.pdf
+    served_filename: 11-30-26-Minutes.pdf
+    pages: 6
+    sha256: "07f154ab40782913dd578d4dc4f6d1fd11db0acfc249b45a627a0351206d8b48"
+    bytes: 468017
+    fetched_at: "2026-12-23"
+    carries:
+      - "No act on the project. Public comment (p. 5): asked 'if there was an updated business plan or incentive plan', 'The board stated there is not but if there is it will be shared with the public'; Commissioner Jones 'reaffirmed the agreement is only for permits' (the wastewater treatment plant agreement)."
+  - filename: 12-7-26-minutes.pdf
+    canonical: 2026-12-07-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-12-07"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/272/december-2026/34202/12-7-26-minutes.pdf
+    served_filename: 12-7-26-Minutes.pdf
+    pages: 10
+    sha256: "4c8147daf1d6d1889774b07c4d6470ee70d6c2d4cc500368d0a5a98f3a6ca9ab"
+    bytes: 517079
+    fetched_at: "2026-12-23"
+    carries:
+      - "Res. 2026-513 (p. 7): executive session 'with Sprigg Township Trustees and Economic Director Paul Worley to discuss Confidential Business Information of an Applicant for Economic Development Assistance in accordance with O.R.C. 121.22 (G) (8) 5709.77-8', 11:07 to 11:40 a.m. The statute string is as printed."
+      - "Public comment (p. 9): asked 'if there was an updated development agreement', 'The board responded there is not an updated agreement. They have received any documents with updates, and nothing has been signed.' Transcribed as printed, including 'have received any'."
+  - filename: 12-14-26-minutes.pdf
+    canonical: 2026-12-14-adams-county-commissioners-regular-session-minutes.pdf
+    type: commissioners-minutes
+    date: "2026-12-14"
+    content_verified: text-layer
+    source_url: https://adamscountyoh.gov/download/272/december-2026/34208/12-14-26-minutes.pdf
+    served_filename: 12-14-26-Minutes.pdf
+    pages: 8
+    sha256: "97863eeed65ff86280aeec64d95e101240a2de7503f6c7a6351de37ca005faee"
+    bytes: 479329
+    fetched_at: "2026-12-23"
+    carries:
+      - "Res. 2026-532 (p. 6): executive session 'with Ken Geis, Geis Consulting Group Ltd to discuss Confidential Business Information of an Applicant for Economic Development Assistance', 10:45 to 11:38 a.m. No act on the development agreement. The latest minutes posted when fetched."

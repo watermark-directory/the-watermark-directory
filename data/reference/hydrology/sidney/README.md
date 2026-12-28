@@ -30,9 +30,9 @@ the committed NLDI fixtures under `tests/fixtures/hydrology/nldi/`, so
   screening set exists for this basin, so there is no routed storm model and the
   `routed-hydrograph` feed correctly self-skips. The reach slopes are schema placeholders that
   feed no computation; a routed model must replace them with cited values first.
-- Onboarding seed — **review every value against a cited source before promotion** (`web/src/lib/sites.ts` `status`/`selectable`, parity-gated).
+- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`).
 
 ## Regenerate
 
-`watermark onboard sidney`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+`watermark onboard sidney`  (or the per-connector commands, with the site selected: `watermark --site sidney derive-low-flows`, `watermark --site sidney nasa-power --write`, etc.)

@@ -39,7 +39,6 @@ from typing import Any, cast
 
 import httpx
 import openpyxl
-import yaml
 
 from watermark.config import Settings, get_settings
 from watermark.connectors import cached_get, to_float
@@ -53,6 +52,7 @@ from watermark.greenops.model import (
 )
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 from . import GreenopsOfflineError
 from ._readme import write_reference_yaml
@@ -532,9 +532,9 @@ def write_inference_energy(
 
 def load_egrid_factors(path: Path) -> EgridFactors:
     """Load a committed :class:`EgridFactors` YAML."""
-    return EgridFactors.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return EgridFactors.model_validate(safe_load(path.read_text(encoding="utf-8")))
 
 
 def load_wue_table(path: Path) -> WueTable:
     """Load a committed :class:`WueTable` YAML."""
-    return WueTable.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return WueTable.model_validate(safe_load(path.read_text(encoding="utf-8")))

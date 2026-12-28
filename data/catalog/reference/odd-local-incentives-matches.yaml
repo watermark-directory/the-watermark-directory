@@ -1,0 +1,28 @@
+id: odd-local-incentives-matches
+title: Reviewed match of network incentive instruments to Ohio's CRA / EZ / TIF registers
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: Hand-reviewed comparison of each site's committed incentive-instrument record with the
+    Ohio Department of Development registers
+license: Project-authored; cites public records
+access_tier: public
+site_scope: state:OH
+storage:
+- relpath: reference/odd-local-incentives/site-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-23'
+provenance: reference
+schema_ref: watermark.economics.local_incentives.InstrumentMatch
+tags:
+- odd
+- tax-incentives
+- curation
+- ohio
+notes: 'Which register row, if any, is a site''s own instrument, with the key it was matched on or
+  the search that found nothing. Re-tested by `watermark local-incentives` on every pull: a lost
+  match refuses the write, and a search that starts returning rows is reported for re-review.'

@@ -9,7 +9,6 @@ import { LENSES, LENS_ORDER } from "./lenses";
 import {
   buildLensView,
   LENS_METRICS,
-  lensCount,
   lensFootNote,
   lensMetricReadings,
   lensNetworkCounts,
@@ -82,8 +81,8 @@ describe("a lens column may only measure the record", () => {
       const note = lensFootNote(id);
       for (const m of LENS_METRICS[id]) expect(note).toContain(m.gloss);
       // The standing dash-vs-zero rule travels with the table, not with one page's prose.
-      expect(note).toContain("A dash means no bundle is committed yet");
-      expect(note).toContain("reaches no verdict");
+      expect(note).toContain("A dash means we have nothing to show there yet");
+      expect(note).toContain("don't rank a place or reach a verdict");
     }
   });
 });
@@ -216,9 +215,5 @@ describe("the rendered view", () => {
         if (cell.pill) expect(phases, `${id}: ${cell.pill.label}`).toContain(cell.pill.label);
       }
     }
-  });
-
-  it("counts the network in the card line without ever ranking a site", () => {
-    expect(lensCount(FIXTURE, resolvers())).toBe("2 on the record · 2 to assemble");
   });
 });

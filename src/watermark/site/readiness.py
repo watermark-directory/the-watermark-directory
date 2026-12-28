@@ -132,10 +132,10 @@ PLACES_RECORD_FEED = "places"
 
 # The per-site extracted **document corpus** — the genuinely site-scoped record feeds. Only
 # ``records`` (extracted RecordItems) and ``documents`` (per-site DocumentCollectionItems) are
-# corpus-scoped and clean. Deliberately EXCLUDED: ``entities`` (the entity feed merges the
-# network-global defense-contractor cross-match — e.g. "General Dynamics" surfaces on every site —
-# so it does not discriminate a real corpus), ``concepts`` and ``defense-contractors`` (both
-# network-global boilerplate present on every bundle). A site with RSEI-derived facility entities
+# corpus-scoped and clean. Deliberately EXCLUDED: ``entities`` (the entity feed also carries
+# nodes no document put there — RSEI facilities and their owners, parcel owners — so it does not
+# discriminate a real corpus), ``concepts`` and ``defense-contractors`` (a network-shared glossary
+# and a national seed list, present on every bundle). A site with RSEI-derived facility entities
 # but no document corpus is correctly a Backdrop site, not a record case.
 #
 # Only ``records`` (validated ``RecordItem``s — actual extracted content) can float the domain to

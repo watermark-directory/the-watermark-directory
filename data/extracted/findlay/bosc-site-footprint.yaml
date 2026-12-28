@@ -9,14 +9,18 @@
 # export, so this record describes the holding as of that date and names NO grantee for the 2025
 # 40-ac or the 2026-03-05 110-ac purchases. Nothing here is a current-ownership claim.
 #
-# This file does NOT validate as watermark.hydrology.models.SiteFootprint, and that is deliberate
-# (every peer's is the same shape): a SiteFootprint is a transcription of a permitted earth-
-# disturbance record, and no Rule-5 / CGP permit for this campus is in the corpus. The discharge
-# screen therefore stays held out rather than run on invented acreages.
+# This file is a DOCUMENTARY record (`record_kind: documentary`, below), not a SiteFootprint, and
+# that is deliberate (every peer's is the same shape): a SiteFootprint is a transcription of a
+# permitted earth-disturbance record, and no Rule-5 / CGP permit for this campus is in the corpus.
+# The discharge screen therefore stays held out rather than run on invented acreages.
 #
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
 # #1462 (places) / #1459 (facility), sub-issues of #1265.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   Allen Township, Hancock County, OH — the One Power Co "Findlay Megawatt Hub" (MWHub 01), an
   eight-parcel holding in two blocks off Township Road 215 / County Road 216 and Township Road 99,
@@ -288,11 +292,11 @@ notes:
     resolve there is the parcel-number discrepancy the record flagged as-received — see
     data/extracted/findlay/governance/allen-twp-rezoning-interstate-capital-2026.yaml.
   - >-
-    STORMWATER SCREENS STAY HELD OUT, WITH A NAMED INSTRUMENT TO UNBLOCK THEM. This file does not
-    validate as `SiteFootprint` (no citation_index, no measured_parcel_acres, no
-    outfall_diameter_in) because none of those exist for this campus — exactly the posture of
-    every peer footprint record. `load_site_footprint(Settings(site="findlay"))` therefore raises,
-    the discharge screen does not run, and the profile's pre_cover / post_cover /
+    STORMWATER SCREENS STAY HELD OUT, WITH A NAMED INSTRUMENT TO UNBLOCK THEM. This file is a
+    documentary record, not a `SiteFootprint` (no citation_index, no measured_parcel_acres, no
+    outfall_diameter_in), because none of those exist for this campus — exactly the posture of
+    every peer footprint record. `load_site_footprint(Settings(site="findlay"))` therefore returns
+    None (no model-ready footprint), the discharge screen does not run, and the profile's pre_cover / post_cover /
     developed_pervious_cover stay TODO. The instrument that changes all of it at once is the Ohio
     EPA Rule-5 / CGP construction-stormwater NOI. When it lands, regenerate the screen with
     `hydro_fixtures_dir` set, NOT bare `--offline` (the fixture-vs-offline HSG divergence, #1610).

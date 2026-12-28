@@ -139,27 +139,27 @@ const lenses = LENS_ORDER.map((id) => {
 const doors = [
   {
     nn: "01",
-    title: "The reference build",
-    meta: "LIMA (BOSC) · LIVE",
-    desc: "The one fully-assembled site — and the best place to start. New here? Its story teaches you to read the record.",
+    title: "Lima, Ohio",
+    meta: "OUR MOST COMPLETE SITE · OPEN TO READ",
+    desc: "The best place to start. Its story walks you through the records one document at a time.",
     href: siteUrl(),
-    cta: "Enter the site",
+    cta: "Start with Lima",
   },
   {
     nn: "02",
-    title: "How the record is built",
-    meta: "PROVENANCE-FIRST",
-    desc: "Sources, labeled inference, and the two-clock model — what Watermark is, and how to read it.",
+    title: "How we work",
+    meta: "EVERY FACT SOURCED",
+    desc: "Where every fact comes from, how we mark what we haven't confirmed, and how to check our work.",
     href: "/about",
-    cta: "Read the method",
+    cta: "See how it works",
   },
   {
     nn: "03",
     title: "Contribute a lead",
     meta: "NO ACCOUNT NEEDED",
-    desc: "A document, a name, a correction — every confirmed figure started as a lead.",
+    desc: "Know something, or spotted a mistake? Send us a document, a name, or a correction.",
     href: "/submit",
-    cta: "Submit a lead",
+    cta: "Send a tip",
   },
 ];
 
@@ -173,7 +173,9 @@ const doors = [
 // A narrower viewBox than `/network`'s, on purpose. The SVG scales to its container, so legibility
 // depends on the ratio of glyph to frame — building the hero's instance at 420 rather than 640 is
 // what makes its type readable once it is scaled into a ~30rem column.
-const mapModel = networkMapModel(420);
+// `clusterRadius` matches the 26-unit click target: any two non-open sites close enough to share
+// a target fold into one numbered square, which the enhancer zooms into.
+const mapModel = networkMapModel(420, { clusterRadius: 26 });
 
 const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   idx: String(i + 1).padStart(2, "0"),
@@ -191,22 +193,23 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   title="The directory"
   section="directory"
   rail={false}
-  description={`The Watermark network — the public record behind the hyperscale data-center build-out, watershed point by point. ${totalSites} sites across ${basins} basins; Lima is the live reference build. Read the network three ways.`}
+  description={`Watermark gathers the public records of ${totalSites} places, town by town: the land, the water, the power, and who decided. Our main focus is very large data centers. Every fact has a source.`}
 >
   <div class="dirh">
     <!-- hero -->
     <section class="dirh-hero">
       <div class="dirh-hero-l">
         <div class="dirh-eyebrow">The Watermark network</div>
-        <h1 class="dirh-h1">The build-out, on the public record.</h1>
+        <h1 class="dirh-h1">The public record, town by town.</h1>
         <p class="dirh-lead">
-          Watermark assembles the public record behind the hyperscale data-center build-out —
-          <b>{totalSites} sites across {basins} basins</b>, each a point where compute meets ground,
-          water, and power. Provenance-first, and built in the open.
+          Every town keeps a public record of who owns the land, where the water goes, and who decided
+          what. Most people never see it. We gather those records for <b>{totalSites} places</b> and show
+          you where every fact comes from. We started with very large data centers, and they're still our
+          main focus.
         </p>
         <div class="dirh-cta">
-          <a class="dirh-btn dirh-btn--solid" href={withBase("/lens/")}>Read a buildout five ways →</a>
-          <a class="dirh-btn dirh-btn--ghost" href={withSite()}>See the reference build →</a>
+          <a class="dirh-btn dirh-btn--solid" href={withBase("/lens/")}>Explore by topic →</a>
+          <a class="dirh-btn dirh-btn--ghost" href={withSite()}>Start with Lima →</a>
         </div>
       </div>
 
@@ -234,9 +237,9 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     <!-- the five lenses — the front door (#1916) -->
     <section class="dirh-sec">
       <div class="dirh-sec-head">
-        <h2 class="dirh-sec-title">Five ways to read a buildout</h2>
-        <span class="dirh-sec-sub">— what it takes, what it costs, and who decided.</span>
-        <a class="dirh-sec-link" href={withBase("/lens/")}>All five lenses →</a>
+        <h2 class="dirh-sec-title">Five ways to look at a place</h2>
+        <span class="dirh-sec-sub">— what a big project takes, what it costs, and who decided.</span>
+        <a class="dirh-sec-link" href={withBase("/lens/")}>All five topics →</a>
       </div>
       <div class="dirh-lenses">
         {
@@ -256,7 +259,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     <section class="dirh-sec">
       <div class="dirh-sec-head">
         <h2 class="dirh-sec-title">The open questions</h2>
-        <span class="dirh-sec-sub">— why the build-out is happening here at all.</span>
+        <span class="dirh-sec-sub">— one research project: why very large data centers come to places like these.</span>
         <a class="dirh-sec-link" href={withBase("/research/hypotheses")}>Open the scorecard →</a>
       </div>
       <div class="dirh-hyps">
@@ -277,8 +280,8 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
         }
       </div>
       <p class="dirh-hyps-note">
-        Unlike a lens, a hypothesis has a verdict to reach — each is under test, scored against every
-        site, and none is settled. A lens describes; these argue.
+        A topic describes what's there. These questions are different: each one has an answer we're
+        still testing, site by site, and none is settled yet.
       </p>
     </section>
 
@@ -304,7 +307,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     <section class="dirh-sec">
       <div class="dirh-sec-head">
         <div class="dirh-kicker">Across the network</div>
-        <span class="dirh-sec-sub">— the {featured.length} deepest-assembled sites, by readiness tier.</span>
+        <span class="dirh-sec-sub">— the {featured.length} places where we've gathered the most so far.</span>
         {/* The canonical index, not the scorecard (#1888): "see all" asks *which sites are there*,
             and /research/hypotheses answers a different question — which boom-origin thesis each
             site bears on. That view keeps its own two entries above. */}
@@ -340,7 +343,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   .dirh-eyebrow,
   .dirh-kicker {
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--bosc-muted);
@@ -387,7 +390,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     display: inline-flex;
     align-items: center;
     font-weight: 700;
-    font-size: 0.875rem;
+    font-size: var(--fs-sm-rel);
     text-decoration: none;
     padding: 0.8rem 1.3rem;
   }
@@ -407,7 +410,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     max-width: 30rem;
     border: 1px solid var(--bosc-ink);
     align-self: flex-start;
-    padding: 0 0.9rem 0.9rem;
+    min-width: 0;
   }
   .dirh-locator-head {
     display: flex;
@@ -415,12 +418,11 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     justify-content: space-between;
     gap: 0.6rem;
     font-family: var(--bosc-mono);
-    font-size: 0.62rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--bosc-muted);
-    padding: 0.7rem 0;
-    margin-bottom: 0.8rem;
+    padding: 0.7rem 1rem;
     border-bottom: 1px solid var(--bosc-ink);
   }
   .dirh-locator-head a {
@@ -435,19 +437,15 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   /* the four headline figures, under the map */
   .dirh-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1.3fr 1.2fr;
     border-top: 1px solid var(--bosc-ink);
   }
-  .dirh-stat {
-    border-left: 1px solid var(--bosc-rule);
-    border-top: 1px solid var(--bosc-rule);
-    padding: 0.75rem 0.85rem;
-  }
-  .dirh-stat:nth-child(odd) {
-    border-left: 0;
-  }
-  .dirh-stat:nth-child(-n + 2) {
-    border-top: 0;
+  .dirh-stat { border-left: 1px solid var(--bosc-rule); padding: .8rem .55rem; }
+  .dirh-stat:first-child { border-left: 0; }
+  @media (max-width: 490px) {
+    .dirh-stats { grid-template-columns: 1fr 1fr; }
+    .dirh-stat:nth-child(odd) { border-left: 0; }
+    .dirh-stat:nth-child(n + 3) { border-top: 1px solid var(--bosc-rule); }
   }
   .dirh-stat-n {
     font-family: var(--bosc-mono);
@@ -458,7 +456,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   }
   .dirh-stat-l {
     font-family: var(--bosc-mono);
-    font-size: 0.6rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -487,13 +485,13 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     margin: 0;
   }
   .dirh-sec-sub {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-faint);
   }
   .dirh-sec-link {
     margin-left: auto;
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--bosc-ink);
@@ -530,7 +528,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   }
   .dirh-lens-n {
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 600;
     color: var(--bosc-faint);
   }
@@ -543,7 +541,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   }
   .dirh-lens-q {
     display: block;
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     line-height: 1.45;
     margin-top: 0.3rem;
@@ -553,7 +551,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     margin-top: auto;
     padding-top: 0.8rem;
     font-family: var(--bosc-mono);
-    font-size: 0.68rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
   }
 
@@ -579,14 +577,14 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   }
   .dirh-hyp-n {
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 600;
     border: 1px solid currentColor;
     padding: 1px 7px;
   }
   .dirh-hyp-status {
     font-family: var(--bosc-mono);
-    font-size: 0.62rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -603,7 +601,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   }
   .dirh-hyp-claim {
     display: block;
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     line-height: 1.45;
     margin-top: 0.3rem;
@@ -611,7 +609,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   .dirh-hyps-note {
     margin: 1.1rem 0 0;
     max-width: 46rem;
-    font-size: 0.78rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-faint);
   }
@@ -647,20 +645,20 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   }
   .dirh-door-meta {
     font-family: var(--bosc-mono);
-    font-size: 0.62rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.04em;
     color: var(--bosc-faint);
     margin-top: 0.35rem;
   }
   .dirh-door-desc {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     line-height: 1.5;
     margin-top: 0.6rem;
     flex: 1 1 auto;
   }
   .dirh-door-cta {
-    font-size: 0.82rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 700;
     margin-top: 0.9rem;
   }
@@ -679,7 +677,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   }
   .dirh-thead {
     font-family: var(--bosc-mono);
-    font-size: 0.62rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -704,7 +702,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   .dirh-td-idx,
   .dirh-td-code {
     font-family: var(--bosc-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
   }
   .dirh-td-idx {
     color: var(--bosc-faint);
@@ -713,11 +711,11 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     font-weight: 600;
   }
   .dirh-td-place {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 600;
   }
   .dirh-td-basin {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     white-space: nowrap;
     overflow: hidden;
@@ -729,7 +727,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     justify-content: flex-end;
     gap: 0.45rem;
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }

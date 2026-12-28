@@ -37,6 +37,8 @@ from watermark.github import (
 )
 from watermark.models import Estimate, OPCSummary
 from watermark.pipeline import analyze, ingest
+from watermark.sites import REFERENCE_SITE, is_reference_site
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.sites import CorpusScope
@@ -57,11 +59,11 @@ def _text(payload: str) -> dict[str, Any]:
 # per-site for any site with a committed watch-items.geojson (else the reference-only notice,
 # #829). The rest of the hydrology suite (stormwater_runoff, hydrology_scenario, tier1_swmm,
 # storm_plan_inventory, sanitary_basis) remains Lima-specific off-home (#900/#901).
-_CORPUS_HOME = "lima"
+_CORPUS_HOME = REFERENCE_SITE
 
 
 def _is_corpus_home(settings: Any) -> bool:
-    return bool(settings.site == _CORPUS_HOME)
+    return is_reference_site(settings.site)
 
 
 def _site_extracted_scope(settings: Any) -> CorpusScope:
@@ -281,6 +283,12 @@ async def timeline(_args: dict[str, Any]) -> dict[str, Any]:
         date = e.date or "(undated)"
         corrob = f" (+{len(e.also_sources)} corroborating)" if e.also_sources else ""
         lines.append(f"{date}  [{e.category}]  {e.title}  <{e.source}>{corrob}")
+        if e.source_doc:
+            # The document the artifact declares it was read from, and the pages — 1-based, as
+            # the published citation gives them. A pageless source names no page.
+            span = [p + 1 for p in sorted(set(e.source_pages))]
+            where = f", p. {', '.join(map(str, span))}" if span else ""
+            lines.append(f"            read from {e.source_doc}{where}")
         if e.detail:
             lines.append(f"            {e.detail}")
     return _scoped("\n".join(lines))
@@ -558,7 +566,10 @@ async def sanitary_basis(_args: dict[str, Any]) -> dict[str, Any]:
             f"{p.plant} ({p.npdes or 'NPDES n/a'} -> {p.receiving_water}): "
             f"{p.avg_design_flow.value:g} MGD avg / {peak}{pf}{head}"
         )
-    lines.append(f"Campus FM-2 industrial: {basis.campus_industrial.value:g} MGD (document)")
+    lines.append(
+        f"Campus industrial ceiling: {basis.campus_industrial.value:g} MGD "
+        "(BOSC pump-station firm capacity, document; not an FM-2 flow)"
+    )
     lines.append(f"I/I remediation: ${basis.ii_remediation_musd.value:g}M; {basis.decree_note}")
     return _scoped("\n".join(lines))
 
@@ -655,6 +666,7 @@ async def retrieve_corpus(args: dict[str, Any]) -> dict[str, Any]:
 async def discover_oepa_permits(args: dict[str, Any]) -> dict[str, Any]:
     from pathlib import Path as _Path
 
+    from watermark.oepa import not_ohio_notice, site_in_ohio
     from watermark.oepa.discovery import discover_dam_documents
     from watermark.sites import SITES
 
@@ -665,6 +677,13 @@ async def discover_oepa_permits(args: dict[str, Any]) -> dict[str, Any]:
         return _text(f"[discover_oepa_permits] Unknown site {slug!r}.")
 
     prof = SITES[slug]
+    # The strip below drops the state, and a bare county name is not unique across states —
+    # say so and search nothing, rather than hand back another state's permits as this site's.
+    if not site_in_ohio(prof):
+        return _text(
+            f"[discover_oepa_permits] {not_ohio_notice(prof)} No search was run; "
+            "this site's permits are with its own state's agency."
+        )
     county = prof.county_name.split(",")[0].strip()
     extra = [args["extra_terms"]] if args.get("extra_terms") else None
 
@@ -912,7 +931,7 @@ async def reconcile_estimate(args: dict[str, Any]) -> dict[str, Any]:
     if path is None:
         return _text(f"Not found: {args['filename']}")
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data = safe_load(path.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         return _text(f"{path.name} is not valid YAML: {str(exc).splitlines()[0]}")
     if not isinstance(data, dict) or "estimate" not in data:

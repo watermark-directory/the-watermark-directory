@@ -33,25 +33,31 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
+from watermark.yamlio import safe_load
+
 if TYPE_CHECKING:
     from watermark.site.corpus_mirror import Mirror
 
-import yaml
 from pydantic import BaseModel
 
 from watermark.air.aermod.ambient import ambient_flags
 from watermark.air.aermod.dispersion import (
     DispersionResult,
+    committed_calibration_dispersion,
     naaqs_for,
     naaqs_periods,
-    run_calibration_dispersion,
     screening_caveats,
 )
-from watermark.air.aermod.engine import run as run_aermod
 from watermark.air.aermod.model import ReceptorGrid
-from watermark.air.aermod.screening import build_screening_run
+from watermark.air.aermod.runs import (
+    NO_RUN_NOTE,
+    PUBLISHED_GRID_HALF_EXTENT_M,
+    PUBLISHED_GRID_SPACING_M,
+    PUBLISHED_POLLUTANTS,
+    published_deck,
+    resolve_committed_run,
+)
 from watermark.air.domain import air_domain_center
-from watermark.air.model import Pollutant
 from watermark.air.scenario import AirScenarioResult
 from watermark.candidates import (
     load_cloud_consumer_candidates,
@@ -72,21 +78,24 @@ from watermark.gleif import load_inventory as load_lei_inventory
 from watermark.grid.utility import load_grid_profile
 from watermark.hydrology.dewatering import DATASET_ASOF, load_dewatering_impact
 from watermark.hydrology.drawdown import load_drawdown
+from watermark.hydrology.floodplain import export_campus_floodzone
 from watermark.hydrology.hydrograph_routing import build_routed_hydrograph
 from watermark.hydrology.model import ScenarioResult
-from watermark.hydrology.thermal import ThermalDischargeInventory
+from watermark.hydrology.thermal import ThermalDischargeInventory, unpublishable_reason
 from watermark.hydrology.thermal import load_screen as load_thermal_screen
 from watermark.hypotheses import HYPOTHESES, Hypothesis, HypothesisAssessment, load_assessments
 from watermark.logging import get_logger
 from watermark.network import build_basin_network
 from watermark.people import load_people
-from watermark.pipeline.corpus import load_corpus
+from watermark.pipeline.corpus import Corpus, load_corpus
 from watermark.pipeline.entities import build_entity_graph
+from watermark.pipeline.hydrology import load_supply_budget
 from watermark.pipeline.timeline import build_timeline
 from watermark.poi import load_pois
 from watermark.rsei import load_inventory as load_rsei_inventory
 from watermark.site import candidates as candidates_mod
 from watermark.site import catalog as catalog_mod
+from watermark.site import commitments as commitments_mod
 from watermark.site import concepts as concepts_mod
 from watermark.site import contacts as contacts_mod
 from watermark.site import documents as documents_mod
@@ -100,6 +109,7 @@ from watermark.site import gleif as gleif_mod
 from watermark.site import graph as graph_mod
 from watermark.site import greenops as greenops_mod
 from watermark.site import leads as leads_mod
+from watermark.site import local_incentives as local_incentives_mod
 from watermark.site import meetings as meetings_mod
 from watermark.site import people as people_mod
 from watermark.site import places as places_mod
@@ -118,6 +128,7 @@ from watermark.site.feeds import (
     CandidateItem,
     CatalogItem,
     Citation,
+    CommitmentItem,
     ConceptItem,
     ContactItem,
     CorpusNodeItem,
@@ -136,6 +147,7 @@ from watermark.site.feeds import (
     GeoFeatureCollection,
     ImpactStudyItem,
     LeadItem,
+    LocalIncentiveItem,
     Manifest,
     MeetingItem,
     OpenQuestionItem,
@@ -168,6 +180,8 @@ from watermark.site.readiness import (
     compute_readiness,
     domain_states,
 )
+from watermark.site.study_baseline import load_place_records
+from watermark.site.study_modules import build_study_modules, module_triggers
 from watermark.sites import (
     active_profile,
     effective_corpus_scope,
@@ -364,7 +378,7 @@ def _load_scenarios(settings: Settings) -> list[ScenarioResult]:
     out: list[ScenarioResult] = []
     for path in sorted(sdir.glob("*.scenario.yaml")):
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = safe_load(path.read_text(encoding="utf-8"))
             out.append(ScenarioResult.model_validate(data))
         except Exception as exc:  # a malformed scenario must not kill the whole export
             log.warning("bundle.scenario.bad", path=str(path), error=str(exc).splitlines()[0])
@@ -381,21 +395,16 @@ def _load_air_scenarios(settings: Settings) -> list[AirScenarioResult]:
     out: list[AirScenarioResult] = []
     for path in sorted(settings.scenarios_dir.glob(f"{settings.site}.air-*.scenario.yaml")):
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = safe_load(path.read_text(encoding="utf-8"))
             out.append(AirScenarioResult.model_validate(data))
         except Exception as exc:  # a malformed scenario must not kill the whole export
             log.warning("bundle.air_scenario.bad", path=str(path), error=str(exc).splitlines()[0])
     return out
 
 
-# The two capped / short-term-critical criteria pollutants modeled by both air-dispersion feeds:
-# NOx (1-hr + annual NO2 NAAQS) and CO (1-hr + 8-hr). Averaging periods line up with the operative
-# standards. The screening receptor grid: ±2.5 km at 100 m spacing (51x51), centred on the fleet array.
-# The pollutants the dispersion feeds model; each one's averaging periods come from the NAAQS
-# table (``dispersion.naaqs_periods``, AQ-24), not a copy kept here.
-_DISPERSION_POLLUTANTS: tuple[Pollutant, ...] = ("NOx", "CO")
-_FIELD_GRID_HALF_EXTENT_M = 2500.0
-_FIELD_GRID_SPACING_M = 100.0
+# The pollutants the dispersion feeds model are ``runs.PUBLISHED_POLLUTANTS``. Each one's
+# averaging periods come from the NAAQS table (``dispersion.naaqs_periods``, AQ-24), and the deck
+# both feeds describe is ``runs.published_deck`` — the one a committed run is of.
 
 
 def _air_dispersion(settings: Settings) -> list[DispersionResult] | None:
@@ -403,17 +412,19 @@ def _air_dispersion(settings: Settings) -> list[DispersionResult] | None:
 
     Facility- and permit-gated: a site with no documented facility, or no wired air permit
     (``SiteFacility.air_permit_relpath is None``), has no fleet/rates to model → ``None`` (feed
-    skipped, section locks). Each run is the event-anchored calibration (permit load-point rate,
-    cited to the captured dispatch event). When the AERMOD binary/met is absent the runs carry
-    ``available=False`` with empty screens — the deck + NAAQS basis are real, no concentration is
-    fabricated.
+    skipped, section locks). Each row is the event-anchored calibration deck (permit load-point
+    rate, cited to the captured dispatch event), screened from the site's **committed run**
+    (``watermark.air.aermod.runs``). The export never calls the engine: a result computed here
+    could not pass ``export --check`` on a machine without it. No committed run, or one whose
+    deck no longer matches, is ``available=False`` with empty screens — the deck + NAAQS basis
+    are real, no concentration is fabricated.
     """
     fac = active_profile(settings).campus
     if fac is None or fac.air_permit_relpath is None:
         return None
     runs: list[DispersionResult] = []
-    for pollutant in _DISPERSION_POLLUTANTS:
-        dr = run_calibration_dispersion(pollutant=pollutant, settings=settings)
+    for pollutant in PUBLISHED_POLLUTANTS:
+        dr = committed_calibration_dispersion(pollutant=pollutant, settings=settings)
         if dr is not None:
             runs.append(dr)
     return runs or None
@@ -452,11 +463,11 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
     """The gridded AERMOD concentration surfaces (one per pollutant) for the deck.gl field viz.
 
     Reference-site gated like ``routed-hydrograph`` (the field is a single-site screening artifact,
-    not something a thin peer inherits). For each pollutant it builds the same screening deck as the
-    ``air-dispersion`` screen, runs the (absent-degrading) engine, and reshapes the receptor grid
-    into per-averaging-period ``values[]`` via :meth:`DispersionField.from_receptors`. When the
-    binary/met is absent the runs carry ``available=False`` with empty ``values`` — the grid,
-    ``geo_ref`` and NAAQS lines are real, no concentration is fabricated. Every value is
+    not something a thin peer inherits). For each pollutant it reads the same committed run of the
+    same published deck as the ``air-dispersion`` screen and reshapes the receptor grid into
+    per-averaging-period ``values[]`` via :meth:`DispersionField.from_receptors`. With no
+    committed run, or a stale one, the rows carry ``available=False`` with empty ``values`` — the
+    grid, ``geo_ref`` and NAAQS lines are real, no concentration is fabricated. Every value is
     ``assumption``-provenanced (the permit redacts the genset stack as CBI).
     """
     if not is_reference_site(settings.site):
@@ -466,26 +477,15 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
         return None
     fields: list[DispersionField] = []
     anchor = air_domain_center(settings)
-    for pollutant in _DISPERSION_POLLUTANTS:
+    for pollutant in PUBLISHED_POLLUTANTS:
         periods = naaqs_periods(pollutant, settings=settings)
-        deck = build_screening_run(
-            pollutant=pollutant,
-            averaging_periods=periods,
-            grid_half_extent_m=_FIELD_GRID_HALF_EXTENT_M,
-            grid_spacing_m=_FIELD_GRID_SPACING_M,
-            settings=settings,
-        )
+        deck = published_deck(pollutant, settings)
         if deck is None:
             continue
-        result = run_aermod(
-            deck.inp_text,
-            met_files={},
-            plotfiles=deck.plotfiles,
-            pollutant=pollutant,
-            settings=settings,
-        )
+        resolved = resolve_committed_run(deck, pollutant, settings)
+        result = resolved.result
         rgrid = deck.grid or ReceptorGrid.centered(
-            half_extent_m=_FIELD_GRID_HALF_EXTENT_M, spacing_m=_FIELD_GRID_SPACING_M
+            half_extent_m=PUBLISHED_GRID_HALF_EXTENT_M, spacing_m=PUBLISHED_GRID_SPACING_M
         )
         # The field is the ambient grid (AQ-08): in-property nodes are left null, as the screen
         # leaves them out, and the off-grid fenceline receptors are not snapped onto nodes.
@@ -522,16 +522,28 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
                 unit=result.unit or "ug/m3",
                 engine_version=result.engine_version,
                 caveats=[
-                    *screening_caveats(deck, pollutant),
+                    *screening_caveats(deck, pollutant, ran=available, run=resolved.record),
                     *([anchor.citation] if anchor.basis == "loop_centroid" else []),
-                    "Every concentration in this field is [inference], never [verified].",
+                    *(
+                        [
+                            "The field is the receptor grid only: the fenceline receptors the "
+                            "NAAQS screen also compares sit between its nodes, so the screen's "
+                            "ambient peak (the `air-dispersion` feed) can be higher than the "
+                            "highest cell here."
+                        ]
+                        if available and deck.fenceline
+                        else []
+                    ),
+                    "Every concentration in this field is [inference], never [verified]."
+                    if available
+                    else "No concentration is published in this field; any that is will be "
+                    "[inference], never [verified].",
                 ],
                 note=result.note
                 or (
-                    "AERMOD field gridded from the screening deck."
+                    "AERMOD field gridded from the committed run of the screening deck."
                     if available
-                    else "Deck + NAAQS lines resolved; AERMOD engine/met unavailable, so the field "
-                    "carries geometry only (degraded, not fabricated)."
+                    else NO_RUN_NOTE
                 ),
             )
         )
@@ -658,9 +670,10 @@ def _reach_network(settings: Settings) -> ReachNetwork | None:
 def _thermal_screen(settings: Settings) -> ThermalDischargeInventory | None:
     """The receiving-water temperature-rise / CWA §316(a) screen (#1719, epic #1715 Phase 4).
 
-    Reads the committed ``data/reference/hydrology/thermal-discharge-screen.yaml`` (regenerated by
-    ``watermark thermal --write``), so the export stays offline and deterministic — no ECHO/NWIS
-    call at export time.
+    Reads the site's committed screen (``data/reference/hydrology/thermal-discharge-screen.yaml``
+    for Lima, ``hydrology/<slug>/thermal-discharge-screen.yaml`` for a peer since #2376; regenerated
+    by ``watermark --site <slug> thermal --offline --write``), so the export stays offline and
+    deterministic — no ECHO/NWIS call at export time.
 
     **Site-gated by the artifact's own ``meta.site``**, not by ``is_reference_site``: the screen
     file lives in the basin-shared ``reference/hydrology/`` tree under a single un-slugged name, so
@@ -675,14 +688,22 @@ def _thermal_screen(settings: Settings) -> ThermalDischargeInventory | None:
     cohort came back empty would otherwise ship as a ``count == 1`` shell — a manifest row and a
     page that render a criterion and a river with nothing screened against them.
     """
-    inv = load_thermal_screen(settings.reference_dir)
+    inv = load_thermal_screen(settings.reference_dir, settings.site)
     if inv is None or inv.meta.get("site") != settings.site or not inv.screens:
+        return None
+    # The same rule `watermark thermal --write` refuses on (#2376), held at export too, so a file
+    # committed before the rule cannot ship a §316(a) headline off a derived low flow.
+    if unpublishable_reason(inv) is not None:
         return None
     return inv
 
 
-def _collect_feeds(settings: Settings) -> list[_Feed]:
-    """Load the corpus once and assemble every feed."""
+def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
+    """Load the corpus once and assemble every feed.
+
+    Returns the loaded corpus beside the feeds so the mirror projection can reuse it rather
+    than parse the extracted tree a second time.
+    """
     feeds: list[_Feed] = []
 
     # Cross-document layer — load the corpus once, reuse for records/timeline/graph. The active
@@ -822,7 +843,11 @@ def _collect_feeds(settings: Settings) -> list[_Feed]:
                 settings.extracted_dir, doc_index=doc_index, scope=corpus_scope
             ),
         ),
-        ("timeline", TimelineEntry, lambda: graph_mod.export_timeline(events)),
+        (
+            "timeline",
+            TimelineEntry,
+            lambda: graph_mod.export_timeline(events, doc_index=doc_index),
+        ),
         ("entities", EntityNode, lambda: graph_mod.export_entities(egraph)),
         ("relationships", RelationshipEdge, lambda: graph_mod.export_relationships(egraph)),
         ("people", PersonItem, lambda: people_mod.export_people(people, egraph=egraph)),
@@ -944,6 +969,22 @@ def _collect_feeds(settings: Settings) -> list[_Feed]:
                 else None
             ),
         ),
+        # What Ohio's CRA / enterprise zone / TIF registers say about the site's own incentive
+        # instruments: the reviewed matches, with each annual report as filed. `or None` skips the
+        # feed for a site with no reviewed entry, so its absence claims nothing about a register.
+        (
+            "local-incentives",
+            LocalIncentiveItem,
+            lambda: local_incentives_mod.export_local_incentives(settings) or None,
+        ),
+        # The commitments ledger (#2421): each promise in the site's incentive register as one
+        # row, with the later records that bear on it and the comparison's standing. `or None`
+        # skips the feed for a site with no ledger; the absence means none has been written.
+        (
+            "commitments",
+            CommitmentItem,
+            lambda: commitments_mod.export_commitments(settings) or None,
+        ),
         # The disclosed data-center facilities (#1628, epic #1626 F2): one row per campus with its
         # lifecycle status / operator / end-use / IT-load bracket / disclosure / cooling / geometry.
         # Facility-gated — None (feed skipped) for a site with no disclosed facility.
@@ -996,9 +1037,11 @@ def _collect_feeds(settings: Settings) -> list[_Feed]:
         # centerline file is missing (the frontend degrades to the routed-hydrograph table).
         ("reach-network", None, lambda: _reach_network(settings)),
         # The groundwater well-drawdown screen (the "area well concerns" thread) — a Theis cone of
-        # depression over the ODNR well-log census + literature aquifer parameters. Reference-gated
-        # by construction: `load_drawdown` returns None unless the site has a committed well-log
-        # census + a resolvable cooling basis (only Lima today), so the feed self-skips elsewhere.
+        # depression over the ODNR well-log census + literature aquifer parameters. Site-gated by
+        # construction: `load_drawdown` returns None unless the site has its own committed
+        # well-log census AND a cooling makeup its record can stand behind (stated, or derived
+        # from a disclosed method and load, and above zero). A census alone ships nothing: a
+        # county's wells are not a screen of a campus that is absent, dry, or undisclosed.
         # All [inference], bracketed; the headline is that the aquifer dewaters under the load.
         ("drawdown", None, lambda: load_drawdown(settings=settings)),
         # The DOCUMENTED peer of `drawdown` (the "area well concerns" made concrete) — the
@@ -1015,6 +1058,16 @@ def _collect_feeds(settings: Settings) -> list[_Feed]:
         # modelled campus heat load AND the corridor's own permitted dischargers, each read against
         # the reach's Ohio numeric temperature criterion at the cited design low flows.
         ("thermal", None, lambda: _thermal_screen(settings)),
+        # The reservoir-drawdown budget (#1363) — the campus draw read against the supply system's
+        # off-stream storage: storage by source river, makeup + its share of gross demand,
+        # drought-reserve days baseline -> buildout, the annual refill burden. This is the frame
+        # the volume axis is actually governed by (the 7Q10 multiple in `hydrology-scenarios` is
+        # the worst-case bound). Gated on the supply file's own `meta.site`; skipped for a peer.
+        ("water-budget", None, lambda: load_supply_budget(settings=settings)),
+        # The campus parcels vs the FEMA Special Flood Hazard Area (#2373): the site's OWN
+        # committed finding (Lima's flat file, a peer's `<slug>/` copy), SFHA zones only. A
+        # PARCEL intersection, never a building footprint. Self-skips for a site with no file.
+        ("campus-floodzone", None, lambda: export_campus_floodzone(settings)),
         # The claim-vs-record cooling-cycling reconciliation (#1805, epic #1803 P2) — the site's
         # OWN candidate row(s) of the committed cross-site account (epic #1676: A3 harness + A4
         # corroborators + B1-B3 provenance slots), with the harness's discipline riding as
@@ -1040,9 +1093,9 @@ def _collect_feeds(settings: Settings) -> list[_Feed]:
     # and Lima's corridor/flood/RSEI points. A non-Lima site emits the per-site geo it can derive
     # — today the campus, from its own parcel assemblage (active_profile().parcels_relpath).
     findings = settings.data_dir / "site" / "gis-findings.geojson"
-    if settings.site == "lima" and findings.is_file():
+    if is_reference_site(settings.site) and findings.is_file():
         feeds.extend(_geo_feed(fc) for fc in gismap_mod.export_geo(findings))
-    elif settings.site != "lima":
+    elif not is_reference_site(settings.site):
         campus = gismap_mod.campus_from_parcels(settings)
         if campus is not None:
             feeds.append(_geo_feed(campus))
@@ -1070,7 +1123,7 @@ def _collect_feeds(settings: Settings) -> list[_Feed]:
     if dewatering_geo is not None:
         feeds.append(_geo_feed(dewatering_geo))
 
-    return feeds
+    return feeds, corpus
 
 
 def _collection_rows(feed: _Feed) -> list[dict[str, Any]]:
@@ -1158,11 +1211,19 @@ def _impact_study_feed(feeds: Sequence[_Feed], settings: Settings) -> _Feed:
     # the profile alone, so this does not close a cycle against `inquiry` (#1971 — see
     # `readiness.domain_states`). The manifest block is computed later with the rows below in hand.
     states = domain_states(active_profile(settings), feed_counts)
+    # The local assessments (`study_modules`): each rides its host chapter's row, and exists
+    # only where a committed, cited record triggers it — so most sites ship none.
+    modules = build_study_modules(
+        payloads_by_feed, site=settings.site, triggers=module_triggers(settings)
+    )
     rows = build_impact_study(
         payloads_by_feed,
         site=settings.site,
         feed_counts=feed_counts,
         facility_domain=states["facility"],
+        modules=modules,
+        # The committed records a place baseline reads that are not feeds (#2419).
+        place=load_place_records(active_profile(settings), settings.data_dir),
     )
     return _collection_feed("impact-study", ImpactStudyItem, rows)
 
@@ -1247,6 +1308,7 @@ def export_bundle(
     *,
     generated_at: str | None = None,
     skip_embeddings: bool = False,
+    skip_mirror: bool = False,
 ) -> BundleResult:
     """Write the full content bundle and return a summary.
 
@@ -1256,6 +1318,11 @@ def export_bundle(
     ``skip_embeddings`` suppresses the optional ``ask-embeddings`` feed — useful when
     you need a fast bundle without the ~80 MB model download (``watermark export
     --no-embeddings``).
+
+    ``skip_mirror`` leaves the repo's shared ``.yidam/`` mirror alone (``--no-mirror``). The
+    mirror is ONE directory for the whole checkout, so several sites exporting at once — the
+    web build's sweep — would race on it; the per-site bundle, its corpus feeds and its graph
+    exports are projected in memory and are unaffected.
     """
     settings = settings or get_settings()
     # Per-site bundle (#724/#727): the generated feeds + manifest live under a slug-scoped
@@ -1268,7 +1335,7 @@ def export_bundle(
     schemas_dir.mkdir(parents=True, exist_ok=True)
     feeds_dir.mkdir(parents=True, exist_ok=True)
 
-    feeds = _collect_feeds(settings)
+    feeds, corpus = _collect_feeds(settings)
     # The normalized facts feed (#1587) — a projection over the just-assembled provenanced feeds,
     # so it is built before the catalog index (which then indexes `facts` as a dataset too) and
     # after `_collect_feeds`. Skipped (None) for a site with no projectable facts.
@@ -1298,7 +1365,7 @@ def export_bundle(
     # feeds. The mirror is built once here and shared by both projectors: the browsable node map
     # (`corpus-index`) and its searchable retrieval peer (`corpus-nodes`, the "ask this concept"
     # substrate). Always emitted (the mirror is never empty), so the schema set stays stable.
-    corpus_mirror = build_mirror(settings)
+    corpus_mirror = build_mirror(settings, corpus=corpus)
     feeds.append(_corpus_index_feed(corpus_mirror, settings))
     feeds.append(_corpus_nodes_feed(corpus_mirror))
 
@@ -1358,12 +1425,17 @@ def export_bundle(
             )
         )
 
-    def _encode(build: Callable[[Path], list[dict[str, Any]]], model: type[BaseModel]) -> list[Any]:
+    # Vectors already computed for unchanged text are reused (`watermark.site.vector_cache`).
+    vectors_dir = settings.embedding_cache_dir / settings.site
+
+    def _encode(
+        build: Callable[[Path, Path], list[dict[str, Any]]], model: type[BaseModel], feed: str
+    ) -> list[Any]:
         """Run one embedding builder in isolation — a failure of one feed never blocks the other."""
         if skip_embeddings:
             return []
         try:
-            return [model.model_validate(r) for r in build(out)]
+            return [model.model_validate(r) for r in build(out, vectors_dir / f"{feed}.npz")]
         except Exception as exc:
             log.warning(
                 "embeddings.failed",
@@ -1372,8 +1444,8 @@ def export_bundle(
             )
             return []
 
-    emb_models = _encode(build_ask_embeddings, AskEmbeddingEntry)
-    pemb_models = _encode(build_passage_embeddings, PassageEmbeddingEntry)
+    emb_models = _encode(build_ask_embeddings, AskEmbeddingEntry, "ask-embeddings")
+    pemb_models = _encode(build_passage_embeddings, PassageEmbeddingEntry, "passage-embeddings")
     _write_extra_feed(_collection_feed("ask-embeddings", AskEmbeddingEntry, emb_models))
     _write_extra_feed(
         _retrieval_collection_feed("passage-embeddings", PassageEmbeddingEntry, pemb_models)
@@ -1463,7 +1535,7 @@ def export_bundle(
     mirror_nodes = 0
     mirror_graph_issues = 0
     mirror_checked = False
-    if out_dir is None:
+    if out_dir is None and not skip_mirror:
         try:
             from watermark.site.corpus_mirror import regenerate_mirror
 

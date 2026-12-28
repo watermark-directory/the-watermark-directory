@@ -33,11 +33,11 @@ import { activeSite } from "@watermark/core/bundle";
 import { withSite } from "@watermark/core/site";
 
 interface Props {
-  /** A `data/extracted/` rel — resolves to `/site/records/<group>/<id>`. */
+  /** A `data/extracted/` rel — resolves to `/record/records/<group>/<id>`. */
   record?: string;
   /** A `data/documents/` rel — resolves to the document's permalink, `/doc/<handle>/`. */
   document?: string;
-  /** A published reference-dataset slug — resolves to `/site/reference/<slug>`. */
+  /** A published reference-dataset slug — resolves to `/record/reference/<slug>`. */
   dataset?: string;
   /** Whether the figure was READ from this source or MODELED from it. */
   basis?: CiteBasis;

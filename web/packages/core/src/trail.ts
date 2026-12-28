@@ -26,7 +26,7 @@
  *
  * DOM-free and `import.meta.env`-free. Hrefs come back **pre-deploy-base** (`/network/…`), the
  * same convention as `nav.ts`; the template applies `withBase`. The one impure-looking import is
- * `currentSiteForPath`, which resolves `/network/american-sugar-creek-allen-co` to "Lima, OH"
+ * `currentSiteForPath`, which resolves `/network/lima` to "Lima, OH"
  * from the registry — the issue's requirement that a deep Lima page and a deep Fort Wayne page be
  * distinguishable at a glance.
  */
@@ -52,7 +52,7 @@ interface TrailNode {
   label: string | ((segment: string) => string);
   /** This node addresses no page — its crumb renders as plain text rather than a link. */
   unlinked?: boolean;
-  /** The node's canonical href ends in `/` (a directory-style landing, e.g. `/site/records/`). */
+  /** The node's canonical href ends in `/` (a directory-style landing, e.g. `/record/records/`). */
   slash?: boolean;
   /**
    * Contributes a crumb only when it IS the current page, never as an ancestor.
@@ -81,6 +81,15 @@ interface TrailNode {
    * the case `unlinked` would over-solve by dropping the "up" affordance altogether.
    */
   landing?: (href: string) => string;
+  /**
+   * On a section prefix whose leaves are gathered by LENSES (`/environment/*`, `/economy/*`),
+   * climb through the lens that lists the leaf (`Lenses › Land › Watershed map`) rather than the
+   * retired section crumb. The site bar lights the Lenses tab on these leaves and the reader most
+   * likely arrived from a lens landing, so a trail through "The environment" (a page that no
+   * longer exists, only a 301) contradicted the chrome. Falls back to `label`/`landing` for a leaf
+   * no lens declares.
+   */
+  viaLens?: boolean;
   children?: Record<string, TrailNode>;
 }
 
@@ -90,7 +99,7 @@ function humanize(segment: string): string {
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-/** The record facets under `<site>/site/` — leaf pages of The Record, each an index + detail pair. */
+/** The record facets under `<site>/record/` — leaf pages of The Record, each an index + detail pair. */
 const RECORD_CHILDREN: Record<string, TrailNode> = {
   documents: {
     label: "Documents",
@@ -107,6 +116,7 @@ const RECORD_CHILDREN: Record<string, TrailNode> = {
       },
     },
   },
+  commitments: { label: "Commitments" },
   exhibits: { label: "Exhibits" },
   legal: { label: "Legal history", slash: true, children: { [PARAM]: { label: humanize, fromTitle: true } } },
   people: { label: "People", slash: true, children: { [PARAM]: { label: humanize, fromTitle: true } } },
@@ -146,6 +156,7 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
   economy: {
     label: "The economy",
     slash: true,
+    viaLens: true,
     // Its landing is the Economy lens now (#1915); the leaves below kept their `/economy/` prefix.
     landing: (href) => href.replace(/\/economy$/, "/lens/economy"),
     children: {
@@ -158,9 +169,10 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
   environment: {
     label: "The environment",
     slash: true,
+    viaLens: true,
     // Its landing is the Environment lens now (#1915). NOTE the leaves do not all belong to that
-    // lens — map, imagery, and enclave are the LAND lens's — but a crumb names where a reader is
-    // in the URL tree, not which reading brought them, so the section stays their ancestor.
+    // lens — map, imagery, and enclave are the LAND lens's. `viaLens` resolves each leaf to the
+    // lens that declares it, so `/environment/map` climbs Lenses › Land, not Environment.
     landing: (href) => href.replace(/\/environment$/, "/lens/environment"),
     children: {
       air: { label: "Air dispersion" },
@@ -183,7 +195,7 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
   // landings themselves (that is the #1893 prefix/section agreement this issue inherited), so the
   // segment is a namespace. The whole-network index at the root `/lens/` is a different scope and
   // would be a misleading "up" from inside a site.
-  lens: { label: "Lenses", unlinked: true, children: { [PARAM]: { label: lensLabel } } },
+  lens: { label: "Topics", unlinked: true, children: { [PARAM]: { label: lensLabel } } },
   reports: {
     label: "Reports",
     slash: true,
@@ -197,7 +209,7 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
       "toxics-and-the-corridor": { label: "Toxics and the corridor" },
     },
   },
-  site: { label: "The record", slash: true, children: RECORD_CHILDREN },
+  record: { label: "The record", slash: true, children: RECORD_CHILDREN },
   // The reader-composed **Walk** (#1090). Since #1972 this namespace is the UGC subsystem's
   // alone — the editorial walk moved to `/walk/` below, so a breadcrumb no longer has to mean two
   // unrelated things depending on which child it lands in.
@@ -255,6 +267,7 @@ const ROOT: TrailNode = {
         catalog: { label: "Data catalog" },
         contributing: { label: "Contributing" },
         data: { label: "The data tier" },
+        keeping: { label: "How it's kept" },
         mission: { label: "Mission" },
         sustainability: { label: "Sustainability" },
       },
@@ -276,14 +289,14 @@ const ROOT: TrailNode = {
     // `[...slug]` — a narrative doc's slug can itself be nested (`legal/mandamus-analysis`), and
     // the intermediate directory has no landing, so the whole remainder is one crumb.
     docs: {
-      label: "Docs",
+      label: "Essays",
       slash: true,
       children: { [PARAM]: { label: humanize, fromTitle: true, rest: true } },
     },
     // The five lens landings (#1914). The leaf label is the lens's own name out of the model, not
     // a humanized slug — so `disclosure` reads "Disclosure" by declaration, and a sixth lens
     // arrives with a crumb already written rather than with one nobody remembered to add.
-    lens: { label: "Lenses", slash: true, children: { [PARAM]: { label: lensLabel } } },
+    lens: { label: "Compare sites", slash: true, children: { [PARAM]: { label: lensLabel } } },
     methodology: { label: "Methodology", children: { [PARAM]: { label: humanize, fromTitle: true } } },
     network: {
       label: "All sites",
@@ -297,7 +310,13 @@ const ROOT: TrailNode = {
     },
     "pre-launch": { label: "Pre-launch" },
     privacy: { label: "Privacy" },
-    research: { label: "Research", children: { hypotheses: { label: "The three hypotheses" } } },
+    research: {
+      label: "Research",
+      children: {
+        "adams-county": { label: "Adams County records" },
+        hypotheses: { label: "The three hypotheses" },
+      },
+    },
     search: { label: "Search" },
     // Dev-only since #1894 — `pages/showcase/[gallery].astro` emits nothing in a production build.
     // The declaration stays because the routes are still SERVED by `astro dev`, where the trail is
@@ -344,6 +363,15 @@ const ROOT: TrailNode = {
 /** A site segment's crumb: its registered place, or the raw id for a slug not in the registry. */
 function siteLabel(segment: string): string {
   return currentSiteForPath(`/network/${segment}`)?.place ?? humanize(segment);
+}
+
+/**
+ * The lens whose facets list `route` (a site-relative leaf path like `/environment/map`). A facet
+ * declared with a `#fragment` points into another lens's page and is skipped, so the lens that
+ * owns the page wins (`/economy/economics-baseline` → Economy, not Power).
+ */
+export function lensForRoute(route: string): (typeof LENS_ORDER)[number] | undefined {
+  return LENS_ORDER.find((id) => LENSES[id].facets.some((f) => !f.route.includes("#") && f.route === route));
 }
 
 /** A lens's crumb — its declared name (#1914), so the trail can't drift from the model. */
@@ -440,6 +468,14 @@ export function trailFor(pathname: string, opts: TrailOptions = {}): Crumb[] {
     if (child.unlinked) {
       crumbs.push({ label });
       continue;
+    }
+    if (child.viaLens) {
+      const lens = lensForRoute(`/${segment}/${segments[i + 1]}`);
+      if (lens) {
+        const siteRoot = href.slice(0, -(segment.length + 1));
+        crumbs.push({ label: "Topics" }, { label: LENSES[lens].name, href: `${siteRoot}/lens/${lens}` });
+        continue;
+      }
     }
     crumbs.push({ label, href: child.landing ? child.landing(href) : child.slash ? `${href}/` : href });
   }

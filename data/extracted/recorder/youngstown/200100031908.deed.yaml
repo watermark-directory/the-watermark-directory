@@ -1,0 +1,71 @@
+doc_id: 200100031908-af470530
+source_path: data/documents/recorder/youngstown/200100031908/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/200100031908/p1_00.png
+- data/documents/recorder/youngstown/200100031908/p1_10.png
+- data/documents/recorder/youngstown/200100031908/p1_01.png
+- data/documents/recorder/youngstown/200100031908/p1_11.png
+- data/documents/recorder/youngstown/200100031908/p2_00.png
+- data/documents/recorder/youngstown/200100031908/p2_10.png
+- data/documents/recorder/youngstown/200100031908/p2_01.png
+- data/documents/recorder/youngstown/200100031908/p2_11.png
+- data/documents/recorder/youngstown/200100031908/p3_00.png
+- data/documents/recorder/youngstown/200100031908/p3_10.png
+- data/documents/recorder/youngstown/200100031908/p3_01.png
+- data/documents/recorder/youngstown/200100031908/p3_11.png
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read:
+- 0
+- 1
+- 2
+dpi: 200
+source_text_excerpt: ''
+read_method: 'Read from the Recorder''s page images: each page''s four tiles were stitched and read page by page, with
+  a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against
+  the page image. No vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer
+    does not state it.'
+  - The deed names a lot, not an Auditor parcel number, so parcel_ids is empty. Lot 14943 is Auditor parcel 53-011-0-629.00-0,
+    per the 2016 deed 201600026642 that conveyed all of it on to Star Manufacturing, LLC.
+  - The execution day is handwritten ("21st day of August, 2001", page 1); the Cuyahoga County acknowledgment on page
+    3 gives the 21st as well.
+  instrument_type: Limited Warranty Deed
+  instrument_no: '200100031908'
+  recording_date: '2001-08-24'
+  grantors:
+  - Parker-Hannifin Corporation
+  grantees:
+  - Steel Forming Inc.
+  consideration: 10
+  parcel_ids: []
+  county: Mahoning
+  legal_description: 'City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Mahoning County Record of Plats Vol. 101,
+    p. 7), beginning on the northerly line of Hubbard Road, 16.9674 acres (Exhibit A, page 2). Reserves to the grantor
+    a perpetual 8-foot easement along the property''s westerly line to maintain fencing and an existing retaining wall.
+    Grantor''s prior title: Deed Book O.R. 5119, pages 2638-2645.'
+  grantor_as_described: Parker-Hannifin Corporation, an Ohio corporation, successor in interest to Commercial Intertech
+    Corp. aka Commercial Shearing, Inc., 6035 Parkland Boulevard, Cleveland, Ohio 44124-4141
+  grantee_as_described: Steel Forming Inc., a California corporation, P.O. Box 599, Youngstown, OH 44501
+  grantor_signer: Michael J. Hiemstra, Vice President, Parker-Hannifin Corporation
+  executed: '2001-08-21'
+  prepared_by: Parker-Hannifin Corporation, 6035 Parkland Blvd., Cleveland, OH 44124
+  recording: Filed for record 08-24-2001 at 03:12 pm, OR Book 5142, pages 1197-1199, Ronald V. Gerberry, Recorder; recording
+    fee 18.00.
+  lot_to_auditor_parcel:
+  - lot: '14943'
+    parcel: 53-011-0-629.00-0
+    basis: Deed 201600026642 conveys all of Lot 14943 to Star Manufacturing, LLC and cites this deed (Book 5142, Page
+      1197) as the prior instrument; the Auditor's parcel 629.00 reads LOT14943, owner Star Manufacturing LLC.
+  note: 'Parker-Hannifin sells Lot 14943, the 16.97-acre plant parcel on Hubbard Road and Logan Avenue, to Steel Forming
+    Inc. for a nominal $10 recital, keeping the adjoining Lot 14942. Six easement agreements between the two (200100031909-200100031914)
+    were recorded with it. The deed names no street address and no lease. Read from the Recorder''s page images: each
+    page''s four tiles were stitched and read page by page, with a local tesseract OCR pass used only as a reading aid.
+    Every figure, date and name stated here was checked against the page image. No vision-model call. The images are
+    the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'

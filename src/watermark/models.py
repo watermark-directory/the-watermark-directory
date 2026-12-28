@@ -10,7 +10,8 @@ not silently dropped at validation.
 
 from __future__ import annotations
 
-from pathlib import Path
+import datetime as dt
+from pathlib import Path, PurePosixPath
 from typing import Annotated, Any, ClassVar, Literal
 
 import yaml
@@ -25,6 +26,7 @@ from pydantic import (
 )
 
 from watermark.provenance import Confidence, SourceKind
+from watermark.yamlio import safe_load
 
 
 class _ApproxMarker:
@@ -245,7 +247,7 @@ class OPCSummary(BaseModel):
     @classmethod
     def from_yaml(cls, path: str | Path) -> OPCSummary:
         """Load and validate a summary extraction from a YAML file."""
-        data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+        data = safe_load(Path(path).read_text(encoding="utf-8"))
         return cls.model_validate(data)
 
     def construction_total(self) -> int:
@@ -360,6 +362,30 @@ class Estimate(ApproxModel):
         return abs(self.sections_total() - target) <= max(tolerance, round(target * 0.02))
 
 
+class Producer(BaseModel):
+    """What produced an extraction: the model that read the pages, and the day it ran (#2469).
+
+    A reviewed extraction may be re-run under a newer model, and a re-run is only worth making
+    if it can be compared with what it replaces. This is the half of that comparison the corpus
+    could not supply: before it, no committed extraction said what had produced it.
+
+    ``model`` is the id the request **asked for** — the one thing the extract stage knows for
+    certain, because it sent it. ``response_model`` is the id the API's response named, kept
+    only where it differs: an alias that resolved to a dated snapshot is the case it exists for.
+    Neither is ever filled from ``Settings`` after the fact. A default that happened to be set
+    when someone looked is not a record of what ran.
+
+    ``extra="forbid"``, unlike the envelopes that carry it: a misspelled key here would be a
+    producer that looks recorded and is not.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    model: str = Field(min_length=1)
+    response_model: str | None = None
+    run_on: dt.date  # UTC
+
+
 class PageExtraction(BaseModel):
     """One extracted estimate page, with provenance for review and audit."""
 
@@ -372,6 +398,10 @@ class PageExtraction(BaseModel):
     dpi: int
     estimate: Estimate
     source_text_excerpt: str = ""
+    # ``None`` means UNRECORDED, never "unknown, assume the default": every extraction
+    # committed before #2469 is in that state and is listed in
+    # ``data/producer-unrecorded.yaml``. The extract stage always writes one.
+    producer: Producer | None = None
 
     def to_yaml(self) -> str:
         """Serialize to YAML for writing under data/extracted (review artifact)."""
@@ -1092,6 +1122,8 @@ class DocExtraction(BaseModel):
     image_pages_read: list[int] = Field(default_factory=list)
     dpi: int
     source_text_excerpt: str = ""
+    # ``None`` means UNRECORDED (see :class:`Producer` and :class:`PageExtraction`).
+    producer: Producer | None = None
 
     def to_yaml(self) -> str:
         """Serialize to YAML for writing under data/extracted (review artifact)."""
@@ -1291,8 +1323,138 @@ class TranscribedExtraction(BaseModel):
         return self
 
 
+class ManualReadExtraction(BaseModel):
+    """Provenance envelope for a DECLARED MANUAL READ — the third peer (#2083).
+
+    :class:`DocExtraction` describes a page rendered at one DPI and sent to the vision model;
+    :class:`TranscribedExtraction` describes a hand transcription that names its sources and
+    carries no receipt at all. This is the read between them: a person read one identified
+    document and says, in ``method``, how — "visual read of the scanned journalized instrument",
+    "page images rendered at 600 DPI (pypdfium2), all 10 pages", "text extracted from the native
+    Word letter (textutil)". It names the document (``doc_id``, ``source_path``) and the pages it
+    consulted, and it names **no ``dpi``**, because no single render receipt describes the read.
+
+    ``TranscribedExtraction`` refuses ``doc_id``/``pages_read`` on the grounds that a partial
+    render receipt is either a dead extractor's output or a false one. That holds for a payload
+    that declares nothing else. What separates this envelope is ``method``: the read is not a
+    receipt with a hole in it, it is an account of itself, and that account is required.
+
+    ``pages_read`` is required as a DECLARATION, not as a non-empty list. A native ``.doc`` or
+    ``.docx`` letter has no pages, so ``[]`` is the true value for a ``textutil`` read; an
+    emptiness test would reject reviewed instruments for telling the truth. What the key may not
+    be is absent.
+
+    And it refuses a render receipt outright — the mirror of
+    ``TranscribedExtraction._carries_no_render_receipt``. A payload carrying ``dpi`` or
+    ``image_pages_read`` claims the vision path ran; if it did, it is a ``DocExtraction`` and
+    must validate as one. Without this refusal a failed render extraction could be relabelled
+    a hand read by adding one line of prose.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    doc_id: str
+    source_path: str
+    kind: str
+    pages_read: list[int]  # 0-based; REQUIRED, and `[]` is a true value for a pageless source
+    method: str  # the read's own account of itself, in prose
+
+    @model_validator(mode="after")
+    def _declares_how_it_was_read(self) -> ManualReadExtraction:
+        if not self.method.strip():
+            raise ValueError(
+                "a manual read must say how the source was read (`method`); an empty account "
+                "is a render receipt with the dpi removed — see ManualReadExtraction"
+            )
+        # Tested on path COMPONENTS, not the prefix: `data/documents/../reference/x.yaml`
+        # starts with the anchor and names a file outside it. No filesystem is consulted —
+        # the source need not be hydrated for its record to validate.
+        tail = PurePosixPath(self.source_path[len(_DOC_ANCHOR) :]).parts
+        if (
+            not self.source_path.startswith(_DOC_ANCHOR)
+            or not tail
+            or any(part in ("..", ".") for part in self.source_path.split("/"))
+        ):
+            raise ValueError(
+                "a manual read must name the committed source it read, a file below "
+                "data/documents/ with no `..` component (`source_path`) — see "
+                "ManualReadExtraction"
+            )
+        return self
+
+    @model_validator(mode="after")
+    def _carries_no_render_receipt(self) -> ManualReadExtraction:
+        extra = self.__pydantic_extra__ or {}
+        asserted = sorted(k for k in ("dpi", "image_pages_read") if k in extra)
+        if asserted:
+            raise ValueError(
+                f"asserts a vision render ({', '.join(asserted)}) but was classified as a manual "
+                "read. If a page really was rasterized and sent to the model, carry the full "
+                "DocExtraction envelope; a render must not be relabelled as a hand read."
+            )
+        return self
+
+
 class NpdesTranscription(TranscribedExtraction):
     permit: NpdesPermit
+
+
+class PinnedFactSheet(BaseModel):
+    """The committed fact sheet a :class:`NpdesFactSheetRecord` was read from."""
+
+    model_config = ConfigDict(extra="allow")
+
+    path: str = Field(pattern=r"^data/documents/.+")
+    url: str = Field(pattern=r"^https://")
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    public_notice: str
+    comment_period_ends: str | None = None
+    identity_page: int = Field(ge=1)  # 1-based: the page printing the permit, parties and dates
+
+
+class NpdesFactSheetMeta(BaseModel):
+    model_config = ConfigDict(extra="allow")
+
+    kind: Literal["npdes-renewal-fact-sheet"]
+    fact_sheet: PinnedFactSheet
+
+
+class NpdesFactSheetRecord(BaseModel):
+    """A facility history compiled from an NPDES renewal fact sheet and later agency PDFs.
+
+    The fourth way a permit reaches the corpus. It covers one facility from several documents, so
+    it keys no ``permit:`` block, and its ``meta.fact_sheet`` names the committed fact sheet, its
+    sha256 and the page that prints the permit's identity. ``permit`` builds that identity from
+    the record's top-level fields, so the timeline and the entity graph read it as any other.
+
+    Only the fact sheet's facts go into ``permit``. The record's ``current_permit`` block is a
+    later instrument with a different holder, and merging the two would misdate both.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    meta: NpdesFactSheetMeta
+    facility_name: str
+    permit_no: str
+    npdes_id: str
+    applicant: str
+    receiving_water: str
+    stream_network: str | None = None
+
+    @property
+    def permit(self) -> NpdesPermit:
+        sheet = self.meta.fact_sheet
+        return NpdesPermit(
+            facility_name=self.facility_name,
+            permit_no=self.permit_no,
+            permit_action="renewal",
+            applicant=self.applicant,
+            application_no=self.npdes_id,
+            public_notice_date=sheet.public_notice,
+            comment_period_end=sheet.comment_period_ends,
+            receiving_water=self.receiving_water,
+            stream_network=self.stream_network,
+        )
 
 
 class InstrumentProvenance(BaseModel):
@@ -1500,6 +1662,12 @@ class EpaExtraction(DocExtraction):
 
 
 class OrderExtraction(DocExtraction):
+    order: EnforcementOrder
+
+
+class OrderManualRead(ManualReadExtraction):
+    """An enforcement instrument read by a person — the peer of :class:`OrderExtraction`."""
+
     order: EnforcementOrder
 
 

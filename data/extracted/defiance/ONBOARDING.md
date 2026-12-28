@@ -1,6 +1,6 @@
 # Onboarding — Defiance (defiance)
 
-Living record for the Defiance watershed point (basin: maumee), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`web/src/lib/sites.ts` `status`/`selectable`) until the gate is clear.
+Living record for the Defiance watershed point (basin: maumee), scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate is clear.
 
 ## Dimension coverage
 
@@ -126,7 +126,10 @@ Lima's 0.01–0.42:1. Two cautions travel with the number, both from the fact sh
 
 *Where the value lives, and why the screen did not move.* The cited reach is committed to
 `data/reference/hydrology/low-flow-7q10.yaml` as `maumee river (defiance wpc outfall, rm 62.05)` and
-to the profile's `plant_receiving`. It is **deliberately not `permits:`-bound**: `screen_facility`
+to the profile's `plant_receiving`. **Update (#2371, 2026-12-22):** the curation overlay now carries
+design-flow corrections, ECHO's 12 MGD is corrected to the permit's 6.0, and the entry is
+`permits:`-bound, so `watermark basin-screen` reports **10.14:1 / cited at this outfall**. What
+follows is the record of why the binding waited. It was **deliberately not `permits:`-bound**: `screen_facility`
 takes its numerator from a `permits:` entry but its denominator from ECHO regardless, so binding it
 today would print "94.10 cfs (cited AT THIS OUTFALL) vs discharge 18.57 cfs → 5.07:1" — a
 permit-cited numerator over a denominator that same permit contradicts, under a label asserting the
@@ -202,4 +205,4 @@ the distilled "verify serving utility" proposal is **resolved here and not filed
 - [ ] basin-screen coverage is sane for this site's receiving waters.
 - [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
 - [x] Self-research first pass reviewed (Phase 5, 2026-06-19; serving-utility verified, 4 proposals filed as sub-issues of #238; triage data/research/onboard-defiance-maumee-mainstem-2026-06-19/).
-- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'defiance' in web/src/lib/sites.ts, parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.
+- [ ] PROMOTION IS A SEPARATE MANUAL EDIT: flip status->live + selectable->true for 'defiance' in data/sites.yaml, then run `watermark sites sync`; parity-gated. onboard never auto-promotes; only one live build (/bosc) exists today.

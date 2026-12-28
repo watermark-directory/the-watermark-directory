@@ -37,7 +37,6 @@ from pathlib import Path
 from typing import Any, Literal
 
 import httpx
-import yaml
 
 from watermark.config import Settings, get_settings
 from watermark.greenops.model import (
@@ -51,6 +50,7 @@ from watermark.greenops.model import (
 )
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 from ._fetch import greenops_cached_get
 from ._readme import write_reference_yaml
@@ -298,4 +298,4 @@ def write_github_usage(report: GithubUsageReport, *, settings: Settings | None =
 
 def load_github_usage(path: Path) -> GithubUsageReport:
     """Load a committed :class:`GithubUsageReport` YAML."""
-    return GithubUsageReport.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return GithubUsageReport.model_validate(safe_load(path.read_text(encoding="utf-8")))

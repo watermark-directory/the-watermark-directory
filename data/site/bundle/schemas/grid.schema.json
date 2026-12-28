@@ -225,6 +225,11 @@
           "default": "",
           "title": "Note",
           "type": "string"
+        },
+        "county_benchmark": {
+          "default": false,
+          "title": "County Benchmark",
+          "type": "boolean"
         }
       },
       "required": [

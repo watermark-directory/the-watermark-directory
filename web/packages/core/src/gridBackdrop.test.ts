@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBackupRecord, buildDemandPressure, buildGridBackdrop } from "./gridBackdrop";
+import { buildBackupRecord, buildDemandPressure, buildGridBackdrop, buildGridBaseline } from "./gridBackdrop";
 
 // The grid backdrop reads the committed per-site bundles (`web/sites/<slug>/`), so these run
 // against real reference data — which is the point: the feed exists so the presentation tier
@@ -72,7 +72,9 @@ describe("gridBackdrop — the backdrop describes the place, not the campus (#16
   });
 
   it("a site with no grid feed returns null — the caller locks, never borrows", () => {
-    expect(buildGridBackdrop("coshocton")).toBeNull();
+    // Fremont: two utilities serve the city (Toledo Edison + AEP Ohio), so its profile names
+    // none and no grid feed is pulled (#2375). Coshocton held this slot until its floor landed.
+    expect(buildGridBackdrop("fremont")).toBeNull();
   });
 });
 
@@ -126,24 +128,57 @@ describe("gridBackdrop — the backup record is feed-sourced, not a second copy 
     expect((r?.nEngines ?? 0) * (r?.perEngineMw ?? 0)).toBe(313.5);
   });
 
-  it("Fort Wayne gets its OWN record — 34 engines, derived, no longer null", () => {
+  it("Fort Wayne gets its OWN record — 174 engines, derived, no longer null", () => {
     const r = buildBackupRecord("fort-wayne");
     expect(r).not.toBeNull();
-    expect(r?.nEngines).toBe(34);
-    expect(r?.backupMw).toBeCloseTo(102, 5);
+    expect(r?.nEngines).toBe(174);
+    expect(r?.backupMw).toBeCloseTo(504.6, 5);
     // No total is on that permit, so the figure is this platform's product — and says so, twice:
-    // the total is derived and the per-engine rating under it is back-derived from heat input.
+    // the total is derived and the per-engine rating under it is back-derived from engine output.
     expect(r?.totalBasis).toBe("derived");
     expect(r?.ratingBasis).toBe("derived");
     expect(r?.approximate).toBe(false); // a derived product carries no transcription marker
     expect(r?.cite.length).toBeGreaterThan(0);
   });
 
+  it("Sidney's record is read from a DRAFT with no final — graded pending, total derived", () => {
+    const r = buildBackupRecord("sidney");
+    expect(r).not.toBeNull();
+    expect(r?.nEngines).toBe(184); // the 2.75 MW units; the draft's six smaller ones are outside
+    expect(r?.perEngineMw).toBe(2.75);
+    expect(r?.backupMw).toBeCloseTo(506, 5);
+    expect(r?.totalBasis).toBe("derived"); // the draft states no fleet total
+    // Not Lima's grade: nothing has been redacted here, because nothing has been issued.
+    expect(r?.ratingBasis).toBe("draft_pending");
+  });
+
   it("a facility with no disclosed gensets is null — it never inherits Lima's fleet", () => {
     // Urbana's facility is site-plan-grounded (floor area, no air permit); WPAFB is a federal
-    // enclave, which is forbidden genset fields at the type level; Coshocton has no feed at all.
+    // enclave, which is forbidden genset fields at the type level; Fremont has no feed at all.
     expect(buildBackupRecord("urbana")).toBeNull();
     expect(buildBackupRecord("wpafb")).toBeNull();
-    expect(buildBackupRecord("coshocton")).toBeNull();
+    expect(buildBackupRecord("fremont")).toBeNull();
+  });
+});
+
+describe("gridBackdrop — a county-benchmark utility says it is one", () => {
+  // Springfield's EIA-861 utility (DP&L #4922) is the Clark County benchmark; the 5C CMH01 campus
+  // is served through ATSI's Benjamin Substation tap (Ohio Edison, [inference]). Every surface that
+  // names the utility or divides by it must read as a benchmark, never as the campus's supplier.
+  it("Springfield's chain row, utility denominator and load-report label all say benchmark", () => {
+    const b = buildGridBackdrop("springfield");
+    expect(b?.countyBenchmark).toBe(true);
+    const utility = b?.chain.find((r) => r.key === "utility");
+    expect(utility?.label).toMatch(/County-benchmark/);
+    expect(utility?.value).toMatch(/\(county benchmark\)$/);
+    expect(b?.denominators.find((d) => d.key === "utility")?.label).toMatch(/\(county benchmark\)$/);
+    expect(buildGridBaseline("springfield")?.utilityLabel).toMatch(/\(county benchmark\)$/);
+  });
+
+  it("a site whose utility serves the campus keeps the plain labels", () => {
+    const b = buildGridBackdrop("lima");
+    expect(b?.countyBenchmark).toBe(false);
+    expect(b?.chain.find((r) => r.key === "utility")?.label).toBe("Serving retail utility");
+    expect(buildGridBaseline("lima")?.utilityLabel).not.toMatch(/benchmark/);
   });
 });

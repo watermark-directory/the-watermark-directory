@@ -7,11 +7,16 @@ tables and the ECHO POTW inventory) — no network.
 from __future__ import annotations
 
 from pathlib import Path
+from types import SimpleNamespace
+from typing import Any
 
 import pytest
 
 from watermark.config import Settings
 from watermark.hydrology import basin
+from watermark.hydrology.connectors._cache import HydroOfflineError
+from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,7 +52,9 @@ def test_basin_screen_coverage(data_settings: Settings) -> None:
     # 10 since #1460 (closing #352): the Findlay WPCC (OH0025135, the Blanchard's 15 MGD
     # anchor POTW) gains its own overlay correction from NPDES fact sheet 2PD00008, so it
     # too leaves no_receiving_water and screens — a fourth violation.
-    assert c.screened == len(screen.checks) == 10
+    # 11 since #408: Bryan WWTP (OH0020532) screens on its fact sheet's Prairie Creek 7Q10
+    # (0.17 cfs, permit-bound), leaving no_7q10 — a fifth violation (0.035:1).
+    assert c.screened == len(screen.checks) == 11
     # Honest coverage: most of the basin is unscreenable, surfaced explicitly. 77 after the
     # #1698 refresh — ECHO dropped the receiving water it used to carry for Harrison Lake
     # State Park (re-keyed to a general permit) and Miller City HS, and the new Toledo row
@@ -61,7 +68,8 @@ def test_basin_screen_coverage(data_settings: Settings) -> None:
     cited = [ch for ch in screen.checks if ch.design_low_flow.source == "document"]
     assert any("PIKE RUN" in ch.receiving_water.upper() for ch in cited)
     assert c.violations >= 1
-    # Major mainstem dischargers now screen via derived 7Q10 (e.g. Defiance -> Maumee).
+    # Mainstem dischargers screen via derived 7Q10 (e.g. Decatur -> St. Marys); Defiance left
+    # this set for its permit-bound value in #2371.
     derived = [ch for ch in screen.checks if ch.design_low_flow.source == "derived"]
     assert len(derived) >= 5
     assert all(ch.discharge.source == "reference" for ch in screen.checks)
@@ -101,7 +109,9 @@ def test_basin_screen_follows_active_basin(data_settings: Settings) -> None:
     # 17 since #1120: the Hamilton WRF (OH0025445, 32 MGD) reads "GREAT MIAMI RIVER, TWO MILE
     # CREEK" in ECHO — two different waters, and nothing in ECHO says which carries the design
     # flow — so `_match_low_flow` refuses it instead of crediting the larger of the two.
-    assert c.screened == len(screen.checks) == 17
+    # 19 since #464: the Dayton WRF (OH0024881) and Tri-Cities North (OH0049646) take "Great Miami
+    # River" from their own permits through the great-miami curation overlay (ECHO: null).
+    assert c.screened == len(screen.checks) == 19
     assert c.screened + c.no_receiving_water + c.no_7q10 + c.no_design_flow == c.total
     # Screened denominators are Great Miami basin streams only — no Maumee stream leaks in.
     # Greenville Creek + Stillwater River added when Darke County gages (03264000/03265000)
@@ -221,6 +231,36 @@ def test_west_union_screens_the_ohio_brush_creek_inventory() -> None:
     assert "NEW RICHMOND WWTP" not in {ch.discharger for ch in screen.checks}
     # The West Union WWTP itself is unscreened: ECHO has no receiving water for it.
     assert "WEST UNION WWTP" not in {ch.discharger for ch in screen.checks}
+
+
+def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator() -> None:
+    # #2256: portsmouth drains to HUC-8 05090103 above the Scioto confluence, not to the Scioto.
+    # Its unit's frontage runs ACROSS the Greenup Dam gage, so the dam's 7Q10 (scoped to
+    # ohio-brush-creek, whose frontage lies wholly below it) would overstate dilution for the
+    # plants upstream of it. Only PERMIT-bound values screen here: West Portsmouth on the
+    # regulator's own Q7,10 of 0.0 cfs for Hygean Run, and Sciotoville on the #886 derived
+    # path (its 2022 fact sheet states no low flow; the outfall is below the gage). Pinned so
+    # a widened `basins:` scope, or a slug typo reverting to an empty 0/0, fails here.
+    portsmouth = Settings(data_dir=REPO_ROOT / "data", site="portsmouth")
+    screen = basin.check_basin_assimilative(settings=portsmouth)
+    c = screen.coverage
+    assert c.total == 30  # the committed little-scioto-tygarts POTW inventory
+    assert c.screened == len(screen.checks) == 2
+    assert c.no_7q10 == 25
+    assert c.no_receiving_water == 3
+    by_plant = {ch.discharger: ch for ch in screen.checks}
+    assert set(by_plant) == {"WEST PORTSMOUTH WWTP", "SCIOTOVILLE WWTP"}
+    west = by_plant["WEST PORTSMOUTH WWTP"]
+    assert west.design_low_flow.source == "document"
+    assert west.design_low_flow.value == 0.0
+    assert west.flag == "violation"
+    scioto = by_plant["SCIOTOVILLE WWTP"]
+    assert scioto.design_low_flow.source == "derived"
+    assert scioto.design_low_flow.confidence == "low"
+    assert scioto.flag == "ok"
+    # The permit binding never leaks to the river: no other Ohio River plant in the unit
+    # (Coal Grove, New Boston, South Point, the Kentucky permits) borrows Sciotoville's value.
+    assert basin._norm("ohio river") not in basin.load_derived_low_flows(settings=portsmouth)
 
 
 def test_ohio_river_denominator_is_scoped_to_its_own_basin(data_settings: Settings) -> None:
@@ -416,3 +456,223 @@ def test_a_permit_cannot_have_two_design_low_flows(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="claimed by two entries"):
         basin.load_permit_low_flows(settings=Settings(data_dir=tmp_path))
+
+
+# ── Site-gauge derivation (#458 / #464 / #469) ───────────────────────────────────────────────
+# The basin derivation is driven by the curated mainstem table; this axis is driven by the
+# gauges a registered site declares. Hermetic: the LP3 fit is stubbed, so no NWIS record (live
+# or fixture) is read — what is under test is which gauges are asked for and what is recorded.
+
+
+def _stub_lff(
+    site_no: str, *, q7: float, years: int, start: str = "1980-01-01", end: str = "2024-12-31"
+) -> SimpleNamespace:
+    stat = SimpleNamespace(lp3_cfs=SimpleNamespace(value=q7))
+    return SimpleNamespace(
+        site_no=site_no,
+        site_name=f"Gauge {site_no}",
+        period_start=start,
+        period_end=end,
+        complete_years=years,
+        stat=lambda label: stat if label == "7Q10" else None,
+    )
+
+
+def test_site_low_flows_are_driven_by_the_profiles_own_gauges(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    xenia = Settings(data_dir=REPO_ROOT / "data", site="xenia")
+    asked: list[str] = []
+
+    def fake(*, site_no: str, **_: Any) -> SimpleNamespace:
+        asked.append(site_no)
+        if site_no == "03242050":  # the short Spring Valley record
+            return _stub_lff(site_no, q7=86.7, years=3, end="1983-09-29")
+        return _stub_lff(site_no, q7=10.096, years=44)
+
+    monkeypatch.setattr(basin, "compute_low_flow_frequency", fake)
+    result = basin.derive_site_low_flows(settings=xenia)
+
+    # Exactly the profile's gauges, in the profile's order — not the curated mainstem table.
+    assert asked == list(active_profile(xenia).nwis_sites)
+    assert result["site"] == "xenia"
+    assert set(result["gages"]) == {"03240000", "03241500"}
+    entry = result["gages"]["03241500"]
+    assert entry["seven_q10_cfs"] == 10.1
+    assert entry["source"] == "derived"
+    assert entry["period"] == "1980-01-01..2024-12-31"
+    assert entry["complete_years"] == 44
+    # A gauge the basin screen also uses names its screen key; one it does not, does not.
+    assert result["gages"]["03240000"]["basin_screen_key"] == "Little Miami River near Oldtown"
+    assert "basin_screen_key" not in entry
+    # A short record is a recorded gap with its reason — and NO number, though one was computed.
+    short = result["omitted"]["03242050"]
+    assert short["complete_years"] == 3
+    assert "20-year floor" in short["reason"]
+    assert "seven_q10_cfs" not in short
+
+
+def test_site_low_flows_record_an_unusable_gauge_and_raise_on_an_offline_gap(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    hm = Settings(data_dir=REPO_ROOT / "data", site="hamilton-middletown")
+
+    def broken(*, site_no: str, **_: Any) -> SimpleNamespace:
+        if site_no == "03272100":
+            raise ValueError("no daily values")
+        return _stub_lff(site_no, q7=0.0, years=44)
+
+    monkeypatch.setattr(basin, "compute_low_flow_frequency", broken)
+    result = basin.derive_site_low_flows(settings=hm)
+    assert result["gages"] == {}
+    assert "no daily values" in result["omitted"]["03272100"]["reason"]
+    assert "zero or undefined" in result["omitted"]["03274000"]["reason"]
+
+    def offline(**_: Any) -> SimpleNamespace:
+        raise HydroOfflineError("no fixture")
+
+    # A missing fixture is an infrastructure gap, never recorded as "this gauge has no record".
+    monkeypatch.setattr(basin, "compute_low_flow_frequency", offline)
+    with pytest.raises(HydroOfflineError):
+        basin.derive_site_low_flows(settings=hm)
+
+
+def test_site_low_flows_round_trip_to_a_slug_scoped_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(
+        basin,
+        "compute_low_flow_frequency",
+        lambda *, site_no, **_: _stub_lff(site_no, q7=50.0, years=30),
+    )
+    derive_from = Settings(data_dir=REPO_ROOT / "data", site="wpafb")  # reads mainstem-gages.yaml
+    write_to = Settings(data_dir=tmp_path, site="wpafb")
+    path = basin.write_site_low_flows(
+        basin.derive_site_low_flows(settings=derive_from), settings=write_to
+    )
+    assert path == tmp_path / "reference/hydrology/wpafb/low-flow-7q10.site-gages.derived.yaml"
+    loaded = basin.load_site_low_flows(settings=write_to)
+    assert set(loaded) == set(active_profile(write_to).nwis_sites)
+    assert all(
+        v.source == "derived" and v.unit == "cfs" and v.value == 50.0 for v in loaded.values()
+    )
+    # Another site's file is a different file: nothing is read across slugs.
+    assert basin.load_site_low_flows(settings=Settings(data_dir=tmp_path, site="xenia")) == {}
+
+
+@pytest.mark.parametrize(
+    ("slug", "expected", "omitted"),
+    [
+        ("xenia", {"03240000": 10.1, "03241500": 2.16}, {"03242050"}),
+        ("wpafb", {"03270000": 178.05, "03270500": 217.77, "03263000": 67.88}, set()),
+        ("hamilton-middletown", {"03274000": 407.67, "03272100": 361.58}, set()),
+    ],
+)
+def test_committed_site_gauge_low_flows(
+    slug: str, expected: dict[str, float], omitted: set[str]
+) -> None:
+    settings = Settings(data_dir=REPO_ROOT / "data", site=slug)
+    loaded = basin.load_site_low_flows(settings=settings)
+    assert {g: v.value for g, v in loaded.items()} == pytest.approx(expected, abs=0.5)
+    doc = safe_load(basin.site_gage_low_flows_path(settings).read_text(encoding="utf-8"))
+    assert set(doc["omitted"]) == omitted
+    # Every registered gauge is accounted for: a value or a stated reason, never silence.
+    assert set(doc["gages"]) | set(doc["omitted"]) == set(active_profile(settings).nwis_sites)
+    # Where a gauge also backs the basin screen, the two committed files state the same figure.
+    shared = basin.load_derived_low_flows(settings=settings)
+    for entry in doc["gages"].values():
+        if key := entry.get("basin_screen_key"):
+            assert shared[basin._norm(key)].value == entry["seven_q10_cfs"]
+    # At-gauge values never leak into the screen's lookups (no aliases, a separate file).
+    assert not any("site-gages" in (v.citation or "") for v in shared.values())
+
+
+def test_xenia_ford_road_low_flow_is_permit_bound_and_cited(data_settings: Settings) -> None:
+    by_permit = basin.load_permit_low_flows(settings=data_settings)
+    ford = by_permit[basin.normalize_permit("OH0028193")]
+    assert ford == by_permit[basin.normalize_permit("1PD00015*OD")]
+    assert ford.value == 11.50
+    assert ford.source == "document"
+    assert "Table 12" in (ford.citation or "")
+    # Permit-scoped: the river-wide Little Miami key stays the derived mainstem proxy.
+    river = basin.build_low_flow_lookup(settings=data_settings)[basin._norm("little miami river")]
+    assert river.source == "derived"
+
+
+def test_bryan_prairie_creek_low_flow_is_its_fact_sheets_own(data_settings: Settings) -> None:
+    """#408: the bound 7Q10 is the value transcribed from the fact sheet, not a second copy."""
+    by_permit = basin.load_permit_low_flows(settings=data_settings)
+    prairie = by_permit[basin.normalize_permit("OH0020532")]
+    assert prairie == by_permit[basin.normalize_permit("2PD00018")]
+    extraction = safe_load(
+        (REPO_ROOT / "data/extracted/oepa/bryan/2PD00018.npdes.yaml").read_text(encoding="utf-8")
+    )
+    flows = extraction["fact_sheet"]["stream_design_flows"]
+    assert prairie.value == flows["seven_q10_cfs"] == 0.17
+    assert "Table 11" in (prairie.citation or "")
+    # ECHO's design flow agrees with the fact sheet's, which is what makes the binding safe.
+    potw = basin.load_dischargers(settings=Settings(data_dir=REPO_ROOT / "data", site="bryan"))
+    row = next(f for f in potw if f["npdes_id"] == "OH0020532")
+    assert row["design_flow_mgd"] == flows["discharger_flows"]["bryan_wwtp_mgd"]
+    check, status = basin.screen_facility(row, basin.build_screen_lookup(settings=data_settings))
+    assert status == "screened" and check is not None and check.flag == "violation"
+
+
+def test_plant_receiving_waters_are_grounded_on_committed_permits() -> None:
+    for slug, fid, relpath in [
+        ("xenia", "xenia-ford-road-wwtp", "oepa/xenia/1PD00015.npdes.yaml"),
+        ("hamilton-middletown", "hamilton-wrf", "oepa/hamilton-middletown/1PE00002.npdes.yaml"),
+        ("hamilton-middletown", "middletown-wwtp", "oepa/hamilton-middletown/1PE00003.npdes.yaml"),
+        ("wpafb", "dayton-wrf", "oepa/wpafb/1PF00000.npdes.yaml"),
+        ("wpafb", "tri-cities-north", "oepa/wpafb/1PD00020.npdes.yaml"),
+    ]:
+        settings = Settings(data_dir=REPO_ROOT / "data", site=slug)
+        water, citation = active_profile(settings).plant_receiving[fid]
+        assert relpath in citation
+        extraction = (REPO_ROOT / "data/extracted" / relpath).read_text(encoding="utf-8")
+        assert f"receiving_water: {water}" in extraction
+
+
+# ── Outfalls the regulator does not size by a stream low flow (#2371) ───────────────────────
+
+
+def test_a_mixing_zone_outfall_is_not_screened_on_an_upstream_proxy(
+    data_settings: Settings,
+) -> None:
+    """Toledo Bay View: no name-keyed 7Q10 may stand in for a mixing-zone study.
+
+    Once its 130 MGD design flow is on the record, the bare "Maumee River" receiving water would
+    match the Waterville gage proxy and score the plant 0.57:1 — a violation by a measure Ohio
+    EPA does not apply at RM 1.0. It must report ``no_7q10`` instead, while Defiance, on the
+    same river name, screens on its own permit-bound value.
+    """
+    lookup = basin.build_screen_lookup(settings=data_settings)
+    assert "oh0027740" in lookup.no_stream_low_flow
+    bay_view = {"npdes_id": "OH0027740", "receiving_water": "MAUMEE RIVER", "design_flow_mgd": 130}
+    assert basin.screen_facility(bay_view, lookup) == (None, "no_7q10")
+
+    defiance = {"npdes_id": "OH0024899", "receiving_water": "MAUMEE RIVER", "design_flow_mgd": 6.0}
+    check, status = basin.screen_facility(defiance, lookup)
+    assert status == "screened" and check is not None
+    assert check.dilution_ratio == pytest.approx(10.136, abs=1e-3)
+    assert "cited AT THIS OUTFALL" in check.detail
+
+
+def test_a_permit_cannot_be_bound_and_declared_without_a_low_flow(tmp_path: Path) -> None:
+    import yaml
+
+    ref = tmp_path / "reference" / "hydrology"
+    ref.mkdir(parents=True)
+    (ref / "low-flow-7q10.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "streams": {"a reach": {"seven_q10_cfs": 1.0, "permits": ["OH0000001"]}},
+                "no_stream_low_flow": {
+                    "a mouth": {"permits": ["OH0000001*UD"], "citation": "fact sheet"}
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="both bound"):
+        basin.build_screen_lookup(settings=Settings(data_dir=tmp_path))

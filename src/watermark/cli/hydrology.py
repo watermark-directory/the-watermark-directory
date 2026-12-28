@@ -167,7 +167,7 @@ def thermal_cmd(
     write: bool = typer.Option(
         False,
         "--write",
-        help="Persist data/reference/hydrology/thermal-discharge-screen.yaml (else print only).",
+        help="Persist the site's data/reference/hydrology/[<slug>/]thermal-discharge-screen.yaml (else print only).",
     ),
 ) -> None:
     """Screen the reach's heat load against its temperature WQS / CWA §316(a), vs the DMR record.
@@ -269,7 +269,11 @@ def thermal_cmd(
             f"criterion: {escape(', '.join(m['permits_over_daily_max_criterion']) or 'none')}.[/]"
         )
     if write:
-        path = thermal.write_screen(inv, settings.reference_dir / "hydrology")
+        reason = thermal.unpublishable_reason(inv)
+        if reason is not None:
+            console.print(f"[red]Not written:[/red] {reason}.")
+            raise typer.Exit(code=1)
+        path = thermal.write_screen(inv, settings.reference_dir)
         wrote(path)
 
 
@@ -605,11 +609,40 @@ def derive_low_flows(
     offline: bool = typer.Option(
         False, "--offline", help="Use cached NWIS records only; never fetch."
     ),
+    site_gauges: bool = typer.Option(
+        False,
+        "--site-gauges",
+        help="Derive at the active site's own registered gauges (SiteProfile.nwis_sites) "
+        "into its per-site file, instead of the shared curated-mainstem reference.",
+    ),
 ) -> None:
-    """Regenerate the derived mainstem 7Q10 reference (USGS NWIS daily record -> LP3)."""
-    from watermark.hydrology.basin import derive_basin_low_flows, write_derived_low_flows
+    """Regenerate the derived 7Q10 reference (USGS NWIS daily record -> LP3).
+
+    Default: the curated mainstem gauges behind the basin screen (shared file). With
+    `--site-gauges` (and `watermark --site <slug>`): every gauge the site registers, written to
+    `data/reference/hydrology/<slug>/low-flow-7q10.site-gages.derived.yaml` — at-gauge values,
+    with any gauge too short for an LP3 fit recorded as omitted rather than given a number.
+    """
+    from watermark.hydrology.basin import (
+        derive_basin_low_flows,
+        derive_site_low_flows,
+        write_derived_low_flows,
+        write_site_low_flows,
+    )
 
     settings = offline_settings("hydro", offline)
+    if site_gauges:
+        result = derive_site_low_flows(settings=settings)
+        path = write_site_low_flows(result, settings=settings)
+        console.print(f"[green]Wrote[/] {path} — {len(result['gages'])} at-gauge 7Q10s:")
+        for gage, entry in result["gages"].items():
+            console.print(
+                f"  {gage}  {entry['seven_q10_cfs']:8.2f} cfs  "
+                f"[dim]{entry['gage_name']} ({entry['complete_years']} yr)[/]"
+            )
+        for gage, why in result["omitted"].items():
+            console.print(f"  {gage}  [yellow]omitted[/] [dim]{why['reason']}[/]")
+        return
     streams = derive_basin_low_flows(settings=settings)
     path = write_derived_low_flows(streams, settings=settings)
     console.print(f"[green]Wrote[/] {path} — {len(streams)} mainstem 7Q10s:")
@@ -767,7 +800,12 @@ def storm_discharge(
         False, "--offline", help="Use cached/fixture rainfall only; no NOAA fetch."
     ),
     write: bool = typer.Option(
-        False, "--write", help="Regenerate data/reference/hydrology/bosc-stormwater-discharge.yaml."
+        False,
+        "--write",
+        help=(
+            "Regenerate the site's discharge screen (bosc-stormwater-discharge.yaml under "
+            "data/reference/hydrology/, in a <slug>/ subdir for a peer)."
+        ),
     ),
 ) -> None:
     """ASWCD-calibrated campus storm discharge: composite CN, 60-in outfall, Dug Run.
@@ -1143,7 +1181,7 @@ def hydro_hypotheses(
     )
     for hr in comparison.hypotheses:
         built = ", ".join(r.via for r in hr.routing_applied) or "—"
-        held = ", ".join(r.via for r in hr.excluded_theorized) or "—"
+        held = ", ".join(r.via for r in hr.excluded) or "—"
         x7 = hr.diff_vs_baseline.multiple_of_7q10
         table.add_row(
             hr.hypothesis.name,
@@ -1155,10 +1193,10 @@ def hydro_hypotheses(
         )
     console.print(table)
     for hr in comparison.hypotheses:
-        for br in hr.excluded_theorized:
+        for br in hr.excluded:
             console.print(
                 f"[dim]{hr.hypothesis.name}: held out {br.via} → {', '.join(br.to)} "
-                f"(status: {br.status}) — Shawnee II has no confirmed BOSC routing.[/]"
+                f"(status: {br.status}) — not a confirmed BOSC route.[/]"
             )
     console.print(
         "\n[dim]`level` frames the same Lima-loop numbers against its scale (macro=Maumee "
@@ -1301,8 +1339,17 @@ def hydro_report(
 ) -> None:
     """Render (or write) the evidence-tagged hydrology dossier section."""
     from watermark.hydrology import report
+    from watermark.sites import is_reference_site
 
     settings = offline_settings("hydro", not live)
+    if not is_reference_site(settings.site):
+        # The dossier is the reference site's narrative (its loop, its WWTPs, its reservoirs);
+        # a peer's nodes spliced into it would read as the reference site's findings.
+        console.print(
+            f"[yellow]No hydrology dossier for site {settings.site!r}[/] — docs/HYDROLOGY.md is "
+            "the reference site's; a peer's hydrology is published through its own bundle."
+        )
+        raise typer.Exit(1)
     if write:
         path = report.write_report(settings=settings, live=live)
         wrote(path)
@@ -1545,7 +1592,11 @@ def supply_cmd() -> None:
     settings = get_settings()
     supply, budget, findings = hydro_stage.run_water_budget(settings=settings)
     if supply is None or budget is None:
-        console.print("[yellow]No supply system[/] (data/reference/hydrology/water-supply.yaml).")
+        console.print(
+            f"[yellow]No supply system for site {settings.site!r}[/] — the committed "
+            "data/reference/hydrology/water-supply.yaml is the reference site's reservoirs, "
+            "never another site's."
+        )
         raise typer.Exit(1)
 
     by_river = supply.storage_by_river()
@@ -1804,6 +1855,14 @@ def drawdown_cmd(
     scen = dd.site_cooling_makeup_scenario(
         params, settings=settings, makeup_mgd=makeup_mgd, material=material
     )
+    if scen is None:
+        console.print(
+            "\n[yellow]No drawdown screen:[/] this site's record states no cooling makeup and "
+            "its cooling basis gives none to pump (no disclosed facility, an undisclosed method, "
+            "an IT load that is open or that no instrument states, or a dry loop). Pass "
+            "--makeup-mgd for a sensitivity sweep."
+        )
+        return
     result = dd.load_drawdown(scenario=scen, settings=settings)
     if result is None:
         return

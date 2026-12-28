@@ -33,14 +33,58 @@ def repo_fixtures_dir(*parts: str) -> Path:
     return _REPO_ROOT.joinpath("tests", "fixtures", *parts)
 
 
-def repo_committed_bundles_dir() -> Path:
-    """``web/sites/`` — the committed per-site content bundles the offline Astro build reads.
+def repo_offline_bundles_dir() -> Path:
+    """``web/sites/`` — the generated per-site offline bundles the web gate reads.
 
+    Written by ``watermark export --offline`` and git-ignored (see :mod:`watermark.site.offline`).
     Anchored at ``_REPO_ROOT`` for the same reason as :func:`repo_fixtures_dir`: this is a path
     into the *repo tree*, not into ``data_dir``, so relocating ``WATERMARK_DATA_DIR`` (a tmp
-    corpus in tests, a scratch tree) must not drag the committed bundles along with it.
+    corpus in tests, a scratch tree) must not drag the offline bundles along with it.
     """
     return _REPO_ROOT / "web" / "sites"
+
+
+def repo_aermod_dir() -> Path:
+    """The repository's own AERMOD toolchain build (``.aermod/``, git-ignored).
+
+    ``mise run aermod-build`` compiles the EPA source pinned in ``.aermod.toml`` into
+    ``.aermod/bin/`` — the ``.yidam/bin`` convention, for the same reason: a dispersion result is
+    reproducible only against a stated engine, never against whichever ``aermod`` is on ``PATH``.
+    Anchored at ``_REPO_ROOT`` like :func:`repo_fixtures_dir`, so a ``data_dir`` override (a
+    test's temp tree) does not move it.
+    """
+    return _REPO_ROOT / ".aermod"
+
+
+def repo_aermod_pin() -> Path:
+    """``.aermod.toml`` — the committed pin :func:`repo_aermod_dir`'s build is made from."""
+    return _REPO_ROOT / ".aermod.toml"
+
+
+def _shared_checkout_root(repo_root: Path = _REPO_ROOT) -> Path:
+    """The MAIN checkout of this repository, even when running from a linked git worktree.
+
+    A worktree's ``.git`` is a file (``gitdir: <main>/.git/worktrees/<name>``) whose target
+    holds a ``commondir`` pointing back at the main ``.git``. Its parent is the checkout every
+    worktree shares, which is where caches too large to keep per-worktree belong. Read from the
+    files git itself writes, so no subprocess runs at settings time; any surprise falls back
+    to ``repo_root`` (correct for a plain clone, merely unshared for an odd layout).
+    """
+    marker = repo_root / ".git"
+    if not marker.is_file():
+        return repo_root
+    try:
+        text = marker.read_text(encoding="utf-8").strip()
+        if not text.startswith("gitdir:"):
+            return repo_root
+        gitdir = Path(text.removeprefix("gitdir:").strip())
+        if not gitdir.is_absolute():
+            gitdir = (repo_root / gitdir).resolve()
+        common = (gitdir / (gitdir / "commondir").read_text(encoding="utf-8").strip()).resolve()
+    except OSError:
+        return repo_root
+    root = common.parent
+    return root if (root / "data").is_dir() else repo_root
 
 
 class Settings(BaseSettings):
@@ -129,9 +173,14 @@ class Settings(BaseSettings):
     # --- Air / AERMOD (Tier-1 dispersion; #1178) ---------------------------
     # The EPA AERMOD executable. AERMOD is a Fortran build distributed by EPA SCRAM,
     # not a pip wheel — so unlike SWMM (pyswmm) it is located on disk, not imported.
-    # Resolution: this path → `aermod` on PATH → nothing (the engine then degrades to
+    # Resolution: this path → the repo's pinned build (.aermod/bin/aermod, `mise run aermod-build`)
+    # → `aermod` on PATH → nothing (the engine then degrades to
     # AermodResult(available=False), like swmm_available()). Provenance/pinning: docs/AERMOD.md.
     aermod_bin: str = ""
+    # Where committed AERMOD runs live (`watermark air run` writes them, the export reads them).
+    # Default: <data_dir>/scenarios/air-dispersion. An override is the one place a run marked
+    # `synthetic` is honoured — a test's temp tree, never the repository's own data.
+    air_runs_dir: Path | None = None
 
     # --- Hydrology (live connectors + Tier-0 simulation) -------------------
     # When true, connectors never touch the network: they serve cached/fixture
@@ -156,6 +205,12 @@ class Settings(BaseSettings):
     echo_base_url: str = "https://echodata.epa.gov/echo"
     echo_max_retries: int = 5  # backoff retries on a 429 throttle
     echo_retry_base_s: float = 5.0  # first backoff wait; doubles each attempt
+    # ECHO's published throttle is ~300 requests/hour per client. Every live ECHO request
+    # (basin inventory, DMR charts) draws from ONE rolling-hour budget recorded under
+    # `shared_cache_dir`, so parallel commands and worktrees pace themselves instead of
+    # tripping 429s together. 0 disables pacing (429 backoff still applies).
+    echo_hourly_budget: int = 300
+    echo_retry_max_s: float = 900.0  # ceiling on one 429 backoff / Retry-After wait
     # Ohio LSC Status Report of Legislation (per-GA bill status; not hydrology, but
     # served through the same connector cache/offline/fixture machinery).
     lsc_base_url: str = "https://statusreport.lsc.ohio.gov"
@@ -205,6 +260,16 @@ class Settings(BaseSettings):
     # Shared hydro cache/offline/fixture path.
     ohio_waterwells_base_url: str = (
         "https://gis2.ohiodnr.gov/arcgis/rest/services/DSW_Services/waterwells/MapServer"
+    )
+    # USGS PAD-US (Protected Areas Database of the United States) — the national inventory of
+    # protected areas, published by the USGS Gap Analysis Project as a public ArcGIS
+    # FeatureServer (layer 0, one polygon per fee/designation/easement unit). The `_PADUS`
+    # suffix is the CURRENT edition's service; the un-suffixed sibling on the same host still
+    # serves v3.0. `watermark protected-areas` reads the units within a search radius of a
+    # site's recorded campus parcels. Shared hydro cache/offline/fixture path.
+    padus_base_url: str = (
+        "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/"
+        "Protection_Mechanism_Category_PADUS/FeatureServer"
     )
     # EPA RSEI Public Data Set. The current release — v2.3.12 (March 2024, TRI 1988-2022)
     # — ships as a single ~447 MB zip of per-table CSVs on EPA's public gaftp site, NOT
@@ -312,6 +377,12 @@ class Settings(BaseSettings):
     census_base_url: str = "https://api.census.gov/data"
     census_api_key: str = ""  # required for a live ACS5 fetch; cache/fixture served keyless
     qcew_base_url: str = "https://data.bls.gov/cew/data/api"
+    # Ohio Dept. of Development local tax-incentive registers (CRA / EZ / TIF): the state's public
+    # Tableau server and the site the DataOhio pages embed. Keyless guest sessions; the year-by-year
+    # pulls open at most `odod_max_sessions` at once.
+    odod_tableau_base_url: str = "https://analytics.das.ohio.gov"
+    odod_tableau_site: str = "DOPPUB"
+    odod_max_sessions: int = 4
     bea_base_url: str = "https://apps.bea.gov/api/data"
     # EIA API v2 — consumer energy prices (residential electricity + retail fuel) for
     # the demand -> consumer-price-pressure thread (issue #91). Keyed: a free key read
@@ -534,6 +605,12 @@ class Settings(BaseSettings):
 
     # --- Paths -------------------------------------------------------------
     data_dir: Path = _REPO_ROOT / "data"
+    # Caches shared by every worktree and every site: national bulk archives (RSEI, ECHO
+    # Exporter / ICIS-NPDES — ~1.3 GB together) and the ECHO request budget. Unset, it is the
+    # MAIN checkout's git-ignored `data/cache/` when `data_dir` is the repo default, so a new
+    # worktree reuses the archives already downloaded instead of fetching its own copy; a
+    # relocated `data_dir` (tests, scratch corpora) keeps its own, so nothing leaks across.
+    shared_cache_root: Path | None = None
 
     @property
     def documents_dir(self) -> Path:
@@ -554,6 +631,28 @@ class Settings(BaseSettings):
     def hydro_cache_dir(self) -> Path:
         """Cached live-connector responses (NWIS, etc.). Regenerable, not committed."""
         return self.cache_dir / "hydrology"
+
+    @property
+    def shared_cache_dir(self) -> Path:
+        """The cross-worktree, cross-site cache root (see ``shared_cache_root``)."""
+        if self.shared_cache_root is not None:
+            return self.shared_cache_root
+        if self.data_dir == _REPO_ROOT / "data":
+            return _shared_checkout_root() / "data" / "cache"
+        return self.cache_dir
+
+    @property
+    def bulk_cache_dir(self) -> Path:
+        """National bulk archives, one copy per machine checkout (``watermark.connectors.bulk``)."""
+        return self.shared_cache_dir / "bulk"
+
+    @property
+    def embedding_cache_dir(self) -> Path:
+        """Bundle embedding vectors, keyed by content (``watermark.site.vector_cache``).
+
+        ``.github/workflows/pages.yml`` persists this path between deploys — move them together.
+        """
+        return self.shared_cache_dir / "embeddings"
 
     @property
     def rsei_cache_dir(self) -> Path:

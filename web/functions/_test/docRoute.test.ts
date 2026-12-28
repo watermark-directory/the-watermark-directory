@@ -124,6 +124,22 @@ describe("/api/doc route", () => {
     expect(res.headers.get("content-type")).toBe("text/html");
   });
 
+  it("sandboxes HTML so a direct visit cannot run a capture's scripts on the site origin", async () => {
+    vi.stubGlobal("fetch", routingFetch([]));
+    const env = { DOCS_ENABLED: "true", DOCS: fakeR2({ [KEY]: { bytes: BYTES, mediaType: "text/html" } }) };
+    const res = await call(get(), env);
+    expect(res.headers.get("content-security-policy")).toBe("sandbox");
+    const head = await call(new Request(`https://bosc.test/api/doc/${KEY}`, { method: "HEAD" }), env);
+    expect(head.headers.get("content-security-policy")).toBe("sandbox");
+  });
+
+  it("leaves PDFs unsandboxed so the browser's PDF viewer still renders them", async () => {
+    vi.stubGlobal("fetch", routingFetch([]));
+    const res = await call(get(), devEnv());
+    expect(res.headers.get("content-type")).toBe("application/pdf");
+    expect(res.headers.get("content-security-policy")).toBeNull();
+  });
+
   describe("production publish gate (DOCS_PUBLIC_GATE on)", () => {
     it("404s a key absent from the allowlist", async () => {
       vi.stubGlobal("fetch", routingFetch([publishedRoute(["recorder/other.pdf"])]));

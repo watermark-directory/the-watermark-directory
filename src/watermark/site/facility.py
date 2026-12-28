@@ -60,6 +60,8 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 name=fac.name,
                 is_primary=(i == 0),
                 status=fac.status,
+                status_reached=fac.status_reached,
+                status_citation=fac.status_citation,
                 kind=fac.kind,
                 operator=fac.operator,
                 operator_citation=fac.operator_citation,
@@ -108,6 +110,7 @@ def build_facility_summary(settings: Settings | None = None) -> FacilitySummary 
         return None
     return FacilitySummary(
         status=primary.status,
+        status_reached=primary.status_reached,
         count=len(profile.facilities),
         primary_name=primary.name,
         primary_operator=primary.operator,

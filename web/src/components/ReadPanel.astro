@@ -1,0 +1,89 @@
+---
+/**
+ * One read of a source document — a record, headed by where in the document it was read from.
+ *
+ * This is the extract half of the unified document + record page. The Record Block below is the
+ * library's own unit, unchanged; what this adds is the coupling the block alone never showed: the
+ * pages the extraction consulted, as marks that open the source beside it at that page.
+ *
+ * The page locator is the record's own `citation.page(s)` and nothing else. A read that recorded
+ * no page says so in words — it is never shown as page 1 — and the granularity stops at
+ * record → pages, because that is what the extraction envelope carries. Which page a single
+ * field came from is recorded only for the multi-page cost estimates, so no field here is drawn
+ * as if it pointed at a spot on the scan.
+ *
+ * SSR-only. The marks are real links to the bytes at that page, so they work with JS off; the
+ * page script on the unified template upgrades them to move the viewer in place.
+ */
+import { docApiUrl } from "@watermark/core/docView";
+import type { RecordItem } from "@watermark/core/feeds";
+import { recordToBlock } from "@watermark/core/recordBlock";
+import { recordGroupPath } from "@watermark/core/recordRoute";
+import { groupLabel } from "@watermark/core/records";
+import { withSite } from "@watermark/core/site";
+import { citedPages, pageMarks, pageSpanLabel } from "@watermark/core/sourceReads";
+import RecordBlock from "./RecordBlock.astro";
+
+interface Props {
+  record: RecordItem;
+  /** "Read 2 of 3" — set only when the document backs more than one record. */
+  position?: { index: number; total: number };
+  /**
+   * The source's `data/documents` rel when its bytes can be opened from this build — the marks
+   * become links. Absent for a gated or unheld source: the pages are still printed, as text.
+   */
+  openableRel?: string;
+}
+const { record, position, openableRel } = Astro.props;
+
+const block = recordToBlock(record);
+const pages = citedPages(record.citation);
+const span = pageSpanLabel(pages);
+const marks = pageMarks(pages);
+const byteUrl = openableRel ? docApiUrl(openableRel) : null;
+---
+
+<section class="read" aria-labelledby={`${block.id}-read`}>
+  <header class="read-head">
+    <div class="read-eyebrow" id={`${block.id}-read`}>
+      {position ? `Read ${position.index} of ${position.total}` : "The read"}
+      <span class="read-sep" aria-hidden="true">·</span>
+      <a href={withSite(recordGroupPath(record.group))}>{groupLabel(record.group)}</a>
+    </div>
+    {
+      span ? (
+        <div class="read-pages">
+          <span class="read-pages-label">
+            Read from {span}
+            {pages.length > 1 && <span class="read-dim"> · {pages.length} pages</span>}
+          </span>
+          <span class="read-marks" role="group" aria-label="Open the source at a page that was read">
+            {marks.map((mark) =>
+              byteUrl ? (
+                <a
+                  class="pgmark"
+                  href={`${byteUrl}#page=${mark.page}`}
+                  data-doc-page={mark.page}
+                  data-doc-url={byteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`Open the source at page ${mark.page}`}
+                >
+                  {mark.label}
+                </a>
+              ) : (
+                <span class="pgmark pgmark--inert">{mark.label}</span>
+              ),
+            )}
+          </span>
+        </div>
+      ) : (
+        <p class="read-pages read-pages--none">
+          The extraction recorded no page for this read, so none is shown.
+        </p>
+      )
+    }
+    <code class="read-rel">data/extracted/{record.rel}</code>
+  </header>
+  <div class="rb-list"><RecordBlock record={block} density="full" /></div>
+</section>

@@ -1,0 +1,307 @@
+# Redacted public copies of source documents (`watermark.redacted_copies`).
+#
+# An entry here does two things: it keeps `source` off the public site, ahead of any clearance in
+# published-documents.yaml, and it names the `copy` that is published instead. The original stays in
+# the vault exactly as received. `boxes` are fractions of the page: left, top, right, bottom.
+#
+# To add one: write the entry with `copy_sha256: null`, run `watermark documents redact`, LOOK at
+# every redacted page, then record the hash it prints. Never write the removed content in this file.
+
+redactions:
+- source: bowling-green/commissioners/11052026-692.pdf
+  copy: bowling-green/commissioners-redacted/11052026-692.redacted.pdf
+  source_title: Wood County, Ohio, Board of County Commissioners, minutes of November 5, 2026
+  removed: two street addresses
+  reason: >-
+    Page 14 is a handwritten attendance roster that asks for "DEPARTMENT or ADDRESS". Two attendees
+    gave a street address, and at least one is probably a home.
+  pages:
+  - page: 14
+    boxes:
+    - [0.592, 0.2515, 0.900, 0.2965]
+    - [0.592, 0.3015, 0.900, 0.3215]
+  source_sha256: bcc91f805648afc77aa3e397fc2203adb24c3250866d1eb1967fef37e18d76e7
+  copy_sha256: b0aa813625f35fc85f7307e5243f61304fd44e392bda29a3574620ed70f4728c
+  review: {by: goedelsoup, date: '2026-12-24', result: 'publish the redacted copy, withhold the original'}
+
+# Adams County. See data/research/adams-publication-review-2026-12-27/.
+- source: oepa/west-union/edoc-1663359.pdf
+  copy: oepa/west-union-redacted/edoc-1663359.redacted.pdf
+  source_title: Modified orders and prior orders
+  removed: private respondent signatures
+  reason: Protect private signature images while retaining the public record.
+  pages:
+  - page: 11
+    boxes:
+    - [0.1, 0.232, 0.27, 0.281]
+    - [0.1, 0.496, 0.26, 0.548]
+  - page: 12
+    boxes:
+    - [0.1, 0.229, 0.26, 0.288]
+    - [0.1, 0.51, 0.26, 0.571]
+  - page: 29
+    boxes:
+    - [0.115, 0.231, 0.36, 0.276]
+    - [0.117, 0.49, 0.286, 0.55]
+    - [0.113, 0.751, 0.286, 0.81]
+  source_sha256: 13a74911790e2b8a82f5399ef548b12475179ddb407206b2fbb44f081c9501d8
+  copy_sha256: c42ba458467a94d5779883e1e873b6d0363921b1964ca53eb74f9106587d2021
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: oepa/west-union/edoc-4072280.pdf
+  copy: oepa/west-union-redacted/edoc-4072280.redacted.pdf
+  source_title: Stuart Pond 5 inspection
+  removed: engineering signature and certification graphics
+  reason: Protect private signature images while retaining the public record.
+  pages:
+  - page: 1
+    boxes:
+    - [0.105, 0.655, 0.355, 0.734]
+  - page: 2
+    boxes:
+    - [0.039, 0.568, 0.388, 0.864]
+  source_sha256: c8cb9a44bb50d79744f9116546ceb1dcb9fcbb9e4c88ef916d02eb185e034e3b
+  copy_sha256: f8714c73ff154e01596788da9ac37fcef69e73540f9409c8f1cd321ae00a882b
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: oepa/west-union/edoc-4399374.pdf
+  copy: oepa/west-union-redacted/edoc-4399374.redacted.pdf
+  source_title: Stuart schedule modification request
+  removed: a signature and direct phone number
+  reason: The correspondence includes a signature image and a direct contact number.
+  pages:
+  - page: 2
+    boxes:
+    - [0.336, 0.548, 0.451, 0.565]
+    - [0.112, 0.612, 0.306, 0.675]
+  source_sha256: 6a6532e79b59f8301defff3497903e5dc8f5396f3c01388bca6efd532f1e708f
+  copy_sha256: 7b00136833ba20d26f2efcc21c3282ea4ebac81d47c39d1413fbd38ed1f3f6af
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: oepa/west-union/edoc-4399376.pdf
+  copy: oepa/west-union-redacted/edoc-4399376.redacted.pdf
+  source_title: Kingfisher annual schedule update
+  removed: a signature and direct phone number
+  reason: The correspondence includes a signature image and a direct contact number.
+  pages:
+  - page: 3
+    boxes:
+    - [0.523, 0.427, 0.64, 0.446]
+    - [0.107, 0.506, 0.302, 0.571]
+  source_sha256: eaf36bd300cadc14af2df2ab57da818fb780b6c974b9e07dada68accc34d4e65
+  copy_sha256: e63009f70ee06eedf9afc2859469fd82d40f0fa8cd5b2bcfee4f76a6b4b14fd5
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: oepa/west-union/edoc-4463820.pdf
+  copy: oepa/west-union-redacted/edoc-4463820.redacted.pdf
+  source_title: Buck Canyon wetlands annual report
+  removed: a signature and direct phone number
+  reason: The correspondence includes a signature image and a direct contact number.
+  pages:
+  - page: 2
+    boxes:
+    - [0.089, 0.381, 0.214, 0.399]
+    - [0.089, 0.627, 0.214, 0.644]
+    - [0.09, 0.544, 0.268, 0.583]
+  source_sha256: b813e529b1b47b8a0b00a2e1d89f33743c70fc782ba28b74d1d1f16284587516
+  copy_sha256: 0f016e31a140e0c4bca8a1c61d85852100e7b736b3b92167f08062d892e911b4
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/diamond-capital/USAL_BC_2685577_2023.pdf
+  copy: west-union/diamond-capital-redacted/USAL_BC_2685577_2023.redacted.pdf
+  source_title: USAL Bancorp 2023
+  removed: a bank officer signature
+  reason: Protect private signature images while retaining the public record.
+  pages:
+  - page: 1
+    boxes:
+    - [0.09, 0.738, 0.426, 0.779]
+  source_sha256: 787521c6e0f10e742fe541d4143f7fa9969a21d5cf4269505fc4dd28adfabfee
+  copy_sha256: 87e4b29683b6f68a82d3ed0a917fe2151c9ad448541bcc028078f2b001396f33
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2023-1027.pdf
+  copy: west-union/recorder-redacted/2023-1027.redacted.pdf
+  source_title: High Table deed
+  removed: signatures and notarial marks, plus street mailing details
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals. The mailing address may be
+    residential.
+  pages:
+  - page: 1
+    boxes:
+    - [0.454, 0.267, 0.652, 0.281]
+  - page: 2
+    boxes:
+    - [0.51, 0.266, 0.907, 0.337]
+    - [0.51, 0.435, 0.764, 0.493]
+    - [0.74, 0.404, 0.965, 0.551]
+  - page: 6
+    boxes:
+    - [0.51, 0.518, 0.82, 0.58]
+  - page: 8
+    boxes:
+    - [0.51, 0.59, 0.833, 0.644]
+  source_sha256: 646469c9be2a9d647cccc179b9b678c0efc9968972a9873068913b82d8647fbe
+  copy_sha256: e5f1972833dc5b2b5595771f9acff56f4c86a399ec63ab12c257f97c5d75132a
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2024-1261.pdf
+  copy: west-union/recorder-redacted/2024-1261.redacted.pdf
+  source_title: Hamerkop right of first refusal
+  removed: signatures and notarial marks
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals.
+  pages:
+  - page: 5
+    boxes:
+    - [0.525, 0.425, 0.779, 0.472]
+  - page: 6
+    boxes:
+    - [0.55, 0.255, 0.8, 0.294]
+    - [0.171, 0.695, 0.284, 0.78]
+    - [0.553, 0.704, 0.73, 0.754]
+  - page: 7
+    boxes:
+    - [0.514, 0.255, 0.913, 0.37]
+    - [0.09, 0.344, 0.287, 0.513]
+  - page: 8
+    boxes:
+    - [0.1, 0.334, 0.395, 0.453]
+    - [0.169, 0.638, 0.32, 0.764]
+    - [0.51, 0.68, 0.853, 0.75]
+  - page: 12
+    boxes:
+    - [0.492, 0.444, 0.82, 0.502]
+  - page: 15
+    boxes:
+    - [0.492, 0.444, 0.82, 0.502]
+  - page: 18
+    boxes:
+    - [0.495, 0.513, 0.82, 0.572]
+  - page: 21
+    boxes:
+    - [0.493, 0.523, 0.814, 0.573]
+  - page: 25
+    boxes:
+    - [0.49, 0.801, 0.817, 0.85]
+  - page: 29
+    boxes:
+    - [0.49, 0.801, 0.817, 0.85]
+  source_sha256: c66b088437184f429029e7a0a4c09f4dd5dab9d97018684e5a8c577f4e5c3852
+  copy_sha256: 8538a33f089731791f53c2db251d94212e140f454c137ca1e961f57020df9129
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2024-1262.pdf
+  copy: west-union/recorder-redacted/2024-1262.redacted.pdf
+  source_title: Energy Strike deed
+  removed: signatures and notarial marks, plus street mailing details
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals. The mailing address may be
+    residential.
+  pages:
+  - page: 1
+    boxes:
+    - [0.466, 0.262, 0.674, 0.276]
+  - page: 2
+    boxes:
+    - [0.48, 0.392, 0.703, 0.46]
+    - [0.29, 0.55, 0.551, 0.698]
+    - [0.542, 0.567, 0.827, 0.641]
+  source_sha256: 058ebbe9045b7a873651359783fc46ef5c321f5c3fdf3ce869b23f4cc7ed87c2
+  copy_sha256: c575588ec3ec465da6e096767049de0c42e71989205bb9c799b0b9903b5289b6
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2024-1263.pdf
+  copy: west-union/recorder-redacted/2024-1263.redacted.pdf
+  source_title: High Table and Energy Strike mortgage
+  removed: signatures and notarial marks, plus street mailing details
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals. The mailing address may be
+    residential.
+  pages:
+  - page: 1
+    boxes:
+    - [0.435, 0.368, 0.65, 0.381]
+    - [0.703, 0.381, 0.911, 0.392]
+    - [0.147, 0.393, 0.199, 0.405]
+  - page: 11
+    boxes:
+    - [0.187, 0.288, 0.409, 0.345]
+    - [0.165, 0.377, 0.41, 0.43]
+    - [0.54, 0.613, 0.9, 0.697]
+    - [0.19, 0.65, 0.48, 0.726]
+  source_sha256: a267a94814790cc94d4ef19b4614a126f5b21fa32f7f1fd7c73d0a98cf4b37b9
+  copy_sha256: fa1f31b67f69b5f654b87a9988293e90162b83af76a79854f146280440429fe6
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2024-756.pdf
+  copy: west-union/recorder-redacted/2024-756.redacted.pdf
+  source_title: Killen option memorandum
+  removed: signatures and notarial marks, plus street mailing details
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals. The mailing address may be
+    residential.
+  pages:
+  - page: 1
+    boxes:
+    - [0.195, 0.473, 0.425, 0.49]
+  - page: 3
+    boxes:
+    - [0.503, 0.226, 0.75, 0.273]
+    - [0.35, 0.55, 0.87, 0.615]
+    - [0.08, 0.69, 0.29, 0.87]
+  - page: 4
+    boxes:
+    - [0.46, 0.173, 0.88, 0.231]
+    - [0.43, 0.49, 0.65, 0.556]
+    - [0.14, 0.54, 0.41, 0.64]
+  - page: 9
+    boxes:
+    - [0.49, 0.495, 0.72, 0.532]
+  source_sha256: 969784858853fb6f6c7a7a9fd9fc6148d062d3d4741b09c2a436fbef761b8af0
+  copy_sha256: 667da3e6e97e15b2c5bcf3ec741fdecbe2a9370ee55d9e634f41b4ec5e639831
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2024-757.pdf
+  copy: west-union/recorder-redacted/2024-757.redacted.pdf
+  source_title: Stuart option memorandum
+  removed: signatures and notarial marks, plus street mailing details
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals. The mailing address may be
+    residential.
+  pages:
+  - page: 1
+    boxes:
+    - [0.11, 0.473, 0.342, 0.49]
+  - page: 3
+    boxes:
+    - [0.51, 0.21, 0.8, 0.266]
+    - [0.36, 0.54, 0.85, 0.614]
+    - [0.08, 0.67, 0.3, 0.85]
+  - page: 4
+    boxes:
+    - [0.46, 0.175, 0.84, 0.239]
+    - [0.43, 0.493, 0.68, 0.559]
+    - [0.14, 0.545, 0.41, 0.64]
+  source_sha256: 719da6090141bd2ff93b6592e2fbdb7e69a89105cc3d500cae82384c1e916f72
+  copy_sha256: d11531afa986de8b3d5c14f76e69c9d92b6f4feea2ca4e2862e273e4206e5306
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2026-2657.pdf
+  copy: west-union/recorder-redacted/2026-2657.redacted.pdf
+  source_title: Killen option release
+  removed: signatures and notarial marks
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals.
+  pages:
+  - page: 3
+    boxes:
+    - [0.165, 0.259, 0.54, 0.293]
+    - [0.59, 0.508, 0.86, 0.589]
+    - [0.188, 0.555, 0.448, 0.646]
+  source_sha256: 2d74d60541af40a0c6089765ad019d5ccd6e525396c941429a1ae9e94c7638d0
+  copy_sha256: 7f9088ea191de2a1ff47e0dbfbe53969c0d82683b16b83d40742e4b37c3de435
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}
+- source: west-union/recorder/2026-4269.pdf
+  copy: west-union/recorder-redacted/2026-4269.redacted.pdf
+  source_title: Diamond Capital assignment
+  removed: signatures and notarial marks
+  reason: Execution and acknowledgment blocks contain reusable signatures and seals.
+  pages:
+  - page: 7
+    boxes:
+    - [0.635, 0.211, 0.683, 0.235]
+    - [0.58, 0.234, 0.874, 0.291]
+    - [0.676, 0.282, 0.735, 0.307]
+    - [0.49, 0.432, 0.73, 0.512]
+    - [0.2, 0.466, 0.48, 0.56]
+  - page: 8
+    boxes:
+    - [0.59, 0.238, 0.93, 0.391]
+    - [0.52, 0.449, 0.82, 0.511]
+    - [0.212, 0.47, 0.5, 0.57]
+  source_sha256: 7c43916e098cc0aab36019935f0c8dbbff6d62023658c050607bdb59865fd9b8
+  copy_sha256: ed426826a82db960aac4ccdff74b5f1822991f16e3a5788b97486989b1c2ae31
+  review: {by: Codex, date: '2026-12-27', result: 'publish the redacted copy, withhold the original'}

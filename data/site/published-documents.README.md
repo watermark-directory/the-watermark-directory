@@ -11,7 +11,7 @@ The in-app research agent and the yidam corpus mirror read the whole corpus rega
 
 ## The model: publish by default (2026-12-17)
 
-**Every document is public.** There are three exceptions:
+**Every document is public.** There are four exceptions:
 
 1. **A new document with detected citizen PII.** "New" means it has no entry at its current
    sha256 in [`pii-screen.yaml`](pii-screen.yaml). The screen
@@ -21,8 +21,10 @@ The in-app research agent and the yidam corpus mirror read the whole corpus rega
    blank and OCR returned nothing, or it is audio, video or an archive. It stays private until a
    person reads it and records an `override`. An unread page is not a clean page; the Van Wert
    and Ottawa cases were both regex-clean scans that carried home addresses.
-3. **A `withhold:` entry.** The manual opt-out. Today it holds only the two licence-limited
-   (`redistributable: false`) files.
+3. **A `withhold:` entry.** The manual opt-out. It holds one licence-limited report, and
+   documents a person reviewed after the cutover and held back.
+4. **A source with a redacted copy.** The copy is published instead; see
+   [Redacted copies](#redacted-copies-publish-a-page-without-what-is-on-it).
 
 A document never screened at all is also private. The screen is what makes it eligible, so a
 missing entry fails safe.
@@ -71,6 +73,22 @@ as the bytes are unchanged:
     override: { result: publish, by: <reviewer>, date: 2026-12-17, basis: false-positive-form-number }
 ```
 
+## Redacted copies: publish a page without what is on it
+
+When one part of a document can't be published and the rest is worth publishing, declare a
+redacted copy in [`redactions.yaml`](redactions.yaml) instead of only withholding the file:
+
+- **The entry withholds its source**, whatever its ledger entry says, with no `withhold` rule
+  needed. A malformed manifest stops the export, because skipping it would publish the original.
+- **`watermark documents redact` makes the copy** in a `<dir>-redacted/` sibling. Each redacted
+  page becomes a flat image with the areas painted out and a printed notice below it. The original
+  page is not in the file. Every other page is carried over and checked to render the same.
+- **Look at every redacted page** before you record the copy's hash. The tool proves that the boxes
+  are black. It cannot know whether they cover the right thing.
+- **The copy is a new document**, so it goes through the PII screen like any other, and the site
+  labels it as ours.
+- `watermark documents redact --check` verifies the committed entries against the vault record.
+
 ## The discipline (still load-bearing)
 
 Chain of custody holds: the source bytes are immutable and the store serves them verbatim. The
@@ -80,6 +98,11 @@ count, never the matched text, so the record of a withhold does not republish wh
 A `withhold` rel is `data/documents`-relative and collection-prefixed (`oepa/ottawa/…`). A rule
 that matches nothing fails open, so verify a new entry against the built
 `/published-documents.json`.
+
+**Publishing a file does not upload it.** The public download also needs the bytes in the site's own
+bucket, which the artifact vault does not fill. Run `watermark objectstore sync --target remote
+--paths-from list.txt` for the new files, before the deploy that publishes them. See
+[Clearing a document is not enough](../../docs/object-store.md#clearing-a-document-is-not-enough-upload-it-here-too).
 
 The previous default-deny model, its cleared boundaries and their per-boundary review notes are
 in git history at commit `0e30e1c3`.

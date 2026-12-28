@@ -1,0 +1,132 @@
+{
+  "params": {
+    "connector": "odod_local_incentives",
+    "workbook": "DSA-LocalTaxIncentives-EZPROD",
+    "view": "DSATaxIncentives-EZDrillThrough",
+    "filters": {
+      "Agreement Number": "046-24-001,407-26-01",
+      "Report Year": "2025"
+    },
+    "sheets": [
+      "DSA Tax Incentives - EZ Drill Through-Export",
+      "Report Year"
+    ]
+  },
+  "fetched_at": "2026-12-23T19:28:25.317197+00:00",
+  "payload": {
+    "sheets": {
+      "DSA Tax Incentives - EZ Drill Through-Export": [
+        [
+          "Agreement Number",
+          "School District",
+          "Agreement Date",
+          "Agreement Expiration Date",
+          "School  Compensation Agreement",
+          "Revenue Sharing",
+          "Employed_At_Site__C",
+          "Employed_In_Ohio__C",
+          "Exemptions_Improvement__C",
+          "Exemptions_New_Construction__C",
+          "Jobs_Full_Time_Permenant__C",
+          "Jobs_Full_Time_Temporary__C",
+          "Jobs_Part_Time_Permenant__C",
+          "Jobs_Part_Time_Temporary__C",
+          "Payroll_Full_Time_Permenant__C",
+          "Payroll_Full_Time_Temporary__C",
+          "Investment_Acquisition__C",
+          "Investment_Furniture__C",
+          "Investment_Improvement__C",
+          "Investment_Inventory__C",
+          "Investment_Machinery__C",
+          "Investment_New_Construction__C",
+          "Job_Creation_Period__C",
+          "Jobs_Retained__C",
+          "Rate_Investment_Property_Incentive__C",
+          "Rate_Real_Property_Incentive__C",
+          "Term_Investment_Property_Incentive__C",
+          "Term_Real_Property_Incentive__C"
+        ],
+        [
+          "046-24-001",
+          "Clark-Shawnee Local School District",
+          "12/17/2024",
+          "",
+          "No",
+          "No",
+          "",
+          "",
+          "",
+          "",
+          "100",
+          "200",
+          "",
+          "",
+          "12,688,000",
+          "",
+          "3,400,000",
+          "5,000,000",
+          "10,700,000",
+          "5,000,000",
+          "883,000,000",
+          "413,292,000",
+          "48",
+          "",
+          "",
+          "100",
+          "",
+          "15"
+        ]
+      ],
+      "Report Year": [
+        [
+          "",
+          "STR Latest Year"
+        ],
+        [
+          "",
+          "2025"
+        ],
+        [
+          "site_employed__c",
+          "180,000"
+        ],
+        [
+          "ohio_employed__c",
+          ""
+        ],
+        [
+          "agreement_ftp_created__c",
+          "100"
+        ],
+        [
+          "agreement_ftp_payroll_created__c",
+          "$12,688,000.00"
+        ],
+        [
+          "agreement_ftp_payroll_retained__c",
+          ""
+        ],
+        [
+          "agreement_ftp_retained__c",
+          ""
+        ],
+        [
+          "project_investment_real_property__c",
+          "$15,100,000.00"
+        ],
+        [
+          "total_investment_real_property__c",
+          ""
+        ],
+        [
+          "project_investment_personal_property__c",
+          "$100,000.00"
+        ],
+        [
+          "total_investment_personal_property__c",
+          ""
+        ]
+      ]
+    }
+  }
+}

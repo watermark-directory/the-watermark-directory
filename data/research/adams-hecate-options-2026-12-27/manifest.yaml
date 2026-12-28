@@ -1,0 +1,18 @@
+meta:
+  topic: Hecate Energy purchase options at Stuart and Killen
+  model: GPT-6 Codex
+  generated_at: '2026-12-27T20:25:17.141536+00:00'
+  method: Direct review of Recorder index and scans. No SDK run or issue publication.
+    Turn counters are unused.
+  provenance:
+    tools_used:
+    - Adams County Recorder public search and image downloads via Chrome
+    - Poppler
+    - Tesseract
+    - visual review
+    num_turns: 0
+    max_turns: 0
+    cost_usd: null
+    is_error: false
+  findings: findings.md
+proposals: []

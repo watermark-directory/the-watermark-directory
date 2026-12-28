@@ -18,12 +18,15 @@ import type { FeatureCollection } from "geojson";
 import "maplibre-gl/dist/maplibre-gl.css";
 import {
   DEFAULT_OFF,
+  corridorViewState,
   isGeoFeature,
   layerLabel,
   layersPresent,
   rgba,
+  UNPLACED_VIEW_STATE,
   type GeoFeature,
   type GeoProps,
+  type MapViewState,
 } from "@watermark/viz/geoStyle";
 import { rasterTileLayer } from "./rasterTile";
 
@@ -37,7 +40,6 @@ const BASEMAPS: Record<string, string | null> = {
   "aerial 2024": `${WAYBACK}/16453/{z}/{y}/{x}`,
   street: null, // the MapLibre vector basemap shows through
 };
-const INITIAL_VIEW_STATE = { longitude: -84.122, latitude: 40.792, zoom: 12.5, pitch: 0, bearing: 0 };
 
 function layerFor(key: string, features: GeoFeature[]): GeoJsonLayer<GeoProps> {
   const data: FeatureCollection = {
@@ -67,8 +69,14 @@ function layerFor(key: string, features: GeoFeature[]): GeoJsonLayer<GeoProps> {
   });
 }
 
-export default function CorridorMap({ src }: { src: string }): JSX.Element {
+/**
+ * `src` is the site's OWN merged feed (`/network/<id>/feeds/geo/corridor-map.geojson`) and `view`
+ * its own opening viewport (`corridorViewState`), both resolved by the page for its slug. With no
+ * `view`, the map centres on the features it loads.
+ */
+export default function CorridorMap({ src, view }: { src: string; view: MapViewState | null }): JSX.Element {
   const [fc, setFc] = useState<FC | null>(null);
+  const [fitted, setFitted] = useState<MapViewState | null>(null);
   const [visible, setVisible] = useState<Record<string, boolean>>({});
   const [basemap, setBasemap] = useState<string>("esri");
   const [picked, setPicked] = useState<GeoFeature | null>(null);
@@ -80,6 +88,7 @@ export default function CorridorMap({ src }: { src: string }): JSX.Element {
       .then((d: FC) => {
         if (!live) return;
         setFc(d);
+        if (!view) setFitted(corridorViewState(null, d.features as GeoFeature[]));
         const present = layersPresent(d.features as GeoFeature[]);
         setVisible(Object.fromEntries(present.map((l) => [l, !DEFAULT_OFF.has(l)])));
       })
@@ -87,7 +96,7 @@ export default function CorridorMap({ src }: { src: string }): JSX.Element {
     return () => {
       live = false;
     };
-  }, [src]);
+  }, [src, view]);
 
   const features = (fc?.features as GeoFeature[]) ?? [];
   const present = layersPresent(features);
@@ -112,7 +121,7 @@ export default function CorridorMap({ src }: { src: string }): JSX.Element {
       aria-label="Interactive map of the project corridor and watershed features (deck.gl); the underlying features are also listed as text on this page."
     >
       <DeckGL
-        initialViewState={INITIAL_VIEW_STATE}
+        initialViewState={view ?? fitted ?? UNPLACED_VIEW_STATE}
         controller
         layers={layers}
         getTooltip={({ object }) =>
@@ -123,7 +132,8 @@ export default function CorridorMap({ src }: { src: string }): JSX.Element {
         <Map mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json" />
       </DeckGL>
 
-      <div className="deck-controls">
+      <details open className="deck-controls">
+        <summary>Map layers</summary>
         <strong>Basemap</strong>
         {Object.keys(BASEMAPS).map((k) => (
           <label key={k}>
@@ -141,7 +151,7 @@ export default function CorridorMap({ src }: { src: string }): JSX.Element {
             {layerLabel(k)} ({counts[k] ?? 0})
           </label>
         ))}
-      </div>
+      </details>
 
       {picked?.properties.label && (
         <aside className="deck-popup">

@@ -25,13 +25,18 @@ depends_on:
 - gleif
 - greenops-footprint
 - hydrology
+- hydrology-campus-floodzone
 - hydrology-low-flow-7q10
 - hydrology-reaches
 - hydrology-routing
+- hydrology-thermal-discharge-screen
 - hydrology-wbd
 - lima-campus-dewatering
+- odd-local-incentives
+- odd-local-incentives-matches
 - oepa-cooling-reconciliation
 - ohio-waterwells-allen
+- padus-protected-areas
 - rsei-inventory
 - usaspending
 refresh:
@@ -214,20 +219,46 @@ notes: >-
   The `thermal` object feed (issue 1719, epic 1715 Phase 4, contract 1.41.0) is the receiving-water
   temperature-rise / CWA section 316(a) screen — the third cooling axis, after volume
   (`hydrology-scenarios`) and chemistry (the chemical-criteria toxics screen). It lifts the
-  committed `thermal-discharge-screen.yaml` (part of the `hydrology` entry already declared above,
-  written by `watermark thermal --offline --write`) into the bundle, so the export stays offline and
+  site's own committed `thermal-discharge-screen.yaml` (the slug-scoped
+  `hydrology-thermal-discharge-screen` entry, issue 2376; written by `watermark --site <slug>
+  thermal --offline --write`) into the bundle, so the export stays offline and
   makes no ECHO/NWIS call and adds no new committed reference upstream. Each row reads one facility's
-  heat load against the reach's Ohio numeric temperature criterion (OAC 3745-1-35 Table 35-11, by
-  geographic zone) at the cited design low flows, carrying the fully-mixed temperature, the reach's
+  heat load against the reach's STATE numeric temperature criterion — Ohio OAC 3745-1-35 Table
+  35-11 by drainage zone, or Indiana 327 IAC 2-1.5-8 Table 8-5 for an Indiana reach — at the cited
+  design low flows, carrying the fully-mixed temperature, the reach's
   thermal assimilative capacity, the Great Lakes RIS tolerances crossed, and the OAC 3745-1-06 (O)(5)
-  closed-cycle-blowdown exemption. Rows carry `kind` — a `data_center` row's load is MODELLED from
+  closed-cycle-blowdown exemption (Ohio reaches only). Rows carry `kind` — a `data_center` row's load is MODELLED from
   the disclosed IT load (with its heat-partition scenarios and a derived-vs-observed calibration), a
   `permitted_discharger` row's is the permittee's own ECHO-DMR reported effluent temperature times
-  reported flow — and the two are never conflated. Site-gated on the artifact's own `meta.site`
-  rather than the reference-site role, because the screen file is basin-shared and un-slugged: a peer
-  would otherwise inherit the reference site's river, zone criterion and permittees as its own. A
+  reported flow — and the two are never conflated. Site-gated twice: each site reads only its own
+  path (Lima the flat file, a peer `hydrology/<slug>/`), and the artifact's own `meta.site` must
+  match, so a peer never inherits the reference site's river, zone criterion and permittees. A
   site-matched screen with no facility rows is dropped rather than shipped as a `count == 1` shell
   (the issue-1364 present-but-empty rule the sibling object feeds carry).
+  The `water-budget` object feed (issue 1363, contract 2.13.0) is the reservoir-drawdown budget —
+  the operating water constraint for a site supplied from off-stream storage, where the 7Q10
+  multiple in `hydrology-scenarios` is only the worst-case bound. It assembles the committed
+  `water-supply.yaml` and `refill-adequacy.yaml` (both part of the `hydrology` entry already
+  declared above) with the campus makeup derived from the cooling basis, so the export stays
+  offline, makes no NWIS call and adds no new committed reference upstream. It carries storage by
+  source river, the campus share of production, the zero-refill reserve before and after, the
+  annual refill burden, and the refill-adequacy screen over the gauge record. Reservoir capacities
+  are reference (the utility's published figures); every budget figure is an inference modelled on
+  them. Site-gated on the supply artifact's own `meta.site`, and skipped while the cooling method
+  is undisclosed and the makeup is only a bracket.
+  The `campus-floodzone` object feed (issue 2373, contract 2.16.0) publishes the site's own
+  committed FEMA finding — the Special Flood Hazard Area zones intersecting the recorded campus
+  parcels and those within the nearby buffer, with the FIRM, citation and the committed file's
+  path. It is a parcel overlay, never a building footprint. The impact study's stormwater chapter
+  reads it as baseline context and carries it as a cited caveat; a site with no committed finding
+  ships no feed.
+  The `local-incentives` collection feed (contract 2.20.0) publishes the reviewed match of each of a
+  site's incentive instruments to Ohio's CRA, enterprise zone and TIF registers, with the listed rate
+  and term and every annual report as filed, and for an instrument not found, what was searched
+  (contract 2.21.0). It reads the two committed `odd-local-incentives` entries
+  and the site's own instrument register, pulls nothing, and computes no figure: a blank stays null and
+  an exempted value is never turned into tax forgone. The impact study's fiscal chapter reads it. A
+  site with no reviewed entry ships no feed.
   The `enclave` object feed and the `geo/enclave` layer (issue 1664, epic 1659 ME-E, contract 1.42.0)
   publish a FEDERAL INSTALLATION's own land / water / wastewater / power / toxics — the dimensions the
   county-scoped instruments the rest of the bundle rests on structurally cannot see. Both lift committed
@@ -361,20 +392,41 @@ notes: >-
   record-bearing domains only; `inquiry` is reported and never gates, which promotes fort-wayne and
   wpafb to `reference` and demotes nothing. Adds no new committed upstream — it is a projection
   over feeds this export already assembled.
+  An `impact-study` row gains `modules` (contract 2.15.0): the LOCAL assessments its chapter
+  hosts (`watermark.site.study_modules`) — screens only some sites can carry, the first being
+  Lima's reservoir drawdown on `water-supply`, composed from the `water-budget` feed. A module
+  is emitted only where a committed, cited artifact puts its subject at the site (the supply
+  file's own `meta.site`), so a site without one ships rows byte-identical to before and that
+  absence is the statement that none applies; where the subject is on the record and the screen
+  is not, the module ships as a `gap` carrying its ask. The export refuses an uncited trigger
+  and a screen feed with no trigger behind it. A module never moves its host chapter's verdict.
+  Adds no new committed upstream — it reads feeds this export already assembled plus the
+  supply system `water-budget` is itself built from.
+  Two more local assessments ride the same `modules` field (no contract change): `waters-fill`
+  on `stormwater` (the stream and wetland impacts a committed water-quality certification
+  extraction states, under `extracted/<idem|oepa|usace>/<slug>/`; an extraction stating none of
+  the reported measures does not trigger it) and `enclave-water-supply` on `water-supply` (a
+  federal enclave's own public water systems, from the `enclave` feed already published; its
+  undisclosed withdrawal ships as the module's ask, never as an inferred quantity). The campus
+  flood overlay is not a module — the stormwater chapter carries it as a caveat (issue 2373).
+  `groundwater-dependent-ecosystem` on `groundwater` reads the site's committed
+  `padus-protected-areas` inventory (a new declared upstream): it triggers only on a unit the
+  reviewed overlay classes as groundwater-fed, reports the measured distance, carries the
+  classification as tagged context, and always ships the untested effect on the habitat as its ask.
+  The `commitments` feed (issue 2421, contract 2.26.0) publishes a site's commitments ledger
+  (`data/extracted/<slug>/commitments.yaml`): each promise in its incentive register as one
+  row, the later records joined to it and the comparison's standing. It reads committed
+  extractions only, so it declares no new upstream here, and it is absent for a site with no
+  ledger.
   `watermark export` pre-flights this chain and warns when an upstream is downstream-stale;
   regenerate with `watermark catalog run bundle-records --site <slug>`.
-  This dataset now has a SECOND, committed form (issue 2025): `web/sites/<slug>/`, the lean
-  bundle the offline Astro build reads with no Python step. It is the same export minus
-  `schemas/` (the contract lives once at `data/site/bundle/schemas/`) and minus the
-  `passages`/`passage-embeddings` retrieval indexes unless a site's own committed manifest
-  already declares them. Being committed is what makes it go stale: nothing recomputes it, so
-  an ingest, a re-pull or a corrected figure moves what an export would produce while the
-  committed tree sits unchanged. When the drift check first ran, 23 of the 26 bundles were
-  publishing a stale size and sha256 for a shared dataset with every row count still equal —
-  the drift was INSIDE a row, which is why the check compares bytes and not counts. Write it
-  with `watermark export --committed [--all]` (never by hand: the hand-run trim it replaces
-  deleted committed retrieval evidence twice, #1969 and #1993) and verify it with
-  `watermark export --check [--all]`, which re-exports to a temp dir and diffs. The suite
-  guards the severe shape per commit — per-feed row-count equality against a fresh export, for
-  the sites it already exports — and `.github/workflows/bundle-freshness.yml` sweeps the rest
-  weekly as a reviewable PR.
+  This dataset has a SECOND generated form: `web/sites/<slug>/`, the lean offline bundle the web
+  gate builds and tests against. It is the same export minus `schemas/` (the contract lives once
+  at `data/site/bundle/schemas/`) and minus the embedding vectors; both embedding feeds are still
+  emitted, empty. Write it with `watermark export --offline [--all]`. It is git-ignored and has
+  no committed storage either: from issue 2025 until it was moved back into the build layer it
+  WAS committed, and being committed is what made it go stale — nothing recomputed it, so an
+  ingest, a re-pull or a corrected figure moved what an export would produce while the committed
+  tree sat unchanged (when the drift check first ran, 23 of the 26 bundles were publishing a
+  stale size and sha256 with every row count still equal). A tree rebuilt from the commit cannot
+  drift, so the byte-comparison check and the weekly re-export sweep that chased it are retired.

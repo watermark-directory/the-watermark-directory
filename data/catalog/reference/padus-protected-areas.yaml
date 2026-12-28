@@ -1,0 +1,39 @@
+id: padus-protected-areas
+title: Urbana Protected Areas Near the Campus Parcels — Champaign County, OH (USGS PAD-US)
+title_template: '{place} Protected Areas Near the Campus Parcels — {county_state} (USGS PAD-US)'
+scope: reference
+status: reviewed
+producer:
+  kind: connector
+  command: protected-areas
+  connector_ref: watermark.hydrology.connectors.padus
+  source: USGS Gap Analysis Project — Protected Areas Database of the United States (PAD-US),
+    public ArcGIS FeatureServer (Protection_Mechanism_Category_PADUS, layer 0); units within
+    5,000 m of the site's committed parcel footprint
+  external_url: https://doi.org/10.5066/P96WBCHS
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/padus/{site}/protected-areas.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.hydrology.connectors.padus.ProtectedAreaInventory
+tags:
+- padus
+- protected-areas
+- receptors
+- groundwater
+- usgs
+notes: 'The PAD-US fee units, designations and easements within a 5,000 m search radius of a
+  site''s committed campus parcels, each with its edge-to-edge distance measured in the site''s
+  UTM zone. The radius is a screening assumption: a listed unit is near the campus, and nothing
+  here says the campus affects it. A polygon is the unit as PAD-US maps it, which can be one
+  owner''s holding inside a larger named place. PAD-US carries no hydrology; a unit''s
+  `groundwater_dependence` block is merged from the site''s own reviewed overlay under
+  reference/padus/curation/, where it has one, and an overlay entry that no longer matches the
+  pull refuses the write. A site is pulled when a receptor question arises there, so most sites
+  hold no file. See data/reference/padus/README.md.'

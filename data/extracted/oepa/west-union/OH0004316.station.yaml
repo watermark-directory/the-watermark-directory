@@ -1,0 +1,52 @@
+meta:
+  kind: npdes-renewal-fact-sheet
+  tag: '[verified]'
+  agency: Ohio EPA
+  retrieved: '2026-12-27'
+  fact_sheet:
+    path: data/documents/oepa/west-union/0IB00049.fs.pdf
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00049.fs.pdf
+    sha256: 9c6085be2897c5caa9518b33f399fcbea23f82bfe503b4348ef25c51fea0dd3d
+    public_notice: '2011-12-14'
+    comment_period_ends: '2012-01-14'
+    identity_page: 1
+    classification_page: 8
+    discharge_pages: [7, 8]
+    intake_page: 9
+  shutdown:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/sip/SO2/2019_SO2_annual_emissions_final.pdf
+    sha256: 4c408a6783e168949ec413627e01676a1caeebb979661e043ba3eddd5de61510
+    printed_page: 15
+    pdf_page: 16
+    locator: Dayton Power and Light J.M. Stuart and Killen Stations, discussion preceding Table 9
+facility_name: J. M. Stuart Station
+npdes_id: OH0004316
+permit_no: 0IB00049*ND
+applicant: Dayton Power & Light
+# The fact sheet, p. 1, prints two receiving waters: Little Three Mile Creek and the Ohio River.
+# The creek is carried here and the river it drains to is the stream network.
+receiving_water: Little Three Mile Creek
+stream_network: Ohio River
+classification: coal-fired steam-electric generating station
+sic: '4911'
+discharge_context: >-
+  The station drew from the Ohio River at mile 404.7. Once-through cooling outfalls 001 and 002 discharged to Little Threemile Creek, which drains to the Ohio River near mile 405.7. Other outfalls reached the river and Buzzard’s Roost Creek.
+coal_boilers_permanently_shut_down_by: '2018-06-01'
+current_permit:
+  permit_no: 0IB00049*SD
+  permittee: Kingfisher Development LLC
+  facility: Kingfisher Stuart
+  action_date: '2025-12-16'
+  effective: '2026-02-01'
+  expires: '2031-01-31'
+  outfalls: ['003', '010', '012', '013', '019']
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00049.pdf
+  sha256: 785def0236dff20597b9ecc74c7d712f6d259bd6bc543df87ba94839dd6b09fa
+  pages: [1, 7]
+  note: >-
+    All five outfalls carry stormwater; 013 and 019 also carry landfill leachate. The cooling
+    outfalls 001 and 002 are not among the permit's sampling stations. Outfalls 012 and 013
+    are being relocated under Permit to Install 1469734.
+scope: >-
+  The station's steam generation and its discharge permit. Land ownership and reuse of station
+  infrastructure by any new project remain [open] in this record.

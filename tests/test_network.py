@@ -88,13 +88,16 @@ def test_subtree_generalizes_across_basins() -> None:
 
 
 def test_screen_is_one_dimension_honestly_sparse(net: BasinNetwork) -> None:
-    # Lima (violation), Defiance (tight), Van Wert (violation) and — since #1460 — Findlay
+    # Lima (violation), Defiance (ok), Van Wert (violation) and — since #1460 — Findlay
     # (violation) are cleanly screenable.
     lima = _node(net, "lima").screen
     assert lima.status == "screened" and lima.flag == "violation" and lima.dilution_ratio < 0.1
+    # Defiance screens on Ohio EPA's at-outfall 94.1 cfs over the permit's 6.0 MGD (#2371): it read
+    # "tight" 6.15:1 while ECHO's 12 MGD and the Waterville proxy stood in for both.
     defiance = _node(net, "defiance").screen
-    assert defiance.status == "screened" and defiance.flag == "tight"
-    assert 4.0 < (defiance.dilution_ratio or 0) < 9.0
+    assert defiance.status == "screened" and defiance.flag == "ok"
+    assert (defiance.dilution_ratio or 0) == pytest.approx(10.136, abs=0.001)  # 94.1 / 9.2834
+    assert "cited AT THIS OUTFALL" in defiance.detail
     van_wert = _node(net, "van-wert").screen
     assert van_wert.status == "screened" and van_wert.flag == "violation"
     assert (van_wert.dilution_ratio or 0) < 0.05  # 0.026:1 — 39x effluent dominance
@@ -109,18 +112,26 @@ def test_screen_is_one_dimension_honestly_sparse(net: BasinNetwork) -> None:
     assert findlay.status == "screened" and findlay.flag == "violation"
     assert (findlay.dilution_ratio or 0) == pytest.approx(0.009, abs=0.001)  # 0.21 / 23.208
     assert "cited AT THIS OUTFALL" in findlay.detail and "0.21 cfs" in findlay.detail
+    # Bryan screens on the 0.17 cfs Prairie Creek 7Q10 its own fact sheet states (Table 11), bound
+    # to its permit (#408). Until then it was `no_7q10` and its effluent-dominated label an inference.
+    bryan = _node(net, "bryan").screen
+    assert bryan.status == "screened" and bryan.flag == "violation"
+    assert (bryan.dilution_ratio or 0) == pytest.approx(0.035, abs=0.001)  # 0.17 / 4.7964
+    assert "cited AT THIS OUTFALL" in bryan.detail and "0.17 cfs" in bryan.detail
     # The rest are reported unscreened, with the reason (omit, don't guess) — the data gap.
     screened = [n for n in net.nodes if n.screen.status == "screened"]
-    assert len(screened) == 4
-    assert _node(net, "bryan").screen.status == "no_7q10"  # ungaged Prairie Creek
+    assert len(screened) == 5
     assert _node(net, "toledo").screen.status == "no_receiving_water"  # null in ECHO
 
 
 def test_economy_shape_is_universal(net: BasinNetwork) -> None:
-    # Every node is a manufacturing-concentrated, information-sector-absent county.
+    # Every node is a manufacturing-concentrated, information-sector-absent county. Where BLS
+    # disclosure-suppressed the Information sector (Lima's 2024 QCEW does) there is no LQ to
+    # compare — absent, never a fabricated 0.0 — so the bound holds only where one is published.
     for n in net.nodes:
         assert n.economy.manufacturing_lq is not None and n.economy.manufacturing_lq > 1.0, n.slug
-        assert n.economy.information_lq is not None and n.economy.information_lq < 1.0, n.slug
+        info = n.economy.information_lq
+        assert info is None or info < 1.0, n.slug
         assert n.economy.population and n.economy.population > 0, n.slug
 
 

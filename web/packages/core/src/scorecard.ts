@@ -49,7 +49,7 @@ export interface Swatch {
 export const PHASE_PILL: Record<SiteStatus, Swatch> = {
   live: { label: "Live", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
   building: { label: "Building", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
-  queued: { label: "Queued", color: "#9a6a14", bg: "#efe6d0", dot: "#9a6a14" },
+  queued: { label: "Queued", color: "#855a0e", bg: "#efe6d0", dot: "#855a0e" },
   tracking: { label: "Tracking", color: "#566159", bg: "#e8e4d8", dot: "#8c9389" },
 };
 
@@ -61,7 +61,7 @@ export const TIER_PILL: Record<SiteTier, Swatch> = {
   reference: { label: "Reference", color: "#1f6f4a", bg: "#e4ece4", dot: "#1f6f4a" },
   case: { label: "Case", color: "#1f6f4a", bg: "#e4ece4", dot: "#3f8a63" },
   backdrop: { label: "Backdrop", color: "#566159", bg: "#e8e4d8", dot: "#8c9389" },
-  stub: { label: "Stub", color: "#8c9389", bg: "#faf8f1", dot: "#cdc8b8" },
+  stub: { label: "Stub", color: "#5f685f", bg: "#faf8f1", dot: "#cdc8b8" },
 };
 
 /** The readiness tiers deepest-first — the one place that order is written down, so the home
@@ -135,14 +135,14 @@ export const TAIL_META: Record<TailClaim, { label: string; note: string }> = {
     note: "Sites without an entry are not yet assessed under this thesis — that is not the same as cleared.",
   },
   unrecorded: {
-    label: "Not on the record here",
+    label: "Not enough on file yet",
     note:
-      "A statement about the corpus, not about the site: nothing on this dimension has been " +
-      "assembled here yet. A lens reaches no verdict, so this is never a finding about the place.",
+      "This is about our records, not the place. We don't have enough on this topic to open it " +
+      "here, and that doesn't mean nothing happened.",
   },
   unmeasured: {
-    label: "No bundle committed yet",
-    note: "Registered, but nothing has been exported for it — nothing measured, which is not a zero.",
+    label: "Not started",
+    note: "On our list, but we haven't put together any records yet. That is not the same as finding none.",
   },
 };
 

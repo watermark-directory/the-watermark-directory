@@ -14,7 +14,8 @@ that point *at* it, ``lines`` replicates ``write_mirror``'s serialization so the
 source file(s) the node derives from (:attr:`MirrorNode.source_refs`) — null for an aggregated or
 code-derived node with no single backing file. Freshness is baked in at export because the frontend
 can run neither git nor Python; a git failure degrades every ``updated`` to null rather than
-aborting. A shallow clone is NOT such a failure — it dates every row to HEAD — and the merge itself
+aborting. A shallow clone is NOT such a failure to git — the walk succeeds and dates every row to
+HEAD — so it is detected and treated as one, loudly (:func:`_is_shallow`). The merge itself also
 rewrites these dates; see :func:`_git_commit_dates` (#2165).
 """
 
@@ -166,6 +167,24 @@ def _resolve_refs(
     return out
 
 
+def _is_shallow(repo_root: Path) -> bool:
+    """Whether ``repo_root``'s history is truncated (``git clone --depth N``).
+
+    ``False`` when git cannot answer (missing binary, not a repository): that case fails the date
+    walk on its own, and the walk's caller already degrades it to null.
+    """
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "--is-shallow-repository"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (subprocess.CalledProcessError, FileNotFoundError, OSError):
+        return False
+    return proc.stdout.strip() == "true"
+
+
 def _git_commit_dates(paths: Sequence[str], repo_root: Path) -> dict[str, str]:
     """``{repo-relative path: newest committer date (ISO-8601)}`` for the given committed paths.
 
@@ -173,24 +192,58 @@ def _git_commit_dates(paths: Sequence[str], repo_root: Path) -> dict[str, str]:
     commits newest-first, so a path's *first* appearance is its last-commit date. Returns ``{}`` on
     any git failure (missing binary, not a repository) — the caller degrades freshness to null.
 
-    Three hazards, each met in practice (#2165):
+    Four hazards, each met in practice (#2165):
 
     - **The merge rewrites this date.** A rebase merge rewrites the committer date; a squash merge
       mints a new commit whose author AND committer date are the merge time, so ``%aI`` would not
-      help either. A data PR's exported value therefore moves at its own merge, and
-      ``watermark.site.committed`` compares ``corpus-index.updated`` for presence only, not value.
+      help either. A value exported on a PR branch therefore moves at its own merge — which is
+      one reason no bundle is committed any more (:mod:`watermark.site.offline`): a bundle built
+      from the commit it describes always carries that commit's dates.
     - **A shallow clone does not fail — it lies.** Its boundary commit lists every path in the
-      tree, so every row gets HEAD's date and the call succeeds. Any job that exports needs
-      ``fetch-depth: 0`` (the weekly sweep drifted all 37 sites this way).
-    - **Export after committing the data.** A source not yet committed has no date, so its row
-      exports ``updated: null`` — which the drift gate does catch.
+      tree, so every row gets HEAD's date and the call succeeds. The weekly sweep once dated all
+      37 sites this way, and the production deploy published it: every dated row of the wiki's
+      node index carried the day of the deploy. So a shallow clone is refused here — ``{}`` and
+      an ERROR log, the same null an uncommitted source gets, because "no date" is true and
+      HEAD's date is not. It does not raise: the test shards check out at depth 1 and export
+      through the shared fixtures, and a date this job cannot know is no reason to fail them.
+      A job whose bundle is *published* needs ``fetch-depth: 0``.
+    - **An uncommitted source has no date.** Its row exports ``updated: null`` until the file is
+      committed, so a local export over a dirty tree under-reports freshness for the new files.
+    - **Rename detection needs the network on a blobless clone.** Git's default rename detection
+      compares blob contents, and CI clones with ``filter: blob:none``, so the walk fetched blobs
+      from the promisor remote mid-export. When GitHub was unreachable the walk failed and every
+      date degraded to null.
+      ``--no-renames`` needs trees only. It changes no date: a renamed-away path that exists
+      at HEAD was re-added by a newer commit, which the walk meets first.
     """
     if not paths:
         return {}
     wanted = set(paths)
+    if _is_shallow(repo_root):
+        log.error(
+            "corpus_index.shallow_clone",
+            repo_root=str(repo_root),
+            undated_paths=len(wanted),
+            detail=(
+                "git history is truncated, so `git log -- data` would date every source to "
+                "HEAD; exporting null for every date read from git instead"
+            ),
+            fix="fetch full history (actions/checkout `fetch-depth: 0`, or `git fetch --unshallow`)",
+        )
+        return {}
     try:
         proc = subprocess.run(
-            ["git", "-C", str(repo_root), "log", "--format=%cI", "--name-only", "--", "data"],
+            [
+                "git",
+                "-C",
+                str(repo_root),
+                "log",
+                "--no-renames",
+                "--format=%cI",
+                "--name-only",
+                "--",
+                "data",
+            ],
             capture_output=True,
             text=True,
             check=True,

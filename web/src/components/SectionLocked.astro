@@ -61,20 +61,20 @@ const REPO_URL = "https://github.com/watermark-directory/the-watermark-directory
   .seclock-head { margin-bottom: 14px; }
   .seclock-tag {
     display: inline-flex; align-items: center; gap: 7px;
-    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+    font-size: var(--fs-micro-rel); font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
     color: var(--bosc-muted); background: #e8e4d8; border: 1px solid var(--bosc-rule); padding: 3px 10px;
   }
-  .seclock-h { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.4px; line-height: 1.1; margin: 0; }
+  .seclock-h { font-size: var(--fs-h2-rel); font-weight: 800; letter-spacing: -0.4px; line-height: 1.1; margin: 0; }
   .seclock-dek { font-size: 0.95rem; line-height: 1.55; color: #3a4036; margin: 0.7rem 0 0; }
   .seclock-note {
-    font-family: var(--bosc-mono); font-size: 0.74rem; color: var(--bosc-faint); margin: 0.6rem 0 0;
+    font-family: var(--bosc-mono); font-size: var(--fs-caption-rel); color: var(--bosc-faint); margin: 0.6rem 0 0;
   }
   .seclock-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 20px; }
   .seclock-btn {
-    display: inline-flex; align-items: center; font-weight: 700; font-size: 0.9rem;
+    display: inline-flex; align-items: center; font-weight: 700; font-size: var(--fs-sm-rel);
     color: var(--bosc-bg); background: var(--bosc-ink); padding: 11px 18px; text-decoration: none;
   }
   .seclock-btn:hover { background: var(--bosc-forest); }
-  .seclock-watch { font-size: 0.78rem; color: var(--bosc-muted); font-weight: 600; text-decoration: none; }
+  .seclock-watch { font-size: var(--fs-caption-rel); color: var(--bosc-muted); font-weight: 600; text-decoration: none; }
   .seclock-watch:hover { text-decoration: underline; }
 </style>

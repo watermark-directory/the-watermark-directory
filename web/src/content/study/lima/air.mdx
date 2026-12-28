@@ -1,15 +1,32 @@
 ---
 chapter: air
 live: true
-updated: "2026-08-02"
+updated: "2026-12-23"
 ---
 
-The peak-concentration column above reads as dashes, and that is deliberate. The gridded
-dispersion field is not computed in this bundle, so the study prints no number there. It does
-not print an "under the standard" verdict either, because an uncomputed screen is not a
-passing screen.
+The peak-concentration column above holds modeled values. They come from one AERMOD run of
+the whole permitted fleet, all 115 engines at the permit's load rate, over a year of weather
+observed at Lima Allen County Airport. Every figure is a screening value `[inference]`. None is
+a measurement, and none is a finding that a standard was violated.
 
-The reason the field is hard to compute is itself the finding. A dispersion model needs the
+The two pollutants read differently. The carbon monoxide peaks are under both standards, at
+about 9% of the one-hour standard and about 31% of the eight-hour standard. That is not a
+clearance. The screen adds no background air, so a peak under a standard is a lower bound on
+what the air would hold.
+
+The nitrogen dioxide peaks are over both standards. The one-hour figure is
+about 39 times the one-hour standard, and the annual figure is
+more than three times the annual standard. That is not a violation either. A peak over a standard says a full demonstration would be needed, and
+this one rests on a premise the run states: every engine fires every hour of the year. No
+emergency fleet runs that way, so the annual figure is a ceiling that a real dispatch does not
+approach. The one-hour figure is the eighth-highest daily peak of that year, which is the
+statistic the standard names.
+
+What would the air at the property line hold if the whole fleet ran at load through a day of
+poor dispersion? On this screen, far more nitrogen dioxide than the one-hour standard allows.
+Whether the fleet ever runs that way is open.
+
+The reason these figures are inferences is itself the finding. A dispersion model needs the
 stack geometry: how tall the exhaust is, how wide, how hot, and how fast it leaves. Ohio EPA
 granted the applicant a <Cite record="permits/3859883.epa.yaml">trade-secret
 withholding</Cite>, and the issued permit does not carry the

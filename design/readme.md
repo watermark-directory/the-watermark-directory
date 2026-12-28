@@ -11,8 +11,8 @@
 It assembles the public record behind a contested hyperscale **data-center build-out** —
 **32 sites across 9 basins** in Ohio — each a point where compute meets ground, water,
 and power. This effort is internally called **The Watershed Project**. The product is
-assembled entirely from documents the developer didn't write (deeds, permits, transfers,
-filings), and built in the open with the people who live near each site.
+assembled from public records and published sources (deeds, permits, transfers, filings,
+including the developer's own), and built in the open with the people who live near each site.
 
 The platform has two tiers:
 
@@ -67,6 +67,10 @@ spins, never gets cute. It earns trust by showing its work.
 - **Tone words it owns:** record, source, lead, corroborate, provenance, the walk, the file,
   open case, draft, gap, the build-out. Words it avoids: dashboard, insights, AI-powered, users,
   seamless, leverage.
+  The owned words belong **one click in**. The front door (the homepage, a site home's
+  Start-here path, the Ask / Submit leads, every meta description) speaks to someone who has
+  not learned them yet: it says "the records" for *corpus* and "where every fact comes from"
+  for *provenance*. See `docs/investigative-method/STYLE-FRONT-DOOR.md`.
 - **Emoji:** essentially none. The one exception in the product is a 🔒 on locked sections and a
   ⚠ before a "Gaps in the record" warning — functional glyphs, not decoration. Arrows (→, ›, ↗, ↩)
   and the green period are the punctuation that carries personality.
@@ -88,12 +92,12 @@ instead of shadows, mono for every number.
   sunk wells (footers, provenance strips) `#efece2`; faint zebra bands `#ece8dc`. Bone is *warm* —
   never a cool gray.
 - **Ink, not black.** Text and frames are `#16201a` (a near-black green-black), stepping down
-  through prose `#3a4036`, muted `#566159`, faint `#8c9389`, ghost `#a8a596`.
+  through prose `#3a4036`, muted `#566159`, faint `#5f685f`, ghost `#a8a596`.
 - **One signal: forest `#1f6f4a`.** Live, verified, links, the accent rail, the affirmative
   action. Used *sparingly* — when forest appears, it means something. `#3d8f63` is the brighter
   wordmark period; `#7fb89a` is forest legible on the ink bar.
 - **The evidence palette is fixed and never recolored:** verified (forest), inference (amber
-  `#9a6a14`), open (muted), scope-gap/redaction (oxblood `#7a2230`), key figure (highlight
+  `#855a0e`), open (muted), scope-gap/redaction (oxblood `#7a2230`), key figure (highlight
   `#f3e7c4`). These are *semantics*, not decoration.
 
 ### Type

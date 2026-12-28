@@ -1,0 +1,133 @@
+# Sandusky South Substation and 138 kV Transmission Line Connections — OPSB 26-0527-EL-BLN.
+# Provenance vocabulary: docs/investigative-method/ENRICHMENT.md ([verified]/[reference]/[inference]/[open]).
+#
+# Read first: the filing is a transmission interconnection instrument. It names the utility, the
+# customer, a load in MVA, and a schedule. It is SILENT on on-site generation and on any retail
+# tariff or reasonable arrangement — silence in one instrument is not proof of absence.
+meta:
+  subject: >-
+    ATSI / Ohio Edison Letter of Notification for the Sandusky South Substation (OPSB 26-0527-EL-BLN),
+    the direct-connection facilities for Aligned Data Centers NEO PropCo LLC, Perkins Twp, Erie County
+  kind: transmission-project
+  site: sandusky
+  captured_for: issue 1385 (epic 1283)
+  extracted_at: '2026-12-18'
+  source:
+    relpath: data/documents/grid/sandusky/Sandusky-South-SS-and-138kV-Loops-LON-26-0527.pdf
+    sha256: 9b4b4bb8015f5e1c12c305595ed88b862222d9a813010738c86509c2c33c9bf9
+    dated: '2026-04-27'
+    note: applicant-hosted copy, 134 pp.; DIS lists 145 pp. in two parts (see filename-map.yaml)
+  page_convention: "p. N = 0-based PDF page index (cover = p. 0); printed page numbers run one lower."
+
+docket:
+  case: 26-0527-EL-BLN
+  title: American Transmission Systems, Incorporated - Sandusky South Substation 138kV Transmission Line Connection
+  track: Letter of Notification (accelerated), OAC 4906-6-05
+  opened: '2026-04-27'
+  status_on_dis: OPEN (read 2026-12-18)
+  entries_listed_not_read:
+    - {filed: '2026-04-27', what: LoN Parts I and II (104 + 41 pp.)}
+    - {filed: '2026-05-07', what: Proof of Publication}
+    - {filed: '2026-06-22', what: Responses to Staff's first data requests}
+    - {filed: '2026-07-06', what: Responses to Staff's second and third data requests, Parts I-III}
+    - {filed: '2026-07-17', what: OPSB Staff Report of Investigation (9 pp.) and service notice}
+    - {filed: '2026-08-03', what: Construction Start Notification Letter}
+  tag: '[verified]'
+  source: "DIS case record viewed 2026-12-18 (docket index only). No approval/order entry appears; an LoN is approved by Staff report and operation of rule, so absence of an order is not a finding."
+
+utility:
+  statement: >-
+    ATSI and Ohio Edison, FirstEnergy companies, are the "Applicants". They "propose to construct the
+    new 345/138 kV Sandusky South Substation ... to provide two 138 kV retail delivery points for a new
+    data center customer, Aligned Data Centers NEO PropCo LLC". Ohio Edison will extend "two (2) 138 kV
+    feeds ... from the proposed Sandusky South Substation to the Customer-owned Perkins Substation".
+  conclusion: Ohio Edison (FirstEnergy, PJM ATSI zone) is the serving utility for the NEO-01 campus; not Toledo Edison.
+  tag: '[verified]'
+  scope: the applicant's own statement in its OPSB filing (p. 1, p. 2). It is not a service agreement or tariff.
+  source: p. 1-2
+
+customer_and_parcel:
+  customer: Aligned Data Centers NEO PropCo LLC
+  parcel: '32-01325.000'
+  statement: "The Project is located ... within property (Parcel No. 32-01325.000) owned by Aligned Data Centers NEO Propco, LLC ... will grant the Companies an easement."
+  tag: '[verified]'
+  source: p. 6
+
+load:
+  phase_2_this_filing:
+    value: 155
+    unit: MVA
+    statement: "a new data center with a proposed load addition of approximately 155 MVA ... will serve up to 155 MVA of load"
+    tag: '[verified]'
+    source: p. 3
+    caution: MVA (apparent power) is not MW. No MW figure, power factor, or IT-load split is given. Do not restate as MW.
+  phase_3_345kv:
+    value: 540
+    unit: MVA
+    statement: "Customer has requested a new 345 kV delivery point ... The anticipated load of the new customer connection is 540 MVA."
+    tag: '[verified]'
+    source: Exhibit 4 (PJM TEAC slides, 2024-09-13), p. 22
+    caution: this is the full 345 kV build-out request in a PJM presentation, not part of this LoN's scope; 155 MVA vs 540 MVA are different phases, not a contradiction.
+  pjm_finding: >-
+    "Applicants and PJM Transmission Planning evaluated the proposed load addition and did not
+    identify any PJM Planning Criteria violations attributable to the load addition. Therefore, no
+    transmission system upgrades are required as a result of the proposed load addition, other than
+    the required direct connection facilities". PJM assigned supplemental upgrade number s3660.2.
+  pjm_finding_tag: '[verified]'
+  pjm_finding_source: p. 4
+
+phases:
+  phase_1:
+    what: relay setting adjustments at New Departure Substation (no OPSB filing)
+    projected_in_service: '2025-03-01'
+    cost_usd_millions: 0.1
+    source: p. 1 and Exhibit 4 p. 23
+  phase_2:
+    what: >-
+      this filing — rebuild New Departure as the 5.9-acre Sandusky South Substation; 138 kV yard,
+      9-breaker (future 15) breaker-and-a-half; 15 steel monopoles; reconfigure Ford-New Departure and
+      Greenfield-New Departure 138 kV lines and loop Greenfield-NASA; two feeds to Perkins Substation
+    projected_in_service_teac: '2028-05-25'
+    construction_window_lon: {begin_as_early_as: '2026-08-01', complete_by: '2027-12-31'}
+    cost_usd: 30127000
+    cost_note: Class 4 estimate at Staff's request; allocated among ATSI, Ohio Edison and the Customer. TEAC showed $27M (2024).
+    source: p. 1-2, p. 5, p. 7, Exhibit 4 p. 24
+    tag: '[verified]'
+    note: the TEAC in-service date (2028-05-25) and the LoN construction end (2027-12-31) differ; no in-service date is stated in the LoN narrative. Which governs is [open].
+  phase_3:
+    what: 345 kV 4-breaker ring bus, two 345/138 kV transformers, 6 more 138 kV breakers, loop the Davis Besse-Hayes 345 kV line (two ~3.5 mi lines); a FUTURE OPSB filing
+    projected_in_service_teac: '2029-11-28'
+    cost_usd_millions: 72
+    total_program_cost_usd_millions: 99.1
+    source: p. 2, Exhibit 4 p. 22, 25
+    tag: '[verified]'
+    tag_note: the applicant's 2024 forecast only; no Phase 3 filing is in the corpus
+
+interconnection:
+  voltage_kv: 138
+  delivery: two retail delivery points, two single-span 138 kV feeds to the customer-owned Perkins Substation (the point of interconnection with the customer)
+  conductor: 795 kcmil 26/7 ACSS (HTLS) — "if or when needed" headroom for additional load
+  need_presented: TEAC 2024-07-09 (need) and 2024-09-13 (solution); PJM need ATSI-2024-056
+  tag: '[verified]'
+  source: p. 2-4, p. 6
+
+onsite_generation:
+  finding: >-
+    The narrative LoN (pp. 1-8) and the TEAC exhibit say nothing about on-site or behind-the-meter
+    generation, a "bring your own generation" arrangement, or backup sets. The word "generation" does
+    not appear except in unrelated environmental text.
+  tag: '[open]'
+  reasoning: >-
+    A utility transmission-connection LoN has no reason to describe a customer's own plant, so its silence
+    neither supports nor refutes self-generation. The ~282 MW gas-engine claim stays [open]; this filing
+    does not tie anything to Aligned. Staff's data-request responses (2026-06-22, 2026-07-06) may speak
+    to it and were not obtainable.
+
+tariff_and_arrangement:
+  finding: >-
+    No Ohio Edison / FirstEnergy data-center tariff or Aligned reasonable arrangement was found. The
+    LoN names none. A web search (2026-12-18) surfaced only AEP Ohio's data-center tariff (PUCO order
+    2025-07-09, a different utility). No PUCO case for Aligned/NEO was located; DIS case search by
+    company name was not run (the viewer is automation-hostile), so this is a documented absence of
+    search results, not a proven negative.
+  tag: '[open]'

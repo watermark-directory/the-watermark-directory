@@ -7,7 +7,7 @@
  * The particles ride the `reach-network` geometry; density + speed encode each reach's routed
  * storm-peak magnitude (`routed-hydrograph`), and reaches whose receiving water fails its
  * low-flow assimilative screen (`hydrology-scenarios`) draw oxblood and thin — the join is the
- * server-computed `/feeds/flow.json` (`buildFlowReaches`). Motion is restrained per the design
+ * server-computed per-site `/network/<id>/feeds/flow.json` (`buildFlowReaches`). Motion is restrained per the design
  * doctrine; the storm-peak magnitude is a modeled screening read, so the page carries the
  * `[inference]` provenance banner and this island only draws the flow.
  */
@@ -140,7 +140,8 @@ export default function FlowMap({ src }: { src: string }): JSX.Element {
         <Map mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json" />
       </DeckGL>
 
-      <div className="deck-controls">
+      <details open className="deck-controls">
+        <summary>Map layers</summary>
         <strong>Basemap</strong>
         {Object.keys(BASEMAPS).map((k) => (
           <label key={k}>
@@ -152,7 +153,7 @@ export default function FlowMap({ src }: { src: string }): JSX.Element {
           <input type="checkbox" checked={showChannels} onChange={(e) => setShowChannels(e.target.checked)} />{" "}
           reach centerlines
         </label>
-      </div>
+      </details>
 
       <div className="deck-probe" aria-live="polite">
         <span className="deck-probe-label">Reach network · {reaches?.length ?? "—"} reaches</span>

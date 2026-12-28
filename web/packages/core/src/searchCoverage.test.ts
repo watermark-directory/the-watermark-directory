@@ -47,7 +47,7 @@ describe("the coverage declaration", () => {
     // always in the chrome and is now reachable by the index too, and `/about/data` was retired
     // to `/about/catalog` — the same feed, one address.
     const closed = [
-      `${siteBase(LIMA_SLUG)}/site/records/how-to-read/`,
+      `${siteBase(LIMA_SLUG)}/record/records/how-to-read/`,
       `${siteBase(LIMA_SLUG)}/environment/groundwater/`,
       "/about/sustainability/",
       "/about/catalog/",
@@ -100,7 +100,7 @@ describe("the coverage declaration", () => {
     const { contextual } = searchCoverage();
     const submits = contextual.filter((l) => l.href.endsWith("/submit"));
     expect(submits.length).toBe(SITES.filter((s) => s.selectable).length);
-    expect(contextual.some((l) => l.href.endsWith("/site/records/how-to-read"))).toBe(true);
+    expect(contextual.some((l) => l.href.endsWith("/record/records/how-to-read"))).toBe(true);
     for (const leaf of contextual) {
       expect(leaf.href.startsWith("/"), leaf.href).toBe(true);
       expect(leaf.via.length, `${leaf.href}: no carrier named`).toBeGreaterThan(20);
@@ -188,9 +188,9 @@ describe("the coverage declaration", () => {
     // the number meaningless. Assert that the excluding verdicts miss the things search exists for.
     const excluding = COVERAGE_FAMILIES.filter((f) => f.verdict !== "gap").map((f) => new RegExp(f.pattern));
     const mustCount = [
-      "/network/american-sugar-creek-allen-co/doc/7k3m9qpb/",
-      "/network/american-sugar-creek-allen-co/site/records/deeds/",
-      "/network/fort-wayne/site/documents/",
+      "/network/lima/doc/7k3m9qpb/",
+      "/network/lima/record/records/deeds/",
+      "/network/fort-wayne/record/documents/",
       "/wiki/concepts/consumptive-use/",
       "/docs/course/",
       "/",

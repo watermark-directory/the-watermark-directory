@@ -3,11 +3,15 @@ drought storage-requirement artifact (offline)."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from pathlib import Path
+
 import pytest
 
 from watermark.config import Settings
 from watermark.hydrology import climate, et, refill
 from watermark.sites import get_profile
+from watermark.yamlio import safe_load
 
 # ----------------------------------------------------------- pure algorithm
 
@@ -225,3 +229,43 @@ def test_refill_refuses_an_unconfigured_site(hydro_settings: Settings) -> None:
     fs = hydro_settings.model_copy(update={"site": "findlay"})
     with pytest.raises(ValueError, match="not configured for site"):
         refill.compute_refill_adequacy(settings=fs)
+
+
+def test_refill_refuses_a_gauged_peer_without_its_own_supply_system(
+    hydro_settings_for: Callable[[str], Settings],
+) -> None:
+    # Urbana's supply gauges are configured, so the "TODO" guard above lets it through. The
+    # committed water-supply.yaml is Lima's reservoirs, and running Urbana's rivers against them
+    # would publish Lima's storage as Urbana's refill screen. Refused before any gauge is pulled.
+    urbana = hydro_settings_for("urbana")
+    assert get_profile("urbana").supply_gage_primary not in ("", "TODO")
+    with pytest.raises(ValueError, match="no supply system for site 'urbana'"):
+        refill.compute_refill_adequacy(settings=urbana)
+
+
+def test_refill_artifact_is_slug_scoped(tmp_path: Path) -> None:
+    # The reference site keeps the flat committed path; a peer writes under its own slug, so a
+    # peer's `watermark refill --write` can never overwrite Lima's analysis.
+    lima = Settings(data_dir=tmp_path, site="lima", hydro_offline=True)
+    urbana = Settings(data_dir=tmp_path, site="urbana", hydro_offline=True)
+    flat = tmp_path / "reference" / "hydrology" / "refill-adequacy.yaml"
+    assert refill._reference_path(lima) == flat
+    assert refill._reference_path(urbana) == flat.parent / "urbana" / flat.name
+
+
+def test_refill_meta_names_the_active_site_not_lima(
+    hydro_settings: Settings, tmp_path: Path
+) -> None:
+    # The written meta block is profile-driven: no "Lima reservoir system" / "Fort Jennings"
+    # literal under another site's name.
+    ra = refill.load_refill_adequacy(settings=hydro_settings)
+    assert ra is not None
+    urbana = Settings(data_dir=tmp_path, site="urbana", hydro_offline=True)
+    path = refill.write_refill_adequacy(ra, settings=urbana)
+    assert path == tmp_path / "reference" / "hydrology" / "urbana" / "refill-adequacy.yaml"
+    meta = safe_load(path.read_text(encoding="utf-8"))["meta"]
+    prof = get_profile("urbana")
+    assert "Lima" not in meta["subject"] and prof.place in meta["subject"]
+    assert "Fort Jennings" not in meta["source"]
+    assert prof.supply_gage_primary in meta["source"]
+    assert not (tmp_path / "reference" / "hydrology" / "refill-adequacy.yaml").exists()

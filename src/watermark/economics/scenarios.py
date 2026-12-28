@@ -33,7 +33,6 @@ from __future__ import annotations
 import math
 from typing import Any, Literal
 
-import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
@@ -52,6 +51,7 @@ from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
 from watermark.provenance import SourceKind, as_confidence
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -180,7 +180,7 @@ def load_abatement_parameters(settings: Settings | None = None) -> AbatementPara
     if not path.is_file():
         log.info("econ.scenarios.parameters_absent", path=str(path))
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data = safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         return None
     return AbatementParameters.model_validate(data)
@@ -230,7 +230,7 @@ def load_abatement_instrument(settings: Settings | None = None) -> AbatementInst
     if not path.is_file():
         log.info("econ.scenarios.instrument_absent", path=str(path))
         return None
-    cra = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    cra = safe_load(path.read_text(encoding="utf-8")) or {}
     abatement = cra.get("abatement") or {}
     estimates = cra.get("company_estimates") or {}
     school = cra.get("school_compensation") or {}

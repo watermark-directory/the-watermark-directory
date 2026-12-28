@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-10T19:27:26+00:00'
+  generated_at: '2026-12-20T21:02:19+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 1599
-    bytes: 1185282186
-    distinct_addresses: 1142
+    artifacts: 1600
+    bytes: 1185544383
+    distinct_addresses: 1143
 artifacts:
 - rel: documents/legal/datacenter-legislation/hb983_00_IN.pdf
   sha256: ff8b8fc736ba5fc7f0f9a80d63afa231e310df0d17f9537b76d0452f6286d8c7
@@ -10515,5 +10515,10 @@ artifacts:
 - rel: documents/legal/web-vendor-audit/vendor-records/rotary-club-lima-sos-agent-anne-decker-202421803394.pdf
   sha256: 54b61b61f90ac9d659c16df34d9c2991d028dee4e1a9409d398e79e6c102a097
   bytes: 2201493
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/legal/wilmington/USCOURTS-ohsd-1_26-cv-00448-0.pdf
+  sha256: 203541a45137786edc894026c7a35f575de445271a80f90f7a7b17f835a5ca06
+  bytes: 262197
   media_type: application/pdf
   redistributable: true

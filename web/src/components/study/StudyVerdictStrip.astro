@@ -1,0 +1,187 @@
+---
+/**
+ * The verdict strip — the whole study at a glance: one cell per chapter, grouped by part, with
+ * a key listing only the verdicts this study actually uses.
+ *
+ * Shared by the study cover and by a not-yet-promoted site's landing page. The two differ in
+ * exactly one thing: the cover's cells link into their chapters, and a site with no chapter
+ * routes passes `linked={false}` so no cell is a door that 404s.
+ */
+import { STUDY_STATUS_META, type StudyTocPart } from "@watermark/core/study";
+import { withBase } from "@watermark/core/site";
+
+interface Props {
+  toc: readonly StudyTocPart[];
+  /** Whether each cell links to its chapter page. False where the chapter routes are not built. */
+  linked?: boolean;
+}
+const { toc, linked = true } = Astro.props as Props;
+const all = toc.flatMap((p) => p.chapters);
+const usedStatuses = (["data", "partial", "gap", "na"] as const).filter((st) =>
+  all.some((ch) => ch.status === st),
+);
+const pad = (n: number): string => String(n).padStart(2, "0");
+const Cell = linked ? "a" : "span";
+---
+
+<nav class="studystrip" aria-label="Chapter verdicts at a glance">
+  {
+    toc.map((partGroup) => (
+      <div class="studystrip-part">
+        <span class="studystrip-partnum">Part {partGroup.part.num}</span>
+        <ol class="studystrip-cells">
+          {partGroup.chapters.map((ch) => (
+            <li>
+              <Cell
+                class:list={["studystrip-cell", `studystrip-cell--${ch.status}`]}
+                href={linked ? withBase(ch.href) : undefined}
+                title={`${pad(ch.num)} · ${ch.def.title} — ${STUDY_STATUS_META[ch.status].label}`}
+              >
+                <span class="studystrip-mark" aria-hidden="true" />
+                <span class="studystrip-num" aria-hidden="true">{pad(ch.num)}</span>
+                <span class="sr-only">
+                  Chapter {ch.num}, {ch.def.title}: {STUDY_STATUS_META[ch.status].label}
+                </span>
+              </Cell>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))
+  }
+</nav>
+<ul class="studystrip-key" aria-label="Verdict key">
+  {
+    usedStatuses.map((st) => (
+      <li>
+        <span class:list={["studystrip-cell", `studystrip-cell--${st}`]} aria-hidden="true">
+          <span class="studystrip-mark" />
+        </span>
+        <span class="studystrip-keylabel">{STUDY_STATUS_META[st].label}</span>
+        <span class="studystrip-keygloss">{STUDY_STATUS_META[st].gloss}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  /* The verdict strip — the whole study at a glance. Status is a property of the RECORD, so the
+     marks use the chip's register (forest / amber / grey), never the evidence palette, and
+     each verdict also differs in FILL so the strip reads without color. */
+  .studystrip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 1.1rem 0 0;
+  }
+  .studystrip-part {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .studystrip-partnum {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--bosc-faint);
+  }
+  .studystrip-cells {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .studystrip-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--bosc-muted);
+  }
+  .studystrip-mark {
+    display: block;
+    width: 30px;
+    height: 18px;
+    border: 1px solid currentColor;
+    box-sizing: border-box;
+  }
+  .studystrip-num {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-faint);
+  }
+  a.studystrip-cell:hover .studystrip-num {
+    color: var(--bosc-ink);
+    text-decoration: underline;
+  }
+  .studystrip-cell--data {
+    color: var(--bosc-forest);
+  }
+  .studystrip-cell--data .studystrip-mark {
+    background: currentColor;
+  }
+  .studystrip-cell--partial {
+    color: #855a0e;
+  }
+  .studystrip-cell--partial .studystrip-mark {
+    background: linear-gradient(to right, currentColor 50%, transparent 50%);
+  }
+  .studystrip-cell--gap {
+    color: #566159;
+  }
+  .studystrip-cell--na {
+    color: var(--bosc-faint);
+  }
+  .studystrip-cell--na .studystrip-mark {
+    border-style: dashed;
+  }
+  .studystrip-key {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+  }
+  .studystrip-key li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: var(--fs-caption-rel);
+    line-height: 1.45;
+  }
+  .studystrip-key .studystrip-cell {
+    flex: 0 0 auto;
+    align-self: center;
+  }
+  .studystrip-key .studystrip-mark {
+    width: 16px;
+    height: 10px;
+  }
+  .studystrip-keylabel {
+    flex: 0 0 auto;
+    font-family: var(--bosc-mono);
+    font-weight: 700;
+    color: var(--bosc-ink);
+  }
+  .studystrip-keygloss {
+    color: var(--bosc-muted);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 560px) {
+    .studystrip-mark {
+      width: 24px;
+    }
+  }
+</style>

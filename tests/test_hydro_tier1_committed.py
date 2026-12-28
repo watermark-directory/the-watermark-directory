@@ -103,9 +103,10 @@ def test_committed_surcharge_respects_campus_routing(hydro_settings: Settings) -
     # The judged plant is an FM-1 receiver.
     am2 = next(s for s in result.surcharge if "American II" in s.plant)
     assert am2.forcemain == "FM-1"
-    # The routing decisions are recorded for audit: the FM split + the exclusion.
+    # The routing decisions are recorded for audit: the confirmed route, the exclusion, and the
+    # planned FM-2 named as not judged rather than silently dropped (#2090 follow-up).
     note = result.surcharge_note
-    assert "FM-1" in note and "FM-2" in note
+    assert "FM-1" in note and "FM-2 → City of Lima WWTP" in note and "planned" in note
     assert "Shawnee II" in note and "Excluded" in note
 
 

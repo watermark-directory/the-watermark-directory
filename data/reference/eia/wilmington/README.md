@@ -8,7 +8,7 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
 
 ## Known gaps & caveats
 
-- Onboarding seed — **review every value against a cited source before promotion** (`web/src/lib/sites.ts` `status`/`selectable`, parity-gated).
+- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`).
 
 ## Files
@@ -18,4 +18,4 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
 
 ## Regenerate
 
-`watermark onboard wilmington`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.). The `demand-pressure.yaml` is written by `watermark --site wilmington eia --write` (facility-gated — it needs `SiteProfile.facility`).
+`watermark onboard wilmington`  (or the per-connector commands, with the site selected: `watermark --site wilmington derive-low-flows`, `watermark --site wilmington nasa-power --write`, etc.). The `demand-pressure.yaml` is written by `watermark --site wilmington eia --write` (facility-gated — it needs `SiteProfile.facility`).

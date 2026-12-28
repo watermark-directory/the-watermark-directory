@@ -176,7 +176,8 @@ export default function DispersionMap({ src }: { src: string }): JSX.Element {
         <Map mapStyle="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json" />
       </DeckGL>
 
-      <div className="deck-controls">
+      <details open className="deck-controls">
+        <summary>Map layers</summary>
         {modeled.length > 1 && (
           <>
             <strong>Pollutant</strong>
@@ -214,7 +215,7 @@ export default function DispersionMap({ src }: { src: string }): JSX.Element {
             <input type="radio" name="basemap" checked={basemap === k} onChange={() => setBasemap(k)} /> {k}
           </label>
         ))}
-      </div>
+      </details>
 
       <div className="deck-probe" aria-live="polite">
         <span className="deck-probe-label">

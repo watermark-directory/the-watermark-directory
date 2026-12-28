@@ -30,10 +30,18 @@ import yaml
 
 from watermark.logging import get_logger
 from watermark.pipeline.corpus import relpath_in_scope
+from watermark.redacted_copies import MANIFEST_RELPATH as REDACTIONS_RELPATH
+from watermark.redacted_copies import Redaction, load_redactions
 from watermark.site import exhibits as exhibits_mod
-from watermark.site.feeds import DocumentCollectionItem, DocumentItem, RenderClass
+from watermark.site.feeds import (
+    DocumentCollectionItem,
+    DocumentItem,
+    DocumentRedaction,
+    RenderClass,
+)
 from watermark.sites import CorpusScopeArg
 from watermark.text_sidecars import in_sidecar_tree
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:  # vault imports this module lazily; a runtime import here would be circular
     from watermark.documents.pii_screen import PiiLedger
@@ -510,6 +518,7 @@ def export_documents(
     result = build_documents(
         documents_dir, exhibits=exhibits, mirror_base_url=mirror_base_url, allowlist=allowlist
     )
+    redactions = _redaction_index(allowlist.redactions if allowlist is not None else ())
     items: list[DocumentCollectionItem] = []
     for c in result.collections:
         entries = [
@@ -523,6 +532,7 @@ def export_documents(
                 published=e.published,
                 available=e.available,
                 download_url=e.download_url,
+                redaction=redactions.get(e.rel),
                 # duplicate_cluster / canonical_document_id / version / supersedes default here;
                 # apply_document_versions stamps them onto the clustered items afterward (#1590).
             )
@@ -537,6 +547,19 @@ def export_documents(
             )
         )
     return items
+
+
+def _redaction_index(redactions: Iterable[Redaction]) -> dict[str, DocumentRedaction]:
+    """``rel -> redaction`` for both halves of each pair, so either page can name the other."""
+    index: dict[str, DocumentRedaction] = {}
+    for r in redactions:
+        index[r.source] = DocumentRedaction(
+            role="original", counterpart=r.copy_rel, removed=r.removed, reason=r.reason
+        )
+        index[r.copy_rel] = DocumentRedaction(
+            role="copy", counterpart=r.source, removed=r.removed, reason=r.reason
+        )
+    return index
 
 
 @dataclass(frozen=True)
@@ -577,18 +600,21 @@ class PublishAllowlist:
       iff it falls inside a **cleared** boundary (``collections`` / ``globs`` / ``documents``,
       incl. the auto-included exhibits) and is not withheld.
 
-    Withhold **wins over everything** in both modes.
+    Withhold **wins over everything** in both modes. So does a **redaction**: a source with a
+    redacted copy (``data/site/redactions.yaml``) is refused with no withhold rule needed, whatever
+    its ledger entry says. The copy publishes in its place, once it is itself screened.
     """
 
     collections: frozenset[str] = frozenset()
     globs: tuple[str, ...] = ()
     documents: frozenset[str] = frozenset()  # cleared exact rels, incl. auto-included exhibits
     withhold: PublishScope = PublishScope()  # declarative opt-out; wins over everything
+    redactions: tuple[Redaction, ...] = ()  # each one's source is never public; its copy may be
     default_publish: bool = False
     screen: PiiLedger | None = None  # required for default_publish; None clears nothing
 
     def is_published(self, rel: str, sha256: str | None = None) -> bool:
-        if self.withhold.matches(rel):
+        if any(rel == r.source for r in self.redactions) or self.withhold.matches(rel):
             return False
         if self.default_publish:
             return self.screen is not None and self.screen.allows(rel, sha256)
@@ -639,6 +665,10 @@ def load_publish_allowlist(
     file means nothing is cleared **except** the exhibits — which are always allowed because
     they're already published downloads. A boundary is cleared by hand only after the C2
     redaction pass; a withhold rule then carves individual files back out.
+
+    The redactions manifest beside it is read here rather than by each caller, so no build can
+    apply the policy without it. Unlike the policy file it raises when malformed: a dropped entry
+    would publish the original.
     """
     collections: list[str] = []
     globs: list[str] = []
@@ -647,7 +677,7 @@ def load_publish_allowlist(
     default_publish = False
     if path.is_file():
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            data = safe_load(path.read_text(encoding="utf-8")) or {}
         except yaml.YAMLError as exc:
             log.warning(
                 "site.documents.bad_allowlist", path=str(path), error=str(exc).splitlines()[0]
@@ -687,6 +717,7 @@ def load_publish_allowlist(
         withhold=withhold,
         default_publish=default_publish,
         screen=screen,
+        redactions=tuple(load_redactions(path.with_name(Path(REDACTIONS_RELPATH).name))),
     )
 
 

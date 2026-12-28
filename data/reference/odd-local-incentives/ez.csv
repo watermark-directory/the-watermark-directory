@@ -1,0 +1,448 @@
+network_county,county_basis,zone_number,agreement_number,company_name,county,organization,school_district,agreement_date
+Allen,county,003,003-17-01,"003-17-01 Alpa, Inc.",Allen,City Of Lima,Shawnee Local SD,2017-08-17
+Allen,county,003,003-22-01,"Lima Capital Partners, LLC",Allen,City Of Lima,Perry Local SD,2022-03-10
+Allen,county,198,198-18-01,198-18-01 K+M Tire Inc.,Allen,City Of Delphos,Delphos City SD,2018-03-06
+Allen,county,198,198-19-02,Krendl Machine Company,Allen,City Of Delphos,Delphos City SD,2019-07-18
+Allen,county,198,198-22-01,"Lakeview Farms, LLC",Allen,City Of Delphos,Delphos City SD,2022-08-04
+Allen,county,198,198-23-01,"Rode's Meats, LLC",Allen,City Of Delphos,Delphos City SD,2023-05-08
+Allen,county,198,198-25-01,"Novus Foods, LLC",Allen,City Of Delphos,Delphos City School District,2025-10-01
+Allen,county,233,233-15-01,233-15-01 Nelson Packaging Company Inc.,Allen,American Township Et Al,Bath Local SD,2015-04-21
+Allen,county,233,233-15-02,"233-15-02 PCS Nitrogen, Inc.",Allen,American Township Et Al,Shawnee Local Schools & Apollo Career Center,2015-10-28
+Allen,county,233,233-16-01,233-16-01 The Procter & Gamble Manufacturing Company - Lima Plant,Allen,American Township Et Al,Bath Local SD,2016-08-04
+Allen,county,233,233-16-02,"233-16-02 T-L Sarno, LLC",Allen,American Township Et Al,Bath Local SD,2016-08-04
+Allen,county,233,233-17-01,"233-17-01 PCS Nitrogen, Inc.",Allen,American Township Et Al,Shawnee Local SD,2017-11-30
+Allen,county,233,233-19-01,"Rudolph Food Company, Inc.",Allen,American Township Et Al,Allen East SD,2019-06-06
+Allen,county,233,233-19-02,"Randall Bearing, Inc.",Allen,American Township Et Al,Shawnee Local SD,2019-09-23
+Allen,county,233,233-19-03,"Quality Welding and Fabrication, LLC",Allen,American Township Et Al,Elida Local SD,2019-10-15
+Allen,county,233,233-20-01,"Logoplaste Lima, LLC",Allen,American Township Et Al,Perry Local SD,2020-06-11
+Allen,county,233,233-20-02,"Jabez Holdings, LLC dba Whiteford Kenworth",Allen,American Township Et Al,Shawnee Local SD,2020-05-15
+Allen,county,233,233-20-03,"Beer Barrel, Inc.",Allen,American Township Et Al,Bath Local SD,2020-09-15
+Allen,county,233,233-20-04,"Perry proTECH, Inc.",Allen,American Township Et Al,Perry Local SD,2020-10-22
+Allen,county,233,233-22-01,PCS Nitrogen Ohio LP,Allen,American Township Et Al,Shawnee Local SD,2022-07-14
+Allen,county,233,233-22-01,PCS Nitrogen Ohio LP,Allen,N/A,Shawnee Local SD,2022-07-14
+Allen,county,233,233-22-02,Procter & Gamble Manufacturing Company,Allen,American Township Et Al,Bath Local SD,2022-05-10
+Allen,county,233,233-23-02,"Logoplaste Lima, LLC",Allen,American Township Et Al,Perry Local SD,2023-03-08
+Allen,county,233,233-24-01,PCS Nitrogen Ohio LP,Allen,American Township Et Al,Shawnee Local School District and the Apo11o Career Center Joint Vocational School District,2024-12-24
+Allen,county,233,233-26-01,"Murfin, Inc.",Allen,American Township Et Al,N/A,2026-01-08
+Allen,county,281,281-15-01,Diamond Manufacturing of Bluffton,Allen,Village Of Bluffton,Bluffton Exempted Village Schools and Apollo Career Center,2015-09-24
+Allen,county,281,281-23-01,Diamond Manufacturing of Bluffton,Allen,Village Of Bluffton,Bluffton Exempted Village School District and APOLLO Career Center Joint Vocational District,2023-08-14
+Athens,county,062,062-19-01,Stewart-Macdonald Manufacturing Co.,Athens,City Of Athens Et Al,Athens City SD,2019-01-08
+Athens,county,062,062-20-01,Quickloadz,Athens,City Of Athens Et Al,Athens City SD,2020-04-21
+Athens,county,062,062-24-01,Lostro Ventures LLC,Athens,City Of Athens Et Al,"Athens City School Board of Education, Tri-County Career Center",2024-05-14
+Auglaize,county,054,054-17-01,"Grand Lake Health Facilities, LLC",Auglaize,City Of St. Marys,St. Marys City SD,2017-09-21
+Auglaize,county,186,186-17-01,"The Dannon Company, Inc.",Auglaize,Village Of Minster Et Al,Minister Local Schools,2017-07-27
+Auglaize,county,186,186-25-01,"KARD WELDING REAL ESTATE, LLC",Auglaize,Village Of Minster Et Al,Minster Local Schools,2025-09-04
+Auglaize,county,186,186-25-02,"Danone US, LLC",Auglaize,Village Of Minster Et Al,Minster Local Schools,2025-10-14
+Auglaize,county,186,186-25-03,"Fabcor, Inc.",Auglaize,Village Of Minster Et Al,N/A,2025-12-18
+Butler,county,008,008-12-01,Pilot Chemical Company of Ohio Inc.,Butler,City Of Middletown,N/A,2012-06-20
+Butler,county,008,008-15-100,"NTE Ohio, LLC",Butler,City Of Middletown,Middletown City SD & Butler Tech Career Center,2015-05-15
+Butler,county,008,008-18-01,"Opus Development Company, LLC",Butler,City Of Middletown,Middletown City SD & Butler Tech Career Center,2018-01-17
+Butler,county,008,008-18-02,"Made Industrial Park, LLC, et al",Butler,City Of Middletown,Middletown City SD & Butler Tech Career Center,2018-08-29
+Butler,county,008,008-20-01,AK Steel Research,Butler,City Of Middletown,Middletown City SD & Butler Tech Career Center,2018-08-29
+Butler,county,008,008-22-01,Knust Properties LLC,Butler,City Of Middletown,Middletown City SD,2022-03-15
+Butler,county,008,008-22-02,Phoenix Metals,Butler,City Of Middletown,Middletown City School District,2022-02-18
+Butler,county,016,016-07-02,NETUREN AMERICA CORPORATION,Butler,City Of Hamilton,N/A,2007-10-22
+Butler,county,016,016-19-01,80 Acres Urban Agriculture (319 S. Second St),Butler,City Of Hamilton,Hamilton City SD,2018-11-14
+Butler,county,016,016-19-02,80 Acres Urban Agriculture (Hamilton Enterprise Park),Butler,City Of Hamilton,Hamilton City SD,2018-11-14
+Butler,county,016,016-19-03,NP Hamilton Industrial LLC,Butler,City Of Hamilton,Hamilton City SD,2018-08-10
+Butler,county,016,016-19-04,"JWF Technologies, LLC",Butler,City Of Hamilton,Hamilton City SD,2018-07-09
+Butler,county,016,016-20-02,Saica Pack US LLC,Butler,City Of Hamilton,Hamilton City SD,2020-09-28
+Butler,county,016,016-22-01,"850 Associates, LLC",Butler,City Of Hamilton,Hamilton City SD,2022-10-27
+Butler,county,016,016-23-01,TLP 2921 McBride LLC,Butler,City Of Hamilton,Hamilton City School District,2023-08-18
+Butler,county,168,168-09-01,General Electric Company Inc. Aviation Division & FSP Union Centre LLC formerly Duke Construction LP,Butler,City Of Fairfield (2) Et Al,N/A,2009-06-08
+Butler,county,168,168-18-01,Brants Vision - Queen-City Harley Davidson,Butler,City Of Fairfield (2) Et Al,Lakota SD,2021-02-08
+Butler,county,168,168-18-01,"Kemba Credit Union, Inc.",Butler,City Of Fairfield (2) Et Al,Lakota SD,2018-10-09
+Butler,county,168,168-22-01,"Midwest Filtration, LLC",Butler,City Of Fairfield (2) Et Al,Princeton City SD,2022-02-28
+Butler,county,168,168-23-01,"Republic Wire, Inc",Butler,City Of Fairfield (2) Et Al,Lakota Local School District,2023-07-03
+Butler,county,264,264-17-01,"Jeff Couch's Campers, LLC and JADDS2, LLC",Butler,Reily Township Et Al,Edgewood Local SD,2017-10-23
+Butler,county,264,264-20-01,"Carvana, LLC",Butler,Reily Township Et Al,Edgewood Local SD,2020-05-11
+Butler,county,264,264-21-01,"Magnode, LLC",Butler,Reily Township Et Al,Edgewood Local SD,2021-08-02
+Champaign,county,246,246-19-01,Urbana Hotel LLC,Champaign,City Of Urbana,Urbana City SD,2019-03-05
+Champaign,county,246,246-22-01,Aldi Inc.,Champaign,City Of Urbana,Urbana City SD,2022-10-04
+Clark,county,046,046-13-01,NATIONAL TRAIL PARKS AND RECREATION DISTRICT,Clark,City Of Springfield,N/A,2013-08-21
+Clark,county,046,046-17-01,Torpe America Corporation,Clark,City Of Springfield,Sprinfield City Schools,2017-05-16
+Clark,county,046,046-18-01,"New Method Packaging, LLC",Clark,City Of Springfield,Sprinfield City Schools,2018-03-16
+Clark,county,046,046-19-01,"East College Professionals, LLC",Clark,City Of Springfield,Sprinfield City Schools,2018-03-16
+Clark,county,046,046-19-02,"Sommer Enterprises, LLC",Clark,City Of Springfield,Springfield City Schools,2019-11-22
+Clark,county,046,046-21-001,"Gabriel Brothers, Inc.",Clark,City Of Springfield,Clark-Shawnee LSD,2021-10-29
+Clark,county,046,046-24-001,CMH01 Holdings Inc.,Clark,City Of Springfield,Clark-Shawnee Local School District,2024-12-17
+Clark,county,046,046-25-01,Topre America Corporation,Clark,City Of Springfield,District,2025-02-13
+Clark,county,194,194-18-01,Speedway LLC,Clark,Springfield Township Et Al,Greenon Local SD,2018-10-24
+Clark,county,297,297-24-01,Springfield Hospitality LLC,Clark,City Of Sylvania Et Al,Northeastern Local School District,2024-05-28
+Clark,county,344,344-12-01,"Yamada North America, Inc.",Clark,Village Of South Charleston,N/A,2012-01-06
+Clark,county,344,344-15-01,"YAMADA NORTH AMERICA, INC.",Clark,Village Of South Charleston,Southeastern Local Schools,2015-06-03
+Clark,county,408,408-17-01,"Fabmetals, Inc.",Clark,City Of New Carlisle,Tecumseh Local SD,2017-12-19
+Clinton,county,074,074-17-01,Allen Company,Clinton,Village Of Blanchester,Blanchester Local SD & Great Oaks Vocational SD,2016-12-21
+Clinton,county,391,391-17-01,"OHI Greenhouse, LLC",Clinton,City Of Wilmington,Wilmington City SD,2017-03-02
+Clinton,county,391,391-22-01,"Polaris Industries, Inc.",Clinton,City Of Wilmington,Wilmington City SD,2022-01-21
+Clinton,county,398,398-15-01,"Alkermes, Inc.",Clinton,Union Township,Wilmington City Schools and Great Oaks Schools,2015-02-09
+Clinton,county,398,398-17-01,"Alkermes, Inc.",Clinton,Union Township,Wilmington City Schools and Great Oaks Schools,2017-05-24
+Coshocton,county,041,041-13-01,"McWane, Inc. obo McWane Poles",Coshocton,City Of Coshocton,N/A,2013-02-07
+Coshocton,county,041,041-20-001,MFM Building Products,Coshocton,City Of Coshocton,Coshocton City SD,2020-12-30
+Coshocton,county,041,041-24-001,MFM Building Products Corp. and MFM Real Properties LLC,Coshocton,City Of Coshocton,RIVER VIEW LOCAL SCHOOL DISTRICT,2024-06-24
+Cuyahoga,county,024,024-15-01,"OW Holdings, LLC",Cuyahoga,City Of Cleveland,Cleveland  Metropolitan SD,2015-07-21
+Cuyahoga,county,024,024-17-01,"2101 Superior Owner, LLC",Cuyahoga,City Of Cleveland,Cleveland City SD,2017-04-10
+Cuyahoga,county,024,024-17-02,Chester Ave Hotel LLC,Cuyahoga,City Of Cleveland,Cleveland City SD,2017-10-11
+Cuyahoga,county,024,024-18-01,"Northeast Ohio Neighborhood Health Services, Inc.",Cuyahoga,City Of Cleveland,Cleveland City SD,2017-12-22
+Cuyahoga,county,024,024-18-02,"Dave's Midtown Partners, LLC",Cuyahoga,City Of Cleveland,Cleveland City SD,2018-11-01
+Cuyahoga,county,024,024-19-03,"Bear Diversified Properties, LLC",Cuyahoga,City Of Cleveland,Cleveland City SD,2019-05-29
+Cuyahoga,county,024,024-19-04,"18901 Euclid Avenue, LLC",Cuyahoga,City Of Cleveland,Cleveland City SD,2019-11-01
+Cuyahoga,county,024,024-24-01,Erieview Tower LLC,Cuyahoga,City Of Cleveland,Cleveland Metropolitan School District,2024-11-07
+Cuyahoga,county,024,024-24-02,Erieview Tower Residential LLC,Cuyahoga,City Of Cleveland,Cleveland Metropolitan School District,2024-11-07
+Cuyahoga,county,024,024-24-03,Erieview Galleria LLC,Cuyahoga,City Of Cleveland,Cleveland Metropolitan School District,2024-11-07
+Cuyahoga,county,310,310-17-01,"Charter Manufacturing Company, Inc.",Cuyahoga,Village Of Cuyahoga Heights Et,Cuyahoga Heights Local SD,2017-01-27
+Cuyahoga,county,310,310-22-01,"Charter Manufacturing Company, Inc.",Cuyahoga,Village Of Cuyahoga Heights Et,Cuyahoga Heights Local School District and Cuyahoga Valley Career Center,2022-08-24
+Defiance,county,060,060-11-01,CGB Co.,Defiance,City Of Defiance Et Al,N/A,2011-11-07
+Defiance,county,060,060-13-01,"Hillandale Farms Ohio, LLC",Defiance,City Of Defiance Et Al,N/A,2013-08-29
+Defiance,county,060,060-17-01,"Gordon Creek Granite, LLC",Defiance,City Of Defiance Et Al,Hicksville Exempted SD,2017-01-11
+Defiance,county,060,060-18-01,"Defiance Metal Products, Inc.",Defiance,City Of Defiance Et Al,Northeastern Local SD,2018-08-20
+Defiance,county,060,060-18-02,"Adroit Thinking, Inc",Defiance,City Of Defiance Et Al,Hicksville Exempted Village Schools,2018-07-10
+Defiance,county,060,060-18-03,"Fort Winchester Investment Partners, LLC & Decked, LLC",Defiance,City Of Defiance Et Al,Northeastern Local SD,2018-09-21
+Defiance,county,060,060-19-01,Johns Manville Corporation,Defiance,City Of Defiance Et Al,Northeastern Local SD,2019-01-07
+Defiance,county,060,060-20-01,"Hillandale Farms Ohio, LLC",Defiance,City Of Defiance Et Al,Hicksville Exempted Village School District,2019-01-07
+Defiance,county,060,060-21-01,EnviroKure Ohio LLC,Defiance,City Of Defiance Et Al,Hicksville Exempted Village School District,2021-07-06
+Defiance,county,060,060-21-02,"Keller Development Group, LLC",Defiance,City Of Defiance Et Al,Northeastern Local SD,2021-11-15
+Defiance,county,060,060-21-02,"Keller Development Group, LLC",Defiance,N/A,Northeastern Local SD,2021-11-15
+Defiance,county,060,060-22-01,"Vancrest of Hicksville, LLC",Defiance,City Of Defiance Et Al,Hicksville Exempted Village SD,2022-02-07
+Defiance,county,060,060-23-01,"Fort Winchester Investment Partners, LLC & DECKED, LLC",Defiance,City Of Defiance Et Al,Northeastern Local SD,2023-02-23
+Defiance,county,060,060-23-02,APT Manufacturing Solutions,Defiance,City Of Defiance Et Al,Hicksville Exempted Schools and Four County Career Center School Districts,2023-09-07
+Defiance,county,060,060-23-03,"Arps Dairy, LLC",Defiance,City Of Defiance Et Al,Tinora and Four County Career Center School Districts,2023-09-07
+Defiance,county,060,060-24-01,"Fort Winchester Investment, LLC",Defiance,City Of Defiance Et Al,Northeastern Local School District and the Four County Career Center School District,2024-09-30
+Defiance,county,060,060-24-01,NEMCO Food Equipment,Defiance,City Of Defiance Et Al,Hicksville Exempted Village School District and Four County Career Centers,2024-01-11
+Defiance,county,060,060-26-01,"First Quality Tissue Midwest, LLC",Defiance,City Of Defiance Et Al,Central Local SD/Four County Career Center,2026-03-02
+Erie,county,109,109-22-01,"Sunsport Properties, LLC & Buckeye Sports Center, Inc.",Erie,City Of Huron,Huron City SD,2022-04-06
+Erie,county,142,142-21-01,Construction Equipment and Supply Ltd.,Erie,Ballville Township Et Al,Sandusky City Schools,2021-02-23
+Erie,county,142,142-21-01,Construction Equipment and Supply Ltd.,Erie,Sandusky,Sandusky City Schools,2021-02-23
+Erie,county,164,164-18-01,CertainTeed Corporation,Erie,Margaretta Township Et Al,Edison Local SD,2018-03-08
+Erie,county,164,164-18-02,"Strategic Weapons & Tactical Training, LLC",Erie,Margaretta Township Et Al,Perkins Local SD,2018-09-19
+Erie,county,164,164-20-01,Firelands Regional Medical Center,Erie,Margaretta Township Et Al,Perkins Local SD,2020-05-06
+Erie,county,164,164-20-02,Akzo Nobel Coatings Inc.,Erie,Margaretta Township Et Al,Huron City SD,2020-05-20
+Erie,county,407,407-14-01,S&S Realty Ltd,Erie,Sandusky,Sandusky City Schools,2014-10-20
+Erie,county,407,407-17-01,"Chris Andrews, LLC",Erie,Sandusky,Sandusky City Schools,2017-01-30
+Erie,county,407,407-18-01,"Gundlach Sheet Metal Works, Inc.",Erie,Sandusky,Sandusky City Schools,2018-05-09
+Erie,county,407,407-19-01,"S & S Realty, LTD",Erie,Sandusky,Sandusky City Schools,2018-12-13
+Erie,county,407,407-19-02,"300 Water Street Properties, LTD",Erie,Sandusky,Sandusky City Schools,2018-12-31
+Erie,county,407,407-19-03,"Resort School, LLC",Erie,Sandusky,Sandusky City Schools,2019-02-05
+Erie,county,407,407-19-05,"Huntley Building, LLC",Erie,Sandusky,Sandusky City Schools,2019-03-13
+Erie,county,407,407-19-05,Renaissance Too LLC (125 E. Water St.),Erie,Sandusky,Sandusky City Schools,2019-03-13
+Erie,county,407,407-19-06,"Market Street Collective, LLC",Erie,Sandusky,Sandusky City Schools,2019-12-18
+Erie,county,407,407-19-06,Renaissance Too LLC (131 E. Water St.),Erie,Sandusky,Sandusky City Schools,2019-07-11
+Erie,county,407,407-19-07,"Bay Boat Storage, Ltd.",Erie,Sandusky,Sandusky City Schools,2019-12-16
+Erie,county,407,407-20-01,Feick Building LLC,Erie,Sandusky,Sandusky City Schools,2020-04-22
+Erie,county,407,407-20-02,"Name One Yellowstone, LLC",Erie,Sandusky,Sandusky City Schools,2020-10-14
+Erie,county,407,407-21-01,Everwild Spirits LLC,Erie,Sandusky,Sandusky City Schools,2020-10-14
+Erie,county,407,407-21-03,"RDMJD, LLC",Erie,Sandusky,Sandusky City Schools,2021-04-07
+Erie,county,407,407-22-01,Aldreidge Restoration LLC,Erie,Sandusky,Sandusky City SD,2022-12-01
+Erie,county,407,407-23-01,Firelands Federal Credit Union,Erie,Sandusky,Sandusky City SD,2023-06-06
+Erie,county,407,407-25-01,"Toft Dairy, Inc",Erie,Sandusky,Sandusky City Schools,2025-05-05
+Erie,county,407,407-26-01,"Lewco Inc. & Lane Street Realty, Ltd.",Erie,Sandusky,Sandusky City SD,2026-01-05
+Fairfield,county,232,232-19-01,Blue Label Packaging Company,Fairfield,City Of Lancaster Et Al,Lancaster City Schools,2019-03-12
+Fairfield,county,232,232-26-01,"Vantage Data Centers Management Company, LLC",Fairfield,City Of Lancaster Et Al,Walnut Township Local SD/Eastland-Fairfield Career & Tech School,2026-04-06
+Franklin,county,023,023-09-03,"Boehringer Ingleheim Roxane, Inc.",Franklin,City Of Columbus,N/A,2009-11-13
+Franklin,county,023,023-13-03,"Allied Mineral Products, Inc.",Franklin,City Of Columbus,N/A,2013-07-15
+Franklin,county,023,023-13-04,Columbus Equipment Company,Franklin,City Of Columbus,N/A,2013-08-12
+Franklin,county,023,023-13-06,Cloverleaf Cold Storage Co. & CCS Realty Co.,Franklin,City Of Columbus,N/A,2013-09-18
+Franklin,county,023,023-14-01,"JAI GURU, LLC",Franklin,City Of Columbus,N/A,2014-06-01
+Franklin,county,023,023-15-101,"Coulter Ventures, LLC dba Rogue Fitness",Franklin,City Of Columbus,Columbus Public Schools,2015-09-02
+Franklin,county,023,023-15-102,AirSide Two LLC,Franklin,City Of Columbus,Gahanna-Jefferson Board of Education and Eastland-Fairfield Career & Technical Schoosl Board of Education,2015-10-08
+Franklin,county,023,023-16-01,"Sonoco Metal Packaging, LLC",Franklin,City Of Columbus,Hilliard City SD &Tolles Career Center,2016-07-21
+Franklin,county,023,023-16-02,"Hubbard Park Place, LLC",Franklin,City Of Columbus,Columbus City Schools,2016-07-27
+Franklin,county,023,023-16-03,"The Brunner Building, LLC",Franklin,City Of Columbus,Columbus City Schools,2016-07-27
+Franklin,county,023,023-17-01,AirSide Three LLC,Franklin,City Of Columbus,Gahanna-Jefferson Public Schools,2017-02-27
+Franklin,county,023,023-17-02,"JBG Enterprises, LLC",Franklin,City Of Columbus,Columbus City Schools,2017-02-15
+Franklin,county,023,023-17-03,"711, LLC and Wood G.P., Ltd.",Franklin,City Of Columbus,Columbus City Schools,2017-03-13
+Franklin,county,023,023-17-05,"The Gravity Project, LLC",Franklin,City Of Columbus,Columbus City Schools,2017-05-31
+Franklin,county,023,023-17-06,"Jana Holdings, LLC",Franklin,City Of Columbus,Columbus City Schools,2017-05-17
+Franklin,county,023,023-17-07,The Huntington National Bank,Franklin,City Of Columbus,Columbus City Schools,2017-07-24
+Franklin,county,023,023-17-08,"United Parcel Service, Inc.",Franklin,City Of Columbus,Columbus City Schools,2017-05-31
+Franklin,county,023,023-17-09,"1201 Dublin Road, LLC, The Zimmerman Companies, Versa LLC",Franklin,City Of Columbus,Columbus City Schools,2017-10-04
+Franklin,county,023,023-17-10,6380 Adelaide Court LLC,Franklin,City Of Columbus,Columbus City Schools,2017-09-27
+Franklin,county,023,023-17-11,"F. I. Industries, Inc, & Franklin International, Inc.",Franklin,City Of Columbus,Columbus City Schools,2017-09-29
+Franklin,county,023,023-17-12,"900 Short North, LLC",Franklin,City Of Columbus,Columbus City Schools,2017-09-27
+Franklin,county,023,023-17-13,"800 N. High Investment, LLC",Franklin,City Of Columbus,Columbus City Schools,2017-12-07
+Franklin,county,023,023-18-01,Pizzuti GM Holdings LLC and Pizzuti GM LLC,Franklin,City Of Columbus,Columbus City Schools,2018-01-10
+Franklin,county,023,023-18-03,"Lykens Companies LLC and 1086 N. Fourth St. LS, LLC",Franklin,City Of Columbus,Columbus City Schools,2018-03-02
+Franklin,county,023,023-18-04,"Bertec, LLC and Bertec Corp.",Franklin,City Of Columbus,Columbus City Schools,2018-04-26
+Franklin,county,023,023-19-01,"Columbus Industrial Owner I, LLC",Franklin,City Of Columbus,Hilliard City Schools,2018-08-13
+Franklin,county,023,023-19-02,"Rupert Holdings, LTD and Distinctive Surfaces, LLC",Franklin,City Of Columbus,Gahanna-Jefferson SD,2018-08-17
+Franklin,county,023,023-19-03,"CoverMyMeds LLC, McKesson Corporation, MK 1 Property Company LLC, & MK 2 Property Company LLC",Franklin,City Of Columbus,Columbus City Schools,2019-02-08
+Franklin,county,023,023-19-04,"Fortuity Holding and Fortuity Calling, LLC",Franklin,City Of Columbus,Columbus City Schools,2019-02-04
+Franklin,county,023,023-19-05,Ohio Power Company,Franklin,City Of Columbus,Columbus City Schools,2018-12-03
+Franklin,county,023,023-19-06,Abbott Laboratories,Franklin,City Of Columbus,Columbus City Schools,2019-06-19
+Franklin,county,023,023-19-07,The Merchant Columbus LLC and Olde Towne East Main 1223 LLC,Franklin,City Of Columbus,Columbus City Schools,2019-08-23
+Franklin,county,023,023-19-10,Pinchal & Company LLC,Franklin,City Of Columbus,Columbus City Schools,2019-09-12
+Franklin,county,023,023-19-12,"MI-Columbus Owner, LLC",Franklin,City Of Columbus,Columbus City Schools,2019-10-31
+Franklin,county,023,023-19-13,Airside Five LLC,Franklin,City Of Columbus,Gahanna,2019-10-31
+Franklin,county,023,023-19-14,"The Hub XO, LLC I",Franklin,City Of Columbus,Columbus City Schools,2019-12-03
+Franklin,county,023,023-19-15,"The Hub XO, LLC II",Franklin,City Of Columbus,Columbus City Schools,2019-12-03
+Franklin,county,023,023-19-16,"The Hub XO, LLC III",Franklin,City Of Columbus,Columbus City Schools,2019-12-03
+Franklin,county,023,023-19-17,"The Hub XO, LLC VI",Franklin,City Of Columbus,Columbus City Schools,2019-12-03
+Franklin,county,023,023-19-18,"Cloverleaf Cold Storage Co., LLC",Franklin,City Of Columbus,Columbus City Schools,2019-12-03
+Franklin,county,023,023-19-19,"Calgon Carbon Corporation, CCC Columbus LLC, & BSC Columbus LLC",Franklin,City Of Columbus,Columbus City Schools,2019-12-03
+Franklin,county,023,023-20-02,RM Biltrite LLC,Franklin,City Of Columbus,Columbus City Schools,2020-01-30
+Franklin,county,023,023-20-03,Research Alloys Company and Hildreth Properties,Franklin,City Of Columbus,Columbus City Schools,2020-03-17
+Franklin,county,023,023-20-04,"810 Grandview Crossing Office I, LLC",Franklin,City Of Columbus,Columbus City Schools,2020-04-24
+Franklin,county,023,023-20-06,"London Groveport STS, LLC",Franklin,City Of Columbus,Columbus City Schools,2020-11-10
+Franklin,county,023,023-20-07,"LGW STS, LLC",Franklin,City Of Columbus,Columbus City Schools,2020-11-10
+Franklin,county,023,023-20-08,"The Gravity Project 2, LLC",Franklin,City Of Columbus,Columbus City Schools,2020-11-10
+Franklin,county,023,023-20-09,Pinchal & Company II,Franklin,City Of Columbus,Columbus City School District,2020-11-20
+Franklin,county,023,023-20-11,"Revolucion Holding, Inc. dba Condado Tacos and Westerville Taco Real Estate LLC",Franklin,City Of Columbus,Columbus City School District,2020-02-28
+Franklin,county,023,023-20-11,"Revolucion Holding, Inc. dba Condado Tacos and Westerville Taco Real Estate LLC",Franklin,N/A,Columbus City School District,2020-02-28
+Franklin,county,023,023-21-02,BND Properties IV & BNB Rentals dba Vandalia Rentals,Franklin,City Of Columbus,Columbus City Schools,2021-06-23
+Franklin,county,023,023-21-03,"Midwest Industrial Agler Road Owner, LLC",Franklin,City Of Columbus,Columbus City Schools,2021-06-23
+Franklin,county,023,023-21-04,"Andelyn Biosciences, Inc. and Nationwide Children's Hospital",Franklin,City Of Columbus,Columbus City Schools,2021-03-05
+Franklin,county,023,023-21-05,"1489 Rohr Holding, LLC",Franklin,City Of Columbus,Columbus City Schools,2020-12-23
+Franklin,county,023,023-21-06,"Taikisha USA, Inc. & Minerva Ridge II LLC",Franklin,City Of Columbus,Columbus City Schools,2020-12-23
+Franklin,county,023,023-21-07,HQ Office I LLC,Franklin,City Of Columbus,Columbus City Schools,2020-12-23
+Franklin,county,023,023-21-08,"Settle Muter Electric, Ltd. & 711 Claycraft LLC",Franklin,City Of Columbus,Columbus City Schools,2020-12-23
+Franklin,county,023,023-21-09,"Marble Cliff Canyon, LLC",Franklin,City Of Columbus,Hilliard City Schools,2021-08-12
+Franklin,county,023,023-21-10,"Aris Shook Road, LLC",Franklin,City Of Columbus,Columbus City Schools,2021-08-30
+Franklin,county,023,023-21-11,Marzetti Manufacturing Company,Franklin,City Of Columbus,Columbus City Schools,2021-04-22
+Franklin,county,023,023-21-12,"Franklin International ,Inc.",Franklin,City Of Columbus,Columbus City School District,2021-09-09
+Franklin,county,023,023-21-13,Wilson Twin Creek Partners LLC,Franklin,City Of Columbus,Hilliard City Schools,2021-11-23
+Franklin,county,023,023-22-01,"Buckeye XO, LLC 1A",Franklin,City Of Columbus,Hilliard City SD,2022-01-06
+Franklin,county,023,023-22-02,"Buckeye XO, LLC 1B",Franklin,City Of Columbus,Hilliard City SD,2022-01-06
+Franklin,county,023,023-22-03,"Buckeye XO, LLC 1C",Franklin,City Of Columbus,Hilliard City SD,2022-01-06
+Franklin,county,023,023-22-04,"Buckeye XO, LLC 1D",Franklin,City Of Columbus,Hilliard City SD,2022-01-06
+Franklin,county,023,023-22-05,"Buckeye XO, LLC 2A",Franklin,City Of Columbus,N/A,2022-01-06
+Franklin,county,023,023-22-06,"Buckeye XO, LLC 2B",Franklin,City Of Columbus,Hilliard City SD,2022-01-06
+Franklin,county,023,023-22-07,"Buckeye XO, LLC 2C",Franklin,City Of Columbus,Hilliard City SD,2022-01-06
+Franklin,county,023,023-22-08,"Buckeye XO, LLC 2D",Franklin,City Of Columbus,Hilliard City SD,2022-01-06
+Franklin,county,023,023-22-09,"Simpson Manufacturing Co., Inc. dba Simpson Strong-Tie Company Inc. EZA",Franklin,City Of Columbus,Hilliard City SD,2022-06-27
+Franklin,county,023,023-22-10,"COI Alkire Industrial, LLC Building #1",Franklin,City Of Columbus,South-Western City SD,2022-06-17
+Franklin,county,023,023-22-11,"COI Alkire Industrial, LLC Building #2",Franklin,City Of Columbus,South-Western City SD,2022-06-17
+Franklin,county,023,023-22-12,"West 70 Logistics Land, LLC Bldg #1",Franklin,City Of Columbus,South-Western City SD,2022-07-13
+Franklin,county,023,023-22-13,"West 70 Logistics Land, LLC Bldg #2",Franklin,City Of Columbus,South-Western City SD,2022-07-13
+Franklin,county,023,023-22-14,"West 70 Logistics Land, LLC Bldg #3",Franklin,City Of Columbus,Columbus City SD & South-Western City SD,2022-07-13
+Franklin,county,023,023-22-15,"West 70 Logistics Land, LLC Bldg #4",Franklin,City Of Columbus,Columbus City SD & South-Western City SD,2022-07-13
+Franklin,county,023,023-22-16,"West 70 Logistics Land, LLC Bldg #5",Franklin,City Of Columbus,Columbus City SD & South-Western City SD,2022-07-13
+Franklin,county,023,023-22-17,"Patton Ohio Investment LLC & Patton Warehousing, LLC",Franklin,City Of Columbus,South-Western City SD,2022-08-19
+Franklin,county,023,023-22-18,Pinchal & Company LLC 4,Franklin,City Of Columbus,Columbus City SD,2022-08-15
+Franklin,county,023,023-22-19,"6920 SCHIESER FARMS, LLC",Franklin,City Of Columbus,Columbus City SD,2022-08-15
+Franklin,county,023,023-22-20,"6780 Schieser Farms, LLC",Franklin,City Of Columbus,Columbus City SD,2022-08-15
+Franklin,county,023,023-22-21,Pinchal & Company LLC 7,Franklin,City Of Columbus,Columbus City SD,2022-08-15
+Franklin,county,023,023-22-22,"Tucker Bear Capital, LLC & America's Floor Source, LLC",Franklin,City Of Columbus,Columbus City SD & Gahanna Jefferson City SD,2022-08-19
+Franklin,county,023,023-22-27,"Lululemon USA, Inc.",Franklin,City Of Columbus,Columbus City SD,2022-03-28
+Franklin,county,393,023-22-28,"Cologix US, Inc. & Cologix Services Company, LLC",Franklin,Columbus - North,N/A,2022-11-22
+Franklin,county,023,023-23-01,"Broughton Investment, LLC & Xtreme Express, LLC",Franklin,City Of Columbus,Columbus City SD,2023-01-04
+Franklin,county,023,023-23-02,"Alum Creek One, LLC dba Fed One Dublin LLC & Specialized Bicycle Components, Inc.",Franklin,City Of Columbus,Groveport Madison SD,2022-05-04
+Franklin,county,023,023-23-03,"CCBCC Operations, LLC",Franklin,City Of Columbus,Columbus City School District,2023-08-29
+Franklin,county,023,023-23-04,"Trident Broad Development, LLC",Franklin,City Of Columbus,Gahanna-Jefferson City School District and Eastland-Fairfield Joint Vocational School District,2023-09-05
+Franklin,county,023,023-23-05,"Stelzer Industrial, LLC",Franklin,City Of Columbus,Columbus City School District,2023-09-19
+Franklin,county,023,023-23-06,BGO Charter Street Storage Owner LLC,Franklin,City Of Columbus,Hilliard Local School District,2023-10-30
+Franklin,county,023,023-23-07,"AH Columbus, LLC",Franklin,City Of Columbus,Gahanna-Jefferson City School District and Eastland-Fairfield Career & Technical Schools District,2023-06-09
+Franklin,county,023,023-24-01,"G&J Pepsi-Cola Bottlers, Inc.",Franklin,City Of Columbus,Columbus City School District,2024-01-24
+Franklin,county,023,023-24-02,"71 Development, LLC (BLDG 1)",Franklin,City Of Columbus,Columbus City School District,2024-10-21
+Franklin,county,023,023-24-02,"71 Development, LLC (BLDG 1)",Franklin,N/A,Columbus City School District,2024-10-21
+Franklin,county,023,023-24-03,"71 Development, LLC (BLDG 2)",Franklin,City Of Columbus,Columbus City Schools,2024-10-21
+Franklin,county,023,023-24-03,"71 Development, LLC (BLDG 2)",Franklin,N/A,Columbus City Schools,2024-10-21
+Franklin,county,023,023-25-01,"FlightSafety International, Inc. & FlightSafety Textron Aviation Training LLC",Franklin,City Of Columbus,Columbus City School District,2025-03-24
+Franklin,county,023,023-25-02,"Jetway Flex, LLC",Franklin,City Of Columbus,Columbus City School District,2025-05-30
+Franklin,county,023,023-25-03,Jim Pattison Developments (U.S.) Inc.,Franklin,City Of Columbus,Columbus City School District,2025-05-19
+Franklin,county,023,023-25-04,"Coulter Enterprises, LLC & Coulter Properties II LLC",Franklin,City Of Columbus,Columbus City SD,2025-07-21
+Franklin,county,023,023-25-05,Pizzuti Stelzer LLC,Franklin,City Of Columbus,N/A,2025-10-23
+Franklin,county,023,023-25-06,"AAVII, LLC",Franklin,City Of Columbus,N/A,2025-07-21
+Franklin,county,392,392-22-01,"Canal Winchester Owner, LLC",Franklin,Columbus - Southeast,Columbus City SD,2022-07-25
+Franklin,county,392,392-24-01,HUB Investment I LLC,Franklin,Columbus - Southeast,Columbus City School District,2024-04-29
+Franklin,county,393,393-13-01,SEA Ltd.,Franklin,Columbus - North,N/A,2013-05-02
+Franklin,county,393,393-13-08,"Plaza Core Hotel, LLC",Franklin,Columbus - North,N/A,2013-08-12
+Greene,county,128,128-14-01,Bob Evans Farms Inc.,Greene,Village Of Jamestown Et Al,N/A,2014-05-01
+Greene,county,128,128-15-01,"Twist, Inc.",Greene,Village Of Jamestown Et Al,Greeneview Local School District,2015-06-18
+Greene,county,136,136-18-01,"CIL Isotope Separations, LLC",Greene,City Of Xenia,Xenia Community SD,2018-08-28
+Licking,county,090,090-20-01,Packaging Corporation of America,Licking,City Of Newark,Newark City Schools,2020-08-18
+Licking,county,090,090-23-01,Heath Newark Licking County Port Authority,Licking,City Of Newark,N/A,2023-08-24
+Licking,county,091,091-16-01,"MPW Industrial Services, Inc. & The Black Family LP",Licking,Union Township Et Al,Lakewood Local Schools,2016-03-07
+Licking,county,091,091-16-02,"AEP Ohio Transmission Company, LLC",Licking,Union Township Et Al,Licking Heights Local SD & Southwest Licking Local SD,2016-11-07
+Licking,county,091,091-21-01,MPW Manufacturing Services,Licking,Union Township Et Al,Lakewood School District,2021-09-16
+Lucas,county,022,022-23-01,"Secor Senior Lofts II, LLC",Lucas,City Of Toledo,Washington Local SD,2023-01-13
+Lucas,county,296,296-17-01,"Oregon Lodgings TPS, LLC",Lucas,City Of Oregon Et Al,Oregon City SD,2017-04-24
+Lucas,county,296,296-18-01,Oregon Clean Energy 2,Lucas,City Of Oregon Et Al,Oregon City SD,2017-05-08
+Lucas,county,296,296-18-02,"5434 Navarre Avenue, LLC",Lucas,City Of Oregon Et Al,Oregon City SD,2018-10-09
+Lucas,county,297,297-15-01,The Andersons,Lucas,City Of Sylvania Et Al,Anthony Wayne Local SD,2015-03-05
+Lucas,county,297,297-17-01,Senator International LLC,Lucas,City Of Maumee,Anthony Wayne Local SD,2017-12-13
+Lucas,county,297,297-17-01,Senator International LLC,Lucas,City Of Sylvania Et Al,Anthony Wayne Local SD,2017-12-13
+Lucas,county,297,297-19-01,"Kripke Enterprises, Inc.",Lucas,City Of Sylvania Et Al,Sylvania City SD,2018-12-13
+Lucas,county,297,297-19-02,Oakleaf/Toledo LP,Lucas,City Of Sylvania Et Al,Sylvania City SD,2019-07-01
+Lucas,county,297,297-21-01,"McAlear Reality Investors, LLC",Lucas,City Of Sylvania Et Al,Anthony Wayne Local SD,2021-04-20
+Lucas,county,297,297-22-01,"S6 Holdings, Inc.",Lucas,City Of Sylvania Et Al,Svylvania Schools,2022-07-12
+Lucas,county,297,297-22-02,"NOW Industries, LLC",Lucas,City Of Sylvania Et Al,Anthony Wayne Local SD,2022-07-12
+Lucas,county,297,297-23-01,"McAlear Realty Investors, LLC",Lucas,City Of Sylvania Et Al,N/A,2023-03-21
+Lucas,county,297,297-23-02,Rolled Alloys Properties Inc.,Lucas,City Of Sylvania Et Al,Anthony Wayne LSD,2023-05-16
+Lucas,county,297,297-24-02,Yarder Manufacturing Company,Lucas,City Of Sylvania Et Al,Anthony Wayne Local Schools,2024-10-08
+Lucas,county,375,375-21-01,"Secor Senior Lofts, LLC",Lucas,City Of Toledo,Toledo City SD,2020-12-16
+Mahoning,county,018,018-14-01,"VAM USA, LLC",Mahoning,City Of Youngstown,N/A,2014-05-01
+Mahoning,county,018,018-15-01,"Wells Associated Renaissance Partners, LLC & Strollo Architects",Mahoning,City Of Youngstown,Youngstown City SD,2015-03-05
+Mahoning,county,018,018-17-01,"Fireline, Inc.",Mahoning,City Of Youngstown,Youngstown City School,2017-04-05
+Mahoning,county,018,018-17-02,"Youngstown Stambaugh Hotel, LLC",Mahoning,City Of Youngstown,Youngstown City School,2017-04-27
+Mahoning,county,018,018-17-03,"Gasser Chair Company, Inc. and Project 2013, LLC",Mahoning,City Of Youngstown,Youngstown City School,2017-03-23
+Mahoning,county,018,018-18-01,M.J. Joseph Development Corp.,Mahoning,City Of Youngstown,Youngstown City School,2017-12-21
+Mahoning,county,018,018-18-02,Youngstown Campus Associates LLC,Mahoning,City Of Youngstown,Youngstown City School,2017-09-11
+Mahoning,county,018,018-21-01,"Youngstown Tool and Die Company, LLC",Mahoning,City Of Youngstown,Youngstown City School,2021-08-19
+Mahoning,county,018,018-23-01,"P & L METAL CRAFTS, LLC",Mahoning,City Of Youngstown,Youngstown Local School District,2023-06-22
+Mahoning,county,018,018-23-02,"Valley Foods, Inc.",Mahoning,City Of Youngstown,Youngstown City School District,2022-05-06
+Mahoning,county,018,018-25-01,"Penguin City Brewing Company, LLC",Mahoning,City Of Youngstown,Youngstown Local School District,2025-02-13
+Mahoning,county,181,181-23-001,Trailstar,Mahoning,Village of Sebring & Smith Township,"West Branch Local School District,",2023-06-29
+Mahoning,county,269,269-17-01,Trumbull Manufacturing,Mahoning,Austintown Township Et Al,Austintown Local Schools,2017-02-14
+Mahoning,county,269,269-17-02,"Nordson Xaloy, Inc.",Mahoning,Austintown Township Et Al,Austintown Local Schools,2016-12-15
+Mahoning,county,269,269-25-01,GSP Land Holdings,Mahoning,Austintown Township Et Al,Austintown SD/Mahoning County Career & Technical Center,2025-12-11
+Mercer,county,048,048-13-01,"Ferguson Enterprises, Inc.",Mercer,City Of Celina Et Al,N/A,2013-02-25
+Mercer,county,048,048-17-01,"Ferguson Enterprises, Inc.",Mercer,City Of Celina Et Al,Celina Local Schools,2017-12-05
+Mercer,county,188,188-06-01,"Pax Machine Works, Inc.",Mercer,Village Of Ft. Recovery Et Al,Celina City SD,2016-06-14
+Mercer,county,048,188-06-02,"Celina Recycling Center, LLC",Mercer,City Of Celina Et Al,Celina City SD,2016-06-13
+Mercer,county,048,188-06-02,"Celina Recycling Center, LLC",Mercer,Village Of Ft. Recovery Et Al,Celina City SD,2016-06-13
+Mercer,county,188,188-16-01,"Fort Recovery Industries, Inc.",Mercer,Village Of Ft. Recovery Et Al,Fort Recovery Local SD,2016-07-26
+Mercer,county,188,188-18-01,"Cheeseman LLC/Buckeye Real Estate Development, Inc.",Mercer,Village Of Ft. Recovery Et Al,Fort Recovery Local SD,2018-01-25
+Mercer,county,188,188-18-02,S & K Products Co. Inc.,Mercer,Village Of Ft. Recovery Et Al,Celina Local Schools,2018-11-13
+Mercer,county,188,188-22-01,S & K Products Co.,Mercer,Village Of Ft. Recovery Et Al,Celina City SD,2022-11-22
+Mercer,county,188,188-22-02,"West Ohio Tool & Mfg., LLC",Mercer,Village Of Ft. Recovery Et Al,St. Henry Consolidated Local Schools,2022-11-22
+Mercer,county,275,275-19-01,The Freemont Company,Mercer,Village Of Rockford,Parkway Local SD,2019-03-12
+Miami,county,279,279-10-01,"ConAgra Packaged Foods, LLC",Miami,City Of Troy,N/A,2010-03-01
+Miami,county,279,279-12-01,"ConAgra Foods Packaged Foods, LLC",Miami,City Of Troy,N/A,2012-10-02
+Miami,county,279,279-15-01,"Clopay  Building Products Company, Inc.",Miami,City Of Troy,Troy City SD,2015-07-14
+Miami,county,279,279-15-02,"Arc Abrasives, Inc. and ZA60, LLC",Miami,City Of Troy,Tory City SD and Upper Valley Joint Vocational SD,2015-08-11
+Montgomery,county,081,081-14-01,"Malt Products Corporation, 266",Montgomery,City Of Dayton,N/A,2014-09-08
+Montgomery,county,081,081-14-02,"KBK Eight Properties, LTD, 267",Montgomery,City Of Dayton,Dayton City School District,2014-10-09
+Montgomery,county,081,081-19-01,"Oberer's Flowers, Inc.",Montgomery,City Of Dayton,Dayton School District,2019-12-17
+Montgomery,county,081,081-20-01,"2J Supply, Inc.",Montgomery,City Of Dayton,Dayton School District,2020-08-29
+Montgomery,county,081,081-21-01,"#272, Webster 2020, LLC dba Norwood Tool Co.",Montgomery,City Of Dayton,Dayton School District,2021-02-24
+Montgomery,county,081,081-21-02,"#273, Webster 2021, LLC dba Norwood Tool Co.",Montgomery,City Of Dayton,Dayton School District,2021-02-24
+Montgomery,county,332,332-16-01,Green Tokai Co. LTD,Montgomery,Village Of Brookville,Brookville Local SD,2016-03-25
+Montgomery,county,406,406-10-01,"Caterpillar, Inc.",Montgomery,City Of Clayton,N/A,2010-03-09
+Pickaway,county,153,153-16-01,Sofidel America,Pickaway,City Of Circleville Et Al,Logan Elm Local SD,2016-06-28
+Pickaway,county,153,153-20-01,"DuPont Specialty Products USA, LLC",Pickaway,City Of Circleville Et Al,Logan Elm Local SD,2019-10-01
+Pickaway,county,153,153-91-02,"SUBURBAN METAL PRODUCTS, INC.",Pickaway,City Of Circleville Et Al,N/A,
+Pickaway,county,153,153-91-02,"SUBURBAN METAL PRODUCTS, INC.",Pickaway,N/A,N/A,
+Pickaway,county,153,153-91-03,THOMSEN CONSUMER ELECTRONICS,Pickaway,City Of Circleville Et Al,N/A,
+Pike,county,240,240-04-02,"USEC, INC.",Pike,City Of Waverly,N/A,2004-11-18
+Pike,county,240,240-13-01,"Echo Environmental Waverly, LLC",Pike,City Of Waverly,N/A,2013-03-04
+Pike,county,240,240-19-01,James A. Nier,Pike,City Of Waverly,Scioto Valley Local SD,2019-05-23
+Pike,county,240,240-21-01,"R.K. Administrative Services, LLC & RKS Waverly II, LLC",Pike,City Of Waverly,Waverly SD,2021-01-26
+Pike,county,240,240-24-01,Atomic Credit Union Inc.,Pike,City Of Waverly,Seal Valley School District,2024-09-12
+Pike,county,240,240-25-01,"ALDI, Inc.",Pike,City Of Waverly,Village of Waverly School District and the Pike County Career Center,2025-10-02
+Pike,county,240,240-25-02,"AJM, LLC",Pike,City Of Waverly,Scioto Valley Local SD/Pike County Vocational SD,2025-11-20
+Portage,county,138,138-18-01,CL Acquisitions LLC,Portage,City Of Streetsboro,Streetsboro City SD,2018-05-29
+Portage,county,139,139-18-01,Shur-Co,Portage,Rootstown Township Et Al,Rootstown Local SD,2018-06-13
+Portage,county,139,139-21-01,Hamrick Manufacturing,Portage,Rootstown Township Et Al,Field Local SD,2021-05-27
+Portage,county,139,139-21-02,Americana Development Inc./dba martin Wheel,Portage,N/A,Field Local SD,2021-10-06
+Portage,county,139,139-21-02,Americana Development Inc./dba martin Wheel,Portage,Rootstown Township Et Al,Field Local SD,2021-10-06
+Portage,county,139,139-22-01,"Singleton Reels, Inc. & Hamille Reels LLC",Portage,Rootstown Township Et Al,Ravenna SD,2022-05-05
+Portage,county,139,139-24-01,Wohlwend Properties LLC,Portage,Rootstown Township Et Al,Field Local School District,2024-11-14
+Portage,county,139,139-25-01,Brimfield Senior Living LLC,Portage,Rootstown Township Et Al,Maplewood Career Center,2025-06-25
+Portage,county,177,177-16-01,"STV Investments, Ltd.",Portage,City Of Ravenna,Ravenna SD,2016-04-28
+Portage,county,177,177-20-01,"MCSM, LLC and SpringSeal, Inc.",Portage,City Of Ravenna,Ravenna SD,2020-01-30
+Portage,county,177,177-20-02,"Menard, Inc.",Portage,City Of Ravenna,Ravenna SD,2020-06-11
+Portage,county,177,177-22-01,"LG Chem America, Inc.",Portage,City Of Ravenna,Ravenna SD,2022-05-05
+Portage,county,177,177-24-01,SpringSeal / MCSM LLC,Portage,City Of Ravenna,Ravenna City School District,2024-01-04
+Portage,county,229,229-22-01,"SFG Geis Shalersville, LLC",Portage,Shalersville Township,Crestwood Local SD,2022-06-09
+Portage,county,229,229-24-01,Viega LLC,Portage,Shalersville Township,Crestwood Local School District and Maplewood Career Center School District,2024-02-13
+Portage,county,238,238-21-01,The Davey Tree Expert Co.,Portage,City Of Kent,Kent City Schools,2021-02-11
+Putnam,county,151,151-10-02,Silgan Plastics Corporation - *Under Review*,Putnam,Village Of Ottawa,Ottawa,2010-10-14
+Putnam,county,191,191-09-01,"Verhoff Machine & Welding, Inc.",Putnam,Cloverdale Village  Et Al,N/A,2009-10-06
+Putnam,county,191,191-17-01,"Nelson Trailers, Inc.",Putnam,Cloverdale Village  Et Al,Pandora-Gilboa SD,2017-05-04
+Putnam,county,191,191-24-01,"Nelson Trailers, Inc.",Putnam,Cloverdale Village  Et Al,Pandora-Gilboa LSD,2024-09-10
+Richland,county,082,082-22-01,Cal Holdings & JTW Inc. dba Michael Byrne Mfg,Richland,Madison Township Et Al,N/A,2022-12-13
+Richland,county,085,085-20-01,Lloyd Rebar Company LLC,Richland,City Of Shelby,Shelby City SD,2020-06-16
+Richland,county,085,085-23-01,"Lloyd Rebar Company, LLC/Shelby Iron Works Properties, LLC",Richland,City Of Shelby,Shelby City SD,2023-01-24
+Richland,county,125,125-23-01,Shambaugh Cleaning & Restoration,Richland,City Of Ontario,Ontario Local School District and Pioneer Career and Technology Center,2023-06-14
+Richland,county,147,147-15-01,Major Metals Company,Richland,Village Of Lexington Et Al,Lexington Local SD and Pioneer Career Center and Technology Center Vocational SD,2015-08-20
+Richland,county,147,147-15-02,"Next Generation Films, Inc.",Richland,Village Of Lexington Et Al,Lexington Local SD & Pioneer Career and Technology Center,2015-10-22
+Richland,county,147,147-21-01,Major Metals Company,Richland,Village Of Lexington Et Al,Lexington Local SD,2021-05-11
+Richland,county,388,388-13-01,"Ohio Valley Manufacturing, Inc. & Fanello Development Company, LLC",Richland,Mansfield,N/A,2013-09-17
+Richland,county,388,388-16-01,"Newman Technologies, Inc.",Richland,Mansfield,Madison Local SD,2016-03-07
+Richland,county,388,388-16-02,"Schluter Realty, Inc.",Richland,Mansfield,Mansfield City SD,2016-06-16
+Richland,county,388,388-18-01,"Mansfield Real Estate, LLC",Richland,Mansfield,Madison Local SD,2017-12-28
+Sandusky,county,130,130-20-01,H & C Building Supplies,Sandusky,City Of Bellevue,Bellevue City SD,2020-01-15
+Sandusky,county,142,142-11-02,Napior Leasing LLC,Sandusky,Ballville Township Et Al,N/A,2011-07-26
+Sandusky,county,142,142-17-01,CDSF,Sandusky,Ballville Township Et Al,Clyde-Green Spring Schools,2017-07-27
+Sandusky,county,142,142-18-01,NBA Properties LLC,Sandusky,Ballville Township Et Al,Clyde-Green Spring Schools,2017-10-19
+Sandusky,county,142,142-18-02,"EPC Columbia, Inc./The Knolls, L.C.",Sandusky,Ballville Township Et Al,Clyde-Green Spring Schools,2018-05-10
+Sandusky,county,142,142-19-01,"AEP OnSite Partners, LLC",Sandusky,Ballville Township Et Al,Clyde-Green Spring Schools,2019-05-28
+Sandusky,county,142,142-22-01,Fremont IOM Properties LTD & Motion Controls Robotics Inc.,Sandusky,Ballville Township Et Al,Fremont City SD,2022-11-01
+Sandusky,county,145,145--22,FREEMAN COMPANY,Sandusky,City Of Fremont,N/A,
+Sandusky,county,145,145-18-01,Scott & Marsha Williams,Sandusky,City Of Fremont,Fremont City SD,2018-05-31
+Sandusky,county,145,145-25-01,KFV JHI LLC,Sandusky,City Of Fremont,Fremont City School District and the Vanguard-Sentinel Career and Technology Centers School District,2025-08-21
+Sandusky,county,204,204-18-01,"Standard Wellness Company, LLC",Sandusky,Village Of Gibsonburg,Gibsonburg Exempted Village SD,2018-02-12
+Seneca,county,113,113-20-01,"Church & Dwight Co., Inc.",Seneca,Clinton Township Et Al,N/A,2020-02-20
+Shelby,county,197,197-17-01,"Wayne Trail Technologies, Inc.",Shelby,"City Of Sidney, et al",Fort Loramie Local SD,2017-05-18
+Shelby,county,197,197-17-02,"Emerson Climate Technologies, Inc.",Shelby,"City Of Sidney, et al",Sidney City SD,2017-06-26
+Shelby,county,197,197-17-04,"Perfection Bakeries, Inc.",Shelby,"City Of Sidney, et al",Sidney City SD,2017-08-29
+Shelby,county,197,197-18-01,"Custom Foam Products, Inc. & NSSM Real Estate, Inc.",Shelby,"City Of Sidney, et al",Fort Loramie SD,2018-09-28
+Shelby,county,197,197-18-02,"Cargill, Inc.",Shelby,"City Of Sidney, et al",Sidney City SD,2018-09-11
+Shelby,county,197,197-22-01,SEMCORP,Shelby,"City Of Sidney, et al",N/A,2022-05-05
+Stark,county,035,035-18-01,"Shear's Foods, LLC",Stark,City Of Massillon,Massilon City Schools,
+Stark,county,035,035-22-01,"Mast Trucking, Inc.",Stark,City Of Massillon,Perry Local SD,2022-12-27
+Stark,county,035,035-26-01,Nova Storage LLC,Stark,City Of Massillon,Massillon City SD/Stark Vocational SD,2026-02-02
+Stark,county,038,038-15-01,"Ball Metal Food Container, LLC",Stark,City Of Canton,Canton City SD,2015-12-30
+Stark,county,038,038-15-01,I2R Power Cable Co.,Stark,City Of Canton,Canton Local Schools & Stark County Area Vocational SD,2015-07-29
+Stark,county,038,038-19-02,Slesnick Realty Company,Stark,City Of Canton,Canton City SD,2019-10-07
+Stark,county,038,038-19-04,Julz by Alan W. Rodriguez,Stark,City Of Canton,Canton City SD,2019-10-07
+Stark,county,038,038-22-01,Steinway Blvd LLC & Emaxx Northeast Ohio LLC,Stark,City Of Canton,Canton City SD,2022-11-28
+Stark,county,038,038-22-02,"B&T Associates, LLC & Terydon, Inc.",Stark,City Of Canton,N/A,2022-06-20
+Stark,county,234,234-14-100,TimkenSteel Corp.,Stark,Canton Township Et Al,Perry Local SD,2014-12-18
+Stark,county,234,234-17-01,"Foundation Systems and Anchors, Inc. and Jacodar FSA, LLC",Stark,Canton Township Et Al,N/A,2016-12-09
+Stark,county,234,234-17-02,"Canton Galvanizing, LLC and Baconi Enterprises, LLC",Stark,Canton Township Et Al,N/A,2016-12-21
+Stark,county,234,234-19-01,Hendrickson USA LLC,Stark,Canton Township Et Al,Perry Local SD,2018-04-08
+Stark,county,234,234-20-01,Tractor Supply,Stark,Canton Township Et Al,Perry Local SD,2020-12-16
+Stark,county,234,234-23-01,The Hannon Company,Stark,Canton Township Et Al,Canton Local School District,2023-08-09
+Stark,county,252,252-18-02,The Schroer Group and Renaissance Enterprise Leasing,Stark,City Of North Canton Et Al,Jackson Local SD,2018-10-09
+Stark,county,252,252-21-01,"Reeseco Rentals 2 LLC, Connmack, Inc., The Reserve at Stone Creek LLC",Stark,City Of North Canton Et Al,Jackson Local SD,2021-08-10
+Stark,county,252,252-23-01,"Gregory Industries, Inc.",Stark,City Of North Canton Et Al,Jackson Local School District,2023-11-08
+Summit,county,065,065-18-01,Churchill Steel Plate Ltd.,Summit,City Of Twinsburg Et Al,Twinsburg City SD,2017-12-06
+Summit,county,309,309-14-01,"Kyocera SGS Precision Tools, Inc.",Summit,City Of Cuyahoga Falls,N/A,2014-05-01
+Summit,county,309,309-19-01,Williams Land Corp.,Summit,City Of Cuyahoga Falls,Woodridge Local SD,2018-12-13
+Trumbull,county,111,111-15-01,Clean Energy Future - Lordstown LLC,Trumbull,City Of Cortland Et Al,Lordstown Local School District and Trumbull Career & Technical Center,2015-06-03
+Trumbull,county,111,111-16-01,"Flex-Strut, Inc.",Trumbull,City Of Cortland Et Al,Howland Local Schools & Trumbull Career and Technical Center,2016-06-08
+Trumbull,county,111,111-16-02,J.A. McMahon Inc.,Trumbull,City Of Cortland Et Al,Niles City SD & Trumbill Career and Technical Center,2016-11-02
+Trumbull,county,111,111-17-01,"Anderson DuBose, Inc.",Trumbull,City Of Cortland Et Al,Lordstown Local SD,2017-04-05
+Trumbull,county,111,111-17-02,Dawn Incorporated,Trumbull,City Of Cortland Et Al,Warren City SD,2017-08-15
+Trumbull,county,111,111-17-03,"Ohio Star Force, Co.",Trumbull,City Of Cortland Et Al,Champion Local SD,2017-08-16
+Trumbull,county,111,111-17-04,"Venture Plastics, Inc.",Trumbull,City Of Cortland Et Al,Champion Local SD,2017-10-18
+Trumbull,county,111,111-18-01,Ellwood Engineered Castings Co.,Trumbull,City Of Cortland Et Al,Hubbard Exempted Village SD,2018-09-10
+Trumbull,county,111,111-19-01,"HomeGoods, INC.",Trumbull,City Of Cortland Et Al,Hubbard Exempted Village SD,2019-03-13
+Trumbull,county,111,111-19-02,Liberty Steel Industries Inc.,Trumbull,City Of Cortland Et Al,Howland Local SD,2019-10-17
+Trumbull,county,111,111-20-01,Old Dominion Freight Lines,Trumbull,City Of Cortland Et Al,Lordstown Local SD,2020-06-10
+Trumbull,county,111,111-21-01,"Transglobal, Inc.",Trumbull,City Of Cortland Et Al,LaBrae Local SD,2021-06-30
+Trumbull,county,111,111-22-01,Cleveland Steel Container Corporation,Trumbull,City Of Cortland Et Al,Niles City SD,2022-02-09
+Trumbull,county,111,111-22-02,"Clean Energy Future - Trumbull, LLC",Trumbull,City Of Cortland Et Al,Lordstown Local SD,2022-09-21
+Trumbull,county,111,111-23-01,"Yellowstone Industrial, LLC",Trumbull,City Of Cortland Et Al,N/A,2023-05-24
+Trumbull,county,111,111-23-02,Millwood Incorporated,Trumbull,City Of Cortland Et Al,Mathews Local School District and the Trumbull Career and Technical Center School District,2023-10-02
+Trumbull,county,111,111-25-01,Kimberly-Clark Corporation,Trumbull,City Of Cortland Et Al,Howland Local SD/Trumbull Career & Technical Center SD,2025-12-10
+Van Wert,county,187,187-15-100,Elmco Engineering OH Inc.,Van Wert,City Of Van Wert Et Al,Van Wert City School and Vantage Career Center,2015-04-28
+Van Wert,county,187,187-16-02,"V.H. Cooper & Company, Inc. dba Cooper Farms-Cooked Meats",Van Wert,City Of Van Wert Et Al,Lincolnview Schools,2016-08-01
+Van Wert,county,187,187-21-01,Alliance Automation LLC,Van Wert,City Of Van Wert Et Al,Van Wert,2021-05-11
+Van Wert,county,187,187-22-01,"Unverferth Manufacturing Co., Inc.",Van Wert,City Of Van Wert Et Al,Delphos Jefferson City SD,2022-05-03
+Van Wert,county,187,187-23-01,"Tekni-Plex, Inc. & Eggpack Property, LLC",Van Wert,City Of Van Wert Et Al,Van Wert City SD,2023-04-28
+Van Wert,county,187,187-23-02,"Unverferth Manufacturing Company, Inc.",Van Wert,City Of Van Wert Et Al,Delphos City School District,2023-06-27
+Van Wert,county,187,187-24-01,"Alliance Automation, LLC",Van Wert,City Of Van Wert Et Al,Van Wert City Schools and Vantage Career Center,2024-07-23
+Williams,county,203,203-13-01,"Edgerton Forge, Inc.",Williams,Village Of Edgerton,N/A,2013-07-11
+Williams,county,227,227-08-01,"MENARD, INC.",Williams,Village Of Montpelier,N/A,2008-12-04
+Williams,county,227,227-11-01,"Square Feet Unlimited & CK Technologies, LLC",Williams,Village Of Montpelier,N/A,2011-05-27
+Williams,county,227,227-12-01,"Menard, Inc.",Williams,Village Of Montpelier,N/A,2012-08-09
+Williams,county,227,227-17-01,"Mernard, Inc.",Williams,Village Of Montpelier,North Central Local SD,2017-04-20
+Williams,county,227,227-17-02,20/20 Custom Molded Plastics LLC,Williams,Village Of Montpelier,North Central Local SD,2017-12-04
+Williams,county,227,227-18-01,"Menard, Inc.",Williams,Village Of Montpelier,North Central Local SD,2018-04-09
+Williams,county,227,227-21-01,"Leslie Products, LLC (DBA Moore Industries)",Williams,Village Of Montpelier,Montpelier Exempted Village School,2021-08-09
+Williams,county,227,227-25-01,Creative Liquid Coatings,Williams,Village Of Montpelier,Montpelier Schools,2025-01-30
+Williams,county,248,248-18-01,Busche Performance Group,Williams,Village Of Edon Et Al,Edon Northwest Local Schools,2018-02-20
+Williams,county,261,261-18-01,KLJ Limited Partnership,Williams,Village Of Pioneer,North Central Local SD,2018-07-30
+Williams,county,261,261-20-01,"Pionner Custom Molding, Inc.",Williams,Village Of Pioneer,North Central Local SD,2020-09-28
+Williams,county,261,261-21-01,Altenloh Brinck & Co.,Williams,Village Of Pioneer,North Central Local SD,2021-06-03
+Williams,county,261,261-21-02,AquaBounty Farms Ohio LLC,Williams,Village Of Pioneer,North Central Local SD,2021-08-20
+Wood,county,058,058-19-01,Zero Coupon OH Fulfillment DST,Wood,City Of Rossford,Rossford EVSD,2019-06-26
+Wood,county,169,169-18-01,Continental Structural Plastics,Wood,Village Of Bairdstown Et Al,North Baltimore Local SD,2018-05-03
+Wood,county,169,169-24-01,Charter Manufacturing Company Inc.,Wood,Village Of Bairdstown Et Al,Lakota Local Schools,2024-03-12
+Wood,county,193,193-08-02,"First Solar, Inc.",Wood,Perrysburg Twp. Et Al,N/A,2008-09-16
+Wood,county,193,193-13-02,"HOME DEPOT U.S.A., INC.",Wood,Perrysburg Twp. Et Al,N/A,2013-06-27
+Wood,county,193,193-13-03,"ZGL INVESTMENTS, INC. AND UNIVERSAL MEDICAL PRODUCTS INC.",Wood,Perrysburg Twp. Et Al,N/A,2013-07-25
+Wood,county,193,193-16-01,"Principle Industries, Inc.",Wood,Perrysburg Twp. Et Al,Eastwood Local SD,2016-08-23
+Wood,county,193,193-18-01,Walgreen Co,Wood,Perrysburg Twp. Et Al,Rossford EVSD,2016-08-23
+Wood,county,193,193-18-02,First Solar,Wood,Perrysburg Twp. Et Al,Lake Local SD,2018-05-24
+Wood,county,193,193-18-03,"NSG Glass North America, Inc.",Wood,Perrysburg Twp. Et Al,Eastwood Local SD,2018-10-25
+Wood,county,193,193-21-01,First Solar Inc.,Wood,Perrysburg Twp. Et Al,Lake Local SD,2021-06-17
+Wood,county,193,193-21-02,"First Solar, Inc.",Wood,Perrysburg Twp. Et Al,Eastwood Local SD,2021-06-17
+Wood,county,193,193-22-01,IMCO Carbide Tool Inc.,Wood,Perrysburg Twp. Et Al,Rossford Schools,2022-08-18
+Wood,county,193,193-22-02,First Solar Inc.,Wood,Perrysburg Twp. Et Al,Rossford Exempted Village SD,2022-11-03
+Wood,county,193,193-23-01,First Solar Inc.,Wood,Perrysburg Twp. Et Al,Lake Local SD,2023-06-08
+Wood,county,193,193-23-02,First Solar Inc.,Wood,Perrysburg Twp. Et Al,Rossford Exempted Village SD,2023-06-08
+Wood,county,193,193-24-01,Amazon.com Services LLC,Wood,Perrysburg Twp. Et Al,Rossford Exempted Village School District,2024-09-09
+Wood,county,193,193-25-01,AMS 2025 BTS & Amazon.com Services LLC,Wood,Perrysburg Twp. Et Al,Rossford Exempted Village SD/Penta Career Center,2025-07-08

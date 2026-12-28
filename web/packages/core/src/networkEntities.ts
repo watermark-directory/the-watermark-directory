@@ -303,7 +303,7 @@ export function networkEdgesFor(key: string): { outgoing: NetworkEdge[]; incomin
  *
  * Scanned across all wiki sites rather than only the ones carrying the entity node: a profile is a
  * per-site record of an individual, and the site that curated it is the one that must be linked
- * (`/network/<that site>/site/people/<slug>/`), which the page's ambient `withSite` could not have
+ * (`/network/<that site>/record/people/<slug>/`), which the page's ambient `withSite` could not have
  * got right from outside a `runWithSite` scope.
  */
 export function entityProfiles(key: string): EntityProfile[] {

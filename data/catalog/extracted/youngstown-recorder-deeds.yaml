@@ -1,0 +1,91 @@
+id: youngstown-recorder-deeds
+title: Youngstown — Mahoning County Recorder deeds, leases, easements and mortgages for the 1775 Logan Ave parcels
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Mahoning County Recorder, free public index and page images (Fidlar AVA at
+    rep5laredo.fidlar.com/OHMahoning/AvaWeb), pulled 2026-12-18. Each deed is served as PNG page
+    tiles, shelved unaltered with hashes and their served names in
+    data/documents/recorder/youngstown/filename-map.yaml, and read from the images (the 2001 set with a
+    local OCR pass as a reading aid, every stated figure checked against the image).
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:youngstown
+storage:
+- relpath: extracted/recorder/youngstown/200100031908.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200100031909.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200100031910.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200100031911.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200100031912.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200100031913.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200100031914.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200100032968.mortgage.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200500005191.easement-amendment.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200500005192.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/200500005193.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/201300029057.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/201300029059.lease.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/201300029060.lease-assignment.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/youngstown/201600026642.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- youngstown
+- leases
+- easements
+- mortgages
+- mahoning-county
+- recorder
+- deeds
+- parcels
+- data-center
+notes: >-
+  Issue #1292. Two limited warranty deeds: 201300029057 (2013-10-04, Parker-Hannifin Corporation to
+  Middlefield Industrial Complex, Inc., ten parcels including Lots 14942 and 14925, which are
+  auditor parcels 628.00 and 293.00) and 201600026642 (2016-12-02, Steel Forming, Inc. to Star
+  Manufacturing, LLC, Lot 14943, which is parcel 629.00); and the lease (201300029059, a leaseback
+  of 38 Hubbard Road to Parker-Hannifin) and assignment of lease (201300029060, Parker-Hannifin's
+  2001 lease of 1775 Logan Avenue to Commercial Metal Forming) recorded with the 2013 deed. [verified] as to each deed; the images are
+  the Recorder's "UNOFFICIAL COPY" prints, not certified copies. The filename-map records the
+  2026-12-18 index searches, including the dated negatives for Glorious Star, Glorious Sky and Valor
+  Energy, and for the 2001 Logan Avenue lease (no lease row in those party-name searches). The 2001 set: deed 200100031908 (Parker-Hannifin
+  to Steel Forming Inc., Lot 14943), six easement agreements 200100031909-200100031914 between them
+  over Lots 14942 and 14943, and subordinated mortgage 200100032968 (Steel Forming, Inc. to
+  Parker-Hannifin, up to $20,000,000). The easements and the mortgage carry no title, so their
+  readings name the parties in role fields and leave grantors/grantees empty.
+  The 2005 set, recorded 2005-02-16: quit-claim deed 200500005192 (Steel Forming, Inc. to
+  Parker-Hannifin, Lot 62366, 38 Hubbard Road), reciprocal easement agreement 200500005193 and first
+  amendment 200500005191 to the 2001 front-driveway easement.

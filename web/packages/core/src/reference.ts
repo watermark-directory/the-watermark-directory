@@ -5,14 +5,14 @@
  * Like `lib/narrative.ts`, this is the single source of truth for which reference
  * READMEs are published, their slugs/titles, and (via `PUBLISHED_REFERENCE`) the
  * link-rewrite map the rehype plugin consults so `../<set>/README.md` cross-links
- * between reference pages resolve to their new `/network/american-sugar-creek-allen-co/site/reference/<slug>` routes.
+ * between reference pages resolve to their new `/network/lima/record/reference/<slug>` routes.
  *
  * The READMEs are read AS-IS — source is never moved or edited.
  *
  * Each published README **declares whose prose it is** in its front matter (#1905). Before that,
  * there was exactly one README per dataset — Lima's — and every peer rendered it verbatim, so
  * Urbana and Troy-Piqua served byte-identical Allen-County-OH documentation of their own,
- * different datasets and `/network/fort-wayne/site/reference/rsei` described an Ohio county under
+ * different datasets and `/network/fort-wayne/record/reference/rsei` described an Ohio county under
  * an Indiana watershed point. The dataset scoping was never the problem (`scopedReference` has
  * resolved the right datasets through the catalog seam since #1260) — the *words* were. So the
  * prose is split: the README carries what is true wherever the connector points, and what a
@@ -29,7 +29,7 @@ import { catalogFreshness, type CatalogFreshness } from "./feeds";
 export interface ReferenceDataset {
   /** Path under `data/reference/` (the README). */
   repo: string;
-  /** Route slug under `/network/american-sugar-creek-allen-co/site/reference/`. */
+  /** Route slug under `/network/lima/record/reference/`. */
   slug: string;
   title: string;
   blurb: string;
@@ -110,9 +110,53 @@ export const REFERENCE: ReferenceDataset[] = [
     repo: "ohio-waterwells/README.md",
     slug: "ohio-waterwells",
     title: "Ohio water-well-log census (Ohio DNR)",
+    // The blurb is one string for every site that owns a county census, so it says only what
+    // every one of them holds. Lima's dewatering wellfield is Lima's alone: it is described in
+    // the README's own section and listed among Lima's files, not promised on 37 other cards.
     blurb:
-      "The R.C. 1521.05 contractor well logs — the county well census and the campus construction-dewatering wellfield behind the groundwater screens.",
-    catalogIds: ["ohio-waterwells-allen", "ohio-waterwells-shelby", "lima-campus-dewatering"],
+      "The R.C. 1521.05 contractor well logs — the county's census of logged water wells: use, aquifer, depth, static water level and reported test yield.",
+    catalogIds: [
+      // One entry per county census, each scoped to the one site whose county it is.
+      "ohio-waterwells-adams",
+      "ohio-waterwells-allen",
+      "ohio-waterwells-athens",
+      "ohio-waterwells-auglaize",
+      "ohio-waterwells-butler",
+      "ohio-waterwells-champaign",
+      "ohio-waterwells-clark",
+      "ohio-waterwells-clinton",
+      "ohio-waterwells-coshocton",
+      "ohio-waterwells-cuyahoga",
+      "ohio-waterwells-darke",
+      "ohio-waterwells-defiance",
+      "ohio-waterwells-erie",
+      "ohio-waterwells-fairfield",
+      "ohio-waterwells-franklin",
+      "ohio-waterwells-greene",
+      "ohio-waterwells-hancock",
+      "ohio-waterwells-licking",
+      "ohio-waterwells-lucas",
+      "ohio-waterwells-mahoning",
+      "ohio-waterwells-mercer",
+      "ohio-waterwells-miami",
+      "ohio-waterwells-montgomery",
+      "ohio-waterwells-pickaway",
+      "ohio-waterwells-pike",
+      "ohio-waterwells-portage",
+      "ohio-waterwells-putnam",
+      "ohio-waterwells-richland",
+      "ohio-waterwells-sandusky",
+      "ohio-waterwells-scioto",
+      "ohio-waterwells-seneca",
+      "ohio-waterwells-shelby",
+      "ohio-waterwells-stark",
+      "ohio-waterwells-summit",
+      "ohio-waterwells-trumbull",
+      "ohio-waterwells-van-wert",
+      "ohio-waterwells-williams",
+      "ohio-waterwells-wood",
+      "lima-campus-dewatering",
+    ],
   },
   {
     repo: "hydrology/wbd/README.md",
@@ -148,7 +192,7 @@ function ownedCatalogIds(slug: string): Set<string> {
 /**
  * The reference datasets scoped to `slug` (#1260): a README surfaces iff the site owns at least
  * one of the catalog entries it documents. This is what keeps a sibling site's
- * `/site/reference/` from rendering Lima zoning / Allen County parcels / the Lima WBD verbatim —
+ * `/record/reference/` from rendering Lima zoning / Allen County parcels / the Lima WBD verbatim —
  * those catalog entries are `lima-legacy`, so only the reference build owns them. The scope lives
  * in the catalog YAML; this is a thin reader of the already-scoped bundle feed.
  */
@@ -272,7 +316,10 @@ export interface DatasetInstance {
   files: string[];
   command: string | null;
   cadence: string;
+  /** The declared pull date: one value for every site that holds the dataset. */
   lastRefreshed: string | null;
+  /** When this site's own copy last changed in the repository (from git); null if unknown. */
+  lastChanged: string | null;
   freshness: CatalogFreshness;
 }
 
@@ -306,7 +353,7 @@ function resolvedFiles(row: CatalogItem, slug: string, isReferenceBuild: boolean
   return resolve().filter((p) => existsSync(repoPath("data", p)));
 }
 
-/** What `/site/reference/<slug>` renders for one site: the declaration, its data, its note. */
+/** What `/record/reference/<slug>` renders for one site: the declaration, its data, its note. */
 export interface SiteReferenceEntry {
   dataset: ReferenceDataset;
   prose: ReferenceProse;
@@ -341,6 +388,7 @@ export function referenceForSite(slug: string): SiteReferenceEntry[] {
         command: row.command ?? null,
         cadence: row.cadence,
         lastRefreshed: row.last_refreshed ?? null,
+        lastChanged: row.last_changed ?? null,
         freshness: catalogFreshness(row.observed, row.site_scope),
       })),
     note: instanceNoteId(dataset.slug, slug),

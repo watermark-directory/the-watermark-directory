@@ -8,11 +8,10 @@
  * site (so a site can host several over time — `/network/<id>/stories/<codename>`).
  *
  * The parameterized core (`siteBase`/`walkBase`) keys off the registry `slug` (the same
- * key the Python `bosc.sites` peer uses for facility maps, grouping, …). Lima is the one
- * site whose URL id differs from its slug (`lima` → `american-sugar-creek-allen-co`, the
- * historical re-root); every other site's URL id IS its slug. This map is the only place
- * that special case lives — it stays here (not in `sites.ts`) so this module keeps its
- * zero-dependency contract and `sites.ts` can import `siteBase` from it without a cycle.
+ * key the Python `bosc.sites` peer uses for facility maps, grouping, …). Every site's URL id
+ * IS its slug; Lima's was `american-sugar-creek-allen-co` until the URL-shortening pass (see
+ * `LEGACY_SITE_URL_IDS`). This module keeps its zero-dependency contract so `sites.ts` can
+ * import `siteBase` from it without a cycle.
  */
 
 /** The live reference site's registry slug. */
@@ -22,35 +21,35 @@ export const LIMA_SLUG = "lima";
 export const DEFAULT_STORY_CODENAME = "project-bosc";
 
 /**
- * Registry slug → URL segment, for the sites whose URL id differs from their slug.
- * Only Lima differs (the `/network/american-sugar-creek-allen-co` re-root); every other
- * slug maps to itself via the fallback in `siteBase`.
+ * Retired site URL ids → the registry slug that now owns them.
+ *
+ * Lima was the one site whose URL id differed from its slug: it lived at
+ * `/network/american-sugar-creek-allen-co` (the historical re-root). The URL-shortening pass gave
+ * it `/network/lima`, like every other site, so a site's URL id IS its slug with no exceptions.
+ * The old id survives only here, for the two places that must still recognize an old address:
+ * `slugForSiteId` (a request that reaches the build under the old id still resolves to Lima) and
+ * the legacy-document Function, which emits its redirect under the new id so it never chains
+ * through a second 301. `public/_redirects` carries the static half.
  */
-const SITE_URL_IDS: Record<string, string> = {
-  [LIMA_SLUG]: "american-sugar-creek-allen-co",
+export const LEGACY_SITE_URL_IDS: Readonly<Record<string, string>> = {
+  "american-sugar-creek-allen-co": LIMA_SLUG,
 };
 
 /**
  * A site's URL root from its registry slug, with NO deploy-base prefix.
- * `siteBase("lima")` → `/network/american-sugar-creek-allen-co`;
- * `siteBase("fort-wayne")` → `/network/fort-wayne`.
+ * `siteBase("lima")` → `/network/lima`; `siteBase("fort-wayne")` → `/network/fort-wayne`.
  */
 export function siteBase(slug: string): string {
-  return `/network/${SITE_URL_IDS[slug] ?? slug}`;
+  return `/network/${slug}`;
 }
-
-/** The inverse of `SITE_URL_IDS`: a site's URL segment → its registry slug. */
-const SITE_IDS_TO_SLUG: Record<string, string> = Object.fromEntries(
-  Object.entries(SITE_URL_IDS).map(([slug, id]) => [id, slug]),
-);
 
 /**
  * Resolve a registry slug from a `/network/<id>/` URL segment — the inverse of `siteBase`.
- * `slugForSiteId("american-sugar-creek-allen-co")` → `"lima"`; any other id maps to itself.
+ * The id IS the slug, except a retired id (`LEGACY_SITE_URL_IDS`), which resolves to its owner.
  * Used by the middleware to set the active site from the request path (#724/#739).
  */
 export function slugForSiteId(id: string): string {
-  return SITE_IDS_TO_SLUG[id] ?? id;
+  return LEGACY_SITE_URL_IDS[id] ?? id;
 }
 
 /**
@@ -78,7 +77,7 @@ export const WALK_BASE = walkBase(LIMA_SLUG, DEFAULT_STORY_CODENAME);
  * (`src/lib/site.ts`). Use this in `.ts` modules that must stay free of `import.meta.env`
  * (anything `astro.config.ts` / the rehype plugin can reach) or that emit *stored* canonical
  * paths (the search / ask index), where the deploy base is applied at render, not at storage.
- * `siteUrl("/site/")` → `/network/american-sugar-creek-allen-co/site/`.
+ * `siteUrl("/record/")` → `/network/lima/record/`.
  *
  * This is the Lima-pinned convenience; the slug-parameterized peer is `siteBase(slug) + path`.
  */

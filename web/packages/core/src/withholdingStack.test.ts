@@ -30,7 +30,6 @@ describe("withholding stack (#224)", () => {
 
   it("closes with the mandamus spine + Select-Committee links", () => {
     expect(STACK_CLOSE.links).toHaveLength(3);
-    for (const link of STACK_CLOSE.links)
-      expect(link.href).toContain("/network/american-sugar-creek-allen-co/site/legal/");
+    for (const link of STACK_CLOSE.links) expect(link.href).toContain("/network/lima/record/legal/");
   });
 });

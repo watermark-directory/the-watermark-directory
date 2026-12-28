@@ -2,6 +2,7 @@
 // /about/catalog — interactive Data Catalog page (#1000).
 // Network-global (not site-scoped). Reads the `catalog` bundle feed at build time;
 // filter + sort runs client-side. Design spec: design/templates/data-catalog/DataCatalog.dc.html (PR #998).
+import ReaderText from "~/components/ReaderText.astro";
 import Base from "~/layouts/Base.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { catalogFreshness, type CatalogItem } from "@watermark/core/feeds";
@@ -12,7 +13,12 @@ const items = hasFeed("catalog") ? loadFeed<CatalogItem[]>("catalog") : [];
 const total = items.length;
 const collectionCount = new Set(items.map((i) => i.collection)).size;
 const reviewed = items.filter((i) => i.status === "reviewed").length;
-const stale = items.filter((i) => stateAttr(i) === "stale").length;
+// Three figures, because "not fresh" was never one thing (#2420). `measured` is the datasets
+// whose age someone can actually check; `overdue` is the subset found past its allowance. The
+// rest are present and unmeasured, which the old single "Stale" count could not say: it filed
+// every non-fresh state together, and `fresh` itself included everything merely present.
+const measured = items.filter((i) => ["fresh", "stale"].includes(freshness(i))).length;
+const overdue = items.filter((i) => freshness(i) === "stale").length;
 const countPublic = items.filter((i) => i.access_tier === "public").length;
 const countKeyed = items.filter((i) => i.access_tier === "keyed").length;
 const countThrottled = items.filter((i) => i.access_tier === "throttled").length;
@@ -30,11 +36,24 @@ function freshness(item: CatalogItem) {
   return catalogFreshness(item.observed, item.site_scope);
 }
 
-// `data-state` attribute: filter bucket ("fresh" vs everything else → "stale"). A per-site
-// dataset the reference build simply does not hold is not a gap, so it is not filed as stale.
+// `data-state` attribute: the filter bucket. Three, not two:
+//   fresh      measured, and inside its allowance
+//   stale      needs attention — past its allowance, or its file is absent or an LFS pointer
+//   unmeasured present, and nobody can say how old: on a schedule with no date, on no schedule,
+//              a per-site dataset the reference build does not hold, or no verdict at all
+// The third bucket used to be split between the other two (`unpulled` filed as fresh, the rest
+// as stale), which made "Fresh" a list of things that had not been checked.
 function stateAttr(item: CatalogItem): string {
-  const f = freshness(item);
-  return f === "fresh" || f === "unpulled" ? "fresh" : "stale";
+  switch (freshness(item)) {
+    case "fresh":
+      return "fresh";
+    case "stale":
+    case "missing":
+    case "unmaterialized":
+      return "stale";
+    default:
+      return "unmeasured";
+  }
 }
 
 // Chip class + label for the State column
@@ -47,6 +66,10 @@ function stateChip(item: CatalogItem): { cls: string; label: string } {
       return { cls: "c-fresh", label: "fresh" };
     case "stale":
       return { cls: "c-stale", label: "stale" };
+    case "undated":
+      return { cls: "c-unknown", label: "undated" };
+    case "unscheduled":
+      return { cls: "c-unknown", label: "no schedule" };
     case "missing":
       return { cls: "c-missing", label: "missing" };
     case "unmaterialized":
@@ -113,8 +136,12 @@ function siteScopeLabel(scope: string): string {
               <span class="stat-l">Reviewed</span>
             </div>
             <div class="stat stat-div">
-              <span class="stat-n stat-ghost">{stale}</span>
-              <span class="stat-l">Stale</span>
+              <span class="stat-n">{measured}</span>
+              <span class="stat-l">Measured</span>
+            </div>
+            <div class="stat stat-div">
+              <span class="stat-n stat-ghost">{overdue}</span>
+              <span class="stat-l">Overdue</span>
             </div>
           </div>
 
@@ -148,6 +175,7 @@ function siteScopeLabel(scope: string): string {
             <div class="fbtn-group" role="group" aria-label="Filter by freshness">
               <button type="button" class="fbtn" data-filter-state="fresh">Fresh</button>
               <button type="button" class="fbtn" data-filter-state="stale">Stale</button>
+              <button type="button" class="fbtn" data-filter-state="unmeasured">Unmeasured</button>
             </div>
             <span id="cat-count" class="cat-count" aria-live="polite" />
           </div>
@@ -213,10 +241,10 @@ function siteScopeLabel(scope: string): string {
                       <td>
                         {it.external_url ? (
                           <a href={it.external_url} class="src-link" rel="nofollow noopener">
-                            <span class="src-desc">{it.source}</span>
+                            <span class="src-desc"><ReaderText text={it.source} plain /></span>
                           </a>
                         ) : (
-                          <span class="src-desc">{it.source}</span>
+                          <span class="src-desc"><ReaderText text={it.source} /></span>
                         )}
                         <span class="chip c-method">{it.producer_kind}</span>
                       </td>
@@ -236,7 +264,10 @@ function siteScopeLabel(scope: string): string {
           </div>
 
           <p class="cat-foot">
-            <code>fresh</code> = within refresh cadence · <code>LFS</code> = Git LFS pointer not
+            <code>fresh</code> = its age was measured and is within its refresh cadence ·{" "}
+            <code>undated</code> = on a schedule, but carries no date to measure ·{" "}
+            <code>no schedule</code> = pulled on demand or a fixed snapshot, so never measured
+            against a clock · <code>LFS</code> = Git LFS pointer not
             materialized (expected in CI, not missing) · reconcile snapshot from{" "}
             <code>watermark catalog reconcile</code> · drift gated by <code>watermark catalog check</code>
           </p>
@@ -382,7 +413,7 @@ function siteScopeLabel(scope: string): string {
     align-items: center;
     gap: 5px;
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-forest);
     text-decoration: none;
     letter-spacing: 0.04em;
@@ -393,7 +424,7 @@ function siteScopeLabel(scope: string): string {
   }
 
   .cat-title {
-    font-size: 2.5rem;
+    font-size: var(--fs-display-rel);
     font-weight: 800;
     letter-spacing: -0.06rem;
     color: var(--bosc-ink);
@@ -411,7 +442,7 @@ function siteScopeLabel(scope: string): string {
 
   .cat-stub {
     color: var(--bosc-muted);
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     margin-top: 2rem;
   }
 
@@ -448,7 +479,7 @@ function siteScopeLabel(scope: string): string {
   }
   .stat-l {
     font-family: var(--bosc-mono);
-    font-size: 0.56rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.09rem;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -458,7 +489,7 @@ function siteScopeLabel(scope: string): string {
   /* ── Access meta ── */
   .access-meta {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     padding-bottom: 1.25rem;
     border-bottom: 1px solid var(--bosc-rule);
@@ -494,7 +525,7 @@ function siteScopeLabel(scope: string): string {
     left: 9px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 0.81rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-faint);
     pointer-events: none;
     line-height: 1;
@@ -502,7 +533,7 @@ function siteScopeLabel(scope: string): string {
   }
   .cat-search {
     font-family: var(--bosc-mono);
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-ink);
     background: var(--bosc-bg);
     border: 1px solid var(--bosc-rule);
@@ -522,7 +553,7 @@ function siteScopeLabel(scope: string): string {
   }
   .fbtn {
     font-family: var(--bosc-mono);
-    font-size: 0.625rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     padding: 0.31rem 0.75rem;
@@ -552,7 +583,7 @@ function siteScopeLabel(scope: string): string {
   }
   .cat-count {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
     margin-left: auto;
   }
@@ -570,7 +601,7 @@ function siteScopeLabel(scope: string): string {
   }
   .ct th {
     font-family: var(--bosc-mono);
-    font-size: 0.56rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.09rem;
     text-transform: uppercase;
     color: var(--bosc-faint);
@@ -605,14 +636,14 @@ function siteScopeLabel(scope: string): string {
     color: var(--bosc-ink) !important;
   }
   .sort-ind {
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-ink);
   }
 
   /* ── Cell helpers ── */
   .coll-td {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     color: var(--bosc-ink);
     white-space: nowrap;
@@ -621,7 +652,7 @@ function siteScopeLabel(scope: string): string {
   }
   .ds-name {
     display: block;
-    font-size: 0.81rem;
+    font-size: var(--fs-meta-rel);
     font-weight: 600;
     color: var(--bosc-ink);
     line-height: 1.35;
@@ -630,7 +661,7 @@ function siteScopeLabel(scope: string): string {
   .ds-slug {
     display: block;
     font-family: var(--bosc-mono);
-    font-size: 0.625rem;
+    font-size: var(--fs-nano-rel);
     color: var(--bosc-faint);
   }
   .src-link {
@@ -641,19 +672,19 @@ function siteScopeLabel(scope: string): string {
   }
   .src-desc {
     display: block;
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     line-height: 1.5;
     margin-bottom: 0.375rem;
   }
   .lic {
-    font-size: 0.75rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     line-height: 1.5;
   }
   .scope {
     font-family: var(--bosc-mono);
-    font-size: 0.69rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-muted);
   }
 
@@ -661,7 +692,7 @@ function siteScopeLabel(scope: string): string {
   .chip {
     display: inline-block;
     font-family: var(--bosc-mono);
-    font-size: 0.56rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.03em;
     text-transform: uppercase;
     padding: 0.125rem 0.5rem;
@@ -707,7 +738,7 @@ function siteScopeLabel(scope: string): string {
 
   /* ── Footer ── */
   .cat-foot {
-    font-size: 0.8rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
     border-top: 1px solid var(--bosc-rule);
     padding-top: 1rem;

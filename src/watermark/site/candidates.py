@@ -59,23 +59,19 @@ _PRIME_OWNED_BASIS = (
     "pattern; ownership is verbatim from the county GIS, the prime attribution is the match"
 )
 
-# The defense cross-match runs against the whole entity graph, and the graph's LEI enrichment
-# folds a defense-operator overlay (the reference build's JSMC / General Dynamics operator chain +
-# its GLEIF ultimate parent) into *every* site's graph, network-global. So "GENERAL DYNAMICS" lands
-# in ``matched_entities`` on sites with no General Dynamics presence in their own records. The feed
-# already routes around this for readiness (``watermark.site.readiness`` excludes
-# ``defense-contractors`` from the record-domain signal), but the feed itself carried no disclaimer
-# — a reader of a peer bundle could misread a match as a local finding. This note travels on every
-# site's feed to say so (#1660, ME-A). It is deliberately a module constant, not threaded per-site:
-# the overlay it describes is network-global and identical on every bundle, so a "dynamic per-site"
-# note would misrepresent a shared reference-build overlay as this site's own value.
+# What a match is resolved against. The contractor list is a national seed list, shared by every
+# site; the graph it is matched against is the site's own. Until the LEI enrichment was scoped to
+# the site's own records, it folded the reference build's JSMC / General Dynamics operator chain
+# into every graph, so "GENERAL DYNAMICS" matched on sites with no General Dynamics presence, and
+# this note was a disclaimer saying a match might not be local (#1660, ME-A). The overlay is gone
+# from the peers, so the note now states what is true on every bundle instead of warning about it.
 MATCH_PROVENANCE_KEY = "matched_entities_provenance"
 _MATCH_PROVENANCE_NOTE = (
-    "matched_entities are resolved against this site's entity graph, whose LEI enrichment folds a "
-    "network-global defense-operator overlay — the reference build's JSMC / General Dynamics "
-    "operator chain and its GLEIF ultimate parent — into every site's graph. A match here may "
-    "reflect that shared overlay rather than any presence of the contractor in this site's own "
-    "records; treat it as a cross-reference to follow up, not a site-local finding."
+    "matched_entities are resolved against this site's own entity graph: the parties in its "
+    "extracted records, its parcel owners, its RSEI facilities and their owners, and the "
+    "corporate parents on its own LEI watchlist. The contractor list itself is a national seed "
+    "list shared by every site, so a contractor with no matched entity is listed here without "
+    "any presence in this site's records."
 )
 
 

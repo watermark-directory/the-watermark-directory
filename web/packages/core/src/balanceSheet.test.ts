@@ -11,7 +11,7 @@ const { buildBalanceSheet } = await import("./balanceSheet");
 const { runWithSite } = await import("./bundle");
 const { netSubsidyOutcomeFromFeed } = await import("./econScenarios");
 
-// The feed's discharge constants (buildDilution): WWTP 8.82 + FM-2 3.87 = 12.69 cfs
+// Fixed inputs (buildDilution's shape, the pre-#2090-follow-up feed): WWTP 8.82 + FM-2 3.87 = 12.69 cfs
 // effluent; ~1.01 cfs summed natural low flow at the annual 7Q10.
 const sheet = runWithSite("lima", () =>
   buildBalanceSheet(12.69, 1.01, "lima", null, netSubsidyOutcomeFromFeed()),

@@ -1,0 +1,45 @@
+meta:
+  subject: DERIVED 7Q10 at each USGS gauge registered on the wpafb site profile
+  source: USGS NWIS daily discharge -> log-Pearson III (watermark.hydrology.lowflow_frequency); gauges
+    from SiteProfile.nwis_sites
+  discipline: 'DERIVED at-gauge statistics (source=derived), NOT cited regulatory 7Q10s and NOT screening
+    denominators: this file carries no receiving-water aliases and the basin screen never reads it. A
+    value here says what the river carries at the gauge. The regulator''s design low flow at a specific
+    outfall is permit-scoped and lives, cited, in ../low-flow-7q10.yaml. Never hand-edit; regenerate with
+    `watermark --site wpafb derive-low-flows --site-gauges`.'
+  gaps: A gauge under `omitted` has no stated value, for the reason given there. The fit window is the
+    derivation's fixed 1980-2024 window, not the gauge's full period of record; station skew only (no
+    regional skew weighting); a gauge below a reservoir or a large outfall measures managed flow.
+  site: wpafb
+  basin: great-miami
+gages:
+  '03270000':
+    seven_q10_cfs: 178.05
+    source: derived
+    gage_name: Mad River near Dayton OH
+    period: 1980-01-01..2024-12-31
+    complete_years: 44
+    citation: LP3 7Q10 from USGS 03270000 (Mad River near Dayton OH), 44 climatic years 1980-2024 (value
+      AT THE GAUGE; not a cited regulatory 7Q10 and not bound to any outfall)
+    confidence: medium
+    basin_screen_key: Mad River at Dayton
+  '03270500':
+    seven_q10_cfs: 217.77
+    source: derived
+    gage_name: Great Miami River at Dayton OH
+    period: 1980-01-01..2024-12-31
+    complete_years: 44
+    citation: LP3 7Q10 from USGS 03270500 (Great Miami River at Dayton OH), 44 climatic years 1980-2024
+      (value AT THE GAUGE; not a cited regulatory 7Q10 and not bound to any outfall)
+    confidence: medium
+    basin_screen_key: Great Miami River at Dayton
+  '03263000':
+    seven_q10_cfs: 67.88
+    source: derived
+    gage_name: Great Miami River at Taylorsville OH
+    period: 1980-01-01..2024-12-31
+    complete_years: 44
+    citation: LP3 7Q10 from USGS 03263000 (Great Miami River at Taylorsville OH), 44 climatic years 1980-2024
+      (value AT THE GAUGE; not a cited regulatory 7Q10 and not bound to any outfall)
+    confidence: medium
+omitted: {}

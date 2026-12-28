@@ -45,7 +45,13 @@ from watermark.sites._gis_schemas import (
     ALLEN_IN_PARCEL_SCHEMA as ALLEN_IN_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    CLARK_PARCEL_SCHEMA as CLARK_PARCEL_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     CLINTON_PARCEL_SCHEMA as CLINTON_PARCEL_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
+    ERIE_PARCEL_SCHEMA as ERIE_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
     FINDLAY_ZONING_SCHEMA as FINDLAY_ZONING_SCHEMA,
@@ -81,16 +87,25 @@ from watermark.sites._gis_schemas import (
     OHIO_STATEWIDE_PARCEL_SCHEMA as OHIO_STATEWIDE_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    PERKINS_ZONING_SCHEMA as PERKINS_ZONING_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     PUTNAM_PARCEL_SCHEMA as PUTNAM_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
     RICHLAND_PARCEL_SCHEMA as RICHLAND_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    SCIOTO_PARCEL_SCHEMA as SCIOTO_PARCEL_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     SHELBY_PARCEL_SCHEMA as SHELBY_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
     SIDNEY_ZONING_SCHEMA as SIDNEY_ZONING_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
+    SPRINGFIELD_ZONING_SCHEMA as SPRINGFIELD_ZONING_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
     VAN_WERT_PARCEL_SCHEMA as VAN_WERT_PARCEL_SCHEMA,
@@ -100,6 +115,12 @@ from watermark.sites._gis_schemas import (
 )
 from watermark.sites._gis_schemas import (
     WOOD_PARCEL_SCHEMA as WOOD_PARCEL_SCHEMA,
+)
+from watermark.sites._model import (
+    FACILITY_ENDED as FACILITY_ENDED,
+)
+from watermark.sites._model import (
+    FACILITY_PROGRESS as FACILITY_PROGRESS,
 )
 from watermark.sites._model import (
     PROFILE_SETTINGS_FIELDS as PROFILE_SETTINGS_FIELDS,
@@ -129,6 +150,12 @@ from watermark.sites._model import (
     ItLoadGrounding as ItLoadGrounding,
 )
 from watermark.sites._model import (
+    PaperMill as PaperMill,
+)
+from watermark.sites._model import (
+    SanitaryTieIn as SanitaryTieIn,
+)
+from watermark.sites._model import (
     SiteEntry as SiteEntry,
 )
 from watermark.sites._model import (
@@ -136,6 +163,9 @@ from watermark.sites._model import (
 )
 from watermark.sites._model import (
     SiteProfile as SiteProfile,
+)
+from watermark.sites._model import (
+    SteamElectricStation as SteamElectricStation,
 )
 from watermark.sites._model import (
     _get_identity as _get_identity,
@@ -174,7 +204,10 @@ def active_profile(settings: Settings) -> SiteProfile:
 # The reference build (Lima) keeps the flat / un-slugged committed layout for its curated stores;
 # every other site's copy lives under a ``<slug>/`` subdir — the same convention the catalog's
 # ``site_scope`` axis encodes (:data:`watermark.catalog.sites._LEGACY_SITE`).
-_REFERENCE_LAYOUT_SITE = "lima"
+# The ONE spelling of the reference site's slug: modules that need it import ``REFERENCE_SITE``
+# or call :func:`is_reference_site`, never a local ``"lima"`` constant of their own.
+REFERENCE_SITE = "lima"
+_REFERENCE_LAYOUT_SITE = REFERENCE_SITE
 
 
 def is_reference_site(slug: str) -> bool:

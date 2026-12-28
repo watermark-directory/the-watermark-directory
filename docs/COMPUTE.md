@@ -114,9 +114,11 @@ The disclosed cooling consumptive figures from `CoolingBasis` — power × WUE l
 water-use effectiveness (WUE ≈ 1.8 L/kWh) recover an IT energy → IT load. The low
 figure inverts to **~275 MW** `[inference: derived]`, exactly recovering Method 1 —
 the loop closes (the buildout scenario *derived* 3.1–3.84 MGD *from* 275 MW, so going
-backward validates it). The FM-2 blowdown method would put the high at 10 MGD, but
+backward validates it). The blowdown method (the BOSC pump station's 2.5 MGD firm
+capacity taken as blowdown) would put the high at 10 MGD, but
 that implies ~5.7 L/kWh — unreachable for cooling — so it is capped at the physical
-evaporative-WUE ceiling (FM-2 is industrial discharge, not pure cooling blowdown); the
+evaporative-WUE ceiling (that capacity is a ceiling on all campus wastewater, not pure
+cooling blowdown); the
 capped high inverts to **~336 MW**, reported as an **upper bound only**
 `[inference, low confidence]`. This method **shares Method 1's WUE assumption**, so
 it is a consistency check, not a fully independent line of evidence — stated plainly.
@@ -211,7 +213,7 @@ AI compute facility — is robust to the disagreement.
 | PUE → total facility draw | 1.1–1.43 → ~303–393 MW (central ~348 MW) | `[inference: assumption]`/`[inference: derived]` cooling ≤~30% of facility power (#87) |
 | Generation net efficiency — simple / combined cycle | 0.38 / 0.55 (heat rate ~9.0 / ~6.2 MMBtu/MWh) | `[inference: assumption]` power-loss coefficient per cycle (#90) |
 | Combined-cycle steam-loop water | ~1.3 MGD additional | `[inference: assumption]` conditional; cross-ref `watermark.hydrology.cooling` (#90) |
-| Cooling consumptive (low / high) | 3.1 / 3.84 MGD | `[inference: derived]` `CoolingBasis` (power×WUE; FM-2 blowdown×cycles capped at the WUE ceiling) |
+| Cooling consumptive (low / high) | 3.1 / 3.84 MGD | `[inference: derived]` `CoolingBasis` (power×WUE; pump-station capacity as blowdown×cycles, capped at the WUE ceiling) |
 | WUE | 1.8 L/kWh | `[inference: assumption]` evaporative hyperscale (shared with cooling) |
 | Campus land area | ~340 acres | `[verified: document]` recorded Bistrozzi parcels geojson |
 | Accelerator chip specs (TDP, peak FLOPS) | per chip | `[reference]` [`data/reference/compute/accelerators.yaml`](../data/reference/compute/) (vendor datasheets, as of 2026-06) |

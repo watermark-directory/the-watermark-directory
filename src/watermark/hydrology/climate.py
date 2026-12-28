@@ -16,6 +16,7 @@ import yaml
 from watermark.config import Settings, get_settings
 from watermark.hydrology.connectors.nasa_power import NasaPowerClimatology
 from watermark.sites import active_profile
+from watermark.yamlio import safe_load
 
 
 def _reference_path(settings: Settings) -> Path:
@@ -50,7 +51,7 @@ def load_climatology(*, settings: Settings | None = None) -> NasaPowerClimatolog
     path = _reference_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     block = data.get("climatology")
     if not block:
         return None

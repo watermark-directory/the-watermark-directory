@@ -1,0 +1,258 @@
+# Capture / alias manifest — Sandusky · Perkins Twp (Erie County) reference rosters, issue #1283.
+#
+# The grounded sources for the Sandusky site's political-subdivision meeting-records registry
+# (data/reference/subdivisions/sandusky/subdivisions.yaml) — onboarding checklist item 5.
+#
+# ⚠️ THERE IS NO ERIE COUNTY "DIRECTORY OF OFFICIALS". The county's LINQ site carries a page per
+# department and no roster of township, village or school bodies. So, as at Sidney and Wilmington,
+# the registry is grounded on a SET of committed captures, each for what it actually prints:
+#
+#   · the Erie County Board of Elections elected-officials roster — the one county-published list
+#     that enumerates EVERY local government (the four cities, five villages, nine townships, the
+#     school districts and ESCs), by office, seat count and office contact line. It prints no
+#     cadence.
+#   · three county pages — the Board of Commissioners (office, duties), the Commission Meeting
+#     Dates/Agenda page (the statutory minimum, the dated agenda list; no standing rule), and the
+#     Erie Regional Planning Commission's page (its cadence, meeting place and members).
+#   · four Perkins Township pages — the campus's township: About Administration (the Board of
+#     Township Trustees), Meetings & Minutes (the trustees' agendas and minutes; no cadence), and
+#     the Zoning Commission and Board of Zoning Appeals pages (each prints its cadence and place).
+#   · three City of Sandusky pages — the City Commission (its cadence), and the Planning Commission
+#     and BZA (a time and a place, no day).
+#
+# All eleven are web pages captured as served (no PDF), so they are git-tracked HTML evidence like
+# wilmington/reference/, not vaulted bytes. Raw bytes are never edited. The commissioners' own
+# meeting rule, Resolution No. 26-01, is a PDF and was read but NOT captured here (see the
+# registry's caveats).
+#
+# Filenames are DESCRIPTIVE, not as-served: the servers' own basenames are bare route segments
+# (`BoardofCommissioners.aspx`, `cnm.aspx`, `index.php`, `board-of-zoning-appeals-2/`), which
+# collide or carry no meaning. The route each came from is `source_url`. ⚠️ Perkins Township
+# serves its ZONING COMMISSION page at /zoning/board-of-zoning-appeals-2/ and its BZA at
+# /zoning/board-of-zoning-appeals-2-2/ — the route slugs do not name the bodies; the filenames
+# here name them by what the page says.
+#
+# ⚠️ The Board of Elections roster is the response to a FORM POST, not a GET. Its URL serves a
+# selector; the roster is what the ASP.NET page returns after selecting district type
+# "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS" (option value X3) with output
+# "Screen Display" and pressing "Display Officials" (the page's __VIEWSTATE / __EVENTVALIDATION
+# hidden fields posted back as served). Re-fetching the URL alone returns the ~18 KB selector, not
+# this ~584 KB roster. The form state is recorded in `request`.
+#
+# `content_verified` is read from each capture's OWN text. Only the BOE roster prints a date of
+# its own ("last updated: 12/18/26 11:25:07 PM"); the others print none and are recorded
+# as_captured, dated by their fetch.
+#
+# evidence: html_capture = as-served response bytes of a web page
+meta:
+  subject: >-
+    Erie County, Ohio / Perkins Township / City of Sandusky — the official rosters and body pages
+    that ground the Sandusky civic registry (onboarding item 5, issue #1283)
+  collection: sandusky/reference/
+  captured_by: 'issue #1283 (Sandusky onboarding checklist item 5 — the civic registry)'
+  generated_at: '2026-12-21'
+  policy: non-destructive — as-served bytes, descriptive filenames (source_url is the route).
+
+documents:
+  # ── County-wide enumeration ─────────────────────────────────────────────────
+  - filename: erie-county-elected-officials.boe-ohio-gov.html
+    id: erie-boe-elected-officials-2026-12
+    title: Erie County Board of Elections — Elected Officials (all officials, excluding central committee)
+    issuer: Erie County Board of Elections (via the Ohio SOS-hosted lookup.boe.ohio.gov)
+    source_url: https://lookup.boe.ohio.gov/vtrapp/erie/cnm.aspx
+    landing_page: https://www.boe.ohio.gov/erie/elected-officials/
+    request:
+      method: POST
+      cmbDistrictCat: X3            # "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: b452aefa722b6c8051d3cd540f57e0ade26f5a2a3ceab08de251428fb66cd6c2
+    bytes: 583650
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T15:22:55Z'
+    content_verified: '2026-12-18'
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/18/26 11:25:07 PM".
+    evidence: html_capture
+    grounds: >-
+      Names and types of every local government whose voters vote in Erie County: the County
+      Commissioners (3 seats, 2900 Columbus Avenue); the cities of Bellevue (its fourth-ward seat
+      only among the wards), Huron (City Council, 7 seats), Sandusky (City Commission, 7 seats)
+      and Vermilion (President of Council, at-large and ward seats); five villages (Bay View,
+      Berlin Heights, Castalia, Kelleys Island, Milan; 5-6 council seats each); nine townships
+      (Berlin, Florence, Groton, Huron, Margaretta, Milan, Oxford, Perkins, Vermilion; 3 trustee
+      seats each); eleven school-district boards of education and the Lorain County and North
+      Point ESC boards. An office contact line and website for each office. NO meeting cadence for
+      any body.
+
+  # ── County ─────────────────────────────────────────────────────────────────
+  - filename: erie-county-commissioners.eriecounty-oh-gov.html
+    id: erie-commissioners-page-2026-12
+    title: Erie County, Ohio — Board of Commissioners
+    issuer: Erie County Board of Commissioners
+    source_url: https://www.eriecounty.oh.gov/BoardofCommissioners.aspx
+    sha256: a09c6a3af8ab8c6396406edbb58b99bee2400468e439e892ae2492f6897c76ed
+    bytes: 151633
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T15:25:50Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The board, its three members and its duties ("Hearings and rulings on annexations.",
+      "Serves on boards and appoints members to boards and commissions."), and its office,
+      "Board of Commissioners 2900 Columbus Avenue Sandusky, OH 44870". No cadence and no list of
+      the boards it appoints.
+
+  - filename: erie-county-commission-meetings.eriecounty-oh-gov.html
+    id: erie-commission-meetings-page-2026-12
+    title: Erie County, Ohio — Commission Meeting Dates/Agenda
+    issuer: Erie County Board of Commissioners (Clerk of the Board)
+    source_url: https://www.eriecounty.oh.gov/CommissionMeetings.aspx
+    sha256: 31e504a61115bf7c21c869558257981bfbc86e6768fd95c7920447732af96433
+    bytes: 158622
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T15:25:50Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "All formal actions must be approved by the Board at public meetings. State law requires the
+      Board to meet in public session at least 50 times a year." and the dated 2026 agenda list
+      (Mondays, Wednesdays and Thursdays). A statutory minimum and a calendar, not a standing
+      cadence.
+
+  - filename: erie-regional-planning-commission.eriecounty-oh-gov.html
+    id: erie-regional-planning-commission-page-2026-12
+    title: Erie County, Ohio — Erie Regional Planning Commission (Planning Commission page)
+    issuer: Erie Regional Planning Commission (Erie County Department of Planning and Development)
+    source_url: https://www.eriecounty.oh.gov/PlanningCommission.aspx
+    sha256: 435d012b1481315f89f36301c02223313342cfde7e2284a63a3df1fd147f99c7
+    bytes: 233703
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T15:25:51Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Regional Planning Commission meetings held are held the 4th Thursday of the month (as
+      needed). Meetings are held at 5:00 P.M." at the "Erie County Office Building, third floor
+      247 Columbus Ave."; the office, "3rd Floor, County Services Center 2900 Columbus Avenue";
+      and the member list (the three county commissioners, a member at large, and a member and
+      alternate per participating jurisdiction, Perkins Township and the City of Sandusky among
+      them).
+
+  # ── Perkins Township (the campus's township) ──────────────────────────────
+  - filename: perkins-township-administration.perkinstownship-com.html
+    id: perkins-administration-page-2026-12
+    title: Perkins Township — About Administration
+    issuer: Perkins Township, Erie County, Ohio
+    source_url: https://perkinstownship.com/about-administration/
+    sha256: ff9c15b824df694acf91d75a2c9838c8cba81b9ccfde0f16e92c7542e80a33cd
+    bytes: 105146
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T15:25:51Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Three elected Trustees form the Board of Township Trustees that adopts laws, policies, and
+      determines spending priorities and financial commitments." and the township's address line,
+      "2610 Columbus Ave. • Sandusky, Oh 44870". No cadence.
+
+  - filename: perkins-township-meetings-minutes.perkinstownship-com.html
+    id: perkins-meetings-minutes-page-2026-12
+    title: Perkins Township — Meetings & Minutes
+    issuer: Perkins Township, Erie County, Ohio
+    source_url: https://perkinstownship.com/about-administration/meetings-minutes/
+    sha256: 5544a3ab05902106e810b6067948d8de384d58d66e38bbd66b45579cfcee15a0
+    bytes: 292560
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T15:25:51Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Township meetings are posted on the website calendar . The schedule is subject to change."
+      and the trustees' agendas and minutes by year, 2023-2026, as dated links. A calendar, not a
+      standing cadence.
+
+  - filename: perkins-township-zoning-commission.perkinstownship-com.html
+    id: perkins-zoning-commission-page-2026-12
+    title: Perkins Township — Zoning Commission
+    issuer: Perkins Township, Erie County, Ohio
+    source_url: https://perkinstownship.com/zoning/board-of-zoning-appeals-2/
+    sha256: a03ade80d36cc775c63984f932ff642d3adff511206a51d5e9689be3d1ab6c42
+    bytes: 184664
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T15:25:52Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The Zoning Commission, a "5-member body (1 alternate)" appointed by the trustees, and "The
+      Zoning Commission meets on the second Monday of each month at 4:00 P.M. Meetings are held in
+      the Big Meeting Room of the Perkins Township Services Facility, located at 2610 Columbus
+      Avenue, Sandusky, OH 44870." Served at a route named for the BZA (see the header).
+
+  - filename: perkins-township-board-of-zoning-appeals.perkinstownship-com.html
+    id: perkins-bza-page-2026-12
+    title: Perkins Township — Board of Zoning Appeals
+    issuer: Perkins Township, Erie County, Ohio
+    source_url: https://perkinstownship.com/zoning/board-of-zoning-appeals-2-2/
+    sha256: f60dacdd06692e21eeb027da1b79a07d0bc6b50d7660867a9a46c601254422eb
+    bytes: 206882
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T15:25:52Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The Board of Zoning Appeals, a "5-member body (1 alternate)" appointed by the trustees, and
+      "The BZA meets on the third Monday of every month at 4:00 P.M. Meetings are held in the Big
+      Meeting Room of the Perkins Township Services Facility, located at 2610 Columbus Avenue,
+      Sandusky, OH 44870."
+
+  # ── City of Sandusky ───────────────────────────────────────────────────────
+  - filename: sandusky-city-commission.cityofsandusky-com.html
+    id: sandusky-city-commission-page-2026-12
+    title: City of Sandusky, OH — City Commission
+    issuer: City of Sandusky, Ohio
+    source_url: https://www.cityofsandusky.com/city_commission/index.php
+    sha256: a27d84185e25edd978bb8d270d8b07d660cd0fe6fbfaf4bb92993194bc171a67
+    bytes: 160643
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T15:25:52Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "The City Commission consists of seven electors of Sandusky, elected to represent the city at
+      large." and "The City Commission meets on the 2nd and 4th Mondays of the month at 5:00 pm.";
+      the city's address line, "240 Columbus Avenue Sandusky, OH 44870".
+
+  - filename: sandusky-planning-commission.cityofsandusky-com.html
+    id: sandusky-planning-commission-page-2026-12
+    title: City of Sandusky, OH — Planning Commission
+    issuer: City of Sandusky, Ohio
+    source_url: https://www.cityofsandusky.com/government/boards___commissions/planning_commission.php
+    sha256: fcd4d2bc890d86cccdde5bbb7a8a00d506252ab21890a945d5764aba813b15a4
+    bytes: 473088
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T15:25:52Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The Planning Commission's powers (ORC 713.02) and membership ("seven members ... including six
+      residents of the city and one representative from the Sandusky City Commission"), and
+      "Meetings are held at 4:30 pm (unless otherwise noted) at City Hall, 240 Columbus Avenue, in
+      the City Commission Chamber (first floor)." A time and a place, NO day; plus its dated
+      agendas and minutes by year.
+
+  - filename: sandusky-board-of-zoning-appeals.cityofsandusky-com.html
+    id: sandusky-bza-page-2026-12
+    title: City of Sandusky, OH — Board of Zoning Appeals
+    issuer: City of Sandusky, Ohio
+    source_url: https://www.cityofsandusky.com/government/boards___commissions/board_of_zoning_appeals.php
+    sha256: 788ae8cfcbd3356739407e29c04d16d0cd2b416a4ede81f450658231677048d9
+    bytes: 469464
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T15:25:53Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The BZA's role (appeals from administrative zoning rulings) and membership ("five members who
+      are residents of the city and serve three-year terms"), and the same time-and-place line as
+      the Planning Commission. NO day; plus its dated agendas and minutes by year.

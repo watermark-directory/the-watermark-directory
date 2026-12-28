@@ -1,6 +1,7 @@
 ---
 name: watermark-onboard
-description: Use when running `watermark onboard <slug>`, interpreting its output table, deciding what to do after a step fails/skips, or checking whether a site is ready for promotion. Trigger on onboard output, "basin-screen skipped", "hydrology-scenarios: 0", "skipped/error" step statuses, or any question about the onboarding workflow for a new watershed-point site.
+description: >-
+  Use when running `watermark onboard <slug>`, interpreting its output table, deciding what to do after a step fails/skips, or checking whether a site is ready for promotion. Trigger on onboard output, "basin-screen skipped", "hydrology-scenarios: 0", "skipped/error" step statuses, or any question about the onboarding workflow for a new watershed-point site.
 ---
 
 # watermark onboard — reading and acting on the output

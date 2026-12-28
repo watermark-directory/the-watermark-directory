@@ -1,7 +1,7 @@
 # Van Wert / Van Wert County, OH — Data-Center Activity Register
 
 Discover-and-pin register for the Van Wert watershed point — the upper Maumee basin (Town Creek
-→ Little Auglaize → Auglaize → Maumee). Sweep status **as of 2026-07-02**, with a delta sweep **added 2026-11-02** (last section); the committed-record
+→ Little Auglaize → Auglaize → Maumee). Sweep status **as of 2026-07-02**, with delta sweeps **added 2026-11-02** and **2026-12-21** (last sections); the committed-record
 notes below are dated individually. Tags are BOSC evidentiary discipline: `[verified]` = cited
 public source (two+ independent or a primary instrument), `[reference]` = single credible-media
 source, `[inference]`, `[open]`. This began as a pure discover-and-pin register with **nothing**
@@ -925,3 +925,60 @@ Nothing new is ingested.
 Source for this section:
 
 - Blackridge Research, 2026-10-29: <https://www.blackridgeresearch.com/news-releases/qts-breaks-ground-on-usd-10-billion-data-center-campus-in-ohio-us>
+
+## Update 2026-12-21 (#1408 watch pass; facility re-baseline for #1267)
+
+The standing watch's monthly pass, run against one question: is there now a primary instrument
+that grounds the campus's load or cooling, so that the facility readiness domain may rise from
+`seeded` to `live`? **No.** Facility stays `seeded`, and the site's tier stays **case**. The full
+pass, with every query, count and positive control, is `regulatory-watch.yaml` `pass_2026_12_21`.
+
+- `[verified negative]` **Air PTI: still none, 153 days after the applicant certified
+  `YET_TO_APPLY`.** eDoc on entity "QTS" statewide returns 36 documents. The one added since
+  2026-10-27 is Licking County (QTS NAL 1, 2026-12-03). County = VAN WERT × Program = AIR PERMIT
+  returns 348 documents, newest 2026-12-04, with zero campus rows under any name. The positive
+  control is a new permit for National Lime & Stone, P0141578, which went from correspondence
+  (2026-10-27) to approval (2026-11-25) through the same query. This is a negative on the published
+  record only: the watch has observed posting delays of 1 to 28 days and no established maximum, so
+  a filing of any date could still be unpublished.
+- `[verified negative]` **No co-permittee NOI** under `2GC08872` (still 3 documents), and an eDoc
+  search for "SUFFOLK" statewide finds only a Delaware County road project. The general contractor
+  stays `[open]` on the state record.
+- `[verified]` **The City now records site work.** On 2026-11-23 the VWAED director reported to
+  Council that "fencing has been installed and excavation has started on the QTS worksite"
+  (`11.23.26.pdf` p. 2). That is a report to Council. It is not a grading or building permit, so
+  it does not move the lifecycle from `confirmed`, and it grounds no load. It does retire the
+  2026-11-02 note that no City confirmation of the groundbreaking had been found.
+- `[verified]` **The incentive instrument is named: a CRA agreement.** The same report calls
+  itself "an update on the CRA regarding QTS". The benefits-package term sheets are with
+  Lincolnview for review. Council will receive "the CRA document and any supporting documents. No
+  term sheet will be provided at this time." (`11.23.26.pdf` pp. 1-2). As of the 2026-12-14
+  agenda, no CRA ordinance has reached any reading. This supersedes the 2026-10-27 re-targeting
+  to a CBA/PILOT, which rested on press reports of "zero incentives".
+- `[verified]` **The second annexation passed.** Ords. 26-10-058 / -059 (684.165 ± ac from Ridge
+  Twp, annexed and conditionally zoned I-2) and 26-10-060 / -061 (156.052 ± ac from Pleasant
+  Twp) passed on third and final reading 2026-11-23, "All concurred", with no numeric tally
+  (`11.23.26.pdf` p. 4). The 2026-12-14 agenda lists "Scrivener's Errors" for them, so their
+  as-passed text is not settled. Who the 684-acre buyer is stays `[open]`. Counsel described the
+  buyer as under NDA `[reference]`, and nothing in the minutes names the owners.
+- `[verified]` **A noise ordinance that reaches generator testing passed 6-1** (Ord. 26-10-063,
+  Chapter 102; Roberts voting no; `11.23.26.pdf` p. 4). ⚠️ Its enacted text is **not** in the corpus.
+  The "Exhibit A" attached to `11.9.26.pdf` (pp. 13-21) is the Ohio Chamber of Commerce's marked-up
+  proposal, which Council chose not to adopt as drafted (p. 2). Don't cite it as the ordinance.
+- `[open]`, not run: ECHO throttled every follow-up call this pass. The OH0027910 window read and
+  the two "QTS" rows ECHO counted in Van Wert are carried to 2027-01-05. One 2PD00006 compliance
+  schedule update (eDoc docid 4325481, 2026-11-05) is indexed but unread.
+
+**What would still move the facility domain, unchanged:** an Ohio EPA air PTI (draft or final),
+a filed load disclosure (an AEP Ohio service agreement or load study, or a PJM/TEAC filing), or a
+document-grade cooling design. The CRA agreement is the nearest instrument with a public path. It
+may state an investment schedule, but a CRA does not ordinarily state connected load, so expect it
+to ground the investment line, not the facility domain `[inference]`.
+
+Sources for this section:
+
+- `data/documents/van-wert/council/11.9.26.pdf`, `11.23.26.pdf` (ingested this pass; rows in the
+  shelf's `filename-map.yaml`)
+- Ohio EPA eDocument portal, queries as recorded in `regulatory-watch.yaml` `pass_2026_12_21`
+- <https://vanwert.org/agenda/> (2026-12-14 agenda, read 2026-12-21)
+- <https://www.aeptransmission.com/ohio/VanWert-Haviland/> (read 2026-12-21)

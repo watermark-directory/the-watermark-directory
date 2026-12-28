@@ -5,6 +5,7 @@ No network or API key: the Anthropic client and the PDF are replaced with fakes.
 
 from __future__ import annotations
 
+import datetime as dt
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -13,7 +14,7 @@ import pytest
 
 from watermark.agent.extractor import ExtractionError, StructuredExtractor, _tool_schema
 from watermark.config import Settings
-from watermark.models import Estimate, PageExtraction
+from watermark.models import Estimate, PageExtraction, Producer
 from watermark.pipeline.extract import (
     extract_document,
     extract_opc_page,
@@ -197,8 +198,15 @@ def test_extract_page_dispatch_rejects_unknown_kind() -> None:
 
 def test_save_extraction_suffix_depends_on_line_items(tmp_path: Path) -> None:
     settings = Settings(data_dir=tmp_path)
+    producer = Producer(model="test-model", run_on=dt.date(2026, 12, 24))
     summary = PageExtraction(
-        doc_id="d", source_path="/x", page_index=0, pdf_page=1, dpi=300, estimate=_estimate()
+        doc_id="d",
+        source_path="/x",
+        page_index=0,
+        pdf_page=1,
+        dpi=300,
+        estimate=_estimate(),
+        producer=producer,
     )
     detail = PageExtraction(
         doc_id="d",
@@ -206,6 +214,7 @@ def test_save_extraction_suffix_depends_on_line_items(tmp_path: Path) -> None:
         page_index=0,
         pdf_page=1,
         dpi=300,
+        producer=producer,
         estimate=_estimate(
             sections=[
                 {

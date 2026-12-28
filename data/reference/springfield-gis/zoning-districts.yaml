@@ -1,0 +1,87 @@
+meta:
+  subject: City of Springfield, Ohio zoning districts (catalog)
+  source: Clark County, Ohio ArcGIS Enterprise (ago.clarkcountyohio.gov/ccoarcgis)
+    — WMAS/City_Zoning MapServer layer 0 'Springfield City Zoning'
+  source_url: https://ago.clarkcountyohio.gov/ccoarcgis/rest/services/WMAS/City_Zoning/MapServer/0
+  district_count: 30
+  polygon_total: 16268
+  caveats:
+  - Values are verbatim from the City zoning layer's Zone field (e.g. 'CITY I-LI');
+    Zonedesc carries the pre-code-update label (e.g. 'CITY M-1') and is not requested.
+  - Codes are kept exactly as the layer spells them. It carries variants of one district
+    ('CITY C-DT' and 'CITY_C-DT'; a bare 'R-HD' beside 'CITY R-HD') and 78 'TWP'-prefixed
+    polygons inside the City layer; neither is merged or explained here.
+  - 'Polygon-only layer (no parcel id): the district catalog is supported; per-parcel
+    zoning joins are not.'
+  - Coverage is Springfield CITY LIMITS ONLY. Unincorporated Clark County townships
+    carry their district on the county's FS/Zoning FeatureServer layer 0 instead (TOWNSHIP
+    / ZONING / ZONINGDESC), which is not wired here.
+  - 'CURRENCY: the layer reports no editing info. Its own fields bound it: the latest
+    Edit_Date is 2025-07-23 and the latest Ord_Date01 is 2025-07-01 (Ord. 25-184).
+    A map amendment passed after mid-2025 may not be drawn yet; read a district against
+    the ordinance, not the layer alone.'
+  - 'Right-place guard: City of Springfield, CLARK County OHIO (FIPS 39023). Not Springfield
+    IL / MO / MA, and not Springfield Township.'
+  - Field names, counts (16,268 polygons, 30 districts) and the date bounds confirmed
+    from the live layer-0 metadata + statistics queries (2026-12-21).
+districts:
+- code: CITY R-LD
+  polygon_count: 7699
+- code: CITY R-HD
+  polygon_count: 4889
+- code: CITY C-LC
+  polygon_count: 1188
+- code: CITY C-HC
+  polygon_count: 603
+- code: CITY P-IE
+  polygon_count: 493
+- code: CITY I-LI
+  polygon_count: 429
+- code: CITY C-NC
+  polygon_count: 283
+- code: CITY C-DT-C
+  polygon_count: 262
+- code: CITY_C-DT
+  polygon_count: 127
+- code: CITY S-PD
+  polygon_count: 54
+- code: CITY P-PR
+  polygon_count: 46
+- code: CITY I-HI
+  polygon_count: 44
+- code: CITY R-AG
+  polygon_count: 40
+- code: CITY P-DM
+  polygon_count: 22
+- code: TWP R-1
+  polygon_count: 21
+- code: TWP B-3
+  polygon_count: 13
+- code: TWP A
+  polygon_count: 12
+- code: TWP I-2
+  polygon_count: 12
+- code: TWP I-1
+  polygon_count: 11
+- code: CITY_C-DT-C
+  polygon_count: 5
+- code: TWP I-3
+  polygon_count: 4
+- code: CITY_C-HC
+  polygon_count: 2
+- code: CITY_C-LC
+  polygon_count: 2
+- code: CITY C-CH
+  polygon_count: 1
+- code: R-HD
+  polygon_count: 1
+- code: TWP B-4
+  polygon_count: 1
+- code: TWP N-R
+  polygon_count: 1
+- code: TWP R-4
+  polygon_count: 1
+- code: TWP R-6
+  polygon_count: 1
+- code: TWP R-7
+  polygon_count: 1

@@ -1,0 +1,277 @@
+meta:
+  collection: lordstown/council
+  note: 'Lordstown Village Council agendas and minutes from https://www.lordstown.com/agendas/, pulled 2026-12-19
+    for #1291. Every posted 2025-2026 item was downloaded and searched for "data center", moratorium and Bristolville
+    (text layer, or tesseract OCR where there is none); the hits that bear on the data-center record are shelved
+    here and in ../bpa/ and ../village/, the rest are hashed under `searched_not_shelved`. The page posts Council
+    minutes only for some 2026 meetings (none after October 5) and no Council minutes for June 15, 2026. Private
+    individuals who speak in public comment are not named in derived work. Kept under the as-received filenames.'
+  route: https://www.lordstown.com/agendas/ (fetched by script 2026-12-19)
+  searched_not_shelved:
+  - file: 30-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/30-2026.pdf
+    sha256: 8def69ee52415d9b3f93d4202e2b6e9b26b40185eea791a493271f5398e5da29
+    bytes: 179315
+  - file: 31-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/31-2026.pdf
+    sha256: dcb2fce9a4b824f9752b59308b301797c51e9cd35fb38a6799c693de3f76649d
+    bytes: 184814
+  - file: 32-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/32-2026.pdf
+    sha256: 30a6da1cf7080963949ac770ef34e499e011f484e9d92ae980f2d5af5b3318f3
+    bytes: 68530
+  - file: 33-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/33-2026.pdf
+    sha256: 2600c92284baeb1134eb67e8cbcb04ae7d4f3e3473d9b329326d9a990801b3a3
+    bytes: 34962
+  - file: 34-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/34-2026.pdf
+    sha256: b6c923f82c1b90a68d91f325d25c03b5a0fb607e6666a597191f75df2258aee4
+    bytes: 237315
+  - file: 35-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/35-2026.pdf
+    sha256: 274bb965c7b04b90edeb980d53682eb103a71fd0c8c67cdd461df23a94332d8c
+    bytes: 56716
+  - file: 36-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/36-2026.pdf
+    sha256: 05696e5ff0b05c58eb981d488a52c926e3457c4cd1fdecd003f94581fd3e8515
+    bytes: 254281
+  - file: 37-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/37-2026.pdf
+    sha256: b6957659f53411a86d3dd66cd22072b0a7852cce401a31be0035ec30bd864354
+    bytes: 132732
+  - file: 38-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/38-2026.pdf
+    sha256: 57b32a0870a6652699b05b982db933fba5100a5aac5c25b402422968fd15282e
+    bytes: 157162
+  - file: 39-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/39-2026.pdf
+    sha256: 0b689bb6c93048a1be38afdcefadcaf2b51951c282b3c3f99e08b5471bbea86a
+    bytes: 92964
+  - file: 40-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/40-2026.pdf
+    sha256: 5d58878efd75e55f4f77f2e862ca0e58e76a29f801308c47923c4b1920eec919
+    bytes: 118760
+  - file: 41-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/41-2026.pdf
+    sha256: 2c749637d002ea5be2afc0631e9739b0aa404587557ee7897b3005aec0abf585
+    bytes: 141219
+  - file: 42-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/42-2026.pdf
+    sha256: 49d1db688b27e9267bcc7c24fbd5f13f4e47917d9a37ff36b9fdbfe1ca34d48f
+    bytes: 90328
+  - file: 43-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/43-2026.pdf
+    sha256: f61f8592d5788b3cdeb04c15c393685f1d543deb3bab5f5a7b72207a58e38581
+    bytes: 123461
+  - file: 44-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/44-2026.pdf
+    sha256: 585a7c711ce91de9291dd7e653493db533e9d5f7c61a83f0c39cbf00e86be735
+    bytes: 116794
+  - file: 45-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/45-2026.pdf
+    sha256: 4e43630b2411955c22e12abbd3c7f10579327b3638d698676b6c50a7f615dc80
+    bytes: 117365
+  - file: 46-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/46-2026.pdf
+    sha256: db8dfb08993f69502d0f8e8ca73e9ab45bd66a6e308e577a007f52a88b5756d5
+    bytes: 109028
+  - file: 47-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/47-2026.pdf
+    sha256: b112dc363dcf65de8e54084db1e940755152631f101509e394cd44dad1c67288
+    bytes: 260559
+  - file: 48-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/48-2026.pdf
+    sha256: d9a20f3c384fb2a06dc375d3b038a7b6298cf6a6d0c5bb1459abd792a00b3b56
+    bytes: 875447
+  - file: 49-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/49-2026.pdf
+    sha256: 6dc2c8623bd62b4987183c3001b18e7cc53eff385ff189a32fe8795d95daf7e3
+    bytes: 175375
+  - file: 50-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/50-2026.pdf
+    sha256: fef81b57faeea7755edc672daa88724538a909a445f72a02edbce446a492d04a
+    bytes: 46689
+  - file: 51-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/51-2026.pdf
+    sha256: fcf6191a071729e74ee0266eaf292fb044c7e3aa196ccbf79afb295654fd70de
+    bytes: 280086
+  - file: 52-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/52-2026.pdf
+    sha256: c11272dbde6a0b47ffb3a964872d30354dbdcdaf78d317fb3ceb14c49b63a8b5
+    bytes: 37574
+  - file: 53-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/53-2026.pdf
+    sha256: 47dbb504d3a94f48b4866a8e35e1106cd3d05e47265d4b35ac4801a015dfa303
+    bytes: 34235
+  - file: 54-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/54-2026.pdf
+    sha256: bfa171d79652c68c0f1b3c539b5b0f7220adece09c1133da8643d8b6ebdee75e
+    bytes: 74818
+  - file: 55-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/55-2026.pdf
+    sha256: 9eadc6095be37ca5a4b3c2b1cd42251fa8c2e41908775ca7bff655ab89e1e1d4
+    bytes: 51138
+  - file: 56-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/56-2026.pdf
+    sha256: 2600f9ce720440619e599f89d4445612fe3e6c793b87a033931f40ad1595d558
+    bytes: 329368
+  - file: 58-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/58-2026.pdf
+    sha256: cabed1d0d993fa0683cc132e2c66e7b4e35227b04dbadfb44a85997ba29258c2
+    bytes: 168786
+  - file: August-17-2026-1.pdf
+    url: https://www.lordstown.com/wp-content/uploads/August-17-2026-1.pdf
+    sha256: 11cbcbced7388160cdf66d9a67488c2c8736c25710520389f9a24212ee509b2e
+    bytes: 153512
+  - file: August-17-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/August-17-2026.pdf
+    sha256: ddb0e29bf219d464b85941cedf375f09e695d69e2f27940d4b7f4da8b8f2dfb9
+    bytes: 57005
+  - file: August-18-2026-BPA.pdf
+    url: https://www.lordstown.com/wp-content/uploads/August-18-2026-BPA.pdf
+    sha256: 1e938cf4fa8574df3d625840fe095f7c5c0d37bc46dee9b7c73f442a6f579bf8
+    bytes: 44966
+  - file: August-3-2026-1.pdf
+    url: https://www.lordstown.com/wp-content/uploads/August-3-2026-1.pdf
+    sha256: 95866825ec0107a47f4dedc5fc5f3b75dba52e14f86f0d4cd31238d7eb499b35
+    bytes: 164410
+  - file: August-3-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/August-3-2026.pdf
+    sha256: 5f2ab77e36a7360571d2adb63c83561365dfa17ff5d747637386d8ee484ff860
+    bytes: 1022371
+  - file: February-03-2025.pdf
+    url: https://www.lordstown.com/wp-content/uploads/February-03-2025.pdf
+    sha256: fd75d8a086c1da73d98335021a75e7d5bb0eb94f03ce38fe3cfac5872bf1f315
+    bytes: 102072
+  - file: February-10-2025.pdf
+    url: https://www.lordstown.com/wp-content/uploads/February-10-2025.pdf
+    sha256: 08c7ef663934068391356eadda3e84207541436efc97b2d1ee4cd0a9ecb5f531
+    bytes: 139922
+  - file: February-18-2025-Agenda.pdf
+    url: https://www.lordstown.com/wp-content/uploads/February-18-2025-Agenda.pdf
+    sha256: bf2df396e7169f1df95faac47e496c4ffd8fbf30a5c0809e05017c4f71f98870
+    bytes: 63691
+  - file: February-18-2025-Updated.pdf
+    url: https://www.lordstown.com/wp-content/uploads/February-18-2025-Updated.pdf
+    sha256: bcf423db0c3d006a5f463d30abf61d687f4bb60f2740775d8d5c46b650532444
+    bytes: 101220
+  - file: February-3-2025.pdf
+    url: https://www.lordstown.com/wp-content/uploads/February-3-2025.pdf
+    sha256: 5660984721bc0fe2f7ad39e03c8b6913b79e6362fd7c826632f7b842766f463f
+    bytes: 82989
+  - file: January-06-2025.pdf
+    url: https://www.lordstown.com/wp-content/uploads/January-06-2025.pdf
+    sha256: f948705369ba169897ed3ba51e299d2a8ecbc8d63271d02aa7dc50938b553e6c
+    bytes: 198634
+  - file: January-13-2025-Agenda-Special-Meeting.pdf
+    url: https://www.lordstown.com/wp-content/uploads/January-13-2025-Agenda-Special-Meeting.pdf
+    sha256: aceead435af8d342a0a66aaacd659dfb65d4cacfa61329ad5fbee66bc8421f86
+    bytes: 123366
+  - file: January-21-2025-1.pdf
+    url: https://www.lordstown.com/wp-content/uploads/January-21-2025-1.pdf
+    sha256: 71433564ca97f1c17ca6eeb22db299b93e65c0460b26d1d7a9b0e90c20179f00
+    bytes: 156704
+  - file: January-21-2025.pdf
+    url: https://www.lordstown.com/wp-content/uploads/January-21-2025.pdf
+    sha256: e9a9830bba962945797c5f80c724221457901c413c3f2ca5c07b39e45ecf19a1
+    bytes: 59168
+  - file: January-27-2025-Special-Meeting-Agenda.pdf
+    url: https://www.lordstown.com/wp-content/uploads/January-27-2025-Special-Meeting-Agenda.pdf
+    sha256: baf42c96231146a635f395d8d0c84e232aa30240aab10beeb8dd0f8f9c226d6e
+    bytes: 986830
+  - file: January-6-2025.pdf
+    url: https://www.lordstown.com/wp-content/uploads/January-6-2025.pdf
+    sha256: 52af0e91cf449786571a12834a743bba07ffd1a946638ca9587ec9f832ceff28
+    bytes: 337033
+  - file: January-7-2025-Special-Meeting.pdf
+    url: https://www.lordstown.com/wp-content/uploads/January-7-2025-Special-Meeting.pdf
+    sha256: 091ae7f05bfe0e8c68f1d64279fba0128d0194a7ff00eefaca769b4cdd4c1ffc
+    bytes: 36311
+  - file: July-6-2026-1.pdf
+    url: https://www.lordstown.com/wp-content/uploads/July-6-2026-1.pdf
+    sha256: d6ce69a2a3378ba69e03ab52b6536a14cbc5b1e5842232954b1f2d19c794b79e
+    bytes: 196063
+  - file: July-6-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/July-6-2026.pdf
+    sha256: 89f7445910723ee652edbfeab277715f2474f0418067cef4f309a2f5308f1ac8
+    bytes: 157311
+  - file: July-7-2026-Minutes.pdf
+    url: https://www.lordstown.com/wp-content/uploads/July-7-2026-Minutes.pdf
+    sha256: e039c8169a9432b74df5716ba96da743e583c96d94bd8026ea43043328b445d0
+    bytes: 201066
+  - file: June-16-2026-Minutes.pdf
+    url: https://www.lordstown.com/wp-content/uploads/June-16-2026-Minutes.pdf
+    sha256: 636469582f5630af71e60453b76eff77ce37fa18b471eb6abab3ea004c889c7f
+    bytes: 177735
+  - file: June-16-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/June-16-2026.pdf
+    sha256: e5c8f22ee02899623e33a6e47f829db537dd91e9d4dc7b4e392103a3a3813b0a
+    bytes: 39163
+  - file: May-11-2026-2.pdf
+    url: https://www.lordstown.com/wp-content/uploads/May-11-2026-2.pdf
+    sha256: ac8316bb2a63bb1e5a78af8b938dd81f5d724d80ad52efd39316a625ab8b2ee6
+    bytes: 216913
+  - file: May-19-2026-Minutes.pdf
+    url: https://www.lordstown.com/wp-content/uploads/May-19-2026-Minutes.pdf
+    sha256: 5a3fc36ab60b74036f4fdbb18b67fefea064945227eed42aeb8cf2079b717eeb
+    bytes: 157356
+  - file: November-9-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/November-9-2026.pdf
+    sha256: f98c66a4fd4dd6efaadf1c9aa8ce7e4d5ac46d8d042471411ea7292dd1f1f31c
+    bytes: 66536
+  - file: October-20-2026-Agenda.pdf
+    url: https://www.lordstown.com/wp-content/uploads/October-20-2026-Agenda.pdf
+    sha256: fecc38bd3b8d23d2b019b4a4699eaf07b663645bb8216898bd8f2acbfd46c6ed
+    bytes: 81769
+  - file: October-5-2026-1.pdf
+    url: https://www.lordstown.com/wp-content/uploads/October-5-2026-1.pdf
+    sha256: 1a73545140d7ba98b86c0e6d12086df34de4a718fa77cf4c2f2bf702a86d8dd1
+    bytes: 159720
+  - file: October-5-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/October-5-2026.pdf
+    sha256: 9c28775dd390dfcebbef5f3c80c384b49db9ab5fd509c0d79b8c33c84454ea13
+    bytes: 46576
+  - file: September-21-2026.pdf
+    url: https://www.lordstown.com/wp-content/uploads/September-21-2026.pdf
+    sha256: 185eb7a2bcb4d64d99883ee2e35ce3c55c0cf2b3351b782e3ed7d2e6dbb94190
+    bytes: 65177
+  - file: September-30-2026-Agenda.pdf
+    url: https://www.lordstown.com/wp-content/uploads/September-30-2026-Agenda.pdf
+    sha256: fb49eb27edb6eef824cae1d6404dfa4c66f1e1eee9c4378b133925edd8885980
+    bytes: 20760
+documents:
+- filename: September-21-2026-1.pdf
+  title: Lordstown Village Council — record of proceedings, regular meeting of September 21, 2026
+  type: council-minutes
+  document_date: '2026-09-21'
+  date_basis: the document's own header
+  url: https://www.lordstown.com/wp-content/uploads/September-21-2026-1.pdf
+  sha256: 5759d1a24643a3779967493296a3fd124102afa33b96e5c189e1531845f5bc64
+  bytes: 242493
+  pages: 25
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: text-layer
+  note: 'text layer. Old Business: SoftBank Group (P. McAuley) and its portfolio company SkyVault (A. Schwabecher)
+    on the "POC" at the former GM plant: a 42-megawatt, closed-loop, "data center type facility" using about 5,000
+    gal/day, under a modular-data-center zoning permit received in September 2025; the Village engineer states the
+    142,080 gal/day requested earlier, escalated to 200,000; Crescent Dune owns the property and SoftBank owns Crescent
+    Dune. These are statements made in Council and recorded in the minutes; they are not permits.'
+- filename: Council-Agenda-6-15-2026.pdf
+  title: Lordstown Village Council — agenda, June 15, 2026 caucus and regular meeting
+  type: council-agenda
+  document_date: '2026-06-15'
+  date_basis: the agenda header
+  url: https://www.lordstown.com/wp-content/uploads/Council-Agenda-6-15-2026.pdf
+  sha256: a73db12792db39929879e1abf077f9677b64f61ecdd7b7785a7c9601499ba9ff
+  bytes: 133026
+  pages: 5
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: ocr
+  note: 'scan, no text layer; OCR. Legislation numbered from Ordinance 29-2026: item 1 is the data-center moratorium
+    for emergency passage; items 2 and 3 are the SMR and BESS moratoria (passed 2026-07-06 as Ords. 37-2026 and
+    38-2026).'

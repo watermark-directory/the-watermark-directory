@@ -1,0 +1,162 @@
+---
+import { availableFacetPaths } from "@watermark/core/readiness";
+// Reference is a facet of The Record: a site whose `record` domain is inactive never borrows the
+// reference build's datasets (#1260). The gate is at the ROUTE since #1894, and it is now the FACET
+// gate rather than the section's — which is what the record index's door has always used. The two
+// could disagree: a site with an active `record` domain and no scoped datasets of its own dropped
+// the door and built the page anyway, so what stood there was an empty hub nothing linked. An active
+// domain never opens an empty leaf.
+export const getStaticPaths = () => availableFacetPaths("reference");
+import { getCollection } from "astro:content";
+import Base from "~/layouts/Base.astro";
+import HubLede from "~/components/HubLede.astro";
+import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { type CatalogItem, catalogFreshness } from "@watermark/core/feeds";
+import { cadenceLabel, freshnessLabel, newestRefresh, sourceClocks, tally } from "@watermark/core/hubLede";
+import { refBySlug, scopedReference } from "@watermark/core/reference";
+import { withSite } from "@watermark/core/site";
+
+const { slug } = Astro.props as { slug: string };
+
+// Scoped to THIS site (catalog `site_scope`, resolved per-site in the bundle), and only datasets
+// whose README is actually present in this checkout.
+const present = new Set((await getCollection("reference")).map((e) => e.id));
+const datasets = scopedReference(slug).filter((d) => present.has(d.slug) && refBySlug.has(d.slug));
+
+// The lede (#1891). The page promised each dataset is "committed, regenerable, documented with
+// its gaps" and showed no way to tell whether any of that currently holds. The catalog already
+// knows: it reconciles each entry against the file on disk, and `catalogFreshness` reduces that
+// snapshot to one state. So the lede is the set's condition — which of these are current, which
+// have drifted from their cadence, and which are LFS pointers in this checkout.
+//
+// Read from the catalog rows behind the datasets ON SCREEN — the same already-site-scoped feed
+// `scopedReference` resolves against (#1260) — so the tally can't count another site's sets.
+const shown = new Set(datasets.flatMap((d) => d.catalogIds));
+const catalog = hasFeed("catalog", slug) ? loadFeed<CatalogItem[]>("catalog", slug) : [];
+const rows = catalog.filter((c) => shown.has(c.id));
+const states = tally(rows.map((c) => freshnessLabel(catalogFreshness(c.observed, c.site_scope))));
+// Only the rows this site holds: the declared date on a dataset it never pulled is another
+// site's pull, and "the most recent pull in this set" must not be one that never happened here.
+const refreshed = newestRefresh(rows.filter((c) => c.observed?.exists === true));
+
+// When each source last moved (#2420). The lede above counts states; this names the dates
+// behind them, one row per source the site pulls and holds. It reads the WHOLE site catalog and
+// not just the rows behind the documented datasets, which were 8 of Sidney's 26 pulled sources:
+// a source with no README of its own is still one the reader is relying on.
+const clocks = sourceClocks(catalog);
+const pageOf = new Map(datasets.flatMap((d) => d.catalogIds.map((id) => [id, d.slug] as const)));
+const anyChange = clocks.some((c) => c.changed !== null);
+---
+
+<Base title="Reference data" section="site" rail={false}>
+  <div class="hub">
+    <div class="hub-head">
+      <div>
+        <div class="hub-eyebrow">The record · reference</div>
+        <h1>Reference data</h1>
+        <p class="hub-lead">
+          The authoritative datasets from <strong>outside</strong> sources that the analysis
+          draws on — EPA, USGS, BLS/Census, county and city GIS, GLEIF. Each is committed,
+          regenerable from its source, and documented here with its provenance and known gaps.
+        </p>
+      </div>
+      <span class="hub-count">{datasets.length} datasets</span>
+    </div>
+
+    <HubLede
+      label="The state of this site's outside data"
+      absent={states.length === 0
+        ? "This site's catalog carries no reference datasets yet, so there is no condition to report. They arrive with the connector pulls — each one committed, regenerable, and documented with its gaps."
+        : null}
+      cite={`Reconciled against the files in this checkout by the catalog, not asserted here.${refreshed ? ` The most recent pull in this set landed ${refreshed}.` : ""}`}
+    >
+      <p class="hublede-say">
+        <span class="num">{datasets.length}</span> documented datasets over{" "}
+        <span class="num">{rows.length}</span> catalog entries — one README can document several,
+        so the states below count entries. Each is regenerable from its source and none is
+        hand-edited; here is how each stands against the file on disk today:
+      </p>
+      <div class="hublede-chips">
+        {
+          states.map((s) => (
+            <span class="hublede-chip">
+              {s.label} <span class="hublede-chip-n">{s.count}</span>
+            </span>
+          ))
+        }
+      </div>
+    </HubLede>
+
+    <div class="hub-grid">
+      {
+        datasets.map((d) => (
+          <a class="hub-door" href={`${withSite("/record/reference/")}${d.slug}`}>
+            <div class="hub-door-top">
+              <span class="hub-door-kind">Dataset</span>
+            </div>
+            <div class="hub-door-title">{d.title}</div>
+            <div class="hub-door-desc">{d.blurb}</div>
+            <div class="hub-door-foot">
+              <span class="hub-door-browse">Open</span>
+              <span class="hub-door-arrow" aria-hidden="true">›</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    {
+      clocks.length > 0 && (
+        <section class="srcclock" aria-labelledby="srcclock-head">
+          <h2 class="hub-subhead" id="srcclock-head">
+            When each source last moved
+          </h2>
+          <p class="srcclock-say">
+            The <span class="num">{clocks.length}</span> outside sources this site pulls, most
+            recently changed first. Two dates, kept apart. The <strong>pull date</strong> is
+            typed into the catalog when a source is pulled, and it is one date for every site
+            that holds the source. <strong>Last changed</strong> is this site's own copy: the
+            day it last changed in the repository.
+          </p>
+          <div class="srcclock-scroll">
+            <table class="srcclock-table">
+              <thead>
+                <tr>
+                  <th scope="col">Source</th>
+                  <th scope="col">Refreshes</th>
+                  <th scope="col">Pull date</th>
+                  <th scope="col">Last changed</th>
+                  <th scope="col">Standing</th>
+                </tr>
+              </thead>
+              <tbody>
+                {clocks.map((c) => (
+                  <tr>
+                    <th scope="row">
+                      {pageOf.has(c.id) ? (
+                        <a href={`${withSite("/record/reference/")}${pageOf.get(c.id)}`}>{c.title}</a>
+                      ) : (
+                        c.title
+                      )}
+                      <span class="srcclock-from" title={c.source}>{c.source}</span>
+                    </th>
+                    <td>{cadenceLabel(c.cadence)}</td>
+                    <td class="srcclock-date">{c.pulled ?? <span class="srcclock-none">none on file</span>}</td>
+                    <td class="srcclock-date">{c.changed ?? <span class="srcclock-none">no history</span>}</td>
+                    <td>{freshnessLabel(c.freshness)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="hublede-cite">
+            Neither date is a check date. A pull that returns the same data changes nothing and is
+            recorded nowhere, so a source may have been looked at since its copy last changed.
+            {!anyChange &&
+              " This build had no repository history to read, so no change dates are shown."}
+          </p>
+        </section>
+      )
+    }
+  </div>
+</Base>

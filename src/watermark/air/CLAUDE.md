@@ -36,12 +36,66 @@ backup fleet into runtime, what is the air burden — and does forced generation
      never dispatch alone; `tpy` keeps the net-new figure. `cap_breach_runtime` subtracts the
      testing baseline before dividing.
   2. **The fleet the cap covers.** The profile's `genset_count` is the identical data-hall
-     fleet; units the permit rates separately (Lima's P115 HUBGEN) ride along as
-     `GensetEmissionFactors.auxiliary` (`emissions.permit_rate_groups`). Lima models 114 + 1.
+     fleet; every other unit in the permit's rate table rides along as
+     `GensetEmissionFactors.auxiliary`, at its own rate — the rows the permit rates separately
+     (Lima's P115 HUBGEN) and any units of the fleet's own row the profile does not count.
+     Lima models 114 + 1. A pollutant is computable only if **every** row has a figure for it:
+     a fleet tonnage that left a row out would read low against the cap. Portsmouth models
+     94 + 103: its cap is "P001 through P197 combined" and its profile counts the 94 units of
+     the two planned buildings, so 92 more units of the same row ride along
+     (`AuxiliaryUnits.shares_fleet_rate` — covered by the cap, **not** "rated separately") with
+     the two smaller ratings. There the scope can decide the verdict on its own (18 hr of
+     dispatch is over the NOx cap for 197 units and at 54% of it for 94), so `evaluate`'s note
+     says the tonnage is the permitted build-out and puts the profile's fleet alone beside it.
   3. **No permit ⇒ `unknown`, never compliant.** Without wired caps every pollutant is
      `cap_status="unknown"` and `any_cap_exceeded` is `None`. The ledger likewise never falls
      back to another site's permit: `_burden_air` resolves only through the active campus's
      `air_permit_relpath`.
+- **The permit's limits are read in the form the permit states them** (`permit.py`,
+  `read_permit_limits`). A synthetic-minor permit caps tons and then says how tons are counted,
+  and the network's permits do that two ways. **Hours at load** (Lima, Portsmouth, and Fort Wayne since its 2026 modification): a table of
+  per-unit `lb/hr` at ≤25% and >25% load, one row per unit range, so a mixed-rating fleet is
+  several rows. **Fuel use** (Sandusky, Springfield, Fort Wayne's superseded 2024 permit): `lb/gal` factors times gallons
+  burned. A fuel-use permit counts gallons, not hours, so a tonnage per engine-hour exists only
+  where the record **also states the unit's hourly fuel burn** and the permit fixes one factor
+  (Sandusky licenses Groups 3-5 against alternate engine models: a range, not a factor). Then
+  the per-engine figure is `gal/hr x lb/gal`, tagged `derived`. Otherwise the pollutant is
+  **not computable**: it is left out of `factors`, named in `not_computable` with the missing
+  figure, and nothing stands in — not Lima's rate, not AP-42 (a separate, `reference` basis),
+  not a burn rate worked out from heat input or from the ratio of two caps. Supplying one of
+  those is an evidentiary decision for a person, recorded in the extraction, not a default here.
+  **The permit-limits contract** — the structured extraction fields the reader takes (it never
+  parses prose; `mechanism_text` is carried verbatim for a human):
+  - the limits block: `action.facility_wide_limits`, else top-level `facility_wide_limits`,
+    else `limits`;
+  - caps: `nox_tpy` (or `nox_tpy_combined`), `co_tpy`;
+  - hours at load: `per_engine_rates_lb_per_hr: {<unit range>: {nox_le_25pct_load,
+    nox_gt_25pct_load, co_le_25pct_load, co_gt_25pct_load}}`, or `{nox, co}` for a unit the
+    permit rates at one point;
+  - fuel use: `<nox|co>_emission_factors_lb_per_gal: {le_25pct_load: {<key>: factor |
+    {<model>: factor}}, gt_25pct_load: {...}}`, where `<key>` is a unit range or `group_<N>…`
+    resolved through `emission_unit_groups.groups`; and, only where the record states it,
+    `fuel_use_gal_per_hr: {<key>: {le_25pct_load, gt_25pct_load}}`.
+  A table the extraction lacks is a line in `PermitLimits.gaps`. The PDF may carry it, and
+  transcribing it is a **reviewed re-extraction** read off the page image, never an edit made to
+  get a site wired. Portsmouth's Tables 1-2, Sandusky's CO Tables 3-4 and Fort Wayne's D.1.3
+  formula were added that way on 2026-12-23; what is left in `gaps` for Sandusky and Fort Wayne
+  is what their permits do not state (an hourly fuel burn). Fort Wayne's TSD does tabulate
+  vendor gal/hr, for two candidate engines at five loads, and it is recorded under
+  `tsd_appendix_a` — deliberately **not** under `fuel_use_gal_per_hr`, because picking the
+  engine and the load row that stand for a whole bin is the assumption the model refuses to
+  make. That TSD also prints the two compliance factors under the opposite headings from
+  Condition D.1.3; the extraction keeps both and follows the condition. **All of that is the
+  2024 permit.** The one in force (`48840f.idem.yaml`, #1450) counts hours at load and reads with
+  no gap. It is still unwired: wiring it publishes Fort Wayne's air-scenario and dispersion feeds,
+  and that needs its own review.
+- **A cap the permit supports no tonnage for is undetermined, never passed.** `evaluate` leaves
+  that pollutant out of `emissions`, says why in `note`, and reports `any_cap_exceeded=None`
+  unless something that was computed is over. On the AP-42 cross-check of such a site the
+  dispatch tonnage exists but the testing baseline does not, so the row keeps `cap_tpy` and
+  reads `cap_status="unknown"` (or `exceeded` when the dispatch alone is over — a lower bound
+  over a cap is over it). **Lima and Portsmouth are wired** (test-enforced): each other peer's
+  reason is the comment beside its facility in `sites/_profiles.py`.
 - **No new grid work** (`dispatch.py`): consume `watermark.grid` interchange outputs
   (`net_import_hours_fraction`, `peak_import_need_mw`, `import_dependent_at_peak`).
   The grid→runtime magnitude is `[inference]` (the escalation fraction) and stays so until
@@ -84,7 +138,7 @@ backup fleet into runtime, what is the air burden — and does forced generation
   `ceiling_unlimited`, a mid-year station move is kept in `positions`, and an IGRA sounding
   with a missing hour has `time=None` (its `date` still drives AERMET's `XDATES`).
 - **Provenance follows the basis, not the citation.** The engine rating's tag comes from
-  `SiteFacility.genset_rating_basis` — Fort Wayne's heat-input-derived rating is an `assumption`
+  `SiteFacility.genset_rating_basis` — Fort Wayne's rating, derived from engine output, is an `assumption`
   though it cites an air permit (AQ-11). `reconcile()` refuses factor sets at different load
   points or ratings (AQ-10).
 - **Site-agnostic.** Engine rating, fleet count, permit rates, and caps resolve from the
@@ -108,8 +162,18 @@ backup fleet into runtime, what is the air burden — and does forced generation
   fleet, one `POINT` per unit (#2099), but no monitored background, so a peak under the
   standard is a lower bound, not a clearance; a peak over it flags a full demonstration.
   The calibration run is event-anchored (permit load-point rate, cited to the captured order);
-  the window is `[verified]`, facility dispatch stays `[open]`. Absent binary ⇒ `available=False`,
-  empty screens — the deck + NAAQS basis are real, no concentration is fabricated.
+  the window is `[verified]`, facility dispatch stays `[open]`. **The bundle reads a committed
+  run, never the engine** (`aermod/runs.py`, contract 2.18.0; `run.parts`, 2.19.0):
+  `watermark air run` writes one where the engine exists, and the export publishes it only
+  while its deck hash still equals the deck the current permit, fleet and profile generate. No
+  run, or a stale one ⇒
+  `available=False`, empty screens, and `any_naaqs_exceeded=None` — the deck + NAAQS basis are
+  real, no concentration is fabricated, and nothing screened is never a pass (`False` means a
+  period was compared and none is over; per-period `exceeds_naaqs` obeys the same rule on both
+  feeds). The study's air chapter follows the same rule:
+  it is `data` only when **every** pollutant the site screens has a current run, and says which
+  does not (`impact_study.dispersion_flags`); a stale pollutant keeps its table rows, peak
+  withheld.
   The screen compares **ambient air** at the **statistic the standard's form names** (AQ-08/09):
   in-property receptors (inside the facility parcels — an `assumption` fenceline) are modeled
   but not screened, with the in-property peak kept beside the ambient one. Each short-term
@@ -122,12 +186,13 @@ backup fleet into runtime, what is the air burden — and does forced generation
   the AERMET SURFACE/ISHD input), `igra.py` (NOAA IGRA v2 upper-air soundings, the AERMET
   UPPERAIR input), `ned.py` (USGS 3DEP/NED DEM raster, the AERMAP terrain input; a raster, so
   it follows `gis/raster.py`'s fixture-GeoTIFF discipline, **not** the JSON cache) — and two
-  emitters, `aermet.py` (surface + upper-air → AERMET-ready files + a Stage-1→MERGE runstream)
+  emitters, `aermet.py` (surface + upper-air → AERMET-ready files + a two-stage runstream)
   and `aermap.py` (DEM → bilinearly-sampled receptor/source elevations + an AERMAP control
   file). CLI: `watermark air aermet` / `watermark air aermap`. **No fabricated meteorology:** the
-  AERMET runstream stops at MERGE — the METPREP surface characteristics (albedo/Bowen/
-  roughness) are the modeller's land-use inputs, emitted only as a commented template; the
-  `.SFC`/`.PFL` and the AERMAP hill-height scale come from the **binaries** (#1178). Sampled
+  staged runstream stops after Stage 1 — the METPREP surface characteristics (albedo/Bowen/
+  roughness) are a modelling choice, so METPREP is a commented template unless the caller
+  passes a `MetPrep` naming an AERSURFACE table; the `.SFC`/`.PFL` and the AERMAP hill-height
+  scale come from the **binaries** (#1178). Sampled
   elevations are a deterministic DEM read, tagged `[derived]`. Per-site station IDs are
   `SiteProfile.air_surface_station` / `air_upperair_station` (**#1180**, `PROFILE_SETTINGS_FIELDS`
   → the `air_*` `Settings` knobs), and **every fleet site pins both** (AQ-16, test-enforced),
@@ -154,6 +219,18 @@ backup fleet into runtime, what is the air burden — and does forced generation
   DEM rather than staging one AERMAP can't read (AQ-19). `watermark air aermap --screening` stages the screening deck's own receptors and sources for
   AERMAP, and `air dispersion --terrain-dir` models ELEV terrain from the binary's output (AQ-17;
   see `aermod/CLAUDE.md`). Without one the run is flat terrain + the committed or canned met.
+- **`watermark air met` makes a site's meteorology** (`metbuild.py`): AERMINUTE → AERSURFACE →
+  AERMET with the pinned tools, written to `data/reference/air/<site>/met/` with a `met.yaml`
+  that hashes every input. It takes **no modelling option**: the tower position, anemometer
+  height, ice-free-wind date, AERSURFACE settings and AERMET options are read from the committed,
+  cited `data/reference/air/<site>/met-inputs.yaml`, and a site without one is refused. Add a
+  site by writing that file from sources, never by copying another site's values. Two silent
+  failures are refused in code: AERMET compares the 1-minute file's station id with the surface
+  id **as text**, so a WBAN with a leading zero (KAOH 04850) drops the 1-minute winds with only
+  a `W56` (the runstream writes the id without the zero, and `build_met` fails on `W56`); and
+  AERSURFACE's table must not be named `aersurface.out`, its own echo file. The suite never
+  sees the developer's `data/cache/air` (`conftest._no_local_air_cache`): the connectors read
+  the cache before a fixture, so a real pull would otherwise replace the trimmed fixtures.
 - **Feeds / CLI / ledger** (**#1181**, wired): the bundle exports `air-scenarios` (Tier-0) +
   `air-dispersion` (Tier-1) feeds (`site/export.py`, contract 1.17.0, facility+permit-gated);
   `watermark air scenarios|calibrate|dispersion` (`cli/air.py`, alongside `aermet`/`aermap`)
@@ -161,6 +238,12 @@ backup fleet into runtime, what is the air burden — and does forced generation
   air scenario (degrades to the static permit fact when unmodeled).
 - **Status.** The epic's threads have landed: the Tier-0 inventory + dispatch + event-anchored
   calibration, the #1179 AERMET/AERMAP connectors, the #1182 NAAQS dispersion screen, the #1180
-  profile stack/permit/met knobs, and the #1181 feeds/CLI/ledger wiring. What's *not* automated
-  is a real AERMOD run in CI (no vendored binary + no validated canned met) — the engine + screen
-  degrade honestly rather than fabricating a concentration.
+  profile stack/permit/met knobs, the #1181 feeds/CLI/ledger wiring, and the committed-run path
+  with its pinned toolchain (`mise run aermod-build`, checked against EPA's test cases by
+  `mise run aermod-validate`). CI still runs no engine, by design: it reads committed runs.
+  **Lima and Portsmouth each have a committed NOx and CO run**, on 2023 AERMET meteorology with
+  AERSURFACE characteristics at the met tower (`docs/AERMOD.md`). A change to a permit, the
+  fleet, a profile's stack or parcels, or the meteorology marks the run stale; re-run it with
+  `watermark --site <slug> air run` on a machine with the build. `air run` splits a deck's
+  receptors across several AERMOD executions by default (`--parts`, `aermod/split.py`) and
+  commits the same artifact one execution would; the four committed runs were each made as one.

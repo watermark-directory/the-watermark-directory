@@ -784,6 +784,11 @@
           "title": "Water Releases",
           "type": "boolean"
         },
+        "scored": {
+          "default": false,
+          "title": "Scored",
+          "type": "boolean"
+        },
         "score": {
           "default": 0.0,
           "title": "Score",

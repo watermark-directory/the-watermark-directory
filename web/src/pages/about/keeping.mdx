@@ -1,0 +1,60 @@
+---
+layout: ../../layouts/Base.astro
+title: "How this record is kept"
+section: about
+description: "Who keeps Watermark, where the record is stored, what would survive if we stopped, and what you may reuse."
+---
+
+import { withBase } from "@watermark/core/site";
+
+# How this record is kept
+
+If you rely on a record, you're entitled to know three things about it: who keeps it,
+where it's kept, and what you may do with it. Here are our answers, including the parts
+that aren't finished.
+
+## Who keeps it
+
+Watermark is kept by the record team. We're independent. We have no tie to any developer,
+county, or party to a project we follow.
+
+To reach us, <a href={withBase("/submit")}>send a tip or a correction</a>, or open an issue in
+the <a href="https://github.com/watermark-directory/the-watermark-directory" rel="noopener">public repository</a>.
+
+## Where it's kept
+
+**What we've read out of the documents is in one public repository.** So is the code that
+builds this site. Anyone can copy all of it.
+
+**The source documents are kept in one online storage account.** These are the scans and
+PDFs themselves. The repository holds a fingerprint of every file, so any copy can be
+checked against the original.
+
+**There is no outside copy yet.** We haven't deposited the record with an archive that
+would outlast this project. We haven't arranged for anyone else to keep a second copy of
+the source documents. If
+our storage were lost, the fingerprints would remain and the files would not. We've
+<a href="https://github.com/watermark-directory/the-watermark-directory/blob/main/docs/durability/README.md" rel="noopener">written
+down this gap and what it risks</a>.
+
+**Reading the record doesn't depend on a paid AI service.** Every page is a plain file
+that loads with JavaScript off. The question box does use a paid service. If that
+stopped, the question box would stop and every page of the record would still load.
+
+## What you may do with it
+
+**Our own work is free to reuse if you credit us.** That means the data we've read out of
+the documents and the words on this site. You may copy, share and adapt it, including
+commercially. Name "Watermark Directory" and link to the page you used. The licence is
+<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Creative Commons Attribution 4.0</a>.
+
+**If you reuse a figure, keep its tag.** A figure marked <code>[inference]</code> or
+<code>[open]</code> is not a verified reading, and it shouldn't travel as one.
+
+**The code is open source** under the MIT licence.
+
+**The source documents aren't ours.** They're public records and government publications.
+Each one keeps the terms it was published under, and the
+<a href={withBase("/about/catalog")}>data catalog</a> names those terms for every source.
+
+<p class="about-meta">last reviewed 2026-12-24 · <a href={withBase("/about/mission")}>our mission</a> · <a href={withBase("/about/contributing")}>contributing</a> · <a href={withBase("/privacy")}>privacy</a></p>

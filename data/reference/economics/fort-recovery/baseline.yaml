@@ -1,0 +1,1185 @@
+fips: '39107'
+area_name: Mercer County, Ohio
+latest:
+  fips: '39107'
+  area_name: Mercer County, Ohio
+  year: 2024
+  total_employment:
+    value: 20581.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39107
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+  establishments:
+    value: 1218.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39107
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+  avg_annual_pay:
+    value: 50671.0
+    unit: USD/year
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39107
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+  avg_weekly_wage:
+    value: 974.0
+    unit: USD/week
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39107
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+  sectors:
+  - naics: 31-33
+    sector_name: Manufacturing
+    suppressed: false
+    annual_avg_employment:
+      value: 5890.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 105.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 58440.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1124.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 3.48
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: 44-45
+    sector_name: Retail Trade
+    suppressed: false
+    annual_avg_employment:
+      value: 2006.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 162.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 33295.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 640.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.98
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '72'
+    sector_name: Accommodation & Food Services
+    suppressed: false
+    annual_avg_employment:
+      value: 1388.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 93.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 16766.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 322.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.74
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: 48-49
+    sector_name: Transportation & Warehousing
+    suppressed: false
+    annual_avg_employment:
+      value: 1375.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 58.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 65981.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1269.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 1.58
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '23'
+    sector_name: Construction
+    suppressed: false
+    annual_avg_employment:
+      value: 1154.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 132.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 62232.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1197.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 1.07
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '81'
+    sector_name: Other Services (except Public Administration)
+    suppressed: false
+    annual_avg_employment:
+      value: 714.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 109.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 28014.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 539.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 1.15
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '52'
+    sector_name: Finance & Insurance
+    suppressed: false
+    annual_avg_employment:
+      value: 611.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 53.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 68216.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1312.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.73
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '54'
+    sector_name: Professional, Scientific & Technical Services
+    suppressed: false
+    annual_avg_employment:
+      value: 483.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 64.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 69539.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1337.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.34
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '56'
+    sector_name: Administrative & Support & Waste Management
+    suppressed: false
+    annual_avg_employment:
+      value: 319.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 43.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 36558.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 703.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.26
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '71'
+    sector_name: Arts, Entertainment & Recreation
+    suppressed: false
+    annual_avg_employment:
+      value: 135.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 11.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 19229.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 370.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.39
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '51'
+    sector_name: Information
+    suppressed: false
+    annual_avg_employment:
+      value: 117.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 14.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 47666.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 917.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.3
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '55'
+    sector_name: Management of Companies & Enterprises
+    suppressed: false
+    annual_avg_employment:
+      value: 64.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 4.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 113624.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 2185.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.18
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '53'
+    sector_name: Real Estate & Rental & Leasing
+    suppressed: false
+    annual_avg_employment:
+      value: 53.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 26.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 41522.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 799.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.17
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - naics: '11'
+    sector_name: Agriculture, Forestry, Fishing & Hunting
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 66.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '21'
+    sector_name: Mining, Quarrying, Oil & Gas Extraction
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 2.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '22'
+    sector_name: Utilities
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 2.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '42'
+    sector_name: Wholesale Trade
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 69.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '61'
+    sector_name: Educational Services
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 5.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  - naics: '62'
+    sector_name: Health Care & Social Assistance
+    suppressed: true
+    annual_avg_employment: null
+    establishments:
+      value: 93.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay: null
+    avg_weekly_wage: null
+    location_quotient: null
+  government:
+  - ownership: '1'
+    ownership_name: Federal Government
+    suppressed: false
+    annual_avg_employment:
+      value: 84.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 13.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 75340.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1449.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.21
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - ownership: '2'
+    ownership_name: State Government
+    suppressed: false
+    annual_avg_employment:
+      value: 144.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 10.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 56120.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 1079.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 0.22
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  - ownership: '3'
+    ownership_name: Local Government
+    suppressed: false
+    annual_avg_employment:
+      value: 2472.0
+      unit: jobs
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    establishments:
+      value: 84.0
+      unit: establishments
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_annual_pay:
+      value: 48324.0
+      unit: USD/year
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    avg_weekly_wage:
+      value: 929.0
+      unit: USD/week
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+    location_quotient:
+      value: 1.28
+      unit: ratio
+      source: connector
+      citation: BLS QCEW 2024 annual averages, area 39107
+      confidence: high
+      asof: '2024'
+      low: null
+      high: null
+  source: 'BLS QCEW (annual averages): private-ownership NAICS sectors + federal/state/local
+    government ownership; excludes uniformed active-duty military'
+trend:
+- year: 2014
+  total_employment:
+    value: 18857.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2014 annual averages, area 39107
+    confidence: high
+    asof: '2014'
+    low: null
+    high: null
+  establishments:
+    value: 1072.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2014 annual averages, area 39107
+    confidence: high
+    asof: '2014'
+    low: null
+    high: null
+- year: 2015
+  total_employment:
+    value: 19458.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2015 annual averages, area 39107
+    confidence: high
+    asof: '2015'
+    low: null
+    high: null
+  establishments:
+    value: 1072.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2015 annual averages, area 39107
+    confidence: high
+    asof: '2015'
+    low: null
+    high: null
+- year: 2016
+  total_employment:
+    value: 19853.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2016 annual averages, area 39107
+    confidence: high
+    asof: '2016'
+    low: null
+    high: null
+  establishments:
+    value: 1083.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2016 annual averages, area 39107
+    confidence: high
+    asof: '2016'
+    low: null
+    high: null
+- year: 2017
+  total_employment:
+    value: 20044.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2017 annual averages, area 39107
+    confidence: high
+    asof: '2017'
+    low: null
+    high: null
+  establishments:
+    value: 1087.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2017 annual averages, area 39107
+    confidence: high
+    asof: '2017'
+    low: null
+    high: null
+- year: 2018
+  total_employment:
+    value: 20621.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2018 annual averages, area 39107
+    confidence: high
+    asof: '2018'
+    low: null
+    high: null
+  establishments:
+    value: 1106.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2018 annual averages, area 39107
+    confidence: high
+    asof: '2018'
+    low: null
+    high: null
+- year: 2019
+  total_employment:
+    value: 20282.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2019 annual averages, area 39107
+    confidence: high
+    asof: '2019'
+    low: null
+    high: null
+  establishments:
+    value: 1118.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2019 annual averages, area 39107
+    confidence: high
+    asof: '2019'
+    low: null
+    high: null
+- year: 2020
+  total_employment:
+    value: 19481.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2020 annual averages, area 39107
+    confidence: high
+    asof: '2020'
+    low: null
+    high: null
+  establishments:
+    value: 1141.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2020 annual averages, area 39107
+    confidence: high
+    asof: '2020'
+    low: null
+    high: null
+- year: 2021
+  total_employment:
+    value: 19369.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2021 annual averages, area 39107
+    confidence: high
+    asof: '2021'
+    low: null
+    high: null
+  establishments:
+    value: 1166.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2021 annual averages, area 39107
+    confidence: high
+    asof: '2021'
+    low: null
+    high: null
+- year: 2022
+  total_employment:
+    value: 19769.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2022 annual averages, area 39107
+    confidence: high
+    asof: '2022'
+    low: null
+    high: null
+  establishments:
+    value: 1200.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2022 annual averages, area 39107
+    confidence: high
+    asof: '2022'
+    low: null
+    high: null
+- year: 2023
+  total_employment:
+    value: 20227.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2023 annual averages, area 39107
+    confidence: high
+    asof: '2023'
+    low: null
+    high: null
+  establishments:
+    value: 1217.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2023 annual averages, area 39107
+    confidence: high
+    asof: '2023'
+    low: null
+    high: null
+- year: 2024
+  total_employment:
+    value: 20581.0
+    unit: jobs
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39107
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+  establishments:
+    value: 1218.0
+    unit: establishments
+    source: connector
+    citation: BLS QCEW 2024 annual averages, area 39107
+    confidence: high
+    asof: '2024'
+    low: null
+    high: null
+population:
+  fips: '39107'
+  area_name: Mercer County, Ohio
+  points:
+  - year: 2010
+    population:
+      value: 40958.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2010 B01003_001E (Mercer County, Ohio)
+      confidence: high
+      asof: '2010'
+      low: null
+      high: null
+  - year: 2015
+    population:
+      value: 40863.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2015 B01003_001E (Mercer County, Ohio)
+      confidence: high
+      asof: '2015'
+      low: null
+      high: null
+  - year: 2020
+    population:
+      value: 41034.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2020 B01003_001E (Mercer County, Ohio)
+      confidence: high
+      asof: '2020'
+      low: null
+      high: null
+  - year: 2023
+    population:
+      value: 42438.0
+      unit: people
+      source: connector
+      citation: US Census ACS5 2023 B01003_001E (Mercer County, Ohio)
+      confidence: high
+      asof: '2023'
+      low: null
+      high: null
+  source: US Census ACS 5-year (B01003)
+median_household_income:
+  value: 78036.0
+  unit: USD/yr
+  source: connector
+  citation: US Census ACS5 2023 B19013_001E median household income (Mercer County,
+    Ohio)
+  confidence: high
+  asof: '2023'
+  low: null
+  high: null
+unit_caveat: null
+coverage_note: BLS QCEW counts UI-covered (private, state, local) plus federal-civilian
+  (UCFE) employment. Uniformed active-duty military is excluded — it appears in neither
+  the county total nor any ownership row — so at a federal enclave the covered total
+  understates the base's real employment footprint beyond even the federal-civilian
+  jobs shown here.
+note: Employment from BLS QCEW (keyless open data). Location quotient = county sector
+  share / national share (export-orientation; the county-level proxy for an import/export
+  ratio). Population from US Census ACS 5-year (B01003). Median household income from
+  US Census ACS 5-year (B19013, 2023).

@@ -125,12 +125,15 @@ def test_ba_confirmed_map_site_is_pjm_high() -> None:
 
 def test_ba_unlisted_utility_is_unconfirmed_not_pjm() -> None:
     """B2/#1639: an off-map serving utility with no ba_code pin reports the RTO as unconfirmed,
-    NOT PJM at high confidence — Portsmouth (#0, unpinned) is the stub case."""
+    NOT PJM at high confidence. The stub is built here (#0, unpinned) rather than borrowed from a
+    registered site, whose utility gets pinned at onboard (Portsmouth was this case until then)."""
     from watermark.grid._registry import utility_identity
     from watermark.grid.utility import _balancing_authority
     from watermark.sites import get_profile
 
-    prof = get_profile("portsmouth")
+    prof = get_profile("lima").model_copy(
+        update={"slug": "gridstub", "eia861_utility_number": 0, "ba_code": ""}
+    )
     ba = _balancing_authority(prof, utility_identity(prof.eia861_utility_number, "serving utility"))
     assert ba.confirmed is False
     assert ba.ba_code == "" and "PJM" not in ba.rto_name
@@ -367,6 +370,18 @@ def test_each_load_share_denominator_names_its_own_vintage(grid_settings: Settin
     assert ls.state_retail_gwh.asof is not None and ls.state_retail_gwh.asof[:4] in note
 
 
+@pytest.mark.parametrize("slug", ["fort-wayne", "portsmouth"])
+def test_committed_grid_note_says_what_the_campus_load_covers(slug: str) -> None:
+    """A load sized on a permitted build-out must not read as today's draw (#1450).
+
+    The pages print the megawatts beside this note, so the scope has to travel in it.
+    """
+    gp = load_grid_profile(Settings(site=slug))
+    campus = SITES[slug].campus
+    assert gp is not None and campus is not None and campus.load_scope is not None
+    assert campus.load_scope in gp.note and "not current demand" in gp.note
+
+
 def test_the_committed_denominators_really_are_mixed_vintage(grid_settings: Settings) -> None:
     """The premise of the test above: if all three ever landed on one year, that assertion would
     pass trivially and stop testing anything. Pin the condition it exists to describe."""
@@ -437,3 +452,64 @@ def test_the_eia930_vintage_is_a_config_knob_not_a_call_site_literal() -> None:
     with pytest.raises(OfflineError) as exc:  # no fixture for 1999 — the key names the year
         fetch_ba_annual_load(ba="PJM", settings=settings)
     assert "1999" in str(exc.value)
+
+
+def test_a_county_benchmark_utility_is_labelled_as_one() -> None:
+    """Springfield's EIA-861 utility (DP&L #4922) is the Clark County benchmark, not the 5C
+    CMH01 campus's retail utility (ATSI's Benjamin Substation tap; Ohio Edison [inference]).
+    The value, the flag and the campus share's citation must all say so — the citation alone
+    saying it while the value and share line read as the campus's supplier was the defect
+    (CodeRabbit on PR #2336, ``grid-profile.yaml:152``)."""
+    assert SITES["springfield"].serving_utility_is_county_benchmark
+    gp = load_grid_profile(_committed_grid_settings("springfield"))
+    assert gp is not None
+    su = gp.serving_utility
+    assert su.county_benchmark
+    assert su.utility.value.endswith("(county benchmark)")
+    assert "NOT the campus's retail utility" in su.note
+    assert gp.load_share is not None
+    assert "county-benchmark utility's retail sales" in gp.load_share.share_of_utility_pct.citation
+    assert "county-benchmark" in gp.note
+
+
+def test_only_springfield_is_a_county_benchmark_and_the_flag_is_silent_elsewhere() -> None:
+    """The flag is opt-in per site, and a site without it serializes exactly as it did before
+    the field existed — no ``county_benchmark: false`` key in any other committed profile."""
+    flagged = sorted(s for s, p in SITES.items() if p.serving_utility_is_county_benchmark)
+    assert flagged == ["springfield"]
+    for slug in _GRID_PROFILE_SITES:
+        if slug in flagged:
+            continue
+        text = (REPO_ROOT / "data" / SITES[slug].grid_relpath).read_text(encoding="utf-8")
+        assert "county_benchmark" not in text, slug
+
+
+def test_only_a_recorded_territory_check_claims_a_confirmed_boundary() -> None:
+    """The note says the boundary "is formally confirmed" only where the profile records the check
+    (``serving_utility_territory_check``) and names it (CodeRabbit on PR #2387). A utility
+    identified from the county-grained EIA-861 file, a Census centroid or a city page is
+    identified, not boundary-checked: Lancaster (a city ordinance; South Central Power also in the
+    city), Piketon (an untagged citation naming the PORTS interconnect, no boundary read) and
+    Troy-Piqua (whose own citation calls its muni/IOU split [inference]) all say it is NOT yet
+    confirmed. A municipal names the EIA-861 file rather than a regulator's map."""
+
+    def note(site: str, name: str, ownership: str = "Investor Owned") -> str:
+        settings = Settings(site=site, data_dir=REPO_ROOT / "data")
+        return _serving_utility(settings, name, ownership=ownership).note
+
+    for site in ("lancaster", "piketon", "troy-piqua"):
+        assert not SITES[site].serving_utility_territory_check, site
+        n = note(site, "Ohio Power Co")
+        assert "NOT yet confirmed" in n and "formally confirmed" not in n, site
+    assert "PUCO map (#94)" in note("lancaster", "Ohio Power Co")
+
+    assert SITES["findlay"].serving_utility_territory_check
+    checked = note("findlay", "Ohio Power Co")
+    assert "formally confirmed: PUCO certified-territory map" in checked
+    assert "NOT yet confirmed" not in checked
+
+    muni = note("wapakoneta", "City of Wapakoneta - (OH)", ownership="Municipal")
+    assert "PUC-certified IOU territory" in muni
+    assert "NOT yet confirmed" in muni
+    assert "EIA-861 service-territory file (#94)" in muni
+    assert "home rule, OH map" not in muni

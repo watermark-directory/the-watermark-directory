@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-16T19:25:51+00:00'
+  generated_at: '2026-12-27T02:05:53+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 24
-    bytes: 51583738
-    distinct_addresses: 24
+    artifacts: 30
+    bytes: 101003761
+    distinct_addresses: 30
 artifacts:
 - rel: documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
   sha256: bc4de8082ebdcbed674045cce2b10f73de98fc95e6e783c644b1b6372e7e715f
@@ -63,6 +63,16 @@ artifacts:
   bytes: 94018
   media_type: application/pdf
   redistributable: true
+- rel: documents/grid/fort-wayne/ord_46097_021925.pdf
+  sha256: b30dff310d647604571a1c21378cd2223effdb90be9a3a4feeb3f930702656f0
+  bytes: 4996194
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/fort-wayne/ord_46276_042926.pdf
+  sha256: 715a2f936e4a86d36dadbe5e1779d1d205892fb17e0f7dae39cd3eab30f92b97
+  bytes: 271881
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/grid/pjm-202c-2026/doe-order-202-26-32.pdf
   sha256: 06de9a956025fe6519e26ac6f2922432423ce830d3f5f04a149b91cf92644546
   bytes: 357058
@@ -83,9 +93,29 @@ artifacts:
   bytes: 138542
   media_type: application/pdf
   redistributable: true
+- rel: documents/grid/sandusky/Sandusky-South-SS-and-138kV-Loops-LON-26-0527.pdf
+  sha256: 9b4b4bb8015f5e1c12c305595ed88b862222d9a813010738c86509c2c33c9bf9
+  bytes: 27669026
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/sidney/20250909-item-07---dayton-supplemental-projects.pdf
+  sha256: 77819c23cb383bfaaba7d7c2f01d905d30c9a0c73dbed67a0a5d996c9050c96e
+  bytes: 742642
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/grid/sidney/4184081.pdf
   sha256: 7bb20cb1fcdd88b71e96c27c87851746be29858ebfd870876e12403f624ebf95
   bytes: 10261
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/springfield/e-springfield-n-titus-cn.pdf
+  sha256: 7748ac5de313916e3067d868cb94e7e379ce11372a420695e620eb7ef78efea4
+  bytes: 14339032
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/urbana/20250708-item-05---dayton-supplemental-projects.pdf
+  sha256: 24413aaf31fe080cd04b715dc29b2dae282a60a51c60a490f3bd2c709db911a5
+  bytes: 1401248
   media_type: application/pdf
   redistributable: true
 - rel: documents/grid/van-wert/VanWert-Haviland-Adjustment-PublicNotice.pdf

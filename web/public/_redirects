@@ -1,7 +1,7 @@
 # Cloudflare Pages redirects.
 #
 # The network DIRECTORY is the root `/` now (it lists every watershed-point site). The live
-# site (Lima) lives at /network/american-sugar-creek-allen-co; coming-soon sites at /network/<slug>;
+# site (Lima) lives at /network/lima; coming-soon sites at /network/<slug>;
 # the live site's investigation is the *walk* at /walk/project-bosc (guided walk, flattened
 # chapters); research moved to /research/hypotheses. These keep every old, deployed URL working.
 #
@@ -39,20 +39,20 @@
 /network/:site/economy/       /network/:site/lens/economy                                      301
 
 # /bosc -> /network/<id>, and the walk moved to /walk/project-bosc (#1972; chapters flattened).
-/bosc/start             /network/american-sugar-creek-allen-co/walk/project-bosc            301
-/bosc/intro             /network/american-sugar-creek-allen-co/walk/project-bosc            301
-/bosc/walk              /network/american-sugar-creek-allen-co/walk/project-bosc/contents   301
-/bosc/walk/*            /network/american-sugar-creek-allen-co/walk/project-bosc/:splat     301
-/bosc                   /network/american-sugar-creek-allen-co/                                301
-/bosc/*                 /network/american-sugar-creek-allen-co/:splat                          301
+/bosc/start             /network/lima/walk/project-bosc            301
+/bosc/intro             /network/lima/walk/project-bosc            301
+/bosc/walk              /network/lima/walk/project-bosc/contents   301
+/bosc/walk/*            /network/lima/walk/project-bosc/:splat     301
+/bosc                   /network/lima/                                301
+/bosc/*                 /network/lima/:splat                          301
 
 # Even-older root-level legacy URLs (pre-/bosc) — straight to the new paths.
-/start                  /network/american-sugar-creek-allen-co/walk/project-bosc            301
-/timeline               /network/american-sugar-creek-allen-co/timeline                        301
-/site/*                 /network/american-sugar-creek-allen-co/site/:splat                     301
-/watershed/*            /network/american-sugar-creek-allen-co/environment/:splat                301
-/reports/*              /network/american-sugar-creek-allen-co/reports/:splat                  301
-/walk/*                 /network/american-sugar-creek-allen-co/walk/project-bosc/:splat     301
+/start                  /network/lima/walk/project-bosc            301
+/timeline               /network/lima/timeline                        301
+/site/*                 /network/lima/record/:splat                   301
+/watershed/*            /network/lima/environment/:splat                301
+/reports/*              /network/lima/reports/:splat                  301
+/walk/*                 /network/lima/walk/project-bosc/:splat     301
 
 # The editorial walk left the `/stories/` namespace it shared with the reader-composed Story
 # (#1972, epic #1968). Keyed to the CODENAME, never a bare `/stories/*` wildcard — that would
@@ -90,6 +90,24 @@
 # slug segment, so these can't shadow a static route (the old routes are deleted, not real pages).
 /network/:site/site/concepts            /wiki/concepts/                                        301
 /network/:site/site/concepts/*          /wiki/concepts/:splat                                  301
+
+# Shorter URLs. Lima's URL id was the historical re-root `american-sugar-creek-allen-co`; it is now
+# its slug, `lima`, like every other site (`LEGACY_SITE_URL_IDS` in @watermark/core's routes.ts).
+# And The record's segment was `/site/`, which said nothing and collided with the "site" a reader
+# is standing on; it is now `/record/`. Every rule ABOVE already targets the new shapes directly,
+# so an old link costs one hop, not a chain. These come after the glossary rules, which are more
+# specific, and the old-id `/site/` rule comes first so it too lands in one hop.
+#
+# `…/site/documents/*` never reaches these: a Pages Function serves that prefix
+# (functions/network/[site]/site/documents/[[rel]].ts, the legacy document redirects), and
+# Cloudflare does not apply `_redirects` to a route a Function serves. The Function moves the
+# landings itself. Nothing real lives under `/site/` or the old id any more, so neither splat can
+# shadow a page.
+/network/american-sugar-creek-allen-co/site/*  /network/lima/record/:splat                    301
+/network/american-sugar-creek-allen-co/*       /network/lima/:splat                           301
+/network/american-sugar-creek-allen-co         /network/lima/                                 301
+/network/:site/site/*                          /network/:site/record/:splat                   301
+/network/:site/site                            /network/:site/record/                         301
 
 # The data catalog had two renderings of ONE feed (#1908). `/about/data` (#659) was the static,
 # JS-off original; `/about/catalog` (#1000) is the interactive successor and the one the About menu

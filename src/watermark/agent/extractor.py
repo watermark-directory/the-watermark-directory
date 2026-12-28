@@ -90,6 +90,9 @@ class StructuredExtractor:
         # pass their own (DRAFT / CORROBORATE) so the Admin usage report splits by workspace.
         self.task = task
         self._client = client
+        # The model id the API's last response named (#2469). Recorded beside ``self.model`` on an
+        # extraction's ``producer`` where the two differ; ``None`` until a call has returned.
+        self.response_model: str | None = None
 
     @property
     def client(self) -> Any:
@@ -131,6 +134,8 @@ class StructuredExtractor:
         if system is not None:
             kwargs["system"] = system
         message = self.client.messages.create(**kwargs)
+        named = getattr(message, "model", None)
+        self.response_model = named if isinstance(named, str) and named else None
         result = target.model_validate(_first_tool_input(message, tool_name))
         log.info(log_event, model=self.model, target=target.__name__)
         return result

@@ -1,0 +1,210 @@
+meta:
+  topic: 'onboard sandusky (Sandusky · Perkins Twp): data-center activity + receiving-water
+    screen for a new watershed-point site'
+  model: claude-opus-4-8
+  generated_at: '2026-12-21T15:08:19+00:00'
+  method: open-ended research agent over the read-only BOSC tools, then structured
+    distillation (forced tool use). Read-only on data/documents/**.
+  provenance:
+    tools_used:
+    - ToolSearch
+    - mcp__watermark__list_site_issues
+    - mcp__watermark__program_overview
+    - mcp__watermark__list_extractions
+    - mcp__watermark__entities
+    - mcp__watermark__list_documents
+    - mcp__watermark__hydrology_balance
+    - Grep
+    - Glob
+    - Bash
+    - Read
+    num_turns: 26
+    max_turns: 30
+    cost_usd: 2.11346225
+    is_error: false
+  findings: findings.md
+proposals:
+- title: Register Sandusky River mainstem gage with explicit bay-aliasing guardrail
+  dedupe_key: register-sandusky-river-mainstem-gage-with-explicit-bay-aliasing
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - hydrology
+  - extraction
+  rationale: Without a registered mainstem gage the entire Sandusky basin is structurally
+    unscreenable, leaving 31 POTWs — including the 15.7 MGD City of Sandusky WPC —
+    permanently outside the low-flow assimilative screen.
+  body: '## Context
+
+    The Sandusky basin currently screens 0/31 POTWs because `mainstem-gages.yaml`
+    has no Sandusky River entry. The findings (§2.2, §2.3) confirm this means the
+    basin is **"UNSCREENABLE, NEVER UNAFFECTED"** — not clean. The reference gages
+    already in the corpus (Huron River at Milan 04199000; Old Woman Creek 04199155)
+    belong to the adjacent Huron-Vermilion basin (HUC 04100012), not the Sandusky.
+
+
+    ## Grounding
+
+    - `ONBOARDING.md` basin-screen row: 0/31 POTWs screened, 0 violations (§2.3)
+
+    - Findings §2.2: serving a river 7Q10 to a bay outfall (City of Sandusky WPC outfall
+    001, ~1900 ft north into Sandusky Bay, 41.4589 N / 82.7247 W) is a **category
+    error**, not a conservative approximation — the mixing volume in an estuary is
+    set by lake level, seiche, and wind, not discharge.
+
+    - `echo-sandusky-wwtp` meta caveat (referenced in findings §2.2)
+
+
+    ## Acceptance Criterion
+
+    A Sandusky River mainstem gage entry is added to `mainstem-gages.yaml` with (a)
+    a USGS gage ID, (b) a drainage-area rationale, and (c) an explicit inline note
+    that this gage must NOT be aliased to Sandusky Bay outfall screening or to Mills/Pipe
+    Creek — bay-outfall 7Q10 application remains flagged as a category error.'
+- title: Determine whether Mills Creek is screenable as the campus's actual stormwater
+    receiving reach
+  dedupe_key: determine-whether-mills-creek-is-screenable-as-the-campus-s-actu
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - hydrology
+  - extraction
+  rationale: Mills Creek is the only flowing receiving reach with a documented campus
+    discharge pathway, making it the correct — and currently unscreened — locus for
+    any low-flow assimilative analysis of the Aligned site.
+  body: '## Context
+
+    The Aligned NEO-01 campus''s industrial-stormwater permit **2GR02489\*AG** discharges
+    to **Mills Creek via Outfall 001**, and isolated-wetland impacts (permits 252279W,
+    262664W) also sit in the Mills Creek watershed. Mills Creek is a flowing tributary
+    — not Sandusky Bay — meaning a drainage-area 7Q10 derivation is at least theoretically
+    applicable, unlike the bay outfall.
+
+
+    ## Grounding
+
+    - Findings §2.5: "The campus''s actual surface-water discharge is to Mills Creek,
+    a flowing reach — and it is unscreened."
+
+    - `data-centers.md` §4: stormwater permit 2GR02489\*AG and isolated-wetland permits
+    listed as pinned but not yet fully integrated.
+
+    - Findings §2.5: no USGS gage exists for Mills Creek; no 7Q10 is in the corpus.
+
+    - Findings §2.4: no individual NPDES process/cooling-water discharge from the
+    campus exists; the weekly PCB + metals monitoring on 2GR02489\*AG is a brownfield-legacy
+    condition.
+
+
+    ## Acceptance Criterion
+
+    A hydrology memo is added to the Sandusky record documenting: (a) whether a drainage-area
+    7Q10 can be derived for Mills Creek (citing any applicable regional regression
+    equations or USGS StreamStats output), (b) if derivable, the resulting 7Q10 estimate
+    and its source, and (c) a determination of whether the brownfield-legacy PCB/metals
+    monitoring on 2GR02489\*AG provides any data-center-operation signal worth tracking.'
+- title: Vault the nine read-but-unarchived Ohio EPA water instruments for the Aligned
+    NEO-01 site
+  dedupe_key: vault-the-nine-read-but-unarchived-ohio-epa-water-instruments-fo
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - extraction
+  rationale: Chain-of-custody completeness for the water instruments is a prerequisite
+    for the onboarding gate review and ensures the sha256 pins are backed by retrievable,
+    versioned source documents.
+  body: '## Context
+
+    `data-centers.md` §4 lists nine Ohio EPA water-related instruments that were pinned
+    by sha256 during prior research sessions but carry a **"not filed"** status (no
+    vault credential recorded). These documents are needed to complete the chain-of-custody
+    and satisfy the `watermark documents manifest --check --remote` gate.
+
+
+    ## Grounding
+
+    - Findings §4, follow-up F3 (sharpens #1384): documents include DSWPTI-251011
+    (approval + application), DSWPTI-250335, 2IC00011 termination, stormwater NOIs
+    2GC07739 and 2GR02489 + approval, and isolated-wetland permits 252279W and 262664W.
+
+    - `data-centers.md` §4: all listed as pinned but "not filed."
+
+
+    ## Acceptance Criterion
+
+    All nine instruments are pushed to `data/documents/oepa/sandusky/`, each with
+    a vault credential. `watermark documents manifest --check --remote` returns no
+    missing-credential warnings for these nine files.'
+- title: Hand-download OPSB 26-0527 staff report and data-request responses to establish
+    MW/IT-load basis
+  dedupe_key: hand-download-opsb-26-0527-staff-report-and-data-request-respons
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - extraction
+  - entities
+  rationale: The IT-load / MW-basis is the core quantitative claim of the data-center
+    tracking thesis; replacing a derived N+1 inference with a primary OPSB instrument
+    materially strengthens the evidentiary record.
+  body: '## Context
+
+    OPSB case **26-0527-EL-BLN** covers the new 345/138 kV Sandusky South Substation
+    on the Aligned parcel, with **~155 MVA this phase** and a separate **540 MVA**
+    figure tied to PJM TEAC. The LoN was filed 2026-04-27 (instrument #1385). The
+    staff report and data-request responses are expected to contain the MW/IT-load
+    figures behind these transmission numbers — the single most important missing
+    number for the power basis of the site.
+
+
+    ## Grounding
+
+    - Findings §1 (transmission row): OPSB 26-0527-EL-BLN, LoN 2026-04-27 (#1385),
+    serving utility Ohio Edison (FirstEnergy/ATSI). `[verified]`
+
+    - Findings §4, follow-up F4: "DIS is reCAPTCHA-gated; needs a hand download. These
+    should carry the MW/IT-load behind ''155 MVA / 540 MVA'' — the single most valuable
+    missing number for the power basis."
+
+    - The 480 MW IT-load central estimate is currently `[inference]` (N+1 convention)
+    with no primary-instrument backing.
+
+
+    ## Acceptance Criterion
+
+    The OPSB 26-0527 staff report and at least the first round of data-request responses
+    are vaulted under `data/documents/opsb/sandusky/26-0527/`. The power-basis field
+    in the site profile is updated from `[inference]` to `[verified]` (or explicitly
+    marked `[open]` with a source citation if the documents do not resolve it).'
+- title: Clear stale 3.8 MGD cross-reference in `2PF00001.npdes.yaml` warnings[8]
+  dedupe_key: clear-stale-3-8-mgd-cross-reference-in-2pf00001-npdes-yaml-warni
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - hydrology
+  rationale: A stale 3.8 MGD figure in a live NPDES YAML warning creates a silent
+    data-quality hazard for any downstream screen that reads design flow from that
+    field.
+  body: '## Context
+
+    The Sandusky WPC design flow was corrected from a sourceless `3.8 MGD` to the
+    permit-confirmed **15.7 MGD** in the site profile and confirmed by ECHO. However,
+    `2PF00001.npdes.yaml` warnings[8] still quotes the old "Sandusky WWTP (3.8 MGD)"
+    profile comment that no longer exists, leaving a dangling, misleading cross-reference
+    in the document record.
+
+
+    ## Grounding
+
+    - Findings §2 (design-flow reconciliation paragraph): "One stale artifact remains:
+    `2PF00001.npdes.yaml` warnings[8] still quotes the old ''Sandusky WWTP (3.8 MGD)''
+    profile comment that no longer exists (see follow-up F8)."
+
+    - ECHO confirmation: City of Sandusky WPC = 15.7 MGD average design flow. `[verified]`
+
+
+    ## Acceptance Criterion
+
+    `2PF00001.npdes.yaml` warnings[8] is updated to reference the correct 15.7 MGD
+    figure (or the warning is removed if it is no longer substantively relevant).
+    A `watermark documents manifest --check` run returns no design-flow inconsistency
+    warnings for the Sandusky WPC record.'

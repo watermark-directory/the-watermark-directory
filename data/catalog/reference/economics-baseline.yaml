@@ -32,7 +32,8 @@ tags:
 - income
 - baseline
 - government
-notes: Connector-regenerated county employment-by-NAICS with location quotients and QCEW wages
+notes: >-
+  Connector-regenerated county employment-by-NAICS with location quotients and QCEW wages
   (avg_annual_pay and avg_weekly_wage, on the county total and per sector) plus an ACS population
   series and ACS median household income — B19013, the energy-burden denominator (#1110); population
   and income need WATERMARK_CENSUS_API_KEY, QCEW is keyless; site-scoped under reference/economics/{site}/.
@@ -43,3 +44,7 @@ notes: Connector-regenerated county employment-by-NAICS with location quotients 
   at agglvl 71) that closes the total-vs-private-sectors reconciliation, plus a structured unit_caveat
   (the county-straddle caveat, promoted from prose) and a coverage_note documenting the excluded
   uniformed active-duty military (ME-B #1661).
+  A QCEW disclosure-suppressed slice (disclosure_code N — BLS writes placeholder 0s into its
+  employment, wage and LQ columns) is published as suppressed: true with its establishments only;
+  employment, pay and LQ are omitted, never committed as measured zeros (contract 2.10.0, found in
+  review of #2248). A sum over a site's sectors is therefore a floor wherever one is suppressed.

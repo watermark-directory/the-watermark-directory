@@ -59,14 +59,14 @@ describe("searchEngine render grammar", () => {
     const html = renderRow(
       doc({
         title: "Deed",
-        url: "/network/american-sugar-creek-allen-co/site/records/deeds/",
+        url: "/network/lima/record/records/deeds/",
         id: "2025-08",
         tag: "verified",
       }),
       ["deed"],
       "/app",
     );
-    expect(html).toContain('href="/app/network/american-sugar-creek-allen-co/site/records/deeds/"');
+    expect(html).toContain('href="/app/network/lima/record/records/deeds/"');
     expect(html).toContain('search-row-kind">Record<');
     expect(html).toContain('search-row-id">2025-08<');
     expect(html).toContain("search-row-dot tag-verified");
@@ -119,7 +119,7 @@ describe("searchEngine scope ranking (#1890)", () => {
 
 describe("searchEngine.makeIndexLoader — the sharded loader (#1890)", () => {
   const SHARDS: SiteShard[] = [
-    { slug: "lima", label: "Lima", url: "/network/american-sugar-creek-allen-co/search-index.json" },
+    { slug: "lima", label: "Lima", url: "/network/lima/search-index.json" },
     { slug: "fort-wayne", label: "Fort Wayne", url: "/network/fort-wayne/search-index.json" },
   ];
   const row = (site: string): SearchDoc[] => [doc({ title: site, site })];

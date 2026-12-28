@@ -37,6 +37,7 @@ from watermark.documents import office
 from watermark.documents.pdf import PdfDocument
 from watermark.logging import get_logger
 from watermark.text_sidecars import sidecar_for_source
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -326,7 +327,7 @@ def index_meetings(
     manifest_path = manifest_path or (base / "download-manifest.yaml")
     docs_dir = docs_dir or meetings_dir(settings.documents_dir, subdivision.slug, settings)
     manifest = (
-        yaml.safe_load(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+        safe_load(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     )
     entries = manifest.get("documents", []) if isinstance(manifest, dict) else []
 
@@ -402,7 +403,7 @@ def index_downgrades(report: IndexReport, out_path: Path) -> list[IndexDowngrade
     """
     if not out_path.exists():
         return []
-    prior = yaml.safe_load(out_path.read_text(encoding="utf-8")) or {}
+    prior = safe_load(out_path.read_text(encoding="utf-8")) or {}
     rows = prior.get("documents", []) if isinstance(prior, dict) else []
     before = {
         str(r["filename"]): r

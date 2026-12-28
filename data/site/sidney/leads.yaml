@@ -76,22 +76,23 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: The Ohio EPA air permit-to-install for emergency generators — a verified negative, re-check
+  title: The air permit's draft is out — 190 emergency generators; the final, and whether its ratings survive, is the open part
   detail: >
-    The highest-value target on this board, because the draft-for-public-comment is the earliest
-    signal that carries generator count and ratings, and because an air PTI is one of only two
-    routes by which this campus's megawatts could reach the public record. Verified negative as of
-    2026-07-31: Ohio EPA's eDocument portal returns zero AIR PERMIT documents for Shelby County
-    under "SIDNEY DATA", "CMH" or "AMAZON", and EPA FRS shows the site with NPDES as its only
-    program system. `[verified]`. That zero is trustworthy because the same query shape returns 19
-    Amazon air-permit documents statewide, including the Licking County "AMAZON DATA SERVICES –
-    CMH050" draft, public notice and permit — a positive control, so this is a clean dated no and
-    not a broken search. Jurisdiction for the air program here is Ohio EPA NWDO, NOT RAPCA (which
-    covers Clark, Darke, Greene, Miami, Montgomery and Preble); surface water for the same county
-    is SWDO. The `SiteFacility` genset fields stay unset until this lands.
-  source: data/extracted/sidney/regulatory-watch.yaml (instruments, air PTI) · data/extracted/sidney/data-centers.md "Regulatory record"
-  issue: 1383
-  note: next check — Ohio EPA eDoc, County=SHELBY, Program=AIR PERMIT, Facility Name "SIDNEY DATA" then "CMH"
+    Answered in part on 2026-12-18. Ohio EPA issued DRAFT Permit-to-Install P0141118 for "CMH232
+    Campus" on 2026-11-09 (eDoc 4330768): 184 emergency generators at 2.75 MW, four at 1.60 MW, one
+    at 400 kW and one at 250 kW, burning ULSD or HVO, as a synthetic minor under PSD and a Title V
+    major source. `[verified]` The public hearing was 2026-12-15 and comments closed 2026-12-18.
+    The 2026-07-31 verified negative was right on its date; the application arrived 2026-08-03.
+    Still open: the FINAL permit, and whether the per-engine ratings survive into it (at Lima the
+    draft's rating was redacted as CBI in the issued permit). The draft states the BACKUP fleet,
+    about 513 MW of nameplate by arithmetic `[inference]`, not the campus load; the MW stays
+    `[open]`. Since 2026-12-20 the site profile reads its fleet from this draft (184 units at
+    2.75 MW, graded `draft_pending`), so the final must be re-read against it when it issues.
+    The draft also states the facility NOx cap twice, as 164.0 and 165.0 tons per year.
+    Jurisdiction for the air program here is Ohio EPA NWDO, NOT RAPCA; surface water is SWDO.
+  source: data/extracted/oepa/sidney/4330768.epa.yaml · data/extracted/sidney/regulatory-watch.yaml (pass_2026_12_18)
+  issue: 1998
+  note: next check 2027-01-04 — Ohio EPA eDoc (h14221.hylandcloudgov.com, via watermark.oepa.portal), County=SHELBY, Program=AIR PERMIT, Entity "CMH", and Secondary ID 0375015024
 - id: DEEDS-RECORDER
   kind: question
   status: unanswered
@@ -268,23 +269,31 @@ leads:
 # The load, and the two routes by which it could reach the record ------------------------------
 - id: MW-OPEN
   kind: signal
-  status: unanswered
+  status: review
   tag: open
-  title: Five state permits have issued across this project and not one of them states a load
+  title: No permit states the campus's load — a grid filing that appears to be it asks for 400 MW
   detail: >
     A construction-stormwater coverage, an isolated-wetland authorization, a sanitary-sewer permit
     to install, the City's own road wetland permit and AES's adjacent transmission-reroute coverage
     have no megawatt field between them. `[verified]`, re-checked 2026-07-31. AWS discloses no
     floor area either, so the network's usual floor-area screen (Urbana #1327, Troy-Piqua,
-    Bowling Green) cannot be run here at all. `_SIDNEY.facility` therefore carries an
-    investment-scaled `[inference]` screening bracket — roughly 150 / 250 / 350 MW low, central and
-    high, being the disclosed $3B campus divided by a ~$8.5-20M per MW-IT hyperscale
-    construction-cost band — so the profile's power stack has an input. That bracket is NOT a
-    disclosure and does not close this lead. Two guards: do not read the AES reroute permit, or any
-    substation work, as evidence of the campus load; and do not let the screening bracket be quoted
-    as a figure. The number will come from an air PTI (see AIR-PTI) or a utility filing (see
-    PUCO-25-958 and FERC-TSA), or it will not come at all.
-  source: data/extracted/sidney/data-centers.md "Power draw (MW)" · data/extracted/sidney/regulatory-watch.yaml (instruments)
+    Bowling Green) cannot be run here at all. A sixth instrument, the DRAFT air permit of
+    2026-11-09 (see AIR-PTI), states the backup fleet and still no load. `_SIDNEY.facility`
+    carried an investment-scaled `[inference]` bracket until 2026-12-20 (roughly 150 / 250 / 350 MW,
+    the disclosed $3B campus over a ~$8.5-20M per MW-IT construction-cost band). It now carries a
+    bracket derived from the draft's fleet: 184 generators at 2.75 MW, 506 MW of nameplate, times
+    the network's N+1 convention, giving 405 / 445 / 485 MW low, central and high `[inference]`.
+    The new band sits wholly above the old one and the two are not reconciled. Neither is a
+    disclosure and neither closes this lead. Added 2026-12-26: PJM need Dayton-2025-005, a customer
+    near AES Ohio's Sidney substation, asks for 35 MW in January 2028 rising to 400 MW in June 2029.
+    `[verified]`. It names no customer and is probably this campus, because its plan reroutes the same
+    line AES is permitted to reroute beside it. `[inference]`. It is a request for total grid power, and
+    it sits just below the bracket, so the bracket may run high. Three guards: do not read the AES reroute permit, or
+    any substation work, as evidence of the campus load; do not let either bracket be quoted as a
+    figure; and do not read backup nameplate as load. The number will come from the final air
+    permit only if it states one (the draft does not) or from a utility filing (see PUCO-25-958
+    and FERC-TSA), or it will not come at all.
+  source: data/extracted/sidney/data-centers.md "Power draw (MW)" and "Update 2026-12-26" · data/extracted/sidney/regulatory-watch.yaml (instruments) · data/documents/grid/sidney/20250909-item-07---dayton-supplemental-projects.pdf (slides 7-8)
   issue: 1378
 - id: PUCO-25-958
   kind: question
@@ -295,28 +304,34 @@ leads:
     AES Ohio announced on 2026-07-21 an unopposed Stipulation with PUCO Staff and sixteen parties
     in its multi-year rate case, including "a new Data Center Tariff as recommended by the PUCO",
     with rates planned through 2029. That is `[reference]` and nothing more — it is the utility's
-    own account of its own filing. The docket itself is WAF-blocked from this workstation (HTTP 200
-    with a 244-byte "Request Rejected" body), so it is unsearched, not empty. No AES service
-    agreement and no interconnection filing naming this campus is on the record. `[open]`. The pull
-    is the stipulation and the DCT tariff sheets when the docket becomes reachable. Read this
+    own account of its own filing. The docket index was read once, on 2026-12-10: 203 documents,
+    among them the Stipulation (filed 2026-07-21) and its tariff exhibit (filed 2026-09-03), and no
+    Opinion and Order. `[verified]`. No filing title names Amazon, Sidney or a data center, but
+    neither document has been opened, so what they say about data centers is `[open]`. A second try on
+    2026-12-20 did not get past the site's browser check. The pull is those two documents. The AES
+    agreement that does name this campus is at FERC, not here (see FERC-TSA). Read this
     alongside RATE-CLASS-BAR: the same load is heading toward a bespoke ELECTRIC rate class while
     the City has contracted away its ability to create a bespoke WATER one.
   source: data/extracted/sidney/regulatory-watch.yaml (PUCO 25-958-EL-AIR) · aes-ohio.com press release 2026-07-21
   issue: 1383
-  note: next check — PUCO DIS for 25-958-EL-AIR, if it ever becomes reachable
+  note: next check — PUCO DIS for 25-958-EL-AIR, by 2027-01-04
 - id: FERC-TSA
-  kind: question
-  status: low
+  kind: redaction
+  status: withheld
   tag: open
-  title: A FERC eLibrary transmission service agreement between AES Ohio and Amazon for this campus
+  title: AES Ohio's agreement with Amazon for Sidney is on file at FERC, and its load table is not public
   detail: >
-    The City's own FAQ answers a resident question premised on such an agreement existing, without
-    confirming or denying that it does. `[verified]` that the exchange happened; `[open]` on the
-    instrument. That makes this a lead and not a source, and it must not be cited as evidence that
-    an agreement exists. If one is on file it would be the first document anywhere to state an
-    interconnection figure for this campus, which is why it stays on the board despite the thin
-    premise.
-  source: data/extracted/sidney/data-centers.md "Instruments to pull" §10 · sidneyoh.com/526 (Proposed Data Center FAQ)
+    The agreement a resident asked the City about exists. AES Ohio filed a "Construction Service
+    Agreement with Amazon, Sidney OH" on 2026-04-24 in FERC docket ER26-2303, and the Commission
+    accepted it on 2026-06-23 (195 FERC ¶61,239). `[verified]`. The filing went in twice: a public
+    version (20260424-5179) and a non-public one (20260424-5180) that holds the load table.
+    `[verified]` that it is marked non-public, `[open]` on the megawatts. So the campus load has been
+    given to a federal regulator and withheld from the public. The docket held the same six filings
+    on 2026-12-10, and a search by description on 2026-12-24 found no new AES agreement naming
+    Sidney. The ask is the load table, or a public version of it. Two guards: the public figures in
+    docket ER25-192 (1,500 MW and others) belong to Amazon's Jefferson Township campus, not this one,
+    and ER26-3752 and its replacement ER27-852 are Piqua's.
+  source: data/extracted/sidney/regulatory-watch.yaml (facility_naming_watch_resolved, pass_2026_12_10, pass_2026_12_24) · FERC eLibrary docket ER26-2303 · sidneyoh.com/526 (Proposed Data Center FAQ)
   issue: 1383
 # Water — what was reserved, what was given up, and what is still only bracketed ---------------
 - id: COOLING-MODEL

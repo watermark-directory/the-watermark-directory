@@ -259,8 +259,9 @@ a source later is one function + a registry row (the `_SPECS`/`_collect_feeds` i
 - **`export.py`**: append `_facts_feed(feeds, settings)` right after `_catalog_index_feed`
   (both are normalization passes over the just-assembled feeds).
 - **Contract touchpoints** (per the "adding a feed" discipline): generated
-  `schemas/facts.schema.json`; the README feed table; `manifest.example.json`; the committed
-  `web/sites/<slug>/` bundles (regenerated); the web `contract_version` test fixtures.
+  `schemas/facts.schema.json`; the README feed table; `manifest.example.json`; the web
+  `contract_version` test fixtures. (The `web/sites/<slug>/` bundles are generated, not
+  committed — nothing to regenerate by hand.)
 - **Catalog**: `facts` becomes a `dataset`-kind catalog atom; run `catalog reconcile` +
   `audit --apply` after regen.
 

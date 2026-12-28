@@ -13,7 +13,13 @@ from pathlib import Path
 import pytest
 
 from watermark.config import Settings
-from watermark.onboard import onboard_site, scaffold_dirs
+from watermark.onboard import (
+    OnboardReport,
+    OnboardStep,
+    onboard_site,
+    render_onboarding_doc,
+    scaffold_dirs,
+)
 from watermark.sites import SITES
 
 
@@ -68,6 +74,21 @@ def test_scaffold_creates_per_site_dirs_with_readmes(tmp_path, monkeypatch) -> N
     assert len(written) == len(dirs)
 
 
+def test_extracted_readme_documents_review_not_regeneration(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    # The extracted tree holds reviewed registers + extractions that `onboard` never writes, so
+    # its README must not send a maintainer to `onboard` to "regenerate" them (#2252).
+    _fw(monkeypatch)
+    scaffold_dirs(_settings(tmp_path))
+    text = (tmp_path / "extracted" / "fw" / "README.md").read_text(encoding="utf-8")
+    assert "regenerate, don't hand-edit" not in text
+    assert "## Regenerate" not in text
+    assert "Not regenerable by `onboard`" in text
+    assert "data/sites.yaml" in text
+    # The connector-output trees keep the regenerate contract.
+    hydro = (tmp_path / "reference" / "hydrology" / "fw" / "README.md").read_text(encoding="utf-8")
+    assert "## Regenerate" in hydro
+
+
 def test_scaffold_is_idempotent(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
     _fw(monkeypatch)
     settings = _settings(tmp_path)
@@ -95,6 +116,7 @@ def test_onboard_run_is_resilient_offline(tmp_path, monkeypatch) -> None:  # typ
     # The blocking review gate is always emitted, and never auto-promotes.
     assert any("PROMOTION IS A SEPARATE MANUAL EDIT" in c for c in report.review_checklist)
     assert any("--research" in c for c in report.review_checklist)  # the self-research step
+    assert any("Local receptors" in c for c in report.review_checklist)  # study_modules
 
 
 def test_onboard_writes_under_slug_not_lima(tmp_path, monkeypatch) -> None:  # type: ignore[no-untyped-def]
@@ -120,7 +142,7 @@ def test_onboard_writes_living_onboarding_doc(tmp_path, monkeypatch) -> None:  #
     assert doc.is_file()
     body = doc.read_text(encoding="utf-8")
     assert "Dimension coverage" in body
-    assert "[x] **Hydrology**" in body and "[x] **Economics**" in body
+    assert "**Hydrology**" in body and "**Economics**" in body
     assert "[ ] **Data-center activity**" in body  # not captured by onboard
     assert "Review gate (blocking)" in body
     # Idempotent: a reviewer's checks survive a re-run.
@@ -288,3 +310,27 @@ def test_onboard_offline_flag_fans_out_to_every_connector(
     s = captured["settings"]
     # All three connector families onboarding touches move together with the one flag.
     assert (s.hydro_offline, s.econ_offline, s.rsei_offline) == (expected, expected, expected)
+
+
+def _report(statuses: dict[str, str]) -> OnboardReport:
+    return OnboardReport(
+        slug="fw",
+        place="Fort Wayne",
+        basin="maumee",
+        scaffolded_dirs=[],
+        steps=[OnboardStep(name=n, status=st, detail="") for n, st in statuses.items()],
+        review_checklist=[],
+    )
+
+
+_HYDRO = ("derive-low-flows", "corridor-ddf", "ssurgo-hsg", "climatology")
+_ECON = ("econ-baseline", "rsei", "consumer-energy", "grid-profile")
+
+
+def test_coverage_is_checked_only_when_every_step_of_the_dimension_ran() -> None:
+    every = dict.fromkeys(_HYDRO + _ECON, "ok")
+    body = render_onboarding_doc(_report(every))
+    assert "[x] **Hydrology**" in body and "[x] **Economics**" in body
+    # No parcel geometry → SSURGO HSG skipped → hydrology is not complete.
+    body = render_onboarding_doc(_report({**every, "ssurgo-hsg": "skipped"}))
+    assert "[ ] **Hydrology**" in body and "[x] **Economics**" in body

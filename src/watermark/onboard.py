@@ -7,7 +7,7 @@ NOAA Atlas-14 corridor DDF, SSURGO dominant HSG, NASA-POWER climatology), valida
 basin assimilative screen, and returns a report carrying a **blocking review checklist**.
 
 It *proposes*; it never promotes. Flipping a site to `live`/`selectable` in
-`web/packages/core/src/sites.ts` stays a separate, human, parity-gated edit.
+`data/sites.yaml` (then `watermark sites sync`) stays a separate, human, parity-gated edit.
 
 Preconditions: the site's `SiteProfile` is already registered in `watermark.sites.SITES`
 (authoring it is the first step — a code edit). Per-site point outputs (climatology, corridor
@@ -71,12 +71,16 @@ class OnboardReport(BaseModel):
     review_checklist: list[str]
 
 
-def _readme_body(place: str, slug: str, basin: str, purpose: str, source: str) -> str:
+def _readme_body(
+    place: str, slug: str, basin: str, purpose: str, source: str, regenerate: str
+) -> str:
     """House-style README for a scaffolded per-site dir (source + gaps + regenerate).
 
     ``source`` names the folder's actual provenance chain — it differs per dir (the eia
     folder is EIA/RTO, the rsei folder is EPA RSEI, …), so a scaffolded README documents
     its own dataset origin per the ``data/reference/**`` source-and-gaps rule.
+    ``regenerate`` is the folder's own refresh path for the same reason: a command that
+    writes somewhere else is not a way to regenerate this folder.
     """
     return (
         f"# {place} ({slug}) — {purpose}\n\n"
@@ -88,13 +92,49 @@ def _readme_body(place: str, slug: str, basin: str, purpose: str, source: str) -
         f"`watermark onboard {slug}` over the {place} `SiteProfile` — {source}.\n\n"
         "## Known gaps & caveats\n\n"
         "- Onboarding seed — **review every value against a cited source before promotion** "
-        "(`web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).\n"
+        "(`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).\n"
         "- County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated "
         "by the portable reach connectors — it needs a per-jurisdiction connector "
         "(see `docs/onboarding.md`).\n\n"
-        "## Regenerate\n\n"
-        f"`watermark onboard {slug}`  (or the per-connector commands: `derive-low-flows`, "
-        "`nasa-power --write`, etc.)\n"
+        "## Regenerate\n\n" + regenerate + "\n"
+    )
+
+
+def _extracted_readme_body(place: str, slug: str, basin: str) -> str:
+    """House-style README for the scaffolded per-site ``extracted/<slug>/`` tree.
+
+    Unlike the connector-output READMEs (``_readme_body``), this tree holds **reviewed
+    extractions** and hand-maintained registers (the ``data-centers.md`` sweep register); the one
+    file ``onboard`` writes here is ``ONBOARDING.md``, once, and never over a reviewer's check
+    marks. Pointing a maintainer at
+    ``watermark onboard`` to "regenerate" them would leave every one unchanged, so this documents
+    the review-and-update contract instead.
+    """
+    return (
+        f"# {place} ({slug}) — extractions\n\n"
+        f"Per-site extraction tree for the {place} watershed point (basin: {basin}), scaffolded "
+        f"empty by `watermark onboard {slug}` (#326). It holds **reviewed** artifacts, not "
+        "connector outputs: the data-center activity register (`data-centers.md`), the onboarding "
+        "review gate (`ONBOARDING.md`, written once by `onboard` and then checked off by hand), and "
+        "structured extractions from this site's source "
+        "documents as they land. Nothing here is fabricated; every figure is cited to its source "
+        "or marked `[open]`.\n\n"
+        "## Source\n\n"
+        "- `data-centers.md` — a hand-maintained register from the data-center-sweep method: "
+        "public records and press, cited by URL and tagged `[verified]`/`[reference]`/"
+        "`[inference]`/`[open]` under the evidentiary discipline.\n"
+        f"- Structured extractions — the ingest→extract corpus pipeline over source documents "
+        f"filed under `data/documents/**/{slug}/`, mirroring their collection.\n\n"
+        "## Known gaps & caveats\n\n"
+        "- **Review every value against its cited source before promotion** (`data/sites.yaml` "
+        "`status`/`selectable`, then `watermark sites sync`; parity-gated).\n"
+        "- Press and tracker items are leads (`[reference]`), never findings, until the "
+        "instrument itself is read.\n\n"
+        "## Update\n\n"
+        "Not regenerable by `onboard`. Edit the register by hand when a new record is read: "
+        "re-check each entry against its source, move the status date, and keep the tags honest. "
+        "Extractions are re-run from their source documents with `watermark extract` and reviewed "
+        "like any extraction.\n"
     )
 
 
@@ -156,13 +196,21 @@ def _civic_readme_body(prof: SiteProfile) -> str:
         "## Known gaps & caveats\n\n"
         "- **Scaffolded empty** — enumerate the county's bodies before promotion. An empty "
         'registry is honest, never a finding of "publishes nothing."\n'
-        "- `publishing.platform: unknown` = *not yet looked*, never *publishes nothing*; a null "
-        "`records_url` is never evidence of withholding.\n"
+        "- `publishing.platform: unknown` means no platform is fingerprinted — not yet looked, "
+        "or looked at and blocked / an unrecognized CMS — never *publishes nothing*. Whether a "
+        "body has been looked at is the presence of `publishing.discovered` "
+        "(`Registry.undiscovered()`). A null `records_url` is never evidence of withholding.\n"
         "- An empty/seeded registry does **not** flip the `record` readiness domain "
-        "live (#1220) — it rises only when meetings are actually ingested and summarized.\n\n"
+        "live (#1220). That domain goes live on the site's extracted corpus — at least two "
+        "extracted `records` items (`watermark.site.readiness.RECORD_LIVE_THRESHOLD`), of any "
+        "kind — and a civic registry or meeting summaries are not part of that count.\n\n"
         "## Populate\n\n"
-        "Enumerate bodies by hand from a committed roster, then "
-        f"`watermark --site {slug} subdivisions discover` and fold the confirmed platforms in. "
+        "Enumerate bodies by hand from a committed roster, and record each body's homepage "
+        "(`publishing.website`) before sweeping: with no argument, "
+        f"`watermark --site {slug} subdivisions discover` probes only bodies with a homepage on "
+        "record, so a body whose homepage is null is silently not looked at. Probe one of those "
+        f"directly with `watermark --site {slug} subdivisions discover <body-slug> --url <homepage>`. "
+        "Fold the confirmed platforms in by hand. "
         "See `docs/onboarding.md` and `src/watermark/civic/CLAUDE.md`.\n"
     )
 
@@ -177,53 +225,70 @@ def scaffold_dirs(settings: Settings, *, dry_run: bool = False) -> tuple[list[st
     slug = prof.slug
     # Each dir carries its OWN provenance chain in its README (the data/reference/** source-and-
     # gaps rule) — the eia folder is EIA/RTO, rsei is EPA RSEI, etc., not the hydrology connectors.
-    targets: list[tuple[Path, str, str]] = [
+    full = f"`watermark onboard {slug}` refreshes every connector output"
+    targets: list[tuple[Path, str, str, str]] = [
         (
             settings.data_dir / "reference" / slug,
             "reference data",
             "per-site authored reference inputs + per-jurisdiction connectors (site geometry, "
             "parcels/zoning)",
+            f"`watermark onboard {slug}` only scaffolds this folder; it reads the parcel geometry "
+            "here and writes none. Site geometry and parcels/zoning come from a per-jurisdiction "
+            "GIS connector (see `docs/onboarding.md`). The hydrology commands write to "
+            f"`reference/hydrology/`, not here.",
         ),
         (
             settings.data_dir / "extracted" / slug,
             "extractions",
             "the ingest→extract corpus pipeline over this site's source documents",
+            "",
         ),
         (
             settings.data_dir / "reference" / "hydrology" / slug,
             "hydrology connector outputs",
             "USGS NWIS (7Q10) · NOAA Atlas-14 (corridor DDF) · USDA NRCS SSURGO (dominant HSG) · "
             "NASA-POWER (climatology)",
+            f"{full}. Per connector, with the site selected: "
+            f"`watermark --site {slug} nasa-power --write` (climatology); "
+            f"`watermark --site {slug} derive-low-flows` writes the SHARED basin 7Q10 table "
+            "(`reference/hydrology/low-flow-7q10.derived.yaml`), not this folder.",
         ),
         (
             settings.data_dir / "reference" / "economics" / slug,
             "economics baseline outputs",
             "US Census · BLS QCEW (county economic baseline)",
+            f"{full}; directly: `watermark --site {slug} economics`.",
         ),
         (
             settings.data_dir / "reference" / "eia" / slug,
             "energy / grid outputs",
             "EIA-861 (utility retail) · EIA-930 (RTO demand/mix) · EIA v2 API (consumer energy "
             "prices)",
+            f"{full}; directly: `watermark --site {slug} eia` (consumer energy) and "
+            f"`watermark --site {slug} grid` (grid profile).",
         ),
         (
             settings.data_dir / "reference" / "rsei" / slug,
             "RSEI toxics outputs",
             "EPA RSEI (county toxics release inventory)",
+            f"{full}; directly: `watermark --site {slug} rsei`.",
         ),
     ]
     dirs: list[str] = []
     written: list[str] = []
-    for path, purpose, source in targets:
+    for path, purpose, source, regenerate in targets:
         if not dry_run:
             path.mkdir(parents=True, exist_ok=True)
         dirs.append(str(path.relative_to(settings.data_dir)))
         readme = path / "README.md"
         if not readme.is_file():
             if not dry_run:
-                readme.write_text(
-                    _readme_body(prof.place, slug, prof.basin, purpose, source), encoding="utf-8"
+                body = (
+                    _extracted_readme_body(prof.place, slug, prof.basin)
+                    if path == settings.data_dir / "extracted" / slug
+                    else _readme_body(prof.place, slug, prof.basin, purpose, source, regenerate)
                 )
+                readme.write_text(body, encoding="utf-8")
             written.append(str(readme.relative_to(settings.data_dir)))
     return dirs, written
 
@@ -333,20 +398,32 @@ def render_onboarding_doc(report: OnboardReport) -> str:
         for s in report.steps
     )
     gate = "\n".join(f"- [ ] {item}" for item in report.review_checklist)
+    status = {s.name: s.status for s in report.steps}
+
+    def box(steps: tuple[str, ...]) -> str:
+        # Checked only when every step of the dimension actually ran: a skipped SSURGO HSG
+        # (no parcel geometry) leaves hydrology incomplete, whatever else landed.
+        return "x" if all(status.get(n) == "ok" for n in steps) else " "
+
+    hydro = box(("derive-low-flows", "corridor-ddf", "ssurgo-hsg", "climatology"))
+    econ = box(("econ-baseline", "rsei", "consumer-energy", "grid-profile"))
     return (
         f"# Onboarding — {report.place} ({report.slug})\n\n"
         f"Living record for the {report.place} watershed point (basin: {report.basin}), "
         "scaffolded by `watermark onboard`. Check items as you complete them; the site is **not** "
-        "promoted (`web/packages/core/src/sites.ts` `status`/`selectable`) until the gate is clear.\n\n"
+        "promoted (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`) until the gate "
+        "is clear.\n\n"
         "## Dimension coverage\n\n"
-        "- [x] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)\n"
-        "- [x] **Economics** — county baseline, RSEI toxics, consumer energy, grid profile\n"
+        f"- [{hydro}] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)\n"
+        f"- [{econ}] **Economics** — county baseline, RSEI toxics, consumer energy, grid profile\n"
         "- [ ] **Data-center activity** — extracted permits/records + entity graph "
         "(corpus extraction; seed proposals via `watermark onboard --research`, #247)\n"
         "- [ ] **Civic records** — per-site subdivisions registry + meeting minutes/agendas "
         "(feeds record; scaffolded empty, evidence-gated)\n"
         "- [ ] **Per-jurisdiction GIS** — parcels/zoning connector (the known lift; see docs/onboarding.md)\n\n"
-        "## Last onboard run\n\n"
+        "## Initial onboard run\n\n"
+        "Written once, when this file was created; later runs print their results to the "
+        "console and leave this record (and its checks) untouched.\n\n"
         "| step | status | output |\n|---|---|---|\n" + rows + "\n\n"
         "## Review gate (blocking)\n\n" + gate + "\n"
     )
@@ -501,8 +578,9 @@ def _exec_civic_scaffold(settings: Settings, prof: SiteProfile) -> OnboardStep:
     a prompt to discover them. Resolves the path through ``civic.registry_path`` (not a hardcoded
     slug), so a peer slug-scopes and the reference build keeps its flat legacy layout. Never
     clobbers a curated registry: an existing registry (or README) is left untouched. Scaffolding
-    an empty registry does NOT flip the ``record`` readiness domain live (#1220) — it rises
-    only when meetings are actually ingested and summarized.
+    an empty registry does NOT flip the ``record`` readiness domain live (#1220) — it goes live
+    on the site's extracted corpus (``RECORD_LIVE_THRESHOLD`` extracted ``records`` items, of any
+    kind), which neither a civic registry nor meeting summaries count toward.
     """
     from watermark.civic.registry import registry_path
 
@@ -681,7 +759,12 @@ def _review_checklist(slug: str) -> list[str]:
         f"committed roster into data/reference/subdivisions/{slug}/subdivisions.yaml; run "
         f"`watermark --site {slug} subdivisions discover` and fold confirmed platforms in BY HAND "
         "(discovery is read-only). An empty registry does not make record live.",
-        "Self-research first pass reviewed (run with --research; triage data/research/<slug>-<date>/).",
+        f"Local receptors: ask what {slug!r} has that the fixed chapters do not cover (its own "
+        "reservoir, a fen or bog, a state preserve, a federal enclave, a certified stream or "
+        "wetland fill). Where a cited public record exists, commit it and register or reuse a "
+        "local assessment in watermark.site.study_modules; where none exists, do nothing — a "
+        "local assessment is never added from a profile flag or from outside knowledge.",
+        "Self-research first pass reviewed (run with --research; triage `data/research/<slug>-<date>/`).",
         f"PROMOTION IS A SEPARATE MANUAL EDIT: flip status: live + selectable: true for {slug!r} in "
         "data/sites.yaml (the identity SSOT), then run `watermark sites sync` to regenerate the "
         "frontend registry. NOTHING under web/ is hand-edited to promote a site. Parity-gated; "

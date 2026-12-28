@@ -10,9 +10,10 @@ from __future__ import annotations
 
 import re
 from collections import Counter, defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
-from watermark.config import Settings
+from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
 from watermark.pipeline.corpus import Corpus, load_corpus
 from watermark.pipeline.entities._names import (
@@ -23,8 +24,52 @@ from watermark.pipeline.entities._names import (
     classify,
     normalize_name,
 )
+from watermark.sites import site_scoped_path
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
+
+_APPLICATION_LINKS_FILE = "npdes-application-links.yaml"
+
+
+def load_application_links(corpus: Corpus, *, settings: Settings | None = None) -> dict[str, str]:
+    """Reviewed ``application_no -> base permit`` links for numberless NPDES applications (#2288).
+
+    A new application carries ``permit_no: null`` — no number exists yet — so its identity
+    cannot be read off the filing. The ONLY thing that may tie it to a permit is a committed,
+    cited record: ``data/entities/profiles/npdes-application-links.yaml`` (per site, like the
+    relation-class overlay). A facility NAME shared between two filings is never evidence; it
+    is exactly the inference this exists to refuse.
+
+    An entry is honoured only if it names an ``application_no``, a ``permit_no`` and at least
+    one citation, and only if that permit is itself in the corpus (a link to a permit the
+    corpus never read would mint a node no document supports). Anything else is dropped with
+    a warning and the application stays on its own node. Absent file → no links.
+    """
+    settings = settings or get_settings()
+    path = (
+        site_scoped_path(settings.entities_dir, settings.site, is_dir=True)
+        / "profiles"
+        / _APPLICATION_LINKS_FILE
+    )
+    if not path.is_file():
+        return {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
+    held = {_base_permit(p.permit.permit_no) for _, p in corpus.permits if p.permit.permit_no}
+    links: dict[str, str] = {}
+    for item in data.get("links") or []:
+        app = str(item.get("application_no") or "").strip()
+        permit = _base_permit(str(item.get("permit_no") or ""))
+        if not (app and permit and item.get("citations")):
+            log.warning("entities.application_link.incomplete", application_no=app or None)
+            continue
+        if permit not in held:
+            log.warning(
+                "entities.application_link.unknown_permit", application_no=app, permit=permit
+            )
+            continue
+        links[app] = permit
+    return links
 
 
 @dataclass
@@ -61,12 +106,30 @@ class Entity:
         return min(self.variants, key=lambda v: (len(v), v)) if self.variants else self.key
 
 
+_CORPORATE_CLASSIFICATIONS = frozenset({"corporate_domestic", "corporate_out_of_state"})
+# The classifications that describe a facility's OPERATOR. A facility node keeps one of these
+# as its `classification` while its `kind` is `facility` — the two axes #1946 separates.
+_OPERATOR_CLASSIFICATIONS = _CORPORATE_CLASSIFICATIONS | {"government_local", "government_military"}
+
+_POST_FORMATION_MARKERS = ("amendment", "restatement", "agent", "change of", "update")
+
+
+def _is_post_formation_filing(filing_type: str | None) -> bool:
+    """True for an SoS filing made after formation (amendment, agent update, ...).
+
+    Its signer is not the LLC's organizer. An unstated type keeps the historical reading
+    (organizer), since the formation and registration filings are what that field was for.
+    """
+    kind = (filing_type or "").lower()
+    return any(marker in kind for marker in _POST_FORMATION_MARKERS)
+
+
 @dataclass(frozen=True)
 class Relationship:
     """A directed edge between two entity keys, traceable to one document."""
 
     src: str
-    # conveyed_to | operates | discharges_to | registered_agent | organized_by |
+    # conveyed_to | operates | discharges_to | registered_agent | organized_by | signed_by |
     # represented_by | affiliated_with | principal_of | trustee_of | owned_by | tenant_of |
     # discussed_at
     rel: str
@@ -102,10 +165,29 @@ class EntityGraph:
         if not key:
             return key
         kind, klass, signals = classify(raw)
+        if role == "facility":
+            # A permitted discharger is a facility because it holds the permit, not because
+            # it is NAMED like a sewage plant (#1946): "QTS Data Center" and "Bowling Green
+            # Water Pollution Control" match no name hint and used to fall through to
+            # `individual`. The role decides `kind`; the name only refines `classification`,
+            # and only where it says who operates the thing (a municipal plant stays
+            # `government_local`, a corporate one `corporate_*`). A name that says nothing
+            # about an operator — including one that merely contains a water word, "Mill
+            # Creek Estates" — is plainly `facility`.
+            kind = "facility"
+            if klass not in _OPERATOR_CLASSIFICATIONS:
+                klass = "facility"
         ent = self.entities.get(key)
         if ent is None:
             ent = Entity(key=key, kind=kind, classification=klass)
             self.entities[key] = ent
+        elif role == "facility":
+            # Order-independent: the first variant registered no longer fixes the kind
+            # ("City of X Water Pollution Control" before "X WWTP" used to read `government`).
+            # An operator reading, once any variant supplies one, is kept.
+            ent.kind = "facility"
+            if ent.classification not in _OPERATOR_CLASSIFICATIONS:
+                ent.classification = klass
         ent.variants.add(raw)
         ent.roles[role] += 1
         ent.sources.add(source)
@@ -114,7 +196,7 @@ class EntityGraph:
         # one spelling — so resolution is order-independent. Upgrade a corporate
         # entity to out-of-state once any variant carries a foreign hint.
         ent.signals.update(signals)
-        if ent.kind == "corporate":
+        if ent.classification in _CORPORATE_CLASSIFICATIONS:
             ent.classification = "corporate_out_of_state" if ent.signals else "corporate_domestic"
         return key
 
@@ -171,6 +253,7 @@ def build_entity_graph(
     enrich_subdivisions: bool = False,
     enrich_places: bool = False,
     enrich_relation_classes: bool = False,
+    application_links: Mapping[str, str] | None = None,
     settings: Settings | None = None,
 ) -> EntityGraph:
     """Resolve entities and relationships across deeds, NPDES permits, SoS filings.
@@ -182,9 +265,15 @@ def build_entity_graph(
     :func:`enrich_with_lei`) — it anchors to the parcel-derived JSMC node, so run it
     after ``enrich_parcels``. Both are opt-in so the pure corpus graph that the tests
     assert on stays unchanged.
+
+    ``application_links`` maps a numberless application's ``application_no`` to the base permit
+    it is recorded as belonging to (default: the reviewed per-site overlay, see
+    :func:`load_application_links`). Pass ``{}`` to disable.
     """
     corpus = corpus if corpus is not None else load_corpus()
     graph = EntityGraph()
+    if application_links is None:
+        application_links = load_application_links(corpus, settings=settings)
 
     for rel, ex in corpus.deeds:
         d = ex.deed
@@ -221,7 +310,18 @@ def build_entity_graph(
         if p.facility_name:
             # Identity of a facility is its *base* permit number (the ``*LD``/``*MD``
             # action suffix varies between a permit's draft, fact sheet, and final).
-            fkey = f"npdes:{_base_permit(p.permit_no)}" if p.permit_no else None
+            # A facility is keyed by its permit. An application has none yet, so it is keyed by
+            # the permit a REVIEWED, CITED link records it as (#2288) — never by its name, and
+            # never by a field match: two filings that share a facility name are not evidence of
+            # one facility. No recorded link → the name-keyed node stays separate, on purpose.
+            # The links are resolved before this loop, so reading the application before or after
+            # its permit gives the same graph.
+            permit_base = (
+                _base_permit(p.permit_no)
+                if p.permit_no
+                else application_links.get(p.application_no or "")
+            )
+            fkey = f"npdes:{permit_base}" if permit_base else None
             facility_key = graph._register(p.facility_name, role="facility", source=rel, key=fkey)
         if p.applicant:
             applicant_key = graph._register(p.applicant, role="applicant", source=rel)
@@ -274,11 +374,17 @@ def build_entity_graph(
                 )
             )
         if f.organizer:
-            org_key = graph._register(f.organizer, role="organizer", source=rel)
+            # ``organizer`` also carries an amendment's or agent update's signatory. Only a
+            # formation or registration establishes who organized the LLC; any other filing
+            # records a signature, kept as its own edge so it is never read as organization.
+            forms = not _is_post_formation_filing(f.filing_type)
+            org_key = graph._register(
+                f.organizer, role="organizer" if forms else "filing_signer", source=rel
+            )
             graph.relationships.append(
                 Relationship(
                     ent_key,
-                    "organized_by",
+                    "organized_by" if forms else "signed_by",
                     org_key,
                     date=f.filing_date or "",
                     ref=f.filing_id or "",

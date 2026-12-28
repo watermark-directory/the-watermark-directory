@@ -97,7 +97,7 @@ describe("buildAskIndex", () => {
     expect(units).toHaveLength(1);
     const u = units[0];
     expect(u.id).toBe("records:aedg/roundabouts.summary.opc.yaml");
-    expect(u.url).toBe("/network/american-sugar-creek-allen-co/site/records/opc/");
+    expect(u.url).toBe("/network/lima/record/records/opc/");
     expect(u.source).toBe("data/documents/aedg/PRR-01-bundle.ocr.pdf");
     expect(u.page).toBe(318);
     expect(u.verified).toBe(true);
@@ -126,6 +126,18 @@ describe("buildAskIndex", () => {
     const [u] = m.buildAskIndex();
     expect(u.feed).toBe("timeline");
     expect(u.date).toBe("2019-03-01");
+  });
+
+  it("attributes a timeline unit to the source document the row names", async () => {
+    const row = { ...TIMELINE, source_doc_rel: "oepa/lima/edoc-1.pdf" };
+    const dir = makeBundle([feedRef("timeline", "feeds/timeline.json", 2)], {
+      "feeds/timeline.json": JSON.stringify([row, { ...TIMELINE, ref: "other" }]),
+    });
+    const m = await loadAskIndex(dir);
+    const [named, bare] = m.buildAskIndex();
+    expect(named.doc_rel).toBe("oepa/lima/edoc-1.pdf");
+    // An extraction path is not a document: a row that names none is attributed to none.
+    expect(bare.doc_rel).toBeUndefined();
   });
 
   it("skips feeds absent from the manifest", async () => {

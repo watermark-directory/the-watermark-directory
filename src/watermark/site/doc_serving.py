@@ -10,8 +10,9 @@ publish gate that only knew Lima's set (#2149's two independent causes).
 This module is the check that was missing. It compares three sets and names which one broke:
 
 ===============  ==========================================================================
-``offered``      what the repo publishes at this commit — the committed ``web/sites/<slug>``
-                 bundles, unioned over the sites the build exports
+``offered``      what the repo publishes at this commit — the generated ``web/sites/<slug>``
+                 offline bundles (``watermark export --offline --all``), unioned over the
+                 sites the build exports
 ``gate``         what the *deployed* ``/published-documents.json`` admits
 ``served``       what ``HEAD /api/doc/<rel>`` actually returns 200 for
 ===============  ==========================================================================
@@ -42,7 +43,7 @@ from pathlib import Path
 
 import httpx
 
-from watermark.config import repo_committed_bundles_dir
+from watermark.config import repo_offline_bundles_dir
 from watermark.logging import get_logger
 
 log = get_logger(__name__)
@@ -58,6 +59,15 @@ DEFAULT_CONCURRENCY = 8
 
 class GateUnavailableError(RuntimeError):
     """The deployed allowlist asset could not be read, so no comparison is possible."""
+
+
+class OfferedSetUnavailableError(RuntimeError):
+    """An exported site has no offline bundle, so what this commit offers cannot be known.
+
+    The bundles are generated, not committed, so an absent one means the export has not been run
+    in this checkout — not that the site publishes nothing. Skipping it would shrink ``offered``
+    and report a clean audit over documents nobody asked about.
+    """
 
 
 # --- what the repo offers -----------------------------------------------------
@@ -85,18 +95,26 @@ def exported_slugs() -> list[str]:
 def offered_rels(
     *, bundles_root: Path | None = None, slugs: Sequence[str] | None = None
 ) -> list[OfferedRel]:
-    """Every published rel across the exported sites' committed bundles, sorted.
+    """Every published rel across the exported sites' offline bundles, sorted.
 
     Read from ``web/sites/`` rather than re-derived from ``data/`` for two reasons: it is the same
     artifact the offline build reads (so this measures what a deploy of *this commit* would
-    offer), and it needs no Git-LFS checkout, so the check runs anywhere.
+    offer), and it needs no source bytes, so the check runs anywhere the export does.
+
+    A slug with **no bundle at all** raises :class:`OfferedSetUnavailableError`; a bundle that
+    simply carries no ``documents`` feed is a site publishing nothing, and is skipped.
     """
-    root = bundles_root or repo_committed_bundles_dir()
+    root = bundles_root or repo_offline_bundles_dir()
     by_rel: dict[str, list[str]] = {}
     for slug in slugs if slugs is not None else exported_slugs():
+        if not (root / slug / "manifest.json").is_file():
+            raise OfferedSetUnavailableError(
+                f"no offline bundle for exported site {slug!r} under {root} — "
+                "run `watermark export --offline --all` first"
+            )
         feed = root / slug / "feeds" / "documents.json"
         if not feed.is_file():
-            log.warning("no committed documents feed for exported site", slug=slug)
+            log.warning("exported site carries no documents feed", slug=slug)
             continue
         collections = json.loads(feed.read_text(encoding="utf-8"))
         for coll in collections:

@@ -24,7 +24,7 @@ from watermark.site.open_questions import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_CV = "2.9.0"
+_CV = "2.29.0"
 
 # A hypotheses feed's rows (id → number/name/question), as they appear in an assembled bundle.
 # `question` arrived at contract 1.52.0 (#1917); `_HYPS_PRE_152` is the same feed without it,
@@ -134,7 +134,7 @@ def test_hypothesis_label_falls_back_to_id_when_unknown() -> None:
 def test_root_question_is_omitted_on_a_pre_1_52_bundle() -> None:
     """A bundle exported before the field existed still projects, without a blank question.
 
-    The frontend builds against whatever `web/sites/` carries, so the degrade has to be real:
+    The frontend builds against whatever bundle it is handed, so the degrade has to be real:
     the key is absent, not empty, and the thread reads exactly as it did before #1917.
     """
     qs = _project_hypothesis_cells(

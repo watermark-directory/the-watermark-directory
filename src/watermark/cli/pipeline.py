@@ -1,7 +1,12 @@
 from __future__ import annotations
 
 import asyncio
+import functools
+import os
+from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import TypeVar
 
 import typer
 from rich.table import Table
@@ -18,6 +23,8 @@ from watermark.cli._base import (
     offline_settings,
 )
 from watermark.pipeline import analyze, ingest
+
+_T = TypeVar("_T")
 
 
 @app.command()
@@ -45,8 +52,8 @@ def onboard_cmd(
     """Onboard a watershed-point site: scaffold per-site data + run the reach connectors.
 
     Builds its own Settings for SLUG (the global --site is not needed). Proposes; never
-    promotes — flipping the site live in web/packages/core/src/sites.ts stays a manual,
-    parity-gated edit. See docs/onboarding.md.
+    promotes — flipping the site live in data/sites.yaml (then `watermark sites sync`) stays a
+    manual, parity-gated edit. See docs/onboarding.md.
     """
     from watermark.onboard import onboard_site
     from watermark.sites import profile_readiness
@@ -118,7 +125,7 @@ def onboard_cmd(
         console.print(f"  [dim]still needed (catalog per-site axis):[/] {', '.join(r.missing)}")
     console.print(
         "\n[dim]onboard never promotes. When parity is reached, flip status/selectable in "
-        "web/packages/core/src/sites.ts by hand (one reviewed edit).[/]"
+        "data/sites.yaml, then run `watermark sites sync` (one reviewed edit).[/]"
     )
 
 
@@ -849,25 +856,26 @@ def export(
         "--no-embeddings",
         help="Skip the ask-embeddings feed (avoids the ~80 MB model download; hybrid retrieval degrades to BM25-only).",
     ),
-    committed: bool = typer.Option(
+    no_mirror: bool = typer.Option(
         False,
-        "--committed",
-        help="Rewrite the committed bundle at web/sites/<slug>/ in its lean shape (#2025).",
+        "--no-mirror",
+        help="Leave the shared .yidam/ mirror untouched (the bundle is unaffected). For several sites exporting at once.",
     ),
-    check: bool = typer.Option(
+    offline: bool = typer.Option(
         False,
-        "--check",
-        help="Report how the committed bundle differs from a fresh export; write nothing. Exits 1 on drift.",
+        "--offline",
+        help="Rebuild the generated offline bundle at web/sites/<slug>/ (lean: no vectors, no schemas).",
     ),
     all_sites: bool = typer.Option(
         False,
         "--all",
-        help="Apply --check / --committed to every registered site instead of the active one.",
+        help="With --offline: rebuild every registered site instead of the active one.",
     ),
-    with_passages: bool = typer.Option(
-        False,
-        "--with-passages",
-        help="With --committed: keep the passages/passage-embeddings feeds even if the site does not commit them yet.",
+    jobs: int = typer.Option(
+        0,
+        "--jobs",
+        "-j",
+        help="With --all: sites to process in parallel (0 = one per core, capped at 8; 1 = serial).",
     ),
 ) -> None:
     """Export the corpus as the typed JSON content bundle (regenerable).
@@ -881,24 +889,22 @@ def export(
     BM25 + vector retrieval, #329). Use --no-embeddings to skip if you don't need it or
     want a faster export.
 
-    --committed targets the OTHER bundle: the committed, lean ``web/sites/<slug>/`` tree the
-    offline Astro build reads. --check re-exports and reports the drift instead of writing it.
-    Either takes --all to sweep the whole network.
+    --offline targets the OTHER bundle: the lean ``web/sites/<slug>/`` tree the web gate reads
+    (``WATERMARK_BUNDLE_DIR=sites``). It is generated and git-ignored — rebuild it whenever the
+    corpus or the exporter moves; ``--all`` sweeps the whole network in a few seconds.
     """
     from watermark.site import export_bundle
 
-    if check or committed or all_sites:
-        _committed_bundle_command(
-            check=check,
-            committed=committed,
-            all_sites=all_sites,
-            with_passages=with_passages,
-            out=out,
-        )
+    if offline or all_sites:
+        _offline_bundle_command(offline=offline, all_sites=all_sites, out=out, jobs=jobs)
         return
 
     _export_preflight()
-    result = export_bundle(out_dir=Path(out) if out else None, skip_embeddings=no_embeddings)
+    result = export_bundle(
+        out_dir=Path(out) if out else None,
+        skip_embeddings=no_embeddings,
+        skip_mirror=no_mirror,
+    )
     console.print(
         f"[green]Exported[/] {result.out_dir} — {result.feed_count} feeds, {result.row_total} rows."
     )
@@ -924,76 +930,61 @@ def export(
         )
 
 
-def _committed_bundle_command(
-    *,
-    check: bool,
-    committed: bool,
-    all_sites: bool,
-    with_passages: bool,
-    out: str | None,
+def _offline_bundle_command(
+    *, offline: bool, all_sites: bool, out: str | None, jobs: int = 0
 ) -> None:
-    """The ``--check`` / ``--committed`` half of ``watermark export`` (#2025).
-
-    A committed bundle is a build artifact of the corpus that nothing recomputes, so it goes
-    stale silently — three times in one epic, each found while doing something else. ``--check``
-    is the primitive that names it: re-export to a temp dir, diff, exit non-zero.
-    """
-    from watermark.site.committed import check_committed_bundle, refresh_committed_bundle
+    """The ``--offline`` half of ``watermark export``: rebuild ``web/sites/<slug>/``."""
+    from watermark.site.offline import write_offline_bundle
     from watermark.sites import SITES
 
     settings = get_settings()
-    if check and committed:
-        console.print("[red]--check and --committed are mutually exclusive[/] — pick one.")
+    if not offline:
+        console.print("[red]--all needs --offline[/] — it selects the sweep, not the mode.")
         raise typer.Exit(1)
-    if not check and not committed:
-        console.print(
-            "[red]--all needs --check or --committed[/] — it selects the sweep, not the mode."
-        )
-        raise typer.Exit(1)
-    # --out names a one-off destination; the committed tree's location is fixed by the frontend's
+    # --out names a one-off destination; the offline tree's location is fixed by the frontend's
     # `bundleDir(slug)` resolution, so honouring both would silently write the wrong place.
     if out:
-        console.print("[red]--out cannot be combined with --check/--committed[/].")
-        raise typer.Exit(1)
-    if with_passages and check:
-        console.print(
-            "[red]--with-passages is a write option[/] — --check reads the retained set off the "
-            "committed manifest."
-        )
+        console.print("[red]--out cannot be combined with --offline[/].")
         raise typer.Exit(1)
 
     slugs = sorted(SITES) if all_sites else [str(settings.site)]
 
-    if committed:
-        _export_preflight()
-        for slug in slugs:
-            report = refresh_committed_bundle(
-                slug, settings=settings, keep_retrieval=True if with_passages else None
-            )
-            retrieval = " [dim]+passages[/]" if report.retrieval_kept else ""
-            console.print(
-                f"[green]Refreshed[/] {report.slug:<22} {report.feed_count:>3} feeds, "
-                f"{report.row_total:>6} rows{retrieval}"
-            )
-        return
+    # Sites are independent — each export builds its own `Settings` and writes only its own temp
+    # dir / `web/sites/<slug>/` — so a sweep fans out across processes. Results come back in
+    # `slugs` order (`_sweep` preserves it), so the report reads the same at any `--jobs`.
+    workers = _sweep_workers(jobs, len(slugs))
 
-    drifted: list[str] = []
-    for slug in slugs:
-        findings = check_committed_bundle(slug, settings=settings)
-        if not findings:
-            console.print(f"[green]current[/]  {slug}")
-            continue
-        drifted.append(slug)
-        console.print(f"[yellow]drifted[/]  {slug}")
-        for finding in findings:
-            console.print(f"  [dim]{finding.kind:<12}[/] {finding.subject} — {finding.detail}")
-    if drifted:
+    _export_preflight()
+    write = functools.partial(write_offline_bundle, settings=settings)
+    for report in _sweep(write, slugs, workers):
         console.print(
-            f"\n[red]{len(drifted)} of {len(slugs)} committed bundle(s) drifted[/] — "
-            f"re-export them: `watermark --site <slug> export --committed`"
+            f"[green]Wrote[/] {report.slug:<22} {report.feed_count:>3} feeds, "
+            f"{report.row_total:>6} rows"
         )
+    if all_sites:
+        console.print(f"\n[green]{len(slugs)} offline bundle(s) written[/] → web/sites/")
+
+
+def _sweep_workers(jobs: int, n_sites: int) -> int:
+    """How many processes a sweep over ``n_sites`` uses: ``--jobs``, or one per core capped at 8."""
+    if jobs < 0:
+        console.print("[red]--jobs must be 0 (auto) or a positive count[/].")
         raise typer.Exit(1)
-    console.print(f"\n[green]{len(slugs)} committed bundle(s) current.[/]")
+    wanted = jobs or min(os.cpu_count() or 1, 8)
+    return max(1, min(wanted, n_sites))
+
+
+def _sweep(fn: Callable[[str], _T], slugs: Sequence[str], workers: int) -> Iterator[_T]:
+    """``fn(slug)`` for each slug, in ``slugs`` order — across ``workers`` processes when > 1.
+
+    One worker stays in-process: no pool to spawn for a single site, and a debugger or profiler
+    sees the export directly (`--jobs 1`).
+    """
+    if workers <= 1:
+        yield from map(fn, slugs)
+        return
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        yield from pool.map(fn, slugs)
 
 
 def _export_preflight() -> None:

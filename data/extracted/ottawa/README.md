@@ -135,7 +135,7 @@ Values from the portable reach connectors keyed to this site's `SiteProfile` in 
 ## Known gaps & caveats
 
 - Onboarding seeds are **not** reviewed instruments — check every value against a cited source
-  before promotion (`web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).
+  before promotion (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated by the portable
   reach connectors — see `docs/onboarding.md`.
 

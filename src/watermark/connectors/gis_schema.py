@@ -130,6 +130,17 @@ class GisParcelSchema(BaseModel):
     # Empty (the default) leaves the query string byte-identical, so single-jurisdiction layers are
     # unaffected (and the connector cache key is unchanged).
     query_scope: str = ""
+    # the geometry wire format the layer can emit: "geojson" (the default — ``f=geojson``, RFC-7946
+    # geometry straight off the server) or "esri_json" for an ArcGIS Server older than 10.4, which
+    # answers ``f=geojson`` with an HTML "Output format not supported" page (Scioto County's own
+    # 10.3 server, #2256). Esri-JSON polygons arrive as ``rings`` and are converted client-side.
+    geometry_format: Literal["geojson", "esri_json"] = "geojson"
+    # whether the layer accepts ``resultOffset``/``resultRecordCount``. A layer whose
+    # ``advancedQueryCapabilities.supportsPagination`` is false answers them with HTTP-200 error
+    # 400 "Pagination is not supported" (Scioto, #2256): the connector then omits them, and a
+    # response that still reports ``exceededTransferLimit`` RAISES — a silently truncated parcel
+    # set would read as the whole holding.
+    supports_pagination: bool = True
     deed_id_regex: str  # the deed-style parcel-id pattern scanned from the corpus
     meta: GisMeta
     defense: GisDefenseConfig | None = None
@@ -179,7 +190,11 @@ class GisFloodSchema(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     connector: str  # Lima = "lima_gis_flood"
-    reference_dir: str  # committed reference subfolder for the catalog (Lima = "lima-gis")
+    # Committed reference subfolder for the zone CATALOG only (Lima = "lima-gis"). A site on the
+    # national NFHL layer declines its catalog (the query is nationwide, #2373), so its declared
+    # dir legitimately never materializes; the site's flood answer is the slug-scoped
+    # reference/hydrology/<slug>/campus-floodzone.yaml finding instead.
+    reference_dir: str
     page_size: int
     object_id_field: str
     fld_zone_field: str

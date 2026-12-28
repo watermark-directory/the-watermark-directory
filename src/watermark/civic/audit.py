@@ -27,6 +27,7 @@ from watermark.civic.layout import meetings_dir
 from watermark.civic.models import Subdivision
 from watermark.config import Settings, get_settings
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -68,6 +69,13 @@ class Cadence:
     ordinals: tuple[int | str, ...]  # e.g. (2, 4) or (2, "last") or (1,); () = weekly
 
 
+# A schedule that only holds when there is business: no date is required, so none is expected.
+_CONDITIONAL_RE = re.compile(
+    r"\b(as needed|if needed|when needed|as necessary|when necessary|as required|only when)\b",
+    re.IGNORECASE,
+)
+
+
 def parse_cadence(schedule: str | None) -> Cadence | None:
     """Parse a standing schedule into a Cadence.
 
@@ -78,9 +86,12 @@ def parse_cadence(schedule: str | None) -> Cadence | None:
     ``None`` and the audit reported no coverage at all for it.
 
     Returns ``None`` for an empty/irregular schedule (e.g. Lafayette's "1st Thursday
-    after 1st Monday" — the "after" clause can't be a simple nth-weekday rule).
+    after 1st Monday" — the "after" clause can't be a simple nth-weekday rule), and for a
+    **conditional** one ("4th Thursday of the month (as needed)", the Erie Regional Planning
+    Commission): a body that meets only when it has business requires no meeting on any given
+    date, so the audit must expect none rather than report each quiet month as missing.
     """
-    if not schedule or "after" in schedule.lower():
+    if not schedule or "after" in schedule.lower() or _CONDITIONAL_RE.search(schedule):
         return None
     wds = _WEEKDAY_RE.findall(schedule)
     ords = _ORDINAL_RE.findall(schedule)
@@ -177,7 +188,7 @@ def audit_body(
     )
     if not index_path.exists():
         return None
-    data = yaml.safe_load(index_path.read_text(encoding="utf-8")) or {}
+    data = safe_load(index_path.read_text(encoding="utf-8")) or {}
     actual = sorted(
         {
             str(d.get("date_verified") or d.get("date_listing"))

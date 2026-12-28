@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import datetime as dt
 import io
 from pathlib import Path
 from types import SimpleNamespace
@@ -32,6 +33,7 @@ from watermark.models import (
     PollutantLimit,
     PretreatmentAnnualReport,
     PretreatmentExtraction,
+    Producer,
     ProgramCount,
     SosExtraction,
 )
@@ -489,6 +491,7 @@ def test_save_doc_extraction_filename(tmp_path: Path) -> None:
         kind="npdes",
         dpi=150,
         permit=NpdesPermit(permit_no="2PH00006"),
+        producer=Producer(model="test-model", run_on=dt.date(2026, 12, 24)),
     )
     path = save_doc_extraction(extraction, settings=settings)
     # Source lives outside data/documents -> lands at the extracted root.
@@ -510,6 +513,7 @@ def test_save_doc_extraction_mirrors_collection(tmp_path: Path) -> None:
         kind="deed",
         dpi=200,
         deed=Deed(instrument_no="202511180011830"),
+        producer=Producer(model="test-model", run_on=dt.date(2026, 12, 24)),
     )
     path = save_doc_extraction(extraction, settings=settings)
     assert path.parent == settings.extracted_dir / "recorder"

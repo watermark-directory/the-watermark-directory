@@ -35,6 +35,6 @@ The Typer command surface. Defers to the root [`CLAUDE.md`](../../../CLAUDE.md)
   off it. In the body, get config via `get_settings()` (or the `offline_settings(subsystem)`
   helper); import shared names (`Settings`, `get_settings`, `console`, `wrote`, `SITES`, …) from
   `_base.py`, not their origins.
-- **The B008 gotcha (root doc):** a `typer.Option` default on a parameter annotated `Path`
+- **The B008 gotcha:** a `typer.Option` default on a parameter annotated `Path`
   trips ruff `B008`. Type the option **`str` and convert to `Path` in the body** (`bool`/`int`/
   `float` defaults are fine).

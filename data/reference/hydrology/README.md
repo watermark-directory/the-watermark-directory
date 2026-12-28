@@ -15,8 +15,9 @@ which are cached, not committed here.
 | `low-flow-7q10.yaml` | Cited 7Q10 (7-day, 10-year) low-flow statistics for the receiving waters. An entry may declare `permits:` — the NPDES/Ohio EPA ids the value is **binding for** (#1458) — because Ohio EPA computes the design low flow *at the outfall*, so one river can carry several correct, non-interchangeable values (the Blanchard's 0.21 cfs at Findlay's RM 56.42 and 7.78 cfs at Ottawa's RM 22.1). The basin screen prefers a permit match over any name match; the routed-network solver never reads the permit index, because a reach is not a permit. | As cited; the regulatory statistic used by `watermark.hydrology.lowflow`. |
 | `low-flow-frequency.yaml` | **Independently computed** 1Q10/7Q10/30Q10 for the Ottawa-at-Lima gage (NWIS 04187100) — log-Pearson III + Weibull on climatic-year n-day minima — with the per-year minima preserved for audit, read against the cited values above. The computed 7Q10 (≈0.24 cfs) reproduces the cited 0.2 cfs; the 1Q10 is 0 cfs (dry). `source: derived`. | USGS NWIS Daily Values service, pulled via `watermark lowflow-freq --write`; computed by `watermark.hydrology.lowflow_frequency`. A *corroboration* of the cited regulatory 7Q10, **not** a substitute. |
 | `low-flow-7q10.derived.yaml` | **Derived** LP3 7Q10s for the major USGS-gaged mainstems across the network's basins — the denominators that extend the assimilative screen basin-wide (`watermark basin-screen`) beyond Lima's cited streams. `source: derived`; a screening proxy (the gage value, not the discharge reach), never a substitute for a cited regulatory 7Q10. Each entry may also carry the curated `note` and the cited `published` / `regulation` / `cross_check_gages` blocks copied forward from `mainstem-gages.yaml` (#1458, #1120) — this is the file the screen actually reads, so a reservation on the gage choice that stayed behind in the input would reach nobody the number reaches; and an entry may carry `basins`, restricting that denominator to the listed basins' inventories (set where the gage's conservatism argument is geographic, e.g. the Ohio River at Greenup — #1120). A screening denominator is therefore never read without the published statistic beside it; **`regulation.status: regulated` demotes the entry to `confidence: low`** — the Blanchard's 8.67 cfs is the worked example. Regenerate with `watermark derive-low-flows`. | USGS NWIS daily discharge → log-Pearson III (`watermark.hydrology.lowflow_frequency`); gages 04193500 / 04186500 / 04182000 / 04178000. |
+| `<slug>/low-flow-7q10.site-gages.derived.yaml` | **Derived** LP3 7Q10 **at each gauge a site registers** (`SiteProfile.nwis_sites`) — the site axis of the same derivation (#458/#464/#469; committed for `xenia`, `wpafb`, `hamilton-middletown`). At-gauge values only: no receiving-water aliases, never read by the basin screen, and not a cited regulatory 7Q10. A registered gauge with under 20 complete climatic years is listed under `omitted` with its reason and **no value**. Regenerate with `watermark --site <slug> derive-low-flows --site-gauges`. | USGS NWIS daily discharge → log-Pearson III (`watermark.hydrology.lowflow_frequency`), fixed 1980-2024 window. |
 | `mainstem-gages.yaml` | **Curated input** to the derived screen above: the major-network mainstem USGS gages (gage ID, ECHO receiving-water aliases, and the drainage-area rationale) plus the synthesized headwaters confluences (Fort Wayne), and — optionally per gage — the `note`, the `basins` scope, and the cited `published` / `regulation` / `cross_check_gages` annotations the derivation copies forward (#1458/#1120; author them **here**, never in the regenerated output). The auditable reference table `watermark derive-low-flows` reads to produce `low-flow-7q10.derived.yaml` — previously a ~150-line dict in `watermark.hydrology.basin`. `source`: curated reference (each gage verified to return a multi-decade NWIS daily-discharge record). **[open]** only the Blanchard is annotated so far; an un-annotated gage means "not yet read against the published record", never "unregulated". | Hand-curated from USGS NWIS station metadata; loaded by `watermark.hydrology.basin.load_mainstem_gages`. |
-| `routing.yaml` | Discharge routing: which stream each WWTP discharges to (`wwtp_receiving`, the assimilative-screen denominator, externalized from `watermark.hydrology.balance`), and where the BOSC campus sends its own wastewater by forcemain (`bosc_routing`). Each route is `status: confirmed` (cited) or `theorized`. **BOSC output is confirmed to Lima (FM-2) + American Bath/II (FM-1); Shawnee II's FM-3 is theorized and excluded.** | Ohio EPA NPDES fact sheets + Periplus `watch-items.geojson`; loaded by `watermark.hydrology.routing`. |
+| `routing.yaml` | Discharge routing: which stream each WWTP discharges to (`wwtp_receiving`, the assimilative-screen denominator, externalized from `watermark.hydrology.balance`), and where the BOSC campus sends its own wastewater by forcemain (`bosc_routing`). Each route is `status: confirmed` (drawn or authorized on a primary record — feeds the balance), `planned` (procured or designed on a primary record, but not drawn on an approved plan, not authorized and carrying no documented flow — held out) or `theorized` (no primary record — held out). **BOSC output is confirmed to American Bath/II (FM-1) only; FM-2 to the City of Lima sewer is planned (County CMAR RFQ, Res #137-26) and its 2.5 MGD what-if is the off-by-default `fm2-city-forcemain` theory; Shawnee II's FM-3 is theorized.** | Ohio EPA NPDES fact sheets + Periplus `watch-items.geojson`; loaded by `watermark.hydrology.routing`. |
 | `network.yaml` | **Routed-network topology** — the directed confluence graph (headwaters → outfalls → confluences → the Lima assimilative reach → outlet) that turns the per-stream screen into a system mass balance. Carries no flow magnitudes (the solver reads each term from the cited 7Q10s, the document-cited discharges, and the scenario draw); only the confluence ORDER is a screening choice, so the order-invariant system totals (Σ natural ≈ 1.0 cfs vs Σ effluent ≈ 12.7 cfs) are robust. | `routing.yaml` (WWTP→stream, OEPA-cited) + `ottawa-lima-tmdl.yaml` (Dug Run / Pike Run are Ottawa tributaries); solved by `watermark.hydrology.network` (`watermark network`). |
 | `reaches.yaml` | **Reach geometry + contributing subcatchments** for storm-hydrograph routing — the magnitude-bearing companion to `network.yaml`. Per contributing (headwater) node: the subcatchment `area_acres` / `curve_number` / `tc_hr` that generates a design-storm hydrograph; per node's downstream edge: the trapezoidal channel `length_ft` / `slope` / optional geometry the hydrograph is routed through. Every value carries its own provenance: Pike Run + Ottawa areas are `derived` from the committed WBD HU polygons, the Pike Run reach length via Hack's law on that area; CN/Tc, mainstem-reach splits, and all slopes are stated `assumption`s. | WBD HU12/HU10 polygons (`wbd/*.geojson`) for areas + Hack's-law lengths; the rest stated Tier-0 screening assumptions. Loaded by `watermark.hydrology.hydrograph_routing`. |
 | `routed-hydrograph.yaml` | **Committed routed storm-hydrograph summary** (`source: derived`) — the 25-yr design storm routed down the `network.yaml` confluence graph via constant-parameter Muskingum-Cunge: the naive summed vs. routed outlet peak, the peak `attenuation_pct` and `lag_hr`, and the per-reach attenuation/lag table. The two long per-timestep series are omitted here (they ship in the site bundle's `routed-hydrograph` feed). Regenerate with `watermark basin-route --write`; the full result recomputes deterministically offline. | Computed by `watermark.hydrology.hydrograph_routing` from `network.yaml` + `reaches.yaml` + the cited NOAA Atlas-14 corridor depth (`watermark basin-route`). Tier-0 screening, not a calibrated HEC-RAS model. |
@@ -78,7 +79,6 @@ Source: Mixed-provenance hydrology working set — USGS NWIS, Ohio EPA TMDL docu
 | --- | --- | --- |
 | `reference/hydrology/aquifer-properties.yaml` | application/x-yaml | no |
 | `reference/hydrology/bosc-stormwater-discharge.yaml` | application/x-yaml | no |
-| `reference/hydrology/campus-floodzone.yaml` | application/x-yaml | no |
 | `reference/hydrology/cn-lookup.yaml` | application/x-yaml | no |
 | `reference/hydrology/low-flow-frequency.yaml` | application/x-yaml | no |
 | `reference/hydrology/maumee-tmdl-budget.yaml` | application/x-yaml | no |
@@ -91,7 +91,6 @@ Source: Mixed-provenance hydrology working set — USGS NWIS, Ohio EPA TMDL docu
 | `reference/hydrology/routed-hydrograph.yaml` | application/x-yaml | no |
 | `reference/hydrology/lima/sanitary-basis.yaml` | application/x-yaml | no |
 | `reference/hydrology/theories.yaml` | application/x-yaml | no |
-| `reference/hydrology/thermal-discharge-screen.yaml` | application/x-yaml | no |
 | `reference/hydrology/tier0-parameters.yaml` | application/x-yaml | no |
 | `reference/hydrology/tier1-swmm.yaml` | application/x-yaml | no |
 | `reference/hydrology/water-supply.yaml` | application/x-yaml | no |
@@ -105,6 +104,15 @@ Source: NOAA NWS HDSC Atlas-14 — precipitation-frequency point query (Partial-
 | --- | --- | --- |
 | `reference/hydrology/atlas14-corridor-ddf.yaml` | application/x-yaml | no |
 | `reference/hydrology/{site}/atlas14-corridor-ddf.yaml` | application/x-yaml | no |
+
+### `hydrology-campus-floodzone` — Campus Footprint vs the FEMA Floodplain (Special Flood Hazard Area finding)
+
+Source: FEMA flood-hazard polygons (Lima — City of Lima GIS floodzone layer, DFIRM 39003C; every other site — FEMA NFHL MapServer layer 28) intersected with the site's committed parcel footprint · License: U.S. Government work (public domain) · City of Lima GIS · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/hydrology/campus-floodzone.yaml` | application/x-yaml | no |
+| `reference/hydrology/{site}/campus-floodzone.yaml` | application/x-yaml | no |
 
 ### `hydrology-low-flow-7q10` — Receiving-Stream Design Low Flows (7Q10) — Cited + Derived
 
@@ -160,6 +168,16 @@ Source: Hand-authored per-site routing table — each WWTP→stream route and it
 | `reference/hydrology/routing.yaml` | application/x-yaml | no |
 | `reference/hydrology/{site}/routing.yaml` | application/x-yaml | no |
 
+### `hydrology-site-gauge-low-flows` — Derived 7Q10 at Each Site's Registered USGS Gauges
+
+Source: USGS NWIS daily discharge at the gauges a site registers (SiteProfile.nwis_sites), fit by log-Pearson III over the derivation's fixed 1980-2024 window · License: U.S. Government work (USGS-derived) · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark derive-low-flows`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/hydrology/{site}/low-flow-7q10.site-gages.derived.yaml` | application/x-yaml | no |
+
 ### `hydrology-swmm` — Tier-1 EPA SWMM5 Input Decks (Pre / As-Permitted / Full-Buildout / Detention / Sanitary)
 
 Source: BOSC-generated EPA SWMM5 (.inp) model decks over the campus parcels + Atlas-14 design storm · License: BOSC work product (derived model decks; EPA SWMM engine is public-domain) · Access: public · Site scope: lima-legacy · Refresh: on-demand
@@ -174,6 +192,17 @@ Regenerate: `watermark tier1 --write`
 | `reference/hydrology/swmm/tier1-post.inp` | application/octet-stream | no |
 | `reference/hydrology/swmm/tier1-pre.inp` | application/octet-stream | no |
 | `reference/hydrology/swmm/tier1-sanitary.inp` | application/octet-stream | no |
+
+### `hydrology-thermal-discharge-screen` — Thermal-discharge screen — cooling heat load vs receiving-water temperature criteria (CWA §316(a))
+
+Source: watermark.hydrology.thermal — modelled condenser heat rejection (cooling_models) and, on a site with a corridor cohort, the permittees' own EPA ECHO DMR effluent temperatures, carried into the site's receiving reach at its cited design low flows and read against that reach's STATE temperature criteria (Ohio OAC 3745-1-35, or Indiana 327 IAC 2-1.5-8) plus the Great Lakes RIS tolerances · License: Derived screening output (BOSC); inputs carry their own provenance per quantity · Access: public · Site scope: slug-scoped · Refresh: on-demand
+
+Regenerate: `watermark thermal --offline --write`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/hydrology/thermal-discharge-screen.yaml` | application/x-yaml | no |
+| `reference/hydrology/{site}/thermal-discharge-screen.yaml` | application/x-yaml | no |
 
 ### `hydrology-toledo-waterville-spill-monitor-read` — Maumee-at-Waterville (04193500) Continuous-Monitor Read — Napoleon Spill
 

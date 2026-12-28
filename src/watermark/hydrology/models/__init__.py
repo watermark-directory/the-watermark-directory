@@ -164,6 +164,12 @@ from watermark.hydrology.models._stormwater import (
     DischargePeak as DischargePeak,
 )
 from watermark.hydrology.models._stormwater import (
+    DocumentaryFootprint as DocumentaryFootprint,
+)
+from watermark.hydrology.models._stormwater import (
+    FootprintRecordKind as FootprintRecordKind,
+)
+from watermark.hydrology.models._stormwater import (
     HsgDrainageBasis as HsgDrainageBasis,
 )
 from watermark.hydrology.models._stormwater import (
@@ -209,6 +215,12 @@ from watermark.hydrology.models._supply import (
     RiverFlowStat as RiverFlowStat,
 )
 from watermark.hydrology.models._supply import (
+    RiverStorage as RiverStorage,
+)
+from watermark.hydrology.models._supply import (
+    SupplyBudgetProfile as SupplyBudgetProfile,
+)
+from watermark.hydrology.models._supply import (
     WaterBudget as WaterBudget,
 )
 from watermark.hydrology.models._supply import (
@@ -229,8 +241,10 @@ __all__ = [
     "DesignStorm",
     "DetentionDesign",
     "DischargePeak",
+    "DocumentaryFootprint",
     "DroughtDrawdown",
     "Flag",
+    "FootprintRecordKind",
     "HarmonicMeanFlow",
     "HsgDrainageBasis",
     "HydroFinding",
@@ -257,6 +271,7 @@ __all__ = [
     "Reservoir",
     "ReservoirEvaporation",
     "RiverFlowStat",
+    "RiverStorage",
     "RoundaboutFlow",
     "RoundaboutStormPeak",
     "RoutedDischarge",
@@ -274,6 +289,7 @@ __all__ = [
     "SourceKind",
     "StormPlanInventory",
     "StormRunoff",
+    "SupplyBudgetProfile",
     "SwmmDeck",
     "Tier1Result",
     "TmdlWla",

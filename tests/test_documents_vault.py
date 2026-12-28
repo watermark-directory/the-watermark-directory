@@ -1235,3 +1235,63 @@ def test_vaultable_agrees_with_what_git_actually_ignores() -> None:
         if ignored != vaultable(rel):
             disagree.append((rel, f"git ignores={ignored} vaultable={vaultable(rel)}"))
     assert disagree == []
+
+
+def test_a_narrowed_run_records_a_newly_ingested_collection_without_git_lfs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`manifest --collection` narrows the full run's inventory, not Git-LFS's.
+
+    After #2147 untracked the corpus, the narrowed run still enumerated Git-LFS alone and refused
+    a newly ingested collection ("No Git-LFS-tracked file under …") that the full run recorded —
+    found filing `data/documents/tiffin/council/`. Here nothing is LFS-tracked: the new PDF is
+    present and unrecorded, and an older collection is recorded but not hydrated, which a narrowed
+    `--check` must neither call `missing` nor report as `orphaned` from the other side.
+    """
+    from typer.testing import CliRunner
+
+    from watermark.cli import app
+    from watermark.config import Settings
+    from watermark.documents import vault as vault_mod
+
+    data_dir = tmp_path / "data"
+    old = "documents/aedg/a.pdf"
+    (data_dir / old).parent.mkdir(parents=True)
+    (data_dir / old).write_bytes(_CONTENT)
+    write(data_dir, build(data_dir, tmp_path, rels=[old]))
+    (data_dir / old).unlink()  # recorded, not hydrated here
+
+    new = "documents/tiffin/council/2026-01-05 minutes.pdf"
+    (data_dir / new).parent.mkdir(parents=True)
+    (data_dir / new).write_bytes(b"%PDF-1.4\na Tiffin council minute\n")
+
+    monkeypatch.setattr(vault_mod, "tracked_rels", lambda *_a, **_k: [])
+    monkeypatch.setattr("watermark.cli.documents.get_settings", lambda: Settings(data_dir=data_dir))
+    runner = CliRunner()
+
+    def run(*args: str) -> Any:
+        return runner.invoke(app, ["documents", "manifest", *args])
+
+    before = run("--check", "--collection", "documents/tiffin")
+    assert before.exit_code == 1, before.output
+    assert "unrecorded" in before.output and "tiffin" in before.output
+    assert "aedg" not in before.output  # another collection's state is not this run's finding
+
+    written = run("--collection", "documents/tiffin")
+    assert written.exit_code == 0, written.output
+    manifest = load_manifest(data_dir, "documents/tiffin")
+    assert manifest is not None
+    assert [a.rel for a in manifest.artifacts] == [new]
+    # The untouched collection's record is left as it was, unhydrated or not.
+    aedg = load_manifest(data_dir, "documents/aedg")
+    assert aedg is not None and [a.rel for a in aedg.artifacts] == [old]
+
+    after = run("--check", "--collection", "documents/tiffin")
+    assert after.exit_code == 0, after.output
+    assert "Vault manifests current" in after.output
+
+    unhydrated = run("--check", "--collection", "documents/aedg")
+    assert unhydrated.exit_code == 0, unhydrated.output
+
+    unknown = run("--collection", "documents/nowhere")
+    assert unknown.exit_code == 2

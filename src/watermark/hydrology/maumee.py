@@ -15,11 +15,10 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.hydrology.model import MaumeeTmdl, ProvenancedValue, TmdlWla
 from watermark.provenance import as_confidence
+from watermark.yamlio import safe_load
 
 
 def _reference_path(settings: Settings) -> Path:
@@ -32,7 +31,7 @@ def load_maumee_tmdl(*, settings: Settings | None = None) -> MaumeeTmdl | None:
     path = _reference_path(settings)
     if not path.is_file():
         return None
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
     citation = str(data.get("citation", "")).strip()
     facilities = [
         TmdlWla(

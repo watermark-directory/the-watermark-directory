@@ -1,0 +1,227 @@
+{
+  "params": {
+    "f": "json",
+    "returnGeometry": "false",
+    "where": "Parcel_Number_No_Dash='3201325000'",
+    "outFields": "Parcel_Number,Parcel_Number_No_Dash,FullAddress,Owner_Contact_Name,Owner_Contact_Address,Owner_Contact_City,Owner_Contact_State,Owner_Contact_ZipCode,Deeded_Name,Land_Use,Acres,Total_Appraised_Land,Total_Appraised_Improvement,Tax_District,School_District,Neighborhood,SaleDate,SaleAmount,Valid_Sale,Class,Legal_Description,Conveyance_Number,Instrument,Deed_Volume,Deed_Page,Tax_Year",
+    "resultOffset": 0,
+    "resultRecordCount": 2000
+  },
+  "fetched_at": "2026-12-18T21:57:41.788453+00:00",
+  "payload": {
+    "displayFieldName": "Parcel_Number",
+    "fieldAliases": {
+      "Parcel_Number": "Parcel_Number",
+      "Parcel_Number_No_Dash": "Parcel_Number_No_Dash",
+      "FullAddress": "FullAddress",
+      "Owner_Contact_Name": "Owner_Contact_Name",
+      "Owner_Contact_Address": "Owner_Contact_Address",
+      "Owner_Contact_City": "Owner_Contact_City",
+      "Owner_Contact_State": "Owner_Contact_State",
+      "Owner_Contact_ZipCode": "Owner_Contact_ZipCode",
+      "Deeded_Name": "Deeded_Name",
+      "Land_Use": "Land_Use",
+      "Acres": "Acres",
+      "Total_Appraised_Land": "Total_Appraised_Land",
+      "Total_Appraised_Improvement": "Total_Appraised_Improvement",
+      "Tax_District": "Tax_District",
+      "School_District": "School_District",
+      "Neighborhood": "Neighborhood",
+      "SaleDate": "SaleDate",
+      "SaleAmount": "SaleAmount",
+      "Valid_Sale": "Valid_Sale",
+      "Class": "Class",
+      "Legal_Description": "Legal_Description",
+      "Conveyance_Number": "Conveyance_Number",
+      "Instrument": "Instrument",
+      "Deed_Volume": "Deed_Volume",
+      "Deed_Page": "Deed_Page",
+      "Tax_Year": "Tax_Year"
+    },
+    "fields": [
+      {
+        "name": "Parcel_Number",
+        "type": "esriFieldTypeString",
+        "alias": "Parcel_Number",
+        "length": 255
+      },
+      {
+        "name": "Parcel_Number_No_Dash",
+        "type": "esriFieldTypeString",
+        "alias": "Parcel_Number_No_Dash",
+        "length": 255
+      },
+      {
+        "name": "FullAddress",
+        "type": "esriFieldTypeString",
+        "alias": "FullAddress",
+        "length": 1073741822
+      },
+      {
+        "name": "Owner_Contact_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Owner_Contact_Name",
+        "length": 255
+      },
+      {
+        "name": "Owner_Contact_Address",
+        "type": "esriFieldTypeString",
+        "alias": "Owner_Contact_Address",
+        "length": 255
+      },
+      {
+        "name": "Owner_Contact_City",
+        "type": "esriFieldTypeString",
+        "alias": "Owner_Contact_City",
+        "length": 255
+      },
+      {
+        "name": "Owner_Contact_State",
+        "type": "esriFieldTypeString",
+        "alias": "Owner_Contact_State",
+        "length": 255
+      },
+      {
+        "name": "Owner_Contact_ZipCode",
+        "type": "esriFieldTypeString",
+        "alias": "Owner_Contact_ZipCode",
+        "length": 255
+      },
+      {
+        "name": "Deeded_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Deeded_Name",
+        "length": 255
+      },
+      {
+        "name": "Land_Use",
+        "type": "esriFieldTypeString",
+        "alias": "Land_Use",
+        "length": 255
+      },
+      {
+        "name": "Acres",
+        "type": "esriFieldTypeDouble",
+        "alias": "Acres"
+      },
+      {
+        "name": "Total_Appraised_Land",
+        "type": "esriFieldTypeDouble",
+        "alias": "Total_Appraised_Land"
+      },
+      {
+        "name": "Total_Appraised_Improvement",
+        "type": "esriFieldTypeDouble",
+        "alias": "Total_Appraised_Improvement"
+      },
+      {
+        "name": "Tax_District",
+        "type": "esriFieldTypeString",
+        "alias": "Tax_District",
+        "length": 255
+      },
+      {
+        "name": "School_District",
+        "type": "esriFieldTypeString",
+        "alias": "School_District",
+        "length": 255
+      },
+      {
+        "name": "Neighborhood",
+        "type": "esriFieldTypeString",
+        "alias": "Neighborhood",
+        "length": 255
+      },
+      {
+        "name": "SaleDate",
+        "type": "esriFieldTypeDate",
+        "alias": "SaleDate",
+        "length": 8
+      },
+      {
+        "name": "SaleAmount",
+        "type": "esriFieldTypeDouble",
+        "alias": "SaleAmount"
+      },
+      {
+        "name": "Valid_Sale",
+        "type": "esriFieldTypeString",
+        "alias": "Valid_Sale",
+        "length": 255
+      },
+      {
+        "name": "Class",
+        "type": "esriFieldTypeString",
+        "alias": "Class",
+        "length": 255
+      },
+      {
+        "name": "Legal_Description",
+        "type": "esriFieldTypeString",
+        "alias": "Legal_Description",
+        "length": 1073741822
+      },
+      {
+        "name": "Conveyance_Number",
+        "type": "esriFieldTypeString",
+        "alias": "Conveyance_Number",
+        "length": 255
+      },
+      {
+        "name": "Instrument",
+        "type": "esriFieldTypeString",
+        "alias": "Instrument",
+        "length": 255
+      },
+      {
+        "name": "Deed_Volume",
+        "type": "esriFieldTypeString",
+        "alias": "Deed_Volume",
+        "length": 255
+      },
+      {
+        "name": "Deed_Page",
+        "type": "esriFieldTypeString",
+        "alias": "Deed_Page",
+        "length": 255
+      },
+      {
+        "name": "Tax_Year",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Tax_Year"
+      }
+    ],
+    "features": [
+      {
+        "attributes": {
+          "Parcel_Number": "32-01325.000",
+          "Parcel_Number_No_Dash": "3201325000",
+          "FullAddress": "2509 HAYES  SANDUSKY OH 44870",
+          "Owner_Contact_Name": "ALIGNED DATA CENTERS NEO PROPCO LLC",
+          "Owner_Contact_Address": "2800 SUMMIT AVE",
+          "Owner_Contact_City": "PLANO",
+          "Owner_Contact_State": "TX",
+          "Owner_Contact_ZipCode": "75074-7444",
+          "Deeded_Name": "ALIGNED DATA CENTERS NEO PROPCO LLC",
+          "Land_Use": "741-COUNTY TAX INCREMENT FINANCING (5709.78)",
+          "Acres": 128.6567,
+          "Total_Appraised_Land": 24253130.0,
+          "Total_Appraised_Improvement": 283770.0,
+          "Tax_District": "32-PERKINS TOWNSHIP - PERKINS LSD",
+          "School_District": "PERKINS LSD",
+          "Neighborhood": "43224-ALLIED DATA CENTER",
+          "SaleDate": 1218585600000,
+          "SaleAmount": 25500000.0,
+          "Valid_Sale": "YES",
+          "Class": "Abatement",
+          "Legal_Description": "23-6-3 FROM PIKE TO RR ECT 10.0182A, 128.6567A",
+          "Conveyance_Number": "914",
+          "Instrument": "GENERAL WARRANTY DEED",
+          "Deed_Volume": "",
+          "Deed_Page": "",
+          "Tax_Year": 2025
+        }
+      }
+    ]
+  }
+}

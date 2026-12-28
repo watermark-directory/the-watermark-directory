@@ -91,6 +91,11 @@ opsb_case:
       whether the Board consolidated, set a hearing, or disposed of it on the
       accelerated track is [open]. Do not write that this project was approved
       without hearings.
+    answered_2026_12_24: >-
+      [verified] It stayed on the letter-of-notification track and was decided on written comments. The
+      administrative law judge suspended the 90-day clock and set a comment schedule on 2026-06-08. The
+      Board's Finding and Order of 2026-08-20 records no hearing in its procedural history (paras.
+      5-16; DocID 943b8e1e-1cee-4a75-a7ae-f824c0b9f8fa, read on the docket, not in the vault).
 
 # --- Scope, as the documents state it ----------------------------------------
 project:
@@ -285,6 +290,12 @@ interventions:
       recommended, whether a hearing was set, and whether the case has been
       decided are ALL unknown — the docket is behind the PUCO block. As of this
       capture nothing may be said about the outcome.
+    answered_2026_12_24: >-
+      [verified] All seven were granted intervenor status on 2026-04-30, and an eighth party, a nearby
+      landowner, in the order itself. Staff recommended approval with 17 conditions on 2026-07-23. The
+      Board approved the line on 2026-08-20 with all 17 as written, and overruled the intervenors'
+      objections and AES Ohio's. Detail in data/extracted/wilmington/power-watch.yaml,
+      pass_2026_12_24.OPSB-DOCKET-OPENED.
 
 # --- Separation guardrails ----------------------------------------------------
 what_this_line_is_not:

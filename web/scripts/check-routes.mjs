@@ -41,6 +41,13 @@ const MAX_DEPTH_BELOW_SITE_ROOT = 6;
 const DOC_CONTENT_BUDGET = 200 * 1024;
 
 /**
+ * Where a site's documents landing and its `catalog.json` are built, under `/network/<site>/`.
+ * One spelling for the two guards that need it (page weight, permalink coverage): #2359 moved
+ * this address and the copy that was not updated went on passing by matching nothing.
+ */
+const DOCS_LANDING = "record/documents";
+
+/**
  * Filenames that must never appear as a URL segment. These are files a records custodian swept
  * up with the responsive records — Windows thumbnail caches and the sidecars Office writes when
  * a document is saved as a web page. They stay in the corpus, stay listed in their production's
@@ -83,25 +90,57 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * registered site, even a tracking stub with three pages of its own, costs ~5 MB of artifact. At
  * 42 sites that is ~44 KB of every page. The next lever is the switcher, not this number.
  *
- * **Raised 440 → 480 MB on 2026-12-17**, at 4,965 files / 457 MB, when the publish policy became
- * publish-by-default and the committed passage index grew from 8,914 to 21,815 page excerpts. What
- * got bigger is Lima's static `/feeds/passages.json` fallback: 6 MB → 31.6 MB, now served as shards
- * because one file would breach the 25 MiB cap (`~/lib/shardedFeed`). Production ranks those
- * passages in D1 + Vectorize (`passagesD1.ts`), since the full set no longer fits a Worker isolate;
- * the static copy stays the dev/preview path. Dropping it from production builds is the lever if
- * this budget is needed back.
+ * **Raised 440 → 460 MB on 2026-12-18**, at 5,104 files / 447 MB, when Wapakoneta was promoted to
+ * `selectable` (#2184). What got bigger is that site's inner pages, measured at 12 MB of `dist/`:
+ * 7 MB of it its 75 per-document pages (`network/wapakoneta/doc/`), the rest its site, study and
+ * timeline pages. That is a corpus, not chrome, so it is the cost the budget exists to surface.
+ *
+ * **Raised 460 → 480 MB on 2026-12-20**, at 5,324 files / 463 MB, when Wilmington was promoted to
+ * `selectable` (#1277). The same build before the flip measured 5,202 files / 453 MB, so the
+ * promotion costs +122 files / +10 MB. Of that, 8.2 MB is `network/wilmington/` itself (2.6 MB of
+ * it the 30 per-document pages under `doc/`); the rest is the search shards and site-scoped
+ * indexes that gain a site. Again a corpus, not chrome.
+ *
+ * **Raised 480 → 500 MB on 2026-12-21**, at 5,518 files / 481 MB, when Springfield was promoted to
+ * `selectable` (#1270). The same build before the flip measured 5,425 files / 472 MB, matching CI's
+ * measurement of that `main` exactly, so the promotion costs +93 files / +9 MB. Of that, 7.4 MB is
+ * `network/springfield/` itself (2.0 MB of it the 24 per-document pages under `doc/`); the rest is
+ * the search shards and site-scoped indexes that gain a site. A corpus, not chrome.
+ *
+ * **WPAFB promoted on top of Springfield (#1272), budget kept at 500 MB.** Measured in isolation
+ * (Springfield not yet flipped) WPAFB took the build from 5,425 files / 472 MB to 5,555 / 483 MB:
+ * +130 files / +11 MB, 10.0 MB of it `network/wpafb/` (5.6 MB the 69 per-document pages).
+ * With both promoted (2026-12-21, on top of Springfield's 5,518 files / 481 MB) the build measures
+ * 5,648 files / 492 MB: WPAFB again costs +130 files / +11 MB, so the two promotions add up and
+ * share the one raise. 8 MB of headroom remains; the next promotion should expect to raise it.
+ *
+ * **Raised 500 → 510 MB on 2026-12-21**, when Portsmouth was promoted to `selectable` (#2256). The
+ * same build before the flip measured 5,648 files / 491.95 MB (WPAFB's figure above, unchanged);
+ * with the flip it is 5,739 files / 500.24 MB, 0.24 MB over the old line. The promotion costs +91
+ * files / +8.3 MB, 6.7 MB of it `network/portsmouth/` itself (1.3 MB its 15 per-document pages
+ * under `doc/`); the rest is search shards and site-scoped indexes that gain a site. The new line
+ * leaves ~9.8 MB, about one more promotion's cost at these sites' ~8-11 MB, so the next one after
+ * that should again expect to raise it. A corpus, not chrome.
+ *
+ * **Raised 510 → 540 MB on 2026-12-27**, at 5,938 files / 521 MB, when publish-by-default landed.
+ * What got bigger is Lima's static `/feeds/passages.json` fallback: 6 MB → 30 MB, served as shards
+ * because one file would breach the 25 MiB cap (`~/lib/shardedFeed`). Production ranks passages in
+ * D1 + Vectorize (`passagesD1.ts`), since the full set no longer fits a Worker isolate; the static
+ * copy stays the dev/preview path. Dropping it from production builds is the lever if this budget
+ * is needed back. ⚠️ The FILE budget has 62 files left, so the next promotion will trip that one.
  *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
  * **This is the CI build, which is not byte-identical to production.** The offline gate reads the
- * committed fixtures under `web/sites/` (`WATERMARK_BUNDLE_DIR=sites`) while a deploy exports the
+ * generated offline bundles under `web/sites/` (`WATERMARK_BUNDLE_DIR=sites`: every registered
+ * site, no embedding vectors) while a deploy exports the
  * slugs in `astro.config.ts`, so per-site CONTENT can differ. The route SET is the same either way
  * (it comes from the `sites.ts` registry, not the bundle list), which is what the file count is
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 480 * 1024 * 1024;
+const SIZE_BUDGET = 540 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */
@@ -163,6 +202,28 @@ function routes() {
 const failures = [];
 const all = routes();
 
+/**
+ * Forwarding stubs — a record's old leaf (`/record/records/<group>/<id>/`), now an anchor on its
+ * source document's page. Declared by the page itself: a `<meta http-equiv="refresh"
+ * data-forward="record">` in its head (`pages/network/[site]/record/records/[group]/[id].astro`).
+ *
+ * Collected once, up here, because two guards need the set. Guard 9 has to know these routes are
+ * unlinked ON PURPOSE — and unlike `UNLINKED_BY_DESIGN` that cannot be said with a pattern, since
+ * a record with no source document keeps a real, linked page at the very same route shape. Guard
+ * 10 then proves each stub earns the exemption: it forwards somewhere that exists.
+ *
+ * Maps the stub's route → the root-relative URL it forwards to (with its `#anchor`).
+ */
+const FORWARD_META = /<meta\b[^>]*\bdata-forward="record"[^>]*>/i;
+const forwardStubs = new Map();
+for (const { file, route } of all) {
+  if (!/^network\/[^/]+\/record\/records\/[^/]+\/[^/]+$/.test(route)) continue;
+  const meta = FORWARD_META.exec(readFileSync(file, "utf-8"));
+  if (!meta) continue;
+  const url = /\bcontent="\s*0\s*;\s*url=([^"]*)"/i.exec(meta[0]);
+  forwardStubs.set(route, url ? url[1] : null);
+}
+
 // ---------------------------------------------------------------- 1. depth
 {
   const deep = [];
@@ -221,10 +282,17 @@ const all = routes();
   // `min` collapses the floor and every document page looks megabytes over budget. That is a
   // false CI failure waiting for whoever adds the next lightweight route, and it showed up the
   // first time this guard was exercised against a synthetic tree.
-  const sizes = sitePages.map(({ file }) => statSync(file).size).sort((a, b) => a - b);
+  //
+  // Forwarding stubs are left out of the sample altogether: they are bare ~1 KB signposts with no
+  // chrome at all, and there are hundreds of them, so they are not an outlier the percentile can
+  // shrug off — enough of them would BECOME the tenth percentile and collapse the floor.
+  const sizes = sitePages
+    .filter(({ route }) => !forwardStubs.has(route))
+    .map(({ file }) => statSync(file).size)
+    .sort((a, b) => a - b);
   const floor = sizes[Math.floor(sizes.length * 0.1)] ?? 0;
   const docPages = sitePages.filter(
-    ({ route }) => route.includes("/site/documents") || /\/doc\/[^/]+$/.test(route),
+    ({ route }) => route.includes(`/${DOCS_LANDING}`) || /\/doc\/[^/]+$/.test(route),
   );
   const over = docPages
     .map(({ file, route }) => ({ route, content: statSync(file).size - floor }))
@@ -274,7 +342,10 @@ const all = routes();
   for (const { file, route } of all) {
     const html = readFileSync(file, "utf-8");
     if (!sawCanonical && html.includes('<link rel="canonical"')) sawCanonical = true;
-    if (TRAILLESS_ROUTES.has(route)) continue;
+    // A forwarding stub carries no chrome, so no trail — and needs none: the condition this guard
+    // exists to remove is a page that cannot tell a reader where they are, and a stub's entire
+    // content is where the record went. Guard 10 proves it says so truthfully.
+    if (TRAILLESS_ROUTES.has(route) || forwardStubs.has(route)) continue;
     if (!html.includes('<nav class="trail"')) missingTrail.push(`/${route}`);
     else {
       trailed++;
@@ -306,12 +377,33 @@ const all = routes();
 // a site's catalog says how many of its files are routable, and exactly that many permalink
 // pages must exist. Too few means a cited document lost its page; too many means the routing
 // filter let machine exhaust back into the URL space.
+//
+// This guard finds its sites by the documents landing, so it is only as good as the address it
+// looks for. #2359 moved that landing from `/site/documents` to `/record/documents`; the pattern
+// here kept the old one, matched no route, looped zero times and reported nothing — a pass
+// indistinguishable from a clean build. Two things now keep that from recurring: the address is
+// `DOCS_LANDING`, shared with the page-weight guard above so the two cannot disagree about where
+// the document layer lives; and the guard is checked from BOTH ends — a site with permalink
+// pages and no catalog it was counted against is a failure, and so is a build that carries
+// permalink pages while this guard counted none.
 function checkPermalinkCoverage() {
+  const landing = new RegExp(`^network/([^/]+)/${DOCS_LANDING}$`);
+  const builtPages = (site) => {
+    const docDir = join(DIST, "network", site, "doc");
+    return existsSync(docDir)
+      ? readdirSync(docDir).filter((d) => existsSync(join(docDir, d, "index.html"))).length
+      : 0;
+  };
+  const checked = new Set();
+  let matched = 0;
+  let pages = 0;
+  let unrouted = 0;
   for (const { route } of all) {
-    const m = /^network\/([^/]+)\/site\/documents$/.exec(route);
+    const m = landing.exec(route);
     if (!m) continue;
     const site = m[1];
-    const catalogPath = join(DIST, "network", site, "site", "documents", "catalog.json");
+    checked.add(site);
+    const catalogPath = join(DIST, "network", site, DOCS_LANDING, "catalog.json");
     if (!existsSync(catalogPath)) {
       failures.push(`${site}: documents landing built but no catalog.json beside it`);
       continue;
@@ -319,10 +411,7 @@ function checkPermalinkCoverage() {
     const { rows } = JSON.parse(readFileSync(catalogPath, "utf-8"));
     // `x` carries the non-routable reason; "" means this file gets a page.
     const expected = rows.filter((r) => r.x === "").length;
-    const docDir = join(DIST, "network", site, "doc");
-    const built = existsSync(docDir)
-      ? readdirSync(docDir).filter((d) => existsSync(join(docDir, d, "index.html"))).length
-      : 0;
+    const built = builtPages(site);
     if (built !== expected) {
       failures.push(
         `${site}: ${expected.toLocaleString("en-US")} routable documents but ` +
@@ -330,12 +419,30 @@ function checkPermalinkCoverage() {
           (built < expected ? "a cited document lost its page" : "a non-routable file gained one"),
       );
     } else {
-      console.log(
-        `check-routes: ${site} — ${built.toLocaleString("en-US")} documents, ` +
-          `${(rows.length - expected).toLocaleString("en-US")} catalogued but not routed`,
-      );
+      matched++;
+      pages += built;
+      unrouted += rows.length - expected;
     }
   }
+
+  // The other end: every site that built permalink pages must have been counted above. This is
+  // the half that would have caught the stale address — it starts from the pages, which exist
+  // whatever the landing is called.
+  const networkDir = join(DIST, "network");
+  const uncounted = existsSync(networkDir)
+    ? readdirSync(networkDir).filter((site) => !checked.has(site) && builtPages(site) > 0)
+    : [];
+  if (uncounted.length > 0) {
+    failures.push(
+      `${uncounted.length} site(s) built document permalink pages but no documents landing at ` +
+        `/network/<site>/${DOCS_LANDING}/ to count them against — if the landing moved, move ` +
+        `DOCS_LANDING with it: ${uncounted.slice(0, 5).join(", ")}`,
+    );
+  }
+  console.log(
+    `check-routes: ${pages.toLocaleString("en-US")} document permalink pages match their catalogs ` +
+      `on ${matched} of ${checked.size} site(s) · ${unrouted.toLocaleString("en-US")} catalogued but not routed`,
+  );
 }
 checkPermalinkCoverage();
 
@@ -702,7 +809,25 @@ checkContextualLeaves();
     .filter(([, n]) => n === 0)
     .map(([r]) => r)
     .sort();
-  const undeclared = orphans.filter((r) => !UNLINKED_BY_DESIGN.some((d) => d.pattern.test(r)));
+  // A forwarding stub is an orphan by construction — every internal link to a record goes through
+  // `recordHref` and lands on the record itself. That is declared by the stub's own markup rather
+  // than by a pattern here (see `forwardStubs`), and guard 10 is what makes it safe to excuse.
+  const undeclared = orphans.filter(
+    (r) => !forwardStubs.has(r) && !UNLINKED_BY_DESIGN.some((d) => d.pattern.test(r)),
+  );
+  // The converse is a defect, and only this guard can see it: a page that LINKS to a stub is
+  // sending a reader through a client-side forward to reach a record it could have named directly.
+  const linkedStubs = [...forwardStubs.keys()].filter((r) => (inbound.get(key(r)) ?? 0) > 0).sort();
+  if (linkedStubs.length > 0) {
+    failures.push(
+      `${linkedStubs.length} forwarding stub(s) are linked from another page — link the record ` +
+        "through `recordHref` (`@watermark/core/recordRoute`) instead of its old leaf:\n" +
+        linkedStubs
+          .slice(0, 10)
+          .map((r) => `      /${r}`)
+          .join("\n"),
+    );
+  }
   if (undeclared.length > 0) {
     failures.push(
       `${undeclared.length} built route(s) are linked from no other page. Link them, stop building ` +
@@ -724,9 +849,69 @@ checkContextualLeaves();
     );
   }
   if (undeclared.length === 0 && stale.length === 0) {
+    const byRule = orphans.filter((r) => !forwardStubs.has(r)).length;
     console.log(
-      `check-routes: every route reachable · ${orphans.length} declared unlinked ` +
-        `(${UNLINKED_BY_DESIGN.length} rule${UNLINKED_BY_DESIGN.length === 1 ? "" : "s"})`,
+      `check-routes: every route reachable · ${byRule} declared unlinked ` +
+        `(${UNLINKED_BY_DESIGN.length} rule${UNLINKED_BY_DESIGN.length === 1 ? "" : "s"}) · ` +
+        `${orphans.length - byRule} forwarding stubs unlinked by construction`,
+    );
+  }
+}
+
+// ------------------------------- 10. every forwarding stub lands on a real anchor
+//
+// A record's old leaf forwards to the record's anchor on its source document's page. The forward
+// is a `<meta refresh>` — not a 301 — because Cloudflare Pages caps `_redirects` at 2,000 static
+// rules and, unlike a document handle, a record → document mapping cannot be recomputed at the
+// edge. So the stub is the only thing keeping a citation printed before the unified page alive,
+// and `check-links.mjs` cannot vouch for it: that script resolves the PATH of an href and stops at
+// the `#`. A stub that forwarded to a real page with no such anchor would pass every other guard
+// and silently drop the reader at the top of an 800-page bundle.
+//
+// So this checks the whole address: the page exists, the anchor is an element id on it, and the
+// stub's visible link (what a reader without the refresh clicks) names the same URL.
+{
+  const BASE = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+  const bad = [];
+  for (const [route, url] of forwardStubs) {
+    if (!url) {
+      bad.push(`/${route} — declares a forward but its <meta refresh> carries no url`);
+      continue;
+    }
+    const [path, anchor = ""] = url.split("#");
+    let sitePath = path;
+    if (BASE && (sitePath === BASE || sitePath.startsWith(`${BASE}/`)))
+      sitePath = sitePath.slice(BASE.length);
+    const target = join(DIST, sitePath.replace(/^\//, ""), "index.html");
+    if (!/^\/network\/[^/]+\/doc\/[^/]+\/$/.test(sitePath) || !existsSync(target)) {
+      bad.push(`/${route} → ${url} — not a built document page`);
+      continue;
+    }
+    if (anchor === "" || !readFileSync(target, "utf-8").includes(` id="${anchor}"`)) {
+      bad.push(`/${route} → ${url} — the document page has no element with that id`);
+      continue;
+    }
+    const own = readFileSync(join(DIST, route, "index.html"), "utf-8");
+    const link = /<a\b[^>]*\bdata-forward-to\b[^>]*>/i.exec(own);
+    const href = link ? /\bhref="([^"]*)"/i.exec(link[0]) : null;
+    if (!href) {
+      bad.push(`/${route} — no visible link to its forward target (a reader with refresh off is stranded)`);
+    } else if (href[1] !== url) {
+      bad.push(`/${route} — its visible link (${href[1]}) and its <meta refresh> (${url}) disagree`);
+    }
+  }
+  if (bad.length > 0) {
+    failures.push(
+      `${bad.length} forwarding stub(s) do not land on their record:\n` +
+        bad
+          .slice(0, 10)
+          .map((b) => `      ${b}`)
+          .join("\n"),
+    );
+  } else {
+    console.log(
+      `check-routes: ${forwardStubs.size.toLocaleString("en-US")} forwarding stubs, ` +
+        "each landing on its record's anchor",
     );
   }
 }

@@ -1,0 +1,64 @@
+id: defiance-first-quality-npdes
+title: Defiance — First Quality Tissue Midwest NPDES 2IA00004 Permit + Fact Sheet (Extractions)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com/publicportal, the host the
+    edocpub.epa.ohio.gov index moved to), swept with `watermark oepa portal` for the entity First
+    Quality Tissue Midwest: 27 documents, 22 under Secondary ID 2IA00004 and 5 under 2GP00044.
+    Two were fetched on 2026-12-24 with `watermark oepa fetch` and filed under
+    data/documents/oepa/defiance/ (see that directory's filename-map.yaml; the portal sends no
+    Content-Disposition, so the docid is the as-served identity and is recorded beside each
+    file): docid 3919577, the issued permit, and docid 3919574, its fact sheet. The other 25 were
+    left on the portal. The permit:/ blocks are `watermark extract --kind npdes` output produced
+    by claude-sonnet-4-6 on 2026-12-24 (text-primary over the first six pages plus the page-1
+    image); everything after them is a reviewed augmentation transcribed page-by-page from each
+    PDF's embedded text layer and checked against page renders. These are digitally generated
+    Ohio EPA documents, not scans.
+license: public record / public domain
+access_tier: public
+site_scope: site:defiance
+storage:
+- relpath: extracted/oepa/defiance/edoc-3919577.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/defiance/edoc-3919574.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- npdes
+- oepa
+- defiance
+- defiance-county
+- maumee-river
+- paper-mill
+- first-quality
+- 7q10
+- phosphorus
+- tmdl
+- antidegradation
+- cooling-water-intake
+notes: >-
+  Issues 2418 and 1446. The issued permit is the anchor: Ohio EPA Permit No. 2IA00004*AD,
+  Application No. OH0151754, action date 2025-12-01, effective 2026-01-01, expires 2030-12-31,
+  authorizing First Quality Tissue Midwest, LLC to discharge from 12050 Ashwood Road, Defiance,
+  to the Maumee River at RIVER MILE 70.8 (final effluent 41.2792 N, 84.4583 W). The fact sheet
+  (public notice 2025-10-27) says the company "is constructing a paper mill" that will make paper
+  towels and related tissue products from purchased pulp, classified SIC 2621 and regulated under
+  40 CFR 430 Subpart L. FOUR THINGS TO CARRY. (1) This is a second outfall on the Maumee at
+  Defiance, upstream of the city WWTP's (River Mile 62.05); its Table 5 design flows
+  (7Q10 60 cfs, by drainage-area ratio from USGS 04192500) are for a different section of river
+  and are not interchangeable with the WWTP's 94.1 cfs. (2) Capacity prints as 1040 tons per day
+  (p. 6) and the guideline limits are computed on 943.5 Kkg per day (p. 23); the fact sheet does
+  not relate the two and neither artifact converts them. (3) The fact sheet's running head calls
+  it a "Permit Renewal" while its body describes a mill under construction with proposed
+  outfalls; the pipeline block's `permit_action: renewal` is corrected in each file's review
+  block, not edited. (4) The intake figures (8.3 MGD design, 6.4 MGD expected, about 0.264 MGD
+  for cooling) are what the permittee proposed to Ohio EPA. No Ohio DNR withdrawal registration,
+  no air permit and no enterprise zone agreement text is held, and neither document states an
+  electrical load, an investment or a job count.

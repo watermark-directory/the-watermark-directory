@@ -1,0 +1,44 @@
+id: springfield-cmh01-air
+title: Springfield — CMH01 Holdings LP emergency generators, Ohio EPA air FEPTIO P0137676 (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    The Ohio EPA DAPC permit-to-install-and-operate chain for facility 0812105048 / permit
+    P0137676, processed by RAPCA: the draft noticed for comment (2025-06-03, with Ohio EPA's Permit
+    Strategy Write-Up bound in) and the FINAL permit (2025-07-09, with Response to Comments) —
+    retrieved 2026-12-20 from Ohio EPA's eDocument public portal (h14221.hylandcloudgov.com,
+    searched by Package/Permit Number) after Ohio EPA's own public-notice index returned the
+    application, draft and final notices for CMH01 Holdings LP
+    (data/documents/oepa/springfield/air/filename-map.yaml). The final is a scan with an OCR
+    layer; every figure in the extraction was read off the rendered page image. No vision
+    extraction pass was run.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:springfield
+storage:
+- relpath: extracted/oepa/springfield/P0137676.ptio.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- air-permit
+- permits
+- emergency-generators
+- data-center
+- synthetic-minor
+- springfield
+- clark-county
+notes: >-
+  48 emergency ULSD generators B004-B051 at 601 Benjamin Dr, each "2,000 kW Baudouin
+  generator", beside three existing 2 MW Kohler units (B001-B003) kept under Permit-by-Rule;
+  synthetic minor to avoid Title V and NOx RACT — NOx 99.1 tpy, 4,320 operating hours and 854,064
+  gal ULSD per rolling 12 months. This is the instrument that grounds the Springfield SiteFacility
+  (facility domain live). ⚠️ The permit describes the same engines as "2.64 MW" in its Response to
+  Comments; the equipment table's 2,000 kW is carried, the discrepancy is [open]. ⚠️ The copy ends
+  at printed page 24 of 26. ⚠️ It issued 2025-07-09 — a year before #1414 recorded that nothing had
+  surfaced — and lapses 2027-01-09 unless construction of the units has begun or been contracted.

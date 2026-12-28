@@ -6,24 +6,37 @@ export const getStaticPaths = selectableSitePaths;
  *
  * The site's primary artifact: the environmental + economic study the community never
  * received, assembled from the public record. The cover is the study's front matter — the
- * title, the project chip, the evidence legend, and the **verdict strip**: one row per
- * chapter, each `On the record | Partial | Gap | Watch`, each linking into its chapter.
- * A gap row is a FINDING, not a lock — the study renders for every selectable site, and a
- * thin site's strip is the honest headline ("a live campus with a mostly-gap study").
+ * title, the project chip, the **verdict strip** (one cell per chapter, the whole study at a
+ * glance, above the fold), the contents (one row per chapter, each
+ * `On the record | Partial | Gap | Watch`, each linking into its chapter), and the evidence
+ * legend as the closing key. A gap row is a FINDING, not a lock — the study renders for every
+ * selectable site, and a thin site's strip is the honest headline ("a live campus with a
+ * mostly-gap study").
  *
- * Every verdict on this page comes from `studyToc` (the data spine) — the cover reads no
- * raw feeds, so a future `impact-study` bundle feed replaces the derivation wholesale.
+ * Watch chapters all wait on the same thing — a disclosed project — so within a part they
+ * collapse into ONE group that states the reason once, instead of repeating it on every row.
+ *
+ * Every verdict on this page comes from `studyToc` (the data spine), which reads the shipped
+ * `impact-study` row — the cover reads no raw feeds.
  */
 import { getEntry, render } from "astro:content";
 import Base from "~/layouts/Base.astro";
 import EvidenceLegend from "~/components/EvidenceLegend.astro";
 import StudyNoteFrame from "~/components/study/StudyNoteFrame.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
+import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
 // Directly, NOT via the `~/components/study` barrel: that barrel owns CHAPTER_SECTIONS and
 // would ship all 11 chapter components' CSS to a cover that renders none of it.
 import { STUDY_COMPONENTS } from "~/components/study/components";
 import { FACILITY_STATUS_META, facilityStatus } from "@watermark/core/sites";
-import { resolveStudyFacility, STUDY_STATUS_META, studyStatusSummary, studyToc } from "@watermark/core/study";
+import {
+  resolveStudyFacility,
+  STUDY_STATUS_META,
+  studyCoverLocalLine,
+  studyCoverSummary,
+  studyStatusSummary,
+  studyToc,
+} from "@watermark/core/study";
 import { withBase, withSite } from "@watermark/core/site";
 
 const { slug } = Astro.props as { slug: string };
@@ -60,6 +73,21 @@ const abstract =
   (facility?.key ? await getEntry("study", `${slug}/${facility.key}/_cover`) : undefined) ??
   (await getEntry("study", `${slug}/_cover`));
 const AbstractContent = abstract?.data.live === true ? (await render(abstract)).Content : null;
+// No authored abstract ⇒ the cover still opens with a summary, assembled from the verdicts
+// (`studyCoverSummary`) and labelled as assembled. It restates the contents; it claims nothing.
+const coverSummary = AbstractContent ? [] : studyCoverSummary(toc);
+// Local assessments get one line on the cover whichever standfirst rendered: an authored
+// abstract does not know which ones the record has since triggered.
+const coverLocal = studyCoverLocalLine(toc);
+
+// The contents, split per part: chapters with a verdict keep a full row; Watch chapters
+// (project-dependent, no project disclosed) share one reason, stated once on their group.
+const parts = toc.map((p) => ({
+  part: p.part,
+  rows: p.chapters.filter((ch) => ch.status !== "na"),
+  watching: p.chapters.filter((ch) => ch.status === "na"),
+}));
+const pad = (n: number): string => String(n).padStart(2, "0");
 ---
 
 <Base title={title} section="study" description={dek}>
@@ -74,8 +102,10 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
             <span class="studycover-facchip" style={`color:${facMeta.color};background:${facMeta.bg}`}>
               {facMeta.label}
             </span>
-            <strong>{facility.name}</strong>
-            {facility.operator && <span class="studycover-operator"> · {facility.operator}</span>}
+            <span class="studycover-facname">
+              <strong>{facility.name}</strong>
+              {facility.operator && <span class="studycover-operator"> · {facility.operator}</span>}
+            </span>
           </p>
         )
       }
@@ -85,6 +115,8 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
           summary.na > 0 && ` · ${summary.na} watching`
         }
       </p>
+
+      <StudyVerdictStrip toc={toc} />
     </header>
 
     {
@@ -95,43 +127,117 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
       )
     }
 
-    <section class="studycover-legend">
-      <EvidenceLegend />
-      <p class="studycover-legendnote">
-        Every figure in this study wears one of these tags. A chapter's verdict —{" "}
-        {Object.values(STUDY_STATUS_META)
-          .map((m) => m.label)
-          .join(" · ")}{" "}
-        — measures the <em>record</em>, never the project's press.
-      </p>
-    </section>
+    {
+      coverSummary.length > 0 && (
+        <StudyNoteFrame label="Summary · assembled from the chapter verdicts">
+          {coverSummary.map((line) => (
+            <p class="studysum-line">
+              <strong>{line.lead}.</strong> {line.text}{" "}
+              {line.chapters.map((ch, i) => (
+                // one expression per chapter: a line break here would print a space before the comma
+                <><a href={withBase(ch.href)}>{ch.def.title}</a>{i < line.chapters.length - 1 ? ", " : "."}</>
+              ))}
+            </p>
+          ))}
+          {coverLocal && (
+            <p class="studysum-line">
+              <strong>{coverLocal.lead}.</strong> {coverLocal.text}{" "}
+              {coverLocal.modules.map((m, i) => (
+                <><a href={withBase(m.href)}>{m.title}</a>{i < coverLocal.modules.length - 1 ? ", " : "."}</>
+              ))}
+            </p>
+          )}
+          <p class="studysum-note">
+            No abstract has been written for {place} yet. This summary restates the verdicts below;
+            it adds no reading of its own.
+          </p>
+        </StudyNoteFrame>
+      )
+    }
 
     {
-      toc.map((partGroup) => (
+      AbstractContent && coverLocal && (
+        <StudyNoteFrame label="Local assessments · assembled from the chapters">
+          {coverLocal && (
+          <p class="studysum-line">
+            <strong>{coverLocal.lead}.</strong> {coverLocal.text}{" "}
+            {coverLocal.modules.map((m, i) => (
+              <><a href={withBase(m.href)}>{m.title}</a>{i < coverLocal.modules.length - 1 ? ", " : "."}</>
+            ))}
+          </p>
+        )}
+        </StudyNoteFrame>
+      )
+    }
+
+    {
+      parts.map(({ part, rows, watching }) => (
         <section class="studypart">
           <header class="studypart-head">
-            <span class="studypart-num">Part {partGroup.part.num}</span>
-            <h2 class="studypart-title">{partGroup.part.title}</h2>
-            <p class="studypart-dek">{partGroup.part.dek}</p>
+            <span class="studypart-num">Part {part.num}</span>
+            <h2 class="studypart-title">{part.title}</h2>
+            <p class="studypart-dek">{part.dek}</p>
           </header>
-          <ol class="studytoc">
-            {partGroup.chapters.map((ch) => (
-              <li class="studytoc-row" id={ch.def.id}>
-                <a class="studytoc-link" href={withBase(ch.href)}>
-                  <span class="studytoc-num">{String(ch.num).padStart(2, "0")}</span>
-                  <span class="studytoc-body">
-                    <span class="studytoc-title">{ch.def.title}</span>
-                    <span class="studytoc-dek">{ch.def.dek}</span>
-                    {ch.reasons.length > 0 && <span class="studytoc-reason">{ch.reasons[0]}</span>}
-                  </span>
-                  <StudyStatusChip status={ch.status} reasons={ch.reasons} compact />
-                </a>
-              </li>
-            ))}
-          </ol>
+          {rows.length > 0 && (
+            <ol class="studytoc">
+              {rows.map((ch) => (
+                <li class="studytoc-row" id={ch.def.id}>
+                  <a class="studytoc-link" href={withBase(ch.href)}>
+                    <span class="studytoc-num">{pad(ch.num)}</span>
+                    <span class="studytoc-body">
+                      <span class="studytoc-title">{ch.def.title}</span>
+                      <span class="studytoc-dek">{ch.def.dek}</span>
+                      {ch.reasons.length > 0 && <span class="studytoc-reason">{ch.reasons[0]}</span>}
+                    </span>
+                    <span class="studytoc-chip">
+                      <StudyStatusChip status={ch.status} reasons={ch.reasons} compact />
+                    </span>
+                  </a>
+                  {ch.modules.map((m) => (
+                    <a class="studytoc-module" href={withBase(m.href)}>
+                      <span class="studytoc-module-kind">Local assessment</span>
+                      <span class="studytoc-module-title">{m.title}</span>
+                      <span class="studytoc-chip">
+                        <StudyStatusChip status={m.status} reasons={m.reasons} compact />
+                      </span>
+                    </a>
+                  ))}
+                </li>
+              ))}
+            </ol>
+          )}
+          {watching.length > 0 && (
+            <div class="studywatch">
+              <div class="studywatch-head">
+                <StudyStatusChip status="na" compact />
+                <span class="studywatch-count">
+                  {watching.length} {watching.length === 1 ? "chapter" : "chapters"}
+                </span>
+              </div>
+              <p class="studywatch-reason">{watching[0]?.reasons[0] ?? STUDY_STATUS_META.na.gloss}</p>
+              <ol class="studywatch-list">
+                {watching.map((ch) => (
+                  <li id={ch.def.id}>
+                    <a class="studywatch-link" href={withBase(ch.href)}>
+                      <span class="studytoc-num">{pad(ch.num)}</span>
+                      <span class="studywatch-title">{ch.def.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </section>
       ))
     }
+
+    <section class="studycover-legend">
+      <EvidenceLegend heading="How to read the tags" />
+      <p class="studycover-legendnote">
+        Every figure in this study wears one of these tags. A chapter's verdict measures the{" "}
+        <em>record</em>, never the project's press.
+      </p>
+    </section>
 
     <footer class="studycover-foot">
       <p>
@@ -148,7 +254,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studycover-eyebrow {
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -163,7 +269,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
     margin: 0;
   }
   .studycover-dek {
-    font-size: 1.02rem;
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     color: #3a4036;
     max-width: 640px;
@@ -171,38 +277,58 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studycover-facility {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
     font-size: 0.95rem;
     margin: 1.1rem 0 0;
   }
   .studycover-facchip {
     font-family: var(--bosc-mono);
-    font-size: 0.66rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
     border: 1px solid var(--bosc-rule);
     padding: 2px 8px;
+    flex: 0 0 auto;
+  }
+  /* Name + operator flow as ONE inline run, so a narrow column wraps the sentence instead of
+     splitting it into two squeezed flex columns. */
+  .studycover-facname {
+    flex: 1 1 14rem;
+    min-width: 0;
   }
   .studycover-operator {
     color: var(--bosc-muted);
   }
   .studycover-count {
     font-family: var(--bosc-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     margin: 0.8rem 0 0;
   }
+  /* The fallback summary — plain sentences in the abstract's frame, one per verdict. */
+  .studysum-line {
+    margin: 0.55rem 0 0;
+    line-height: 1.55;
+  }
+  .studysum-note {
+    margin: 0.9rem 0 0;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-muted);
+  }
+
   /* The abstract's frame lives in `StudyNoteFrame.astro` — one owner, shared with the
      chapter note. */
   .studycover-legend {
     border-top: 1px solid var(--bosc-rule);
-    margin-top: 1.8rem;
+    margin-top: 2.4rem;
     padding-top: 1.2rem;
   }
   .studycover-legendnote {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     max-width: 640px;
   }
@@ -215,7 +341,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   }
   .studypart-num {
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -228,7 +354,7 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
     margin: 0.2rem 0 0;
   }
   .studypart-dek {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
     max-width: 640px;
     margin: 0.4rem 0 0;
@@ -253,9 +379,37 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
     color: var(--bosc-forest);
     text-decoration: underline;
   }
+  /* A local assessment hangs off its host chapter's row: indented past the number, one line. */
+  .studytoc-module {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 0 6px 12px 46px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .studytoc-module-kind {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--bosc-muted);
+    flex: 0 0 auto;
+  }
+  .studytoc-module-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--fs-sm-rel);
+    font-weight: 700;
+  }
+  .studytoc-module:hover .studytoc-module-title {
+    color: var(--bosc-forest);
+    text-decoration: underline;
+  }
   .studytoc-num {
     font-family: var(--bosc-mono);
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-faint);
     flex: 0 0 auto;
   }
@@ -266,28 +420,93 @@ const AbstractContent = abstract?.data.live === true ? (await render(abstract)).
   .studytoc-title {
     display: block;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: var(--fs-body-rel);
     letter-spacing: -0.15px;
   }
   .studytoc-dek {
     display: block;
-    font-size: 0.83rem;
+    font-size: var(--fs-meta-rel);
     line-height: 1.5;
     color: var(--bosc-muted);
     margin-top: 2px;
   }
+  .studytoc-chip {
+    flex: 0 0 auto;
+  }
+  /* The Watch group: project-dependent chapters with no project disclosed. One reason, stated
+     once; the chapters stay linked (each still renders its own page). */
+  .studywatch {
+    border-top: 1px solid var(--bosc-rule);
+    margin-top: 1rem;
+    padding: 14px 6px 0;
+  }
+  .studywatch-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .studywatch-count {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-caption-rel);
+    color: var(--bosc-muted);
+  }
+  .studywatch-reason {
+    font-size: var(--fs-meta-rel);
+    line-height: 1.5;
+    color: var(--bosc-muted);
+    max-width: 640px;
+    margin: 8px 0 0;
+  }
+  .studywatch-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px 24px;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+  .studywatch-link {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 5px 0;
+    text-decoration: none;
+    color: inherit;
+  }
+  .studywatch-title {
+    font-size: var(--fs-sm-rel);
+    font-weight: 600;
+  }
+  .studywatch-link:hover .studywatch-title {
+    color: var(--bosc-forest);
+    text-decoration: underline;
+  }
   .studytoc-reason {
     display: block;
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.45;
     color: var(--bosc-faint);
     margin-top: 4px;
+  }
+  /* Narrow columns: the chip drops under the row's text instead of squeezing the title into
+     a ~100px column beside it. */
+  @media (max-width: 560px) {
+    .studytoc-link {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .studytoc-body {
+      flex-basis: calc(100% - 3rem);
+    }
+    .studytoc-chip {
+      margin-left: calc(var(--fs-caption-rel) * 1.3 + 12px);
+    }
   }
   .studycover-foot {
     border-top: 1px solid var(--bosc-rule);
     margin-top: 2.4rem;
     padding-top: 1rem;
-    font-size: 0.9rem;
+    font-size: var(--fs-sm-rel);
   }
 </style>

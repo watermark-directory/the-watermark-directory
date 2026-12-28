@@ -21,6 +21,29 @@
       "status": {
         "$ref": "#/$defs/FacilityLifecycle"
       },
+      "status_reached": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/FacilityLifecycle"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "status_citation": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Status Citation"
+      },
       "kind": {
         "$ref": "#/$defs/FacilityKind",
         "default": "data_center"
@@ -336,30 +359,37 @@
       "type": "string"
     },
     "FacilityKind": {
-      "description": "What KIND of thing a :class:`SiteFacility` describes (#1664, epic #1659 ME-E).\n\nThe model grew up around the **data center** — an IT load, a genset fleet, a cooling\narchetype — because that is the network's subject. But a watershed point can be dominated by\na facility that has none of those and still drives the water / power / discharge story: a\n**federal installation** (Wright-Patterson AFB) runs its own wells, its own wastewater\noutfalls, and its own load, and is invisible to every instrument the data-center model reads\n(no air-permit genset bank, no site plan, no county CAMA parcel).\n\n``federal_installation`` carries a :class:`FederalInstallation` block instead of the IT-load /\ngenset / cooling dimensions, and the data-center math refuses it by construction rather than\nmodeling a base as if it were a campus: the IT-load triple must be ``[open]``, the cooling\narchetype must be ``off`` (there is no IT-load-driven cooling-water demand to derive), and the\nper-archetype overrides must be unset. See :meth:`SiteFacility._installation_kind_consistent`.\n\nThis is a **kind**, not a grade: an installation is graded on the same documentary-depth\nrule as a campus (:attr:`SiteFacility.is_instrument_grounded`) — a filed federal instrument\n(a CERCLA §120 Federal Facility Agreement) grounds it the way an air permit grounds Lima.",
+      "description": "What KIND of thing a :class:`SiteFacility` describes (#1664, epic #1659 ME-E).\n\nThe model grew up around the **data center** — an IT load, a genset fleet, a cooling\narchetype — because that is the network's subject. But a watershed point can be dominated by\na facility that has none of those and still drives the water / power / discharge story: a\n**federal installation** (Wright-Patterson AFB) runs its own wells, its own wastewater\noutfalls, and its own load, and is invisible to every instrument the data-center model reads\n(no air-permit genset bank, no site plan, no county CAMA parcel).\n\n``federal_installation`` carries a :class:`FederalInstallation` block instead of the IT-load /\ngenset / cooling dimensions, and the data-center math refuses it by construction rather than\nmodeling a base as if it were a campus: the IT-load triple must be ``[open]``, the cooling\narchetype must be ``off`` (there is no IT-load-driven cooling-water demand to derive), and the\nper-archetype overrides must be unset. See :meth:`SiteFacility._kind_block_consistent`.\n\n``paper_mill`` (#2418) is the second non-data-center kind, added the same way and for the\nsame reason: an instrument puts one on the record at a registered site. Ohio EPA's NPDES\npermit 2IA00004*AD authorizes First Quality Tissue Midwest to discharge to the Maumee at\nDefiance, and its fact sheet calls the works \"a paper mill\", SIC 2621 \"Papermills\". The kind\nis named in the instrument's words and no wider: an ``industrial_plant`` would be this\nrepo's generalization, and the next plant a permit grounds gets its own kind on its own\ninstrument. It carries a :class:`PaperMill` block and is refused the data-center dimensions\nexactly as an installation is. A mill has no IT load, and the river water it takes in is\nprocess water, not cooling makeup, so no campus model has anything of its to size.\n\nA steam electric station carries its NPDES identity in the station block. Its historical\nintake and discharges stay in the record even after generation ends.\n\nThis is a **kind**, not a grade: an installation is graded on the same documentary-depth\nrule as a campus (:attr:`SiteFacility.is_instrument_grounded`) — a filed federal instrument\n(a CERCLA §120 Federal Facility Agreement) grounds it the way an air permit grounds Lima,\nand an issued discharge permit grounds a mill.",
       "enum": [
         "data_center",
-        "federal_installation"
+        "federal_installation",
+        "steam_electric_station",
+        "paper_mill"
       ],
       "title": "FacilityKind",
       "type": "string"
     },
     "FacilityLifecycle": {
-      "description": "A disclosed facility's real-world lifecycle stage (#1628) — the four-stage clock the\nfrontend's facility-status rail walks (``investigation → confirmed → construction → live``).\n\nThe 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/sites.ts``; the\nfrontend now reads this off the bundle instead of a hand-maintained per-slug dict. Distinct\nfrom the SITE-BUILD status (how far along OUR website is) and from\n:class:`watermark.facility.candidate.CandidateStatus` (the richer discovery-stage vocabulary a\nswept candidate carries — mapped to this at promotion). ``investigation`` is the honest floor\nfor a site with **no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least\n``confirmed`` (a project is on the record).",
+      "description": "A disclosed facility's real-world lifecycle stage (#1628, extended in #2418).\n\nFive stages form the **progress line** the frontend's facility-status rail walks\n(:data:`FACILITY_PROGRESS`): ``investigation → confirmed → construction → live →\noperating``. Three more are **ended** stages (:data:`FACILITY_ENDED`): the project stopped,\nand the stage says how. Until #2418 the line ended at ``live``, so the record had no way to\nsay a project was refused, pulled, or shut down, and a rejected project could only be left\noff the model entirely.\n\n``live`` and ``operating`` are different claims. ``live`` is *in service*: energized and\nrunning, in whole or in part (Findlay's 30 MW of a contracted 150). ``operating`` is the\ndisclosed build *complete* and in service, which is the point from which what was promised\nat approval can be held against what happened (#2421). A stage is set on what an instrument\nsays; no profile was re-graded when ``operating`` was added.\n\nAn ended stage is one value in this enum and not a separate flag on purpose. Every reader\nswitches on ``status``, and a flag beside it is a field a reader can ignore: a rejected\nproject would go on rendering as ``confirmed`` wherever nobody thought to check. What the\nflag would have preserved, how far the project got, is carried by\n:attr:`SiteFacility.status_reached`, which an ended facility must state.\n\nThe 1:1 Python peer of the TS ``FacilityStatus`` in ``web/packages/core/src/feeds.ts``; the\nfrontend reads this off the bundle. Distinct from the SITE-BUILD status (how far along OUR\nwebsite is) and from :class:`watermark.facility.candidate.CandidateStatus` (the discovery\nvocabulary a swept candidate carries). ``investigation`` is the honest floor for a site with\n**no** disclosed facility; a site that *has* a :class:`SiteFacility` is at least\n``confirmed`` (a project is on the record).",
       "enum": [
         "investigation",
         "confirmed",
         "construction",
-        "live"
+        "live",
+        "operating",
+        "withdrawn",
+        "rejected",
+        "decommissioned"
       ],
       "title": "FacilityLifecycle",
       "type": "string"
     },
     "GensetRatingBasis": {
-      "description": "How a facility's **per-engine** genset rating is grounded (#1771).\n\nThe genset count is a verbatim permit disclosure everywhere it appears; the *rating* is not,\nand the two disclosed fleets on the network are grounded differently in ways the backup figure\ninherits. Carried as a typed grade — the ``it_load_source`` idiom — because every consumer of\nthe backup number (the load report's chain step, the register it renders, the redaction\ncallout) has to branch on it, and the alternative is regexing ``air_permit_citation`` prose.\n\n* ``disclosed`` — the issued permit states the per-engine rating. Nothing on the network yet.\n* ``draft_only`` — stated on the DRAFT public notice and **redacted as CBI in the issued\n  permit** (Lima: ~2,750 ekW on eDocs 3987141/3987144, withheld from final 4132514 under an\n  Ohio EPA trade-secret grant). Still a record figure — ``[verified: draft]`` — but the\n  redaction is the story, not a footnote.\n* ``derived`` — the permit states no electrical rating at all and the figure is back-derived\n  (Fort Wayne: 26.4 MMBTU/hr heat input per engine at an assumed electrical efficiency).\n  ``[inference]`` — a backup total resting on it is an inference too, never ``[verified]``.",
+      "description": "How a facility's **per-engine** genset rating is grounded (#1771).\n\nThe genset count is a verbatim permit disclosure everywhere it appears; the *rating* is not,\nand the disclosed fleets on the network are grounded differently in ways the backup figure\ninherits. Carried as a typed grade — the ``it_load_source`` idiom — because every consumer of\nthe backup number (the load report's chain step, the register it renders, the redaction\ncallout) has to branch on it, and the alternative is regexing ``air_permit_citation`` prose.\n\n* ``disclosed`` — the issued permit states the per-engine rating (Sandusky: \"3000 ekW\" for\n  the 182 hall generators of final PTI P0137086, #1377 — no redaction).\n* ``draft_only`` — stated on the DRAFT public notice and **redacted as CBI in the issued\n  permit** (Lima: ~2,750 ekW on eDocs 3987141/3987144, withheld from final 4132514 under an\n  Ohio EPA trade-secret grant). Still a record figure — ``[verified: draft]`` — but the\n  redaction is the story, not a footnote.\n* ``draft_pending`` — stated on a DRAFT permit and **no final has issued** (Sidney: 2.75 MW\n  on draft PTI P0141118, eDoc 4330768, comment period closed 2026-12-18). A record figure —\n  ``[verified: draft]`` — but a different situation from ``draft_only``: nothing has been\n  redacted, because there is no issued permit to redact it. It must never render Lima's\n  \"the issued permit withholds\" story; and it is a grade with an expiry — when the final\n  issues it becomes ``disclosed`` (the final states the rating) or ``draft_only`` (it does\n  not), and which one is read off the final, not assumed here.\n* ``derived`` — the permit states no electrical rating at all and the figure is back-derived\n  (Fort Wayne: 3,015 kW of engine output per unit at an assumed generator efficiency).\n  ``[inference]`` — a backup total resting on it is an inference too, never ``[verified]``.",
       "enum": [
         "disclosed",
         "draft_only",
+        "draft_pending",
         "derived"
       ],
       "title": "GensetRatingBasis",

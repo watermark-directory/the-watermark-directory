@@ -25,9 +25,13 @@
 #   - Optional repo vars PUBLIC_STRIPE_LINK_{FOLLOWER,CONTRIBUTOR,SUSTAINER,ONETIME}
 #     (public Stripe Payment Link URLs, #969) — setting the three monthly-tier vars flips
 #     the Donate section of /about/contributing live; ONETIME gates the one-time strip.
-#   - Optional repo vars PAGES_SITE_URL / PAGES_BASE_PATH for the custom subdomain (the
-#     Pulumi-managed Route53 CNAME → the-watermark-directory.pages.dev); defaults target
-#     the-watermark-directory.pages.dev at the root (no base path).
+#   - Optional repo vars PAGES_SITE_URL / PAGES_BASE_PATH to override the origin. The default
+#     is the canonical custom domain, https://the.watermark.directory (Pulumi `siteDomain`,
+#     wrangler.toml `APP_BASE_URL` — keep the three in sync), at the root (no base path).
+#     the-watermark-directory.pages.dev is only an alias: the Functions middleware 301s it to
+#     the custom domain and marks every *.pages.dev response noindex. Building with the alias
+#     as SITE_URL would make every canonical tag, robots.txt and the sitemap point Google at
+#     pages.dev, which is how it ended up indexing that copy.
 
 name: Pages (manual)
 
@@ -49,11 +53,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    # *.pages.dev serves at the domain root, so no base path (handled via withBase()).
-    # For a custom domain, set the PAGES_SITE_URL / PAGES_BASE_PATH repo variables — no
-    # code change needed.
+    # SITE_URL is the CANONICAL origin: it becomes Astro `site`, which feeds <link
+    # rel=canonical>, og:url, robots.txt and the sitemap. It must be the custom domain, never
+    # the pages.dev alias. The site serves at the domain root, so no base path (withBase()).
     env:
-      SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the-watermark-directory.pages.dev' }}
+      SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
       BASE_PATH: ${{ vars.PAGES_BASE_PATH || '' }}
       # The Turnstile site key is read at *build* time (import.meta.env in submit.astro),
       # so it must be present here, not just as a Function secret. It's public (a repo
@@ -73,6 +77,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+        # Full history, no blobs — load-bearing, the same trade ci.yml's `bundles` job makes.
+        # `corpus-index.updated` (the wiki node index's "Updated" column) comes from `git log --
+        # data`, and the default depth-1 checkout does not fail that walk: its boundary commit
+        # lists every path in the tree, so every row reads HEAD's date. Production published
+        # exactly that — every dated row carried the day of the deploy. The exporter now
+        # refuses to date anything from a shallow clone (null + an ERROR log, see
+        # watermark.site.corpus_index._git_commit_dates), so dropping these two lines blanks
+        # the column instead of faking it. `filter: blob:none` keeps the clone to commits and
+        # trees; the walk runs `--no-renames`, so it never asks for a historical blob.
+        #
         # No LFS (intentional — don't add `lfs: true`): the site builds from the JSON
         # bundle emitted by the watermarkBundle Vite plugin (`uv run watermark --site
         # <slug> export`) and never serves source bytes, so the 3,586 MiB corpus isn't
@@ -84,10 +100,13 @@ jobs:
 
       # 1. Python toolchain: the watermarkBundle Vite plugin shells out to
       #    `uv run watermark --site <slug> export` inside `pnpm run build`.
+      # No uv cache: it restores ~2.7 GB that holds none of the wheels, after which `uv sync`
+      # downloads every package anyway. Measured in ci.yml (#2429): setup 56 s -> 26 s per job.
+      # See .github/actions/setup-python-env/action.yml.
       - name: Install uv
         uses: astral-sh/setup-uv@v5
         with:
-          enable-cache: true
+          enable-cache: false
       - name: Set up Python
         run: uv python install 3.11
       - name: Install dependencies
@@ -106,9 +125,70 @@ jobs:
       # runs in web/ so the watermarkBundle plugin's export + astro build resolve there.
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
+      # Embedding vectors for text that has not changed since the last deploy. Computing them was
+      # 93% of the export work inside the build step, and most deploys change no passage at all.
+      # The exporter keys each vector by its text + model (watermark.site.vector_cache), so a
+      # restored file from ANY earlier deploy is safe: whatever does not match is re-embedded, and
+      # a missing cache only makes the build slow. Hence the prefix match: `key` never hits by
+      # itself, and restore-keys takes the newest. The path is Settings.embedding_cache_dir.
+      - name: Restore the embedding vectors
+        id: vectors
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/embeddings
+          key: embedding-vectors-${{ runner.os }}-newest
+          restore-keys: embedding-vectors-${{ runner.os }}-
+      # Direct upload builds Astro here, before Pages has access to runtime bindings.
+      - name: Read public sign-in settings from Wrangler
+        working-directory: web
+        run: |
+          uv run --no-sync python - <<'PY'
+          import os, re, tomllib
+          from pathlib import Path
+
+          config = tomllib.loads(Path("wrangler.toml").read_text())["vars"]
+          if config["AUTH_ENABLED"] == "true":
+              if os.environ["SITE_URL"].rstrip("/") != config["APP_BASE_URL"] or os.environ["BASE_PATH"] not in ("", "/"):
+                  raise SystemExit("The site origin must match the Cognito callback origin at the domain root")
+              with open(os.environ["GITHUB_ENV"], "a") as env:
+                  for key, pattern in [("COGNITO_CLIENT_ID", r"[a-zA-Z0-9]+"), ("COGNITO_DOMAIN", r"[a-z0-9.-]+")]:
+                      value = config[key]
+                      if not re.fullmatch(pattern, value):
+                          raise SystemExit(f"Invalid {key}")
+                      print(f"PUBLIC_{key}={value}", file=env)
+          PY
       - name: Build the site (-> web/dist)
         working-directory: web
         run: pnpm run build
+      - name: Verify built sign-in, callback and logout pages
+        working-directory: web
+        run: |
+          set -euo pipefail
+          if [[ -n "${PUBLIC_COGNITO_CLIENT_ID:-}" ]]; then
+            for page in login logout; do
+              grep -Fq "$PUBLIC_COGNITO_CLIENT_ID" "dist/account/$page/index.html"
+              grep -Fq "$PUBLIC_COGNITO_DOMAIN" "dist/account/$page/index.html"
+            done
+            grep -Fq '/oauth2/authorize' dist/account/login/index.html
+            grep -Fq '/api/account/token' dist/account/callback/index.html
+            grep -Fq 'logout_uri' dist/account/logout/index.html
+          fi
+      # Keyed on the files' own content, and saved only when the build changed them: the exporter
+      # leaves a file alone when it has nothing new, so an unchanged corpus adds no cache entry
+      # (the repo sits at its Actions cache limit, where each new entry evicts another).
+      - name: Fingerprint the embedding vectors
+        id: vectors-now
+        run: echo "key=embedding-vectors-${RUNNER_OS}-${HASH}" >> "$GITHUB_OUTPUT"
+        env:
+          HASH: ${{ hashFiles('data/cache/embeddings/**/*.npz') }}
+      - name: Save the embedding vectors
+        if: >-
+          hashFiles('data/cache/embeddings/**/*.npz') != '' &&
+          steps.vectors-now.outputs.key != steps.vectors.outputs.cache-matched-key
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/embeddings
+          key: ${{ steps.vectors-now.outputs.key }}
 
       # search_passages store (publish-by-default, 2026-12-17): the D1 SQL + Vectorize records the
       # deploy job loads. Built here because this runner has Python and the embedding model; the
@@ -128,6 +208,11 @@ jobs:
         with:
           name: site-dist
           path: web/dist
+          # `.well-known/` starts with a dot, and upload-artifact drops hidden paths unless told
+          # not to: production 404'd on both discovery files we advertise (#2517). They are the
+          # only hidden files in web/dist, which gets them from the committed web/public/. Any
+          # other dotfile added there would now be published too.
+          include-hidden-files: true
           retention-days: 1
 
   deploy:
@@ -148,6 +233,18 @@ jobs:
         with:
           name: site-dist
           path: web/dist
+
+      # Stop before anything ships if the hand-off lost a discovery file (#2517). The list is
+      # whatever web/public/.well-known/ commits, so a file added there is covered here and in
+      # the post-deploy check below. An empty or missing directory leaves the glob unexpanded,
+      # which fails too.
+      - name: The discovery files survived the hand-off
+        run: |
+          set -euo pipefail
+          for src in web/public/.well-known/*; do
+            built="web/dist/.well-known/$(basename "$src")"
+            cmp "$src" "$built" || { echo "::error::${built} is missing or differs from ${src}" >&2; exit 1; }
+          done
 
       # Provision Wrangler via mise — the repo's declared mechanism (web/mise.toml [tools]
       # `npm:wrangler = "4"`), the SAME pin the local `dev:stack` uses. It is deliberately
@@ -203,3 +300,55 @@ jobs:
           mise exec -- wrangler pages deploy --branch=main 2>&1 | tee deploy.log
           url="$(grep -oiE 'https://[a-z0-9._-]+\.pages\.dev' deploy.log | tail -n 1)"
           echo "deployment-url=$url" >> "$GITHUB_OUTPUT"
+      # Post-deploy secret-presence check (#1540). /api/ask and /api/submit check their
+      # secrets BEFORE parsing the body, so an empty POST tells "secrets present" (400/401/403)
+      # apart from "a secret is missing" (500 {"error":"endpoint is misconfigured"}). This
+      # turns the 2026-07-14 failure mode — a green deploy that 500s at runtime — into a red
+      # run. It is the same probe the rotation runbook uses (deploy/rotate.sh verify), so the
+      # two cannot drift. With the account id + token it also reads the Pages project's env
+      # vars and fails if a required secret is absent or not secret_text.
+      #
+      # Probes the deployment just cut (its pages.dev URL) first, then the canonical domain.
+      # Retries briefly: a fresh deployment can take a few seconds to answer.
+      - name: Verify the deployed endpoints have their secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
+        run: |
+          set -euo pipefail
+          for url in ${DEPLOYMENT_URL:+"$DEPLOYMENT_URL"} "$SITE_URL"; do
+            ok=""
+            for attempt in 1 2 3; do
+              if ./deploy/rotate.sh verify --url "$url"; then ok=1; break; fi
+              echo "verify against ${url} failed (attempt ${attempt}/3); retrying in 15s" >&2
+              sleep 15
+            done
+            [[ -n "$ok" ]] || { echo "::error::${url} is missing a Function secret — see deploy/SECRETS.md" >&2; exit 1; }
+          done
+      # The same files, as served (#2517). We advertise them in robots.txt, llms.txt and every
+      # page's <head>, and a deploy without them is otherwise green. Same two hosts and the same
+      # brief retry as the secrets check. Redirects are not followed: the advertised URL itself
+      # must answer 200, and with JSON, so an HTML fallback page does not pass.
+      - name: Verify the discovery files are served
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
+        run: |
+          set -euo pipefail
+          body="$(mktemp)"
+          for url in ${DEPLOYMENT_URL:+"$DEPLOYMENT_URL"} "$SITE_URL"; do
+            for src in web/public/.well-known/*; do
+              target="${url%/}/.well-known/$(basename "$src")"
+              ok=""
+              for attempt in 1 2 3; do
+                code="$(curl -sS -m 30 -o "$body" -w '%{http_code}' "$target" || true)"
+                if [[ "$code" == "200" ]] && jq -es 'length > 0' "$body" > /dev/null; then ok=1; break; fi
+                echo "${target} HTTP ${code}, or not JSON (attempt ${attempt}/3); retrying in 15s" >&2
+                sleep 15
+              done
+              [[ -n "$ok" ]] || { echo "::error::${target} is not being served" >&2; exit 1; }
+              echo "ok    ${target}"
+            done
+          done

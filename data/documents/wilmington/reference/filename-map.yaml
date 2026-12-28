@@ -1,0 +1,203 @@
+# Capture / alias manifest — Wilmington (Clinton County) reference rosters, issue #1277.
+#
+# The grounded sources for the Wilmington site's political-subdivision meeting-records registry
+# (data/reference/subdivisions/wilmington/subdivisions.yaml) — onboarding checklist item 5.
+#
+# ⚠️ THERE IS NO CLINTON COUNTY "DIRECTORY OF OFFICIALS". Hancock County prints one consolidated
+# roster with every body's cadence and office (Findlay's single grounded source); Clinton County
+# does not. Its EvoGov site carries a department directory (county offices only — no township,
+# village or school body) and a "County Boards" page describing the commissioner-appointed boards.
+# So the registry is grounded on a SET of committed captures, each for what it actually prints:
+#
+#   · the Clinton County Board of Elections elected-officials roster — the one county-published
+#     list that enumerates EVERY local government (the city, all villages, all 13 townships, the
+#     school districts), by office and seat count. It prints names, not cadences.
+#   · the County Commissioners page and the County Boards page — the county board's cadence and
+#     office, and the appointed boards (Port Authority, RPC, Rural Zoning Commission, BZA).
+#   · the county directory — the Port Authority's office.
+#   · the Regional Planning Commission's own home page — the Full Commission's cadence.
+#   · four City of Wilmington pages — the public-meetings hub (which body types meet), and the
+#     Council, Planning Commission and BZA pages. NONE of the city pages prints a standing cadence.
+#
+# All nine are web pages captured as served (no PDF), so they are git-tracked HTML evidence like
+# grid/wilmington's AES Ohio pages, not vaulted bytes. Raw bytes are never edited.
+#
+# Filenames are DESCRIPTIVE, not as-served: the servers' own basenames are bare route segments
+# (`countycommissioners`, `CountyBoards`, `directory`, `cnm.aspx`, `public-meetings/`), which
+# collide or carry no extension. The route each came from is `source_url`.
+#
+# ⚠️ The Board of Elections roster is the response to a FORM POST, not a GET. Its URL serves a
+# selector; the roster is what the ASP.NET page returns after selecting district type
+# "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS" (option value X3) with output
+# "Screen Display" and pressing "Display Officials". Re-fetching the URL alone returns the
+# 17 KB selector, not this 595 KB roster. The form state is recorded in `request`.
+#
+# `content_verified` is read from each capture's OWN text. Only the BOE roster prints a
+# date of its own ("last updated: 12/18/26 10:55:04 PM"); the others print none and are
+# recorded as_captured, dated by their fetch.
+#
+# evidence: html_capture = as-served response bytes of a web page
+meta:
+  subject: >-
+    Clinton County, Ohio / City of Wilmington — the official rosters and body pages that ground the
+    Wilmington civic registry (onboarding item 5, issue #1277)
+  collection: wilmington/reference/
+  captured_by: 'issue #1277 (Wilmington onboarding checklist item 5 — the civic registry)'
+  generated_at: '2026-12-21'
+  policy: non-destructive — as-served bytes, descriptive filenames (source_url is the route).
+
+documents:
+  # ── County-wide enumeration ─────────────────────────────────────────────────
+  - filename: clinton-county-elected-officials.boe-ohio-gov.html
+    id: clinton-boe-elected-officials-2026-12
+    title: Clinton County Board of Elections — Elected Officials (all officials, excluding central committee)
+    issuer: Clinton County Board of Elections (via the Ohio SOS-hosted lookup.boe.ohio.gov)
+    source_url: https://lookup.boe.ohio.gov/vtrapp/clinton/cnm.aspx
+    landing_page: https://www.boe.ohio.gov/clinton/elected-officials/
+    request:
+      method: POST
+      cmbDistrictCat: X3            # "ALL OFFICIALS - EXCLUDING CENTRAL COMMITTEE MEMBERS"
+      output: rdo_screen            # "Screen Display"
+      btnsubmit: Display Officials
+    sha256: c7a187919ffbcd51fd60ca336ce4430a02743dc19ce4d0b2b08a414ec8c0df71
+    bytes: 595068
+    content_type: text/html
+    fetched_at: '2026-12-21T13:52:14Z'
+    content_verified: '2026-12-18'
+    content_verified_note: >-
+      The page prints "The Elected Official Information was last updated: 12/18/26 10:55:04 PM".
+    evidence: html_capture
+    grounds: >-
+      Names and types of every local government whose voters vote in Clinton County: the City of
+      Wilmington's offices (President of Council, 3 at-large and 4 ward council seats), nine
+      villages (Blanchester, Clarksville, Martinsville, Midland, New Vienna, Port William, Sabina,
+      Harveysburg, Lynchburg), the 13
+      townships (3 trustee seats each), the nine school-district boards of education and the ESC
+      boards. Office contact lines where printed. NO meeting cadence for any body.
+
+  # ── County ─────────────────────────────────────────────────────────────────
+  - filename: clinton-county-commissioners.co-clinton-oh-us.html
+    id: clinton-commissioners-page-2026-12
+    title: Clinton County, Ohio — County Commissioners (department page)
+    issuer: Board of Clinton County Commissioners
+    source_url: https://co.clinton.oh.us/departments/countycommissioners
+    sha256: cc2e08e4560f5ad9643c423a2d8198ae917483f6d28273e32e3f1f131958fcb4
+    bytes: 97070
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T13:52:07Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "The Board of Clinton County Commissioners meet on Mondays and Wednesdays from 8:00 a.m. till
+      end of business each week." and the office, 1850 Davids Drive, Suite 208.
+
+  - filename: clinton-county-boards.co-clinton-oh-us.html
+    id: clinton-county-boards-page-2026-12
+    title: Clinton County, Ohio — County Boards (commissioner-appointed boards)
+    issuer: Board of Clinton County Commissioners
+    source_url: https://co.clinton.oh.us/departments/countycommissioners/CountyBoards
+    sha256: e045c0a6869a463cb0188930904281b3f72925c6b0612e83a0b5a5580053697c
+    bytes: 100282
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T13:52:07Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The appointed boards and what the page says of each — the Port Authority ("currently meets
+      once a month with meetings held at the Air Park"), the Regional Planning Commission
+      ("meets once a month"), the Rural Zoning Commission (no cadence), the Board of Zoning Appeals
+      ("meets as needed"), and others not enumerated in the registry.
+
+  - filename: clinton-county-directory.co-clinton-oh-us.html
+    id: clinton-county-directory-2026-12
+    title: Clinton County, Ohio — Department Directory
+    issuer: Clinton County, Ohio
+    source_url: https://co.clinton.oh.us/directory
+    sha256: d29f56734b6a19fa1b4534d80d8a13f610f3eaf0224c5c65b70e42f0027e0fe0
+    bytes: 203651
+    content_type: text/html; charset=utf-8
+    fetched_at: '2026-12-21T13:52:08Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      The Port Authority's office (Wilmington Air Park, 1113 Airport Road). County offices only;
+      it lists no township, village or school body. Its Regional Planning Commission entry prints
+      no address.
+
+  - filename: clinton-county-rpc-home.clintoncountyrpc-org.html
+    id: clinton-rpc-home-2026-12
+    title: Clinton County Regional Planning Commission — home page
+    issuer: Clinton County Regional Planning Commission
+    source_url: https://clintoncountyrpc.org/
+    sha256: 162c0b4e900e643f6d320271b67130f2dc6b4c5e9c0399ae81673f10363dcdea
+    bytes: 147243
+    content_type: text/html;charset=utf-8
+    fetched_at: '2026-12-21T13:52:08Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Please note that all future Full Commission meetings will now be held at 6:15pm on the third
+      Tuesday of each month, unless otherwise noticed." and the office, Suite 116, 1850 Davids Dr.
+
+  # ── City of Wilmington ─────────────────────────────────────────────────────
+  - filename: wilmington-public-meetings.wilmingtonohio-gov.html
+    id: wilmington-public-meetings-2026-12
+    title: City of Wilmington, OH — Public Meetings
+    issuer: City of Wilmington, Ohio
+    source_url: https://wilmingtonohio.gov/departments/public-meetings/
+    sha256: 907b4d9d6b5dd2a3e18a1332ef73b3cdbb541094c53d58acaa67907eb9389d74
+    bytes: 95256
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T13:52:09Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "Types of Meetings": City Council, Board of Zoning Appeals, Planning Commission, Board of
+      Control, Civil Service Commission, Park Board, City Revitalization Grant Committee, Records
+      Commission, Administration. Prints upcoming dated meetings, not a standing cadence.
+
+  - filename: wilmington-city-council.wilmingtonohio-gov.html
+    id: wilmington-city-council-page-2026-12
+    title: City of Wilmington, OH — City Council
+    issuer: City of Wilmington, Ohio
+    source_url: https://wilmingtonohio.gov/departments/city-council/
+    sha256: 9ab08a7be79ad03fb2927313c43bfba14c19cc0901dda886433f1e178f93c6cd
+    bytes: 82370
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T13:52:10Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      "The legislative authority of the City is vested in a seven-member council whose members
+      are elected to two-year terms." No cadence and no address.
+
+  - filename: wilmington-planning-commission.wilmingtonohio-gov.html
+    id: wilmington-planning-commission-page-2026-12
+    title: City of Wilmington, OH — Planning Commission
+    issuer: City of Wilmington, Ohio
+    source_url: https://wilmingtonohio.gov/departments/planning-commission/
+    sha256: 7c3aa9f443798768cbeef1f6303e51ad96027b1a310b37256bb1216774a55579
+    bytes: 84288
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T13:52:11Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Powers and duties (recommends all zoning text and map amendments to Council) and membership
+      ("4 appointed members, as well as the Mayor, the Service Director, and the Park Board
+      President"). No cadence.
+
+  - filename: wilmington-board-of-zoning-appeals.wilmingtonohio-gov.html
+    id: wilmington-bza-page-2026-12
+    title: City of Wilmington, OH — Board of Zoning Appeals
+    issuer: City of Wilmington, Ohio
+    source_url: https://wilmingtonohio.gov/departments/board-of-zoning-appeals/
+    sha256: e39f2d8f6fc51327c23cec6277f903398b6ded296e813ad78da7d54959ef55bb
+    bytes: 83112
+    content_type: text/html; charset=UTF-8
+    fetched_at: '2026-12-21T13:52:12Z'
+    content_verified: null
+    evidence: html_capture
+    grounds: >-
+      Powers and duties (appeals, conditional uses, variances under the Wilmington Zoning Code).
+      No cadence.

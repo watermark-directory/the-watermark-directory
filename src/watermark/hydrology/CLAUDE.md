@@ -88,6 +88,19 @@ Water-balance / stormwater modeling of the Lima municipal loop. Defers to the ro
   Add an archetype by registering a `CoolingModelSpec`, mirroring `watermark.profiles`.
   Lima's evaporative figures are regression-locked against the committed
   `data/scenarios/buildout.scenario.yaml` (`tests/test_hydro_cooling.py`).
+- **A county's well census is not a screen of the site** (`drawdown.py`, #2419). The Ohio DNR
+  census is county data and committing one changes nothing a site publishes on its own. The
+  `drawdown` feed needs a pumping stress the site's record stands behind as well:
+  `_screenable_makeup` takes a **stated** makeup first, else the cooling basis's
+  `headline_makeup()`, and returns `None` (no feed) for a site with no cooling-water load
+  (no facility, or archetype `off`), a load that cannot be derived (`cooling.underivable_reason`
+  — West Union's open IT load, which used to raise through the export), an undisclosed method
+  (the bracket envelope is not an estimate), a makeup of zero (a dry loop) or a derived makeup
+  whose IT load no instrument states (Wilmington's 312 MW screening bracket gave 1.86 MGD and a
+  "cannot sustain" verdict, beside a FAQ projecting about 6M gal/yr). The radius of influence
+  does not depend on `Q`, so a zero-stress cone still counted "affected" wells, and the study's
+  `groundwater` chapter reads `data` on the feed's presence alone. `--makeup-mgd` on the CLI is
+  the sweep and always runs.
 - **Closed-loop cycling reconciliation (epic #1676).** To test a "closed-loop" cooling
   claim against records, two harness pieces live here. (1) `connectors.echo_dmr.flow_seasonality`
   reduces a DMR flow outfall's monthly series to a **warm/cool ratio** — a temperature-driven
@@ -243,8 +256,33 @@ Water-balance / stormwater modeling of the Lima municipal loop. Defers to the ro
   claim. The cohort is per-site by construction (`SiteProfile.basin` → the ECHO basin inventory,
   `toxic_corridor_bbox` → the corridor), resolved on the *same* receiving-water ladder as
   `toxics.py`; a permit ECHO cites to a different water body is excluded, never re-pointed.
-  Committed to `data/reference/hydrology/thermal-discharge-screen.yaml`
-  by `watermark thermal --offline --write`, where `--offline` serves the committed **fixtures**
-  so the artifact regenerates byte-stable on a clean checkout — a bare `hydro_offline=True` with
-  an empty `data/cache/` silently writes a screen with no reported record in it.
+  Committed per site (#2376) — Lima at `data/reference/hydrology/thermal-discharge-screen.yaml`, a
+  peer at `hydrology/<slug>/` — by `watermark --site <slug> thermal --offline --write`, where
+  `--offline` serves the committed **fixtures** so the artifact regenerates byte-stable on a clean
+  checkout — a bare `hydro_offline=True` with an empty `data/cache/` silently writes a screen with
+  no reported record in it. **The criterion follows the reach's state and drainage** (#2376):
+  `SiteProfile.temperature_criteria` names the table (`ohio`, or `indiana` for Fort Wayne's
+  Maumee — 327 IAC 2-1.5-8 Table 8-5, monthly maxima, **no seasonal average**, so no reference
+  design ambient exists there and Ohio's is never borrowed), and an Ohio reach takes its basin's
+  general zone (`thermal_criteria.OHIO_BASIN_ZONES`: Ohio-River drainage → 35-11 (A), Lake Erie →
+  (G)) unless `temperature_zone_id` pins a tabulated mainstem. Before #2376 every site read Lima's
+  (G). The reach is looked up on `receiving_low_flow_key` where set, and a facility with **no flow
+  screened** says "not screened" — never "no thermal assimilative capacity", which is a finding.
+  Commit a site's screen only where its cooling method is disclosed **and** its reach has a
+  **document-cited** 7Q10: `--write` refuses otherwise, and the export withholds such a file
+  (`unpublishable_reason`). A derived table value (Wilmington's Lytle Creek) keeps `derived`
+  provenance on all three design flows and does not publish. A tower or hybrid with **no disclosed
+  blowdown** is never `dry` — the heat path is undisclosed, so it caps at `elevated` like an
+  `unknown` method.
+- **A campus route feeds the balance only when it is `confirmed`** (`routing.py`, #2090
+  follow-up). `bosc_routing` statuses are `confirmed` (drawn or authorized on a primary record),
+  `planned` (a primary record procures or designs the pipe, but no approved plan draws it, nothing
+  authorizes discharge through it, and no record states its flow) and `theorized` (no primary
+  record). Only `confirmed` routes are campus receivers or serve a `forcemain_design_flow`; the
+  other two are surfaced as balance warnings. Lima's FM-2 to the City sewer is `planned`: the
+  County's CMAR RFQ procures the 16" main, but its 2.5 MGD was the **pump station's total firm
+  capacity**, never an FM-2 flow, and the only discharge authorization names American-Bath. So the
+  cited baseline routes **no** campus discharge; the 2.5 MGD what-if is the off-by-default
+  `fm2-city-forcemain` theory. Never re-add it to `network.yaml` on a research-dossier feature;
+  promote it only on a record that draws, permits or authorizes it.
 - Sync throughout (`httpx.Client`) to match the rest of the pipeline.

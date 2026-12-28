@@ -11,9 +11,11 @@ feed always emits and every node carries a kind + degree.
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 from typing import Any
 
+import pytest
 import yaml
 
 from watermark.config import Settings
@@ -27,7 +29,7 @@ from watermark.site.corpus_mirror import Mirror, MirrorLink, MirrorNode
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_CV = "2.9.0"
+_CV = "2.29.0"
 
 
 def _mirror() -> Mirror:
@@ -177,6 +179,136 @@ def test_a_vaulted_source_resolves_from_the_record_not_the_disk(tmp_path: Path) 
     assert _resolve_ref(rel, settings, tmp_path, frozenset({rel})) == rel
     # Corpus-relative refs resolve through the record too.
     assert _resolve_ref("bowling-green/minutes.pdf", settings, tmp_path, frozenset({rel})) == rel
+
+
+def _git(repo: Path, *args: str, date: str = "2026-01-01T00:00:00+00:00") -> None:
+    env = {
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@example.invalid",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@example.invalid",
+        "GIT_AUTHOR_DATE": date,
+        "GIT_COMMITTER_DATE": date,
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_CONFIG_SYSTEM": "/dev/null",
+        "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin",
+    }
+    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, env=env)
+
+
+def test_the_date_walk_never_asks_for_rename_detection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A rename is dated like any other commit, and the walk runs without blob contents.
+
+    Rename detection compares blobs; on CI's blobless clone that is a fetch from GitHub in the
+    middle of an export, and an outage turned every date null (every site "drifted").
+    """
+    from watermark.site import corpus_index
+
+    repo = tmp_path / "repo"
+    (repo / "data").mkdir(parents=True)
+    _git(repo, "init", "-q")
+    (repo / "data" / "old.yaml").write_text("a: 1\n" * 20, encoding="utf-8")
+    (repo / "data" / "kept.yaml").write_text("b: 2\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "one")
+    _git(repo, "mv", "data/old.yaml", "data/new.yaml")
+    _git(repo, "commit", "-q", "-m", "rename", date="2026-02-02T00:00:00+00:00")
+
+    dates = corpus_index._git_commit_dates(["data/new.yaml", "data/kept.yaml"], repo)
+    assert dates["data/new.yaml"].startswith("2026-02-02")
+    assert dates["data/kept.yaml"].startswith("2026-01-01")
+
+    seen: list[list[str]] = []
+    real = subprocess.run
+
+    def spy(cmd: list[str], **kwargs: Any) -> Any:
+        seen.append(cmd)
+        return real(cmd, **kwargs)
+
+    monkeypatch.setattr(corpus_index.subprocess, "run", spy)
+    corpus_index._git_commit_dates(["data/kept.yaml"], repo)
+    (walk,) = [cmd for cmd in seen if "log" in cmd]  # the shallow probe runs first (rev-parse)
+    assert "--no-renames" in walk
+
+
+def _two_commit_repo(tmp_path: Path) -> Path:
+    """A repo whose two sources were last committed a month apart — the dates a clone must keep."""
+    repo = tmp_path / "origin"
+    (repo / "data" / "concepts").mkdir(parents=True)
+    (repo / "data" / "site").mkdir()
+    _git(repo, "init", "-q")
+    (repo / "data" / "concepts" / "7q10.md").write_text("# 7Q10\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "concept", date="2026-01-01T00:00:00+00:00")
+    (repo / "data" / "site" / "leads.yaml").write_text("leads: []\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "leads", date="2026-02-02T00:00:00+00:00")
+    return repo
+
+
+def _clone(origin: Path, dest: Path, *args: str) -> Path:
+    # `file://` — a plain local path makes git hardlink the object store and ignore `--depth`.
+    _git(origin.parent, "clone", "-q", *args, origin.as_uri(), str(dest))
+    return dest
+
+
+def test_a_shallow_clone_is_refused_not_dated_to_head(tmp_path: Path) -> None:
+    """``actions/checkout``'s default depth-1 clone gets no dates and an ERROR, never HEAD's date.
+
+    The walk itself does not fail there: the boundary commit lists every path in the tree, so
+    the unguarded walk dated both sources to the newest commit — what production published, every
+    row of the node index carrying the day of the deploy. The full clone is the control: same
+    commit, same code, the real dates.
+    """
+    import structlog
+
+    from watermark.site import corpus_index
+
+    origin = _two_commit_repo(tmp_path)
+    paths = ["data/concepts/7q10.md", "data/site/leads.yaml"]
+
+    full = _clone(origin, tmp_path / "full")
+    assert not corpus_index._is_shallow(full)
+    dates = corpus_index._git_commit_dates(paths, full)
+    assert dates["data/concepts/7q10.md"].startswith("2026-01-01")
+    assert dates["data/site/leads.yaml"].startswith("2026-02-02")
+
+    shallow = _clone(origin, tmp_path / "shallow", "--depth", "1")
+    assert corpus_index._is_shallow(shallow)
+    # The hazard is real, not assumed: asked directly, git dates the January file to February.
+    lie = subprocess.run(
+        ["git", "-C", str(shallow), "log", "-1", "--format=%cI", "--", paths[0]],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert lie.startswith("2026-02-02")
+
+    with structlog.testing.capture_logs() as logs:
+        assert corpus_index._git_commit_dates(paths, shallow) == {}
+    (event,) = [e for e in logs if e["event"] == "corpus_index.shallow_clone"]
+    assert event["log_level"] == "error"
+    assert event["undated_paths"] == 2
+    assert "fetch-depth: 0" in event["fix"]
+
+
+def test_a_shallow_clone_exports_null_freshness_on_every_row(tmp_path: Path) -> None:
+    """Through the projector: a shallow checkout's rows carry ``updated: null``, a full one's dates."""
+    origin = _two_commit_repo(tmp_path)
+
+    def updated(repo: Path) -> dict[str, str | None]:
+        settings = Settings(data_dir=repo / "data", site="lima")
+        return {r.id: r.updated for r in build_corpus_index(_mirror(), settings=settings)}
+
+    full = updated(_clone(origin, tmp_path / "full"))
+    assert full["concept/7q10"] == "2026-01-01"
+    assert full["artifact/acme"] == "2026-02-02"
+
+    shallow = updated(_clone(origin, tmp_path / "shallow", "--depth", "1"))
+    assert shallow.keys() == full.keys()
+    assert set(shallow.values()) == {None}
 
 
 def test_rows_sorted_by_id() -> None:

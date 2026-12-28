@@ -92,6 +92,15 @@ def _image_pdf(path: Path, pages: int) -> None:
     doc.close()
 
 
+def test_captured_data_formats_are_read_as_text(tmp_path: Path) -> None:
+    clean = tmp_path / "docket.json"
+    clean.write_text('{"docket": "EPA-HQ-OW-2025-0654", "title": "Notice of availability"}')
+    assert ps.screen_file(clean).result == "clean"
+    dirty = tmp_path / "webinar.vtt"
+    dirty.write_text("00:01.000 --> 00:04.000\nwrite to me at jane.q.public@gmail.com any time\n")
+    assert ps.screen_file(dirty).result == "pii"
+
+
 def test_image_only_pdf_pages_go_to_ocr(tmp_path: Path) -> None:
     pdf = tmp_path / "scan.pdf"
     _image_pdf(pdf, 2)

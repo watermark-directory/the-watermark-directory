@@ -1,4 +1,5 @@
 ---
+import LowFlowTerm from "~/components/LowFlowTerm.astro";
 import { siteForSlug } from "@watermark/core/sites";
 import { offeredFacetPaths } from "@watermark/core/readiness";
 // Built only where the Environment/Land landing offers this door (#1908): the leaf route,
@@ -12,7 +13,7 @@ import Base from "~/layouts/Base.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { SeasonalField as SeasonalFieldData } from "@watermark/core/feeds";
 import { isReferenceSite } from "@watermark/core/readiness";
-import { withBase } from "@watermark/core/site";
+import { siteHref } from "@watermark/core/site";
 
 // The seasonal water field view (#1236, epic #1237): the deck.gl FieldLayer island over the seasonal
 // net-atmospheric-withdrawal climograph (`water-seasonal-field` feed), plus the always-rendered
@@ -23,8 +24,8 @@ const site = siteForSlug(slug);
 const isRef = isReferenceSite(slug);
 
 // Build-time: the same object feed the island fetches, used here to server-render the table.
-const field: SeasonalFieldData | null = hasFeed("water-seasonal-field")
-  ? loadFeed<SeasonalFieldData>("water-seasonal-field")
+const field: SeasonalFieldData | null = hasFeed("water-seasonal-field", slug)
+  ? loadFeed<SeasonalFieldData>("water-seasonal-field", slug)
   : null;
 const months = field?.available ? field.months : [];
 
@@ -34,7 +35,8 @@ const fmtMult = (v: number | null): string => (v == null ? "—" : `${v}×`);
 const fieldLead = isRef
   ? "the JSMC data-center campus's modeled cooling draw"
   : `${site?.place}'s disclosed cooling draw`;
-const mapSrc = withBase("/feeds/water/seasonal.json");
+// This site's own feed — the network-root one was Lima's, whatever page fetched it.
+const mapSrc = siteHref(slug, "/feeds/water/seasonal.json");
 ---
 
 <Base title="Seasonal withdrawal" section="environment">
@@ -55,7 +57,8 @@ const mapSrc = withBase("/feeds/water/seasonal.json");
         The climograph surface (net atmospheric withdrawal = ET0 − precipitation) is the cited NASA
         POWER climate normals with FAO-56 reference ET — <code>[reference]</code>. The per-month
         <strong>low-flow multiple</strong> screens the <strong>modeled</strong> buildout consumptive
-        draw against the cited seasonal low flow (30Q10 summer / 7Q10 annual), so that ratio is a
+        draw against the cited seasonal low flow. The annual one is the <LowFlowTerm />; the summer one
+        (30Q10) is the same statistic over thirty days. That ratio is a
         labelled screening estimate — <code>[inference]</code>, <strong>never <code>[verified]</code></strong>
         and not a measured withdrawal.
       </p>
@@ -81,7 +84,7 @@ const mapSrc = withBase("/feeds/water/seasonal.json");
           Net atmospheric withdrawal (ET0 − precip, mm/day) per month, and the modeled cooling draw
           against the cited seasonal low flow. The growing-season multiple ({fmtMult(field?.summer_multiple ?? null)}
           the summer 30Q10) is the load-bearing read the annual figure ({fmtMult(field?.annual_multiple ?? null)}
-          the 7Q10) understates.
+          the drought low flow, 7Q10) understates.
         </p>
       )
     }

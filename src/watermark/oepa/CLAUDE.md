@@ -5,6 +5,21 @@ Ohio EPA document acquisition. Defers to the root [`CLAUDE.md`](../../../CLAUDE.
 Three modules, and the order matters: `portal` finds the **state permit number**,
 `fetch` turns that number into a committed PDF, `discovery` is the older keyword route.
 
+## A site-keyed search is refused for a site outside Ohio
+
+Every site-keyed entry (`oepa discover <slug>`, `oepa portal --site`, the agent's
+`discover_oepa_permits`) reduces the profile's `county_name` to a bare county, and a county
+name is not unique across states: Fort Wayne's Allen County, **IN** searches as the same
+`ALLEN` as Lima's. `watermark.oepa.site_in_ohio(profile)` — the county FIPS against
+`ohio_waterwells.OHIO_STATE_FIPS` — is the one predicate all three ask, **before** any
+search; a new site-keyed entry asks it too. `oepa portal --county` is the operator naming an
+Ohio county and is never gated.
+
+`discovery._echo_reference_ids` keys the state a second time, on the NPDES id's postal
+prefix, because the basin inventory it reads crosses state lines and its rows carry no state
+column: the Maumee file's 19 `ALLEN` rows are 15 Ohio and 4 Indiana, Fort Wayne's WWTP among
+them.
+
 ## The federal→state permit-id gap (why `portal.py` exists)
 
 ECHO knows a facility by its **federal** NPDES id (`OH0021806`) and by name. The DAM
@@ -19,7 +34,14 @@ facility name against `PortalDoc.entity`, read `PortalDoc.permit_id`, hand it to
 
 ## Portal mechanics that cost real time to learn
 
-`edocpub.epa.ohio.gov` is ASP.NET WebForms — no auth, no rate limit observed — but **five**
+⚠️ **The portal moved (observed 2026-12-18) to `h14221.hylandcloudgov.com`.** The old host,
+`edocpub.epa.ohio.gov`, now answers every path with a 200 "eDocument Search Has Moved" page —
+a sixth silent failure, since a search against it parses zero rows. `portal.PORTAL_HOST` names
+the live host, and `_live_search` raises `PortalUnavailableError` on any home page without a
+search form rather than reporting an empty result. Committed `source_url`s keep the old host:
+that is where the bytes came from.
+
+The portal is ASP.NET WebForms — no auth, no rate limit observed — but **five**
 of its behaviours fail *silently*, returning a 200 with plausible-looking content. Four are
 search-form mechanics and are listed here; the fifth answers a **document** request with an
 empty 200 and lives under "Two fetch routes" below. That fifth one is the worst of the family:

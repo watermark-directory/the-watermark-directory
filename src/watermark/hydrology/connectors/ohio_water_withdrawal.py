@@ -62,6 +62,13 @@ OHIO_WWFRP_GW_TABLE = 3  # DSW_waterwithdrawal_I_GW_Totals — ground-water with
 # but the query loop pages to completion (and logs a warning) rather than truncate silently.
 _PAGE_SIZE = 2000
 
+# Registration numbers per annual-total request. The ``where`` clause travels in a GET URL, and
+# the service answers a bare 404 once that URL is too long: Franklin County's 159 registrations
+# (a ~2.7k-character URL) failed where Stark's 109 (~2.0k) went through. 100 stays under the
+# limit, and a county at or below it still makes the one request per table it always made, so
+# its ``where`` clause and its cache key (and every committed fixture) are unchanged.
+_REGS_PER_QUERY = 100
+
 # The annual-total tables' month columns (as published) -> the uppercase key the rest of
 # the hydrology package uses. Order is calendar order.
 _MONTH_COLUMNS: tuple[tuple[str, str], ...] = (
@@ -360,16 +367,23 @@ def _attach_series(
 ) -> None:
     """Pull the three annual-total series for a set of facilities and attach them in place.
 
-    One ``RegistrationNumber IN (...)`` query per table (ground / surface / return),
-    filtered to ``Year >= since_year`` — three fetches for the whole county rather than
-    three per facility. Registration numbers are sorted so the ``where`` clause (and its
-    cache key) is deterministic.
+    ``RegistrationNumber IN (...)`` queries per table (ground / surface / return), filtered
+    to ``Year >= since_year`` — three fetches for a county of up to ``_REGS_PER_QUERY``
+    registrations rather than three per facility, and one more per table for each further
+    ``_REGS_PER_QUERY`` (a longer list overruns the service's GET URL limit). Registration
+    numbers are sorted so each ``where`` clause (and its cache key) is deterministic, and a
+    registration sits in exactly one request, so its rows are never split or repeated.
     """
-    regs = sorted(f.registration_number for f in facilities)
+    regs = sorted({f.registration_number for f in facilities})
     if not regs:
         return
-    reg_list = ", ".join(_sql_quote(r) for r in regs)
-    where = f"RegistrationNumber IN ({reg_list}) AND Year >= {int(since_year)}"
+    wheres = [
+        "RegistrationNumber IN ({}) AND Year >= {}".format(
+            ", ".join(_sql_quote(r) for r in regs[start : start + _REGS_PER_QUERY]),
+            int(since_year),
+        )
+        for start in range(0, len(regs), _REGS_PER_QUERY)
+    ]
     by_reg: dict[str, WithdrawalFacility] = {f.registration_number: f for f in facilities}
     for table, target in (
         (OHIO_WWFRP_GW_TABLE, "ground_water"),
@@ -377,10 +391,11 @@ def _attach_series(
         (OHIO_WWFRP_RETURN_TABLE, "returns"),
     ):
         grouped: dict[str, list[dict[str, Any]]] = {}
-        for attrs in _query_all(table, where, "*", settings=settings):
-            reg = to_str(attrs.get("RegistrationNumber"))
-            if reg is not None:
-                grouped.setdefault(reg, []).append(attrs)
+        for where in wheres:
+            for attrs in _query_all(table, where, "*", settings=settings):
+                reg = to_str(attrs.get("RegistrationNumber"))
+                if reg is not None:
+                    grouped.setdefault(reg, []).append(attrs)
         for reg, rows in grouped.items():
             fac = by_reg.get(reg)
             if fac is not None:

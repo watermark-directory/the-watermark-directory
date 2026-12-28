@@ -31,28 +31,62 @@ QCEW_COVERAGE_NOTE = (
 )
 
 
-class SectorEmployment(BaseModel):
-    """One NAICS sector's county employment, with its export-orientation location quotient."""
+# The figures BLS withholds on a disclosure-suppressed QCEW row (establishments are still published).
+_QCEW_WITHHELD = ("annual_avg_employment", "avg_annual_pay", "avg_weekly_wage", "location_quotient")
+
+
+class _DisclosedSlice(BaseModel):
+    """The disclosure discipline a QCEW employment slice (sector or ownership) shares.
+
+    BLS suppresses a cell that would identify an employer (``disclosure_code = N``) and writes
+    ``0`` into its employment, wage and LQ columns. Those zeros are placeholders, so a suppressed
+    slice carries ``suppressed: true`` and **no** employment / pay / LQ — "not disclosed", never
+    "0 jobs". Establishments are still published on a suppressed row and survive. The validator
+    makes the pairing structural: a disclosed slice must carry employment, and a suppressed one
+    may not carry any withheld figure, so neither a fabricated zero nor a silent gap can
+    serialize.
+    """
 
     model_config = ConfigDict(extra="forbid")
 
+    # The fields are declared on each subclass, after its identifying keys, so the committed
+    # YAML reads naics/ownership first (pydantic orders base-class fields ahead of a subclass's).
+    @model_validator(mode="after")
+    def _suppression_is_omission(self) -> _DisclosedSlice:
+        if getattr(self, "suppressed", False):
+            withheld = [name for name in _QCEW_WITHHELD if getattr(self, name) is not None]
+            if withheld:
+                raise ValueError(
+                    f"a suppressed QCEW slice carries no withheld figure, got {withheld}"
+                )
+        elif getattr(self, "annual_avg_employment", None) is None:
+            raise ValueError(
+                "a disclosed QCEW slice must carry annual_avg_employment "
+                "(set suppressed: true when BLS withheld it)"
+            )
+        return self
+
+
+class SectorEmployment(_DisclosedSlice):
+    """One NAICS sector's county employment, with its export-orientation location quotient."""
+
     naics: str  # "31-33", "23", "92", ...
     sector_name: str
-    annual_avg_employment: ProvenancedValue  # connector (QCEW)
+    # QCEW ``disclosure_code = N``: employment, pay and LQ are withheld by BLS (not zero).
+    suppressed: bool = False
+    annual_avg_employment: ProvenancedValue | None = None  # connector (QCEW); None iff suppressed
     establishments: ProvenancedValue | None = None
-    # QCEW annual pay (connector): the sector's average annual pay per covered job
-    # (USD/year) and average weekly wage (USD/week). The pay counterpoint to a
-    # data-center job-count claim — how the promised jobs compare to prevailing county
-    # pay. Omitted (not zeroed) for a sector QCEW reports with no covered wages.
     avg_annual_pay: ProvenancedValue | None = None
     avg_weekly_wage: ProvenancedValue | None = None
-    # Location quotient = county sector share / national sector share. >1 => the sector
-    # is over-represented here, i.e. export-oriented (the closest county-level proxy for
-    # an import/export ratio — no clean county trade series exists; see the README).
     location_quotient: ProvenancedValue | None = None
+    # Inherited figures: ``avg_annual_pay`` / ``avg_weekly_wage`` are QCEW pay per covered job
+    # (USD/year, USD/week) — the pay counterpoint to a data-center job-count claim, omitted (not
+    # zeroed) for a sector with no covered wages. ``location_quotient`` = county sector share /
+    # national sector share; >1 => over-represented here, i.e. export-oriented (the closest
+    # county-level proxy for an import/export ratio — no clean county trade series exists).
 
 
-class OwnershipEmployment(BaseModel):
+class OwnershipEmployment(_DisclosedSlice):
     """One government-ownership slice of county employment (QCEW own 1/2/3, agglvl 71).
 
     The federal / state / local government jobs the private-ownership ``sectors`` mix (own 5)
@@ -63,17 +97,17 @@ class OwnershipEmployment(BaseModel):
     :class:`SectorEmployment`; a slice QCEW reports with no covered wages omits pay (never $0).
     """
 
-    model_config = ConfigDict(extra="forbid")
-
     ownership: str  # QCEW own_code: "1" (federal), "2" (state), "3" (local)
     ownership_name: str  # "Federal Government" | "State Government" | "Local Government"
-    annual_avg_employment: ProvenancedValue  # connector (QCEW)
+    # QCEW ``disclosure_code = N``: employment, pay and LQ are withheld by BLS (not zero).
+    suppressed: bool = False
+    annual_avg_employment: ProvenancedValue | None = None  # connector (QCEW); None iff suppressed
     establishments: ProvenancedValue | None = None
     avg_annual_pay: ProvenancedValue | None = None
     avg_weekly_wage: ProvenancedValue | None = None
+    location_quotient: ProvenancedValue | None = None
     # Government ownership carries a location quotient too (concentration vs. the national
     # government-employment share) — a high federal LQ marks a procurement/enclave economy.
-    location_quotient: ProvenancedValue | None = None
 
 
 class IndustryEmployment(BaseModel):

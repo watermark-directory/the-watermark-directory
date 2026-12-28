@@ -14,6 +14,10 @@
 #
 # Source tags: reference = committed GIS reference dataset; connector = a live public-data read;
 # document = transcribed from a corpus instrument; assumption = a stated modeling input.
+# The footprint contract (watermark.hydrology.models.FootprintRecordKind): a documentary
+# record of the holding, validated as DocumentaryFootprint and never run as a model input
+# until a permit or site plan supplies the [open] acreages.
+record_kind: documentary
 site: >-
   700 and 804 North Pratt Street, Village of Ottawa, Putnam County, OH 45875 — inlots 1540 and
   1544, auditor parcels 32-222000.0000 and 32-226000.0000 (PINs 322220000000 / 322260000000).

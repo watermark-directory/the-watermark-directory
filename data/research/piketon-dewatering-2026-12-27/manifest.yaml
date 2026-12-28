@@ -1,0 +1,30 @@
+meta:
+  topic: Piketon Area 7 construction water and Gallia hydraulic heads
+  model: GPT-6
+  generated_at: '2026-12-27T19:03:16Z'
+  method: Preliminary terrain and staging sensitivity, DOE quarter pairs, applicant and staff review
+  provenance:
+    tools_used: [web, curl, python, pdftotext, pymupdf]
+    is_error: false
+  findings: findings.md
+proposals: []
+inputs:
+  application: ../piketon-generation-2026-12-27/manifest.yaml
+  applicant_pages: {narrative: [50], exhibit_I: [1, 2], exhibit_K: [14], staff: [32, 33, 54]}
+  c701_and_wall: ../piketon-x749-overlay-2026-12-27/manifest.yaml
+  registration: ../piketon-well-gis-2026-12-27/findings.md
+  doe_reports: ../piketon-wp-history-2026-12-27/manifest.yaml
+  pages_by_well_year: water-levels.csv
+  missing_table_year: 2014
+  log: https://pegasis.ports.pppo.gov/Documents/WellLogs/WP-01G.pdf
+  log_sha256: 66c5004b81a3cf0589da628c1eb447efc8a833f15d496abe5be30a168c947c91
+  wells_layer: https://pegasis.ports.pppo.gov/server/rest/services/Portal_Content/GIS_Viewer_EXT_Pro/MapServer/5
+terrain:
+  url: 'https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=1824050,361580,1825800,362520&bboxSR=6551&imageSR=6551&size=175,94&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image'
+  sha256: 11caaf9deef5c460ffcad1cdfeb8437034ec131e77266f1e2a79837d28f5c677
+  pixel_centers: 'Upper left (1824055,362515), step (10,-10) US survey feet'
+  elevations: '3DEP meters times 3937/1200. Output grid spacing does not imply native resolution.'
+  selection: 'Inverse C701 registration, rotated PDF x 730–1360 and y 730–940 inclusive. Analyst window only.'
+  scenario: '665 ft minus terrain. Positive fill. Excludes design slopes, stripping and temporary cuts.'
+  cells: 5637
+  native_design_surface: false

@@ -1,0 +1,4018 @@
+meta:
+  subject: Ohio DNR Water Withdrawal Facilities Registration Program — Mahoning County,
+    OH
+  source: Ohio DNR, Division of Water Resources — Water Withdrawal Facilities Registration
+    Program (WWFRP), R.C. 1521.16 (>100,000 gpd registration + annual water-use reports)
+  source_url: https://services5.arcgis.com/ajRlmtxbNBjZggOT/arcgis/rest/services/Water_Withdrawal_Facility/FeatureServer/0
+  county: Mahoning
+  state: OH
+  since_year: 2015
+  facility_count: 28
+  active_count: 13
+  reporting_count: 18
+  use_type_counts:
+    Agriculture: 4
+    Golf Course: 5
+    Hydro Fracturing: 5
+    Industry: 4
+    Misc: 3
+    Public: 7
+  units: annual/monthly withdrawal + return values are million gallons (MG)
+  caveats:
+  - Withdrawal/return amounts are verbatim from the WWFRP annual-total tables; nothing
+    is inferred, normalized, or backfilled — a blank month is null.
+  - Capacities (total_capacity_mgd, *_capacity_mgd) are the REGISTERED capacity, not
+    the reported withdrawal (which lives on the annual series).
+  - Annual series are floored at 2015; the facility registry is kept in full. Older
+    years remain live at the source.
+  - Registration is self-reported; a use type is the registrant's declared primary
+    use. Any IT-load inversion from a withdrawal is [inference], never [verified].
+facilities:
+- registration_number: '00012'
+  name: NEW MIDDLETOWN VILLAGE PWS
+  county: MAHONING
+  primary_use_type: Public
+  status: Inactive
+  total_capacity_mgd: 0.49
+  gw_wells: 4
+  gw_capacity_mgd: 0.49
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050301010602'
+  latitude: 40.9655555
+  longitude: -80.5605555
+  registration_date: '1990-01-01'
+  inactive_date: '2003-02-28'
+  last_annual_report_year: 2002
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '00024'
+  name: MILL CREEK METROPARKS GOLF COURSE
+  county: MAHONING
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 0.72
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 0.72
+  huc12: 050301030803
+  latitude: 41.0363888
+  longitude: -80.6922222
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 12.89
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.32
+      JUN: 2.75
+      JUL: 2.84
+      AUG: 2.67
+      SEP: 2.94
+      OCT: 1.37
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 7.07
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.16
+      JUN: 0.51
+      JUL: 1.26
+      AUG: 2.81
+      SEP: 1.84
+      OCT: 0.47
+      NOV: 0.02
+      DEC: 0.0
+  - year: 2022
+    total_mg: 2.17
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.24
+      MAY: 0.22
+      JUN: 0.41
+      JUL: 0.22
+      AUG: 0.28
+      SEP: 0.56
+      OCT: 0.22
+      NOV: 0.02
+      DEC: 0.0
+  - year: 2021
+    total_mg: 10.54
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.35
+      MAY: 1.41
+      JUN: 1.63
+      JUL: 2.42
+      AUG: 1.79
+      SEP: 1.7
+      OCT: 1.07
+      NOV: 0.17
+      DEC: 0.0
+  - year: 2020
+    total_mg: 12.73
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.74
+      JUN: 2.15
+      JUL: 3.09
+      AUG: 4.17
+      SEP: 2.22
+      OCT: 0.36
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 10.44
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.14
+      JUN: 0.13
+      JUL: 0.89
+      AUG: 5.13
+      SEP: 3.76
+      OCT: 0.39
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 7.2
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.15
+      JUN: 0.27
+      JUL: 2.73
+      AUG: 3.3
+      SEP: 0.54
+      OCT: 0.2
+      NOV: 0.01
+      DEC: 0.0
+  - year: 2017
+    total_mg: 14.27
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.07
+      MAY: 0.18
+      JUN: 1.6
+      JUL: 4.21
+      AUG: 4.55
+      SEP: 3.5
+      OCT: 0.14
+      NOV: 0.02
+      DEC: 0.0
+  - year: 2016
+    total_mg: 16.29
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.07
+      MAY: 1.07
+      JUN: 3.91
+      JUL: 7.11
+      AUG: 2.85
+      SEP: 1.26
+      OCT: 0.02
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 15.29
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.12
+      MAY: 1.95
+      JUN: 0.29
+      JUL: 3.45
+      AUG: 6.23
+      SEP: 3.24
+      OCT: 0.01
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '00220'
+  name: THE LAKE CLUB
+  county: MAHONING
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 0.79
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 0.79
+  huc12: 050301030805
+  latitude: 40.9652777
+  longitude: -80.6263888
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 12.2
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.5
+      JUN: 1.8
+      JUL: 2.8
+      AUG: 2.8
+      SEP: 2.9
+      OCT: 1.4
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 12.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.5
+      JUN: 1.9
+      JUL: 2.6
+      AUG: 3.0
+      SEP: 2.1
+      OCT: 1.4
+      NOV: 0.5
+      DEC: 0.0
+  - year: 2022
+    total_mg: 13.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.5
+      JUN: 2.0
+      JUL: 4.0
+      AUG: 4.0
+      SEP: 2.0
+      OCT: 0.5
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 8.02
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.45
+      JUN: 1.57
+      JUL: 2.0
+      AUG: 2.0
+      SEP: 1.59
+      OCT: 0.41
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 16.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.2
+      MAY: 1.2
+      JUN: 3.2
+      JUL: 4.1
+      AUG: 4.1
+      SEP: 2.9
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 18.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.0
+      JUN: 1.0
+      JUL: 6.0
+      AUG: 5.0
+      SEP: 4.0
+      OCT: 1.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 7.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.5
+      MAY: 1.5
+      JUN: 3.0
+      JUL: 1.0
+      AUG: 1.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 12.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.5
+      MAY: 0.5
+      JUN: 3.0
+      JUL: 4.0
+      AUG: 2.0
+      SEP: 1.0
+      OCT: 1.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 13.5
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.5
+      MAY: 0.5
+      JUN: 3.0
+      JUL: 3.0
+      AUG: 3.0
+      SEP: 3.0
+      OCT: 0.5
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 10.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.0
+      JUN: 0.0
+      JUL: 3.0
+      AUG: 3.0
+      SEP: 2.0
+      OCT: 1.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 00239
+  name: DETWILER FARM-COLUMBIANA
+  county: MAHONING
+  primary_use_type: Agriculture
+  status: Inactive
+  total_capacity_mgd: 0.87
+  gw_wells: 2
+  gw_capacity_mgd: 0.1
+  sw_intakes: 1
+  sw_capacity_mgd: 0.77
+  huc12: '050301010401'
+  latitude: 40.925
+  longitude: -80.7361111
+  registration_date: '1990-01-01'
+  inactive_date: '1999-12-31'
+  last_annual_report_year: 1999
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 00418
+  name: LESS & LESS FARM
+  county: MAHONING
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 0.56
+  gw_wells: 1
+  gw_capacity_mgd: 0.14
+  sw_intakes: 3
+  sw_capacity_mgd: 0.42
+  huc12: '050301010401'
+  latitude: 40.9388888
+  longitude: -80.7708333
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 1.51
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 1.51
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  surface_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 3
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 3
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 3
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 1.42
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 1.42
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 1.98
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 1.98
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 4.32
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 3.75
+      AUG: 0.57
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 3.98
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.64
+      AUG: 3.34
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '00775'
+  name: AOWC PWS-MCKELVEY LAKE
+  county: MAHONING
+  primary_use_type: Public
+  status: Inactive
+  total_capacity_mgd: 4.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 4.0
+  huc12: 050301030807
+  latitude: 41.105484
+  longitude: -80.594905
+  registration_date: '1990-01-01'
+  inactive_date: '2024-01-12'
+  last_annual_report_year: 2023
+  ground_water: []
+  surface_water:
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns:
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: '00776'
+  name: AOWC PWS-BURGESS LAKE
+  county: MAHONING
+  primary_use_type: Public
+  status: Inactive
+  total_capacity_mgd: 4.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 4.0
+  huc12: 050301030806
+  latitude: 41.005259
+  longitude: -80.599802
+  registration_date: '1990-01-01'
+  inactive_date: '2024-01-12'
+  last_annual_report_year: 2023
+  ground_water: []
+  surface_water:
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns:
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 00779
+  name: AOWC PWS-EVANS LAKE
+  county: MAHONING
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 6.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 6.0
+  huc12: 050301030806
+  latitude: 40.981227
+  longitude: -80.619299
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 1933.98
+    count: 1
+    monthly_mg:
+      JAN: 171.69
+      FEB: 159.82
+      MAR: 163.86
+      APR: 153.49
+      MAY: 164.02
+      JUN: 160.21
+      JUL: 165.85
+      AUG: 165.23
+      SEP: 160.91
+      OCT: 157.76
+      NOV: 149.48
+      DEC: 161.66
+  - year: 2023
+    total_mg: 1985.71
+    count: 1
+    monthly_mg:
+      JAN: 165.55
+      FEB: 146.05
+      MAR: 157.16
+      APR: 156.01
+      MAY: 170.96
+      JUN: 169.67
+      JUL: 173.02
+      AUG: 170.28
+      SEP: 169.4
+      OCT: 171.95
+      NOV: 165.11
+      DEC: 170.55
+  - year: 2022
+    total_mg: 1964.31
+    count: 1
+    monthly_mg:
+      JAN: 150.7
+      FEB: 140.35
+      MAR: 144.07
+      APR: 152.22
+      MAY: 176.9
+      JUN: 176.54
+      JUL: 185.05
+      AUG: 180.14
+      SEP: 162.04
+      OCT: 164.01
+      NOV: 161.52
+      DEC: 170.77
+  - year: 2021
+    total_mg: 1725.46
+    count: 1
+    monthly_mg:
+      JAN: 139.63
+      FEB: 130.03
+      MAR: 145.51
+      APR: 135.94
+      MAY: 151.32
+      JUN: 145.92
+      JUL: 149.92
+      AUG: 148.01
+      SEP: 143.69
+      OCT: 148.13
+      NOV: 141.7
+      DEC: 145.66
+  - year: 2020
+    total_mg: 1619.62
+    count: 1
+    monthly_mg:
+      JAN: 131.53
+      FEB: 119.66
+      MAR: 127.3
+      APR: 121.2
+      MAY: 135.58
+      JUN: 141.22
+      JUL: 148.65
+      AUG: 149.06
+      SEP: 139.81
+      OCT: 140.22
+      NOV: 129.61
+      DEC: 135.78
+  - year: 2019
+    total_mg: 1616.15
+    count: 1
+    monthly_mg:
+      JAN: 132.33
+      FEB: 124.59
+      MAR: 130.46
+      APR: 124.83
+      MAY: 132.39
+      JUN: 130.41
+      JUL: 138.19
+      AUG: 145.47
+      SEP: 142.35
+      OCT: 140.47
+      NOV: 134.88
+      DEC: 139.78
+  - year: 2018
+    total_mg: 1613.96
+    count: 1
+    monthly_mg:
+      JAN: 146.13
+      FEB: 120.51
+      MAR: 131.44
+      APR: 126.35
+      MAY: 138.4
+      JUN: 134.2
+      JUL: 143.36
+      AUG: 140.74
+      SEP: 131.83
+      OCT: 137.74
+      NOV: 130.51
+      DEC: 132.75
+  - year: 2017
+    total_mg: 1488.99
+    count: 1
+    monthly_mg:
+      JAN: 123.81
+      FEB: 110.39
+      MAR: 119.08
+      APR: 115.55
+      MAY: 123.6
+      JUN: 128.25
+      JUL: 131.11
+      AUG: 131.36
+      SEP: 129.89
+      OCT: 127.15
+      NOV: 120.75
+      DEC: 128.05
+  - year: 2016
+    total_mg: 1508.64
+    count: 1
+    monthly_mg:
+      JAN: 132.94
+      FEB: 120.76
+      MAR: 122.19
+      APR: 115.44
+      MAY: 126.46
+      JUN: 132.9
+      JUL: 143.54
+      AUG: 131.81
+      SEP: 123.25
+      OCT: 120.72
+      NOV: 114.91
+      DEC: 123.72
+  - year: 2015
+    total_mg: 1570.48
+    count: 1
+    monthly_mg:
+      JAN: 135.45
+      FEB: 128.39
+      MAR: 142.07
+      APR: 124.22
+      MAY: 137.68
+      JUN: 123.97
+      JUL: 132.58
+      AUG: 142.23
+      SEP: 132.81
+      OCT: 126.86
+      NOV: 119.63
+      DEC: 124.59
+  returns:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 00780
+  name: AOWC PWS-HAMILTON LAKE
+  county: MAHONING
+  primary_use_type: Industry
+  status: Inactive
+  total_capacity_mgd: 10.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 10.0
+  huc12: 050301030806
+  latitude: 41.037438
+  longitude: -80.591973
+  registration_date: '1990-01-01'
+  inactive_date: '2024-01-12'
+  last_annual_report_year: 2023
+  ground_water: []
+  surface_water:
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 84.1
+    count: 1
+    monthly_mg:
+      JAN: 23.7
+      FEB: 22.6
+      MAR: 24.0
+      APR: 12.3
+      MAY: 1.5
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 252.42
+    count: 1
+    monthly_mg:
+      JAN: 20.55
+      FEB: 22.42
+      MAR: 24.2
+      APR: 22.7
+      MAY: 21.85
+      JUN: 19.9
+      JUL: 20.2
+      AUG: 20.1
+      SEP: 19.7
+      OCT: 20.1
+      NOV: 19.7
+      DEC: 21.0
+  - year: 2020
+    total_mg: 326.61
+    count: 1
+    monthly_mg:
+      JAN: 35.0
+      FEB: 34.43
+      MAR: 33.97
+      APR: 28.84
+      MAY: 29.95
+      JUN: 28.56
+      JUL: 27.16
+      AUG: 27.2
+      SEP: 23.3
+      OCT: 19.4
+      NOV: 18.1
+      DEC: 20.7
+  - year: 2019
+    total_mg: 373.7
+    count: 1
+    monthly_mg:
+      JAN: 35.9
+      FEB: 5.0
+      MAR: 36.8
+      APR: 33.9
+      MAY: 33.7
+      JUN: 30.9
+      JUL: 31.5
+      AUG: 31.8
+      SEP: 31.2
+      OCT: 33.6
+      NOV: 34.5
+      DEC: 34.9
+  - year: 2018
+    total_mg: 388.9
+    count: 1
+    monthly_mg:
+      JAN: 39.6
+      FEB: 33.6
+      MAR: 34.8
+      APR: 32.7
+      MAY: 33.9
+      JUN: 28.4
+      JUL: 31.2
+      AUG: 29.7
+      SEP: 27.7
+      OCT: 29.1
+      NOV: 33.1
+      DEC: 35.1
+  - year: 2017
+    total_mg: 417.3
+    count: 1
+    monthly_mg:
+      JAN: 40.8
+      FEB: 36.7
+      MAR: 39.6
+      APR: 36.0
+      MAY: 37.2
+      JUN: 31.2
+      JUL: 32.5
+      AUG: 30.6
+      SEP: 30.6
+      OCT: 28.5
+      NOV: 34.6
+      DEC: 39.0
+  - year: 2016
+    total_mg: 425.35
+    count: 1
+    monthly_mg:
+      JAN: 40.15
+      FEB: 38.0
+      MAR: 38.8
+      APR: 33.3
+      MAY: 35.8
+      JUN: 34.7
+      JUL: 34.0
+      AUG: 33.4
+      SEP: 31.8
+      OCT: 33.7
+      NOV: 33.0
+      DEC: 38.7
+  - year: 2015
+    total_mg: 413.6
+    count: 1
+    monthly_mg:
+      JAN: 41.0
+      FEB: 34.8
+      MAR: 39.6
+      APR: 34.9
+      MAY: 33.6
+      JUN: 31.4
+      JUL: 31.4
+      AUG: 33.4
+      SEP: 32.2
+      OCT: 32.2
+      NOV: 32.7
+      DEC: 36.4
+  returns:
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 00963
+  name: GASPER GARDENS
+  county: MAHONING
+  primary_use_type: Agriculture
+  status: Active
+  total_capacity_mgd: 1.0
+  gw_wells: 1
+  gw_capacity_mgd: null
+  sw_intakes: 2
+  sw_capacity_mgd: 1.0
+  huc12: '050301010401'
+  latitude: 40.9458333
+  longitude: -80.7611111
+  registration_date: '1990-01-01'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 16.1
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.88
+      JUN: 5.0
+      JUL: 4.9
+      AUG: 4.1
+      SEP: 1.22
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 15.16
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 4.32
+      JUL: 4.12
+      AUG: 3.72
+      SEP: 3.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 12.09
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.0
+      JUN: 5.0
+      JUL: 5.0
+      AUG: 0.09
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 10.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 2.7
+      JUL: 4.2
+      AUG: 4.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 6.8
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 3.9
+      SEP: 2.9
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 14.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 4.3
+      JUL: 4.3
+      AUG: 4.1
+      SEP: 2.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 16.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 4.0
+      JUL: 4.3
+      AUG: 4.3
+      SEP: 4.3
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 5.04
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.72
+      JUN: 1.44
+      JUL: 1.44
+      AUG: 0.72
+      SEP: 0.72
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 12.86
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 4.22
+      AUG: 4.32
+      SEP: 4.32
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  surface_water:
+  - year: 2024
+    total_mg: 0.25
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.05
+      JUN: 0.05
+      JUL: 0.05
+      AUG: 0.05
+      SEP: 0.05
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 15.64
+    count: 2
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 4.0
+      AUG: 4.12
+      SEP: 3.72
+      OCT: 3.8
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 5.01
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 3.01
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 2.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 5.04
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.72
+      JUN: 1.44
+      JUL: 1.44
+      AUG: 0.72
+      SEP: 0.72
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 1.67
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.97
+      AUG: 0.4
+      SEP: 0.3
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 00993
+  name: LTV STEEL-CAMPBELL WORKS
+  county: MAHONING
+  primary_use_type: Industry
+  status: Inactive
+  total_capacity_mgd: 15.8
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 15.8
+  huc12: 050301030807
+  latitude: 41.0638888
+  longitude: -80.5972222
+  registration_date: '1990-01-01'
+  inactive_date: '2006-08-07'
+  last_annual_report_year: 2005
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '01042'
+  name: OTC-MAHONING VALLEY/GLACIAL HILLS SERVICE AREA
+  county: MAHONING
+  primary_use_type: Public
+  status: Inactive
+  total_capacity_mgd: 0.57
+  gw_wells: 2
+  gw_capacity_mgd: 0.57
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050301010603'
+  latitude: 40.93881
+  longitude: -80.587829
+  registration_date: '1990-01-01'
+  inactive_date: '1998-01-01'
+  last_annual_report_year: 1998
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: 01080
+  name: THOMPSON BROTHERS MINING-TIPPLE
+  county: MAHONING
+  primary_use_type: Industry
+  status: Inactive
+  total_capacity_mgd: 0.15
+  gw_wells: 2
+  gw_capacity_mgd: 0.15
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050301010603'
+  latitude: 40.9125
+  longitude: -80.5888888
+  registration_date: '1990-01-01'
+  inactive_date: '2018-12-30'
+  last_annual_report_year: 2019
+  ground_water:
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  surface_water: []
+  returns: []
+- registration_number: '01247'
+  name: FLYING B GOLF COURSE
+  county: MAHONING
+  primary_use_type: Golf Course
+  status: Inactive
+  total_capacity_mgd: 1.28
+  gw_wells: 2
+  gw_capacity_mgd: 0.13
+  sw_intakes: 1
+  sw_capacity_mgd: 1.15
+  huc12: '050301010402'
+  latitude: 40.9555555
+  longitude: -80.8972222
+  registration_date: '1991-01-24'
+  inactive_date: '2003-07-07'
+  last_annual_report_year: 2002
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '01273'
+  name: GREEN VALLEY TURF FARM
+  county: MAHONING
+  primary_use_type: Agriculture
+  status: Inactive
+  total_capacity_mgd: 0.51
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 3
+  sw_capacity_mgd: 0.51
+  huc12: 050301030801
+  latitude: 40.9916666
+  longitude: -80.6916666
+  registration_date: '1991-02-06'
+  inactive_date: '2006-06-23'
+  last_annual_report_year: 2005
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '01326'
+  name: LANTERMAN'S MILL
+  county: MAHONING
+  primary_use_type: Misc
+  status: Active
+  total_capacity_mgd: 0.25
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 0.25
+  huc12: 050301030803
+  latitude: 41.0666666
+  longitude: -80.6819444
+  registration_date: '1991-05-14'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 15.96
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.9
+      JUN: 2.6
+      JUL: 2.8
+      AUG: 2.1
+      SEP: 2.4
+      OCT: 2.8
+      NOV: 0.22
+      DEC: 0.14
+  - year: 2023
+    total_mg: 15.1
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.1
+      JUN: 2.8
+      JUL: 2.5
+      AUG: 2.3
+      SEP: 2.6
+      OCT: 2.8
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 21.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 1.1
+      APR: 1.1
+      MAY: 2.9
+      JUN: 2.8
+      JUL: 2.8
+      AUG: 2.9
+      SEP: 2.7
+      OCT: 2.9
+      NOV: 1.4
+      DEC: 1.1
+  - year: 2021
+    total_mg: 18.4
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.9
+      JUN: 2.8
+      JUL: 2.8
+      AUG: 2.9
+      SEP: 2.7
+      OCT: 2.9
+      NOV: 1.4
+      DEC: 0.0
+  - year: 2020
+    total_mg: 2.5
+    count: 1
+    monthly_mg:
+      JAN: 1.1
+      FEB: 0.0
+      MAR: 1.4
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 23.3
+    count: 1
+    monthly_mg:
+      JAN: 1.1
+      FEB: 0.0
+      MAR: 1.3
+      APR: 1.4
+      MAY: 2.9
+      JUN: 2.8
+      JUL: 2.8
+      AUG: 2.9
+      SEP: 2.7
+      OCT: 2.9
+      NOV: 1.4
+      DEC: 1.1
+  - year: 2018
+    total_mg: 3.5
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.12
+      MAY: 0.48
+      JUN: 0.11
+      JUL: 0.57
+      AUG: 0.59
+      SEP: 0.57
+      OCT: 0.57
+      NOV: 0.29
+      DEC: 0.2
+  - year: 2017
+    total_mg: 1.36
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.09
+      APR: 0.0
+      MAY: 0.35
+      JUN: 0.33
+      JUL: 0.26
+      AUG: 0.0
+      SEP: 0.11
+      OCT: 0.22
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 2.95
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.22
+      APR: 0.39
+      MAY: 0.57
+      JUN: 0.55
+      JUL: 0.59
+      AUG: 0.52
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.11
+      DEC: 0.0
+  - year: 2015
+    total_mg: 2.14
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.16
+      MAY: 0.51
+      JUN: 0.46
+      JUL: 0.59
+      AUG: 0.42
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns:
+  - year: 2024
+    total_mg: 15.96
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.9
+      JUN: 2.6
+      JUL: 2.8
+      AUG: 2.1
+      SEP: 2.4
+      OCT: 2.8
+      NOV: 0.22
+      DEC: 0.14
+  - year: 2023
+    total_mg: 15.1
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.1
+      JUN: 2.8
+      JUL: 2.5
+      AUG: 2.3
+      SEP: 2.6
+      OCT: 2.8
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 21.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 1.1
+      APR: 1.1
+      MAY: 2.9
+      JUN: 2.8
+      JUL: 2.8
+      AUG: 2.9
+      SEP: 2.7
+      OCT: 2.9
+      NOV: 1.4
+      DEC: 1.1
+  - year: 2021
+    total_mg: 18.4
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.9
+      JUN: 2.8
+      JUL: 2.8
+      AUG: 2.9
+      SEP: 2.7
+      OCT: 2.9
+      NOV: 1.4
+      DEC: 0.0
+  - year: 2020
+    total_mg: 2.5
+    count: 1
+    monthly_mg:
+      JAN: 1.1
+      FEB: 0.0
+      MAR: 1.4
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 23.3
+    count: 1
+    monthly_mg:
+      JAN: 1.1
+      FEB: 0.0
+      MAR: 1.3
+      APR: 1.4
+      MAY: 2.9
+      JUN: 2.8
+      JUL: 2.8
+      AUG: 2.9
+      SEP: 2.7
+      OCT: 2.9
+      NOV: 1.4
+      DEC: 1.1
+  - year: 2018
+    total_mg: 3.5
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.12
+      MAY: 0.48
+      JUN: 0.11
+      JUL: 0.57
+      AUG: 0.59
+      SEP: 0.57
+      OCT: 0.57
+      NOV: 0.29
+      DEC: 0.2
+  - year: 2017
+    total_mg: 1.36
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.09
+      APR: 0.0
+      MAY: 0.35
+      JUN: 0.33
+      JUL: 0.26
+      AUG: 0.0
+      SEP: 0.11
+      OCT: 0.22
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 2.14
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.16
+      MAY: 0.51
+      JUN: 0.46
+      JUL: 0.59
+      AUG: 0.42
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 01380
+  name: MAHONING COUNTY PWS-CRAIG BEACH
+  county: MAHONING
+  primary_use_type: Public
+  status: Inactive
+  total_capacity_mgd: 0.27
+  gw_wells: 4
+  gw_capacity_mgd: 0.27
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050301030306'
+  latitude: 41.1152777
+  longitude: -80.9833333
+  registration_date: '1991-06-20'
+  inactive_date: '2007-07-23'
+  last_annual_report_year: 2006
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '01702'
+  name: MVSD PWS-BERLIN
+  county: MAHONING
+  primary_use_type: Public
+  status: Active
+  total_capacity_mgd: 30.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 30.0
+  huc12: '050301030204'
+  latitude: 41.045695
+  longitude: -81.00194
+  registration_date: '1992-11-16'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 0.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.7
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.68
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.68
+  - year: 2022
+    total_mg: 0.5
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.5
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.05
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.05
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.47
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.47
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.4
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.4
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: null
+    count: 1
+    monthly_mg:
+      JAN: null
+      FEB: null
+      MAR: null
+      APR: null
+      MAY: null
+      JUN: null
+      JUL: null
+      AUG: null
+      SEP: null
+      OCT: null
+      NOV: null
+      DEC: null
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: '01735'
+  name: TIPPECANOE COUNTRY CLUB
+  county: MAHONING
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 1.51
+  gw_wells: 1
+  gw_capacity_mgd: 0.43
+  sw_intakes: 1
+  sw_capacity_mgd: 1.08
+  huc12: 050301030803
+  latitude: 41.0333333
+  longitude: -80.7125
+  registration_date: '1993-02-08'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water:
+  - year: 2024
+    total_mg: 8.2
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.0
+      MAY: 1.2
+      JUN: 1.2
+      JUL: 1.2
+      AUG: 1.2
+      SEP: 1.2
+      OCT: 1.2
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 3.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.5
+      MAY: 1.1
+      JUN: 1.1
+      JUL: 0.5
+      AUG: 0.5
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 11.4
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.4
+      MAY: 1.4
+      JUN: 1.4
+      JUL: 2.4
+      AUG: 1.4
+      SEP: 1.4
+      OCT: 1.4
+      NOV: 0.6
+      DEC: 0.0
+  - year: 2021
+    total_mg: 8.67
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.03
+      APR: 0.56
+      MAY: 1.45
+      JUN: 1.96
+      JUL: 1.51
+      AUG: 1.22
+      SEP: 1.7
+      OCT: 0.24
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 13.12
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.12
+      MAY: 0.29
+      JUN: 2.8
+      JUL: 4.79
+      AUG: 3.74
+      SEP: 1.14
+      OCT: 0.24
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 14.4
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 2.4
+      JUN: 2.4
+      JUL: 2.4
+      AUG: 2.4
+      SEP: 2.4
+      OCT: 2.4
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 13.3
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.9
+      MAY: 1.9
+      JUN: 1.9
+      JUL: 1.9
+      AUG: 1.9
+      SEP: 1.9
+      OCT: 1.9
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 20.3
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 2.9
+      MAY: 2.9
+      JUN: 2.9
+      JUL: 2.9
+      AUG: 2.9
+      SEP: 2.9
+      OCT: 2.9
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 18.9
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 2.7
+      MAY: 2.7
+      JUN: 2.7
+      JUL: 2.7
+      AUG: 2.7
+      SEP: 2.7
+      OCT: 2.7
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 19.6
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 2.8
+      MAY: 2.8
+      JUN: 2.8
+      JUL: 2.8
+      AUG: 2.8
+      SEP: 2.8
+      OCT: 2.8
+      NOV: 0.0
+      DEC: 0.0
+  surface_water:
+  - year: 2024
+    total_mg: 14.2
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.0
+      MAY: 2.2
+      JUN: 2.2
+      JUL: 2.2
+      AUG: 2.2
+      SEP: 2.2
+      OCT: 2.2
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 12.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.6
+      MAY: 2.2
+      JUN: 3.1
+      JUL: 3.1
+      AUG: 1.5
+      SEP: 0.75
+      OCT: 0.75
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 8.3
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.1
+      MAY: 1.1
+      JUN: 1.1
+      JUL: 1.1
+      AUG: 1.1
+      SEP: 1.1
+      OCT: 1.3
+      NOV: 0.4
+      DEC: 0.0
+  - year: 2021
+    total_mg: 5.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.0
+      JUN: 1.0
+      JUL: 1.0
+      AUG: 1.0
+      SEP: 1.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 10.5
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.5
+      MAY: 1.5
+      JUN: 1.5
+      JUL: 1.5
+      AUG: 1.5
+      SEP: 1.5
+      OCT: 1.5
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 7.8
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 1.3
+      JUN: 1.3
+      JUL: 1.3
+      AUG: 1.3
+      SEP: 1.3
+      OCT: 1.3
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 9.8
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.4
+      MAY: 1.4
+      JUN: 1.4
+      JUL: 1.4
+      AUG: 1.4
+      SEP: 1.4
+      OCT: 1.4
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 14.7
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 2.1
+      MAY: 2.1
+      JUN: 2.1
+      JUL: 2.1
+      AUG: 2.1
+      SEP: 2.1
+      OCT: 2.1
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 13.3
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 1.9
+      MAY: 1.9
+      JUN: 1.9
+      JUL: 1.9
+      AUG: 1.9
+      SEP: 1.9
+      OCT: 1.9
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 14.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 2.0
+      MAY: 2.0
+      JUN: 2.0
+      JUL: 2.0
+      AUG: 2.0
+      SEP: 2.0
+      OCT: 2.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: 02197
+  name: YOUNGSTOWN ENERGY
+  county: MAHONING
+  primary_use_type: Industry
+  status: Inactive
+  total_capacity_mgd: 1.1
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 1.1
+  huc12: '050301030705'
+  latitude: 41.124125
+  longitude: -80.685904
+  registration_date: '2007-10-11'
+  inactive_date: '2022-01-25'
+  last_annual_report_year: 2021
+  ground_water: []
+  surface_water:
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '02316'
+  name: YOCHMAN SAND AND GRAVEL CO
+  county: MAHONING
+  primary_use_type: Hydro Fracturing
+  status: Active
+  total_capacity_mgd: 2.52
+  gw_wells: 1
+  gw_capacity_mgd: 1.26
+  sw_intakes: 1
+  sw_capacity_mgd: 1.26
+  huc12: '050301030601'
+  latitude: 41.093526
+  longitude: -80.925947
+  registration_date: '2011-07-11'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '02462'
+  name: HILCORP ENERGY - CARBON LIMESTONE LANDFILL
+  county: MAHONING
+  primary_use_type: Hydro Fracturing
+  status: Active
+  total_capacity_mgd: 4.0
+  gw_wells: 1
+  gw_capacity_mgd: 2.0
+  sw_intakes: 1
+  sw_capacity_mgd: 2.0
+  huc12: 050301030808
+  latitude: 40.984726
+  longitude: -80.528343
+  registration_date: '2012-11-27'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '02542'
+  name: CITY STONE-THE PIT
+  county: MAHONING
+  primary_use_type: Misc
+  status: Active
+  total_capacity_mgd: 1.7
+  gw_wells: 1
+  gw_capacity_mgd: 1.2
+  sw_intakes: 1
+  sw_capacity_mgd: 0.5
+  huc12: '050301030306'
+  latitude: 41.122559
+  longitude: -80.954639
+  registration_date: '2013-03-11'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water:
+  - year: 2024
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2023
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2022
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '02653'
+  name: PIONEER WATER SERV. - MYERS
+  county: MAHONING
+  primary_use_type: Hydro Fracturing
+  status: Inactive
+  total_capacity_mgd: 1.99
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 1.99
+  huc12: '050301010602'
+  latitude: 40.939781
+  longitude: -80.554058
+  registration_date: '2013-08-01'
+  inactive_date: '2025-10-17'
+  last_annual_report_year: 2016
+  ground_water: []
+  surface_water:
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '02674'
+  name: ODYSSEY ENV SERV-653 JONES STREET
+  county: MAHONING
+  primary_use_type: Hydro Fracturing
+  status: Inactive
+  total_capacity_mgd: 0.1
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 0.1
+  huc12: 050301030807
+  latitude: 41.083097
+  longitude: -80.637035
+  registration_date: '2013-09-24'
+  inactive_date: '2019-12-31'
+  last_annual_report_year: 2019
+  ground_water: []
+  surface_water:
+  - year: 2019
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2018
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2017
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2016
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2015
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  returns: []
+- registration_number: '03312'
+  name: KELLEY DEWATERING - YOUNGSTOWN SEWER REPAIR
+  county: MAHONING
+  primary_use_type: Misc
+  status: Inactive
+  total_capacity_mgd: 0.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: 050301030807
+  latitude: 41.095121
+  longitude: -80.639576
+  registration_date: '2019-03-20'
+  inactive_date: '2019-04-23'
+  last_annual_report_year: 2021
+  ground_water: []
+  surface_water: []
+  returns:
+  - year: 2021
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+  - year: 2020
+    total_mg: 0.0
+    count: 1
+    monthly_mg:
+      JAN: 0.0
+      FEB: 0.0
+      MAR: 0.0
+      APR: 0.0
+      MAY: 0.0
+      JUN: 0.0
+      JUL: 0.0
+      AUG: 0.0
+      SEP: 0.0
+      OCT: 0.0
+      NOV: 0.0
+      DEC: 0.0
+- registration_number: 03648
+  name: EOG Resources - Meander Creek (WS-MH-65)
+  county: MAHONING
+  primary_use_type: Hydro Fracturing
+  status: Active
+  total_capacity_mgd: 2.0
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 2.0
+  huc12: '050301030702'
+  latitude: 41.025511
+  longitude: -80.839693
+  registration_date: '2025-05-02'
+  inactive_date: null
+  last_annual_report_year: 2025
+  ground_water: []
+  surface_water: []
+  returns: []
+- registration_number: '03730'
+  name: Lake Milton Golf Club
+  county: MAHONING
+  primary_use_type: Golf Course
+  status: Active
+  total_capacity_mgd: 0.38
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 2
+  sw_capacity_mgd: 0.38
+  huc12: '050301030306'
+  latitude: 41.082014
+  longitude: -80.974667
+  registration_date: '2026-05-18'
+  inactive_date: null
+  last_annual_report_year: null
+  ground_water: []
+  surface_water: []
+  returns: []

@@ -91,6 +91,10 @@ export interface TimelineEntry {
   detail?: string | null;
   source: string;
   also_sources: string[];
+  /** The catalogued source document the primary extraction was read from (a `data/documents`
+   * rel) — the same join as `RecordItem.source_doc_rel`. `citation.page`/`pages` locate the
+   * read within it. Null where the event's genre carries no envelope or the file is uncatalogued. */
+  source_doc_rel?: string | null;
   citation?: Citation | null;
 }
 
@@ -204,6 +208,17 @@ export interface MeetingItem {
   citation: Citation;
 }
 
+/** One half of a source document and its redacted public copy (`data/site/redactions.yaml`). */
+export interface DocumentRedaction {
+  /** Which half this document is. An `original` is never published. */
+  role: "original" | "copy";
+  /** The other half's rel. */
+  counterpart: string;
+  /** What was blacked out, by kind. */
+  removed: string;
+  reason: string;
+}
+
 export interface DocumentEntry {
   rel: string;
   name: string;
@@ -216,6 +231,8 @@ export interface DocumentEntry {
   published: boolean;
   available: boolean;
   download_url?: string | null;
+  /** Set on both halves of a redacted pair (2.28.0). */
+  redaction?: DocumentRedaction | null;
 }
 
 export interface DocumentCollectionItem {
@@ -681,6 +698,217 @@ export interface DewateringReport {
   caveats: string[];
 }
 
+// --- the reservoir-drawdown budget (`water-budget` feed, contract 2.13.0, #1363) ---------------
+// The OPERATING water constraint for a site supplied from off-stream storage: the campus's
+// makeup draws down shared reservoirs, so the binding screen is drawdown, not the instantaneous
+// river depletion `hydrology-scenarios` bounds (`watermark.hydrology.supply`).
+
+/** One upground reservoir (`watermark.hydrology.model.Reservoir`). */
+export interface SupplyReservoir {
+  id: string;
+  name: string;
+  built?: number | null;
+  capacity_mg: number;
+  surface_area_acres?: number | null;
+  source_river: string;
+  citation?: string | null;
+}
+
+/** Storage grouped by the river that refills it (`RiverStorage`). */
+export interface RiverStorage {
+  river: string;
+  capacity_mg: number;
+  share_pct: number;
+  /** Reservoir ids — resolve names through `supply.reservoirs`. */
+  reservoirs: string[];
+  pump_stations?: number | null;
+  /** The USGS gauge on the refill river. */
+  gage?: string | null;
+}
+
+/** The modelled drawdown budget (`WaterBudget`) — an `[inference]` on `[reference]` storage. */
+export interface WaterBudget {
+  tier: string;
+  scenario: string;
+  total_storage_mg: number;
+  municipal_production: ProvenancedValue;
+  campus_makeup: ProvenancedValue;
+  campus_consumptive: ProvenancedValue;
+  gross_production_mgd: number;
+  campus_share_pct: number;
+  drought_reserve_days_baseline: number;
+  drought_reserve_days_buildout: number;
+  drought_reserve_lost_days: number;
+  annual_refill_burden_mg: number;
+  plant_headroom_mgd?: number | null;
+  warnings: string[];
+}
+
+/** One demand scenario run through the gauge record (`RefillScenario`). */
+export interface RefillScenario {
+  label: string;
+  demand_mgd: number;
+  required_storage_mg: number;
+  pct_of_capacity: number;
+  worst_spell_start?: string | null;
+  worst_spell_days?: number | null;
+  survives: boolean;
+}
+
+/** The refill-adequacy screen over the aligned gauge record (`RefillAdequacy`). The per-river
+ *  flow statistics and the evaporation sink ride in the feed too; only what a page reads is typed. */
+export interface RefillAdequacy {
+  period_start: string;
+  period_end: string;
+  aligned_days?: number | null;
+  storage_capacity_mg: number;
+  annual_supply_multiple?: number | null;
+  scenarios: RefillScenario[];
+}
+
+/** The `water-budget` object feed (`SupplyBudgetProfile`). */
+export interface WaterBudgetFeed {
+  site: string;
+  supply: {
+    site?: string | null;
+    reservoirs: SupplyReservoir[];
+    plant_capacity: ProvenancedValue;
+    current_production: ProvenancedValue;
+    sources: string[];
+    caveats: string[];
+  };
+  total_storage_mg: number;
+  storage_by_river: RiverStorage[];
+  budget: WaterBudget;
+  refill?: RefillAdequacy | null;
+}
+
+// --- the campus floodplain finding (`campus-floodzone` feed, contract 2.16.0, #2373) ------------
+
+/** The `campus-floodzone` object feed (`CampusFloodzoneFeed`): the FEMA Special Flood Hazard
+ *  Area zones that intersect the recorded campus PARCELS, and those within `nearby_buffer_m` of
+ *  them — a parcel intersection, never a building-footprint one. `source_path` is the committed
+ *  file the finding was read from. */
+export interface CampusFloodzoneFeed {
+  footprint: string;
+  in_parcels_zones: string[];
+  nearby_buffer_m: number;
+  nearby_zones: string[];
+  firm: string;
+  citation: string;
+  source_path: string;
+}
+
+// --- the State's incentive registers (`local-incentives` feed, contract 2.20.0) -----------------
+
+/** One tax figure on an annual report, as the local government filed it. `column` is the source's
+ *  own field name (it does not define `cy` or `ytd`); a null amount is a blank, never a zero. */
+export interface FiledTaxFigure {
+  property: "real" | "personal";
+  measure: "paid" | "forgone";
+  column: "cy" | "ytd" | "previous year" | "total";
+  amount_usd: number | null;
+}
+
+/** What Ohio's CRA / enterprise zone / TIF registers say about one of the site's own incentive
+ *  instruments (`LocalIncentiveItem`). `status` is a reviewed judgement; `not_found` is a fact
+ *  about the register on `register_data_date`, not evidence that nothing was filed. */
+export interface LocalIncentiveItem {
+  instrument: string;
+  register?: "cra" | "ez" | "tif" | null;
+  status: "matched" | "not_found" | "not_expected" | "outside_register";
+  matched_on?: string | null;
+  /** What a `not_found` rests on (contract 2.21.0); null on every other status. The area number
+   *  was looked up statewide, the text in the register's name column, statewide or, on a `county`
+   *  scope, in `search_county` alone. */
+  search_area?: string | null;
+  search_text?: string[] | null;
+  search_scope?: "statewide" | "county" | null;
+  search_county?: string | null;
+  /** The latest date on any row the register holds for `search_county`. */
+  county_newest_date?: string | null;
+  /** The adoption date the site's own register gives the instrument. */
+  instrument_adopted?: string | null;
+  register_data_date?: string | null;
+  listed_name?: string | null;
+  agreement_number?: string | null;
+  listed_date?: string | null;
+  rate_pct?: number | null;
+  term_years?: number | null;
+  /** The first tax year the site's own instrument states for its exemption; null if none does. */
+  exemption_first_tax_year?: number | null;
+  exemption_first_tax_year_cite?: string | null;
+  reports: { report_year: number | null; figures: FiledTaxFigure[] }[];
+  source_url?: string | null;
+  citation: Citation;
+}
+
+// --- the commitments ledger (`commitments` feed, contract 2.26.0, #2421) ------------------------
+
+/** The standing of a promise or of a later record, as the ledger tags it. */
+export type CommitmentEvidence = "verified" | "reference" | "inference" | "open";
+
+/** How a promise stands against the later records joined to it. `matched` means the same
+ *  measure, place and period; `inference` that a later record bears on it and one of the three
+ *  does not match; `open` that no later record is held. None of the three is a verdict. */
+export type CommitmentStanding = "matched" | "inference" | "open";
+
+/** One later record joined to a promise. `quantity` is a number the source prints and `value` a
+ *  reading that is not a number. A record with neither prints no figure, and a reader supplies
+ *  none. */
+export interface CommitmentRecord {
+  id: string;
+  what: string;
+  quantity?: number | null;
+  value?: string | null;
+  unit?: string | null;
+  period: string;
+  evidence: CommitmentEvidence;
+  source: string;
+  page?: string | null;
+  vintage: string;
+  note?: string | null;
+}
+
+/** One promise from a site's commitments ledger (`CommitmentItem`). A `commitment` is a term
+ *  read on an instrument's page; a `claim` is a party's own account. `instrument_held` is what
+ *  the record holds of that instrument, and travels with every row read from it. */
+export interface CommitmentItem {
+  id: string;
+  kind: "commitment" | "claim";
+  party: string;
+  owed_to?: string | null;
+  promise: string;
+  quantity?: number | null;
+  unit: string;
+  place: string;
+  period: {
+    text: string;
+    due?: string | null;
+    start?: string | null;
+    end?: string | null;
+    recurs: "once" | "annual";
+  };
+  evidence: CommitmentEvidence;
+  instrument: string;
+  instrument_kind?: string | null;
+  instrument_held?: string | null;
+  instrument_held_note?: string | null;
+  source: string;
+  page?: string | null;
+  standing: CommitmentStanding;
+  /** Null on an `open` row; stated on every row that joins a record. */
+  unit_matches?: boolean | null;
+  geography_matches?: boolean | null;
+  period_matches?: boolean | null;
+  basis: string;
+  holder?: string | null;
+  records: CommitmentRecord[];
+  note?: string | null;
+  as_of: string;
+  ledger: string;
+}
+
 // --- the thermal / CWA §316(a) screen (`thermal` feed, contract 1.41.0) ------------------------
 // The third cooling axis: the platform publishes cooling VOLUME (`hydrology-scenarios`) and
 // discharge CHEMISTRY (the toxics screen); these carry the discharge's HEAT
@@ -832,7 +1060,7 @@ export interface ThermalDischargeScreen {
   scenarios: ThermalScenario[]; // modelled rows only
   dmr?: ThermalDmrObservation | null;
   calibration?: ThermalCalibration | null; // modelled rows only
-  blowdown_exempt?: boolean | null; // null = not a closed-cycle case
+  blowdown_exempt?: boolean | null; // null = not a closed-cycle case, or undetermined (note says which)
   blowdown_exempt_note?: string | null;
   flag: ThermalFlag;
   detail: string;
@@ -920,6 +1148,9 @@ export interface RseiFacility {
   city?: string | null;
   pounds?: number | null;
   score?: number | null;
+  /** True when EPA's UNROUNDED modeled total is positive. `score` is rounded to 0.1, so a
+   *  modeled facility can show 0.0 — read "was it modeled?" from this, never `score > 0`. */
+  scored?: boolean;
   [k: string]: unknown;
 }
 
@@ -1165,7 +1396,12 @@ export interface LeiInventory {
 export interface EconSector {
   naics: string;
   sector_name: string;
-  annual_avg_employment: ProvenancedValue;
+  /** QCEW `disclosure_code = N` (contract 2.10.0): BLS withheld employment, pay and the LQ to
+   *  protect an employer. Those figures are then absent — render "not disclosed", never 0.
+   *  Absent on a pre-2.10 bundle (read as `false`). */
+  suppressed?: boolean;
+  /** Null exactly when `suppressed`. */
+  annual_avg_employment?: ProvenancedValue | null;
   establishments?: ProvenancedValue | null;
   avg_annual_pay?: ProvenancedValue | null; // QCEW average annual pay per covered job (USD/year)
   avg_weekly_wage?: ProvenancedValue | null; // QCEW average weekly wage (USD/week)
@@ -1177,7 +1413,8 @@ export interface EconSector {
 export interface EconOwnership {
   ownership: string; // QCEW own_code: "1" (federal), "2" (state), "3" (local)
   ownership_name: string; // "Federal Government" | "State Government" | "Local Government"
-  annual_avg_employment: ProvenancedValue;
+  suppressed?: boolean; // as on `EconSector`: employment / pay / LQ withheld by BLS
+  annual_avg_employment?: ProvenancedValue | null; // null exactly when `suppressed`
   establishments?: ProvenancedValue | null;
   avg_annual_pay?: ProvenancedValue | null;
   avg_weekly_wage?: ProvenancedValue | null;
@@ -1461,6 +1698,9 @@ export interface ServingUtility {
   rto: CitedFact;
   retail_regulator: CitedFact;
   note?: string;
+  /** True when `utility` is the county's EIA-861 BENCHMARK utility, not the campus's own retail
+   *  utility — every share struck against it is a share of the benchmark. Absent ⇒ false. */
+  county_benchmark?: boolean;
 }
 
 /**
@@ -1512,9 +1752,20 @@ export interface NodeToxics {
   top_emitter?: string | null;
   vintage_last_year?: number | null;
 }
-/** A disclosed facility's real-world lifecycle stage (`bosc.sites.FacilityLifecycle`, #1628) — the
- *  four-stage clock the facility-status rail walks. Read off the bundle, not a hardcoded dict. */
-export type FacilityStatus = "investigation" | "confirmed" | "construction" | "live";
+/** A disclosed facility's real-world lifecycle stage (`watermark.sites.FacilityLifecycle`, #1628,
+ *  extended in #2418). The first five are the progress line the status rail walks; `live` is in
+ *  service in whole or in part, `operating` is the disclosed build complete and in service. The
+ *  last three are ENDED stages: the project stopped, and the stage says how. Read off the bundle,
+ *  not a hardcoded dict. Member order is the Python enum's, and a Python test compares the two. */
+export type FacilityStatus =
+  | "investigation"
+  | "confirmed"
+  | "construction"
+  | "live"
+  | "operating"
+  | "withdrawn"
+  | "rejected"
+  | "decommissioned";
 
 /** The disclosed data-center end-use archetype (`bosc.sites.DcEndUse`) — the SAME vocabulary as the
  *  end-use explorer's `DcKey`, aliased (not re-typed) so the two can never drift (#1628 review).
@@ -1535,18 +1786,24 @@ export interface NodeActivity {
  *  to `data_center` — every row before the enclave seam — so this discriminates rather than
  *  reclassifies. A `federal_installation` carries NONE of the data-center columns (they are
  *  forbidden at the model level): read its land/water/wastewater/toxics off the `enclave` feed,
- *  and never read its absent `it_load_mw` as a campus whose MW is merely undisclosed. */
-export type FacilityKind = "data_center" | "federal_installation";
+ *  and never read its absent `it_load_mw` as a campus whose MW is merely undisclosed.
+ *  A `steam_electric_station` (2.29.0) has its own NPDES record and no campus dimensions.
+ *  A `paper_mill` (2.27.0, #2418) is a mill grounded by its own issued discharge permit. It
+ *  carries none of those columns either, and `campusToSize` refuses it. */
+export type FacilityKind = "data_center" | "federal_installation" | "steam_electric_station" | "paper_mill";
 
 /** How a facility's PER-ENGINE genset rating is grounded (`bosc.sites.GensetRatingBasis`, #1771).
  *
  *  The genset count is a verbatim permit disclosure everywhere it appears; the rating is not, and
  *  the backup total inherits whichever grade this carries. `draft_only` — stated on the draft
  *  public notice and redacted as CBI in the issued permit (Lima's ~2,750 ekW): still a record
- *  figure, `[verified: draft]`, and the redaction is the story. `derived` — the permit states no
+ *  figure, `[verified: draft]`, and the redaction is the story. `draft_pending` — stated on a
+ *  draft whose final has NOT issued (Sidney's draft PTI P0141118): also `[verified: draft]`, but
+ *  nothing is redacted because there is no issued permit, so it must never render the withheld-
+ *  record story. `derived` — the permit states no
  *  electrical rating at all and the figure is back-derived (Fort Wayne, from heat input):
  *  `[inference]`, so a total resting on it is never rendered as verified. */
-export type GensetRatingBasis = "disclosed" | "draft_only" | "derived";
+export type GensetRatingBasis = "disclosed" | "draft_only" | "draft_pending" | "derived";
 
 /** One disclosed facility — the `facility` feed row (`bosc.site.feeds.FacilityItem`, #1628/#1664). */
 export interface FacilityItem {
@@ -1554,6 +1811,11 @@ export interface FacilityItem {
   name: string;
   is_primary: boolean;
   status: FacilityStatus;
+  /** Ended stages only (2.24.0): the furthest progress stage the project reached, and the
+   *  citation for the ending. An ended row keeps its disclosed figures as the record of what was
+   *  proposed; take a facility to size from `campusToSize`, never from this row directly. */
+  status_reached?: FacilityStatus | null;
+  status_citation?: string | null;
   kind?: FacilityKind;
   operator?: string | null;
   operator_citation?: string | null;
@@ -1573,6 +1835,7 @@ export interface FacilityItem {
   // marker as data. Null total = no total is on this fleet's record, so a consumer that needs
   // one derives it from count × rating and must label it derived. `genset_rating_basis` grades
   // the per-engine rating (`draft_only` = on the draft, CBI-redacted in the issued permit;
+  // `draft_pending` = on a draft whose final has not issued;
   // `derived` = back-derived from heat input) so a consumer can grade the backup figure without
   // reading permit prose.
   genset_count?: number | null;
@@ -1595,6 +1858,8 @@ export interface FacilityItem {
  *  campus's lifecycle status + the facility count, the per-slug source the badge reads. */
 export interface FacilitySummary {
   status: FacilityStatus;
+  /** Set only when `status` is an ended stage (2.24.0): how far the project got. */
+  status_reached?: FacilityStatus | null;
   count: number;
   primary_name: string;
   primary_operator?: string | null;
@@ -1695,7 +1960,9 @@ export interface DispersionPeriodField {
   values: (number | null)[]; // µg/m³, row-major `values[iy * nx + ix]`; null = no receptor
   max_conc_ug_m3: number | null;
   naaqs_ug_m3: number | null;
-  exceeds_naaqs: boolean; // peak > standard (screening only — a flag, not a violation)
+  /** peak > standard — a screening flag, not a violation. `null` when there is no peak or no
+   *  standard to compare: a field nothing was modeled for never reads "not over". */
+  exceeds_naaqs: boolean | null;
 }
 
 /**
@@ -1715,6 +1982,88 @@ export interface DispersionField {
   periods: DispersionPeriodField[];
   stack_is_assumption: boolean;
   engine_version: string;
+  caveats: string[];
+  note: string;
+}
+
+// --- air-dispersion NAAQS screen (committed-run path, contract 2.18.0; `run.parts` 2.19.0) ---
+// Mirrors `watermark.air.aermod.dispersion.DispersionResult`, the parts the pages read. A row
+// carries screens only when a committed AERMOD run is published; `run` says which run and
+// whether it is still `current` (a `stale` one publishes no screens).
+
+/** One averaging period screened against its NAAQS, over ambient receptors. */
+export interface ConcentrationScreen {
+  pollutant: string;
+  averaging_period: string;
+  max_conc_ug_m3: number;
+  statistic: string;
+  rank: number | null;
+  naaqs_ug_m3: number | null;
+  naaqs_species: string | null;
+  pct_of_naaqs: number | null;
+  /** `null` when the period has no standard; `false` only means "compared, and not over". */
+  exceeds_naaqs: boolean | null;
+  peak_at_domain_edge: boolean;
+  in_property_max_ug_m3: number | null;
+}
+
+/** The committed run a row was read from (`watermark.air.aermod.runs.DispersionRun`). */
+export interface DispersionRun {
+  state: "current" | "stale";
+  reasons: string[];
+  artifact: string;
+  run_date: string; // ISO date
+  engine: { version: string; binary_sha256: string };
+  deck: { name: string; sha256: string };
+  met: {
+    year: number | null;
+    surface_wban: string;
+    upperair_wmo: string;
+    aermet_version: string;
+    surface_characteristics: { method: string; standing: string; citation: string; detail: string };
+  };
+  /** AERMOD's own `MODELING OPTIONS USED` line, and the terrain option in it. */
+  terrain: string;
+  model_options: string[];
+  warnings: number;
+  /** `warnings`, by AERMOD message code (`aermod.out` itself is not committed). */
+  warning_tally: { code: string; pathway: string; count: number; first: string }[];
+  /**
+   * How the run was executed (contract 2.19.0): empty for one AERMOD execution, else one entry
+   * per execution, each over a subset of the deck's receptors. The committed plotfiles are the
+   * same artifact either way; for a run made in parts `warnings` is the whole deck's count.
+   */
+  parts: {
+    receptors: number;
+    deck_sha256: string;
+    output_sha256: string;
+    warnings: number;
+    plotfiles: Record<string, string>; // averaging period → sha256 of the part's own plotfile
+  }[];
+  synthetic: boolean;
+}
+
+/** The standard one averaging period is screened against: the basis, carried run or no run. */
+export interface ScreenStandard {
+  averaging_period: string;
+  statistic: string;
+  naaqs_ug_m3: number;
+  naaqs_species: string;
+}
+
+/** One pollutant's screen row of the `air-dispersion` feed. */
+export interface DispersionResult {
+  site: string;
+  pollutant: string;
+  available: boolean;
+  engine_version: string;
+  run: DispersionRun | null;
+  stack_is_assumption: boolean;
+  modeled_sources: number;
+  averaging_periods: string[];
+  standards: ScreenStandard[];
+  screens: ConcentrationScreen[];
+  any_naaqs_exceeded: boolean | null;
   caveats: string[];
   note: string;
 }
@@ -1861,6 +2210,23 @@ export interface OpenQuestionItem {
   signal?: string | null; // the cell's signal strength ("anchor"|"strong"|"moderate"|"watch")
 }
 
+/**
+ * The open questions that are `slug`'s OWN, out of a site's `open-questions` feed.
+ *
+ * A peer's feed is already its own. The reference build's is not, on purpose: Lima hosts the
+ * network's hypothesis matrix, so its feed carries every site's `[open]` cell, and the
+ * network-global `/wiki/open-questions` board reads exactly that. A per-site page reading the same
+ * feed raw publishes those threads under Lima's URL: `/network/lima/study/missing` listed "Open
+ * thread — H1 Water & Coercion @ van-wert" as one of "the site's open questions", with eight more.
+ *
+ * So a per-site reader filters here and the wiki does not. A matrix thread says whose it is in its
+ * id (`hyp:<hypothesis>:<site>`, minted by `watermark.site.open_questions`); a lead comes from the
+ * site's own leads store and is always its own.
+ */
+export function siteOpenQuestions(rows: readonly OpenQuestionItem[], slug: string): OpenQuestionItem[] {
+  return rows.filter((q) => q.origin !== "hypothesis" || q.id === `hyp:${q.hypothesis ?? ""}:${slug}`);
+}
+
 // --- corpus-index feed (`bosc.site.feeds.CorpusNodeItem`, issue #1573, epic #1560 wk C) ------
 /** The BOSC display kind of a corpus node — the yidam `class` folds several of these into one. */
 export type CorpusNodeKind =
@@ -1952,6 +2318,10 @@ export interface CatalogObserved {
   file_count: number;
   stale: boolean;
   asof?: string | null;
+  /** Where this copy stands against its own clock (contract 2.22.0, #2420). `stale` only ever
+   *  meant `overdue`; the other three all arrived as `stale: false` and were all shown as fresh.
+   *  Absent or null = no verdict (a copy the site does not hold, or a pre-2.22 bundle). */
+  standing?: "current" | "overdue" | "undated" | "uncheckable" | null;
 }
 /** How widely a `slug-scoped` dataset is held across the network (#2066).
  *  Carried by the REFERENCE BUILD ONLY — it is the one figure the network-global
@@ -1978,9 +2348,19 @@ export interface CatalogItem {
   license?: string | null;
   access_tier: string;
   site_scope: string;
+  /** Whether the dataset is this site's own (contract 2.23.0). False only on the reference
+   *  build, which also carries every other site's rows for the network catalog page. A bundle
+   *  that predates the field carries only owned rows, so absent reads as owned. */
+  own?: boolean;
   cadence: string;
   ttl_days?: number | null;
+  /** The DECLARED pull date: typed into the catalog entry, one value for every site holding
+   *  the dataset. The standing is measured against it; it is not this site's own date. */
   last_refreshed?: string | null;
+  /** The date THIS SITE's copy last changed in the repository, read from git (contract 2.23.0,
+   *  #2420). A floor, not a check date: a pull that returned identical data leaves no commit.
+   *  Null when git has no answer (an uncommitted file, a shallow clone). Never show today. */
+  last_changed?: string | null;
   tags: string[];
   storage: CatalogStorageFile[];
   observed?: CatalogObserved | null;
@@ -1989,11 +2369,21 @@ export interface CatalogItem {
 }
 
 /** A dataset's freshness state, derived from its reconcile snapshot.
+ *  `undated` and `unscheduled` are the two ways a dataset can be present and unmeasured (#2420):
+ *  the first is on a schedule nobody can check, the second was never on one.
  *  `unpulled` is distinct from `missing` on purpose (#2066): a `slug-scoped` dataset the site has
  *  no copy of is not a gap in the checkout, it is a connector that has not been run here yet. The
  *  two used to be indistinguishable because a site published its siblings' aggregate and so never
  *  reported absence at all. */
-export type CatalogFreshness = "fresh" | "stale" | "missing" | "unpulled" | "unmaterialized" | "unknown";
+export type CatalogFreshness =
+  | "fresh"
+  | "stale"
+  | "undated"
+  | "unscheduled"
+  | "missing"
+  | "unpulled"
+  | "unmaterialized"
+  | "unknown";
 
 /** Reduce the observed snapshot to a single freshness state for display.
  *  Pass the row's `site_scope` to separate `unpulled` from `missing`; without it a per-site
@@ -2005,8 +2395,21 @@ export function catalogFreshness(
   if (!o) return "unknown";
   if (!o.exists) return siteScope === "slug-scoped" ? "unpulled" : "missing";
   if (!o.lfs_materialized) return "unmaterialized"; // LFS pointer in this checkout — expected
-  if (o.stale) return "stale";
-  return "fresh";
+  if (o.stale || o.standing === "overdue") return "stale";
+  // `fresh` is a claim: someone measured this copy's age and it is inside its allowance. A
+  // dataset that exists and is not stale is NOT thereby fresh (#2420) — 297 of 311 used to read
+  // that way while only 14 could ever have read otherwise. Python decides the standing
+  // (`watermark.catalog.reconcile.clock_standing`); this only names it for display.
+  switch (o.standing) {
+    case "current":
+      return "fresh";
+    case "undated":
+      return "undated"; // on a schedule, with no date to measure it against
+    case "uncheckable":
+      return "unscheduled"; // pulled on demand, or a fixed snapshot: on no clock at all
+    default:
+      return "unknown"; // no verdict in the bundle — never rounded up to fresh
+  }
 }
 
 // --- greenops: Watermark's own compute footprint (`bosc.greenops.model.GreenopsReport`) ---

@@ -1,0 +1,267 @@
+meta:
+  collection: youngstown/bustr
+  note: 'Ohio Department of Commerce, State Fire Marshal, Bureau of Underground Storage Tank Regulations (BUSTR)
+    public facility records for the six UST facilities BUSTR registers to COMMERCIAL INTERTECH at 1775 Logan Avenue,
+    Youngstown (the former Commercial Intertech / Parker-Hannifin gear pump plant). Pulled for #1292 while looking
+    for the record behind the ''remediation requirements'' on Lot 62366 (38 Hubbard Road) that easement 200500005193
+    names. These records are of the plant''s tanks; none names Lot 62366, 38 Hubbard Road, Parker-Hannifin or Steel
+    Forming, so they do not establish what that easement refers to. The BUSTR facility pages render in the browser
+    from JSON grid calls; the tank and release grids are kept as the JSON the portal served, and each release''s
+    case detail page as the HTML it served. The facility page itself (latitude/longitude, BUSTR''s parcel match)
+    was read in a browser on 2026-12-18 and not shelved. A live registry, not a dated document: the bytes are what
+    it said on the fetch date; re-fetch rather than edit.'
+  route: https://ohiofireceb.com.ohio.gov/FrontPortal/Page/RenderPage?tabId=519 (BUSTR Records Search), facility
+    name COMMERCIAL INTERTECH and address LOGAN, city YOUNGSTOWN; fetched by script with the portal's session token
+documents:
+- filename: 50010138.tanks.json
+  title: BUSTR facility 50010138 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 1 R&D BLDG)) — the facility's tank grid
+    (OTTER.usp_otter_gettankinformation), as served
+  type: bustr-tank-list
+  facility: '50010138'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGrid/GetgenericGridData [POST OTTER.usp_otter_gettankinformation
+    assetId=271814]
+  sha256: adc68b98054ac88a28e96242712f9c735d7873a25fbc7611e63c50d5e94a87f7
+  bytes: 2284
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:04Z'
+  status: downloaded
+  content_verified: text
+  note: two tanks, new hydraulic oil and used hydraulic oil (1,500 and 1,000 gal), removed Oct. 1990; NFA 5/9/1992
+- filename: 50010138.releases.json
+  title: BUSTR facility 50010138 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 1 R&D BLDG)) — the facility's release grid
+    (Asset.GetOtterReleasesDataBaasedOnAssetId), as served
+  type: bustr-release-list
+  facility: '50010138'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGridV2/GetgenericGridData [POST Asset.GetOtterReleasesDataBaasedOnAssetId
+    assetId=271814]
+  sha256: 9a51d57038c6fc51998bde62741d0414c3cc9cd919781f8027b002fc99636d5a
+  bytes: 404
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:05Z'
+  status: downloaded
+  content_verified: text
+  note: two tanks, new hydraulic oil and used hydraulic oil (1,500 and 1,000 gal), removed Oct. 1990; NFA 5/9/1992
+- filename: 50010138-N00001.case.html
+  title: BUSTR facility 50010138 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 1 R&D BLDG)) — the release case detail
+    page (Otter - Case Detail), as served
+  type: bustr-release-case
+  facility: '50010138'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/Page/RenderPage?tabId=479&searchParameter=caseId=503653
+  sha256: 5855e47b916023f8045eec1e029eebb4e0c3d9391a6587009e6ed2ce9ee01432
+  bytes: 335230
+  content_type: text/html; charset=utf-8
+  fetched_at: '2026-12-18T21:21:08Z'
+  status: downloaded
+  content_verified: text
+  note: two tanks, new hydraulic oil and used hydraulic oil (1,500 and 1,000 gal), removed Oct. 1990; NFA 5/9/1992
+- filename: 50010139.tanks.json
+  title: BUSTR facility 50010139 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 3 NW OF BLDG)) — the facility's tank grid
+    (OTTER.usp_otter_gettankinformation), as served
+  type: bustr-tank-list
+  facility: '50010139'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGrid/GetgenericGridData [POST OTTER.usp_otter_gettankinformation
+    assetId=271816]
+  sha256: 41657d6884ca6f14f884563debf47b50bd2c94c1e7232f826dd2e01f211f1efc
+  bytes: 1162
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:12Z'
+  status: downloaded
+  content_verified: text
+  note: one 6,000 gal hydraulic oil tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010139.releases.json
+  title: BUSTR facility 50010139 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 3 NW OF BLDG)) — the facility's release
+    grid (Asset.GetOtterReleasesDataBaasedOnAssetId), as served
+  type: bustr-release-list
+  facility: '50010139'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGridV2/GetgenericGridData [POST Asset.GetOtterReleasesDataBaasedOnAssetId
+    assetId=271816]
+  sha256: e65aff17aa2493da744e606f8b9052fcfac38d7aeb41179779a90924891ee10e
+  bytes: 404
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:13Z'
+  status: downloaded
+  content_verified: text
+  note: one 6,000 gal hydraulic oil tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010139-N00001.case.html
+  title: BUSTR facility 50010139 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 3 NW OF BLDG)) — the release case detail
+    page (Otter - Case Detail), as served
+  type: bustr-release-case
+  facility: '50010139'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/Page/RenderPage?tabId=479&searchParameter=caseId=503654
+  sha256: 3c51015812ad01551f24b911b00ae7f2e9c647151bb8d39b3d34e1a36484771c
+  bytes: 335216
+  content_type: text/html; charset=utf-8
+  fetched_at: '2026-12-18T21:21:15Z'
+  status: downloaded
+  content_verified: text
+  note: one 6,000 gal hydraulic oil tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010140.tanks.json
+  title: BUSTR facility 50010140 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 3 N OF BLDG 11)) — the facility's tank
+    grid (OTTER.usp_otter_gettankinformation), as served
+  type: bustr-tank-list
+  facility: '50010140'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGrid/GetgenericGridData [POST OTTER.usp_otter_gettankinformation
+    assetId=271818]
+  sha256: 70530de8da7ebd35d6dc4bc216baf65a23a69a8fa94c3103702c07cc2d9d7189
+  bytes: 1161
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:20Z'
+  status: downloaded
+  content_verified: text
+  note: one 4,000 gal die lube oil tank closed in place Nov. 1989; NFA 9/25/1992
+- filename: 50010140.releases.json
+  title: BUSTR facility 50010140 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 3 N OF BLDG 11)) — the facility's release
+    grid (Asset.GetOtterReleasesDataBaasedOnAssetId), as served
+  type: bustr-release-list
+  facility: '50010140'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGridV2/GetgenericGridData [POST Asset.GetOtterReleasesDataBaasedOnAssetId
+    assetId=271818]
+  sha256: 886cc9238479d9dad879c75b918fdb9972dc46f12f7649586524ce1033d46a1a
+  bytes: 403
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:20Z'
+  status: downloaded
+  content_verified: text
+  note: one 4,000 gal die lube oil tank closed in place Nov. 1989; NFA 9/25/1992
+- filename: 50010140-N00001.case.html
+  title: BUSTR facility 50010140 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 3 N OF BLDG 11)) — the release case detail
+    page (Otter - Case Detail), as served
+  type: bustr-release-case
+  facility: '50010140'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/Page/RenderPage?tabId=479&searchParameter=caseId=503655
+  sha256: 702b46dba2abfd00220d3336f4b0a059e25843ac11380f3feeee74d74bb345d2
+  bytes: 335245
+  content_type: text/html; charset=utf-8
+  fetched_at: '2026-12-18T21:21:23Z'
+  status: downloaded
+  content_verified: text
+  note: one 4,000 gal die lube oil tank closed in place Nov. 1989; NFA 9/25/1992
+- filename: 50010141.tanks.json
+  title: BUSTR facility 50010141 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 4 E OF BLDG 14)) — the facility's tank
+    grid (OTTER.usp_otter_gettankinformation), as served
+  type: bustr-tank-list
+  facility: '50010141'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGrid/GetgenericGridData [POST OTTER.usp_otter_gettankinformation
+    assetId=271820]
+  sha256: ff4ed1d3c12c7658286dabefcd5b4eeb7ddfa89e2319a411e854b454837e20ee
+  bytes: 5603
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:26Z'
+  status: downloaded
+  content_verified: text
+  note: 'five heating oil tanks for a boiler (4,000, 3,000, 3,000, 10,000 and 20,000 gal) removed Oct. 1989; the
+    case page reads ''Release File Closed'', remark ''file closed 2/25/1993'', while the releases grid status reads
+    ''RPT: a possible incident is reported'' (the release is coded 2 - SUS/CON from non-regulated UST)'
+- filename: 50010141.releases.json
+  title: BUSTR facility 50010141 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 4 E OF BLDG 14)) — the facility's release
+    grid (Asset.GetOtterReleasesDataBaasedOnAssetId), as served
+  type: bustr-release-list
+  facility: '50010141'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGridV2/GetgenericGridData [POST Asset.GetOtterReleasesDataBaasedOnAssetId
+    assetId=271820]
+  sha256: d5ce2f2d3492b8434ade895e84f090216bed0e4c0d78518ee0c40a9af74915fd
+  bytes: 422
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:27Z'
+  status: downloaded
+  content_verified: text
+  note: 'five heating oil tanks for a boiler (4,000, 3,000, 3,000, 10,000 and 20,000 gal) removed Oct. 1989; the
+    case page reads ''Release File Closed'', remark ''file closed 2/25/1993'', while the releases grid status reads
+    ''RPT: a possible incident is reported'' (the release is coded 2 - SUS/CON from non-regulated UST)'
+- filename: 50010141-N00001.case.html
+  title: BUSTR facility 50010141 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 4 E OF BLDG 14)) — the release case detail
+    page (Otter - Case Detail), as served
+  type: bustr-release-case
+  facility: '50010141'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/Page/RenderPage?tabId=479&searchParameter=caseId=503656
+  sha256: 46f42d2f37500475fb7931c326023f92de71d07b6c4846f7615d6e1e61a595c3
+  bytes: 335343
+  content_type: text/html; charset=utf-8
+  fetched_at: '2026-12-18T21:21:29Z'
+  status: downloaded
+  content_verified: text
+  note: 'five heating oil tanks for a boiler (4,000, 3,000, 3,000, 10,000 and 20,000 gal) removed Oct. 1989; the
+    case page reads ''Release File Closed'', remark ''file closed 2/25/1993'', while the releases grid status reads
+    ''RPT: a possible incident is reported'' (the release is coded 2 - SUS/CON from non-regulated UST)'
+- filename: 50010142.tanks.json
+  title: BUSTR facility 50010142 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 5 W OF BLDG 11)) — the facility's tank
+    grid (OTTER.usp_otter_gettankinformation), as served
+  type: bustr-tank-list
+  facility: '50010142'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGrid/GetgenericGridData [POST OTTER.usp_otter_gettankinformation
+    assetId=271822]
+  sha256: 02a9354e28623eb7976870983d4821ff9513a4c0f84b217191c59599f6f14e41
+  bytes: 2281
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:32Z'
+  status: downloaded
+  content_verified: text
+  note: a 6,000 gal cutting oil tank and a 6,000 gal hydraulic oil tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010142.releases.json
+  title: BUSTR facility 50010142 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 5 W OF BLDG 11)) — the facility's release
+    grid (Asset.GetOtterReleasesDataBaasedOnAssetId), as served
+  type: bustr-release-list
+  facility: '50010142'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGridV2/GetgenericGridData [POST Asset.GetOtterReleasesDataBaasedOnAssetId
+    assetId=271822]
+  sha256: dba2968ee9defa2a8de7a24e6c57556b4dd4e9793d298a74a67e7e1937949b5b
+  bytes: 404
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:32Z'
+  status: downloaded
+  content_verified: text
+  note: a 6,000 gal cutting oil tank and a 6,000 gal hydraulic oil tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010142-N00001.case.html
+  title: BUSTR facility 50010142 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 5 W OF BLDG 11)) — the release case detail
+    page (Otter - Case Detail), as served
+  type: bustr-release-case
+  facility: '50010142'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/Page/RenderPage?tabId=479&searchParameter=caseId=503657
+  sha256: 853152b9328fd3008d8151200072b75c5ff797d04dc1e5a691a4542976d95317
+  bytes: 335274
+  content_type: text/html; charset=utf-8
+  fetched_at: '2026-12-18T21:21:34Z'
+  status: downloaded
+  content_verified: text
+  note: a 6,000 gal cutting oil tank and a 6,000 gal hydraulic oil tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010143.tanks.json
+  title: BUSTR facility 50010143 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 6 N OF BLDG 17)) — the facility's tank
+    grid (OTTER.usp_otter_gettankinformation), as served
+  type: bustr-tank-list
+  facility: '50010143'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGrid/GetgenericGridData [POST OTTER.usp_otter_gettankinformation
+    assetId=271824]
+  sha256: fbff9eb7aa1b8430544419b807fd2e764879d4621ba36e05e7b90ab40cbb2184
+  bytes: 1150
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:37Z'
+  status: downloaded
+  content_verified: text
+  note: one 1,000 gal gasoline tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010143.releases.json
+  title: BUSTR facility 50010143 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 6 N OF BLDG 17)) — the facility's release
+    grid (Asset.GetOtterReleasesDataBaasedOnAssetId), as served
+  type: bustr-release-list
+  facility: '50010143'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/GenericGridV2/GetgenericGridData [POST Asset.GetOtterReleasesDataBaasedOnAssetId
+    assetId=271824]
+  sha256: 9c9b124a752d5df28dc25a03f0bcc0f83ddef88c31d158300302f2c915048ab3
+  bytes: 404
+  content_type: application/json; charset=utf-8
+  fetched_at: '2026-12-18T21:21:38Z'
+  status: downloaded
+  content_verified: text
+  note: one 1,000 gal gasoline tank removed Oct. 1989; NFA 9/25/1992
+- filename: 50010143-N00001.case.html
+  title: BUSTR facility 50010143 (COMMERCIAL INTERTECH, 1775 LOGAN (SITE 6 N OF BLDG 17)) — the release case detail
+    page (Otter - Case Detail), as served
+  type: bustr-release-case
+  facility: '50010143'
+  url: https://ohiofireceb.com.ohio.gov/FrontPortal/Page/RenderPage?tabId=479&searchParameter=caseId=503658
+  sha256: 45b63f871336bdfc511b5a4535f55e1d9774788b76bca25a4c6739a32e5f9054
+  bytes: 335240
+  content_type: text/html; charset=utf-8
+  fetched_at: '2026-12-18T21:21:40Z'
+  status: downloaded
+  content_verified: text
+  note: one 1,000 gal gasoline tank removed Oct. 1989; NFA 9/25/1992

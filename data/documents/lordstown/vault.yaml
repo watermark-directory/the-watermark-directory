@@ -1,0 +1,69 @@
+meta:
+  collection: documents/lordstown
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-19T18:36:18+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 11
+    bytes: 2340097
+    distinct_addresses: 11
+artifacts:
+- rel: documents/lordstown/bpa/July-7-2026-Minutes.pdf
+  sha256: e039c8169a9432b74df5716ba96da743e583c96d94bd8026ea43043328b445d0
+  bytes: 201066
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/bpa/May-19-2026-Minutes.pdf
+  sha256: 5a3fc36ab60b74036f4fdbb18b67fefea064945227eed42aeb8cf2079b717eeb
+  bytes: 157356
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/council/Council-Agenda-6-15-2026.pdf
+  sha256: a73db12792db39929879e1abf077f9677b64f61ecdd7b7785a7c9601499ba9ff
+  bytes: 133026
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/council/September-21-2026-1.pdf
+  sha256: 5759d1a24643a3779967493296a3fd124102afa33b96e5c189e1531845f5bc64
+  bytes: 242493
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/court/2026-Ohio-4073.pdf
+  sha256: bee1247b8ee4f8cef933ecda2bdadc3263a2287feec0522b19a16d198c119295
+  bytes: 317296
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/village/1-2026.pdf
+  sha256: f2a6cd84739860313417452c135205329a42836c965109ad7526231cf9e91c6a
+  bytes: 138151
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/village/16-2026.pdf
+  sha256: 9c1005bad0e605960e51fd59c859c70513b3358aa500ba2d0d063574bfb90b09
+  bytes: 100088
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/village/29-2026-1.pdf
+  sha256: 343bad2d354cb2eb1c5a04edc6a29b70b7ef1eb95063bdd1aba2bd51c6790884
+  bytes: 147320
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/village/57-2025.pdf
+  sha256: b0f8857279f0977233fc69c93ea6d0904013dc1a987f832ed5395c9a41c60236
+  bytes: 82624
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/village/57-2026.pdf
+  sha256: b885bc278a865f265801b7317064a8931db2a4c0abafea97c56ba422803f9cb3
+  bytes: 668388
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/lordstown/village/June-15-2026-Public-Hearing.pdf
+  sha256: ed4709189c80220a1d0394716a1da119b47802bd00a4a7bce61dedb175ceb087
+  bytes: 152289
+  media_type: application/pdf
+  redistributable: true

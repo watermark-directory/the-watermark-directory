@@ -22,7 +22,7 @@ from watermark.site.documents import (
     export_documents,
     load_publish_allowlist,
 )
-from watermark.site.records import _normalize_source_rel, export_records
+from watermark.site.records import export_records, normalize_source_rel
 
 
 def _entries(documents_dir: Path) -> dict[str, tuple[str, str, bool]]:
@@ -136,24 +136,24 @@ def test_document_stat_missing_file_is_absent(tmp_path: Path) -> None:
     assert (size, available, is_pointer) == (0, False, False)
 
 
-def test_normalize_source_rel_shapes() -> None:
+def testnormalize_source_rel_shapes() -> None:
     # Absolute machine path with the legacy shawnee-smart-systems prefix.
     abs_path = (
         "/Users/cparent/Code/shawnee-smart-systems/bosc/data/documents/"
         "recorder/bistrozzi-deeds/202508130008300.pdf"
     )
-    assert _normalize_source_rel(abs_path) == "recorder/bistrozzi-deeds/202508130008300.pdf"
+    assert normalize_source_rel(abs_path) == "recorder/bistrozzi-deeds/202508130008300.pdf"
     # Repo-relative, both with and without the data/ prefix.
-    assert _normalize_source_rel("data/documents/aedg/PRR-01-bundle.ocr.pdf") == (
+    assert normalize_source_rel("data/documents/aedg/PRR-01-bundle.ocr.pdf") == (
         "aedg/PRR-01-bundle.ocr.pdf"
     )
-    assert _normalize_source_rel("documents/plans/bistrozzi-plans/LMA1A.odg") == (
+    assert normalize_source_rel("documents/plans/bistrozzi-plans/LMA1A.odg") == (
         "plans/bistrozzi-plans/LMA1A.odg"
     )
     # A directory reference and a non-corpus path resolve to nothing.
-    assert _normalize_source_rel("data/documents/aedg/data-center-updates/") is None
-    assert _normalize_source_rel("/tmp/somewhere/else.pdf") is None
-    assert _normalize_source_rel(None) is None
+    assert normalize_source_rel("data/documents/aedg/data-center-updates/") is None
+    assert normalize_source_rel("/tmp/somewhere/else.pdf") is None
+    assert normalize_source_rel(None) is None
 
 
 def test_export_records_joins_to_the_real_source_document(tmp_path: Path) -> None:
@@ -245,6 +245,15 @@ def test_load_publish_allowlist_parses_withhold(tmp_path: Path) -> None:
     al2 = load_publish_allowlist(allow)
     assert al2.is_published("aedg/ok.pdf")
     assert not al2.is_published("aedg/cbi.pdf")
+
+
+def test_the_committed_policy_lists_no_wildcard_as_an_exact_document() -> None:
+    # `documents:` is matched exactly, so a wildcard there matches nothing. Under `withhold:` that
+    # fails OPEN: the files publish and the rule still reads as if it held them (#2370).
+    policy = Path(__file__).resolve().parents[1] / "data/site/published-documents.yaml"
+    al = load_publish_allowlist(policy)
+    for scope in (al.withhold.documents, al.documents):
+        assert [rel for rel in scope if any(c in rel for c in "*?[")] == []
 
 
 def test_load_publish_allowlist_warns_on_scalar_withhold(
@@ -624,5 +633,9 @@ def test_the_committed_policy_publishes_every_screened_document() -> None:
         for rel, entry in ledger.entries.items()
         if entry.publishable and not al.is_published(rel, entry.sha256)
     ]
-    # Only the explicit withholds (today: the two licence-limited files) stay private.
-    assert sorted(held) == sorted(al.withhold.documents)
+    # A document the ledger clears stays private only by a person's decision: a withhold rule, or a
+    # redacted copy published in its place.
+    explicit = set(al.withhold.documents) | {r.source for r in al.redactions}
+    assert set(held) <= explicit
+    # And every such rule names a document the corpus holds; a typo'd rel would fail open.
+    assert explicit <= set(ledger.entries)

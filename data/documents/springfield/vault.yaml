@@ -1,0 +1,64 @@
+meta:
+  collection: documents/springfield
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-20T21:28:34+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 10
+    bytes: 7628384
+    distinct_addresses: 10
+artifacts:
+- rel: documents/springfield/city-commission/2024-12-17/Meetings683Approved Minutes_2024123014402282.pdf
+  sha256: 2733a5d4e1640828916c8ebecf29aa42db31ca996df10bb46402c9881a79ffcc
+  bytes: 2207223
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/city-commission/2024-12-17/Ordinance No.pdf
+  sha256: 631a346dd49467626c25b7b5184cfb1377fd8461da2ec6d098cb42b769f19b82
+  bytes: 416355
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/city-commission/2025-11-18/Meetings792Approved Minutes_20251202172439093.pdf
+  sha256: e7038b9ca93b58713c04e12f58387567b1b09b8b616dc34d7bd63731a1d986ae
+  bytes: 241874
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/city-commission/2026-07-14/Meetings888Approved Minutes_20260727175427812.pdf
+  sha256: 29f62b5460ac992d122db05917fe02db3bac9cd9f171c2ec788889ef56f98f4a
+  bytes: 118964
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/city-commission/2026-07-14/Ordinance No.pdf
+  sha256: 5b44f504a978e2d6a2c215d95d1489e505d68565e84570d08a777e02dba09373
+  bytes: 3637729
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/clark-county/M_07082026-1270.pdf
+  sha256: 4c1b71c41ab58cabea5b7d18256ae2f93d7fcbabf13026f919fdf4b916b09def
+  bytes: 208555
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/clark-county/M_07092026-1268.pdf
+  sha256: 7217ab512e961ac0e318db303f4cb933bc4d9a283c65ed5fca55a8ba12d354cc
+  bytes: 226523
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/clark-county/M_08062026-1301.pdf
+  sha256: 1074f0efed21b35540b7cdee4c0fb62a9350a2a97dbb83d9b012bc1bb7b32b58
+  bytes: 146835
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/clark-county/M_08122026-1308.pdf
+  sha256: 7592170ccb0e7170ede28e4c6bd084a344ee80618fa05923936caeb674e296f5
+  bytes: 217345
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/springfield/clark-county/M_09092026-1321.pdf
+  sha256: 24a59d82d16daf29b1fd65bc13d82f740704b487afe7918457aaf3985a8e9eaa
+  bytes: 206981
+  media_type: application/pdf
+  redistributable: true

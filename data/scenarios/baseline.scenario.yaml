@@ -67,16 +67,7 @@ receiving_1q10:
   high: null
 receiving_live: null
 receiving_water_name: Ottawa River
-campus_routed_discharge:
-  value: 3.8680718791283315
-  unit: cfs
-  source: document
-  citation: bosc-fm2 (2.5 MGD industrial discharge to Lima) — BOSC FM-2 (16", 17,900
-    LF) -> City of Lima 78" sewer (watch-items bosc-fm2 / lima-fm2-terminus)
-  confidence: high
-  asof: null
-  low: null
-  high: null
+campus_routed_discharge: null
 balance:
   nodes:
   - node:
@@ -177,21 +168,17 @@ balance:
       asof: null
       low: null
       high: null
-    return_flow:
-      value: 3.8680718791283315
-      unit: cfs
-      source: document
-      citation: bosc-fm2 (2.5 MGD industrial discharge to Lima) — BOSC FM-2 (16",
-        17,900 LF) -> City of Lima 78" sewer (watch-items bosc-fm2 / lima-fm2-terminus)
-      confidence: high
-      asof: null
-      low: null
-      high: null
+    return_flow: null
     stormwater: null
   tier: tier0
   warnings:
+  - BOSC routing via bosc-fm2 to watch-lima-fm2-terminus is PLANNED — procured on
+    a primary record but not drawn on an approved plan, not authorized for discharge,
+    and carrying no documented flow — excluded from the balance.
   - BOSC routing via theorized-fm3-shawnee-ii to watch-shawnee-ii-wwtp is THEORIZED
     (unconfirmed) — excluded from the balance; Shawnee II has no known BOSC routing.
+  - 'BOSC campus: no routed discharge — FM-2 is PLANNED, not confirmed, so its flow
+    is held out of the balance (theory fm2-city-forcemain).'
 assimilative:
 - receiving_water: Ottawa River
   discharger: Shawnee II WWTP

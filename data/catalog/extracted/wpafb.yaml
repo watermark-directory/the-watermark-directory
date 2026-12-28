@@ -29,6 +29,9 @@ storage:
 - relpath: extracted/wpafb/groundwater-screen.md
   media_type: text/markdown
   lfs: false
+- relpath: extracted/wpafb/regulatory-watch.md
+  media_type: text/markdown
+  lfs: false
 refresh:
   cadence: on-demand
 provenance: document
@@ -56,4 +59,8 @@ notes: >
   plant PFOS/PFHxS exceed the 2024 MCLs) + USGS SIR 2023-5017 / 2021-5115 and the ATSDR dated-negative
   (groundwater-corroboration.md). Deferred to the #464/#463 verification/watch tasks: the OEPA NPDES
   fact sheets, WPAFB's own NPDES permits, the 2025 PFAS NPDWR notification, and the 2024-12-16 EI
-  revocation letter.
+  revocation letter. regulatory-watch.md (2026-12-21, #1399) is the standing-watch register over
+  those threads, read from the captures under data/documents/wpafb/watch/ (SOURCES.yaml
+  watch_sources): the sixth five-year review's milestone date, the EPA indicator status, Dayton v.
+  United States, the DoD PFAS schedule slip to 2042, the EPA PFAS rule proposals, and the base's
+  NPDES status.

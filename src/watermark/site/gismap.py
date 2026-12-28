@@ -53,10 +53,18 @@ _DEWATERING_IMPACT_COLOR = "#7a2230"  # oxblood (the evidence gap hue) — the i
 _ENCLAVE_COLOR = "#455a64"
 
 
-def _rsei_radius(score: float) -> int:
-    """Circle radius (px) graduated by RSEI Score on a log scale; unscored -> small."""
-    if score <= 0:
+def _rsei_radius(score: float, scored: bool | None = None) -> int:
+    """Circle radius (px) graduated by RSEI Score on a log scale; unscored -> small.
+
+    ``scored`` is the inventory's unrounded signal: a modeled facility whose Score rounds to
+    0.0 still takes the smallest *scored* radius, never the unscored one.
+    """
+    if scored is None:
+        scored = score > 0
+    if not scored:
         return 4
+    if score <= 0:
+        return 5
     return max(5, min(22, round(3.0 + 2.4 * math.log10(score))))
 
 
@@ -84,12 +92,15 @@ def merge_rsei_layer(
     for fac in inv.facilities:
         if fac.latitude is None or fac.longitude is None:
             continue
-        scored = fac.score > 0
-        cpct = (
-            f"{100 * fac.cancer_score / fac.score:.0f}% cancer"
-            if scored
-            else "reported pounds, no modeled Score"
-        )
+        # The rollup's unrounded signal, never `score > 0`: a modeled total below 0.05 rounds
+        # to 0.0 and is still a modeled Score, not "no modeled Score".
+        scored = fac.scored
+        if not scored:
+            cpct = "reported pounds, no modeled Score"
+        elif fac.score > 0:
+            cpct = f"{100 * fac.cancer_score / fac.score:.0f}% cancer"
+        else:
+            cpct = "modeled Score below 0.05"
         top = fac.top_chemicals[0].chemical if fac.top_chemicals else None
         yrs = f"{fac.first_year}-{fac.last_year}" if fac.first_year else ""
         label = (
@@ -101,7 +112,7 @@ def merge_rsei_layer(
             "layer": _RSEI_LAYER,
             "label": label,
             "score": round(fac.score),
-            "radius": _rsei_radius(fac.score),
+            "radius": _rsei_radius(fac.score, scored),
             "scored": scored,
         }
         sc = by_id.get(fac.facility_id)
@@ -521,7 +532,7 @@ def export_dewatering_geo(settings: Settings | None = None) -> GeoFeatureCollect
     """
     settings = settings or get_settings()
     from watermark.hydrology import dewatering as dw
-    from watermark.hydrology.connectors import ohio_waterwells as oww
+    from watermark.hydrology.aquifer import load_site_census
 
     wells = dw.load_dewatering_wells(settings=settings)
     if not wells:
@@ -561,11 +572,10 @@ def export_dewatering_geo(settings: Settings | None = None) -> GeoFeatureCollect
 
     # The impacted domestic wells: join the census coordinates back by object_id (the composite
     # cone is computed in `load_dewatering_impact`; here we only re-attach the point geometry).
-    slug = oww.county_slug(active_profile(settings).county_name)
-    census_path = settings.data_dir / "reference" / "ohio-waterwells" / f"{slug}.csv"
+    census = load_site_census(settings)
     coords_by_id: dict[str, tuple[float, float]] = {}
-    if census_path.is_file():
-        for c in oww.read_inventory(census_path, settings=settings).wells:
+    if census is not None:
+        for c in census.wells:
             if c.latitude is not None and c.longitude is not None:
                 coords_by_id[str(c.object_id)] = (c.longitude, c.latitude)
     for iw in impact.impacted_wells:

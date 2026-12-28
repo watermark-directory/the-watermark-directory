@@ -15,19 +15,19 @@ describe("docPagePath", () => {
   // The viewer page addresses a static file Astro already wrote, and Astro encodes only what
   // would break path parsing — so this must encode LESS than docApiUrl, not the same.
   it("encodes only the path-structural characters, matching Astro's emitted route", () => {
-    expect(docPagePath("recorder/deed.pdf")).toBe("/site/documents/recorder/deed.pdf");
+    expect(docPagePath("recorder/deed.pdf")).toBe("/record/documents/recorder/deed.pdf");
     // Spaces and `&` stay literal: Astro emits them literally in the directory name, so encoding
     // them would address a path that exists nowhere. (`&` is still HTML-escaped in the attribute.)
     expect(docPagePath("legal/SH & AB/School District Notice.pdf")).toBe(
-      "/site/documents/legal/SH & AB/School District Notice.pdf",
+      "/record/documents/legal/SH & AB/School District Notice.pdf",
     );
     // `#` must be encoded or the browser reads it as a fragment and requests a truncated path —
     // the defect this fixes, on 141 as-received public-record filenames.
     expect(docPagePath("legal/prr/Email-PO#_00018640_2026.pdf")).toBe(
-      "/site/documents/legal/prr/Email-PO%23_00018640_2026.pdf",
+      "/record/documents/legal/prr/Email-PO%23_00018640_2026.pdf",
     );
     // An existing `%` is escaped first so it can never be re-read as an escape sequence.
-    expect(docPagePath("a/100%_report#2.pdf")).toBe("/site/documents/a/100%25_report%232.pdf");
+    expect(docPagePath("a/100%_report#2.pdf")).toBe("/record/documents/a/100%25_report%232.pdf");
   });
 });
 

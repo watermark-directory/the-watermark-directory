@@ -1,0 +1,247 @@
+# Aligned NEO-01 (Perkins Township, Erie County) — the incentive and development instruments
+# (structured record)
+#
+# What Perkins Township and the State of Ohio have ACTED on for the Aligned campus at 2509 Hayes
+# Avenue, read from the township's own minutes and the Ohio Tax Credit Authority's own minutes.
+# Post-promotion pulls issue #2364.
+#
+# THE HEADLINE, so it is not mis-read downstream: every instrument here is held as the ACT THAT
+# APPROVED IT, and none as the agreement itself. The township's development agreement and its
+# tax increment financing agreement were approved by resolution and are described in the minutes
+# by township staff; neither executed agreement is in the corpus, so the term, the exempt share,
+# the service-payment schedule and the statutory section are all unread. The state exemption is
+# held as the Authority's motion, not as its agreement with the company.
+#
+# This register does not re-key the three township resolutions. Each has its own reviewed
+# extraction under perkins-township/, named below; the terms quoted here are quoted from those.
+#
+# TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
+#   [verified]  — printed in the adopting body's own minutes: the act, its number, date and vote,
+#                 and (for a term) the fact that the body's own staff stated it at the meeting.
+#   [reference] — a party's account of its own conduct, or a published listing read as a listing.
+#   [inference] — reasoned from [verified] facts, labelled.
+#   [open]      — not established by any source the corpus holds.
+
+as_of: "2026-12-23"
+site: sandusky
+subject: >-
+  Aligned NEO-01 — the township and state incentive instruments, as approved; the executed
+  agreements are not held
+strengthens: [record]
+issue: "watermark-directory/the-watermark-directory#2364"
+
+sources:
+  - instrument: township-trustees-minutes
+    ref: "Res. 2023-184"
+    file: "data/documents/sandusky/perkins-township/11-14-23-Regular-Session-Meeting-1.pdf"
+    sha256: "c2f2704138d9b90541252d67d722032c108452e38ec992c342b54eb472bffbdb"
+    content_verified: text-layer
+    carries: "The trustees' approval of a development agreement, 2-0"
+  - instrument: township-trustees-minutes
+    ref: "Res. 2023-214"
+    file: "data/documents/sandusky/perkins-township/12-19-23-Regular-Session-Meeting.pdf"
+    sha256: "3cc7de17ed5c657142acba67b8eb333d999644d17bdc703a1d5c5798beb42dfa"
+    content_verified: text-layer
+    carries: "The trustees' approval of a tax increment finance agreement, 3-0; staff's account of its terms"
+  - instrument: township-trustees-minutes
+    ref: "Res. 2025-34"
+    file: "data/documents/sandusky/perkins-township/March-19-2025-Special-Session-Minutes.pdf"
+    sha256: "5d0ad4dde64632dada26507ba4a4a29ab7cd4fdb3de12e04438ea9e06dc8db53"
+    content_verified: text-layer
+    carries: "The membership of the township's Tax Incentive Review Council, and when it was established"
+  - instrument: township-trustees-minutes
+    ref: "Res. 2025-37"
+    file: "data/documents/sandusky/perkins-township/March-25-2025-Regular-Session-Minutes.pdf"
+    sha256: "787b8008032ce28a27f8f44b0afd1c82c1e016d98c76685f750f72c38743a870"
+    content_verified: text-layer
+    carries: "The trustees' acceptance of the TIRC recommendation to continue the TIF agreement"
+  - instrument: state-authority-minutes
+    ref: "Ohio Tax Credit Authority, meeting of 2023-09-25"
+    file: "data/documents/odd/tca/09252023-TCA-Meeting-Minutes.pdf"
+    sha256: "4989d546fbb4481f94a22d0f07f2c7b2b3a8101d68a502af3ddeeea65b4c8faa"
+    content_verified: text-layer
+    carries: "The Authority's motion approving a 75%, 15-year tax exemption for Aligned Data Centers (NEO) Propco, LLC"
+  - instrument: county-auditor-listing
+    ref: "Erie County Tax Incentive Financing, tax year 2024 payable 2025"
+    file: "data/documents/sandusky/auditor/Erie County Tax Incentive Financing.pdf"
+    sha256: "f49a880f2d80199a9e184feb58a4a478354651fd7d3c243876c8f528d4f85a04"
+    content_verified: text-layer
+    carries: "The County Auditor's list of county TIF parcels; this project is not on it"
+
+# =============================================================================================
+# THE INSTRUMENTS — one entry per instrument, each saying exactly what the corpus holds of it.
+# =============================================================================================
+incentive_instruments:
+  - id: TOWNSHIP-DEVELOPMENT-AGREEMENT
+    kind: development_agreement
+    granting_body: Board of Trustees, Perkins Township, Erie County, Ohio
+    counterparty: Aligned Data Centers (NEO) Propco, LLC
+    adopting_act: "Res. 2023-184"
+    adopted: "2023-11-14"                      # [verified] — the minutes' own header and roll call
+    vote: "2-0 (Lang, Coleman; Ferrell excused)"
+    held: authorizing-act-only
+    executed_agreement: >-
+      [open] — not in corpus. The minutes record the approval and say nothing of the agreement's
+      terms.
+    extraction: data/extracted/sandusky/perkins-township/2023-11-14-aligned-development-agreement.resolution.yaml
+
+  - id: TOWNSHIP-TIF-AGREEMENT
+    kind: tax_increment_financing_agreement
+    granting_body: Board of Trustees, Perkins Township, Erie County, Ohio
+    counterparty: "Aligned Data Centers, 2509 Hayes Avenue, Perkins Township (as the motion names it)"
+    adopting_act: "Res. 2023-214"
+    adopted: "2023-12-19"                      # [verified]
+    vote: "3-0 (Lang, Coleman, Ferrell)"
+    held: authorizing-act-only
+    statute: >-
+      [open] — the minutes name no R.C. section; they describe "new authority that is available
+      to cities and townships, and not counties".
+    terms_as_stated_at_the_meeting:
+      - id: SPLIT
+        tag: "[verified]"
+        value: "70-30"
+        note: >-
+          Staff's description (Administrator Boyle, printed p. 1). Which side of the split is the
+          exempted share is not stated.
+      - id: NO-BONDS
+        tag: "[verified]"
+        value: "no bonds to be issued"
+        note: Staff's description (Administrator Boyle, printed p. 1).
+      - id: ONE-TIME-PAYMENT
+        tag: "[verified]"
+        amount_usd: 475000
+        distribution_usd:
+          perkins_local_schools: 300000
+          perkins_township: 150000
+          ehove_career_center: 25000
+        note: >-
+          Staff's description (Director Byington, printed p. 1): a one-time payment "to offset
+          the pilot payments which will not be received until 2025". The parts sum to the total
+          [inference]. Who pays it, and whether it was paid, are not stated.
+    executed_agreement: >-
+      [open] — not in corpus. The term, the percentage, the service-payment schedule and the
+      annual amounts to the township, Perkins Local Schools and EHOVE are in the agreement and
+      nowhere else the corpus has read.
+    extraction: data/extracted/sandusky/perkins-township/2023-12-19-aligned-tif.resolution.yaml
+
+  - id: TOWNSHIP-TIRC-CONTINUATION
+    kind: tax_incentive_review
+    granting_body: Board of Trustees, Perkins Township, Erie County, Ohio
+    adopting_act: "Res. 2025-37"
+    adopted: "2025-03-25"                      # [verified]
+    vote: "3-0 (Ommert, Lang, Coleman)"
+    held: authorizing-act-only
+    what_it_does: >-
+      Accepts the township Tax Incentive Review Council's recommendation to continue the TIF
+      agreement with Aligned Data Center "per current agreement". [verified]
+    council:
+      established: "December of 2023"
+      established_tag: "[verified]"
+      established_source: >-
+        Administrator Boyle, on Res. 2025-34, special session of 2025-03-19, printed p. 2: "this
+        Council was established in December of 2023. The purpose of the Council is to annually
+        review applications for any type of property tax incentives."
+      membership_as_amended: >-
+        Res. 2025-34 (2025-03-19, 3-0) amends Res. 2025-11 "per the attached list"; the list is
+        not attached to the posted minutes. The trustees' discussion names the Board Chairman,
+        Vice Chair, Fiscal Officer, County Auditor, Perkins Schools, EHOVE and the Administrator.
+        [verified] as the discussion; the adopted list itself is [open].
+    review_record: >-
+      [open] — the Council's own report and recommendation are not in corpus. This is the one
+      document on this site that would be an accounting of the TIF: an annual review is where
+      the exempted value and the service payments are compared with the agreement.
+    extraction: data/extracted/sandusky/perkins-township/2025-03-25-aligned-tirc-continuation.resolution.yaml
+
+  - id: STATE-TAX-EXEMPTION
+    kind: state_tax_exemption
+    granting_body: Ohio Tax Credit Authority
+    counterparty: Aligned Data Centers (NEO) Propco, LLC
+    adopting_act: "Motion at the regular meeting of 2023-09-25"
+    adopted: "2023-09-25"                      # [verified] — the minutes' own header
+    vote: "5-0"
+    held: authorizing-act-only
+    terms:
+      - {id: RATE, tag: "[verified]", value: "75%"}
+      - {id: TERM, tag: "[verified]", value: "15 years", begins: "2024-01-01", ends: "2038-12-31"}
+      - {id: JOBS, tag: "[verified]", full_time_equivalent: 18}
+      - {id: PAYROLL, tag: "[verified]", new_annual_payroll_usd: 1650000}
+    verbatim: >-
+      Aligned Data Centers (NEO) Propco, LLC appeared before the Tax Credit Authority requesting
+      a tax exemption for a project in the Perkins Township, Erie County. Lindner made a motion
+      to approve a tax exemption of 75% for 15 years for Aligned Data Centers (NEO) Propco, LLC
+      in exchange for a commitment to create 18 full-time equivalent employees generating
+      $1,650,000 in new annual payroll at the project location.
+    source_page: "0-based p. 0 (printed Page 1)"
+    which_tax: >-
+      [open] on this record. The minutes say "a tax exemption" and name neither the tax nor a
+      statute; the entry sits under the heading "NEW JOB CREATION TAX CREDIT PROJECTS" and closes
+      with that section's payroll-credit sentence. That it is the data-center sales-and-use-tax
+      exemption is the Governor's release of the same date [reference], not these minutes. The
+      Authority's 2025 minutes for a later data-center award spell the tax out; these do not.
+    fixed_asset_investment: "[open] — the motion states no investment figure."
+    executed_agreement: "[open] — the Authority's agreement with the company is not in corpus."
+
+# =============================================================================================
+# WHAT THE RECORD SAYS ABOUT COST — nothing yet, and where it would be.
+# =============================================================================================
+accounting:
+  on_the_record: none
+  county_auditor_tif_listing:
+    tag: "[verified]"
+    finding: >-
+      The Erie County Auditor's county TIF listing for tax year 2024 payable 2025 carries ten
+      parcels, every one under R.C. 5709.78 (the county section), with a total TIF assessed
+      amount of 9,087,380. No Aligned parcel and no Perkins Township TIF is on it.
+    reading: >-
+      [inference] Consistent with a township TIF, which a county listing would not carry. It is
+      an absence from one list, not evidence that no value is exempt.
+  county_auditor_statement:
+    tag: "[verified]"
+    date: "2025-10-01"
+    verbatim: >-
+      clarified that Perkins Schools have not yet seen the financial impact of the Data Center,
+      but it is anticipated in the future
+    speaker: Erie County Auditor Rick Jeffrey
+    source: >-
+      Erie County Commissioners' journal, regular session of 2025-10-01, printed p. 3
+      (data/documents/sandusky/commissioners/October 123_ADA.pdf, sha256
+      6187d96ba03dc425657325febe0e2e59474ef427c5f23225176a2139e2804b28).
+    reading: >-
+      Verified as a statement made at the meeting. It is the only dated statement by the
+      county's tax officer on this project's fiscal effect, and it gives no figure.
+  where_it_would_be:
+    - The township TIRC's annual review (see TOWNSHIP-TIRC-CONTINUATION).
+    - >-
+      The Ohio Department of Development's local-incentive reporting for TIFs, where the
+      township files annually.
+    - The County Auditor's parcel record for 2509 Hayes Avenue.
+
+discrepancies:
+  - id: STATE-AWARD-AS-CARRIED-IN-THE-NOTES
+    tag: "[verified]"
+    statement: >-
+      data-centers.md carries the state award from the Governor's release as a "Data Center Tax
+      Exemption" with "$1.6M new annual payroll". The Authority's minutes say $1,650,000 and do
+      not name the tax. The minutes are the instrument's record; the release is the State's
+      account of it.
+
+negative_searches:
+  - date: "2026-12-23"
+    searched: >-
+      perkinstownship.com for the executed development and TIF agreements; Perkins Local Schools
+      and EHOVE board records for a compensation agreement; Erie County for an R.C. 5709.78
+      resolution on this project.
+    result: None found published.
+  - date: "2026-12-23"
+    searched: "data/reference/odd/tax_incentives.csv for Aligned."
+    result: >-
+      No row. That export's newest data-center exemption is dated 2022-08-29, so it predates
+      this award and its silence says nothing.
+
+open_items:
+  - >-
+    The executed development agreement (Res. 2023-184) and TIF agreement (Res. 2023-214). Route:
+    a records request to Perkins Township.
+  - The school compensation terms for Perkins Local Schools and EHOVE, beyond the one-time payment.
+  - The Tax Credit Authority's agreement with the company, and which tax the exemption applies to.
+  - The township TIRC's report behind Res. 2025-37.

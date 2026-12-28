@@ -14,7 +14,7 @@ export { SITE_BASE, WALK_BASE, siteBase, siteUrl, walkBase, storyUrl } from "./r
 /**
  * Prefix an absolute in-site path with Astro's configured `base` so links work
  * whether the site is served from `/` or a subpath (the parity-gated Pages
- * cutover may set BASE_PATH). Pass a root-absolute path like `/bosc/site/`.
+ * cutover may set BASE_PATH). Pass a root-absolute path like `/bosc/record/`.
  */
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL || "/";
@@ -25,7 +25,7 @@ export function withBase(path: string): string {
 
 /**
  * Prefix a path with a site's root (by registry slug) and the deploy base.
- * `siteHref("lima", "/site/")` → `/network/american-sugar-creek-allen-co/site/`;
+ * `siteHref("lima", "/record/")` → `/network/lima/record/`;
  * `siteHref("fort-wayne")` → that site's home.
  */
 export function siteHref(slug: string, path = ""): string {

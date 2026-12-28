@@ -14,6 +14,7 @@
  */
 import Base from "~/layouts/Base.astro";
 import Icon from "~/components/Icon.astro";
+import ReaderText from "~/components/ReaderText.astro";
 import SiteNeeds from "~/components/SiteNeeds.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import {
@@ -26,6 +27,8 @@ import {
   leadCount,
   leadStats,
 } from "@watermark/core/leads";
+import { readerPlain } from "@watermark/core/readerParts";
+import { TRACKER_URL } from "@watermark/core/readerText";
 import { isReferenceSite, lockedSections } from "@watermark/core/readiness";
 import { withBase, withSite } from "@watermark/core/site";
 import { activeSite, selectableSitePaths, siteForSlug, siteState } from "@watermark/core/sites";
@@ -48,9 +51,11 @@ const needsCount = lockedSections(slug).length;
 
 const stats = leadStats(leads, closedCount);
 const submitHref = withSite("/submit");
-const recordHref = withSite("/site/");
-const ghIssue = (n: number): string =>
-  `https://github.com/watermark-directory/the-watermark-directory/issues/${n}`;
+const recordHref = withSite("/record/");
+// Past this many characters of detail + note a lead is clamped behind "Show full lead".
+const LEAD_CLAMP_CHARS = 320;
+/** Roughly one line of the mono source strip at the card's width. */
+const LEAD_SOURCE_CLAMP_CHARS = 90;
 ---
 
 <Base
@@ -184,9 +189,18 @@ const ghIssue = (n: number): string =>
               const s = STATUS_META[l.status];
               // Anchored by lead id so the study's gap panels can deep-link `/leads#<id>`
               // (the missing-impact-study epic) — the SAME ask, one board.
+              // A long lead shows its first lines; a no-JS checkbox (the filter's own pattern) opens
+              // the rest, and a deep link to `#<id>` opens it too. The text is clamped, never
+              // removed, so search and screen readers still get all of it.
+              // A long source list counts too: it's one line until opened, so it needs the toggle.
+              const long =
+                l.detail.length + (l.note?.length ?? 0) > LEAD_CLAMP_CHARS || l.source.length > LEAD_SOURCE_CLAMP_CHARS;
               return (
                 <article id={l.id} class:list={["lead", `lead--${k.mod}`, `lead-${l.kind}`]}>
                   <div class="lead-body">
+                    {long && (
+                      <input type="checkbox" id={`lm-${l.id}`} class="lead-more-toggle" aria-label={`Show the full text of “${readerPlain(l.title, slug)}”`} />
+                    )}
                     <div class="lead-meta">
                       <span class="lead-kind">{k.label}</span>
                       <span class:list={["lead-chip", `is-${s.mod}`]}>
@@ -194,22 +208,28 @@ const ghIssue = (n: number): string =>
                         {s.label}
                       </span>
                       <span class:list={["lead-tag", `is-${l.tag}`]}>[{l.tag}]</span>
-                      <span class="lead-source">{l.source}</span>
+                      <span class="lead-source"><ReaderText text={l.source} slug={slug} /></span>
                     </div>
-                    <h2 class="lead-title">{l.title}</h2>
-                    <p class="lead-detail">{l.detail}</p>
+                    <h2 class="lead-title"><ReaderText text={l.title} slug={slug} /></h2>
+                    <p class="lead-detail"><ReaderText text={l.detail} slug={slug} /></p>
                     <div class="lead-foot">
-                      {l.note && <span class="lead-note">{l.note}</span>}
+                      {l.note && <span class="lead-note"><ReaderText text={l.note} slug={slug} /></span>}
+                      {long && (
+                        <label class="lead-more" for={`lm-${l.id}`} aria-hidden="true">
+                          <span class="lead-more-open">Show full lead</span>
+                          <span class="lead-more-close">Show less</span>
+                        </label>
+                      )}
                       {l.issue && (
-                        <a class="lead-gh" href={ghIssue(l.issue)} rel="noopener noreferrer" title="Linked tracking issue">
-                          <Icon name="repo" size={11} /> #{l.issue}
+                        <a class="lead-gh" href={`${TRACKER_URL}${l.issue}`} rel="noopener noreferrer">
+                          <Icon name="repo" size={11} /> Tracking issue
                         </a>
                       )}
                     </div>
                   </div>
                   <div class="lead-action">
                     <a class="lead-act-btn" href={submitHref}>{k.action} →</a>
-                    <span class="lead-id">{l.id}</span>
+                    <a class="lead-id" href={`#${l.id}`}>Link to this lead</a>
                   </div>
                 </article>
               );

@@ -29,12 +29,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-import yaml
-
 from watermark.config import Settings, get_settings
 from watermark.greenops.model import InferenceEnergyBenchmark, InferenceEnergyTable
 from watermark.hydrology.model import ProvenancedValue
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 log = get_logger(__name__)
 
@@ -184,4 +183,4 @@ def inference_energy_path(settings: Settings | None = None) -> Path:
 
 def load_inference_energy(path: Path) -> InferenceEnergyTable:
     """Load a committed :class:`InferenceEnergyTable` YAML."""
-    return InferenceEnergyTable.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return InferenceEnergyTable.model_validate(safe_load(path.read_text(encoding="utf-8")))

@@ -120,3 +120,36 @@ AE1-146. It is *not* a data-center service point and *not* the One Power
 Megawatt Hub's undocumented +300 MW. The tariff book is captured because every
 secondary account of Schedule DCT paraphrases it; only sheets 223-1..223-7 and
 the 105-1 cross reference are read.
+
+### `sandusky/` — ATSI / Ohio Edison Letter of Notification, OPSB 26-0527-EL-BLN (issue #1385)
+
+The Sandusky South Substation LoN (2026-04-27) for Aligned's NEO-01 campus, Perkins Twp, captured from
+FirstEnergy's project page because PUCO DIS gates its document viewer behind reCAPTCHA. Capture
+provenance: [`sandusky/filename-map.yaml`](sandusky/filename-map.yaml). Structured read:
+[`data/extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml`](../../extracted/grid/sandusky/sandusky-south-substation-26-0527.project.yaml).
+The OPSB Staff Report and Staff data-request responses are not yet pulled.
+
+### `fort-wayne/` — two Indiana commission orders on Google's electric service (issue #1451)
+
+Final orders of the Indiana Utility Regulatory Commission, fetched from its own site on 2026-12-25:
+Cause No. 46276 (2026-04-29, the Google / Indiana Michigan Power contract) and Cause No. 46097
+(2025-02-19, the large-load terms of Tariff I.P., with the settlement and tariff sheets bound in).
+Capture provenance: [`fort-wayne/filename-map.yaml`](fort-wayne/filename-map.yaml). Structured reads:
+[`data/extracted/grid/fort-wayne/`](../../extracted/grid/fort-wayne/). The contract itself, the 46276 S1
+subdocket and the 46097 semi-annual reports are not held.
+
+### `urbana/` and `sidney/` — PJM's 2025 Dayton Supplemental Projects decks
+
+Two slide decks from PJM's Transmission Expansion Advisory Committee, fetched from pjm.com on
+2026-12-26. Each lists large customer requests to AES Ohio by substation, date and megawatts.
+
+| File | Requests that bear on a site | Dated |
+|---|---|---|
+| `urbana/20250708-item-05---dayton-supplemental-projects.pdf` | Sidney (slide 5, 400 MW), Urbana (slide 6, 300 MW), Piqua (slide 7, 600 MW, since raised to 1,400 MW) | 2025-07-08 |
+| `sidney/20250909-item-07---dayton-supplemental-projects.pdf` | Sidney (slides 7-8, the same request with its $69.6M grid plan) | 2025-09-09 |
+
+Capture provenance is in [`urbana/filename-map.yaml`](urbana/filename-map.yaml) and
+[`sidney/filename-map.yaml`](sidney/filename-map.yaml).
+
+**Scope caveat (chain of custody).** No slide names a customer. Each link to a campus is an
+`[inference]` made in that site's record, and the megawatts are grid requests, not computing loads.

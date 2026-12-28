@@ -1,0 +1,104 @@
+id: subdivisions-wpafb
+title: Montgomery + Greene County OH political subdivisions — meeting-records registry (Dayton · WPAFB)
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    As-served captures committed under data/documents/wpafb/reference/ (filename-map.yaml): the
+    Montgomery County Board of Elections elected-officials roster (four form POSTs — all, cities,
+    villages, townships), the Greene County BOE 2026 elected-officials list (PDF, vaulted), the
+    Montgomery County boards-and-commissions pages, and the meeting pages of Dayton, Huber Heights,
+    Riverside, Fairborn, Beavercreek, MVRPC, the Miami Conservancy District and the Montgomery SWCD.
+    A read-only discovery pass (2026-12-21) has run; its platforms are not yet folded in.
+license: public record / public domain
+access_tier: public
+site_scope: site:wpafb
+storage:
+- relpath: reference/subdivisions/wpafb/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/wpafb/reference/filename-map.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: documents/wpafb/reference/beavercreek-planning-commission.beavercreekohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/beavercreek-public-meetings.beavercreekohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/dayton-city-commission-office.daytonohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/fairborn-city-council.fairbornoh-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/fairborn-planning-board.fairbornoh-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/huber-heights-council.hhoh-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/mcd-meetings-and-minutes.mcdwater-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-county-boards-directory.go-mcohio-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-county-elected-officials-cities.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-county-elected-officials-townships.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-county-elected-officials-villages.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-county-elected-officials.boe-ohio-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-county-planning-commission-board.go-mcohio-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-county-planning.selectmcohio-com.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/montgomery-swcd-home.montgomeryswcd-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/mvrpc-board-of-directors.mvrpc-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/mvrpc-board.go-mcohio-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/port-authority-board.go-mcohio-org.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/riverside-city-council.riversideoh-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/riverside-planning-commission.riversideoh-gov.html
+  media_type: text/html
+  lfs: false
+- relpath: documents/wpafb/reference/wpafb-airport-zoning-board.go-mcohio-org.html
+  media_type: text/html
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-21'
+provenance: document
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- meetings
+- wpafb
+notes: >-
+  Onboarding checklist item 5 for WPAFB (#1272). 58 bodies. Montgomery County is anchored by its
+  BOE roster (no cadence printed); Greene County's BOE list prints cadences, so the enclave's
+  Greene neighbours (Greene BCC, Fairborn, Beavercreek, Bath Township) carry them. 13 cadences
+  grounded, 45 null. www.mcohio.org and www.greenecountyohio.gov answered with a Cloudflare
+  challenge on 2026-12-21, so the Montgomery BCC's cadence is null and the Greene County Regional
+  Planning & Coordinating Commission is not enumerated. The Greene PDF and the Montgomery Planning
+  Commission's 2026 dates (.docx) are vaulted, not git-tracked.

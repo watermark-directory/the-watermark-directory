@@ -146,7 +146,12 @@ describe("summarizeCollections — against the committed Lima corpus", () => {
     // 3,424 -> 3,425: the OCRF / SRC EvalMetrics "State of Ohio Data Centers 2026" report, shelved
     // `legal/datacenter-policy/`. A third-party study held to read and cite: committed, NOT published
     // (vault `redistributable: false`); an ordinary routable PDF.
-    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3426);
+    // 3,426 -> 3,431: five sources of the network incentive registers that reach the Lima bundle —
+    // two Apollo Career Center board proceedings (`lima/apollo-career-center/`) and three Ohio Tax
+    // Credit Authority minutes (`odd/tca/`). Committed, NOT published; ordinary routable PDFs.
+    // 3,431 -> 3,430: Tilted Gate LLC's SOS registration is read as Portsmouth's record (its campus
+    // holder), so the PDF left Lima's catalog with its extraction.
+    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3430);
   });
 
   it("finds the one production that is half the catalog", () => {

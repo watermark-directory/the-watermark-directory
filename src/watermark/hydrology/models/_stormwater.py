@@ -176,6 +176,9 @@ class SiteFootprint(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    # The footprint contract (see ``FootprintRecordKind``). Optional, defaulting to ``permit``,
+    # so a record that declares nothing is held to this whole schema and fails loudly.
+    record_kind: Literal["permit"] = "permit"
     site: str
     citation_index: str  # rel path to the producing PRR response-index
     parcel_acres: ProvenancedValue  # declared total parcel area
@@ -187,6 +190,39 @@ class SiteFootprint(BaseModel):
     mass_grading_months: int | None = None
     detention_design_shown: bool = False  # from the 95% SPS grading sheet
     notes: list[str] = []
+
+
+# What a committed ``bosc-site-footprint.yaml`` is, declared by its own ``record_kind`` key:
+#   permit       a document-transcribed earth-disturbance footprint (Lima's ASWCD SW1225
+#                transcription) that the stormwater models run on, validated as SiteFootprint;
+#   documentary  a recorded-ownership holding with its building / impervious / developed
+#                acreage [open], validated as DocumentaryFootprint and never handed to a model.
+# A record with no key is read as ``permit``, so an undeclared or malformed record still fails.
+FootprintRecordKind = Literal["permit", "documentary"]
+
+
+class DocumentaryFootprint(BaseModel):
+    """A footprint record that documents a site's boundary without measuring its development.
+
+    The peer sites' ``bosc-site-footprint.yaml`` (Findlay, Sidney, Springfield, …) draw the
+    boundary from a recorded ownership holding (``parcel_acres`` is the holding's GIS planar
+    area) and leave the building / impervious / developed acreages ``[open]`` until a Rule-5 /
+    CGP construction-stormwater permit or a site plan supplies them. Such a record is evidence,
+    not a model input: :func:`watermark.hydrology.stormwater.load_site_footprint` reads it as
+    "no model-ready footprint", so the storm scenario runs on the full-buildout bound and the
+    discharge screen stays held out rather than run on invented acreage.
+
+    Only what every such record carries is required; the site-specific detail (zoning, corridor
+    and block acreages, the measurements still ``[open]``) rides along as extra keys.
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    record_kind: Literal["documentary"]
+    site: str
+    boundary_basis: str
+    parcel_acres: ProvenancedValue  # GIS planar area of the recorded holding
+    receiving_water: str
 
 
 class OutfallCapacity(BaseModel):

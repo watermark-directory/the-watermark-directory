@@ -33,6 +33,13 @@ The air half of this instrument is **not** here — it mirrors its own source ag
 2026-06-02), and the standing watches at
 [`../bowling-green/power-watch.yaml`](../bowling-green/power-watch.yaml).
 
+### `fort-wayne/` — Indiana commission orders on Google's service (issue #1451)
+
+| File | Subject |
+|---|---|
+| [`fort-wayne/iurc-46276-google-special-contract.yaml`](fort-wayne/iurc-46276-google-special-contract.yaml) | **IURC Cause No. 46276** (2026-04-29): the order approving the Google / Indiana Michigan Power contract for clean capacity and demand response. Who bears the risk, what is recovered through a rider, and the eight categories of terms still sealed pending subdocket 46276 S1. States no megawatt figure. The contract itself is not held. |
+| [`fort-wayne/iurc-46097-tariff-ip-large-load.yaml`](fort-wayne/iurc-46097-tariff-ip-large-load.yaml) | **IURC Cause No. 46097** (2025-02-19): the standard terms for loads of 70 MW or more under I&M's Tariff I.P., from the settlement and its marked-up tariff sheets. Not Google's own service agreement, which is not held. |
+
 ### `findlay/` — Hancock County grid posture (issue #1464)
 
 | File | Subject |

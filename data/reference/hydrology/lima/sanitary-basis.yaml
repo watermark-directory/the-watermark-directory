@@ -18,7 +18,7 @@
 plants:
   American II:
     npdes: "OH0037338"
-    routing_id: "watch-american-ii-wwtp"  # FM-1 receiver (routing.yaml)
+    routing_id: "watch-american-ii-wwtp"  # FM-1 receiver (routing.yaml, confirmed)
     receiving_water: "Dug Run"
     avg_design_flow_mgd: 1.2
     peak_capacity_mgd: 3.6
@@ -50,10 +50,15 @@ plants:
     citation: "watch-shawnee-ii-wwtp (Phase 2: 2.0 -> 3.0 MGD avg / 12.6 MGD peak; NPDES OH0023850; ~$23M OWDA). CNA-2005 p2: prior expansion under a USEPA consent decree."
     confidence: high
 
-# The campus's documented sanitary contribution (dry-weather industrial), routed via
-# the 16-inch FM-2 to Lima's 78-inch gravity sewer (Lima has a pretreatment program).
+# The campus's sanitary contribution (dry-weather industrial). The figure is the County's BOSC
+# pump station FIRM CAPACITY at full build-out — what the County procured for the campus's total
+# wastewater across BOTH forcemains — so it is a documented CEILING, not a metered or permitted
+# discharge, and not a flow through any one forcemain. It used to be cited as the flow FM-2 carries
+# to the City's 78" sewer; that route is PLANNED, not confirmed (routing.yaml, #2090 follow-up),
+# and the one discharge authorization on record sends the campus's non-domestic wastewater to the
+# American-Bath POTW (2DP00130). The FM-1/FM-2 split is on no primary record.
 campus_industrial_mgd: 2.5
-campus_industrial_citation: "bosc-fm2 / watch-lima-fm2-terminus: FM-2 (16\", 17,900 LF) carries the bulk of BOSC's 2.5 MGD industrial discharge to the City of Lima 78\" sewer."
+campus_industrial_citation: "BOSC pump station firm capacity 2.5 MGD at full build-out, both forcemains together (Allen County RFQ for CMAR, BOSC Pump Station & Forcemain, Res #137-26, 2026-02-26; bosc-prr-production-2026-06-12 pp. 87-95) — a procured ceiling on the campus's total wastewater, not a metered flow and not an FM-2 flow."
 
 # Documented I/I remediation spend and the SSO-elimination mandate.
 ii_remediation_musd: 11.8

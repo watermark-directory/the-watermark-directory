@@ -212,9 +212,16 @@
           "title": "Naaqs Ug M3"
         },
         "exceeds_naaqs": {
-          "default": false,
-          "title": "Exceeds Naaqs",
-          "type": "boolean"
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exceeds Naaqs"
         }
       },
       "required": [

@@ -1,0 +1,87 @@
+# Tri-Cities North Regional Wastewater Authority — Ohio EPA NPDES permit 1PD00020*OD (application
+# OH0049646), as modified effective 2026-11-01 (expiring 2027-02-28), with the modification's fact
+# sheet (public notice 224197) bound at the back.
+#
+# Hand-read from the committed PDF's embedded text layer (Creator "Acrobat PDFMaker 26 for Word";
+# digitally generated). No page was rendered and sent to a vision model, so this file carries no
+# render receipt (watermark.models.TranscribedExtraction).
+#
+# PAGE CITATIONS ARE 0-BASED PDF PAGE INDEXES. Index 0 is Ohio EPA's modification cover letter; the
+# permit proper starts at index 1 ("Total Pages: 40"); the fact sheet starts at index 41.
+#
+# Scope (#464): what ECHO lacks for OH0049646 (receiving water) and what the basin screen needs.
+# The Part I limit tables are indexed, not transcribed.
+source_path: data/documents/oepa/wpafb/1PD00020.pdf
+meta:
+  subject: Tri-Cities North Regional WWA — NPDES permit 1PD00020*OD as modified 2026 + modification fact sheet
+  site: wpafb
+  captured_for: '#464 — ECHO carries a null receiving water for OH0049646'
+  extracted_at: '2026-12-22'
+  method: pypdf text-layer read over the committed source PDF; values transcribed and page-cited.
+  sources:
+    permit:
+      path: data/documents/oepa/wpafb/1PD00020.pdf
+      sha256: b99246dd589ba99c8ecea19a11ecd848ae64552f73e4c0ef360d594864b0919e
+      url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PD00020.pdf
+  crosswalk: >-
+    State permit number resolved through the Ohio EPA eDocument portal (`watermark oepa portal
+    --county MONTGOMERY --entity Tri-Cities`, 2026-12-22): entity TRI-CITIES NORTH REGIONAL WW
+    AUTHORITY -> 1PD00020. The face page confirms "Ohio EPA Permit No.: 1PD00020*OD /
+    Application No. OH0049646" (PDF page 1).
+  not_in_this_corpus:
+    renewal_fact_sheet: >-
+      The bound fact sheet covers only the 2026 expansion modification. It carries no stream
+      low-flow table, so no 7Q10 or harmonic mean for the Great Miami at this outfall is stated
+      here. The renewal fact sheet behind 1PD00020*OD is not committed.
+permit:
+  tag: '[verified]'
+  confidence: high
+  warnings:
+  - >-
+    The face page's issue and effective dates are unreadable in the text layer, which a
+    substituted font has enciphered ("Modification Issue Date: 2FWREHU , 2026 / Modification
+    Effective Date: 1RYHPEHU", PDF page 1). The effective date below is the cover letter's
+    ("Effective Date: November 1, 2026", PDF page 0, a letter dated October 2, 2026); the issue
+    date is not transcribed.
+  - >-
+    The cover letter names "Ohio EPA permit No. 1PD00020*ND" (PDF page 0) while the permit and
+    fact sheet print 1PD00020*OD (PDF pages 1, 41). Transcribed as printed.
+  facility_name: Tri-Cities North Regional Wastewater Authority wastewater treatment works
+  permit_no: 1PD00020*OD
+  application_no: OH0049646
+  permit_action: modification
+  permit_action_source: Cover letter, "the above referenced NPDES Permit is hereby modified as follows" (PDF page 0).
+  permittee: Tri-Cities North Regional Wastewater Authority
+  facility_address: 3777 Old Needmore Road, Dayton, Ohio, Montgomery County
+  public_notice_no: '224197'
+  public_notice_date: '2026-09-01'
+  comment_period_end: '2026-10-01'
+  receiving_water: Great Miami River
+  receiving_water_source: >-
+    Face page: "to discharge from the Tri-Cities North Regional Wastewater Authority wastewater
+    treatment works located at 3777 Old Needmore Road ... to the Great Miami River" (PDF page 1);
+    fact sheet "Receiving Water: Great Miami River" (PDF page 41).
+  river_mile: 86.45
+  river_mile_source: '"which discharges to the Great Miami River at River Mile 86.45" (PDF page 43).'
+  river_code: 14-001
+  assessment_unit: 05080001-90-01
+  uses: Exceptional Warmwater Habitat, Agricultural Water Supply, Industrial Water Supply, Primary Contact Recreation (PDF page 43)
+  stream_network: Ohio River
+  stream_network_source: Fact sheet "Subsequent Stream Network:" line (PDF page 41).
+  effective_date: '2026-11-01'
+  expiration_date: '2027-02-28'
+  total_pages: 40
+  design_flow_mgd: 11.2
+  design_flow_source: >-
+    "Effluent loadings based on average design flow of 11.2 MGD" (Part I.A station 001 notes, PDF
+    page 4); "The average design flow is 11.2 million gallons per day (MGD) and the peak hydraulic
+    capacity is 32 MGD" (fact sheet, PDF page 43). Agrees with ECHO's CWPTotalDesignFlowNmbr.
+  authorized_expansion: >-
+    Part II item BB authorizes an increase in the average daily design flow from 11.2 to 17.3 MGD,
+    with expansion limits held in that item because the expanded plant "is not expected to be
+    online until 2032" (printed Page 27, PDF page 27; fact sheet Table 2 at 17.3 MGD, PDF page 50).
+    The operative design flow is still 11.2 MGD.
+  data_tables_present:
+  - Part I, A — final effluent limitations, outfall 001 (from PDF page 2)
+  - Fact sheet Table 1 — existing final effluent limits for outfall 001 at 11.2 MGD (PDF page 49)
+  - Fact sheet Table 2 — proposed final effluent limits for outfall 001 at 17.3 MGD (PDF page 50)

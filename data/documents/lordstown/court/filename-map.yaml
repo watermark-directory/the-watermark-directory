@@ -1,0 +1,21 @@
+meta:
+  collection: lordstown/court
+  note: Supreme Court of Ohio slip opinion in the Bristolville mandamus case, fetched 2026-12-19 from the Court's
+    Reporter of Decisions. Kept under the as-received filename.
+documents:
+- filename: 2026-Ohio-4073.pdf
+  title: State ex rel. Bristolville 25 Developer, L.L.C. v. Lordstown, Slip Opinion No. 2026-Ohio-4073 (Supreme
+    Court of Ohio, No. 2025-1497, decided October 20, 2026)
+  type: court-opinion
+  document_date: '2026-10-20'
+  date_basis: the opinion's caption
+  url: https://www.supremecourt.ohio.gov/rod/docs/pdf/0/2026/2026-Ohio-4073.pdf
+  sha256: bee1247b8ee4f8cef933ecda2bdadc3263a2287feec0522b19a16d198c119295
+  bytes: 317296
+  pages: 19
+  content_type: application/pdf
+  fetched_at: '2026-12-19'
+  status: downloaded
+  content_verified: text-layer
+  note: text layer. Per curiam, writ denied. ¶¶11-17 recite the Village's instruments; ¶48 is the holding. Previously
+    cited by URL from the register without being shelved.

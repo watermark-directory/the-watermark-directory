@@ -1,0 +1,244 @@
+meta:
+  topic: 'onboard portsmouth (Portsmouth · Green Twp): data-center activity + receiving-water
+    screen for a new watershed-point site'
+  model: claude-opus-4-8
+  generated_at: '2026-12-21T23:03:17+00:00'
+  method: open-ended research agent over the read-only BOSC tools, then structured
+    distillation (forced tool use). Read-only on data/documents/**.
+  provenance:
+    tools_used:
+    - ToolSearch
+    - mcp__watermark__list_site_issues
+    - mcp__watermark__program_overview
+    - mcp__watermark__list_extractions
+    - mcp__watermark__list_documents
+    - mcp__watermark__entities
+    - Skill
+    - mcp__watermark__read_extraction
+    - mcp__watermark__hydrology_balance
+    - mcp__watermark__timeline
+    - mcp__watermark__hydrology_scenario
+    - mcp__watermark__stormwater_runoff
+    - mcp__watermark__sanitary_basis
+    - Glob
+    - Read
+    - Grep
+    num_turns: 38
+    max_turns: 30
+    cost_usd: 1.9507174999999999
+    is_error: false
+  findings: findings.md
+proposals:
+- title: Register a Portsmouth-scoped Ohio River 7Q10 denominator for the little-scioto-tygarts
+    basin unit
+  dedupe_key: register-a-portsmouth-scoped-ohio-river-7q10-denominator-for-the
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - hydrology
+  - extraction
+  - portsmouth
+  rationale: Without a registered denominator, every Portsmouth NPDES discharger is
+    permanently unscreenable, blocking the core receiving-water analysis that the
+    onboarding gate requires.
+  body: '## Context
+
+    The Portsmouth basin-screen currently reports **0/30 dischargers screened** because
+    no low-flow gage is registered for the `little-scioto-tygarts` HUC unit (`ONBOARDING.md`,
+    basin-screen row). The existing derived Greenup Dam value (USGS 03216600, 9,463.62
+    cfs) is explicitly scoped to `basins: [ohio-brush-creek]` and does not serve Portsmouth''s
+    unit.
+
+
+    ## Grounding
+
+    The Lawson Run WWTP NPDES permit Fact Sheet (Table 12, `oepa/portsmouth/0PD00013.npdes.yaml`)
+    cites a regulatory **7Q10 of 10,600 cfs** for the Ohio River mainstem at Mile
+    Point 353.9 — a value already in the committed corpus. This is the natural candidate
+    denominator for the little-scioto-tygarts unit''s Ohio River discharge point.
+
+
+    ## Acceptance Criterion
+
+    - A new entry is added to `low-flow-7q10.yaml` (or equivalent screening config)
+    for the `little-scioto-tygarts` unit referencing the Fact Sheet Table 12 value
+    (10,600 cfs, `source: permit-fact-sheet`, permit `0PD00013`).
+
+    - The Portsmouth basin-screen row in `ONBOARDING.md` no longer reports 0/30 unscreenable.
+
+    - If the Fact Sheet value is accepted as a `source: derived` / verified-negative
+    entry rather than a USGS gage registration, that decision is documented inline.'
+- title: Investigate and fix General Dynamics / JSMC entity-graph scope leak into
+    Portsmouth per-site output
+  dedupe_key: investigate-and-fix-general-dynamics-jsmc-entity-graph-scope-lea
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - entities
+  - data-quality
+  - portsmouth
+  rationale: A scope leak that manufactures a visually plausible GD↔Dazzler connection
+    in the entity graph is an evidentiary-integrity risk that could corrupt downstream
+    analysis if not corrected.
+  body: '## Context
+
+    The `entities` tool, operating under its stated Portsmouth per-site scope ("only
+    this site''s committed corpus extractions are included"), surfaces a **General
+    Dynamics Corporation / General Dynamics Land Systems Inc.** cluster carrying a
+    `jsmc_operator` role and a GLEIF LEI edge (`875500ULXB4CYQSJVA03 → 9C1X8XOOTYY2FNYTVH06`).
+
+
+    ## Grounding
+
+    Grep across all three Portsmouth scope roots — `permits/dazzler-permits/`, `portsmouth/`,
+    and `oepa/portsmouth/` — returns **zero** General Dynamics or JSMC references
+    (the only `general` hit is the phrase "general permit"). JSMC (Joint Systems Manufacturing
+    Center) is a Lima entity; its signed permit lives at `data/extracted/legal/Ind_Permit_JSMC_Signed_2024.idp.yaml`.
+    This cross-site bleed contradicts the tool''s own scope note and risks creating
+    a documented-looking GD↔Dazzler adjacency that the record does not support (findings
+    §4).
+
+
+    ## Acceptance Criterion
+
+    - The root cause of the cross-site entity resolution is identified (e.g., shared
+    LEI edge, misconfigured site-scope filter, or graph traversal bug).
+
+    - General Dynamics / JSMC no longer appears in Portsmouth-scoped `entities` output.
+
+    - A sweep confirms no other Lima entities bleed into Portsmouth scope (or vice
+    versa).'
+- title: 'Resolve campus wastewater pathway: on-site WWTP to tributaries vs. discharge
+    to Lawson Run WWTP (Ohio mainstem)'
+  dedupe_key: resolve-campus-wastewater-pathway-on-site-wwtp-to-tributaries-vs
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - hydrology
+  - extraction
+  - portsmouth
+  - receiving-water
+  rationale: The choice of receiving water determines the entire regulatory and hydrology-impact
+    picture; leaving it unresolved means no defensible NPDES or consumptive-draw analysis
+    is possible for the campus.
+  body: '## Context
+
+    The receiving-water screen cannot be completed because the corpus does not establish
+    which NPDES receiving water the campus''s process/sanitary flow would use. Two
+    materially different pathways exist with different receiving waters and regulatory
+    regimes.
+
+
+    ## Grounding
+
+    - **Pathway A (Lawson Run WWTP):** NPDES `0PD00013` discharges to the Ohio River
+    mainstem at Mile Point 353.9 (7Q10 ~10,600 cfs). However, the Fact Sheet (p. 6,
+    `oepa/portsmouth/0PD00013.npdes.yaml`) states the plant has **no industrial users
+    and no pretreatment program**; whether the campus would discharge there is **nowhere
+    stated** in the corpus.
+
+    - **Pathway B (on-site WWTP to tributaries):** The air PTI `P0140356` (`oepa/portsmouth/P0140356.pti.yaml`)
+    includes equipment IDs `WWTPGEN1/2`, and Ohio EPA Comment 26 hints at an on-site
+    WWTP — neither confirmed nor denied. The footprint drains to **Ginat Creek (HUC
+    050901030106)** and **Grays Branch–Ohio River (HUC 050901030107)** — ungaged tributaries
+    with no committed 7Q10 (`4081890`, `4081896`).
+
+
+    ## Acceptance Criterion
+
+    - A will-serve / water-service agreement or WWFRP registration is pulled and extracted
+    (ties to existing lead `WATER-SOURCE`).
+
+    - The corpus records which NPDES receiving water (Ohio mainstem via Lawson Run,
+    or tributary via on-site plant) is the established path for campus process/sanitary
+    flow.
+
+    - If Pathway B is confirmed, a 7Q10 gap issue is opened for Ginat Creek / Grays
+    Branch.'
+- title: Extract the 2026-08-26 NOV, stormwater CGP coverages, and NOV response for
+    the Tilted Gate campus
+  dedupe_key: extract-the-2026-08-26-nov-stormwater-cgp-coverages-and-nov-resp
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - extraction
+  - portsmouth
+  - stormwater
+  - permits
+  rationale: The NOV documents and site plans are the most direct available evidence
+    for both regulatory compliance status and the parcel-to-hall mapping that multiple
+    open leads depend on.
+  body: '## Context
+
+    The leads board (`data/site/portsmouth/leads.yaml`) flags `NOV-0GC04936` as a
+    signal, but the underlying documents are not yet pulled or extracted.
+
+
+    ## Grounding
+
+    Three portal-indexed Construction General Permit coverages are known: **0GC04936**,
+    **0GC05003**, and **0GC05133** (construction stormwater, CGP 0GC04936*AG issued
+    2026-06-10). The 2026-08-26 Notice of Violation and the 2026-11-09 response are
+    identified in the findings as concrete extraction targets. The site plans attached
+    to these coverages are also the instrument most likely to answer the open `HALLS-ON-PARCELS`
+    lead — i.e., which data-center halls map to which of the 26 parcels in the Scioto
+    auditor roll.
+
+
+    ## Acceptance Criterion
+
+    - All three CGP coverages (0GC04936 / 0GC05003 / 0GC05133) are pulled from the
+    Ohio EPA portal and extracted into `oepa/portsmouth/` or `permits/dazzler-permits/`.
+
+    - The 2026-08-26 NOV and 2026-11-09 response are extracted as YAML artifacts.
+
+    - The `HALLS-ON-PARCELS` lead is either closed (mapping confirmed) or updated
+    with the specific gap remaining after reviewing the site plans.'
+- title: Run a Tier-0 pre/post stormwater runoff screen for Ginat Creek and Grays
+    Branch receiving the Tilted Gate footprint
+  dedupe_key: run-a-tier-0-pre-post-stormwater-runoff-screen-for-ginat-creek-a
+  labels:
+  - status:agent-proposed
+  - status:needs-triage
+  - hydrology
+  - stormwater
+  - portsmouth
+  - analysis
+  rationale: The ungaged tributaries — not the mainstem — are the hydrologically exposed
+    receiving waters, and quantifying the detention burden is a prerequisite for any
+    credible impact assessment on those streams.
+  body: '## Context
+
+    The two tributaries receiving drainage from the Tilted Gate campus footprint —
+    **Ginat Creek (HUC 050901030106)** and **Grays Branch–Ohio River (HUC 050901030107)**
+    — are ungaged, with no committed 7Q10, and represent the most exposed receiving
+    waters for the project (not the Ohio River mainstem).
+
+
+    ## Grounding
+
+    - The committed corpus includes SSURGO HSG classification (C) for the site and
+    Atlas-14 corridor depth-duration-frequency data, per the findings.
+
+    - The footprint is 712.9 ac planar (Scioto auditor roll, `parcel-assemblage.geojson`);
+    the USACE delineation study area is ~914 ac (`4071697`, `4081903`).
+
+    - The hydrology tools (`hydrology_balance`, `hydrology_scenario`, `stormwater_runoff`)
+    are currently unpopulated for Portsmouth and serve only the Lima reference build
+    (issue #424), per `ONBOARDING.md`.
+
+    - The findings note that a Tier-0 pre/post runoff screen is analytically runnable
+    once SSURGO HSG and Atlas-14 DDF are wired to the footprint.
+
+
+    ## Acceptance Criterion
+
+    - A Tier-0 CN-method (or equivalent) pre-development vs. post-development runoff
+    comparison is computed and committed for the ~712–914 ac footprint draining to
+    Ginat Creek / Grays Branch.
+
+    - The output quantifies the incremental runoff volume and peak-flow change, and
+    the detention burden is noted relative to the ungaged tributary baseline.
+
+    - Results are linked from the Portsmouth `ONBOARDING.md` basin-screen section
+    and the `WATER-SOURCE` / `COOLING` leads as appropriate.'

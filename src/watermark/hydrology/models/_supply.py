@@ -46,6 +46,10 @@ class WaterSupplySystem(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    # The site this system serves, as the committed file declares it (``meta.site``). The file
+    # sits un-slugged in the basin-shared ``reference/hydrology/`` tree, so this — not the
+    # active profile — is what says whose reservoirs these are. ``None`` = undeclared.
+    site: str | None = None
     reservoirs: list[Reservoir]
     pump_stations: list[PumpStation] = []
     plant_capacity: ProvenancedValue  # rated MGD
@@ -220,3 +224,43 @@ class RefillAdequacy(BaseModel):
 
     def river(self, site_no: str) -> RiverFlowStat | None:
         return next((r for r in self.rivers if r.site_no == site_no), None)
+
+
+class RiverStorage(BaseModel):
+    """One source river's share of the off-stream storage (the reservoirs its stations fill)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    river: str
+    capacity_mg: float  # summed capacity of the reservoirs this river fills
+    share_pct: float  # capacity / total storage
+    reservoirs: list[str]  # reservoir ids, in the supply file's order
+    pump_stations: int | None = None  # stations lifting from this river, if recorded
+    gage: str | None = None  # USGS NWIS site gauging the river at the stations
+
+
+class SupplyBudgetProfile(BaseModel):
+    """The published reservoir-drawdown budget: the supply system, the campus draw on it, and
+    — where the gauged record has been analyzed — the drought storage it calls on (#1363).
+
+    The operating-reality companion to the 7Q10 consumptive screen. That screen sets the
+    campus's evaporative loss against a river the campus does not withdraw from, and is
+    disclosed as a worst-case bound; this is the constraint the system actually runs on.
+    Three registers ride together and must not be collapsed when rendered: ``supply`` is the
+    utility's own published system (``[reference]`` capacities, document-cited production),
+    ``budget`` is a modeled draw on that storage (``[inference]``), and ``refill`` is a
+    derived sequent-peak analysis of the USGS record (``[inference]`` on ``[verified]`` flows).
+
+    ``refill`` is carried only when its storage capacity agrees with the supply system's —
+    the two are separate committed files, and a drought requirement measured against a
+    different storage total is not this system's.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    site: str
+    supply: WaterSupplySystem
+    total_storage_mg: float
+    storage_by_river: list[RiverStorage]
+    budget: WaterBudget
+    refill: RefillAdequacy | None = None

@@ -1,51 +1,10 @@
 ---
+import MapZoom from "./MapZoom.astro";
+import RiverLabels from "./RiverLabels.astro";
 /**
- * The network locator map (#2035, epic #2033) — every registered watershed point on one frame,
- * each marker a link into that site.
- *
- * A thin SVG template over `@watermark/charts`'s `buildNetworkMap` (#2034), in the idiom of
- * `components/charts/*.astro`: the geometry is unit-tested there, this file is markup.
- *
- * ## Zero JS, deliberately
- *
- * No island, no hydration, no basemap tiles. `@watermark/viz` quarantines deck.gl/MapLibre
- * precisely so "the otherwise zero-framework site never loads it", and this component's first
- * mount is `/` — a network-global page whose chrome floor #1884 fought down to 79 KB. A locator
- * does not need pan/zoom, and buying it with several hundred KB of JS on the front door is the
- * wrong trade.
- *
- * Every marker is an SVG `<a>`. That is crawlability, keyboard navigation, real focus rings, and
- * correct middle-click behaviour for free, without a line of script.
- *
- * ## The encoding, and why it is not PHASE_PILL
- *
- * Fill is build phase on a **neutral ink ramp**; forest is spent once, on the ring that marks a
- * site you can actually open.
- *
- * The obvious move was `PHASE_PILL` from `@watermark/core/directory`, for consistency with the
- * home ledger's phase bar and the `/network` table. It doesn't work here for two reasons. Its
- * `live` and `building` swatches are the **same hex** (`#1f6f4a`) — fine for a pill that also
- * carries a text label, useless for a marker that is nothing but its colour. And that hex is
- * forest, which on a map that also wants to say "this one is open to read" would spend the one
- * signal twice, on two different meanings, in one glyph.
- *
- * So phase runs ink → muted → faint → hollow (the same depth order `PHASE_ORDER` uses), and the
- * forest ring means exactly what `/network`'s `.nx-row.is-open` left rail means. No site is both
- * `tracking` and open, so the hollow marker and the ring never collide. The exact phase is in
- * every marker's accessible name and tooltip, so nothing is lost by the two-step fill.
- *
- * ## The marker is a place, not a plant
- *
- * `map_lat`/`map_lon` is a **default DeckGL viewport centre** — the town. A dot carrying a site
- * codename over a county reads as "the data center is here", which for most of these sites is a
- * siting claim the record does not make. The caption says what the coordinate is; the accessible
- * name names the place, not a facility. This is load-bearing, not decoration.
- *
- * ## The off-map list is not optional
- *
- * `buildNetworkMap` returns the sites it could not place, named. This renders them. A map that
- * silently showed 26 of 38 under the heading "the network" would claim a completeness it does not
- * have — the same discipline as `/network`'s "a dash is unmeasured, 0 is a measured none".
+ * Server-rendered locator for the directory and network. Every point remains a link
+ * without JS. Filters dim the other sites with CSS, while the optional enhancer
+ * adds a count, previews and cluster zoom. Positions identify towns, never facilities.
  */
 import type { NetworkMapModel } from "@watermark/charts/networkMap";
 import { withBase } from "@watermark/core/site";
@@ -88,7 +47,7 @@ const hasStats = Astro.slots.has("stats");
 const chipId = (facet: string, value: string): string => `${idPrefix}-${facet}-${value}`;
 
 /**
- * The dimming rules, generated from the data at build time.
+ * The selection rules, generated from the data at build time.
  *
  * The same mechanism `/network`'s table already uses and documents at length: one visually-hidden
  * radio per option, and every generated rule only ever DIMS. That is what lets three axes AND
@@ -104,41 +63,47 @@ const filterCss = facets
   .flatMap((f) =>
     f.options.map(
       (o) =>
-        `#${idPrefix}:has(#${chipId(f.key, o.value)}:checked) .nmap-marker:not([${f.attr}="${o.value}"]){opacity:.16}`,
+        `#${idPrefix}:has(#${chipId(f.key, o.value)}:checked) .nmap-marker:not([${f.attr}="${o.value}"]){opacity:.16}` +
+        (f.key === "basin"
+          ? `#${idPrefix}:has(#${chipId(f.key, o.value)}:checked) [data-focus-basin="${o.value}"]{display:block}`
+          : ""),
     ),
   )
   .join("\n");
 
-const { markers, unplaced } = model;
-const uid = "nmap";
+const { markers, unplaced, clusters } = model;
+const placeOf = new Map(markers.map((m) => [m.slug, m.place]));
+const uid = idPrefix;
+const basinLabels = new Map(facets.find((f) => f.key === "basin")?.options.map((o) => [o.value, o.label]));
+const basins = model.basins.filter((b) => basinLabels.has(b.slug));
 
-// Build phase → marker fill. A neutral ramp in PHASE_ORDER's depth order; see the note above on
-// why this is not PHASE_PILL. `tracking` is hollow rather than a fourth grey: a registered
-// candidate with nothing built is better shown as an outline than as a fainter solid.
+// Preserve a separate visual channel for access (outer ring) and build phase (fill).
 const PHASE_FILL: Record<string, string> = {
   live: "var(--bosc-ink)",
-  building: "var(--bosc-muted)",
-  queued: "var(--bosc-faint)",
-  tracking: "var(--bosc-bg)",
+  building: "#52695f",
+  queued: "#a1aba1",
+  tracking: "var(--bone-raised)",
 };
 const PHASE_LABEL: Record<string, string> = {
   live: "live",
   building: "building",
   queued: "queued",
-  tracking: "tracked",
+  tracking: "tracking",
 };
 
-/*
- * Marker half-width, in viewBox units.
- *
- * Compact markers are BIGGER than full-size ones, which looks backwards and isn't. The SVG scales
- * to its container, so what a reader sees depends on the ratio of a glyph to the viewBox — not on
- * absolute units. The compact instance is built at a narrower viewBox (see `networkMapModel(420)`
- * on the homepage) precisely so its type and markers occupy more of it; keeping the same units
- * there rendered ~6px badges in a 480px hero column, which is not a label.
- */
-const M = compact ? 5 : 4.5;
-const RING = M + 3;
+const radius = compact ? 4 : 5;
+const ring = radius + 3;
+const { width, height } = model;
+// The Upper Wabash continues into Indiana, and Little Scioto–Tygarts into
+// Kentucky. Allow panning past the overview when the map is enlarged.
+const edges = basins.flatMap((b) => b.points);
+const west = Math.max(0, ...edges.map((p) => -p.x)) + width * 0.05;
+const south = Math.max(0, ...edges.map((p) => p.y - height)) + width * 0.05;
+// Approximate distance at the standard parallel, where one degree of latitude is ~69 miles.
+const miles = 50;
+const bar = (miles * model.scale) / 69;
+const erieArea = `${model.divide.d} H${width} V0 H0 V${model.divide.points[0].y} Z`;
+const scale = width / 680;
 
 /** The accessible name: the place, its basin, its phase, and whether it opens. Never "facility". */
 const nameOf = (m: (typeof markers)[number]): string =>
@@ -153,17 +118,22 @@ const openCount = markers.filter((m) => m.open).length;
       <Fragment>
         <style is:inline set:html={filterCss} />
         <form class="nmap-filters">
+          <div class="nmap-filter-head">
+            <strong>Filter sites</strong>
+            <button type="reset" class="nmap-reset">Reset all</button>
+          </div>
+          <output class="nmap-result" aria-live="polite" hidden></output>
           {facets.map((f) => (
-            <fieldset class="nmap-facet">
+            <fieldset class="nmap-facet" data-axis={f.key}>
               <legend class="nmap-facet-legend">{f.label}</legend>
               <div class="nmap-facet-opts">
-                <input type="radio" name={`${idPrefix}-${f.key}`} id={chipId(f.key, "all")} class="nmap-radio" checked />
+                <input type="radio" name={`${idPrefix}-${f.key}`} id={chipId(f.key, "all")} value="" class="nmap-radio" checked />
                 <label class="nmap-chip nmap-chip--all" for={chipId(f.key, "all")}>
                   All <span class="nmap-chip-n">{model.markers.length}</span>
                 </label>
                 {f.options.map((o) => (
                   <Fragment>
-                    <input type="radio" name={`${idPrefix}-${f.key}`} id={chipId(f.key, o.value)} class="nmap-radio" />
+                    <input type="radio" name={`${idPrefix}-${f.key}`} id={chipId(f.key, o.value)} value={o.value} data-view={o.view && JSON.stringify(o.view)} class="nmap-radio" />
                     <label class="nmap-chip" for={chipId(f.key, o.value)}>
                       {o.label} <span class="nmap-chip-n">{o.count}</span>
                     </label>
@@ -172,100 +142,214 @@ const openCount = markers.filter((m) => m.open).length;
               </div>
             </fieldset>
           ))}
-          {/* Native form reset — restores every default-checked radio at once, no script. */}
-          <button type="reset" class="nmap-reset">Clear</button>
+          <fieldset class="nmap-facet">
+            <legend class="nmap-facet-legend">Map labels</legend>
+            <div class="nmap-facet-opts nmap-labels">
+              {["Towns", "Rivers", "None"].map((mode) => (
+                <Fragment>
+                  <input type="radio" name={`${idPrefix}-labels`} id={chipId("labels", mode)} value={mode} checked={mode === "Towns"} class="nmap-radio" />
+                  <label class="nmap-chip" for={chipId("labels", mode)}>{mode}</label>
+                </Fragment>
+              ))}
+            </div>
+            <small class="nmap-hint">Zoom in to see tributary names.</small>
+          </fieldset>
         </form>
       </Fragment>
     )
   }
 
-  <div class="nmap-canvas">
-    <svg
-      viewBox={model.viewBox}
-      role="img"
-      aria-labelledby={`${uid}-title`}
-      preserveAspectRatio="xMidYMid meet"
-    >
-      <title id={`${uid}-title`}>
-        {label} — {markers.length} of {markers.length + unplaced.length} sites placed, {openCount} open
-        to read.
-      </title>
+  <div class="nmap-sheet">
+    <MapZoom width={width} height={height} enabled={filters}>
+      <div class="nmap-canvas" style={`--west:${west / width};--south:${south / width}`}>
+        <svg
+          viewBox={model.viewBox}
+          style={`aspect-ratio:${width} / ${height}`}
+          role="group"
+          aria-labelledby={`${uid}-title`}
+          preserveAspectRatio="xMidYMid meet"
+        >
+          <title id={`${uid}-title`}>
+            {label} — {markers.length} of {markers.length + unplaced.length} sites placed, {openCount} open
+            to read.
+          </title>
 
-      {/* Geography. Decorative: every site it frames is reachable as a link below, and the
-          off-map list carries the rest, so a screen reader loses nothing by skipping it. */}
-      <g aria-hidden="true">
-        <path class="nmap-state" d={model.outline.d}></path>
-        <path class="nmap-edge" d={model.frame.d}></path>
-        {
-          model.stateLabels.map((s) => (
-            <text class="nmap-state-label" x={s.x} y={s.y}>
-              {s.label}
-            </text>
-          ))
-        }
-        <path class="nmap-divide" d={model.divide.d}></path>
-      </g>
-
-      {
-        markers.map((m) => (
-          <a
-            href={withBase(m.href)}
-            class:list={["nmap-marker", { "is-open": m.open }]}
-            aria-label={nameOf(m)}
-            data-basin={m.basinMajor}
-            data-divide={m.divide}
-            data-phase={m.status}
-          >
-            <title>{nameOf(m)}</title>
-            {/* The one forest signal: a site a reader can actually enter today. A ring, not a
-                fill — a shape a reader can still tell apart when colour is unavailable. */}
-            {m.open && (
-              <rect class="nmap-ring" x={m.x - RING} y={m.y - RING} width={RING * 2} height={RING * 2} />
+          <g aria-hidden="true">
+            <defs>
+              <pattern id={`${uid}-water`} patternUnits="userSpaceOnUse" width="16" height="5">
+                <path d="M0 2.5 Q4 0 8 2.5 T16 2.5" fill="none" stroke="#fff" stroke-opacity=".48" />
+              </pattern>
+              <pattern id={`${uid}-grid`} patternUnits="userSpaceOnUse" width={width / 12} height={width / 12}>
+                <path d={`M0 ${width / 12} V0 H${width / 12}`} stroke="#606e60" stroke-opacity=".19" fill="none" />
+              </pattern>
+              <clipPath id={`${uid}-land`}><path d={model.outline.d} /></clipPath>
+              <clipPath id={`${uid}-lake`}><path d={model.lake.d} /></clipPath>
+            </defs>
+            <rect x={-west} width={width + west} height={height + south} fill="var(--map-paper)" />
+            <rect x={-west} width={width + west} height={height + south} fill={`url(#${uid}-grid)`} />
+            <g class="nmap-base">
+              <path d={model.outline.d} fill="var(--map-south)" />
+              <path d={erieArea} fill="var(--map-north)" clip-path={`url(#${uid}-land)`} />
+              <path class="nmap-counties" d={model.countyLines} />
+            </g>
+            {basins.length > 0 && (
+              <g class="nmap-basins">
+                {basins.map((b) => (
+                  <path id={`${uid}-unit-${b.slug}`} d={b.d} vector-effect="non-scaling-stroke">
+                    <title>{basinLabels.get(b.slug)} basin</title>
+                  </path>
+                ))}
+                {basins.map((b) => (
+                  <use href={`#${uid}-unit-${b.slug}`} data-focus-basin={b.slug} />
+                ))}
+              </g>
             )}
-            <rect
-              class="nmap-dot"
-              x={m.x - M}
-              y={m.y - M}
-              width={M * 2}
-              height={M * 2}
-              style={`fill:${PHASE_FILL[m.status] ?? "var(--bosc-faint)"}`}
+            <path d={model.lake.d} fill="var(--map-lake)" />
+            <path d={model.lake.d} fill={`url(#${uid}-water)`} />
+            <g clip-path={`url(#${uid}-lake)`} fill="none" stroke="#408197" stroke-opacity=".25">
+              {[6, 13, 21].map((w) => <path d={model.outline.d} stroke-width={w} stroke-linejoin="round" />)}
+            </g>
+            <path class="nmap-edge" d={model.outline.d} />
+            <path class="nmap-edge" d={model.frame.d} />
+            <path class="nmap-river nmap-ohio" d={model.ohioRiver.d} />
+            {model.rivers.map((r) => (
+              <path class="nmap-river" d={r.d} data-river={r.name}><title>{r.name}</title></path>
+            ))}
+            <path class="nmap-divide" d={model.divide.d} />
+            {model.stateLabels.map((s) => <text data-map-label class="nmap-state" x={s.x} y={s.y}>{s.label}</text>)}
+            {filters && (
+              <g class="nmap-waterways">
+                <RiverLabels prefix={uid} rivers={model.rivers} />
+              </g>
+            )}
+            <g transform={`scale(${scale})`} text-anchor="middle">
+              <text data-map-label class="nmap-water-label" x="450" y="62" transform="rotate(-8 450 62)">Lake Erie</text>
+              <text data-map-label class="nmap-water-label" x="535" y="548" transform="rotate(-43 535 548)">Ohio River</text>
+              <text data-map-label class="nmap-region" x="185" y="42">MICHIGAN</text>
+              <text data-map-label class="nmap-region" x="207" y="609">KENTUCKY</text>
+              <text data-map-label class="nmap-region" x="588" y="585">WEST</text>
+              <text data-map-label class="nmap-region" x="588" y="603">VIRGINIA</text>
+              <g data-overview transform="translate(44 36)" fill="var(--bosc-ink)">
+                <text y="-17" class="nmap-north">N</text>
+                <path d="M0 -10 L-10 22 L0 15 L10 22 Z" fill="var(--bone-raised)" stroke="currentColor" stroke-width="1.5" />
+                <path d="M0 -10 L-10 22 L0 15 Z" />
+              </g>
+            </g>
+            <g data-overview class="nmap-scale" transform={`translate(18 ${height - 20})`}>
+              <text x="0" y="-6">0</text>
+              <text x={bar} y="-6" text-anchor="end">{miles} mi</text>
+              <rect width={bar} height="4" fill="var(--bone-raised)" stroke="currentColor" />
+              <rect width={bar / 2} height="4" />
+            </g>
+          </g>
+
+          {/* Reuse the outlines above the geography, below the town links. */}
+          {basins.map((b) => (
+            <use
+              class="nmap-basin-target"
+              href={`#${uid}-unit-${b.slug}`}
+              role="button"
+              tabindex="0"
+              aria-label={`${basinLabels.get(b.slug)} basin`}
+              data-filter-id={chipId("basin", b.slug)}
             />
-            {/* Hit target: 26 markers at 9px are a hard click and a harder tap. Transparent, and
-                after the visible shapes so it takes the pointer. */}
-            <rect class="nmap-hit" x={m.x - 13} y={m.y - 13} width="26" height="26" />
-            {/* `none` means no clear space was found; the codename is withheld rather than drawn
-                through a neighbour. The site keeps its tooltip and accessible name either way. */}
-            {m.badgePlacement !== "none" && (
-              <text
-                class="nmap-badge"
-                x={m.x}
-                y={m.badgePlacement === "below" ? m.y + 18 : m.y - 11}
-                text-anchor="middle"
+          ))}
+          {
+            markers.map((m) => (
+              <a
+                href={withBase(m.href)}
+                class:list={["nmap-marker", { "is-open": m.open, "is-tracking": m.status === "tracking" }]}
+                aria-label={nameOf(m)}
+                data-slug={m.slug}
+                data-card-title={m.place}
+                data-basin-label={m.basin}
+                data-phase-label={PHASE_LABEL[m.status] ?? m.status}
+                data-open={m.open ? "" : undefined}
+                data-cluster={m.clusterId}
+                data-basin={m.basinMajor}
+                data-divide={m.divide}
+                data-phase={m.status}
               >
-                {m.badge}
-              </text>
-            )}
-          </a>
-        ))
-      }
-    </svg>
+                <title>{nameOf(m)}</title>
+                <g class="nmap-glyph" style={`transform-origin:${m.x}px ${m.y}px`}>
+                  {m.open && (
+                    <Fragment>
+                      <circle class="nmap-halo" cx={m.x} cy={m.y} r={ring + 4} />
+                      <circle class="nmap-ring" cx={m.x} cy={m.y} r={ring} />
+                    </Fragment>
+                  )}
+                  <circle class="nmap-dot" cx={m.x} cy={m.y} r={m.status === "tracking" ? radius - 1 : radius}
+                    fill={PHASE_FILL[m.status]} />
+                  {m.badgeBox && (
+                    <text class="nmap-badge" x={(m.badgeBox.x0 + m.badgeBox.x1) / 2}
+                      y={(m.badgeBox.y0 + m.badgeBox.y1) / 2} text-anchor="middle" dominant-baseline="central">
+                      {m.badge}
+                    </text>
+                  )}
+                </g>
+                {/* Hit target, outside the glyph group so it grows when a cluster is opened. Sized by
+                    the model so no two overlap; transparent, and last so it takes the pointer. */}
+                <rect
+                  class="nmap-hit"
+                  x={m.x - m.hitHalf}
+                  y={m.y - m.hitHalf}
+                  width={m.hitHalf * 2}
+                  height={m.hitHalf * 2}
+                />
+              </a>
+            ))
+          }
+          {
+            clusters.map((c) => {
+              const names = c.members.map((slug) => placeOf.get(slug) ?? slug);
+              const label = `${c.count} nearby sites: ${names.join(", ")}`;
+              return (
+                <a
+                  href={withBase("/network")}
+                  class="nmap-cluster"
+                  aria-label={`${label} — open the full network`}
+                  data-cluster={c.id}
+                  data-bbox={c.bbox.join(" ")}
+                  data-card-title={`${c.count} sites`}
+                  data-basin-label={names.join(" · ")}
+                  data-phase-label="click to zoom in"
+                >
+                  <title>{label}</title>
+                  <g class="nmap-glyph" style={`transform-origin:${c.x}px ${c.y}px`}>
+                    {/* A second square offset behind the first: a stack, read as "more than one". */}
+                    <rect class="nmap-cluster-back" x={c.x - c.half + 2} y={c.y - c.half + 2} width={c.half * 2} height={c.half * 2} />
+                    <rect class="nmap-cluster-sq" x={c.x - c.half} y={c.y - c.half} width={c.half * 2} height={c.half * 2} />
+                    <text class="nmap-cluster-n" x={c.x} y={c.y} text-anchor="middle" dominant-baseline="central">
+                      {c.count}
+                    </text>
+                  </g>
+                  <rect
+                    class="nmap-hit"
+                    x={c.x - Math.max(c.hitHalf, c.half)}
+                    y={c.y - Math.max(c.hitHalf, c.half)}
+                    width={Math.max(c.hitHalf, c.half) * 2}
+                    height={Math.max(c.hitHalf, c.half) * 2}
+                  />
+                </a>
+              );
+            })
+          }
+        </svg>
+      </div>
+    </MapZoom>
   </div>
 
   {hasStats && <div class="nmap-stats"><slot name="stats" /></div>}
 
   <figcaption class="nmap-cap">
     <p class="nmap-cap-line">
-      <b>{markers.length} of {markers.length + unplaced.length} sites placed</b>, {openCount} open to
-      read. Marker positions are each site's real coordinates; the state outline and the continental
-      divide are simplified, not to scale.
+      <b>{markers.length} of {markers.length + unplaced.length} sites mapped</b> · {openCount} open to read.
+      Points locate towns. They do not indicate facility or parcel locations.
+      {basins.length > 0 && <span class="nmap-basin-hint"> Select a basin on the map to zoom in and filter sites.</span>}
+      {clusters.length > 0 && " Select a numbered group to zoom in."}
     </p>
-    {/* The constraint that keeps the map from over-claiming. Not a footnote — the whole difference
-        between a locator and a siting claim. */}
-    <p class="nmap-cap-line nmap-cap-line--warn">
-      A marker is the <b>watershed point</b> — the place the record is filed against. It is not a
-      facility, a parcel, or a plant, and most of these sites have no located facility on the record
-      at all.
-    </p>
+    <p class="nmap-cap-line">Simplified geography · State and county lines from the 2017 U.S. Census via U.S. Atlas · Rivers from USGS and Natural Earth.</p>
+    {basins.length > 0 && <p class="nmap-cap-line">Basin outlines group USGS watershed units. Town centers can lie outside their receiving basin. Wabash shows the Upper Wabash.</p>}
   </figcaption>
 
   {
@@ -288,104 +372,123 @@ const openCount = markers.filter((m) => m.open).length;
     )
   }
 
-  <div class="nmap-key" aria-hidden="true">
+  <div class="nmap-key">
     {
-      (["live", "building", "queued", "tracking"] as const).map((k) => (
+      (["live", "building", "queued", "tracking"] as const).filter((k) => markers.some((m) => m.status === k)).map((k) => (
         <span class="nmap-key-item">
-          <span class="nmap-key-sw" style={`background:${PHASE_FILL[k]}`} data-hollow={k === "tracking"} />
-          {PHASE_LABEL[k]}
+          <span class="nmap-key-sw" style={`--fill:${PHASE_FILL[k]}`} />
+          {PHASE_LABEL[k][0].toUpperCase() + PHASE_LABEL[k].slice(1)}
         </span>
       ))
     }
     <span class="nmap-key-item">
       <span class="nmap-key-sw nmap-key-sw--ring" />
-      open to read
+      Open to read
     </span>
-    {/* The drainage divide, explained here rather than labelled on the map. Two on-map labels
-        were tried and cut: every anchor that cleared both the line and the markers was overrun
-        the moment #2037 backfilled twelve more sites, and one ended up struck through Akron's
-        badge. A label needing a re-tune whenever a site is registered is a maintenance trap on a
-        component whose whole point is that new sites place themselves — and a sentence says it
-        better than two floating words anyway. */}
-    <span class="nmap-key-item nmap-key-item--wide">
-      <svg class="nmap-key-line" viewBox="0 0 22 4" aria-hidden="true">
-        <line x1="0" y1="2" x2="22" y2="2" />
-      </svg>
-      continental divide — north of it drains to Lake Erie, south to the Ohio River
-    </span>
+    {
+      clusters.length > 0 && (
+        <span class="nmap-key-item">
+          <svg class="nmap-key-stack" viewBox="0 0 12 12" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="9" height="9" class="nmap-cluster-back" />
+            <rect x="0.5" y="0.5" width="9" height="9" class="nmap-cluster-sq" />
+          </svg>
+          Nearby sites
+        </span>
+      )
+    }
+    {basins.length > 0 && (
+      <span class="nmap-key-item">
+        <span class="nmap-key-basin"></span>
+        <span class="nmap-boundary-name">Basin boundary</span>
+        {basins.map((b) => <span data-focus-basin={b.slug}>{basinLabels.get(b.slug)} basin</span>)}
+      </span>
+    )}
+    <span class="nmap-key-item"><span class="nmap-key-line"></span>Continental divide</span>
+    <span class="nmap-key-item"><span class="nmap-area"></span>Lake Erie drainage</span>
+    <span class="nmap-key-item"><span class="nmap-area nmap-area--south"></span>Ohio River drainage</span>
   </div>
 </figure>
 
+<script>
+  import "~/scripts/network-map.ts";
+</script>
+
 <style>
   .nmap {
+    --map-north: #d3e5da;
+    --map-south: #f3e5c8;
     margin: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem);
-    grid-template-areas: "filters filters" "canvas off" "stats off" "key off" "cap cap";
-    gap: 0.9rem 1.4rem;
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 34%);
+    grid-template-areas: "canvas filters" "key filters" "off off" "cap cap";
+    grid-template-rows: auto 1fr auto auto;
     align-items: start;
+    border: 1px solid var(--bosc-ink);
+    background: var(--bone-raised);
   }
-  .nmap-canvas {
-    grid-area: canvas;
-    min-width: 0;
-  }
-  .nmap-stats {
-    grid-area: stats;
-    min-width: 0;
-  }
-  /*
-   * Compact is single-column at every viewport, not just narrow ones.
-   *
-   * The stacking below is a `max-width` VIEWPORT query, and compact's host is a ~30rem hero
-   * column on a wide screen — the query never fires there, so the two-column rule would hold and
-   * squeeze the map into about half that. A container query would be the modern fix; this is one
-   * declaration and needs no support caveat, and compact's only meaning is "you are in a narrow
-   * column" anyway.
-   */
   .nmap.is-compact {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "filters" "canvas" "stats" "key" "off" "cap";
+    grid-template-areas: "canvas" "stats" "key" "off" "cap";
+    border: none;
   }
-  .nmap-canvas svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    /* Square corners, hairlines, no elevation — the map is paper, not a widget. */
-    border: 1px solid var(--bosc-rule);
-    background: var(--bosc-bg);
+  .nmap-sheet { grid-area: canvas; min-width: 0; }
+  .nmap-canvas {
+    min-width: 0;
+    position: relative;
+    background: var(--map-paper);
+    container-type: inline-size;
   }
+  :global(.magnified) .nmap-canvas {
+    margin-left: calc(var(--west) * var(--zoom-width));
+    margin-bottom: calc(var(--south) * var(--zoom-width));
+  }
+  :global(.magnified) .nmap-canvas svg { overflow: visible; }
+  .nmap-stats { grid-area: stats; min-width: 0; }
+  .nmap-canvas svg { display: block; width: 100%; height: auto; }
 
-  /* --- filter chips (#2038) — the /network idiom, scaled to a map --------------------------- */
   .nmap-filters {
     grid-area: filters;
+    display: grid;
+    align-content: start;
+    align-self: stretch;
+    padding: 1.3rem;
+    gap: 1.2rem;
+    border-left: 1px solid var(--bosc-ink);
+  }
+  .nmap-filter-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 0.7rem 1.4rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--bosc-rule);
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-size: var(--fs-h3-rel);
+    letter-spacing: -.02em;
+  }
+  .nmap-result {
+    margin-top: -1rem;
+    color: var(--bosc-forest-dark);
+    font: 600 var(--fs-caption-rel) var(--bosc-mono);
   }
   .nmap-facet {
-    border: 0;
+    border: none;
     margin: 0;
     padding: 0;
     min-width: 0;
   }
   .nmap-facet-legend {
-    font-family: var(--bosc-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.09em;
+    font: 600 var(--fs-micro-rel) var(--bosc-mono);
+    letter-spacing: .1em;
     text-transform: uppercase;
-    color: var(--bosc-ink);
-    font-weight: 600;
-    padding: 0;
-    margin-bottom: 0.35rem;
+    color: var(--bosc-muted);
+    width: 100%;
+    border-top: 1px solid var(--bosc-rule);
+    padding: .9rem 0 .5rem;
   }
   .nmap-facet-opts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .3rem;
   }
+  [data-axis="divide"] .nmap-chip--all { grid-column: 1 / -1; }
   /* The radios are the whole mechanism — visually hidden, never removed from the a11y tree. */
   .nmap-radio {
     position: absolute;
@@ -399,195 +502,281 @@ const openCount = markers.filter((m) => m.open).length;
     border: 0;
   }
   .nmap-chip {
-    display: inline-flex;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 0.28rem;
-    font-family: var(--bosc-mono);
-    font-size: 0.64rem;
-    padding: 2px 6px;
+    gap: .25rem;
+    min-height: 2rem;
+    padding-inline: .55rem;
+    font-size: var(--fs-meta-rel);
+    line-height: 1.2;
     border: 1px solid var(--bosc-rule);
-    color: var(--bosc-muted);
     cursor: pointer;
-    user-select: none;
-  }
-  .nmap-chip:hover {
-    border-color: var(--bosc-ink);
-    color: var(--bosc-ink);
   }
   .nmap-chip-n {
-    color: var(--bosc-faint);
+    font: 500 var(--fs-caption-rel) var(--bosc-mono);
+    color: var(--bosc-muted);
   }
+  .nmap-chip:hover { border-color: var(--bosc-ink); background: var(--forest-tint); }
   .nmap-radio:checked + .nmap-chip {
     border-color: var(--bosc-forest);
     background: var(--bosc-forest);
-    color: var(--bosc-bg);
-  }
-  .nmap-radio:checked + .nmap-chip .nmap-chip-n {
-    color: var(--bosc-bg);
-    opacity: 0.75;
-  }
-  /* "All" is the resting state, not a filter — the forest signal is reserved for a selection that
-     actually narrows the map, so three green chips don't shout on a map nobody has filtered. */
-  .nmap-radio:checked + .nmap-chip--all {
-    border-color: var(--bosc-ink);
-    background: transparent;
-    color: var(--bosc-ink);
+    color: var(--bone-raised);
     font-weight: 600;
   }
-  .nmap-radio:checked + .nmap-chip--all .nmap-chip-n {
-    color: var(--bosc-faint);
-    opacity: 1;
-  }
-  .nmap-radio:focus-visible + .nmap-chip {
-    outline: 2px solid var(--bosc-forest);
-    outline-offset: 2px;
-  }
-  .nmap-reset {
-    font-family: var(--bosc-mono);
-    font-size: 0.64rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    padding: 3px 9px;
-    border: 1px solid var(--bosc-ink);
-    background: transparent;
+  .nmap-radio:checked + .nmap-chip .nmap-chip-n { color: inherit; }
+  .nmap-radio:checked + .nmap-chip--all {
+    border-color: var(--bosc-ink);
+    background: var(--bone-band);
     color: var(--bosc-ink);
+  }
+  .nmap-radio:focus-visible + .nmap-chip { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
+  .nmap-reset {
+    font: 600 var(--fs-meta-rel) var(--bosc-sans);
+    border: 0;
+    background: transparent;
+    color: var(--bosc-forest);
     cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: .22em;
   }
-  .nmap-reset:hover {
-    background: var(--bosc-ink);
-    color: var(--bosc-bg);
-  }
-  /* Dimmed markers stay in the DOM, keep their link, and animate down rather than blinking out.
-     A dimmed site is still reachable by keyboard and still counted by the caption. */
-  .nmap-marker {
-    transition: opacity 0.12s ease;
-  }
+  .nmap-reset:hover { color: var(--bosc-ink); }
+  .nmap-facet-opts.nmap-labels { grid-template-columns: repeat(3, 1fr); }
+  .nmap-labels .nmap-chip { justify-content: center; }
+  .nmap:has(.nmap-labels input:not([value="Towns"]):checked) .nmap-badge { display: none; }
+  .nmap-hint { display: none; }
+  .nmap-labels:has([value="Rivers"]:checked) + .nmap-hint { display: block; margin-top: .5rem; color: var(--ink-muted); }
+  .nmap-waterways { display: none; }
+  .nmap:has(.nmap-labels [value="Rivers"]:checked) .nmap-waterways { display: block; }
+  .nmap:has(.nmap-labels [value="Rivers"]:checked) .nmap-glyph { transform: scale(calc(.6 * var(--map-k, 1))); }
+  .nmap:has(.nmap-labels [value="Rivers"]:checked) .nmap-state { display: none; }
+  .nmap:has(.nmap-labels [value="Rivers"]:checked) .nmap-counties { opacity: .5; }
 
-  /* --- geography ------------------------------------------------------------------------- */
-  .nmap-state {
-    fill: var(--bone-band);
-    stroke: var(--bosc-ink);
-    stroke-width: 1.2;
+  /* Geography */
+  .nmap-basins {
+    stroke: #587c70;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    fill: transparent;
   }
-  .nmap-edge {
+  .nmap-basin-target {
+    display: none;
+    fill: transparent;
+    stroke: none;
+    pointer-events: fill;
+    cursor: pointer;
+    stroke-linejoin: round;
+  }
+  .nmap-basin-hint { display: none; }
+  .nmap[data-enhanced] .nmap-basin-hint { display: inline; }
+  .nmap[data-enhanced] .nmap-basin-target { display: block; }
+  /* Follow the watershed for keyboard focus, avoiding the rectangular SVG focus ring. */
+  .nmap-basin-target:focus { outline: none; }
+  .nmap-basin-target.is-preview, .nmap-basin-target:focus-visible {
+    fill: #26a68d;
+    fill-opacity: .21;
+    stroke: #08604f;
+    stroke-width: 2.25;
+  }
+  .nmap-key-basin { width: 16px; height: 12px; border: 1px solid #587c70; }
+  [data-focus-basin] { display: none; }
+  .nmap-basins use {
+    pointer-events: none;
+    fill: #b1ded1;
+    stroke: #08604f;
+    stroke-width: 2.5;
+  }
+  .nmap:has([data-axis="basin"] input:checked:not([value=""])) {
+    .nmap-base { opacity: .48; }
+    .nmap-basins { stroke: #acb9ad; }
+    .nmap-key-basin { background: #b1ded1; border: 2px solid #08604f; }
+    .nmap-boundary-name { display: none; }
+  }
+  .nmap-counties, .nmap-river, .nmap-edge, .nmap-divide {
     fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .nmap-counties { stroke: #827e62; stroke-opacity: .42; stroke-width: .8; }
+  .nmap-edge { stroke: #657267; stroke-width: 1.4; }
+  .nmap-river { stroke: var(--map-river); stroke-width: 2.2; }
+  .nmap-river:is([data-river="Flatrock Creek"], [data-river="Little Auglaize"]) { stroke-width: 1.4; }
+  .nmap-river[data-river="Maumee"], .nmap-river:hover { stroke-width: 3; stroke: #237392; }
+  .nmap-ohio { stroke-width: 3.6; }
+  .nmap-divide { stroke: #615039; stroke-width: 1.8; stroke-dasharray: 6 5; }
+  .nmap-state, .nmap-region, .nmap-north, .nmap-scale {
+    font: 600 12px var(--bosc-mono);
+    fill: var(--bosc-muted);
+    letter-spacing: .17em;
+  }
+  .nmap-north { font-size: 15px; fill: var(--bosc-ink); letter-spacing: 0; }
+  .nmap-region { font-size: calc(12px * var(--map-k, 1)); }
+  .nmap-state { font-size: calc(10px * var(--map-k, 1)); }
+  .nmap-water-label {
+    font: italic 600 calc(19px * var(--map-k, 1)) Georgia, serif;
+    letter-spacing: .08em;
+    fill: #215b73;
+  }
+  .nmap-scale { font-size: 10px; fill: var(--bosc-ink); letter-spacing: 0; }
+  .is-compact .nmap-state { font-size: 7px; }
+  .is-compact .nmap-scale { font-size: 8px; }
+  .nmap:has(.nmap-cluster.is-expanded) .nmap-scale { display: none; }
+  .nmap-marker { cursor: pointer; transition: opacity .12s ease; }
+  .nmap-dot { stroke: var(--bosc-ink); stroke-width: 1.4; }
+  .nmap-hit { fill: transparent; }
+  .nmap-halo { fill: var(--bosc-forest); fill-opacity: .18; }
+  .nmap-ring { fill: var(--bone-raised); stroke: var(--bosc-forest); stroke-width: 2.5; }
+  .nmap-marker.is-tracking .nmap-dot { stroke: var(--bosc-muted); }
+  /* Counter-scaled by the enhancer while a cluster is open, so glyphs keep their size. */
+  .nmap-glyph {
+    transform-box: view-box;
+    transform: scale(var(--nmap-k, var(--map-k, 1)));
+  }
+  /* A cluster's members are hidden at rest; the enhancer opens one cluster at a time. */
+  .nmap-marker[data-cluster]:not(.is-expanded),
+  .nmap-cluster.is-expanded {
+    display: none;
+  }
+  .nmap-cluster {
+    cursor: zoom-in;
+  }
+  .nmap-cluster-back {
+    fill: var(--bosc-bg);
     stroke: var(--bosc-rule);
-    stroke-width: 1.2;
+    stroke-width: 1;
   }
-  /* Dashed, and neither forest nor an evidence colour: the divide is geography, not a finding. */
-  .nmap-divide {
-    fill: none;
-    stroke: var(--bosc-muted);
-    stroke-width: 1.2;
-    stroke-dasharray: 5 4;
-  }
-  /* Ground, not content — set well back so it orients without competing with a marker. */
-  .nmap-state-label {
-    font-family: var(--bosc-mono);
-    font-size: 10px;
-    letter-spacing: 0.22em;
-    fill: var(--bosc-faint);
-    opacity: 0.55;
-  }
-
-  /* --- markers -------------------------------------------------------------------------- */
-  .nmap-marker {
-    cursor: pointer;
-  }
-  .nmap-dot {
+  .nmap-cluster-sq {
+    fill: var(--bosc-bg);
     stroke: var(--bosc-ink);
     stroke-width: 1;
   }
-  .nmap-hit {
-    fill: transparent;
-  }
-  /* The one forest signal. */
-  .nmap-ring {
-    fill: none;
-    stroke: var(--bosc-forest);
-    stroke-width: 1.5;
-  }
-  .nmap-badge {
+  .nmap-cluster-n {
     font-family: var(--bosc-mono);
-    font-size: 8.5px;
+    font-size: var(--fs-nano);
     font-weight: 600;
     fill: var(--bosc-ink);
-    /* Labelling 26 markers at once is unreadable, so the badge is revealed on hover/focus —
-       except for the handful a reader can actually open, which stay named. Pointer-events off so
-       a neighbouring label never steals a marker's own click. */
-    opacity: 0;
     pointer-events: none;
-    paint-order: stroke;
-    stroke: var(--bosc-bg);
-    stroke-width: 2.5px;
-    stroke-linejoin: round;
   }
-  .nmap-marker.is-open .nmap-badge {
-    opacity: 1;
-  }
-  /* Same reasoning as the marker size above: a narrower viewBox needs proportionally larger type
-     to survive being scaled down into a hero column. */
-  .is-compact .nmap-badge {
-    font-size: 10px;
-  }
-  .is-compact .nmap-state-label {
-    font-size: 9px;
-    letter-spacing: 0.18em;
-  }
-  .nmap-marker:hover .nmap-badge,
-  .nmap-marker:focus-visible .nmap-badge {
-    opacity: 1;
-  }
-  .nmap-marker:hover .nmap-dot,
-  .nmap-marker:focus-visible .nmap-dot {
+  .nmap-cluster:hover .nmap-cluster-sq,
+  .nmap-cluster:focus-visible .nmap-cluster-sq {
     stroke-width: 2;
   }
-  /* The focus ring has to land on the SHAPE — the anchor's own box is the whole marker group and
-     a default outline would draw a rectangle around empty space. */
-  .nmap-marker:focus-visible {
+  .nmap-cluster:focus-visible {
     outline: none;
   }
-  .nmap-marker:focus-visible .nmap-dot {
+  .nmap-cluster:focus-visible .nmap-cluster-sq {
     stroke: var(--bosc-forest);
-    stroke-width: 3;
   }
 
-  /* --- caption --------------------------------------------------------------------------- */
+  /* --- enhancer chrome: the site card and the zoom-out button --------------------------------
+     Created by the script, so they carry no Astro scope attribute: hence `:global()`, anchored
+     under the scoped `.nmap-canvas` so the rules still cannot leak off this component. */
+  .nmap-canvas :global(.nmap-card) {
+    position: absolute;
+    z-index: 2;
+    width: max-content;
+    min-width: 9rem;
+    max-width: min(15rem, 90%, 100vw - 5rem);
+    padding: .7rem .9rem;
+    background: var(--bone-raised);
+    border: 1px solid var(--bosc-ink);
+    border-top: 3px solid var(--bosc-forest);
+    pointer-events: none;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .nmap-canvas :global(.nmap-card.is-basin) {
+    min-width: 0;
+    padding: .42rem .7rem;
+    background: #103f37;
+    color: white;
+    font: 600 var(--fs-meta-rel) var(--bosc-sans);
+    border: 1px solid var(--bone-raised);
+  }
+  .nmap-canvas :global(.nmap-card[hidden]) {
+    display: none;
+  }
+  .nmap-canvas :global(.nmap-card-place) {
+    font-size: var(--fs-meta-rel);
+    font-weight: 600;
+    color: var(--bosc-ink);
+    line-height: 1.25;
+  }
+  .nmap-canvas :global(.nmap-card-meta) {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-muted);
+    line-height: 1.35;
+  }
+  .nmap-canvas :global(.nmap-card-go) {
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-micro-rel);
+    color: var(--bosc-forest);
+    font-weight: 600;
+  }
+  .nmap-canvas :global(.nmap-zoomout) {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 2;
+    font-family: var(--bosc-mono);
+    font-size: var(--fs-nano-rel);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--bosc-ink);
+    background: var(--bosc-bg);
+    color: var(--bosc-ink);
+    cursor: pointer;
+  }
+  .nmap-canvas :global(.nmap-zoomout[hidden]) {
+    display: none;
+  }
+  .nmap-canvas :global(.nmap-zoomout:hover) {
+    background: var(--bosc-ink);
+    color: var(--bosc-bg);
+  }
+  .nmap-badge {
+    font: 500 13px var(--bosc-sans);
+    fill: #3b453f;
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: var(--bone-raised);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+  }
+  .nmap-marker.is-open .nmap-badge { font-weight: 700; font-size: 15px; fill: var(--bosc-forest-dark); }
+  .is-compact .nmap-marker.is-open .nmap-badge { font-size: 11px; }
+  .nmap-marker:is(:hover,:focus-visible) { opacity: 1 !important; outline: none; }
+  .nmap-marker:is(:hover,:focus-visible) .nmap-dot { stroke: var(--bosc-forest-dark); stroke-width: 4; }
+  .nmap-marker:is(:hover,:focus-visible) .nmap-ring { stroke: var(--bosc-ink); stroke-width: 4; }
+  @container (max-width: 500px) {
+    .nmap-marker:not(.is-open) .nmap-badge { display: none; }
+  }
   .nmap-cap {
     grid-area: cap;
-    margin: 0;
-    display: grid;
-    gap: 0.35rem;
-    max-width: 52rem;
+    padding: .8rem 1rem;
+    border-top: 1px solid var(--line-2);
+    background: var(--bone-sunk);
   }
   .nmap-cap-line {
     margin: 0;
-    font-size: 0.76rem;
-    line-height: 1.55;
-    color: var(--bosc-faint);
-  }
-  .nmap-cap-line b {
+    max-width: none;
+    font-size: var(--fs-caption-rel);
+    line-height: 1.5;
     color: var(--bosc-muted);
   }
-  .nmap-cap-line--warn b {
-    color: var(--bosc-ink);
-  }
-
+  .nmap-cap-line b { color: var(--bosc-ink); }
   /* --- the off-map list ------------------------------------------------------------------ */
   .nmap-off {
     grid-area: off;
-    border-left: 1px solid var(--bosc-rule);
-    padding-left: 0.9rem;
-  }
-  .is-compact .nmap-off {
-    border-left: 0;
-    padding-left: 0;
     border-top: 1px solid var(--bosc-rule);
-    padding-top: 0.7rem;
+    padding: 0.9rem;
   }
   .nmap-off-head {
     font-family: var(--bosc-mono);
-    font-size: 0.62rem;
+    font-size: var(--fs-nano-rel);
     letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--bosc-ink);
@@ -600,7 +789,7 @@ const openCount = markers.filter((m) => m.open).length;
     color: var(--bosc-faint);
   }
   .nmap-off-note {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     line-height: 1.45;
     color: var(--bosc-faint);
     margin: 0.3rem 0 0.5rem;
@@ -614,7 +803,7 @@ const openCount = markers.filter((m) => m.open).length;
     gap: 0.15rem 0.7rem;
   }
   .nmap-off-list a {
-    font-size: 0.78rem;
+    font-size: var(--fs-caption-rel);
     color: var(--bosc-muted);
     text-decoration: none;
   }
@@ -624,62 +813,44 @@ const openCount = markers.filter((m) => m.open).length;
     text-decoration: underline;
   }
 
-  /* --- key ------------------------------------------------------------------------------- */
   .nmap-key {
     grid-area: key;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem 0.9rem;
+    gap: .45rem 1rem;
+    border-top: 1px solid var(--line-2);
+    padding: .85rem 1rem;
+    color: var(--bosc-muted);
+    font-size: var(--fs-caption-rel);
   }
-  .nmap-key-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--bosc-mono);
-    font-size: 0.66rem;
-    color: var(--bosc-faint);
-  }
+  .nmap-key-item { display: inline-flex; align-items: center; gap: .4rem; }
   .nmap-key-sw {
-    width: 9px;
-    height: 9px;
-    flex: 0 0 9px;
-    border: 1px solid var(--bosc-ink);
+    width: 10px;
+    height: 10px;
+    clip-path: circle();
+    background: var(--bosc-ink);
+    display: grid;
+    place-items: center;
   }
-  .nmap-key-sw[data-hollow="true"] {
-    background: var(--bosc-bg);
-  }
-  .nmap-key-line {
-    width: 22px;
-    height: 4px;
-    flex: 0 0 22px;
-  }
-  .nmap-key-line line {
-    stroke: var(--bosc-muted);
-    stroke-width: 1.5;
-    stroke-dasharray: 5 4;
-  }
-  /* The divide's line is prose, not a swatch — let it take the row it needs. */
-  .nmap-key-item--wide {
-    flex-basis: 100%;
-  }
-  .nmap-key-sw--ring {
-    background: transparent;
-    border: 1.5px solid var(--bosc-forest);
-    width: 11px;
-    height: 11px;
-    flex-basis: 11px;
-  }
-
-  @media (max-width: 860px) {
-    .nmap {
+  .nmap-key-sw::before { content: ""; width: 7px; height: 7px; clip-path: circle(); background: var(--fill); }
+  .nmap-key-sw--ring { background: var(--bosc-forest); width: 13px; height: 13px; }
+  .nmap-key-sw--ring::before { background: var(--bone-raised); width: 9px; height: 9px; }
+  .nmap-key-stack { width: 14px; height: 14px; }
+  .nmap-key-line { width: 20px; border-top: 2px dashed #615039; }
+  .nmap-area { width: 15px; height: 12px; border: 1px solid #adb5a5; background: var(--map-north); }
+  .nmap-area--south { background: var(--map-south); border-color: #c9b999; }
+  @media (max-width: 960px) {
+    .nmap:not(.is-compact) {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "filters" "canvas" "stats" "key" "off" "cap";
+      grid-template-areas: "canvas" "key" "filters" "off" "cap";
     }
-    .nmap-off {
-      border-left: 0;
-      padding-left: 0;
-      border-top: 1px solid var(--bosc-rule);
-      padding-top: 0.8rem;
-    }
+    .nmap-filters { border-left: none; border-top: 1px solid var(--bosc-ink); padding: 1rem; gap: 1rem; }
+    .nmap-facet-opts { grid-template-columns: repeat(auto-fit, minmax(min(45%, 9rem), 1fr)); }
+    [data-axis="divide"] .nmap-chip--all { grid-column: auto; }
+  }
+  @media (max-width: 680px) {
+    .nmap-filters { padding: .8rem; }
+    .nmap-chip { min-height: 2.25rem; }
+    .nmap-key { padding: .65rem .8rem; gap: .45rem .75rem; }
   }
 </style>

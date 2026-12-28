@@ -59,3 +59,22 @@ documents:
     workstation (see regulatory-watch.yaml, `puco_dis` access failure). It does not
     state the four DCT rate classes, any AWS-specific service agreement, or any
     megawatt figure.
+- filename: 20250909-item-07---dayton-supplemental-projects.pdf
+  canonical: pjm-teac-dayton-supplemental-2025-09-09.pdf
+  type: pjm-teac-supplemental-deck
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250909/20250909-item-07---dayton-supplemental-projects.pdf
+  sha256: 77819c23cb383bfaaba7d7c2f01d905d30c9a0c73dbed67a0a5d996c9050c96e
+  bytes: 742642
+  content_type: application/pdf
+  fetched_at: '2026-12-27T02:04:49Z'
+  status: downloaded
+  content_verified: text-layer
+  note: >-
+    PJM Transmission Expansion Advisory Committee, Dayton Supplemental Projects, dated "September
+    9th, 2025" on slide 1; 11 pages. Slides 7-8 carry need Dayton-2025-005 near AES Ohio's Sidney
+    substation: 35 MW (1/2028) to 400 MW (6/2029), and a two-phase solution estimated at $69.6M,
+    status "Conceptual". Slide 3 is a separate 800 MW request at Darby Substation, Marysville
+    (Dayton-2025-008), and slides 5-6 are Darby's earlier 135 MW request (Dayton-2025-003). No slide
+    names a customer. The figures are grid requests, not computing loads. The Need Meeting deck of
+    2025-07-08 is at data/documents/grid/urbana/. Slides 3-8 were read as images on 2026-12-26 and the
+    rest from the text layer.

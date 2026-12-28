@@ -6,11 +6,14 @@
  * The peer of `/research/hypotheses`, over the other axis. The hypotheses ask *why* the buildout is
  * happening and reach for a verdict; a lens asks *what it does* to a place and reaches for none —
  * so nothing on this page ranks, scores, or rates a site. The count line under each card measures
- * the RECORD ("12 on the record · 26 to assemble"), never the place.
+ * the RECORD ("Records on file for 13 of 43 places"), never the place.
+ *
+ * Reader copy here says **topic**, not *lens*: this is where the homepage's "Explore by topic"
+ * lands, so it takes the front-door register (`docs/investigative-method/STYLE-FRONT-DOOR.md`).
  */
 import Base from "~/layouts/Base.astro";
 import { LENS_ORDER, LENSES } from "@watermark/core/lenses";
-import { lensCount, lensNetworkCounts, type LensResolvers } from "@watermark/core/lensView";
+import { lensNetworkCounts, type LensResolvers } from "@watermark/core/lensView";
 import { lensStatus } from "@watermark/core/readiness";
 import { withBase } from "@watermark/core/site";
 import { SITES, siteFeedCount, siteRollup } from "@watermark/core/sites";
@@ -24,37 +27,35 @@ const resolvers = (id: (typeof LENS_ORDER)[number]): LensResolvers => ({
 
 const lenses = LENS_ORDER.map((id) => {
   const r = resolvers(id);
-  return { lens: LENSES[id], count: lensCount(SITES, r), n: lensNetworkCounts(SITES, r) };
+  return { lens: LENSES[id], n: lensNetworkCounts(SITES, r) };
 });
 ---
 
 <Base
-  title="Five ways to read a buildout"
+  title="Five ways to look at a place"
   section="lens"
   rail={false}
-  description="Five standing lenses over the Watermark network — the land a data-center buildout takes, the power it pulls, what it draws from and puts into the ground, water and air, what it cost the public, and how the decision was made. Each reads every registered watershed point on one dimension. A lens describes; it never reaches a verdict."
+  description="Pick a topic and compare every place Watermark follows: the land a project takes, the power it uses, what it does to water and air, what it costs the public, and how the decision was made."
 >
   <div class="lx">
     <div class="lx-head">
-      <div class="lx-eyebrow">Watermark · the network · five lenses</div>
-      <h1>Five ways to read a buildout</h1>
+      <div class="lx-eyebrow">Explore by topic</div>
+      <h1>Five ways to look at a place</h1>
       <p class="lx-lead">
-        The directory asks one question — <i>what explains the data-center boom?</i> — and answers it with
-        three competing <a href={withBase("/research/hypotheses")}>hypotheses</a>. That is not the first
-        question most readers arrive with. Somebody standing in front of a buildout in their own county
-        wants to know what it takes, what it costs, and who decided.
+        When a big project comes to your county, you want to know what it takes, what it costs, and who
+        decided. These five topics follow that order: <b>land</b>, <b>power</b>, <b>environment</b>,
+        <b>economy</b>, and <b>disclosure</b>, which is how the decision was made and what was shared.
       </p>
       <p class="lx-lead">
-        These five lenses are that second axis, in the order the buildout itself runs: it takes
-        <b>land</b>, pulls <b>power</b>, consumes <b>water and air</b>, extracts <b>money</b>, through a
-        <b>decision</b> the public did not see. A hypothesis has a verdict to reach. <b>A lens never does</b> —
-        it is a standing view over the record, and where the record is thin it says so rather than filling in.
+        Pick one to compare every place we follow. A topic shows what the records say. It doesn't score a
+        place or decide who's right, and where records are missing, it says so. We're also testing a
+        bigger question, <a href={withBase("/research/hypotheses")}>why data centers come to places like these</a>.
       </p>
     </div>
 
     <ol class="lx-cards">
       {
-        lenses.map(({ lens, count, n }) => (
+        lenses.map(({ lens, n }) => (
           <li class="lx-card" style={`--mark:${lens.accent.mark}`}>
             <a class="lx-card-a" href={withBase(`/lens/${lens.id}`)}>
               <span class="lx-card-top">
@@ -62,18 +63,19 @@ const lenses = LENS_ORDER.map((id) => {
                 <span class="lx-name">{lens.name}</span>
               </span>
               <span class="lx-q">{lens.question}</span>
-              <span class="lx-blurb">{lens.blurb}</span>
               <span class="lx-meta">
-                <span class="lx-count">{count}</span>
+                <span class="lx-count">
+                  Records on file for {n["on-record"]} of {SITES.length} places
+                </span>
                 <span class="lx-facets">
-                  {lens.facets.length} {lens.facets.length === 1 ? "page" : "pages"} per site
+                  {lens.facets.length} {lens.facets.length === 1 ? "page" : "pages"} per place
                 </span>
               </span>
-              {/* The record's own shape, stated rather than scored: a lens with nothing on the
-                  record at a site says so, and that is a fact about the corpus, not the place. */}
+              {/* Two different claims, never collapsed: an exported site whose record can't open this topic,
+                  and a site with no bundle at all. Both are facts about the corpus, not the place. */}
               {n.unrecorded + n.unmeasured > 0 && (
                 <span class="lx-gap">
-                  {n.unrecorded} not on the record yet · {n.unmeasured} with no bundle committed
+                  {n.unrecorded} without enough on file yet · {n.unmeasured} not started
                 </span>
               )}
             </a>
@@ -83,10 +85,9 @@ const lenses = LENS_ORDER.map((id) => {
     </ol>
 
     <p class="lx-foot">
-      Counts are read from each site's own exported bundle at build time and move on their own with the
-      record — a site enters a lens when a source lands and leaves it when one dries up. “Not on the
-      record here” is a statement about the corpus; it is never a finding about a place, and it is never
-      the same claim as “no bundle committed”, which means nothing has been measured at all.
+      These counts update each time we rebuild the site. “Without enough on file” is about our
+      records, not the place. It doesn't mean nothing happened there. “Not started” means we haven't
+      put together any records for that place yet.
     </p>
   </div>
 </Base>
@@ -97,7 +98,7 @@ const lenses = LENS_ORDER.map((id) => {
     margin: 0 auto;
   }
   .lx-eyebrow {
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--bosc-forest);
@@ -110,8 +111,8 @@ const lenses = LENS_ORDER.map((id) => {
     margin: 0.3rem 0 0.6rem;
   }
   .lx-lead {
-    max-width: 58rem;
-    font-size: 0.97rem;
+    max-width: var(--measure);
+    font-size: var(--fs-body-rel);
     line-height: 1.6;
     color: var(--bosc-muted);
     margin: 0 0 0.7rem;
@@ -156,29 +157,22 @@ const lenses = LENS_ORDER.map((id) => {
   }
   .lx-n {
     font-family: var(--bosc-mono);
-    font-size: 0.72rem;
+    font-size: var(--fs-caption-rel);
     font-weight: 700;
     color: var(--bosc-faint);
   }
   .lx-name {
-    font-size: 1.1rem;
+    font-size: var(--fs-lg-rel);
     font-weight: 800;
     letter-spacing: -0.01em;
   }
   .lx-q {
     display: block;
     margin-top: 0.45rem;
-    font-size: 0.88rem;
+    font-size: var(--fs-sm-rel);
     font-weight: 700;
     line-height: 1.4;
     color: var(--bosc-ink);
-  }
-  .lx-blurb {
-    display: block;
-    margin-top: 0.45rem;
-    font-size: 0.82rem;
-    line-height: 1.55;
-    color: var(--bosc-muted);
   }
   .lx-meta {
     display: flex;
@@ -188,7 +182,7 @@ const lenses = LENS_ORDER.map((id) => {
     padding-top: 0.6rem;
     border-top: 1px solid var(--bosc-rule);
     font-family: var(--bosc-mono);
-    font-size: 0.7rem;
+    font-size: var(--fs-micro-rel);
     color: var(--bosc-muted);
   }
   .lx-facets {
@@ -199,13 +193,13 @@ const lenses = LENS_ORDER.map((id) => {
     display: block;
     margin-top: 0.3rem;
     font-family: var(--bosc-mono);
-    font-size: 0.68rem;
+    font-size: var(--fs-meta-rel);
     color: var(--bosc-faint);
   }
   .lx-foot {
     margin: 1.6rem 0 0;
-    max-width: 58rem;
-    font-size: 0.79rem;
+    max-width: var(--measure);
+    font-size: var(--fs-meta-rel);
     line-height: 1.55;
     color: var(--bosc-faint);
   }

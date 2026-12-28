@@ -1,0 +1,371 @@
+# Lima — Project BOSC / Bistrozzi LLC: the commitments ledger (what was promised, and what a later record shows)
+#
+# ⚠️ The first line above is read VERBATIM as this record's label in the yidam corpus mirror.
+#
+# WHAT THIS IS: the promises and estimates Lima's incentive register carries as terms of the two
+# executed Project BOSC agreements, restated one to a row, with a party, a quantity, a unit and a
+# period, so that a later public record can be set beside it. Issue #2421 (P6 of epic #2415).
+# It is not every covenant in them. The CRA agreement also has the Company supply information to
+# the Tax Incentive Review Council (§4), commit to non-discriminatory hiring (§11), and keep to
+# its conditional use permit and name a local contact (§23). The register carries no term for
+# those, so they have no row here.
+#
+# WHERE IT COMES FROM: nothing here was read from a source afresh. Every row restates one term
+# of the reviewed register beside this file, incentive-instruments.yaml, and names that term.
+# `watermark.commitments.reconcile` refuses this file if a row names a term the register does
+# not carry, or a figure the term does not print. Both instruments below — the Allen County CRA
+# No. 1 Agreement and the Roadwork Development Agreement — are held executed. The third
+# instrument in the register, the School District Compensation Agreement with Elida Local
+# Schools, is not held and carries no terms in the register, so it is listed under open_items
+# rather than as a ledger row; the only dollar figure in the corpus for it ($250,000/year in
+# Port Authority minutes) is a proposal recorded before the school board acted.
+#
+# THE HEADLINE, so it is not mis-read downstream: four commitments and three claims, and no
+# matched actual for any of them. The three figures in CRA §2 (~$500,000,000 investment, ~50
+# jobs, ~$4,000,000 payroll) are recorded as claims, not commitments, because §2 calls them
+# good-faith estimates under R.C. 3735.671(B)(8) and says actual results may differ
+# significantly. For the $14,500,000 roadwork contribution, three sets of 2026 Port Authority
+# board minutes record BOSC money arriving, an account balance and a project fund. None prints
+# the amount received or the date, or reconciles the $14,500,000 with the "$11 million Project
+# BOSC fund" or the $1.17 million Star account balance. Every other row is open and names who
+# holds the record.
+#
+# HOW A ROW STANDS:
+#   tag        — the standing of the promise. A commitment is a binding term read off an
+#                instrument's page and is verified. A claim is a non-binding estimate or a
+#                party's own account and is reference.
+#   comparison — matched: a later record states the same measure, for the same place and the
+#                same period. inference: a later record bears on the promise, and one of the
+#                three does not match; the flags say which, and are true only where the record
+#                establishes it. open: no later record is held, and `holder` names who has it.
+#   Nothing here is a verdict. A row records a difference or an absence. Whether a difference
+#   matters is answered by the instrument's own terms, not by this file.
+#
+# Page numbers follow each source's convention in the register: 1-based PDF pages for CRA.pdf;
+# 1-based PDF pages (with 0-based and printed agreement pages noted) for PRR-01-bundle.ocr.pdf.
+
+as_of: "2026-12-25"
+site: lima
+subject: >-
+  Project BOSC (Bistrozzi LLC, American Township, Allen County) — what Allen County, the Port
+  Authority of Allen County, and Bistrozzi LLC promised in the executed CRA and Roadwork
+  Development agreements, and what later public records show
+strengthens: [record]
+issue: "watermark-directory/the-watermark-directory#2421"
+register: data/extracted/lima/incentive-instruments.yaml
+
+# =============================================================================================
+# LATER RECORDS — each reading once; a commitment joins one by id.
+# =============================================================================================
+records:
+  - id: PAAC-MINUTES-2026-02-26
+    what: >-
+      Port Authority minutes on the January 2026 financials attribute an increase in the STAR
+      account to incoming Project BOSC funds
+    value: "the increase in the STAR account reflects incoming Project BOSC funds"
+    period: "January 2026 (reported 2026-02-26)"
+    tag: "[verified]"
+    cite:
+      file: data/documents/aedg/PRR-01-bundle.ocr.pdf
+      page: "p. 71 (0-based 70)"
+    register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT}
+    vintage: >-
+      Port Authority of Allen County Board of Directors meeting minutes, February 26, 2026
+      (native text in PAAC PRR-01 bundle)
+    note: >-
+      States no amount, payer or deposit date. It does not say whether these were the first
+      Project BOSC funds received or the whole of them.
+
+  - id: PAAC-MINUTES-2026-03-30
+    what: >-
+      Port Authority February 2026 financials report the BOSC project Star account balance and
+      interest earned
+    value: "BOSC project Star account holds $1.17 million and has earned $68,686 in interest"
+    period: "February 2026 (reported 2026-03-30)"
+    tag: "[verified]"
+    cite:
+      file: data/documents/aedg/PRR-01-bundle.ocr.pdf
+      page: "p. 76 (0-based 75, printed 1 of 3)"
+    register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT}
+    vintage: >-
+      Port Authority of Allen County Board of Directors regular meeting minutes, March 30, 2026
+      (native text in PAAC PRR-01 bundle)
+    note: >-
+      Reports one account balance and the interest earned. It does not say who paid the money in,
+      the total received, or what has been spent from it.
+
+  - id: PAAC-MINUTES-2026-04-23
+    what: >-
+      Port Authority special meeting minutes state that project expenses are funded through
+      Google's contribution and approve a criteria-engineer contract from "the $11 million
+      Project BOSC fund for roadway improvements"
+    value: >-
+      All project expenses are funded through Google's contribution; motion cites "the $11
+      million Project BOSC fund for roadway improvements"
+    period: "April 2026 (reported 2026-04-23)"
+    tag: "[verified]"
+    cite:
+      file: data/documents/aedg/PRR-01-bundle.ocr.pdf
+      page: "p. 79 (0-based 78, printed 1 of 1)"
+    register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT}
+    vintage: >-
+      Port Authority of Allen County Board of Directors special meeting minutes, April 23, 2026
+      (native text in PAAC PRR-01 bundle)
+    note: >-
+      Names Google, not Bistrozzi LLC, as the contributor. Does not print a deposit receipt or
+      reconcile the "$11 million Project BOSC fund" phrasing
+      with the $14,500,000 contribution in §3.2(a) or the $1.17 million Star account balance
+      reported on March 30, 2026.
+
+# =============================================================================================
+# THE COUNTY'S PROMISE AND THE COMPANY'S ESTIMATES IN THE EXECUTED CRA AGREEMENT (Res. #548-25).
+# =============================================================================================
+commitments:
+  - id: CRA-REAL-PROPERTY-ABATEMENT
+    party: Board of County Commissioners, Allen County, Ohio
+    owed_to: Bistrozzi LLC
+    promise: >-
+      Exempt 75% of real property tax for 15 years on each new building at the project site
+    quantity: 75
+    unit: percent of real property tax, for 15 years per building
+    place: Allen County CRA No. 1, American Township, Allen County, Ohio (4110 N. Cole St. campus)
+    period:
+      text: >-
+        15 years per new building; no exemption commences after tax lien date January 1, 2040,
+        and no exemption extends beyond tax lien date January 1, 2054.
+      end: "2054-01-01"
+    tag: "[verified]"
+    cite:
+      file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
+      page: "p. 5, §3"
+    register: {instrument: COUNTY-CRA-AGREEMENT, term: EXEMPTION}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        No document held states an exempted value or an amount of tax abated, and no building's
+        exemption is known to have commenced. The Ohio Department of Development's state CRA
+        register carries no row for area 003-99003-396 or Bistrozzi LLC as of its latest pull.
+      holder: >-
+        The Allen County Auditor holds the parcel assessment and exemption record once a
+        building is assessed. The County files annual CRA reports for area 003-99003-396 with
+        the Ohio Department of Development, and the Allen County Tax Incentive Review Council
+        reviews them annually.
+
+  - id: CRA-CAPITAL-INVESTMENT
+    kind: claim
+    party: Bistrozzi LLC
+    owed_to: Board of County Commissioners, Allen County, Ohio
+    promise: >-
+      Good-faith estimate of approximately $500,000,000 in capital investment at the project
+      site
+    quantity: 500000000
+    unit: USD (approximate good-faith estimate)
+    place: Allen County CRA No. 1, American Township, Allen County, Ohio (4110 N. Cole St. campus)
+    period:
+      text: >-
+        Estimated by approximately December 31, 2030; the agreement states this is a good-faith
+        estimate under R.C. 3735.671(B)(8) and actual results may differ significantly.
+    tag: "[reference]"
+    cite:
+      file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
+      page: "pp. 4-5, §2"
+    register: {instrument: COUNTY-CRA-AGREEMENT, term: COMPANY-ESTIMATES}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        No record held states actual capital expenditure or assessed improvement value at the
+        site. Neither the area number nor the company appears on the Ohio Department of
+        Development's state CRA register.
+      holder: >-
+        The Allen County Auditor holds parcel improvement assessments, and the County's annual
+        CRA report to the Ohio Department of Development and the Tax Incentive Review Council
+        carries reported investment figures.
+    note: >-
+      The register tags §2 as read off the executed agreement. It is recorded as a claim here
+      because §2 explicitly calls the figure a good-faith estimate and states that actual
+      results may differ significantly — it is not a binding cap or covenant.
+
+  - id: CRA-JOBS
+    kind: claim
+    party: Bistrozzi LLC
+    owed_to: Board of County Commissioners, Allen County, Ohio
+    promise: >-
+      Good-faith estimate of approximately 50 permanent full-time jobs employed by the Company
+      or its Affiliates
+    quantity: 50
+    unit: permanent full-time jobs (approximate good-faith estimate)
+    place: Allen County CRA No. 1, American Township, Allen County, Ohio (4110 N. Cole St. campus)
+    period:
+      text: >-
+        Estimated by approximately December 31, 2030; the agreement states this is a good-faith
+        estimate under R.C. 3735.671(B)(8) and actual results may differ significantly.
+    tag: "[reference]"
+    cite:
+      file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
+      page: "pp. 4-5, §2"
+    register: {instrument: COUNTY-CRA-AGREEMENT, term: COMPANY-ESTIMATES}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        No record held states a post-agreement headcount for Bistrozzi LLC or its Affiliates at
+        the site. The agreement also permits the jobs to be employed by Affiliates in the
+        common-control group rather than Bistrozzi LLC directly.
+      holder: >-
+        The County's annual CRA report to the Ohio Department of Development and the Allen
+        County Tax Incentive Review Council holds reported job counts.
+    note: >-
+      The register tags §2 as read off the executed agreement. It is recorded as a claim here
+      because §2 calls the figure a good-faith estimate, not a binding covenant.
+
+  - id: CRA-PAYROLL
+    kind: claim
+    party: Bistrozzi LLC
+    owed_to: Board of County Commissioners, Allen County, Ohio
+    promise: >-
+      Good-faith estimate of approximately $4,000,000 in aggregate annual payroll for the
+      Company or its Affiliates
+    quantity: 4000000
+    unit: USD per year in aggregate payroll (approximate good-faith estimate)
+    place: Allen County CRA No. 1, American Township, Allen County, Ohio (4110 N. Cole St. campus)
+    period:
+      text: >-
+        Estimated by approximately December 31, 2030; the agreement states this is a good-faith
+        estimate under R.C. 3735.671(B)(8) and actual results may differ significantly.
+    tag: "[reference]"
+    cite:
+      file: data/documents/legal/prr-mandamus/prr-production-2026-06-05/CRA.pdf
+      page: "pp. 4-5, §2"
+    register: {instrument: COUNTY-CRA-AGREEMENT, term: COMPANY-ESTIMATES}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        No record held states actual payroll at the site for Bistrozzi LLC or its Affiliates.
+        Neither the area number nor the company appears on the Ohio Department of Development's
+        state CRA register.
+      holder: >-
+        The County's annual CRA report to the Ohio Department of Development and the Allen
+        County Tax Incentive Review Council holds reported payroll figures.
+    note: >-
+      The register tags §2 as read off the executed agreement. It is recorded as a claim here
+      because §2 calls the figure a good-faith estimate, not a binding covenant.
+
+# =============================================================================================
+# PROMISES IN THE EXECUTED ROADWORK DEVELOPMENT AGREEMENT (PAAC Res. O.729-25; County #588-25).
+# =============================================================================================
+  - id: RDA-COMPANY-CONTRIBUTION
+    party: Bistrozzi LLC
+    owed_to: Port Authority of Allen County
+    promise: >-
+      Pay a one-time contribution of $14,500,000 to the Port Authority for the design,
+      management, and construction of the roadwork improvements
+    quantity: 14500000
+    unit: USD, one-time contribution inclusive of administrative and legal fees
+    place: North Cole Street corridor and Bluelick Road, American Township, Allen County, Ohio
+    period:
+      text: Within 30 business days after the September 15, 2025 effective date.
+    tag: "[verified]"
+    cite:
+      file: data/documents/aedg/PRR-01-bundle.ocr.pdf
+      page: "p. 299 (0-based 298, printed 4), §3.2(a)"
+    register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT, term: COMPANY-CONTRIBUTION}
+    actuals: [PAAC-MINUTES-2026-02-26, PAAC-MINUTES-2026-03-30, PAAC-MINUTES-2026-04-23]
+    comparison:
+      standing: "[inference]"
+      unit_matches: false
+      geography_matches: true
+      period_matches: false
+      basis: >-
+        Three sets of Port Authority minutes bear on the payment. February 2026 attributes an
+        increase in the STAR account to incoming Project BOSC funds, March reports $1.17 million
+        in that account, and April says all project expenses are funded through Google's
+        contribution and cites "the $11 million Project BOSC fund". None prints the amount
+        received, the payer or the deposit date, so the record held does not show whether or
+        when the $14,500,000 due under §3.2(a) was paid in full.
+      holder: >-
+        The Port Authority of Allen County holds the deposit receipt, bank statements, and
+        Project BOSC fund ledger.
+
+  - id: RDA-OVERPAYMENT-REFUND
+    party: Port Authority of Allen County
+    owed_to: Bistrozzi LLC
+    promise: >-
+      Certify final roadwork cost and refund to the Company any amount by which the
+      contribution plus public roadwork grants exceeds total cost, including grant funds
+      received after itemization
+    unit: USD overpayment or post-itemization grant refund
+    place: North Cole Street corridor and Bluelick Road, American Township, Allen County, Ohio
+    period:
+      text: >-
+        Within 60 days after delivering the Itemized Accounting Statement following final
+        completion (scheduled by December 31, 2027), and within 60 days of receiving any later
+        roadwork grant funds.
+    tag: "[verified]"
+    cite:
+      file: data/documents/aedg/PRR-01-bundle.ocr.pdf
+      page: "pp. 302-303 (0-based 301-302, printed 7-8), §5.5"
+    register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT, term: OVERPAYMENT-REFUND}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        Final completion is scheduled for December 31, 2027 (Exhibit C, p. 315), and no
+        Itemized Accounting Statement or certified Total Cost is held. The Port Authority's
+        April 23, 2026 minutes describe an upcoming Eagle Bridge construction award of $3.52
+        million; no executed construction contract is held. The State grants ledger records a
+        $2,000,000 Roadwork Development (629) grant to the Port Authority entered June 17, 2026
+        without naming a project, so neither final cost nor applicable grant funds are
+        established.
+      holder: >-
+        The Port Authority of Allen County holds the Itemized Accounting Statement, project
+        expenditure ledger, and any executed Roadwork Development (629) grant agreement.
+
+  - id: RDA-ROADWAY-DEDICATION
+    party: Allen County, Ohio
+    owed_to: Port Authority of Allen County and Bistrozzi LLC
+    promise: >-
+      Accept dedication of each completed roadwork improvement for public use and maintain it
+      thereafter
+    unit: public road dedication and ongoing maintenance
+    place: North Cole Street corridor and Bluelick Road, American Township, Allen County, Ohio
+    period:
+      text: >-
+        Following completion of each Exhibit B roadway improvement (substantial completion
+        scheduled by September 1, 2027; final completion by December 31, 2027) and continuing
+        thereafter.
+    tag: "[verified]"
+    cite:
+      file: data/documents/aedg/PRR-01-bundle.ocr.pdf
+      page: "p. 299 (0-based 298, printed 4), §3.1(h)"
+    register: {instrument: ROADWORK-DEVELOPMENT-AGREEMENT, term: DEDICATION}
+    comparison:
+      standing: "[open]"
+      basis: >-
+        The Port Authority's March 30, 2026 minutes (p. 77) say construction on two of the
+        roundabouts was slated to begin in April 2026. No later record of progress is held, and
+        final completion is scheduled for December 31, 2027 (Exhibit C, p. 315). No dedication
+        instrument, acceptance resolution, or county maintenance-cost estimate is held.
+      holder: >-
+        The Allen County Board of County Commissioners and the Allen County Engineer hold
+        roadway dedication acceptances and county road maintenance budgets.
+
+open_items:
+  - >-
+    The School District Compensation Agreement between Bistrozzi LLC and Elida Local School
+    District (referenced in Res. #494-25 as approved May 20, 2025). It is not held, so its
+    dollar terms, schedule, and any escalator cannot be entered as commitments; the $250,000/yr
+    figure in Port Authority minutes is a pre-approval proposal.
+  - >-
+    The annual payment to Apollo Career Center. The CRA agreement recites (p. 4) that the Company
+    has agreed to make one "under the same rate and terms as received by the School District". It
+    states no amount and has no numbered section on it, and the rate it points to is in the
+    school agreement that is not held, so it is listed here and not entered as a row.
+  - >-
+    The Port Authority's Project BOSC fund ledger and deposit receipt reconciling the
+    $14,500,000 contribution under §3.2(a) with the $1.17 million Star account balance and the
+    "$11 million Project BOSC fund" cited in the April 23, 2026 minutes.
+  - >-
+    The grant agreement behind the June 2026 $2,000,000 Roadwork Development (629) grant to the
+    Port Authority of Allen County, which would establish whether it applies to Project BOSC
+    and enters the §5.5 refund calculation.
+  - >-
+    Allen County's annual CRA reports to the Ohio Department of Development for area
+    003-99003-396 and the Allen County Tax Incentive Review Council's annual reviews.

@@ -728,6 +728,33 @@ fact_sheet:
     formula: '1Q10 (0.15 cfs) + WWTP flow (4.7964 cfs), divided by WWTP flow'
     value: 1.03
     implication: 'Acute WLA expressed as 30 percent mortality in 100 percent effluent, per the dilution-ratio table (up to 2-to-1 dilution -> 30 percent).'
+  # Table 11's stream-flow rows, transcribed (#408): the design low flows Ohio EPA computed for
+  # Prairie Creek at the outfall. Read from the text layer of the committed PDF (0-based page 77),
+  # where the digits are clean; 4.7964 cfs is 3.1 MGD exactly. The basis is the Tiffin River gage
+  # at Stryker, ~20 mi downstream on a far larger drainage, so these are transferred values.
+  stream_design_flows:
+    citation: 'Fact Sheet, page 31 of 39, Table 11 "Instream Conditions and Discharger Flow"'
+    basis_as_printed: 'USGS gage 04185000; 1990 to 2023'
+    basis_gages:
+    - '04185000'
+    one_q10_cfs: 0.15            # annual
+    seven_q10_cfs: 0.17          # annual
+    thirty_q10_summer_cfs: 0.23
+    thirty_q10_winter_cfs: 0.71
+    ninety_q10_cfs: 0.36         # annual
+    harmonic_mean_cfs: 1.28      # annual
+    mixing_assumption_pct_average: 25
+    mixing_assumption_pct_maximum: 100
+    instream_background:
+      hardness_omz_mg_l: 326     # 901 Station & P07S13, median, n=13
+      hardness_imz_mg_l: 326
+      ph_summer_su: 7.8          # 901 station, 75th percentile, n=22
+      ph_winter_su: 7.7          # n=17
+      temperature_summer_c: 23   # 901 station, 75th percentile, n=22
+      temperature_winter_c: 13   # n=17
+    discharger_flows:
+      bryan_wwtp_cfs: 4.7964     # "Average Daily Design Flow"
+      bryan_wwtp_mgd: 3.1
   data_tables_present:
     note: >-
       Indexed rather than transcribed cell-by-cell — dense parameter grids, each internally

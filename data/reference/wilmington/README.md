@@ -19,13 +19,17 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
   the former Cosler Farm) plus two right-of-way strips, `290-26-01-12-0000-00` (7.040 ac on US 68)
   and `270-13-02-01-0000-00` (0.236 ac on SR 730) — **478.885 ac** in total. The consideration is
   the **whole deed's**, repeated on each parcel; summing it across the three triples the price.
+  As of 2026-12-21 the two strips no longer resolve in the live auditor layer; their legal
+  descriptions (`RES TO BE … ROW 2026DUP`) fit a transfer to road right-of-way `[inference]`.
+  The figures here are the 2026-07-30 extract's.
 
   **`petitioned_rezoning`** — a legislative schedule, not an assemblage. The four tracts City
   Council rezoned **5–2 on 2026-02-19/20**: **O-26-04** L T Land Development LLC (119.375 ac),
   **O-26-05** Matthew E Thompson (65.323 ac, situs 1957 SR 730), **O-26-06** June 11 2001 Ralph
   Larry Roberts II FT (190.065 ac) and **O-26-07** Jack L Webb RLT (170.116 ac) — **544.879 ac**,
-  ownership unchanged. **No Ardent/TAC entity holds any land in Clinton County**; a countywide
-  owner scan returns only unrelated surname matches. This is the Mansfield (#1431) rezone-footprint
+  ownership unchanged. No Ardent/TAC entity holds any of the four, and a countywide owner scan
+  for `ARDENT` and `TAC` returns only unrelated surname matches (re-run 2026-12-21). The
+  developer's registered legal name is unknown, so holdings under another name stay `[open]`. This is the Mansfield (#1431) rezone-footprint
   shape.
 
   **The "~1,000-acre corridor" is now a measurement.** The union of the seven polygons is a
@@ -52,7 +56,7 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
 
 ## Known gaps & caveats
 
-- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` + `web/packages/core/src/sites.ts` `status`/`selectable`, parity-gated).
+- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
 - **Parcel** GIS is now wired (`CLINTON_PARCEL_SCHEMA` / the `clinton_gis` connector — the Clinton County GIS Department's `cntyparcelsRealPropData_gdb` layer 0, the full auditor CAMA join). It **replaced** the OGRIP statewide substitute this profile had carried, which is owner-redacted by construction and, for Clinton, reports a **null `CurrentTo`** — no stated export date at all — with situs and land area null on a large share of rows. That combination returns a *silent* false negative: it can name no grantee, so the entire Cosler Farm / Ardent-TAC corridor was invisible through it. Two older twins of the county layer are also stale — `cntyparcels` on the CCRPC org (`services7/5ML1cxkkvVfOhDrS`) is a **tax-year-2022** snapshot last edited 2023-08-28 and returns **zero** rows for "AMAZON". Check `editingInfo.dataLastEditDate` before believing a negative.
 - **Zoning** GIS is now wired (`WILMINGTON_ZONING_SCHEMA` — the CCRPC `ProposedZoning9` layer 0, which is the Zoning layer of the City's own *Wilmington Zoning Map 2024* application; 13 districts over 29 polygons, city limits only, polygon-only so per-parcel joins are unsupported — the Findlay/Sidney shape). The **campus tract's district is `[verified]` `LI` (Light Industrial)**: a discrete **471.27-ac** LI polygon covers 99.73% of it, and the City Planning Commission agendas of 2026-01-06 and 2026-03-25 independently print the application's zoning as "Light Industrial". The **four petitioned tracts' district stays `[open]`** — their interior points fall in no city polygon and still read the county's `S-R`, because the layer was last edited **2026-02-10** and Council passed their rezonings **nine days later**. That is a publication lag, not a finding; the instruments are the ordinances themselves (#1471). Note the press describes the change as "Rural Residential → Light Industrial" while the county's pre-annexation district on all four is **S-R, Suburban Residential** — resolve the *from*-district from the ordinances, not the press.
 - The **site-plan PDFs** (the 9-building original and the 12-building revision tabled 2026-03-27) are **not obtainable from the published record** as of 2026-08-01 and the building count stays `[open]`. The City's site publishes Planning Commission **agendas** but no exhibits and no 2026 Planning Commission **minutes**; the county GIS site-plan layers (`Clinton_County_Site_Plans`, `Wilmington_Staff_Reports`) stop at 2024. The pull is an **R.C. 149.43 request** to City Planning & Zoning for the submittals of the 2026-01-06 and 2026-03-25 hearings.
@@ -61,7 +65,7 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
 
 ## Regenerate
 
-- Reach connectors: `watermark onboard wilmington`  (or the per-connector commands: `derive-low-flows`, `nasa-power --write`, etc.)
+- Reach connectors: `watermark onboard wilmington`  (or the per-connector commands, with the site selected: `watermark --site wilmington derive-low-flows`, `watermark --site wilmington nasa-power --write`, etc.)
 - `parcel-assemblage.geojson`, in two steps (the Ottawa/Mansfield reviewed-assemblage recipe — the corridor has **five unrelated owners**, so the `parcels --owner` path cannot pull it in one call):
   1. `watermark.hydrology.connectors.allen_gis.query_parcels_geojson("PIN IN ('285-13-02-01-0000-00','290-26-01-12-0000-00','270-13-02-01-0000-00','285-13-02-02-0000-00','285-13-04-01-0000-00','285-13-11-02-0000-00','285-13-03-01-0000-00')", settings=Settings(site="wilmington"))` pulls the geometry + the base props (`parcel_id` / `owner` / `situs_address` / `owner_mailing_address` / `transfer_date`) through the `clinton_gis` connector, with the schema's full `out_fields` in the same cached raw response.
   2. The remaining CAMA columns — the ones outside `CLINTON_PARCEL_SCHEMA.out_fields` (`Parcel_Number`/`PARCELID`, `District_Code`, `Land_Use_Name`, `Class`, `Legal_Description`, `Deed_Volume`/`Deed_Page`, `Has_CAUV`/`Has_Exemption`/`Has_Abatement`, `Current_Tax`, `Tax_Year`, `AudWeb`, `ZoningDist`/`ZoningDi_1`) — are read as a second cached request against the same layer, plus `planar_acres` (measured in UTM 17N), the `corridor_role` / `rezoning_ordinance` classification, and the detailed `bosc:provenance`. `auditor_url` is the layer's own `AudWeb` column, **not** a constructed URL: the sibling `Auditor_Link` column ships with an unsubstituted `{Property ID}` placeholder and does not resolve. The connector's `transfer_date` is renamed `last_sale_date` in the same step, matching the other committed assemblages.

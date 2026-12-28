@@ -135,3 +135,19 @@ def test_write_audit_shape(tmp_path: Path) -> None:
     assert doc["meta"]["slug"] == "x-township"
     assert "CANDIDATE" in doc["meta"]["caveat"]
     assert doc["missing"] == report.missing
+
+
+def test_parse_cadence_conditional_schedule_expects_no_dates() -> None:
+    """A conditional schedule names a day but requires no meeting on it, so an audit built on it
+    would list every quiet month as a missing record (the Erie RPC, #1283)."""
+    assert (
+        parse_cadence(
+            "Regional Planning Commission meetings held are held the 4th Thursday of the month "
+            "(as needed). Meetings are held at 5:00 P.M."
+        )
+        is None
+    )
+    assert parse_cadence("Meets the 1st Tuesday, only when there are items for the agenda") is None
+    assert parse_cadence("4th Thursday, 5:00 PM") == Cadence(
+        (3,), (4,)
+    )  # unconditional still parses

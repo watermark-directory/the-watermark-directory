@@ -1,0 +1,38 @@
+id: subdivisions-lordstown
+title: Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No
+    Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has
+    run. When one lands, publishing blocks come from a read-only discovery pass
+    (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never
+    rewrites this file, so it is not a regenerator.
+license: Public records (local government open data)
+access_tier: public
+# A peer registry, slug-scoped like subdivisions-youngstown / subdivisions-canton and deliberately
+# not a `{site}`-templated entry: each is grounded in its own county's roster and reviewed body by
+# body. Empty is the honest state until a roster lands, and it does not make `record` live.
+site_scope: site:lordstown
+storage:
+- relpath: reference/subdivisions/lordstown/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- trumbull-county
+- lordstown
+- meeting-records
+notes: >-
+  EMPTY SCAFFOLD (#1291). Next step: commit a Trumbull County directory of officials under
+  data/documents/lordstown/reference/, enumerate the meeting-holding bodies from it (Lordstown
+  Village Council, its Board of Public Affairs and Planning Commission, whose agendas and minutes
+  post at lordstown.com/agendas/ and were searched by hand on 2026-12-19, plus the Trumbull County
+  commissioners at minimum), then run discovery and fold confirmed publishing blocks in by hand.

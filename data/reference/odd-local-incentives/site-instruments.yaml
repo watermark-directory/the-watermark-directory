@@ -1,0 +1,155 @@
+# Which row of the state's CRA / enterprise zone / TIF registers is a network site's instrument.
+# Hand-authored and reviewed. `watermark local-incentives` re-tests every entry on each pull:
+# a `matched` row that vanished or changed refuses the write, and a `not_found` search that starts
+# returning rows is reported for re-review.
+#
+# status
+#   matched          the row was found; `row` holds the fields that identify it, as printed
+#   not_found        the register was pulled whole, holds rows for the county, and has no such row.
+#                    That is a statement about the register on its data date. WHY the row is absent
+#                    is [open]: the export does not say when, or whether, an instrument was filed.
+#   not_expected     no instrument of a kind the register lists is in force, so its silence says
+#                    nothing about the site
+#   outside_register the site is not in Ohio
+meta:
+  reviewed: "2026-12-23"
+  register_data_dates: {cra: "2026-12-17", ez: "2026-12-23", tif: "2026-12-23"}
+
+matches:
+  - site: springfield
+    instrument: CITY-ENTERPRISE-ZONE-AGREEMENT
+    instrument_file: extracted/springfield/incentive-instruments.yaml
+    register: ez
+    status: matched
+    row:
+      agreement_number: 046-24-001
+      company_name: CMH01 Holdings Inc.
+      organization: City Of Springfield
+      county: Clark
+      agreement_date: "2024-12-17"
+    matched_on: company name, city and date; the ordinance held states no state agreement number
+    basis: >-
+      The register's date is Ord. 24-341's adoption date. Its terms repeat the ordinance's: 100%
+      of real property for 15 years, 100 jobs, $12,688,000 payroll, Clark-Shawnee Local School
+      District. The register names the Inc.; the agreement form names an LP, so the register is
+      one more record on the Inc. side of the site's [open] entity question and does not close it.
+      It also shows an agreement on file with the State, while the executed copy is still not held.
+
+  - site: wilmington
+    instrument: SOUTHWEST-CONNECTOR-TIF-NO-1
+    instrument_file: extracted/wilmington/incentive-instruments.yaml
+    register: tif
+    status: matched
+    row:
+      project_name: Southwest Connector TIF
+      county: Clinton
+      date: "2025-12-18"
+      tif_incentive_rate: 100
+      tif_incentive_term: 30
+    matched_on: project name, county, date, rate and term; the TIF register carries no ordinance number
+    basis: >-
+      Ord. O-25-78 names the "Southwest Connector TIF No. 1", was adopted 2025-12-18, and exempts
+      100% for 30 years.
+  - site: wilmington
+    instrument: PROPOSED-CRA-AGREEMENT
+    instrument_file: extracted/wilmington/incentive-instruments.yaml
+    register: cra
+    status: not_expected
+    basis: >-
+      The CRA agreement is an unsigned form attached to a pending ordinance. The register lists
+      agreements, not designated areas, so the area the City did create has no row to look for.
+
+  - site: sandusky
+    instrument: TOWNSHIP-TIF-AGREEMENT
+    instrument_file: extracted/sandusky/incentive-instruments.yaml
+    register: tif
+    status: matched
+    row:
+      project_name: Aligned Data Centers (NEO) Propco, LLC TIF
+      county: Erie
+      date: "2023-12-19"
+    matched_on: party name and date (a weaker key); no resolution number is on the row
+    basis: >-
+      The date is Res. 2023-214's, and the row names the two school districts the township's
+      minutes name, Perkins Local and EHOVE. It prints the local jurisdiction as SANDUSKY where
+      the granting body is Perkins Township. It gives a rate of 100 and a term of 30, both of
+      which the site's own record holds as [open].
+
+  - site: lima
+    instrument: COUNTY-CRA-AGREEMENT
+    instrument_file: extracted/lima/incentive-instruments.yaml
+    register: cra
+    status: not_found
+    search_area: 003-99003-396
+    area_rows_at_review: 0
+    search_text: [bistrozzi]
+    county: Allen
+    basis: >-
+      Neither the area number nor the company is on the register anywhere in the state. Allen
+      County is reporting: its newest row is dated 2025-12-15, after this agreement's 2025 dates.
+
+  - site: bowling-green
+    instrument: COUNTY-CRA-AGREEMENT
+    instrument_file: extracted/bowling-green/incentive-instruments.yaml
+    register: cra
+    status: not_found
+    search_text: [liames, accordion, meta platforms]
+    county: Wood
+    basis: >-
+      No such company statewide. The site's record states no area number, so the search is by name
+      only. Wood County is reporting: it has a row dated 2023-10-27, a month after Res. 23-01249,
+      and rows dated 2025 and 2026.
+  - site: bowling-green
+    instrument: FOLLOW-ON-TIF
+    instrument_file: extracted/bowling-green/incentive-instruments.yaml
+    register: tif
+    status: not_expected
+    basis: Contemplated and never adopted, on the documents held.
+
+  - site: sidney
+    instrument: Res. 80-25 — Community Reinvestment Area Agreement with Amazon Data Services, Inc.
+    instrument_file: extracted/sidney/incentive-instruments.yaml
+    register: cra
+    status: not_found
+    search_area: 149-72424-06
+    area_rows_at_review: 3
+    search_text: [amazon]
+    search_scope: county  # Amazon holds agreements in other counties
+    county: Shelby
+    basis: >-
+      The area is on the register with three other companies' 2023 agreements and none for Amazon.
+      The expanded area's own number, 149-72424-06A, has no row at all. Shelby County is
+      reporting: its newest row is dated 2026-02-25, after this agreement's 2025-10-27.
+
+  - site: troy-piqua
+    instrument: TIF-ORDINANCE-O-18-25
+    instrument_file: extracted/troy-piqua/incentive-instruments.yaml
+    register: tif
+    status: not_found
+    search_text: [shaytura, j5, klondike, o-18-25]
+    county: Miami
+    basis: >-
+      No row names the project, the company or the ordinance, and Miami County has no row dated
+      2025-11-03. Its newest is dated 2025-10-06, four weeks EARLIER, so unlike the other misses
+      nothing here shows the county filing anything after this ordinance.
+  - site: troy-piqua
+    instrument: CRA-III-ABATEMENT
+    instrument_file: extracted/troy-piqua/incentive-instruments.yaml
+    register: cra
+    status: not_expected
+    basis: >-
+      The City's CRA III dates from 1992, before Ohio required an agreement, and the exemption is
+      by application. The register lists agreements.
+
+  - site: urbana
+    instrument: "Community Reinvestment Area #2 (Ord. 4631-25)"
+    instrument_file: extracted/urbana/incentive-instruments.yaml
+    register: cra
+    status: not_expected
+    basis: The City created an area. No agreement under it was executed on the documents held.
+
+  - site: fort-wayne
+    instrument: TAXPAYER-AGREEMENT
+    instrument_file: extracted/fort-wayne/incentive-instruments.yaml
+    status: outside_register
+    basis: An Indiana abatement. Ohio's registers do not cover it.

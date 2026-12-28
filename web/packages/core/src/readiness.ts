@@ -322,7 +322,8 @@ export type RecordFacet =
   | "people"
   | "places"
   | "legal"
-  | "reference";
+  | "reference"
+  | "commitments";
 
 /**
  * How a facet's *content* is scoped across the network.
@@ -350,7 +351,7 @@ export interface FacetDeclaration {
 
 export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
   documents: {
-    route: "/site/documents/",
+    route: "/record/documents/",
     label: "Documents",
     section: "record",
     domain: "record",
@@ -358,7 +359,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "The source-document catalog, from the site's own scoped `documents` feed.",
   },
   records: {
-    route: "/site/records/",
+    route: "/record/records/",
     label: "Records",
     section: "record",
     domain: "record",
@@ -374,7 +375,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "Events reconstructed from the site's own record (`timeline` feed).",
   },
   exhibits: {
-    route: "/site/exhibits",
+    route: "/record/exhibits",
     label: "Exhibits",
     section: "exhibits",
     domain: "record",
@@ -382,7 +383,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "Curated slices of the site's own source documents (`exhibits` feed).",
   },
   people: {
-    route: "/site/people/",
+    route: "/record/people/",
     label: "People",
     section: "people",
     domain: "record",
@@ -390,7 +391,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
     note: "Actors named in the site's own record (`people` feed).",
   },
   places: {
-    route: "/site/places/",
+    route: "/record/places/",
     label: "Places & parcels",
     section: "places",
     domain: "places",
@@ -401,7 +402,7 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
       "— that geometry is the map's, not a profile page's, so the facet locks while the section stays open.",
   },
   legal: {
-    route: "/site/legal/",
+    route: "/record/legal/",
     label: "Legal history",
     section: "legal",
     domain: "record",
@@ -416,17 +417,38 @@ export const RECORD_FACETS: Record<RecordFacet, FacetDeclaration> = {
   // rendered inside every site build so `[[wiki links]]` resolved without leaving the site — and
   // that render was the duplication. The glossary now builds ONCE at `/wiki/concepts/` (the noun's
   // canonical page, `taxonomy.ts`); a record's `[[wiki links]]` resolve there, the retired
-  // `/site/concepts/*` routes 301 there, and the record hub's Glossary door is a plain
+  // `/record/concepts/*` routes 301 there, and the record hub's Glossary door is a plain
   // cross-reference, not a gated facet.
   reference: {
-    route: "/site/reference/",
+    route: "/record/reference/",
     label: "Reference data",
     section: "record",
     domain: "record",
     scope: "per-site",
     note: "External datasets the site OWNS, via the catalog `site_scope` seam (#1260).",
   },
+  // A ledger exists only where one has been written and reviewed against that site's own
+  // instrument register (#2421), so its absence means "not written yet" and is never filled from
+  // another site's promises.
+  commitments: {
+    route: "/record/commitments",
+    label: "Commitments",
+    section: "record",
+    domain: "record",
+    scope: "per-site",
+    note:
+      "What each party promised in the site's own incentive instruments, and what a later record " +
+      "shows (`commitments` feed, from the site's reviewed ledger).",
+  },
 };
+
+/**
+ * Facets the reference build does not open. Empty now that Lima carries its own reviewed
+ * commitments ledger (#2421), so every record facet opens on the reference build. Kept as a
+ * named set so `readiness.test.ts` and `facets.test.ts` continue to hold both directions if a
+ * future per-site facet lands before Lima's own content for it does.
+ */
+export const FACETS_NOT_ON_REFERENCE: ReadonlySet<RecordFacet> = new Set<RecordFacet>();
 
 /** Whether this site's own corpus puts anything behind the facet (the content half of the gate). */
 function facetHasContent(slug: string, facet: RecordFacet): boolean {
@@ -447,6 +469,8 @@ function facetHasContent(slug: string, facet: RecordFacet): boolean {
       return scopedLegal(slug).length > 0;
     case "reference":
       return scopedReference(slug).length > 0;
+    case "commitments":
+      return feedCount(slug, "commitments") > 0;
   }
 }
 

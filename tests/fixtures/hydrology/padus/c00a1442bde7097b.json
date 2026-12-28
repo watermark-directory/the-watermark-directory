@@ -1,0 +1,3004 @@
+{
+  "params": {
+    "layer": 0,
+    "metadata": true
+  },
+  "fetched_at": "2026-12-23T14:46:49.872215+00:00",
+  "payload": {
+    "currentVersion": 12,
+    "id": 0,
+    "name": "PADUS4_1ProtMechCat",
+    "type": "Feature Layer",
+    "serviceItemId": "80c7a138989c4cf8937c4502371d6e99",
+    "cacheMaxAge": 30,
+    "isView": true,
+    "isUpdatableView": true,
+    "sourceSchemaChangesAllowed": true,
+    "displayField": "Own_Name",
+    "description": "The USGS Protected Areas Database of the United States (PAD-US) is the nation's inventory of protected areas, including public land and voluntarily provided private protected areas, identified as an A-16 National Geospatial Data Asset in the Cadastre Theme ( https://ngda-cadastre-geoplatform.hub.arcgis.com/ ). The PAD-US is an ongoing project with several published versions of a spatial database including areas dedicated to the preservation of biological diversity, and other natural (including extraction), recreational, or cultural uses, managed for these purposes through legal or other effective means.\n\nThe database was originally designed to support biodiversity assessments; however, its scope expanded in recent years to include all open space public and nonprofit lands and waters. Most are public lands owned in fee (the owner of the property has full and irrevocable ownership of the land); however, permanent and long-term easements, leases, agreements, Congressional (e.g. 'Wilderness Area'), Executive (e.g. 'National Monument'), and administrative designations (e.g., 'Area of Critical Environmental Concern') documented in agency management plans are also included. The PAD-US strives to be a complete inventory of U.S. public land and other protected areas, compiling \u201cbest available\u201d data provided by managing agencies and organizations. PAD-US provides a full inventory geodatabase, spatial analysis, statistics, data downloads, web services, poster maps, and data submissions included in efforts to track global progress toward biodiversity protection.\n\nPAD-US integrates spatial data to ensure public lands and other protected areas from all jurisdictions are represented. PAD-US version 4.1 includes new and updated data from the following data providers. All other data were transferred from previous versions of PAD-US.\n\nFederal updates - USGS remains committed to updating federal fee owned lands data and major designation changes in regular PAD-US updates, where authoritative data provided directly by managing agencies are available or alternative data sources are recommended. Revisions associated with the federal estate in this version include updates to the Federal estate (fee ownership parcels, easement interest, management designations, and proclamation boundaries), with authoritative data from two agencies, the Department of Defense (DOD) and the U.S. Forest Service (USFS). Additionally, unit names were updated to reflect recent name changes to Fort Benning, Fort Bragg, and Jocelyn Nungaray National Wildlife Refuge. The federal theme in PAD-US is developed in close collaboration with the Federal Geographic Data Committee (FGDC) Federal Lands Working Group (FLWG, https://ngda-gov-units-geoplatform.hub.arcgis.com/pages/federal-lands-workgroup/ ). This includes improved the representation of boundaries and attributes for the National Park Service, U.S. Forest Service, Bureau of Land Management, and U.S. Fish and Wildlife Service lands, in collaboration with agency data-stewards, in response to feedback from the PAD-US Team and stakeholders.\n\nState Updates - USGS is committed to building capacity in the state data steward network and the PAD-US Team to increase the frequency of state land and NGO partner updates, as resources allow. State Lands Workgroup (SLWG, https://ngda-gov-units-geoplatform.hub.arcgis.com/pages/state-lands-workgroup ) is focused on improving protected land inventories in PAD-US, increase update efficiency, and facilitate local review.  This version includes updates and additions from the following two states: Texas (state, local, and nonprofit fee) and Arizona (state, local, and nonprofit fee). All state and NGO easement submissions are provided to NCED.  For more information regarding the PAD-US dataset please visit, https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas.\n\nFor more information regarding the PAD-US dataset please visit, https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas . For more information about data aggregation please review the PAD-US Data Manual available at https://www.usgs.gov/programs/gap-analysis-project/pad-us-data-manual .\n\nA version history of PAD-US updates is summarized below (See https://www.usgs.gov/programs/gap-analysis-project/pad-us-data-history/ for more information):\n\n1) First posted - April 2009 (Version 1.0 - available from the PAD-US: Team pad-us@usgs.gov).\n2) Revised - May 2010 (Version 1.1 - available from the PAD-US: Team pad-us@usgs.gov).\n3) Revised - April 2011 (Version 1.2 - available from the PAD-US: Team pad-us@usgs.gov).\n4) Revised - November 2012 (Version 1.3) https://doi.org/10.5066/F79Z92XD\n5) Revised - May 2016 (Version 1.4) https://doi.org/10.5066/F7G73BSZ\n6) Revised - September 2018 (Version 2.0) https://doi.org/10.5066/P955KPLE\n7) Revised - September 2020 (Version 2.1) https://doi.org/10.5066/P92QM3NT\n8) Revised - January 2022 (Version 3.0) https://doi.org/10.5066/P9Q9LQ4B\n9) Revised - April 2024 (Version 4.0) https://doi.org/10.5066/P96WBCHS\n10) Revised - March 2025 (Version 4.1) https://doi.org/10.5066/P96WBCHS\n\nComparing protected area trends between PAD-US versions is not recommended without consultation with USGS as many changes reflect improvements to agency and organization GIS systems, or conservation and recreation measure classification, rather than actual changes in protected area acquisition on the ground.",
+    "copyrightText": "U.S. Geological Survey (USGS) Gap Analysis Project (GAP), 2025, Protected Areas Database of the United States (PAD-US) 4.1: U.S. Geological Survey data release, https://doi.org/10.5066/P96WBCHS",
+    "defaultVisibility": true,
+    "editingInfo": {
+      "lastEditDate": 1776880667386,
+      "schemaLastEditDate": 1776880667386,
+      "dataLastEditDate": 1749055657551
+    },
+    "relationships": [],
+    "isDataVersioned": false,
+    "hasContingentValuesDefinition": false,
+    "supportsAppend": true,
+    "supportsCalculate": true,
+    "supportsASyncCalculate": true,
+    "supportsTruncate": false,
+    "supportsAttachmentsByUploadId": true,
+    "supportsAttachmentsResizing": true,
+    "supportsRollbackOnFailureParameter": true,
+    "supportsStatistics": true,
+    "supportsExceedsLimitStatistics": true,
+    "supportsAdvancedQueries": true,
+    "supportsValidateSql": true,
+    "supportsCoordinatesQuantization": true,
+    "supportsLayerOverrides": true,
+    "supportsTilesAndBasicQueriesMode": true,
+    "supportsFieldDescriptionProperty": true,
+    "supportsQuantizationEditMode": true,
+    "supportsColumnStoreIndex": true,
+    "supportsApplyEditsWithGlobalIds": false,
+    "supportsMultiScaleGeometry": true,
+    "supportsReturningQueryGeometry": true,
+    "enableNullGeometry": false,
+    "hasGeometryProperties": true,
+    "geometryProperties": {
+      "shapeAreaFieldName": "Shape__Area",
+      "shapeLengthFieldName": "Shape__Length",
+      "units": "esriMeters"
+    },
+    "advancedQueryCapabilities": {
+      "supportsPagination": true,
+      "supportsPaginationOnAggregatedQueries": true,
+      "supportsQueryRelatedPagination": true,
+      "supportsQueryWithDistance": true,
+      "supportsOutDistance": true,
+      "supportsReturningQueryExtent": true,
+      "supportsStatistics": true,
+      "supportsOrderBy": true,
+      "supportsDistinct": true,
+      "supportsQueryWithResultType": true,
+      "supportsSqlExpression": true,
+      "supportsTimeRelation": true,
+      "supportsAdvancedQueryRelated": true,
+      "supportsCountDistinct": true,
+      "supportsPercentileStatistics": true,
+      "supportsApproxPercentileStatistics": true,
+      "supportsSpatialAggregationStatistics": true,
+      "supportsTrueCurve": true,
+      "supportedSpatialAggregationStatistics": [
+        "EnvelopeAggregate",
+        "CentroidAggregate",
+        "ConvexHullAggregate"
+      ],
+      "supportsLod": true,
+      "supportsQueryWithLodSR": false,
+      "supportedLodTypes": [
+        "geohash"
+      ],
+      "supportsReturningGeometryCentroid": true,
+      "supportsReturningGeometryEnvelope": true,
+      "supportsReturningGeometryProperties": true,
+      "supportsQueryWithDatumTransformation": true,
+      "supportsCurrentUserQueries": true,
+      "supportsHavingClause": true,
+      "supportsOutFieldSQLExpression": true,
+      "supportsMaxRecordCountFactor": true,
+      "supportsTopFeaturesQuery": true,
+      "supportsDisjointSpatialRel": true,
+      "supportsQueryWithCacheHint": true,
+      "supportedOperationsWithCacheHint": [
+        "query",
+        "queryTopFilter",
+        "queryAnalytics",
+        "queryAttachments",
+        "queryRelated",
+        "queryBins",
+        "queryPivot"
+      ],
+      "supportsQueryAnalytic": true,
+      "supportsQueryPivot": true,
+      "supportsQueryBins": true,
+      "supportsDefaultSR": true,
+      "supportsTranslations": false,
+      "supportsAggIds": true,
+      "supportsQueryWithCollation": true,
+      "supportsISODOW": true,
+      "supportsISOWeek": true,
+      "supportsFullTextSearch": true,
+      "fullTextSearchCapabilities": {
+        "supportsAccentSensitivity": true,
+        "supportsStopWords": true,
+        "supportsSearchOperator": true,
+        "supportsOperator": true
+      }
+    },
+    "advancedQueryAnalyticCapabilities": {
+      "supportsLinearRegression": true,
+      "supportsTrendlineRegression": true,
+      "supportsAsync": true,
+      "supportsPercentileAnalytic": true
+    },
+    "queryBinsCapabilities": {
+      "supportsAsync": true,
+      "supportsAutoIntervalBin": true,
+      "supportsFixedIntervalBin": true,
+      "supportsFixedBoundariesBin": true,
+      "supportsDateBin": true,
+      "supportsClassificationBin": true,
+      "supportsStackBy": true,
+      "supportsSplitBy": true,
+      "supportsFirstDayOfWeek": true,
+      "supportsSnapToData": true,
+      "supportsReturnFullIntervalBin": true,
+      "supportsReturnStackValueRange": true,
+      "supportsNormalization": true,
+      "supportedStatisticTypes": [
+        "COUNT",
+        "SUM",
+        "AVG",
+        "VAR",
+        "VAR_SAMP",
+        "VAR_POP",
+        "STDDEV",
+        "STDDEV_SAMP",
+        "STDDEV_POP",
+        "MIN",
+        "MAX",
+        "PERCENTILE_CONT",
+        "PERCENTILE_DISC",
+        "APPROX_PERCENTILE_CONT",
+        "APPROX_PERCENTILE_DISC",
+        "CentroidAggregate",
+        "EnvelopeAggregate",
+        "ConvexHullAggregate"
+      ],
+      "supportedNormalizationTypes": [
+        "boxCox",
+        "field",
+        "inverse",
+        "log",
+        "naturalLog",
+        "percentOfTotal",
+        "squareRoot"
+      ]
+    },
+    "supportedOperationsWithCollation": "query,addField,updateField",
+    "advancedEditingCapabilities": {
+      "supportedSqlFormatsInCalculate": [
+        "standard"
+      ],
+      "supportsAsyncApplyEdits": true,
+      "supportsReturnEditResults": true,
+      "supportsApplyEditsbyUploadID": true,
+      "supportedApplyEditsUploadIDFormats": "JSON,PBF",
+      "supportsTranslation": false,
+      "supportsMaxTranslations": 10
+    },
+    "infoInEstimates": [
+      "extent",
+      "count"
+    ],
+    "useStandardizedQueries": true,
+    "geometryType": "esriGeometryPolygon",
+    "minScale": 0,
+    "maxScale": 0,
+    "extent": {
+      "xmin": -20037507.0672,
+      "ymin": -1733741.441300001,
+      "xmax": 20037507.067199998,
+      "ymax": 12930675.6069,
+      "spatialReference": {
+        "wkid": 102100,
+        "latestWkid": 3857
+      }
+    },
+    "spatialReference": {
+      "wkid": 102100,
+      "latestWkid": 3857
+    },
+    "drawingInfo": {
+      "renderer": {
+        "type": "uniqueValue",
+        "field1": "Category",
+        "uniqueValueGroups": [
+          {
+            "heading": "Category",
+            "classes": [
+              {
+                "label": "Fee",
+                "description": "Fee",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    56,
+                    168,
+                    0,
+                    255
+                  ],
+                  "outline": null
+                },
+                "values": [
+                  [
+                    "Fee"
+                  ]
+                ]
+              },
+              {
+                "label": "Designation",
+                "description": "Designation",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    128,
+                    197,
+                    53,
+                    255
+                  ],
+                  "outline": null
+                },
+                "values": [
+                  [
+                    "Designation"
+                  ]
+                ]
+              },
+              {
+                "label": "Easement",
+                "description": "Easement",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    255,
+                    153,
+                    0,
+                    255
+                  ],
+                  "outline": null
+                },
+                "values": [
+                  [
+                    "Easement"
+                  ]
+                ]
+              },
+              {
+                "label": "Other",
+                "description": "Other",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    165,
+                    165,
+                    165,
+                    255
+                  ],
+                  "outline": null
+                },
+                "values": [
+                  [
+                    "Other"
+                  ],
+                  [
+                    "Unknown"
+                  ]
+                ]
+              },
+              {
+                "label": "Marine Area",
+                "description": "Marine Area",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    0,
+                    153,
+                    153,
+                    255
+                  ],
+                  "outline": null
+                },
+                "values": [
+                  [
+                    "Marine"
+                  ]
+                ]
+              },
+              {
+                "label": "Approved, Proclamation or Extent Boundary",
+                "description": "Approved, Proclamation or Extent Boundary",
+                "symbol": {
+                  "type": "esriSFS",
+                  "style": "esriSFSSolid",
+                  "color": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outline": {
+                    "type": "esriSLS",
+                    "style": "esriSLSSolid",
+                    "color": [
+                      178,
+                      178,
+                      178,
+                      255
+                    ],
+                    "width": 0.4
+                  }
+                },
+                "values": [
+                  [
+                    "Proclamation"
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "uniqueValueInfos": [
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                56,
+                168,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Fee",
+            "label": "Fee"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                128,
+                197,
+                53,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Designation",
+            "label": "Designation"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                255,
+                153,
+                0,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Easement",
+            "label": "Easement"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                165,
+                165,
+                165,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Other",
+            "label": "Other"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                165,
+                165,
+                165,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Unknown",
+            "label": "Other"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                0,
+                153,
+                153,
+                255
+              ],
+              "outline": null
+            },
+            "value": "Marine",
+            "label": "Marine Area"
+          },
+          {
+            "symbol": {
+              "type": "esriSFS",
+              "style": "esriSFSSolid",
+              "color": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "outline": {
+                "type": "esriSLS",
+                "style": "esriSLSSolid",
+                "color": [
+                  178,
+                  178,
+                  178,
+                  255
+                ],
+                "width": 0.4
+              }
+            },
+            "value": "Proclamation",
+            "label": "Approved, Proclamation or Extent Boundary"
+          }
+        ],
+        "fieldDelimiter": ",",
+        "authoringInfo": {
+          "colorRamp": {
+            "type": "multipart",
+            "colorRamps": [
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  142,
+                  212,
+                  156,
+                  255
+                ],
+                "toColor": [
+                  142,
+                  212,
+                  156,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  133,
+                  101,
+                  247,
+                  255
+                ],
+                "toColor": [
+                  133,
+                  101,
+                  247,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  250,
+                  87,
+                  128,
+                  255
+                ],
+                "toColor": [
+                  250,
+                  87,
+                  128,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  64,
+                  98,
+                  133,
+                  255
+                ],
+                "toColor": [
+                  64,
+                  98,
+                  133,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  219,
+                  161,
+                  114,
+                  255
+                ],
+                "toColor": [
+                  219,
+                  161,
+                  114,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  181,
+                  109,
+                  177,
+                  255
+                ],
+                "toColor": [
+                  181,
+                  109,
+                  177,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  234,
+                  250,
+                  115,
+                  255
+                ],
+                "toColor": [
+                  234,
+                  250,
+                  115,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  87,
+                  208,
+                  235,
+                  255
+                ],
+                "toColor": [
+                  87,
+                  208,
+                  235,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  120,
+                  247,
+                  94,
+                  255
+                ],
+                "toColor": [
+                  120,
+                  247,
+                  94,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  133,
+                  76,
+                  69,
+                  255
+                ],
+                "toColor": [
+                  133,
+                  76,
+                  69,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  233,
+                  104,
+                  242,
+                  255
+                ],
+                "toColor": [
+                  233,
+                  104,
+                  242,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  74,
+                  51,
+                  143,
+                  255
+                ],
+                "toColor": [
+                  74,
+                  51,
+                  143,
+                  255
+                ]
+              },
+              {
+                "type": "algorithmic",
+                "algorithm": "esriCIELabAlgorithm",
+                "fromColor": [
+                  132,
+                  153,
+                  64,
+                  255
+                ],
+                "toColor": [
+                  132,
+                  153,
+                  64,
+                  255
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "scaleSymbols": true,
+      "transparency": 0,
+      "labelingInfo": null
+    },
+    "allowGeometryUpdates": true,
+    "trueCurveSupportMode": "OGC",
+    "supportedCurveTypes": [
+      "esriGeometryCircularArc"
+    ],
+    "supportedTrueCurvePbfFeatureEncodings": [
+      "esriCompressedShapeBuffer",
+      "esriDefault"
+    ],
+    "allowTrueCurvesUpdates": true,
+    "onlyAllowTrueCurveUpdatesByTrueCurveClients": true,
+    "hasAttachments": false,
+    "viewSourceHasAttachments": false,
+    "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+    "hasMetadata": true,
+    "hasM": false,
+    "hasZ": false,
+    "objectIdField": "OBJECTID",
+    "uniqueIdField": {
+      "name": "OBJECTID",
+      "isSystemMaintained": true
+    },
+    "globalIdField": "",
+    "typeIdField": "Category",
+    "collation": {
+      "locale": "neutral",
+      "caseSensitive": false,
+      "accentSensitive": true
+    },
+    "fields": [
+      {
+        "name": "OBJECTID",
+        "type": "esriFieldTypeOID",
+        "alias": "OBJECTID",
+        "sqlType": "sqlTypeOther",
+        "nullable": false,
+        "editable": false,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "FeatClass",
+        "type": "esriFieldTypeString",
+        "alias": "Feature Class",
+        "sqlType": "sqlTypeOther",
+        "length": 12,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Category",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "General category for the protection mechanism",
+          "codedValues": [
+            {
+              "name": "Fee",
+              "code": "Fee"
+            },
+            {
+              "name": "Easement",
+              "code": "Easement"
+            },
+            {
+              "name": "Other",
+              "code": "Other"
+            },
+            {
+              "name": "Unknown",
+              "code": "Unknown"
+            },
+            {
+              "name": "Designation",
+              "code": "Designation"
+            },
+            {
+              "name": "Marine Area",
+              "code": "Marine"
+            },
+            {
+              "name": "Approved, Proclamation or Extent Boundary",
+              "code": "Proclamation"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"Identifies the original PAD-US feature class ('Fee', 'Easement', 'Designation', etc.) a record occurres in before combination. Included to assist users seeking data in the 'Fee' feature class as data gaps exist and 'Category' may be 'Other' or 'Unknown'. Use this field to extract select data as needed from the fully Combined inventory (e.g. Fee_Easement).\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Category",
+        "type": "esriFieldTypeString",
+        "alias": "Category of protection mechanism",
+        "sqlType": "sqlTypeOther",
+        "length": 50,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Category",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "General category for the protection mechanism",
+          "codedValues": [
+            {
+              "name": "Fee",
+              "code": "Fee"
+            },
+            {
+              "name": "Easement",
+              "code": "Easement"
+            },
+            {
+              "name": "Other",
+              "code": "Other"
+            },
+            {
+              "name": "Unknown",
+              "code": "Unknown"
+            },
+            {
+              "name": "Designation",
+              "code": "Designation"
+            },
+            {
+              "name": "Marine Area",
+              "code": "Marine"
+            },
+            {
+              "name": "Approved, Proclamation or Extent Boundary",
+              "code": "Proclamation"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"'Category' the protection mechanism. 'Fee' ownership. 'Easement' agreement of protection. 'Other' leases, agreements, or deed restrictions. 'Designation' boundaries not represented in title documents that overlap fee parcels. 'Marine' includes lands managed by BOEM and MPA's inventoried by NOAA. 'Proclamation' the outer boundaries of areas used for planning purposes. See PAD-US Data Manual, Table 3, or 'Category' geodatabase lookup table for full domain codes and descriptions.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Own_Type",
+        "type": "esriFieldTypeString",
+        "alias": "Owner Type",
+        "sqlType": "sqlTypeOther",
+        "length": 50,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Agency Type",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "General Land Owner or Manager Description",
+          "codedValues": [
+            {
+              "name": "Federal",
+              "code": "FED"
+            },
+            {
+              "name": "American Indian Lands",
+              "code": "TRIB"
+            },
+            {
+              "name": "State",
+              "code": "STAT"
+            },
+            {
+              "name": "Regional Agency Special District",
+              "code": "DIST"
+            },
+            {
+              "name": "Local Government",
+              "code": "LOC"
+            },
+            {
+              "name": "Non-Governmental Organization",
+              "code": "NGO"
+            },
+            {
+              "name": "Private",
+              "code": "PVT"
+            },
+            {
+              "name": "Joint",
+              "code": "JNT"
+            },
+            {
+              "name": "Unknown",
+              "code": "UNK"
+            },
+            {
+              "name": "Territorial",
+              "code": "TERR"
+            },
+            {
+              "name": "Designation",
+              "code": "DESG"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"General land owner description standardized for the U.S. This field is assigned via crosswalk from 'Owner Name'. See PAD-US Data Manual, Table 6, for the \u201cAgency Name to Agency Type Crosswalk\u201d, PAD-US Data Manual Table 4 or 'Agency Type' geodatabase lookup table for full domain codes and descriptions. Use the 'Manager Type' field for general depiction of Federal lands.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Own_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Owner Name",
+        "sqlType": "sqlTypeOther",
+        "length": 70,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Agency Name",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "Primary agency or entity that owns or manages the parcel",
+          "codedValues": [
+            {
+              "name": "Tennessee Valley Authority",
+              "code": "TVA"
+            },
+            {
+              "name": "Bureau of Land Management",
+              "code": "BLM"
+            },
+            {
+              "name": "Bureau of Ocean Energy Management",
+              "code": "BOEM"
+            },
+            {
+              "name": "Bureau of Reclamation",
+              "code": "USBR"
+            },
+            {
+              "name": "U.S. Fish and Wildlife Service",
+              "code": "FWS"
+            },
+            {
+              "name": "Forest Service",
+              "code": "USFS"
+            },
+            {
+              "name": "Department of Defense",
+              "code": "DOD"
+            },
+            {
+              "name": "Army Corps of Engineers",
+              "code": "USACE"
+            },
+            {
+              "name": "Department of Energy",
+              "code": "DOE"
+            },
+            {
+              "name": "National Park Service",
+              "code": "NPS"
+            },
+            {
+              "name": "Natural Resources Conservation Service",
+              "code": "NRCS"
+            },
+            {
+              "name": "Agricultural Research Service",
+              "code": "ARS"
+            },
+            {
+              "name": "Bureau of Indian Affairs",
+              "code": "BIA"
+            },
+            {
+              "name": "National Oceanic and Atmospheric Administration",
+              "code": "NOAA"
+            },
+            {
+              "name": "Bonneville Power Administration",
+              "code": "BPA"
+            },
+            {
+              "name": "Other or Unknown Federal Land",
+              "code": "OTHF"
+            },
+            {
+              "name": "American Indian Lands",
+              "code": "TRIB"
+            },
+            {
+              "name": "State Park and Recreation",
+              "code": "SPR"
+            },
+            {
+              "name": "State Department of Conservation",
+              "code": "SDC"
+            },
+            {
+              "name": "State Land Board",
+              "code": "SLB"
+            },
+            {
+              "name": "State Fish and Wildlife",
+              "code": "SFW"
+            },
+            {
+              "name": "State Department of Natural Resources",
+              "code": "SDNR"
+            },
+            {
+              "name": "State Department of Land",
+              "code": "SDOL"
+            },
+            {
+              "name": "Other or Unknown State Land",
+              "code": "OTHS"
+            },
+            {
+              "name": "Regional Agency Land",
+              "code": "REG"
+            },
+            {
+              "name": "Regional Water Districts",
+              "code": "RWD"
+            },
+            {
+              "name": "City Land",
+              "code": "CITY"
+            },
+            {
+              "name": "County Land",
+              "code": "CNTY"
+            },
+            {
+              "name": "Other or Unknown Local Government",
+              "code": "UNKL"
+            },
+            {
+              "name": "Non-Governmental Organization",
+              "code": "NGO"
+            },
+            {
+              "name": "Private",
+              "code": "PVT"
+            },
+            {
+              "name": "Joint",
+              "code": "JNT"
+            },
+            {
+              "name": "Other",
+              "code": "OTHR"
+            },
+            {
+              "name": "Unknown",
+              "code": "UNK"
+            },
+            {
+              "name": "U.S. Virgin Islands Government",
+              "code": "VI"
+            },
+            {
+              "name": "American Samoa Government",
+              "code": "AS"
+            },
+            {
+              "name": "Guam Government",
+              "code": "GU"
+            },
+            {
+              "name": "Mariana Islands Government",
+              "code": "MP"
+            },
+            {
+              "name": "Puerto Rico Government",
+              "code": "PR"
+            },
+            {
+              "name": "Federated States of Micronesia Government",
+              "code": "FM"
+            },
+            {
+              "name": "Marshall Islands Government",
+              "code": "MH"
+            },
+            {
+              "name": "Palau Government",
+              "code": "PW"
+            },
+            {
+              "name": "U.S. Minor Outlying Islands Government",
+              "code": "UM"
+            },
+            {
+              "name": "Designation",
+              "code": "DESG"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"Land owner or holding agency standardized for the U.S. See Agency Name domain codes and descriptions in the PAD-US Data Manual (Table 5) or 'Agency Name' geodatabase lookup table. 'Designation' is applied to areas that overlap fee ownership or when ownership information is not avaliable. 'Owner Name' also contains unknown values where parcel level ownership data are not yet available from authoritative data sources. Use the 'Manager Name' field for the best depiction of Federal lands by agency.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Loc_Own",
+        "type": "esriFieldTypeString",
+        "alias": "Local Owner",
+        "sqlType": "sqlTypeOther",
+        "length": 250,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Land owner name as provided by data source, complements the standardized 'Owner Name' field (e.g. 'State Fish and Wildlife' is a standard 'Owner Name', while 'Washington Department of Fish and Wildlife' reflects source data in the 'Local Owner' field). A crosswalk assigns 'Owner Name' from 'Local Owner' (See Process Step 4, Local Agency to Agency Name Crosswalk attached in this data release). Standardization of 'Local Owner' is done in cooperation with data-stewards to enhance database utility.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "Mang_Type",
+        "type": "esriFieldTypeString",
+        "alias": "Manager Type",
+        "sqlType": "sqlTypeOther",
+        "length": 50,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Agency Type",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "General Land Owner or Manager Description",
+          "codedValues": [
+            {
+              "name": "Federal",
+              "code": "FED"
+            },
+            {
+              "name": "American Indian Lands",
+              "code": "TRIB"
+            },
+            {
+              "name": "State",
+              "code": "STAT"
+            },
+            {
+              "name": "Regional Agency Special District",
+              "code": "DIST"
+            },
+            {
+              "name": "Local Government",
+              "code": "LOC"
+            },
+            {
+              "name": "Non-Governmental Organization",
+              "code": "NGO"
+            },
+            {
+              "name": "Private",
+              "code": "PVT"
+            },
+            {
+              "name": "Joint",
+              "code": "JNT"
+            },
+            {
+              "name": "Unknown",
+              "code": "UNK"
+            },
+            {
+              "name": "Territorial",
+              "code": "TERR"
+            },
+            {
+              "name": "Designation",
+              "code": "DESG"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"General land manager description standardized for the U.S. This field is assigned by a crosswalk from 'Manager Name'. See PAD-US Data Manual, Table 6, for \u201cAgency Name to Agency Type Crosswalk\u201d or 'Agency Type' geodatabase lookup table for full domain descriptions. Use the 'Manager Type' field for the most complete general depiction of Federal lands as ownership related data gaps (i.e. 'Owner Type' = 'Unknown') occur in the Federal theme.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Mang_Name",
+        "type": "esriFieldTypeString",
+        "alias": "Manager Name",
+        "sqlType": "sqlTypeOther",
+        "length": 70,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Agency Name",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "Primary agency or entity that owns or manages the parcel",
+          "codedValues": [
+            {
+              "name": "Tennessee Valley Authority",
+              "code": "TVA"
+            },
+            {
+              "name": "Bureau of Land Management",
+              "code": "BLM"
+            },
+            {
+              "name": "Bureau of Ocean Energy Management",
+              "code": "BOEM"
+            },
+            {
+              "name": "Bureau of Reclamation",
+              "code": "USBR"
+            },
+            {
+              "name": "U.S. Fish and Wildlife Service",
+              "code": "FWS"
+            },
+            {
+              "name": "Forest Service",
+              "code": "USFS"
+            },
+            {
+              "name": "Department of Defense",
+              "code": "DOD"
+            },
+            {
+              "name": "Army Corps of Engineers",
+              "code": "USACE"
+            },
+            {
+              "name": "Department of Energy",
+              "code": "DOE"
+            },
+            {
+              "name": "National Park Service",
+              "code": "NPS"
+            },
+            {
+              "name": "Natural Resources Conservation Service",
+              "code": "NRCS"
+            },
+            {
+              "name": "Agricultural Research Service",
+              "code": "ARS"
+            },
+            {
+              "name": "Bureau of Indian Affairs",
+              "code": "BIA"
+            },
+            {
+              "name": "National Oceanic and Atmospheric Administration",
+              "code": "NOAA"
+            },
+            {
+              "name": "Bonneville Power Administration",
+              "code": "BPA"
+            },
+            {
+              "name": "Other or Unknown Federal Land",
+              "code": "OTHF"
+            },
+            {
+              "name": "American Indian Lands",
+              "code": "TRIB"
+            },
+            {
+              "name": "State Park and Recreation",
+              "code": "SPR"
+            },
+            {
+              "name": "State Department of Conservation",
+              "code": "SDC"
+            },
+            {
+              "name": "State Land Board",
+              "code": "SLB"
+            },
+            {
+              "name": "State Fish and Wildlife",
+              "code": "SFW"
+            },
+            {
+              "name": "State Department of Natural Resources",
+              "code": "SDNR"
+            },
+            {
+              "name": "State Department of Land",
+              "code": "SDOL"
+            },
+            {
+              "name": "Other or Unknown State Land",
+              "code": "OTHS"
+            },
+            {
+              "name": "Regional Agency Land",
+              "code": "REG"
+            },
+            {
+              "name": "Regional Water Districts",
+              "code": "RWD"
+            },
+            {
+              "name": "City Land",
+              "code": "CITY"
+            },
+            {
+              "name": "County Land",
+              "code": "CNTY"
+            },
+            {
+              "name": "Other or Unknown Local Government",
+              "code": "UNKL"
+            },
+            {
+              "name": "Non-Governmental Organization",
+              "code": "NGO"
+            },
+            {
+              "name": "Private",
+              "code": "PVT"
+            },
+            {
+              "name": "Joint",
+              "code": "JNT"
+            },
+            {
+              "name": "Other",
+              "code": "OTHR"
+            },
+            {
+              "name": "Unknown",
+              "code": "UNK"
+            },
+            {
+              "name": "U.S. Virgin Islands Government",
+              "code": "VI"
+            },
+            {
+              "name": "American Samoa Government",
+              "code": "AS"
+            },
+            {
+              "name": "Guam Government",
+              "code": "GU"
+            },
+            {
+              "name": "Mariana Islands Government",
+              "code": "MP"
+            },
+            {
+              "name": "Puerto Rico Government",
+              "code": "PR"
+            },
+            {
+              "name": "Federated States of Micronesia Government",
+              "code": "FM"
+            },
+            {
+              "name": "Marshall Islands Government",
+              "code": "MH"
+            },
+            {
+              "name": "Palau Government",
+              "code": "PW"
+            },
+            {
+              "name": "U.S. Minor Outlying Islands Government",
+              "code": "UM"
+            },
+            {
+              "name": "Designation",
+              "code": "DESG"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"Land manager or administrative agency standardized for the U.S. See Agency Name domain codes and descriptions in the PAD-US Data Manual (Table 5) or 'Agency Name' geodatabase lookup table. A python script assigns 'Manager Name' from 'Local Manager'. Use 'Manager Name' for the best depiction of Federal lands by agency as the 'Owner Name' field includes data gaps (i.e. 'Owner Name' = 'Unknown'), where parcel level ownership data are not yet available from authoritative data sources.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "Loc_Mang",
+        "type": "esriFieldTypeString",
+        "alias": "Local Manager",
+        "sqlType": "sqlTypeOther",
+        "length": 250,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The name of the land manager as provided by the data source, to complement the standardized 'Manager Name' field (e.g. 'City Land' is a standard 'Manager Name' while 'Agoura Hills, City of' is an example of a 'Local Manager').\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "Des_Tp",
+        "type": "esriFieldTypeString",
+        "alias": "Designation Type ",
+        "sqlType": "sqlTypeOther",
+        "length": 75,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Designation Type",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "Primary land management description or designation, standardized nationally",
+          "codedValues": [
+            {
+              "name": "National Park",
+              "code": "NP"
+            },
+            {
+              "name": "National Monument",
+              "code": "NM"
+            },
+            {
+              "name": "Conservation Area",
+              "code": "NCA"
+            },
+            {
+              "name": "National Forest",
+              "code": "NF"
+            },
+            {
+              "name": "National Grassland",
+              "code": "NG"
+            },
+            {
+              "name": "National Public Lands",
+              "code": "PUB"
+            },
+            {
+              "name": "National Scenic or Historic Trail",
+              "code": "NT"
+            },
+            {
+              "name": "National Wildlife Refuge",
+              "code": "NWR"
+            },
+            {
+              "name": "Wilderness Area",
+              "code": "WA"
+            },
+            {
+              "name": "Wild and Scenic River",
+              "code": "WSR"
+            },
+            {
+              "name": "Wilderness Study Area",
+              "code": "WSA"
+            },
+            {
+              "name": "Marine Protected Area",
+              "code": "MPA"
+            },
+            {
+              "name": "National Recreation Area",
+              "code": "NRA"
+            },
+            {
+              "name": "National Scenic, Botanical or Volcanic Area",
+              "code": "NSBV"
+            },
+            {
+              "name": "National Lakeshore or Seashore",
+              "code": "NLS"
+            },
+            {
+              "name": "Inventoried Roadless Area",
+              "code": "IRA"
+            },
+            {
+              "name": "Area of Critical Environmental Concern",
+              "code": "ACEC"
+            },
+            {
+              "name": "Research Natural Area",
+              "code": "RNA"
+            },
+            {
+              "name": "Recreation Management Area",
+              "code": "REC"
+            },
+            {
+              "name": "Resource Management Area",
+              "code": "RMA"
+            },
+            {
+              "name": "Watershed Protection Area",
+              "code": "WPA"
+            },
+            {
+              "name": "Research or Educational Area",
+              "code": "REA"
+            },
+            {
+              "name": "Historic or Cultural Area",
+              "code": "HCA"
+            },
+            {
+              "name": "Mitigation Land or Bank",
+              "code": "MIT"
+            },
+            {
+              "name": "Military Land",
+              "code": "MIL"
+            },
+            {
+              "name": "Access Area",
+              "code": "ACC"
+            },
+            {
+              "name": "Special Designation Area",
+              "code": "SDA"
+            },
+            {
+              "name": "Approved or Proclamation Boundary",
+              "code": "PROC"
+            },
+            {
+              "name": "Federal Other or Unknown",
+              "code": "FOTH"
+            },
+            {
+              "name": "Not Designated",
+              "code": "ND"
+            },
+            {
+              "name": "Native American Land Area",
+              "code": "TRIBL"
+            },
+            {
+              "name": "State Park",
+              "code": "SP"
+            },
+            {
+              "name": "State Wilderness",
+              "code": "SW"
+            },
+            {
+              "name": "State Conservation Area",
+              "code": "SCA"
+            },
+            {
+              "name": "State Recreation Area",
+              "code": "SREC"
+            },
+            {
+              "name": "State Historic or Cultural Area",
+              "code": "SHCA"
+            },
+            {
+              "name": "State Resource Management Area",
+              "code": "SRMA"
+            },
+            {
+              "name": "State Other or Unknown",
+              "code": "SOTH"
+            },
+            {
+              "name": "Local Park",
+              "code": "LP"
+            },
+            {
+              "name": "Local Conservation Area",
+              "code": "LCA"
+            },
+            {
+              "name": "Local Recreation Area",
+              "code": "LREC"
+            },
+            {
+              "name": "Local Historic or Cultural Area",
+              "code": "LHCA"
+            },
+            {
+              "name": "Local Resource Management Area",
+              "code": "LRMA"
+            },
+            {
+              "name": "Local Other or Unknown",
+              "code": "LOTH"
+            },
+            {
+              "name": "Private Conservation",
+              "code": "PCON"
+            },
+            {
+              "name": "Private Park",
+              "code": "PPRK"
+            },
+            {
+              "name": "Private Recreation or Education",
+              "code": "PREC"
+            },
+            {
+              "name": "Private Historic or Cultural \n",
+              "code": "PHCA"
+            },
+            {
+              "name": "Private Agricultural",
+              "code": "PAGR"
+            },
+            {
+              "name": "Private Ranch",
+              "code": "PRAN"
+            },
+            {
+              "name": "Private Forest Stewardship",
+              "code": "PFOR"
+            },
+            {
+              "name": "Private Other or Unknown",
+              "code": "POTH"
+            },
+            {
+              "name": "Conservation Easement",
+              "code": "CONE"
+            },
+            {
+              "name": "Recreation or Education Easement",
+              "code": "RECE"
+            },
+            {
+              "name": "Historic or Cultural Easement",
+              "code": "HCAE"
+            },
+            {
+              "name": "Agricultural Easement",
+              "code": "AGRE"
+            },
+            {
+              "name": "Ranch Easement",
+              "code": "RANE"
+            },
+            {
+              "name": "Forest Stewardship Easement",
+              "code": "FORE"
+            },
+            {
+              "name": "Other Easement",
+              "code": "OTHE"
+            },
+            {
+              "name": "Unknown Easement",
+              "code": "UNKE"
+            },
+            {
+              "name": "Unknown",
+              "code": "UNK"
+            },
+            {
+              "name": "Outer Continental Shelf Area",
+              "code": "OCS"
+            },
+            {
+              "name": "Facility",
+              "code": "FACY"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"Land management description or 'Designation Type', standardized for the U.S.. See the PAD-US Data Manual, Table 9, for a crosswalk of 'Designation Type' from 'Local Designation Type'. See the 'Designation_Type' geodatabase lookup table and PAD-US Data Manual Table 8 for domain codes and descriptions. Supports PAD-US queries and the categorical assignment of other attributes in the absence of source information (See the PAD-US Standards Manual 'GAP Status Code Assignment' reference document).\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Loc_Ds",
+        "type": "esriFieldTypeString",
+        "alias": "Local Designation ",
+        "sqlType": "sqlTypeOther",
+        "length": 250,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Land management description or designation as provided by the data source. Is not standardized but complements the standardized PAD-US 'Designation Type' field. Null values indicates that source file information was not available and categorical assignments to 'Designation Type' apply. See the PAD-US Data Manual, Table 9, for a crosswalk of 'Designation Type' from source data where 'Local Designation Type' may include various, related designations referenced in source data.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Unit_Nm",
+        "type": "esriFieldTypeString",
+        "alias": "Unit Name ",
+        "sqlType": "sqlTypeOther",
+        "length": 250,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The name of the overall protected area following the PAD-US Standard (i.e. full name including the designation type in Proper Case without acronyms, unit identifiers, special characters, space or return errors), complementing 'Local Name'. As Null values are not permitted in this field, categorical assignments are made from the 'Manager Name' field and an auto-incremented number for each record when not provided in source file.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "Loc_Nm",
+        "type": "esriFieldTypeString",
+        "alias": "Local Name",
+        "sqlType": "sqlTypeOther",
+        "length": 250,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The name of the protected area as provided by the data source; the 'Local Name' field is not standardized. This field may or may not include designations, different formats, spelling errors, unit or area identifiers unique to parcels; however, it links directly to source data files and may provide additional information not available in the 'Unit Name' field.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "State_Nm",
+        "type": "esriFieldTypeString",
+        "alias": "State Name",
+        "sqlType": "sqlTypeOther",
+        "length": 50,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "State Name",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "State abbreviation and name of state spelled out",
+          "codedValues": [
+            {
+              "name": "Alabama",
+              "code": "AL"
+            },
+            {
+              "name": "Alaska",
+              "code": "AK"
+            },
+            {
+              "name": "Arizona",
+              "code": "AZ"
+            },
+            {
+              "name": "Arkansas",
+              "code": "AR"
+            },
+            {
+              "name": "California",
+              "code": "CA"
+            },
+            {
+              "name": "Colorado",
+              "code": "CO"
+            },
+            {
+              "name": "Connecticut",
+              "code": "CT"
+            },
+            {
+              "name": "Delaware",
+              "code": "DE"
+            },
+            {
+              "name": "District of Columbia",
+              "code": "DC"
+            },
+            {
+              "name": "Florida",
+              "code": "FL"
+            },
+            {
+              "name": "Georgia",
+              "code": "GA"
+            },
+            {
+              "name": "Hawaii",
+              "code": "HI"
+            },
+            {
+              "name": "Idaho",
+              "code": "ID"
+            },
+            {
+              "name": "Illinois",
+              "code": "IL"
+            },
+            {
+              "name": "Indiana",
+              "code": "IN"
+            },
+            {
+              "name": "Iowa",
+              "code": "IA"
+            },
+            {
+              "name": "Kansas",
+              "code": "KS"
+            },
+            {
+              "name": "Kentucky",
+              "code": "KY"
+            },
+            {
+              "name": "Louisiana",
+              "code": "LA"
+            },
+            {
+              "name": "Maine",
+              "code": "ME"
+            },
+            {
+              "name": "Maryland",
+              "code": "MD"
+            },
+            {
+              "name": "Massachusetts",
+              "code": "MA"
+            },
+            {
+              "name": "Michigan",
+              "code": "MI"
+            },
+            {
+              "name": "Minnesota",
+              "code": "MN"
+            },
+            {
+              "name": "Mississippi",
+              "code": "MS"
+            },
+            {
+              "name": "Missouri",
+              "code": "MO"
+            },
+            {
+              "name": "Montana",
+              "code": "MT"
+            },
+            {
+              "name": "Nebraska",
+              "code": "NE"
+            },
+            {
+              "name": "Nevada",
+              "code": "NV"
+            },
+            {
+              "name": "New Hampshire",
+              "code": "NH"
+            },
+            {
+              "name": "New Jersey",
+              "code": "NJ"
+            },
+            {
+              "name": "New Mexico",
+              "code": "NM"
+            },
+            {
+              "name": "New York",
+              "code": "NY"
+            },
+            {
+              "name": "North Carolina",
+              "code": "NC"
+            },
+            {
+              "name": "North Dakota",
+              "code": "ND"
+            },
+            {
+              "name": "Ohio",
+              "code": "OH"
+            },
+            {
+              "name": "Oklahoma",
+              "code": "OK"
+            },
+            {
+              "name": "Oregon",
+              "code": "OR"
+            },
+            {
+              "name": "Pennsylvania",
+              "code": "PA"
+            },
+            {
+              "name": "Rhode Island",
+              "code": "RI"
+            },
+            {
+              "name": "South Carolina",
+              "code": "SC"
+            },
+            {
+              "name": "South Dakota",
+              "code": "SD"
+            },
+            {
+              "name": "Tennessee",
+              "code": "TN"
+            },
+            {
+              "name": "Texas",
+              "code": "TX"
+            },
+            {
+              "name": "Utah",
+              "code": "UT"
+            },
+            {
+              "name": "Vermont",
+              "code": "VT"
+            },
+            {
+              "name": "Virginia",
+              "code": "VA"
+            },
+            {
+              "name": "Washington",
+              "code": "WA"
+            },
+            {
+              "name": "West Virginia",
+              "code": "WV"
+            },
+            {
+              "name": "Wisconsin",
+              "code": "WI"
+            },
+            {
+              "name": "Wyoming",
+              "code": "WY"
+            },
+            {
+              "name": "American Samoa",
+              "code": "AS"
+            },
+            {
+              "name": "Federated States of Micronesia",
+              "code": "FM"
+            },
+            {
+              "name": "Mariana Islands",
+              "code": "MP"
+            },
+            {
+              "name": "Guam",
+              "code": "GU"
+            },
+            {
+              "name": "Marshall Islands",
+              "code": "MH"
+            },
+            {
+              "name": "Palau",
+              "code": "PW"
+            },
+            {
+              "name": "Puerto Rico",
+              "code": "PR"
+            },
+            {
+              "name": "U.S. Minor Outlying Islands",
+              "code": "UM"
+            },
+            {
+              "name": "United States Virgin Islands",
+              "code": "VI"
+            },
+            {
+              "name": "Unknown Federal",
+              "code": "UNKF"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"Location name of State or territory by United States Postal Service abbreviation. U.S. Census Bureau States and Equivalent data serve as the common standard to apply 'State Name' and to integrate State jurisdictional boundaries into the PAD-US. See domain codes and descriptions (e.g. Table 16) in PAD-US Data Manual or the 'State_Name' geodatabase lookup table for details.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "Agg_Src",
+        "type": "esriFieldTypeString",
+        "alias": "Aggregator Source",
+        "sqlType": "sqlTypeOther",
+        "length": 150,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Aggregator Source' describes the Organization credited with data aggregation, version of PAD-US when the update occurred, PAD-US feature class name, reference to original source data file, and State USPS abbreviation for non-national datasets. Organization acronyms are used when data submissions are in the PAD-US format. USGS is identified as the aggregator when data translation is required.\",\"fieldValueType\":\"description\"}"
+      },
+      {
+        "name": "GIS_Src",
+        "type": "esriFieldTypeString",
+        "alias": "GIS Source",
+        "sqlType": "sqlTypeOther",
+        "length": 200,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The source of spatial data the aggregator obtained (e.g. WYGF_whmas08.shp) for each record. File names match original source data provided by managing agencies to increase update efficiency and data transparency. This field is in a state of transition to fully meet standards as the original 'GIS Source' is not always provided in aggregated datasets.\",\"fieldValueType\":\"description\"}"
+      },
+      {
+        "name": "Src_Date",
+        "type": "esriFieldTypeString",
+        "alias": "GIS Source Date ",
+        "sqlType": "sqlTypeOther",
+        "length": 15,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"This represents the date (yyyy/mm/dd) GIS data was published or accessed (in the case of infrequently updated files) by the data aggregator. If month or day is unknown, the date is yyyy/00/00. The date an aggregated dataset was delivered to USGS may also be assigned to address data gaps when the original 'GIS Source Date' is not available.\",\"fieldValueType\":\"dateAndTime\"}"
+      },
+      {
+        "name": "GIS_Acres",
+        "type": "esriFieldTypeInteger",
+        "alias": "GIS Acres",
+        "sqlType": "sqlTypeOther",
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Acres calculated for each polygon converted from the Shape_Area field using field calculator \\\"!shape.area@acres!\\\" rounded to the nearest whole number.\",\"fieldValueType\":\"measurement\"}"
+      },
+      {
+        "name": "Source_PAID",
+        "type": "esriFieldTypeString",
+        "alias": "Source Protected Area ID",
+        "sqlType": "sqlTypeOther",
+        "length": 100,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The 'Source Protected Area Identifier' (Source PAID) includes the persistent identifier (e.g. numbers, letters, or combinations of each) associated with each protected area, when available in source data. The intention is to maintain a reliable connection to join authoritative source data to previous PAD-US versions and support links to other data. This field is not fully attributed and significant work remains to ensure persistent identifiers are provided and maintained by data-stewards.\",\"fieldValueType\":\"uniqueIdentifier\"}"
+      },
+      {
+        "name": "WDPA_Cd",
+        "type": "esriFieldTypeInteger",
+        "alias": "WDPA Site Code",
+        "sqlType": "sqlTypeOther",
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"GAP Status Code' 1 or 2 areas in PAD-US meet the definition of protection by the IUCN and are submitted to the 'World Database for Protected Areas (WDPA) as a PAD-US Derivative product. USGS maintains these codes, assigned to protected areas by 'Unit Name' and 'Designation Type'. Other areas don't have a 'WDPA Code'. This field is incomplete and not yet fully reviewed by the PAD-US Team. The WDPA is available via Protected Planet (https://www.protectedplanet.net/country/USA).\",\"fieldValueType\":\"uniqueIdentifier\"}"
+      },
+      {
+        "name": "Pub_Access",
+        "type": "esriFieldTypeString",
+        "alias": "Public Access",
+        "sqlType": "sqlTypeOther",
+        "length": 20,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "Public Access",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "Public Access",
+          "codedValues": [
+            {
+              "name": "Open Access",
+              "code": "OA"
+            },
+            {
+              "name": "Restricted Access",
+              "code": "RA"
+            },
+            {
+              "name": "Closed",
+              "code": "XA"
+            },
+            {
+              "name": "Unknown",
+              "code": "UK"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"Level of 'Public Access' permitted, described as: 'Open' requires no special requirements for public access (may include regular hours of availability); 'Restricted' requires a special permit from the owner for access, a registration permit on public land or has highly variable times when open to use; 'Closed' occurs where no public access is allowed. 'Unknown' is assigned where information is not currently available.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Access_Src",
+        "type": "esriFieldTypeString",
+        "alias": "Public Access Source",
+        "sqlType": "sqlTypeOther",
+        "length": 150,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Describes the organization(s) or method used to apply 'Public Access' to the polygon; as follows: 'GAP - Default' is assigned when GAP's categorical assignment of status has been applied. 'GAP - Other Organization' (e.g. 'GAP - NPS') applies when the measure is assigned in partnership with GAP. 'Other Organization' applies when Public Access is assigned by another organization according to their methods (e.g. NOAA). See the PAD-US Standards Manual for more information.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "Access_Dt",
+        "type": "esriFieldTypeString",
+        "alias": "Public Access Date",
+        "sqlType": "sqlTypeOther",
+        "length": 4,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The most current Year (yyyy) the 'Public Access' classification was assigned to the polygon. See the PAD-US Standards Manual for more information.\",\"fieldValueType\":\"dateAndTime\"}"
+      },
+      {
+        "name": "GAP_Sts",
+        "type": "esriFieldTypeString",
+        "alias": "GAP Status Code",
+        "sqlType": "sqlTypeOther",
+        "length": 95,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "GAP Status Code",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "Measure of long-term biodiversity protection",
+          "codedValues": [
+            {
+              "name": "1 - managed for biodiversity - disturbance events proceed or are mimicked",
+              "code": "1"
+            },
+            {
+              "name": "2 - managed for biodiversity - disturbance events suppressed",
+              "code": "2"
+            },
+            {
+              "name": "3 - managed for multiple uses - subject to extractive (e.g. mining or logging) or OHV use",
+              "code": "3"
+            },
+            {
+              "name": "4 - no known mandate for biodiversity protection",
+              "code": "4"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"\u2018GAP Status Code 1\u2019 \u2013 Biodiversity Protection \u2013 Natural Disturbance Permitted. \u2018GAP Status Code 2\u2019 - Biodiversity Protection \u2013 Natural Disturbance Suppressed. \u2018GAP Status Code 3\u2019 \u2013 Multiple Use \u2013 Extraction Permitted. \u2018GAP Status Code 4\u2019 \u2013 No Known Protection. See the PAD-US Standards Manual GAP Status Code Assignment reference document for a summary of assumptions, criteria, and methods or the geodatabase 'GAP_Status' lookup table for short descriptions.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "GAPCdSrc",
+        "type": "esriFieldTypeString",
+        "alias": "GAP Status Code Source",
+        "sqlType": "sqlTypeOther",
+        "length": 150,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Describes method to apply 'GAP Status Code' using the following methods: 'GAP - Default' when categorical assignment is applied. 'GAP' for application of standard methods. 'GAP - Other Organization' when applied in partnership with GAP. 'Other Organization' another organization applied GAP Status according to their methods (e.g. The Nature Conservancy). See GAP Status Code Assignment reference document for more information: https://www.usgs.gov/programs/gap-analysis-project/pad-us-data-manual.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "GAPCdDt",
+        "type": "esriFieldTypeString",
+        "alias": "GAP Status Code Date",
+        "sqlType": "sqlTypeOther",
+        "length": 4,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The most current Year (yyyy) the 'GAP Status Code' was assigned to the polygon.\",\"fieldValueType\":\"dateAndTime\"}"
+      },
+      {
+        "name": "IUCN_Cat",
+        "type": "esriFieldTypeString",
+        "alias": "IUCN Category",
+        "sqlType": "sqlTypeOther",
+        "length": 70,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": {
+          "type": "codedValue",
+          "name": "IUCN Category",
+          "mergePolicy": "esriMPTDefaultValue",
+          "splitPolicy": "esriSPTDefaultValue",
+          "description": "IUCN management categories",
+          "codedValues": [
+            {
+              "name": "Ia: Strict nature reserves",
+              "code": "Ia"
+            },
+            {
+              "name": "Ib: Wilderness areas",
+              "code": "Ib"
+            },
+            {
+              "name": "II: National park",
+              "code": "II"
+            },
+            {
+              "name": "III: Natural monument or feature",
+              "code": "III"
+            },
+            {
+              "name": "IV: Habitat / species management",
+              "code": "IV"
+            },
+            {
+              "name": "V: Protected landscape / seascape",
+              "code": "V"
+            },
+            {
+              "name": "VI: Protected area with sustainable use of natural resources",
+              "code": "VI"
+            },
+            {
+              "name": "Other Conservation Area",
+              "code": "Other Conservation Area"
+            },
+            {
+              "name": "Unassigned",
+              "code": "Unassigned"
+            },
+            {
+              "name": "Not Reported",
+              "code": "N/R"
+            }
+          ]
+        },
+        "defaultValue": null,
+        "description": "{\"value\":\"IUCN Categories assigned to GAP Code 1 and 2 areas only. IUCN Ia: Strict Nature Reserve. IUCN Ib: Wilderness Areas. IUCN II: National Park. IUCN III: Natural Monument or Feature. IUCN IV: Habitat and (or) species management. IUCN V: Protected landscape and (or) seascape. IUCN VI: Protected area with sustainable use. 'Other Conservation Areas' (GAP Code 3) not recognized by IUCN. See PAD-US Data Manual, Table 12, for crosswalk from Designation Type, GAP Status Code, and size to IUCN Category.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "IUCNCtSrc",
+        "type": "esriFieldTypeString",
+        "alias": "IUCN Category Source",
+        "sqlType": "sqlTypeOther",
+        "length": 150,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Describes the organization(s) that applied 'IUCN Category' and the methods used as follows: 'GAP - Default' assigned when GAP's categorical assignment of status was applied. 'GAP - Other Organization' (e.g. 'GAP - NPS') applies when the measure is assigned in partnership with GAP, including review. 'Other Organization' applies when the IUCN Category is assigned by another organization according to their methods (e.g. NOAA). See the PAD-US Standards Manual for more information.\",\"fieldValueType\":\"typeOrCategory\"}"
+      },
+      {
+        "name": "IUCNCtDt",
+        "type": "esriFieldTypeString",
+        "alias": "IUCN Category Date ",
+        "sqlType": "sqlTypeOther",
+        "length": 4,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The most current Year (yyyy) the 'IUCN Category' was assigned to the polygon.\",\"fieldValueType\":\"dateAndTime\"}"
+      },
+      {
+        "name": "Date_Est",
+        "type": "esriFieldTypeString",
+        "alias": "Date of Establishment",
+        "sqlType": "sqlTypeOther",
+        "length": 4,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"The Year (yyyy) the protected area was designated, decreed or otherwise established. The date is assigned to each unit by name and the current designation type represented in the PAD-US, without event status tracking (e.g. Yellowstone National Park: 1872, Frank Church-River of No Return Wilderness Area: 1980). This field is not fully attributed and data gaps are difficult to address.\",\"fieldValueType\":\"dateAndTime\"}"
+      },
+      {
+        "name": "Comments",
+        "type": "esriFieldTypeString",
+        "alias": "Comments and additional information",
+        "sqlType": "sqlTypeOther",
+        "length": 255,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Comments from either the original data source, aggregator, or the PAD-US Team.\",\"fieldValueType\":\"description\"}"
+      },
+      {
+        "name": "EsmtHldr",
+        "type": "esriFieldTypeString",
+        "alias": "Easement Holder",
+        "sqlType": "sqlTypeOther",
+        "length": 100,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Easement Holder' is the name of the organization managing or holding the easement standardized by NCED to Proper Case with all acronyms spelled out (e.g., The Nature Conservancy [TNC]). This is a core attribute in the National Conservation Easement Database (NCED) provided by the easement holder or data provider that was transferred to the PAD-US Easement feature class.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "EHoldTyp",
+        "type": "esriFieldTypeString",
+        "alias": "Easement Holder Type",
+        "sqlType": "sqlTypeOther",
+        "length": 50,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Easement Holder Type' is the general description (e.g., 'Federal', 'Tribal', 'State', 'Private') of the easement holder, following the PAD-US 'Agency Type' domain codes and descriptions. This is a core attribute in the National Conservation Easement Database (NCED) that was transferred to the PAD-US Easement feature class.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "WebServiceMangName",
+        "type": "esriFieldTypeString",
+        "alias": "Web Service Manager Name",
+        "sqlType": "sqlTypeOther",
+        "length": 150,
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Simplified PAD-US Manager Name used for visual display purposes.\",\"fieldValueType\":\"nameOrTitle\"}"
+      },
+      {
+        "name": "TranspPct",
+        "type": "esriFieldTypeSmallInteger",
+        "alias": "Transparency Percentage",
+        "sqlType": "sqlTypeOther",
+        "nullable": true,
+        "editable": true,
+        "isViewOverride": true,
+        "domain": null,
+        "defaultValue": null,
+        "description": "{\"value\":\"Used to set transparency value for display symbology.\",\"fieldValueType\":\"percentageOrRatio\"}"
+      },
+      {
+        "name": "Shape__Area",
+        "type": "esriFieldTypeDouble",
+        "alias": "Shape__Area",
+        "sqlType": "sqlTypeDouble",
+        "nullable": true,
+        "editable": false,
+        "domain": null,
+        "defaultValue": null
+      },
+      {
+        "name": "Shape__Length",
+        "type": "esriFieldTypeDouble",
+        "alias": "Shape__Length",
+        "sqlType": "sqlTypeDouble",
+        "nullable": true,
+        "editable": false,
+        "domain": null,
+        "defaultValue": null
+      }
+    ],
+    "indexes": [
+      {
+        "name": "PK__PROTMECH__F4B70D85BCA8D64B",
+        "fields": "OBJECTID",
+        "isAscending": true,
+        "isUnique": true,
+        "description": "",
+        "indexType": "Attribute"
+      },
+      {
+        "name": "user_3341.PROTMECHCAT_A_PADUS4_1PROTMECHCAT_Shape_sidx",
+        "fields": "Shape",
+        "isAscending": true,
+        "isUnique": false,
+        "description": "",
+        "indexType": "Spatial"
+      },
+      {
+        "name": "Shape__Area_Index",
+        "fields": "Shape__Area",
+        "isAscending": true,
+        "isUnique": false,
+        "description": "",
+        "indexType": "Attribute"
+      },
+      {
+        "name": "Shape__Length_Index",
+        "fields": "Shape__Length",
+        "isAscending": true,
+        "isUnique": false,
+        "description": "",
+        "indexType": "Attribute"
+      }
+    ],
+    "dateFieldsTimeReference": {
+      "timeZone": "UTC",
+      "timeZoneIANA": "Etc/UTC",
+      "respectsDaylightSaving": false
+    },
+    "preferredTimeReference": null,
+    "types": [
+      {
+        "id": "Fee",
+        "name": "Fee",
+        "domains": {
+          "FeatClass": {
+            "type": "inherited"
+          },
+          "Category": {
+            "type": "inherited"
+          },
+          "Own_Type": {
+            "type": "inherited"
+          },
+          "Own_Name": {
+            "type": "inherited"
+          },
+          "Mang_Type": {
+            "type": "inherited"
+          },
+          "Mang_Name": {
+            "type": "inherited"
+          },
+          "Des_Tp": {
+            "type": "inherited"
+          },
+          "State_Nm": {
+            "type": "inherited"
+          },
+          "Pub_Access": {
+            "type": "inherited"
+          },
+          "GAP_Sts": {
+            "type": "inherited"
+          },
+          "IUCN_Cat": {
+            "type": "inherited"
+          }
+        },
+        "templates": [
+          {
+            "name": "Fee",
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "prototype": {
+              "attributes": {
+                "WebServiceMangName": null,
+                "TranspPct": null,
+                "FeatClass": null,
+                "Category": "Fee",
+                "Own_Type": null,
+                "Own_Name": null,
+                "Loc_Own": null,
+                "Mang_Type": null,
+                "Mang_Name": null,
+                "Loc_Mang": null,
+                "Des_Tp": null,
+                "Loc_Ds": null,
+                "Unit_Nm": null,
+                "Loc_Nm": null,
+                "State_Nm": null,
+                "Agg_Src": null,
+                "GIS_Src": null,
+                "Src_Date": null,
+                "GIS_Acres": null,
+                "Source_PAID": null,
+                "WDPA_Cd": null,
+                "Pub_Access": null,
+                "Access_Src": null,
+                "Access_Dt": null,
+                "GAP_Sts": null,
+                "GAPCdSrc": null,
+                "GAPCdDt": null,
+                "IUCN_Cat": null,
+                "IUCNCtSrc": null,
+                "IUCNCtDt": null,
+                "Date_Est": null,
+                "Comments": null,
+                "EsmtHldr": null,
+                "EHoldTyp": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "Designation",
+        "name": "Designation",
+        "domains": {
+          "FeatClass": {
+            "type": "inherited"
+          },
+          "Category": {
+            "type": "inherited"
+          },
+          "Own_Type": {
+            "type": "inherited"
+          },
+          "Own_Name": {
+            "type": "inherited"
+          },
+          "Mang_Type": {
+            "type": "inherited"
+          },
+          "Mang_Name": {
+            "type": "inherited"
+          },
+          "Des_Tp": {
+            "type": "inherited"
+          },
+          "State_Nm": {
+            "type": "inherited"
+          },
+          "Pub_Access": {
+            "type": "inherited"
+          },
+          "GAP_Sts": {
+            "type": "inherited"
+          },
+          "IUCN_Cat": {
+            "type": "inherited"
+          }
+        },
+        "templates": [
+          {
+            "name": "Designation",
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "prototype": {
+              "attributes": {
+                "WebServiceMangName": null,
+                "TranspPct": null,
+                "FeatClass": null,
+                "Category": "Designation",
+                "Own_Type": null,
+                "Own_Name": null,
+                "Loc_Own": null,
+                "Mang_Type": null,
+                "Mang_Name": null,
+                "Loc_Mang": null,
+                "Des_Tp": null,
+                "Loc_Ds": null,
+                "Unit_Nm": null,
+                "Loc_Nm": null,
+                "State_Nm": null,
+                "Agg_Src": null,
+                "GIS_Src": null,
+                "Src_Date": null,
+                "GIS_Acres": null,
+                "Source_PAID": null,
+                "WDPA_Cd": null,
+                "Pub_Access": null,
+                "Access_Src": null,
+                "Access_Dt": null,
+                "GAP_Sts": null,
+                "GAPCdSrc": null,
+                "GAPCdDt": null,
+                "IUCN_Cat": null,
+                "IUCNCtSrc": null,
+                "IUCNCtDt": null,
+                "Date_Est": null,
+                "Comments": null,
+                "EsmtHldr": null,
+                "EHoldTyp": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "Easement",
+        "name": "Easement",
+        "domains": {
+          "FeatClass": {
+            "type": "inherited"
+          },
+          "Category": {
+            "type": "inherited"
+          },
+          "Own_Type": {
+            "type": "inherited"
+          },
+          "Own_Name": {
+            "type": "inherited"
+          },
+          "Mang_Type": {
+            "type": "inherited"
+          },
+          "Mang_Name": {
+            "type": "inherited"
+          },
+          "Des_Tp": {
+            "type": "inherited"
+          },
+          "State_Nm": {
+            "type": "inherited"
+          },
+          "Pub_Access": {
+            "type": "inherited"
+          },
+          "GAP_Sts": {
+            "type": "inherited"
+          },
+          "IUCN_Cat": {
+            "type": "inherited"
+          }
+        },
+        "templates": [
+          {
+            "name": "Easement",
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "prototype": {
+              "attributes": {
+                "WebServiceMangName": null,
+                "TranspPct": null,
+                "FeatClass": null,
+                "Category": "Easement",
+                "Own_Type": null,
+                "Own_Name": null,
+                "Loc_Own": null,
+                "Mang_Type": null,
+                "Mang_Name": null,
+                "Loc_Mang": null,
+                "Des_Tp": null,
+                "Loc_Ds": null,
+                "Unit_Nm": null,
+                "Loc_Nm": null,
+                "State_Nm": null,
+                "Agg_Src": null,
+                "GIS_Src": null,
+                "Src_Date": null,
+                "GIS_Acres": null,
+                "Source_PAID": null,
+                "WDPA_Cd": null,
+                "Pub_Access": null,
+                "Access_Src": null,
+                "Access_Dt": null,
+                "GAP_Sts": null,
+                "GAPCdSrc": null,
+                "GAPCdDt": null,
+                "IUCN_Cat": null,
+                "IUCNCtSrc": null,
+                "IUCNCtDt": null,
+                "Date_Est": null,
+                "Comments": null,
+                "EsmtHldr": null,
+                "EHoldTyp": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "Other",
+        "name": "Other",
+        "domains": {
+          "FeatClass": {
+            "type": "inherited"
+          },
+          "Category": {
+            "type": "inherited"
+          },
+          "Own_Type": {
+            "type": "inherited"
+          },
+          "Own_Name": {
+            "type": "inherited"
+          },
+          "Mang_Type": {
+            "type": "inherited"
+          },
+          "Mang_Name": {
+            "type": "inherited"
+          },
+          "Des_Tp": {
+            "type": "inherited"
+          },
+          "State_Nm": {
+            "type": "inherited"
+          },
+          "Pub_Access": {
+            "type": "inherited"
+          },
+          "GAP_Sts": {
+            "type": "inherited"
+          },
+          "IUCN_Cat": {
+            "type": "inherited"
+          }
+        },
+        "templates": [
+          {
+            "name": "Other",
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "prototype": {
+              "attributes": {
+                "WebServiceMangName": null,
+                "TranspPct": null,
+                "FeatClass": null,
+                "Category": "Other",
+                "Own_Type": null,
+                "Own_Name": null,
+                "Loc_Own": null,
+                "Mang_Type": null,
+                "Mang_Name": null,
+                "Loc_Mang": null,
+                "Des_Tp": null,
+                "Loc_Ds": null,
+                "Unit_Nm": null,
+                "Loc_Nm": null,
+                "State_Nm": null,
+                "Agg_Src": null,
+                "GIS_Src": null,
+                "Src_Date": null,
+                "GIS_Acres": null,
+                "Source_PAID": null,
+                "WDPA_Cd": null,
+                "Pub_Access": null,
+                "Access_Src": null,
+                "Access_Dt": null,
+                "GAP_Sts": null,
+                "GAPCdSrc": null,
+                "GAPCdDt": null,
+                "IUCN_Cat": null,
+                "IUCNCtSrc": null,
+                "IUCNCtDt": null,
+                "Date_Est": null,
+                "Comments": null,
+                "EsmtHldr": null,
+                "EHoldTyp": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "Unknown",
+        "name": "Other",
+        "domains": {
+          "FeatClass": {
+            "type": "inherited"
+          },
+          "Category": {
+            "type": "inherited"
+          },
+          "Own_Type": {
+            "type": "inherited"
+          },
+          "Own_Name": {
+            "type": "inherited"
+          },
+          "Mang_Type": {
+            "type": "inherited"
+          },
+          "Mang_Name": {
+            "type": "inherited"
+          },
+          "Des_Tp": {
+            "type": "inherited"
+          },
+          "State_Nm": {
+            "type": "inherited"
+          },
+          "Pub_Access": {
+            "type": "inherited"
+          },
+          "GAP_Sts": {
+            "type": "inherited"
+          },
+          "IUCN_Cat": {
+            "type": "inherited"
+          }
+        },
+        "templates": [
+          {
+            "name": "Unknown",
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "prototype": {
+              "attributes": {
+                "WebServiceMangName": null,
+                "TranspPct": null,
+                "FeatClass": null,
+                "Category": "Unknown",
+                "Own_Type": null,
+                "Own_Name": null,
+                "Loc_Own": null,
+                "Mang_Type": null,
+                "Mang_Name": null,
+                "Loc_Mang": null,
+                "Des_Tp": null,
+                "Loc_Ds": null,
+                "Unit_Nm": null,
+                "Loc_Nm": null,
+                "State_Nm": null,
+                "Agg_Src": null,
+                "GIS_Src": null,
+                "Src_Date": null,
+                "GIS_Acres": null,
+                "Source_PAID": null,
+                "WDPA_Cd": null,
+                "Pub_Access": null,
+                "Access_Src": null,
+                "Access_Dt": null,
+                "GAP_Sts": null,
+                "GAPCdSrc": null,
+                "GAPCdDt": null,
+                "IUCN_Cat": null,
+                "IUCNCtSrc": null,
+                "IUCNCtDt": null,
+                "Date_Est": null,
+                "Comments": null,
+                "EsmtHldr": null,
+                "EHoldTyp": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "Marine",
+        "name": "Marine Area",
+        "domains": {
+          "FeatClass": {
+            "type": "inherited"
+          },
+          "Category": {
+            "type": "inherited"
+          },
+          "Own_Type": {
+            "type": "inherited"
+          },
+          "Own_Name": {
+            "type": "inherited"
+          },
+          "Mang_Type": {
+            "type": "inherited"
+          },
+          "Mang_Name": {
+            "type": "inherited"
+          },
+          "Des_Tp": {
+            "type": "inherited"
+          },
+          "State_Nm": {
+            "type": "inherited"
+          },
+          "Pub_Access": {
+            "type": "inherited"
+          },
+          "GAP_Sts": {
+            "type": "inherited"
+          },
+          "IUCN_Cat": {
+            "type": "inherited"
+          }
+        },
+        "templates": [
+          {
+            "name": "Marine",
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "prototype": {
+              "attributes": {
+                "WebServiceMangName": null,
+                "TranspPct": null,
+                "FeatClass": null,
+                "Category": "Marine",
+                "Own_Type": null,
+                "Own_Name": null,
+                "Loc_Own": null,
+                "Mang_Type": null,
+                "Mang_Name": null,
+                "Loc_Mang": null,
+                "Des_Tp": null,
+                "Loc_Ds": null,
+                "Unit_Nm": null,
+                "Loc_Nm": null,
+                "State_Nm": null,
+                "Agg_Src": null,
+                "GIS_Src": null,
+                "Src_Date": null,
+                "GIS_Acres": null,
+                "Source_PAID": null,
+                "WDPA_Cd": null,
+                "Pub_Access": null,
+                "Access_Src": null,
+                "Access_Dt": null,
+                "GAP_Sts": null,
+                "GAPCdSrc": null,
+                "GAPCdDt": null,
+                "IUCN_Cat": null,
+                "IUCNCtSrc": null,
+                "IUCNCtDt": null,
+                "Date_Est": null,
+                "Comments": null,
+                "EsmtHldr": null,
+                "EHoldTyp": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "Proclamation",
+        "name": "Approved, Proclamation or Extent Boundary",
+        "domains": {
+          "FeatClass": {
+            "type": "inherited"
+          },
+          "Category": {
+            "type": "inherited"
+          },
+          "Own_Type": {
+            "type": "inherited"
+          },
+          "Own_Name": {
+            "type": "inherited"
+          },
+          "Mang_Type": {
+            "type": "inherited"
+          },
+          "Mang_Name": {
+            "type": "inherited"
+          },
+          "Des_Tp": {
+            "type": "inherited"
+          },
+          "State_Nm": {
+            "type": "inherited"
+          },
+          "Pub_Access": {
+            "type": "inherited"
+          },
+          "GAP_Sts": {
+            "type": "inherited"
+          },
+          "IUCN_Cat": {
+            "type": "inherited"
+          }
+        },
+        "templates": [
+          {
+            "name": "Proclamation",
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "prototype": {
+              "attributes": {
+                "WebServiceMangName": null,
+                "TranspPct": null,
+                "FeatClass": null,
+                "Category": "Proclamation",
+                "Own_Type": null,
+                "Own_Name": null,
+                "Loc_Own": null,
+                "Mang_Type": null,
+                "Mang_Name": null,
+                "Loc_Mang": null,
+                "Des_Tp": null,
+                "Loc_Ds": null,
+                "Unit_Nm": null,
+                "Loc_Nm": null,
+                "State_Nm": null,
+                "Agg_Src": null,
+                "GIS_Src": null,
+                "Src_Date": null,
+                "GIS_Acres": null,
+                "Source_PAID": null,
+                "WDPA_Cd": null,
+                "Pub_Access": null,
+                "Access_Src": null,
+                "Access_Dt": null,
+                "GAP_Sts": null,
+                "GAPCdSrc": null,
+                "GAPCdDt": null,
+                "IUCN_Cat": null,
+                "IUCNCtSrc": null,
+                "IUCNCtDt": null,
+                "Date_Est": null,
+                "Comments": null,
+                "EsmtHldr": null,
+                "EHoldTyp": null
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "templates": [],
+    "supportedQueryFormats": "JSON, geoJSON, PBF",
+    "supportedAppendFormats": "sqlite,geoPackage,shapefile,filegdb,featureCollection,geojson,csv,excel,jsonl,featureService,pbf",
+    "supportedAppendSourceFilterFormats": "sqlite,geoPackage,shapefile,filegdb,featureService",
+    "supportedExportFormats": "csv,shapefile,sqlite,geoPackage,filegdb,featureCollection,geojson,kml,excel,parquet",
+    "supportedConvertFileFormats": "JSON,PBF,Parquet",
+    "supportedConvertContentFormats": "LayerEditCollection,FeatureCollection",
+    "supportedSpatialRelationships": [
+      "esriSpatialRelIntersects",
+      "esriSpatialRelContains",
+      "esriSpatialRelCrosses",
+      "esriSpatialRelEnvelopeIntersects",
+      "esriSpatialRelIndexIntersects",
+      "esriSpatialRelOverlaps",
+      "esriSpatialRelTouches",
+      "esriSpatialRelWithin",
+      "esriSpatialRelDisjoint",
+      "esriSpatialRelRelation"
+    ],
+    "guidFormat": "",
+    "supportsContingentValues": true,
+    "supportsEditingContingentValues": true,
+    "supportedContingentValuesFormats": "JSON, PBF",
+    "supportsFieldGroups": true,
+    "supportedSyncDataOptions": 49412,
+    "hasStaticData": false,
+    "maxRecordCount": 2000,
+    "standardMaxRecordCount": 2000,
+    "maxIdsCount": 1000000,
+    "standardMaxRecordCountNoGeometry": 32000,
+    "tileMaxRecordCount": 4000,
+    "maxRecordCountFactor": 1,
+    "capabilities": "Query"
+  }
+}

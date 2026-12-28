@@ -1,0 +1,48 @@
+meta:
+  subject: NOAA Atlas-14 design-storm depths — Tuscarawas-Walhonding-Muskingum confluence
+    corridor
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)
+  point:
+    latitude: 40.272
+    longitude: -81.86
+  units: inches (point precipitation depth)
+ddf:
+  latitude: 40.272
+  longitude: -81.86
+  durations:
+  - 60-min
+  - 6-hr
+  - 12-hr
+  - 24-hr
+  return_periods:
+  - 2
+  - 10
+  - 25
+  - 50
+  - 100
+  depths_in:
+    60-min:
+      '2': 1.26
+      '10': 1.85
+      '25': 2.19
+      '50': 2.46
+      '100': 2.73
+    6-hr:
+      '2': 1.83
+      '10': 2.74
+      '25': 3.37
+      '50': 3.91
+      '100': 4.5
+    12-hr:
+      '2': 2.16
+      '10': 3.2
+      '25': 3.93
+      '50': 4.56
+      '100': 5.26
+    24-hr:
+      '2': 2.5
+      '10': 3.67
+      '25': 4.49
+      '50': 5.19
+      '100': 5.98
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)

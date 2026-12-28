@@ -35,7 +35,7 @@
  *
  * NOT client-safe (imports the node bundle loader) — pages render these plain objects.
  */
-import { hasFeed, loadFeed, loadManifest } from "./bundle";
+import { hasFeed, loadFeed, loadManifest, manifestOrNull } from "./bundle";
 import {
   citeDataset,
   citedSourcesIn,
@@ -44,10 +44,21 @@ import {
   type CitedGroup,
   type CitedSource,
 } from "./cite";
+import {
+  campusToSize,
+  facilityKind,
+  facilityKindLabel,
+  isEndedFacilityStatus,
+  otherKindPrimary,
+  primaryFacility,
+} from "./facility";
 import type {
+  CampusFloodzoneFeed,
   CoolingModel,
   EconomicBaseline,
   FacilityItem,
+  FiledTaxFigure,
+  LocalIncentiveItem,
   ProvenancedValue,
   RecordItem,
   ScenarioResult,
@@ -55,6 +66,7 @@ import type {
 import { fmtMult, fmtRanged, round, statDecimals } from "./format";
 import { buildDemandPressure, buildGridBackdrop } from "./gridBackdrop";
 import { coolingMethodUndisclosed, facilityLoadAvailable, facilityState } from "./readiness";
+import { readerText } from "./readerText";
 import { siteBase } from "./routes";
 import { buildThermal } from "./thermal";
 import type { FigureStatData } from "./viz";
@@ -201,7 +213,8 @@ export interface StudyChapterDef {
   /** Project-dependent chapters return `na` (watch state) for a facility-less site. */
   notApplicable?: (slug: string, facility: FacilityItem | null) => boolean;
   /** Full status override for the chapters whose verdict is not feed-shaped: `method`
-   *  (front matter, never gaps), `fiscal` (curated-only, gap-first by design), `balance`
+   *  (front matter, never gaps), `fiscal` (what the site's own instruments and the State's
+   *  registers say), `balance`
    *  (an aggregate over the screened chapters), `missing` (the annex, always renders). */
   derive?: (slug: string, facility: FacilityItem | null) => { status: ChapterStatus; reasons: string[] };
 }
@@ -222,6 +235,26 @@ export interface StudyChapterModel {
   caveats: string[];
 }
 
+/** A chapter model as the READER sees it: every prose field projected through `readerText`,
+ *  so a caveat or a stat note written for the people working the record ("Grid foundation
+ *  layer (#94)") never reaches the page in workspace wording. Verdict, figures, evidence tags
+ *  and the gap → lead joins pass through untouched — this changes words, never findings. The
+ *  chapter page applies it once, so no chapter component has to remember to. */
+export function readerChapterModel(model: StudyChapterModel): StudyChapterModel {
+  return {
+    ...model,
+    statusReasons: model.statusReasons.map((r) => readerText(r)),
+    stats: model.stats.map((s) => ({ ...s, sub: s.sub ? readerText(s.sub) : undefined })),
+    gaps: model.gaps.map((g) => ({
+      ...g,
+      wouldScreen: readerText(g.wouldScreen),
+      missingRecord: readerText(g.missingRecord),
+      producer: g.producer ? readerText(g.producer) : undefined,
+    })),
+    caveats: model.caveats.map((c) => readerText(c)),
+  };
+}
+
 /** The bundle feed the Python export ships (#1804) — the frontend prefers its rows
  *  wholesale, and the TS composers below survive as the fallback for a bundle predating it
  *  (plus the parity harness's reference derivation — see `study.parity.test.ts`). */
@@ -236,6 +269,182 @@ export interface ImpactStudyFeedRow {
   facility_key: string | null;
   lead_ids?: string[];
   model: StudyChapterModel;
+  /** The local assessments this chapter hosts — omitted when the site carries none. */
+  modules?: StudyModuleModel[];
+  /** The chapter's place baseline (2.25.0) — omitted where no baseline is defined for it. */
+  baseline?: StudyBaselineModel | null;
+}
+
+/**
+ * A chapter's PLACE BASELINE (#2419) — what the record says about the place itself, from feeds
+ * that exist whether or not a project is disclosed. It answers the question a project screen
+ * cannot: the chapter `model` asks what a load would do, this asks what is there now.
+ *
+ * Composed once, in Python (`watermark.site.study_baseline`), like a local assessment; there is
+ * no TS composer and this module is a thin reader. It rides beside `model` and never inside
+ * it, so a baseline cannot change a verdict: a `na` chapter stays `na` with a baseline under
+ * it. It has no `na` of its own. A chapter with no baseline defined ships no block, and a
+ * reader of an absent baseline renders NOTHING — that absence means "not built yet".
+ */
+export interface StudyBaselineModel {
+  title: string;
+  dek: string;
+  status: Exclude<ChapterStatus, "na">;
+  statusReasons: string[];
+  stats: FigureStatData[];
+  /** The rows behind the headline figures, pre-formatted. `caption` says how many of how many. */
+  table?: {
+    caption: string;
+    columns: { label: string; numeric?: boolean }[];
+    rows: string[][];
+  } | null;
+  gaps: StudyGapFinding[];
+  caveats: string[];
+  /** The records the figures are read from; empty only on a `gap`. */
+  sources: string[];
+}
+
+/** The in-page anchor of a chapter's place baseline. */
+export const STUDY_BASELINE_ANCHOR = "place-baseline";
+
+/**
+ * A chapter's place baseline at a site, as the READER sees it (prose through `readerText`).
+ * `null` for a chapter with none defined and for a bundle predating the field. Deliberately
+ * takes no facility key: the baseline is the same whichever project the row is keyed to, so it
+ * is read off the chapter's first row.
+ */
+export function studyBaseline(slug: string, chapterId: string): StudyBaselineModel | null {
+  if (!hasFeed(IMPACT_STUDY_FEED, slug)) return null;
+  const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+  const b = rows.find((r) => r.chapter === chapterId)?.baseline;
+  if (!b) return null;
+  return {
+    ...b,
+    dek: readerText(b.dek),
+    statusReasons: b.statusReasons.map((r) => readerText(r)),
+    stats: b.stats.map((s) => ({ ...s, sub: s.sub ? readerText(s.sub) : undefined })),
+    gaps: b.gaps.map((g) => ({
+      ...g,
+      wouldScreen: readerText(g.wouldScreen),
+      missingRecord: readerText(g.missingRecord),
+      producer: g.producer ? readerText(g.producer) : undefined,
+    })),
+    caveats: b.caveats.map((c) => readerText(c)),
+  };
+}
+
+/**
+ * A LOCAL ASSESSMENT — a class of screen only some sites can carry (Lima's reservoir
+ * drawdown), attached to a host chapter. Composed once, in Python
+ * (`watermark.site.study_modules`); there is deliberately no TS composer and no registry
+ * here, so `title` / `dek` ride the row and this module is a thin reader of it.
+ *
+ * It has no `na`. A site the question does not arise at ships no module, and the study says
+ * nothing — so a reader of an absent module must render NOTHING, never a placeholder.
+ */
+export interface StudyModuleModel {
+  id: string;
+  title: string;
+  dek: string;
+  /** The committed record that puts this assessment's subject at the site. */
+  trigger: { basis: string; sources: string[] };
+  status: Exclude<ChapterStatus, "na">;
+  statusReasons: string[];
+  stats: FigureStatData[];
+  gaps: StudyGapFinding[];
+  caveats: string[];
+}
+
+/** The in-page anchor of a module on its host chapter's page. */
+export function studyModuleAnchor(moduleId: string): string {
+  return `local-${moduleId}`;
+}
+
+/** The local assessments hosted by a chapter at a site, as the READER sees them (prose
+ *  through `readerText`, like `readerChapterModel`). `[]` for a site that carries none, for a
+ *  bundle predating the field, and for a chapter in the `na` watch state. */
+export function studyModules(slug: string, chapterId: string, facilityKey?: string): StudyModuleModel[] {
+  if (!hasFeed(IMPACT_STUDY_FEED, slug)) return [];
+  const key = facilityKey ?? resolveStudyFacility(slug)?.key ?? null;
+  const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+  const row = rows.find((r) => r.chapter === chapterId && r.facility_key === key);
+  return (row?.modules ?? []).map((m) => ({
+    ...m,
+    statusReasons: m.statusReasons.map((r) => readerText(r)),
+    stats: m.stats.map((s) => ({ ...s, sub: s.sub ? readerText(s.sub) : undefined })),
+    gaps: m.gaps.map((g) => ({
+      ...g,
+      wouldScreen: readerText(g.wouldScreen),
+      missingRecord: readerText(g.missingRecord),
+      producer: g.producer ? readerText(g.producer) : undefined,
+    })),
+    caveats: m.caveats.map((c) => readerText(c)),
+  }));
+}
+
+// --- the network view of local assessments -------------------------------------------------
+
+/** One site carrying a local-assessment class. */
+export interface LocalAssessmentSite {
+  slug: string;
+  status: StudyModuleModel["status"];
+  /** The host chapter page anchored at the module — only meaningful where that page is built. */
+  href: string;
+}
+
+/** A local-assessment class as the network carries it: where it is on the record, and how many
+ *  exported studies it was looked for in. */
+export interface LocalAssessmentClass {
+  id: string;
+  title: string;
+  /** The host chapter id (`water-supply`). */
+  chapter: string;
+  sites: LocalAssessmentSite[];
+}
+
+export interface LocalAssessmentIndex {
+  classes: LocalAssessmentClass[];
+  /** How many of the given sites ship an `impact-study` feed — the honest denominator. A site
+   *  with no exported study was not looked at, which is different from carrying none. */
+  studied: number;
+}
+
+/**
+ * Which sites carry which local assessment — read from each site's SHIPPED `impact-study` rows
+ * and nothing else (no registry of classes lives in TS; the Python composer owns it).
+ *
+ * A class appears only if some site ships it, so the view cannot advertise an assessment the
+ * record has never triggered. Absence at a site is not a finding here either: it means no
+ * committed artifact puts that subject at the site, never that the subject was ruled out.
+ * Order is first appearance over `STUDY_CHAPTERS` then `slugs`, so it is stable across builds.
+ */
+export function localAssessmentIndex(slugs: readonly string[]): LocalAssessmentIndex {
+  const byId = new Map<string, LocalAssessmentClass>();
+  const perSite: { slug: string; rows: ImpactStudyFeedRow[] }[] = [];
+  for (const slug of slugs) {
+    const manifest = manifestOrNull(slug);
+    if (!manifest?.feeds.some((f) => f.name === IMPACT_STUDY_FEED)) continue;
+    perSite.push({ slug, rows: loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug) });
+  }
+  for (const def of STUDY_CHAPTERS) {
+    for (const { slug, rows } of perSite) {
+      for (const row of rows) {
+        if (row.chapter !== def.id) continue;
+        for (const m of row.modules ?? []) {
+          const cls = byId.get(m.id) ?? { id: m.id, title: m.title, chapter: def.id, sites: [] };
+          byId.set(m.id, cls);
+          // One entry per site: a second facility's row must not list the site twice.
+          if (cls.sites.some((x) => x.slug === slug)) continue;
+          cls.sites.push({
+            slug,
+            status: m.status,
+            href: `${studyHref(slug, def.id)}#${studyModuleAnchor(m.id)}`,
+          });
+        }
+      }
+    }
+  }
+  return { classes: [...byId.values()], studied: perSite.length };
 }
 
 // --- small shared reads ------------------------------------------------------------------
@@ -250,11 +459,47 @@ function feedRows(slug: string, name: string): number {
 /**
  * The facility a study reads — defaulted to the primary campus (the same idiom every
  * existing page uses), resolvable by `key` the day a site hosts more than one project.
+ *
+ * An ended primary (withdrawn / rejected / decommissioned, #2418) resolves to `null`: the study
+ * computes what a project would draw, and that one is not coming. Its project-dependent chapters
+ * read `na` with {@link studyNaReason}. A primary facility that is not a campus (a paper mill)
+ * resolves to `null` the same way. Asking for a facility by `key` is an explicit request and
+ * returns the row whatever its stage or kind.
  */
 export function resolveStudyFacility(slug: string, facilityKey?: string): FacilityItem | null {
-  const rows = hasFeed("facility", slug) ? loadFeed<FacilityItem[]>("facility", slug) : [];
+  const rows = studyFacilityRows(slug);
   if (facilityKey) return rows.find((f) => f.key === facilityKey) ?? null;
-  return rows.find((f) => f.is_primary) ?? rows[0] ?? null;
+  return campusToSize(rows);
+}
+
+function studyFacilityRows(slug: string): FacilityItem[] {
+  return hasFeed("facility", slug) ? loadFeed<FacilityItem[]>("facility", slug) : [];
+}
+
+/**
+ * Why a project-dependent chapter is not applicable. A site with no disclosed project and a
+ * site whose project ended are different facts, and the first sentence would be false of the
+ * second: a rejected project is very much on the record. So is a paper mill, which is the third
+ * case. Mirrors `impact_study._na_reason`.
+ */
+export function studyNaReason(rows: readonly FacilityItem[]): string {
+  const ended = endedPrimary(rows);
+  if (ended) {
+    const cited = ended.status_citation ? `: ${ended.status_citation}` : "";
+    return `The project was ${ended.status}${cited}. There is no load to compute this chapter for; what was proposed stays on the facility record.`;
+  }
+  const other = otherKindPrimary(rows);
+  if (other) {
+    const label = facilityKindLabel(facilityKind(other));
+    return `The facility on this site's record, ${other.name}, is ${label}, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.`;
+  }
+  return NA_REASON;
+}
+
+/** The primary facility row when its project has ended, else `null`. */
+function endedPrimary(rows: readonly FacilityItem[]): FacilityItem | null {
+  const primary = primaryFacility(rows);
+  return primary && isEndedFacilityStatus(primary.status) ? primary : null;
 }
 
 /** Whether the resolved facility's cooling method is on the record. Reads BOTH the scenario
@@ -276,24 +521,7 @@ export function resolveStudyFacility(slug: string, facilityKey?: string): Facili
  * Mirrors `watermark.site.impact_study._chapter_gap` — change the two together or not at all.
  */
 function chapterGap(def: StudyChapterDef, slug: string, facility: FacilityItem | null): StudyGapFinding {
-  // Same rule on the air axis (#1998): the chapter's gap says "an air-permit application for this
-  // project — none is on the record", which stops being true the moment one is FILED. An
-  // application is not a permit and the chapter rightly stays `gap` — the dispersion screen needs
-  // the emission-unit inventory only the draft carries — but telling a reader nothing has been
-  // filed, on a site whose own record holds the agency's acknowledgment letter, asserts an
-  // absence the corpus contradicts.
-  if (def.id === "air" && airApplicationFiled(slug)) {
-    return {
-      ...def.gap,
-      missingRecord:
-        "a DRAFT permit or public notice — an air-permit application is on the record here, but the document that names the generator fleet has not issued.",
-      // The producer moves with the gap. Naming "the air permit application" as what would close
-      // this reads as a document nobody has requested, on a site where it was filed weeks ago —
-      // it sends a reader to the wrong instrument.
-      producer:
-        "the Ohio EPA draft permit or public notice for the pending application, and its emission-unit inventory",
-    };
-  }
+  if (def.id === "air") return airGap(def, slug, facility);
   if (
     def.id === "water-supply" &&
     facility &&
@@ -315,6 +543,68 @@ function coolingUndisclosed(slug: string, facility: FacilityItem | null): boolea
 }
 
 /**
+ * Which of three air records this site holds (#1998) — the peer of `_air_gap` in
+ * `watermark/site/impact_study.py`, and it must stay identical to it (parity suite).
+ *
+ * 1. Nothing filed for the backup fleet: `def.gap` as written.
+ * 2. An application is pending and no instrument naming the fleet is on record.
+ * 3. A permit naming the fleet, draft or final, is on record. Nothing is missing from the record;
+ *    the dispersion screen itself has not been run, so neither field may send a reader after a
+ *    document.
+ *
+ * State 3 is read off the facility row, never the permit records, so no custodian's spelling of
+ * itself can hide an issued permit. `draft_pending` is the one rating grade with no issued permit.
+ */
+function airGap(def: StudyChapterDef, slug: string, facility: FacilityItem | null): StudyGapFinding {
+  if (facility?.air_permit_citation && facility.genset_count != null) {
+    const instrument =
+      facility.genset_rating_basis === "draft_pending"
+        ? "a DRAFT air permit naming the generator fleet is already on the record, with no final issued."
+        : "the final air permit naming the generator fleet is already on the record.";
+    return {
+      ...def.gap,
+      missingRecord: `a dispersion screen, which has not been run for this site — ${instrument}`,
+      producer:
+        "whoever runs a dispersion model on the emission units that permit names — an analysis step, not a records request",
+    };
+  }
+  if (airApplicationPending(slug)) {
+    return {
+      ...def.gap,
+      missingRecord:
+        "a DRAFT permit or public notice — an air-permit application is on the record here, but the document that names the generator fleet has not issued.",
+      // The producer moves with the gap. Naming "the air permit application" as what would close
+      // this reads as a document nobody has requested, on a site where it is already filed — it
+      // sends a reader to the wrong instrument.
+      producer:
+        "the state air agency's draft permit or public notice for the pending application, and its emission-unit inventory",
+    };
+  }
+  return def.gap;
+}
+
+/**
+ * An air filing on record with no final permit yet — the peer of `_air_application_pending`.
+ * Read off each record's own `program`, `action` and `permit_no`, not its `agency`; a permit
+ * number that has reached a final is not pending.
+ */
+function airApplicationPending(slug: string): boolean {
+  if (feedRows(slug, "records") === 0) return false;
+  const pending = new Set<string>();
+  const final = new Set<string>();
+  for (const r of loadFeed<RecordItem[]>("records", slug)) {
+    if (r.group !== "permits-epa" && r.group !== "permits-idem") continue;
+    const fields = (r.fields ?? {}) as Record<string, unknown>;
+    if (!/\bair\b/i.test(String(fields.program ?? ""))) continue;
+    const permit = String(fields.permit_no || r.rel);
+    const action = String(fields.action ?? "").toLowerCase();
+    if (action.startsWith("final") || action.startsWith("issued")) final.add(permit);
+    else if (action.startsWith("application") || action.startsWith("draft")) pending.add(permit);
+  }
+  return [...pending].some((permit) => !final.has(permit));
+}
+
+/**
  * A shipped scenario whose intake the RECORD states — the peer of `_contracted_demand` in
  * `watermark/site/impact_study.py`, and it must stay identical to it (parity suite).
  *
@@ -324,25 +614,6 @@ function coolingUndisclosed(slug: string, facility: FacilityItem | null): boolea
  * Telling a reader those figures are a bracket would be false — the bracket is the cross-check
  * sitting beside them, not the headline (#1995).
  */
-/**
- * The site's own record holds an air-program filing — the peer of `_air_application_filed` in
- * `watermark/site/impact_study.py`, and it must stay identical to it (parity suite).
- *
- * Read off the `permits-epa` group and keyed on the agency naming its AIR division, which is how
- * the corpus separates an air action from the surface-water and 401 actions sharing that group.
- * Deliberately narrow: it answers "has anything been FILED", never "has a permit issued" (#1998).
- */
-function airApplicationFiled(slug: string): boolean {
-  if (feedRows(slug, "records") === 0) return false;
-  return loadFeed<RecordItem[]>("records", slug).some(
-    (r) =>
-      r.group === "permits-epa" &&
-      String((r.fields as Record<string, unknown> | undefined)?.agency ?? "")
-        .toLowerCase()
-        .includes("air pollution control"),
-  );
-}
-
 function contractedDemand(slug: string): boolean {
   if (feedRows(slug, "hydrology-scenarios") === 0) return false;
   return loadFeed<ScenarioResult[]>("hydrology-scenarios", slug).some(
@@ -374,6 +645,22 @@ function modelledCampusDraw(slug: string): boolean {
 
 const NA_REASON = "No disclosed project — this chapter is computed the day one is on the record.";
 
+/**
+ * The sentence a Watch chapter carries when a facility IS on the record (#2418), else
+ * `undefined`.
+ *
+ * A Watch has three causes: no project is disclosed; one was and it was withdrawn, rejected or
+ * decommissioned; or the facility on the record is not a data center (a paper mill). The last
+ * two each carry their own sentence (`studyNaReason`), and the panel prints it as written; "no
+ * project is disclosed" over either would deny a record the site holds. Accepts the raw model
+ * or the reader's (`readerChapterModel`), whose prose pass may reword the standard reason.
+ */
+export function statedWatchReason(model: StudyChapterModel): string | undefined {
+  if (model.status !== "na") return undefined;
+  const standard = new Set([NA_REASON, readerText(NA_REASON)]);
+  return model.statusReasons.find((r) => !standard.has(r));
+}
+
 /** The facility-less predicate for project-dependent chapters. */
 const needsProject = (_slug: string, facility: FacilityItem | null): boolean => facility === null;
 
@@ -397,6 +684,295 @@ const ASSEMBLY_GROUPS = ["land-assembly", "deeds"] as const;
 const GOVERNANCE_GROUPS = ["local-legislation", "litigation"] as const;
 /** Mirrors `impact_study._FISCAL_GROUPS` (#1993). */
 const FISCAL_GROUPS = ["incentive-package"] as const;
+
+/**
+ * What a register says the record HOLDS of each instrument (`incentive_instruments[].held`) —
+ * mirrors `impact_study.FISCAL_HELD_*`. Membership in `incentive-package` says a register exists;
+ * it does not say the executed agreement is in the corpus, so the fiscal sentence is chosen from
+ * this closed vocabulary and never from the row's mere existence.
+ */
+const FISCAL_HELD_EXECUTED: readonly string[] = ["executed"];
+const FISCAL_HELD_AUTHORIZED: readonly string[] = [
+  "signed-ordinance",
+  "signed-resolution",
+  "authorizing-act-only",
+];
+/** The instrument's TEXT is held, as a draft or a form; nothing held shows it adopted. */
+const FISCAL_HELD_UNADOPTED: readonly string[] = ["bill-as-introduced", "unexecuted-form", "proposed-text"];
+export type FiscalStanding = "executed" | "authorized" | "unadopted" | "absent";
+
+/**
+ * The best standing any registered instrument holds (`impact_study._fiscal_standing`); `null`
+ * when the site has no `incentive-package` row. A register with no `incentive_instruments` list
+ * is the older whole-document shape (Sidney, Urbana) and reads `executed`; a `held` value outside
+ * the vocabulary reads `absent`, the floor, never the flattering direction. `absent` is its own
+ * standing because a register can exist and hold nothing (every instrument `not-held` or known
+ * only by recital): it must not be described as holding a proposed text.
+ */
+const fiscalStanding = (slug: string): FiscalStanding | null => {
+  if (feedRows(slug, "records") === 0) return null;
+  const rows = loadFeed<RecordItem[]>("records", slug).filter((r) =>
+    FISCAL_GROUPS.includes(r.group as "incentive-package"),
+  );
+  if (rows.length === 0) return null;
+  let best: FiscalStanding = "absent";
+  for (const r of rows) {
+    const instruments = r.fields?.incentive_instruments;
+    let helds: unknown[];
+    if (Array.isArray(instruments)) {
+      helds = instruments.map((i) => (i as { held?: unknown } | null)?.held);
+    } else {
+      // The older whole-document register states its standing once, as `instruments_held`.
+      // Silent, it reads `executed` (Sidney); Urbana states `authorizing-act-only`.
+      const whole = r.fields?.instruments_held;
+      if (whole === null || whole === undefined) return "executed";
+      helds = [whole];
+    }
+    for (const held of helds) {
+      if (typeof held !== "string") continue;
+      if (FISCAL_HELD_EXECUTED.includes(held)) return "executed";
+      if (FISCAL_HELD_AUTHORIZED.includes(held)) best = "authorized";
+      else if (FISCAL_HELD_UNADOPTED.includes(held) && best === "absent") best = "unadopted";
+    }
+  }
+  return best;
+};
+
+const FISCAL_NO_ACCOUNTING = "no auditor's abatement report and no exemption ledger says what the trade cost";
+
+const FISCAL_EXECUTED_HEAD = "the incentive instruments are on the record";
+const FISCAL_AUTHORIZED_HEAD =
+  "the acts that authorize the incentives are on the record, but no executed agreement is";
+
+// --- the State's registers (`local-incentives`, contract 2.20.0) — mirrors `impact_study.py` ---
+
+/** The slice of a `local-incentives` row the verdict reads (what the shared fixture states). */
+export type RegisterRow = Pick<LocalIncentiveItem, "status" | "reports"> &
+  Partial<
+    Pick<
+      LocalIncentiveItem,
+      | "register"
+      | "matched_on"
+      | "search_area"
+      | "search_text"
+      | "search_scope"
+      | "search_county"
+      | "county_newest_date"
+      | "instrument_adopted"
+      | "register_data_date"
+      | "rate_pct"
+      | "term_years"
+      | "exemption_first_tax_year"
+    >
+  >;
+type AnnualReport = LocalIncentiveItem["reports"][number];
+type FiledFigure = FiledTaxFigure & { amount_usd: number };
+
+/** Register → [what the State calls the list, the instrument it lists, its article]. */
+const REGISTER_WORDS = {
+  cra: ["community reinvestment area register", "CRA agreement", "a"],
+  ez: ["enterprise zone register", "enterprise zone agreement", "an"],
+  tif: ["TIF register", "TIF", "a"],
+} as const;
+
+/** A filed amount: whole dollars bare, cents kept. */
+const usd = (amount: number): string => {
+  const digits = Number.isInteger(amount) ? 0 : 2;
+  return `$${amount.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+};
+
+/** The report's non-blank figures of one measure. A null is a blank, never a zero. */
+const filed = (
+  report: AnnualReport,
+  measure: FiledTaxFigure["measure"],
+  prop?: FiledTaxFigure["property"],
+): FiledFigure[] =>
+  report.figures.filter(
+    (f): f is FiledFigure =>
+      f.measure === measure && f.amount_usd !== null && (prop === undefined || f.property === prop),
+  );
+
+const allZero = (report: AnnualReport): boolean => {
+  const forgone = filed(report, "forgone");
+  return forgone.length > 0 && forgone.every((f) => f.amount_usd === 0);
+};
+
+/**
+ * The year a report's forgone figure is about (`_figure_year`): a "previous year" figure is about
+ * the year before its report. `null` where the report names no year.
+ */
+const figureYear = (report: AnnualReport): number | null => {
+  if (report.report_year === null) return null;
+  const lag = filed(report, "forgone").some((f) => f.column === "previous year") ? 1 : 0;
+  return report.report_year - lag;
+};
+
+/**
+ * Whether one annual report states what an exemption forgave (`_report_qualifies`). It must name
+ * its year and carry a forgone figure. A figure above zero is enough. A zero counts only for a
+ * year AFTER the exemption's first tax year, because a zero filed before the exemption began reads
+ * as "no cost" and says nothing. The first tax year itself does not count: the State does not
+ * define which tax year its figure covers, and Ohio real property tax is generally paid a year in
+ * arrears, so a zero filed for that year can still describe the year before it.
+ */
+const reportQualifies = (report: AnnualReport, firstTaxYear: number | null): boolean => {
+  const year = figureYear(report);
+  const forgone = filed(report, "forgone");
+  if (year === null || forgone.length === 0) return false;
+  if (forgone.some((f) => f.amount_usd > 0)) return true;
+  return allZero(report) && firstTaxYear !== null && firstTaxYear < year;
+};
+
+/** The filed figures in the source's words; its column is named wherever it is not `cy`. */
+const figuresText = (report: AnnualReport): string => {
+  const parts: string[] = [];
+  for (const measure of ["paid", "forgone"] as const) {
+    if (filed(report, measure).length === 0) {
+      parts.push(`tax ${measure} left blank`);
+      continue;
+    }
+    for (const prop of ["real", "personal"] as const) {
+      const seen = new Set<number>();
+      for (const f of filed(report, measure, prop)) {
+        if (seen.has(f.amount_usd)) continue; // the year and running columns agree: said once
+        seen.add(f.amount_usd);
+        const column = f.column === "cy" ? "" : ` (its "${f.column}" column)`;
+        parts.push(`${usd(f.amount_usd)} ${prop} property tax ${measure}${column}`);
+      }
+    }
+  }
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+};
+
+/**
+ * What a miss rests on, by kind of key (`_searched`). The name terms themselves are the reviewer's
+ * search fragments, so the sentence names the column they were looked for in. A search with one
+ * kind of key says `only`: a name search cannot see an agreement filed under another name.
+ */
+const searched = (row: RegisterRow): string => {
+  const name = row.register === "tif" ? "project name" : "company name";
+  const county = row.search_scope === "county" ? row.search_county : null;
+  if (!row.search_area) {
+    return county
+      ? `searched by ${name} only, and only within ${county} County`
+      : `searched statewide by ${name} only`;
+  }
+  const byArea = `searched statewide by area number ${row.search_area}`;
+  if (!row.search_text?.length) return `${byArea} only`;
+  return `${byArea} and${county ? `, within ${county} County only,` : ""} by ${name}`;
+};
+
+/** Said only when the county's newest row predates the instrument, which weakens the miss
+ *  (`_county_quiet`). */
+const countyQuiet = (row: RegisterRow, instrument: string): string => {
+  const { county_newest_date: newest, instrument_adopted: adopted } = row;
+  if (!newest || !adopted || newest >= adopted) return "";
+  return `; the newest row there for ${row.search_county} County is dated ${newest}, before the ${instrument}'s adoption on ${adopted}`;
+};
+
+/**
+ * What the State's register adds about one instrument (`_register_sentence`). Every sentence is
+ * dated, and says no more than the review did: a match is stated with the key it rests on, a miss
+ * with what was searched, and a miss is a fact about the register on that date whose reason is
+ * open.
+ */
+const registerSentence = (row: RegisterRow): string | null => {
+  if (!row.register || (row.status !== "matched" && row.status !== "not_found")) return null;
+  const [register, instrument, article] = REGISTER_WORDS[row.register];
+  const asof = row.register_data_date;
+  if (row.status === "not_found") {
+    return `no row for the ${instrument} is on the State's ${register} [reference] as of ${asof}, ${searched(row)}${countyQuiet(row, instrument)}; why it is absent is [open]`;
+  }
+
+  // The key alone: what follows the semicolon is the reviewer's note on the source.
+  const key = (row.matched_on ?? "").split(";")[0];
+  let terms = row.rate_pct == null ? "" : `, at an incentive rate of ${row.rate_pct}%`;
+  if (row.term_years != null) terms += `${terms ? "" : ","} for ${row.term_years} years`;
+  const listed = `the State's ${register} [reference], as of ${asof}, lists ${article} ${instrument} matched to this site's on ${key}${terms}`;
+  if (row.register === "tif") return `${listed}; that register publishes no dollar figure for any TIF`;
+
+  const first = row.exemption_first_tax_year ?? null;
+  const dated = row.reports.filter(
+    (r) => r.report_year !== null && (filed(r, "paid").length > 0 || filed(r, "forgone").length > 0),
+  );
+  if (dated.length === 0) return `${listed}; no annual report on it names a year and states a tax figure`;
+  const qualifying = dated.filter((r) => reportQualifies(r, first));
+  const report = (qualifying.length > 0 ? qualifying : dated).reduce((a, b) =>
+    (b.report_year ?? 0) > (a.report_year ?? 0) ? b : a,
+  );
+  const sentence = `${listed}; the ${report.report_year} report on it shows ${figuresText(report)}, as the local government filed them, not as an auditor reported them`;
+  if (!allZero(report)) return sentence;
+  if (qualifying.length > 0) return `${sentence}, and the exemption began with tax year ${first}`;
+  const began =
+    first === null
+      ? "is not established on this record"
+      : first === figureYear(report)
+        ? `is ${first}, the same year as that figure, and the State does not define which tax year its figure covers`
+        : `is ${first}, too late for that report to cover it`;
+  return `${sentence}; the exemption's first tax year ${began}, so the $0 does not show that the exemption forgoes nothing`;
+};
+
+/**
+ * The fiscal verdict: the site's own record first, then the State's registers beside it
+ * (`impact_study.fiscal_verdict`). Pure over the standing and the feed rows, so both languages are
+ * held to `study.fiscalRegister.fixture.json`.
+ *
+ * `data` needs a reviewed match whose annual report qualifies AND an instrument, or the act that
+ * authorized one, in the site's own record. A State row never stands in for that record: where the
+ * site holds only a draft, or nothing, a listing leaves the chapter a `gap` and a qualifying
+ * report lifts it to `partial`.
+ */
+export const fiscalVerdict = (
+  standing: FiscalStanding | null,
+  registerRows: readonly RegisterRow[],
+): { status: ChapterStatus; reasons: string[] } => {
+  const matched = registerRows.filter((r) => r.status === "matched");
+  const qualifies = matched.some((row) =>
+    row.reports.some((report) => reportQualifies(report, row.exemption_first_tax_year ?? null)),
+  );
+  const register = registerRows.map(registerSentence).filter((s): s is string => s !== null);
+  const verdict = (status: ChapterStatus, head: string) => ({ status, reasons: [head, ...register] });
+  switch (standing) {
+    case "executed":
+      return qualifies
+        ? verdict("data", FISCAL_EXECUTED_HEAD)
+        : verdict("partial", `${FISCAL_EXECUTED_HEAD}, but the accounting is not — ${FISCAL_NO_ACCOUNTING}`);
+    case "authorized":
+      return qualifies
+        ? verdict("data", FISCAL_AUTHORIZED_HEAD)
+        : verdict(
+            "partial",
+            `${FISCAL_AUTHORIZED_HEAD}, and neither is the accounting — ${FISCAL_NO_ACCOUNTING}`,
+          );
+    case "unadopted":
+      // A draft is not a trade: the register stays citable, the chapter is still the finding.
+      return verdict(
+        qualifies ? "partial" : "gap",
+        `an incentive instrument is on the record only as a proposed or unexecuted text${
+          matched.length > 0
+            ? ", and no auditor's abatement report is on the record"
+            : " — nothing held shows it adopted, and no fiscal accounting is on the record"
+        }`,
+      );
+    default:
+      // No register, or one that names instruments and holds none of them (`absent`): either way
+      // the record has no instrument text to point at. Beside a matched State row "no fiscal
+      // accounting and no incentive instrument" would deny what the row shows.
+      return verdict(
+        qualifies ? "partial" : "gap",
+        matched.length > 0
+          ? "no incentive instrument's own text is on the record, and no auditor's abatement report is"
+          : "no fiscal accounting and no incentive instrument is on the record",
+      );
+  }
+};
+
+/** The site's `local-incentives` rows; none where the bundle ships no feed. */
+const registerRows = (slug: string): LocalIncentiveItem[] =>
+  feedRows(slug, "local-incentives") === 0 ? [] : loadFeed<LocalIncentiveItem[]>("local-incentives", slug);
+
+const siteFiscalVerdict = (slug: string): { status: ChapterStatus; reasons: string[] } =>
+  fiscalVerdict(fiscalStanding(slug), registerRows(slug));
 
 // --- the chapter registry ----------------------------------------------------------------
 
@@ -443,7 +1019,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
       producer: "the operator's own filings — a permit application, a rezoning, an interconnection request",
     },
     references: [
-      { label: "The record", path: "/site/" },
+      { label: "The record", path: "/record/" },
       { label: "Timeline", path: "/timeline", requiresFeed: "timeline" },
       { label: "End use & workloads", path: "/reports/end-use-and-workloads" },
     ],
@@ -494,7 +1070,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
       producer: "the county recorder and auditor — recorded instruments are public records",
     },
     references: [
-      { label: "Places & parcels", path: "/site/places", requiresFeed: "geo/campus" },
+      { label: "Places & parcels", path: "/record/places", requiresFeed: "geo/campus" },
       { label: "Timeline", path: "/timeline", requiresFeed: "timeline" },
     ],
     recordGroups: [...ASSEMBLY_GROUPS],
@@ -615,7 +1191,10 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     title: "Stormwater & the built surface",
     dek: "The runoff a campus-scale impervious surface adds to the design storm.",
     requiredFeeds: ["reach-network"],
-    optionalFeeds: ["routed-hydrograph"],
+    // `campus-floodzone` is BASELINE context (#2373): the FEMA SFHA overlay of the campus parcels.
+    // Alone it reads "baseline context only" — the rule `discharge` applies to `rsei` — never
+    // `data`, because it screens no runoff.
+    optionalFeeds: ["routed-hydrograph", "campus-floodzone"],
     gap: {
       wouldScreen:
         "the runoff a campus-scale impervious surface adds to the design storm, routed down the reach.",
@@ -640,7 +1219,8 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     optionalFeeds: ["air-dispersion-field", "air-scenarios"],
     gap: {
       wouldScreen: "the dispersion footprint of the campus's permitted backup-generator fleet.",
-      missingRecord: "an air-permit application for this project — none is on the record.",
+      missingRecord:
+        "an air-permit application for this project's backup generators — none is on the record.",
       producer: "the state air permit application (PTI/Title V) and its emissions tables",
     },
     references: [
@@ -650,6 +1230,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     // The emission caps, the engine count, and every runtime band come off the air permit file.
     recordGroups: ["permits-epa", "permits-idem"],
     notApplicable: needsProject,
+    probe: (slug) => dispersionNotRun(slug),
   },
   // --- Part III · The economy ---
   {
@@ -704,6 +1285,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     title: "The fiscal trade",
     dek: "What tax revenue is being traded away, for how long, and what the paper trail says.",
     requiredFeeds: [],
+    optionalFeeds: ["local-incentives"],
     gap: {
       wouldScreen: "what tax revenue is being traded away and for how long, before the trade is approved.",
       // Reworded at #1993, in the same change that made it false — see `impact_study.py`.
@@ -720,19 +1302,12 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     // stay this chapter's named gap and are never scaffolded from the authorization.
     recordGroups: ["finance", "local-legislation"],
     notApplicable: needsProject,
-    // Gap-first by design — no fiscal FEED exists and none is fabricated — but not blind to the
-    // record any more (#1993). `incentive-package` is the one group whose definition is sufficient
+    // Not blind to the record (#1993). `incentive-package` is the one group whose definition is sufficient
     // on its own; `agreements` deliberately does not gate here, because it also holds an NDA and an
-    // intergovernmental treatment agreement.
-    derive: (slug) =>
-      recordGroupRows(slug, FISCAL_GROUPS) > 0
-        ? {
-            status: "partial",
-            reasons: [
-              "the incentive instruments are on the record, but the accounting is not — no auditor's abatement report and no exemption ledger says what the trade cost",
-            ],
-          }
-        : { status: "gap", reasons: ["no fiscal accounting and no incentive instrument is on the record"] },
+    // intergovernmental treatment agreement. The sentence follows what the register says the
+    // record HOLDS (an executed agreement, the act that authorized one, or only a draft), and what
+    // the State's own registers say about each instrument (`local-incentives`) follows it.
+    derive: (slug) => siteFiscalVerdict(slug),
   },
   {
     id: "governance",
@@ -850,6 +1425,71 @@ export function chapterNumber(id: string): number {
   return i + 1;
 }
 
+/** The `air-dispersion` fields that say whether a row is a run (`DispersionResult`). */
+export interface DispersionRow {
+  pollutant?: string;
+  available?: boolean;
+  screens?: unknown[];
+  run?: { state?: string } | null;
+}
+
+/** At least one row is an actual dispersion run: `available`, with a screen in it. */
+export function hasDispersionRun(rows: readonly DispersionRow[]): boolean {
+  return rows.some((r) => r.available === true && (r.screens?.length ?? 0) > 0);
+}
+
+/**
+ * The air chapter's probe (`impact_study.py` `_dispersion_not_run`). The `air-dispersion` feed
+ * exists the moment a site has a facility and a wired permit: its rows carry the model deck's
+ * scope and the NAAQS basis whether or not the engine ran. A row is a RUN only when it is
+ * `available` and holds at least one screen. The chapter is `data` only when EVERY pollutant
+ * the site screens has such a row: one current pollutant must not stand for a site whose other
+ * run went stale, since the stale one may be the one over its standard. Otherwise it is
+ * `partial` and says which pollutant's run is stale or absent. The inventory is named only
+ * where the `air-scenarios` feed carries it.
+ */
+export function dispersionNotRun(slug: string): string[] {
+  const rows = hasFeed("air-dispersion", slug) ? loadFeed<DispersionRow[]>("air-dispersion", slug) : [];
+  return dispersionFlags(rows, feedRows(slug, "air-scenarios") > 0);
+}
+
+const isRun = (r: DispersionRow): boolean => r.available === true && (r.screens?.length ?? 0) > 0;
+
+/** "the NOx run is" / "the NOx and CO runs are": the subject of a flag sentence. */
+const pluralRuns = (pollutants: string[]): string =>
+  pollutants.length === 1 ? `the ${pollutants[0]} run is` : `the ${pollutants.join(" and ")} runs are`;
+
+/**
+ * Why the air chapter is not `data`; empty when it is (`impact_study.py` `dispersion_flags`).
+ * Pure over the feed rows so both languages are held to `study.airFlags.fixture.json`.
+ */
+export function dispersionFlags(rows: readonly DispersionRow[], hasInventory: boolean): string[] {
+  const ran = rows.filter(isRun);
+  if (rows.length > 0 && ran.length === rows.length) return [];
+  const rest = rows.filter((r) => !isRun(r));
+  const stale = rest.filter((r) => r.run?.state === "stale").map((r) => String(r.pollutant));
+  const absent = rest.filter((r) => r.run?.state !== "stale").map((r) => String(r.pollutant));
+  if (ran.length === 0 && stale.length === 0) {
+    const onRecord = hasInventory
+      ? "the permit-basis emissions inventory and the dispersion model deck are"
+      : "the dispersion model deck is";
+    return [
+      `${onRecord} on the record, but the dispersion engine has not been run — no concentration is published`,
+    ];
+  }
+  const flags: string[] = [];
+  if (stale.length > 0)
+    flags.push(
+      `${pluralRuns(stale)} stale: the inputs changed after modeling, so the concentrations are withheld until a re-run`,
+    );
+  if (absent.length > 0) flags.push(`${pluralRuns(absent)} not committed, so no concentration is published`);
+  if (ran.length > 0)
+    flags.push(
+      `the published screen covers only ${ran.map((r) => String(r.pollutant)).join(" and ")}, which says nothing about the rest`,
+    );
+  return flags;
+}
+
 // --- status derivation ---------------------------------------------------------------------
 
 /**
@@ -863,7 +1503,16 @@ export function chapterAvailability(
   facilityKey?: string,
 ): { status: ChapterStatus; reasons: string[] } {
   const facility = resolveStudyFacility(slug, facilityKey);
-  if (def.notApplicable?.(slug, facility)) return { status: "na", reasons: [NA_REASON] };
+  if (def.notApplicable?.(slug, facility)) {
+    return { status: "na", reasons: [studyNaReason(studyFacilityRows(slug))] };
+  }
+  // The project chapter takes no `notApplicable` (with no project, it IS the gap). With an ended
+  // one it would read `data` over an empty composition, and with a paper mill it would read
+  // "no project" over a permitted one. Mirrors `impact_study._availability`.
+  const rows = studyFacilityRows(slug);
+  if (def.id === "project" && !facilityKey && (endedPrimary(rows) || otherKindPrimary(rows))) {
+    return { status: "na", reasons: [studyNaReason(studyFacilityRows(slug))] };
+  }
   if (def.derive) return def.derive(slug, facility);
 
   const present = def.requiredFeeds.filter((f) => feedRows(slug, f) > 0);
@@ -915,6 +1564,15 @@ export function studyChapterModel(id: string, slug: string, facilityKey?: string
     if (row) return row.model;
   }
   return composeStudyChapterModel(id, slug, facilityKey);
+}
+
+/** Whether the bundle ships study rows keyed to this facility — the test for "this facility has
+ *  been studied", so a caller never reads another facility's figures through the composer. */
+export function hasStudyRows(slug: string, facilityKey: string): boolean {
+  return (
+    hasFeed(IMPACT_STUDY_FEED, slug) &&
+    loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug).some((r) => r.facility_key === facilityKey)
+  );
 }
 
 /**
@@ -1017,6 +1675,80 @@ function pvStat(
 }
 
 /**
+ * The committed FEMA finding as a caveat, worded as a PARCEL overlay (#2373) — the Python peer is
+ * `watermark.site.impact_study._floodzone_caveat`. The campus footprints on the record are whole
+ * recorded parcels (West Union's assemblage is 1,016 acres), not building pads, so an
+ * intersection says the parcels touch the Special Flood Hazard Area, never that a structure does.
+ */
+function floodzoneCaveat(fz: CampusFloodzoneFeed): string {
+  const inside = fz.in_parcels_zones ?? [];
+  const nearby = fz.nearby_zones ?? [];
+  const zones = (labels: string[]): string => `Zone${labels.length > 1 ? "s" : ""} ${labels.join(", ")}`;
+  const finding =
+    inside.length > 0
+      ? `the recorded campus parcels intersect the FEMA Special Flood Hazard Area (${zones(inside)})`
+      : nearby.length > 0
+        ? `the recorded campus parcels intersect no FEMA Special Flood Hazard Area, but ${zones(nearby)} ${nearby.length > 1 ? "lie" : "lies"} within ${fz.nearby_buffer_m} m of them`
+        : `the recorded campus parcels intersect no FEMA Special Flood Hazard Area, and none lies within ${fz.nearby_buffer_m} m of them`;
+  return (
+    `Floodplain [reference]: ${finding}. This is a parcel overlay, not a building footprint — the ` +
+    "parcels are the whole recorded assemblage, and no site plan on the record places a structure on " +
+    `them. Source: ${fz.firm}; finding committed at ${fz.source_path}.`
+  );
+}
+
+/**
+ * The `project` chapter's two headline figures, read off one facility row. Split from the composer
+ * so the site home can report a facility the study has no row for in the chapter's own words and
+ * tags. `grounded` is the caller's: the composer reads the site's facility domain, which speaks
+ * for the primary facility only.
+ */
+export function projectStats(facility: FacilityItem, grounded: boolean): FigureStatData[] {
+  const stats: FigureStatData[] = [];
+  if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
+    const low = facility.it_load_low_mw;
+    const high = facility.it_load_high_mw;
+    stats.push({
+      label: "IT load",
+      value:
+        low != null && high != null
+          ? `${round(low)}–${round(high)}`
+          : String(round(facility.it_load_mw ?? low ?? 0)),
+      unit: "MW",
+      evidence: "inference",
+      basis: "modeled",
+      sub: grounded
+        ? "bracket grounded by an instrument on the record"
+        : "screening bracket — no instrument grounds it yet",
+      // Keyed on `grounded`, the same predicate as `sub` above — see the Python peer in
+      // `watermark.site.impact_study._compose_project`. Keying this on the air permit ALONE
+      // collapsed the four `ItLoadGrounding` grades to a binary and reported a filed disclosure
+      // as a screening estimate (Findlay's SEC Form S-1 take-or-pay load, #1265).
+      source: facility.air_permit_citation
+        ? "air permit (committed)"
+        : grounded
+          ? "filed disclosure"
+          : "screening estimate",
+    });
+  }
+  stats.push({
+    label: "Cooling",
+    value: facility.cooling_model === "unknown" ? "not disclosed" : facility.cooling_model.replace(/_/g, " "),
+    evidence:
+      facility.cooling_model === "unknown"
+        ? "open"
+        : facility.cooling_model_source === "document" || facility.cooling_model_source === "connector"
+          ? "verified"
+          : "inference",
+    sub:
+      facility.cooling_model_source === "reference"
+        ? "an operator claim — a claim is not an instrument"
+        : undefined,
+  });
+  return stats;
+}
+
+/**
  * The per-chapter composers — each a thin read over the existing builders/feeds, producing
  * only headline stats + probe-level gaps + must-render caveats. Bespoke chapter sections
  * (landing in later PRs) render the full screens; the future `impact-study` feed replaces
@@ -1025,49 +1757,7 @@ function pvStat(
 const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) => Composition> = {
   project(slug, facility) {
     if (!facility) return EMPTY_COMPOSITION;
-    const stats: FigureStatData[] = [];
-    if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
-      const low = facility.it_load_low_mw;
-      const high = facility.it_load_high_mw;
-      const grounded = facilityState(slug) === "live";
-      stats.push({
-        label: "IT load",
-        value:
-          low != null && high != null
-            ? `${round(low)}–${round(high)}`
-            : String(round(facility.it_load_mw ?? low ?? 0)),
-        unit: "MW",
-        evidence: "inference",
-        basis: "modeled",
-        sub: grounded
-          ? "bracket grounded by an instrument on the record"
-          : "screening bracket — no instrument grounds it yet",
-        // Keyed on `grounded`, the same predicate as `sub` above — see the Python peer in
-        // `watermark.site.impact_study._compose_project`. Keying this on the air permit ALONE
-        // collapsed the four `ItLoadGrounding` grades to a binary and reported a filed disclosure
-        // as a screening estimate (Findlay's SEC Form S-1 take-or-pay load, #1265).
-        source: facility.air_permit_citation
-          ? "air permit (committed)"
-          : grounded
-            ? "filed disclosure"
-            : "screening estimate",
-      });
-    }
-    stats.push({
-      label: "Cooling",
-      value:
-        facility.cooling_model === "unknown" ? "not disclosed" : facility.cooling_model.replace(/_/g, " "),
-      evidence:
-        facility.cooling_model === "unknown"
-          ? "open"
-          : facility.cooling_model_source === "document" || facility.cooling_model_source === "connector"
-            ? "verified"
-            : "inference",
-      sub:
-        facility.cooling_model_source === "reference"
-          ? "an operator claim — a claim is not an instrument"
-          : undefined,
-    });
+    const stats = projectStats(facility, facilityState(slug) === "live");
     const caveats: string[] = [];
     if (facility.status === "investigation") {
       caveats.push(
@@ -1097,7 +1787,7 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
         });
         if (s) stats.push(s);
       }
-      const floor = pvStat("Receiving low flow (7Q10)", worst.receiving_7q10, "verified", {
+      const floor = pvStat("Drought low flow (7Q10)", worst.receiving_7q10, "verified", {
         basis: "grounded",
         sub: worst.receiving_water_name ?? undefined,
       });
@@ -1151,6 +1841,19 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     };
   },
 
+  stormwater(slug) {
+    // Reference-register context, so a caveat and never a stat (the FigureStat contract admits no
+    // `reference` tag). Absent ⇒ the chapter is exactly what it was before the finding existed.
+    if (feedRows(slug, "campus-floodzone") === 0) return EMPTY_COMPOSITION;
+    const caveats = [floodzoneCaveat(loadFeed<CampusFloodzoneFeed>("campus-floodzone", slug))];
+    if (feedRows(slug, "reach-network") === 0) {
+      caveats.push(
+        "Only the floodplain overlay of the campus parcels is on the record here — the runoff screen renders the day the site's grading and drainage plan is produced.",
+      );
+    }
+    return { stats: [], gaps: [], caveats };
+  },
+
   heat(slug) {
     const model = buildThermal(slug);
     if (!model) return EMPTY_COMPOSITION;
@@ -1169,7 +1872,9 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     if (model.capacityMw != null) {
       stats.push({
         label: "Reach thermal capacity",
-        value: String(round(model.capacityMw, 1)),
+        // Sub-1 MW takes two significant figures (#2376) — the `_stat_decimals` peer in
+        // impact_study.py; one decimal rendered Van Wert's 0.03 MW as "0".
+        value: String(round(model.capacityMw, statDecimals(model.capacityMw))),
         unit: "MW",
         evidence: "inference",
         basis: "modeled",
@@ -1208,9 +1913,11 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
   power(slug, facility) {
     const backdrop = buildGridBackdrop(slug);
     if (!backdrop) return EMPTY_COMPOSITION;
+    // A county-benchmark utility is a denominator, not the campus's supplier
+    // (`SiteProfile.serving_utility_is_county_benchmark`): both stats say so (`impact_study.py`).
     const stats: FigureStatData[] = [
       {
-        label: "Serving utility",
+        label: backdrop.countyBenchmark ? "County-benchmark utility" : "Serving utility",
         value: backdrop.utilityName,
         evidence: "verified",
         basis: "grounded",
@@ -1220,11 +1927,13 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     const utilityShare = backdrop.denominators.find((d) => d.key === "utility")?.sharePct;
     if (backdrop.campus && utilityShare != null) {
       stats.push({
-        label: "Campus share of utility load",
+        label: backdrop.countyBenchmark
+          ? "Campus share of county-benchmark utility load"
+          : "Campus share of utility load",
         value: `${utilityShare.toFixed(2)}%`,
         evidence: "inference",
         basis: "modeled",
-        sub: `~${round(backdrop.campus.loadMw)} MW disclosed campus draw`,
+        sub: `~${round(backdrop.campus.loadMw)} MW modeled campus draw`,
       });
     }
     const gaps: StudyGapFinding[] = [];
@@ -1245,10 +1954,20 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
     const caveats: string[] = [];
     if (facility?.disclosed_investment_usd != null) {
       const disclosed = `Disclosed investment: $${(facility.disclosed_investment_usd / 1e9).toFixed(1)}B`;
+      // Same gate as the derive: the caveat one line below the verdict must not claim the
+      // agreement the verdict just said is missing.
+      const standing = fiscalStanding(slug);
       caveats.push(
-        recordGroupRows(slug, FISCAL_GROUPS) > 0
-          ? `${disclosed} — the operator's own figure, carried into the incentive instruments as a recital. Those instruments ARE on the record; what is not is the accounting that would price what the trade cost the taxing bodies.`
-          : `${disclosed} — the operator's own announcement, not an instrument; the abatement agreement that would price the trade is not on the record.`,
+        siteFiscalVerdict(slug).status === "data"
+          ? // The accounting clauses below would deny the filed figure the verdict just stated.
+            `${disclosed} — the operator's own figure, separate from the tax paid and tax forgone filed with the State.`
+          : standing === "executed"
+            ? // No claim that the instruments RECITE this figure: a per-instrument fact this gate
+              // cannot see (Troy-Piqua's register says none of its seven instruments carries it).
+              `${disclosed} — the operator's own figure. The incentive instruments ARE on the record; what is not is the accounting that would price what the trade cost the taxing bodies.`
+            : standing === "authorized"
+              ? `${disclosed} — the operator's own figure. The acts that authorize the incentives are on the record; the executed agreement that would fix the trade's terms is not, and neither is the accounting that would price it.`
+              : `${disclosed} — the operator's own announcement, not an instrument; the abatement agreement that would price the trade is not on the record.`,
       );
     }
     return { stats: [], gaps: [], caveats };
@@ -1406,6 +2125,16 @@ export interface StudyTocChapter {
   status: ChapterStatus;
   reasons: string[];
   href: string;
+  /** The local assessments this chapter hosts at this site (usually none). */
+  modules: StudyTocModule[];
+}
+
+export interface StudyTocModule {
+  id: string;
+  title: string;
+  status: StudyModuleModel["status"];
+  reasons: string[];
+  href: string;
 }
 
 export interface StudyTocPart {
@@ -1414,15 +2143,171 @@ export interface StudyTocPart {
 }
 
 /** The whole study's table of contents for a site — parts, chapters, verdicts, hrefs. The
- *  cover's verdict strip and the annex rollup read this (never raw feeds). */
+ *  cover's verdict strip and the annex rollup read this (never raw feeds).
+ *
+ *  Verdicts come from `studyChapterModel` — the SAME read a chapter page makes (the shipped
+ *  `impact-study` row, the composer only as fallback) — so the cover and the chapter it links
+ *  to are one fact read once, not two derivations a parity test holds together. */
 export function studyToc(slug: string, facilityKey?: string): StudyTocPart[] {
   return STUDY_PARTS.map((part) => ({
     part,
     chapters: STUDY_CHAPTERS.filter((c) => c.part === part.id).map((def) => {
-      const { status, reasons } = chapterAvailability(def, slug, facilityKey);
-      return { def, num: chapterNumber(def.id), status, reasons, href: studyHref(slug, def.id) };
+      const { status, statusReasons } = studyChapterModel(def.id, slug, facilityKey);
+      return {
+        def,
+        num: chapterNumber(def.id),
+        status,
+        reasons: statusReasons,
+        href: studyHref(slug, def.id),
+        modules: studyModules(slug, def.id, facilityKey).map((m) => ({
+          id: m.id,
+          title: m.title,
+          status: m.status,
+          reasons: m.statusReasons,
+          href: `${studyHref(slug, def.id)}#${studyModuleAnchor(m.id)}`,
+        })),
+      };
     }),
   }));
+}
+
+/** One sentence of the cover's fallback summary: a verdict, its lead-in, and the chapters under it. */
+export interface StudyCoverLine {
+  status: ChapterStatus;
+  /** Bold lead-in ("On the record"). */
+  lead: string;
+  /** What the verdict means for the reader, written for a list of chapters to follow. */
+  text: string;
+  chapters: StudyTocChapter[];
+}
+
+const COVER_LINE_COPY: Record<ChapterStatus, (n: number) => { lead: string; text: string }> = {
+  data: (n) => ({
+    lead: "On the record",
+    text: `${n} ${n === 1 ? "chapter stands" : "chapters stand"} on the public record as it is:`,
+  }),
+  partial: (n) => ({
+    lead: "In part",
+    text: `${n} ${n === 1 ? "chapter is" : "chapters are"} answered only in part, and each says which part:`,
+  }),
+  gap: (n) => ({
+    lead: "Open",
+    text: `${n} ${n === 1 ? "chapter is" : "chapters are"} held open by a record that has not been produced, and each names that record:`,
+  }),
+  na: (n) => ({
+    lead: "Watching",
+    text: `${n} ${n === 1 ? "chapter waits" : "chapters wait"} on a disclosed project and will be computed the day one is on the record:`,
+  }),
+};
+
+/**
+ * The cover's FALLBACK summary, for a site whose abstract (`_cover.mdx`) nobody has written.
+ *
+ * It is assembled, not authored: one line per verdict the study actually uses, each listing
+ * its chapters in reading order. It restates the verdicts `studyToc` already carries and adds
+ * no claim of its own, so it can never say more than the chapters do. An authored abstract
+ * always wins; the cover renders this only in its absence.
+ */
+export function studyCoverSummary(toc: readonly StudyTocPart[]): StudyCoverLine[] {
+  const all = toc.flatMap((p) => p.chapters);
+  return (["data", "partial", "gap", "na"] as const)
+    .map((status) => ({ status, chapters: all.filter((ch) => ch.status === status) }))
+    .filter((g) => g.chapters.length > 0)
+    .map((g) => ({ ...g, ...COVER_LINE_COPY[g.status](g.chapters.length) }));
+}
+
+/** The cover's line on local assessments: what it says, and the modules it lists. */
+export interface StudyCoverLocalLine {
+  lead: string;
+  text: string;
+  modules: StudyTocModule[];
+}
+
+/**
+ * The cover's one line on the site's local assessments, or `null` where it carries none.
+ *
+ * Like `studyCoverSummary` it is assembled from `studyToc` and restates what the chapters
+ * already show. Unlike it, it renders beside an authored abstract too: an abstract is written
+ * once and does not know which local assessments the record has since triggered. A site with
+ * none gets no line at all, never a "none apply here".
+ */
+export function studyCoverLocalLine(toc: readonly StudyTocPart[]): StudyCoverLocalLine | null {
+  const modules = toc.flatMap((p) => p.chapters.flatMap((ch) => ch.modules));
+  if (modules.length === 0) return null;
+  const n = modules.length;
+  return {
+    lead: "Local to this site",
+    text: `${n} ${n === 1 ? "assessment applies" : "assessments apply"} here because a cited record puts ${n === 1 ? "its" : "their"} subject at this site:`,
+    modules,
+  };
+}
+
+/** What a not-yet-promoted site's landing page can show of its study: the shipped verdicts. */
+export interface StudyPreview {
+  toc: StudyTocPart[];
+  summary: { data: number; partial: number; gap: number; na: number; total: number };
+  /** Whether a project is on the record here — the preview's framing turns on it, as the cover's does. */
+  hasFacility: boolean;
+  /**
+   * The facility on the record when it is not one the study takes (a paper mill, #2418), else
+   * `null`. `hasFacility` is false for it, and "no project on record" would be false too, so
+   * the landing page names it.
+   */
+  otherFacility: { name: string; label: string } | null;
+}
+
+/**
+ * The study's verdicts for a site whose chapter pages are NOT built — or `null` when there is
+ * nothing shipped to show.
+ *
+ * A non-selectable site publishes only its landing page, but its bundle (where one is exported)
+ * already carries the `impact-study` rows. This reads those rows and nothing else. Two limits,
+ * both deliberate:
+ *
+ * - **No bundle, or no `impact-study` feed ⇒ `null`**, through the same `manifestOrNull` seam the
+ *   cross-site directory uses. A build that did not export this site says nothing about its
+ *   study rather than guessing.
+ * - **Shipped rows only — never the TS composer.** `studyToc` falls back to composing a verdict
+ *   from raw feeds; on a selectable site the parity gate holds that fallback to the shipped row.
+ *   No such gate covers a preview, so a chapter with no shipped row voids the whole preview
+ *   instead of being filled in.
+ *
+ * The reasons are projected to reader wording here, since no chapter page will do it later.
+ */
+export function studyPreview(slug: string): StudyPreview | null {
+  const manifest = manifestOrNull(slug);
+  if (!manifest?.feeds.some((f) => f.name === IMPACT_STUDY_FEED)) return null;
+  const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
+  const facility = resolveStudyFacility(slug);
+  const key = facility?.key ?? null;
+  const summary = { data: 0, partial: 0, gap: 0, na: 0, total: STUDY_CHAPTERS.length };
+  const toc: StudyTocPart[] = [];
+  for (const part of STUDY_PARTS) {
+    const chapters: StudyTocChapter[] = [];
+    for (const def of STUDY_CHAPTERS.filter((c) => c.part === part.id)) {
+      const row = rows.find((r) => r.chapter === def.id && r.facility_key === key);
+      if (!row) return null;
+      summary[row.model.status] += 1;
+      chapters.push({
+        def,
+        num: chapterNumber(def.id),
+        status: row.model.status,
+        reasons: row.model.statusReasons.map((r) => readerText(r)),
+        href: studyHref(slug, def.id),
+        // A preview lists chapter verdicts only: the chapter pages a module would anchor
+        // into are not built for a site that is not selectable.
+        modules: [],
+      });
+    }
+    toc.push({ part, chapters });
+  }
+  const other = otherKindPrimary(studyFacilityRows(slug));
+  return {
+    toc,
+    summary,
+    hasFacility: facility !== null,
+    otherFacility: other ? { name: other.name, label: facilityKindLabel(facilityKind(other)) } : null,
+  };
 }
 
 /** The verdict rollup for home cards: "N on the record · n partial · n gaps named". */
@@ -1432,7 +2317,7 @@ export function studyStatusSummary(
 ): { data: number; partial: number; gap: number; na: number; total: number } {
   const out = { data: 0, partial: 0, gap: 0, na: 0, total: STUDY_CHAPTERS.length };
   for (const def of STUDY_CHAPTERS) {
-    out[chapterAvailability(def, slug, facilityKey).status] += 1;
+    out[studyChapterModel(def.id, slug, facilityKey).status] += 1;
   }
   return out;
 }

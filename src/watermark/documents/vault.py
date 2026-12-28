@@ -54,6 +54,7 @@ See `docs/artifact-vault.md` for the decisions behind all of the above.
 
 from __future__ import annotations
 
+import functools
 import hashlib
 import os
 import shutil
@@ -69,6 +70,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict
 
 from watermark.logging import get_logger
+from watermark.yamlio import safe_load
 
 if TYPE_CHECKING:
     from watermark.config import Settings
@@ -374,10 +376,26 @@ def manifest_path(data_dir: Path, collection: str) -> Path:
 
 
 def load_manifest(data_dir: Path, collection: str) -> VaultManifest | None:
+    """The committed manifest for ``collection``, or ``None`` when it has none.
+
+    Memoized per process on the file's identity ``(path, mtime_ns, size)``: one export walks the
+    whole record several times over (190 loads of ~20 manifests on a Lima export), and a manifest
+    rewritten in between is a different key, so an edit is never served stale. Callers get a
+    shared instance and must treat it as read-only — every one of them does; :func:`write_manifests`
+    compares it and writes a fresh model, never this one.
+    """
     path = manifest_path(data_dir, collection)
-    if not path.is_file():
+    try:
+        stat = path.stat()
+    except OSError:
         return None
-    return VaultManifest.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return _load_manifest_cached(path, stat.st_mtime_ns, stat.st_size)
+
+
+@functools.lru_cache(maxsize=256)
+def _load_manifest_cached(path: Path, mtime_ns: int, size: int) -> VaultManifest:
+    # ``mtime_ns`` / ``size`` are the cache key, not inputs: they make a rewritten file a miss.
+    return VaultManifest.model_validate(safe_load(path.read_text(encoding="utf-8")))
 
 
 def _artifact(
@@ -423,6 +441,20 @@ class UnaddressableError(RuntimeError):
     """
 
 
+def witness_rels(data_dir: Path, repo_root: Path) -> list[str]:
+    """Every rel any of the three witnesses names: Git-LFS, the filesystem, the committed record.
+
+    The inventory :func:`build` records when no ``rels`` are given, and the one a narrowed run
+    (``manifest --collection``) must filter rather than re-derive. That narrowing once read
+    Git-LFS alone, so after #2147 it refused every newly ingested collection as having "no
+    tracked file" while the full run recorded it fine — two enumerations of one inventory drift.
+    """
+    recorded = {a.rel for _, a in _iter_committed(data_dir)}
+    return sorted(
+        set(tracked_rels(repo_root, data_dir.name)) | set(present_rels(data_dir)) | recorded
+    )
+
+
 def build(
     data_dir: Path, repo_root: Path, *, rels: Iterable[str] | None = None
 ) -> list[VaultManifest]:
@@ -445,14 +477,7 @@ def build(
     # `--check` would report it `unrecorded` forever. The whole point of the migration is that
     # ingest stops hitting a wall; a recorder that cannot record would have replaced one wall
     # with another.
-    if rels is not None:
-        wanted = sorted(rels)
-    else:
-        wanted = sorted(
-            set(tracked_rels(repo_root, data_dir.name))
-            | set(present_rels(data_dir))
-            | set(recorded)
-        )
+    wanted = sorted(rels) if rels is not None else witness_rels(data_dir, repo_root)
 
     by_collection: dict[str, list[VaultArtifact]] = {}
     unaddressable: list[str] = []
@@ -659,8 +684,9 @@ def hydrate(
             # ⚠️ A pointer hash-MATCHES the record, because an oid is the content's sha256 — which
             # is what makes the manifest derivable without the bytes, and what would make a naive
             # "does it match?" check read an unmaterialized stub as satisfied. It is not: nothing
-            # can read it. Named separately so `--check` keeps the guard `bundle-freshness.yml`
-            # has today, where a pointer parsed as data yields zero rows rather than an error.
+            # can read it. Named separately so `--check` keeps the guard the (since retired)
+            # `bundle-freshness.yml` sweep had, where a pointer parsed as data yields zero rows
+            # rather than an error.
             #
             # But *hash-matches* is the premise, and it has to be checked rather than assumed. A
             # pointer naming some OTHER digest is a divergence between two committed records —

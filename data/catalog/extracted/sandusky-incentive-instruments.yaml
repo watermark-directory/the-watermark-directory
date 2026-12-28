@@ -1,0 +1,42 @@
+id: sandusky-incentive-instruments
+title: Sandusky · Perkins Twp — Aligned NEO-01 incentive instruments (the register)
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    A register over the three Perkins Township resolutions this corpus already holds (Res.
+    2023-184, 2023-214, 2025-37) and three sources fetched 2026-12-23: the Ohio Tax Credit
+    Authority minutes of 2023-09-25 from the Ohio DAM (data/documents/odd/tca/README.md), the
+    Perkins Township special-session minutes of 2025-03-19
+    (data/documents/sandusky/perkins-township/filename-map.yaml), and the Erie County Auditor's
+    county TIF listing for tax year 2024 payable 2025
+    (data/documents/sandusky/auditor/filename-map.yaml). All are born-digital and were read from
+    their text layers.
+license: Public record (Ohio township trustees' minutes; state authority minutes; county auditor publication)
+access_tier: public
+site_scope: site:sandusky
+storage:
+- relpath: extracted/sandusky/incentive-instruments.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- incentive-package
+- tax-increment-financing
+- development-agreement
+- tax-incentive-review-council
+- state-tax-exemption
+- aligned-data-centers
+- perkins-township
+- erie-county
+- sandusky
+notes: >-
+  The per-site register the impact study's fiscal chapter reads. Every instrument is held as
+  the act that approved it and none as the agreement: the township development and TIF
+  agreements, and the State's 75% / 15-year exemption (2023-09-25, 5-0), whose minutes name
+  neither the tax nor an investment figure. The county TIF listing does not carry the project,
+  which is consistent with a township TIF. Regenerate by re-reading the cited sources; nothing
+  here is machine-derived.

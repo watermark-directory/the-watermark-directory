@@ -13,7 +13,7 @@
 > wants — is it too much — stays `[open]`, and the page is built to say so.
 
 The plainest way to say what this report is: the campus does not discharge into a
-clean river. At design low flow the Ottawa River leaving Lima is **98% treated
+clean river. At design low flow the Ottawa River leaving Lima is **97% treated
 effluent** `[verified]`, and the corridor it runs through already carries the county's
 heaviest industrial toxic load. The campus adds to that loop — a process discharge and
 a stormwater outfall — at two of its weakest points. None of that, by itself, is a
@@ -36,16 +36,17 @@ Routing the cited headwater low flows and the documented discharges through the
 confluence network, the loop's streams carry, in total, only **1.01 cfs** of _natural_
 low flow (Ottawa 0.2 + Dug Run 0.78 + Pike Run 0.03) `[verified: document]`. The three
 small county wastewater plants alone add **8.82 cfs** of treated effluent — **8.7×** the
-streams' entire natural low flow, _with no data center in the picture_. Add the campus's
-own documented **3.87 cfs** FM-2 process discharge (routed through Lima's sewer and WWTP)
-and those county-plus-campus discharges alone already put the Ottawa leaving Lima at
-**93% treated effluent**. But the largest discharge on the reach is the one the corpus
+streams' entire natural low flow, _with no data center in the picture_. But the largest
+discharge on the reach is the one the corpus
 long lacked: the **City of Lima WWTP** itself — the major municipal plant — runs a
 **28.62 cfs** design discharge (18.5 MGD; OEPA NPDES 2PE00000 / OH0026069, outfall to the
 Ottawa at River Mile 37.6; obtained as a public record, `#1536`). Counting it, the full
-routed balance reaches **98% treated effluent** `[verified: docs/HYDROLOGY.md §1]` —
-closing the gap the earlier _conservative floor_ left open, since the municipal plant's
-own design flow is now in the corpus.
+routed balance reaches **97% treated effluent** `[verified: docs/HYDROLOGY.md §1]` — with
+no campus discharge counted at all. (An earlier version of this page counted a **3.87 cfs**
+campus "FM-2" discharge to the City's sewer. The County has procured that 16-inch
+forcemain, but no approved plan draws it, nothing authorizes discharge through it, and the
+2.5 MGD behind the figure is the County pump station's total capacity, not a flow down that
+pipe. The model now holds it out `[open]`.)
 
 The seasonal floor is worse than an average suggests. The Ottawa's **1Q10 is 0 cfs** —
 the mainstem literally dries, in **21% of years** on the public USGS record
@@ -92,9 +93,13 @@ the same record shows is near-undiluted at low flow.
 The campus is not outside this corridor; it enters the loop at two points, and both are
 documented.
 
-The first is the **FM-2 process discharge** — the 3.87 cfs already counted above, routed
-through Lima's sewer and the municipal WWTP to the Ottawa. That is the discharge that
-takes the leaving river to 93% effluent.
+The first is its **process wastewater**. The one discharge authorization on record — the
+County Sanitary Engineer's — sends the campus's non-domestic wastewater to the County's
+**American-Bath** plant `[verified]`, which discharges to Pike Run and is already counted
+above at its permitted design flow. How much the campus adds to that plant's flow is not
+on the record. The County has also procured a 16-inch forcemain ("FM-2") to the City of
+Lima's sewer, but no approved plan draws it and nothing authorizes discharge through it, so
+whether any campus flow reaches the City plant is `[open]`.
 
 The second is quieter and lands worse. The campus's **stormwater** leaves the site by a
 constructed **BOSC Storm Outfall** that discharges to **Pike Run**
@@ -128,7 +133,7 @@ assimilative capacity exactly when the river is lowest.
 
 ## where this stops
 
-Set it all down together: a river that is 93% effluent at low flow, three of the
+Set it all down together: a river that is 97% effluent at low flow, three of the
 county's largest toxic dischargers on the same near-dry reach, a campus that adds a
 process discharge and routes its stormwater onto the most starved tributary, and a
 phosphorus budget that runs to Lake Erie. The reader will want the next sentence to be a
@@ -160,7 +165,7 @@ been taken, or not been produced.
 
 ## sources
 
-- The 93% effluent finding, the routed mass balance, the per-stream low-flow screen, the
+- The 97% effluent finding, the routed mass balance, the per-stream low-flow screen, the
   RSEI corridor table, and the Maumee TMDL phosphorus caps — [HYDROLOGY.md](HYDROLOGY.md)
   §1–§2 (`watermark.hydrology`, generated; figures tagged `[verified]`/`[inference]` at source)
 - The cited `7Q10` / `1Q10` / `30Q10` and their Ohio EPA fact-sheet provenance —

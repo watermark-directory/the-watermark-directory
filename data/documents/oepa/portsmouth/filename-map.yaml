@@ -12,3 +12,94 @@ documents:
   fetched_at: '2026-08-21T05:48:58.917572+00:00'
   status: skipped_existing
   note: null
+# ── Ohio EPA eDocument portal pulls for the basin screen (#2256 item 3) ───────────────────────
+# Fetched 2026-12-21 from the public eDocument portal by docid; as-received bytes, named
+# `edoc-<docid>.pdf` by the fetch module's convention. Each was searched for a stated 7Q10 /
+# critical flow; every figure cited from them was read from a page IMAGE, never the OCR layer.
+- filename: edoc-2171159.pdf
+  canonical_name: >-
+    Ohio EPA NPDES Permit Program FACT SHEET, Sciotoville WWTP (City of Portsmouth), permit
+    0PC00018, Public Notice No. 167723 — the renewal fact sheet for the current permit. 6 pp.
+  content_verified_date: '2022-12-20'   # "Public Notice Date: December 20, 2022" on p.1 (page image)
+  permit_id: 0PC00018
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2171159
+  edoc_docid: 2171159
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: NPDES
+  edoc_published: '2023-01-25'
+  sha256: 5dc060af4a2c2cd6551e3a05e5da5766364598afb0a10410f863ef11b67c245a
+  bytes: 848157
+  content_type: application/pdf
+  fetched_at: '2026-12-21'
+  status: downloaded
+  evidence: >-
+    Read end to end from the six page images. Receiving water Ohio River; Attachment II (p.5)
+    gives final limits for outfall 0PC00018-001 on a design flow of 0.600 MGD; p.3 gives average
+    monthly flow 413,000 GPD. NO design low flow, 7Q10, critical flow or dilution ratio is stated
+    on any page — the verified negative the #886 derived path requires.
+- filename: edoc-3779422.pdf
+  canonical_name: >-
+    Ohio EPA NPDES permit backfile, West Portsmouth WWTP (Scioto County Commissioners), permit
+    0PH00010 — multi-issuance compilation (portal "BACKFILE"). 628 pp.
+  content_verified_date: null   # a compilation spanning several issuances; cite by page and issuance
+  permit_id: 0PH00010
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3779422
+  edoc_docid: 3779422
+  edoc_doc_type: Permit - Long Term
+  edoc_program: NPDES
+  edoc_published: '2020-03-12'
+  sha256: 9f4a59ae78e5a4e7691400038575144dded77c9112cd1d8ac586a424a7242566
+  bytes: 232491476
+  content_type: application/pdf
+  fetched_at: '2026-12-21'
+  status: downloaded
+  evidence: >-
+    0-based page 384: Ohio EPA "Facility Report" for 0PH00010*ED / OH0076309, outfall 001 (lat
+    38°44'55", long 83°2'1"), receiving water Hygean Run, "Critical flow: Q 7,10 0.0 cfs" —
+    part of the *ED issuance package (pp.366-388; public notice OEPA-01-02-013 dated
+    February 6, 2001, p.366). Corroborated by the permit worksheets for the *CX issuance
+    (p.478, "Critical Flow 0.0 CFS", Hygean Run) and the *B issuance (p.540, same). All read
+    from page images.
+- filename: edoc-3520343.pdf
+  canonical_name: >-
+    Ohio EPA NPDES permit backfile, Sciotoville WWTP, permit 0PC00018 — multi-issuance
+    compilation (portal "BACKFILE"). 467 pp.
+  content_verified_date: null   # a compilation spanning several issuances
+  permit_id: 0PC00018
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3520343
+  edoc_docid: 3520343
+  edoc_doc_type: Permit - Long Term
+  edoc_program: NPDES
+  edoc_published: '2017-12-15'
+  sha256: d36223ca5466689b7c624b97c71e2895d93a52e61d9b094fda542e1112e1a185
+  bytes: 67255427
+  content_type: application/pdf
+  fetched_at: '2026-12-21'
+  status: downloaded
+  evidence: >-
+    Superseded permit worksheets state an Ohio River "Critical Flow" — NOT labelled 7Q10, and
+    not consistent across issuances: 9500 cfs on the 0PC00018*DX worksheet (0-based p.348),
+    6600 cfs on the *CX worksheet (p.407), "9900 MGD; 6600 cfs" on an undated briefing memo
+    (p.459). Read from page images. Recorded, not bound: the governing (2022) fact sheet,
+    edoc-2171159.pdf, states none.
+- filename: edoc-3520297.pdf
+  canonical_name: >-
+    Ohio EPA NPDES permit backfile, Coal Grove WWTP, permit 0PB00060 — multi-issuance
+    compilation (portal "BACKFILE"). 562 pp.
+  content_verified_date: null   # a compilation spanning several issuances
+  permit_id: 0PB00060
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3520297
+  edoc_docid: 3520297
+  edoc_doc_type: Permit - Long Term
+  edoc_program: NPDES
+  edoc_published: '2019-12-11'
+  sha256: de14643f42d309df9344c50a93274557b426c3f70e1706c4d235d70f7b2a13e8
+  bytes: 77451967
+  content_type: application/pdf
+  fetched_at: '2026-12-21'
+  status: downloaded
+  evidence: >-
+    Superseded permit worksheets state an Ohio River "Critical Flow" of 6400 MGD — NOT
+    labelled 7Q10 — on the 0PB00060*EX worksheet (0-based p.406, "(previous briefing memo)"),
+    the *CD worksheet (p.492) and a briefing memo (p.533). Read from page images. Recorded,
+    not bound: no current Coal Grove fact sheet was found on the portal or the DAM.

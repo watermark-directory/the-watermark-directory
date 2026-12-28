@@ -29,6 +29,7 @@ County stormwater permit (SW1225), and the Allen SWCD ESC inspection series.
 | **2025-12-08** | disturbance | **First ESC inspection #177506 — clearing/grubbing + mass grading underway; NPDES = TBD** | ASWCD pp10-12 |
 | 2025-12-09 | wetland-401 | **Level-2** wetland application received (DSW401252260W) — *day after clearing* | `permits/3949585` |
 | 2025-12-23 | wetland-401 | Ohio EPA declares the Level-2 application **INCOMPLETE** | `permits/3949585` |
+| **2026-02-18** | wetland-401 | **The applicant withdraws** the Level-2 application (not granted, not denied) | `permits/bosc-401-certifications` |
 | 2026-02-18 | disturbance | ESC #183948 — NPDES = TBD | ASWCD pp1-3 |
 | 2026-03-18 | disturbance | ESC #186808 — dewatering ×2, mud tracking; NPDES = TBD | ASWCD pp4-6 |
 | 2026-06-05 | disturbance | ESC #194263 — farm-tile + creek-west sediment; NPDES = TBD | ASWCD pp7-9 |
@@ -64,7 +65,20 @@ application (DSW401252260W) was received **2025-12-09 — the day after** the fi
 records clearing underway, and Ohio EPA found it **incomplete** on 2025-12-23 (no practicable
 on-site alternatives analysis "for the entire site" — a ~358-ac delineation). A wetland-fill
 authorization covering the broader site was thus still pending/incomplete as disturbance
-proceeded. The corpus does not show its later disposition.
+proceeded.
+
+> **Disposition resolved (record fetched 2026-09-05, #2160): withdrawn.** On **2026-02-18** the
+> applicant's engineer, EMH&T, wrote to Ohio EPA that "Bistrozzi LLC wishes to withdraw the Level 2
+> Isolated Wetland Permit application for Project Bosc" (eDoc 4011312 —
+> [`permits/bosc-401-certifications`](../../permits/bosc-401-certifications.epa.yaml)). Withdrawn
+> is **not denied and not approved**: Ohio EPA neither granted nor refused the certification, so no
+> Level-2 authorization ever issued on this record. **Closes #155.**
+>
+> Still open: whether **Wetland A** (1.86 ac, the feature the application was filed over) was
+> disturbed. The applicant states the high-voltage corridor "could be revised so as to fully avoid
+> impacts to Wetland A"; that is the applicant's own statement. No route drawing or AEP record in
+> the corpus corroborates it, and this reconstruction has not tested it against the ESC inspection
+> series. No Ohio EPA acknowledgement of the withdrawal is held.
 
 **3. A separate SWP3 documents the corridor's CGP coverage — for the outfall, not the campus.**
 The **BOSC Storm Outfall** (the project's storm-discharge channel, which carries the site's storm
@@ -91,7 +105,7 @@ the same corridor's CGP coverage is documented for the outfall.
 ## Gaps to close
 
 - ~~The **campus NPDES CGP coverage record**~~ — **closed 2026-06-16**: acquired as facility `2GC08468` (Turner's `*AG` effective 2025-11-10; Igel co-permittee `*BG` 2025-11-12; modified to 309.2 ac 2026-06-10) — [`permits/lma1a-npdes-cgp-coverage`](../../permits/lma1a-npdes-cgp-coverage.epa.yaml). Coverage preceded the 2025-12-08 disturbance by ~4 weeks (closes #143/#154).
-- The **disposition of DSW401252260W** after the 2025-12-23 incompleteness letter.
+- ~~The **disposition of DSW401252260W** after the 2025-12-23 incompleteness letter~~ — **closed** (record fetched 2026-09-05, #2160): withdrawn by the applicant on 2026-02-18, neither granted nor denied — [`permits/bosc-401-certifications`](../../permits/bosc-401-certifications.epa.yaml) (closes #155). Residual: no Ohio EPA acknowledgement is held, and nothing corroborates the revised high-voltage alignment given as the reason.
 - The **exact start date** of earth disturbance (records establish "underway by 2025-12-08").
 - ~~The **outfall SWP3 Appendix A**~~ — **closed 2026-06-16**: acquired as eDoc [`4091289`](../../../documents/plans/4091289.pdf); outfall Facility Permit Number `2GC08747*AG`, effective 2026-04-22 under OHC000006.
 
@@ -100,6 +114,7 @@ the same corridor's CGP coverage is documented for the outfall.
 - [`../../recorder/202606250006699.notice.yaml`](../../recorder/202606250006699.notice.yaml) — Notice of Commencement; item 7's 2025-05-15 contract-execution date, the earliest documented contractual commitment on the record
 - [`bosc-prr-production-2026-06-12-aswcd.response-index.yaml`](bosc-prr-production-2026-06-12-aswcd.response-index.yaml) · [`.analysis.md`](bosc-prr-production-2026-06-12-aswcd.analysis.md) — the ASWCD production (ESC + SW1225)
 - [`../../permits/3788677.epa.yaml`](../../permits/3788677.epa.yaml) · [`/3796349`](../../permits/3796349.epa.yaml) · [`/3949585`](../../permits/3949585.epa.yaml) — the three 401 records
+- [`../../permits/bosc-401-certifications.epa.yaml`](../../permits/bosc-401-certifications.epa.yaml) — the Level-2 **withdrawal** (eDoc 4011312, 2026-02-18) and the delineation sheet
 - [`../../plans/bosc-site-footprint.yaml`](../../plans/bosc-site-footprint.yaml) — the 195/115-ac disturbance footprint (#149)
 - [`../../plans/4091286.engineering.yaml`](../../plans/4091286.engineering.yaml) — SWP3 for the Beery/Cole roundabout + **BOSC Storm Outfall** (Igel/WSP) → Pike Run; `record.npdes_coverage` carries the outfall's `2GC08747*AG`
 - [`../../../documents/plans/4091289.pdf`](../../../documents/plans/4091289.pdf) — Ohio EPA **CGP Approval Letter** (eDoc 4091289) — the outfall's Facility Permit Number + effective date

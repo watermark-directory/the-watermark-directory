@@ -1,0 +1,125 @@
+doc_id: 200100032968-2d745620
+source_path: data/documents/recorder/youngstown/200100032968/p1_00.png
+kind: deed
+source_files:
+- data/documents/recorder/youngstown/200100032968/p1_00.png
+- data/documents/recorder/youngstown/200100032968/p1_10.png
+- data/documents/recorder/youngstown/200100032968/p1_01.png
+- data/documents/recorder/youngstown/200100032968/p1_11.png
+- data/documents/recorder/youngstown/200100032968/p2_00.png
+- data/documents/recorder/youngstown/200100032968/p2_10.png
+- data/documents/recorder/youngstown/200100032968/p2_01.png
+- data/documents/recorder/youngstown/200100032968/p2_11.png
+- data/documents/recorder/youngstown/200100032968/p3_00.png
+- data/documents/recorder/youngstown/200100032968/p3_10.png
+- data/documents/recorder/youngstown/200100032968/p3_01.png
+- data/documents/recorder/youngstown/200100032968/p3_11.png
+- data/documents/recorder/youngstown/200100032968/p4_00.png
+- data/documents/recorder/youngstown/200100032968/p4_10.png
+- data/documents/recorder/youngstown/200100032968/p4_01.png
+- data/documents/recorder/youngstown/200100032968/p4_11.png
+- data/documents/recorder/youngstown/200100032968/p5_00.png
+- data/documents/recorder/youngstown/200100032968/p5_10.png
+- data/documents/recorder/youngstown/200100032968/p5_01.png
+- data/documents/recorder/youngstown/200100032968/p5_11.png
+- data/documents/recorder/youngstown/200100032968/p6_00.png
+- data/documents/recorder/youngstown/200100032968/p6_10.png
+- data/documents/recorder/youngstown/200100032968/p6_01.png
+- data/documents/recorder/youngstown/200100032968/p6_11.png
+- data/documents/recorder/youngstown/200100032968/p7_00.png
+- data/documents/recorder/youngstown/200100032968/p7_10.png
+- data/documents/recorder/youngstown/200100032968/p7_01.png
+- data/documents/recorder/youngstown/200100032968/p7_11.png
+- data/documents/recorder/youngstown/200100032968/p8_00.png
+- data/documents/recorder/youngstown/200100032968/p8_10.png
+- data/documents/recorder/youngstown/200100032968/p8_01.png
+- data/documents/recorder/youngstown/200100032968/p8_11.png
+- data/documents/recorder/youngstown/200100032968/p9_00.png
+- data/documents/recorder/youngstown/200100032968/p9_10.png
+- data/documents/recorder/youngstown/200100032968/p9_01.png
+- data/documents/recorder/youngstown/200100032968/p9_11.png
+- data/documents/recorder/youngstown/200100032968/p10_00.png
+- data/documents/recorder/youngstown/200100032968/p10_10.png
+- data/documents/recorder/youngstown/200100032968/p10_01.png
+- data/documents/recorder/youngstown/200100032968/p10_11.png
+- data/documents/recorder/youngstown/200100032968/p11_00.png
+- data/documents/recorder/youngstown/200100032968/p11_10.png
+- data/documents/recorder/youngstown/200100032968/p11_01.png
+- data/documents/recorder/youngstown/200100032968/p11_11.png
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+dpi: 200
+source_text_excerpt: ''
+read_method: 'Read from the Recorder''s page images: each page''s four tiles were stitched and read page by page, with
+  a local tesseract OCR pass used only as a reading aid. Every figure, date and name stated here was checked against
+  the page image. No vision-model call. The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'
+deed:
+  confidence: high
+  warnings:
+  - 'dpi is inferred: the viewer serves 1728x2200-pixel pages, which is an 8.5x11 in sheet at about 200 dpi. The viewer
+    does not state it.'
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and the entity graph reads those fields
+    as a conveyance. The parties are in the role fields below.'
+  - The mortgage secures reimbursement obligations under a Reimbursement and Security Agreement of the same date, which
+    is not among the recorded pages and not attached. Steel Forming owes the reimbursement to Parker-Hannifin; what
+    the reimbursement is for is not stated in the recorded pages.
+  - The intercreditor agreement lists "Parker-Hannifin Corporation" twice among its parties (once as Mortgagee), as filed.
+  instrument_type: Subordinated Open-End Mortgage, Security Agreement and Fixture Filing
+  instrument_no: '200100032968'
+  recording_date: '2001-08-31'
+  grantors: []
+  grantees: []
+  consideration: 10
+  parcel_ids: []
+  county: Mahoning
+  mortgagor: Steel Forming, Inc.
+  mortgagee: Parker-Hannifin Corporation
+  mortgagor_as_described: 'Steel Forming, Inc. (f/k/a SFI Merger Sub Corp.), a Delaware corporation, successor by merger
+    to Steel Forming, Inc., a California corporation; P.O. Box 599, Youngstown, Ohio 44501, Attention: William Kowal'
+  mortgagee_as_described: 'Parker-Hannifin Corporation, an Ohio corporation, 6035 Parkland Boulevard, Cleveland, Ohio
+    44124, Attention: General Counsel'
+  dated: '2001-08-31'
+  maximum_amount: $20,000,000, exclusive of interest
+  secures: Steel Forming's reimbursement obligations to Parker-Hannifin under a Reimbursement and Security Agreement
+    dated the same day, not to exceed $20,000,000 at any time (the "Primary Indebtedness").
+  subordination: Subordinated in all respects to a $16,000,000 Open-End Mortgage dated August 31, 2001 by the mortgagor
+    in favor of Heller Financial, Inc., as agent (the "Senior Mortgage"), under an Intercreditor and Subordination Agreement
+    of the same date among the Senior Agent, Parker-Hannifin Corporation, the mortgagor, SFI Parent Co. and SF Holdings,
+    Inc. (Section 7.10).
+  legal_description: City Lot No. 14943 in The Parker Hannifin Plat No. 1 (Exhibit A, page 2), the land conveyed by deed
+    200100031908, with fixtures, leases and rents assigned as further security.
+  mortgagor_signer: William Kowal, President & CEO, Steel Forming, Inc.
+  acknowledged: 2001-08-31, Cuyahoga County, Elaine Chotlas, Notary Public
+  prepared_by: Diane S. Leung, Thompson Hine LLP, 127 Public Square, Cleveland, Ohio 44114
+  recording: Filed for record 08-31-2001 at 01:17 pm, OR Book 5144, pages 663-673, Ronald V. Gerberry, Recorder; recording
+    fee 50.00.
+  note: 'Ten days after the deed, the plant owner is a new Delaware company that took Steel Forming, Inc. (California)
+    by merger (the merger itself is index row 200100033874, recorded 2001-09-07, not pulled), signed by a different officer,
+    William Kowal. It grants Parker-Hannifin a second-position lien on Lot 14943 behind a $16M Heller Financial senior
+    loan. Mortgages 200100032966 and 200100032967 to Heller Financial were recorded the same day (index rows only). This
+    is the instrument dated the same day as the 2001 Logan Avenue lease; it does not name that lease. Read from the Recorder''s
+    page images: each page''s four tiles were stitched and read page by page, with a local tesseract OCR pass used only
+    as a reading aid. Every figure, date and name stated here was checked against the page image. No vision-model call.
+    The images are the Recorder''s free "UNOFFICIAL COPY" prints, not certified copies.'
