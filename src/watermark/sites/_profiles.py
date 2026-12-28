@@ -4516,7 +4516,16 @@ _WEST_UNION = SiteProfile(
             ),
             # ⚠️ THE LOAD IS DELIBERATELY [open] — do not fill this in from the 1,300 MW.
             #
-            # The only megawatt figure on the record is AES Ohio's PJM TEAC filing of 2026-02-03,
+            # UPDATED 2026-12-28: Amazon's signed Corps form (ENG 4345, block 19; signed 2026-09-02)
+            # says the campus is "designed to fully utilize the 1,300 Megawatts (MW) of electrical
+            # capacity available and deliverable to the campus" [verified] —
+            # data/extracted/oepa/west-union/edoc-4289717.epa.yaml. So an instrument now names both
+            # the operator and the figure. It is SITE capacity, though, and `it_load_mw` is IT load
+            # that gets multiplied by PUE, so keying 1,300 here would overstate the draw. Whether to
+            # derive an IT load from it is an open modeling decision. The rest of this comment is the
+            # reasoning as it stood before that filing.
+            #
+            # Until then the only megawatt figure was AES Ohio's PJM TEAC filing of 2026-02-03,
             # Need `Dayton-2026-001`: "AES Ohio has a customer request for service in the vicinity
             # of its Stuart Substation in Adams County, OH", ramping 100 MW (11/2028) → 400 →
             # 700 → 1,100 → **1,300 MW (03/2032)**. That filing names **no customer** — AES Ohio
@@ -4541,7 +4550,10 @@ _WEST_UNION = SiteProfile(
             # No air permit exists — so no genset count, no rating, no N+1 derivation. Amazon
             # states the generators are Tier 4 and run "less than 10 hours per generator per
             # year" but discloses neither a count nor a per-engine rating.
-            facility_type="hyperscale data-center campus — twelve buildings (USACE NWP 39 scope)",
+            facility_type=(
+                "hyperscale data-center campus — eighteen buildings proposed (Section 401 application "
+                "262922A1), twelve in the USACE NWP 39 scope"
+            ),
             disclosed_investment_usd=10_000_000_000.0,
             disclosure_citation=(
                 "[verified] '$10B planned investment in Adams County' and '500 planned jobs' — "
@@ -4549,8 +4561,10 @@ _WEST_UNION = SiteProfile(
                 "2026). The twelve-building scope is [verified] from the USACE Nationwide Permit "
                 "39 verification of 2026-02-18 ('twelve buildings, internal roadways, five "
                 "stormwater basins, and utility infrastructure'), north and east of Ginger Ridge "
-                "Road, west of U.S. Route 52, Sprigg Township. GROSS FLOOR AREA IS [open] — it is "
-                "not disclosed anywhere, so no floor-area screening bracket is available here "
+                "Road, west of U.S. Route 52, Sprigg Township. The eighteen-building campus is "
+                "[verified] as Amazon's proposal from its Section 401/404 application of 2026-09-08 "
+                "(data/extracted/oepa/west-union/edoc-4289717.epa.yaml). GROSS FLOOR AREA "
+                "IS [open] — it is not disclosed anywhere, so no floor-area screening bracket is available here "
                 "(unlike Urbana #1327 / Troy-Piqua #1482 / Bowling Green #1435)."
             ),
             # Cooling: a DISCLOSED archetype, which is rare on this network — Amazon states the

@@ -3,7 +3,7 @@
 # See docs/legal/document-publication-review.md for the separate publication decision.
 # Findings store detector counts, never matching text. Overrides apply only to unchanged bytes.
 policy: review-only
-tool_version: '1'
+tool_version: '2'
 documents:
   aedg/PRR-01-bundle.ocr.pdf:
     sha256: 9aaff4ba3988a2255ab364cd6c64969ae684c330f41e13234641efb7c7984c19
@@ -20048,6 +20048,59 @@ documents:
     pages: 7
     screened_at: '2026-12-27'
     tool_version: '1'
+  oepa/west-union/edoc-4289705.pdf:
+    sha256: 4dc85d398db133615a80c15872697b24e3ac1f6973147d2165049d13fe2ce4b4
+    result: pii
+    method: pdf-text
+    pages: 7
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  oepa/west-union/edoc-4289717.pdf:
+    sha256: 9b0e012afbcda3d8425b5ea65c7b5255623f11d1f077c2944bc60435b4030a92
+    result: pii
+    method: pdf-text+ocr
+    pages: 759
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 53
+      kind: residential-roster
+      count: 1
+    - page: 642
+      kind: personal-phone
+      count: 1
+    - page: 643
+      kind: personal-phone
+      count: 1
+  oepa/west-union/edoc-4289753.pdf:
+    sha256: 2ec9875873dcf8a147ae1b2c9f5477fe794c46a830f14e18ae5d8829ff520a9e
+    result: clean
+    method: pdf-text
+    pages: 9
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/west-union/edoc-4332211.pdf:
+    sha256: 43bb0d6b04cc2b72afe3158c16e4647d4ddfa79bad932e621ab575cf5a801ac1
+    result: clean
+    method: pdf-text
+    pages: 4
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/west-union/edoc-4344164.pdf:
+    sha256: f259d437609d1041e84ca03903435c0ec6fbbe34ca8c927dbfb2c9d85e454a50
+    result: pii
+    method: pdf-text
+    pages: 7
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
   oepa/west-union/edoc-4390366.pdf:
     sha256: 38488b33da6773ba2333b9dd5069cb2d3a7eac7f22132171ac843bed28727ff4
     result: clean

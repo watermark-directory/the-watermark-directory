@@ -601,6 +601,10 @@
     "oepa/west-union/edoc-4185790.pdf",
     "oepa/west-union/edoc-4185792.pdf",
     "oepa/west-union/edoc-4210457.pdf",
+    "oepa/west-union/edoc-4289705.pdf",
+    "oepa/west-union/edoc-4289753.pdf",
+    "oepa/west-union/edoc-4332211.pdf",
+    "oepa/west-union/edoc-4344164.pdf",
     "oepa/west-union/edoc-4390366.pdf",
     "oepa/west-union/edoc-4413867.pdf",
     "oepa/west-union/edoc-4414521.pdf",
@@ -762,6 +766,6 @@
     "west-union/recorder-redacted/2026-2657.redacted.pdf",
     "west-union/recorder-redacted/2026-4269.redacted.pdf"
   ],
-  "documents_with_passages": 608,
-  "passage_count": 14301
+  "documents_with_passages": 612,
+  "passage_count": 14328
 }

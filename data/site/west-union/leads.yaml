@@ -200,24 +200,34 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Amazon has applied to fill five more streams for eighteen data center buildings, with a hearing on March 2, 2027
+  title: Amazon wants to fill 5,054 feet of streams at Buck Canyon, and the state portal did not serve its answer on mitigation
   detail: >-
-    Ohio EPA is reviewing a Section 401 water quality certification application from Amazon Data
-    Services, Inc. (262922A1), received 2026-10-16 and found administratively complete on 2026-12-08
-    [verified]. The agency's public notice describes "eighteen data center buildings and associated
-    infrastructure" and fill in five streams [verified]. The public hearing is 2027-03-02 at 6:00 p.m.
-    at Manchester Elementary School, and written comments are accepted through 2027-03-09.
-    Not held: the application itself, the stream lengths, the mitigation plan and the alternatives
-    analysis. ⚠️ Do not add these eighteen buildings to the twelve in the 2026 nationwide permit. An
-    interim traffic study from February 2026 counts 8 buildings in 2030 and 18 at full build-out in
-    2035 [reference], so eighteen may be the whole campus [inference]. The application's site plan
-    is what would settle it.
-    ⚠️ Administratively complete does not mean approved.
+    NARROWED 2026-12-28: the application is now held and read. Ohio EPA is reviewing a Section 401
+    water quality certification for Amazon Data Services, Inc. (262922A1), administratively complete
+    on 2026-12-08 [verified]. The public hearing is 2027-03-02 at 6:00 p.m. at Manchester Elementary
+    School, and written comments are accepted through 2027-03-09 [verified].
+    Phase B would fill 5,054 linear feet of stream and no wetland: 3,250 of Opossum Hollow, all 1,499
+    of Stream 20, 250 of Carter Hollow and 55 of Elk Run [verified]. The eighteen buildings are the
+    whole campus, up from fifteen in the earlier plan [verified].
+    Amazon's signed application says the campus is designed to use the 1,300 MW of electrical capacity
+    available to it [verified]. That is site capacity, not IT load.
+    OPEN: why the stream credits come from the Little Miami watershed. Ohio EPA asked on 2026-11-09.
+    The 2026 nationwide permit for Phase A records credits reserved inside the Ohio Brush-Whiteoak
+    watershed, from The Nature Conservancy [verified]. Amazon's reply and its credit reservation
+    letter are listed on the resubmitted form, but the state portal did not serve them on 2026-12-28.
+    ⚠️ Administratively complete does not mean approved. Phase A and Phase B together total 6,847
+    feet. Do not add 1,893 to 5,054, because 100 feet moved between phases.
   source: >-
+    data/extracted/oepa/west-union/edoc-4289717.epa.yaml ·
+    data/extracted/oepa/west-union/edoc-4344164.epa.yaml ·
+    data/extracted/oepa/west-union/edoc-4332211.epa.yaml ·
+    data/extracted/oepa/west-union/edoc-4289753.epa.yaml ·
     data/extracted/oepa/west-union/edoc-4413867.epa.yaml ·
     Ohio EPA public notice, "Wetland Permitting - Buck Canyon Phase B" (ohioepa.commentinput.com,
-    id DTRAKtiQM, read 2026-12-28) · data/documents/west-union/community/Traffic Study.pdf (p. 14)
-  note: TIME-SENSITIVE — written comments close 2027-03-09. Pull the application before the hearing.
+    id DTRAKtiQM, read 2026-12-28)
+  note: >-
+    TIME-SENSITIVE — written comments close 2027-03-09. Ask Ohio EPA (James Morris, 401 section) for
+    the two missing uploads before the hearing.
 
 - id: ACRWD-CAMPUS-PARCEL-OWNERSHIP
   kind: question
