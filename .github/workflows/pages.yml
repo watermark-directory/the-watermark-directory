@@ -18,8 +18,8 @@
 #
 # One-time setup before the first deploy (see docs/submissions-api.md):
 #   - Create the Cloudflare Pages project `the-watermark-directory` (production branch: main).
-#   - Repo secrets: CLOUDFLARE_API_TOKEN (token with "Cloudflare Pages: Edit") and
-#     CLOUDFLARE_ACCOUNT_ID.
+#   - cloudflare-pages environment secrets: CLOUDFLARE_API_TOKEN_NEXT (Pages Write) and
+#     CLOUDFLARE_ACCOUNT_ID. Run credentials_only before a release to check read access.
 #   - Repo var PUBLIC_TURNSTILE_SITE_KEY (public; from `pulumi stack output
 #     turnstileSiteKey`) — flips the /submit form from disabled-placeholder to live.
 #   - Optional repo vars PUBLIC_STRIPE_LINK_{FOLLOWER,CONTRIBUTOR,SUSTAINER,ONETIME}
@@ -39,7 +39,7 @@ on:
   workflow_dispatch:
     inputs:
       credentials_only:
-        description: "Check the staged token and production bindings only (overrides deploy)"
+        description: "Check the Pages token and production bindings only (overrides deploy)"
         type: boolean
         default: false
       deploy:
@@ -304,7 +304,7 @@ jobs:
         id: deploy
         working-directory: web
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_NEXT }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -o pipefail
@@ -323,7 +323,7 @@ jobs:
       # Retries briefly: a fresh deployment can take a few seconds to answer.
       - name: Verify the deployed endpoints have their secrets
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_NEXT }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
           SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
