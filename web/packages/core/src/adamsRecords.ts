@@ -45,6 +45,7 @@ const sections: [string, [string, string][]][] = [
       ["oepa/west-union/2019_SO2_annual_emissions_final.pdf", "Ohio SO₂ annual review"],
       ["oepa/west-union-redacted/edoc-1663359.redacted.pdf", "Modified orders and prior orders"],
       ["oepa/west-union/edoc-1756014.pdf", "Carter Hollow revocation"],
+      ["oepa/west-union/edoc-3073264.pdf", "Killen technical review"],
       ["oepa/west-union/edoc-3074514.pdf", "Killen ash pond closure approval"],
       ["oepa/west-union-redacted/edoc-4072280.redacted.pdf", "Stuart Pond 5 inspection"],
       ["oepa/west-union/edoc-4185790.pdf", "Ginger Ridge water main approval"],

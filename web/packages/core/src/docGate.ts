@@ -15,13 +15,14 @@
  * 24 of them.
  *
  * Include selectable site catalogs and the exact published editions linked from the
- * standalone Adams County research page. Loading a queued site's bundle for that page
+ * research pages. Loading a queued site's bundle for those pages
  * must never grant access to the rest of its catalog.
  */
 
 import { adamsRecords, adamsSite } from "./adamsRecords";
 import { hasFeed, loadFeed, manifestOrNull } from "./bundle";
 import type { DocumentCollectionItem } from "./feeds";
+import { fortRecoveryRecords, fortRecoverySite } from "./fortRecoveryRecords";
 import { exportedSiteSlugs } from "./sites";
 
 /** Reads one site's `documents` feed, or returns `null` when that site has no such feed. */
@@ -52,6 +53,10 @@ export function adamsSections() {
   return adamsRecords(loadFeed<DocumentCollectionItem[]>("documents", adamsSite));
 }
 
+export function stormwaterFilings() {
+  return fortRecoveryRecords(loadFeed<DocumentCollectionItem[]>("documents", fortRecoverySite));
+}
+
 export function publishedRels(): string[] {
   const sites = publishedRelsFrom(exportedSiteSlugs(), (slug) =>
     manifestOrNull(slug) && hasFeed("documents", slug)
@@ -59,5 +64,5 @@ export function publishedRels(): string[] {
       : null,
   );
   const research = adamsSections().flatMap((s) => s.records.map(({ entry }) => entry.rel));
-  return [...new Set([...sites, ...research])].sort();
+  return [...new Set([...sites, ...research, ...stormwaterFilings().map(([rel]) => rel)])].sort();
 }

@@ -267,6 +267,9 @@
     "oepa/findlay/edoc-4371604.pdf",
     "oepa/findlay/edoc-4442161.pdf",
     "oepa/findlay/edoc-4442163.pdf",
+    "oepa/fort-recovery/stormwater/edoc-4362715.pdf",
+    "oepa/fort-recovery/stormwater/edoc-4362716.pdf",
+    "oepa/fort-recovery/stormwater/edoc-4362721.pdf",
     "oepa/greenville/1PD00005.pdf",
     "oepa/hamilton-middletown/1ID00001.pdf",
     "oepa/hamilton-middletown/1PE00002.pdf",
@@ -561,6 +564,7 @@
     "oepa/west-union/2019_SO2_annual_emissions_final.pdf",
     "oepa/west-union/Adams.pdf",
     "oepa/west-union/edoc-1756014.pdf",
+    "oepa/west-union/edoc-3073264.pdf",
     "oepa/west-union/edoc-3074514.pdf",
     "oepa/west-union/edoc-3940058.pdf",
     "oepa/west-union/edoc-3940059.pdf",
@@ -638,6 +642,8 @@
     "usace/west-union/Email Chain 7.pdf",
     "usace/west-union/Email Chain 8.pdf",
     "usace/west-union/Email Chain 9.pdf",
+    "van-wert/council/11.23.26.pdf",
+    "van-wert/council/11.9.26.pdf",
     "van-wert/council/26-05-028-draft-ordinance.pdf",
     "van-wert/council/26-05-028.pdf",
     "van-wert/council/26-05-029-draft-ordinance.pdf",
@@ -756,6 +762,6 @@
     "west-union/recorder-redacted/2026-2657.redacted.pdf",
     "west-union/recorder-redacted/2026-4269.redacted.pdf"
   ],
-  "documents_with_passages": 604,
-  "passage_count": 14295
+  "documents_with_passages": 608,
+  "passage_count": 14301
 }

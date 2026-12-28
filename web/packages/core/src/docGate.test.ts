@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { hasFeed, loadFeed } from "./bundle";
 import { adamsRecords, adamsSite } from "./adamsRecords";
-import { adamsSections, publishedRels, publishedRelsFrom } from "./docGate";
+import { fortRecoveryRecords, fortRecoverySite } from "./fortRecoveryRecords";
+import { adamsSections, publishedRels, publishedRelsFrom, stormwaterFilings } from "./docGate";
 import type { DocumentCollectionItem, DocumentEntry } from "./feeds";
 import { exportedSiteSlugs, SITES } from "./sites";
 
@@ -122,7 +123,7 @@ describe("Adams County research downloads", () => {
   it("adds exactly the reviewed editions while West Union is queued", () => {
     const offered = adamsSections().flatMap((s) => s.records.map((r) => r.entry.rel));
     const gate = new Set(publishedRels());
-    expect(new Set(offered).size).toBe(30);
+    expect(new Set(offered).size).toBe(31);
     expect(offered.filter((rel) => rel.endsWith(".redacted.pdf"))).toHaveLength(14);
     expect(offered.every((rel) => gate.has(rel))).toBe(true);
     expect(gate.has("west-union/recorder/2024-756.pdf")).toBe(false);
@@ -146,4 +147,26 @@ describe("Adams County research downloads", () => {
     );
     expect(filtered).toEqual([]);
   });
+});
+
+it("limits Fort Recovery research downloads to the three cleared editions", () => {
+  const offered = stormwaterFilings().map(([rel]) => rel);
+  expect(offered).toHaveLength(3);
+  const gate = new Set(publishedRels());
+  expect(offered.every((rel) => gate.has(rel))).toBe(true);
+  const feed = loadFeed<DocumentCollectionItem[]>("documents", fortRecoverySite);
+  if (!exportedSiteSlugs().includes(fortRecoverySite)) {
+    expect(
+      feed
+        .flatMap((c) => c.entries)
+        .filter((e) => gate.has(e.rel))
+        .map((e) => e.rel)
+        .sort(),
+    ).toEqual([...offered].sort());
+  }
+  expect(
+    fortRecoveryRecords([
+      { entries: [entry(offered[0]!, false), entry("unrelated.pdf", true)] } as DocumentCollectionItem,
+    ]),
+  ).toEqual([]);
 });
