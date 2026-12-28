@@ -72,7 +72,10 @@ async function main() {
 
   console.log("[dev-stack] building the site (astro build, dummy Turnstile key)…");
   await new Promise((res, rej) => {
-    const build = run("build", "npm", ["run", "build"], { PUBLIC_TURNSTILE_SITE_KEY: DUMMY_SITE_KEY });
+    const build = run("build", "npm", ["run", "build"], {
+      PUBLIC_TURNSTILE_SITE_KEY: DUMMY_SITE_KEY,
+      PUBLIC_LOCAL_DOC_PREVIEW: "1",
+    });
     build.on("exit", (code) => (code === 0 ? res() : rej(new Error(`astro build failed (exit ${code})`))));
   });
 

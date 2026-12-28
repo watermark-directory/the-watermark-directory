@@ -134,7 +134,9 @@ const openAt = records.map((record) => citedPages(record.citation)[0]).find((pag
 
 // A page mark is a link only where the bytes can actually be opened from THIS build: public
 // documents everywhere, everything in dev/preview. A gated source still prints its pages, as text.
-const openableRel = entry.available && (entry.published || import.meta.env.DEV) ? entry.rel : undefined;
+// The local Pages stack runs astro build, where DEV is false. Only its build opts in.
+const localPreview = import.meta.env.DEV || import.meta.env.PUBLIC_LOCAL_DOC_PREVIEW === "1";
+const openableRel = entry.available && (entry.published || localPreview) ? entry.rel : undefined;
 
 // Curated teardowns ("how we read it") for the records that are walk anchors. The switcher is
 // keyed on fixed ids, so only the first gets it; a second renders in the plain scroll layout.
