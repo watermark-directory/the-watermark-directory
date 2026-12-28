@@ -13,22 +13,25 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: No agreement exists in the record between the water district and the campus it is building for
+  title: Only an unsigned draft of the water agreement for the campus is held
   detail: >-
     The Adams County Regional Water District designed, bid and permitted a water main to serve the
     Buck Canyon site, and its own minutes commit it to 100,000 gallons per day of potable and
-    "supplemental cooling water" on an interim basis. The corpus holds the District's engineering
-    (the Ginger Ridge plan set), its confidentiality obligation (the executed 2024-01-10 NDA) and
-    thirty months of board minutes — and NOT the contract. There is no service agreement, no
-    cost-participation or reimbursement agreement, no capacity reservation and no tap agreement
-    anywhere in the record, and the District's own 2024 and 2025 capital budgets carry no Ginger
-    Ridge line item. That is consistent with a customer-funded project outside the appropriation,
-    but the agreement is what would establish who pays, what capacity is reserved, and on what
-    terms a public utility committed it. R.C. 149.43 request to ACRWD is the route.
+    "supplemental cooling water" on an interim basis. The District's 2024 and 2025 capital budgets
+    carry no Ginger Ridge line item.
+    NARROWED 2026-12-27. A community copy of a draft Water Service Agreement dated 2026-09-21 is
+    now held. It names the site CMH 243 and covers two systems, an Ohio River cooling supply and the
+    Ginger Ridge potable main. The effective date and both signature blocks are blank and the
+    cooling rate is unfinished, so it shows what was proposed and commits nobody [reference]. Its
+    terms are set out in the research packet cited below. The original is withheld from the public
+    site because it is marked confidential and no agency release of that version is held.
+    Still not held: a signed agreement, its final schedules and rates, and any cost-participation or
+    capacity-reservation instrument. R.C. 149.43 request to ACRWD is the route.
   source: >-
     data/extracted/west-union/acrwd/ginger-ridge-service-commitment.md ·
+    data/research/adams-stuart-killen-2026-12-27/findings.md ("Two water systems") ·
     data/documents/west-union/acrwd/minutes/ (2025-05-13, 2025-10-09, 2025-12-11)
-  note: OWED RECORD — the single largest gap in this site's assembly record.
+  note: OWED RECORD — the signed agreement is the single largest gap in this site's water record.
 
 - id: ACRWD-COURT-ENTRY-930355
   kind: question
@@ -55,21 +58,25 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Ohio EPA's plan approval for the Ginger Ridge water main was days away and is not held
+  title: Ohio EPA approved the Ginger Ridge water main, but the sheet stating its capacity is not held
   detail: >-
-    At the meeting of 2026-07-09 the District's engineer reported that Ohio EPA "review was
-    complete and they should be getting the approval letter sent by the following week" — i.e. on
-    or about 2026-07-13. The approval letter and its conditions are not in the corpus, and its
-    issuance is unconfirmed. The approved capacity it states is the one document that would put a
-    number on what this main is permitted to deliver, against the 100,000 gpd the minutes commit.
-    ⚠️ NO PUBLIC SEARCH SURFACED. Ohio EPA's DDAGW engineering/plan-approval pages 404 and the
-    ePlan submission platform is authenticated. Route is a records request to DDAGW
-    (DDAGW.Engineering@epa.ohio.gov) or to the District.
-    The system key for any such request is now established — see ACRWD-PWSID below.
+    ANSWERED IN PART 2026-12-28. Ohio EPA approved the plans on 2026-07-10 as project DDAGW-7197,
+    the day after the District's engineer told the board the letter was coming [verified]. The
+    approval lapses in five years unless the main is built as proposed. The District's application
+    describes 21,175 feet of 8-inch main with "one master meter to service the planned data center
+    at the end of the water line", and gives an estimated cost of $875,000 [verified].
+    What stays open is the number this lead was written for. The letter incorporates a "project
+    summary sheet" that may state "approved operating rates, capacities, and requirements", and the
+    PDF Ohio EPA serves does not include it. Neither document states a flow, so nothing yet tests
+    the 100,000 gallons per day in the minutes. The approved plan set is not held either.
+    Route: a records request to Ohio EPA's Division of Drinking and Ground Waters, or to the
+    District, for the DDAGW-7197 summary sheet and approved plans.
   source: >-
+    data/extracted/oepa/west-union/edoc-4185790.epa.yaml ·
+    data/extracted/oepa/west-union/edoc-4185792.epa.yaml ·
     data/extracted/west-union/acrwd/2026-07-09-board-resolutions.resolution.yaml
     (disclosure GINGER-RIDGE-OEPA-REVIEW-COMPLETE)
-  note: OWED RECORD — time-sensitive; the letter should exist as of 2026-07.
+  note: OWED RECORD — the project summary sheet for DDAGW-7197.
 
 - id: ACRWD-PWSID
   kind: claim
@@ -84,7 +91,10 @@ leads:
     request needs. ⚠️ Do NOT confuse it with OH0100112, which is Manchester Village's WTP — a
     different Adams County system, and Manchester is the mailing town of the Buck Canyon site.
     The groundwater source corroborates the minutes' repeated "new wells" language for the larger
-    supply project, and makes aquifer capacity, not river withdrawal, the question for this site.
+    supply project, and makes aquifer capacity the question for the campus's POTABLE supply.
+    CORRECTED 2026-12-28. This lead used to say river withdrawal was not the question for this site.
+    It is, for cooling. The County's own Amazon page says the cooling water will come from the Ohio
+    River, so the two supplies need separate answers.
   source: >-
     Ohio EPA 2026 PWS Monitoring Schedules, Adams County (data/documents/oepa/west-union/Adams.pdf,
     PDF pp. 4-6) · data/extracted/oepa/west-union/OH0100012.pws-schedule.yaml
@@ -166,28 +176,54 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Four instruments, two entity families, and nothing joins them
+  title: Amazon now holds the site's state permits, and how the two earlier holders were related is still unknown
   detail: >-
-    68 YARDS, LLC — principal Carrie Tillman, of Chicago, Illinois — holds the USACE NWP 39
-    verification and the Ohio Level Two Isolated Wetland Permit. BUCK CANYON PROPERTIES, LLC /
-    BUCK CANYON LLC — Derek Harmon, of Flemingsburg, Kentucky — holds the USACE jurisdictional
-    determination, the NPDES construction stormwater coverage, and county parcel 1830000070002.
-    One project, four instruments, two entity families, and NO document in the corpus connects
-    them. Ohio SOS is retrieval-blocked; ILLINOIS (68 Yards' stated domicile) and Delaware
-    registries are untried and are the obvious next route.
-    (Street addresses and contact emails are deliberately not repeated in this derived lead —
-    they are on the instruments themselves and in the collections' filename-maps, which is where
-    they belong. The names, places and instrument assignments are the whole analytic point.)
+    ANSWERED IN PART 2026-12-28. This lead said nothing joined the two groups of names on the
+    project's permits. Both groups have now passed permits to the same company [verified]. 68 YARDS,
+    LLC transferred the Ohio Level Two Isolated Wetland Permit (252171W) to Amazon Data Services,
+    effective 2026-11-06. Derek Harmon, the applicant of record for BUCK CANYON LLC, transferred the
+    construction stormwater coverage (0GC04922) to Amazon Data Services, Inc., effective 2026-11-20.
+    Still open: whether 68 Yards and the Buck Canyon companies were affiliated with each other, or
+    acting for Amazon, before those dates. A permit transfer shows a new holder. It does not show
+    common ownership or agency. The wetland letter cites an "agreement to transfer" that is not held.
+    No transfer of the USACE NWP 39 verification from 68 Yards is held either. Ohio SOS is
+    retrieval-blocked; Illinois (68 Yards' stated domicile), Kentucky and Delaware are untried.
+    (Street addresses and contact emails are deliberately not repeated in this derived lead.)
   source: >-
+    data/extracted/oepa/west-union/edoc-4390366.epa.yaml ·
+    data/extracted/oepa/west-union/edoc-4414521.epa.yaml ·
     data/extracted/oepa/west-union/252171W.iwp.yaml (open question IWP-68YARDS-BUCKCANYON-LINK) ·
     data/documents/usace/west-union/filename-map.yaml
-  note: OWED RECORD — this is the site's central unresolved entity question.
+  note: OWED RECORD — the permit transfer agreement, and the state registrations of the earlier holders.
+
+- id: BUCK-CANYON-PHASE-B-401
+  kind: question
+  status: unanswered
+  tag: open
+  title: Amazon has applied to fill five more streams for eighteen data center buildings, with a hearing on March 2, 2027
+  detail: >-
+    Ohio EPA is reviewing a Section 401 water quality certification application from Amazon Data
+    Services, Inc. (262922A1), received 2026-10-16 and found administratively complete on 2026-12-08
+    [verified]. The agency's public notice describes "eighteen data center buildings and associated
+    infrastructure" and fill in five streams [verified]. The public hearing is 2027-03-02 at 6:00 p.m.
+    at Manchester Elementary School, and written comments are accepted through 2027-03-09.
+    Not held: the application itself, the stream lengths, the mitigation plan and the alternatives
+    analysis. ⚠️ Do not add these eighteen buildings to the twelve in the 2026 nationwide permit. An
+    interim traffic study from February 2026 counts 8 buildings in 2030 and 18 at full build-out in
+    2035 [reference], so eighteen may be the whole campus [inference]. The application's site plan
+    is what would settle it.
+    ⚠️ Administratively complete does not mean approved.
+  source: >-
+    data/extracted/oepa/west-union/edoc-4413867.epa.yaml ·
+    Ohio EPA public notice, "Wetland Permitting - Buck Canyon Phase B" (ohioepa.commentinput.com,
+    id DTRAKtiQM, read 2026-12-28) · data/documents/west-union/community/Traffic Study.pdf (p. 14)
+  note: TIME-SENSITIVE — written comments close 2027-03-09. Pull the application before the hearing.
 
 - id: ACRWD-CAMPUS-PARCEL-OWNERSHIP
   kind: question
   status: unanswered
   tag: open
-  title: The campus parcel's owner is named by a survey, and the deed is still not held
+  title: The auditor's records show Amazon bought the campus for $30.5 million, and the deed is still not held
   detail: >-
     The campus is Adams County parcel 1830000079000, Sprigg Township, deeded 1016.2174 ac. This was
     established 2026-08-16 by point-in-polygon against the coordinate the USACE itself published
@@ -198,15 +234,22 @@ leads:
     p. 29) labels the parcel "BUCK CANYON PROPERTIES LLC, A KENTUCKY LIMITED LIABILITY COMPANY /
     VOL. 636 PAGE 182 / INST. NO. 2024-912". That is the survey's statement, not the deed. The deed
     would give the grantor, the conveyance date and the consideration, and it is still not held.
-    ⚠️ The same draft's §8.14 and Exhibit I call Amazon Data Services, Inc. the site's "owner" /
-    "record owner". That conflict stays open until the recorder answers it.
-    Route: the Adams County Recorder, Inst. 2024-912 (Vol. 636 Pg. 182), plus the Auditor's CAMA
-    record and transfer history for parcel 183-00-00-079.000.
+    NARROWED AGAIN 2026-12-28. A community copy of the Auditor's file, each page stamped as a
+    certified copy and dated 2026-11-02, shows Buck Canyon Properties LLC conveying the parcel to
+    Amazon Data Services, Inc. by warranty deed for $30,484,660 (conveyance 1320, 2026-11-02). The
+    form gives the intended use as "Development as data center". The property card lists two earlier
+    sales of the same parcel, $2,650,000 on 2024-03-27 and $3,000,000 on 2021-12-28 [reference]. It
+    does not name the parties to either. That sequence would also explain why the October draft
+    agreement's survey names Buck Canyon while its §8.14 calls Amazon the owner [inference].
+    It stays [reference] because the copy came from a community group, not from the Auditor.
+    Route: the Adams County Recorder for the November 2026 deed, Inst. 2024-912 (Vol. 636 Pg. 182)
+    and the December 2021 deed, plus the Auditor's own copy of conveyance 1320.
   source: >-
     data/extracted/west-union/county/2026-10-30-amazon-data-services-development-agreement.parties.yaml
-    (DA-SURVEY-OWNER, DA-OWNER-OF-RECORD) · data/reference/west-union/parcel-assemblage.geojson
+    (DA-SURVEY-OWNER, DA-OWNER-OF-RECORD) · data/reference/west-union/parcel-assemblage.geojson ·
+    data/research/adams-stuart-killen-2026-12-27/findings.md ("The land connection", item 3)
   note: >-
-    OWED RECORD — the conveyance would date the land acquisition. The survey's field date
+    OWED RECORD — the three deeds, which would name the 2021 and 2024 sellers. The survey's field date
     (2021-07-02) is now the earliest dated step in this project's timeline, ahead of the NDAs of
     2024-01-04 and 2024-01-10.
 
@@ -320,19 +363,21 @@ leads:
   status: unanswered
   tag: open
   title: >-
-    A Kimley-Horn memo says ODOT approved a "Project Galaxy" traffic study for this campus; the
-    study is not held
+    Only an interim copy of the campus's "Project Galaxy" traffic study is held, not the version a
+    Kimley-Horn memo says ODOT approved
   detail: >-
     The Kimley-Horn memo of 2026-10-08, written on behalf of AWS and appended to the County draft
     agreement, cites "the Project Galaxy Traffic Impact Study, approved by the Ohio Department of
-    Transportation (ODOT) on July 24, 2026 (attached)". The study is not in the PDF. It would carry
-    the trip generation, and so the workforce and phasing, for what the memo calls a "multi-campus
-    data center build-out", Q1 2026 through Q4 2034. The ODOT approval rests on the memo's own
-    citation and is unconfirmed until the study or an ODOT record is held. If it exists, it would
-    be the first State record to use the Galaxy codename at this site.
+    Transportation (ODOT) on July 24, 2026 (attached)". The study is not in the PDF.
+    NARROWED 2026-12-28. A community copy of an "Interim Submittal" dated February 2026 is now held,
+    partly blacked out [reference]. Its Table 2 (p. 14) counts 8 buildings and 2,430,000 square feet
+    in 2030, then 18 buildings and 6,325,000 square feet at build-out in 2035, with 4,617 new
+    vehicle trips a day. The study was prepared for ODOT District 9 and Adams County. It predates
+    the approval the memo cites, and its figures may have changed since.
+    Still not held: the approved study and ODOT's approval, which rests on the memo's own citation.
   source: >-
     data/extracted/west-union/county/2026-10-30-amazon-data-services-development-agreement.parties.yaml
-    (DA-PROJECT-GALAXY-TIS)
+    (DA-PROJECT-GALAXY-TIS) · data/documents/west-union/community/Traffic Study.pdf (p. 14)
   note: OWED RECORD — ODOT District 9 public-records request for the TIS and its approval letter.
 
 - id: COUNTY-AS-NPDES-APPLICANT

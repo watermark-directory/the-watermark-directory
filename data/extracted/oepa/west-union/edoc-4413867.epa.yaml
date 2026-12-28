@@ -1,0 +1,40 @@
+doc_id: edoc-4413867-3622c8e9
+source_path: data/documents/oepa/west-union/edoc-4413867.pdf
+kind: epa
+pages_read: [0, 1]
+image_pages_read: [0, 1]
+dpi: 100
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "The Ohio Environmental Protection Agency (Ohio EPA) has reviewed the section 401 water quality
+  certification application received by the Agency on October 16, 2026, and subsequent information
+  provided on November 13, 2026, and has determined that it is administratively complete."
+action:
+  confidence: high
+  warnings:
+  - >-
+    "Administratively complete" starts the review. It is neither a certification nor a finding on
+    the merits.
+  - >-
+    The letter says a draft public notice is attached. The two-page PDF Ohio EPA serves does not
+    include it.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: 262922A1
+  action: application administratively complete
+  action_date: '2026-12-08'
+  plans_received_date: '2026-10-16'
+  applicant: Amazon Data Services, Inc.
+  applicant_address: 1812 Boren Ave, Seattle, WA 98109
+  contact_name: Robb Truedinger
+  project_name: Buck Canyon
+  site_address: Adams County, OH
+  affected_resource: streams (Corps Public Notice LRH-2025-00457-OHR)
+  note: >-
+    [verified] Amazon applied in its own name for a second water-quality authorization at Buck
+    Canyon, under the same Corps number as the 2026 nationwide permit. Ohio EPA wrote that it "is
+    aware of significant public interest in this project" and that a public hearing will be held. The
+    applicant had to publish the notice by 2026-12-18. The letter gives no hearing date and does not
+    describe the work.

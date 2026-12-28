@@ -1,0 +1,41 @@
+doc_id: edoc-4185792-8430bac0
+source_path: data/documents/oepa/west-union/edoc-4185792.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5]
+image_pages_read: [0, 1, 2, 3, 4, 5]
+dpi: 100
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Project consists of 21,175 LF of 8" C906 (DR 14) water line from Roush Hill Road to the Boone
+  Cemetery on Ginger Ridge Road. The project will also consist of valves, hydrants and one master meter
+  to service the planned data center at the end of the water line."
+action:
+  confidence: high
+  warnings:
+  - >-
+    The form is an undated system printout showing "DIVISION REVIEW IN PROGRESS". The only dates on it
+    are the invoice dates (sent 2026-05-20, paid 2026-05-21) and a planned installation date of
+    2026-06-15. No application date is given here because none is printed.
+  - >-
+    The applicant answered "No" to "Is a stream or wetland crossing part of the project?". The
+    approval letter carries Ohio EPA's crossing condition all the same. Neither document says that
+    there is a crossing.
+  agency: Ohio EPA, Division of Drinking and Ground Waters
+  program: Public water system detail plan approval (R.C. 6109.07)
+  permit_no: DDAGW-7197
+  action: application for detail plan approval
+  action_date: null
+  applicant: Adams County Regional Water District
+  contact_firm: CHA Consulting, Inc.
+  project_name: Ginger Ridge Road Water Main
+  affected_resource: public water distribution main
+  note: >-
+    [verified] The District's own state filing says the main serves "the planned data center at the
+    end of the water line", through one master meter. It names no company. Public water system
+    OH0100012. 21,175 linear feet, AWWA C906 DR 14 pipe in 8-inch, with 6-inch hydrant feeds and
+    4-inch existing line feeds. Existing residential customers move to the new main. Filed as a
+    water line replacement, with 1 service connection, 0 new wells and an estimated cost of
+    $875,000. The District answered that it will own the facilities, that its plant has the capacity
+    to supply them, and that no state revolving loan is sought. No flow or demand figure is stated.

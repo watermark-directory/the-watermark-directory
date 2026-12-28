@@ -24,6 +24,21 @@ storage:
 - relpath: extracted/oepa/west-union/OH0060046.station.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/oepa/west-union/edoc-4185790.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/edoc-4185792.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/edoc-4390366.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/edoc-4413867.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/west-union/edoc-4414521.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
 refresh:
   cadence: on-demand
 provenance: document
@@ -65,6 +80,12 @@ notes: >-
   the Kimley-Horn site map printing DISTURBED AREA = 535.00 AC — are shelved and unread
   (lead OEPA-BUCK-CANYON-UNREAD). One document, edoc-3940059, is served TRUNCATED by Ohio EPA at
   exactly 2 MiB and is retained as a locator only (lead OEPA-EDOC-3940059-TRUNCATED).
+
+  ---
+  ADDED 2026-12-28: five permit actions for Buck Canyon. The wetland permit (edoc-4390366) and the
+  construction stormwater coverage (edoc-4414521) passed to Amazon Data Services in November 2026.
+  Amazon's Section 401 application 262922A1 is administratively complete (edoc-4413867). Ohio EPA
+  approved the Ginger Ridge water main, DDAGW-7197 (edoc-4185790; application edoc-4185792).
 
   ---
   ALSO IN STORAGE, and a different instrument entirely: **NPDES permit 0PC00019*KD** (application
