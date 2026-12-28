@@ -2014,7 +2014,10 @@ def _sibling_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any]) -> StudyGa
 
 
 def _sibling_water(d: _ChapterDef, facility: dict[str, Any]) -> _Composition:
-    """The intake an instrument states for this campus, cited and unscreened."""
+    """The intake an instrument states for this campus, cited and unscreened.
+
+    ``verified`` is safe here: ``SiteFacility`` refuses a ``makeup_mgd`` whose citation is not.
+    """
     stat = _pv_stat(
         "Stated cooling-water intake",
         {"value": facility.get("makeup_mgd"), "unit": "MGD"},

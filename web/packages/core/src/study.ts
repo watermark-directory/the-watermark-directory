@@ -2118,7 +2118,8 @@ function siblingGap(def: StudyChapterDef, slug: string, facility: FacilityItem):
   return { ...def.gap, missingRecord: SIBLING_MISSING[def.id] ?? def.gap.missingRecord };
 }
 
-/** The intake an instrument states for this campus, cited and unscreened. */
+/** The intake an instrument states for this campus, cited and unscreened. `verified` is safe here:
+ *  the profile model refuses a `makeup_mgd` whose citation is not. */
 function siblingWater(def: StudyChapterDef, facility: FacilityItem): Composition {
   const value = facility.makeup_mgd as number;
   return {

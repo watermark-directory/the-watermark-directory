@@ -332,6 +332,15 @@ def test_makeup_without_a_citation_is_refused() -> None:
         SiteFacility(name="Stub", status="confirmed", makeup_mgd=0.01)
 
 
+@pytest.mark.parametrize("citation", ["[inference] sized from floor area", "press report"])
+def test_makeup_that_no_instrument_states_is_refused(citation: str) -> None:
+    """Every reader publishes the figure as document-grade, so only a verified one may enter."""
+    from watermark.sites import SiteFacility
+
+    with pytest.raises(ValueError, match="an instrument states"):
+        SiteFacility(name="Stub", status="confirmed", makeup_mgd=0.01, makeup_citation=citation)
+
+
 def test_sidney_screens_against_its_cited_reach_not_the_basin_proxy(
     hydro_settings: Settings,
 ) -> None:
@@ -400,7 +409,7 @@ def test_an_unbalanced_water_account_is_refused_and_never_derived(
             name="Stub",
             status="confirmed",
             makeup_mgd=0.01,
-            makeup_citation="stub",
+            makeup_citation="[verified] stub",
             blowdown_mgd=0.02,
             blowdown_citation="stub",
         )
