@@ -315,8 +315,9 @@ dispersion runs, the drawdown screen and the flood overlay are site-level feeds 
 primary campus. A second campus's chapters therefore take a separate path
 (`_sibling_chapter`, `siblingChapter` in `study.ts`) and read two things only:
 
-- its own `facility` row, including `instrument_grounded`, since the manifest's `facility` domain
-  grades the primary;
+- its own `facility` row. `it_load_grounding` grades the load alone, so a documented cooling method
+  never passes an estimated load off as a filed one. A stated intake (`makeup_mgd`) is shown with its
+  citation and makes the water chapter `partial`, because no screen has been run on it;
 - facts about the place, labelled as the place's: county employment, the utility as a county
   benchmark, and the count of the place's land and legislative instruments, which says it is not
   sorted by project.

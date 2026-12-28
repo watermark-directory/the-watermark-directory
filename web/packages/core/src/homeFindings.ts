@@ -40,6 +40,7 @@ import { facetAvailable, facetOfferedAt } from "./readiness";
 import { readerText } from "./readerText";
 import {
   hasStudyRows,
+  loadGrounded,
   projectStats,
   readerChapterModel,
   STUDY_BASELINE_ANCHOR,
@@ -177,7 +178,7 @@ function dataCenterFigures(
     };
   }
   // A bundle predating #1837 has no row for this facility: say what its own states, compute nothing.
-  const own = projectStats(facility, facility.instrument_grounded === true);
+  const own = projectStats(facility, loadGrounded(facility));
   return {
     figures: DATA_CENTER_SLOTS.map((slot) =>
       slot.chapter === "project" ? fill(slot, own, null) : fill(slot, [], null, NOT_COMPUTED),

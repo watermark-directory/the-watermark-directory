@@ -1727,11 +1727,17 @@ function floodzoneCaveat(fz: CampusFloodzoneFeed): string {
   );
 }
 
+/** Whether a filed instrument grounds this facility's LOAD. A documented cooling method grounds
+ *  the facility and says nothing about its megawatts, so the manifest domain cannot answer this. */
+export function loadGrounded(facility: FacilityItem): boolean {
+  return facility.it_load_grounding === "permit" || facility.it_load_grounding === "disclosure";
+}
+
 /**
  * The `project` chapter's two headline figures, read off one facility row. Split from the composer
  * so the site home can report a facility the study has no row for in the chapter's own words and
  * tags. `grounded` is the caller's: the site's facility domain speaks for the primary facility
- * only, so a second campus passes its own row's `instrument_grounded`.
+ * only, so a second campus passes `loadGrounded` on its own row.
  */
 export function projectStats(facility: FacilityItem, grounded: boolean): FigureStatData[] {
   const stats: FigureStatData[] = [];
@@ -2080,6 +2086,10 @@ const SIBLING_MISSING: Readonly<Record<string, string>> = {
 };
 const SIBLING_WATER_METHOD_KNOWN =
   "a metered, contracted or permit-grounded water quantity; the cooling method is disclosed for this project, but the record ties no quantity to it.";
+const SIBLING_WATER_STATED =
+  "the record states a cooling-water intake for this project, but this study has not screened it against the receiving water";
+const SIBLING_WATER_METHOD_OPEN =
+  "a record of how this project rejects heat; the record states how much water it takes in, not the cooling method.";
 const SIBLING_FISCAL_NONE =
   "the incentive instruments and the exemption ledger for this project; the record ties neither to it.";
 const SIBLING_FISCAL_UNSORTED =
@@ -2106,6 +2116,26 @@ function siblingGap(def: StudyChapterDef, slug: string, facility: FacilityItem):
     return { ...def.gap, missingRecord: SIBLING_WATER_METHOD_KNOWN };
   }
   return { ...def.gap, missingRecord: SIBLING_MISSING[def.id] ?? def.gap.missingRecord };
+}
+
+/** The intake an instrument states for this campus, cited and unscreened. */
+function siblingWater(def: StudyChapterDef, facility: FacilityItem): Composition {
+  const value = facility.makeup_mgd as number;
+  return {
+    stats: [
+      {
+        label: "Stated cooling-water intake",
+        value: fmtRanged({ value }, statDecimals(value)),
+        unit: "MGD",
+        evidence: "verified",
+        basis: "grounded",
+        source: facility.makeup_citation ?? undefined,
+      },
+    ],
+    gaps:
+      facility.cooling_model === "unknown" ? [{ ...def.gap, missingRecord: SIBLING_WATER_METHOD_OPEN }] : [],
+    caveats: [],
+  };
 }
 
 /** The grid backdrop without the primary's load share. The utility is labelled a county
@@ -2148,7 +2178,7 @@ function siblingChapter(def: StudyChapterDef, slug: string, facility: FacilityIt
     case "missing":
       return { status: "data", reasons: [], composed: EMPTY_COMPOSITION };
     case "project": {
-      const grounded = facility.instrument_grounded === true;
+      const grounded = loadGrounded(facility);
       const reasons = projectFlags(facility, grounded);
       return {
         status: reasons.length > 0 ? "partial" : "data",
@@ -2156,6 +2186,9 @@ function siblingChapter(def: StudyChapterDef, slug: string, facility: FacilityIt
         composed: composeProject(facility, grounded),
       };
     }
+    case "water-supply":
+      if (facility.makeup_mgd == null) break;
+      return { status: "partial", reasons: [SIBLING_WATER_STATED], composed: siblingWater(def, facility) };
     case "labor":
       return { ...chapterAvailability(def, slug), composed: COMPOSERS.labor(slug, facility) };
     case "assembly":

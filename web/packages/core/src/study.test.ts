@@ -9,6 +9,7 @@ import {
   type DispersionRow,
   chapterAvailability,
   chapterNumber,
+  composeStudyChapterModel,
   dispersionFlags,
   dispersionNotRun,
   hasDispersionRun,
@@ -543,6 +544,95 @@ describe("the impact-study feed seam — a shipped feed is preferred wholesale",
     // This bundle ships ONE chapter. `studyToc` would compose the other fourteen; a preview,
     // which no parity gate covers, shows nothing instead.
     expect(studyPreview("seamtest")).toBeNull();
+  });
+});
+
+describe("a second campus reads its own row's grades (#1837)", () => {
+  let dir: string;
+  const base = {
+    status: "confirmed",
+    kind: "data_center",
+    cooling_model: "unknown",
+    cooling_model_source: "assumption",
+    cooling_model_citation: "not disclosed",
+  };
+  const rows = [
+    { ...base, key: "main", name: "Main", is_primary: true },
+    {
+      ...base,
+      key: "estimated",
+      name: "Estimated",
+      is_primary: false,
+      it_load_mw: 80,
+      it_load_grounding: "screening",
+      cooling_model: "closed_loop_dry",
+      cooling_model_source: "document",
+    },
+    {
+      ...base,
+      key: "contracted",
+      name: "Contracted",
+      is_primary: false,
+      it_load_mw: 80,
+      it_load_grounding: "disclosure",
+      makeup_mgd: 0.0126,
+      makeup_citation: "City service agreement, Sec. 1.1",
+    },
+  ];
+
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), "study-siblings-"));
+    mkdirSync(join(dir, "sibtest", "feeds"), { recursive: true });
+    writeFileSync(join(dir, "sibtest", "feeds", "facility.json"), JSON.stringify(rows));
+    writeFileSync(
+      join(dir, "sibtest", "manifest.json"),
+      JSON.stringify({
+        site: "sibtest",
+        bundle_version: "0",
+        contract_version: "2.30.0",
+        generated_at: "2026-01-01T00:00:00Z",
+        feed_count: 1,
+        row_total: rows.length,
+        feeds: [
+          {
+            name: "facility",
+            path: "feeds/facility.json",
+            media_type: "application/json",
+            schema: "schemas/facility.schema.json",
+            kind: "collection",
+            count: rows.length,
+          },
+        ],
+      }),
+    );
+    vi.stubEnv("WATERMARK_BUNDLE_DIR", dir);
+  });
+
+  afterAll(() => {
+    vi.unstubAllEnvs();
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("never calls an estimated load filed because the cooling method is documented", () => {
+    const m = composeStudyChapterModel("project", "sibtest", "estimated");
+    expect(m.status).toBe("partial");
+    expect(m.stats[0].source).toBe("screening estimate");
+    expect(m.stats[1].evidence).toBe("verified");
+    expect(composeStudyChapterModel("project", "sibtest", "contracted").stats[0].source).toBe(
+      "filed disclosure",
+    );
+  });
+
+  it("states the intake on the campus's own record instead of asking for it", () => {
+    const m = composeStudyChapterModel("water-supply", "sibtest", "contracted");
+    expect(m.status).toBe("partial");
+    expect(m.stats).toMatchObject([
+      { value: "0.013", unit: "MGD", evidence: "verified", source: "City service agreement, Sec. 1.1" },
+    ]);
+    expect(m.gaps.map((g) => g.missingRecord)).toEqual([
+      "a record of how this project rejects heat; the record states how much water it takes in, not the cooling method.",
+    ]);
+    expect(composeStudyChapterModel("water-supply", "sibtest", "estimated").status).toBe("gap");
   });
 });
 

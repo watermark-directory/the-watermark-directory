@@ -57,7 +57,7 @@ from watermark.site.feeds import (
 )
 from watermark.site.readiness import State
 from watermark.site.study_baseline import PlaceRecords, build_study_baselines
-from watermark.sites import FACILITY_ENDED, FacilityKind
+from watermark.sites import FACILITY_ENDED, FacilityKind, ItLoadGrounding
 
 # --- JS-parity primitives ---------------------------------------------------------------
 # The frontend formats every display string with JS semantics (`format.ts`, template
@@ -1951,6 +1951,14 @@ _SIBLING_WATER_METHOD_KNOWN = (
     "a metered, contracted or permit-grounded water quantity; the cooling method is disclosed "
     "for this project, but the record ties no quantity to it."
 )
+_SIBLING_WATER_STATED = (
+    "the record states a cooling-water intake for this project, but this study has not screened "
+    "it against the receiving water"
+)
+_SIBLING_WATER_METHOD_OPEN = (
+    "a record of how this project rejects heat; the record states how much water it takes in, "
+    "not the cooling method."
+)
 _SIBLING_FISCAL_NONE = (
     "the incentive instruments and the exemption ledger for this project; the record ties "
     "neither to it."
@@ -1970,6 +1978,9 @@ _SIBLING_POWER_NOT_SIZED = (
     "this project's share of the grid's load has not been computed — the backdrop describes "
     "the place"
 )
+
+
+_GROUNDED_LOADS = (ItLoadGrounding.PERMIT.value, ItLoadGrounding.DISCLOSURE.value)
 
 
 def _sibling_campuses(ctx: _Ctx) -> list[dict[str, Any]]:
@@ -2000,6 +2011,24 @@ def _sibling_gap(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any]) -> StudyGa
     else:
         missing = _SIBLING_MISSING.get(d.id, d.gap.missing_record)
     return d.gap.model_copy(update={"missing_record": missing})
+
+
+def _sibling_water(d: _ChapterDef, facility: dict[str, Any]) -> _Composition:
+    """The intake an instrument states for this campus, cited and unscreened."""
+    stat = _pv_stat(
+        "Stated cooling-water intake",
+        {"value": facility.get("makeup_mgd"), "unit": "MGD"},
+        "verified",
+        basis="grounded",
+        source=facility.get("makeup_citation"),
+    )
+    method_open = facility.get("cooling_model") in (None, "unknown")
+    return _Composition(
+        stats=(stat,) if stat is not None else (),
+        gaps=(d.gap.model_copy(update={"missing_record": _SIBLING_WATER_METHOD_OPEN}),)
+        if method_open
+        else (),
+    )
 
 
 def _sibling_power(ctx: _Ctx, facility: dict[str, Any]) -> _Composition:
@@ -2051,10 +2080,16 @@ def _sibling_chapter(
             site=ctx.site,
             payloads=ctx.payloads,
             counts=ctx.counts,
-            facility_domain="live" if facility.get("instrument_grounded") else "seeded",
+            # The LOAD's own grade. A documented cooling method grounds a facility and says
+            # nothing about its megawatts.
+            facility_domain="live"
+            if facility.get("it_load_grounding") in _GROUNDED_LOADS
+            else "seeded",
         )
         status, reasons = _probe_or_data(d, own, facility)
         return (status, reasons, _compose_project(own, facility))
+    if d.id == "water-supply" and facility.get("makeup_mgd") is not None:
+        return ("partial", [_SIBLING_WATER_STATED], _sibling_water(d, facility))
     if d.id == "labor":
         status, reasons = _availability(d, ctx)
         return (status, reasons, _compose_labor(ctx, facility))

@@ -19,7 +19,9 @@ from typing import Any, cast
 
 import pytest
 
+from watermark.config import Settings
 from watermark.site.export import _collection_feed, _study_statuses
+from watermark.site.facility import build_facility_feed
 from watermark.site.feeds import ImpactStudyItem
 from watermark.site.impact_study import (
     STUDY_GAP_LEADS,
@@ -338,7 +340,7 @@ def test_a_second_campus_gets_its_own_rows_and_none_of_the_primarys_figures() ->
 def test_a_second_campus_is_read_off_its_own_row() -> None:
     payloads, counts = _two_campuses(
         it_load_mw=80.0,
-        instrument_grounded=True,
+        it_load_grounding="permit",
         air_permit_citation="PTI P0",
         genset_count=12,
         cooling_model="closed_loop_dry",
@@ -352,6 +354,49 @@ def test_a_second_campus_is_read_off_its_own_row() -> None:
     assert "cooling method is disclosed" in second["water-supply"].gaps[0].missing_record
     assert "dispersion screen" in second["air"].gaps[0].missing_record
     assert "has not been computed" in second["power"].status_reasons[0]
+
+
+@pytest.mark.parametrize("grade", ["screening", "reference"])
+def test_a_documented_cooling_method_does_not_ground_a_second_campus_load(grade: str) -> None:
+    payloads, counts = _two_campuses(
+        it_load_mw=80.0,
+        it_load_grounding=grade,
+        cooling_model="closed_loop_dry",
+        cooling_model_source="document",
+    )
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    project = {r.chapter: r.model for r in rows[15:]}["project"]
+    assert project.status == "partial"
+    load, cooling = project.stats
+    assert load.source == "screening estimate"
+    assert "no instrument grounds it" in (load.sub or "")
+    assert cooling.evidence == "verified"
+
+
+def test_a_filed_load_disclosure_grounds_a_second_campus_load() -> None:
+    payloads, counts = _two_campuses(it_load_mw=80.0, it_load_grounding="disclosure")
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    project = {r.chapter: r.model for r in rows[15:]}["project"]
+    assert project.status == "data"
+    assert project.stats[0].source == "filed disclosure"
+
+
+def test_a_second_campus_states_the_intake_its_own_record_carries() -> None:
+    """Sidney's real row beside another campus: 0.0126 MGD is contracted, the method is not known."""
+    items = build_facility_feed(Settings(site="sidney"))
+    assert items is not None
+    row = items[0].model_dump(mode="json") | {"is_primary": False}
+    payloads, counts = _two_campuses(**row)
+    rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
+    water = {r.chapter: r.model for r in rows[15:]}["water-supply"]
+    assert water.status == "partial"
+    assert "not screened" in water.status_reasons[0]
+    (stat,) = water.stats
+    assert (stat.value, stat.unit, stat.evidence) == ("0.013", "MGD", "verified")
+    assert stat.source == row["makeup_citation"]
+    (gap,) = water.gaps
+    assert "ties no" not in gap.missing_record and "neither" not in gap.missing_record
+    assert "not the cooling method" in gap.missing_record
 
 
 @pytest.mark.parametrize(
