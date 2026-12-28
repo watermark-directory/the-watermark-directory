@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from collections.abc import Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -166,22 +166,58 @@ def pilot_passages(
     )
 
 
-def write_vectors(passages: list[PassageItem], path: Path, cache_file: Path | None = None) -> int:
-    """Encode every passage not in ``cache_file``, write the Vectorize NDJSON, return the count."""
-    from watermark.site.embeddings import _encode_rows
+BGE_MODEL = "@cf/baai/bge-small-en-v1.5"
+BGE_POOLING = "mean"
+BGE_PROFILE = f"{BGE_MODEL}:{BGE_POOLING}:384"
+BgeEncoder = Callable[[str, list[str], str], list[list[float]]]
 
-    encoded = _encode_rows([{"id": p.id, "text": p.text} for p in passages], cache_file)
-    by_id = {p.id: p for p in passages}
+
+def write_vectors(
+    passages: list[PassageItem],
+    path: Path,
+    cache_file: Path | None = None,
+    *,
+    embed: BgeEncoder,
+) -> int:
+    """Build BGE vectors with an explicitly supplied encoder. Never reuse MiniLM vectors.
+
+    The caller supplies a batch adapter accepting model, texts and pooling. Only pass
+    reviewed pilot rows. There is no default network client or automatic upload.
+    """
+    from watermark.site.vector_cache import encode_cached
+
+    def encode(texts: list[str]) -> list[list[float]]:
+        result = []
+        for start in range(0, len(texts), 16):
+            batch = texts[start : start + 16]
+            vectors = embed(BGE_MODEL, batch, BGE_POOLING)
+            if len(vectors) != len(batch):
+                raise ValueError("BGE response count mismatch")
+            for vector in vectors:
+                norm = math.hypot(*vector)
+                if len(vector) != 384 or not math.isfinite(norm) or norm == 0:
+                    raise ValueError("Invalid BGE embedding")
+                result.append([value / norm for value in vector])
+        return result
+
+    texts = [p.text for p in passages]
+    values = (
+        encode(texts)
+        if cache_file is None
+        else [
+            v.tolist()
+            for v in encode_cached(texts, encode, fingerprint=BGE_PROFILE, path=cache_file)
+        ]
+    )
     with path.open("w", encoding="utf-8") as fh:
-        for row in encoded:
-            p = by_id[row["id"]]
+        for p, vector in zip(passages, values, strict=True):
             record = {
                 "id": vec_id(p.id),
-                "values": row["embedding"],
-                "metadata": {"doc_key": doc_key(p.document_id)},
+                "values": vector,
+                "metadata": {"doc_key": doc_key(p.document_id), "profile": BGE_PROFILE},
             }
-            fh.write(json.dumps(record, separators=(",", ":")) + "\n")
-    return len(encoded)
+            fh.write(json.dumps(record, separators=(",", ":"), allow_nan=False) + "\n")
+    return len(values)
 
 
 def pilot_fingerprint(
@@ -197,8 +233,10 @@ def pilot_fingerprint(
     if sql != build_sql(schema, rows).encode():
         raise ValueError("SQL differs from the selected passages")
     pins = {key: [pin.source_sha256, pin.page_sha256] for key, pin in inventory.items()}
-    context = json.dumps({"pages": pins, "gate": sorted(gate)}, sort_keys=True)
-    digest = hashlib.sha256(b"watermark-search-pilot-v1")
+    context = json.dumps(
+        {"profile": BGE_PROFILE, "pages": pins, "gate": sorted(gate)}, sort_keys=True
+    )
+    digest = hashlib.sha256(b"watermark-search-pilot-v2")
     digest.update(hashlib.sha256(context.encode()).digest())
     digest.update(hashlib.sha256(sql).digest())
     with vectors.open("rb") as stream:
@@ -209,7 +247,8 @@ def pilot_fingerprint(
             values = record["values"]
             if (
                 record["id"] != vec_id(row.id)
-                or record["metadata"] != {"doc_key": doc_key(row.document_id)}
+                or record["metadata"]
+                != {"doc_key": doc_key(row.document_id), "profile": BGE_PROFILE}
                 or not isinstance(values, list)
                 or len(values) != 384
                 or not all(type(x) in (int, float) and math.isfinite(x) for x in values)

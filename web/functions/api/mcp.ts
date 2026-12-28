@@ -60,8 +60,8 @@ interface Env extends McpAuthEnv {
   /** D1 database holding the passage index + its FTS5 table (search_passages). Absent ⇒ the
    *  static `/feeds/passages.json` path, which no longer fits a Worker for the full corpus. */
   PASSAGES_DB?: PassagesSearchEnv["PASSAGES_DB"];
-  /** Vectorize index of passage vectors (384-d cosine). Absent ⇒ FTS5 keyword ranking only. */
-  PASSAGES_INDEX?: PassagesSearchEnv["PASSAGES_INDEX"];
+  /** Dedicated BGE Small v1.5 mean-pooled passage index (384-d cosine). Absent ⇒ FTS5 keyword ranking only. */
+  PASSAGES_BGE_INDEX?: PassagesSearchEnv["PASSAGES_BGE_INDEX"];
 }
 
 const DEFAULT_MCP_RATE_LIMIT = { max: 60, windowSec: 60 }; // 60 req/min per IP

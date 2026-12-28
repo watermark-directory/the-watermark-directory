@@ -74,7 +74,7 @@ function vectorize(order: string[]): VectorizeLike {
   return { query: async () => ({ matches: order.map((id, i) => ({ id, score: 1 - i / 10 })) }) };
 }
 
-const AI = { run: async () => ({ data: [[0.1, 0.2, 0.3]] }) };
+const AI = { run: async () => ({ data: [Array(384).fill(0.1)] }) };
 
 describe("ftsQuery", () => {
   it("quotes every token so FTS5 operators in the query are literal", () => {
@@ -91,7 +91,7 @@ describe("rankPassagesD1", () => {
   });
 
   it("fuses a semantic match the keywords miss", async () => {
-    const env = { PASSAGES_DB: d1(), PASSAGES_INDEX: vectorize([vec("aedg/PRR-01.pdf#p318")]), AI };
+    const env = { PASSAGES_DB: d1(), PASSAGES_BGE_INDEX: vectorize([vec("aedg/PRR-01.pdf#p318")]), AI };
     const { pool } = await rankPassagesD1(env, "phosphorus", null);
     const ids = pool.map((h) => h.unit.id);
     expect(ids).toContain("aedg/PRR-01.pdf#p318");
@@ -101,7 +101,7 @@ describe("rankPassagesD1", () => {
   it("drops vectors whose row is gone and honours document_ids", async () => {
     const env = {
       PASSAGES_DB: d1(),
-      PASSAGES_INDEX: vectorize(["v-withdrawn", vec("aedg/PRR-01.pdf#p318")]),
+      PASSAGES_BGE_INDEX: vectorize(["v-withdrawn", vec("aedg/PRR-01.pdf#p318")]),
       AI,
     };
     const { pool } = await rankPassagesD1(env, "limit", new Set(["oepa/2PE00000.pdf"]));
@@ -129,7 +129,7 @@ describe("document_ids", () => {
         return { matches: keys.includes(wanted) ? [{ id: vec("aedg/PRR-01.pdf#p318"), score: 0.4 }] : [] };
       },
     };
-    const env = { PASSAGES_DB: d1(), PASSAGES_INDEX: index, AI };
+    const env = { PASSAGES_DB: d1(), PASSAGES_BGE_INDEX: index, AI };
     const { pool } = await rankPassagesD1(env, "zzz", new Set([...others, "aedg/PRR-01.pdf"]));
     expect(pool.map((h) => h.unit.id)).toEqual(["aedg/PRR-01.pdf#p318"]);
     expect(filters.length).toBe(Math.ceil(151 / FILTER_BATCH));
@@ -216,9 +216,9 @@ it("routes the MCP request to D1 and keeps keyword results when AI fails or Vect
             throw new Error("private input");
           },
         },
-        PASSAGES_INDEX: vectorize([]),
+        PASSAGES_BGE_INDEX: vectorize([]),
       },
-      { AI, PASSAGES_INDEX: { query: () => new Promise<never>(() => {}) } },
+      { AI, PASSAGES_BGE_INDEX: { query: () => new Promise<never>(() => {}) } },
     ]) {
       const response = dispatch(call, endpoint, { PASSAGES_DB: d1(), ...provider });
       await vi.advanceTimersByTimeAsync(3000);
@@ -251,7 +251,7 @@ it("never falls back to a broader static feed after D1 failure", async () => {
 
 it("requires a restart across ranking changes, scope changes and legacy offsets", async () => {
   const db = { PASSAGES_DB: d1() };
-  const hybrid = { ...db, AI, PASSAGES_INDEX: vectorize([vec(ROWS[2].id)]) };
+  const hybrid = { ...db, AI, PASSAGES_BGE_INDEX: vectorize([vec(ROWS[2].id)]) };
   const params = { query: "limit ammonia", deduplicate: "none", max_results: 1 };
   for (const [a, b] of [
     [db, hybrid],
@@ -275,7 +275,7 @@ it("bounds scoped searches before calling any provider", async () => {
   const run = vi.fn(AI.run);
   const db = d1();
   const prepare = vi.spyOn(db, "prepare");
-  const env = { PASSAGES_DB: db, AI: { run }, PASSAGES_INDEX: { query } };
+  const env = { PASSAGES_DB: db, AI: { run }, PASSAGES_BGE_INDEX: { query } };
   for (const n of [161, 401]) {
     const result = await dispatch(
       {
@@ -295,4 +295,21 @@ it("bounds scoped searches before calling any provider", async () => {
     expect(query).toHaveBeenCalledTimes(4);
     query.mockClear();
   }
+});
+
+it("uses mean-pooled BGE Small only for the dedicated index", async () => {
+  const run = vi.fn(AI.run);
+  const query = vi.fn(async () => ({ matches: [] }));
+  const env = { PASSAGES_DB: d1(), AI: { run }, PASSAGES_INDEX: { query } };
+  await rankPassagesD1(env, "limit", null);
+  expect(run).not.toHaveBeenCalled();
+  await rankPassagesD1({ ...env, PASSAGES_BGE_INDEX: { query } }, "limit", null);
+  expect(run).toHaveBeenCalledWith("@cf/baai/bge-small-en-v1.5", { text: ["limit"], pooling: "mean" });
+  expect(query).toHaveBeenCalledTimes(1);
+  await rankPassagesD1(
+    { ...env, PASSAGES_BGE_INDEX: { query }, AI: { run: async () => ({ data: [[1]] }) } },
+    "limit",
+    null,
+  );
+  expect(query).toHaveBeenCalledTimes(1);
 });

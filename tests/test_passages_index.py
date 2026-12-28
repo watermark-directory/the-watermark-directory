@@ -68,30 +68,29 @@ def test_the_script_loads_into_sqlite_and_fts_ranks() -> None:
     ).fetchone() == (0,)
 
 
-def test_unchanged_passages_are_not_encoded_again(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    import numpy as np
-
-    from watermark.site import embeddings
-    from watermark.site.passages_index import doc_key, write_vectors
+def test_unchanged_passages_are_not_encoded_again(tmp_path: Path) -> None:
+    from watermark.site.passages_index import BGE_PROFILE, doc_key, write_vectors
 
     calls: list[int] = []
 
-    def fake(texts: list[str]) -> object:
+    def fake(model: str, texts: list[str], pooling: str) -> list[list[float]]:
+        assert (model, pooling) == ("@cf/baai/bge-small-en-v1.5", "mean")
         calls.append(len(texts))
-        return np.ones((len(texts), 384), dtype=np.float32)
+        return [[2.0] + [0.0] * 383 for _ in texts]
 
-    monkeypatch.setattr(embeddings, "_encode_texts", fake)
     cache, out = tmp_path / "cache.npz", tmp_path / "v.ndjson"
     rows = [_p("oepa/a.pdf", 1, "one"), _p("oepa/a.pdf", 2, "two")]
-    assert write_vectors(rows, out, cache) == 2
-    write_vectors([*rows, _p("oepa/b.pdf", 1, "three")], out, cache)
+    assert write_vectors(rows, out, cache, embed=fake) == 2
+    write_vectors([*rows, _p("oepa/b.pdf", 1, "three")], out, cache, embed=fake)
     assert calls == [2, 1]
     records = [json.loads(line) for line in out.read_text().splitlines()]
-    # Pinned in web/functions/_test/passagesD1.test.ts too: the Worker computes the same key.
+    assert records[0]["values"][0] == 1.0
     assert doc_key("oepa/a.pdf") == "37d55f2576684c479c546e4264e21c7d6ec5b356"
-    assert records[2]["metadata"] == {"doc_key": doc_key("oepa/b.pdf")}
+    assert records[2]["metadata"] == {"doc_key": doc_key("oepa/b.pdf"), "profile": BGE_PROFILE}
+    with pytest.raises(ValueError, match="count"):
+        write_vectors(rows, out, embed=lambda *_: [])
+    with pytest.raises(ValueError, match="Invalid"):
+        write_vectors(rows, out, embed=lambda *_: [[0.0] * 384] * 2)
 
 
 def test_pilot_requires_exact_page_source_gate_and_redistribution() -> None:
@@ -157,7 +156,7 @@ def test_review_fingerprint_pins_sql_scope_and_vector_payload(
     path = tmp_path / "vectors.ndjson"
     record = {
         "id": vec_id(row.id),
-        "metadata": {"doc_key": index.doc_key(row.document_id)},
+        "metadata": {"doc_key": index.doc_key(row.document_id), "profile": index.BGE_PROFILE},
         "values": [1.0] + [0.0] * 383,
     }
     line = json.dumps(record) + "\n"
@@ -179,7 +178,7 @@ def test_review_fingerprint_pins_sql_scope_and_vector_payload(
         "",
         line * 2,
         json.dumps({**record, "id": "foreign"}),
-        json.dumps({**record, "metadata": {}}),
+        json.dumps({**record, "metadata": {"doc_key": index.doc_key(row.document_id)}}),
         json.dumps({**record, "values": [0] * 384}),
         json.dumps({**record, "values": [float("nan")] * 384}),
         json.dumps({**record, "extra": "unreviewed"}),

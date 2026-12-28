@@ -8,7 +8,7 @@
 //   * keyword — D1's SQLite FTS5 `bm25()` over `passages_fts` (porter + unicode61). EVERY match is
 //     ranked, as the static path does, so the cursor can reach the last one. Ranking carries only
 //     ids: the page text is what outgrew the isolate, and it is read for the returned page alone;
-//   * semantic — the query embedded with Workers AI (the same all-MiniLM-L6-v2 the index was built
+//   * semantic — the query embedded with Workers AI (the same BGE Small v1.5 with mean pooling the index was built
 //     with) and matched in Vectorize, top {@link VECTOR_DEPTH};
 //   * fused with the same Reciprocal Rank Fusion the static path uses, so the two paths rank alike.
 //
@@ -21,7 +21,6 @@
 // The local pilot uses src/watermark/site/passages_index.py and web/d1/passages/schema.sql.
 // Without PASSAGES_DB the caller falls back to the static `/feeds/passages.json` path.
 
-import { type AiEmbeddingBinding, EMBED_MODEL } from "./hybridRetrieve";
 import type { PassageRow } from "./passagesLoad";
 import { type Hit, rrf } from "./retrieval";
 
@@ -42,8 +41,8 @@ export interface VectorizeLike {
 
 export interface PassagesSearchEnv {
   PASSAGES_DB?: D1Like;
-  PASSAGES_INDEX?: VectorizeLike;
-  AI?: AiEmbeddingBinding;
+  PASSAGES_BGE_INDEX?: VectorizeLike;
+  AI?: { run(model: string, input: { text: string[]; pooling: "mean" }): Promise<{ data: number[][] }> };
 }
 
 /** Semantic candidates pulled from Vectorize before fusion (Vectorize caps topK at 100). */
@@ -148,7 +147,7 @@ async function vectorHits(
   query: string,
   docFilter: Set<string> | null,
 ): Promise<Ranked> {
-  if (!env.AI || !env.PASSAGES_INDEX) return { hits: [], rows: [] };
+  if (!env.AI || !env.PASSAGES_BGE_INDEX) return { hits: [], rows: [] };
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const deadline = new Promise<never>((_, reject) => {
@@ -169,10 +168,11 @@ async function semanticHits(
   query: string,
   docFilter: Set<string> | null,
 ): Promise<Ranked> {
-  if (!env.AI || !env.PASSAGES_INDEX || !env.PASSAGES_DB) return { hits: [], rows: [] };
-  const qv = (await env.AI.run(EMBED_MODEL, { text: [query] })).data[0];
-  if (!qv?.length) return { hits: [], rows: [] };
-  const matches = await vectorMatches(env.PASSAGES_INDEX, qv, docFilter);
+  if (!env.AI || !env.PASSAGES_BGE_INDEX || !env.PASSAGES_DB) return { hits: [], rows: [] };
+  const qv = (await env.AI.run("@cf/baai/bge-small-en-v1.5", { text: [query], pooling: "mean" })).data[0];
+  if (qv?.length !== 384 || !qv.every(Number.isFinite) || !qv.some((v) => v !== 0))
+    return { hits: [], rows: [] };
+  const matches = await vectorMatches(env.PASSAGES_BGE_INDEX, qv, docFilter);
   if (matches.length === 0) return { hits: [], rows: [] };
   const { results } = await env.PASSAGES_DB.prepare(
     "SELECT id, document_id, vec_id FROM passages WHERE vec_id IN (SELECT value FROM json_each(?))",
