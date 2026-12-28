@@ -34,6 +34,8 @@ import {
   STUDY_STATUS_META,
   studyCoverLocalLine,
   studyCoverSummary,
+  studyHref,
+  studySiblings,
   studyStatusSummary,
   studyToc,
 } from "@watermark/core/study";
@@ -43,6 +45,8 @@ const { slug } = Astro.props as { slug: string };
 const site = siteForSlug(slug);
 const place = site?.place ?? slug;
 const facility = resolveStudyFacility(slug);
+// The site's other live campuses, each with a study of its own (#1837).
+const siblings = studySiblings(slug);
 const toc = studyToc(slug);
 const summary = studyStatusSummary(slug);
 const facStatus = facilityStatus(slug);
@@ -106,6 +110,16 @@ const pad = (n: number): string => String(n).padStart(2, "0");
               <strong>{facility.name}</strong>
               {facility.operator && <span class="studycover-operator"> · {facility.operator}</span>}
             </span>
+          </p>
+        )
+      }
+      {
+        siblings.length > 0 && (
+          <p class="studycover-siblings">
+            Studied separately:{" "}
+            {siblings.map((f, i) => (
+              <>{i > 0 && ", "}<a href={withBase(studyHref(slug, undefined, f.key))}>{f.name}</a></>
+            ))}
           </p>
         )
       }
@@ -301,6 +315,10 @@ const pad = (n: number): string => String(n).padStart(2, "0");
   }
   .studycover-operator {
     color: var(--bosc-muted);
+  }
+  .studycover-siblings {
+    font-size: var(--fs-sm-rel);
+    margin: 0.5rem 0 0;
   }
   .studycover-count {
     font-family: var(--bosc-mono);

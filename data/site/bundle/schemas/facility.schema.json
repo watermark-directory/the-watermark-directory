@@ -296,6 +296,11 @@
         "title": "Cooling Model Citation",
         "type": "string"
       },
+      "instrument_grounded": {
+        "default": false,
+        "title": "Instrument Grounded",
+        "type": "boolean"
+      },
       "parcels_relpath": {
         "anyOf": [
           {

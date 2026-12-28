@@ -8,7 +8,7 @@
  * `getStaticPaths` is the shared-items form of `withSitePaths` (the chapter set is one
  * closed registry across sites); every per-site read happens at render, inside the
  * middleware's `runWithSite` scope, with the `slug` prop threaded explicitly. Facility-
- * scoped studies are reserved at `/study/f/<facility-key>/…` (multi-project, later) — this
+ * scoped studies for a site's further campuses are at `/study/f/<facility-key>/` (#1837) — this
  * route never emits a chapter id `f`.
  */
 import { getEntry, render } from "astro:content";

@@ -1850,6 +1850,9 @@ export interface FacilityItem {
   cooling_model: CoolingModel;
   cooling_model_source: "document" | "connector" | "reference" | "assumption";
   cooling_model_citation: string;
+  /** Whether a filed instrument grounds THIS facility (2.30.0, #1837). The manifest's `facility`
+   *  domain grades the primary only, so a second campus is read off this. */
+  instrument_grounded?: boolean;
   parcels_relpath?: string | null;
   footprint_relpath?: string | null;
 }

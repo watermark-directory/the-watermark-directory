@@ -4,7 +4,7 @@
   "type": "array",
   "items": {
     "additionalProperties": false,
-    "description": "One `impact-study` feed row — a chapter's model, keyed ``(chapter, facility_key)``.\n\nA projection (`watermark.site.impact_study`) over the bundle's own assembled feeds — the\nmissing-impact-study epic's data spine, computed at export instead of at the frontend\nbuild. ``facility_key`` is the resolved primary campus (null for a facility-less site's\nsite-level study — the frontend matches the pair exactly, so null never wildcards onto a\ncampus's rows). ``lead_ids`` are the chapter-level curated joins (the annex \"residual\nasks\" register — distinct from the per-gap joins inside the model).",
+    "description": "One `impact-study` feed row — a chapter's model, keyed ``(chapter, facility_key)``.\n\nA projection (`watermark.site.impact_study`) over the bundle's own assembled feeds — the\nmissing-impact-study epic's data spine, computed at export instead of at the frontend\nbuild. ``facility_key`` is the resolved primary campus (null for a facility-less site's\nsite-level study — the frontend matches the pair exactly, so null never wildcards onto a\ncampus's rows), or on the rows after those a further live campus (2.30.0, #1837). ``lead_ids`` are the chapter-level curated joins (the annex \"residual\nasks\" register — distinct from the per-gap joins inside the model).",
     "properties": {
       "chapter": {
         "title": "Chapter",

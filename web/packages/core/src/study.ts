@@ -19,12 +19,12 @@
  *    the framing this artifact exists to refute.
  *  - **Verdicts measure the record, not the lifecycle.** Row counts + content probes decide
  *    status; a facility's `investigation → live` clock changes framing copy only.
- *  - **Multi-project forward-compat, no compute change.** Every function threads an optional
- *    `facilityKey` (nothing passes one today) and the model carries it, so a second campus
- *    later gets its own study rows without rearchitecting. Facility-scoped routes are
- *    reserved under `/study/f/<facility-key>/…` — the `f/` prefix means a chapter id and a
- *    facility key can never collide (and no chapter may ever take the id `f`). No "the
- *    campus" singletons live here: copy reads the resolved facility's own name.
+ *  - **A second campus never borrows the primary's figures** (#1837). Every function threads an
+ *    optional `facilityKey`. The site-level feeds the chapters read describe the PRIMARY campus,
+ *    so a sibling's chapters take their own path (`siblingChapter`): its facility row, facts
+ *    about the place, and a stated gap for the rest. Its study is one page, at
+ *    `/study/f/<facility-key>/`, with a chapter per anchor. The `f/` prefix means a chapter id
+ *    and a facility key can never collide (and no chapter may ever take the id `f`).
  *
  * **The Python seam.** `StudyChapterModel` is plain JSON keyed by `(chapter, facility_key)` —
  * deliberately the shape of a future `impact-study` bundle feed. `studyChapterModel` prefers
@@ -51,6 +51,7 @@ import {
   isEndedFacilityStatus,
   otherKindPrimary,
   primaryFacility,
+  siblingCampuses,
 } from "./facility";
 import type {
   CampusFloodzoneFeed,
@@ -470,6 +471,25 @@ export function resolveStudyFacility(slug: string, facilityKey?: string): Facili
   const rows = studyFacilityRows(slug);
   if (facilityKey) return rows.find((f) => f.key === facilityKey) ?? null;
   return campusToSize(rows);
+}
+
+/** The site's further campuses that get a study of their own (#1837). `[]` at most sites. */
+export function studySiblings(slug: string): FacilityItem[] {
+  return siblingCampuses(studyFacilityRows(slug));
+}
+
+/**
+ * The sibling campus a key names, or `null` for the site's own study (no key, or the primary's).
+ * A key naming anything else has no study: an ended station, a mill, a typo. Composing one from
+ * the site's feeds would print the primary's figures under it, so that is refused.
+ */
+function siblingFor(slug: string, facilityKey?: string): FacilityItem | null {
+  if (!facilityKey || !hasFeed("facility", slug)) return null;
+  const rows = studyFacilityRows(slug);
+  if (primaryFacility(rows)?.key === facilityKey) return null;
+  const sibling = siblingCampuses(rows).find((f) => f.key === facilityKey);
+  if (!sibling) throw new Error(`study: "${facilityKey}" has no study of its own at ${slug}`);
+  return sibling;
 }
 
 function studyFacilityRows(slug: string): FacilityItem[] {
@@ -990,6 +1010,39 @@ const SCREEN_CHAPTER_IDS = [
   "power",
 ] as const;
 
+/** Why the project chapter is not `data`: whether an instrument grounds this facility's load. */
+function projectFlags(facility: FacilityItem | null, grounded: boolean): string[] {
+  if (grounded) return [];
+  // A facility whose load is entirely `[open]` has no bracket to describe (#1983): saying
+  // "a screening bracket" would assert a figure the record does not carry. West Union /
+  // Buck Canyon is the first — the campus is disclosed, but the only MW on the record is
+  // filed for an unnamed customer, so `SiteFacility.it_load_mw` is None.
+  if (facility && facility.it_load_mw == null) {
+    return [
+      "the facility is disclosed but its IT load is not instrument-grounded — no instrument on the record states it",
+    ];
+  }
+  return ["the IT load on the record is a screening bracket, not an instrument-grounded figure"];
+}
+
+/** An aggregate verdict over the screened chapters (never fiscal's designed gap, never the
+ *  balance itself): all data ⇒ data; anything on the record ⇒ partial; nothing ⇒ gap. */
+function balanceVerdict(screened: readonly ChapterStatus[]): { status: ChapterStatus; reasons: string[] } {
+  const statuses = screened.filter((s) => s !== "na");
+  const data = statuses.filter((s) => s === "data").length;
+  const partial = statuses.filter((s) => s === "partial").length;
+  if (statuses.length > 0 && data === statuses.length) return { status: "data", reasons: [] };
+  if (data + partial > 0) {
+    return {
+      status: "partial",
+      reasons: [
+        `synthesizes the screened chapters — ${data} on the record, ${partial} partial, ${statuses.length - data - partial} gap`,
+      ],
+    };
+  }
+  return { status: "gap", reasons: ["none of the screened chapters has a record to balance yet"] };
+}
+
 export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
   // --- Part I · The project (front matter) ---
   {
@@ -1037,20 +1090,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
       "plans",
     ],
     datasets: ["gleif"],
-    probe: (slug) => {
-      if (facilityState(slug) === "live") return [];
-      // A facility whose load is entirely `[open]` has no bracket to describe (#1983): saying
-      // "a screening bracket" would assert a figure the record does not carry. West Union /
-      // Buck Canyon is the first — the campus is disclosed, but the only MW on the record is
-      // filed for an unnamed customer, so `SiteFacility.it_load_mw` is None.
-      const facility = resolveStudyFacility(slug);
-      if (facility && facility.it_load_mw == null) {
-        return [
-          "the facility is disclosed but its IT load is not instrument-grounded — no instrument on the record states it",
-        ];
-      }
-      return ["the IT load on the record is a screening bracket, not an instrument-grounded figure"];
-    },
+    probe: (slug) => projectFlags(resolveStudyFacility(slug), facilityState(slug) === "live"),
   },
   {
     id: "assembly",
@@ -1356,25 +1396,8 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
       { label: "The economic ledger", path: "/reports/the-economic-ledger" },
     ],
     notApplicable: needsProject,
-    derive: (slug, facility) => {
-      // An aggregate verdict over the screened chapters (never fiscal's designed gap, never
-      // itself): all data ⇒ data; anything on the record ⇒ partial; nothing ⇒ gap.
-      const statuses = SCREEN_CHAPTER_IDS.map(
-        (id) => chapterAvailability(studyChapter(id), slug, facility?.key).status,
-      ).filter((s) => s !== "na");
-      const data = statuses.filter((s) => s === "data").length;
-      const partial = statuses.filter((s) => s === "partial").length;
-      if (statuses.length > 0 && data === statuses.length) return { status: "data", reasons: [] };
-      if (data + partial > 0) {
-        return {
-          status: "partial",
-          reasons: [
-            `synthesizes the screened chapters — ${data} on the record, ${partial} partial, ${statuses.length - data - partial} gap`,
-          ],
-        };
-      }
-      return { status: "gap", reasons: ["none of the screened chapters has a record to balance yet"] };
-    },
+    derive: (slug) =>
+      balanceVerdict(SCREEN_CHAPTER_IDS.map((id) => chapterAvailability(studyChapter(id), slug).status)),
   },
   // --- Part IV · What's missing (annex) ---
   {
@@ -1502,6 +1525,11 @@ export function chapterAvailability(
   slug: string,
   facilityKey?: string,
 ): { status: ChapterStatus; reasons: string[] } {
+  const sibling = siblingFor(slug, facilityKey);
+  if (sibling) {
+    const { status, reasons } = siblingChapter(def, slug, sibling);
+    return { status, reasons };
+  }
   const facility = resolveStudyFacility(slug, facilityKey);
   if (def.notApplicable?.(slug, facility)) {
     return { status: "na", reasons: [studyNaReason(studyFacilityRows(slug))] };
@@ -1585,6 +1613,8 @@ export function composeStudyChapterModel(id: string, slug: string, facilityKey?:
   const def = studyChapter(id);
   const facility = resolveStudyFacility(slug, facilityKey);
   const key = facilityKey ?? facility?.key ?? null;
+  const sibling = siblingFor(slug, facilityKey);
+  if (sibling) return composeSiblingChapter(def, slug, sibling);
   const { status, reasons } = chapterAvailability(def, slug, facilityKey);
   const composed =
     status === "na" ? EMPTY_COMPOSITION : (COMPOSERS[id]?.(slug, facility) ?? EMPTY_COMPOSITION);
@@ -1700,8 +1730,8 @@ function floodzoneCaveat(fz: CampusFloodzoneFeed): string {
 /**
  * The `project` chapter's two headline figures, read off one facility row. Split from the composer
  * so the site home can report a facility the study has no row for in the chapter's own words and
- * tags. `grounded` is the caller's: the composer reads the site's facility domain, which speaks
- * for the primary facility only.
+ * tags. `grounded` is the caller's: the site's facility domain speaks for the primary facility
+ * only, so a second campus passes its own row's `instrument_grounded`.
  */
 export function projectStats(facility: FacilityItem, grounded: boolean): FigureStatData[] {
   const stats: FigureStatData[] = [];
@@ -1748,6 +1778,16 @@ export function projectStats(facility: FacilityItem, grounded: boolean): FigureS
   return stats;
 }
 
+function composeProject(facility: FacilityItem, grounded: boolean): Composition {
+  const caveats: string[] = [];
+  if (facility.status === "investigation") {
+    caveats.push(
+      "Reported, not confirmed: every project-dependent figure in this study is conditional on the project proceeding.",
+    );
+  }
+  return { stats: projectStats(facility, grounded), gaps: [], caveats };
+}
+
 /**
  * The per-chapter composers — each a thin read over the existing builders/feeds, producing
  * only headline stats + probe-level gaps + must-render caveats. Bespoke chapter sections
@@ -1756,15 +1796,7 @@ export function projectStats(facility: FacilityItem, grounded: boolean): FigureS
  */
 const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) => Composition> = {
   project(slug, facility) {
-    if (!facility) return EMPTY_COMPOSITION;
-    const stats = projectStats(facility, facilityState(slug) === "live");
-    const caveats: string[] = [];
-    if (facility.status === "investigation") {
-      caveats.push(
-        "Reported, not confirmed: every project-dependent figure in this study is conditional on the project proceeding.",
-      );
-    }
-    return { stats, gaps: [], caveats };
+    return facility ? composeProject(facility, facilityState(slug) === "live") : EMPTY_COMPOSITION;
   },
 
   "water-supply"(slug, facility) {
@@ -2029,6 +2061,149 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
   },
 };
 
+// --- a second campus (#1837) — mirrors `impact_study._sibling_*` -------------------------------
+
+/**
+ * What a chapter would need to screen a second campus. The site-level feeds the chapters read for
+ * the primary describe the primary, so a sibling never reads them. The wording says what the
+ * record TIES to the project, never that a document does not exist: the site's record may hold
+ * one nobody has attributed.
+ */
+const SIBLING_MISSING: Readonly<Record<string, string>> = {
+  "water-supply":
+    "a disclosed cooling method and a metered or contracted water quantity; the record ties neither to this project.",
+  discharge: "a discharge characterization for this project; the record ties none to it.",
+  heat: "a disclosed heat load and discharge for this project; this study has not screened one.",
+  groundwater: "a well survey and any dewatering record for this project; the record ties neither to it.",
+  stormwater: "the site grading and drainage plan for this project; the record ties none to it.",
+  air: "an air-permit application for this project's backup generators; the record ties none to it.",
+};
+const SIBLING_WATER_METHOD_KNOWN =
+  "a metered, contracted or permit-grounded water quantity; the cooling method is disclosed for this project, but the record ties no quantity to it.";
+const SIBLING_FISCAL_NONE =
+  "the incentive instruments and the exemption ledger for this project; the record ties neither to it.";
+const SIBLING_FISCAL_UNSORTED =
+  "the incentive instruments and the exemption ledger for this project; the incentive records held for this place are not sorted by project.";
+const SIBLING_UNSORTED =
+  "counted for the whole place — this study does not sort these instruments by project";
+const SIBLING_POWER_NO_LOAD =
+  "no load is on the record for this project, so there is nothing to size against the grid — the backdrop describes the place";
+const SIBLING_POWER_NOT_SIZED =
+  "this project's share of the grid's load has not been computed — the backdrop describes the place";
+
+type SiblingChapter = { status: ChapterStatus; reasons: string[]; composed: Composition };
+
+/** A chapter's gap for a second campus, read off its own row alone. */
+function siblingGap(def: StudyChapterDef, slug: string, facility: FacilityItem): StudyGapFinding {
+  if (def.id === "air" && facility.air_permit_citation && facility.genset_count) {
+    return airGap(def, slug, facility);
+  }
+  if (def.id === "fiscal") {
+    const held = recordGroupRows(slug, FISCAL_GROUPS) + feedRows(slug, "local-incentives");
+    return { ...def.gap, missingRecord: held > 0 ? SIBLING_FISCAL_UNSORTED : SIBLING_FISCAL_NONE };
+  }
+  if (def.id === "water-supply" && facility.cooling_model !== "unknown") {
+    return { ...def.gap, missingRecord: SIBLING_WATER_METHOD_KNOWN };
+  }
+  return { ...def.gap, missingRecord: SIBLING_MISSING[def.id] ?? def.gap.missingRecord };
+}
+
+/** The grid backdrop without the primary's load share. The utility is labelled a county
+ *  benchmark: it serves the place, and nothing on the record says it supplies this campus. */
+function siblingPower(slug: string, facility: FacilityItem): Composition {
+  const backdrop = buildGridBackdrop(slug);
+  if (!backdrop) return EMPTY_COMPOSITION;
+  return {
+    stats: [
+      {
+        label: "County-benchmark utility",
+        value: backdrop.utilityName,
+        evidence: "verified",
+        basis: "grounded",
+        sub: backdrop.baName,
+      },
+    ],
+    gaps:
+      facility.it_load_mw != null
+        ? []
+        : [
+            {
+              ...LOAD_INSTRUMENT_GAP,
+              missingRecord:
+                "a load figure for this project, and the air permit or interconnection filing that grounds it.",
+            },
+          ],
+    caveats: [],
+  };
+}
+
+/**
+ * One chapter of a second campus's study. Every read here is either the campus's own row or a
+ * fact about the place. Hand a site-level screen to this function and it publishes one campus's
+ * water under another's name.
+ */
+function siblingChapter(def: StudyChapterDef, slug: string, facility: FacilityItem): SiblingChapter {
+  switch (def.id) {
+    case "method":
+    case "missing":
+      return { status: "data", reasons: [], composed: EMPTY_COMPOSITION };
+    case "project": {
+      const grounded = facility.instrument_grounded === true;
+      const reasons = projectFlags(facility, grounded);
+      return {
+        status: reasons.length > 0 ? "partial" : "data",
+        reasons,
+        composed: composeProject(facility, grounded),
+      };
+    }
+    case "labor":
+      return { ...chapterAvailability(def, slug), composed: COMPOSERS.labor(slug, facility) };
+    case "assembly":
+    case "governance": {
+      const site = chapterAvailability(def, slug);
+      return site.status === "data"
+        ? { status: "partial", reasons: [SIBLING_UNSORTED], composed: COMPOSERS[def.id](slug, facility) }
+        : { ...site, composed: EMPTY_COMPOSITION };
+    }
+    case "power":
+      if (feedRows(slug, "grid") === 0) break;
+      return {
+        status: "partial",
+        reasons: [facility.it_load_mw == null ? SIBLING_POWER_NO_LOAD : SIBLING_POWER_NOT_SIZED],
+        composed: siblingPower(slug, facility),
+      };
+    case "balance":
+      return {
+        ...balanceVerdict(
+          SCREEN_CHAPTER_IDS.map((id) => siblingChapter(studyChapter(id), slug, facility).status),
+        ),
+        composed: EMPTY_COMPOSITION,
+      };
+  }
+  return {
+    status: "gap",
+    reasons: [siblingGap(def, slug, facility).missingRecord],
+    composed: EMPTY_COMPOSITION,
+  };
+}
+
+function composeSiblingChapter(
+  def: StudyChapterDef,
+  slug: string,
+  facility: FacilityItem,
+): StudyChapterModel {
+  const { status, reasons, composed } = siblingChapter(def, slug, facility);
+  return {
+    id: def.id,
+    facilityKey: facility.key,
+    status,
+    statusReasons: reasons,
+    stats: composed.stats,
+    gaps: status === "gap" ? [siblingGap(def, slug, facility), ...composed.gaps] : composed.gaps,
+    caveats: composed.caveats,
+  };
+}
+
 // --- the record behind a chapter (#1885) -----------------------------------------------------
 
 /**
@@ -2113,9 +2288,11 @@ export function studyChapterEvidence(
 
 // --- TOC / hrefs / rollups -------------------------------------------------------------------
 
-/** A study URL, pre-deploy-base (the `siteBase` convention): the cover, or a chapter. */
-export function studyHref(slug: string, chapterId?: string): string {
+/** A study URL, pre-deploy-base (the `siteBase` convention): the cover, or a chapter. A second
+ *  campus's study is one page, so its chapters are anchors on it. */
+export function studyHref(slug: string, chapterId?: string, siblingKey?: string): string {
   const root = `${siteBase(slug)}/study/`;
+  if (siblingKey) return `${root}f/${siblingKey}/${chapterId ? `#${chapterId}` : ""}`;
   return chapterId ? `${root}${chapterId}` : root;
 }
 
@@ -2149,6 +2326,7 @@ export interface StudyTocPart {
  *  `impact-study` row, the composer only as fallback) — so the cover and the chapter it links
  *  to are one fact read once, not two derivations a parity test holds together. */
 export function studyToc(slug: string, facilityKey?: string): StudyTocPart[] {
+  const siblingKey = siblingFor(slug, facilityKey)?.key;
   return STUDY_PARTS.map((part) => ({
     part,
     chapters: STUDY_CHAPTERS.filter((c) => c.part === part.id).map((def) => {
@@ -2158,7 +2336,7 @@ export function studyToc(slug: string, facilityKey?: string): StudyTocPart[] {
         num: chapterNumber(def.id),
         status,
         reasons: statusReasons,
-        href: studyHref(slug, def.id),
+        href: studyHref(slug, def.id, siblingKey),
         modules: studyModules(slug, def.id, facilityKey).map((m) => ({
           id: m.id,
           title: m.title,

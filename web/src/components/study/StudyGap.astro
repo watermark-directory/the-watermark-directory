@@ -13,8 +13,11 @@ import EvidenceTag from "../EvidenceTag.astro";
 
 interface Props {
   gap: StudyGapFinding;
+  /** Link to the site study's gap inventory. False on a second campus's page (#1837), whose gaps
+   *  are not in it. */
+  inventory?: boolean;
 }
-const { gap } = Astro.props as Props;
+const { gap, inventory = true } = Astro.props as Props;
 ---
 
 <aside class="studygap">
@@ -36,7 +39,7 @@ const { gap } = Astro.props as Props;
         </a>
       ))
     }
-    <a class="studygap-inventory" href={withSite("/study/missing")}>See the full gap inventory →</a>
+    {inventory && <a class="studygap-inventory" href={withSite("/study/missing")}>See the full gap inventory →</a>}
   </div>
 </aside>
 

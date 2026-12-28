@@ -91,6 +91,7 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 cooling_model=fac.cooling_model,
                 cooling_model_source=fac.cooling_model_source,
                 cooling_model_citation=fac.cooling_model_citation,
+                instrument_grounded=fac.is_instrument_grounded,
                 parcels_relpath=parcels,
                 footprint_relpath=footprint,
             )

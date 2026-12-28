@@ -967,7 +967,14 @@ from watermark.sites import (
 #   carries `published: false`. A copy is Watermark's derivative, so a reader must not present
 #   it as the file as received. Additive field — MINOR, schema refresh required.
 # 2.29.0: facility.kind admits steam_electric_station (Ohio EPA NPDES fact sheets).
-CONTRACT_VERSION = "2.29.0"
+# 2.30.0: a second campus gets its own study (#1837). `impact-study` carries the site's own 15
+#   rows first, then 15 more per further live data center, keyed by its `facility_key`. The
+#   site's rows are unchanged. A reader must match `(chapter, facility_key)` and never index the
+#   feed by `chapter` alone. A second campus's rows read its own facility row and the place's
+#   records; no site-level screen is attributed to it. `facility[].instrument_grounded` is new:
+#   whether a filed instrument grounds that facility, which the manifest's `facility` domain
+#   states for the primary only. Additive field — MINOR, schema refresh required.
+CONTRACT_VERSION = "2.30.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1205,6 +1212,9 @@ class FacilityItem(BaseModel):
     # field to key on instead of regexing the citation (#1628 review).
     cooling_model_source: Literal["document", "connector", "reference", "assumption"]
     cooling_model_citation: str
+    # `SiteFacility.is_instrument_grounded` (2.30.0, #1837): the per-facility peer of the
+    # manifest's `facility` domain, which grades the primary only.
+    instrument_grounded: bool = False
     parcels_relpath: str | None = (
         None  # resolved geometry link (only when the artifact exists on disk)
     )
@@ -1863,7 +1873,7 @@ class ImpactStudyItem(BaseModel):
     missing-impact-study epic's data spine, computed at export instead of at the frontend
     build. ``facility_key`` is the resolved primary campus (null for a facility-less site's
     site-level study — the frontend matches the pair exactly, so null never wildcards onto a
-    campus's rows). ``lead_ids`` are the chapter-level curated joins (the annex "residual
+    campus's rows), or on the rows after those a further live campus (2.30.0, #1837). ``lead_ids`` are the chapter-level curated joins (the annex "residual
     asks" register — distinct from the per-gap joins inside the model).
     """
 

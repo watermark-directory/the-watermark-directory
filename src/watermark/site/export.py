@@ -1193,7 +1193,7 @@ def _impact_study_feed(feeds: Sequence[_Feed], settings: Settings) -> _Feed:
     it re-derives each study chapter's verdict + model from the same sources the frontend's
     TS composers read (`web/packages/core/src/study.ts`), which prefer a shipped row wholesale
     — the parity suite over the committed bundles pins the two derivations equal. ALWAYS
-    emitted (15 rows, one per chapter — a facility-less site's project-dependent chapters are
+    emitted (15 rows, one per chapter, plus 15 per further live campus — a facility-less site's project-dependent chapters are
     `na` watch states, not skips), so the schema set stays stable and every bundle's study is
     a committed artifact. The facility domain state is computed from the same
     `domain_states` inputs the manifest block gets below, so the shipped probe verdicts and
@@ -1233,14 +1233,19 @@ def _study_statuses(feeds: Sequence[_Feed]) -> dict[str, str]:
     Read back off the just-built ``impact-study`` feed rather than recomputed, so the manifest's
     ``inquiry`` state and the shipped verdicts are the SAME numbers by construction and cannot
     drift apart. An absent feed yields ``{}``, which `_inquiry_state` degrades to ``absent``.
+
+    The site's own study only. The feed carries further sets for a site's other campuses
+    (#1837), after the site's; a second campus's gaps must not overwrite the site's verdicts.
     """
     feed = next((f for f in feeds if f.name == "impact-study"), None)
     if feed is None:
         return {}
+    rows = _collection_rows(feed)
+    own_key = rows[0].get("facility_key") if rows else None
     return {
         row["chapter"]: row["model"]["status"]
-        for row in _collection_rows(feed)
-        if row.get("model", {}).get("status")
+        for row in rows
+        if row.get("facility_key") == own_key and row.get("model", {}).get("status")
     }
 
 

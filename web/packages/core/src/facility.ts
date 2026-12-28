@@ -104,3 +104,15 @@ export function campusToSize(rows: readonly FacilityItem[]): FacilityItem | null
   if (!primary || isEndedFacilityStatus(primary.status)) return null;
   return PROJECT_KINDS.has(facilityKind(primary)) ? primary : null;
 }
+
+/**
+ * The live data centers beside the primary facility, in feed order (#1837). Each gets its own
+ * study; none may be sized from a site-level feed, because those describe the primary. Peer of
+ * `impact_study._sibling_campuses`.
+ */
+export function siblingCampuses(rows: readonly FacilityItem[]): FacilityItem[] {
+  const primary = primaryFacility(rows);
+  return rows.filter(
+    (f) => f !== primary && !isEndedFacilityStatus(f.status) && facilityKind(f) === "data_center",
+  );
+}
