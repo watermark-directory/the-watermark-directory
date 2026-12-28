@@ -168,23 +168,25 @@ measure against its own facility. `wilmington` is queued and omits four.
 ## Returns — 2026-11-03 (read 2026-11-17)
 
 The election has happened. The YAML's `returns` block carries what each board reported, and the
-one thing to read before citing any of it is **which board instrument** a figure comes from. Not
-one is captured under `data/documents/` yet, so every row is still `[reference]`; the first
-capture is the YAML's new pull **priority 0**.
+one thing to read before citing any of it is **which board instrument** a figure comes from. Only
+Wilmington's is captured under `data/documents/` (2026-12-28), so its counts are `[verified]` and
+every other row is still `[reference]`; the remaining captures are the YAML's pull **priority 0**.
 
 | Community | Question | Yes | No | Instrument |
 |---|---|---|---|---|
 | Defiance | Charter amendment, >25 MW | **3,866** (64.67%) | 2,112 | **official certification**, signed 2026-11-12 |
 | Urbana | Charter Art. VIII § 8.07, 7.5 MW | **2,978** (77.25%) | 877 | board's unofficial report |
 | Piqua | Charter §138, 25 MW | **4,061** (66.70%) | 2,027 | board's unofficial report |
-| Wilmington | Referendums O-26-04 … O-26-07 | 716–739 | **2,885–2,909** | board's unofficial report ("Final") |
+| Wilmington | Referendums O-26-04 … O-26-07 | 731–754 | **2,932–2,957** | **official canvass**, 2026-11-16, held |
 | Ashville | Referendum, Resolution 06-2026 | 331 | **1,469** (81.61%) | press only — board URL still served the pre-election zero report |
 | Oregon | Issue 25, charter amendment, 25 MW | ~60% | — | press only — the Lucas board's site is behind a bot challenge (2026-12-18) |
 
 - ⚠️ **Defiance's widely reported 3,823 / 2,083 is the unofficial count.** Cite the certification.
 - ⚠️ **Wilmington's NO is a rejection only by inference.** An Ohio municipal referendum asks
   whether the ordinance shall be approved; the certified ballot language was not read. The board's
-  report does settle the four ordinance numbers the measure entry carried as `[open]`.
+  report does settle the four ordinance numbers the measure entry carried as `[open]`, and the
+  ordinance texts tie them to the four Ardent/TAC tracts, **not** to the Amazon campus. All four
+  tracts have since been filed for rezoning again.
 - **Piqua carried one data-center question, not two.** The board's report has a single §138
   contest; the 2026-08-11 crypto/data-center amendment was not on the 2026-11-03 ballot.
 - **Recalls are not data-center measures**, and the same night carried three: Urbana's mayor

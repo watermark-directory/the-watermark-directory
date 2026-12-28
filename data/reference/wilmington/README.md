@@ -47,8 +47,9 @@ Per-site onboarding tree for the Wilmington watershed point (basin: little-miami
 
   **Legal status rides with the geometry.** The campus map rezoning is one of three ordinances a
   federal court ordered the City to redo for defective 30-day notice (*Sharp v. City of
-  Wilmington*, S.D. Ohio 1:26-cv-00448, ~2026-07-09/10 `[reported]`), and the four-tract rezoning
-  is the subject of a **November 2026 referendum** `[reported]`. These are disclosed and petitioned
+  Wilmington*, S.D. Ohio 1:26-cv-00448, ~2026-07-09/10 `[reported]`), and voters
+  **rejected** all four of the four-tract rezoning ordinances on **2026-11-03** `[verified — Clinton
+  County official canvass]`; the tracts have since been filed again. These are disclosed and petitioned
   footprints, not settled entitlements.
 
   Full detail in the geojson `bosc:provenance` and

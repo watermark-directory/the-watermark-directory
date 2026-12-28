@@ -46,8 +46,9 @@ boundary_basis: >-
   stormwater (NPDES OHC000005 / Rule-5) footprint is in the corpus. LEGAL STATUS RIDES WITH THE
   GEOMETRY: the campus map rezoning is one of three ordinances a federal court ordered the City to
   redo for defective 30-day notice (Sharp v. City of Wilmington, S.D. Ohio 1:26-cv-00448, ruling
-  ~2026-07-09/10 [reported]), and the four-tract rezoning is the subject of a November 2026
-  citizen referendum [reported]. These are disclosed and petitioned footprints, not settled
+  ~2026-07-09/10 [reported]), and voters rejected all four of the four-tract rezoning
+  ordinances on 2026-11-03 [verified — Clinton County official canvass, 2026-11-16]; the tracts have
+  since been filed again for the same change. These are disclosed and petitioned footprints, not settled
   entitlements.
 
 parcel_acres:
@@ -184,7 +185,10 @@ rezoning_corridor_zoning:
     City's own RR district is a separate 1,067.43-ac polygon — the "R-R" abbreviation is used by
     both jurisdictions for different districts. Resolve the FROM-district from the ordinances,
     not from the press.) The instruments to pull are ordinances O-26-04 – O-26-07 themselves
-    (#1471); the November 2026 referendum may moot them.
+    (#1471). ANSWERED 2026-12-28: the ordinance texts change RR (the City's Rural Residential) to
+    LI (Light Industrial). Voters rejected all four on 2026-11-03, and the City's December 2026
+    Planning Commission agendas list all four tracts as zoned RR again. The value stays null
+    because no zoning map published since then has been read.
   confidence: null
 
 receiving_water: >-
