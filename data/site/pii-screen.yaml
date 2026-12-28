@@ -27121,6 +27121,60 @@ documents:
     pages: 3
     screened_at: '2026-12-27'
     tool_version: '1'
+  wilmington/council/packet-2026-02-19/O-26-04 Rezoning- SR 730 LT Land Development.docx:
+    sha256: 192ec616421770c917a51a566308eeb1908ff949376fe8a381736e2c62b3d92b
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '1'
+  wilmington/council/packet-2026-02-19/O-26-05 Rezoning- 1957 SR 730 Thompson.docx:
+    sha256: 793327b1ad62f84beed4b11321dd4ff6d09f692f36b8ae4bf7de5869b8b9e68f
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '1'
+  wilmington/council/packet-2026-02-19/O-26-06 Rezoning- McGuinn Rd RLRoberts II.docx:
+    sha256: 443ad4564d51c8de9c77580dccc6fff867cfd6cd797570e6003f687acf70b1f4
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '1'
+  wilmington/council/packet-2026-02-19/O-26-07 Rezoning- US 68 South- Webb.docx:
+    sha256: 827645cd1facef79057921dc9bbf902b830d48c627229aee4f30c914ce88f499
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '1'
+  wilmington/council/packet-2026-03-05/2026-02-19 City Council Minutes.docx:
+    sha256: 1c09056f12839fec2274368a6f1f1af407ff5081e82f44ee31bdcffb15419430
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '1'
+    override:
+      result: withhold
+      by: agent
+      date: '2026-12-28'
+      basis: read-by-eye-public-comment-lists-residents-home-addresses-detector-missed
+  wilmington/council/packet-2026-09-03/O-26-41 Re-Zoning  US 68.docx:
+    sha256: 4893bebadcff8fc41599c6a642f48ce3d25676fd14c49d41eaa30b7def3aefde
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '1'
+  wilmington/council/packet-2026-12-03/2026-12-03 Council Agenda.docx:
+    sha256: bc655060b67d0c82153a08e23d219aefbbc9557d237f592586beaa83e814d190
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '1'
   ? wilmington/council/packet-2026-12-03/R-26-57 Exhibit A- CMH165 - Development and Water Services Agreement
     (Rev. 26 Oct. 2026).docx
   : sha256: ad8fb3c0fb2edd24ea638e8a8d39bd5a7ccfb95cf1b7734fd81cb0a4c2765573
@@ -27158,6 +27212,27 @@ documents:
     method: pdf-text+ocr
     pages: 7
     screened_at: '2026-12-27'
+    tool_version: '1'
+  wilmington/elections/20261103results.pdf:
+    sha256: b8399cd62292c5db3913aeb3562bd710e07dd889633127c5f0412d78db485879
+    result: clean
+    method: pdf-text
+    pages: 5
+    screened_at: '2026-12-28'
+    tool_version: '1'
+  wilmington/planning-commission/planning-commission-agenda-2026-12-01-1-45689da4.pdf:
+    sha256: 1cba91ff9a0b24f0cbc047a5c1d202e94681bc78feddea68ffbae62578876462
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '1'
+  wilmington/planning-commission/planning-commission-agenda-2027-01-05-f93e3764.pdf:
+    sha256: a6922f26fe000a85c7a86fcab9355fb4f25a75361a19f83396ee9680f733b39b
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
     tool_version: '1'
   wilmington/reference/clinton-county-boards.co-clinton-oh-us.html:
     sha256: e045c0a6869a463cb0188930904281b3f72925c6b0612e83a0b5a5580053697c
