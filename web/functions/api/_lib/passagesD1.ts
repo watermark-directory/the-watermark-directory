@@ -22,7 +22,7 @@
 // Without PASSAGES_DB the caller falls back to the static `/feeds/passages.json` path.
 
 import type { PassageRow } from "./passagesLoad";
-import { type Hit, rrf } from "./retrieval";
+import { type Hit, isStopword, rrf } from "./retrieval";
 
 /** The slice of a D1 binding this module uses (structural — no workers-types dependency). */
 export interface D1Like {
@@ -66,17 +66,30 @@ export interface RankedRow {
   document_id: string;
 }
 
-/**
- * An FTS5 MATCH expression from the query's words: each token double-quoted (so FTS5 syntax in
- * the query — `AND`, `NEAR`, `*`, `:` — is literal) and OR-joined, which is BM25's own semantics.
- * Null when the query has no searchable token.
- */
+// Bound the extra FTS clauses for long questions without dropping any content terms.
+const MAX_PHRASES = 16;
+
+/** Reward adjacent words while retaining single-word matches for recall and pagination. */
 export function ftsQuery(query: string): string | null {
-  // Raw words, not retrieval.ts's `tokenize`: that one already stems, and FTS5's porter tokenizer
-  // stems the query again, which can turn a stem into a different one.
-  const terms = [...new Set(query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])];
-  if (terms.length === 0) return null;
-  return terms.map((t) => `"${t.replaceAll('"', '""')}"`).join(" OR ");
+  // Pass raw terms to Porter. Matching only letters and numbers keeps quoted FTS operators inert.
+  const words = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const terms = new Set<string>();
+  const phrases = new Set<string>();
+  let previous: string | undefined;
+  for (const word of words) {
+    if (isStopword(word)) {
+      // A removed word still occupies a position in the FTS index.
+      previous = undefined;
+      continue;
+    }
+    terms.add(word);
+    if (previous && previous !== word && phrases.size < MAX_PHRASES) {
+      phrases.add(previous + " " + word);
+    }
+    previous = word;
+  }
+  if (!terms.size) return null;
+  return [...terms, ...phrases].map((t) => `"${t}"`).join(" OR ");
 }
 
 function toHit(id: string, score: number): Hit {

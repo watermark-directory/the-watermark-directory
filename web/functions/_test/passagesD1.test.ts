@@ -80,13 +80,38 @@ function vectorize(order: string[]): VectorizeLike {
 const AI = { run: async () => ({ data: [Array(384).fill(0.1)] }) };
 
 describe("ftsQuery", () => {
-  it("quotes every token so FTS5 operators in the query are literal", () => {
-    expect(ftsQuery('phosphorus NEAR "limit"')).toBe('"phosphorus" OR "near" OR "limit"');
+  it("drops filler without joining across it or stripping identifiers", () => {
+    expect(ftsQuery("what is the")).toBeNull();
+    expect(ftsQuery("pH of 7")).toBe('"ph" OR "7"');
+    expect(ftsQuery("Érosion AND 水")).toBe('"érosion" OR "水"');
+    expect(ftsQuery("NO limits no limits")).toBe('"no" OR "limits" OR "no limits" OR "limits no"');
+    expect(ftsQuery("permit permit")).toBe('"permit"');
+  });
+
+  it("bounds phrase expansion but retains late terms", () => {
+    const query = Array.from({ length: 50 }, (_, i) => "term" + i).join(" ");
+    const clauses = ftsQuery(query)?.split(" OR ");
+    expect(clauses).toHaveLength(66);
+    expect(clauses).toContain('"term49"');
+  });
+
+  it("quotes every retained token so FTS5 operators in the query are literal", () => {
+    expect(ftsQuery('phosphorus NEAR "limit"')).toBe(
+      '"phosphorus" OR "near" OR "limit" OR "phosphorus near" OR "near limit"',
+    );
     expect(ftsQuery("   ")).toBeNull();
   });
 });
 
 describe("rankPassagesD1", () => {
+  it("prefers adjacent terms without losing scattered hits or matching filler alone", async () => {
+    const rows = ["storm site water", "storm water site", "water sample site", "where is the"].map(
+      (text, i) => ({ id: "p" + i, document_id: "report", page: i + 1, text }),
+    );
+    const { pool } = await rankPassagesD1({ PASSAGES_DB: d1(rows) }, "where is the storm water", null);
+    expect(pool.map((h) => h.unit.id)).toEqual(["p1", "p0", "p2"]);
+  });
+
   it("ranks by FTS5 bm25 alone without the vector bindings", async () => {
     const { pool, byId } = await rankPassagesD1({ PASSAGES_DB: d1() }, "phosphorus limit", null);
     expect(pool[0].unit.id).toBe("oepa/2PE00000.pdf#p12");
