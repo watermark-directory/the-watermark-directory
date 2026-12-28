@@ -243,6 +243,11 @@ const STOPWORDS = new Set([
   "do",
 ]);
 
+/** Shared English stoplist. FTS5 handles its own stemming and Unicode tokenization. */
+export function isStopword(lowercaseWord: string): boolean {
+  return STOPWORDS.has(lowercaseWord);
+}
+
 /**
  * Lowercase → alphanumeric runs → drop stopwords + 1-char noise, fold a trailing plural
  * "s" so "roundabouts" matches "roundabout". Deterministic and pure; the single source
@@ -252,7 +257,7 @@ export function tokenize(text: string): string[] {
   const out: string[] = [];
   for (const m of text.toLowerCase().matchAll(/[a-z0-9]+/g)) {
     let t = m[0];
-    if (t.length < 2 || STOPWORDS.has(t)) continue;
+    if (t.length < 2 || isStopword(t)) continue;
     if (t.length > 3 && t.endsWith("s")) t = t.slice(0, -1);
     out.push(t);
   }
