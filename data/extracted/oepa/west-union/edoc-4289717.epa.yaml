@@ -71,7 +71,7 @@ action:
   tree_clearing_phase_b_acres: 105
   limits_of_disturbance_acres: 625
   limits_of_disturbance_source: Exhibit 1, Preferred Alternative (Kimley-Horn, 2026-08-13), PDF p. 57
-  excess_fill_cubic_yards: 8300000
+  excess_fill_cubic_yards: '~8300000'
   alternatives:
   - {name: Preferred, stream_linear_feet: 5054, capacity_percent: 100}
   - name: Minimum degradation
