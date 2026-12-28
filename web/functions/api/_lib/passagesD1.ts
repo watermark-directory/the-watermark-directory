@@ -10,7 +10,7 @@
 //     ids: the page text is what outgrew the isolate, and it is read for the returned page alone;
 //   * semantic — the query embedded with Workers AI (the same BGE Small v1.5 with mean pooling the index was built
 //     with) and matched in Vectorize, top {@link VECTOR_DEPTH};
-//   * fused with the same Reciprocal Rank Fusion the static path uses, so the two paths rank alike.
+//   * fused with Reciprocal Rank Fusion, then adjusted for short lookups and question coverage.
 //
 // Vectorize ids are capped at 64 bytes and passage ids (`<rel>#p<n>`) are not, so each vector is
 // keyed by `vec_id` = hex sha1 of the passage id and D1 maps it back. A vector whose row is gone
@@ -192,6 +192,34 @@ async function semanticHits(
 }
 
 /**
+ * Keep the strongest lexical match first for compact lookups. For longer queries leave
+ * the first three fused hits intact, then make room for both lists' leaders in the
+ * first five. Only move existing, scoped hits. The rest keep their relative order.
+ */
+export function fusePassageHits(query: string, keyword: Hit[], semantic: Hit[]): Hit[] {
+  if (!semantic.length) return keyword;
+  const pool = rrf(keyword, semantic, keyword.length + semantic.length);
+  if (!keyword.length) return pool;
+
+  function promote(leader: Hit, position: number): void {
+    const i = pool.findIndex((h) => h.unit.id === leader.unit.id);
+    if (i <= position) return;
+    const [hit] = pool.splice(i, 1);
+    // Give the promoted result the score at its new position. Ties retain list order.
+    pool.splice(position, 0, { ...hit, score: pool[position].score });
+  }
+
+  const words = query.match(/[\p{L}\p{N}]+/gu) ?? [];
+  if (words.length <= 3) {
+    promote(keyword[0], 0);
+  } else {
+    promote(semantic[0], 3);
+    promote(keyword[0], 4);
+  }
+  return pool;
+}
+
+/**
  * Rank passages for `query` in D1 + Vectorize: every keyword match fused with the semantic
  * candidates, so an offset cursor walks to the end of the result set. The hits carry ids only;
  * read the page being returned with {@link passageRows}.
@@ -208,6 +236,6 @@ export async function rankPassagesD1(
   ]);
   const byId = new Map<string, RankedRow>();
   for (const r of [...kw.rows, ...vec.rows]) byId.set(r.id, r);
-  const pool = vec.hits.length > 0 ? rrf(kw.hits, vec.hits, byId.size) : kw.hits;
+  const pool = fusePassageHits(query, kw.hits, vec.hits);
   return { pool, byId, hybrid: vec.hits.length > 0 };
 }

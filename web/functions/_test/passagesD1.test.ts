@@ -12,9 +12,12 @@ import {
   docKey,
   FILTER_BATCH,
   ftsQuery,
+  fusePassageHits,
   rankPassagesD1,
   type VectorizeLike,
 } from "@watermark/functions/api/_lib/passagesD1";
+
+import { rrf } from "@watermark/functions/api/_lib/retrieval";
 
 const SCHEMA = readFileSync(new URL("../../d1/passages/schema.sql", import.meta.url), "utf8");
 
@@ -312,4 +315,31 @@ it("uses mean-pooled BGE Small only for the dedicated index", async () => {
     null,
   );
   expect(query).toHaveBeenCalledTimes(1);
+});
+
+describe("passage ranking", () => {
+  const hits = (ids: string[]) =>
+    ids.map((id) => ({ unit: { id, title: "", feed: "passages" as const, url: "", text: "" }, score: 1 }));
+  const keyword = hits(["literal", "a", "b", "c", "d", "e", "f", "g"]);
+  const semantic = hits(["meaning", "a", "b", "c", "d", "e", "f", "g"]);
+  const ids = (pool: ReturnType<typeof rrf>) => pool.map((h) => h.unit.id);
+  const base = rrf(keyword, semantic, 100);
+  it("protects the keyword leader for a short lookup and keeps stable, unique results", () => {
+    const ranked = fusePassageHits("dissolved oxygen", keyword, semantic);
+    expect(ids(ranked)).toEqual(["literal", ...ids(base).filter((id) => id !== "literal")]);
+    expect(ids(ranked)).toHaveLength(9);
+    expect(ids(ranked)).toEqual(ids(fusePassageHits("dissolved oxygen", keyword, semantic)));
+  });
+  it("preserves the top three fused results for questions and includes both leaders by five", () => {
+    const ranked = fusePassageHits("when may residents speak about permits", keyword, semantic);
+    expect(ids(ranked).slice(0, 3)).toEqual(ids(base).slice(0, 3));
+    expect(ids(ranked).slice(0, 5)).toEqual(expect.arrayContaining(["literal", "meaning"]));
+    expect(ids(ranked).sort()).toEqual(ids(base).sort());
+    expect(ranked.every((h, i) => !i || h.score <= ranked[i - 1].score)).toBe(true);
+  });
+  it("handles a shared leader, missing signals and small pools", () => {
+    expect(ids(fusePassageHits("a", keyword, []))).toEqual(ids(keyword));
+    expect(ids(fusePassageHits("a", [], semantic))).toEqual(ids(semantic));
+    expect(ids(fusePassageHits("one two three four", hits(["a"]), hits(["a"])))).toEqual(["a"]);
+  });
 });
