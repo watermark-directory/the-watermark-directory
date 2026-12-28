@@ -78,7 +78,7 @@ const POINTERS: Record<string, { text: string; href?: string; link?: string }> =
             <summary>Where these facts come from</summary>
             {facility.sources.map((s) => (
               <p>
-                {s.label}: <ReaderText text={s.text} plain />{" "}
+                {s.label}: <ReaderText text={s.text} />{" "}
                 {s.links.map((l) => <a href={withSite(l.href)}>{l.label} →</a>)}
               </p>
             ))}
