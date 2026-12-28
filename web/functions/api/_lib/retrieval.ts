@@ -255,8 +255,8 @@ export function isStopword(lowercaseWord: string): boolean {
  */
 export function tokenize(text: string): string[] {
   const out: string[] = [];
-  for (const m of text.toLowerCase().matchAll(/[a-z0-9]+/g)) {
-    let t = m[0];
+  // A global match avoids allocating a match record per word on cold builds.
+  for (let t of text.toLowerCase().match(/[a-z0-9]+/g) ?? []) {
     if (t.length < 2 || isStopword(t)) continue;
     if (t.length > 3 && t.endsWith("s")) t = t.slice(0, -1);
     out.push(t);
@@ -289,17 +289,61 @@ function addTokens(tf: Map<string, number>, tokens: string[], weight: number): n
   return tokens.length * weight;
 }
 
+function prepareDoc(u: AskUnit): Doc {
+  const tf = new Map<string, number>();
+  let len = addTokens(tf, tokenize(u.text), 1);
+  len += addTokens(tf, tokenize(u.title), TITLE_WEIGHT);
+  return { tf, len };
+}
+
 /** Precompute term frequencies, document frequencies, and the mean document length. */
 export function prepare(units: AskUnit[]): PreparedIndex {
-  const docs: Doc[] = [];
+  return assemble(units, units.map(prepareDoc));
+}
+
+/**
+ * Reuse token counts only for immutable feed rows. Filter before tokenizing so a small
+ * scoped query stays cheap. Each subset still needs its own BM25 document frequencies.
+ * Retain just the last full feed index, never a map keyed by user-supplied scopes.
+ */
+export function cachedPreparer<T extends object>(project: (row: T) => AskUnit) {
+  let feed: T[] | undefined;
+  let pages = new WeakMap<T, { unit: AskUnit; doc: Doc }>();
+  let full: PreparedIndex | undefined;
+  return (rows: T[], include?: (row: T) => boolean): PreparedIndex => {
+    if (feed !== rows) {
+      feed = rows;
+      pages = new WeakMap();
+      full = undefined;
+    }
+    if (!include && full) return full;
+    const units: AskUnit[] = [];
+    const docs: Doc[] = [];
+    for (const row of rows) {
+      if (include && !include(row)) continue;
+      let page = pages.get(row);
+      if (!page) {
+        const unit = project(row);
+        page = { unit, doc: prepareDoc(unit) };
+        pages.set(row, page);
+      }
+      units.push(page.unit);
+      docs.push(page.doc);
+    }
+    // A filter including every row has the same order and statistics.
+    if (units.length === rows.length) {
+      full ??= assemble(units, docs);
+      return full;
+    }
+    return assemble(units, docs);
+  };
+}
+
+function assemble(units: AskUnit[], docs: Doc[]): PreparedIndex {
   const df = new Map<string, number>();
   let total = 0;
-  for (const u of units) {
-    const tf = new Map<string, number>();
-    let len = addTokens(tf, tokenize(u.text), 1);
-    len += addTokens(tf, tokenize(u.title), TITLE_WEIGHT);
+  for (const { tf, len } of docs) {
     for (const tok of tf.keys()) df.set(tok, (df.get(tok) ?? 0) + 1);
-    docs.push({ tf, len });
     total += len;
   }
   const n = units.length;
