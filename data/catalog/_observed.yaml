@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T07:17:10.501952+00:00'
+reconciled_at: '2026-12-29T07:45:46.299702+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -670,6 +670,28 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: slug-scoped
+  chillicothe-recorder-deeds:
+    exists: true
+    sha256: 1e4cdfeb1e665f0fad8a322ad65685b215bf4354b4d121657ad54bf81176980e
+    size_bytes: 65547
+    lfs_materialized: true
+    file_count: 7
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:chillicothe
+  chillicothe-us-paper-mill-parcels:
+    exists: true
+    sha256: 9896397c69eae83b8de04e8eb056424e34b50b2ece841d20fd9803a92959ad3b
+    size_bytes: 13243
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:chillicothe
   commissioners:
     exists: true
     sha256: 161d5620da6c3981b60072cd9dd52160def526d503f8348e695e22caf96223c6
@@ -716,8 +738,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: e8f4175abd74b245fc298cc8c695b710b79db1794cbf4d50440a8f28ab32a37b
-    size_bytes: 976736
+    sha256: ab868d55a4c73cdcb31f2cf594adf97162ae0a49fb9f1c2002a8ca2620d0fda3
+    size_bytes: 992737
     lfs_materialized: true
     file_count: 39
     missing: []
@@ -773,8 +795,8 @@ entries:
         standing: uncheckable
       chillicothe:
         exists: true
-        sha256: 96b20ef8ab76db5efcb249d845edba19a3a167780ea22004607026370dd5a1ff
-        size_bytes: 27190
+        sha256: 17cd8827a0ff50d21ef1d7189e181700fb3ae9131c76f157225720c177495c84
+        size_bytes: 43191
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1123,8 +1145,8 @@ entries:
     site_scope: site:canton
   data-centers-chillicothe:
     exists: true
-    sha256: 96b20ef8ab76db5efcb249d845edba19a3a167780ea22004607026370dd5a1ff
-    size_bytes: 27190
+    sha256: 17cd8827a0ff50d21ef1d7189e181700fb3ae9131c76f157225720c177495c84
+    size_bytes: 43191
     lfs_materialized: true
     file_count: 1
     missing: []

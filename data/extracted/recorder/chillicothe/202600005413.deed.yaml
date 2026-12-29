@@ -1,0 +1,118 @@
+doc_id: 202600005413-cfb93bed
+source_path: data/documents/recorder/chillicothe/202600005413.pdf
+kind: deed
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+dpi: 120
+source_text_excerpt: ''
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+deed:
+  confidence: high
+  warnings:
+  - The conveyance fee, the conveyance number, the new parcel number, the title company's
+    file number, the execution day and month and the signer's name are handwritten.
+    Each was read from a 300 DPI render of the page, not from OCR.
+  - The signer's handwritten name reads approximately "Alex Todoroki"; it is not typed
+    anywhere in this instrument and is not relied on.
+  - The deed states no price. The dollar figure on page 1 is the Auditor's conveyance-fee
+    stamp.
+  - The deed is dated 18 March 2026 and was recorded on 3 August 2026. The surveyor's
+    seal on the attached description is dated 7/29/26.
+  - 'Exhibit B, "Permitted Exceptions", is a heading on an otherwise blank page: it
+    lists no exception.'
+  - The second piece of the description (0.091 acres) names two points of beginning,
+    as filed.
+  instrument_type: Limited Warranty Deed
+  instrument_no: '202600005413'
+  recording_date: '2026-08-03'
+  grantors:
+  - US Paper Mill LLC
+  grantees:
+  - Critical Infrastructure I, DST
+  consideration: null
+  parcel_ids:
+  - '305543001000'
+  - '305543002000'
+  county: Ross
+  legal_description: 'Exhibit A, on BLEW Surveying letterhead, headed "PROPOSED TRACT
+    1 DESCRIPTION": a tract in the City of Chillicothe, part of parcel number 30-55-43-001.000,
+    beginning from the centerline intersection of South Paint Street and East Eighth
+    Street, running along South Bridge Street, South Paint Street and the south right-of-way
+    line of East Eighth Street, "containing therein 43.698 acres (1903498 square feet)
+    more or less"; "and also" a second piece "containing therein 0.091 acres (3944
+    square feet) more or less". Written under the supervision of Jerome D. Brunner,
+    Ohio Professional Surveyor No. 8541 of Blew & Associates, Inc., on a survey performed
+    in September 2025.'
+  note: US Paper Mill LLC, a Delaware limited liability company, conveys 43.698 acres
+    and a further 0.091 acres of the former Chillicothe paper mill, cut from parcel
+    305543001000 as new parcel 30-55-43-002.000, to Critical Infrastructure I, DST,
+    a Delaware statutory trust with a Las Vegas tax mailing address. Dated 18 March
+    2026 (handwritten), recorded 2026-08-03 at OR Vol. 593, pp. 3285-3291. It states
+    no price; the Auditor's stamp records conveyance no. 757 and a fee of $306,100.00.
+    The same land is leased back to US Paper Mill LLC by the memorandum of lease 202600005705
+    and released from the first mortgage by 202600005707.
+  parties_as_described: Grantor "US PAPER MILL LLC, a Delaware limited liability company".
+    Grantee "CRITICAL INFRASTRUCTURE I, DST, a Delaware statutory trust", tax mailing
+    address 9325 W. Sahara Avenue, Las Vegas, Nevada 89117 (page 0).
+  consideration_as_stated: for good and valuable consideration paid (page 0)
+  warranty: limited warranty covenants
+  parcel_as_stated: '"Part of parcel #305543001000 (43.698 acres)"; "New parcel #"
+    filled in by hand as 30-55-43-002.000 (page 0)'
+  street_address: East 8th Street, Chillicothe, OH 45601
+  prior_instrument: OR Vol 586, Page 4940-4979, Ross County, Ohio
+  acres_stated:
+  - 43.698
+  - 0.091
+  acres_sum: 43.789
+  recording_stamp: '"202600005413 08/03/2026 04:24 PM Filed for Record in ROSS County,
+    OH Anthony Maughmer, Rec Rec Fees: $99.00 WD OR Vol 593 Pgs 3285 - 3291" (page
+    0)'
+  auditor_stamp:
+    transferred: AUG 03 2026, Auditor Ross County, Ohio
+    conveyance_no: 757 (handwritten)
+    conveyance_fee: $306,100.00 (handwritten)
+    exempt: blank
+    text: This Conveyance has been examined and the Grantor has complied with Section
+      319.202 of the Revised Code.
+    page: 0
+  executed: ~2026-03-18
+  executed_basis: 'Page 1: "executed and delivered on this 18 day of March, 2026",
+    day and month handwritten; the DuPage County, Illinois acknowledgment on the same
+    page carries the same handwritten day and month.'
+  grantor_signer: President of US Paper Mill LLC (name handwritten)
+  acknowledged: State of Illinois, County of DuPage
+  prepared_by: Zarah Fulay, Esq., Ice Miller LLP, 250 West Street, Columbus, Ohio
+    43215
+  return_to: First American Title Insurance Company, National Commercial Services,
+    101 S. Hanley Rd., Suite 575, St. Louis, Missouri 63105, File No. NCS-1286263-STLO
+    (number handwritten)
+  subject_to: The matters "identified on Exhibit 'B'", which lists none (pages 0 and
+    6).
+  marginalia: 'Page 0, handwritten: "1 of 2", "WD", "7 pg", "79", "20 NS", initials.
+    Page 3, handwritten: "PT 55-43-1 / NN 55-43-2 (43.698 AC)". Page 5, handwritten:
+    "The plat is on file in the Ross County Engineer''s Map office", and the stamp
+    "DESCRIPTIONS IDENTIFIED FOR TAX MAP TRANSFER ONLY, ROSS CO. ENGINEER".'
+  not_in_the_deed: The deed does not mention a data center, digital infrastructure,
+    power generation, a price, a use restriction or a lease. It does not name Aligned,
+    Alignment Engine or Critical Infrastructure I Parent, LLC.
+read_method: Every page was rendered from the Recorder's image-only PDF at 120 DPI
+  and read as an image; the handwritten fee, date and signature blocks were re-rendered
+  at 300 DPI. The PDF has no text layer and no OCR was run. It is the Recorder's public
+  download, not a certified copy.
