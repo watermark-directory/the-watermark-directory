@@ -82,12 +82,7 @@ const FAC_SHORT: Record<FacilityStatus, string> = {
     )}
     <span class="switcher-campus">
       <span class="switcher-facility" style={`color:${facMeta.color}`}>
-        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="4" y="4.5" width="16" height="6.5" rx="1.4"/>
-          <rect x="4" y="13" width="16" height="6.5" rx="1.4"/>
-          <line x1="7" y1="7.75" x2="7.2" y2="7.75"/>
-          <line x1="7" y1="16.25" x2="7.2" y2="16.25"/>
-        </svg>
+        <svg width="11" height="11" aria-hidden="true"><use href="#switcher-facility-icon" /></svg>
         {FAC_SHORT[fac]}
       </span>
     </span>
