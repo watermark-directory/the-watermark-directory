@@ -1,0 +1,77 @@
+doc_id: edoc-4132720-24f39eb5
+source_path: data/documents/oepa/piketon/edoc-4132720.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read:
+- 0
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "The 10 GW data center complex will be located on approximately 1,016 acresprivate land in Pike County,
+  Ohio. The project consists of several data center buildings and gas generation power plants, and their
+  associated infrastructure, including access roads, administrative buildings, substations, overhead/underground
+  power lines, laydown yards, parking infrastructure, etc."
+action:
+  confidence: high
+  warnings:
+  - >-
+    An application states what the applicant proposes. Ohio EPA had not acted on it in this document.
+  - >-
+    The form states no impact quantity. Section 2.K (proposed impacts) has no box ticked on the agency
+    copy. The quantities are in the Item 5 analysis (edoc-4132723) and the plan sheets (edoc-4132722,
+    edoc-4132724, edoc-4132725).
+  - >-
+    The form's 1,016 acres is the preferred alternative's footprint, not the campus. The plan sheets filed
+    with it give a property area of about 1,316 acres, and the FAST-41 initiation notice says approximately
+    2,700 acres.
+  - >-
+    This is the agency copy of the form the register had read from a press-hosted copy. The two agree
+    on every field compared: applicant, application ID, coordinates, address, both HUC-12s and the signature
+    date.
+  - >-
+    The form lists two jurisdictional-determination uploads, 2026-354-SCR and 2026-308-SCR (Woodburn Heights
+    Parcels). Only the first is among the six documents the portal serves under this permit id.
+  agency: Ohio EPA, Division of Surface Water
+  program: 401 WQC / Isolated Wetland Permit (Level 1)
+  permit_no: DSW401262715P (Application ID 556681545)
+  action: application
+  action_date: '2026-05-28'
+  plans_received_date: null
+  expiration_date: null
+  applicant: SE DC DevCo, LLC.
+  applicant_address: 3 Lagoon Drive, Suite 300, Redwood, CA 94065
+  contact_name: Travis Brown, Director of Environmental and Permitting
+  contact_email: null
+  contact_firm: Stantec (10200 Alliance Rd, Cincinnati, OH 45242)
+  project_name: Portsmouth Energy Project
+  site_address: 1003 Bobo Road, Beaver, OH 45613 (Seal Township, Pike County); 39.009344, -82.964298
+  affected_resource: >-
+    HUC-12 050600021303 Little Beaver Creek-Big Beaver Creek; HUC-12 050600021602 Big Run-Scioto River
+  parcel_ids: []
+  note: >-
+    Ohio EPA Application for Section 401 Water Quality Certification, three pages, signed electronically
+    by the applicant's Director of Environmental and Permitting on 2026-05-28. No pre-filing meeting request
+    had been submitted. No portion of the activity was complete and it is not an after-the-fact application.
+    Corps district: Huntington. Other permits: Individual 404 Permit, with no public notice number entered.
+    Isolated Wetland Permit level sought: Level 1. Construction start and end dates are blank. Page 2
+    lists the uploads by file name: an approved jurisdictional determination memorandum for 2026-354-SCR,
+    a second for 2026-308-SCR titled Woodburn Heights Parcels, the Item 5 antidegradation analysis dated
+    2026-05-27, ecological survey reports, ORAM forms and stream forms.
+  state_form:
+    pre_filing_meeting_requested: false
+    after_the_fact: false
+    any_portion_complete: false
+    corps_district: Huntington
+    other_permits:
+    - Individual 404 Permit
+    isolated_wetland_permit_level: Level 1
+    construction_start: null
+    construction_end: null
+    stated_capacity_gw: 10
+    stated_acres: 1016
+    pdf_page: 1

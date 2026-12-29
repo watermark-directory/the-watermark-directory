@@ -1,0 +1,74 @@
+doc_id: FAST-41 Initiation Notice_Portsmouth Data Center_0-151a200c
+source_path: data/documents/piketon/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read:
+- 0
+- 1
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "The data center complex will be located on approximately 2,700 acres of private land adjacent to the
+  existing DOE site in Pike County, Ohio. The project consists of several data center buildings and gas
+  generation power plants, and their associated infrastructure"
+action:
+  confidence: high
+  warnings:
+  - >-
+    This is the sponsor's own submission to the Permitting Council. Every statement in it is the sponsor's.
+  - >-
+    The notice says approximately 2,700 acres of private land. The state application filed the day after
+    the Corps application says approximately 1,016 acres, and the Permitting Council's dashboard later
+    describes approximately 1,300 acres and two data center buildings. The three figures are as printed
+    in three documents.
+  - >-
+    The notice says the gas generation component was awarded funding by the Department of Commerce under
+    the US-Japan trade agreement. The award is not held.
+  - >-
+    The notice carries no date of its own. The Permitting Council posted it on 2026-06-18 and lists the
+    project's posting date as 2026-06-11.
+  - >-
+    The form prints the Redwood City address with zip code 92008. The state forms print 94065.
+  - >-
+    The notice says no Department of Energy permitting support is requested. It covers the private land
+    only.
+  agency: Federal Permitting Improvement Steering Council (Permitting Council)
+  program: FAST-41 initiation notice
+  permit_no: null
+  action: initiation notice
+  action_date: null
+  plans_received_date: null
+  expiration_date: null
+  applicant: SB Energy
+  applicant_address: 3 Lagoon Dr., Suite 280, Redwood City, California
+  contact_name: Travis A. Brown, Director, Environmental and Permitting
+  contact_email: null
+  contact_firm: null
+  project_name: Portsmouth Data Center
+  site_address: Pike County, Ohio; 39° 0'13.67"N, 82°58'14.96"W
+  affected_resource: >-
+    waters subject to a Corps of Engineers Individual Permit; northern long-eared bat and other bat species
+  parcel_ids: []
+  note: >-
+    FAST-41 Initiation Notice, three pages. Sector: high-performance computing and advanced computer hardware
+    and software. Project sponsor named as Karl Brutsaert. Purpose: a 10 GW AI data center complex, new
+    gas generation to balance data center power demand, and grid upgrades. The sponsor asks for the Council's
+    support managing the Corps of Engineers Individual Permit application and associated approvals on
+    the private property adjacent to the Portsmouth Site. The Individual Permit application was submitted
+    to the Corps on 2026-05-27. Federal financing is not anticipated for the data center complex. The
+    sponsor states the project is a covered project because it is subject to NEPA review through the Corps
+    permit and Biological Opinion process, will exceed $200,000,000 in total investment and does not qualify
+    for an abbreviated review. The sponsor describes itself as having completed or building 13 projects
+    totaling 5.8 GW of power infrastructure and having raised over $17 billion from lenders.
+  sponsor_statements:
+    capacity_gw: 10
+    private_land_acres: ~2,700
+    corps_application_submitted: '2026-05-27'
+    federal_financing_for_data_center: false
+    investment_floor_usd: 200000000
+    doe_permitting_support_requested: false

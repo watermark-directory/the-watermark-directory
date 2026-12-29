@@ -32,3 +32,9 @@ notes: >-
   (data/documents/piketon/vault.yaml); the other cited instruments are public links only.
   Press and party self-reports are [reference]; [verified] only for instruments read — see the
   register's Sources and "Instruments to pull".
+  The 2026-12-29 instruments pull worked that list: it added Ohio EPA's Section 401 certification
+  and isolated wetland permit of 2026-12-18, the applicant's statement of its water supply, the
+  agency copy of the May application, both DOE categorical exclusions, the FAST-41 documents, the
+  County fact sheet, and the Baku-Gavin certificate from the docket index (see oepa-piketon-401,
+  doe-nepa, fast41 and piketon-grid). What could not be obtained is in
+  data/research/piketon-instruments-2026-12-29/manifest.yaml.

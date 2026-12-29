@@ -1,0 +1,58 @@
+doc_id: CX-270875-7a6db93b
+source_path: data/documents/piketon/doe/nepa/CX-270875.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "The U.S. Department of Energy (DOE) proposes to lease 189 acres of real property (Batch 1 Property)
+  at the Portsmouth Gaseous Diffusion Plant (PORTS) in Piketon, Ohio."
+action:
+  confidence: high
+  warnings:
+  - >-
+    The form's entries are fillable-field values. A flattened page image shows the form blank, so the
+    entries were read from the text layer. The image read confirms the form and its printed text only.
+  - >-
+    This is the environmental-review determination for the lease. It is not the lease. It names no lessee,
+    no rent, no term and no use.
+  - >-
+    The determination covers a property transfer. It does not review what would be built on the land.
+  - >-
+    The title calls the land Batch 1. The form does not say how many batches there are or how large any
+    later one is.
+  agency: U.S. Department of Energy, Portsmouth Paducah Project Office
+  program: NEPA categorical exclusion determination
+  permit_no: CX-270875 (451.1a-086)
+  action: categorical exclusion determined
+  action_date: '2025-11-17'
+  plans_received_date: null
+  expiration_date: null
+  applicant: U.S. Department of Energy
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Lease of Real Property (Batch 1 Property) at Portsmouth Gaseous Diffusion Plant
+  site_address: Piketon, Pike County, Ohio
+  affected_resource: 189 acres of federal real property
+  parcel_ids: []
+  note: >-
+    One-page Categorical Exclusion Determination Form. The Department proposes to lease 189 acres at the
+    Portsmouth Gaseous Diffusion Plant under CERCLA Section 120(h), the Hall Amendment (42 U.S.C. 7256(c)
+    to (f)) and 10 CFR Part 770, Transfer of Real Property at Defense Nuclear Facilities for Economic
+    Development. Exclusion applied: B1.24, Property transfers. The NEPA Compliance Officer finds no extraordinary
+    circumstances and that the proposal has not been segmented, and signed digitally on 2025-11-17.
+  categorical_exclusion:
+    applied: B1.24 - Property transfers
+    acres: 189
+    authorities:
+    - CERCLA Section 120(h)
+    - Hall Amendment, 42 U.S.C. 7256(c)-(f)
+    - 10 CFR Part 770
+    signed: '2025-11-17'

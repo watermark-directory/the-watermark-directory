@@ -1,0 +1,150 @@
+meta:
+  topic: Piketon (PORTS) instruments pull — the eight items of the register's "Instruments to pull" list
+  issue: 1282
+  model: claude-fable-5-2
+  generated_at: '2026-12-29'
+  method: >-
+    Each of the eight items was tried on the custodian's own public route. Documents obtained were
+    placed under data/documents/ with their received names, recorded in the vault manifests and in
+    the two filename maps, and read. Where a route was blocked, the block is recorded below with
+    what was tried, and the document is listed for a hand download or a records request. No
+    CAPTCHA was attempted, no terms banner was accepted and no TLS check was disabled.
+  findings: findings.md
+  custody:
+    - data/documents/oepa/piketon/filename-map.yaml
+    - data/documents/piketon/filename-map.yaml
+
+# --- What was obtained -----------------------------------------------------------------------------
+obtained:
+  ohio_epa_edocument_portal:
+    route: public eDocument portal, by docid, with watermark.oepa.fetch.fetch_one
+    files: 43
+    shelf: data/documents/oepa/piketon/
+    extracted: 21
+    note: >-
+      Two pulls the same day. The first took the May application package, the September pre-filing
+      requests and two letters (20 files). The second sized every portal row from October 1 on and
+      took the distinct small ones (23 files), which include the Director's Section 401
+      certification and isolated wetland permit of 2026-12-18.
+  doe_nepa_and_fact_sheet:
+    route: plain HTTP GET from energy.gov
+    files: [piketon/doe/nepa/CX-270875.pdf, piketon/doe/nepa/CX-270956.pdf, piketon/doe/FACT_SHEET_Portsmouth_AI.pdf]
+    extracted: 2
+  pike_county_commissioners:
+    route: plain HTTP GET from pikecountyohcommissioners.gov/ports
+    files: [piketon/county/project-overview.pdf, piketon/county/overview.png]
+    note: The page posts these two files only. Its Project Documents section said "Future Information Coming Soon" on 2026-12-29.
+  fast41:
+    route: permits.performance.gov, read in a browser (the host returns 403 to a scripted client)
+    files:
+      - piketon/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.pdf
+      - piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.pdf
+    extracted: 2
+    dashboard_read:
+      url: https://www.permits.performance.gov/api/v1/project?nid=126036
+      read_at: '2026-12-29'
+      tag: '[verified]'
+      posting_date: '2026-06-11'
+      status: In Progress
+      estimated_completion: '2027-01-29'
+      lead_agency: U.S. Army Corps of Engineers, Regulatory
+      description_acres: approximately 1,300 acres of private land adjacent to the Department of Energy Portsmouth Site
+      section_10_404: {application_received: '2026-05-27', complete_application: '2026-07-10', public_notice: '2026-07-13', provisional_notification: '2026-11-30', final_decision_target: '2027-01-29'}
+      environmental_assessment: {determination: '2026-07-13', final_target: '2027-01-29'}
+      esa_consultation_concluded: '2026-09-11'
+      section_106: {initiated: '2026-08-27', concluded: '2026-09-24'}
+      note: The dashboard is a web page, not a filed document. Its values are recorded here and not vaulted.
+  docket_indexes:
+    route: PUCO DIS case-record pages, plain HTTP
+    read: [26-0746-EL-BGN, 26-1070-EL-BGN, 26-0426-EL-BTX, 26-0866-EL-BLN, 26-0867-EL-BLN]
+    records:
+      - data/extracted/grid/piketon/opsb-26-0746-el-bgn.docket.yaml
+      - data/extracted/grid/piketon/opsb-26-0426-el-btx.docket.yaml
+
+# --- What was not obtained, and why ----------------------------------------------------------------
+not_obtained:
+  - item: 1
+    what: The November 17, 2026 applicant response cited in Staff Report note 40 (26-0746-EL-BGN)
+    finding: >-
+      It is not a docket filing. The Staff Report's note 40 reads "Applicant's November 17, 2026,
+      email response to Staff". The DIS index lists no filing of that date.
+    control: The same index lists the four filed data-request responses, and the fourth is held.
+    route_left: a records request to the Power Siting Board for Staff's copy
+  - item: 1
+    what: Filed PDFs in 26-0746-EL-BGN not yet held (Exhibit A, Exhibit B, data-request responses 1-3, three ALJ entries, the scope motion, Exhibit O)
+    block: DIS serves each PDF behind a reCAPTCHA. Not attempted.
+    route_left: hand download; the DocIDs are in the docket record's capture_priority
+  - item: 3
+    what: The remaining Ohio EPA filings on the campus permit ids
+    finding: The portal lists them and serves them. They were not fetched because of their size; see ohio_epa_inventory.
+    route_left: the same fetch, on a decision about how much to take
+  - item: 4
+    what: Corps of Engineers notices and impact maps for LRH-2026-00354-SCR, and the AJD 2026-308-SCR (Woodburn Heights)
+    block: >-
+      The Huntington District site presents a certificate that does not match its host name, and
+      the Corps' Regulatory Request System requires accepting a Department of Defense terms banner
+      before it serves a notice. Neither was worked around.
+    read_instead:
+      route: the Regulatory Request System's public notice list
+      read_at: '2026-12-29'
+      tag: '[verified]'
+      notices:
+        - {da_number: LRH-2026-00354-SCR, title: 'DCIPOH PORTS Technology Campus Project - SB Energy Corp.', kind: virtual public meeting notice, posted: '2026-12-04', comments_end: '2026-12-30'}
+        - {da_number: LRH-2026-00976-SCR, title: 'DCIPOH Bobo Technology Project - Portsmouth DevCo, LLC', kind: public hearing notice, posted: '2026-12-14', comments_end: '2027-01-20'}
+    held_instead: The AJD LRH-2026-00354-SCR itself is held, as Ohio EPA's copy (oepa/piketon/edoc-4132721.pdf).
+    route_left: a hand download from the Regulatory Request System, or a request to the Huntington District's regulatory office
+  - item: 5
+    what: Pike County term sheet and any PILOT or abatement resolution
+    finding: Not posted. The County's project page says the Commissioners have not made a final decision.
+    control: The same page serves the fact sheet and the map, which were fetched.
+    route_left: a records request to the Commissioners
+  - item: 6
+    what: Recorder instruments for Woodburn Heights, Green Eyes and Roe Farms
+    block: The Recorder's index is a CountyFusion site whose guest entry requires accepting its terms. Not entered.
+    route_left: a guest session by the operator, or a request to the Recorder
+  - item: 7
+    what: The DOE lease of 2026-02-26
+    finding: Not published. CX-270956 confirms a lease of approximately 189 acres to Pike County Portsmouth DC LLC and CX-270875 is the lease's own categorical exclusion. Neither attaches the lease.
+    route_left: a FOIA request to DOE's Portsmouth/Paducah Project Office
+  - item: 8
+    what: The Baku-Gavin application, Staff Report, stipulation and order (26-0426-EL-BTX), and its cost basis
+    block: DIS serves each PDF behind a reCAPTCHA. Not attempted.
+    finding: >-
+      The index was read. The Board issued the certificate on 2026-12-17. The application's cost
+      section was filed under a motion for protective order, so the public Part I may not print it.
+    route_left: hand download; the DocIDs are in the docket record's capture_priority
+
+# --- The Ohio EPA inventory: PIKE x 401 WETLANDS, 2026 rows, read 2026-12-29 ----------------------
+# `rows` is what the portal lists. `held` is what data/documents/oepa/piketon/ now holds.
+# `same_bytes_as_a_held_file` counts rows fetched and found byte-identical to a held file.
+ohio_epa_inventory:
+  sweep: {county: PIKE, program: 401 WETLANDS, rows_all_years: 611, rows_2026: 528}
+  sized: >-
+    Content-Length was read for 211 rows dated through September (about 5 GB) and for 52 later rows
+    on the main permit ids. The later rows of the Artemis, Bobo, Dutch Run and Baku station ids were
+    counted but not all sized.
+  by_permit:
+  - {permit_id: DSW401123926, entity: 'DOE PORTS PLANT', rows: 1, first: '2026-08-04', last: '2026-08-04', held: 1, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401252129, entity: '2814 MORGANS FORK RD', rows: 1, first: '2026-11-24', last: '2026-11-24', held: 0, same_bytes_as_a_held_file: 0, note: not a campus filing}
+  - {permit_id: DSW401262715P, entity: 'PORTSMOUTH ENERGY PROJECT', rows: 6, first: '2026-05-28', last: '2026-05-28', held: 6, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401262779A2, entity: 'PORTS TECHNOLOGY CAMPUS', rows: 115, first: '2026-07-13', last: '2026-12-18', held: 14, same_bytes_as_a_held_file: 1}
+  - {permit_id: DSW401262779P, entity: 'PORTS MOUTH ENERGY PROJECT', rows: 3, first: '2026-07-01', last: '2026-07-01', held: 0, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263002, entity: 'BAKU 765 KV STATION / BAKU STATION', rows: 11, first: '2026-08-31', last: '2026-09-15', held: 0, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263041, entity: 'PORTS-PIKE TECHNOLOGY CAMPUS', rows: 2, first: '2026-09-08', last: '2026-09-08', held: 0, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263075W, entity: 'PORTS TECHNOLOGY CAMPUS', rows: 71, first: '2026-09-18', last: '2026-12-18', held: 5, same_bytes_as_a_held_file: 9}
+  - {permit_id: DSW401263100P, entity: 'DUTCH RUN DATA STORAGE FACILITY', rows: 13, first: '2026-09-25', last: '2026-10-08', held: 7, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263101A1, entity: 'ARTEMIS POWER GENERATION FACILITY', rows: 73, first: '2026-10-21', last: '2026-12-29', held: 1, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263101P, entity: 'ARTEMIS POWER GENERATION FACILITY', rows: 5, first: '2026-09-25', last: '2026-09-25', held: 5, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263102A1, entity: 'BOBO DATA STORAGE FACILITY / BOBO TECHNOLOGY PROJECT', rows: 71, first: '2026-08-14', last: '2026-12-11', held: 1, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263102P, entity: 'BOBO DATA STORAGE FACILITY', rows: 9, first: '2026-08-14', last: '2026-09-25', held: 0, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263106, entity: 'ARTEMIS POWER GENERATION FACILITY', rows: 10, first: '2026-09-29', last: '2026-09-29', held: 0, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263162A, entity: 'DUTCH RUN TECHNOLOGY PROJECT', rows: 96, first: '2026-09-29', last: '2026-12-10', held: 2, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263199W, entity: 'BAKU 765 KV STATION', rows: 33, first: '2026-10-30', last: '2026-12-18', held: 1, same_bytes_as_a_held_file: 0}
+  - {permit_id: DSW401263343P, entity: 'RAPP-MONTGOMERY LOGISTICS CENTER', rows: 8, first: '2026-12-14', last: '2026-12-23', held: 0, same_bytes_as_a_held_file: 0, note: not a campus filing (Rapp-Montgomery Logistics Center)}
+  largest_unfetched:
+    - {permit_id: DSW401262779A2, what: 'the Section 401 application for the campus and its attachments, 2026-07-13 to 2026-09-09', rows: 98, megabytes: 2150}
+    - {permit_id: DSW401263075W, what: 'the isolated wetland permit application and attachments, September', rows: 56, megabytes: 1327}
+    - {permit_id: DSW401263102P, what: Bobo Data Storage Facility pre-filing, rows: 9, megabytes: 368}
+    - {permit_id: DSW401263041, what: PORTS-Pike Technology Campus, rows: 2, megabytes: 300}
+    - {permit_id: DSW401262779P, what: Ports Mouth Energy Project pre-filing, rows: 3, megabytes: 183}
+    - {permit_id: DSW401263101A1, what: 'Artemis filings of 2026-12-29 (five rows, two of them 53.7 MB each)', rows: 5, megabytes: 150}

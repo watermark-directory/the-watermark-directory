@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T16:19:43.467380+00:00'
+reconciled_at: '2026-12-29T20:05:07.569227+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -738,8 +738,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 8fbbb34e013134ab2dcb79ac02398b8b769981f2b3006a5198b8667e18b7f891
-    size_bytes: 997606
+    sha256: dc053f3d4e0d77e143dbf22b9c9d35db643bafb1e1296dcd8e5fbfc73c9321b1
+    size_bytes: 1016188
     lfs_materialized: true
     file_count: 39
     missing: []
@@ -939,8 +939,8 @@ entries:
         standing: uncheckable
       piketon:
         exists: true
-        sha256: aeba0438356498af0808d5a88deaf66546227c44b60ebe110484e4d08750d841
-        size_bytes: 22927
+        sha256: a46ac00faae713b676cedbe20bb0bc8d4bcaf9da8b4b16396da63e1b8e751b61
+        size_bytes: 41509
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1288,8 +1288,8 @@ entries:
     site_scope: site:ottawa
   data-centers-piketon:
     exists: true
-    sha256: aeba0438356498af0808d5a88deaf66546227c44b60ebe110484e4d08750d841
-    size_bytes: 22927
+    sha256: a46ac00faae713b676cedbe20bb0bc8d4bcaf9da8b4b16396da63e1b8e751b61
+    size_bytes: 41509
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1539,6 +1539,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: lima-legacy
+  doe-nepa:
+    exists: true
+    sha256: 55084f9230f986c5a8cd301e38b35ca18be1e0f022d56acfe69a926a19503c08
+    size_bytes: 5254
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:piketon
   echo-cuyahoga-wwtp:
     exists: true
     sha256: 78c75aa33368b1d70e9dc30666c44e04ed950e5e15cb99c964bf91217a897f5f
@@ -2961,6 +2972,17 @@ entries:
         asof: null
         stale: false
         standing: uncheckable
+  fast41:
+    exists: true
+    sha256: 41053b8d5677cf9583177bf7e8cc01d7e74426ed1400151854c345682676fa27
+    size_bytes: 7536
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:piketon
   federal:
     exists: true
     sha256: 445171b4a4694b10f12491d322d5853570c0f821cf1676d41933a682c4fc9d45
@@ -5070,6 +5092,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:piketon
+  oepa-piketon-401:
+    exists: true
+    sha256: 03bba84165b08ae467f75dd39cea1827d626563a4a39753df84555c92140e4e7
+    size_bytes: 73719
+    lfs_materialized: true
+    file_count: 21
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:piketon
   oepa-portsmouth:
     exists: true
     sha256: a848541383d31efd65dfebb6008313c2f648f2a8ba7bc06392fa277f2cdfdc47
@@ -6364,10 +6397,10 @@ entries:
     site_scope: lima-legacy
   piketon-grid:
     exists: true
-    sha256: 5c153d75993dbdfad79d4fa7a8509e325f712843b5c3dbf1f3ca6432435d671c
-    size_bytes: 29631
+    sha256: c9226fa0d35466187d5b7d47dba8855b98a905e4d9bb0ebf56ec252622f2c8b5
+    size_bytes: 84383
     lfs_materialized: true
-    file_count: 1
+    file_count: 2
     missing: []
     asof: null
     stale: false

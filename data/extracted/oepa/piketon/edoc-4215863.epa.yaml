@@ -1,0 +1,58 @@
+doc_id: edoc-4215863-310521a7
+source_path: data/documents/oepa/piketon/edoc-4215863.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read:
+- 0
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "Ohio EPA coordinated with the Department of Energy on additional impacts requested for the above referenced
+  project in March 2026. You were required to purchase an additional 4.36 wetland mitigation credits for
+  impacts to 2.197 acres of wetland."
+action:
+  confidence: high
+  warnings:
+  - >-
+    This letter concerns the Department of Energy's On-Site Waste Disposal Facility, the federal cleanup's
+    landfill. It is not a campus instrument and it names no data-center party.
+  - >-
+    The letter says additional impacts were requested in March 2026. It does not say what the additional
+    impacts were for. The request itself is not held.
+  - 4.36 credits were required and 4.4 were bought, as printed.
+  agency: Ohio EPA, Division of Surface Water, 401/Wetlands Section
+  program: 401 WQC
+  permit_no: DSW401123926A (Ohio EPA ID No. 123926A)
+  action: mitigation accepted
+  action_date: '2026-08-04'
+  plans_received_date: '2026-07-21'
+  expiration_date: null
+  applicant: U.S. Department of Energy
+  applicant_address: 3930 US Route 23 South, Piketon, Ohio 45661
+  contact_name: Ryan Callihan, Department of Energy
+  contact_email: null
+  contact_firm: null
+  project_name: 'DOE Ports Plant: PORTS Onsite Waste Disposal Facility'
+  site_address: 3930 US Route 23 South, Piketon, Ohio 45661
+  affected_resource: 2.197 acres of wetland
+  parcel_ids: []
+  note: >-
+    Two-page letter, subject Mitigation Purchase Agreement, signed by the Environmental Supervisor of
+    the 401/Wetlands Section. Ohio EPA coordinated with the Department of Energy in March 2026 on additional
+    impacts requested for the On-Site Waste Disposal Facility. The Department was required to buy an additional
+    4.36 wetland mitigation credits for impacts to 2.197 acres of wetland. Ohio EPA reviewed documentation
+    provided on 2026-07-21 of the purchase of 4.4 credits from the Stream & Wetlands Foundation In-Lieu
+    Fee Program and states that this fulfills the mitigation requirement. Copied to Ohio EPA's Southeast
+    District Office, its Division of Environmental Response and Revitalization, and Southern Ohio Cleanup
+    Company, LLC.
+  mitigation:
+    wetland_impact_acres: 2.197
+    credits_required: 4.36
+    credits_purchased: 4.4
+    provider: Stream & Wetlands Foundation In-Lieu Fee Program
+    documentation_received: '2026-07-21'
+    pdf_page: 1

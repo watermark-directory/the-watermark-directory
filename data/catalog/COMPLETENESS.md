@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T16:19:43.467380+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T20:05:07.569227+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **400** catalogued datasets — **341** reviewed.
-- **393** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **277** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **403** catalogued datasets — **341** reviewed.
+- **396** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **280** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -52,11 +52,11 @@ Snapshot reconciled: **2026-12-29T16:19:43.467380+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 42 | 42 | 0 | 0 |
+| extracted | oepa | 43 | 43 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
-| extracted | piketon | 1 | 1 | 0 | 0 |
+| extracted | piketon | 3 | 3 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 2 | 2 | 0 | 0 |
 | extracted | recorder | 3 | 3 | 0 | 0 |
@@ -150,7 +150,7 @@ Snapshot reconciled: **2026-12-29T16:19:43.467380+00:00**. Regenerate with `wate
 | mansfield | 79 | 54 | 25 |
 | new-albany | 78 | 53 | 25 |
 | ottawa | 82 | 60 | 22 |
-| piketon | 81 | 56 | 25 |
+| piketon | 84 | 59 | 25 |
 | portsmouth | 88 | 76 | 12 |
 | sandusky | 84 | 64 | 20 |
 | shalersville | 79 | 54 | 25 |

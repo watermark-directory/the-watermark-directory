@@ -1,0 +1,56 @@
+doc_id: edoc-4363923-bf0c50c5
+source_path: data/documents/oepa/piketon/edoc-4363923.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "Any pumping of groundwater near the facility could pull the plumes off-site. The Scioto Valley aquifer,
+  located to the west of the DOE facility, is where DOE sources most of their water. Please provide information
+  on the proposed water supplies for the data center."
+action:
+  confidence: high
+  warnings:
+  - A comment letter states what the agency asked. The applicant's answer is edoc-4368522.
+  - Read from the text layer of a born-digital letter; no page was rendered.
+  - >-
+    A letter of the same date and the same technical comments went out under the isolated wetland permit
+    id (edoc-4363933, held, not extracted).
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: DSW401262779A2
+  action: technical comments issued
+  action_date: '2026-11-20'
+  plans_received_date: '2026-09-10'
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Karl Brutsaert
+  contact_email: null
+  contact_firm: null
+  project_name: PORTS Technology Campus
+  site_address: near 1003 Bobo Road, Beaver, Pike County (39.0087, -82.9683)
+  affected_resource: >-
+    groundwater in the Gallia formation and the Scioto Valley aquifer, as the comment names them
+  parcel_ids: []
+  note: >-
+    Ohio EPA's technical comments on the Section 401 application, three pages, signed by the application
+    coordinator. The application was received September 10, 2026 and found administratively complete September
+    11, 2026. A public hearing was held November 4, 2026 and the comment period ended November 12, 2026.
+    A total of 481 comments were received. Two technical comments came out of the public comments. Comment
+    3.a says several contaminated groundwater plumes of chlorinated organics (trichloroethylene) within
+    the DOE facility west of the project area are under active treatment, that the plumes are within the
+    Gallia formation, and that pumping groundwater near the facility could pull the plumes off-site; it
+    asks for the proposed water supplies for the data center and says the Division of Drinking and Ground
+    Waters should be consulted if the data center proposes purchasing water or installing wells or a surface
+    water intake. Comment 3.b asks for a demonstration that excavated soil and fill will be free of contaminated
+    materials. The applicant had fifteen days to respond under ORC 6111.30(F).
+  application_received: '2026-09-10'
+  administratively_complete: '2026-09-11'
+  public_comments_received: 481

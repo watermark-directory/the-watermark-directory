@@ -453,7 +453,32 @@ def _build_entry(ds: DiscoveredDataset, existing: CatalogEntry | None) -> Catalo
     if existing is not None:
         for field in _PRESERVED_FIELDS:
             base[field] = getattr(existing, field)
+        base["storage"] = _pin_to_owner(ds.storage, existing.site_scope)
     return CatalogEntry.model_validate(base)
+
+
+def _pin_to_owner(storage: list[StorageItem], site_scope: str) -> list[StorageItem]:
+    """Resolve the ``{site}`` template to the one site an entry was narrowed to.
+
+    ``site_scope`` is preserved on refresh (#778), and a ``{site}`` member is only meaningful under
+    ``slug-scoped`` (#2138): under ``site:<slug>`` the resolver filters it out, so the entry
+    resolves for no site at all. Re-templating a narrowed entry's storage would therefore write
+    that misdeclaration on every refresh, and the only stable form left to an unreviewed entry was
+    ``slug-scoped``, which counts a one-site dataset as missing at every other site and lists it
+    in their published catalogs.
+
+    The narrowing stays honest because it fails loudly. When a second site gains the same
+    collection, its files are declared by no entry (``check``'s orphan gate), and a file only it
+    holds is pinned here to a path the owner lacks (``check``'s missing gate).
+    """
+    if not site_scope.startswith("site:"):
+        return storage
+    slug = site_scope.removeprefix("site:")
+    pinned: dict[str, StorageItem] = {}
+    for item in storage:
+        relpath = item.relpath.replace("{site}", slug)
+        pinned.setdefault(relpath, item.model_copy(update={"relpath": relpath}))
+    return sorted(pinned.values(), key=lambda s: s.relpath)
 
 
 def _strip_empty(value: object) -> object:

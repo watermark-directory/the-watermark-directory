@@ -1,0 +1,58 @@
+doc_id: edoc-4421665-71835ecc
+source_path: data/documents/oepa/piketon/edoc-4421665.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "On October 19, 2026, the Ohio Environmental Protection Agency (Ohio EPA) received an application for
+  your project to construct data storage warehouses to support an IT-focused load of up to 3.3 GW."
+action:
+  confidence: high
+  warnings:
+  - >-
+    Pages 1-3 of 4 were read from the text layer. The mitigation comments and the signature page were
+    not read.
+  - >-
+    The 3.3 GW figure is Ohio EPA's description of the application. It is an IT-focused load, as the letter
+    puts it, for this project alone.
+  - A comment letter states what the agency asked. No response is held.
+  - The Corps public notice number is printed without its last hyphen ("LRH-2026-00959SCR").
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: DSW401263162A
+  action: technical comments issued
+  action_date: '2026-12-10'
+  plans_received_date: '2026-10-19'
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Karl Brutsaert
+  contact_email: null
+  contact_firm: null
+  project_name: Dutch Run Technology Project
+  site_address: Dutch Run Road, Piketon, Ohio 45661 (39.015941, -82.968297)
+  affected_resource: >-
+    Little Beaver Creek (1,525 linear feet, Warmwater Habitat) and other streams and wetlands
+  parcel_ids: []
+  note: >-
+    Ohio EPA's technical comments on the Section 401 application for the Dutch Run Technology Project,
+    four pages. Corps Public Notice LRH-2026-00959-SCR. The application was received October 19, 2026
+    and found administratively complete November 17, 2026. The public comment period ends January 13,
+    2027. The agency asks for the Ohio Department of Natural Resources environmental review letter; asks
+    why temporary impacts for laydown areas and access drives will not be restored; records 1,525 linear
+    feet of impact to Little Beaver Creek, for laydown areas and relocation to an open channel ditch,
+    and asks how it could be avoided; asks whether laydown areas and stormwater features can be reduced
+    or moved to uplands; and says the off-site alternative offered is at an existing federal facility
+    with ongoing remediation and asks for a feasible one.
+  application_received: '2026-10-19'
+  administratively_complete: '2026-11-17'
+  public_comment_period_ends: '2027-01-13'
+  corps_public_notice: LRH-2026-00959-SCR
+  stated_it_load_gw: 3.3

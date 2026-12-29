@@ -1,0 +1,60 @@
+doc_id: CX-270956-45ef813e
+source_path: data/documents/piketon/doe/nepa/CX-270956.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "Pike County Portsmouth DC LLC (PORTS DC) has leased approximately 189 acres at the Portsmouth Gaseous
+  Diffusion Plant in Piketon, Pike County, Ohio. This land is intended for industrial use, specifically
+  for Artificial Intelligence (AI) and Cloud data centers."
+action:
+  confidence: high
+  warnings:
+  - >-
+    The form's entries are fillable-field values. A flattened page image shows the form blank, so the
+    entries were read from the text layer. The image read confirms the form and its printed text only.
+  - >-
+    The form describes the lease. It is not the lease, and it gives no execution date, rent or term. The
+    lease instrument is not held.
+  - >-
+    The determination covers a site assessment. It does not review construction of the campus.
+  - >-
+    The lessee named here is Pike County Portsmouth DC LLC. The state water filings name SE DC DevCo,
+    LLC, Portsmouth DevCo, LLC and Portsmouth Gas DevCo, LLC. This document does not relate the entities
+    to one another.
+  agency: U.S. Department of Energy, Portsmouth Paducah Project Office
+  program: NEPA categorical exclusion determination
+  permit_no: CX-270956 (451.1a-090)
+  action: categorical exclusion determined
+  action_date: '2026-04-29'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Pike County Portsmouth DC LLC (PORTS DC)
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: >-
+    Environmental Site Assessment (ESA) of Batch 1 Leased Property at Portsmouth Gaseous Diffusion Plant
+  site_address: Piketon, Pike County, Ohio
+  affected_resource: approximately 189 acres of leased federal real property
+  parcel_ids: []
+  note: >-
+    One-page Categorical Exclusion Determination Form. Pike County Portsmouth DC LLC has leased approximately
+    189 acres at the Portsmouth Gaseous Diffusion Plant for industrial use, specifically AI and cloud
+    data centers, through a phased lease agreement the form calls the Batch 1 lease premises. During Phase
+    1 of the initial term the lessee is to carry out assessment activities to determine the feasibility,
+    permitting, design and construction requirements of the campus. The lease requires a substantially
+    complete Environmental Site Assessment of the leased premises. Exclusion applied: B3.1, Site characterization
+    and environmental monitoring. Signed digitally by the NEPA Compliance Officer on 2026-04-29.
+  categorical_exclusion:
+    applied: B3.1 - Site characterization and environmental monitoring
+    acres: ~189
+    lessee: Pike County Portsmouth DC LLC
+    signed: '2026-04-29'

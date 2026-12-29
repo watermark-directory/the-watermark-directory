@@ -1,0 +1,59 @@
+doc_id: edoc-4360142-f68fd65d
+source_path: data/documents/oepa/piketon/edoc-4360142.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+image_pages_read:
+- 0
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "Portsmouth DevCo, LLC (Portsmouth) is proposing to develop an approximately 1,410-acre area (Project
+  Area) for industrial development of a data storage and computing facility and associated supporting
+  infrastructure."
+action:
+  confidence: high
+  warnings:
+  - >-
+    This is a consultant's request to the Ohio Department of Natural Resources for an environmental review.
+    It is not an agency action and the Department's answer is not in the file.
+  - >-
+    The 1,410 acres is the project area the consultant describes. It is not a disturbance figure and the
+    letter states no impact quantity.
+  - >-
+    Ohio EPA files this letter under permit id DSW401263162A with the entity name Dutch Run Technology
+    Project. The letter's own project name is Dutch Run Data Storage Facility.
+  - PDF pp. 2 to 4 are the three attached figures. Only their title blocks were read.
+  agency: >-
+    Ohio Department of Natural Resources, Office of Real Estate & Land Management (addressee); filed with
+    Ohio EPA, Division of Surface Water
+  program: environmental review request (filed under 401 WQC)
+  permit_no: DSW401263162A
+  action: environmental review request
+  action_date: '2026-09-29'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: null
+  contact_name: Helena Hayter, Ecologist
+  contact_email: null
+  contact_firm: Verdantas LLC (6397 Emerald Parkway, Suite 200, Dublin, OH 43016)
+  project_name: Dutch Run Data Storage Facility
+  site_address: >-
+    Scioto Township, Pike County, Ohio; center point 39.011568, -82.976746; USGS Waverly South and Lucasville
+    quadrangles
+  affected_resource: streams, wetlands and trees in an approximately 1,410-acre project area
+  parcel_ids: []
+  note: >-
+    Letter of 2026-09-29 asking for Natural Heritage Database records within one mile of the project,
+    known bat hibernacula within five miles and known bat capture locations within ten miles. The consultant
+    describes the project area as predominantly forested land and early successional woodlots, says a
+    surface water delineation was performed, and expects temporary and permanent impacts to streams and
+    wetlands and tree clearing. Attachments: a topographic project location map, an aerial project location
+    map and a surface water delineation map, each dated 09/2026 under Verdantas project number 50176.
+  project_area_acres: ~1,410

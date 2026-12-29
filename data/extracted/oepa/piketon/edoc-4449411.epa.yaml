@@ -1,0 +1,52 @@
+doc_id: edoc-4449411-d13ad59a
+source_path: data/documents/oepa/piketon/edoc-4449411.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "In the PAN, you requested to impact 0.08 acres of non-forested Category 2 wetlands for the purpose
+  of constructing a new 68-acre transmission line substation located at 1450 Wakefield Mound Road, Piketon,
+  OH 45661 in Pike County (38.986183, -83.017256)."
+action:
+  confidence: high
+  warnings:
+  - >-
+    This is the utility's station, not the campus developer's project. The letter does not name the campus.
+  - Pages 1-3 of 6 were read from the text layer. The three attached maps were not viewed.
+  - >-
+    The mitigation bank named for the credits is in a different watershed from the site; the letter does
+    not discuss that.
+  agency: Ohio EPA, Division of Surface Water
+  program: Isolated Wetland General Permit (Level One)
+  permit_no: DSW401263199W
+  action: authorization granted
+  action_date: '2026-12-18'
+  plans_received_date: '2026-11-02'
+  expiration_date: '2028-12-18'
+  applicant: American Electric Power
+  applicant_address: 8600 Smith's Mill Road, New Albany, OH 43054
+  contact_name: Jen Walker
+  contact_email: null
+  contact_firm: WSP (consultant, copied)
+  project_name: Baku 765 kV Station
+  site_address: 1450 Wakefield Mound Road, Piketon, OH 45661 (38.986183, -83.017256)
+  affected_resource: 0.08 acres of non-forested Category 2 isolated wetland
+  parcel_ids: []
+  note: >-
+    Ohio EPA's authorization under the Ohio General Permit for Filling Category 1 and Category 2 Isolated
+    Wetlands, six pages with three attached maps. The pre-activity notice was received November 2, 2026,
+    with further information on December 14 and 15. The fill is for a new 68-acre transmission line substation.
+    Mitigation is 0.2 forested credits reserved at the Little Miami Mitigation Bank, with proof of purchase
+    due within 30 days. The filling must be completed by December 18, 2028 or a new notice is required;
+    the expiration date recorded here is that limit.
+  station_acres: 68
+  mitigation:
+    credits: 0.2
+    bank: Little Miami Mitigation Bank
