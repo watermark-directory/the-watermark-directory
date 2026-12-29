@@ -47,7 +47,9 @@ abatement terms. Each is a question, not a finding.
   Scioto–Tygarts) drains straight to the Ohio mainstem upstream of Portsmouth `[verified]`
   (`4081890.epa.yaml`, `4081896.epa.yaml`). Scioto River gages and the Scioto basin screen say
   nothing about this reach, so the site screens its own unit's inventory
-  (`little-scioto-tygarts`, #2256), which has no registered gage yet.
+  (`little-scioto-tygarts`, #2256). No gage is registered for it. The Ohio River's design low flow
+  (7Q10) between the Big Sandy River and Greenup Dam, the reach the campus lies along, is 10,000 cfs as
+  Ohio EPA cites it from ORSANCO `[verified]` (`0IB00032.fs.npdes.yaml`, #2369).
 
 ## Update 2026-12-28
 

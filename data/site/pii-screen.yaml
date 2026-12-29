@@ -16801,6 +16801,27 @@ documents:
   oepa/piketon/0PB00031.pdf:
     sha256: 072560273969e9756c1103e23ad784be44fe04ed8071370d028ab9ad169b6682
     result: baseline
+  oepa/portsmouth/0IB00032.fs.pdf:
+    sha256: 95a544463e9f8e8b80836e658bed1664d90437110567de8c0b7d4322eb149e74
+    result: clean
+    method: pdf-text
+    pages: 42
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/portsmouth/0IF00004.fs.pdf:
+    sha256: 007900854a7f9c46e052c89c79ec7b9fb3e92f1df6990b2737e8154cd24b7734
+    result: clean
+    method: pdf-text
+    pages: 46
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/portsmouth/0PD00007.fs.pdf:
+    sha256: 79bc421c8c74c0c031660e1c6f9b7bf2296414cf92d9c530f0d89a90c2cced99
+    result: clean
+    method: pdf-text
+    pages: 26
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/portsmouth/0PD00013.pdf:
     sha256: caddc2116beb160b8481a422af9d7871fd83ae113d9be63095076710fc8c3e57
     result: baseline
