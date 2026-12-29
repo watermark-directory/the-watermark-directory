@@ -1,0 +1,33 @@
+doc_id: 4330894-bc583acc
+source_path: data/documents/permits/dazzler-permits/4330894.pdf
+kind: epa
+pages_read: [0, 1, 2, 3]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "I have determined that you have now resolved all violations discovered during the August 6, 2026, inspection."
+action:
+  confidence: high
+  warnings:
+  - >-
+    This is Ohio EPA's letter, not a reply from the company. The portal indexes it as "ROV or RTC".
+  agency: Ohio EPA, Division of Surface Water, Southeast District Office
+  program: NPDES Construction Stormwater General Permit OHC000006
+  permit_no: 0GC04936
+  action: violation resolved
+  action_date: '2026-11-09'
+  applicant: Tilted Gate LLC
+  applicant_address: 1600 Amphitheatre Parkway, Mountain View, CA 94043
+  contact_name: Timothy Chadwick
+  contact_email: timchadwick@google.com
+  project_name: Project Dazzler Mass Excavation Part 1
+  site_address: 2868 Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Ginat Creek
+  note: >-
+    [verified] A follow-up inspection on 2026-10-30 found the basin built as the plan shows and stabilized
+    with seed and straw. Google is listed among the companies whose representatives attended. The letter
+    says the Director may still seek administrative or civil penalties; none is on the record here.

@@ -1,0 +1,29 @@
+doc_id: 4174484-9285a8f6
+source_path: data/documents/permits/dazzler-permits/4174484.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: [0]
+dpi: 90
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: '"DAZZLER - MASS GRADING PART 2. NOI EXHIBIT. DATE: June 16, 2026. JOB NO. 2025-0915."'
+action:
+  confidence: high
+  warnings:
+  - The action date is the drawing's own date.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES Construction Stormwater General Permit OHC000006
+  permit_no: 0GC05003*AG
+  action: application exhibit
+  action_date: '2026-06-16'
+  applicant: Tilted Gate LLC
+  contact_firm: EMH&T
+  project_name: Project Dazzler Mass Excavation Part 2
+  site_address: 2868 Gallia Pike, Franklin Furnace, OH 45629
+  note: >-
+    [verified] Part 2 extends the grading to the two large building pads east of Gallia Pike and to the
+    ground west of it around Braunlin Road. The pads are not labelled on this sheet; the exhibit in 4143041
+    labels them DC01 and DC02.

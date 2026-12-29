@@ -1,0 +1,47 @@
+doc_id: 4151012-1ed70aa4
+source_path: data/documents/permits/dazzler-permits/4151012.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "I have determined that a lowering of water quality in the Little Scioto-Tygarts watershed (HUC 05090103)
+  as authorized by this permit is necessary."
+action:
+  confidence: high
+  warnings:
+  - >-
+    Appealable to the Environmental Review Appeals Commission within 30 days of notice. Whether anyone
+    appealed is [open].
+  - >-
+    Several rows of the permit's isolated-wetland table print "Non-isolated". The permit's text and totals
+    treat them as isolated wetlands. Recorded as printed.
+  - >-
+    The permit lists the 3.12 jurisdictional acres "for informational purposes only"; certification 252253A1
+    authorizes those.
+  agency: Ohio EPA, Division of Surface Water
+  program: Isolated Wetland Permit (Level Three)
+  permit_no: 262431W
+  action: granted
+  action_date: '2026-06-10'
+  plans_received_date: '2026-02-12'
+  expiration_date: '2031-06-10'
+  applicant: Tilted Gate LLC
+  applicant_address: 2801 Centerville Rd., 1st Floor (PMB160), Wilmington, DE 19808
+  contact_name: Randy Barrera
+  contact_email: randybarrera@google.com
+  project_name: Project Dazzler
+  site_address: Gallia Pike & Braunlin Road, Franklin Furnace, OH 45629
+  affected_resource: isolated wetlands (23.91 acres)
+  note: >-
+    [verified] Authorizes permanent fill of 23.91 of 32.25 acres of isolated wetland: 10.24 emergent Category
+    1, 0.27 forested Category 1, 5.46 emergent Category 2, 7.94 forested Category 2. No Category 3 fill
+    (Wetlands I and L are avoided). Mitigation: 25.3 credits from Red Stone Farm bank (Pike County) and
+    28.1 from the Stream + Wetlands Foundation in-lieu fee program (Scioto County). Condition II.G: "This
+    project may affect the drinking water wells for the City of Portsmouth", and City officials must be
+    notified before work begins. The project is described as a "hyperscale data center campus" of at least
+    1.7 million sq ft. Valid five years.

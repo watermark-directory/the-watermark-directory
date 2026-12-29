@@ -1,0 +1,37 @@
+doc_id: 4143049-406338b4
+source_path: data/documents/permits/dazzler-permits/4143049.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5]
+image_pages_read: [5]
+dpi: 60
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Reduction of truck traffic on Gallia Pike has been a significant topic of project coordination with
+  Scioto County. Indeed, provisions have been made to avoid trucking across Gallia Pike; potential solutions
+  involve a vehicular tunnel under Gallia Pike."
+action:
+  confidence: high
+  warnings:
+  - >-
+    These are the applicant's consultant's statements to the agency. They are not findings by Ohio EPA.
+  agency: Ohio EPA, Division of Surface Water
+  program: Isolated Wetland Permit (Level Three)
+  permit_no: 262431W
+  action: applicant response to comments
+  action_date: '2026-06-05'
+  applicant: Tilted Gate LLC
+  contact_name: Heather Dardinger
+  contact_email: hdardinger@emht.com
+  contact_firm: EMH&T
+  project_name: Project Dazzler
+  site_address: Gallia Pike & Braunlin Road, Franklin Furnace, OH 45629
+  affected_resource: isolated wetlands
+  note: >-
+    [verified] as the applicant's statement: the "temporary" parking, laydown and stockpile areas are
+    expected to stay at least five years. Tilted Gate offered annual reports on the avoided Category 3
+    wetlands, with six fixed photo points at Wetland AO and twelve at the I/J/K/L complex, which the permit
+    then required. The water-supply answer is the one in 4143041.

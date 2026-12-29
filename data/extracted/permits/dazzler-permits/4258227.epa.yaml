@@ -1,0 +1,27 @@
+doc_id: 4258227-3c8bffd6
+source_path: data/documents/permits/dazzler-permits/4258227.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "You are approved as a Co-Permittee for coverage under the above referenced Ohio EPA general permit."
+action:
+  confidence: high
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES Construction Stormwater General Permit OHC000006
+  permit_no: 0GC04936*AG
+  action: co-permittee approved
+  action_date: '2026-09-08'
+  expiration_date: '2028-04-22'
+  applicant: Holder Construction
+  contact_name: Matthew Leahy
+  project_name: Project Dazzler Mass Excavation Part 1
+  site_address: 2868 Gallia Pike, Franklin Furnace, OH 45629
+  note: >-
+    [verified] Holder Construction holds co-permittee coverage for Part 1 from 2026-09-08. The portal
+    lists no Holder approval for Parts 2 or 3 as of 2026-12-28.

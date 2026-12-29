@@ -1,0 +1,33 @@
+doc_id: 4151739-f8dc67b2
+source_path: data/documents/permits/dazzler-permits/4151739.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: [0]
+dpi: 80
+method: The scan was read from its page image.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "On June 10, 2026, we received funds in the amount of $1,939,680, which completes payment for the above
+  mitigation credits."
+action:
+  confidence: high
+  warnings:
+  - A scan with no text layer, read from the page image.
+  agency: Red Stone Farm LLC (mitigation bank), filed with Ohio EPA
+  program: Isolated Wetland Permit (Level Three)
+  permit_no: 262431W
+  action: mitigation payment received
+  action_date: '2026-06-11'
+  applicant: Tilted Gate LLC
+  contact_name: Scott Ziance
+  contact_firm: Vorys, Sater, Seymour and Pease LLP
+  project_name: Project Dazzler
+  site_address: Gallia Pike & Braunlin Road, Franklin Furnace, OH 45629
+  affected_resource: isolated wetlands
+  note: >-
+    [verified] $1,939,680 for 25.3 credits. The receipt is addressed to Scott Ziance of Vorys, Sater,
+    Seymour and Pease as "Authorized Representative"; the letter does not say whose. With 4151818, the
+    isolated-wetland mitigation totals $3,906,680 [inference, arithmetic: 1,939,680 + 1,967,000], which
+    matches the press figure.

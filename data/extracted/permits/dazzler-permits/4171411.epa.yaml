@@ -1,0 +1,29 @@
+doc_id: 4171411-51368959
+source_path: data/documents/permits/dazzler-permits/4171411.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "As of the date of this letter, the Section 404 Department of the Army (DA) Permit has not yet been
+  issued by the U.S. Army Corps of Engineers (USACE)."
+action:
+  confidence: high
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: 252253A1
+  action: extension requested
+  action_date: '2026-06-29'
+  applicant: Tilted Gate LLC
+  contact_name: Heather Dardinger
+  contact_firm: EMH&T
+  project_name: Project Dazzler
+  affected_resource: jurisdictional Wetland P
+  note: >-
+    [verified] as the applicant's request: move the 30-day credit-agreement deadline to 2026-08-10 because
+    the federal permit had not issued. It acknowledges that no fill of state waters may occur until the
+    condition is met.

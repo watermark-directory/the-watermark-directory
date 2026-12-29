@@ -1,0 +1,38 @@
+doc_id: 4450898-0da6931a
+source_path: data/documents/permits/dazzler-permits/4450898.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "The validated 404 DA Permit was just issued on December 18, 2026, thus impacts authorized under the
+  401 WQC have not yet commenced."
+action:
+  confidence: high
+  warnings:
+  - >-
+    The letter prints the Ohio EPA ID as 241064A1. The portal files it under 252253A1, whose issue date
+    and terms it recites. The printed number is taken to be an error [inference].
+  - >-
+    The 404 permit itself is not held. Its issue date is the consultant's statement to Ohio EPA.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: 252253A1
+  action: annual report
+  action_date: '2026-12-18'
+  applicant: Tilted Gate LLC
+  applicant_address: 2801 Centerville Rd., 1st Floor (PMB160), Wilmington, DE 19808
+  contact_name: Heather Dardinger
+  contact_email: hdardinger@emht.com
+  contact_firm: EMH&T
+  project_name: Project Dazzler
+  affected_resource: jurisdictional Wetland P
+  note: >-
+    [verified] as the permit holder's report: the Corps issued the 404 permit on 2026-12-18, construction
+    began 2026-07-06 outside jurisdictional waters, and the 3.12 acres had not been filled. The contact
+    table lists "Construction Manager: Google", attention Tony Allen, at an xwf.google.com address, beside
+    Tilted Gate as permit holder.

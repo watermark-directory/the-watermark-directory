@@ -1,0 +1,42 @@
+doc_id: 4244402-f5583a25
+source_path: data/documents/permits/dazzler-permits/4244402.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+image_pages_read: [5, 6, 7, 8, 9, 10]
+dpi: 70
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Tilted Gate, LLC have not installed the sediment basins depicted in the SWP3 in timeframes required
+  by the NPDES permit. This is a violation of ORC 6111.07(A), Part II.A and Part III.G.2.d.i of CGP OHC000006."
+action:
+  confidence: high
+  warnings:
+  - >-
+    The complaint alleged sediment-laden discharge into Ginat Creek. The inspector cited the missing basins,
+    not a discharge: the checklist marks "No" for active discharges and for impacts from previous discharges.
+  - The checkboxes were read from the page images because the text layer drops the ticks.
+  - >-
+    The letter gives 411.9 acres of disturbance for Part 1; the Notice of Intent gives 157.018 (4150832).
+  agency: Ohio EPA, Division of Surface Water, Southeast District Office
+  program: NPDES Construction Stormwater General Permit OHC000006
+  permit_no: 0GC04936
+  action: notice of violation
+  action_date: '2026-08-26'
+  applicant: Tilted Gate LLC
+  applicant_address: 1600 Amphitheatre Parkway, Mountain View, CA 94043
+  contact_name: Timothy Chadwick
+  contact_email: timchadwick@google.com
+  project_name: Project Dazzler Mass Excavation Part 1
+  site_address: 2868 Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Ginat Creek
+  note: >-
+    [verified] One violation, from an inspection on 2026-08-06 after a complaint. The ground draining
+    to the basin had been cleared and graded before the basin was built. The checklist notes silt fence
+    that "had been overtopped with sediment laden water" in places, no stabilization or plan-amendment
+    log, unstabilized stockpiles, and that Holder and Igel were working without permit coverage of their
+    own. Response due in 14 days. Resolved 2026-11-09 (4330894). The letter is addressed to Tilted Gate
+    at 1600 Amphitheater Parkway, Mountain View.

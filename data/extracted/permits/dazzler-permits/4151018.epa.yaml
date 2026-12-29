@@ -1,0 +1,43 @@
+doc_id: 4151018-891ac87b
+source_path: data/documents/permits/dazzler-permits/4151018.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+image_pages_read: [9]
+dpi: 60
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "The current plan is for the project's wastewater to be treated by Scioto County at a future wastewater
+  treatment plant."
+action:
+  confidence: high
+  warnings:
+  - >-
+    Appealable to the Environmental Review Appeals Commission within 30 days of notice. Whether anyone
+    appealed is [open].
+  - >-
+    The wastewater statement is Ohio EPA's account of "the current plan" (Response 10). It is not a permit
+    condition, and it names no plant, capacity or date.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: 252253A1
+  action: granted
+  action_date: '2026-06-10'
+  plans_received_date: '2026-04-14'
+  applicant: Tilted Gate LLC
+  applicant_address: 2801 Centerville Rd., 1st Floor (PMB160), Wilmington, DE 19808
+  contact_name: Randy Barrera
+  contact_email: randybarrera@google.com
+  project_name: Project Dazzler
+  site_address: Gallia Pike & Braunlin Road, Franklin Furnace, OH 45629
+  affected_resource: jurisdictional Wetland P (3.12 acres)
+  note: >-
+    [verified] Certifies permanent fill of 3.12 acres of Category 2 Wetland P (1.07 emergent, 2.05 forested).
+    No stream or lake impact is authorized. Mitigation: 7.4 in-lieu fee credits, and no impact until the
+    credit agreement is provided. Condition II.G repeats the warning about Portsmouth's drinking water
+    wells. Valid while the Corps' 404 permit is in effect or seven years, whichever ends first. The response
+    to comments also reports 200 permanent jobs and up to 500 construction jobs, from the applicant's
+    analysis, and a public hearing held 2026-05-06.

@@ -102,7 +102,8 @@ Findings:
 2. **The General Dynamics "leak"**: declined, see Findings.
 3. **The campus wastewater pathway** (Lawson Run vs an on-site plant): already lead `WATER-SOURCE`; the air permit's
    `WWTPGEN1/2` IDs are a new angle, now added to that lead's detail.
-4. **The 2026-08-26 NOV and the stormwater coverages**: already lead `NOV-0GC04936`; extraction is the follow-up.
+4. **The 2026-08-26 NOV and the stormwater coverages**: read 2026-12-28. The violation was resolved
+   2026-11-09, and lead `WETLAND-AO-SEDIMENT` carries what is still open.
 5. **A Tier-0 runoff screen for Ginat Creek and Grays Branch**: valid, blocked on the footprint (`TODO` covers) and
    on the halls' placement (lead `HALLS-ON-PARCELS`).
 
