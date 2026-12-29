@@ -6,7 +6,7 @@ meta:
   source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
     + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
   pull:
-    retrieved: '2026-12-21'
+    retrieved: '2026-12-29'
     replayed: false
     published:
       echo_exporter.zip: '2026-12-20'
@@ -46,11 +46,42 @@ meta:
     a discharger on one is neither upstream nor downstream of one on the other.'
   - This unit reaches the Ohio ABOVE the Scioto confluence, so it is not part of the
     Scioto basin and must never borrow a Scioto denominator.
-  - NO GAGE IS REGISTERED FOR THIS UNIT. The Ohio River denominator (Greenup Dam,
+  - 'NO GAGE IS REGISTERED FOR THIS UNIT. The Ohio River denominator (Greenup Dam,
     03216600) is scoped to ohio-brush-creek because it is conservative only for frontage
-    BELOW the dam, and part of this unit's frontage lies above it. A discharger here
-    reports no_7q10 — UNSCREENABLE, NEVER UNAFFECTED — until a gage is registered
-    with its rationale.
+    BELOW the dam, and part of this unit''s frontage lies above it. A discharger here
+    screens only on a low flow cited for its own permit (reference/hydrology/low-flow-7q10.yaml,
+    #2369); any other reports no_7q10 — UNSCREENABLE, NEVER UNAFFECTED.'
+  - 'receiving_water was null for OH0025852 (Ironton WWTP) in ECHO; corrected to Ohio
+    River (Mile Point 327.2) per the Ohio EPA fact sheet for permit 0PD00007*PD (data/extracted/oepa/portsmouth/0PD00007.fs.npdes.yaml),
+    issue #2369. The sheet''s 1.7 MGD average design flow agrees with ECHO''s.'
+  - 'receiving_water was null for OH0027197 (Portsmouth Lawson Run WWTP) in ECHO;
+    corrected to Ohio River (Mile Point 353.9) for the treatment plant''s outfall
+    001 per Ohio EPA permit 0PD00013*PD (data/extracted/oepa/portsmouth/0PD00013.npdes.yaml),
+    issue #2369. Five of the permit''s combined sewer overflows discharge to the Scioto
+    River instead. The permit''s 6.5 MGD design flow agrees with ECHO''s.'
+  receiving_water_curation:
+    overlay: reference/echo/curation/little-scioto-tygarts-wwtp.receiving-water.yaml
+    corrections:
+    - npdes_id: OH0025852
+      frs_registry_id: '110039783115'
+      mode: field
+      outcome: applied
+      receiving_water: Ohio River
+      echo_value: null
+      citation: 'Ohio EPA fact sheet for NPDES permit 0PD00007*PD (Public Notice No.
+        183542, 2023-05-12): "Receiving Water: Ohio River" (p. 1), Mile Point 327.2
+        (p. 6) (data/documents/oepa/portsmouth/0PD00007.fs.pdf; data/extracted/oepa/portsmouth/0PD00007.fs.npdes.yaml)'
+      issue: 2369
+    - npdes_id: OH0027197
+      frs_registry_id: '110000552401'
+      mode: field
+      outcome: applied
+      receiving_water: Ohio River
+      echo_value: null
+      citation: 'Ohio EPA NPDES permit 0PD00013*PD and its bound fact sheet: outfall
+        001 to the Ohio River in the Meldahl dam pool, Mile Point 353.9 (data/documents/oepa/portsmouth/0PD00013.pdf;
+        data/extracted/oepa/portsmouth/0PD00013.npdes.yaml)'
+      issue: 2369
 facilities:
 - frs_registry_id: '110072359390'
   name: 4000098118 ANC POPLAR STREET PROJECT
@@ -1731,7 +1762,12 @@ facilities:
   permit_status: ADC
   design_flow_mgd: 1.7
   design_flow_missing: false
-  receiving_water: null
+  receiving_water: Ohio River
+  receiving_water_source: curated
+  receiving_water_echo: null
+  receiving_water_citation: 'Ohio EPA fact sheet for NPDES permit 0PD00007*PD (Public
+    Notice No. 183542, 2023-05-12): "Receiving Water: Ohio River" (p. 1), Mile Point
+    327.2 (p. 6) (data/documents/oepa/portsmouth/0PD00007.fs.pdf; data/extracted/oepa/portsmouth/0PD00007.fs.npdes.yaml)'
   huc8: 05090103
   huc8_name: Little Scioto-Tygarts
   huc12: 050901030105
@@ -2846,7 +2882,12 @@ facilities:
   permit_status: EFF
   design_flow_mgd: 6.5
   design_flow_missing: false
-  receiving_water: null
+  receiving_water: Ohio River
+  receiving_water_source: curated
+  receiving_water_echo: null
+  receiving_water_citation: 'Ohio EPA NPDES permit 0PD00013*PD and its bound fact
+    sheet: outfall 001 to the Ohio River in the Meldahl dam pool, Mile Point 353.9
+    (data/documents/oepa/portsmouth/0PD00013.pdf; data/extracted/oepa/portsmouth/0PD00013.npdes.yaml)'
   huc8: 05090103
   huc8_name: Little Scioto-Tygarts
   huc12: '050600021605'

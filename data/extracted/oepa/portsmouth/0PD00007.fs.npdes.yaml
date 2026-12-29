@@ -1,0 +1,68 @@
+doc_id: 0PD00007.fs-79bc421c
+source_path: data/documents/oepa/portsmouth/0PD00007.fs.pdf
+kind: npdes
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-29
+pages_read: [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 20, 22, 23]
+image_pages_read: [20]
+dpi: 110
+source_text_excerpt: >-
+  "Regarding an NPDES Permit to Discharge to Waters of the State of Ohio for City of Ironton
+  Wastewater Treatment Plant (WWTP) / Public Notice No.: 183542 Ohio EPA Permit No.: 0PD00007*PD /
+  Public Notice Date: May 12, 2023 Application No.: OH0025852 / Receiving Water: Ohio River"
+# Read from the PDF's own embedded text (digitally generated, not a scan), with Table 12 checked
+# against the page image. Page references are the printed "Page N of 26". Read for the plant's position and the river's design low
+# flow (#2369), with its overflow and compliance facts. The monitoring tables (pp. 16-20, 22) were
+# not transcribed. This is a fact sheet for a PROPOSED renewal; the issued permit is not held.
+permit:
+  confidence: high
+  warnings:
+  - >-
+    The 1Q10 in Table 12 is the 7Q10 entered a second time (basis: "Direct Ohio River discharger -
+    used 7Q10"). Do not carry it forward as a 1Q10.
+  - >-
+    The sheet credits only 10 percent of the 7Q10 for mixing, so its own dilution ratio is 381 to 1.
+    A screen that credits the whole river gives about ten times that.
+  facility_name: Ironton Wastewater Treatment Plant (WWTP)
+  permit_no: 0PD00007*PD
+  permit_action: renewal
+  applicant: City of Ironton, P.O. Box 704, Ironton, OH 45638
+  application_no: OH0025852
+  public_notice_no: '183542'
+  public_notice_date: '2023-05-12'
+  comment_period_end: '2023-06-12'
+  facility_address: Ironton WWTP, 810 North Fourth Street, Ironton, OH 45638, Lawrence County
+  discharge_address: null
+  receiving_water: Ohio River
+  stream_network: null
+  outfalls:
+  - '001'
+  note: >-
+    Ohio River Mile Point 327.2, in the Greenup dam pool (pp. 6, 8). Built 1953, last upgraded 1987;
+    average design flow 1.7 MGD, peak hydraulic capacity 3.4 MGD (p. 6).
+stream_design_flows:
+  source: Table 12, p. 21 of 26
+  receiving_water: Ohio River
+  seven_q10_cfs: 10000
+  seven_q10_basis: ORSANCO Pollution Control Standards, 2019
+  thirty_q10_summer_cfs: 10000
+  thirty_q10_winter_cfs: 10000
+  harmonic_mean_cfs: 38400
+  mixing_pct_average: 10
+  mixing_pct_maximum: 1
+  plant_flow_cfs: 2.6303
+  stated_dilution_ratio: 381
+  stated_dilution_ratio_page: 10
+collection_system:
+  source: p. 7 of 26
+  combined_sewer_share_pct: 50
+  overflow_structures: 8
+  overflow_structures_permitted_as_cso: 5
+  overflow_structures_designated_sso: 3
+  consent_order: >-
+    United States District Court, Southern District of Ohio, Western Division, Case
+    1:09-cv-00011-MRB (2009): complete separation of the combined sewers by 2026-12-31. The sheet
+    says the City is in talks with state and federal agencies to update the plan and amend the order.
+  consent_order_outcome: '[open]: no record of the deadline being met, moved or missed is held.'
+  backup_power: None at the plant; a 24-month compliance schedule to install it is proposed (p. 12).

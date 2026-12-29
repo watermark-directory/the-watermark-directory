@@ -235,31 +235,45 @@ def test_west_union_screens_the_ohio_brush_creek_inventory() -> None:
 
 def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator() -> None:
     # #2256: portsmouth drains to HUC-8 05090103 above the Scioto confluence, not to the Scioto.
-    # Its unit's frontage runs ACROSS the Greenup Dam gage, so the dam's 7Q10 (scoped to
-    # ohio-brush-creek, whose frontage lies wholly below it) would overstate dilution for the
-    # plants upstream of it. Only PERMIT-bound values screen here: West Portsmouth on the
-    # regulator's own Q7,10 of 0.0 cfs for Hygean Run, and Sciotoville on the #886 derived
-    # path (its 2022 fact sheet states no low flow; the outfall is below the gage). Pinned so
-    # a widened `basins:` scope, or a slug typo reverting to an empty 0/0, fails here.
+    # Its unit's frontage runs ACROSS the Greenup Dam gage, so the dam's derived 7Q10 (scoped to
+    # ohio-brush-creek) never serves it by name. Only PERMIT-bound values screen here: West
+    # Portsmouth on the regulator's Q7,10 of 0.0 cfs for Hygean Run, and the Ohio River plants on
+    # the 7Q10 Ohio EPA cites for their reach, 10,000 cfs above the dam and 10,600 below (#2369).
     portsmouth = Settings(data_dir=REPO_ROOT / "data", site="portsmouth")
     screen = basin.check_basin_assimilative(settings=portsmouth)
     c = screen.coverage
     assert c.total == 30  # the committed little-scioto-tygarts POTW inventory
-    assert c.screened == len(screen.checks) == 2
-    assert c.no_7q10 == 25
-    assert c.no_receiving_water == 3
+    assert c.screened == len(screen.checks) == 11
+    assert c.no_7q10 == 18
+    assert c.no_receiving_water == 1  # French Landing; Ironton and Lawson Run are curated
     by_plant = {ch.discharger: ch for ch in screen.checks}
-    assert set(by_plant) == {"WEST PORTSMOUTH WWTP", "SCIOTOVILLE WWTP"}
+    above_dam = {
+        "ASHLAND STP",
+        "GREENUP COUNTY ENVIRONMENTAL COMMISSION WASTEWATER TREATMENT PLANT",
+        "SOUTH POINT WWTP",
+        "IRONTON WWTP",
+        "GREENUP JOINT SEWER AGENCY",
+        "COAL GROVE WWTP",
+        "WORTHINGTON WWTP",
+    }
+    below_dam = {"PORTSMOUTH LAWSON RUN WWTP", "SCIOTOVILLE WWTP", "SOUTH SHORE STP"}
+    assert set(by_plant) == above_dam | below_dam | {"WEST PORTSMOUTH WWTP"}
+    assert all(ch.design_low_flow.source == "document" for ch in screen.checks)
+    assert {by_plant[p].design_low_flow.value for p in above_dam} == {10000.0}
+    assert {by_plant[p].design_low_flow.value for p in below_dam} == {10600.0}
+    assert all(by_plant[p].flag == "ok" for p in above_dam | below_dam)
+    # A plant bound by its position on the reach never reads as its own permit's figure.
+    own_sheet = {"IRONTON WWTP", "PORTSMOUTH LAWSON RUN WWTP"}
+    for plant in above_dam | below_dam:
+        want = "high" if plant in own_sheet else "medium"
+        assert by_plant[plant].design_low_flow.confidence == want
     west = by_plant["WEST PORTSMOUTH WWTP"]
-    assert west.design_low_flow.source == "document"
     assert west.design_low_flow.value == 0.0
     assert west.flag == "violation"
-    scioto = by_plant["SCIOTOVILLE WWTP"]
-    assert scioto.design_low_flow.source == "derived"
-    assert scioto.design_low_flow.confidence == "low"
-    assert scioto.flag == "ok"
-    # The permit binding never leaks to the river: no other Ohio River plant in the unit
-    # (Coal Grove, New Boston, South Point, the Kentucky permits) borrows Sciotoville's value.
+    # The permit bindings never leak to the river's bare name: New Boston, also on the Ohio but
+    # bound to nothing, stays unscreened.
+    assert "NEW BOSTON WWTP" not in by_plant
+    assert basin._norm("ohio river") not in basin.build_low_flow_lookup(settings=portsmouth)
     assert basin._norm("ohio river") not in basin.load_derived_low_flows(settings=portsmouth)
 
 

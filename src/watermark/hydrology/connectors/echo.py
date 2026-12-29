@@ -570,8 +570,9 @@ LITTLE_SCIOTO_TYGARTS = Basin(
         "basin and must never borrow a Scioto denominator.",
         "NO GAGE IS REGISTERED FOR THIS UNIT. The Ohio River denominator (Greenup Dam, 03216600) is "
         "scoped to ohio-brush-creek because it is conservative only for frontage BELOW the dam, and "
-        "part of this unit's frontage lies above it. A discharger here reports no_7q10 — "
-        "UNSCREENABLE, NEVER UNAFFECTED — until a gage is registered with its rationale.",
+        "part of this unit's frontage lies above it. A discharger here screens only on a low flow "
+        "cited for its own permit (reference/hydrology/low-flow-7q10.yaml, #2369); any other "
+        "reports no_7q10 — UNSCREENABLE, NEVER UNAFFECTED.",
     ),
 )
 BASINS: dict[str, Basin] = {
