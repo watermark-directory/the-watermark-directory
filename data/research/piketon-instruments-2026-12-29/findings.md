@@ -37,8 +37,10 @@ extraction names.
 - **Agency decision.** DOE's categorical exclusion for the Batch 1 lease itself is CX-270875,
   signed 2025-11-17. One-page form: `piketon/doe/nepa/CX-270875.epa.yaml`, p. 1.
 - **Agency decision.** The FAST-41 target for the Corps permit decision is 2027-01-29, moved from
-  2026-12-23. Executive Director's determination, dated 2026-09-28 and signed 2026-09-29, three
-  pages: `piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.epa.yaml`.
+  2026-12-23. Executive Director's determination, dated 2026-09-28 and signed 2026-09-29:
+  `piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.epa.yaml`,
+  `action.milestones`. The milestone table with both dates is on p. 2, and the grant is on pp. 1
+  and 3.
 
 ## What is still owed
 
