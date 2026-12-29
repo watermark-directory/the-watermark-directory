@@ -238,7 +238,7 @@ def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator()
     # Its unit's frontage runs ACROSS the Greenup Dam gage, so the dam's derived 7Q10 (scoped to
     # ohio-brush-creek) never serves it by name. Only PERMIT-bound values screen here: West
     # Portsmouth on the regulator's Q7,10 of 0.0 cfs for Hygean Run, and the Ohio River plants on
-    # the 7Q10 Ohio EPA cites for their reach, 10,000 cfs above the dam and 10,600 below (#2369).
+    # the 7Q10 Ohio EPA and Kentucky cite, 10,000 cfs above the dam and 10,600 below (#2369).
     portsmouth = Settings(data_dir=REPO_ROOT / "data", site="portsmouth")
     screen = basin.check_basin_assimilative(settings=portsmouth)
     c = screen.coverage
@@ -261,7 +261,17 @@ def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator()
     assert all(ch.design_low_flow.source == "document" for ch in screen.checks)
     assert {by_plant[p].design_low_flow.value for p in above_dam} == {10000.0}
     # Only a plant whose OWN fact sheet states the figure may print it as cited at its outfall.
-    own_sheet = {"IRONTON WWTP", "PORTSMOUTH LAWSON RUN WWTP", "WEST PORTSMOUTH WWTP"}
+    own_river_sheet = {
+        "IRONTON WWTP",
+        "PORTSMOUTH LAWSON RUN WWTP",
+        # Kentucky's own fact sheets
+        "ASHLAND STP",
+        "GREENUP COUNTY ENVIRONMENTAL COMMISSION WASTEWATER TREATMENT PLANT",
+        "GREENUP JOINT SEWER AGENCY",
+        "WORTHINGTON WWTP",
+        "SOUTH SHORE STP",
+    }
+    own_sheet = own_river_sheet | {"WEST PORTSMOUTH WWTP"}
     assert {p for p, ch in by_plant.items() if "cited AT THIS OUTFALL" in ch.detail} == own_sheet
     assert {p for p, ch in by_plant.items() if "cited for this REACH" in ch.detail} == (
         set(by_plant) - own_sheet
@@ -269,9 +279,8 @@ def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator()
     assert {by_plant[p].design_low_flow.value for p in below_dam} == {10600.0}
     assert all(by_plant[p].flag == "ok" for p in above_dam | below_dam)
     # A plant bound by its position on the reach never reads as its own permit's figure.
-    own_sheet = {"IRONTON WWTP", "PORTSMOUTH LAWSON RUN WWTP"}
     for plant in above_dam | below_dam:
-        want = "high" if plant in own_sheet else "medium"
+        want = "high" if plant in own_river_sheet else "medium"
         assert by_plant[plant].design_low_flow.confidence == want
     west = by_plant["WEST PORTSMOUTH WWTP"]
     assert west.design_low_flow.value == 0.0

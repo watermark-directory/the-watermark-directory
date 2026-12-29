@@ -7459,6 +7459,43 @@ documents:
   idem/fort-wayne/public-comments-compiled.pdf:
     sha256: 4a9401f9bb483f4a517d803a7512eef7c6b8a8c992a9254517ff59e17655b2b4
     result: baseline
+  kdow/portsmouth/Final Fact Sheet KY0022373.pdf:
+    sha256: c44c8fbbb886daf2d1540fad65d0e08007ece9a24ad3e5fee1809c5050a55cb6
+    result: unreadable
+    method: pdf-text+ocr
+    pages: 31
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    unread_pages:
+    - 8
+  kdow/portsmouth/Final Fact Sheet KY0022926.pdf:
+    sha256: 25b6ea22c569b4d3d58acc851720cb5d28c2aab935e45265dcba778ba240be6f
+    result: clean
+    method: pdf-text
+    pages: 23
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  kdow/portsmouth/Final Fact Sheet KY0026131.pdf:
+    sha256: 538145c0386833d9198849f49498393b2f154ea63f5f972fb25f2e76a5f6be42
+    result: clean
+    method: pdf-text
+    pages: 23
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  kdow/portsmouth/Final Fact Sheet KY0033553.pdf:
+    sha256: 9e524e6c2057a8da14eec8c8d4f87d1d20d1f9b5b7a2cd9e3fbc42a3f4150b74
+    result: clean
+    method: pdf-text
+    pages: 25
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  kdow/portsmouth/Final Fact Sheet KY0048348.pdf:
+    sha256: 0fe94950732238c5fc3a246d2f9d7e3eeee120a27756c637f9a32de06c7bde26
+    result: clean
+    method: pdf-text
+    pages: 24
+    screened_at: '2026-12-29'
+    tool_version: '2'
   lacrpc/2023-final-IDREGS-with-dates.pdf:
     sha256: afc48562889b3819b56f1bb84d6ec990d8a563c2f227baeae6f530e9bc243243
     result: baseline

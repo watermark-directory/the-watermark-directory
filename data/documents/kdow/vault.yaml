@@ -1,0 +1,39 @@
+meta:
+  collection: documents/kdow
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2026-12-29T09:27:11+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 5
+    bytes: 6893899
+    distinct_addresses: 5
+artifacts:
+- rel: documents/kdow/portsmouth/Final Fact Sheet KY0022373.pdf
+  sha256: c44c8fbbb886daf2d1540fad65d0e08007ece9a24ad3e5fee1809c5050a55cb6
+  bytes: 954556
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/kdow/portsmouth/Final Fact Sheet KY0022926.pdf
+  sha256: 25b6ea22c569b4d3d58acc851720cb5d28c2aab935e45265dcba778ba240be6f
+  bytes: 1450239
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/kdow/portsmouth/Final Fact Sheet KY0026131.pdf
+  sha256: 538145c0386833d9198849f49498393b2f154ea63f5f972fb25f2e76a5f6be42
+  bytes: 1775338
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/kdow/portsmouth/Final Fact Sheet KY0033553.pdf
+  sha256: 9e524e6c2057a8da14eec8c8d4f87d1d20d1f9b5b7a2cd9e3fbc42a3f4150b74
+  bytes: 1473373
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/kdow/portsmouth/Final Fact Sheet KY0048348.pdf
+  sha256: 0fe94950732238c5fc3a246d2f9d7e3eeee120a27756c637f9a32de06c7bde26
+  bytes: 1240393
+  media_type: application/pdf
+  redistributable: true

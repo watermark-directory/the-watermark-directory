@@ -1,0 +1,64 @@
+doc_id: Final Fact Sheet KY0026131-538145c0
+source_path: data/documents/kdow/portsmouth/Final Fact Sheet KY0026131.pdf
+kind: npdes
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-29
+pages_read: [0, 4, 6, 8, 12]
+image_pages_read: [6, 12]
+dpi: 75
+source_text_excerpt: >-
+  "KPDES No.: KY0026131 / AI No.: 1610 / South Shore Wastewater Treatment Plant / 60 East Second
+  Street / South Shore, Greenup County, Kentucky / Date: June 16, 2023"
+# Read from the PDF's own embedded text, with the Table 2 page checked against the page image. Page
+# references are the printed page numbers, which match the PDF page. Read for the
+# plant's position, design flow and the river's design low flow (#2369). The effluent, limits and
+# monitoring tables were not transcribed. The permit itself is not filed.
+permit:
+  confidence: high
+  warnings:
+  - >-
+    The stream-to-effluent flow ratio on p. 13 is printed as 14642.39, but the division shown,
+    6850.95 MGD over 0.263 MGD, is about 26,049. The 6850.95 MGD is 10,600 cfs, so the 7Q10 itself
+    is consistent. Do not reuse the printed ratio.
+  - >-
+    The sheet gives no basis for the 7Q10. It names ORSANCO only for its discharge standards.
+  facility_name: South Shore Wastewater Treatment Plant
+  permit_no: KY0026131
+  permit_action: renewal
+  applicant: City of South Shore, 69 Narco Drive, P.O. Box 516, South Shore, Kentucky, 41175
+  application_no: null
+  public_notice_no: null
+  public_notice_date: '2023-05-09'
+  comment_period_end: '2023-06-08'
+  facility_address: 60 East Second Street, South Shore, Greenup County, Kentucky
+  discharge_address: null
+  receiving_water: Ohio River
+  stream_network: null
+  outfalls:
+  - '001'
+  note: >-
+    Reissuance of a minor KPDES permit with no significant changes (Sections 1.5 and 1.6).
+issuing_agency: Kentucky Department for Environmental Protection, Division of Water
+stream_design_flows:
+  source: Table 2, p. 7 of 23
+  receiving_water: Ohio River
+  seven_q10_cfs: 10600
+  seven_q10_basis: null
+  harmonic_mean_cfs: 42100
+  outfall_mile_point: 354.4
+  nearest_downstream_intake:
+    name: Maysville Utility Commission / Maysville WTP
+    miles_downstream: 53.4
+    seven_q10_cfs: 10600
+    harmonic_mean_cfs: 42100
+    source: Table 3, p. 7
+plant_flow:
+  design_capacity_mgd: 0.39
+  design_capacity_source: Table 1, p. 5
+  average_flow_mgd: 0.263
+  average_flow_source: Table 1, p. 5
+outfall_001_location:
+  as_printed: >-
+    38.7270° N, 82.9641° W
+  source: Table 4, p. 9

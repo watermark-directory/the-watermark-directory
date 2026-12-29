@@ -3739,8 +3739,8 @@ entries:
         standing: uncheckable
   hydrology-low-flow-7q10:
     exists: true
-    sha256: c617b9835f75bf74522b480a592af9567aafbcc374b624b5b11b7870ec797710
-    size_bytes: 131964
+    sha256: fb3661d38d6605c53217326a8ff3d9145d9de06a8deb589ae7c1a9e89430a750
+    size_bytes: 136124
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -4367,6 +4367,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:fort-wayne
+  kdow-portsmouth:
+    exists: true
+    sha256: 88cf144c121f3a73250c21ef2bb838cb76ed9e64dd0febb4f44732788c358938
+    size_bytes: 12612
+    lfs_materialized: true
+    file_count: 5
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:portsmouth
   lacrpc:
     exists: true
     sha256: f128ba865f51859e31a2cc028ba27bdb57ad3537b24e98b2cd0e0708447f91ac
