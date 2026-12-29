@@ -31,10 +31,9 @@ const features = [
 function calloutLines(name: string) {
   const words = name.trim().split(/\s+/);
   if (words.length === 1) return words;
-  const breaks = words.slice(1).map((_, i) => [
-    words.slice(0, i + 1).join(" "),
-    words.slice(i + 1).join(" "),
-  ]);
+  const breaks = words
+    .slice(1)
+    .map((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]);
   const width = (pair: string[]) => Math.max(...pair.map((line) => line.length));
   return breaks.sort((a, b) => width(a) - width(b))[0];
 }
