@@ -9,10 +9,11 @@
 # WHAT THIS IS — AND IS NOT. What the Ross County Auditor's public property search showed on
 # 2026-12-29 for the owner name on the mill's deed, read in a browser. No page was saved, so
 # nothing here is a held document and every Auditor value is [reference]: a finding aid, not a
-# deed, a survey or a certified record. The one recorded instrument held is the 2025 deed
-# (data/documents/recorder/chillicothe/202500006953.pdf); where this file cites it, the tag is
-# [verified]. The Auditor's figures and the deed's figures are set side by side and are not
-# reconciled here.
+# deed, a survey or a certified record. The recorded instruments held are the 2025 deed
+# (data/documents/recorder/chillicothe/202500006953.pdf) and the eight later instruments beside
+# it; where this file cites one, the tag is [verified] and the reading is the extraction named
+# under meta.sources.cross_reference. The Auditor's figures and the instruments' figures are set
+# side by side and are not reconciled here.
 meta:
   subject: >-
     Auditor parcels in the name of US PAPER MILL, LLC, their last recorded sale, and the two
@@ -32,6 +33,14 @@ meta:
         what: Ross County Auditor property search (owner, address or parcel)
     cross_reference:
       - data/extracted/recorder/chillicothe/202500006953.deed.yaml
+      - data/extracted/recorder/chillicothe/202500007050.mortgage.yaml
+      - data/extracted/recorder/chillicothe/202600005158.mortgage-modification.yaml
+      - data/extracted/recorder/chillicothe/202600005413.deed.yaml
+      - data/extracted/recorder/chillicothe/202600005414.deed.yaml
+      - data/extracted/recorder/chillicothe/202600005705.lease.yaml
+      - data/extracted/recorder/chillicothe/202600005706.mortgage-assumption.yaml
+      - data/extracted/recorder/chillicothe/202600005707.mortgage-release.yaml
+      - data/extracted/recorder/chillicothe/202600005708.easement.yaml
       - data/documents/recorder/chillicothe/filename-map.yaml (the Recorder index searches)
 
 owner_search:
@@ -147,7 +156,9 @@ read_since:
     What the six August 2026 instruments, the 2025 mortgage and its 2026 modification say, read
     2026-12-29 from the Recorder's images. This block restates the extractions under
     data/extracted/recorder/chillicothe/ so the Auditor's figures above can be set beside them;
-    the extractions are the reading.
+    the extractions are the reading, and each is listed under meta.sources.cross_reference. Page
+    numbers in this block are the Recorder's printed "Page N of M"; the extractions count pages
+    from 0.
   deed_202600005413:
     conveys: 43.698 acres and a further 0.091 acres (43.789 together), part of parcel 305543001000, new parcel 30-55-43-002.000
     grantee: Critical Infrastructure I, DST, a Delaware statutory trust, 9325 W. Sahara Avenue, Las Vegas, Nevada 89117
@@ -175,21 +186,34 @@ read_since:
     in parcel numbers 24-16-07282.000, 30-55-43001.000, 24-16-07068.600, 24-16-07069.600,
     24-16-07070.600, 30-55-36011.600 and 30-55-37023.600. That area and those numbers are Parcel
     6 of the 2025 deed's Exhibit A.
-  mortgage_202500007050: >-
-    Open-end mortgage made as of 7 October 2025 to US Paper Funds LLC, securing a note of
-    $12,000,000.00 that matures 1 November 2026. Its Property ID list (28 numbers) leaves out
-    three of the Auditor's 31, 305615001000, 305525023000 and 305525022000, though its Exhibit A
-    describes the land under them. Exhibit A is Parcels 4 to 27 with the deed's stated areas
-    (501.744 acres over 18 parcels), including Parcel 8, 86.421 acres on the east side of South
-    Bridge Street, of which parcel 30-56-08001.000 is 29.943 acres by the exhibit.
-  modification_202600005158: >-
-    Raises the loan to $23,000,000.00 as of 15 June 2026 at 16 percent, maturity unchanged. The
-    description attached to it omits Parcel 8; its 17 stated areas add to 415.323 acres.
+  mortgage_202500007050:
+    source: data/extracted/recorder/chillicothe/202500007050.mortgage.yaml
+    loan: >-
+      Open-end mortgage made as of 7 October 2025 to US Paper Funds LLC (p. 2), securing a note
+      of $12,000,000.00 that matures 1 November 2026 (p. 7).
+    property_ids: >-
+      Its Property ID list gives 28 numbers (p. 5). It leaves out three of the Auditor's 31,
+      305615001000, 305525023000 and 305525022000, though its Exhibit A describes the land under
+      them as Parcels 12 and 13 (pp. 37-39).
+    exhibit_a: >-
+      Parcels 4 to 27 with the deed's stated areas (pp. 26-46). [inference] The 18 areas it
+      prints add to 501.744 acres; the exhibit prints no total.
+    parcel_8: >-
+      86.421 acres on the east side of South Bridge Street (pp. 32-34), of which parcel
+      30-56-08001.000 is 29.943 acres by the exhibit (p. 34).
+  modification_202600005158:
+    source: data/extracted/recorder/chillicothe/202600005158.mortgage-modification.yaml
+    loan: >-
+      Raises the loan to $23,000,000.00 as of 15 June 2026 (p. 1) at 16 percent, maturity
+      unchanged (p. 2).
+    description: >-
+      The description attached to it (pp. 8-28) runs from Parcel 7 to Parcel 9 and omits Parcel
+      8 (p. 15). [inference] The 17 areas it prints add to 415.323 acres; it prints no total.
   parcel_8_against_the_auditors_page: >-
     [reference] The Auditor showed parcel 305608001000 as 48.830 acres in US Paper Mill's name
-    on 2026-12-29. The deed and mortgage give 30-56-08001.000 as 29.943 acres of Parcel 8, and
-    48.831 acres as the part of Parcel 8 that lies in the City. The two readings of that parcel
-    number are not reconciled.
+    on 2026-12-29. The deed (202500006953, p. 11) and the mortgage (202500007050, p. 34) give
+    30-56-08001.000 as 29.943 acres of Parcel 8, and 48.831 acres as the part of Parcel 8 that
+    lies in the City. The two readings of that parcel number are not reconciled.
 
 open:
   - >-
