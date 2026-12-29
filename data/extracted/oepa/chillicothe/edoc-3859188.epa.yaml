@@ -1,0 +1,37 @@
+doc_id: edoc-3859188-942eb696
+source_path: data/documents/oepa/chillicothe/edoc-3859188.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read: []
+dpi: 0
+source_text_excerpt: '"Your NPDES Individual Permit transfer application is approved
+  for the following facility/site."'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings: []
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*LD
+  action: approved (transfer of coverage)
+  action_date: '2025-10-08'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: 2001 N Division Street, Harvard, IL 60033
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Transfer of Coverage
+  site_address: 232 E Eighth Street, Chillicothe, Ross County
+  affected_resource: wastewater discharge permit
+  parcel_ids: []
+  note: '[verified] Current company name US Paper Mill LLC; former company name P.H.
+    Glatfelter Company; transfer effective 2025-10-07. Signed by the Director of Ohio
+    EPA.'
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is
+  0.

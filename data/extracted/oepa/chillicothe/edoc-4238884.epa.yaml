@@ -1,0 +1,467 @@
+doc_id: edoc-4238884-20d8a3e4
+source_path: data/documents/oepa/chillicothe/edoc-4238884.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+- 59
+- 60
+- 61
+- 62
+- 63
+- 64
+- 65
+- 66
+- 67
+- 68
+- 69
+- 70
+- 71
+- 72
+- 73
+- 74
+- 75
+- 76
+- 77
+- 78
+- 79
+- 80
+- 81
+- 82
+- 83
+- 84
+- 85
+- 86
+- 87
+- 88
+- 89
+- 90
+- 91
+- 92
+- 93
+- 94
+- 95
+- 96
+- 97
+- 98
+- 99
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+- 150
+- 151
+- 152
+- 153
+- 154
+- 155
+- 156
+- 157
+- 158
+- 159
+- 160
+- 161
+- 162
+- 163
+- 164
+- 165
+- 166
+- 167
+- 168
+- 169
+- 170
+- 171
+- 172
+- 173
+- 174
+- 175
+- 176
+- 177
+- 178
+- 179
+- 180
+- 181
+- 182
+- 183
+- 184
+- 185
+- 186
+- 187
+- 188
+- 189
+- 190
+- 191
+- 192
+- 193
+- 194
+- 195
+- 196
+- 197
+- 198
+- 199
+- 200
+- 201
+- 202
+- 203
+- 204
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+- 59
+- 60
+- 61
+- 62
+- 63
+- 64
+- 65
+- 66
+- 67
+- 68
+- 69
+- 70
+- 71
+- 72
+- 73
+- 74
+- 75
+- 76
+- 77
+- 78
+- 79
+- 80
+- 81
+- 82
+- 83
+- 84
+- 85
+- 86
+- 87
+- 88
+- 89
+- 90
+- 91
+- 92
+- 93
+- 94
+- 95
+- 96
+- 97
+- 98
+- 99
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+- 150
+- 151
+- 152
+- 153
+- 154
+- 155
+- 156
+- 157
+- 158
+- 159
+- 160
+- 161
+- 162
+- 163
+- 164
+- 165
+- 166
+- 167
+- 168
+- 169
+- 170
+- 171
+- 172
+- 173
+- 174
+- 175
+- 176
+- 177
+- 178
+- 179
+- 180
+- 181
+- 182
+- 183
+- 184
+- 185
+- 186
+- 187
+- 188
+- 189
+- 190
+- 191
+- 192
+- 193
+- 194
+- 195
+- 196
+- 197
+- 198
+- 199
+- 200
+- 201
+- 202
+- 203
+- 204
+dpi: 110
+source_text_excerpt: '"NPDES Permit Application - Form 2F - Part VII. Discharge Information
+  Data Entry Spreadsheet"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - 'Units are transcribed as printed and are not consistent between worksheets: outfall
+    003 gives zinc in mg/l and hardness in mg/l; outfall 005 gives both in ug/l.'
+  - Outfall 007 leaves pH blank in Part A and reports 7.6 in Part B.
+  - TSS, total nitrogen and total phosphorus are blank for all four outfalls. No worksheet
+    says 'no discharge' or 'not sampled'.
+  - No sample date, laboratory or storm event appears in this file. Form 2F in edoc-4238874.pdf
+    reports one storm event, 2025-09-23.
+  - Part C is blank on all four worksheets.
+  - The action date is the portal's.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*LD
+  action: storm water discharge data (Form 2F Part VII), filed with the renewal application
+  action_date: '2026-08-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill Company, LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Form 2F Part VII, outfalls 003, 005, 007 and 009
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: storm water outfalls 003, 005, 007, 009
+  parcel_ids: []
+  note: '[verified] Data collection period 1/1/2025 to 1/1/2026 (p. 0). [verified]
+    Worksheets: outfall 003 on pp. 1-51, 005 on pp. 52-102, 007 on pp. 103-153, 009
+    on pp. 154-204. Every value is a grab sample from one storm event. [verified]
+    Outfall 003 (pp. 18-21): oil and grease <6.02 mg/l; BOD <2 mg/l; COD 138 mg/l;
+    pH 7.2; hardness 41.6 mg/l; zinc, total recoverable, 23.4 mg/l; copper <6 ug/l.
+    [verified] Outfall 005 (pp. 69-72): oil and grease <6.25 mg/l; BOD <2 mg/l; COD
+    65 mg/l; pH 7.5; hardness 592 ug/l; zinc 876 ug/l; copper 88.8 ug/l. [verified]
+    Outfall 007 (pp. 120-123): oil and grease 7.38 mg/l; BOD <2 mg/l; COD 29 mg/l;
+    pH 7.6 (Part B only); hardness 98.8 mg/l; zinc 235 ug/l; copper 13.8 ug/l. [verified]
+    Outfall 009 (pp. 171-174): oil and grease <6.25 mg/l; BOD <2 mg/l; COD 21 mg/l;
+    pH 7.8; hardness 178 mg/l; zinc 261 ug/l; copper 21 ug/l. The document does not
+    mention a data center, digital infrastructure, a tenant or new power generation.'
+method: 'Printed spreadsheet, read by two delegated sessions of the same model (pages
+  0-102 and 103-204). Each outfall''s worksheet prints as 51 pages: three side-by-side
+  tiles of 17 pages, so a row is read across pages n, n+17 and n+34. Every page was
+  rendered at 110 DPI and read as an image; the cells holding a value were re-read
+  at 220 or 300 DPI. No figure comes from the text layer.'

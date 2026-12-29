@@ -1,0 +1,52 @@
+doc_id: edoc-4045385-0a7a1e3a
+source_path: data/documents/oepa/chillicothe/edoc-4045385.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+image_pages_read:
+- 2
+dpi: 110
+source_text_excerpt: '"Since January 2026, the average COD loading has been approximately
+  3,100 lb COD/day."'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The chain runs newest first. The request is dated 2026-03-13 and the acceptance
+    2026-03-16.
+  - The acceptance is an e-mail from the district office, not a permit modification.
+  agency: Ohio EPA, Division of Surface Water, Southeast District Office
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: accepted (end of daily COD testing under the best management practices plan)
+  action_date: '2026-03-16'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill Company, LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: BMP Plan COD Testing discontinuation written acceptance
+  site_address: Chillicothe
+  affected_resource: influent to the wastewater treatment plant
+  parcel_ids: []
+  note: '[verified] The company wrote that it ''took ownership of the Pixelle Chillicothe
+    facility in October 2025'' and that ''the pulping operations, including any use
+    of black liquor, soap, and turpentine, are currently idled'' (p. 2). [verified]
+    The plan''s action levels are 214,000 and 230,000 pounds of COD per day; average
+    loading since January 2026 was about 3,100 pounds per day (pp. 2-3, figures from
+    the image). [verified] The company wrote that when Pixelle shut down the pulping
+    systems, the equipment was emptied and flushed as part of a ''Cessation of Regulated
+    Operations that Pixelle is completing'' (p. 0). [verified] Ohio EPA accepted the
+    request and wrote that sampling resumes ''if pulping operations or another process
+    with a high COD stream operates in the future'' (p. 0).'
+method: Printed e-mail chain with an OCR text layer. All five pages were read from
+  the text layer; page 2, which carries the figures, was rendered and read as an image.

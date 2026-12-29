@@ -4,9 +4,11 @@ Discover-and-pin register for the Chillicothe watershed point (**Paint Creek** a
 the Scioto River, Lower Scioto). Status **as of 2026-12-28** (#2557). Tags are BOSC evidentiary
 discipline: `[verified]` = cited primary/government source, `[reference]` = secondary source (leads
 only, never a finding), `[inference]` = arithmetic or pattern from cited inputs, `[open]` = not
-found in any public source yet. **Nothing here is in the BOSC corpus yet.** This records the public
-record and the primary instruments to *pull*, cited by URL. Every figure is cited or marked
-`[open]`.
+found in any public source yet. The 21 Ohio EPA documents cited here by docid are held under
+`data/documents/oepa/chillicothe/` and read in `data/extracted/oepa/chillicothe/` (shelved
+2026-12-29). The council minutes and the press are not in the corpus and are cited by URL. Page
+numbers here are the ones a document prints; the extractions count pages from 0. Every figure is
+cited or marked `[open]`.
 
 **The finding is a filed water figure, not an announced one.** In August 2026 the owner of the
 former Chillicothe paper mill updated its discharge-permit renewal with Ohio EPA. Its water-flow
@@ -48,7 +50,9 @@ generation and no zoning application has been found on any public record `[open]
   (docid 3858854, p. 1).
 - **Air:** Ohio EPA issued Title V permit **P0138974** to US Paper Mill Company, LLC on 2026-04-09
   as an **administrative permit modification**, facility ID 0671010028, expiring 2029-07-11
-  `[verified]` (docid 4077196, cover letter and title page).
+  `[verified]` (docid 4077196, cover letter and title page). The permit describes itself as an
+  update of "the ownership from Pixelle Specialty Solutions LLC to US Paper Mill Company, LLC" with
+  "No changes to the permit terms and conditions" (p. 6).
 - **Pulping is idle** `[verified]`. The company told Ohio EPA on 2026-03-13 that it "took ownership
   of the Pixelle Chillicothe facility in October 2025" and that pulping operations "are currently
   idled". It reported an average load to the treatment plant of about 3,100 lb COD/day since
@@ -110,6 +114,11 @@ Two sheets of Form 2C item II.A (docid 4238876), one labeled "June 2026 (Current
   15.8 + 6.3 + 3.6 = 25.7 MGD. The anticipated intake is 19.6 + 10.3 = 29.9 MGD.
 - `[inference]` The anticipated outfall flow is 27.5 − 13.7 = 13.8 MGD above the current sheet,
   about double. At 1.547 cfs per MGD, 27.5 MGD is about 42.5 cfs and 13.7 MGD is about 21.2 cfs.
+- **The same figure is in the form, not only the drawing** `[verified]`. Form 2C item II.B lists
+  "Digital Infrastructure Manufacturing" at 15.8 mgd among the operations contributing flow to
+  outfall 001, beside utilities at 6.3 mgd, the glove-and-fabrication operation at 3.6 mgd, cooling
+  water at 2 mgd, storm water runoff at 1 mgd and landfill leachate at 0.07 mgd (docid 4238874,
+  Form 2C pp. 1–3).
 - **The surface-water source is not named on the schematic** `[open]`.
 - **What "Digital Infrastructure Manufacturing" is, is not defined in the application** `[open]`.
   The application does not use the words "data center", "data hall" or "server", and gives no
@@ -125,14 +134,34 @@ Two sheets of Form 2C item II.A (docid 4238876), one labeled "June 2026 (Current
 This register records the difference and draws no conclusion from it. The schematic's 15.8 MGD is
 routed with process waste water, not with the cooling-water line.
 
+### What the application says about load and about past flow
+
+- The antidegradation addendum marks the application as a "Renewal NPDES application or PTI
+  application with no requested increase in loading of currently permitted pollutants"
+  `[verified]` (docid 4238874, addendum p. 1, read from the page image). The boxes for an
+  expansion and for an increase in any pollutant are not marked.
+- The effluent table filed with it gives flow at outfall 001 for 2025-01-01 to 2026-08-01: 32.1
+  mgd maximum daily, 28.2 mgd maximum 30-day and **27.7 mgd long-term average**, from 365 analyses
+  `[verified]` (Form 2C Part V, docid 4238880, the second sheet, read from the page image). That period
+  covers the months Pixelle ran the mill and the months after it stopped. The table does not
+  separate them.
+- `[inference]` The anticipated 27.5 MGD is 0.2 MGD below that long-term average. The "current"
+  13.7 MGD is about half of it.
+
+This register sets these entries beside the schematic and draws no conclusion from them. Whether
+a flow that returns to about its earlier volume from a different source is an increase in loading
+is for Ohio EPA's review, and no review document is on the portal `[open]`.
+
 ### Ohio EPA's response so far
 
 - **Notice of violation, 2026-09-10** (docid 4260036): on reviewing the renewal, Ohio EPA found that
   eight of the nine listed treatment additives need approval before use under OAC 3745-33-03(G),
-  and asked for an additive request within 30 days. Whether the company answered is `[open]`.
+  and asked for an additive request within 30 days. Whether the company answered is `[open]`. The
+  letter places the company at "401 South Paint Street"; its own address block and every other
+  document in the file give 232 East 8th Street.
 - **Noncompliance report** (docid 4304747): nine daily-maximum pH readings above the 9.0 limit in
   October 2025, which the company attributes to a probe fault. Grab samples those days read 8.1 to
-  8.3.
+  8.3. The form is dated 2025-11-24 and is on the portal under 2026-10-30.
 - **A draft renewed permit, a fact sheet or an antidegradation review:** none is on the portal
   `[open]`. A discharge that grows is the kind of change those documents would have to address.
 
@@ -217,9 +246,18 @@ All `[reference]`: press reports of company statements. None is in a filing.
   was complete. For this facility the newest is the April 2026 Title V modification. No document
   was found under the names Aligned, Alignment or Chilpaco. Ohio EPA publishes with a lag of up to
   about a month, so this is a negative as of the search date.
-- **What the Title V permit already covers** `[verified]` (docid 4077196, pp. 23–24): No. 7
-  Boiler, 422 MMBtu/hr, natural gas with fuel-oil backup; No. 8 Boiler, 555 MMBtu/hr, natural gas
-  with fuel-oil backup. The permit also lists a wood-waste boiler (B013).
+- **What the Title V permit already covers** `[verified]` (docid 4077196, pp. 23–24, 29 and 37):
+  No. 7 Boiler, 422 MMBtu/hr, natural gas with fuel-oil backup; No. 8 Boiler, 555 MMBtu/hr, natural
+  gas with fuel-oil backup. It classes both as "non-electric generating unit" NOx budget units
+  (p. 23). The permit also lists a wood-residue boiler (B013, 539 MMBtu/hr "derated to 400
+  MMBtu/hr"), two 189.5 MMBtu/hr gas package boilers, the recovery furnace, the lime kiln, the
+  bleach plant and the paper machines, each with full operating terms. It does not say which are
+  running.
+- **What the Title V permit does not hold** `[verified]` as a read of all 197 pages. It lists no
+  new generator, turbine or engine. Its only generator is a turbine-room standby unit, listed as
+  insignificant with no size (pp. 25 and 27). It does not contain the words data center, digital,
+  tenant or lease. Its two cooling towers are existing mill units of 1,641 and 6,100 gallons per
+  minute (pp. 170 and 172).
 - **Whether "self-generated" power means the mill's existing boilers and turbines, or new units,**
   is not stated anywhere `[open]`. New combustion units would need a permit-to-install.
 - **Megawatts:** 85 MW "at capacity" is a spoken figure `[reference]`. No filing states a load
@@ -228,10 +266,13 @@ All `[reference]`: press reports of company statements. None is in a filing.
 ## 7 — Water / hydrology hook
 
 - **Discharge point:** outfall 001 to **Paint Creek** at 39.3125, −82.966944 `[verified]` (Form 2C
-  item I, docid 4238874). Storm water outfalls go to Honey Creek `[verified]` (EPA ECHO, permit
-  OH0004481, as committed in `data/reference/echo/scioto-wwtp.all-npdes.yaml`).
+  item I, docid 4238874). Storm water outfalls 003, 005, 007 and 009 go to Honey Creek
+  `[verified]` (Form 2F item I, docid 4238874; EPA ECHO, permit OH0004481, as committed in
+  `data/reference/echo/scioto-wwtp.all-npdes.yaml`).
 - **Source:** wells, with surface water "as needed" `[verified]` (schematic). The well field, its
-  capacity and its registration with ODNR are `[open]`.
+  capacity and its registration with ODNR are `[open]`. The mill's 2020 storm water plan says it
+  drew "raw feed water from the groundwater extraction wells" and gives no count or rate
+  `[verified]` (docid 3823012, the eighth page of the file; the plan prints no page numbers).
 - **Treatment:** the mill's own plant, including activated sludge and aerated lagoons `[verified]`
   (Form 2C item II.B). The application lists an average flow of 3.6 MGD for the
   glove-and-fabrication operation.
@@ -262,8 +303,10 @@ All `[reference]`: press reports of company statements. None is in a filing.
 
 ## Instruments to pull (priority order)
 
-1. **The rest of the NPDES renewal file** (permit 0IA00002): the 16 other post-transfer documents on
-   the portal, and any draft permit, fact sheet or antidegradation review as they post.
+1. **What Ohio EPA does with the renewal** of permit 0IA00002: any draft permit, fact sheet or
+   antidegradation review as they post, and the company's answer to the September notice of
+   violation. The 21 post-transfer documents are held. The 106 other rows the portal lists under
+   Pixelle for Ross County (71 NPDES, 35 air) are not.
 2. **The current NPDES permit and its fact sheet**, for the permitted flow and limits the 27.5 MGD
    would be measured against.
 3. **The February 2026 zoning verification request and the City's answer.** The mayor called them
@@ -284,22 +327,34 @@ All `[reference]`: press reports of company statements. None is in a filing.
 ## Sources
 
 Ohio EPA eDocument portal, `https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=<n>`,
-read 2026-12-28. The sha256 is given as its first 8 and last 7 characters.
+fetched 2026-12-29. Each is held as `data/documents/oepa/chillicothe/edoc-<docid>.pdf`, with its
+full sha256 in that folder's `filename-map.yaml`, and read in
+`data/extracted/oepa/chillicothe/edoc-<docid>.epa.yaml`. The sha256 is given here as its first 8
+and last 7 characters.
 
-| docid | Dated | What it is | sha256 |
+| docid | On the portal | What it is | sha256 |
 |---|---|---|---|
-| 3858854 | 2025-10-07 | Application to transfer NPDES permit 0IA00002\*LD | `01c678d8…bb8842c` |
+| 3823012 | 2025-09-11 | Storm water pollution prevention plan, Pixelle, Revision 9 (105 pp.) | `ee8553da…1fb917e` |
+| 3858854 | 2025-10-08 | Application to transfer NPDES permit 0IA00002\*LD | `01c678d8…bb8842c` |
+| 3858855 | 2025-10-08 | The same application, scanned with the transferor's signature | `ffa79dc2…7c7173d` |
 | 3859188 | 2025-10-08 | Ohio EPA approval of the transfer | `88ac055f…732155a` |
+| 3978936 | 2026-01-21 | Pixelle's revised sludge reports for 2023 and 2024 | `45b64a10…61e8e05` |
 | 4045385 | 2026-03-16 | Email thread: pulping idle, COD testing ended | `2665f5ee…a82e422` |
 | 4077196 | 2026-04-09 | Final Title V permit P0138974 (197 pp.) | `38d7f44d…7899654` |
-| 4238874 | 2026-08-21 | Renewal application, Forms 1 and 2C (14 pp.) | `4c34627e…97e4413` |
+| 4092638 | 2026-01-29 | Sludge report for 2025 | `910cf174…c38ef35` |
+| 4238874 | 2026-08-21 | Renewal application: Form 1, antidegradation addendum, Forms 2C and 2F (14 pp.) | `4c34627e…97e4413` |
+| 4238875 | 2026-08-21 | Cover letter dated 2026-06-18 | `21754a17…67404b7` |
 | 4238876 | 2026-08-21 | Schematic of water flow, two sheets | `08ac01c6…23b8ff5` |
 | 4238877 | 2026-08-21 | Cover letter dated 2026-02-28 | `193fb7a6…e267b0f` |
-| 4238875 | 2026-08-21 | Cover letter dated 2026-06-18 | `21754a17…67404b7` |
+| 4238878 | 2026-08-21 | Topographic and outfall maps, two sheets | `58748ef6…2505d08` |
+| 4238879 | 2026-08-21 | Site drainage map, drawing 6P-2007-P-M | `1db6e6d0…a5621a6` |
+| 4238880 | 2026-08-21 | Form 2C Part V, effluent data for outfall 001 (5 pp.) | `629d80e8…89f344a` |
 | 4238881 | 2026-08-21 | Cover letter dated 2026-08-20 | `813e3ed8…39176fb` |
 | 4238883 | 2026-08-21 | List of treatment additives | `2462da33…041081c` |
+| 4238884 | 2026-08-21 | Form 2F Part VII, storm water data for four outfalls (205 pp.) | `78b5ae8f…97c9d2e` |
+| 4246443 | 2026-08-27 | Glove line process flow diagram | `fe043da2…be22c2e` |
 | 4260036 | 2026-09-10 | Notice of violation, treatment additives | `d98d599f…26f8aa1` |
-| 4304747 | 2026-10-30 | Noncompliance notification, pH | `435d698c…e947de0` |
+| 4304747 | 2026-10-30 | Noncompliance notification, pH (form dated 2025-11-24) | `435d698c…e947de0` |
 
 Portal sweeps, 2026-12-28: Ross County × NPDES for `*PIXELLE*` (74 documents) and `*PAPER MILL*`
 (17); Ross County × air permit, all entities (387, complete).

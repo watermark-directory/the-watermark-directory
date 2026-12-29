@@ -1,0 +1,43 @@
+doc_id: edoc-4092638-8fe1e05d
+source_path: data/documents/oepa/chillicothe/edoc-4092638.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 110
+source_text_excerpt: '"RE: 2025 Wastewater Treatment Sludge Disposal and Reuse Report
+  US Paper Mill Company, LLC"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The letter splits 2025 between Pixelle and US Paper Mill but gives no date for
+    the split.
+  - The letter lists enclosures. None is in this file.
+  agency: Ohio EPA, Division of Surface Water, Southeast District Office
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: annual sludge report (2025)
+  action_date: '2026-01-29'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill Company, LLC
+  applicant_address: 232 East Eighth Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: 2025 Wastewater Treatment Sludge Disposal and Reuse Report
+  site_address: 232 East Eighth Street, Chillicothe, OH 45601
+  affected_resource: wastewater treatment sludge
+  parcel_ids: []
+  note: '[verified] 2025, Pixelle: 18,003.81 dry tons disposed and 26,552.79 dry tons
+    reused. 2025, US Paper Mill: 385.33 dry tons disposed and 0 reused. Disposed at
+    Rumpke landfill; reuse was Pixelle''s land application under plan BENU020719.
+    Signed by the company''s chief revenue officer. The document does not mention
+    a data center, digital infrastructure, a tenant or new power generation.'
+method: Scanned letter with an OCR text layer. The page was rendered and the figures
+  read from the image.

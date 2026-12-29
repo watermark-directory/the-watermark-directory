@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-29T02:06:16+00:00'
+  generated_at: '2026-12-29T04:52:45+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 427
-    bytes: 2067508466
-    distinct_addresses: 419
+    artifacts: 448
+    bytes: 2167414982
+    distinct_addresses: 440
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -125,6 +125,111 @@ artifacts:
 - rel: documents/oepa/bryan/2PD00018.pdf
   sha256: 23d68ffba3d7020344c605ceb0a1d5ea1eabb11bae0abddf6c5ac656a86e3ca9
   bytes: 1833685
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-3823012.pdf
+  sha256: ee8553da5dacfb957ef1be3717b4411853541a9f855b597cd0eabb9291fb917e
+  bytes: 20049760
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-3858854.pdf
+  sha256: 01c678d8d9e17629866368e1848aa77f5d5dd11df1cfcb885d980b37bbb8842c
+  bytes: 10224
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-3858855.pdf
+  sha256: ffa79dc28ba44f17c81153ba587afb2d927f1326a526af7d6013bd5977c7173d
+  bytes: 154792
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-3859188.pdf
+  sha256: 88ac055f840d9a188e7fc9f8d56692456595187339ad88b56906f23f9732155a
+  bytes: 138528
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-3978936.pdf
+  sha256: 45b64a10078afc35cf565df88e5962401a1f1247ce3e9434a86cab9ac61e8e05
+  bytes: 105980
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4045385.pdf
+  sha256: 2665f5ee9bc35ae1bbaab6c042f65d2690039371f3dceb97a729f8566a82e422
+  bytes: 671206
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4077196.pdf
+  sha256: 38d7f44d37eff33ed2735eb3dcfe9b48e6d2c8d1a0fb64d909a0371107899654
+  bytes: 48152675
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4092638.pdf
+  sha256: 910cf17484adc38093dec07e46ff341dc22a72ae572ffbd8314bdaac4c38ef35
+  bytes: 138836
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238874.pdf
+  sha256: 4c34627ef1d59ed715e7746e26bad48632e9cb158fc4a51e0e1a36c6997e4413
+  bytes: 366182
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238875.pdf
+  sha256: 21754a170747309db07993635ba8ef1c5ca45b1ebac3097baf72f4be067404b7
+  bytes: 474009
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238876.pdf
+  sha256: 08ac01c6b94f49a59f124852357b5f07228259ef4d7ea3f72a7183fa923b8ff5
+  bytes: 51338
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238877.pdf
+  sha256: 193fb7a62509f2e057495aed8895d0ed4fc4fc5db89e998e70eea0172e267b0f
+  bytes: 141197
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238878.pdf
+  sha256: 58748ef633a3d03c20b5c4d35036f8885f5ab667aae8142f322e607502505d08
+  bytes: 617071
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238879.pdf
+  sha256: 1db6e6d0efbcd18212df8627eeaa1281f429dc2d9e2351d651b7b69d7a5621a6
+  bytes: 1037573
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238880.pdf
+  sha256: 629d80e844f92bd10240d10de1a8dea9cb481338fc4b7bce7be118f6489f344a
+  bytes: 1027707
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238881.pdf
+  sha256: 813e3ed803444ff511cb438a931fdfb183511a3411f2e9dd51aa2a5d939176fb
+  bytes: 479990
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238883.pdf
+  sha256: 2462da33a254a50e3311c00bced2ec00ccc0e866de57b463f8d7474c2041081c
+  bytes: 191323
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4238884.pdf
+  sha256: 78b5ae8f5c2cf1b993eff5fdf9e87b6511ae4009b44ca59f3a76caa9997c9d2e
+  bytes: 25747352
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4246443.pdf
+  sha256: fe043da25244d22be329445b4a673ac7b6abc2098ba9fe9aa8a9d35f4be22c2e
+  bytes: 54358
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4260036.pdf
+  sha256: d98d599fe6fd8918cc1d9c4c507a8ebff6cead76efe0cc7e397f4291326f8aa1
+  bytes: 286265
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/chillicothe/edoc-4304747.pdf
+  sha256: 435d698c727993f922f070056edbccadf075cdb9c9765696c75df2ff5e947de0
+  bytes: 10150
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/columbus/4PF00000.pdf

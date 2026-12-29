@@ -1,0 +1,95 @@
+id: oepa-chillicothe-us-paper-mill
+title: US Paper Mill Extractions (Chillicothe mill NPDES transfer and renewal, Title V permit)
+scope: extracted
+status: needs-review
+producer:
+  kind: extracted
+  source: Ohio EPA eDocument portal — NPDES permit 0IA00002 (transfer, renewal application
+    APP285476632 and correspondence) and Title V permit P0138974, for US Paper Mill LLC and its
+    predecessors at 232 East 8th Street, Chillicothe.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:chillicothe
+storage:
+- relpath: extracted/oepa/chillicothe/edoc-3823012.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-3858854.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-3858855.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-3859188.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-3978936.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4045385.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4077196.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4092638.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238874.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238875.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238876.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238877.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238878.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238879.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238880.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238881.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238883.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4238884.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4246443.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4260036.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/chillicothe/edoc-4304747.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- npdes
+- title-v
+- paper-mill
+- chillicothe
+- ross-county
+notes: >-
+  Twenty-one documents fetched 2026-12-29 (#2557), every row the portal lists for Ross County under
+  "*PAPER MILL*" plus three under "*PIXELLE*". All 552 pages were read by an agent session, the three
+  long documents by delegated sessions of the same model; each extraction's `method` says which
+  pages were read as images. The August 2026 renewal lists "Digital Infrastructure Manufacturing"
+  at 15.8 mgd in Form 2C and in the flow schematic, while its antidegradation addendum marks no
+  requested increase in loading. The Title V permit is an ownership update and lists no new
+  generation. No document names a data center operator or states megawatts. Not yet reviewed by a
+  person. The storm water plan (edoc-3823012) is withheld from the site pending that review.

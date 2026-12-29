@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T04:17:53.139716+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T05:17:34.844265+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **391** catalogued datasets — **335** reviewed.
-- **384** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **268** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **392** catalogued datasets — **335** reviewed.
+- **385** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **269** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -51,7 +51,7 @@ Snapshot reconciled: **2026-12-29T04:17:53.139716+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 39 | 39 | 0 | 0 |
+| extracted | oepa | 40 | 40 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
@@ -132,7 +132,7 @@ Snapshot reconciled: **2026-12-29T04:17:53.139716+00:00**. Regenerate with `wate
 | bowling-green | 83 | 63 | 20 |
 | bryan | 80 | 54 | 26 |
 | canton | 79 | 54 | 25 |
-| chillicothe | 76 | 46 | 30 |
+| chillicothe | 77 | 47 | 30 |
 | cleveland | 79 | 53 | 26 |
 | columbus | 78 | 53 | 25 |
 | coshocton | 80 | 55 | 25 |

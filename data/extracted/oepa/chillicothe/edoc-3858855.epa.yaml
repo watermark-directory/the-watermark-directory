@@ -1,0 +1,44 @@
+doc_id: edoc-3858855-0c997c96
+source_path: data/documents/oepa/chillicothe/edoc-3858855.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read:
+- 0
+- 1
+dpi: 110
+source_text_excerpt: '"Application for Transfer of Ohio NPDES Individual Permit" (read
+  from the page image)'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - This is a scan of the form in edoc-3858854.pdf with one handwritten signature
+    added.
+  - Only the transferor signed. The transferee's signature, title, phone and date
+    fields are blank, and so is the agreement's date line.
+  - The transferor's title is handwritten and reads 'V.P. & GM - Ohio Operations'.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*LD
+  action: application for transfer (signed copy)
+  action_date: '2025-10-07'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: 2001 N Division Street, Harvard, IL 60033
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Transfer of NPDES permit, application 284371600 (signed scan)
+  site_address: 232 E Eighth Street, Chillicothe, OH 45601
+  affected_resource: wastewater discharge permit
+  parcel_ids: []
+  note: '[verified] Page 1 carries the transferor''s signature for P.H. Glatfelter
+    Company and the line ''Electronically submitted by (73147096) on October 07, 2025''.
+    [verified] No signature for US Paper Mill LLC appears on this copy.'
+method: Scanned PDF with no text layer. Both pages were rendered and read as images.

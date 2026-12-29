@@ -1,0 +1,46 @@
+doc_id: edoc-4238879-526b32d1
+source_path: data/documents/oepa/chillicothe/edoc-4238879.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 110
+source_text_excerpt: '"US PAPER MILL CO. LLC OHIO OPERATIONS SWPPP FIGURE 1 SITE DRAINAGE
+  MAP" (read from the page image)'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: medium
+  warnings:
+  - Spot elevations, building outlines and pipe labels were not transcribed.
+  - 'The drawing''s base is older than its title block: a note says the topography
+    is from aerial photography dated 11/89, and the sheet prints ''Last Edit May.
+    19, 1993''.'
+  - The action date is the portal's.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: site drainage map (Form 2F item III), filed with the renewal application
+  action_date: '2026-08-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill Company LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: Orbital Engineering, Inc.
+  project_name: Drawing 6P-2007-P-M, Figure 1 Site Drainage Map
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: storm water drainage areas 003, 005, 007, 009
+  parcel_ids: []
+  note: '[verified] Title block: drawn 1/28/02; revision 1, 3/26/10, ''new title block'';
+    revision 2, 10-7-15, ''removed areas no longer monitored''; revision 3, 02/17/26,
+    ''revised company name and logo''. [verified] The sheet marks drainage areas 003,
+    005, 007 and 009. The only 2026 change the title block records is the company
+    name.'
+method: Engineering drawing with almost no text layer. The sheet was rendered whole
+  at 110 DPI and its title block again at 300 DPI; the dates come from the 300 DPI
+  image.

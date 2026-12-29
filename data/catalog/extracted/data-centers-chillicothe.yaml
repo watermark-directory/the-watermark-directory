@@ -28,5 +28,6 @@ notes: >-
   renewal shows a "Digital Infrastructure Manufacturing" use at 15.8 MGD and outfall 001 at
   27.5 MGD by Q4 2026. The megawatt, acreage and investment figures are press reports of company
   statements. No zoning application, air permit for new generation or incentive is found. The
-  Ohio EPA documents are cited by portal docid and are not yet held in the corpus. Residents who
-  spoke at Council are deliberately not recorded by name.
+  Ohio EPA documents are cited by portal docid and are held under `data/documents/oepa/chillicothe/`
+  (catalog entry `oepa-chillicothe-us-paper-mill`). Residents who spoke at Council are deliberately
+  not recorded by name.

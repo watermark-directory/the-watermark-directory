@@ -1,0 +1,41 @@
+doc_id: edoc-4238877-c14b7433
+source_path: data/documents/oepa/chillicothe/edoc-4238877.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 110
+source_text_excerpt: '"it is currently evaluating the facility''s future operations
+  and strategic direction" (read from the page image)'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The letter is dated 2026-02-28. The portal files it under 2026-08-21 with the
+    August update. The action date is the letter's.
+  - The letterhead and reference line say 'US Paper Mill Company, LLC'.
+  agency: Ohio EPA, Division of Surface Water, Southeast District Office
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: cover letter to the renewal application
+  action_date: '2026-02-28'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill Company, LLC
+  applicant_address: 232 East Eighth Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Cover letter of February 28, 2026, 2026 NPDES permit renewal application
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: wastewater discharge permit
+  parcel_ids: []
+  note: '[verified] ''Pixelle Specialty Solutions LLC (Pixelle) ceased operations
+    at this facility, and USPM assumed ownership on October 7, 2025.'' [verified]
+    ''A revised application may need to be submitted once operational plans are finalized.''
+    Signed by the company''s chief revenue officer.'
+method: Scanned letter with no text layer. The page was rendered and read as an image.

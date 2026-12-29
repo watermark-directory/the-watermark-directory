@@ -1,0 +1,78 @@
+doc_id: edoc-4238874-94524bb9
+source_path: data/documents/oepa/chillicothe/edoc-4238874.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+image_pages_read:
+- 1
+- 3
+dpi: 150
+source_text_excerpt: '"Manufacturing operations includes fabrication of metal assemblies
+  for machines, possible digital infrastructure manufacturing, and possible recycle
+  paper operations."'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - 'The file is four forms in one: Form 1 (pp. 0-2), the antidegradation addendum
+    (pp. 3-5), Form 2C (pp. 6-10) and Form 2F (pp. 11-13).'
+  - Form 1 item IX marks 'NO' to 'Does your facility use cooling water?' (p. 1, from
+    the image). Form 2C lists 'Cooling Water 2 mgd' as an operation contributing flow
+    to outfall 001 (pp. 7-8). Both are recorded as printed.
+  - The antidegradation addendum marks the application as a renewal 'with no requested
+    increase in loading of currently permitted pollutants' (p. 3, from the image).
+    The schematic filed with it (edoc-4238876.pdf) anticipates outfall 001 at 27.5
+    MGD against 13.7 MGD current. Both are recorded as printed.
+  - Form 2C gives no average flow for outfall 001 in item I; the column is blank.
+  - The form states no megawatts and names no data center operator.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*LD
+  action: renewal application
+  action_date: '2026-08-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: 232 East 8th Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: NPDES renewal application 285476632 (EPA ID OH0004481)
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: Paint Creek (outfall 001); Honey Creek (outfalls 003, 005, 007,
+    009)
+  parcel_ids: []
+  note: '[verified] Industry codes (p. 1): SIC 3842, then 7374 ''Data Processing And
+    Preparation'', then 3499; NAICS 339113, then 518210 ''Computing Infrastructure
+    Providers, Data Processing, Web Hosting, and Related Services'', then 332999.
+    [verified] Nature of business (p. 2): the company acquired ''an integrated pulp
+    and paper mill from Pixelle Specialty Solutions LLC on October 7, 2025'' and makes
+    nitrile gloves. [verified] Form 2C item II.B lists the operations contributing
+    flow to outfall 001 (pp. 6-8): US Paper Mill (glove, metal fabrication, paper)
+    3.6 mgd; utilities 6.3 mgd; ''Digital Infrastructure Manufacturing'' 15.8 mgd;
+    cooling water 2 mgd; storm water runoff 1 mgd; MeadWestvaco landfill leachate
+    0.07 mgd. Each is routed through the same treatment train, including activated
+    sludge and aerated lagoons. [verified] Production (p. 9): 35,880 pounds per day
+    of raw material (nitrile). [verified] No implementation schedule and no planned
+    project is reported (''No records found'', pp. 9, 11). [verified] Outfall 001
+    is at 39.312500, -82.966944 on Paint Creek (p. 6). [verified] Storm water outfalls
+    drain 0.2 to 0.7 acre each (p. 11). [verified] One storm event is reported: 2025-09-23,
+    60 minutes, 1 inch (p. 12). Submitted electronically by the environmental manager.'
+method: Born-digital PDF, read from its text layer. Pages 1 and 3 were also rendered,
+  because a text layer does not show which checkbox is marked.
