@@ -1,5 +1,5 @@
 id: chillicothe-recorder-deeds
-title: Chillicothe — Ross County Recorder instruments for the former paper mill (2025 deed and the six August 2026 instruments)
+title: Chillicothe — Ross County Recorder instruments for the former paper mill (2025 deed, the first mortgage and its modification, and the six August 2026 instruments)
 scope: extracted
 status: needs-review
 producer:
@@ -9,8 +9,9 @@ producer:
     countyfusion9.kofiletech.us, guest login), pulled 2026-12-29. The Recorder serves each
     instrument as one image-only PDF, shelved unaltered with its hash and the day's index
     searches in data/documents/recorder/chillicothe/filename-map.yaml, and read from page
-    images at 110 to 120 DPI with no OCR. The three longer 2026 instruments were read by a
-    delegated reader on the same model and their key pages re-read.
+    images at 110 to 120 DPI with no OCR. The three longer August 2026 instruments, the
+    mortgage and its modification were read by a delegated reader on the same model and their
+    key pages re-read.
 license: Public record (Ohio R.C. 149.43)
 access_tier: public
 site_scope: site:chillicothe
@@ -34,6 +35,12 @@ storage:
   media_type: application/x-yaml
   lfs: false
 - relpath: extracted/recorder/chillicothe/202600005708.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202500007050.mortgage.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005158.mortgage-modification.yaml
   media_type: application/x-yaml
   lfs: false
 refresh:
@@ -68,6 +75,12 @@ notes: >-
   Assumption, and Consent Agreement 202600005706 and partial release 202600005707 (US Paper
   Funds LLC's first mortgage, $12,000,000.00 original principal and $23,000,000.00 maximum); and
   Reciprocal Easement and Operating Agreement 202600005708 for the cogeneration plant. None
-  names a data center, a tenant or a megawatt figure. The lease, assumption, release and easement
-  readings leave grantors and grantees empty because they convey no title. The recorder
+  names a data center, a tenant or a megawatt figure. The first mortgage 202500007050 (46 pages,
+  made 2025-10-07, $12,000,000.00, maturing 2026-11-01) and its modification 202600005158 (28
+  pages, made as of 2026-06-15, raising the loan to $23,000,000.00 at 16 percent "to fund
+  continuing operating expenses") are read beside them, [verified] as to each instrument; the
+  description attached to the modification omits the 86.421-acre Parcel 8 that the deed and the
+  mortgage describe east of South Bridge Street. The lease, assumption, release, easement,
+  mortgage and modification readings leave grantors and grantees empty because they convey no
+  title. The recorder
   collection is outside the cleared publication scope, so the PDFs are not published.

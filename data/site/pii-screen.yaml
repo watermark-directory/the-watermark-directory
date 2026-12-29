@@ -22305,6 +22305,24 @@ documents:
     - page: 16
       kind: residential-roster
       count: 1
+  recorder/chillicothe/202500007050.pdf:
+    sha256: a0d464205f0e9541837148683cb56f3aee15da86af183a16c58109c4625090a2
+    result: pii
+    method: pdf-text+ocr
+    pages: 46
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    findings:
+    - page: 39
+      kind: residential-roster
+      count: 1
+  recorder/chillicothe/202600005158.pdf:
+    sha256: 28a42d9fd3a23b41c0783f1d672d4be4dc6ed5d0b8e0b394ead54d1f12a40a2a
+    result: clean
+    method: pdf-text+ocr
+    pages: 28
+    screened_at: '2026-12-29'
+    tool_version: '2'
   recorder/chillicothe/202600005413.pdf:
     sha256: cf3aab53f8fb03770f92131d093c880dfcc5267b2e28291b3576a2bffb59df04
     result: clean
