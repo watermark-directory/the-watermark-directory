@@ -1,0 +1,51 @@
+doc_id: edoc-3858854-ccb94e18
+source_path: data/documents/oepa/chillicothe/edoc-3858854.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read: []
+dpi: 0
+source_text_excerpt: '"Describe any material modifications to production or facilities,
+  subsequent to the transfer, which may alter the volume or characteristics of this
+  discharge: change of ownership, no change to facility"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The signature, title and date fields are blank in this copy. The signed scan is
+    edoc-3858855.pdf.
+  - The form prints the same Harvard, Illinois mailing address for the transferor
+    'after transfer' and for the applicant. Recorded as printed.
+  - The form names the transferor as P.H. Glatfelter Company. The portal indexes the
+    document under Pixelle Specialty Solutions LLC.
+  - The action date is the form's 'Electronically submitted' date. The portal date
+    is 2025-10-08.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*LD
+  action: application for transfer
+  action_date: '2025-10-07'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: 2001 N Division Street, Harvard, IL 60033
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Transfer of NPDES permit, application 284371600 (unsigned form)
+  site_address: 232 E Eighth Street, Chillicothe, OH 45601
+  affected_resource: wastewater discharge permit
+  parcel_ids: []
+  note: '[verified] Transferor: P.H. Glatfelter Company, facility ''P.H. Glatfelter
+    Company - Chillicothe Facility''. Proposed holder: US Paper Mill LLC, signing
+    through its chief of staff. [verified] The agreement has the transferor responsible
+    through 2025-10-06 and US Paper Mill LLC from 2025-10-07 (p. 1). [verified] The
+    proposed holder''s contact e-mail is at the domain usmedicalglove.com (p. 0).
+    [verified] The only change the form reports is ''change of ownership, no change
+    to facility''.'
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is
+  0.

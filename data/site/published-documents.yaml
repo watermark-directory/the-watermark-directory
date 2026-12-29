@@ -207,6 +207,17 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   #     station parcel, found not eligible for the National Register. The extraction omits the number.
   # The operator approved all 13 for publication on 2026-12-28, edoc-3824264.pdf included, with both
   # findings in view. Ohio EPA serves these exact files on its own portal.
+  # ⚠️ AMENDED 2026-12-29 (#2557) — `oepa/chillicothe/` added **21 documents (100 MB)**, the Ohio EPA
+  # file on the former Chillicothe paper mill: US Paper Mill's NPDES transfer and renewal, its Title V
+  # permit, and Pixelle's storm water plan. Screened over all 552 pages, text layer or page images:
+  #   · 19 publish. Business contacts only: company officers and staff, a contract laboratory and
+  #     agency staff, with business phones and e-mails and officers' signatures. No home address and
+  #     no resident comment. The `pii-screen` ledger marks two one-page letters (edoc-3859188,
+  #     -4238881) `residential-roster`; both are a company's street address and were read by eye.
+  #   · edoc-3823012.pdf (the storm water plan, 105 pp.) is in `withhold:` below, pending review.
+  #   · edoc-4238884.pdf (Form 2F Part VII, 205 pp.) is in `withhold:` below too. The `pii-screen`
+  #     ledger leaves 120 of its pages unread, and that gap needs a person's decision.
+  # ⚠️ NO `review:` LINE: this was an agent's screen. Add one, or a `withhold:`, on review.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
@@ -859,6 +870,22 @@ withhold:
     # also carries signature images. Every page outside the delineation report was rendered.
     # review: PENDING — withheld by default until the operator confirms or reverses.
     - oepa/west-union/edoc-4289717.pdf
+    # Pixelle's storm water pollution prevention plan for the Chillicothe mill (105 pages,
+    # 2026-12-29, #2557). PDF p. 24 is the mill's internal call list: three named employees, each
+    # with a number under the heading "Mobile". PDF p. 98 is a training slide naming seven people
+    # with phone numbers. Nine pages carry handwritten signatures. Every page was read, 74 of them
+    # as images. Applied fail-safe by the agent, before operator review, because publishing is the
+    # irreversible direction. Reversing it is a one-line delete plus `watermark passages`.
+    # review: PENDING — withheld by default until the operator confirms or reverses.
+    - oepa/chillicothe/edoc-3823012.pdf
+    # The Form 2F storm water data spreadsheet in the same file (205 pages, 2026-12-29, #2557). The
+    # `pii-screen` ledger reads no text on 120 pages and marks the file `unreadable`, so
+    # `review-exceptions` reports a reading gap. An agent rendered all 205 pages and found the 120 to
+    # be blank print tiles and the rest a table of sample results, with no personal data. That is
+    # not a person's review. To publish: delete this line, add a `publish` override with its
+    # `review_id` to the ledger row, and run `watermark passages`.
+    # review: PENDING — withheld by default until the operator confirms or reverses.
+    - oepa/chillicothe/edoc-4238884.pdf
     - west-union/community/ACRWD Water Service Agreement Draft.pdf
     - west-union/community/Info pertaining to 183-00-00-079.000.pdf
     - west-union/community/Land Acquistion and Easement Agreement.pdf

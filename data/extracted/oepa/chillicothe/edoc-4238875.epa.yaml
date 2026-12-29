@@ -1,0 +1,42 @@
+doc_id: edoc-4238875-a38aa983
+source_path: data/documents/oepa/chillicothe/edoc-4238875.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 110
+source_text_excerpt: '"updating information in the application to reflect current
+  operations, which includes glove manufacturing" (read from the page image)'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The letter is dated 2026-06-18. The portal files it under 2026-08-21. The action
+    date is the letter's.
+  - The letter says a renewal application went in on March 2, 2026. The first cover
+    letter is dated February 28, 2026.
+  agency: Ohio EPA, Division of Surface Water, Southeast District Office
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: cover letter to the updated renewal application
+  action_date: '2026-06-18'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: 232 East Eighth Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Cover letter of June 18, 2026, 2026 NPDES permit renewal application
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: wastewater discharge permit
+  parcel_ids: []
+  note: '[verified] ''USPM continues to evaluate the facility''s future operations
+    and strategic direction for the remainder of the property. Any changes in wastewater
+    streams will be reviewed for impacts to the NPDES permit application.'' The letter
+    carries the certification statement and the chief revenue officer''s signature.'
+method: Scanned letter with no text layer. The page was rendered and read as an image.

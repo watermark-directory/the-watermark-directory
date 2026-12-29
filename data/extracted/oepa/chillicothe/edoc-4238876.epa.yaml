@@ -1,0 +1,56 @@
+doc_id: edoc-4238876-5504c6b5
+source_path: data/documents/oepa/chillicothe/edoc-4238876.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read:
+- 0
+- 1
+dpi: 110
+source_text_excerpt: '"SCHEMATIC OF WATER FLOW US Paper Mill LLC ... Q4 2026 (Anticipated)
+  FORM 2C, II.A."'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - 'Neither sheet is dated beyond its label: ''June 2026 (Current)'' and ''Q4 2026
+    (Anticipated)''. The action date is the portal''s.'
+  - The drawing says 'Digital Infrastructure Manufacturing'. It does not say data
+    center, and it states no megawatts.
+  - The footnotes '* approximately 1 MGD loss to evaporation' and '** approximately
+    1 MGD recycle' are not tied to a line by any asterisk on the drawing.
+  - A 1 MGD line returns from below the treatment plant to the utilities box on both
+    sheets.
+  - Storm water is '<1 MGD' and landfill leachate '<0.07 MGD' on both sheets.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: water flow schematic (Form 2C item II.A), filed with the renewal application
+  action_date: '2026-08-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Schematic of Water Flow
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: Outfall 001
+  parcel_ids: []
+  note: '[verified] June 2026 (current), p. 0: well water 10-12 MGD; surface water
+    0 MGD (as needed); Digital Infrastructure Manufacturing 0 MGD; utilities (power,
+    steam, water and compressed air) 10 MGD; US Paper Mill (glove, metal fabrication,
+    paper) 2 MGD; process waste water 12 MGD; miscellaneous cooling water 2 MGD; outfall
+    001 13.7 MGD. [verified] Q4 2026 (anticipated), p. 1: well water 19.6 MGD; surface
+    water 10.3 MGD (as needed); Digital Infrastructure Manufacturing 15.8 MGD; utilities
+    6.3 MGD; US Paper Mill 3.6 MGD; process waste water 25.7 MGD; miscellaneous cooling
+    water 2 MGD; outfall 001 27.5 MGD. [verified] On both sheets the utilities box
+    feeds the Digital Infrastructure Manufacturing box and the US Paper Mill box.'
+method: Born-digital drawing with a text layer. Both pages were rendered and every
+  figure was read from the image, because the text layer does not say which label
+  sits on which line.

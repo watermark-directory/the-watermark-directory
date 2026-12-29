@@ -1,0 +1,247 @@
+doc_id: edoc-3823012-01fe1a4e
+source_path: data/documents/oepa/chillicothe/edoc-3823012.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+- 59
+- 60
+- 61
+- 62
+- 63
+- 64
+- 65
+- 66
+- 67
+- 68
+- 69
+- 70
+- 71
+- 72
+- 73
+- 74
+- 75
+- 76
+- 77
+- 78
+- 79
+- 80
+- 81
+- 82
+- 83
+- 84
+- 85
+- 86
+- 87
+- 88
+- 89
+- 90
+- 91
+- 92
+- 93
+- 94
+- 95
+- 96
+- 97
+- 98
+- 99
+- 100
+- 101
+- 102
+- 103
+- 104
+image_pages_read:
+- 0
+- 1
+- 25
+- 31
+- 32
+- 33
+- 34
+- 35
+- 37
+- 39
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+- 59
+- 60
+- 61
+- 62
+- 63
+- 64
+- 65
+- 66
+- 67
+- 68
+- 69
+- 70
+- 71
+- 72
+- 73
+- 74
+- 75
+- 76
+- 77
+- 78
+- 79
+- 80
+- 81
+- 82
+- 83
+- 84
+- 85
+- 86
+- 87
+- 88
+- 89
+- 90
+- 91
+- 92
+- 93
+- 94
+- 95
+- 96
+- 97
+- 98
+- 99
+- 100
+- 101
+- 102
+- 103
+- 104
+dpi: 110
+source_text_excerpt: '"STORM WATER POLLUTION PREVENTION PLAN NPDES PERMIT NO. 0IA00002*KD
+  PIXELLE SPECIALTY SOLUTIONS CHILLICOTHE FACILITY"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: medium
+  warnings:
+  - The certification page (0-based p. 1) names Revision 9 but its signature and date
+    lines are blank. The plan carries no certification date.
+  - The action date is the portal's. The newest dated content in the plan is October
+    2022.
+  - The body still cites permit suffix *JD, effective December 1, 2014. The cover
+    says *KD.
+  - The General Plan Mill Map (p. 32) is a low-resolution raster. Its building legend
+    and revision dates were not read. Spot elevations and pipe sizes on pp. 33-34
+    were not read.
+  - A 'FIGURE 2' divider (p. 35) has no map after it.
+  - Page 23 prints an internal call list with three employees' mobile numbers, and
+    page 97 prints seven named contacts with phone numbers. None is transcribed here.
+  - The plan describes the mill as it ran under Pixelle. It names no change of owner,
+    no data center and no new tenant.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*KD
+  action: storm water pollution prevention plan (Revision 9), filed on the portal
+  action_date: '2025-09-11'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Pixelle Specialty Solutions
+  applicant_address: 232 East 8th Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Storm Water Pollution Prevention Plan, Chillicothe Facility
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: Honey Creek (storm water outfalls 003, 005, 007, 009); Paint
+    Creek (outfall 001)
+  parcel_ids: []
+  note: '[verified] Revision table (p. 0): original plan August 1995 by Orbital Engineering,
+    Inc.; Revision 9 dated 2020-12-17 by the Chillicothe Environmental Department.
+    [verified] Appendix D holds a permit modification issued 2018-03-16 and effective
+    2018-06-01 that renumbers the permit to *KD and removes outfalls 002, 004, 006
+    and 008 (pp. 49-50). [verified] Storm water reaches Honey Creek through point
+    sources (p. 5); most runoff goes to the wastewater plant and leaves by outfall
+    001 to Paint Creek (pp. 17, 19). A map note puts the Honey Creek and Paint Creek
+    confluence about 500 feet downstream (p. 33). [verified] Water supply: ''raw feed
+    water from the groundwater extraction wells'' (p. 7); no well count or pumping
+    rate is given. [verified] The wastewater plant is described as holding 70 million
+    gallons with about two days'' retention (p. 25). [verified] The plan states no
+    site acreage and no impervious area. [verified] One storm water sample is tabulated,
+    taken 2020-12-25 (p. 39): total zinc 1,590 ug/L at outfall 003, 213 at 005 and
+    225 at 007; outfall 009 had no flow. [verified] Appendix A lists 44 spill entries
+    from 2006-02-28 to 2018-03-18, one struck through (p. 37).'
+method: 'Scanned PDF with an OCR text layer, read by a delegated session of the same
+  model. Pages 2-24, 26-30, 36, 38 and 40 were read from the text layer only. The
+  pages in image_pages_read were rendered: pages 0-1 at 60 DPI, the three maps (32-34)
+  whole at 50 DPI and in crops at 110-400 DPI, page 25 at 150 DPI by the recording
+  session, and the rest at 110 DPI. Every quantity and date in the note was read from
+  an image. The statements cited to pages 5, 7, 17 and 19 are wording, read from the
+  text layer.'
