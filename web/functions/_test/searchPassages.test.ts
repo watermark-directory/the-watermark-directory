@@ -1,10 +1,10 @@
 // search_passages tests (#1589, epic #1579 Phase 3).
 // Drives handleSearchPassages in-process: the handler fetches `/feeds/passages.json` (and, for
-// the vector upgrade, `/feeds/passage-embeddings.json`) over globalThis.fetch, so each case stubs
+// the vector upgrade, `/feeds/passage-embeddings.f32`) over globalThis.fetch, so each case stubs
 // those routes and resets the isolate cache. Mirrors searchCorpus.test.ts.
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { _resetAskEmbeddingsCache } from "@watermark/functions/api/_lib/askEmbeddingsLoad";
+import { encodePassageVectors, PASSAGE_DIMENSIONS } from "@watermark/core/passageVectors";
 import { _resetDocVersionsCache } from "@watermark/functions/api/_lib/docVersionsLoad";
 import { handleSearchPassages } from "@watermark/functions/api/_lib/mcpTools/searchPassages";
 import {
@@ -81,13 +81,11 @@ async function envelope(
 
 beforeEach(() => {
   _resetPassagesCache();
-  _resetAskEmbeddingsCache();
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
   _resetPassagesCache();
-  _resetAskEmbeddingsCache();
 });
 
 describe("handleSearchPassages", () => {
@@ -219,20 +217,21 @@ describe("handleSearchPassages hybrid retrieval (#1586 kernel over passages)", (
       text: "nutrient loading nitrogen at the outfall",
     },
   ];
+  const vector = (a: number, b: number) => [a, b, ...Array(PASSAGE_DIMENSIONS - 2).fill(0)];
   const EMB: EmbeddingEntry[] = [
-    { id: "oepa/a.pdf#p1", embedding: [1, 0] },
-    { id: "oepa/b.pdf#p1", embedding: [0, 1] },
-    { id: "oepa/c.pdf#p1", embedding: [0.8, 0.6] },
+    { id: "oepa/a.pdf#p1", embedding: vector(1, 0) },
+    { id: "oepa/b.pdf#p1", embedding: vector(0, 1) },
+    { id: "oepa/c.pdf#p1", embedding: vector(0.8, 0.6) },
   ];
-  const QUERY_VECTOR = [1, 0];
+  const QUERY_VECTOR = vector(1, 0);
 
   const hybridPassages: FetchRoute = {
     test: (url) => url.pathname === "/feeds/passages.json",
     respond: () => jsonResponse(200, HYBRID),
   };
   const embeddingsRoute: FetchRoute = {
-    test: (url) => url.pathname === "/feeds/passage-embeddings.json",
-    respond: () => jsonResponse(200, EMB),
+    test: (url) => url.pathname === "/feeds/passage-embeddings.f32",
+    respond: () => new Response(encodePassageVectors([...EMB].reverse())),
   };
 
   interface FakeAI {
@@ -264,6 +263,31 @@ describe("handleSearchPassages hybrid retrieval (#1586 kernel over passages)", (
     expect(ai.calls).toHaveLength(1);
     expect(ai.calls[0].model).toBe("@cf/sentence-transformers/all-minilm-l6-v2");
     expect(ai.calls[0].text).toEqual(["phosphorus"]);
+  });
+
+  it("keeps semantic hits within the requested documents and cites the matching page", async () => {
+    const env = await envelope(
+      { query: "phosphorus", document_ids: ["oepa/c.pdf"] },
+      { AI: fakeAI([QUERY_VECTOR]) },
+      [hybridPassages, embeddingsRoute],
+    );
+    expect(env.results).toHaveLength(1);
+    expect(env.results[0]).toMatchObject({ id: "oepa/c.pdf#p1", document_id: "oepa/c.pdf", page: 1 });
+  });
+
+  it.each([
+    ["offline", () => new Response(encodePassageVectors([]))],
+    ["missing", () => new Response(null, { status: 404 })],
+    ["truncated", () => new Response(encodePassageVectors(EMB).slice(0, -4))],
+  ] as const)("keeps keyword results with %s vectors", async (_, respond) => {
+    const ai = fakeAI([QUERY_VECTOR]);
+    const env = await envelope({ query: "phosphorus" }, { AI: ai }, [
+      hybridPassages,
+      { ...embeddingsRoute, respond },
+    ]);
+    expect(env.results.map((r) => r.id)).toContain("oepa/b.pdf#p1");
+    expect(env.results.map((r) => r.id)).not.toContain("oepa/c.pdf#p1");
+    expect(ai.calls).toHaveLength(0);
   });
 
   it("degrades to BM25-only with no AI binding (no vector-only hit)", async () => {

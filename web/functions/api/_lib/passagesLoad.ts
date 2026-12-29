@@ -4,6 +4,8 @@
 // The endpoint always exists (it emits `[]` when the feed is absent), so an empty result just
 // means the active site has no published-PDF passages — search_passages then returns nothing.
 
+import { decodePassageVectors } from "@watermark/core/passageVectors";
+import type { EmbeddingEntry } from "./retrieval";
 import { fetchWithTimeout } from "./http";
 
 /** One page-level passage from the `passages` bundle feed (#1589) — the row contract. */
@@ -36,9 +38,24 @@ export interface PassageRow {
 // another feed's cached rows. Mirrors askEmbeddingsLoad.
 const cache = new Map<string, PassageRow[]>();
 
+// Only cache completed reads. A transient failure must not poison later requests.
+let vectors: { url: string; entries: EmbeddingEntry[] | null } | undefined;
+
+export async function loadPassageVectors(requestUrl: string): Promise<EmbeddingEntry[] | null> {
+  const url = new URL("/feeds/passage-embeddings.f32", requestUrl).toString();
+  if (vectors?.url === url) return vectors.entries;
+  const response = await fetchWithTimeout(url);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Passage vector fetch failed: ${response.status}`);
+  const entries = decodePassageVectors(await response.arrayBuffer());
+  vectors = { url, entries: entries.length ? entries : null };
+  return vectors.entries;
+}
+
 /** Test seam: drop the isolate cache. */
 export function _resetPassagesCache(): void {
   cache.clear();
+  vectors = undefined;
 }
 
 /**

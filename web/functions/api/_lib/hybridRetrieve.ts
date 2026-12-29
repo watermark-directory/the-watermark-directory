@@ -43,7 +43,7 @@ export interface HybridRetrievalEnv {
  *
  * `requestUrl` locates the same-origin `/ask-embeddings.json` asset (overridable via
  * `env.ASK_EMBEDDINGS_URL`, or the explicit `embeddingsUrl` arg — search_passages points it at
- * `/feeds/passage-embeddings.json`, or a loader function). Vector similarity is scored over `prepared.units`, so any
+ * a compact float32 loader). Vector similarity is scored over `prepared.units`, so any
  * site/collection filtering the caller applied before `prepare` carries through both paths.
  */
 export async function hybridSearch(
