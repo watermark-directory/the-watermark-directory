@@ -216,7 +216,10 @@ def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
     # read as Portsmouth's record (an exact-path `corpus_relpaths` entry on that profile); the byte
     # did not move. Reviewed: 3430 rels, 3430 distinct handles; the handle that left is in
     # Portsmouth's bundle, so nothing was dropped from the network.
-    assert len(rels) == 3430, "a corpus change belongs in review, not a silent collision"
+    # Lima adds two WWTP reports, three phosphorus filings and four MS4 documents.
+    lima_edocs = {2620071, 3860886, 4250768, 4252326, 4277021, 4300897, 4300898, 4300899, 4300900}
+    assert {f"oepa/lima/edoc-{docid}.pdf" for docid in lima_edocs} <= set(rels)
+    assert len(rels) == 3439, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

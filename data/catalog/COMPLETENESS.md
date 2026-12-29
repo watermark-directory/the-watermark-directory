@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T07:17:10.501952+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T08:14:05.744410+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **393** catalogued datasets — **336** reviewed.
-- **386** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **270** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **394** catalogued datasets — **337** reviewed.
+- **387** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **271** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -51,7 +51,7 @@ Snapshot reconciled: **2026-12-29T07:17:10.501952+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 40 | 40 | 0 | 0 |
+| extracted | oepa | 41 | 41 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
@@ -144,7 +144,7 @@ Snapshot reconciled: **2026-12-29T07:17:10.501952+00:00**. Regenerate with `wate
 | greenville | 80 | 55 | 25 |
 | hamilton-middletown | 80 | 56 | 24 |
 | lancaster | 79 | 54 | 25 |
-| lima | 141 | 133 | 8 |
+| lima | 142 | 134 | 8 |
 | lordstown | 79 | 54 | 25 |
 | mansfield | 79 | 54 | 25 |
 | new-albany | 78 | 53 | 25 |

@@ -16549,6 +16549,13 @@ documents:
   oepa/lima/edoc-2499760.pdf:
     sha256: ecaad612f7e4bb3f88b89bdaf962255d45161a87ada6024f2b94a5bd8962142e
     result: baseline
+  oepa/lima/edoc-2620071.pdf:
+    sha256: 76d44571f2aa8b5eefe928359c1dd8a7283fd06ea63ff59189abbf3968712b64
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-2710530.pdf:
     sha256: 5bffb4fac044c677a5498629dc88f927de5e3d3c70df7e9ffbfb18e6d227862f
     result: baseline
@@ -16642,6 +16649,13 @@ documents:
   oepa/lima/edoc-3296496.pdf:
     sha256: 6b19afa0f7d3fe55b246c456497bcead006ed1e398fee86a9fac29de8ae525bd
     result: baseline
+  oepa/lima/edoc-3860886.pdf:
+    sha256: 97c04f77caf9a5d498ce4d335ca3533af348ce28fdef2f76bd21e784d91809e6
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-3862689.pdf:
     sha256: 34d277e9b5a61fe69e257f96bc5a2be6bf509a2c78a7d7bb49bcdec1086d7518
     result: baseline
@@ -16702,6 +16716,62 @@ documents:
   oepa/lima/edoc-4215450.pdf:
     sha256: 50e3f454abaf88f5398af62c0d7a952e3888f5927957225f561e4e205a032236
     result: baseline
+  oepa/lima/edoc-4250768.pdf:
+    sha256: de1613cb5d7176a5e29a1bac4e70fa6b3d04fd30d70a25024f1145b1e01ca324
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-4252326.pdf:
+    sha256: c6d904064350db58b43db01f3003d5bbc761db2692e057c83f7d5b6070f0663b
+    result: unreadable
+    method: pdf-text+ocr
+    pages: 73
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    unread_pages:
+    - 11
+    - 67
+  oepa/lima/edoc-4277021.pdf:
+    sha256: 59cc8d5b611105f274e2b4fa2c05e9d09e98ef0ebf10b6dc760257f89726f20a
+    result: clean
+    method: pdf-text
+    pages: 5
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-4300897.pdf:
+    sha256: 7b534041e21898514d155e98cd4f31497253f70b77ec3fb8e8259cef6cbe63ad
+    result: pii
+    method: pdf-text
+    pages: 22
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  oepa/lima/edoc-4300898.pdf:
+    sha256: 1abc691b194a68c194d7a05a87db3fff927f17f2a204f2c69c3907ce4af4f56b
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-4300899.pdf:
+    sha256: 868d77026bf26fb36919e94de6f093c424e91dd3e8c137729262f0ea07e1d855
+    result: clean
+    method: pdf-text+ocr
+    pages: 5
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-4300900.pdf:
+    sha256: 7c27323bf4093cd3d863987a75e99a9473f1dca5af0089598ce4d3f6003b3c3c
+    result: clean
+    method: pdf-text+ocr
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-453773.pdf:
     sha256: f76a5f5e8ff174a68a97e196d789e348a503a801fac28815e66d51d340db108b
     result: baseline

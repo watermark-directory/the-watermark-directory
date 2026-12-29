@@ -332,6 +332,7 @@
     "oepa/lima/edoc-2479808.pdf",
     "oepa/lima/edoc-2479810.pdf",
     "oepa/lima/edoc-2499760.pdf",
+    "oepa/lima/edoc-2620071.pdf",
     "oepa/lima/edoc-2710530.pdf",
     "oepa/lima/edoc-2710532.pdf",
     "oepa/lima/edoc-2710555.pdf",
@@ -363,6 +364,7 @@
     "oepa/lima/edoc-3223944.pdf",
     "oepa/lima/edoc-3296408.pdf",
     "oepa/lima/edoc-3296496.pdf",
+    "oepa/lima/edoc-3860886.pdf",
     "oepa/lima/edoc-3862689.pdf",
     "oepa/lima/edoc-3957823.pdf",
     "oepa/lima/edoc-3957824.pdf",
@@ -383,6 +385,13 @@
     "oepa/lima/edoc-4192699.pdf",
     "oepa/lima/edoc-4192703.pdf",
     "oepa/lima/edoc-4215450.pdf",
+    "oepa/lima/edoc-4250768.pdf",
+    "oepa/lima/edoc-4252326.pdf",
+    "oepa/lima/edoc-4277021.pdf",
+    "oepa/lima/edoc-4300897.pdf",
+    "oepa/lima/edoc-4300898.pdf",
+    "oepa/lima/edoc-4300899.pdf",
+    "oepa/lima/edoc-4300900.pdf",
     "oepa/lima/edoc-453773.pdf",
     "oepa/lima/edoc-454946.pdf",
     "oepa/lima/edoc-463755.pdf",
@@ -798,6 +807,6 @@
     "west-union/recorder-redacted/2026-2657.redacted.pdf",
     "west-union/recorder-redacted/2026-4269.redacted.pdf"
   ],
-  "documents_with_passages": 637,
-  "passage_count": 14646
+  "documents_with_passages": 645,
+  "passage_count": 14752
 }
