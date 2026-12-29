@@ -15,9 +15,9 @@
 # behind a reCAPTCHA and are a hand download. Nothing here states a cost, a route or a condition.
 meta:
   subject: >-
-    OPSB certificate case for the Baku-Gavin 765 kV transmission line, the line the PORTS campus
-    filings and the County's fact sheet describe as part of a $4.2 billion transmission program,
-    and the two AEP station cases beside it
+    OPSB certificate case for the Baku-Gavin 765 kV transmission line, the line Pike County's fact
+    sheet names as part of approximately $4.2 billion in transmission improvements, and the two AEP
+    station cases beside it
   kind: opsb-siting-docket
   captured_for: issue 1282 (piketon register, instrument 8, "OPSB 26-0426-EL-BTX application and cost basis")
   read_at: '2026-12-29'
@@ -33,6 +33,27 @@ meta:
         what: DIS filing index (42 filings as of 2026-12-29)
       - url: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-0867-EL-BLN
         what: DIS filing index (11 filings as of 2026-12-29)
+  # The $4.2 billion in `subject` is [reference]: two fact sheets state it, and no filing read in
+  # these three cases does. Only the County's sheet ties the figure to this line by name. The
+  # citation sits outside `sources` on purpose. `sources` names what this record was built from,
+  # which is the three indexes, and a document listed there is read as this record's source.
+  subject_figure:
+    figure: approximately $4.2 billion in transmission improvements
+    tag: '[reference]'
+    stated_in:
+      - document: data/documents/piketon/county/project-overview.pdf
+        page: p. 2
+        what: >-
+          Pike County fact sheet. It prints no date; the PDF was created 2026-11-18. "The project
+          includes approximately $4.2 billion in transmission infrastructure improvements,
+          including a new 50-mile, 765-kilovolt (kV) Baku- to-Gavin electric transmission line."
+          The same page says SB Energy will pay for it.
+      - document: data/documents/piketon/doe/FACT_SHEET_Portsmouth_AI.pdf
+        page: pp. 1-2
+        what: >-
+          DOE fact sheet. It prints no date; the PDF was created 2026-03-20. States $4.2 billion
+          invested by SB Energy with AEP Ohio in new 765 kV transmission lines. It does not name
+          the Baku-Gavin line.
 
 case:
   tag: '[verified]'
@@ -95,7 +116,7 @@ station_cases:
 capture_priority:
   - {doc_id: af7ee5fe-95f4-4623-b114-4b1d835863c2, what: Opinion & Order 2026-12-17, pages: 54, why: the certificate and its conditions}
   - {doc_id: ee83caed-769b-41d6-ae89-d3f272009672, what: Joint Stipulation and Recommendation, pages: 12, why: the conditions the Board approved}
-  - {doc_id: 79b331b6-b663-4c03-aced-78af96f503f7, what: Staff Report of Investigation, pages: 73, why: need, route and cost discussion as Staff states them}
+  - {doc_id: 79b331b6-b663-4c03-aced-78af96f503f7, what: Staff Report of Investigation, pages: 73, why: 'need, route and cost discussion as Staff states them'}
   - {doc_id: 7c765377-8be3-408f-bbfc-08984aab2750, what: 'Application Part I of XXVII (Public Version)', pages: 143, why: 'the narrative, and whether Section 6 prints any cost'}
   - {doc_id: 5ce92958-6d58-40d6-9c14-8981acbaa101, what: Motion for Protective Order on Section 6, pages: 11, why: what the applicant says is confidential and why}
 

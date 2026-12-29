@@ -349,9 +349,12 @@ quality in the Lower Scioto watershed "is necessary".
   The three properties on the second sheet sum to 5,250 MW, not 5,500.
 - **The application was cut down before it was granted.** By October the preferred alternative
   graded about 486 acres ([October analysis](../oepa/piketon/edoc-4285179.epa.yaml)). The certification
-  authorizes 20,952 feet of intermittent and perennial stream. The May analysis proposed 40,994
-  feet of those two classes, so about half `[inference]`. The certification's tables list no
-  ephemeral stream; the May analysis counted 22,580 feet of it.
+  authorizes fill of 20,952 feet of stream. It classes 20,089 feet as perennial or intermittent.
+  The other 863 feet are two non-jurisdictional streams that it says "have intermittent and
+  perennial flow" (p. 3), with no length given for each class. The October analysis prints the
+  same total by class, 3,873 feet perennial and 17,079 intermittent. The May analysis proposed
+  40,994 feet of those two classes, so about half `[inference]`. The certification's tables list
+  no ephemeral stream; the May analysis counted 22,580 feet of it.
 
 ### Proposed stream and wetland fill
 

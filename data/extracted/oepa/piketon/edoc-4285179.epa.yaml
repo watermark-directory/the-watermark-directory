@@ -61,7 +61,7 @@ action:
     supersedes: edoc-4132723, PDF p. 7
   alternatives:
   - name: Alternative 1 (Preferred, LEDPA)
-    graded_acres: 486.27
+    graded_acres: ~486.27
     perennial_lf: 3873
     intermittent_lf: 17079
     ephemeral_lf: 9978
@@ -75,11 +75,11 @@ action:
       PFO: 0.17
     open_water_acres: 1.0
   - name: Alternative 2 (Maximum Degradation)
-    graded_acres: 757.41
+    graded_acres: ~757.41
     perennial_lf: 9597
     intermittent_lf: 27285
     ephemeral_lf: 20465
     open_water_acres: 1.01
   - name: Alternative 3 (Non-Degradation)
-    graded_acres: 364.48
+    graded_acres: ~364.48
     stream_or_wetland_impact: none

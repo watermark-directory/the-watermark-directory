@@ -69,8 +69,8 @@ action:
     page: p. 4
   permit_area_1:
     buildings: 3
-    employees_estimated: 675
+    employees_estimated: ~675
     employees_in_prior_application: 441
     construction_job_years: 21589
-    annual_economic_output_ohio_usd: 290000000
+    annual_economic_output_ohio_usd: ~290000000
     page: pp. 4-5

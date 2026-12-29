@@ -4,18 +4,18 @@ scope: extracted
 status: needs-review
 producer:
   kind: extracted
-  source: 'U.S. Department of Energy NEPA determinations, fetched from energy.gov and shelved under data/documents/<site>/doe/nepa/.
+  source: 'U.S. Department of Energy NEPA determinations, fetched from energy.gov and shelved under data/documents/piketon/doe/nepa/.
     Piketon is the only site holding any: CX-270875 (signed 2025-11-17) and CX-270956 (signed 2026-04-29),
     fetched 2026-12-29, with hashes and source URLs in data/documents/piketon/filename-map.yaml. Read
     by an agent (claude-fable-5-2) from the form fields and the page images.'
 license: U.S. Government work (public domain)
 access_tier: public
-site_scope: slug-scoped
+site_scope: site:piketon
 storage:
-- relpath: extracted/{site}/doe/nepa/CX-270875.epa.yaml
+- relpath: extracted/piketon/doe/nepa/CX-270875.epa.yaml
   media_type: application/x-yaml
   lfs: false
-- relpath: extracted/{site}/doe/nepa/CX-270956.epa.yaml
+- relpath: extracted/piketon/doe/nepa/CX-270956.epa.yaml
   media_type: application/x-yaml
   lfs: false
 refresh:

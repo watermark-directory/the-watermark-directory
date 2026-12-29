@@ -4,7 +4,7 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T18:07:30.817348+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T19:39:01.022321+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
@@ -31,9 +31,7 @@ Snapshot reconciled: **2026-12-29T18:07:30.817348+00:00**. Regenerate with `wate
 | extracted | commissioners | 3 | 3 | 0 | 0 |
 | extracted | coshocton | 1 | 1 | 0 | 0 |
 | extracted | defiance | 2 | 2 | 0 | 0 |
-| extracted | doe | 1 | 1 | 0 | 0 |
 | extracted | extracted | 2 | 2 | 0 | 0 |
-| extracted | fast41 | 1 | 1 | 0 | 0 |
 | extracted | findlay | 6 | 4 | 2 | 0 |
 | extracted | fort-recovery | 1 | 1 | 0 | 0 |
 | extracted | fort-wayne | 5 | 5 | 0 | 0 |
@@ -58,7 +56,7 @@ Snapshot reconciled: **2026-12-29T18:07:30.817348+00:00**. Regenerate with `wate
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
-| extracted | piketon | 1 | 1 | 0 | 0 |
+| extracted | piketon | 3 | 3 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 2 | 2 | 0 | 0 |
 | extracted | recorder | 3 | 3 | 0 | 0 |
@@ -129,47 +127,47 @@ Snapshot reconciled: **2026-12-29T18:07:30.817348+00:00**. Regenerate with `wate
 
 | site | relevant | present | missing |
 | --- | --- | --- | --- |
-| akron | 81 | 54 | 27 |
-| ashville | 81 | 54 | 27 |
-| athens | 81 | 53 | 28 |
-| bowling-green | 85 | 63 | 22 |
-| bryan | 82 | 54 | 28 |
-| canton | 81 | 54 | 27 |
-| chillicothe | 81 | 49 | 32 |
-| cleveland | 81 | 53 | 28 |
-| columbus | 80 | 53 | 27 |
-| coshocton | 82 | 55 | 27 |
-| defiance | 85 | 58 | 27 |
-| findlay | 93 | 71 | 22 |
-| fort-recovery | 81 | 54 | 27 |
-| fort-wayne | 71 | 50 | 21 |
-| fremont | 81 | 53 | 28 |
-| greenville | 82 | 55 | 27 |
-| hamilton-middletown | 82 | 56 | 26 |
-| lancaster | 81 | 54 | 27 |
-| lima | 145 | 135 | 10 |
-| lordstown | 81 | 54 | 27 |
-| mansfield | 81 | 54 | 27 |
-| new-albany | 80 | 53 | 27 |
-| ottawa | 84 | 60 | 24 |
+| akron | 79 | 54 | 25 |
+| ashville | 79 | 54 | 25 |
+| athens | 79 | 53 | 26 |
+| bowling-green | 83 | 63 | 20 |
+| bryan | 80 | 54 | 26 |
+| canton | 79 | 54 | 25 |
+| chillicothe | 79 | 49 | 30 |
+| cleveland | 79 | 53 | 26 |
+| columbus | 78 | 53 | 25 |
+| coshocton | 80 | 55 | 25 |
+| defiance | 83 | 58 | 25 |
+| findlay | 91 | 71 | 20 |
+| fort-recovery | 79 | 54 | 25 |
+| fort-wayne | 69 | 50 | 19 |
+| fremont | 79 | 53 | 26 |
+| greenville | 80 | 55 | 25 |
+| hamilton-middletown | 80 | 56 | 24 |
+| lancaster | 79 | 54 | 25 |
+| lima | 143 | 135 | 8 |
+| lordstown | 79 | 54 | 25 |
+| mansfield | 79 | 54 | 25 |
+| new-albany | 78 | 53 | 25 |
+| ottawa | 82 | 60 | 22 |
 | piketon | 84 | 59 | 25 |
-| portsmouth | 90 | 76 | 14 |
-| sandusky | 86 | 64 | 22 |
-| shalersville | 81 | 54 | 27 |
-| sidney | 89 | 69 | 20 |
-| springfield | 87 | 65 | 22 |
-| tiffin | 82 | 55 | 27 |
-| toledo | 86 | 59 | 27 |
-| troy-piqua | 87 | 64 | 23 |
-| urbana | 84 | 62 | 22 |
-| van-wert | 89 | 68 | 21 |
-| violet-township | 78 | 46 | 32 |
-| wapakoneta | 89 | 62 | 27 |
-| west-union | 86 | 61 | 25 |
-| wilmington | 88 | 66 | 22 |
-| wpafb | 85 | 61 | 24 |
-| xenia | 81 | 55 | 26 |
-| youngstown | 83 | 57 | 26 |
+| portsmouth | 88 | 76 | 12 |
+| sandusky | 84 | 64 | 20 |
+| shalersville | 79 | 54 | 25 |
+| sidney | 87 | 69 | 18 |
+| springfield | 85 | 65 | 20 |
+| tiffin | 80 | 55 | 25 |
+| toledo | 84 | 59 | 25 |
+| troy-piqua | 85 | 64 | 21 |
+| urbana | 82 | 62 | 20 |
+| van-wert | 87 | 68 | 19 |
+| violet-township | 76 | 46 | 30 |
+| wapakoneta | 87 | 62 | 25 |
+| west-union | 84 | 61 | 23 |
+| wilmington | 86 | 66 | 20 |
+| wpafb | 83 | 61 | 22 |
+| xenia | 79 | 55 | 24 |
+| youngstown | 81 | 57 | 24 |
 
 ## Integrity gaps
 

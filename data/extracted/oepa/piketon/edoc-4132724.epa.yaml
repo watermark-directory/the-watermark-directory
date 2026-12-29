@@ -37,8 +37,9 @@ action:
     (edoc-4132723). The two documents were prepared by different firms on different footprints and neither
     cross-references the other.
   - >-
-    The 'linear feet of wetland impact' row is the scale of stream length. The Item 5 analysis prints
-    63,574 linear feet of stream impact for its preferred alternative (this file's sum). What the row
+    The 'linear feet of wetland impact' row is the scale of stream length. The Item 5 analysis has
+    stream-impact lengths that sum to 63,574 linear feet for its preferred alternative. It prints no total;
+    the sum is this file's arithmetic (edoc-4132723). What the row
     measures is not stated on the sheet.
   - >-
     The overall table and the South sheet's left panel were viewed as images at 110 dpi. The other values

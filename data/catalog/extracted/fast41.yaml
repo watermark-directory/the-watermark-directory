@@ -4,18 +4,18 @@ scope: extracted
 status: needs-review
 producer:
   kind: extracted
-  source: 'The Permitting Council''s FAST-41 dashboard (permits.performance.gov), shelved under data/documents/<site>/fast41/
+  source: 'The Permitting Council''s FAST-41 dashboard (permits.performance.gov), shelved under data/documents/piketon/fast41/
     with received names. Piketon is the only site holding any: SB Energy''s initiation notice and the
     Executive Director''s determination signed 2026-09-29, read in a browser on 2026-12-29, with hashes
     and source URLs in data/documents/piketon/filename-map.yaml. Read by an agent (claude-fable-5-2).'
 license: U.S. Government work (public domain); the initiation notice is the sponsor's submission
 access_tier: public
-site_scope: slug-scoped
+site_scope: site:piketon
 storage:
-- relpath: extracted/{site}/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.epa.yaml
+- relpath: extracted/piketon/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.epa.yaml
   media_type: application/x-yaml
   lfs: false
-- relpath: extracted/{site}/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.epa.yaml
+- relpath: extracted/piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.epa.yaml
   media_type: application/x-yaml
   lfs: false
 refresh:
