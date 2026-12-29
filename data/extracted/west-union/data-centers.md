@@ -799,8 +799,10 @@ condition 10). The Corps' later notice says those 4,281 credits came from Dieckb
 read explains the change `[open]`.
 
 **Still missing.** The form lists Amazon's reply to the incomplete letter and a credit reservation
-letter. The portal served neither on 2026-12-28. The credit agreement in the package is unsigned
-(p. 758).
+letter. Neither was among the 75 application documents the portal served on 2026-12-28. The reservation
+letter could be among 41 pre-filing documents that were not opened. The form also lists a signed
+credit agreement, and the only copy read is unsigned (p. 758). A request to Ohio EPA for all three is drafted, not sent
+(`governance/records-requests/2026-12-28-ohio-epa.md`).
 
 **What did not change.** The stage is still `confirmed`. Block 24 of the Corps form answers "No" to
 whether any work was complete as of 2026-09-02.
