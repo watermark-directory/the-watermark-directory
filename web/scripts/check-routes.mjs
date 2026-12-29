@@ -16,6 +16,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import { join, relative } from "node:path";
+import { checkDeployBudget } from "./deploy-budget.mjs";
 
 // Overridable so the negative cases can be exercised against a synthetic tree — a budget guard
 // nobody has watched fail is only a guess that it works.
@@ -68,90 +69,6 @@ const INLINE_IMAGE_SEGMENT = /^image[0-9a-f]{4,}\.(?:png|jpe?g|gif|bmp)$/i;
  * way to tell where they are, which is the condition this phase exists to remove.
  */
 const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
-
-/**
- * The deploy budget (#1894). Cloudflare Pages caps a deployment at **20,000 files** and **25 MiB
- * per file**; there is no documented cap on the total, but upload time is real and the artifact is
- * what every deploy pushes.
- *
- * Measured at **3,962 files / 315 MB** when this landed, of which Lima is 3,394 files (86%) and
- * 280 MB (89%) — so "a site" costs anywhere between 3 files and 3,400 depending on its corpus, and
- * the only unit worth quoting headroom in is a Lima-sized one.
- *
- * Against the Pages cap that is **four more Lima-sized sites**. Against this budget it is about
- * two-thirds of one — deliberately. The budget is ~1.5× the current build and ~30% of the cap:
- * loose enough that ordinary work never touches it, tight enough that onboarding a site with a real
- * corpus raises it in a reviewed diff. That is the whole point of a budget under the limit; the
- * alternative is discovering the cap on a deploy, after review, on main.
- *
- * **Raised 420 → 440 MB on 2026-11-02**, at 4,815 HTML pages / 426 MB, when ashville, canton and
- * shalersville were registered (a124bb06). What got bigger is not a corpus: it is the topbar
- * switcher, which renders one ~1.05 KB row per registered site into **every** page. So each
- * registered site, even a tracking stub with three pages of its own, costs ~5 MB of artifact. At
- * 42 sites that is ~44 KB of every page. The next lever is the switcher, not this number.
- *
- * **Raised 440 → 460 MB on 2026-12-18**, at 5,104 files / 447 MB, when Wapakoneta was promoted to
- * `selectable` (#2184). What got bigger is that site's inner pages, measured at 12 MB of `dist/`:
- * 7 MB of it its 75 per-document pages (`network/wapakoneta/doc/`), the rest its site, study and
- * timeline pages. That is a corpus, not chrome, so it is the cost the budget exists to surface.
- *
- * **Raised 460 → 480 MB on 2026-12-20**, at 5,324 files / 463 MB, when Wilmington was promoted to
- * `selectable` (#1277). The same build before the flip measured 5,202 files / 453 MB, so the
- * promotion costs +122 files / +10 MB. Of that, 8.2 MB is `network/wilmington/` itself (2.6 MB of
- * it the 30 per-document pages under `doc/`); the rest is the search shards and site-scoped
- * indexes that gain a site. Again a corpus, not chrome.
- *
- * **Raised 480 → 500 MB on 2026-12-21**, at 5,518 files / 481 MB, when Springfield was promoted to
- * `selectable` (#1270). The same build before the flip measured 5,425 files / 472 MB, matching CI's
- * measurement of that `main` exactly, so the promotion costs +93 files / +9 MB. Of that, 7.4 MB is
- * `network/springfield/` itself (2.0 MB of it the 24 per-document pages under `doc/`); the rest is
- * the search shards and site-scoped indexes that gain a site. A corpus, not chrome.
- *
- * **WPAFB promoted on top of Springfield (#1272), budget kept at 500 MB.** Measured in isolation
- * (Springfield not yet flipped) WPAFB took the build from 5,425 files / 472 MB to 5,555 / 483 MB:
- * +130 files / +11 MB, 10.0 MB of it `network/wpafb/` (5.6 MB the 69 per-document pages).
- * With both promoted (2026-12-21, on top of Springfield's 5,518 files / 481 MB) the build measures
- * 5,648 files / 492 MB: WPAFB again costs +130 files / +11 MB, so the two promotions add up and
- * share the one raise. 8 MB of headroom remains; the next promotion should expect to raise it.
- *
- * **Raised 500 → 510 MB on 2026-12-21**, when Portsmouth was promoted to `selectable` (#2256). The
- * same build before the flip measured 5,648 files / 491.95 MB (WPAFB's figure above, unchanged);
- * with the flip it is 5,739 files / 500.24 MB, 0.24 MB over the old line. The promotion costs +91
- * files / +8.3 MB, 6.7 MB of it `network/portsmouth/` itself (1.3 MB its 15 per-document pages
- * under `doc/`); the rest is search shards and site-scoped indexes that gain a site. The new line
- * leaves ~9.8 MB, about one more promotion's cost at these sites' ~8-11 MB, so the next one after
- * that should again expect to raise it. A corpus, not chrome.
- *
- * **Files raised 6,000 → 6,200 on 2026-12-28**, at 6,008 files, when 29 Ohio EPA documents on
- * Portsmouth's campus were extracted (#2369). Each is a document page under
- * `network/portsmouth/doc/` and a forwarding stub under `record/records/`: 58 files, so 5,950
- * without them. The size line is unchanged. A corpus, not chrome.
- *
- * **Raised to 6,400 files / 535 MB for Lima (#2567)**. The offline build measures
- * 6,236 files / 521 MB after adding 171 Ohio EPA documents and 7,807 passage rows.
- * The 171 new network/lima/doc pages alone total 15.19 MiB in the local build.
- *
- * After the catalog updates, the hydrated build was 6,302 files / 716.95 MiB.
- * Externalizing 36 series and replays leaves 6,266 files / 538.01 MiB,
- * including the 13.81 MiB dispersion feed. Remove the temporary allowance
- * (720 → 545 MiB) and reject simulation binaries even when they fit.
- *
- * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
- * saying what got bigger is not, which is why the guard prints the measurement either way.
- *
- * **This is the CI build, which is not byte-identical to production.** The offline gate reads the
- * generated offline bundles under `web/sites/` (`WATERMARK_BUNDLE_DIR=sites`: every registered
- * site, no embedding vectors) while a deploy exports the
- * slugs in `astro.config.ts`, so per-site CONTENT can differ. The route SET is the same either way
- * (it comes from the `sites.ts` registry, not the bundle list), which is what the file count is
- * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
- */
-const FILE_BUDGET = 6_400;
-const SIZE_BUDGET = 545 * 1024 * 1024;
-/** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
-const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
-/** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */
-const PAGES_MAX_FILES = 20_000;
 
 /**
  * Routes that ship with **no inbound internal link, on purpose** (#1894, guard 9).
@@ -697,66 +614,11 @@ function sharedNavigation(html) {
   console.log(`check-routes: shared switcher · ${chromed} chromed pages · ${expected.size} network sites`);
 }
 
-// ------------------------------------------------- 8. the deploy budget (#1894)
-//
-// "A CI check asserts file count and artifact size against a committed budget." The cap this is
-// really about is Cloudflare's 20,000 files per deployment, which the build has no way of noticing
-// until a deploy fails — and a deploy fails after review, after merge, on main.
-//
-// Counted over EVERY file in `dist/`, not just the routes: the `_astro` bundle, the search shards,
-// the per-site catalogs and the `public/` passthrough all upload, and the cap does not care which
-// of them is a page. `du` and `find` on the same tree are the reproduction.
+// 8. The offline build and the Pages upload share the same limits (#1894, #2576).
 {
-  const files = [];
-  const walk = (dir) => {
-    for (const entry of readdirSync(dir)) {
-      const p = join(dir, entry);
-      const s = statSync(p);
-      if (s.isDirectory()) walk(p);
-      else files.push({ path: p, size: s.size });
-    }
-  };
-  walk(DIST);
-  for (const file of files) {
-    if (/\.(bin|deflate|plt|plt\.xz)$/i.test(file.path))
-      failures.push(`Simulation payload in static deployment: ${file.path}`);
-  }
-  const bytes = files.reduce((n, f) => n + f.size, 0);
-  const mb = (n) => `${(n / 1024 / 1024).toFixed(0)} MB`;
-
-  if (files.length > FILE_BUDGET) {
-    failures.push(
-      `${files.length.toLocaleString("en-US")} files in ${DIST}/, over the ` +
-        `${FILE_BUDGET.toLocaleString("en-US")}-file budget (Cloudflare Pages caps a deployment at ` +
-        `${PAGES_MAX_FILES.toLocaleString("en-US")}). Either the build grew a route family it ` +
-        "shouldn't have, or the network gained a site and the budget in check-routes.mjs needs " +
-        "raising — with a note saying which.",
-    );
-  }
-  if (bytes > SIZE_BUDGET) {
-    failures.push(
-      `${DIST}/ is ${mb(bytes)}, over the ${mb(SIZE_BUDGET)} artifact budget. Every deploy uploads ` +
-        "this. Find what got bigger before raising the number.",
-    );
-  }
-  // Not a budget — Cloudflare refuses the upload outright above this.
-  const oversize = files.filter((f) => f.size > PAGES_MAX_FILE_BYTES);
-  if (oversize.length > 0) {
-    failures.push(
-      `${oversize.length} file(s) over the Pages ${mb(PAGES_MAX_FILE_BYTES)} per-file limit — the ` +
-        `deploy will be REJECTED, not merely slow:\n` +
-        oversize
-          .slice(0, 5)
-          .map((f) => `      ${mb(f.size)}  ${relative(DIST, f.path)}`)
-          .join("\n"),
-    );
-  }
-  const headroom = Math.floor((PAGES_MAX_FILES - files.length) / Math.max(1, files.length));
-  console.log(
-    `check-routes: deploy ${files.length.toLocaleString("en-US")} files · ${mb(bytes)} · ` +
-      `budget ${FILE_BUDGET.toLocaleString("en-US")} / ${mb(SIZE_BUDGET)} · ` +
-      `${headroom} more build(s) this size fit under the Pages ${PAGES_MAX_FILES.toLocaleString("en-US")}-file cap`,
-  );
+  const budget = checkDeployBudget(DIST);
+  console.log(`check-routes: deploy ${budget.measurement}`);
+  failures.push(...budget.failures);
 }
 
 // ------------------------------- 9. every built route is reachable from another page (#1894)

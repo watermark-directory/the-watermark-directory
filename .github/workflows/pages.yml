@@ -234,6 +234,12 @@ jobs:
           path: data/cache/embeddings
           key: ${{ steps.vectors-now.outputs.key }}
 
+      # Check the exact upload tree on build-only runs and deploys. Offline CI
+      # cannot measure the hydrated vector assets or production-only output.
+      - name: Enforce Pages artifact limits
+        working-directory: web
+        run: node scripts/check-deploy.mjs
+
       # Hand the built assets to the deploy job (Functions come from source at checkout).
       - name: Upload the build
         uses: actions/upload-artifact@v4
