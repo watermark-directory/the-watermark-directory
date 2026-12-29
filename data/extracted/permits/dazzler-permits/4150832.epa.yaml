@@ -1,0 +1,40 @@
+doc_id: 4150832-7a840e34
+source_path: data/documents/permits/dazzler-permits/4150832.pdf
+kind: epa
+pages_read: [0, 1]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Company (Applicant) Name: Tilted Gate, LLC. Mailing (Applicant) Address: 1600 Amphitheatre Parkway.
+  City: Mountain View. State: CA. Contact Person: Timothy Chadwick. Contact E-mail Address: timchadwick@google.com"
+action:
+  confidence: high
+  warnings:
+  - >-
+    The signature, title and date fields are blank in the served PDF. The action date is the coverage
+    approval date (4150834), because the form prints none.
+  - >-
+    The form gives a disturbed area of 157.018 acres. Ohio EPA's Notice of Violation gives 411.9 acres
+    for the same coverage (4244402). Both are recorded; the difference is [open].
+  - >-
+    The form answers NO to "Individual 401 Water Quality Certification" and to "Isolated Wetland".
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES Construction Stormwater General Permit OHC000006
+  permit_no: 0GC04936*AG
+  action: application
+  action_date: '2026-06-10'
+  applicant: Tilted Gate LLC
+  applicant_address: 1600 Amphitheatre Parkway, Mountain View, CA 94043
+  contact_name: Timothy Chadwick
+  contact_email: timchadwick@google.com
+  project_name: Project Dazzler Mass Excavation Part 1
+  site_address: 2868 Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Ginat Creek
+  note: >-
+    [verified] The applicant gives its own mailing address as 1600 Amphitheatre Parkway, Mountain View,
+    and a google.com contact. The site contact, Tommy Wiggins, has a holder.com address. Receiving stream:
+    Ginat Creek. Proposed dates 2026-04-01 to 2026-09-01.

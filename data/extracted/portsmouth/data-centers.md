@@ -1,7 +1,7 @@
 # Portsmouth / Scioto Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Portsmouth watershed point (the Ohio River mainstem in Scioto
-County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-21** (#484, #2256). Tags
+County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-28** (#484, #2256, #2369). Tags
 are BOSC evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. Unlike most tracking-site registers, **this one rests
@@ -11,13 +11,15 @@ the Tilted Gate LLC SOS registration, and Ohio EPA's final air permit-to-install
 (`data/extracted/oepa/portsmouth/P0140356.pti.yaml`). Everything else is cited by URL. Nothing here is
 fabricated; every figure is cited or marked `[open]`.
 
-**The finding is a permitted-in-progress campus with a Google contact on the filing, not a Google
-instrument.** The applicant on every permit document is Tilted Gate LLC. A Google email address
-appears on one of them. No instrument the corpus holds names Google as owner, tenant or party.
+**The finding is a campus under construction whose filings name Google as construction manager.**
+The applicant on every permit document is Tilted Gate LLC. Its stormwater applications give its own
+address as 1600 Amphitheatre Parkway, Mountain View, and its December 2026 wetland reports list
+"Construction Manager: Google" `[verified]`. No instrument the corpus holds names Google as owner,
+tenant or party. See "Update 2026-12-28", which is current where it differs from the text below it.
 
 **Open questions live on the leads board** (`data/site/portsmouth/leads.yaml`, #2256): the end
 user, the permit addressee, the deeds' contents, cooling, water source, interconnection, the
-stormwater NOV, which parcels carry which halls, why the roll and the recorder disagree, and the
+wetland sediment and fence reports, the Corps permit, which parcels carry which halls, why the roll and the recorder disagree, and the
 abatement terms. Each is a question, not a finding.
 
 ## Disambiguation guardrail — run first, always
@@ -46,6 +48,70 @@ abatement terms. Each is a question, not a finding.
   (`4081890.epa.yaml`, `4081896.epa.yaml`). Scioto River gages and the Scioto basin screen say
   nothing about this reach, so the site screens its own unit's inventory
   (`little-scioto-tygarts`, #2256), which has no registered gage yet.
+
+## Update 2026-12-28
+
+Twenty-nine Ohio EPA documents dated 2026-05-28 to 2026-12-18 are now held and read
+([custody map](../../documents/permits/dazzler-permits/filename-map.yaml)). File names below are under
+`data/extracted/permits/dazzler-permits/`.
+
+**Who is behind it.** `[verified]`, each as the filing's own words:
+
+| Filing | What it says | Source |
+|---|---|---|
+| Stormwater applications, parts 1–3 | Tilted Gate's mailing address is 1600 Amphitheatre Parkway, Mountain View; contact Timothy Chadwick, at google.com | `4150832`, `4174481`, `4326324` |
+| Parts 2 and 3 | Chadwick submits as "Facility Manager" | `4174481`, `4326324` |
+| Wetland annual reports, 2026-12-18 | "Construction Manager: Google" | `4450898`, `4450951` |
+
+That Google is the end user is still an `[inference]`, now from several filings and not one e-mail
+address. Its legal interest in the company or the land is `[open]`.
+
+**Permits.** `[verified]` unless marked.
+
+| Permit | Status | Terms |
+|---|---|---|
+| Isolated wetland 262431W | granted 2026-06-10 (`4151012`) | fill 23.91 of 32.25 acres; 25.3 bank and 28.1 in-lieu fee credits; five years |
+| 401 certification 252253A1 | granted 2026-06-10 (`4151018`) | fill 3.12 acres of Wetland P; 7.4 credits; no stream impact |
+| Corps 404, LRH-2025-00939-OHR | issued 2026-12-18, as the consultant reported it to Ohio EPA (`4450898`) | permit not held; terms `[open]` |
+| Section 10, barge and 150-ft jetty | coordination form 2026-07-31 (`4210998`) | decision `[open]` |
+
+Both state permits say the project "may affect the drinking water wells for the City of Portsmouth"
+and require notice to the City before work starts. The isolated-wetland mitigation cost $3,906,680
+`[inference]` (receipts of $1,939,680 and $1,967,000: `4151739`, `4151818`), which confirms the press
+figure. The 401 credits took a final payment of $440,300 on top of a deposit whose amount is not
+stated (`4207783`).
+
+**Water.** The applicant told Ohio EPA that water "will be provided via municipal water. No wells or
+surface water intakes are planned" (`4143041`). It named no supplier and no volume. Ohio EPA wrote
+that "the current plan" is for Scioto County to treat the wastewater "at a future wastewater
+treatment plant" (`4151018`, Response 10). Both are `[verified]` as statements. Neither is a permit
+condition. This points away from Lawson Run but does not rule it out.
+
+**Construction and compliance.**
+
+- Construction began 2026-07-06, and all isolated wetland fill was complete by 2026-11-09, by the
+  permit holder's report (`4450951`) `[verified]`.
+- Ohio EPA cited **one violation** on 2026-08-26, after a complaint of sediment reaching Ginat Creek:
+  the site had been cleared and graded without its sediment basins (`4244402`). The inspector saw no
+  active discharge that day. Ohio EPA found it **resolved** on 2026-11-09 and reserved penalties
+  (`4330894`) `[verified]`.
+- On 2026-12-18 the permit holder reported sediment-laden water in Stream 7 and Wetland AO, and a
+  security fence inside Wetlands I and K (`4450951`) `[verified]` as its own report. Neither AO nor I
+  may be filled under the permits. Ohio EPA's response is `[open]`.
+
+**Layout.** The June 2026 exhibit draws two halls, DC01 and DC02, both east of Gallia Pike, with a
+substation and switching yard, an "AEP Medium Voltage Substation" and AEP line corridors (`4143041`)
+`[verified]`. No megawatt figure is printed, so the load is still `[open]`.
+
+**Two acreages for one coverage.** The Part 1 application gives 157.018 acres of disturbance
+(`4150832`). The Notice of Violation gives 411.9 for the same coverage (`4244402`). Part 2 gives
+453.356 and Part 3 gives 12.81. The forms do not say whether the parts overlap, so **do not add them**.
+
+**Leads from the public comments** `[reference]`. An anonymous commenter gives the Open Meetings Act
+case number as **26CIH00167**, says each commissioner signed a non-disclosure agreement with Tilted
+Gate, and ties an "Althea-Sweetgum" line corridor to the project (`4132441`). None of those
+instruments is held. Ohio EPA's portal lists an Althea Station Project (DSW401252067) and an Althea –
+Sweetgum 138kV Transmission Project (DSW401263040) in Scioto County; neither has been read.
 
 ## 1 — Tilted Gate LLC / "Project Dazzler" (Green Twp, Scioto Co.)
 
@@ -165,7 +231,7 @@ abatement terms. Each is a question, not a finding.
 
 `[open]`. With no disclosed draw, no screen against the Ohio River mainstem is run.
 
-### Regulatory record (status as of 2026-12-17)
+### Regulatory record (status as of 2026-12-17; see "Update 2026-12-28" for the later permits)
 
 - USACE §404 individual permit (LRH-2025-00939-OHR): public notice issued, comments closed
   2026-05-14 `[verified]` (`4081910.epa.yaml`; that extraction covers the original notice only).
@@ -203,28 +269,28 @@ abatement terms. Each is a question, not a finding.
 
 ## Instruments to pull (priority order)
 
-1. **Ohio EPA eDocs: IWP 262431W and the §401 certification** — read the instruments the press
-   quotes, and get the 401 ID. Then the **USACE decision** on LRH-2025-00939-OHR(-rev) and the
-   revised notice itself.
+1. ~~**Ohio EPA eDocs: IWP 262431W and the §401 certification**~~ — read 2026-12-28. Next: the
+   **USACE 404 permit** on LRH-2025-00939-OHR(-rev), reported issued 2026-12-18, any Section 10
+   authorization, and Ohio EPA's answer to the 2026-12-18 wetland notices.
 2. **Scioto County CRA agreement and the 2026-01-22 resolution** — settles the 75% vs ~50%
    conflict and names the signatory.
-3. **Scioto County Common Pleas docket, McDavid v. Board of Commissioners** — case number,
-   status.
+3. **Scioto County Common Pleas docket, McDavid v. Board of Commissioners** — status and
+   rulings, under reported No. 26CIH00167 `[reference]`.
 4. ~~**Air PTI**~~ — pulled 2026-12-21: P0140356, final 2026-11-17 (see Regulatory record).
-   Next on the same portal: the **2026-08-26 NOV** under CGP 0GC04936 and its response, and the
-   401 / IWP instruments themselves.
+   The 2026-08-26 NOV and its resolution were read 2026-12-28.
 5. ~~**Recorder / auditor**~~ — index read 2026-12-21 (see Land and ownership). Next: the deed
    **images** for 956/51 and 956/75 (a paid download), and the Notice of Commencement's plat
    (2026R-4783).
-6. **AEP / PJM** — the substation the developer describes, and any TEAC need near Franklin
+6. **AEP / PJM** — the Althea Station and Althea – Sweetgum 138kV files on the Ohio EPA portal, the
+   substation the developer describes, and any TEAC need near Franklin
    Furnace or Wheelersburg; that would state the load.
 
 ## Sources
 
 - `data/extracted/oepa/portsmouth/P0140356.pti.yaml` — Ohio EPA final air PTI P0140356 (sources
   under `data/documents/oepa/portsmouth/air/`) `[verified]`.
-- `data/extracted/permits/dazzler-permits/` — ten extractions of the Project Dazzler 404 / 401 /
-  JD / mitigation file (sources under `data/documents/permits/dazzler-permits/`).
+- `data/extracted/permits/dazzler-permits/` — 39 extractions of the Project Dazzler 404 / 401 /
+  isolated wetland / JD / mitigation / construction stormwater file (sources under `data/documents/permits/dazzler-permits/`).
 - `data/extracted/portsmouth/land-assembly.yaml` — the Recorder's index against the auditor's
   roll `[verified]` as index entries; no deed image read.
 - `data/reference/portsmouth/parcel-assemblage.geojson` — the 26-parcel holding from Scioto

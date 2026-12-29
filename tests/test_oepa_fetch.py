@@ -669,5 +669,6 @@ def test_every_committed_shelf_resolves_a_portal_naming() -> None:
         "oepa/sidney",
         "oepa/urbana",
         "permits/bistrozzi-permits",
+        "permits/dazzler-permits",
         "permits/highland55",
     }

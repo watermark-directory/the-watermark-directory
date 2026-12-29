@@ -1,0 +1,28 @@
+doc_id: 4151818-38fa3a46
+source_path: data/documents/permits/dazzler-permits/4151818.pdf
+kind: epa
+pages_read: [0]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "On June 10, 2026, The Stream + Wetlands Foundation received a full EFT payment in the amount of $1,967,000
+  for the purchase of wetland credits from its Huntington In-Lieu Fee Program."
+action:
+  confidence: high
+  agency: Stream + Wetlands Foundation, filed with Ohio EPA
+  program: Isolated Wetland Permit (Level Three)
+  permit_no: 262431W
+  action: mitigation payment received
+  action_date: '2026-06-11'
+  applicant: Tilted Gate LLC
+  contact_name: Randy Barrera
+  project_name: Project Dazzler
+  site_address: Gallia Pike & Braunlin Road, Franklin Furnace, OH 45629
+  affected_resource: isolated wetlands
+  note: >-
+    [verified] $1,967,000 for 17.1 acres of forested and 11.0 acres of non-forested credits (28.1 in all,
+    the number the permit requires).

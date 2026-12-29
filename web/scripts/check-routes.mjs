@@ -122,6 +122,11 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * leaves ~9.8 MB, about one more promotion's cost at these sites' ~8-11 MB, so the next one after
  * that should again expect to raise it. A corpus, not chrome.
  *
+ * **Files raised 6,000 → 6,200 on 2026-12-28**, at 6,008 files, when 29 Ohio EPA documents on
+ * Portsmouth's campus were extracted (#2369). Each is a document page under
+ * `network/portsmouth/doc/` and a forwarding stub under `record/records/`: 58 files, so 5,950
+ * without them. The size line is unchanged. A corpus, not chrome.
+ *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -132,7 +137,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * (it comes from the `sites.ts` registry, not the bundle list), which is what the file count is
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
-const FILE_BUDGET = 6_000;
+const FILE_BUDGET = 6_200;
 const SIZE_BUDGET = 510 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
