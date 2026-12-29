@@ -1,0 +1,31 @@
+id: portsmouth-grid
+title: Portsmouth — PJM needs AEP-2025-OH014 and AEP-2026-OH043, Razzler Customer Delivery (Extraction)
+scope: extracted
+status: reviewed
+producer:
+  kind: extracted
+  source: >-
+    PJM Transmission Expansion Advisory Committee decks of 2025-08-05 and 2026-12-01 (AEP supplemental
+    projects) and PJM's 2021 Ohio State Infrastructure Report, retrieved 2026-12-29
+    (data/documents/grid/portsmouth/filename-map.yaml).
+license: Public planning material (PJM Interconnection, L.L.C.)
+access_tier: public
+site_scope: site:portsmouth
+storage:
+- relpath: extracted/grid/portsmouth/razzler-customer-delivery.interconnection.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- grid
+- pjm
+- transmission
+- aep
+- data-center
+- portsmouth
+notes: >-
+  A 1,000 MW request at 345 kV and a 20 MW request at 69 kV for a customer site AEP calls "Dazzler", answered
+  by a proposed 765/345 kV station at $416.94M. Requests at a delivery point, not IT load. The slides
+  name no company. The Siting Board cases (26-0960-EL-BLN, 26-0959-EL-BLN) are cited from AEP's notice and not held.
