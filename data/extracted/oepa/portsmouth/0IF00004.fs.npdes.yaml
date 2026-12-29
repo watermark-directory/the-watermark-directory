@@ -1,0 +1,50 @@
+doc_id: 0IF00004.fs-00790085
+source_path: data/documents/oepa/portsmouth/0IF00004.fs.pdf
+kind: npdes
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-29
+pages_read: [0, 7, 8, 11, 32]
+image_pages_read: [32]
+dpi: 110
+source_text_excerpt: >-
+  "Regarding an NPDES Permit To Discharge to Waters of the State of Ohio for Americas Styrenics LLC –
+  Hanging Rock / Public Notice No.: 22-07-001 Ohio EPA Permit No.: 0IF00004*ID / Public Notice Date:
+  July 1, 2022 Application No.: OH0099309 / Receiving Water: Big Thief Creek"
+# Read from the PDF's own embedded text, with Table 8 checked against the page image. Page references
+# are the printed "Page N of 46". Held as a second statement of the Ohio River's 7Q10 above Greenup Dam
+# (#2369). The effluent, limits and criteria tables were not transcribed.
+permit:
+  confidence: high
+  warnings:
+  - >-
+    The face page names Big Thief Creek as the receiving water. The 10000 cfs in Table 8 is the Ohio
+    River's, not the creek's; the creek enters the Ohio 0.3 mile below the outfall.
+  - >-
+    The 38400 cfs harmonic mean carries the basis "Ohio EPA Permit Guidance 8" here; the Hanging Rock
+    Power and Ironton sheets give the same number an ORSANCO basis.
+  facility_name: Americas Styrenics LLC – Hanging Rock
+  permit_no: 0IF00004*ID
+  permit_action: renewal
+  applicant: Americas Styrenics LLC – Hanging Rock, 925 County Road 1-A, Ironton, Ohio 45638
+  application_no: OH0099309
+  public_notice_no: 22-07-001
+  public_notice_date: '2022-07-01'
+  comment_period_end: '2022-08-01'
+  facility_address: 925 County Road 1-A, Ironton, Ohio 45638, Lawrence County
+  discharge_address: null
+  receiving_water: Big Thief Creek
+  stream_network: Ohio River
+  outfalls:
+  - '001'
+  - '601'
+  note: >-
+    Big Thief Creek at River Mile 0.3; the creek meets the Ohio at ORSANCO mile point 333.5 (p. 8).
+stream_design_flows:
+  source: Table 8, p. 33 of 46
+  receiving_water: Ohio River
+  one_q10_cfs: 7000
+  seven_q10_cfs: 10000
+  seven_q10_basis: Pollution Control Standards for Discharges to the Ohio River, App C (ORSANCO, 2019)
+  harmonic_mean_cfs: 38400
+  outfall_001_flow_cfs: 0.060342

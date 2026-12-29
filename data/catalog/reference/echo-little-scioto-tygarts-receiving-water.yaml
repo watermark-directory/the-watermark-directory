@@ -1,0 +1,33 @@
+id: echo-little-scioto-tygarts-receiving-water
+title: Curated receiving-water overlay for the Little Scioto-Tygarts ECHO NPDES inventory
+scope: reference
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    Hand-authored, document-cited corrections to ECHO's receiving-water field: the Ohio EPA fact sheet
+    for permit 0PD00007*PD (City of Ironton WWTP) and permit 0PD00013*PD with its bound fact sheet
+    (City of Portsmouth Lawson Run WWTP)
+license: Public record (Ohio R.C. 149.43) — the cited permit and fact sheets are Ohio EPA records
+access_tier: public
+site_scope: basin:little-scioto-tygarts
+storage:
+  - relpath: reference/echo/curation/little-scioto-tygarts-wwtp.receiving-water.yaml
+    media_type: application/x-yaml
+    lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+schema_ref: watermark.hydrology.connectors.echo_curation.CurationOverlay
+tags:
+  - npdes
+  - cwa
+  - little-scioto-tygarts
+  - receiving-water
+  - curation
+  - reference
+notes: >-
+  Re-applied by `watermark npdes --basin little-scioto-tygarts --bulk` on every pull, under the same
+  reconcile rules as the Maumee overlay (#1698). Two entries, both `mode: field` (#2369): ECHO carries
+  no receiving water for Ironton WWTP (OH0025852, 1.7 MGD) or Portsmouth Lawson Run WWTP (OH0027197,
+  6.5 MGD), and Ohio EPA's own documents name the Ohio River for each plant's outfall 001.

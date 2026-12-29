@@ -307,3 +307,53 @@ documents:
   fetched_at: '2026-12-28'
   status: downloaded
   evidence: native_text
+# ── Ohio EPA fact sheets for the Ohio River's design low flow above Greenup Dam (#2369) ────────
+# Fetched 2026-12-29 from the Ohio EPA DAM permit slot by permit number; as-received names. Read for
+# one purpose: each states the 7Q10 Ohio EPA uses for the Ohio River between the Big Sandy and
+# Greenup Dam. ORSANCO's own standards table was not read (its site refused an automated fetch).
+- filename: 0PD00007.fs.pdf
+  canonical_name: >-
+    Ohio EPA NPDES fact sheet, City of Ironton WWTP, permit 0PD00007*PD (application OH0025852),
+    Public Notice No. 183542. 26 pp.
+  content_verified_date: '2023-05-12'   # "Public Notice Date: May 12, 2023" on p. 1
+  permit_id: 0PD00007
+  source_url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0PD00007.fs.pdf
+  sha256: 79bc421c8c74c0c031660e1c6f9b7bf2296414cf92d9c530f0d89a90c2cced99
+  bytes: 1069457
+  content_type: application/pdf
+  fetched_at: '2026-12-29'
+  status: downloaded
+  evidence: >-
+    Receiving water Ohio River (p. 1), Mile Point 327.2 (p. 6). Table 12 (p. 21): 7Q10 10000 cfs,
+    basis "ORSANCO Pollution Control Standards, 2019".
+- filename: 0IB00032.fs.pdf
+  canonical_name: >-
+    Ohio EPA NPDES fact sheet, Hanging Rock Power Company LLC, permit 0IB00032*HD (application
+    OH0127931), Public Notice No. 211133. 42 pp.
+  content_verified_date: '2025-04-07'   # "Public Notice Date: April 7, 2025" on p. 1
+  permit_id: 0IB00032
+  source_url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IB00032.fs.pdf
+  sha256: 95a544463e9f8e8b80836e658bed1664d90437110567de8c0b7d4322eb149e74
+  bytes: 1353502
+  content_type: application/pdf
+  fetched_at: '2026-12-29'
+  status: downloaded
+  evidence: >-
+    Ohio River at Mile Point 333 (p. 7). Table 8 (p. 28): 7Q10 10000 cfs, basis "ORSANCO Big Sandy
+    River to Greenup Dam". This is the sheet that names the reach the value covers.
+- filename: 0IF00004.fs.pdf
+  canonical_name: >-
+    Ohio EPA NPDES fact sheet, Americas Styrenics LLC - Hanging Rock, permit 0IF00004*ID
+    (application OH0099309), Public Notice No. 22-07-001. 46 pp.
+  content_verified_date: '2022-07-01'   # "Public Notice Date: July 1, 2022" on p. 1
+  permit_id: 0IF00004
+  source_url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0IF00004.fs.pdf
+  sha256: 007900854a7f9c46e052c89c79ec7b9fb3e92f1df6990b2737e8154cd24b7734
+  bytes: 1138231
+  content_type: application/pdf
+  fetched_at: '2026-12-29'
+  status: downloaded
+  evidence: >-
+    Discharges to Big Thief Creek at RM 0.3, which meets the Ohio at ORSANCO mile point 333.5 (p. 8).
+    Table 8 (p. 33): 7Q10 10000 cfs, basis "Pollution Control Standards for Discharges to the Ohio
+    River, App C (ORSANCO, 2019)".
