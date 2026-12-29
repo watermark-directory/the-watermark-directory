@@ -1,0 +1,139 @@
+doc_id: edoc-4132721-829662a1
+source_path: data/documents/oepa/piketon/edoc-4132721.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+image_pages_read:
+- 0
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "The nearest downstream TNW is the Scioto River. The Huntington District advertised the designation
+  of the Scioto River as a Section 10 (TNW) from the mouth to mile 175.0 via Public Notice No. 94-40 dated
+  27 July 1994."
+action:
+  confidence: medium
+  warnings:
+  - >-
+    The counts below come from the text layer of section 1(a), pages 2 to 7 of the PDF, parsed by its
+    239 numbered entries. They were not re-counted by hand from page images. No acreage or linear-foot
+    total is recorded here: the memorandum's Tables 1 and 2 (PDF pp. 9 to 47) carry the per-feature lengths
+    and were not transcribed.
+  - >-
+    A stream entry is a relevant reach, not a stream. One stream can appear as two reaches with different
+    findings.
+  - >-
+    A feature the Corps finds non-jurisdictional is outside the federal permit. It can still be a water
+    of the state, which is why the state application asks for an Isolated Wetland Permit.
+  - >-
+    PDF p. 49 is a table mapping upland drainage features to stream ids, p. 50 is the closing note and
+    pp. 51 to 59 are the nine sheets of Exhibit A. The exhibit sheets were viewed at reduced scale to
+    see what they are. No feature was transcribed from them.
+  - >-
+    This is the determination for LRH-2026-00354-SCR only. The state form also lists one for 2026-308-SCR
+    (Woodburn Heights Parcels), which the portal does not serve under this permit id.
+  - >-
+    The memorandum prints the review-area coordinates with a seconds mark (39.007253", -82.969225"). They
+    are decimal degrees.
+  agency: U.S. Army Corps of Engineers, Huntington District (CELRH-RDE)
+  program: Section 404 / Approved Jurisdictional Determination
+  permit_no: LRH-2026-00354-SCR
+  action: issued
+  action_date: '2026-05-18'
+  plans_received_date: null
+  expiration_date: null
+  applicant: null
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: Stantec Consulting Services, Inc. (delineation and Exhibit A)
+  project_name: Portsmouth Energy Project
+  site_address: >-
+    near the Village of Piketon, Pike County, Ohio; 39.007253, -82.969225; USGS Waverly South quadrangle
+  affected_resource: >-
+    Little Beaver Creek watershed, Lower Scioto HUC-8 05060002; nearest traditional navigable water the
+    Scioto River
+  parcel_ids: []
+  note: >-
+    Memorandum for Record giving the basis of a Corps approved jurisdictional determination under the
+    pre-2015 regulatory regime as read after Sackett v. EPA. Filed with Ohio EPA as an attachment to 401
+    application DSW401262715P. Section 1(a) lists 239 features and the finding on each. The review area
+    is a section of the Little Beaver Creek watershed. The flowpath section names Little Beaver Creek
+    as a direct tributary of the Scioto River, with unnamed tributaries to Little Beaver Creek, Salt Creek,
+    Big Run and Millers Run. Section 6 (Section 10 waters) is marked not applicable. Data sources: final
+    office review 2026-05-18, Corps field review 2026-04-01 and 2026-04-02, the agent's field work in
+    November 2025 and April 2026, and Stantec's Ecological Survey Report dated 2026-04-20. Its closing
+    note states that the determination is a final agency action. Section 10 of the memorandum lists changes
+    the Corps made to the original delineation after its site visit, including Wetlands 2, 4, 19, 23 and
+    24 changed to non-jurisdictional and Wetlands 28 and 29 newly mapped as jurisdictional.
+  determination:
+    features_listed: 239
+    jurisdictional: 66
+    non_jurisdictional: 173
+    by_type:
+      stream_reaches:
+        jurisdictional: 54
+        non_jurisdictional: 96
+      wetlands:
+        jurisdictional: 12
+        non_jurisdictional: 17
+      open_waters:
+        jurisdictional: 0
+        non_jurisdictional: 9
+      upland_drainage_features:
+        jurisdictional: 0
+        non_jurisdictional: 51
+    jurisdictional_wetlands:
+    - 6
+    - 7
+    - 12
+    - 13
+    - 20
+    - 21
+    - 22
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    counted_from: text layer of section 1(a), PDF pp. 2-7
+    nearest_tnw: >-
+      Scioto River (Section 10 from the mouth to mile 175.0, Public Notice No. 94-40, 1994-07-27)
+    corps_field_review:
+    - '2026-04-01'
+    - '2026-04-02'
+    exhibit: 'Exhibit A, Figure 2: Wetland and Waterbody Delineation Map, dated 2026-05-14'

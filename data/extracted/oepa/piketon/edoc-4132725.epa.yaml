@@ -1,0 +1,58 @@
+doc_id: edoc-4132725-3d79f4ba
+source_path: data/documents/oepa/piketon/edoc-4132725.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+dpi: 100
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: ''
+action:
+  confidence: medium
+  warnings:
+  - >-
+    The file has no text layer. The overview sheet (PDF p. 1) was read as an image at 100 dpi. PDF pp.
+    2 to 4 are the three detail sheets the overview indexes. They were viewed at about 59 dpi, enough
+    to see what they are and not enough to read a feature label.
+  - >-
+    The overview sheet carries per-feature impact tables: every stream by flow class with the length impacted,
+    every wetland by Cowardin class and ORAM category with the acreage impacted, and eight open waters.
+    They are legible at 100 dpi but were not transcribed, because a transcription of about 200 rows read
+    at that scale would not be reliable. No total is printed on the sheet.
+  - >-
+    The sheet is Stantec's Maximum Degradation Alternative Map for the Item 5 analysis. It is not the
+    same footprint as the Kimley-Horn 'Maximum Degradation' set (edoc-4132724).
+  agency: Ohio EPA, Division of Surface Water (filed)
+  program: 401 WQC antidegradation exhibit
+  permit_no: DSW401262715P
+  action: application
+  action_date: '2026-05-19'
+  plans_received_date: '2026-05-28'
+  expiration_date: null
+  applicant: SB Energy Corp.
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: Stantec (project no. 193711799)
+  project_name: Portsmouth Energy Project
+  site_address: T. of Seal & Scioto, Pike Co., OH
+  affected_resource: >-
+    field-delineated waterways, wetlands and open waters in three map extents around the DOE Portsmouth
+    site
+  parcel_ids: []
+  note: >-
+    Figure No. 3, Maximum Degradation Alternative Map, four sheets at 11 by 17 inches. The title block
+    names the client as SB Energy Corp. and gives preparation on 2026-04-17, technical review on 2026-04-21
+    and independent review on 2026-05-19. The overview sheet locates three page extents (Page 1 northwest,
+    Page 2 and Page 3 east and southeast of the federal site) and tabulates the proposed impact to each
+    stream, wetland and open water. The legend distinguishes field-delineated from approximate features
+    and marks proposed waterway, wetland and open-water impact areas and the proposed limits of disturbance.

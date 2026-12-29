@@ -1,0 +1,49 @@
+doc_id: edoc-4279568-392847ea
+source_path: data/documents/oepa/piketon/edoc-4279568.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "To ensure that peak post-development runoff rates do not exceed peak pre-development rates, per ORC
+  6111.023(C)(6), please provide a copy of the final Stormwater Pollution Prevention Plan for the entire
+  project area or similar demonstration to satisfy this requirement."
+action:
+  confidence: high
+  warnings:
+  - >-
+    A comment letter states what the agency asked. The applicant's answer is edoc-4286265 (held, not extracted),
+    which points to a stormwater plan in a mass grading set that is not held.
+  - Read from the text layer of a born-digital letter; no page was rendered.
+  agency: Ohio EPA, Division of Surface Water
+  program: Ohio Isolated Wetland Permit (Level Two)
+  permit_no: DSW401263075W
+  action: technical comments issued
+  action_date: '2026-10-02'
+  plans_received_date: '2026-09-18'
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Karl Brutsaert
+  contact_email: null
+  contact_firm: null
+  project_name: PORTS Technology Campus
+  site_address: near 1003 Bobo Road, Beaver, Pike County (39.001821, -82.970092)
+  affected_resource: isolated wetlands of the project area
+  parcel_ids: []
+  note: >-
+    Ohio EPA's technical comments on the Level Two Isolated Wetland Permit application, three pages. The
+    application was received September 18, 2026 and found administratively complete September 29, 2026.
+    The public comment period ran to November 12, 2026. The agency asks the applicant to correct a reference
+    to a landfill and high-wall that are not in the project area, to revise the alternatives analysis
+    so that it covers all resources with jurisdictional and non-jurisdictional ones identified, to provide
+    the final Stormwater Pollution Prevention Plan for the entire project area or a similar demonstration,
+    and to provide proof of reservation of 3.4 wetland credits from Redstone Farm Mitigation Bank.
+  application_received: '2026-09-18'
+  administratively_complete: '2026-09-29'

@@ -1,0 +1,87 @@
+doc_id: PORTS Technology Campus Executive Director Determination 9-28-2026-8b35ea90
+source_path: >-
+  data/documents/piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read:
+- 1
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "After the initial permitting timetable was developed, the project sponsor made a significant change
+  to the extent of the project area to avoid a cultural site."
+action:
+  confidence: high
+  warnings:
+  - The determination is dated 2026-09-28 in its heading and signed digitally on 2026-09-29.
+  - >-
+    The Ohio EPA certification date is the sponsor's expectation as the determination reports it: 'now
+    anticipated on or before December 25, 2026'. It is not an agency commitment. Whether the certification
+    issued is not in this document.
+  - >-
+    The determination says the sponsor reduced the project area to avoid a cultural site. It does not
+    name the site, give the old or new acreage, or say which filing carried the change.
+  - >-
+    The provisional notification milestone had already moved once, from 2026-10-01 to 2026-10-30, before
+    this request moved it to 2026-11-30.
+  - >-
+    A determination of this kind is not subject to judicial review, as the document itself states.
+  agency: Federal Permitting Improvement Steering Council (Permitting Council), Executive Director
+  program: FAST-41 timetable extension determination
+  permit_no: null
+  action: extension granted
+  action_date: '2026-09-28'
+  plans_received_date: null
+  expiration_date: null
+  applicant: SB Energy (project sponsor); U.S. Army Corps of Engineers (requesting lead agency)
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: PORTS Technology Campus Project
+  site_address: null
+  affected_resource: the Section 10/404 permit decision and its environmental assessment
+  parcel_ids: []
+  note: >-
+    Executive Director Determination on Request to Extend FAST-41 Final Completion Date by More Than 30
+    Days, three pages. The Corps of Engineers is the lead agency for NEPA and FAST-41. The cooperating
+    agencies are the Fish and Wildlife Service, the Department of Energy and the Environmental Protection
+    Agency. The Corps asked to move the final environmental assessment and the Section 10/404 permit decision
+    from 2026-12-23 to 2027-01-29, and the provisional notification to 2026-11-30. The determination says
+    the original timetable was highly compressed, that a critical dependency for the Corps authorization
+    is Ohio EPA's Section 401 Water Quality Certification, and that the sponsor made significant changes
+    to the project and needed more time to submit updated text, maps, tables and mitigation calculations
+    showing the reduction in project size and the associated building design modifications. The sponsor
+    did not object and asked that the final milestone move up day for day if the certification issues
+    earlier. The request is granted.
+  milestones:
+  - action: EA
+    milestone: Issuance of a Final EA
+    original: '2026-12-23'
+    current: '2026-12-23'
+    requested: '2027-01-29'
+  - action: EA
+    milestone: EA Process Concluded
+    original: '2026-12-23'
+    current: '2026-12-23'
+    requested: '2027-01-29'
+  - action: Section 10/404
+    milestone: Provisional Notification
+    original: '2026-10-01'
+    current: '2026-10-30'
+    requested: '2026-11-30'
+  - action: Section 10/404
+    milestone: Final Verification / Permit Decision Rendered
+    original: '2026-12-23'
+    current: '2026-12-23'
+    requested: '2027-01-29'
+  cooperating_agencies:
+  - U.S. Fish and Wildlife Service
+  - Department of Energy
+  - Environmental Protection Agency
+  state_certification_anticipated: on or before 2026-12-25 (sponsor's expectation as reported)

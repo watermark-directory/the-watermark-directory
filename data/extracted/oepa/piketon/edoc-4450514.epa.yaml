@@ -1,0 +1,84 @@
+doc_id: edoc-4450514-668c9088
+source_path: data/documents/oepa/piketon/edoc-4450514.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "In accordance with ORC Section 6111.021(C), this permit shall serve as the state’s 401 water quality
+  certification to the extent that any of these waters are deemed jurisdictional under the Federal Water
+  Pollution Control Act."
+action:
+  confidence: high
+  warnings:
+  - >-
+    Read from the text layer of a born-digital letter; no page was rendered. Pages 13-22 (the maps and
+    the Response to Comments, which is the same text attached to the certification, edoc-4450469) were
+    not re-read.
+  - The permit states no acreage for the project area and no megawatt figure.
+  - >-
+    The mitigation paragraph's three components (1.14 + 0.31 + 0.2) sum to 1.65 acres, the table's total.
+    The sum is this extraction's arithmetic.
+  agency: Ohio EPA, Division of Surface Water
+  program: Ohio Isolated Wetland Permit (Level Two)
+  permit_no: DSW401263075W
+  action: issued
+  action_date: '2026-12-18'
+  plans_received_date: null
+  expiration_date: '2031-12-18'
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Karl Brutsaert
+  contact_email: null
+  contact_firm: null
+  project_name: PORTS Technology Campus
+  site_address: Pike County / Seal Township / Beaver
+  affected_resource: twelve isolated wetlands in the Lower Scioto watershed (HUC 05060002)
+  parcel_ids: []
+  note: >-
+    Grant of a Level Two Isolated Wetland Permit under ORC Chapter 6111, entered in the Director's Journal
+    on December 18, 2026, the same day as the Section 401 certification for the same project (edoc-4450469).
+    Twenty-two pages. Twelve isolated wetlands in the project area are to be filled for site grading and
+    construction. The permit is valid for five years from issuance; the expiration date recorded here
+    is that limit. It may be appealed to the Environmental Review Appeals Commission within 30 days.
+  authorized_impacts:
+    isolated_wetlands:
+      count: 12
+      acres: 1.65
+      temporary_acres: 0
+      page: p. 2
+    by_wetland:
+      '4': 0.01
+      '5': 0.01
+      '8': 0.09
+      '9': 0.1
+      '10': 0.18
+      '11': 0.17
+      '14': 0.01
+      '15': 0.38
+      '16': 0.45
+      '17': 0.09
+      '18': 0.05
+      '19': 0.11
+    by_class:
+      category 1 non-forested: 1.14
+      category 2 non-forested: 0.31
+      category 2 forested: 0.2
+  mitigation:
+    wetland: 3.4 credits from Redstone Farm Mitigation Bank, for 1.65 acres
+    timing: executed mitigation bank agreement to Ohio EPA within 30 days

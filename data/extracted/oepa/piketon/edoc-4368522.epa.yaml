@@ -1,0 +1,68 @@
+doc_id: edoc-4368522-ea20c712
+source_path: data/documents/oepa/piketon/edoc-4368522.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "The PORTS Technology Campus’ (Project) planned water supply is purchased potable water from the US
+  Department of Energy’s (DOE) water treatment plant (WTP), delivered through a new line to the Project."
+action:
+  confidence: high
+  warnings:
+  - >-
+    An applicant's response states what the applicant plans. It is not a commitment in an instrument,
+    and no agreement with DOE is attached or cited.
+  - >-
+    The response states no quantity: no gallons, no rate, no peak or average demand, and nothing about
+    cooling.
+  - >-
+    The answer to comment 3.b opens with a stray repetition of the water-supply sentence that breaks off
+    mid-line ("The line is being The PORTS Technology Campus (Project) is located on private property").
+    It is transcribed as filed.
+  - Read from the text layer of a born-digital letter; no page was rendered.
+  - >-
+    A second response of the same date, under the isolated wetland permit's heading, is held as edoc-4368521
+    and was not extracted.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: DSW401262779A2
+  action: applicant response to technical comments
+  action_date: '2026-11-23'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Rick Gundlach, PWS
+  contact_email: null
+  contact_firm: Stantec Consulting Services Inc.
+  project_name: PORTS Technology Campus
+  site_address: null
+  affected_resource: >-
+    the Scioto Well Field along the Scioto River, as the source of DOE's water treatment plant
+  parcel_ids: []
+  note: >-
+    Portsmouth DevCo, LLC's response, through Stantec, to Ohio EPA's technical comments of November 20,
+    2026 (edoc-4363923). Two pages. On water supply it says the planned supply is purchased potable water
+    from DOE's water treatment plant, delivered through a new line planned with DOE to avoid known contaminated
+    areas and areas undergoing remediation or excavation; that, as confirmed by DOE, the plant's source
+    water is the Scioto Well Field along the Scioto River; that the project does not propose onsite groundwater
+    wells; and that raw construction water will come through DOE-authorized supply points whose fill station
+    locations DOE and Ohio EPA have reviewed. On soil it says the project is on private property outside
+    the DOE facility, does not plan to use soil or fill from the former plant, and tested surface and
+    deeper soils for radioactive materials and certain chemicals; it reports no pattern of contamination
+    linked to the former plant.
+  water_supply:
+    source: purchased potable water from the US Department of Energy's water treatment plant
+    delivery: a new line to the Project, planned in close coordination with DOE
+    source_water: >-
+      the Scioto Well Field along the Scioto River ("As noted in the comment and confirmed by DOE")
+    onsite_wells: none proposed
+    construction_water: raw water through DOE-authorized supply points
+    quantity: null
+    page: p. 1

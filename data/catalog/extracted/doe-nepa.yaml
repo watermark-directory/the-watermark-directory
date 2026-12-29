@@ -1,0 +1,35 @@
+id: doe-nepa
+title: 'DOE NEPA Determinations — categorical exclusions (Piketon: the Batch 1 lease, CX-270875 and CX-270956)'
+scope: extracted
+status: needs-review
+producer:
+  kind: extracted
+  source: 'U.S. Department of Energy NEPA determinations, fetched from energy.gov and shelved under data/documents/<site>/doe/nepa/.
+    Piketon is the only site holding any: CX-270875 (signed 2025-11-17) and CX-270956 (signed 2026-04-29),
+    fetched 2026-12-29, with hashes and source URLs in data/documents/piketon/filename-map.yaml. Read
+    by an agent (claude-fable-5-2) from the form fields and the page images.'
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: extracted/{site}/doe/nepa/CX-270875.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/{site}/doe/nepa/CX-270956.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- doe
+- nepa
+- lease
+- data-center
+- piketon
+- pike-county
+notes: 'Issue #1282. CX-270875 is the categorical exclusion for the lease itself ("Lease of Real Property
+  (Batch 1 Property)", 189 acres, Hall Amendment, CERCLA section 120(h), CX B1.24). CX-270956 is the environmental
+  site assessment of the leased premises and names the lessee, Pike County Portsmouth DC LLC. The form
+  values are AcroForm fields, so a flat render shows a blank form. Neither document attaches the lease,
+  which is not public.'

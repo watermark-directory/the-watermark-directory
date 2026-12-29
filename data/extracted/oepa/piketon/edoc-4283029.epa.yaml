@@ -1,0 +1,76 @@
+doc_id: edoc-4283029-bcb105ff
+source_path: data/documents/oepa/piketon/edoc-4283029.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "Understood. This Project will be described as not water dependent in the updated alternatives analysis
+  to be submitted no later than October 8, 2026."
+action:
+  confidence: medium
+  warnings:
+  - >-
+    Pages 1-5 of 7 were read. The last two pages (the rest of the wastewater and emergency services passage,
+    the mitigation comments and the signature) were not.
+  - Read from the text layer of a born-digital letter; no page was rendered.
+  - >-
+    The jobs, job-year and economic-output figures are the applicant's planning estimates for Permit Area
+    1's three buildings. The letter itself calls them planning estimates.
+  - >-
+    The letter says land purchases are being made at prices substantially above market value. It names
+    no price and no seller.
+  - The Louisiana comparison site is named Holly Ridge. Nothing here says who owns it.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: DSW401262779A2
+  action: applicant response to technical comments
+  action_date: '2026-10-06'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Karl Brutsaert
+  contact_email: null
+  contact_firm: Stantec Consulting Services Inc.
+  project_name: PORTS Technology Campus
+  site_address: null
+  affected_resource: >-
+    Little Beaver Creek (Stream 23) and the other streams and wetlands of the reduced project area
+  parcel_ids: []
+  note: >-
+    Portsmouth DevCo, LLC's response to Ohio EPA's Section 401 comments of September 22, 2026, with each
+    agency comment quoted. Seven pages. Ohio EPA's comment 5.i says the application states the project
+    is water dependent, that a project is water dependent only if it must be sited in or beside a special
+    aquatic site, and that a data center's cooling water can come from other sources; the applicant agrees
+    to describe the project as not water dependent. Comment 5.iii records that the revised preferred alternative
+    covers 547.74 acres against the 1,016.4 acres first proposed, and that the applicant has said the
+    areas now left out will not be proposed for impact as part of future development. Comment 3 records
+    that the application proposed impacts to five perennial streams including 4,158 linear feet of Little
+    Beaver Creek, a designated Warmwater Habitat stream; the December certification avoids that stream.
+    Comments 1 and 2 confirm 656 linear feet for Stream 4 and 207 linear feet for Stream 13 as waters-of-the-state
+    authorizations. The response to 5.ii compares the site with a Holly Ridge, Louisiana alternative and
+    says the project has access to seven existing high-voltage transmission lines and three new 765 kV
+    lines. The response to 5.iv says Permit Area 1 includes three data center buildings and estimates
+    approximately 675 employees across them, against 441 in the earlier application, 21,589 construction
+    job-years and approximately $290 million in annual economic output across Ohio.
+  agency_comments_dated: '2026-09-22'
+  project_area_acres:
+    revised_preferred_alternative: 547.74
+    originally_proposed: 1016.4
+    page: p. 4
+  permit_area_1:
+    buildings: 3
+    employees_estimated: 675
+    employees_in_prior_application: 441
+    construction_job_years: 21589
+    annual_economic_output_ohio_usd: 290000000
+    page: pp. 4-5

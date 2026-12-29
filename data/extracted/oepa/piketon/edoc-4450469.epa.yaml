@@ -1,0 +1,240 @@
+doc_id: edoc-4450469-afc6c9f1
+source_path: data/documents/oepa/piketon/edoc-4450469.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+image_pages_read:
+- 1
+- 2
+- 9
+- 12
+- 13
+dpi: 70
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "I have determined that a lowering of water quality in the Lower Scioto watershed (HUC 05060002) as
+  authorized by this certification is necessary."
+action:
+  confidence: high
+  warnings:
+  - >-
+    The certification covers the reduced campus footprint, not the 1,016 acres of the May application.
+    It states no acreage and no megawatt figure. It describes the project as "several data center buildings".
+  - The stream table's on-site and impacted lengths are marked "As provided by applicant".
+  - >-
+    The water-supply statement is in the Response to Comments attached to the certification. It reports
+    what the applicant stated. It is not a condition of the certification, and it states no quantity.
+  - >-
+    The action may be appealed to the Environmental Review Appeals Commission within 30 days of notice.
+    Whether an appeal was filed is not known from this document.
+  - >-
+    The Corps of Engineers permit decision is a separate action. This certification is a state action
+    only.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: DSW401262779A2
+  action: issued
+  action_date: '2026-12-18'
+  plans_received_date: null
+  expiration_date: '2033-12-18'
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Karl Brutsaert
+  contact_email: null
+  contact_firm: null
+  project_name: PORTS Technology Campus
+  site_address: Pike County / Seal Township / Beaver
+  affected_resource: >-
+    Lower Scioto watershed (HUC 05060002): Little Beaver Creek-Big Beaver Creek (HUC 05060002-13-03) and
+    Big Run-Scioto River (HUC 05060002-16-02)
+  parcel_ids: []
+  note: >-
+    Grant of a Section 401 Water Quality Certification, entered in the Director's Journal on December
+    18, 2026 and signed by Director John Logue. Ohio EPA ID 262779A2, Corps Public Notice LRH-2026-00354-SCR.
+    Twenty-four pages: the certification (pp. 1-12), a Project Boundary and Water Resources Map (p. 13),
+    a Site Plan (p. 14) and the Division's Response to Comments for both this certification and the isolated
+    wetland permit 263075W (pp. 15-24). The certification runs for the life of the Corps 404 permit or
+    seven years from its date, whichever is earlier; the expiration date recorded here is the seven-year
+    limit. Fourteen streams are in the project area; Little Beaver Creek (Stream 23) is avoided. Mitigation
+    and the executed credit agreements are due within 30 days, and no impact may occur before they are
+    provided.
+  authorized_impacts:
+    jurisdictional_streams:
+      on_site_lf: 26747
+      impacted_lf: 20089
+      perennial_lf: 3666
+      intermittent_lf: 16423
+      page: pp. 2-3, 10
+    jurisdictional_wetlands:
+      count: 6
+      acres: 0.48
+      wetland_ids:
+      - 6
+      - 7
+      - 12
+      - 13
+      - 26
+      - 27
+      page: p. 3
+    non_jurisdictional_streams:
+      impacted_lf: 863
+      streams:
+        Stream 4: 656
+        Stream 13: 207
+      authority: ORC 6111.03(J)(1)
+      page: pp. 3-4
+    open_water_ponds:
+      acres: 1
+      features:
+        Open Water 2: 0.15
+        Open Water 4: 0.42
+        Open Water 5: 0.29
+        Open Water 7: 0.14
+      page: p. 4
+    avoided:
+    - Stream 17 (776 lf)
+    - Stream 18 (78 lf)
+    - Stream 23, Little Beaver Creek (4,158 lf, Warmwater Habitat)
+    - Stream 25 (298 lf)
+  stream_table:
+  - stream: '6'
+    type: I/P
+    impact: Fill/Culvert
+    on_site_lf: 3640
+    impacted_lf: 3526
+  - stream: '8'
+    type: I
+    impact: Culvert
+    on_site_lf: 2249
+    impacted_lf: 2249
+  - stream: '9'
+    type: I
+    impact: Culvert
+    on_site_lf: 5557
+    impacted_lf: 5343
+  - stream: '10'
+    type: I
+    impact: Culvert
+    on_site_lf: 266
+    impacted_lf: 266
+  - stream: '13'
+    type: P
+    impact: Fill
+    on_site_lf: 2851
+    impacted_lf: 2851
+  - stream: '16'
+    type: I
+    impact: Fill
+    on_site_lf: 24
+    impacted_lf: 24
+  - stream: '17'
+    type: P
+    impact: None
+    on_site_lf: 776
+    impacted_lf: 0
+  - stream: '18'
+    type: P
+    impact: None
+    on_site_lf: 78
+    impacted_lf: 0
+  - stream: 23 (Little Beaver Creek)
+    type: P
+    impact: None
+    on_site_lf: 4158
+    impacted_lf: 0
+  - stream: '25'
+    type: I
+    impact: None
+    on_site_lf: 298
+    impacted_lf: 0
+  - stream: '83'
+    type: I
+    impact: Culvert
+    on_site_lf: 522
+    impacted_lf: 522
+  - stream: '85'
+    type: I
+    impact: Culvert
+    on_site_lf: 4116
+    impacted_lf: 4007
+  - stream: '86'
+    type: I
+    impact: Culvert
+    on_site_lf: 529
+    impacted_lf: 529
+  - stream: '87'
+    type: I
+    impact: Culvert
+    on_site_lf: 1683
+    impacted_lf: 772
+  mitigation:
+    wetland: >-
+      1.1 credits from Redstone Farm Mitigation Bank, Pike County, Ohio Brush-Whiteoak watershed (HUC
+      05090201), for 0.48 acres
+    stream: >-
+      44,445 credits from the Stream + Wetlands Foundation In-lieu Fee program, Lower Scioto watershed
+      (HUC 05060002), for 20,089 linear feet
+    timing: executed agreements to Ohio EPA within 30 days; no impact before then
+    page: p. 10
+  conditions_of_note:
+  - >-
+    No in-water work in perennial streams from March 15 through June 30 unless the Ohio Department of
+    Natural Resources, Division of Wildlife approves in writing (Part II.M.1, p. 9).
+  - Electronic maps of the development area to Ohio EPA within 30 days (Part II.J, p. 6).
+  - >-
+    Annual update report by December 31 each year from 2027 until construction is complete (Part III.C,
+    p. 10).
+  - Culverts over 48 inches must be bottomless or buried (Part II.L.10.b, p. 8).
+  public_process:
+    hearing: '2026-11-04'
+    comment_period_ended: '2026-11-12'
+    page: p. 15
+  water_supply_as_reported:
+    page: p. 17 (Response 4)
+    quote: >-
+      The applicant stated that the project will use treated drinking water supplied by the DOE water
+      treatment plant and delivered through a new water line.
+    source_water: The water supplied by DOE comes from the Scioto Wellfield along the Scioto River.
+    wells: >-
+      Because the project will use water provided by DOE, it does not include any onsite groundwater wells.
+    construction_water: >-
+      Water needed during construction will also be supplied through DOE-approved water supply locations.
+    withdrawal_regulator: >-
+      Response 12 (p. 23): "Water withdrawal is managed by Ohio Department of Natural Resources."
+    quantity: null
+  other_findings_in_response_to_comments:
+  - >-
+    Response 10 (p. 22): the construction stormwater general permit for the overall Roe Farms project
+    area was still under review; three smaller areas had coverage, for a laydown area south of Dutch Run
+    Road and geotechnical investigations north and south of it.
+  - >-
+    Response 13 (p. 23-24): "Currently, Ohio EPA does not have an air permit application to consider for
+    this site."
+  - >-
+    Response 9 (p. 21): other parts of the project may need separate approvals from Ohio EPA, the Corps
+    of Engineers or the Ohio Power Siting Board.

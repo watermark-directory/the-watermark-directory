@@ -1,0 +1,36 @@
+id: fast41
+title: 'FAST-41 Documents — initiation notice and timetable extension (Piketon: PORTS Technology Campus)'
+scope: extracted
+status: needs-review
+producer:
+  kind: extracted
+  source: 'The Permitting Council''s FAST-41 dashboard (permits.performance.gov), shelved under data/documents/<site>/fast41/
+    with received names. Piketon is the only site holding any: SB Energy''s initiation notice and the
+    Executive Director''s determination signed 2026-09-29, read in a browser on 2026-12-29, with hashes
+    and source URLs in data/documents/piketon/filename-map.yaml. Read by an agent (claude-fable-5-2).'
+license: U.S. Government work (public domain); the initiation notice is the sponsor's submission
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: extracted/{site}/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/{site}/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- fast-41
+- usace
+- permitting
+- data-center
+- piketon
+- pike-county
+notes: 'Issue #1282. The initiation notice is the sponsor''s own statement: 10 GW on approximately 2,700
+  acres of private land, a Corps individual permit application submitted 2026-05-27. The determination
+  grants the Corps'' request to move the final environmental assessment and the Section 10/404 decision
+  from 2026-12-23 to 2027-01-29. It names Ohio EPA''s Section 401 certification as a critical dependency
+  and records that the sponsor reduced the project''s size. The dashboard''s own milestone values are
+  recorded in data/research/piketon-instruments-2026-12-29/manifest.yaml, not vaulted.'

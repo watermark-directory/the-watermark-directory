@@ -1,0 +1,120 @@
+doc_id: edoc-4132724-d0e4579a
+source_path: data/documents/oepa/piketon/edoc-4132724.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+image_pages_read:
+- 0
+- 3
+dpi: 110
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "SBE PORTSMOUTH | Wetland Exhibit - Maximum Degradation - Overall" ... "TOTAL PROPERTY AREA ±1,316 AC"
+  ... "DISTURBED AREA ±1,011 AC" ... "TOTAL MW PROVIDED 5,500 MW"
+action:
+  confidence: high
+  warnings:
+  - >-
+    The megawatt row is the sheet's own label, 'MW provided'. The sheet does not say whether it is IT
+    load, generation or grid capacity.
+  - >-
+    The largest layout drawn on these sheets provides 5,500 MW on about 1,316 acres. The application they
+    were filed with describes a 10 GW complex. The sheets do not say where the rest is.
+  - >-
+    The three property megawatt figures sum to 5,250 (1,800 + 1,250 + 2,200), not the 5,500 the overall
+    sheet prints. The three disturbed areas sum to 1,013 acres against ±1,011 printed. Both are as printed
+    and neither sheet explains the difference.
+  - >-
+    The wetland impact rows sum to 5.00 acres (0.60 + 1.07 + 3.33) and 79,041 linear feet (19,296 + 32,316
+    + 27,429), matching the overall sheet.
+  - >-
+    ±5.00 acres of wetland impact on this set is not the 2.03 acres of the Item 5 preferred alternative
+    (edoc-4132723). The two documents were prepared by different firms on different footprints and neither
+    cross-references the other.
+  - >-
+    The 'linear feet of wetland impact' row is the scale of stream length. The Item 5 analysis prints
+    63,574 linear feet of stream impact for its preferred alternative (this file's sum). What the row
+    measures is not stated on the sheet.
+  - >-
+    The overall table and the South sheet's left panel were viewed as images at 110 dpi. The other values
+    were read from the text layer.
+  agency: Ohio EPA, Division of Surface Water (filed)
+  program: 401 WQC antidegradation exhibit
+  permit_no: DSW401262715P
+  action: application
+  action_date: null
+  plans_received_date: '2026-05-28'
+  expiration_date: null
+  applicant: SB Energy (SE DC DevCo, LLC on the state form)
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: Kimley-Horn and Associates, Inc. (project no. 161402000)
+  project_name: SBE Portsmouth (Portsmouth Energy Project)
+  site_address: Pike County, Ohio
+  affected_resource: delineated wetlands and streams on three properties around the DOE Portsmouth site
+  parcel_ids: []
+  note: >-
+    Four plan sheets titled Wetland Exhibit - Maximum Degradation: an overall sheet and one each for the
+    Northwest, North and South properties. They show the fullest build-out with its buildings, generator
+    yards, substation areas and stormwater ponds, and the wetlands and buffers it would remove. The overall
+    table prints existing impervious area as ±10 acres (0.8%), proposed impervious as ±594 acres (45%)
+    and proposed pervious as ±722 acres (55%). The South sheet prints an ±11-foot retaining wall of ±397
+    linear feet. The portal date of the set is 2026-05-28.
+  property_summaries:
+    overall:
+      property_area_ac: ±1,316
+      disturbed_area_ac: ±1,011
+      mw_provided: 5500
+      existing_impervious: ±10 AC / 0.8%
+      proposed_impervious: ±594 AC / 45%
+      proposed_pervious: ±722 AC / 55%
+      net_increase_impervious_ac: ±584
+      stormwater_area_required_ac: ±115
+      stormwater_area_provided_ac: ±125
+      wetlands_onsite_ac: ±8.28
+      wetlands_onsite_lf: ±110,769
+      wetland_impact_ac: ±5.00
+      wetland_impact_lf: ±79,041
+      pdf_page: 1
+    northwest:
+      property_area_ac: ±389
+      disturbed_area_ac: ±307
+      mw_provided: 1800
+      net_increase_impervious_ac: ±179
+      stormwater_area_required_ac: ±36
+      stormwater_area_provided_ac: ±22
+      wetlands_onsite_ac: ±1.24
+      wetlands_onsite_lf: ±29,957
+      wetland_impact_ac: ±0.60
+      wetland_impact_lf: ±19,296
+      pdf_page: 2
+    north:
+      property_area_ac: ±331
+      disturbed_area_ac: ±255
+      mw_provided: 1250
+      net_increase_impervious_ac: ±166
+      stormwater_area_required_ac: ±32
+      stormwater_area_provided_ac: ±14
+      wetlands_onsite_ac: ±1.49
+      wetlands_onsite_lf: ±39,999
+      wetland_impact_ac: ±1.07
+      wetland_impact_lf: ±32,316
+      pdf_page: 3
+    south:
+      property_area_ac: ±596
+      disturbed_area_ac: ±451
+      mw_provided: 2200
+      net_increase_impervious_ac: ±239
+      stormwater_area_required_ac: ±51
+      stormwater_area_provided_ac: ±85
+      wetlands_onsite_ac: ±5.55
+      wetlands_onsite_lf: ±40,813
+      wetland_impact_ac: ±3.33
+      wetland_impact_lf: ±27,429
+      pdf_page: 4

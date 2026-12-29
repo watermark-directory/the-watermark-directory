@@ -12,3 +12,796 @@ documents:
   fetched_at: '2026-08-21T05:48:58.442481+00:00'
   status: skipped_existing
   note: null
+# ── Ohio EPA eDocument portal pulls, 401 program, Pike County (#1282) ─────────────────────────
+# Fetched 2026-12-29 from the public eDocument portal by docid with `watermark.oepa.fetch.fetch_one`;
+# as-received bytes, named `edoc-<docid>.pdf` by the fetch module's convention. Every byte count
+# equals the portal's Content-Length. `content_verified_date` is read from the document, never from
+# the portal's date column, and is null where the document prints no full date.
+# This is a SUBSET. The sweep of PIKE x 401 WETLANDS returned 611 rows, 211 of them campus filings
+# of about 5 GB. The 20 below are the May application package, the September pre-filing requests
+# and two letters. See data/research/piketon-instruments-2026-12-29/manifest.yaml for the rest.
+- filename: edoc-4132720.pdf
+  canonical_name: >-
+    Ohio EPA Application for Section 401 Water Quality Certification, Portsmouth Energy Project,
+    SE DC DevCo, LLC, Application ID 556681545. 3 pp.
+  content_verified_date: '2026-05-28'   # electronic signature date on p.3 (text layer); form p.1 checked as a page image
+  permit_id: DSW401262715P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132720
+  edoc_docid: 4132720
+  edoc_entity: PORTSMOUTH ENERGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-05-28'
+  sha256: 24f39eb5e1098be9477ee39496f66c38665431c157d1ae8467c245f36bffbaf9
+  bytes: 220878
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:04.991850+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4132720.epa.yaml
+- filename: edoc-4132721.pdf
+  canonical_name: >-
+    U.S. Army Corps of Engineers, Huntington District, Memorandum for Record: approved
+    jurisdictional determination LRH-2026-00354-SCR, with Exhibit A delineation map. 59 pp.
+  content_verified_date: '2026-05-18'   # memorandum date on p.1 (text layer and page image)
+  permit_id: DSW401262715P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132721
+  edoc_docid: 4132721
+  edoc_entity: PORTSMOUTH ENERGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-05-28'
+  sha256: 829662a1060457ec8adc3ed810188d950bd18f8170982b358c17f924fd08a295
+  bytes: 2662536
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:07.062208+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4132721.epa.yaml
+- filename: edoc-4132722.pdf
+  canonical_name: >-
+    Kimley-Horn plan sheets, SBE Portsmouth, Wetland Exhibit - No Degradation (Overall,
+    Northwest, North, South). 4 sheets.
+  content_verified_date: null   # the sheets carry no date in their text; the portal date is 2026-05-28
+  permit_id: DSW401262715P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132722
+  edoc_docid: 4132722
+  edoc_entity: PORTSMOUTH ENERGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-05-28'
+  sha256: fa28f574940ac6678ae46d638f03e77c855ec5fd342b82f2c1bd4ad40325d0d5
+  bytes: 8482280
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:12.314848+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4132722.epa.yaml
+- filename: edoc-4132723.pdf
+  canonical_name: >-
+    Individual Section 404 Permit Application, Portsmouth Energy Project, Item 5 Alternatives
+    Analysis (the 401 antidegradation analysis), May 2026. 28 printed pp.
+  content_verified_date: null   # the running header prints 'May 2026' with no day; the state form lists the upload as dated 2026-05-27
+  permit_id: DSW401262715P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132723
+  edoc_docid: 4132723
+  edoc_entity: PORTSMOUTH ENERGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-05-28'
+  sha256: 1b306c55d5de92183bd6abb71ab0dfd2c6636e5b1658068a66cdc919ea54cd05
+  bytes: 361533
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:13.375869+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4132723.epa.yaml
+- filename: edoc-4132724.pdf
+  canonical_name: >-
+    Kimley-Horn plan sheets, SBE Portsmouth, Wetland Exhibit - Maximum Degradation (Overall,
+    Northwest, North, South). 4 sheets.
+  content_verified_date: null   # the sheets carry no date in their text; the portal date is 2026-05-28
+  permit_id: DSW401262715P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132724
+  edoc_docid: 4132724
+  edoc_entity: PORTSMOUTH ENERGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-05-28'
+  sha256: d0e4579a97820a191d8edab26c065fd12e617dd90a7e0d576d929d1003f62029
+  bytes: 38352862
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:26.503377+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4132724.epa.yaml
+- filename: edoc-4132725.pdf
+  canonical_name: >-
+    Stantec Figure 3, Maximum Degradation Alternative Map, Portsmouth Energy Project (overview
+    and three detail sheets). 4 sheets, no text layer.
+  content_verified_date: '2026-05-19'   # last review date in the title block, read from the page image of sheet 1
+  permit_id: DSW401262715P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132725
+  edoc_docid: 4132725
+  edoc_entity: PORTSMOUTH ENERGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-05-28'
+  sha256: 3d79f4ba9b0ac8c739544b05fa9241bb6704d1b179a8c89c1986590a70f09609
+  bytes: 6854992
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:28.987316+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4132725.epa.yaml
+- filename: edoc-4215863.pdf
+  canonical_name: >-
+    Ohio EPA letter to the U.S. Department of Energy, Mitigation Purchase Agreement, PORTS
+    Onsite Waste Disposal Facility, Ohio EPA ID 123926A. 2 pp.
+  content_verified_date: '2026-08-04'   # letter date on p.1 (text layer and page image)
+  permit_id: DSW401123926
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4215863
+  edoc_docid: 4215863
+  edoc_entity: DOE PORTS PLANT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-08-04'
+  sha256: 310521a730b6f2dd38eec26a2f9fccfd98014eb86a0afba699d684f74b22e64f
+  bytes: 208438
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:29.719590+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4215863.epa.yaml
+- filename: edoc-4274718.pdf
+  canonical_name: >-
+    Ohio EPA 401 form, pre-filing meeting request, Artemis Power Generation Facility, Portsmouth
+    Gas DevCo, LLC, Application ID 589170645. 3 pp.
+  content_verified_date: '2026-09-25'   # electronic submission date on p.3 (text layer)
+  permit_id: DSW401263101P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274718
+  edoc_docid: 4274718
+  edoc_entity: ARTEMIS POWER GENERATION FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: 816bfb1d0ac57322820ace09b1166d6c7efe474fae28185e886feae88b07b0f8
+  bytes: 220112
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:30.659776+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4274718.epa.yaml
+- filename: edoc-4274719.pdf
+  canonical_name: >-
+    Verdantas Project Location Map, Artemis Power Generation Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263101P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274719
+  edoc_docid: 4274719
+  edoc_entity: ARTEMIS POWER GENERATION FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: d9d8b215b5f437fbc01127bb9d9ee2b4110de97b49b6881340f025bd05a2340c
+  bytes: 760985
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:33.477042+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274720.pdf
+  canonical_name: >-
+    Verdantas Figure 6, Surface Water Delineation Map, 'Permitting Area 7, SBEnergy' (filed with
+    the Artemis request). 1 sheet.
+  content_verified_date: '2026-09-25'   # 'Edited: 9/25/2026' in the sheet's margin text (text layer)
+  permit_id: DSW401263101P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274720
+  edoc_docid: 4274720
+  edoc_entity: ARTEMIS POWER GENERATION FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: b603d7438b090300117ad7bc6af08dec1ddfcd1edf250ff8f0d591fac4306df6
+  bytes: 856619
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:35.073096+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274721.pdf
+  canonical_name: >-
+    Verdantas Figure 3, NRCS Soils Map, Artemis Power Generation Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263101P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274721
+  edoc_docid: 4274721
+  edoc_entity: ARTEMIS POWER GENERATION FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: a7d0825b4610a4eb4dc9535159b1a2e49f101d3359e616986e2f0e284f445f9f
+  bytes: 1283199
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:36.632502+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274722.pdf
+  canonical_name: >-
+    Verdantas Figure 5, NWI Map, Artemis Power Generation Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263101P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274722
+  edoc_docid: 4274722
+  edoc_entity: ARTEMIS POWER GENERATION FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: 81d88de76ebe19b5e42196592086351e8314c1bd752bf5128564f659544effb5
+  bytes: 1127317
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:39.634160+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274730.pdf
+  canonical_name: >-
+    Ohio EPA 401 form, pre-filing meeting request, Dutch Run Data Storage Facility, Portsmouth
+    DevCo, LLC, Application ID 589166945. 3 pp.
+  content_verified_date: '2026-09-25'   # electronic submission date on p.3 (text layer)
+  permit_id: DSW401263100P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274730
+  edoc_docid: 4274730
+  edoc_entity: DUTCH RUN DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: 1dbfdabe39f4efdf9f90c7b86241380e2a9cff52e032df723e3d597cd10bad1e
+  bytes: 215261
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:40.577996+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4274730.epa.yaml
+- filename: edoc-4274731.pdf
+  canonical_name: >-
+    Verdantas Project Location Map (aerial), Dutch Run Data Storage Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263100P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274731
+  edoc_docid: 4274731
+  edoc_entity: DUTCH RUN DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: a3a8c68b17360aa515c4d10ec82715eb84052c520e5b9156a9df4c9c75e9bd1b
+  bytes: 598356
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:41.737896+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274732.pdf
+  canonical_name: >-
+    Verdantas Figure 3, NRCS Soils Map, Dutch Run Data Storage Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263100P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274732
+  edoc_docid: 4274732
+  edoc_entity: DUTCH RUN DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: ec82d31f64c8ec427f5f9fb7844ab3bc02edbb3edec0aced69c8e93ca726b660
+  bytes: 1106629
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:43.264927+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274733.pdf
+  canonical_name: >-
+    Verdantas Figure 6, Surface Water Delineation Map, Dutch Run Data Storage Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263100P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274733
+  edoc_docid: 4274733
+  edoc_entity: DUTCH RUN DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: 3cac277c7a569fcf3b720ef2c7289078f782583af4d81d4342a307071e84a2f8
+  bytes: 996194
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:44.511660+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274734.pdf
+  canonical_name: >-
+    Verdantas Project Location Map (topographic), Dutch Run Data Storage Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263100P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274734
+  edoc_docid: 4274734
+  edoc_entity: DUTCH RUN DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: 1ab8cc239e2e3f61455f3100e33e11cc02dd22312ff512cbae2e8b4e003b6772
+  bytes: 637187
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:45.896685+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274735.pdf
+  canonical_name: >-
+    Verdantas Figure 4, 3DHP Map, Dutch Run Data Storage Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263100P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274735
+  edoc_docid: 4274735
+  edoc_entity: DUTCH RUN DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: c71636db62027f43545fe36ba18446dcf48cb251d881545d4c42806a329bb9df
+  bytes: 836480
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:47.400375+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4274736.pdf
+  canonical_name: >-
+    Verdantas Figure 5, NWI Map, Dutch Run Data Storage Facility. 1 sheet.
+  content_verified_date: null   # title block prints 09/2026, no day
+  permit_id: DSW401263100P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4274736
+  edoc_docid: 4274736
+  edoc_entity: DUTCH RUN DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-25'
+  sha256: 5c5cfd5ee25c4658da29bc29ff007497c26cd3d6271f080d06fc2d42a8a5eab6
+  bytes: 999316
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:48.630725+00:00'
+  status: downloaded
+  extraction: null   # a map sheet; described in its request's extraction, not extracted itself
+- filename: edoc-4360142.pdf
+  canonical_name: >-
+    Verdantas letter to the Ohio Department of Natural Resources, Environmental Review Request,
+    Dutch Run Data Storage Facility, with three figures. 4 pp.
+  content_verified_date: '2026-09-29'   # letter date on p.1 (text layer and page image)
+  permit_id: DSW401263162A
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4360142
+  edoc_docid: 4360142
+  edoc_entity: DUTCH RUN TECHNOLOGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-29'
+  sha256: f68fd65d381c7b559ab4237a1b43d2085e6f26a7a56ed7c0ee224d4f4986c2f8
+  bytes: 1284712
+  content_type: application/pdf
+  fetched_at: '2026-12-29T16:59:50.471403+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4360142.epa.yaml
+# ── Second pull, the same day: the later filings on the same permit ids (#1282) ───────────────
+# The first sweep's working subset stopped at September. The portal rows from October 1 on were
+# sized and the distinct small ones fetched. Twenty-three files follow. They include the Director's
+# two final actions of December 18, 2026. Where the portal serves the same bytes under more than
+# one docid, ONE copy is held and the others are listed in `also_served_as`: each was fetched and
+# hashed, and its sha256 equals the held file's. `extraction: null` carries its reason.
+- filename: edoc-4279568.pdf
+  canonical_name: >-
+    Ohio EPA letter to Portsmouth DevCo, LLC, Level Two Isolated Wetlands Permit application
+    comments, PORTS Technology Campus, Ohio EPA ID 263075W. 3 pp.
+  content_verified_date: '2026-10-02'   # letter date on p.1 (text layer)
+  permit_id: DSW401263075W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4279568
+  edoc_docid: 4279568
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-02'
+  sha256: 392847ead08bc1c8f3e186d38e5aadfbb8f93082b4a340f95caf5edcc5dfb7a5
+  bytes: 370657
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:11.800025+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4279568.epa.yaml
+- filename: edoc-4283029.pdf
+  canonical_name: >-
+    Portsmouth DevCo, LLC response to Ohio EPA's Section 401 application comments of September 22,
+    2026, PORTS Technology Campus, Ohio EPA ID 262779A2. 7 pp.
+  content_verified_date: '2026-10-06'   # letter date on p.1 (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4283029
+  edoc_docid: 4283029
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-06'
+  sha256: bcb105ffd4f69adc10dd4f18aafe272e5eb3bbd67afa6440c65bcd168efc7d77
+  bytes: 353248
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:39.374290+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4283029.epa.yaml
+- filename: edoc-4285179.pdf
+  canonical_name: >-
+    Item 5 Alternatives Analysis, Individual Section 404 Permit Application, PORTS Technology
+    Campus, revised October 2026 (Stantec). 24 pp.
+  content_verified_date: null   # the document prints only "October 2026"; the portal lists it under 10/8/2026
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4285179
+  edoc_docid: 4285179
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-08'
+  also_served_as:
+    - {edoc_docid: 4287478, permit_id: DSW401263075W, sha256_equal: true}
+  sha256: 4d2616371d305a763093847bbaa9bd319fb7d5706a1bead929a83fe95f25ce44
+  bytes: 351785
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:40.066669+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4285179.epa.yaml
+- filename: edoc-4285180.pdf
+  canonical_name: >-
+    Stantec Figure 2, Preferred Alternative Map, PORTS Technology Campus, eight sheets. 8 pp.
+  content_verified_date: '2026-10-08'   # "Prepared by BS on 2026-10-08" in the title block (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4285180
+  edoc_docid: 4285180
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-08'
+  also_served_as:
+    - {edoc_docid: 4287487, permit_id: DSW401263075W, sha256_equal: true}
+  sha256: 747ca433ae51b55bb856bb2e397eb1bab152198ad1c742594071f987bb046bd8
+  bytes: 8194498
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:44.136713+00:00'
+  status: downloaded
+  extraction: null   # a map set; not extracted
+- filename: edoc-4285181.pdf
+  canonical_name: >-
+    Stream and wetland impact table, PORTS Technology Campus, one sheet. 1 pp.
+  content_verified_date: null   # the sheet prints no date; the portal lists it under 10/8/2026
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4285181
+  edoc_docid: 4285181
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-08'
+  also_served_as:
+    - {edoc_docid: 4287485, permit_id: DSW401263075W, sha256_equal: true}
+  sha256: 96b86d34d7ed1eab9f84408fad25293d9b118a3657ab0018dd40fae6db01750c
+  bytes: 2287902
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:46.204223+00:00'
+  status: downloaded
+  extraction: null   # a one-sheet table; not extracted. Its Stream 4 and Stream 13 lengths are the ones the October 6 response confirms
+- filename: edoc-4286265.pdf
+  canonical_name: >-
+    Portsmouth DevCo, LLC response to Ohio EPA's Level Two Isolated Wetlands Permit application
+    comments of October 2, 2026, Ohio EPA ID 263075W. 2 pp.
+  content_verified_date: '2026-10-12'   # letter date on p.1 (text layer)
+  permit_id: DSW401263075W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4286265
+  edoc_docid: 4286265
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-12'
+  also_served_as:
+    - {edoc_docid: 4286266, permit_id: DSW401263075W, sha256_equal: true}
+    - {edoc_docid: 4286267, permit_id: DSW401263075W, sha256_equal: true}
+    - {edoc_docid: 4287468, permit_id: DSW401263075W, sha256_equal: true}
+    - {edoc_docid: 4287475, permit_id: DSW401263075W, sha256_equal: true}
+  sha256: a36a92a93ad23ca917ebca3579025c9ea376522feed31274d5bb0d046f852bf9
+  bytes: 311152
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:12.507122+00:00'
+  status: downloaded
+  extraction: null   # read on screen, not extracted; it points to a stormwater plan in a mass grading set that is not held
+- filename: edoc-4287524.pdf
+  canonical_name: >-
+    Master Site Plan Exhibit, sheet C01-00, Portsmouth, Dutch Run Rd., Piketon (project 26126.0000).
+    1 pp.
+  content_verified_date: '2026-10-09'   # sheet date in the title block (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4287524
+  edoc_docid: 4287524
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-13'
+  sha256: 97a658d0d0359aa8a0304facfa7216f5b46d7fa415696042a1c15fc3607a4e32
+  bytes: 2780046
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:48.149041+00:00'
+  status: downloaded
+  extraction: null   # a plan sheet; not extracted. Its text layer labels a "450MW IT DC"
+- filename: edoc-4287525.pdf
+  canonical_name: >-
+    Master Grading Plan Exhibit, sheet C01-01, Portsmouth, Dutch Run Rd., Piketon (project
+    26126.0000). 1 pp.
+  content_verified_date: '2026-10-09'   # sheet date in the title block (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4287525
+  edoc_docid: 4287525
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-13'
+  sha256: 00696d01f419fabce6e54c0162b23ce97da60e6c9d39325ecf0edefc249b7477
+  bytes: 3607454
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:51.071127+00:00'
+  status: downloaded
+  extraction: null   # a plan sheet; not extracted
+- filename: edoc-4287526.pdf
+  canonical_name: >-
+    Conceptual Stream Rerouting Exhibit, sheet C01-02, Portsmouth, Dutch Run Rd., Piketon (project
+    26126.0000). 1 pp.
+  content_verified_date: '2026-10-09'   # sheet date in the title block (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4287526
+  edoc_docid: 4287526
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-13'
+  sha256: d5943c87ca645460a1e09638ff1ea190ce27f57d785430345299d5f776a9b6fb
+  bytes: 3763213
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:53.602894+00:00'
+  status: downloaded
+  extraction: null   # a plan sheet; not extracted
+- filename: edoc-4287529.pdf
+  canonical_name: >-
+    PORTS Technology Campus Proposed Stream and Wetland Mitigation Plan, prepared for SE DC DevCo,
+    LLC by Stantec, October 2026. 156 pp.
+  content_verified_date: null   # the document prints only "October 2026"; the portal lists it under 10/13/2026
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4287529
+  edoc_docid: 4287529
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-13'
+  sha256: cc863045721243717360c91229522889c2ccb84a1911786f367a86b7407d2d34
+  bytes: 7206061
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:57.685963+00:00'
+  status: downloaded
+  extraction: null   # not read beyond its opening pages; not extracted
+- filename: edoc-4297633.pdf
+  canonical_name: >-
+    Stream + Wetlands Foundation In-Lieu Fee Credit Purchase Agreement form, applicant Portsmouth
+    DevCo, LLC, LRH-2026-00354 / 262779A2. 5 pp.
+  content_verified_date: null   # no date read; the form labels are in a font the text layer does not decode
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4297633
+  edoc_docid: 4297633
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-26'
+  sha256: c224520ba306c45c5bbe1c3205632777c25330abd4da7f141cd0bb950dc3d1d3
+  bytes: 551161
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:58.420462+00:00'
+  status: downloaded
+  extraction: null   # not read; the form's labels need a page-image read
+- filename: edoc-4363923.pdf
+  canonical_name: >-
+    Ohio EPA letter to Portsmouth DevCo, LLC, Section 401 Water Quality Certification application
+    comments, PORTS Technology Campus, Ohio EPA ID 262779A2. 3 pp.
+  content_verified_date: '2026-11-20'   # letter date on p.1 (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4363923
+  edoc_docid: 4363923
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-11-20'
+  sha256: bf0c50c594323fa6f285a454c9593c4fa1a191204d6903c9905b740990b49c76
+  bytes: 345499
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:23:59.932609+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4363923.epa.yaml
+- filename: edoc-4363933.pdf
+  canonical_name: >-
+    Ohio EPA letter to Portsmouth DevCo, LLC, Level Two Isolated Wetlands Permit application
+    comments, PORTS Technology Campus, Ohio EPA ID 263075W. 3 pp.
+  content_verified_date: '2026-11-20'   # letter date on p.1 (text layer)
+  permit_id: DSW401263075W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4363933
+  edoc_docid: 4363933
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-11-20'
+  sha256: 6f94e493d5793928ca0dd2538cc164dd3d3ae4329b29aeacb29d3ac028e7f3c1
+  bytes: 354154
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:30.799881+00:00'
+  status: downloaded
+  extraction: null   # the same technical comments as edoc-4363923 under the isolated wetland permit id; not extracted
+- filename: edoc-4368521.pdf
+  canonical_name: >-
+    Portsmouth DevCo, LLC response to Ohio EPA's comments of November 20, 2026, under the isolated
+    wetland permit heading. 2 pp.
+  content_verified_date: '2026-11-23'   # letter date on p.1 (text layer)
+  permit_id: DSW401263075W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4368521
+  edoc_docid: 4368521
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-11-23'
+  sha256: 22c2c3500b05b3780f04efc980f6a686330586a29e7bb605b5d48daf66c2a83a
+  bytes: 257705
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:32.339457+00:00'
+  status: downloaded
+  extraction: null   # the same answers as edoc-4368522; not extracted
+- filename: edoc-4368522.pdf
+  canonical_name: >-
+    Portsmouth DevCo, LLC response to Ohio EPA's Section 401 application comments of November 20,
+    2026, PORTS Technology Campus, Ohio EPA ID 262779A2. 2 pp.
+  content_verified_date: '2026-11-23'   # letter date on p.1 (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4368522
+  edoc_docid: 4368522
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-11-23'
+  sha256: ea20c7124f8f73500795a893e1a11e0d92fbef8985cb97703744cf0e2bd06463
+  bytes: 257798
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:01.201986+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4368522.epa.yaml
+- filename: edoc-4372815.pdf
+  canonical_name: >-
+    Stantec letter to SB Energy, Summary of Soil Assessment Activities, Portsmouth Energy Project,
+    Pike County. Marked "Confidential Business Information". 18 pp.
+  content_verified_date: '2026-04-10'   # letter date on p.1 (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4372815
+  edoc_docid: 4372815
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-11-24'
+  also_served_as:
+    - {edoc_docid: 4372816, permit_id: DSW401262779A2, sha256_equal: true}
+    - {edoc_docid: 4372824, permit_id: DSW401263075W, sha256_equal: true}
+  sha256: c4d33293de611bb49bb72789032403876d7ead561b43a025e5ae86b2ecfa390f
+  bytes: 3337250
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:03.578393+00:00'
+  status: downloaded
+  extraction: null   # only the first page was read; not extracted
+- filename: edoc-4372819.pdf
+  canonical_name: >-
+    Soil Sample Characterization Final Report, SB Energy Piketon, OH Site, presented to Portsmouth
+    DevCo, LLC / SB Energy. Marked "Confidential Business Information". 59 pp.
+  content_verified_date: '2026-08-16'   # report date on p.1 (text layer)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4372819
+  edoc_docid: 4372819
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-11-24'
+  also_served_as:
+    - {edoc_docid: 4372828, permit_id: DSW401263075W, sha256_equal: true}
+  sha256: ed416a3e17c9c850968f1ca26ed2f9ea21ebf8bc3283f9abd0fdf7f6bd058b8c
+  bytes: 2195242
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:08.658565+00:00'
+  status: downloaded
+  extraction: null   # only the title page was read; not extracted
+- filename: edoc-4450469.pdf
+  canonical_name: >-
+    Ohio EPA Director's Grant of a Section 401 Water Quality Certification, PORTS Technology Campus,
+    Ohio EPA ID 262779A2, with maps and Response to Comments. 24 pp.
+  content_verified_date: '2026-12-18'   # Director's Journal stamp and letter date on p.1 (text layer; pp. 2-3 checked as page images)
+  permit_id: DSW401262779A2
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4450469
+  edoc_docid: 4450469
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-12-18'
+  sha256: afc6c9f14cf94da3b148f4180c3e97b5c6c61a920397e0a8ba387fde91e83e0b
+  bytes: 1779298
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:10.205167+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4450469.epa.yaml
+- filename: edoc-4450514.pdf
+  canonical_name: >-
+    Ohio EPA Director's Grant of a Level Two Isolated Wetland Permit, PORTS Technology Campus, Ohio
+    EPA ID 263075W, with maps and Response to Comments. 22 pp.
+  content_verified_date: '2026-12-18'   # Director's Journal stamp and letter date on p.1 (text layer)
+  permit_id: DSW401263075W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4450514
+  edoc_docid: 4450514
+  edoc_entity: PORTS TECHNOLOGY CAMPUS
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-12-18'
+  sha256: 668c90881c2ca2c45905a6b0a28945dd83b9b2aa691c9bf7eadc2980af345ade
+  bytes: 1776813
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:36.994576+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4450514.epa.yaml
+- filename: edoc-4410943.pdf
+  canonical_name: >-
+    Ohio EPA letter to Portsmouth Gas DevCo, LLC, Section 401 application comments, Artemis Power
+    Generation Facility, Ohio EPA ID 263101A1, with ORAM forms. 17 pp.
+  content_verified_date: '2026-12-07'   # letter date on p.1 (text layer)
+  permit_id: DSW401263101A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4410943
+  edoc_docid: 4410943
+  edoc_entity: ARTEMIS POWER GENERATION FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-12-07'
+  sha256: 0991b3d2df3eacdd2a0c6d989515b5878da16238ba29ef886e7a7a8dd0f7af23
+  bytes: 990795
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:38.077943+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4410943.epa.yaml
+- filename: edoc-4421665.pdf
+  canonical_name: >-
+    Ohio EPA letter to Portsmouth DevCo, LLC, Section 401 application comments, Dutch Run Technology
+    Project, Ohio EPA ID 263162A. 4 pp.
+  content_verified_date: '2026-12-10'   # letter date on p.1 (text layer)
+  permit_id: DSW401263162A
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4421665
+  edoc_docid: 4421665
+  edoc_entity: DUTCH RUN TECHNOLOGY PROJECT
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-12-10'
+  sha256: 71835eccb52d87e1df81177c4e9ca8dc2338d5e5e919763a9af01aade0fb2b13
+  bytes: 383894
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:39.724634+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4421665.epa.yaml
+- filename: edoc-4424102.pdf
+  canonical_name: >-
+    Ohio EPA letter to Portsmouth DevCo, LLC, Section 401 application comments, Bobo Technology
+    Project, Ohio EPA ID 263102A1. 5 pp.
+  content_verified_date: '2026-12-11'   # letter date on p.1 (text layer)
+  permit_id: DSW401263102A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4424102
+  edoc_docid: 4424102
+  edoc_entity: BOBO DATA STORAGE FACILITY
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-12-11'
+  sha256: d7f3bea00db5934fb8d1dd6aa1cec5150852b18df0974c5872d063b9b222efa5
+  bytes: 310010
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:38.745632+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4424102.epa.yaml
+- filename: edoc-4449411.pdf
+  canonical_name: >-
+    Ohio EPA letter to American Electric Power, authorization under the Isolated Wetland General
+    Permit (Level One), Baku 765 kV Station, Ohio EPA ID 263199W. 6 pp.
+  content_verified_date: '2026-12-18'   # letter date on p.1 (text layer)
+  permit_id: DSW401263199W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4449411
+  edoc_docid: 4449411
+  edoc_entity: BAKU 765 KV STATION
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-12-18'
+  sha256: d13ad59a32b37c05dd65d78a24fc0a052d23a3e53c1ceb0762efc82ffa278cf8
+  bytes: 1508789
+  content_type: application/pdf
+  fetched_at: '2026-12-29T17:24:41.170350+00:00'
+  status: downloaded
+  extraction: extracted/oepa/piketon/edoc-4449411.epa.yaml

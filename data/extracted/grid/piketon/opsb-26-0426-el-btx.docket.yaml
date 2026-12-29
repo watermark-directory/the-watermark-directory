@@ -1,0 +1,239 @@
+# Docket record — OPSB Case No. 26-0426-EL-BTX, AEP Ohio Transmission Company's Baku-Gavin 765 kV
+# Transmission Line Project, with the two station cases the index shows beside it: 26-0866-EL-BLN
+# (Monza 345 kV Station) and 26-0867-EL-BLN (Baku 765 kV Station).
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + page)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such
+#   [open]      = not established by any captured source — do NOT assert
+#
+# WHAT THIS IS — AND IS NOT. This is each case's filing index as the PUCO Docketing Information
+# System (DIS) publishes it: date, page count, DIS DocID and DIS's own one-line summary. It is
+# [verified] for what DIS lists: that a filing with that summary, date and page count exists, and
+# for the words of DIS's summaries. NO FILED DOCUMENT IN THESE THREE CASES IS HELD. The PDFs sit
+# behind a reCAPTCHA and are a hand download. Nothing here states a cost, a route or a condition.
+meta:
+  subject: >-
+    OPSB certificate case for the Baku-Gavin 765 kV transmission line, the line the PORTS campus
+    filings and the County's fact sheet describe as part of a $4.2 billion transmission program,
+    and the two AEP station cases beside it
+  kind: opsb-siting-docket
+  captured_for: issue 1282 (piketon register, instrument 8, "OPSB 26-0426-EL-BTX application and cost basis")
+  read_at: '2026-12-29'
+  method: >-
+    The DIS "View All" filing index for each case, fetched over plain HTTP on 2026-12-29 and parsed
+    from the saved pages. Summaries are DIS's text with the trailing "electronically filed by …"
+    split into `filed_by`. Each case description is the header's own text. Party lists were not read.
+  sources:
+    primary:
+      - url: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-0426-EL-BTX
+        what: DIS filing index (77 filings as of 2026-12-29)
+      - url: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-0866-EL-BLN
+        what: DIS filing index (42 filings as of 2026-12-29)
+      - url: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-0867-EL-BLN
+        what: DIS filing index (11 filings as of 2026-12-29)
+
+case:
+  tag: '[verified]'
+  case_number: 26-0426-EL-BTX
+  case_description: 'AEP Ohio TransCo: Baku - Gavin 765 kV Transmission Line Project'
+  applicant: AEP Ohio Transmission Company, Inc.
+  first_filing: '2026-04-14'   # pre-application notification letter
+  application_filed: '2026-07-24'   # in 27 parts
+
+# --- The outcome, from DIS's summary of the Opinion & Order ---------------------------------------
+decision:
+  tag: '[verified]'
+  source: Opinion & Order filed 2026-12-17, DocID af7ee5fe-95f4-4623-b114-4b1d835863c2, 54 pp. (DIS summary; the order itself is not held)
+  dis_summary: 'Opinion & Order ordering that the Ohio Power Siting Board approves the stipulation and recommendation filed by the parties and issues a certificate of environmental compatibility and public need to AEP Ohio Transmission Company, Inc. for the construction, operation, and maintenance of the new Baku-Gavin 765 kilovolt transmission line project along the preferred route, subject to the conditions set forth in this Opinion and Order'
+  outcome: stipulation approved; certificate of environmental compatibility and public need issued, along the preferred route
+  stipulation: {filed: '2026-11-03', pages: 12, doc_id: ee83caed-769b-41d6-ae89-d3f272009672, parties: Applicant and Staff of the Ohio Power Siting Board}
+  staff_report: {filed: '2026-10-22', pages: 73, doc_id: 79b331b6-b663-4c03-aced-78af96f503f7}
+  note: >-
+    The conditions of the certificate and what the preferred route is are [open] until the order
+    is read. The index shows no filing after the order as of 2026-12-29, so no application for
+    rehearing had been filed by then.
+
+# --- The cost basis is sealed ---------------------------------------------------------------------
+cost_basis:
+  tag: '[verified]'
+  finding: >-
+    The application's project cost information is Part I of XXVII, Section 6. The applicant moved
+    for a protective order over that section the day it filed, and filed the unredacted
+    application as a confidential document. The public version of Part I is in the index. Whether
+    the public version prints any cost figure is [open] until it is read. No ruling on the motion
+    was looked for in the index.
+  items:
+    - {what: 'Motion for Protective Order Regarding Application, Part I of XXVII, Section 6 (Project Cost Information)', filed: '2026-07-24', pages: 11, doc_id: 5ce92958-6d58-40d6-9c14-8981acbaa101}
+    - {what: 'Application Part I of XXVII (Public Version)', filed: '2026-07-24', pages: 143, doc_id: 7c765377-8be3-408f-bbfc-08984aab2750}
+    - {what: 'Confidential Application (Unredacted), subject to the motion', filed: '2026-07-27', sealed_pages: 143, doc_id: 671a8aa2-4f9b-4f68-a6aa-deca0a45a16b}
+
+# --- The two station cases ------------------------------------------------------------------------
+station_cases:
+  tag: '[verified]'
+  monza_345kv_station:
+    case_number: 26-0866-EL-BLN
+    case_description: 'AEP Transmission Company: Monza 345 kV Station'
+    filings_indexed: 42
+    status: >-
+      Consideration of the application was suspended by an ALJ entry of 2026-12-02, on the
+      homeowners' motion. An ALJ entry of 2026-12-08 directed the applicant to file the required
+      sound study and set 2026-12-30 for comments on it. The applicant filed the study on
+      2026-12-21. Staff's report is dated 2026-11-25.
+  baku_765kv_station:
+    case_number: 26-0867-EL-BLN
+    case_description: 'AEP Ohio Transmission Company: Baku 765 kV Station'
+    filings_indexed: 11
+    status: >-
+      Letter of Notification filed 2026-08-27 (302 pp.). Staff's report is dated 2026-11-18. Bryan
+      K. Sewell filed an application for rehearing and a motion for leave on 2026-12-28. The index
+      shows no entry or order approving the letter of notification; what the rehearing application
+      seeks rehearing of is [open].
+
+# --- What to capture first (hand download from DIS; each sits behind a reCAPTCHA) -----------------
+capture_priority:
+  - {doc_id: af7ee5fe-95f4-4623-b114-4b1d835863c2, what: Opinion & Order 2026-12-17, pages: 54, why: the certificate and its conditions}
+  - {doc_id: ee83caed-769b-41d6-ae89-d3f272009672, what: Joint Stipulation and Recommendation, pages: 12, why: the conditions the Board approved}
+  - {doc_id: 79b331b6-b663-4c03-aced-78af96f503f7, what: Staff Report of Investigation, pages: 73, why: need, route and cost discussion as Staff states them}
+  - {doc_id: 7c765377-8be3-408f-bbfc-08984aab2750, what: 'Application Part I of XXVII (Public Version)', pages: 143, why: 'the narrative, and whether Section 6 prints any cost'}
+  - {doc_id: 5ce92958-6d58-40d6-9c14-8981acbaa101, what: Motion for Protective Order on Section 6, pages: 11, why: what the applicant says is confidential and why}
+
+# --- The full filing index of 26-0426-EL-BTX, newest first, as DIS lists it ------------------------
+filings:
+  - {date: '2026-12-17', pages: 2, doc_id: a762bdc7-56b6-48ec-8181-8af8e4417cec, summary: 'Service Notice'}
+  - {date: '2026-12-17', pages: 54, doc_id: af7ee5fe-95f4-4623-b114-4b1d835863c2, summary: 'Opinion & Order ordering that the Ohio Power Siting Board approves the stipulation and recommendation filed by the parties and issues a certificate of environmental compatibility and public need to AEP Ohio Transmission Company, Inc. for the construction, operation, and maintenance of the new Baku-Gavin 765 kilovolt transmission line project along the preferred route, subject to the conditions set forth in this Opinion and Order', filed_by: 'Ms. Donielle M. Hunter for Ohio Power Siting Board'}
+  - {date: '2026-11-17', pages: 36, doc_id: c2d5a782-bb9a-43a8-9ae2-5fe77a71f69d, summary: 'Transcript for hearing held November 5, 2026, at the Public Utilities Commission of Ohio, 180 East Broad Street, 11th Floor, Columbus OH 43215 before Administrative Law Judge Matthew Sandor', filed_by: 'Ms. Donielle M. Hunter for Veritext Legal Solutions'}
+  - {date: '2026-11-06', pages: 91, doc_id: 64720002-a938-48a6-9dbf-650b82ad06fb, summary: 'Transcript of Local Public Hearing held on October 27, 2026, 6:02 p.m. at Jackson Middle School, 21 Tropic St., Jackson, OH 45640 before Administrative Law Judge honorable Matthew Sandor', filed_by: 'Jessica Grant for Veritext Legal Solutions'}
+  - {date: '2026-11-03', pages: 17, doc_id: 26063aff-79fc-41de-bb77-baa3df7702d0, summary: 'Supplemental Testimony of Kevin Stotts in Support of the Joint Stipulation and Recommendation of Applicant and Staff of the Ohio Power Siting Board', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-03', pages: 12, doc_id: ee83caed-769b-41d6-ae89-d3f272009672, summary: 'Joint Stipulation and Recommendation of Applicant and Staff of the Ohio Power Siting Board', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-30', pages: 10, doc_id: b5cd7dbb-ddc5-4853-a430-7e1d1f460efd, summary: 'Pre-Filed Testimony of Kevin Stotts', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-30', pages: 6, doc_id: d26e1e92-1f5c-4b65-9889-21c8768efd98, summary: 'Pre-Filed Testimony of Kamran Ali', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-30', pages: 6, doc_id: 8bcbf809-a1da-4c2b-b94e-d477c503fa4b, summary: 'Pre-filed Testimony of Richard Gonzales on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Siting Department, was', filed_by: 'Mrs. Kimberly M. Naeder for the Ohio Power Siting Board (OPSB)'}
+  - {date: '2026-10-30', pages: 9, doc_id: 8cc22f48-444f-4716-ab73-3b0cc579a321, summary: 'Pre-filed Testimony of Andrew Conway on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Siting Department, was', filed_by: 'Mrs. Kimberly M. Naeder for the Ohio Power Siting Board (OPSB)'}
+  - {date: '2026-10-30', pages: 5, doc_id: 94e638ed-3321-4403-ab1b-656368fc6703, summary: 'Prefiled Testimony of Matthew L. Butler on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Siting Department, was', filed_by: 'Mrs. Kimberly M. Naeder for the Ohio Power Siting Board (OPSB)'}
+  - {date: '2026-10-30', pages: 8, doc_id: 6057ae15-05a5-453f-8544-7401a2447481, summary: 'Pre-filed Testimony of Allison Renick on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Siting Department', filed_by: 'Mrs. Kimberly M. Naeder for the Ohio Power Siting Board (OPSB)'}
+  - {date: '2026-10-30', pages: 7, doc_id: 4809a025-f469-4f54-9dba-901d45b4ea54, summary: 'Pre-filed Testimony of Thomas J. Crawford, PhD, PE, on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Siting Department', filed_by: 'Mrs. Kimberly M. Naeder for the Ohio Power Siting Board (OPSB)'}
+  - {date: '2026-10-30', pages: 5, doc_id: 084be7f1-2527-44f3-a3e6-1ed20907d651, summary: 'Pre-filed Testimony of Justine Patmon on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Siting Department', filed_by: 'Mrs. Kimberly M. Naeder for the Ohio Power Siting Board (OPSB)'}
+  - {date: '2026-10-30', pages: 5, doc_id: 7f6a85a4-772a-4e8d-b193-84446ab265ff, summary: 'Prefiled Testimony of Jess Stottsberry on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Siting Department', filed_by: 'Mrs. Kimberly M. Naeder for the Ohio Power Siting Board (OPSB)'}
+  - {date: '2026-10-29', pages: 5, doc_id: 10ee4a02-d8c9-4bb6-913f-76343f943da5, summary: 'Notice Proof of Compliance', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-22', pages: 2, doc_id: 3d26965c-35a4-4a2a-b05e-87314bb23574, summary: 'Service Notice'}
+  - {date: '2026-10-22', pages: 73, doc_id: 79b331b6-b663-4c03-aced-78af96f503f7, summary: 'Staff Report of Investigation', filed_by: 'Ms. Allison Renick for Staff of OPSB'}
+  - {date: '2026-10-21', pages: 2, doc_id: b80b0a58-acd8-4224-a46d-fda675b52a0c, summary: 'Service Notice'}
+  - {date: '2026-10-21', pages: 4, doc_id: cd3ceb22-bb24-4b4d-901a-188847608065, summary: 'Administrative Law Judge Entry Ordering that Ms. Turpen''s petition for leave to intervene be granted', filed_by: 'Jessica Grant for Matthew J. Sandor, Administrative Law Judge, Ohio Power Siting Board'}
+  - {date: '2026-10-19', pages: 15, doc_id: be1b522e-0142-4814-9bb9-8007604e8c0f, summary: 'Notice Proof of Correspondence ~ 2nd notices of town hall meetings', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-16', pages: 3, doc_id: a6e9e07d-127b-41d2-a37e-8b45d2dfe478, summary: 'Notice of Payment Remanded', filed_by: 'Jared M, Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-16', pages: 68, doc_id: f129d0b6-08b8-4827-bcdb-162948df5138, summary: 'Response to Staff''s Data Request Set 2', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-14', pages: 68, doc_id: 8706ca1d-1525-40d9-b294-9ee3c63645c3, summary: 'Response to Staff''s Second Set', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-05', pages: 141, doc_id: c1cdd91f-30a9-4591-b3de-eac2a1844580, summary: 'Notice of Proof of Compliance, location updates', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-01', pages: 135, doc_id: f20f3c96-62ca-4287-9a55-10e13982644d, summary: 'Exhibit - Modifications to Proposed Route Part 5 of 5', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-01', pages: 32, doc_id: 2e154a8e-0ca2-4290-b672-d0adfbcb1561, summary: 'Exhibit - Modifications to Proposed Route Part 4 of 5', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-01', pages: 47, doc_id: ec09de48-aea0-4775-a756-b3527094de78, summary: 'Exhibit - Modifications to Proposed Route Part 3 of 5', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-01', pages: 12, doc_id: eb3b5604-1af9-4b6c-84eb-89dc5cd6e7e1, summary: 'Exhibit - Modifications to Proposed Route Part 2 of 5', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-01', pages: 26, doc_id: ed2017a8-089d-4179-a2a7-bb29d2a9fc2f, summary: 'Exhibit - Modifications to Proposed Route Part 1 of 5', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-01', pages: 3, doc_id: f5900a06-1b04-4ad8-a4a9-add0985b9dc3, summary: 'Correspondence regarding Modifications to Proposed Route', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-09-30', pages: 7, doc_id: 11f11780-5a1d-4a76-bf33-b48a4874f199, summary: 'Petition for Leave to Intervene of Becky Lynn Trusty Turpen and Memorandum in Support filed by Erica Goldman on behalf of Rudolph Legal Ltd'}
+  - {date: '2026-09-28', pages: 7, doc_id: 20781d42-ba21-4028-a65f-94a873dd0e21, summary: 'Petition for Leave to Intervene and Memorandum in Support of Becky Lynn Trusty Turpen', filed_by: 'Wesley Gilliland for Trusty Turpen, Becky Lynn'}
+  - {date: '2026-09-16', pages: 2, doc_id: 91e01ff3-bc71-465c-a58d-e1c79ff52802, summary: 'Service Notice'}
+  - {date: '2026-09-16', pages: 5, doc_id: 97dfbfee-6260-46e4-bb0c-f51cc7c3d95b, summary: 'Administrative Law Judge Entry ordering that the ALJ finds that the local public hearing should no longer be held at the high school and, instead, should be held at the Jackson Middle School Auditorium, 21 Tropic Street, Jackson, Ohio 45640, on October 27, 2026, at 6:00 p.m., which remains the original date and time. This directive amends no other procedural dates, deadlines, or locations contained in the August 31, 2026 Entry', filed_by: 'Ms. Donielle M. Hunter for Matthew J. Sandor, Administrative Law Judge, Ohio Power Siting Board'}
+  - {date: '2026-09-02', pages: 16, doc_id: 9e39648c-0bab-4f0d-a466-3a5f6046156e, summary: 'Response to Ohio Power Siting Board Staff''s Data Request First Set', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-08-31', pages: 1, doc_id: fea07fa2-b778-4489-8ad6-86e518379cb9, summary: 'Case Action Form changing the date of the public hearing, in the summary, from October 28 to October 27, 2026', filed_by: 'Debbie Ryan'}
+  - {date: '2026-08-31', pages: 2, doc_id: 978bf16f-eb9b-4154-9497-5388ae5e545d, summary: 'Service Notice'}
+  - {date: '2026-08-31', pages: 9, doc_id: b04bf0c1-2f2e-4f0f-bf59-abfe6a63bf01, summary: 'Administrative Law Judge Entry ordering that a local public hearing be held on October 27, 2026, at 6:00 p.m., at Jackson High School’s Auditorium, located at 500 Vaughn Street in Jackson, OH 45640 and the adjudicatory hearing commence on November 5, 2026, at 10:00 a.m., Hearing Room 11-C, at the offices of the Public Utilities Commission of Ohio, 180 East Broad Street, Columbus, Ohio 43215. The following procedural schedule shall be observed: Staff shall file its report of investigation on or before October 22, 2026; all expert and factual testimony to be offered by Applicant, intervenors, and Staff shall be filed by October 30, 2026; and any stipulation entered into by the parties shall be filed by no later than November 3, 2026, along with the associated testimony supporting the stipulation,', filed_by: 'Debbie Ryan for Matthew J. Sandor, Administrative Law Judge, Ohio Power Siting Board'}
+  - {date: '2026-08-28', pages: 3, doc_id: d10ae1c5-137d-40a1-a1a5-3a90244a6643, summary: 'Correspondence regarding Application Completeness', filed_by: 'Mr. Grant T. Zeto for Staff of the Ohio Power Siting Board'}
+  - {date: '2026-08-05', pages: 3, doc_id: 7286e62e-9ad1-4981-99ee-00eb716797df, summary: 'Notice of Withdrawal of Counsel', filed_by: 'Gary M. Bridgens for Bridgens, Gary M'}
+  - {date: '2026-07-27', pages: 2, doc_id: 671a8aa2-4f9b-4f68-a6aa-deca0a45a16b, summary: 'Confidential Document Target: Confidential Application (Unredacted) - Subject to Motion for Protective Order', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc. (143 pages)'}
+  - {date: '2026-07-24', pages: 75, doc_id: 3dec7fc7-383a-44e6-a506-5475c96cc2cb, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XIX of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 14, doc_id: 3333abf1-6244-4e8d-8ab0-49f77b9c9a57, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part III of XXVII', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 11, doc_id: 5ce92958-6d58-40d6-9c14-8981acbaa101, summary: 'Motion for Protective Order Regarding Application, Part I of XXVII, Section 6 (Project Cost Information)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 67, doc_id: 88e36195-b87b-4dfd-ad80-fbd8c02d5715, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XXVII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 298, doc_id: 79830a6e-7b76-4061-8715-42d6841c201c, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XXVI of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 387, doc_id: 1dc54480-a035-4311-bdc3-f4006b5ba2ee, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XXV of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 519, doc_id: 5b5702d9-15ec-470d-8c95-5f152a632d0b, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XXIV of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 647, doc_id: 2ad54b07-8e83-410c-9343-4d720cfd4407, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XXIII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 1105, doc_id: efd9221e-95ea-411f-8159-e5fdf07be79a, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XXII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 191, doc_id: b87b9d6f-9025-4414-a30a-1b986a0290cf, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XXI of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 85, doc_id: 93a88e9c-58ae-4891-8b8e-fbcb9d134b97, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XX of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 98, doc_id: a4d02ceb-e208-480e-ac8a-e3a8a3aca4eb, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XVIII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 131, doc_id: d875bf05-dd3f-4f9c-9888-67b25b76d0cc, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XVII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 100, doc_id: 83d7369d-5810-42b0-b39f-c7ffa2bed632, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XVI of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 45, doc_id: dd573197-d9a9-491a-a9c6-20a3d704c166, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XV of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 17, doc_id: a6869e2a-ff36-4c83-814c-2e3bbbcedf7e, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XIV of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 207, doc_id: fe2ab9d9-de58-4288-a5dc-5edccf4cc2df, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XIII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 97, doc_id: 7941369d-de55-44db-b17b-07c97b8af752, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 8, doc_id: e4a0b8d8-ff02-4c88-8265-2a049dc06230, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part XI of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 17, doc_id: d8a006e1-9a3a-4eea-92f5-72d9b60ca337, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part X of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 13, doc_id: 7f321c70-91b1-4362-94aa-99e66d34815c, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part IX of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 14, doc_id: 7b8c6062-b1fa-4f31-8728-58db0ce59e18, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part VIII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 15, doc_id: b8c37508-3e87-44b1-a57c-3bc4c3b44b58, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part VII of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 14, doc_id: 9451da41-3e82-4d0d-a203-60b8203d0cb8, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part VI of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 15, doc_id: 8016c07a-577f-4031-a2bd-ad5deb6f62e4, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part V of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 12, doc_id: 6227f6b6-6e44-4a1e-a6ac-c4a9a5a89529, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part IV of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 17, doc_id: aced192d-4c91-4e8b-b2f5-1d9aeab8744f, summary: 'In the Matter of the Application for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part II of XXVII)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 143, doc_id: 7c765377-8be3-408f-bbfc-08984aab2750, summary: 'In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project (Application Part I of XXVII) (Public Version)', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-07-24', pages: 3, doc_id: f8823fee-f3a0-4c0a-9e4c-f93ad6bab446, summary: 'Correspondence Cover Letter -- In the Matter of the Application of AEP Ohio Transmission Company, Inc. for a Certificate of Environmental Compatibility and Public Need for the Baku-Gavin 765 kV Transmission Line Project', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-06-29', pages: 8, doc_id: eb580f83-0c30-4c13-a85e-b9666a64dea5, summary: 'Proof of Publication', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-06-26', pages: 9, doc_id: e49873ad-7e07-4ec8-b457-97a498ec27d8, summary: 'Motion AEP Ohio Transmission Company, Inc. Motion for Limited Waiver of Adm.Code 4906-4-08(D)(6) and Memorandum of Law in Support', filed_by: 'Gary M. Bridgens for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-06-16', pages: 20, doc_id: 243eed2c-fdbd-41f0-b56f-b115670f2637, summary: 'Notice of Proof of Compliance', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-05-04', pages: 8, doc_id: af2e65b4-fb49-4b2d-af58-4a655e24c69d, summary: 'Proof of Publication of Baku - Gavin 765 kV Transmission Line Project', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-04-24', pages: 56, doc_id: 0962c070-9b02-4030-915a-851a50110c62, summary: 'Notice of Proof of Compliance', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-04-14', pages: 3, doc_id: 1641162d-e519-4201-9177-698ff01cd91f, summary: 'In the Matter of the Pre-Application Notification Letter', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+
+# --- The filing index of 26-0866-EL-BLN (Monza 345 kV Station), newest first ---------------------
+monza_station_filings:
+  - {date: '2026-12-21', pages: 17, doc_id: d3a61599-de93-4d5d-ba8d-92457187fa98, summary: 'Notice of Proof of Compliance with Sound Study Condition and attached Sound Study', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-12-08', pages: 10, doc_id: 0f36481c-85eb-443f-bef0-c8f88d6abac5, summary: 'Service Notice'}
+  - {date: '2026-12-08', pages: 3, doc_id: 6fc62dc3-3989-4a40-b551-b858dc0b8918, summary: 'Administrative Law Judge Entry directing applicant to file the required sound study and ordering that any comments regarding the same be filed by December 30, 2026', filed_by: 'Ms. Mary E. Fischer for William Brailer, Administrative Law Judge, Ohio Power Siting Board'}
+  - {date: '2026-12-02', pages: 10, doc_id: fe40d20e-25d6-4994-b55e-4c3d629ad92c, summary: 'Service Notice'}
+  - {date: '2026-12-02', pages: 4, doc_id: 42e19f28-d78b-47f5-82e7-c7d4049c0568, summary: 'Administrative Law Judge Entry ordering that the Homeowners’ request for an expedited ruling be granted and consideration of the application be suspended pursuant to Ohio Adm. Code 4906-6-09', filed_by: 'Ms. Donielle M. Hunter for William Brailer, Administrative Law Judge, Ohio Power Siting Board'}
+  - {date: '2026-12-02', pages: 4, doc_id: 0da8e9d7-6439-4909-9d56-7b94a9256efb, summary: 'Memorandum in Opposition to Intervenors'' Motion to Suspend Consideration of the Application for a Limited Period', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-12-01', pages: 15, doc_id: ddf0245b-f87a-4029-bac5-a052ebbc4ec9, summary: 'Homeowners'' Motion and Memorandum in Support to Suspend Consideration of the Application for a Limited Period and Request for Expedited Ruling, with Exhibit H', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-12-01', pages: 47, doc_id: 9b670c36-5fd6-4632-82d0-8e18802a8368, summary: 'Homeowners'' Response to the Staff Report and Motion for an Enforceable Nighttime Sound Condition, with Attachment 1 and Exhibits E, F, G and H and Memorandum in Support', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-11-25', pages: 10, doc_id: e0b9d3c7-b0ea-4a26-ab94-870333e944d4, summary: 'Service Notice - Staff Report'}
+  - {date: '2026-11-25', pages: 12, doc_id: be8bf1e9-5c96-4e99-ac73-68c7ca8d6fa9, summary: 'Staff Report of Investigation', filed_by: 'Mr. Richard Gonzales for Staff of the Ohio Power Siting Board'}
+  - {date: '2026-11-25', pages: 2, doc_id: 532bbaed-b499-4486-bd8d-9ab65b80ffbe, summary: 'Response to Ohio Power Siting Board Staff''s Data Request Fifth Set', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-25', pages: 2, doc_id: 1c4b73e7-a371-49fa-99c9-fd78eb2b9ad2, summary: 'Response to Ohio Power Siting Board Staff''s Data Request Sixth Set', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-25', pages: 10, doc_id: 2440e76d-4c26-4043-a929-25af5cb200ce, summary: 'Notice of Filing Corrected Exhibit D (Corrected Memorandum of Their Acoustical Engineer)', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-11-25', pages: 13, doc_id: 17889a3b-e9ae-4809-b346-4049600d82c3, summary: 'Response of Homeowners'' Supplement on Station Sound, with the Memorandum of Their Acoustical Engineer, and Response to AEP''s November 24 Correspondence, with Exhibit D', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-11-24', pages: 6, doc_id: c43abda1-5c40-4f85-bbdf-808083477736, summary: 'Correspondence regarding Applicant''s Responses to Intervenors'' Homeowners Protection and Proposed Conditions', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-23', pages: 2, doc_id: 2bc8f01e-39e0-4a0e-94ae-ad51a6376e5f, summary: 'Response of AEP Ohio Transmission Company to Ohio Power Siting Board Staff''s Data Request Fourth Set', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-23', pages: 9, doc_id: 29e300aa-ecd0-45ee-9f56-7c8043aa95ea, summary: 'Service Notice'}
+  - {date: '2026-11-23', pages: 5, doc_id: 74556c9b-b814-4458-a47d-4fc6d0dc3e86, summary: 'Administrative Law Judge Entry granting the motions for intervention, as detailed herein', filed_by: 'Ms. Mary E. Fischer for William Brailer, Administrative Law Judge, Ohio Power Siting Board'}
+  - {date: '2026-11-20', pages: 26, doc_id: 4c50248b-6034-46cf-a5e2-2f075b30477a, summary: 'Homeowners'' Comments and Proposed Certificate Conditions for the Occupied Homes Beside the Station, and Motion for a Ruling on Their Petitions to Intervene, with Schedule A and Exhibits A through C', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-11-18', pages: 9, doc_id: 3d38aebe-62b3-4b60-a054-7bdaeca651a1, summary: 'Response to staff data request', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-17', pages: 9, doc_id: 58b50177-d81c-4088-995d-8f7de7c0ac45, summary: 'Petition of Clayton D. Clark and Raleen L. Clark, Christopher McDowell and Hannah McDowell, and Brenda K. Zimmerman for Leave to Intervene under Ohio Adm.Code 4906-2-12(C), including Exhibits A through D', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-11-17', pages: 9, doc_id: e690c15e-53b1-483b-9801-daff7d378964, summary: 'Petition of Carrie L. Montgomery for Leave to Intervene under Ohio Adm.Code 4906-2-12(C), including Exhibits A through D', filed_by: 'Wesley Gilliland for Montgomery, Carrie L'}
+  - {date: '2026-11-13', pages: 3, doc_id: ed5831b4-a745-4dd3-acbc-7763f9bd3b00, summary: 'Response to Ohio Power Siting Board Staff''s Data Request Third Set', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-13', pages: 5, doc_id: a791d2e0-2399-4a74-945a-1e7a9f844840, summary: 'Response to Ohio Power Siting Board Staff''s Data Request Second Set', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-13', pages: 7, doc_id: c174621e-fef6-494f-b7a7-68568c0cc941, summary: 'Response to Ohio Power Siting Board Staff''s Data Request First Set', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-10-22', pages: 7, doc_id: 91e10ac8-543d-48f1-be49-87c80a4f99db, summary: 'Response to Staff''s 1st Set of Data Requests', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-09-23', pages: 7, doc_id: e0cae2be-33cc-4343-acc6-584c93613700, summary: 'Petition for Leave to Intervene and Memorandum in Support of Carolyn J. Hewlett', filed_by: 'Wesley Gilliland for Hewlett, Carolyn J'}
+  - {date: '2026-09-23', pages: 7, doc_id: 35b4571c-dfca-4217-a1b6-687c15c82892, summary: 'Petition for Leave to Intervene and Memorandum in Support of James C. Littleton and Elizabeth A. Littleton', filed_by: 'Wesley Gilliland for Littleton, James C. and Littleton, Elizabeth A'}
+  - {date: '2026-09-23', pages: 7, doc_id: 0df63f81-da7b-4290-94f5-9f01920ecba1, summary: 'Petition for Leave to Intervene and Memorandum in Support of Matthew Ray Kildow and Monique R. Kildow', filed_by: 'Wesley Gilliland for Kildow, Matthew Ray and Kildow, Monique R'}
+  - {date: '2026-09-23', pages: 7, doc_id: fdebeae2-2735-41ce-8227-933ba1f524b3, summary: 'Petition for Leave to Intervene and Memorandum in Support of Gary Lee Stone', filed_by: 'Wesley Gilliland for Stone, Gary Lee'}
+  - {date: '2026-09-23', pages: 8, doc_id: 5dd78121-db21-4bf6-9fa7-7604bf0161e9, summary: 'Petition for Leave to Intervene and Memorandum in Support of Becky Lynn Trusty Turpen', filed_by: 'Wesley Gilliland for Trusty Turpen, Becky Lynn'}
+  - {date: '2026-09-23', pages: 7, doc_id: 0244fc58-df4b-44b8-9c87-12f60d25be28, summary: 'Petition for Leave to Intervene and Memorandum in Support of John F. Szul, Angela M. Szul, Mark Miller and Karri Miller', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-09-23', pages: 7, doc_id: 2fbbad86-9164-4d59-aa92-ef521eced3c2, summary: 'Petition for Leave to Intervene and Memorandum in Support of Jesse L. Jayne, individually and as Trustee', filed_by: 'Wesley Gilliland for Jayne, Jesse L'}
+  - {date: '2026-09-23', pages: 7, doc_id: 6035d506-310b-46ae-b7f1-3274ba3d44c4, summary: 'Petition for Leave to Intervene and Memorandum in Support of Josh Havens', filed_by: 'Wesley Gilliland for Havens, Josh'}
+  - {date: '2026-09-23', pages: 8, doc_id: 3feff14c-a2b7-45ed-b942-10e719cafae5, summary: 'Petition for Leave to Intervene and Memorandum in Support of Douglas A. Stone, Jacquelyn S. Stone and Eli J. Stone', filed_by: 'Wesley Gilliland for Stone, Douglas A. and Stone, Jacquelyn S. and Stone, Eli J'}
+  - {date: '2026-09-23', pages: 7, doc_id: d97a3b51-9d0b-414e-a5a2-fa1660f7931c, summary: 'Petition for Leave to Intervene and Memorandum in Support of Michael L. Cuckler', filed_by: 'Wesley Gilliland for Cuckler, Michael L'}
+  - {date: '2026-09-23', pages: 8, doc_id: 83722140-b130-44ce-915e-26e1f5c99e93, summary: 'Petition for Leave to Intervene and Memorandum in Support of Ruth Ann Conkel', filed_by: 'Wesley Gilliland for Conkel, Ruth Ann'}
+  - {date: '2026-09-23', pages: 7, doc_id: 42eefc48-2a8d-4070-959a-d1859c1c98bd, summary: 'Petition for Leave to Intervene and Memorandum in Support of Thomas Cory Allen and Elisha Allen', filed_by: 'Wesley Gilliland for Allen, Thomas Cory and Allen, Elisha'}
+  - {date: '2026-09-23', pages: 7, doc_id: 9fb30236-ee97-4cf9-8afc-548ce7671cb4, summary: 'Petition for Leave to Intervene and Memorandum in Support of Susan Adams', filed_by: 'Wesley Gilliland for Adams, Susan'}
+  - {date: '2026-09-15', pages: 26, doc_id: c5e14560-2171-4686-a50b-1e7e8bd9811d, summary: 'Notice Proof of Compliance', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-09-03', pages: 299, doc_id: 9594a77d-abf7-4de9-b4fd-3aa2f7ce6ce6, summary: 'Letter of Notification for the Monza 345 kV Station Project', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-08-31', pages: 2, doc_id: 2c82fdcf-8d01-403d-b682-ae640ad79c46, summary: 'In the Matter of the Pre-Application Letter', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+
+# --- The filing index of 26-0867-EL-BLN (Baku 765 kV Station), newest first ----------------------
+baku_station_filings:
+  - {date: '2026-12-28', pages: 15, doc_id: ab2f436f-15b2-41e5-baa5-26cd8d1db8ae, summary: 'App for Rehearing and Memorandum in Support of Bryan K. Sewell', filed_by: 'Wesley Gilliland for SEWELL, BRYAN KEITH'}
+  - {date: '2026-12-28', pages: 4, doc_id: 7763b2d1-c064-4cbb-ad37-cd229b99cf1a, summary: 'Motion for Leave and Memorandum in Support of Bryan K. Sewell', filed_by: 'Wesley Gilliland for SEWELL, BRYAN KEITH'}
+  - {date: '2026-11-18', pages: 1, doc_id: e506335c-9afe-4ff7-8a6c-6ae37303a177, summary: 'Service Notice-OPSB Staff Report of Investigation'}
+  - {date: '2026-11-18', pages: 11, doc_id: ca453348-e77a-489e-8d31-d7e63df0bb26, summary: 'Staff Report of Investigation', filed_by: 'Ms. Allison Renick for Staff of OPSB'}
+  - {date: '2026-11-17', pages: 5, doc_id: 60925915-d75e-4b5f-9408-be4797c54d3f, summary: 'Response of AEP Ohio Transmission Company, Inc. to Staff''s Data Request third set', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-17', pages: 8, doc_id: 74e94dec-f0d8-47ea-8fb2-b3b1c979e65b, summary: 'Correspondence regarding State Historical Preservation Office Section 106 Review Letters', filed_by: 'Mr. Lawrence B. Hughes for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-13', pages: 15, doc_id: 9f956cda-a17b-4f76-b59d-cd142932f99e, summary: 'Response to Ohio Power Siting Board Staff''s Data Request First Set', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-11-05', pages: 10, doc_id: e71ee8d8-6572-4b34-bfcd-5096c6977c2f, summary: 'Response to Staff Set 2', filed_by: 'Jared M Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-09-04', pages: 22, doc_id: e2b88a13-f1a5-4797-ab7b-b2b9c006b675, summary: 'Notice of Proof of Compliance', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-08-27', pages: 302, doc_id: 9e59533f-7c3f-43f7-be4f-c1bebbd6bea4, summary: 'Letter of Notification for the Baku 765 kv Station Project', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}
+  - {date: '2026-08-24', pages: 2, doc_id: e90ac06b-d3d6-468d-a767-701f7fd01289, summary: 'In the Matter of the Pre-application Notification Letter for a Certificate of Environmental Compatibility and Public Need for the Baku 765 kV Station Project', filed_by: 'Jared M. Klaus for AEP Ohio Transmission Company, Inc'}

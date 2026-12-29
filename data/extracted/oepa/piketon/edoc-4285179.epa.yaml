@@ -1,0 +1,85 @@
+doc_id: edoc-4285179-4d261637
+source_path: data/documents/oepa/piketon/edoc-4285179.pdf
+kind: epa
+pages_read:
+- 0
+- 8
+- 9
+- 10
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "This Project does not require access to water resources to fulfill its primary purpose and, therefore,
+  is not water dependent."
+action:
+  confidence: medium
+  warnings:
+  - >-
+    Four of 24 pages were read: the purpose statement, Item 5.2 and the three alternatives. The species
+    sections, the practicability discussion and the tables were not read.
+  - >-
+    Read from the text layer; no page was rendered. The analysis's table of impacts was not transcribed.
+  - >-
+    The preferred alternative's impact quantities here (3,873 / 17,079 / 9,978 linear feet) are the applicant's
+    October figures. The December certification authorizes 20,089 linear feet of jurisdictional stream
+    and 863 of non-jurisdictional stream. The two are not the same count and are not reconciled here.
+  - >-
+    The analysis prints "0.0.0004 acre" for Alternative 2's Category 2 PEM wetland. It is transcribed
+    as filed and no value is read from it.
+  - The same bytes are served under the isolated wetland permit id as docid 4287478.
+  agency: Ohio EPA, Division of Surface Water
+  program: >-
+    Section 401 Water Quality Certification / Section 404 individual permit application, Item 5
+  permit_no: DSW401262779A2
+  action: revised alternatives analysis filed
+  action_date: '2026-10-08'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: null
+  contact_email: null
+  contact_firm: Stantec Consulting Services Inc.
+  project_name: PORTS Technology Campus
+  site_address: null
+  affected_resource: streams and wetlands of the reduced project area in Seal and Scioto Townships
+  parcel_ids: []
+  note: >-
+    Item 5, Alternatives Analysis, of the Individual Section 404 Permit Application for the PORTS Technology
+    Campus, revised October 2026 and filed with Ohio EPA on October 8, 2026 in answer to the agency's
+    September 22 comments. Twenty-four pages. It replaces the May 2026 analysis (edoc-4132723), which
+    called the project water dependent and said proximity to a large body of water such as the Scioto
+    River was imperative for cooling. The revision says the project is not water dependent. The preferred
+    alternative now grades approximately 486.27 acres. The original delineation areas are described as
+    the Original 930-Acre Project area and the Woodburn Heights Parcels.
+  water_dependency:
+    statement: not water dependent
+    page: PDF p. 9 (Item 5.2)
+    supersedes: edoc-4132723, PDF p. 7
+  alternatives:
+  - name: Alternative 1 (Preferred, LEDPA)
+    graded_acres: 486.27
+    perennial_lf: 3873
+    intermittent_lf: 17079
+    ephemeral_lf: 9978
+    jurisdictional_wetland_acres:
+      cat 1 PEM: 0.39
+      cat 2 PEM: 0.01
+      cat 1 PSS: 0.08
+    isolated_wetland_acres:
+      cat 1 PEM: 1.14
+      cat 2 PEM: 0.31
+      PFO: 0.17
+    open_water_acres: 1.0
+  - name: Alternative 2 (Maximum Degradation)
+    graded_acres: 757.41
+    perennial_lf: 9597
+    intermittent_lf: 27285
+    ephemeral_lf: 20465
+    open_water_acres: 1.01
+  - name: Alternative 3 (Non-Degradation)
+    graded_acres: 364.48
+    stream_or_wetland_impact: none
