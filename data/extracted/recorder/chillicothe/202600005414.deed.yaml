@@ -1,0 +1,106 @@
+doc_id: 202600005414-52966c64
+source_path: data/documents/recorder/chillicothe/202600005414.pdf
+kind: deed
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+dpi: 120
+source_text_excerpt: ''
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+deed:
+  confidence: high
+  warnings:
+  - The Auditor's fee and exemption marks, the new parcel number, the title company's
+    file number, the acknowledgment day and month and the signer's name are handwritten.
+    Each was read from the page image, not from OCR.
+  - The signature page carries no execution date of its own; the date is the acknowledgment's.
+  - Exhibit A describes 6.721 acres. The recorded Tract 2 Transfer, Assumption, and
+    Consent Agreement (202600005706) describes Tract 2 as "approximately four (4)
+    acres". The two figures are as filed.
+  - A second signature dated 7-31-26 sits on page 4 beside an unlabelled emblem (a
+    star inside a letter C). Whose it is, is not stated.
+  instrument_type: Quit Claim Deed
+  instrument_no: '202600005414'
+  recording_date: '2026-08-03'
+  grantors:
+  - US Paper Mill LLC
+  grantees:
+  - US Power and Cattle Company LLC
+  consideration: null
+  parcel_ids:
+  - '305543001000'
+  - '305543003000'
+  county: Ross
+  legal_description: 'Exhibit A, on BLEW Surveying letterhead, headed "PROPOSED POWER
+    PLANT LOT DESCRIPTION": a portion of land in the City of Chillicothe, part of
+    parcel number 30-55-43-001.000, reached from the centerline of East 8th Street
+    and South Paint Street, "having an area of 292,765 square feet, 6.721 acres, more
+    or less". Written under the supervision of Jerome D. Brunner, Ohio Professional
+    Surveyor No. 8541 of Blew & Associates, P.A., on a survey performed in February
+    2026.'
+  note: US Paper Mill LLC quit-claims 6.721 acres of the former Chillicothe paper
+    mill, cut from parcel 305543001000 as new parcel 305543003.000, to US Power and
+    Cattle Company LLC, an Ohio limited liability company whose tax mailing address
+    is the mill's own street address. The surveyor's description calls the land the
+    "Proposed Power Plant Lot". Acknowledged 18 March 2026 (handwritten), recorded
+    2026-08-03 at OR Vol. 593, pp. 3292-3296, in the same minute as deed 202600005413.
+    The Auditor marked it exempt.
+  parties_as_described: Grantor "US PAPER MILL LLC, a Delaware limited liability company".
+    Grantee "US POWER AND CATTLE COMPANY LLC, an Ohio limited liability company",
+    tax mailing address 232 E Eighth Street, Chillicothe, Ohio 45601 (page 0).
+  consideration_as_stated: for valuable consideration paid (page 0)
+  warranty: without warranty
+  parcel_as_stated: '"Part of parcel #305543001000 (6.721 acres)"; "New parcel #"
+    filled in by hand as 305543003.000 (page 0)'
+  street_address: S. Hickory Street, Chillicothe, OH 45601
+  prior_instrument: OR Vol 586, Page 4940-4979, Ross County, Ohio
+  acres_stated:
+  - 6.721
+  description_heading: PROPOSED POWER PLANT LOT DESCRIPTION
+  recording_stamp: '"202600005414 08/03/2026 04:24 PM Filed for Record in ROSS County,
+    OH Anthony Maughmer, Rec Rec Fees: $83.00 QCD OR Vol 593 Pgs 3292 - 3296" (page
+    0)'
+  auditor_stamp:
+    transferred: AUG 03 2026, Auditor Ross County, Ohio
+    fee: '"50" with a cent sign (handwritten)'
+    exempt: '"M" (handwritten), with "EX693" written beside the fee line; the last
+      digit is written over and is not certain'
+    text: This Conveyance has been examined and the Grantor has complied with Section
+      319.202 of the Revised Code.
+    page: 0
+  executed: ~2026-03-18
+  executed_basis: 'Page 1, acknowledgment: "this 18 day of March, 2026", day and month
+    handwritten, State of Illinois, County of DuPage.'
+  grantor_signer: President of US Paper Mill LLC (name handwritten)
+  acknowledged: State of Illinois, County of DuPage
+  prepared_by: Zarah Fulay, Esq., Ice Miller LLP, 250 West Street, Columbus, Ohio
+    43215
+  return_to: First American Title Insurance Company, National Commercial Services,
+    101 S. Hanley Rd., Suite 575, St. Louis, Missouri 63105, File No. NCS-1286263-STLO
+    (number handwritten)
+  subject_to: all covenants, conditions, restrictions, reservations, and easements,
+    if any, contained in any instrument of record (page 0)
+  marginalia: 'Page 0, handwritten: "2 of 2", "5 pg", "QCD", "63", "20 NS", initials.
+    Page 3, handwritten: "PT 55-43-1 / NN 55-43-3 (6.721 AC)". Page 4, handwritten:
+    "The Plat is on file in the Ross County Engineer''s Map office"; surveyor''s seal
+    dated 7/29/26; the stamp "DESCRIPTIONS IDENTIFIED FOR TAX MAP TRANSFER ONLY, ROSS
+    CO. ENGINEER".'
+  not_in_the_deed: The deed does not mention a data center, a generating capacity,
+    a fuel, a price or a use restriction. The words "power plant" appear only in the
+    heading and bearing note of the surveyor's description.
+read_method: Every page was rendered from the Recorder's image-only PDF at 120 DPI
+  and read as an image; the handwritten fee, date and signature blocks were re-rendered
+  at 300 DPI. The PDF has no text layer and no OCR was run. It is the Recorder's public
+  download, not a certified copy.

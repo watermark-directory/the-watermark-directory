@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T05:31:32.540011+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T07:33:01.640263+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **392** catalogued datasets — **335** reviewed.
-- **385** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **269** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **394** catalogued datasets — **335** reviewed.
+- **387** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **271** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -26,7 +26,7 @@ Snapshot reconciled: **2026-12-29T05:31:32.540011+00:00**. Regenerate with `wate
 | extracted | athens | 1 | 1 | 0 | 0 |
 | extracted | bowling-green | 2 | 2 | 0 | 0 |
 | extracted | canton | 1 | 1 | 0 | 0 |
-| extracted | chillicothe | 1 | 1 | 0 | 0 |
+| extracted | chillicothe | 2 | 2 | 0 | 0 |
 | extracted | cleveland | 1 | 1 | 0 | 0 |
 | extracted | commissioners | 3 | 3 | 0 | 0 |
 | extracted | coshocton | 1 | 1 | 0 | 0 |
@@ -58,7 +58,7 @@ Snapshot reconciled: **2026-12-29T05:31:32.540011+00:00**. Regenerate with `wate
 | extracted | piketon | 1 | 1 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 2 | 2 | 0 | 0 |
-| extracted | recorder | 2 | 2 | 0 | 0 |
+| extracted | recorder | 3 | 3 | 0 | 0 |
 | extracted | regulatory | 2 | 2 | 0 | 0 |
 | extracted | sandusky | 3 | 3 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
@@ -132,7 +132,7 @@ Snapshot reconciled: **2026-12-29T05:31:32.540011+00:00**. Regenerate with `wate
 | bowling-green | 83 | 63 | 20 |
 | bryan | 80 | 54 | 26 |
 | canton | 79 | 54 | 25 |
-| chillicothe | 77 | 47 | 30 |
+| chillicothe | 79 | 49 | 30 |
 | cleveland | 79 | 53 | 26 |
 | columbus | 78 | 53 | 25 |
 | coshocton | 80 | 55 | 25 |

@@ -1,0 +1,39 @@
+id: chillicothe-us-paper-mill-parcels
+title: Chillicothe — US Paper Mill parcels on the Ross County Auditor's search (finding aid)
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    The Ross County Auditor's public property search (auditor.rosscountyohio.gov), read in a
+    browser on 2026-12-29: the owner search for US PAPER MILL and the parcel pages for
+    305608001000, 305543001000, 305543002000 and 305543003000. No page or export was saved, so
+    the values are transcribed from the rendered pages and are a finding aid only.
+license: Public record (county auditor reference data)
+access_tier: public
+site_scope: site:chillicothe
+storage:
+- relpath: extracted/chillicothe/us-paper-mill.parcels.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+tags:
+- chillicothe
+- ross-county
+- parcels
+- auditor
+- data-center
+notes: >-
+  Issue #2557. [reference] for what the Auditor's pages showed that day, not a deed or a survey.
+  Records: 31 parcels in the name US PAPER MILL, LLC (492.498 acres as the Auditor counts them),
+  each showing a last sale of 2025-10-17 for $7,800,000; the sales table naming Pixelle Specialty
+  Solutions LLC as seller, conveyance number 1025; and two parcels now in other names after
+  2026-08-03, 305543002000 (Critical Infrastructure I, DST, 43.789 acres, sale amount
+  $76,525,000) and 305543003000 (US Power and Cattle Company, LLC, 6.721 acres, quit claim, $0).
+  The 31 parcel numbers match Exhibit B of deed 202500006953 (catalog entry
+  chillicothe-recorder-deeds). The file also restates what the six August 2026 instruments say,
+  beside the Auditor's figures: the deed to the trust states no price and carries a fee stamp of
+  $306,100.00, which is 0.4 percent of the Auditor's $76,525,000 [inference]. The terms of the
+  sale and of the lease stay [open].

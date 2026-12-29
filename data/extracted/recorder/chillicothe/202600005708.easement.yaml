@@ -1,0 +1,286 @@
+doc_id: 202600005708-4e1e5a77
+source_path: data/documents/recorder/chillicothe/202600005708.pdf
+kind: deed
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+dpi: 120
+source_text_excerpt: ''
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+deed:
+  confidence: high
+  warnings:
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and
+    the entity graph reads those fields as a conveyance. The parties are in the role
+    fields.'
+  - The agreement is "dated as of July 23, 2026", the date typed into a blank in a
+    different typeface (page 0). Both acknowledgments are dated 30 March 2026, day
+    and month handwritten (pages 19 and 20). As filed.
+  - The acknowledgment under the US Power and Cattle Company LLC signature says the
+    signer acted as "Chief Financial Officer of US Paper Mill LLC, a Delaware limited
+    liability company" (page 19). As filed.
+  - The instrument states no entity type or state for US Power and Cattle Company
+    LLC.
+  - Section 5.11 refers to an Exhibit C. The recorded instrument has no Exhibit C.
+  - 'No easement is given its own legal description, width, capacity or volume: the
+    lines are granted "in the existing locations" and "in its current locations".
+    The instrument has no map or drawing.'
+  - Exhibit B lists seven parcel numbers for the Remainder Parcel. Five of them (24-16-07282.000,
+    24-16-07068.600, 24-16-07069.600, 30-55-36011.600 and 30-55-37023.600) are not
+    among the 31 parcel numbers in Exhibit B of the 2025 deed. The instrument does
+    not explain the difference.
+  - Exhibit B excepts the Power Parcel and a railroad tract; it does not except Tract
+    1. Its boundary calls along East Eighth Street and South Bridge Street carry the
+    same distances as the Tract 1 description (80.99, 279.49, 126.84, 343.88 and 379.22
+    feet) on a different basis of bearings. That the Remainder Parcel as described
+    includes Tract 1 is an inference from those figures, not something the instrument
+    states.
+  - The President signer's name is handwritten and one letter of the surname cannot
+    be resolved from the image.
+  - The notice block on page 17 is handwritten and gives each owner's notice address
+    in care of a named officer with an email address. The email addresses are not
+    carried here.
+  - The text says "Plant Site Owner" once (section 5.01) and "Majority Approval" once
+    (section 5.05); the defined terms are "Power Site Owner" and "Majority Consent".
+    Both signature pages are numbered "2".
+  instrument_type: Reciprocal Easement and Operating Agreement
+  instrument_no: '202600005708'
+  recording_date: '2026-08-13'
+  grantors: []
+  grantees: []
+  consideration: null
+  parcel_ids:
+  - '305543001000'
+  - '241607282000'
+  - '241607068600'
+  - '241607069600'
+  - '241607070600'
+  - '305536011600'
+  - '305537023600'
+  county: Ross
+  legal_description: 'Exhibit A, "POWER PLANT SITE" (pages 21-23): the "PROPOSED POWER
+    PLANT LOT DESCRIPTION" on BLEW letterhead, part of parcel number 30-55-43-001.000,
+    "292,765 square feet, 6.721 acres, more or less", on a survey performed in February
+    2026 under Jerome D. Brunner, Ohio Professional Surveyor No. 8541 of Blew & Associates,
+    P.A. Exhibit B, "REMAINDER SITE" (pages 24-28): "located partially in the City
+    of Chillicothe, and partially in Township of Scioto", being Outlots 17 to 34 (a
+    portion of Outlot 20) of the Amended Plat of Chillicothe dated 1821 and a portion
+    of Virginia Military Survey Numbers 509 and 592 conveyed to P.H. Glatfelter Co.
+    (Volume 322, Pages 1914 and 1919), bounded by East Eighth Street, South Bridge
+    Street (State Highway 104), Cooks Hill Road and South Paint Street; saving and
+    excepting a tract of the Baltimore and Ohio Railroad Company; less and except
+    the Power Parcel; "subject to the existing Riparian Rights of Paint Creek and
+    Honey Creek"; "containing 184.357 Acres, more or less".'
+  note: US Power and Cattle Company LLC, as owner of the 6.721-acre Power Parcel,
+    and US Paper Mill LLC, as owner of the 184.357-acre Remainder Parcel, grant each
+    other perpetual easements over the mill's existing power, water, sewer, gas, steam
+    and data lines and its roads, and set the terms on which the cogeneration plant
+    on the Power Parcel is operated and its power billed to the sites by consumption,
+    capped at the utility's prevailing commercial rate, with any surplus saleable
+    to the area electric utility by net metering. The recitals say the parties "desire
+    to redevelop" both parcels and that the Remainder Owner "may sell other portions
+    of the Remainder Parcel to other parties". The instrument states no generating
+    capacity and no use for the redevelopment. Dated as of 23 July 2026, acknowledged
+    30 March 2026, recorded 2026-08-13 at OR Vol. 593, pp. 5139-5167.
+  dated: '2026-07-23'
+  power_site_owner: US Power and Cattle Company LLC ("Power Site Owner")
+  remainder_owner: US Paper Mill LLC (the "Remainder Owner")
+  parties_as_described: '"executed by US Power and Cattle Company LLC (''Power Site
+    Owner''), and US Paper Mill LLC (the ''Remainder Owner'')" (page 0). US Paper
+    Mill LLC is called a Delaware limited liability company only in the acknowledgments.'
+  signers:
+    power_site_owner: Lucas Muriello, Chief Financial Officer (typed; page 19)
+    remainder_owner: President of US Paper Mill LLC (name handwritten; page 20)
+  notice_address: 232 E Eighth St, Chillicothe, OH 45601, for both owners (page 17,
+    handwritten)
+  remainder_parcel_acres:
+  - parcel: 24-16-07282.000
+    acres: 6.627
+    where: Township of Scioto
+  - parcel: 30-55-43001.000
+    acres: 121.555
+    where: City of Chillicothe
+  - parcel: 24-16-07068.600
+    acres: 8.033
+    where: Township of Scioto
+  - parcel: 24-16-07069.600
+    acres: 0.804
+    where: Township of Scioto
+  - parcel: 24-16-07070.600
+    acres: 34.822
+    where: Township of Scioto
+  - parcel: 30-55-36011.600
+    acres: 3.768
+    where: City of Chillicothe
+  - parcel: 30-55-37023.600
+    acres: 8.748
+    where: City of Chillicothe
+  remainder_parcel_acres_stated: 184.357
+  power_parcel_acres_stated: 6.721
+  recitals:
+    a: '"The Power Parcel and the Remainder Parcel ... were developed, along with
+      related properties adjacent thereto ... as a paper mill with mutually beneficial
+      power, water, gas and data lines."'
+    b: The Power Parcel "comprises a cogeneration electrical power plant ('Plant')
+      capable of producing power from steam and other means, historically from the
+      raw materials from and for the benefit of the Property."
+    c: The Remainder Parcel "is benefitted by the power created on the Power Parcel
+      and shares water, power, sewer, data and natural gas infrastructure with the
+      Power Parcel."
+    d: '"Because the Property was developed as one site for one business, no easements
+      were reserved and the exact location of each of the mutually beneficial lines
+      was not documented and recorded."'
+    e: '"In order to continue to operate the utility systems, and thus most efficiently
+      redevelop the Property, the parties hereto have entered into this Agreement".'
+    f: '"Contemporaneously with this Agreement, Remainder Owner sold the Power Parcel
+      to Power Site Owner subject to this Agreement and may sell other portions of
+      the Remainder Parcel to other parties."'
+    g: '"Remainder Owner and Power Site Owner desire to redevelop the Power Parcel
+      and the Remainder Parcel".'
+    pages:
+    - 0
+    - 1
+  easements:
+  - section: '3.01'
+    name: Power Easement
+    grant: The Remainder Parcel's owner grants the Power Parcel's owner "a perpetual,
+      nonexclusive easement to use all conduits (underground and above ground and
+      including any bridges for such purpose), wires, transformers and other necessary
+      equipment which carries electric power from the Power Parcel to or through any
+      portion of the Remainder Parcel in the existing locations".
+    page: 2
+  - section: '3.02'
+    name: Mutual Access Easement
+    grant: Each owner grants the other "a perpetual, non-exclusive pedestrian and
+      vehicular access and parking easement and right-of-way" over the paved roads,
+      drives, walks and parking areas existing on its site.
+    page: 2
+  - section: '3.03'
+    name: Mutual Utility Easement
+    grant: Each owner grants the other "a perpetual, non-exclusive easement for all
+      water, sewer (sanitary and drainage), gas, steam, data, lines, and related infrastructure
+      in its current locations".
+    page: 3
+  - section: '4.02'
+    name: Maintenance Easement
+    grant: Perpetual, non-exclusive easements to maintain, repair and inspect the
+      utility lines and installations serving the Property.
+    page: 4
+  term: Perpetual; the easements run with the land (sections 2.01 and 9.04).
+  operating_terms:
+    plant_operation: '"the Power Site Owner will perform the general operation, maintenance
+      and repair of the Plant" (section 4.07)'
+    purpose_of_plant: to "create electricity necessary to service the Property, and
+      if there is available electrical energy after providing electricity to the Property
+      to any other land" (section 4.01(c), page 3)
+    billing: An annual "rate for kilowatts and budget"; "All costs shall be billed
+      to the Owners based on consumption." (section 5.01)
+    rate_basis: A per-kWh charge from operating expenses, depreciation (a composite
+      rate of 2.5% or a study rate), taxes and "a return on investment of 6% on the
+      original cost of the Plant assets less depreciation" (section 5.04, page 7)
+    management_fee: '"not to exceed 5% of the budgeted expenses other than the management
+      fee" (section 5.07)'
+    rate_cap: '"the per kilowatt costs to the Sites for the power distributed by the
+      Plant shall not exceed the then prevailing market rate for commercial kilowatts
+      delivered to the Project from the applicable utility company" (section 5.14,
+      pages 9-10; section 5.07 to the same effect)'
+    power_sales: '"If there is excess electricity created by the Plant above and beyond
+      what is necessary for the Property, the Power Site Owner may sell such electricity
+      to the area electric utility via net metering." (section 5.13, page 9)'
+    shut_off: On an owner's failure to pay assessments the Responsible Owner's rights
+      include "shutting off power to such Owner" (section 4.07).
+    relocation: An owner may relocate utility lines on its site; temporary shut-offs
+      of up to 24 hours "necessary to relocate lines for redevelopment" need 60 days'
+      notice (section 4.03, page 4).
+    amendment: The agreement may be amended or terminated only "by the Power Site
+      Owner", with Majority Consent (owners of more than 51% of the acreage) needed
+      to change the rate cap or to harm other owners materially (section 9.05, page
+      17).
+    insurance: general liability of not less than $1,000,000 and an umbrella of not
+      less than $5,000,000 (Article VI)
+    disputes: binding arbitration of Article V disputes in Ross, Hamilton or Franklin
+      County, Ohio (Article VIII)
+  recording_stamp: '"202600005708 08/13/2026 1:50PM Filed for Record in ROSS County,
+    OH Anthony Maughmer, Rec Rec Fees: $255.00 EASE OR Vol 593 Pgs 5139 - 5167 ERECORDING"
+    (page 0)'
+  auditor_stamp:
+    text: No Transfer Necessary, 08/13/2026, Jeff Lehner, Ross County Ohio Auditor
+    page: 0
+  acknowledged: State of Illinois, County of DuPage, 30 March 2026 (handwritten),
+    for both parties
+  title_file_no: NCS-1286263-STLO (typed under the title, page 0)
+  return_to: First American Title Insurance Company - NCS St Louis, 101 S. Hanley,
+    Suite 575, Saint Louis, MO 63105
+  not_in_the_instrument: The words "data center", "digital infrastructure", "computing",
+    "turbine", "generator", "megawatt", "kV", "substation", "wells", "wastewater",
+    "treatment", "discharge" and "manufacturing" do not appear, and no megawatt, gallon
+    or MGD figure is given. "Data" appears only as "data lines" and "data ... infrastructure".
+    The instrument names no utility, no lender and no tenant, and does not name Critical
+    Infrastructure I, DST, Aligned, Alignment Engine, Pixelle, AEP, Ohio Power, Columbia
+    Gas or Ohio EPA. It refers to no lease.
+read_method: Every page was rendered from the Recorder's image-only PDF at 120 DPI
+  and read as an image by a delegated reader running the same model, with the exhibits,
+  the handwriting and the stamps re-rendered at 260 to 600 DPI; the first page, the
+  power-sales page and the last page of Exhibit B were then read again by the session
+  that wrote this file. The PDF has no text layer and no OCR was run. It is the Recorder's
+  public download, not a certified copy.
