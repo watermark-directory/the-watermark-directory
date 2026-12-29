@@ -109,3 +109,55 @@ sparse tables, maps, charts and a drawing. The two passage flags refer to the sa
 two numbers as the PDF flags. The register covers every filing at document
 level. Selected tables and events are transcribed. The large mixed permit files
 and annual logs have not been fully transcribed or reconciled event by event.
+
+## Inside the historical packages
+
+The [permit and compliance history](../../extracted/oepa/lima/2PE00000.historical.yaml)
+and [station 604 lab series](../../extracted/oepa/lima/2PE00000.historical-biomonitoring.yaml)
+cite 27 PDFs by vault digest. Page references below count from the first PDF page.
+The dates on the instruments often precede the dates of the packages containing them.
+
+### Permit actions and follow-up
+
+[verified] Ohio EPA identifies both MD and ND as renewals on the invoices in
+3485470 pp. 337 and 2. The MD invoice resolves the earlier classification of
+MD as a new permit. The January 2013 change concerns the existing MD permit.
+
+| Record | What the evidence supports |
+| --- | --- |
+| 3927926 pp. 328, 331, 334 | Ohio EPA proposed a mercury variance in 2007. The fact sheet alone does not establish a final action date. |
+| 3485470 pp. 318–332, 351, 362 and 3187290 pp. 1–10 | The City signed on January 30, 2013. The replacement sludge note changes the reporting statistic from highest result to geometric mean. The signed letter, error notice and revised letter cite different schedule items. |
+| 3927923 pp. 1, 5, 7–8 | Ohio EPA approved the ordinance streamlining changes on May 20, 2014 after the March notice. The September 29 industrial limits approval was a separate action. |
+| 3485470 pp. 4–11, 14, 31–33 and 1288856 pp. 1–5 | ND puts toxicity and chromium rows in the 001 tables while the schedules reference 604. Lima reported a December 2019 result of 1.6 TUc and four nondetects on retesting at 001. The first retest used a secondary control. |
+
+[inference] Comparing the original and replacement schedules places the changed
+deadlines under item 1.b, covering six lift stations. The plans, contract award
+and construction start move from months 6, 9 and 14 to months 10, 13 and 18.
+The month 24 completion milestone remains. [open] The signed copies carry several
+receipt marks. The effective date depends on agency receipt and remains unresolved.
+
+### Compliance and monitoring
+
+- [verified] The July 23, 2010 notice in 3863649 pp. 193–194 lists two CBOD
+  and two chlorine violations. The May chlorine forms on pp. 201–202 describe
+  the same two chlorine events. The May 19 gate failure on pp. 199–200 is
+  separate. The City calculated 3.16 million gallons over 10.08 hours.
+- [verified] 3485470 p. 237 reports 2013–2016 occurrence counts at 20 combined
+  sewer outfalls and volumes at five. A storm can affect more than one outfall.
+  The second-half reports in 1288857 pp. 4–5, 7 and 1678077 pp. 3–5 give
+  88 sanitary and 17 combined overflows in 2019 and 48 sanitary and seven
+  combined overflows in 2020. These are six-month counts.
+- [verified] 3884586 and 3884587 contain 28 distinct lab reports dated
+  December 2008 through September 2016. The 13 matching reports in 2001280
+  and the March 2010 report in 3863649 add no independent tests. In the
+  December 2012 copies (3884586 p. 173 and 2001280 p. 331) the lab number
+  and date agree despite different permit suffixes.
+- [verified] Of 112 effluent results across two species and two endpoints,
+  106 are coded AA (below detectable). Five chronic and one acute result
+  for Ceriodaphnia have numeric or qualified values. The December 2013
+  result on 3884586 p. 938 is greater than 5.0 TUc. The numeric ND limits
+  appear later and cannot be used to classify these older tests.
+
+[open] The engineering appendices, raw bioassay worksheets and underlying
+monthly discharge reports have not been fully reconciled. The December 2016
+value cited in 3485470 p. 99 is outside the recovered series.

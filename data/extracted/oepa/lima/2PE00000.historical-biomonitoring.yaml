@@ -1,0 +1,270 @@
+site: lima
+producer:
+  model: gpt-6
+  run_on: '2026-12-29'
+meta:
+  permit_root: 2PE00000
+  application_no: OH0026069
+  method: One-based PDF pages, including covers. Compared text and page images. Each docid resolves to the
+    vault record below. Dates refer to the instruments or reports, not portal indexing.
+  scope: Selected historical decisions, schedules and reported conditions. No independent compliance determination.
+    Cross-references to the same instrument or test are not additional events.
+sources:
+  '2001280':
+    file: data/documents/oepa/lima/edoc-2001280.pdf
+    sha256: a2370523c4dc7329642d8d9895260612c6dd5c6efc689adbf224456f99a25931
+    pages: 729
+  '3485470':
+    file: data/documents/oepa/lima/edoc-3485470.pdf
+    sha256: 401695ec44d942951ce57f3debfb37ff2c18797b1580635952267a4688fc49cd
+    pages: 563
+  '3863649':
+    file: data/documents/oepa/lima/edoc-3863649.pdf
+    sha256: 468a2d546a2c58d229a8822fbcf18cf68a0468795d09fec78cf85daab9a29d5d
+    pages: 432
+  '3884586':
+    file: data/documents/oepa/lima/edoc-3884586.pdf
+    sha256: f929be2b44a0bb1ebaf2d331924552974cf75905d3a6aab2a29695353a80af96
+    pages: 991
+  '3884587':
+    file: data/documents/oepa/lima/edoc-3884587.pdf
+    sha256: 3e554f902c3a305da730bdc21bf318e14972d35157c59e5a82118491d9eb4ba8
+    pages: 614
+
+station: '604'
+matrix: Effluent
+laboratory: Alloway
+interpretation: >-
+  Form 4500 effluent boxes only. The first summary page gives Pimephales promelas,
+  the second Ceriodaphnia dubia. TUc is chronic and TUa acute. AA means below detectable,
+  never zero. The printed MDLs are 1.0 TUc and 0.2 TUa. Dates are report dates.
+  Tests are keyed by lab number across packages. This is a series of available reports,
+  not an assertion of quarterly completeness or a count of permit violations.
+parallel_files: >-
+  Document 2001280 is an image-only compilation. Its March 2014 report has a matching
+  letter on p. 60 but no matching pair of forms immediately following it. Use 3884587
+  pp. 563–564 for that pair. The December 2012 copies use different permit suffixes
+  on their letters. Match the report by lab number and date, without assigning a suffix.
+agency_context:
+  - docid: '3863649'
+    page: 385
+    date: '2010-03-03'
+    note: Ohio EPA correspondence specifies testing at 604 and none at 801 or 901.
+  - docid: '3485470'
+    page: 99
+    date: '2018-07-26'
+    note: >-
+      Ohio EPA cites 5.7, 1.5 and 1.1 TUc in its reasonable potential discussion.
+      The 1.1 TUc result dated December 7, 2016 is outside this lab series.
+      The agency list and the individual forms differ in coverage. Preserve both.
+reports:
+  - lab_id: LP08-4085-001
+    report_date: '2008-12-22'
+    docid: '3884586'
+    letter_page: 879
+    summary_pages: [881, 882]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: LP10-2145-01
+    report_date: '2010-03-16'
+    docid: '3884586'
+    letter_page: 819
+    summary_pages: [821, 822]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '3863649', letter_page: 314, summary_pages: [316, 317]}
+  - lab_id: LP10-4239-01
+    report_date: '2010-06-30'
+    docid: '3884586'
+    letter_page: 761
+    summary_pages: [763, 764]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: LP10-5169-01
+    report_date: '2010-08-24'
+    docid: '3884586'
+    letter_page: 701
+    summary_pages: [703, 704]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: LP10-7589-01
+    report_date: '2010-12-28'
+    docid: '3884586'
+    letter_page: 644
+    summary_pages: [646, 647]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: LP11-2294-01
+    report_date: '2011-03-25'
+    docid: '3884586'
+    letter_page: 586
+    summary_pages: [588, 589]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: LP11-4056-01
+    report_date: '2011-06-28'
+    docid: '3884586'
+    letter_page: 528
+    summary_pages: [530, 531]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 676, summary_pages: [678, 679]}
+  - lab_id: LP11-5669-01
+    report_date: '2011-08-25'
+    docid: '3884586'
+    letter_page: 469
+    summary_pages: [471, 472]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: 1.3, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 620, summary_pages: [622, 623]}
+  - lab_id: LP11-8852-01
+    report_date: '2011-12-22'
+    docid: '3884586'
+    letter_page: 407
+    summary_pages: [409, 410]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 559, summary_pages: [561, 562]}
+  - lab_id: L12-12138-01
+    report_date: '2012-03-22'
+    docid: '3884586'
+    letter_page: 349
+    summary_pages: [351, 352]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 502, summary_pages: [504, 505]}
+  - lab_id: L12-15184-01
+    report_date: '2012-06-27'
+    docid: '3884586'
+    letter_page: 293
+    summary_pages: [295, 296]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 447, summary_pages: [449, 450]}
+  - lab_id: L12-16929-01
+    report_date: '2012-08-27'
+    docid: '3884586'
+    letter_page: 232
+    summary_pages: [234, 235]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 389, summary_pages: [391, 392]}
+  - lab_id: L12-21046-01
+    report_date: '2012-12-28'
+    docid: '3884586'
+    letter_page: 173
+    summary_pages: [175, 176]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: 5.4, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 331, summary_pages: [333, 334]}
+  - lab_id: L13-11949-01
+    report_date: '2013-03-22'
+    docid: '3884586'
+    letter_page: 115
+    summary_pages: [117, 118]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 274, summary_pages: [276, 277]}
+  - lab_id: L13-14810-01
+    report_date: '2013-06-28'
+    docid: '3884586'
+    letter_page: 60
+    summary_pages: [62, 63]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 219, summary_pages: [221, 222]}
+  - lab_id: L13-16376-01
+    report_date: '2013-08-28'
+    docid: '3884586'
+    letter_page: 3
+    summary_pages: [5, 6]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: 5.7, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 164, summary_pages: [166, 167]}
+  - lab_id: L13-19654-01
+    report_date: '2013-12-19'
+    docid: '3884586'
+    letter_page: 935
+    summary_pages: [937, 938]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: '>5.0', TUa: AA}
+    parallel: {docid: '2001280', letter_page: 108, summary_pages: [110, 111]}
+  - lab_id: L14-11422-01
+    report_date: '2014-03-18'
+    docid: '3884587'
+    letter_page: 561
+    summary_pages: [563, 564]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+    parallel: {docid: '2001280', letter_page: 60}
+  - lab_id: L14-14240-01
+    report_date: '2014-06-26'
+    docid: '3884587'
+    letter_page: 504
+    summary_pages: [506, 507]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: 0.2}
+    parallel: {docid: '2001280', letter_page: 3, summary_pages: [5, 6]}
+  - lab_id: L14-16859-01
+    report_date: '2014-08-25'
+    docid: '3884587'
+    letter_page: 445
+    summary_pages: [447, 448]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: L14-20748-01
+    report_date: '2014-12-19'
+    docid: '3884587'
+    letter_page: 387
+    summary_pages: [389, 390]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: L15-11506-01
+    report_date: '2015-03-16'
+    docid: '3884587'
+    letter_page: 329
+    summary_pages: [331, 332]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: L15-14371-01
+    report_date: '2015-06-23'
+    docid: '3884587'
+    letter_page: 272
+    summary_pages: [274, 275]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: L15-16544-01
+    report_date: '2015-08-26'
+    docid: '3884587'
+    letter_page: 214
+    summary_pages: [216, 217]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: L15-20124-01
+    report_date: '2015-12-22'
+    docid: '3884587'
+    letter_page: 155
+    summary_pages: [157, 158]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: 1.5, TUa: AA}
+  - lab_id: L16-11527-01
+    report_date: '2016-03-10'
+    docid: '3884587'
+    letter_page: 101
+    summary_pages: [103, 104]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: L16-15189-01
+    report_date: '2016-06-30'
+    docid: '3884587'
+    letter_page: 53
+    summary_pages: [55, 56]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}
+  - lab_id: L16-17509-01
+    report_date: '2016-09-12'
+    docid: '3884587'
+    letter_page: 2
+    summary_pages: [4, 5]
+    pimephales: {TUc: AA, TUa: AA}
+    ceriodaphnia: {TUc: AA, TUa: AA}

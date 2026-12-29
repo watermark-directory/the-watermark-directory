@@ -5,8 +5,19 @@ pages_read:
 - 0
 - 1
 - 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
 image_pages_read:
 - 0
+- 2
+- 3
+- 4
+- 7
 dpi: 150
 source_text_excerpt: "r ( \nEPA 40 years and moving forward \nJohn R. lCasich, Governor\
   \ \nMary Taylor, Lt. Governor \nScott J. Nally, Director \nJanuary 29, 2013 \nMayor\
@@ -41,9 +52,10 @@ action:
   affected_resource: Wastewater Treatment Plant (WWTP) — Fecal Coliform Monitoring
     (Station 581) and Schedule of Compliance (wet weather improvements)
   parcel_ids: []
-  note: 'Proposed minor modification to Permit No. 2PE00000*MD (Application No. OH0026069).
-    Two corrections: (1) Page 14 — change last paragraph of notes section for Station
-    581 regarding Fecal Coliform Monitoring; (2) Page 25 — extend Schedule of Compliance
-    Item 1.a.i. from 6 to 10 months, Item 1.a.ii. from 9 to 13 months, and Item 1.a.iii.
-    from 14 to 18 months. Modification becomes effective upon receipt of signed consent
-    letter. Sent via Certified Mail.'
+  note: >-
+    The January 29 minor modification replaces the Station 581 fecal coliform
+    instructions and extends three lift station milestones by four months each.
+    PDF p. 8 shows January 30 consent. Effectiveness depends on agency receipt.
+    The signed letter cites 1.a and the February 8 correction on p. 4 cites 2.a.
+    The revised letter on p. 5 and replacement schedule on pp. 2, 7 and 10 identify
+    1.b. See 2PE00000.historical.yaml for versions, stamps and original deadlines.

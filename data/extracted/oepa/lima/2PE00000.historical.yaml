@@ -1,0 +1,443 @@
+site: lima
+producer:
+  model: gpt-6
+  run_on: '2026-12-29'
+meta:
+  permit_root: 2PE00000
+  application_no: OH0026069
+  method: One-based PDF pages, including covers. Compared text and page images. Each docid resolves to the
+    vault record below. Dates refer to the instruments or reports, not portal indexing.
+  scope: Selected historical decisions, schedules and reported conditions. No independent compliance determination.
+    Cross-references to the same instrument or test are not additional events.
+sources:
+  '1288856':
+    file: data/documents/oepa/lima/edoc-1288856.pdf
+    sha256: 909b2609391bba15ef433cd2e84aaaebc0128cfcd209d0a9d63ab5d915925334
+    pages: 5
+  '1288857':
+    file: data/documents/oepa/lima/edoc-1288857.pdf
+    sha256: 2256f9e281f35995f42534c2c52a02c8983911c5973bca2816aa412a67568b63
+    pages: 7
+  '1678056':
+    file: data/documents/oepa/lima/edoc-1678056.pdf
+    sha256: 4715bf100047c231fe6821f6336aca14aac3ec94b146f39114dc9df939b7372e
+    pages: 50
+  '1678077':
+    file: data/documents/oepa/lima/edoc-1678077.pdf
+    sha256: 66e576eefc52aafaae5702d63fbf47eb3144c587cab2d9326208c327ebfd1c62
+    pages: 6
+  '1923961':
+    file: data/documents/oepa/lima/edoc-1923961.pdf
+    sha256: 4579ca50230923b99f4ec3fb310328a20caf328c2b5015ed37e51efeb904d054
+    pages: 5
+  '2437899':
+    file: data/documents/oepa/lima/edoc-2437899.pdf
+    sha256: dd6c6131b06e6094a5db04e7adbce02419a3c777f63332a43ceec2444839269d
+    pages: 4
+  '2710532':
+    file: data/documents/oepa/lima/edoc-2710532.pdf
+    sha256: 3dde86b2193c7acdbc3e83a4c024beb4f9d948e0f39cb2bbb40a9d36ff461b94
+    pages: 94
+  '2710533':
+    file: data/documents/oepa/lima/edoc-2710533.pdf
+    sha256: 2d6e012516ffec212500d0929779853e991372ced9d3a10b102637923804d1bd
+    pages: 1
+  '2956099':
+    file: data/documents/oepa/lima/edoc-2956099.pdf
+    sha256: b0dbf4333f12a7f15ebef3549ed4dca9f14effb40c89587075b9403362352289
+    pages: 26
+  '3187290':
+    file: data/documents/oepa/lima/edoc-3187290.pdf
+    sha256: 0c196f7860ec6628970cba6872432dedc5f4853afb837eb08ada739d281965d6
+    pages: 10
+  '3187291':
+    file: data/documents/oepa/lima/edoc-3187291.pdf
+    sha256: 176d89e52adc98eb90f8dfbe4eb9b01a4347b157c9436b9a6dbc280f0fb01f28
+    pages: 106
+  '3485470':
+    file: data/documents/oepa/lima/edoc-3485470.pdf
+    sha256: 401695ec44d942951ce57f3debfb37ff2c18797b1580635952267a4688fc49cd
+    pages: 563
+  '3862689':
+    file: data/documents/oepa/lima/edoc-3862689.pdf
+    sha256: 34d277e9b5a61fe69e257f96bc5a2be6bf509a2c78a7d7bb49bcdec1086d7518
+    pages: 42
+  '3863649':
+    file: data/documents/oepa/lima/edoc-3863649.pdf
+    sha256: 468a2d546a2c58d229a8822fbcf18cf68a0468795d09fec78cf85daab9a29d5d
+    pages: 432
+  '3879476':
+    file: data/documents/oepa/lima/edoc-3879476.pdf
+    sha256: 2b11863a50e3146c658d81605f32830810960a3af74b7d1b65cebf58cee498e9
+    pages: 118
+  '3911111':
+    file: data/documents/oepa/lima/edoc-3911111.pdf
+    sha256: 01f37d5480f139a77cfa7091a9d98a73e641d5febc60d32d357bb6749f662a3b
+    pages: 190
+  '3911143':
+    file: data/documents/oepa/lima/edoc-3911143.pdf
+    sha256: 7543cbc4c6744e88e7c5f6d72b701ecfe56732e062c725a064a65885938cefc4
+    pages: 758
+  '3927923':
+    file: data/documents/oepa/lima/edoc-3927923.pdf
+    sha256: 3bcd2cb5bca0915d14c9d7c116d97f7ff164c5c2d4193f3f8019491fcb13a628
+    pages: 171
+  '3927924':
+    file: data/documents/oepa/lima/edoc-3927924.pdf
+    sha256: 18fa86c44d6f7434c63b236042e51ecebcfce9bb4cebb32de6975d9bb174cbc1
+    pages: 278
+  '3927926':
+    file: data/documents/oepa/lima/edoc-3927926.pdf
+    sha256: dece3661af666444793190978c0924f9081b393676d9d5e6d87b85e47a078cb1
+    pages: 499
+  '3939684':
+    file: data/documents/oepa/lima/edoc-3939684.pdf
+    sha256: 8e432c27cb08ac024e5b6244fe5caf95706d95f08f0848127bc083d7fd8a155b
+    pages: 128
+  '3969810':
+    file: data/documents/oepa/lima/edoc-3969810.pdf
+    sha256: cc8c95f1593137e241ef9f2dd48cbc7a3aac70de7a30f834d018d4ffea118531
+    pages: 36
+  '4175534':
+    file: data/documents/oepa/lima/edoc-4175534.pdf
+    sha256: 70e2347455ebc3238bdcbd1b36b19533fe2393d3c4a9a109cbf258d327ed9d2d
+    pages: 47
+  '990794':
+    file: data/documents/oepa/lima/edoc-990794.pdf
+    sha256: d49e404a450b1fc4b39fec5a250380ef5df36d12498a8c932dd1bb77ecd6edae
+    pages: 41
+
+permit_sequence:
+  - permit_no: 2PE00000*LD
+    docid: '3927926'
+    pages: [328, 331, 334]
+    status: proposed mercury variance modification
+    public_notice: 07-10-035
+    notice_date: '2007-10-22'
+    station: '604'
+    water_quality_30_day_ng_L: 1.3
+    proposed_30_day_ng_L: 7.6
+    proposed_30_day_kg_day: 0.00130
+    unchanged_daily_max_ng_L: 1800
+    unchanged_daily_max_kg_day: 0.3066
+    note: The fact sheet does not establish issuance. The LD schedule excerpt in 3927924 p. 9 starts on printed page 2.
+  - permit_no: 2PE00000*MD
+    docid: '3485470'
+    pages: [337, 338, 339, 342, 343, 362, 363, 364]
+    corroboration: {docid: '3187291', pages: [1, 14, 25]}
+    earlier_draft: {docid: '3879476', pages: [4, 77], notice: 11-05-038, published: '2011-05-16', comments_due: '2011-06-16', proposed_expiration: '2015-01-31'}
+    action: renewal
+    issued: '2012-12-12'
+    effective: '2013-01-01'
+    printed_expiration: '2015-02-28'
+    note: The May 2018 draft flow plan (3911111 pp. 3, 8) says Lima continued operating under MD pending renewal.
+    station_001:
+      summer_chlorine_max_mg_L: 0.020
+      pH_minimum: 6.5
+    station_604:
+      mercury: {maximum_ng_L: 1700, monthly_ng_L: 7.6, daily_kg_day: 0.29, monthly_kg_day: 0.0013}
+      dissolved_hexavalent_chromium: Monthly grab, monitoring only
+      toxicity: Quarterly Ceriodaphnia and annual August Pimephales, acute and chronic monitoring without numeric table limits
+      cbod5: {weekly_mg_L: 10, monthly_mg_L: 7, frequency: daily composite}
+    local_limits: {event_code: '52599', months: 6, required: [copper, mercury], other_pollutants: as needed}
+    wet_weather_construction:
+      timing: Months from permit effective date. These are schedule milestones, not completion dates.
+      collett_street_lining: {start: 9, finish: 12}
+      lift_stations: See the signed modification below.
+      baxter_street_interceptor: {award: 4, status: 16, start: 21, finish: 33}
+      headworks_and_primary_clarification: {status: 10, application: 19, contract_status: 30, award: 36, start: 42, status_update: 54, finish: 66}
+      carryover: Printed p. 27 identifies items 1.c.v and 1.d.iv through vii for inclusion on renewal.
+  - permit_no: 2PE00000*ND
+    docid: '3485470'
+    pages: [2, 3, 4, 5, 7, 8, 10, 11, 14, 31, 32, 33, 99, 209, 211]
+    action: renewal
+    draft_notice: {pages: [209, 211], notice: 18-03-066, published: '2018-03-22', comments_due: '2018-04-22'}
+    corroboration: {docid: '2710532', page: 1}
+    issued: '2018-07-31'
+    effective: '2018-08-01'
+    printed_expiration: '2022-08-31'
+    station_001:
+      periods:
+        - {pages: [4, 5], months: '1–35', chromium: monitoring, ceriodaphnia: monitoring}
+        - {pages: [7, 8], months: '36–47', chromium: limited, ceriodaphnia: monitoring}
+        - {pages: [10, 11], months: '48 through expiration', chromium: limited, ceriodaphnia: limited}
+      mercury: {maximum_ng_L: 1700, monthly_ng_L: 3.7, daily_kg_day: 0.29, monthly_kg_day: 0.000631}
+      dissolved_hexavalent_chromium: {maximum_ug_L: 16, monthly_ug_L: 11, daily_kg_day: 2.73, monthly_kg_day: 1.88}
+      ceriodaphnia: {maximum_TUa: 1.0, monthly_TUc: 1.0}
+      summer_chlorine_max_mg_L: 0.019
+      pH_minimum: 6.5
+      total_phosphorus: {weekly_mg_L: 1.5, monthly_mg_L: 1.0}
+    station_604:
+      cbod5: {weekly_mg_L: 10, monthly_mg_L: 7, composites_per_week: 3}
+      suspended_solids: {weekly_mg_L: 20, monthly_mg_L: 14, composites_per_week: 3}
+      dry: Sample 604
+      wet: At 0–10 MGD tower bypass, combine 603 and 604 samples by flow and report combined flow.
+      peak_wet: Report station 603 results and flow on the 604 table.
+    local_limits: {event_code: '52599', months: 6, page: 33}
+    schedule_discrepancy: >-
+      Part I.C pp. 31–33 refers to 604 for toxicity and chromium. Part I.A pp. 4–11
+      puts those rows at 001. The chromium table starts limits in month 36 while
+      the schedule says compliance by month 37. Both readings are retained.
+    toxicity_reduction:
+      page: 31
+      milestones_months_from_effective:
+        - {event_code: '02299', months: 6, action: initiate evaluation}
+        - {event_code: '34099', months: 12, action: submit general plan}
+        - {event_code: '02199', months: 18, action: implement general plan}
+        - {event_code: '91299', months: 24, action: submit specific plan}
+        - {event_code: '03099', months: 30, action: implement specific plan and start construction if needed}
+        - {event_code: '05699', months: 48, action: attain final limits}
+      modification_option: Eight consecutive chronic nondetections allow a request for reevaluation under p. 32. No automatic change.
+    chromium_control:
+      pages: [32, 33]
+      strategy: {event_code: '88899', months: 6}
+      source_monitoring: Within 12 months, at least twice yearly for identified sources, with inspection alternative.
+      annual_report_due: July 1
+      compliance_notification_days: 14
+    successor_comparison: data/extracted/oepa/lima/edoc-2479810.modification.yaml
+
+md_minor_modification:
+  docid: '3485470'
+  original_pages: [351, 362]
+  signed_copies: [318, 326]
+  replacement_pages: [319, 320, 323, 324, 327, 328, 330, 331]
+  parallel_file: {docid: '3187290', pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}
+  letter_date: '2013-01-29'
+  consent_signed: '2013-01-30'
+  effective_date: null
+  receipt_evidence: >-
+    Effective upon Ohio EPA receipt of signed consent. The signed copies show February 5 and
+    February 11 receipt marks, with a February 7 district stamp on 3187290 p. 8.
+    Delivery receipts on pp. 325 and 332 concern mail to Lima. No single effective date assigned.
+  references:
+    original_and_signed: {pages: [326, 329], item: 1.a.i–iii}
+    correction_letter: {page: 321, date: '2013-02-08', item: 2.a.i–iii}
+    revised_letter: {page: 322, item: 1.b.i–iii}
+    interpretation: >-
+      Page 321 says the replacement permit pages were correct. Comparing pp. 324 and 362
+      locates the changed deadlines in 1.b, the six lift stations. Collett Street in 1.a is unchanged.
+  lift_stations: [Allentown Road, Cable Road, Gloria Avenue, Lost Creek, Hickory Knoll, Sugar Street]
+  months_from_permit_effective:
+    - {event_code: '01299', action: submit installation application and plans, original: 6, replacement: 10}
+    - {event_code: '01899', action: advertise receive bids and award contracts, original: 9, replacement: 13}
+    - {event_code: '03099', action: start construction, original: 14, replacement: 18}
+    - {event_code: '04599', action: finish construction, original: 24, replacement: 24}
+  completion_notice_days: 7
+  station_581_fecal_coliform:
+    issued: >-
+      At least seven grabs. Report highest value. All must meet the limit for exceptional quality.
+      Results no more than 60 days old at sale, distribution or application unless the storage
+      demonstration at about 60, 120 and 180 days supports ending that requirement.
+    replacement: >-
+      Seven grabs every other day over two weeks when practical. Analyze individually,
+      report the geometric mean on the DMR, deliver each to the laboratory within six
+      hours and finish before sludge removal.
+
+pretreatment_actions:
+  - {docid: '3939684', page: 6, date: '1986-06-06', action: Conditional approval of pretreatment modification}
+  - {docid: '3939684', page: 1, action: Separate request to modify legal authority under FD}
+  - docid: '3969810'
+    page: 1
+    date: '2003-06-10'
+    inspection: '2003-05-30'
+    finding: Program appeared effectively implemented. Technical justification submitted December 18, 2002 was pending.
+  - docid: '3927924'
+    page: 24
+    date: '2004-06-28'
+    action: Conditional local limits approval
+    industrial_lb_day: {chromium: 67.87, copper: 12.05, lead: 3.08, nickel: 9.65, zinc: 20.08}
+    mercury: Narrative limits
+  - docid: '3927924'
+    page: 8
+    date: '2008-05-13'
+    action: City proposed retaining existing limits after evaluation using 2007 data.
+    nickel_evaluation_lb_day: 8.99
+    note: Evaluation of available capacity, not a replacement approval.
+  - docid: '3927924'
+    pages: [1, 2, 3, 4, 5, 6, 7]
+    request: '2009-11-11'
+    transmittal: '2009-11-19'
+    date: '2011-02-08'
+    action: Ohio EPA found the non-substantial enforcement response plan update acceptable.
+  - docid: '3927923'
+    pages: [5, 7, 8]
+    notice: 14-03-053-PTM
+    notice_letter: '2014-03-24'
+    parallel_notice: {docid: '3862689', page: 1}
+    comments_due: '2014-05-15'
+    date: '2014-05-20'
+    action: Conditional approval of sewer ordinance streamlining including optional rules for non-significant categorical users.
+  - docid: '3927923'
+    page: 1
+    parallel_approval: {docid: '2956099', page: 1}
+    date: '2014-09-29'
+    action: Conditional local limits approval
+    industrial_lb_day: {chromium: 24.0, copper: 12.0, lead: 5.04, nickel: 8.55, zinc: 19.2}
+  - docid: '4175534'
+    pages: [46, 47]
+    date: '2025-10-22'
+    action: Conditional approval of 17 industrial limits
+    comparison: data/extracted/oepa/lima/2PE00000.backfill.yaml
+
+enforcement_and_incidents:
+  notice:
+    docid: '3863649'
+    pages: [193, 194]
+    date: '2010-07-23'
+    type: Ohio EPA notice of violation
+    dmr_months: ['2010-03', '2010-04', '2010-05', '2010-06']
+    interpretation: The agency lists four violations. The City forms below describe two of the same rows. The notice does not state units.
+    violations:
+      - {date: '2010-03-01', station: '604', code: '80082', parameter: CBOD5, period_days: 7, limit: 10, reported: 20.15}
+      - {date: '2010-03-08', station: '604', code: '80082', parameter: CBOD5, period_days: 7, limit: 10, reported: 15.16}
+      - date: '2010-05-10'
+        station: '001'
+        code: '50060'
+        parameter: Total residual chlorine
+        period_days: 1
+        limit: 0.020
+        reported: 0.18
+        city_form: {page: 202, units: mg/L, start: '16:50', end: '19:50', note: Plugged bisulfite feed line backflushed.}
+      - date: '2010-05-15'
+        station: '001'
+        code: '50060'
+        parameter: Total residual chlorine
+        period_days: 1
+        limit: 0.020
+        reported: 0.16
+        city_form: {page: 201, units: mg/L, start: '16:30', end: '22:30', note: Bisulfite blockage. Pressure alarm under consideration.}
+  bypass_or_upset:
+    docid: '3863649'
+    page: 384
+    record_date: '2010-03-16'
+    stations: ['604', '001']
+    receiving_water: Ottawa River
+    note: High CBOD. Time, volume and cause unknown. The form cannot uniquely identify either March notice row.
+  unauthorized_discharge:
+    docid: '3863649'
+    pages: [199, 200]
+    date: '2010-05-19'
+    location: Lovers Lane CSO control structure
+    receiving_water: Ottawa River
+    city_calculated_million_gallons: 3.16
+    city_duration_hours: 10.08
+    city_observed_approx: '07:30'
+    restored_approx: '08:45'
+    agency_discovered_as_printed: '08:45'
+    agency_reported: '08:56'
+    note: >-
+      A failed stem nut closed the gate. The City reports diversion and manual restoration.
+      The initial agency report gives unknown quantity. The later calculated volume and
+      duration describe the same event. Observation to restoration is not the overflow duration.
+
+renewal_dmr_summary:
+  docid: '3485470'
+  page: 237
+  tables: [6, 7]
+  years_in_column_order: [2013, 2014, 2015, 2016]
+  scope: Only 002–006 reported flow. Occurrences are station counts and can overlap during one storm.
+  cso_flow_million_gallons:
+    '002': [409.34, 505.66, 1064.01, 4254.24]
+    '003': [138.25, 394.08, 1744.77, 2820.30]
+    '004': [171.68, 418.96, 315.49, 106.16]
+    '005': [97.1, 104.10, 87.50, 25.84]
+    '006': [25.75, 17.61, 69.06, 19.54]
+  cso_occurrences:
+    '002': [39, 52, 67, 80]
+    '003': [31, 69, 107, 70]
+    '004': [29, 38, 45, 32]
+    '005': [26, 29, 33, 13]
+    '006': [18, 13, 26, 7]
+    '007': [11, 13, 15, 4]
+    '008': [6, 10, 6, 2]
+    '009': [13, 12, 8, 1]
+    '011': [5, 2, 7, 1]
+    '012': [4, 2, 4, 2]
+    '013': [9, 2, 4, 3]
+    '014': [8, 4, 9, 4]
+    '015': [7, 3, 2, 0]
+    '016': [6, 1, 3, 2]
+    '033': [3, 3, 6, 2]
+    '034': [3, 3, 6, 3]
+    '035': [17, 34, 26, 4]
+    '036': [9, 14, 15, 0]
+    '037': [6, 9, 12, 2]
+    '038': [1, 2, 6, 1]
+  station_001_mean_phosphorus_mg_L: [0.46, 0.50, 0.46, 0.50]
+
+consent_decree:
+  case: 3:14-cv-02551-JZ
+  collection_system:
+    docid: '3911143'
+    pages: [1, 7, 55, 56]
+    implementation_days_after_approval: 30
+    reporting: Semiannual paragraph 19 reports count unique sewer miles cleaned.
+    cleaning_goal_percent: {year_one: 5, year_two: 10, subsequent_years: 20}
+    system_cycle_years: {cleaning: 5, inspection: 10}
+  tower_plan:
+    docid: '3911111'
+    pages: [3, 7, 8]
+    status: May 2018 draft, received July 2
+    decree_effective: '2015-01-13'
+    pumping_target_MGD: 70
+    peak_wet_weather_table_2:
+      tss_and_cbod5_mg_L: {maximum_day: 65, seven_day: 65, thirty_day: 45}
+      pH_range: [6, 9]
+      required_percent: 95
+      note: Plan says normal 604 limits apply to 603 during peak wet weather.
+  tower_performance:
+    docid: '1678056'
+    pages: [2, 5, 11, 13]
+    report_month: '2020-11'
+    design_flow_MGD: {dry: [0, 30], wet: [30, 40], peak_wet: [40, 70]}
+    finding: Report describes TSS and CBOD averages below decree criteria and one minor pH excursion at 001. Weekly flushing recommended for first-flush solids.
+  progress:
+    - docid: '1288857'
+      pages: [2, 4, 5, 7]
+      period: ['2019-07-01', '2019-12-31']
+      overflow_counts: {sanitary: 88, combined: 17, water_in_basement: 0}
+      cleaning: {linear_feet: 31159, unique_miles: 5.9, system_percent: 5.9}
+      reported_events:
+        - date: '2019-08-11'
+          station: '001'
+          chlorine_mg_L: 0.25
+          same_event: {docid: '2710533', page: 1, time: '05:00'}
+          note: Erroneous zero flow reduced bisulfite dosing. City reports a higher minimum pump setting.
+        - date: '2019-10-18'
+          station: '001'
+          pH_recorded: 6.3
+          pH_bench: 6.56
+          note: City attributed discrepancy to a faulty reading. Report calls 6.5 a maximum, ND p. 5 of 3485470 lists a minimum.
+    - docid: '1678077'
+      pages: [2, 3, 4, 5]
+      period: ['2020-07-01', '2020-12-31']
+      overflow_counts: {sanitary: 48, combined: 7, water_in_basement: 4}
+      cleaning: {linear_feet: 35494.79, unique_miles: 6.72, system_percent: 6.7}
+      revised_flow_plan_submitted: '2020-09-18'
+      tower_report_submitted: '2020-11-30'
+      reported_events:
+        - {month: '2020-07', parameter_as_printed: PO4, monthly_mg_L: 1.02, cited_limit_mg_L: 1.0, cause: Plugged ferrous feed line}
+        - {week_start: '2020-11-01', parameter_as_printed: TSS, weekly_mg_L: 24.5, cited_limit_mg_L: 20, cause: Tower sloughing during repairs}
+      note: ND p. 4 of 3485470 labels the 1.0 monthly row total phosphorus as P. No conversion from PO4 inferred.
+
+nd_follow_up:
+  toxicity:
+    docid: '1288856'
+    letter_date: '2020-01-29'
+    page: 1
+    general_plan_submitted_as_reported: '2019-08-01'
+    december_2019_TUc: 1.6
+    retests_station: '001'
+    ceriodaphnia_retests:
+      - {page: 2, dates: ['2019-12-31', '2020-01-06'], note: Primary lab dilution failed QC. Secondary upstream control used.}
+      - {page: 3, dates: ['2020-01-07', '2020-01-13']}
+      - {page: 4, dates: ['2020-01-13', '2020-01-20']}
+      - {page: 5, dates: ['2020-01-21', '2020-01-27']}
+    note: City reported four nondetects and suggested a possible ferrous pump malfunction. Cause unconfirmed.
+  chromium:
+    - {docid: '990794', pages: [1, 2], action: Dissolved hexavalent chromium control strategy}
+    - {docid: '1923961', pages: [2, 5], action: City reported no known sources and no strategy update.}
+    - docid: '2437899'
+      pages: [1, 2, 4]
+      action: City described this as its final update and reported no known sources.
+      note: Letter refers to ND and calls the new permit MD. Do not infer a suffix reversal from this statement.
