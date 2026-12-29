@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T07:10:07.990690+00:00'
+reconciled_at: '2026-12-29T07:17:10.501952+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -716,8 +716,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 0434dd8b087961db8bb071fb49ffd677bcc278f298ce5f2b4fbde3e1e3a0ec4d
-    size_bytes: 974551
+    sha256: e8f4175abd74b245fc298cc8c695b710b79db1794cbf4d50440a8f28ab32a37b
+    size_bytes: 976736
     lfs_materialized: true
     file_count: 39
     missing: []
@@ -926,8 +926,8 @@ entries:
         standing: uncheckable
       portsmouth:
         exists: true
-        sha256: 541e5ee2a176919a20d7b778460b6d22615bcf907cdf8d7e768fba48e7b938cb
-        size_bytes: 26003
+        sha256: c2089071ba84ea85f9931dde61436cd3f395430c7aa2d492cdf01972549017bf
+        size_bytes: 28188
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1277,8 +1277,8 @@ entries:
     site_scope: site:piketon
   data-centers-portsmouth:
     exists: true
-    sha256: 541e5ee2a176919a20d7b778460b6d22615bcf907cdf8d7e768fba48e7b938cb
-    size_bytes: 26003
+    sha256: c2089071ba84ea85f9931dde61436cd3f395430c7aa2d492cdf01972549017bf
+    size_bytes: 28188
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -2541,8 +2541,8 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: 60aac4f9041a4cebecc1d214aaf307f1e02170d90854c64f71c338aaa44b2996
-    size_bytes: 170026
+    sha256: bff88f2468a5d3b7fe9fe48840e2e9b819a858dd6a3935ef50e165713e1c0a3c
+    size_bytes: 170115
     lfs_materialized: true
     file_count: 36
     missing: []
@@ -2733,8 +2733,8 @@ entries:
         standing: undated
       portsmouth:
         exists: true
-        sha256: 27891be6a39c3c79850f9177c10c7392b13f47d03eb51058367e275dc4e2f717
-        size_bytes: 6405
+        sha256: ab3f11e467569b154cbcc9c1fb67187573702b2fa3bb46f2baf5a87babfc1c16
+        size_bytes: 6494
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -6318,6 +6318,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: lima-legacy
+  portsmouth-grid:
+    exists: true
+    sha256: d04d89dc663b83021c3c8f056d8c4abc8fded5ef68398648fecd946dd3de1a8c
+    size_bytes: 6876
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:portsmouth
   portsmouth-land-assembly:
     exists: true
     sha256: dd6ba4ee76594a74c56cc5d7d14de0b3bc059b56bb09f6c455bd79747008476d

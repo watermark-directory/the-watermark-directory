@@ -1,0 +1,125 @@
+# Structured interconnection record — the 1,000 MW and 20 MW requests AEP is answering with the
+# "Razzler Customer Delivery" project, Franklin Furnace, Scioto County, Ohio.
+#
+# Provenance vocabulary (see docs/investigative-method/ENRICHMENT.md):
+#   [verified]  = stated in a captured primary record (cite file + slide or page)
+#   [reference] = secondary / self-published source, not a controlling record
+#   [inference] = reasoned from verified facts, labelled as such, arithmetic shown
+#   [open]      = not established by any captured source — do NOT assert
+#
+# Source bytes: data/documents/grid/portsmouth/ (see that dir's filename-map.yaml).
+meta:
+  subject: >-
+    PJM M-3 needs AEP-2025-OH014 and AEP-2026-OH043 — the 1,000 MW and 20 MW customer requests at the
+    site AEP calls "Dazzler", and the Razzler 765/345 kV station proposed to serve them
+  kind: grid-interconnection-need
+  captured_for: 'issue 2369 (the Project Dazzler load)'
+  extracted_at: '2026-12-29'
+  method: >-
+    Read from the PDF text layers. Slides 15-20 of the 2026-12-01 deck were also viewed as page images.
+    Slide and page numbers are the printed ones, which match the PDF's 1-based pages.
+  producer:
+    model: claude-opus-5-6
+    run_on: 2026-12-29
+  sources:
+    primary:
+      - file: data/documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf
+        slides: 15, 16, 17, 18, 19, 20, 21, 22
+      - file: data/documents/grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf
+        slides: 3
+      - file: data/documents/grid/portsmouth/2021-ohio-state-infrastructure-report.pdf
+        page: 18
+    linked_not_held:
+      - url: https://www.aeptransmission.com/ohio/filings.php
+        what: AEP's Ohio filings page, which links the two Razzler Letters of Notification and their public notice
+
+needs:
+  - need_number: AEP-2025-OH014
+    tag: '[verified]'
+    peak_demand_mw: 1000
+    voltage_kv: 345
+    requested_in_service: '2029-05-01'
+    problem_statement_verbatim: >-
+      "A Customer has requested 345 kV transmission service at a site near AEP's existing Hanging Rock
+      station in Scioto County, OH. Peak demand at the delivery point will be 1000MW."
+    need_meeting: '2025-08-05'
+    solution_meeting: '2026-12-01'
+    source: 2026-12-01 deck, slide 15; 2025-08-05 deck, slide 3
+  - need_number: AEP-2026-OH043
+    tag: '[verified]'
+    ultimate_load_mw: 20
+    voltage_kv: 69
+    requested_in_service: '2028-03-31'
+    location: Franklin Furnace, OH
+    need_meeting: '2026-10-16'
+    solution_meeting: '2026-12-01'
+    source: 2026-12-01 deck, slide 16
+    note: The 2026-10-16 deck is not held. Its date is as the December deck states it.
+
+reading_note: >-
+  These are requests for transmission service at a delivery point. They are not signed contracts, measured
+  use or IT load, so neither figure belongs in an IT-load field. The slides do not say whether the 20 MW is
+  part of the 1,000 MW, so do not add them.
+
+customer:
+  site_name: '[verified] "the Customer site (Dazzler)" (2026-12-01 deck, slide 18)'
+  location: >-
+    [verified] Scioto County (slide 15) and Franklin Furnace (slide 16). The slide 15 map puts the proposed
+    delivery point beside Franklin Furnace.
+  tie_to_the_campus: >-
+    [inference] The Dazzler name and the location match Tilted Gate LLC's Project Dazzler campus. No slide
+    names Tilted Gate, Google or any other company, or says what the customer does.
+
+selected_solution:
+  tag: '[verified]'
+  name: Razzler Customer Delivery
+  status: Scoping
+  projected_in_service: '2028-11-07'
+  total_estimated_transmission_cost_usd: 416940000
+  source: 2026-12-01 deck, slides 17-22
+  cost_note: >-
+    [inference, arithmetic] The eight priced items below sum to $416.940 million, the stated total. Four
+    items carry a blank cost, so the total leaves them out. The slides do not say who pays.
+  items:
+    - {item: Razzler 765/345 kV station, scope: 'greenfield; five 765 kV breakers in a ring bus, two 2,250 MVA transformers, one +/-300 MVAR STATCOM, ten 345 kV breakers', estimated_cost_usd: 376003000}
+    - {item: Hanging Rock - Jefferson 765 kV cut-in, scope: both line terminals brought into Razzler, estimated_cost_usd: 9821000}
+    - {item: Razzler 345 kV double circuit extension 1, scope: about 1.25 miles to the customer site (Dazzler), estimated_cost_usd: 11969000}
+    - {item: Razzler 345 kV double circuit extension 2, scope: about 1.25 miles to the customer site (Dazzler), estimated_cost_usd: 12628000}
+    - {item: Hanging Rock, scope: intra-company metering removal, estimated_cost_usd: 85000}
+    - {item: Disterdick 69 kV station, scope: 'to serve "approximately 18 MW of campus load"', estimated_cost_usd: 2725000}
+    - {item: Disterdick 69 kV line extensions, scope: tap of the existing Ironton - Portsmouth 69 kV line, estimated_cost_usd: 475000}
+    - {item: Althea - Franklin Furnace SW, scope: rebuild of about 0.5 miles, estimated_cost_usd: 3234000}
+  items_with_no_cost_stated:
+    - Ironton - Portsmouth 69 kV line changes for a temporary load connection
+    - Haverhill - East Haverhill 69 kV line changes for a temporary load connection
+    - Bonzo Switch, replacing Haverhill Switch
+    - Hanging Rock - North Haverhill 69 kV line changes for temporary service (structures 16-28)
+
+siting_cases:
+  tag: '[reference]'
+  source: AEP's public notice, linked from its Ohio filings page, read 2026-12-29 and not held
+  cases:
+    - {case_number: 26-0960-EL-BLN, subject: Razzler 765/345 kV Station}
+    - {case_number: 26-0959-EL-BLN, subject: Hanging Rock - Razzler 138 kV line and Oogle Switch}
+  statement: >-
+    The notice says both serve "a customer facility", and that the station would stand on customer-owned
+    property off U.S. 52 near Franklin Furnace in Green Township. It gives construction as early 2027 to late 2028.
+    The Board's decisions are [open].
+  not_read: >-
+    The station's Letter of Notification runs to 666 pages. Its statement of need has not been read, so
+    whether it states a load or names the customer is [open].
+
+althea_and_sweetgum:
+  tag: '[verified]'
+  source: 2021 Ohio State Infrastructure Report, page 18
+  statement: >-
+    PJM lists the Althea and Sweetgum stations and the 138 kV line between them under baseline project
+    b2604, with a required in-service date of 2019-06-01, a TEAC date of 2021-02-17 and a cost of $39.18
+    million. That project is separate from, and older than, both customer requests.
+  overlap: >-
+    The Razzler package does include one Althea item: about 0.5 miles rebuilt between Franklin Furnace
+    Switch and Althea Station (2026-12-01 deck, slide 20).
+
+not_this_site: >-
+  [verified] The same 2026-12-01 deck carries another 1,000 MW customer on slides 11-14: need AEP-2026-AP007, Venator
+  Station, in Boyd County, Kentucky. It is not the Scioto County request.
