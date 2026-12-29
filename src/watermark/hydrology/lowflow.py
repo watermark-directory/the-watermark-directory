@@ -138,6 +138,36 @@ def load_permit_low_flows(*, settings: Settings | None = None) -> dict[str, Prov
     return out
 
 
+def load_reach_bound_permits(*, settings: Settings | None = None) -> frozenset[str]:
+    """Return the normalized permit ids whose bound 7Q10 is a REACH value, not their own sheet's.
+
+    An entry declaring ``binding: reach`` (#2369) carries a figure the regulator states for a
+    river reach in some OTHER permit's fact sheet; that it covers these outfalls is an inference
+    from position. The default, ``outfall``, is a value stated for the listed permit itself. The
+    screen reads this so it never prints an inferred binding as a citation at the outfall.
+    """
+    settings = settings or get_settings()
+    path = _reference_path(settings)
+    if not path.is_file():
+        return frozenset()
+    data = safe_load(path.read_text(encoding="utf-8")) or {}
+    out: set[str] = set()
+    for name, entry in (data.get("streams") or {}).items():
+        if not isinstance(entry, dict):
+            continue
+        binding = entry.get("binding", "outfall")
+        if binding not in ("outfall", "reach"):
+            raise ValueError(
+                f"low-flow entry {name!r}: `binding` must be `outfall` or `reach`, got {binding!r}"
+            )
+        if binding == "outfall":
+            continue
+        if not entry.get("permits"):
+            raise ValueError(f"low-flow entry {name!r}: `binding: reach` needs a `permits` list")
+        out.update(normalize_permit(str(permit)) for permit in entry["permits"])
+    return frozenset(out)
+
+
 def load_permits_without_low_flow(*, settings: Settings | None = None) -> dict[str, str]:
     """Return ``{normalized permit id -> citation}`` for outfalls with no stream design low flow.
 

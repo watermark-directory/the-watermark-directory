@@ -260,6 +260,12 @@ def test_portsmouth_screens_its_own_unit_and_borrows_no_ohio_river_denominator()
     assert set(by_plant) == above_dam | below_dam | {"WEST PORTSMOUTH WWTP"}
     assert all(ch.design_low_flow.source == "document" for ch in screen.checks)
     assert {by_plant[p].design_low_flow.value for p in above_dam} == {10000.0}
+    # Only a plant whose OWN fact sheet states the figure may print it as cited at its outfall.
+    own_sheet = {"IRONTON WWTP", "PORTSMOUTH LAWSON RUN WWTP", "WEST PORTSMOUTH WWTP"}
+    assert {p for p, ch in by_plant.items() if "cited AT THIS OUTFALL" in ch.detail} == own_sheet
+    assert {p for p, ch in by_plant.items() if "cited for this REACH" in ch.detail} == (
+        set(by_plant) - own_sheet
+    )
     assert {by_plant[p].design_low_flow.value for p in below_dam} == {10600.0}
     assert all(by_plant[p].flag == "ok" for p in above_dam | below_dam)
     # A plant bound by its position on the reach never reads as its own permit's figure.
@@ -670,6 +676,27 @@ def test_a_mixing_zone_outfall_is_not_screened_on_an_upstream_proxy(
     assert status == "screened" and check is not None
     assert check.dilution_ratio == pytest.approx(10.136, abs=1e-3)
     assert "cited AT THIS OUTFALL" in check.detail
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ({"seven_q10_cfs": 1.0, "permits": ["OH0000001"], "binding": "rech"}, "must be `outfall`"),
+        ({"seven_q10_cfs": 1.0, "binding": "reach"}, "needs a `permits` list"),
+    ],
+)
+def test_a_malformed_reach_binding_is_refused(
+    tmp_path: Path, entry: dict[str, object], message: str
+) -> None:
+    import yaml
+
+    ref = tmp_path / "reference" / "hydrology"
+    ref.mkdir(parents=True)
+    (ref / "low-flow-7q10.yaml").write_text(
+        yaml.safe_dump({"streams": {"a reach": entry}}), encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match=message):
+        basin.build_screen_lookup(settings=Settings(data_dir=tmp_path))
 
 
 def test_a_permit_cannot_be_bound_and_declared_without_a_low_flow(tmp_path: Path) -> None:

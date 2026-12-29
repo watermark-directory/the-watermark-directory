@@ -22,8 +22,11 @@ permit:
     The 1Q10 in Table 12 is the 7Q10 entered a second time (basis: "Direct Ohio River discharger -
     used 7Q10"). Do not carry it forward as a 1Q10.
   - >-
-    The sheet credits only 10 percent of the 7Q10 for mixing, so its own dilution ratio is 381 to 1.
-    A screen that credits the whole river gives about ten times that.
+    The sheet's dilution ratio of 381 to 1 (p. 10) credits 10 percent of the 7Q10, its share for
+    average aquatic-life toxics; a screen that credits the whole river gives about ten times that.
+    The share differs by use (p. 9): 1 percent of the 7Q10 for maximum aquatic-life toxics, 100
+    percent of it for human-health non-carcinogens, and 10 percent of the harmonic mean flow for
+    carcinogens and agricultural supply.
   facility_name: Ironton Wastewater Treatment Plant (WWTP)
   permit_no: 0PD00007*PD
   permit_action: renewal

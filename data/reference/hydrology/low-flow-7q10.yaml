@@ -49,6 +49,9 @@
 #   * The value binds ONLY to the listed permits. It is never applied to another discharger on the
 #     same river, and never to a routed-network reach (`watermark.hydrology.network` resolves base
 #     flows by stream name and does not read the permit index — a reach is not a permit).
+#   * `binding: reach` marks an entry whose figure the regulator states for the reach in ANOTHER
+#     permit's fact sheet, so that it covers the listed outfalls is an inference from position
+#     (#2369). The screen labels those "cited for this REACH", never "cited AT THIS OUTFALL".
 #   * Never compare two at-outfall statistics as if they measured the same thing unless they were
 #     computed the same way. Findlay's and Ottawa's are not: see
 #     `data/reference/network/findlay-ottawa-comparison.yaml`.
@@ -361,13 +364,14 @@ streams:
       mixing_pct_avg: 10
       mixing_pct_max: 1
       design_flow_cfs: 2.6303
-      note: "Table 12 enters 10000 cfs for the 1Q10 as well, basis \"Direct Ohio River discharger - used 7Q10\": a substitution, not a 1Q10, so none is recorded here. The sheet's own dilution ratio is 381 to 1 (p. 10) because it credits only 10 percent of the 7Q10; this screen credits all of it and reads about 3,802 to 1. Same inputs, different mixing assumption."
+      note: "Table 12 enters 10000 cfs for the 1Q10 as well, basis \"Direct Ohio River discharger - used 7Q10\": a substitution, not a 1Q10, so none is recorded here. The sheet's own dilution ratio is 381 to 1 (p. 10) because, for average aquatic-life toxics, it credits only 10 percent of the 7Q10; this screen credits all of it and reads about 3,802 to 1. Same inputs, different mixing assumption."
 
   # One value, six plants. No fact sheet for any of the six is held; what is cited is the reach.
   ohio river (big sandy river to greenup dam):
     seven_q10_cfs: 10000
     source: document
     permits: ["OH0021814", "OH0029432", "0PB00060", "KY0022373", "KY0048348", "KY0033553", "KY0022926"]
+    binding: reach
     citation: "Ohio EPA fact sheet for NPDES permit 0IB00032*HD, Hanging Rock Power Company LLC (Public Notice No. 211133, 2025-04-07), Table 8 \"Instream Conditions and Discharger Flow\", p. 28 of 42 (0-based PDF page 27) — 7Q10 10000 cfs, basis \"ORSANCO Big Sandy River to Greenup Dam\" [verified]. Corroborated by the Americas Styrenics sheet (0IF00004*ID, Table 8, p. 33 of 46) and the Ironton WWTP sheet (0PD00007*PD, Table 12, p. 21 of 26), each 10000 cfs. That the reach value covers these six plants is an [inference] from position: each outfall 001 lies on the Ohio between the Big Sandy and the dam. Sources: data/documents/oepa/portsmouth/0IB00032.fs.pdf, 0IF00004.fs.pdf, 0PD00007.fs.pdf."
     confidence: medium
     context:
@@ -394,6 +398,7 @@ streams:
     seven_q10_cfs: 10600
     source: document
     permits: ["OH0027201", "0PC00018", "KY0026131"]
+    binding: reach
     citation: "Ohio EPA fact sheet bound in NPDES permit 0PD00013*PD, City of Portsmouth Lawson Run WWTP, Table 12, p. 21 of 26 (0-based PDF page 57) — 7Q10 annual 10600 cfs, basis \"ORSANCO PCS\" [verified]. That it covers these two plants is an [inference] from position: both outfalls are on the Ohio in the same pool, below Greenup Dam and just above Lawson Run's. Source: data/documents/oepa/portsmouth/0PD00013.pdf."
     confidence: medium
     context:
