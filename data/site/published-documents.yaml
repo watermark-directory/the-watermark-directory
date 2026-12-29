@@ -198,6 +198,14 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   #     reproduced without its consent or its customer's. Found in the page screen AFTER the decision
   #     and reported to the operator. The reports are an appendix to the plan filed with Ohio EPA.
   # Ohio EPA serves these exact files on its own portal.
+  # ⚠️ AMENDED 2026-12-28 (#2369) — `oepa/portsmouth/` added **13 documents (12 MB)**, AEP Ohio
+  # Transmission's Althea Station and Althea - Sweetgum 138kV files. Screened over all 95 pages, text
+  # layer or page images:
+  #   · business contacts only: AEP, Stantec and agency staff. The consultant's e-mail signature in
+  #     edoc-3824264.pdf p. 60 prints a mobile number. No home address and no resident comment.
+  #   · edoc-3824264.pdf p. 62 gives the inventory number of one archaeological site on the six-acre
+  #     station parcel, found not eligible for the National Register. The extraction omits the number.
+  # ⚠️ NO `review:` LINE: this was an agent's screen. Add one, or a `withhold:`, on review.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }

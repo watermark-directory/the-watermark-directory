@@ -1,0 +1,34 @@
+doc_id: edoc-3824263-8b9524d1
+source_path: data/documents/oepa/portsmouth/edoc-3824263.pdf
+kind: epa
+pages_read: [0, 1, 2]
+image_pages_read: [1, 2]
+dpi: 80
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Wetland 1 – 0.19 acre (permanent impact) – PEM Category 2 (49). Wetland 2 – 0.005 acre (permanent impact)
+  – PEM Category 2 (33)"
+action:
+  confidence: high
+  warnings:
+  - >-
+    This copy is blank in Ohio EPA's reply section. The signed copy is 3861803. The date is the portal's;
+    this copy prints none.
+  agency: U.S. Army Corps of Engineers, Huntington District
+  program: ORAM wetland category verification (Nationwide Permit 57)
+  permit_no: DSW401252067
+  action: verification request
+  action_date: '2025-09-12'
+  applicant: AEP Ohio Transmission Company, Inc.
+  applicant_address: 8600 Smiths Mill Rd, New Albany, OH 43054
+  contact_name: Lee Arco
+  project_name: Althea Station
+  site_address: 6965 Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Wetlands 1 and 2 (0.195 acre)
+  note: >-
+    [verified] The Huntington District asked Ohio EPA to confirm the categories of two wetlands for LRH-2025-00815-OHR.
+    The project area is about six acres.

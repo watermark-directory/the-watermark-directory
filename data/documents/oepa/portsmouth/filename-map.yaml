@@ -103,3 +103,207 @@ documents:
     labelled 7Q10 — on the 0PB00060*EX worksheet (0-based p.406, "(previous briefing memo)"),
     the *CD worksheet (p.492) and a briefing memo (p.533). Read from page images. Recorded,
     not bound: no current Coal Grove fact sheet was found on the portal or the DAM.
+# ── AEP Ohio Transmission: Althea Station and the Althea - Sweetgum 138kV line (#2369) ─────────
+# Fetched 2026-12-28. Entity search "*ALTHEA*" returned 6 rows under NPDES and 7 under 401 WETLANDS,
+# both complete; all 13 are held. "*SWEETGUM*" also returned Sweetgum Station (0GC04837, 3 rows) and
+# the Sadiq - Sweetgum 138kV line (0GC04378, 4 rows), which are not held.
+# content_verified_date is null where the document prints no full date of its own.
+- filename: edoc-3808971.pdf
+  canonical_name: Notice of Intent for construction stormwater coverage, AEP Althea Station (0GC04794)
+  content_verified_date: '2025-08-28'
+  permit_id: 0GC04794
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3808971
+  edoc_docid: 3808971
+  edoc_doc_type: Permit - Short Term
+  edoc_program: NPDES
+  edoc_published: '2025-08-29'
+  sha256: 46090032987c86ddcda6bccb6b953c62a0b35f0fa25698da05b8755da2bac5e4
+  bytes: 10032
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-3808972.pdf
+  canonical_name: Project location map, AEP Althea Station
+  content_verified_date: '2025-08-18'
+  permit_id: 0GC04794
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3808972
+  edoc_docid: 3808972
+  edoc_doc_type: Permit - Short Term
+  edoc_program: NPDES
+  edoc_published: '2025-08-29'
+  sha256: 0a360fb9812efb2356903cbaabfc3aca29664e3b4ac93188594b56a194426c7c
+  bytes: 1801268
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: page_image
+- filename: edoc-3808981.pdf
+  canonical_name: Ohio EPA approval of construction stormwater coverage, AEP Althea Station (0GC04794)
+  content_verified_date: '2025-08-29'
+  permit_id: 0GC04794
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3808981
+  edoc_docid: 3808981
+  edoc_doc_type: Permit - Short Term
+  edoc_program: NPDES
+  edoc_published: '2025-08-29'
+  sha256: 17efca029b0ab731949ff3850090e04b5298916bf21754408dc8d418eaaa5573
+  bytes: 139242
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-3824262.pdf
+  canonical_name: Section 401 application form, AEP Althea Station Project (DSW401252067)
+  content_verified_date: '2025-09-12'
+  permit_id: DSW401252067
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3824262
+  edoc_docid: 3824262
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2025-09-12'
+  sha256: 135d180a4b8a476767b9d768e64963d7cee9e840fa00c03947e277fbf9172a5c
+  bytes: 215352
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-3824263.pdf
+  canonical_name: Corps request for ORAM verification, AEP Althea Station Project (LRH-2025-00815-OHR)
+  content_verified_date: null
+  permit_id: DSW401252067
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3824263
+  edoc_docid: 3824263
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2025-09-12'
+  sha256: 8b9524d1c1f9e9148866c7872fcc1ba56b94d80fb4208a1300551e62ce55c225
+  bytes: 151307
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-3824264.pdf
+  canonical_name: >-
+    Nationwide Permit 57 pre-construction notification, AEP Althea Station Project, with field forms and
+    agency letters
+  content_verified_date: null
+  permit_id: DSW401252067
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3824264
+  edoc_docid: 3824264
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2025-09-12'
+  sha256: 7fd7190d2ef081362cdbbd2e2ed2dbbcfac4ed95c1718395b1e5669f50c53146
+  bytes: 5584212
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-3861803.pdf
+  canonical_name: Ohio EPA ORAM verification, signed, AEP Althea Station Project
+  content_verified_date: '2025-10-09'
+  permit_id: DSW401252067
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3861803
+  edoc_docid: 3861803
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2025-10-09'
+  sha256: df2d2d705973988a00d17a409d95f67b7330881751492ea95b053fb7130dd8f4
+  bytes: 201081
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-4243186.pdf
+  canonical_name: >-
+    Notice of Intent for construction stormwater coverage, AEP Althea - Sweetgum 138kV line (0GC05066)
+  content_verified_date: '2026-08-20'
+  permit_id: 0GC05066
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4243186
+  edoc_docid: 4243186
+  edoc_doc_type: Permit - Short Term
+  edoc_program: NPDES
+  edoc_published: '2026-08-25'
+  sha256: 76c69cbaf55f44913d97e0607d3e880b6ec57de5f6d9b017db6c4ccf4b79b0b7
+  bytes: 10136
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-4243187.pdf
+  canonical_name: Project location map, AEP Althea - Sweetgum 138kV line rebuild
+  content_verified_date: '2026-07-31'
+  permit_id: 0GC05066
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4243187
+  edoc_docid: 4243187
+  edoc_doc_type: Permit - Short Term
+  edoc_program: NPDES
+  edoc_published: '2026-08-25'
+  sha256: bba31d94d133255b5a4c54788eced58d5325952729f1de52e08fba407e4a7862
+  bytes: 698660
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: page_image
+- filename: edoc-4243191.pdf
+  canonical_name: >-
+    Ohio EPA approval of construction stormwater coverage, AEP Althea - Sweetgum 138kV line (0GC05066)
+  content_verified_date: '2026-08-25'
+  permit_id: 0GC05066
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4243191
+  edoc_docid: 4243191
+  edoc_doc_type: Permit - Short Term
+  edoc_program: NPDES
+  edoc_published: '2026-08-25'
+  sha256: f17ab2d336642324e3629712fa0d2a4ad364f8d02a47e2d00a8c6bdf14a7e5ea
+  bytes: 139236
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-4258164.pdf
+  canonical_name: Section 401 application form, AEP Althea - Sweetgum 138kV line (DSW401263040)
+  content_verified_date: '2026-09-08'
+  permit_id: DSW401263040
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4258164
+  edoc_docid: 4258164
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-08'
+  sha256: e88b11bec2c4cb8c1659f3d4a51589c3306f6fd89c94f2510ab0400dc765f9a2
+  bytes: 231525
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: edoc-4258165.pdf
+  canonical_name: ORAM form for Wetland 13, AEP Althea - Sweetgum 138kV line rebuild
+  content_verified_date: '2021-11-19'
+  permit_id: DSW401263040
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4258165
+  edoc_docid: 4258165
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-09-08'
+  sha256: 3d84e6bd1b501f8ac83ca33a3e7518c1b5682e9e70ab4aed630eba48ba605558
+  bytes: 2723740
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: page_image
+- filename: edoc-4278029.pdf
+  canonical_name: Ohio EPA ORAM verification letter, AEP Althea - Sweetgum 138kV line (LRH-2026-00825-OHR)
+  content_verified_date: '2026-10-01'
+  permit_id: DSW401263040
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4278029
+  edoc_docid: 4278029
+  edoc_doc_type: Permit - Intermediate
+  edoc_program: 401 WETLANDS
+  edoc_published: '2026-10-01'
+  sha256: f89f1a429fd1b5a062c002352fd13bd5ed523e33b37db54e12d146ffd0b5b3d5
+  bytes: 170669
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
