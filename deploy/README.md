@@ -11,6 +11,21 @@ Cognito and state storage. See [D1 operations and recovery](D1.md) before a prod
 preview or release. Production Pages configuration is currently preserved.
 Read [production ownership](SECRETS.md#production-ownership) before rotating credentials.
 
+## Release simulation data
+
+Follow the [simulation publication runbook](../docs/simulation-storage.md) from the
+repository root. For a new dataset, stage and verify the files in development,
+promote the reviewed manifest on `main`, then deploy Pages and verify the live
+downloads. Publishing new results requires no `pulumi up`.
+
+| Pulumi name in `prod` | Private R2 bucket | Use |
+| --- | --- | --- |
+| `simulations` | `watermark-simulations` | Production `SIMULATIONS` binding, protected against deletion |
+| `simulations-dev` | `watermark-simulations-dev` | Staging and Wrangler preview, ordinary lifecycle |
+
+Both buckets already exist in state. If a preview proposes creating or replacing
+either, stop and check the backend and project before proceeding.
+
 ## What it manages
 
 ### Submissions (#74 / epic #240)
@@ -97,6 +112,13 @@ with [Wrangler bindings](../web/wrangler.toml). Run `bash test-rotation.sh` from
 
 `pulumi up` exports the values the rest of the seam wires in:
 
+### Simulation storage
+
+| Output | Wrangler setting for `SIMULATIONS` |
+| --- | --- |
+| `simulationsBucketName` | `bucket_name` |
+| `simulationsDevBucketName` | `preview_bucket_name` |
+
 ### Submissions
 
 | Output | Wire it into |
@@ -149,16 +171,9 @@ Until `siteDomain` is set the stack manages KV + R2 + Turnstile only and the sit
 JWKS_CACHE KV namespace is always created — it's cheap and needed before the auth wiring can
 be tested; production account preferences use D1).
 
-**The config namespace is the Pulumi project name — `watermark-deploy:`** ([`Pulumi.yaml`](Pulumi.yaml)),
-which is *not* the `bosc-deploy` S3 state prefix in the backend URL below. `pulumi config set`
-accepts any namespace without complaint, so a key set under the wrong one is written, encrypted,
-committed — and never read.
-
-Provider auth: the Cloudflare **token** is never committed — supply it via
-`CLOUDFLARE_API_TOKEN` (or the `cloudflare:apiToken` Pulumi secret), scoped to **Workers
-KV Storage: Edit** + **Turnstile: Edit** + **Pages: Edit** (the last for the domain
-attach). AWS uses the standard credential chain (env / an OIDC role) for the backend and AWS resources.
-Include D1 and R2 read access for live previews.
+Use the Pulumi project name `watermark-deploy:` for config keys. Pulumi accepts
+unknown namespaces silently. See [production state and drift checks](#production-state-and-drift-checks)
+for the backend, AWS session and read-only Cloudflare scopes.
 
 ## Secrets & rotation
 
@@ -179,32 +194,92 @@ wrong is what produces a user-facing `500 {"error":"endpoint is misconfigured"}`
 `./rotate.sh verify` needs no credentials for its live-endpoint tier, so it is the first thing to
 run when `/api/ask` or `/api/submit` starts 500ing.
 
-## Prerequisites
+## Production state and drift checks
 
-- Node.js LTS (managed by mise) — run `npm install` in this directory (installs
-  `@pulumi/cloudflare` **and** `@pulumi/aws`).
-- The Pulumi CLI + the **S3 state backend** in the project's AWS account
-  (`pulumi login s3://<bucket>/bosc-deploy`); Pulumi locks within the bucket, so no
-  DynamoDB table is needed. The existing production stack uses a passphrase. The example below
-  uses KMS only for new stacks. A local `pulumi login --local` still works for dry runs.
+The `watermark-deploy` project uses stack `prod` at the **root of the production
+S3 state bucket** in `us-east-2`. Its checkpoint key is
+`.pulumi/stacks/watermark-deploy/prod.json`. Appending `/bosc-deploy` selects a
+different backend where the production stack is absent. An empty stack list is
+a reason to check the AWS identity and URL. Never initialize a replacement stack.
+
+Start in a clean checkout of the release revision. From the repository root,
+use Bash, AWS CLI, Pulumi, Node.js and jq. Select the project's AWS SSO profile.
+The example discovers the bucket when the profile allows `ListBuckets`. Otherwise
+set `PULUMI_BACKEND_URL` to the verified `s3://<state-bucket>` directly.
+
+```bash
+cd deploy
+npm ci
+export AWS_PROFILE="<production-sso-profile>"
+export AWS_REGION=us-east-2 AWS_DEFAULT_REGION=us-east-2
+aws sts get-caller-identity
+```
+
+Confirm the AWS account before continuing. The following discovery command requires exactly
+one matching bucket and an existing production checkpoint. If using a verified
+backend URL without `ListBuckets`, set `bucket` to its bucket name and start
+at the `head-object` check.
+
+```bash
+bucket=$(aws s3api list-buckets --output json | jq -er '
+  [.Buckets[].Name | select(startswith("the-watermark-directory-global-pulumi-state-"))]
+  | if length == 1 then .[0] else error("Check production state bucket") end
+') || exit 1
+export PULUMI_BACKEND_URL="s3://$bucket"
+aws s3api head-object --bucket "$bucket" \
+  --key .pulumi/stacks/watermark-deploy/prod.json >/dev/null || exit 1
+pulumi stack ls --non-interactive
+```
+
+Confirm `prod` is listed. Leave `preservePagesConfig=true`. Production uses its
+existing **passphrase** for secret encryption. Obtain it from the operator's
+password manager. Create a short-lived Cloudflare account token with **Read**
+only for D1, Turnstile Sites, Pages, Workers KV Storage and Workers R2 Storage.
+An R2-only token can verify the buckets but leaves the full preview inconclusive.
+
+Run the preview from `deploy/` in the same shell. The subshell keeps the hidden
+inputs out of shell history and clears its environment on exit.
+
+```bash
+(
+  set -e
+  IFS= read -rs -p 'Production stack passphrase: ' PULUMI_CONFIG_PASSPHRASE
+  echo
+  IFS= read -rs -p 'Read-only Cloudflare API token: ' CLOUDFLARE_API_TOKEN
+  echo
+  [[ -n "$PULUMI_CONFIG_PASSPHRASE" && -n "$CLOUDFLARE_API_TOKEN" ]]
+  export PULUMI_CONFIG_PASSPHRASE CLOUDFLARE_API_TOKEN
+  pulumi preview --stack prod --non-interactive --refresh=true \
+    --expect-no-changes --suppress-outputs
+)
+```
+
+A clean result requires exit status zero and no proposed changes or provider
+errors. Stop on any difference and follow [production ownership](SECRETS.md#production-ownership).
+Revoke the temporary preview token after the check, even on failure, and confirm
+its removal. Keep the permanent simulation credentials intact.
 
 ## Bootstrap a new stack only
 
+Use a separate account or empty state bucket for a new installation. The existing
+production environment already has both simulation buckets and an encrypted stack.
+
 ```bash
 # 0. Once per account: a state bucket + a KMS key for secret encryption.
-aws s3api create-bucket --bucket <bucket> --region <region>
+export NEW_STATE_BUCKET="<new-state-bucket>"
+aws s3api create-bucket --bucket "$NEW_STATE_BUCKET" --region us-east-2 \
+  --create-bucket-configuration LocationConstraint=us-east-2
 KMS_ARN=$(aws kms create-key --description bosc-pulumi-secrets --query KeyMetadata.Arn --output text)
 
 cd deploy
-npm install
-pulumi login s3://<bucket>/bosc-deploy
+npm ci
+pulumi login "s3://$NEW_STATE_BUCKET"
 pulumi stack init prod --secrets-provider "awskms://${KMS_ARN}"
-pulumi config set watermark-deploy:cloudflareAccountId <account-id>
-export CLOUDFLARE_API_TOKEN=...                # KV + Turnstile + Pages edit scope
+pulumi config set watermark-deploy:cloudflareAccountId "<account-id>"
+# Supply a creation-scoped CLOUDFLARE_API_TOKEN through the operator secret store.
 pulumi preview                                 # KV + Turnstile (no domain yet)
 pulumi up
 pulumi stack output                            # read the ids/keys to wire in
-pulumi stack output turnstileSecretKey --show-secrets
 
 # Later, once the domain is chosen — the Route53↔Cloudflare exchange:
 pulumi config set watermark-deploy:siteDomain   watermark.example.org
@@ -219,13 +294,14 @@ pulumi stack output siteDomainStatus           # poll until "active"
 `pulumi preview` on PRs that touch this directory (commenting the plan) and `pulumi up`
 on `main` when enabled. Keep this workflow disabled for the existing production stack
 until its secrets provider and deploy permissions are explicitly configured.
-The example below assumes a new KMS-backed stack. It needs:
+Production uses a passphrase and `us-east-2`. The following CI settings assume
+a new KMS-backed stack.
 
-- **`CLOUDFLARE_API_TOKEN`** (secret) — the Cloudflare provider token (KV + Turnstile +
-  Pages edit).
+- **`CLOUDFLARE_API_TOKEN`** (secret) — the provider token scoped to the resources
+  managed by that stack. Keep it separate from the Pages and simulation credentials.
 - **`DEPLOY_AWS_ROLE_ARN`** (variable) — an AWS IAM role assumed via **OIDC** (no static
   keys), with access to the S3 state bucket, the awskms key, and Route53 for the zone.
-- **`PULUMI_BACKEND_URL`** (variable) — `s3://<bucket>/bosc-deploy`.
+- **`PULUMI_BACKEND_URL`** (variable) — `s3://<bucket>`.
 - **`DEPLOY_AWS_REGION`** (variable, optional) — defaults to `us-east-1`.
 - **`DEPLOY_PULUMI_STACK`** (variable) — the S3-backend stack name, just `prod`.
 

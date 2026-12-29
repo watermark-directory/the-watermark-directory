@@ -1,7 +1,7 @@
 # Committed stack config — public settings and encrypted values only.
 #
-# The config namespace is the Pulumi PROJECT name — `watermark-deploy` (Pulumi.yaml), not
-# the `bosc-deploy` S3 state prefix. A key set under any other namespace is accepted
+# The config namespace is the Pulumi project name, `watermark-deploy` (Pulumi.yaml).
+# Production state uses the S3 bucket root. A key set under any other namespace is accepted
 # silently and never read, so the rotation lands nowhere. See SECRETS.md.
 #
 # Operator-specific / late-bound keys are NOT committed; set them out of band:

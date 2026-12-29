@@ -109,8 +109,8 @@ preview_bucket_name = "watermark-submission-attachments-dev"
 # --- Submissions: notify-on-submit (#244) -----------------------------------------
 # Comma-separated GitHub logins to assign on every new submission issue (not dedupe
 # hits). Assignees receive GitHub's standard notification email. Written by `pulumi up`
-# from bosc-deploy:notifyGithubUsers (plain text):
-#   pulumi config set bosc-deploy:notifyGithubUsers "goedelsoup"
+# from watermark-deploy:notifyGithubUsers (plain text):
+#   pulumi config set watermark-deploy:notifyGithubUsers "goedelsoup"
 # (Comma-separate for multiple: "goedelsoup,other-maintainer")
 
 # --- Ask the corpus (/api/ask, Epic #207) -----------------------------------------
