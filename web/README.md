@@ -83,6 +83,12 @@ failure branches are exercised against synthetic trees in
 [`src/lib/checkRoutes.test.ts`](src/lib/checkRoutes.test.ts), because a budget nobody has
 watched fail is only a guess that it works.
 
+The offline gate omits embedding vectors. On both build-only and deploy runs,
+`pages.yml` runs `node scripts/check-deploy.mjs` from `web/` immediately before upload.
+It counts all files under `dist/`, including hidden paths, and reports the largest files
+in the job summary even when a limit fails. Both checks use the limits in
+[`deploy-budget.mjs`](scripts/deploy-budget.mjs).
+
 In CI, two parallel jobs in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)
 do the same against the sample bundle (pure Node — no uv/LFS): `frontend` builds and runs
 the four `dist/` guards, `frontend-static` runs lint, types and tests. They're path-filtered:
