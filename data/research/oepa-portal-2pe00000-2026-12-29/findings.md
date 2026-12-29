@@ -5,7 +5,7 @@ returned 263 documents under secondary ID 2PE00000 across all programs. All 261 
 [the August 22 sweep](../oepa-portal-2pe00000-2026-08-22/manifest.yaml) remain in
 [the new inventory](manifest.yaml). Both new IDs are Monitoring or Sampling.
 No new permit modification, inspection, or enforcement notice appeared in that difference.
-The compliance backfill below resolves 15 of the 168 earlier deferrals, leaving 153.
+The two backfills below account for all 168 earlier deferrals.
 
 - [verified] [4252326](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4252326)
   pp. 1–5. August outfall 001 tests under 2PE00000*PD report both species below detection
@@ -58,3 +58,54 @@ same event. The four with 2026 portal dates illustrate why filing dates need car
 Both mark a pipe crack, line deterioration, ground and storm sewer to receiving water,
 and name Dug Run Ditch. The estimate covers the overflow at the location. The forms
 do not apportion volume between ground and receiving water.
+
+## Remaining 153 portal records
+
+[verified] The [register](../../extracted/oepa/lima/2PE00000.backfill.yaml) links each
+download to the retained PDF. The 153 downloads cover 8,947 pages. We retained 148
+PDFs (1,340,928,267 bytes). Across the full 263-row inventory, 257 have their own
+Lima WWTP shelf file, five resolve to another portal ID and one to the City production.
+
+[verified] No download matched another or a prior vault address by SHA-256.
+We compared normalized extracted text against available local PDFs and checked
+rendered pages for prospective duplicates. The following decisions concern whole
+filings. A shared attachment or an overlapping reporting period can still occur
+in separate packages.
+
+| Alternate ID | Retained ID | Comparison |
+| --- | --- | --- |
+| 2934863 | 2408536 | N-Viro worksheet, 16 pages. Text and rendered pages match. SHA-256 of the 120 dpi pdftoppm stream is cc349019f95f07a2b17e29ae51001580ef015f952db1f6295917c19303ddeab1. |
+| 3296409 | 3170398 | 86-page operational plan. Page images correspond after allowing for rotation, including drawings on pp. 28, 40 and 67. Kept the searchable scan. |
+| 2956100 | 2955961 | Same signed November 2014 industrial user report, pp. 1–2. |
+| 2956101 and 2955965 | 2955963 | Same signed August 2014 industrial user report and copper follow-up, pp. 1–3. |
+
+[verified] The separate 2024 spreadsheets 3860617–3860619 contain different log
+dates. The similar E. coli forms 3170403 and 3170413 concern different September
+2014 dates. Both sets were kept.
+
+### Selected findings
+
+- [verified] 4175534 pp. 1, 46–47 contains the August 13, 2025 final draft
+  transmittal and Ohio EPA's October 22 conditional approval of industrial limits.
+  The five prior numeric values match 3927923 p. 1. Copper drops from 12 to 2.6,
+  nickel from 8.55 to 2.4 and zinc from 19.2 to 2.5 lb/day. The letter cites *OD.
+  [open] The initial submission date relative to the [*PD deadline](../../extracted/oepa/lima/edoc-2479810.modification.yaml)
+  remains unknown.
+- [verified] 4105323, 4105324, 4105327, 4105329, 4105332 and 4105515 p. 1 each
+  report a separate interval between March 27 and April 4, 2026. Their estimates
+  total 0.070 million gallons. All six indicate ground and storm sewer pathways.
+  The amount reaching surface water is unknown.
+- [verified] 2809634 p. 1 reports 113 events in 2023. The 2024 filing 3860615 p. 1
+  explains the 0.001 upload placeholder for unmeasured events. Exclude placeholder
+  values from volume totals. Annual logs may include events reported separately.
+- [verified] 2548815 pp. 1–2 reports both an E. coli exceedance and chronic toxicity
+  of 1.2 TUc against 1.0 TUc, alongside a lost CBOD data sheet. The register
+  distinguishes measured results from reporting problems.
+
+The privacy screen flagged a form number on 4112362 p. 24 and an incident reference
+on 3863649 p. 199. We retained the automated findings, including 135 pages across
+39 retained files with reading gaps. Thumbnail review showed dividers, blank or
+sparse tables, maps, charts and a drawing. The two passage flags refer to the same
+two numbers as the PDF flags. The register covers every filing at document
+level. Selected tables and events are transcribed. The large mixed permit files
+and annual logs have not been fully transcribed or reconciled event by event.

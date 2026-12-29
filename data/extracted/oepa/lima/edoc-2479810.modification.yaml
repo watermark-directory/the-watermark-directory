@@ -143,6 +143,17 @@ other_comparisons:
       Submit technical justification for retaining or revising local industrial
       user limits, with a program modification request for revisions. The schedule
       alone does not establish submission or acceptance.
+    subsequent_action:
+      file: data/documents/oepa/lima/edoc-4175534.pdf
+      sha256: 70e2347455ebc3238bdcbd1b36b19533fe2393d3c4a9a109cbf258d327ed9d2d
+      pages: [1, 46, 47]
+      final_draft_sent: '2025-08-13'
+      conditional_approval: '2025-10-22'
+      extraction: data/extracted/oepa/lima/2PE00000.backfill.yaml
+      note: >-
+        Ohio EPA approved the substantial pretreatment program modification.
+        The letter cites *OD. These are industrial user limits. The initial
+        filing date relative to the *PD deadline remains unresolved.
 
 # Each later approval cites the base permit. None of these letters revises the
 # final effluent table or assigns a new permit suffix. Dates are letter dates.
