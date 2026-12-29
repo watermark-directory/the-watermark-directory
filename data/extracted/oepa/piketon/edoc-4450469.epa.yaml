@@ -29,6 +29,7 @@ pages_read:
 image_pages_read:
 - 1
 - 2
+- 3
 - 9
 - 12
 - 13
@@ -46,6 +47,12 @@ action:
     The certification covers the reduced campus footprint, not the 1,016 acres of the May application.
     It states no acreage and no megawatt figure. It describes the project as "several data center buildings".
   - The stream table's on-site and impacted lengths are marked "As provided by applicant".
+  - >-
+    The certification describes the two non-jurisdictional streams two ways. The table on p. 4 types
+    both Stream 4 and Stream 13 as I (intermittent), marked "As provided by applicant". The narrative
+    on p. 3 says the two streams "have intermittent and perennial flow". It does not reconcile them.
+    The p. 4 table was read from the page image at 110 dpi, not the 70 dpi recorded for the other
+    pages.
   - >-
     The water-supply statement is in the Response to Comments attached to the certification. It reports
     what the applicant stated. It is not a condition of the certification, and it states no quantity.
@@ -106,6 +113,10 @@ action:
       streams:
         Stream 4: 656
         Stream 13: 207
+      type_as_tabled:
+        Stream 4: I
+        Stream 13: I
+      flow_as_narrated: have intermittent and perennial flow
       authority: ORC 6111.03(J)(1)
       page: pp. 3-4
     open_water_ponds:
