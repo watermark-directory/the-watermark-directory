@@ -9,6 +9,7 @@ editing [`index.ts`](index.ts) and running `pulumi up` (locally or via the
 Production uses Cloudflare for Pages, KV, R2, D1 and Turnstile and AWS for Route 53,
 Cognito and state storage. See [D1 operations and recovery](D1.md) before a production
 preview or release. Production Pages configuration is currently preserved.
+Read [production ownership](SECRETS.md#production-ownership) before rotating credentials.
 
 ## What it manages
 
@@ -84,11 +85,10 @@ Gated on the `stories` toggle in [`features.yaml`](features.yaml) (defaults fals
   apex, and a Route53 ALIAS only targets AWS resources). For an apex you'd move DNS to
   Cloudflare or add a redirect — neither is wired here.
 
-**Not** managed here: the **Pages project** itself. It is wrangler-deployed
-([`pages.yml`](../.github/workflows/pages.yml)) with its env/bindings in
-[`web/wrangler.toml`](../web/wrangler.toml); managing that config in both Pulumi
-and wrangler would drift on every deploy. `PagesDomain` only *attaches* to the existing
-project by name, so the two don't fight.
+Pulumi tracks the Pages project. In production, Cloudflare holds the environment
+settings and [the Pages workflow](../.github/workflows/pages.yml) deploys the site
+with [Wrangler bindings](../web/wrangler.toml). Run `bash test-rotation.sh` from
+`deploy/` to check the ownership rules offline.
 
 > **CAA note:** if the Route53 zone carries `CAA` records, they must permit Cloudflare's
 > CA (currently Google Trust Services / Let's Encrypt) or the edge cert won't issue.
@@ -103,7 +103,7 @@ project by name, so the two don't fight.
 | --- | --- |
 | `rateLimitKvNamespaceId` | `web/wrangler.toml` → `[[kv_namespaces]]` `id` (RATE_LIMIT) |
 | `turnstileSiteKey` | the `PUBLIC_TURNSTILE_SITE_KEY` **build** repo variable (public) |
-| `turnstileSecretKey` | the `TURNSTILE_SECRET_KEY` Function secret (`pulumi stack output turnstileSecretKey --show-secrets`) |
+| `turnstileSecretKey` | Encrypted widget output. May be stale after external rotation. Do not use it for recovery. |
 | `submissionAttachmentsBucketName` | `web/wrangler.toml` → `[[r2_buckets]]` `bucket_name` (SUBMISSION_ATTACHMENTS) |
 | `submissionAttachmentsBucketDevName` | `web/wrangler.toml` → `[[r2_buckets]]` `preview_bucket_name` (SUBMISSION_ATTACHMENTS) |
 | `submissionContactKvNamespaceId` | `web/wrangler.toml` → `[[kv_namespaces]]` `id` (SUBMISSION_CONTACT) |
@@ -138,7 +138,7 @@ project by name, so the two don't fight.
 | `siteDomains` | `["the-watermark-directory.pages.dev"]` | preview hostnames for Turnstile (custom domain folded in automatically) |
 | `enableAppD1` | `false` | Track the protected private account database |
 | `enablePassagesD1` | `false` | Track the protected passage database independently of search rollout |
-| `preservePagesConfig` | `false` | Ignore changes to Pages deployment configurations |
+| `preservePagesConfig` | `false` | Protect the Pages project and Turnstile widget and block writes while Pages holds the live secrets |
 | `githubRepository` | unset | Repository owner and name for Pages routing |
 | `authEnabled` | `false` | set `true` to provision Cognito resources — **destructive to remove** |
 | `cognitoDomainPrefix` | `watermark-auth` | Hosted UI subdomain prefix (→ `<prefix>.auth.<region>.amazoncognito.com`) |
