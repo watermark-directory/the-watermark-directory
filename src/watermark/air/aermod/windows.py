@@ -336,7 +336,10 @@ def current_windows(
         or index.scale != SCALE
         or index.starts != index.hours - WIDTH + 1
         or runs.sha256_file(directory / "quality.txt") != index.quality_sha256
-        or runs.sha256_file(directory / SERIES) != index.series_sha256
+        or (
+            (directory / SERIES).exists()
+            and runs.sha256_file(directory / SERIES) != index.series_sha256
+        )
     ):
         raise ValueError("Window data do not match the committed run")
     return WindowData(index=index, run=run)
@@ -347,9 +350,7 @@ class PlumeIndex(BaseModel):
     sha256: str = Field(pattern="^[a-f0-9]{64}$")
 
 
-def plume_asset(
-    settings: Settings, pol: Pollutant, experiment: PlacementExperiment, assets: Path | None
-) -> str | None:
+def plume_asset(settings: Settings, pol: Pollutant, experiment: PlacementExperiment) -> str | None:
     """Expose replays only alongside the exact annual series used for selection."""
     root = (
         (settings.air_runs_dir or settings.data_dir / "scenarios")
@@ -367,10 +368,7 @@ def plume_asset(
     }
     if index.parents != parents:
         return None
-    payload = (root / "plumes.deflate").read_bytes()
-    if runs.sha256_bytes(payload) != index.sha256:
+    payload = root / "plumes.deflate"
+    if payload.exists() and runs.sha256_file(payload) != index.sha256:
         raise ValueError("Plume replay checksum failed")
-    if assets:
-        assets.mkdir(exist_ok=True, parents=True)
-        (assets / (index.sha256 + ".bin")).write_bytes(payload)
     return index.sha256

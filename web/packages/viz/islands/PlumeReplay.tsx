@@ -17,7 +17,7 @@ import {
   type Frame,
 } from "@watermark/core/airPlumes";
 import { windText } from "./OutageDrivers";
-import { loadWindowBuffer } from "./loadWindowBuffer";
+import { loadWindowBuffer, simulationUrl } from "./loadWindowBuffer";
 import { airBoundary } from "./airBoundary";
 
 type Props = {
@@ -253,7 +253,7 @@ function Viewer({
   link.set("replay", north ? "northern" : "original");
   link.set("plume", layout ? "ns" : "ew");
   link.set("peakOf", hour === peaks[1] ? "ns" : "ew");
-  const source = new URL(`${hash}.bin`, new URL(src, location.href));
+  const source = simulationUrl(src, hash);
   const westCount = west.filter((i) => {
     const w = wind[data.hours.ew[i][0]];
     return w && sector(w[0]) === 2;

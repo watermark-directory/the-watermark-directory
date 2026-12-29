@@ -131,12 +131,10 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * 6,236 files / 521 MB after adding 171 Ohio EPA documents and 7,807 passage rows.
  * The 171 new network/lima/doc pages alone total 15.19 MiB in the local build.
  *
- * Temporary Lima simulation allowance (2026-12-29). After merging the Lima,
- * Portsmouth and Piketon corpus changes the hydrated build measured 6,302 files
- * and 716.95 MiB. The 36 content-addressed series account for 178.94 MiB of
- * this, leaving 538.01 MiB for the site including the 13.81 MiB air field feed.
- * The companion storage change moves them out of the static build. The 6,400-file
- * and 25 MiB per-file limits are unchanged.
+ * After the catalog updates, the hydrated build was 6,302 files / 716.95 MiB.
+ * Externalizing 36 series and replays leaves 6,266 files / 538.01 MiB,
+ * including the 13.81 MiB dispersion feed. Remove the temporary allowance
+ * (720 → 545 MiB) and reject simulation binaries even when they fit.
  *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
@@ -149,7 +147,7 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
 const FILE_BUDGET = 6_400;
-const SIZE_BUDGET = 720 * 1024 * 1024;
+const SIZE_BUDGET = 545 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */
@@ -698,6 +696,10 @@ checkContextualLeaves();
     }
   };
   walk(DIST);
+  for (const file of files) {
+    if (/\.(bin|deflate|plt|plt\.xz)$/i.test(file.path))
+      failures.push(`Simulation payload in static deployment: ${file.path}`);
+  }
   const bytes = files.reduce((n, f) => n + f.size, 0);
   const mb = (n) => `${(n / 1024 / 1024).toFixed(0)} MB`;
 

@@ -565,6 +565,13 @@ jobs:
           fetch-depth: 0
           filter: blob:none
       - uses: ./.github/actions/setup-python-env
+      - name: Validate simulation records without hydrating payloads
+        run: |
+          if git ls-files data/scenarios | grep -E '/air-.*\.deflate$|/air-schedules/.*\.plt$'; then
+            echo "Generated simulation outputs must stay out of Git"
+            exit 1
+          fi
+          uv run python -m watermark.simulations check
       - name: Export every registered site (offline bundles)
         run: uv run watermark export --offline --all
       # Guard the hand-off: an upload of an empty tree would fail the frontend legs somewhere far

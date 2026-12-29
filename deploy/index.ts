@@ -197,6 +197,16 @@ const documentsBucketDev = new cloudflare.R2Bucket("documents-dev", {
     name: "watermark-documents-dev",
 });
 
+// Public derived results have a separate lifecycle from evidence and private attachments.
+export const simulationsBucketName = new cloudflare.R2Bucket("simulations", {
+    accountId,
+    name: "watermark-simulations",
+}, { protect: true }).name;
+export const simulationsDevBucketName = new cloudflare.R2Bucket("simulations-dev", {
+    accountId,
+    name: "watermark-simulations-dev",
+}).name;
+
 // --- Submissions: file attachments (#243) ------------------------------------
 // R2 bucket for pre-uploaded submission attachments (/api/attach → /api/submit).
 // SUBMISSION_ATTACHMENTS is separate from DOCS to keep evidence-chain isolation intact.

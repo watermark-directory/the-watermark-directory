@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "site": "lima",
+  "objects": {
+    "air-placement/apart/lima/co/windows.deflate": {
+      "sha256": "429a2ccc3beec58a1e6530b9b75ecd38cf4247fee982345bbd6ca79d278554ea",
+      "index_sha256": "9d1452f1a2582d2359c237054b7b18f6a8f07acbb73d0a8b2e91692e5da358fd",
+      "size": 5504949,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/apart/lima/nox/windows.deflate": {
+      "sha256": "35d1d42348f7a38c5c1196ad496463a3d1c2a8c1f10fbdab7829d9e04104fc49",
+      "index_sha256": "4760bc4ac3bb83e0dc9a1f4d9c0023941adfc0e70d963b3b227dbb945ae3a0dc",
+      "size": 5836788,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/compact/lima/co/windows.deflate": {
+      "sha256": "a2cb6e782148bd185337ac994dd0e838306e791d87cf8ed4d27e845e07bd3c0e",
+      "index_sha256": "f05b2224e7ae87e77702642ef90e3425d75309731c439a00d56517ed8f5088af",
+      "size": 5363496,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/compact/lima/nox/windows.deflate": {
+      "sha256": "df169144664ec7ece7235357b04ce625c7bc1788ce32fe4da18e0e3f0ff26081",
+      "index_sha256": "d11ede6257802cf311441677d983a5bb9422a0105ba19453c08d8c60ccb5b594",
+      "size": 5697452,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/ew/lima/co/windows.deflate": {
+      "sha256": "6e1d9d8a5c84470266fbbd162f784581163bda74553ca5bc28eaa9d59d5bbb23",
+      "index_sha256": "10a6a7fc3d2206647920134d1ab73f58b8bdd63cf1714f25e631c9e395261765",
+      "size": 5438569,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/ew/lima/nox/windows.deflate": {
+      "sha256": "4dd1c923ad1c14afbc5507ec928eda6979c0a0460923b1db7adbe6e0592d29de",
+      "index_sha256": "40344e78081d32d2c5c057cfc56b4181f2beede45f07b9615a8b7284e7dc6354",
+      "size": 5772082,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north/lima/co/windows.deflate": {
+      "sha256": "cc8a40dd102c22079910f5a8a8889d0d87c88aa51f13915ae5fd76bea7239841",
+      "index_sha256": "7bd63472506ee7e409771fd7e67a62cc32159c5a1f0cc3e0797b2c01a8fc019a",
+      "size": 5231136,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north/lima/nox/windows.deflate": {
+      "sha256": "12acb4e6e733b2501d48a494c51db4d027eee473dc4ece2b65749f494808481d",
+      "index_sha256": "d4969fe8b3700b143da972c319c69737fe00ba189332f1f9651cf1e95f8cc548",
+      "size": 5550002,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-apart/lima/co/windows.deflate": {
+      "sha256": "aefe0e4c49789cf9cfaf0ad89bb00401e6560c851c5521dfda01036162a139a2",
+      "index_sha256": "64255beb3d012d3ac06d7199cebe449f9b90812b6f73460baec97033e0c6f257",
+      "size": 5356617,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-apart/lima/nox/windows.deflate": {
+      "sha256": "f3ec78a27a4c2b510b8bfd1db134b4ece1bd50f819bcd6f438eb1e32c569c6f8",
+      "index_sha256": "0b84cee2a21bdc96756c8bf29e59dfced8f630ce9a89e51f4efa18986c69dfee",
+      "size": 5674475,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-compact/lima/co/windows.deflate": {
+      "sha256": "1eee0580270bc22e2a8ecd8d8553112ba8c5da7d5df5b9557168fdff324cb3cb",
+      "index_sha256": "acdb959d017b5f7e09008082e93bc61848eca3a19cab9b7519a53c9a274c7478",
+      "size": 5233462,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-compact/lima/nox/windows.deflate": {
+      "sha256": "30d264ff8251adddd8d63437740854433912f3177668c279b7b42a9f9ea0e30c",
+      "index_sha256": "8599bb51f2602a7f37ebe89dde2678062a877c99d420780836f31960e8ad0d5e",
+      "size": 5552406,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-ew/lima/co/windows.deflate": {
+      "sha256": "e4ca1cc8c371bfa70ed3a6a4ebd0be7b2ea26898ef2b88734d1ce38b1ec853bc",
+      "index_sha256": "802c140dfa8ce63bfea4e653aaa12cbc10639331af1248d4036bfba7ccc12386",
+      "size": 5302827,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-ew/lima/nox/windows.deflate": {
+      "sha256": "0c303d359903c768314748478e72dfc12bb5eb97e8dd4bb71bc06151173f0b68",
+      "index_sha256": "61a3aeb41b22cab36578a6029cdf65b6e1b36111d138d6306a2ec02506fa875d",
+      "size": 5620406,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-ns/lima/co/windows.deflate": {
+      "sha256": "3f8db9ca5c7df978e389d560a838b71f52663ba6ed7cf732195bd66b4b4b05a1",
+      "index_sha256": "201139eaaee5fc4fdf69d6015d888f37ab6c852f5e1222d6604cd92ae0f85fae",
+      "size": 5309883,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-ns/lima/nox/windows.deflate": {
+      "sha256": "d4ff667985cfaf7eb4124de79088c4ebdaf8ae3fb727cfa0d26dbdfbc7709f05",
+      "index_sha256": "ca738d991379e9ec962adb876e0b3a45aaf13c21ac7659943eeb7ef731900c21",
+      "size": 5628983,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-spread/lima/co/windows.deflate": {
+      "sha256": "c26ecb920ad29f3df759281703d73ef21601eca296166e39b3c1f16628d9e154",
+      "index_sha256": "78172af38e76b7e39378b2e28e5c0c799d951e9578f7b81433c3bb4071b889e8",
+      "size": 5357644,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-spread/lima/nox/windows.deflate": {
+      "sha256": "4fe08e15a5973580230492de93f5e529abdfa83eef767f0a0fcd4f47a9da4c95",
+      "index_sha256": "5d791f8d447c50ac11373ab54f89c2dbc064405b00a77c36ba98b61e1c5cc162",
+      "size": 5674425,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-turned/lima/co/windows.deflate": {
+      "sha256": "dc097cc09d324314d6a0484d95a1a15233badb3994aff08580e0079d2687fb93",
+      "index_sha256": "88687984059a6c807eae82e63aee960ab75c4992ad5173e4fda4811f896acd03",
+      "size": 5356587,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/north-turned/lima/nox/windows.deflate": {
+      "sha256": "c080cb8160ab8848ed2e6bdb73f2816895349c5275e832ba44e1ba269cf96410",
+      "index_sha256": "ea40b244918b6c5845f884c2fe3e53909c9a960a496dcc98c20800f44ce1774f",
+      "size": 5674394,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/ns/lima/co/windows.deflate": {
+      "sha256": "1988017d027713b30db33a7e8b0f70fc8b0ab1a5191f0481c01b35aefc4df110",
+      "index_sha256": "86b38dcc4db8fed88a0b705bb3625f24558ef19797e5ae6824544014599307ef",
+      "size": 5457246,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/ns/lima/nox/windows.deflate": {
+      "sha256": "6d4ec84d09febb5c612f305d58201ec2ad86776158c2c385b7235e603016756d",
+      "index_sha256": "575046ee53b952e02f59aa9372f6b81a5b3eaf66f0b49b1bfb8894baede9689f",
+      "size": 5790118,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/spread/lima/co/windows.deflate": {
+      "sha256": "9bf7a9a8e0c13ca002dec0cb1698cee9e79c29cda3387d637b0168270cf64417",
+      "index_sha256": "84c57a6175a2de4ee1f7a7777a735e7168b477994a9d87cf73c61ecde69deaf6",
+      "size": 5505551,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/spread/lima/nox/windows.deflate": {
+      "sha256": "b9194a3f64d2bbf6dae3603dd920769e67afae99953cff9417b7dbe64e61cc46",
+      "index_sha256": "f0e4488cb80eaa8ec4863addb80b1fd3e59d36025eed55a79f73b5315601b804",
+      "size": 5837589,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/turned/lima/co/windows.deflate": {
+      "sha256": "69d87b1c0ce9335df2d2901b4cc04f60d5f0a3aa092176e15d92950a758ce036",
+      "index_sha256": "38e0d022173b4220994a4000d394b955e172befe0135775a742699bfb054d4a1",
+      "size": 5504685,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-placement/turned/lima/nox/windows.deflate": {
+      "sha256": "6e6af9a34c492e3441a154676855099fcfce6baa186d6eed11105699da6c6c65",
+      "index_sha256": "4d4b5290263cb1f44f63e06c31c4801a904bdc1cd244c5cf1d88bae51200be95",
+      "size": 5836854,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-plumes/lima/co/plumes.deflate": {
+      "sha256": "c2f960ab87614de41c0847e187ed9deadb9c4a882782c59bb432cbe83d35083a",
+      "index_sha256": "26b70f3afc764c5be3cde7e21a6e2e3bd029eeeb867f01d0f978e7ead4ba867d",
+      "size": 421590,
+      "encoding": "plume-json-v1"
+    },
+    "air-plumes/lima/nox/plumes.deflate": {
+      "sha256": "915658e1cbc5c464020c172f638cd5e68c038b1b09eaefb9543023f4fc5c906c",
+      "index_sha256": "a7f309dd280ea11aecb9c9ccecd9e3e591fd23cdc7abdfc5c736ae5b9c475d71",
+      "size": 454833,
+      "encoding": "plume-json-v1"
+    },
+    "air-windows/1-hall/lima/co/windows.deflate": {
+      "sha256": "3410ef047a97c0ca3d48d6dfe7aa95ceaf490ca8e0c1a2e0390d6e072a398a9c",
+      "index_sha256": "1f49b321ae9b1426b995c85d1ada2eb494a57b6aee626fde6a0f0fd4a3edb9a3",
+      "size": 4833293,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-windows/1-hall/lima/nox/windows.deflate": {
+      "sha256": "c12ee67a8f10cf7ba30fea76d2d524068b743af78ea484dc1494a844485eb00b",
+      "index_sha256": "150df3fa66ae7e37509b6d9b70edf71eee645efc94c835f81a2cd5f5d92bca60",
+      "size": 5190212,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-windows/2-hall/lima/co/windows.deflate": {
+      "sha256": "9e66c3fe92691cf06e97228a16968eb4e8e12c22ef4a61710f20ac3fed32e11f",
+      "index_sha256": "787790a1558683839065a9a095218df3fce51a6eb4230e0762b77a5470680f3b",
+      "size": 5126014,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-windows/2-hall/lima/nox/windows.deflate": {
+      "sha256": "80f695e21fee667aa3057d5685a55a6d8cf74fc566c42232415d23cbf94347d2",
+      "index_sha256": "f8d5d730c5711f08d1b5981e5de6127e515aed94c32ea1a8eaf40cf7dcfca504",
+      "size": 5446763,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-windows/3-hall/lima/co/windows.deflate": {
+      "sha256": "128def9dbf3f445884d605f2c79205f1776795c00f4028c7208fb2af8c713ec2",
+      "index_sha256": "7f101046139c20a2dd0aa47c32f1b5f50f8830eacbf4fff44a1c520561e19f46",
+      "size": 5361599,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-windows/3-hall/lima/nox/windows.deflate": {
+      "sha256": "afb040609a380fc9d3ce8d0a9e70bf6de9f7ad8a6fea208f96ceffe5f543aa5c",
+      "index_sha256": "2e15a2e781c66fcbea012496555268e5c1b109e993540f825056f1b444f51c39",
+      "size": 5681814,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-windows/uniform/lima/co/windows.deflate": {
+      "sha256": "5db8dccf4664e8af559d4c846a4bbea1da350dfc82b07c6e675f00a011b50656",
+      "index_sha256": "fe02963fb075e1ef724fc1e3b648c4eb73959bc583419f980240916ed67c5eb7",
+      "size": 5359885,
+      "encoding": "rle-peak-hour-v2"
+    },
+    "air-windows/uniform/lima/nox/windows.deflate": {
+      "sha256": "804392c9fc601f0692270f319b9f0dc4ab866be9a99126d35466b77eded13f70",
+      "index_sha256": "e0376a41730df35e39108eb117b6c1736a785dd7c8d25a82d74e07ce26496dab",
+      "size": 5691846,
+      "encoding": "rle-peak-hour-v2"
+    }
+  }
+}

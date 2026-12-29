@@ -65,7 +65,8 @@ def run(settings: Settings, scenario: HallScenario | Placement | None, pol: Poll
     if not inventory:
         raise ValueError("No residential inventory")
     residential = residential_deck(settings, layout, inventory)
-    if windows.current_windows(settings, case, pol, residential):
+    payload = windows.window_root(settings, case) / settings.site / pol.lower() / windows.SERIES
+    if payload.is_file() and windows.current_windows(settings, case, pol, residential):
         return
     deck = windows.hourly_deck(residential)
     met = runs.met_dir(settings)

@@ -297,8 +297,9 @@ windows provide examples, with no probability or return period attached.
 Run `WATERMARK_SITE=lima uv run python scripts/air_windows.py` with the pinned
 engine and met files. The script skips current artifacts. It writes one
 residential run per layout and pollutant to `data/scenarios/air-windows/`.
-The site export publishes a metadata index and a separate SHA-256-addressed
-binary for each current run. The map fetches the selected series on demand.
+The site export publishes the metadata index. The [simulation publication
+workflow](simulation-storage.md) stores the SHA-256-addressed binaries in R2.
+The map fetches the selected series on demand.
 
 For an outage alone, the emission rate above 25% load is constant. In this
 steady-state setup each hour is independent, so one annual hourly POSTFILE

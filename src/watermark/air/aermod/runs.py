@@ -39,6 +39,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import lzma
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -760,6 +761,15 @@ def load_committed_run(
     return run, directory
 
 
+def plot_bytes(path: Path) -> bytes:
+    """Read a local raw result or its lossless, offline schedule input."""
+    if not path.exists() and "air-schedules" in path.parts:
+        packed = path.with_suffix(".plt.xz")
+        if packed.is_file():
+            return lzma.decompress(packed.read_bytes())
+    return path.read_bytes()
+
+
 def stale_reasons(
     run: CommittedRun,
     directory: Path,
@@ -805,7 +815,11 @@ def stale_reasons(
     want = expected_receptors(deck)
     for ident in recorded.values():
         path = directory / ident.name
-        if not path.is_file() or sha256_file(path) != ident.sha256:
+        try:
+            raw = plot_bytes(path)
+        except (FileNotFoundError, lzma.LZMAError):
+            raw = b""
+        if not raw or sha256_bytes(raw) != ident.sha256:
             reasons.append(f"plotfile {ident.name} does not match the hash recorded for it")
         elif want is not None and ident.receptors != want:
             reasons.append(
@@ -814,7 +828,7 @@ def stale_reasons(
         else:
             # The file answers for itself: its own columns and header, not the manifest's label.
             labels, problems = plotfile_problems(
-                path.read_text(encoding="utf-8"),
+                raw.decode("utf-8"),
                 pollutant=cast("Pollutant", pollutant),
                 ave=ident.averaging_period,
                 deck=deck,
@@ -908,7 +922,7 @@ def resolve_committed_run(
         rec
         for ident in run.plotfiles
         for rec in parse_plotfile(
-            (directory / ident.name).read_text(encoding="utf-8"),
+            plot_bytes(directory / ident.name).decode("utf-8"),
             ave_period=ident.averaging_period,
         )
     ]

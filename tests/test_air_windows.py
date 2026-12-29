@@ -56,12 +56,13 @@ def test_rolling_and_compression() -> None:
         rolling_peaks(hours, [0])
 
 
-def test_committed_windows_match_independent_outage_runs() -> None:
+def test_committed_windows_match_independent_outage_runs(hydrated_simulations: None) -> None:
     """Check each stored start with a corresponding isolated outage deck."""
     from datetime import datetime
+    from io import BytesIO
 
     from watermark.air.aermod.layouts import hall_scenarios
-    from watermark.air.aermod.runs import PUBLISHED_POLLUTANTS
+    from watermark.air.aermod.runs import PUBLISHED_POLLUTANTS, plot_bytes
     from watermark.air.aermod.schedules import schedule_dates, schedule_root
     from watermark.air.aermod.windows import INDEX, SERIES, WindowIndex, window_root
     from watermark.config import Settings
@@ -93,17 +94,19 @@ def test_committed_windows_match_independent_outage_runs() -> None:
                 start = (datetime.fromisoformat(day) - datetime(idx.year, 1, 1)).days * 24 + 12
                 assert not set(idx.calm + idx.missing).intersection(range(start, start + idx.width))
                 event = schedule_root(settings, schedule, halls, True) / suffix / "event.plt"
-                result = np.loadtxt(event, comments="*", usecols=(0, 1, 2))
+                result = np.loadtxt(BytesIO(plot_bytes(event)), comments="*", usecols=(0, 1, 2))
                 np.testing.assert_array_equal(coordinates, result[:, :2])
                 dated = series[:, start] > 0
-                endings = np.loadtxt(event, comments="*", usecols=(-1,), dtype=np.int64)
+                endings = np.loadtxt(
+                    BytesIO(plot_bytes(event)), comments="*", usecols=(-1,), dtype=np.int64
+                )
                 np.testing.assert_array_equal(stamps[times[dated, start]], endings[dated])
                 np.testing.assert_allclose(
                     series[:, start] / idx.scale, result[:, 2], rtol=0, atol=1 / idx.scale
                 )
 
 
-def test_plume_replay_integrity() -> None:
+def test_plume_replay_integrity(hydrated_simulations: None) -> None:
     import base64
     import json
 

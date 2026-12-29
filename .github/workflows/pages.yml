@@ -86,10 +86,11 @@ jobs:
                       $vars[.].type == "secret_text")) and
                 (.kv_namespaces.RATE_LIMIT.namespace_id // "" | length > 0) and
                 (.d1_databases.APP_DB.id // "" | length > 0) and
+                .r2_buckets.SIMULATIONS.name == "watermark-simulations" and
                 .r2_buckets.DOCS.name == "watermark-documents" and
                 .r2_buckets.SUBMISSION_ATTACHMENTS.name == "watermark-submission-attachments")
             ' >/dev/null
-          echo "Verified main, four encrypted bindings, RATE_LIMIT, APP_DB, DOCS and SUBMISSION_ATTACHMENTS."
+          echo "Verified main, four encrypted bindings, RATE_LIMIT, APP_DB, DOCS, SIMULATIONS and SUBMISSION_ATTACHMENTS."
 
   build:
     if: ${{ !inputs.credentials_only }}
@@ -201,6 +202,8 @@ jobs:
       - name: Build the site (-> web/dist)
         working-directory: web
         run: pnpm run build
+      - name: Verify built simulation references
+        run: uv run python -m watermark.simulations check --dist web/dist
       - name: Verify built sign-in, callback and logout pages
         working-directory: web
         run: |
@@ -296,6 +299,15 @@ jobs:
       - name: Install workspace dependencies (Functions build)
         working-directory: web
         run: mise exec -- pnpm install --frozen-lockfile
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: false
+      - name: Check every referenced R2 object before deployment
+        env:
+          WATERMARK_SIMULATIONS_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WATERMARK_SIMULATIONS_ACCESS_KEY_ID: ${{ secrets.SIMULATIONS_READ_ACCESS_KEY_ID }}
+          WATERMARK_SIMULATIONS_SECRET_ACCESS_KEY: ${{ secrets.SIMULATIONS_READ_SECRET_ACCESS_KEY }}
+        run: uv run --python 3.11 python -m watermark.simulations preflight --dist web/dist
       # Deploy with Wrangler direct-upload. Wrangler reads CLOUDFLARE_API_TOKEN /
       # CLOUDFLARE_ACCOUNT_ID from the env, and the project name + output dir (dist) from
       # web/wrangler.toml. The deployment URL is scraped back into a step output for the
@@ -311,6 +323,10 @@ jobs:
           mise exec -- wrangler pages deploy --branch=main 2>&1 | tee deploy.log
           url="$(grep -oiE 'https://[a-z0-9._-]+\.pages\.dev' deploy.log | tail -n 1)"
           echo "deployment-url=$url" >> "$GITHUB_OUTPUT"
+      - name: Smoke-test annual and replay downloads
+        env:
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
+        run: node web/scripts/check-simulations.mjs "$SITE_URL"
       # Post-deploy secret-presence check (#1540). /api/ask and /api/submit check their
       # secrets BEFORE parsing the body, so an empty POST tells "secrets present" (400/401/403)
       # apart from "a secret is missing" (500 {"error":"endpoint is misconfigured"}). This

@@ -27,7 +27,6 @@ from __future__ import annotations
 
 import json
 import math
-import shutil
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -72,14 +71,12 @@ from watermark.air.aermod.schedules import (
 )
 from watermark.air.aermod.screening import ScreeningDeck
 from watermark.air.aermod.windows import (
-    SERIES,
     PlacementExperiment,
     PlacementRun,
     WindowRun,
     current_windows,
     hourly_wind,
     plume_asset,
-    window_root,
 )
 from watermark.air.domain import air_domain_center
 from watermark.air.model import Pollutant
@@ -569,9 +566,7 @@ def _attach_residential(
     return resolved.record
 
 
-def _dispersion_field(
-    settings: Settings, *, assets: Path | None = None
-) -> list[DispersionField] | None:
+def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
     """The gridded AERMOD concentration surfaces (one per pollutant) for the deck.gl field viz.
 
     Reference-site gated like ``routed-hydrograph`` (the field is a single-site screening artifact,
@@ -694,10 +689,6 @@ def _dispersion_field(
                             sources_m=[(s.x_m, s.y_m) for s in layout.sources],
                         )
                     )
-                if assets:
-                    assets.mkdir(exist_ok=True, parents=True)
-                    source = window_root(settings, key) / settings.site / pollutant.lower() / SERIES
-                    shutil.copyfile(source, assets / (record.index.series_sha256 + ".bin"))
             available_cases = {exp.case for exp in experiments}
             if set(CASES) <= available_cases and {0, len(full.halls)}.issubset(
                 w.halls for w in field.windows
@@ -711,9 +702,7 @@ def _dispersion_field(
                     row_geometry=design.geometry() if set(ROW_CASES) <= available_cases else None,
                     cases=experiments,
                 )
-                field.placement.plume_sha256 = plume_asset(
-                    settings, pollutant, field.placement, assets
-                )
+                field.placement.plume_sha256 = plume_asset(settings, pollutant, field.placement)
         _attach_boundary(field, deck, result)
         field.sources_m = [(src.x_m, src.y_m) for src in deck.sources]
         field.screens = screen_receptors(
@@ -969,9 +958,7 @@ def _thermal_screen(settings: Settings) -> ThermalDischargeInventory | None:
     return inv
 
 
-def _collect_feeds(
-    settings: Settings, *, window_assets: Path | None = None
-) -> tuple[list[_Feed], Corpus]:
+def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
     """Load the corpus once and assemble every feed.
 
     Returns the loaded corpus beside the feeds so the mirror projection can reuse it rather
@@ -1302,7 +1289,7 @@ def _collect_feeds(
         (
             "air-dispersion-field",
             DispersionField,
-            lambda: _dispersion_field(settings, assets=window_assets),
+            lambda: _dispersion_field(settings),
         ),
         # The seasonal net-atmospheric-withdrawal climograph for the deck.gl water field (epic
         # #1237 / #1236) — an object feed, reference-site gated. The climograph is cited climate
@@ -1616,7 +1603,7 @@ def export_bundle(
     schemas_dir.mkdir(parents=True, exist_ok=True)
     feeds_dir.mkdir(parents=True, exist_ok=True)
 
-    feeds, corpus = _collect_feeds(settings, window_assets=out / "air-windows")
+    feeds, corpus = _collect_feeds(settings)
     # The normalized facts feed (#1587) — a projection over the just-assembled provenanced feeds,
     # so it is built before the catalog index (which then indexes `facts` as a dataset too) and
     # after `_collect_feeds`. Skipped (None) for a site with no projectable facts.

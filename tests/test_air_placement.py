@@ -63,7 +63,7 @@ def test_shift_and_spread_hold_the_permit_fleet_fixed() -> None:
     assert len(shifts) == 1
 
 
-def test_placement_output_matches_annual_maxima() -> None:
+def test_placement_output_matches_annual_maxima(hydrated_simulations: None) -> None:
     settings = Settings(site="lima", data_dir=DATA)
     full = hall_scenarios(settings)[-1]
     for pol in runs.PUBLISHED_POLLUTANTS:

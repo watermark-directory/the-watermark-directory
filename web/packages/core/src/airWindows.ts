@@ -1,5 +1,11 @@
 import type { WindowIndex } from "./feeds";
 
+/** The map and static study downloads must use the same Pages Function. */
+export function simulationPath(hash: string) {
+  if (!/^[a-f0-9]{64}$/.test(hash)) throw new Error("Invalid simulation hash");
+  return `/api/simulations/${hash}`;
+}
+
 export type WindowMetric = "frequency" | "p95" | "median" | "maximum" | "start";
 export const metricLabels: Record<WindowMetric, string> = {
   frequency: "Frequency",

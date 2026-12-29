@@ -1,4 +1,5 @@
 ---
+import { simulationPath } from "@watermark/core/airWindows";
 import type { PlacementCase } from "@watermark/core/feeds";
 import { hasAxes, templateName } from "@watermark/core/airPlacement";
 import { siteForSlug } from "@watermark/core/sites";
@@ -207,7 +208,7 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
               <p><a href={mapSrc}>Source coordinates, hourly weather and model records</a></p>
               {fields.map(f=>f.placement?.cases.map(({case:key,index,run})=><details>
                  <summary>{airSpecies(f.pollutant)} · {templateName[key]} · {run.state}</summary>
-                 <p><a href={`?view=frequency&pollutant=${f.pollutant}&${placementQuery(key)}#layout-model`}>Map this comparison</a> · <a href={siteHref(slug,`/feeds/air/${index.series_sha256}.bin`)} download>Download binary series</a></p>
+                 <p><a href={`?view=frequency&pollutant=${f.pollutant}&${placementQuery(key)}#layout-model`}>Map this comparison</a> · <a href={simulationPath(index.series_sha256)} download>Download binary series</a></p>
                  <p>{run.engine.version} · {run.run_date} · {run.warnings} warnings · {index.complete.toLocaleString("en-US")} complete starts</p>
                  <p class="hash">Input SHA-256 <code>{index.deck_sha256}</code></p>
                  <p class="hash">Hourly output SHA-256 <code>{index.post_sha256}</code></p>
@@ -219,7 +220,7 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
             <p>Each file contains rolling peaks for {dwellings.toLocaleString("en-US")} historical building coordinates from <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24">USA Structures</a>. Use the map for CSV. Binary files use zlib compression and run-length encoding in building order.</p>
             {fields.map(f=>f.windows?.map(({halls,index,run})=><details>
               <summary>{airSpecies(f.pollutant)} · {halls===0?"Uniform grid":f.layouts?.[halls-1]?.halls.join(" + ")} · {run.state}</summary>
-              <p><a href={`?view=frequency&pollutant=${f.pollutant}&halls=${halls}#layout-model`}>Map this run</a> · <a href={siteHref(slug,`/feeds/air/${index.series_sha256}.bin`)} download>Download binary series</a></p>
+              <p><a href={`?view=frequency&pollutant=${f.pollutant}&halls=${halls}#layout-model`}>Map this run</a> · <a href={simulationPath(index.series_sha256)} download>Download binary series</a></p>
               <p>{run.engine.version} · {run.run_date} · {run.warnings} warnings</p>
               <p class="hash">Input SHA-256 <code>{index.deck_sha256}</code></p>
               <p class="hash">Hourly output SHA-256 <code>{index.post_sha256}</code></p>
