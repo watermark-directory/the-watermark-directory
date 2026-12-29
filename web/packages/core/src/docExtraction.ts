@@ -61,7 +61,7 @@ export interface ExtractionRef {
  * Doc rel → the records read from it, in feed order. Pure: the caller supplies the records, so a
  * test can drive it from a fixture and the build drives it from the bundle.
  *
- * Records with no `source_doc_rel` are skipped — 3 of Lima's 190 today. Those are real extractions
+ * Records with no `source_doc_rel` are skipped — 3 of Lima's 192 today. Those are real extractions
  * whose source is a connector pull rather than a file in `data/documents/`, so they belong to no
  * document and must not be attributed to one.
  *
@@ -157,7 +157,7 @@ export interface ExtractionMark {
    * Site-relative destination, pre-deploy-base; `null` for a catalogued-only document, which has
    * nothing to open.
    *
-   * One record per document is nearly the whole corpus (180 of Lima's 183 extracted documents), so
+   * One record per document is nearly the whole corpus (182 of Lima's 185 extracted documents), so
    * the chip lands directly on the record — one click from a listing row to the structured read,
    * which since the unified page is an anchor on the document's own page. Three documents back
    * more than one record (the PRR bundle backs three). There the chip lands on the top of the

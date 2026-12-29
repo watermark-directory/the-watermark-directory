@@ -1,0 +1,573 @@
+doc_id: maumee-tmdl-report-lima-loop-2023
+source_path: data/documents/maumee-tmdl/Maumee-Watershed-Nutrient-TMDL-Final.pdf
+companion_sources:
+- data/documents/maumee-tmdl/Maumee-Watershed-Nutrient-TMDL-Official-Draft-Responsiveness-Summary.pdf
+- data/documents/maumee-tmdl/Appendix-8-Implementation-Tracking-Plan-Final.pdf
+kind: epa
+# 0-based PDF pages. The report prints its own page number 22 lower than the 1-based PDF page
+# (printed "104" is PDF page 126); every `page:` below is the PRINTED number, as a reader cites it.
+pages_read: [29, 77, 84, 86, 98, 99, 100, 101, 109, 111, 112, 113, 114, 125, 126, 127, 128, 129,
+             130, 131, 136, 139, 140, 144, 145, 154, 155, 157, 158, 159, 160, 161]
+image_pages_read: [77, 109, 111, 113, 126, 131, 144]
+companion_pages_read:
+  Maumee-Watershed-Nutrient-TMDL-Official-Draft-Responsiveness-Summary.pdf: [0, 11, 12, 13, 19, 20, 21]
+  Appendix-8-Implementation-Tracking-Plan-Final.pdf: [0, 1, 2, 3, 46, 47, 48, 49, 50, 51, 52, 54]
+companion_image_pages_read:
+  Appendix-8-Implementation-Tracking-Plan-Final.pdf: [49, 50]
+dpi: 150
+method: >-
+  A session read, not a `watermark extract` run. The report is a 197-page digitally generated PDF
+  and was NOT read end to end. Every page's text layer was searched for the Lima-loop subjects
+  (Lima, Allen County, Ottawa River, Pike Run, Dug Run, American-Bath, the eight permit numbers,
+  combined sewer, the allowance for future growth, the general permit); the 32 pages listed in
+  `pages_read` are the pages that search found plus the allocation-method and implementation
+  sections around them, and each was read in full. Each table a figure is transcribed from was
+  then re-read from a 150 DPI render (Tables 10, 12, 13, 14, 15, 22, 24 and 30), because a table's text
+  layer carries the digits without carrying the column they sit in. Every figure is as printed.
+  Arithmetic done here is labelled as computed and is never carried into a figure field.
+source_text_excerpt: >-
+  Report p. 104, footnote 1: "both WLAs are applicable and must be considered during the
+  development and/or revision of a NPDES permit." Table 22, p. 105: "GP1 Municipal WWTPs with
+  average daily design flows greater 10 MGD"; "1.4 MT of total phosphorus reserved for future
+  growth ... can accommodate new effluent treating about 6.5 MGD at the 0.37 mg/L (GP1) level."
+  Table 12, p. 88: "04188100 Ottawa River near Kalida 0.12 0.08 0.08 0.17 0.24 2014–2020". P. 109:
+  "The sanitary sewer overflows (SSOs) are prohibited by the Clean Water Act ... there are no
+  wasteload allocations given for SSOs (WLA=0)."
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - >-
+    A PARTIAL READ of a 197-page report: 32 pages, listed in `pages_read`. It is complete for the
+    point-source allocation method (section 5.3.1), the allowance for future growth (5.6), the
+    point-source implementation plan (7.3.1) and every page naming a Lima-loop subject. The
+    report's nonpoint-source, modelling, monitoring and reasonable-assurance chapters are not read
+    here, and nothing is asserted about them.
+  - >-
+    The report counts its industrial tier two ways. The text on p. 105 says "This tier includes
+    eight industrial facilities"; Table 23 on pp. 107-108 lists nine GPX permits, and U.S. EPA's
+    Decision Document (p. 25) says "nine facilities denoted as GPX". Nine is the count the table
+    supports. Lima Refinery 2IG00001 is one of them either way.
+  - >-
+    The Ottawa River monitoring station in Tables 12-15 and 30 is USGS 04188100, "Ottawa River
+    near Kalida" — in Putnam County, DOWNSTREAM of the whole Lima loop, draining 350 square miles.
+    Its figures describe everything above Kalida together: Lima WWTP, Shawnee II, the refinery,
+    Elida, American-Bath, American II, the combined sewer overflows and all the farmland. They are
+    not a measurement at the campus, at Pike Run, or at any one outfall.
+  - >-
+    The report does not interpret the Ottawa River row. Tables 12-15 are followed by paragraphs on
+    the St. Marys River, Platter Creek, Black Creek, Little Flatrock Creek and Wolf Creek; none
+    discusses the Ottawa River station. Any reading of why its low-flow figures are the highest in
+    the tables is a reader's, and is tagged [inference] where it appears below.
+  agency: Ohio Environmental Protection Agency
+  program: Clean Water Act section 303(d) TMDL (total phosphorus) — report and method
+  permit_no: 2PE00000 / 2PH00007 / 2PK00002 / 2IG00001 (the Lima-loop allocations it explains)
+  action: TMDL report issued; approved by U.S. EPA
+  action_date: '2023-09-28'   # U.S. EPA's approval; see maumee-tmdl-usepa-approval.epa.yaml
+  applicant: City of Lima
+  facility: City of Lima WWTP, NPDES 2PE00000
+  project_name: Maumee Watershed Nutrient TMDL — how the Lima-loop allocations were derived
+  affected_resource: Ottawa River → Auglaize River → Maumee River → Lake Erie Western Basin
+  note: >-
+    [verified] This is the method behind the numbers. The allocations themselves are transcribed
+    in maumee-tp-wla-lima-loop.epa.yaml from Appendix 4; this record reads the report's own text
+    for how each was set, what happens when a plant grows, and what the report says about the
+    Ottawa River.
+    [verified] LIMA WWTP IS A GP1 FACILITY: its allocation is its average daily design flow at
+    0.37 mg/L for 153 days, the concentration "expected ... where a 0.50 mg/L monthly limit exist".
+    All four GP1 plants "currently have a monthly total phosphorus limit of 1.0 mg/L" (p. 105).
+    American-Bath, American No 2 and Shawnee No 2 are GP2 (a share of the remaining grouped load
+    by design flow, working out to 0.43 mg/L); Elida and Cridersville are GP3 (design flow at 0.73
+    mg/L).
+    [verified] THE REPORT SAYS THE ALLOCATIONS REMOVE HEADROOM RATHER THAN REQUIRE CUTS: "While
+    this does not result in new reductions from what is currently being discharged, it effectively
+    eliminates capacity between the currently authorized and actual loads" (p. 104).
+    [verified] GROWTH IS RATIONED. 1.4 MT is reserved for new or expanding facilities in the
+    grouped permit — enough, the report says, for "new effluent treating about 6.5 MGD at the 0.37
+    mg/L (GP1) level" (Table 22) — and "the new, expanding, or upgrading biological treatment
+    facilities with an average daily design flow equal to or greater than 1 MGD will receive a
+    monthly average concentration limit of 0.5 mg/L" (p. 139).
+    [verified] LIMA'S COMBINED-SEWER ALLOCATION RESTS ON LIMA'S OWN HYDRAULIC MODEL, and sanitary
+    sewer overflows get none: "there are no wasteload allocations given for SSOs (WLA=0)" (p. 109).
+    [verified] BOTH TMDLs APPLY: footnote 1 on p. 104 says the near-field allocations "are not
+    impacted by this TMDL and are still applicable".
+    [open] None of this is applied here to the campus. The campus's 2DP00130 application names
+    American-Bath WWTP — a GP2 plant, so by the tier's definition one with an average design flow
+    of at least 1 MGD — as its receiving
+    system and marks total phosphorus "believed present" in its discharge. Whether taking that
+    flow makes American-Bath "expanding" in the report's sense, whether any part of the 1.4 MT is
+    sought, and what the campus stream's phosphorus load is, are not established by any record
+    held here.
+
+# --- how the Lima-loop allocations were set ----------------------------------------------------
+
+allocation_tiers:        # Table 22, p. 105 — re-read from a render
+  table: 22 — "Different tiers for calculating wasteload allocations for the facilities in the
+    proposed grouped load"
+  page: 105
+  tiers:
+  - tier: GP1
+    description: Municipal WWTPs with average daily design flows greater 10 MGD
+    method: >-
+      "Average daily design flow at a total phosphorus concentration of 0.37 mg/L (the expected
+      long-term average total phosphorus discharge concentration where a 0.50 mg/L monthly limit
+      exist) for the 153 days of the spring season."
+    lima_loop_members: [Lima WWTP 2PE00000]
+  - tier: GP2
+    description: Municipal WWTPs with average daily design flows between 1 and 10 MGD
+    method: >-
+      "Calculated for each facility as their average design flow divided by the sum of all the GP2
+      design flows and then multiplied by the remainder of load available after accounting for the
+      other grouped permit tiers. This results in a concentration of 0.43 mg/L (~0.59 mg/L monthly
+      limit) over the 153 days of the spring season."
+    lima_loop_members: [Shawnee No 2 WWTP 2PK00002, American-Bath WWTP 2PH00007,
+                        American No 2 WWTP 2PH00006, Bluffton WWTP 2PC00005]
+  - tier: GP3
+    description: Minor municipal WWTPs with average daily design flows of 0.5–1 MGD; several
+      industrial facilities
+    method: >-
+      "Average daily design flow at a total phosphorus concentration of 0.73 mg/L (the expected
+      long-term average total phosphorus discharge concentration where a 1.0 mg/L monthly limit
+      exist) for the 153 days of the spring season."
+    lima_loop_members: [Elida WWTP 2PB00046, Cridersville WWTP 2PB00048]
+  - tier: GPX
+    description: Industrial facilities included in grouped WLA
+    method: '"Calculation methods are specific to each facility and described below."'
+    lima_loop_members: [Lima Refinery 2IG00001]
+  - tier: Grouped permit AFG
+    description: 1.4 MT of total phosphorus reserved for future growth
+    method: >-
+      "This amount of load can accommodate new effluent treating about 6.5 MGD at the 0.37 mg/L
+      (GP1) level."
+  tier_assignments_source: Table 23, pp. 107-108 (and Table 1B of U.S. EPA's Attachment 1, which
+    prints the same tier beside each permit and was re-read from a render)
+  gp1_existing_limit: >-
+    "Four facilities have an average daily design flow greater than 10 MGD. These are all municipal
+    WWTPs that currently have a monthly total phosphorus limit of 1.0 mg/L." (p. 105)
+  gp2_existing_limit: >-
+    "This tier has 18 major municipal WWTPs with average design flows of less than 10 MGD. All
+    these facilities have an existing monthly total phosphorus limit of 1.0 mg/L in their permits."
+    (p. 107)
+  gp3_existing_limit: >-
+    "Most of these facilities currently do not have total phosphorus limits in their individual
+    permits." (p. 105)
+  lima_wwtp_arithmetic_check: >-
+    Computed here, not printed in the report. Lima WWTP's average design flow is 18.5 MGD on its
+    own NPDES permit (data/extracted/oepa/2PE00000.npdes.yaml). 18.5 MGD is 70.03 million litres a
+    day; at 0.37 mg/L that is 25.9 kg/day, which is the daily figure Appendix 4 and U.S. EPA's
+    Table 1B both print, and 3,964 kg over 153 days, which rounds to the printed 4.0 MT. So the
+    GP1 rule reproduces Lima's allocation from the permit's design flow. It also accounts for the
+    earlier read's observation that 4,000 kg / 153 is 26.1, not 25.9: the daily figure is the
+    unrounded one and the metric-ton column is rounded.
+  what_the_allocations_do:
+    page: 104
+    quote: >-
+      "The allocations for the wastewater treatment facilities are based on the objective of
+      preserving the baseline total phosphorus reductions already realized by this source. While
+      this does not result in new reductions from what is currently being discharged, it
+      effectively eliminates capacity between the currently authorized and actual loads shown
+      above on Figure 26."
+  why_not_each_plants_own_baseline:
+    page: 104
+    quote: >-
+      "While each facility's baseline, the 2008 spring season load, is used to determine the
+      grouped load allocation, this load is not what is used to determine each individual
+      facility's wasteload allocation. If that were done, it would reward the facilities that were
+      not maximizing total phosphorus reductions in 2008 and penalize facilities that were
+      optimizing controls the most."
+
+lima_refinery:
+  permit_no: 2IG00001
+  page: 106
+  quote: >-
+    "This facility has a total phosphorus load limit due to the implementation of a near-field
+    TMDL. Due to the nature of this facility's operations, it has been discharging very low
+    concentrations of total phosphorus in recent years (spring season medians ranging from 0.16 to
+    0.22 mg/L in the five seasons ending 2021) and during that period did not discharge on a daily
+    or continuous basis. The facility has also recently implemented a water conservation project
+    that reduced total discharge substantially. The individual allocation for this TMDL accounts
+    for the lower flow values achieved from the water conservation project and meets a limit
+    consistent with 0.37 mg/L as a long-term average"
+  spring_median_tp_mg_l_range: [0.16, 0.22]
+  comment_period: >-
+    The refinery commented on the draft. Responsiveness Summary p. 13: it "requested that the
+    not-daily nature of the discharge be reflected in the expression of the daily mass loading
+    limits. Additional language/clarification was added to Section 5.3.1.1, and a footnote was
+    added to Table A4.1. This update did not affect the facility's WLA." That is the origin of the
+    Table A4.1 footnote the earlier read transcribed.
+
+cooling_water_additives_as_a_phosphorus_source:
+  page: 106
+  facilities:
+  - permit_no: 2ID00018
+    facility: Toledo HBI Facility
+    quote: >-
+      "This facility contributes total phosphorus via its cooling water additives. Other sources
+      of phosphorus at the facility include the make-up water for the cooling system"
+    allocation_basis: 0.73 mg/L long-term average at 1.03 MGD
+  - permit_no: 2IF00004
+    facility: PCS Nitrogen Ohio LP
+    quote: >-
+      "PCS Nitrogen does not use biological treatment and is evaluating per its permit if cooling
+      water system chemical use could be further optimized to lower phosphorus concentrations."
+    allocation_basis: 0.73 mg/L long-term average at 4.33 MGD
+    note: >-
+      An Ottawa River (Lima Area) near-field facility — the report says it "has a total phosphorus
+      load limit due to a near-field TMDL" — so this is a Lima-area discharger whose phosphorus
+      the TMDL attributes to cooling-water chemistry.
+  bears_on: >-
+    [verified] The TMDL treats cooling-water treatment chemistry as a recognised source of total
+    phosphorus at two industrial dischargers, and sets their allocations at "the total phosphorus
+    concentration assumed to be consistent with optimizing cooling water additive used to meet a
+    monthly limit of 1.0 mg/L". [verified] Separately, the campus's own 2DP00130 application marks
+    "Phosphorus (as P) Total" believed present in its discharge and attaches the SDS for a
+    cooling-water treatment product (data/extracted/oepa/lima/2dp00130-surrogate-characterization.yaml).
+    [open] The two are not joined by any record. The campus is an INDIRECT discharger to
+    American-Bath WWTP and holds no allocation of its own; the TMDL names no data center; and the
+    only measured phosphorus figures in the application are from a different facility used as a
+    surrogate. This is a cross-reference for a reader, not a finding about the campus.
+
+# --- growth ------------------------------------------------------------------------------------
+
+allowance_for_future_growth:
+  section: '5.6'
+  page: 118
+  total_mt: 1.5
+  grouped_permit_mt: 1.4
+  outside_the_grouped_permit_mt: 0.1
+  capacity_statement: >-
+    "This amount of load can accommodate new effluent treating about 6.5 MGD at the 0.37 mg/L
+    (GP1) level." (Table 22, p. 105)
+  who_can_use_it: >-
+    "This AFG will be available to new and expanding facilities that meet the conditions outlined
+    in this TMDL's implementation recommendations." (p. 118)
+  population_basis: >-
+    "Population growth throughout Ohio's portion of the Maumee watershed has been essentially flat
+    for the past 10 years ... Allen County's population, which is close behind Wood's, lost 3.9
+    percent (U.S. Census, 2021) ... population projections do not predict a large influx of people
+    in the Maumee watershed" (p. 118)
+  the_condition_on_growth:
+    section: 7.3.1.2
+    page: 139
+    quote: >-
+      "To maintain capacity in the wasteload allocation and manage growth, the new, expanding, or
+      upgrading biological treatment facilities with an average daily design flow equal to or
+      greater than 1 MGD will receive a monthly average concentration limit of 0.5 mg/L."
+    cost: >-
+      A U.S. EPA (2021) study the report cites "found this scenario would increase capital costs
+      by 10–30 percent and annual operating costs by approximately 10 percent." (p. 139)
+    effect_on_gp2: >-
+      "For major facilities in the GP2 category ... implementing a 0.5 mg/L concentration limit
+      would result in a 16 percent reduction from the individual allocations in the TMDL." (p. 118)
+  what_ohio_epa_said_in_response_to_comments:
+    source: data/documents/maumee-tmdl/Maumee-Watershed-Nutrient-TMDL-Official-Draft-Responsiveness-Summary.pdf
+    page: 21
+    quote: >-
+      "New and expanding facilities: These facilities will add more load to the system, which will
+      need to be justified against a limited allowance for future growth. As these facilities are
+      built or retrofitted, additional technology will be required. The facilities will need to
+      incorporate all secondary and potentially tertiary treatment capabilities needed to meet
+      individual monthly limits of 0.5 mg/L."
+    not_an_upgrade: >-
+      "An existing facility replaces equipment and/or control systems in existing secondary
+      tankage: Ohio EPA would not view this as an 'upgrade' that would change the expectations of
+      the secondary treatment process for nutrient removal." (p. 21)
+  pretreatment: >-
+    Among the report's listed opportunities to keep the grouped allocation met: "Including
+    phosphorus in pretreatment evaluations" (p. 139). The report says no more about it than that.
+  bears_on: >-
+    The growth allowance was sized against flat population, and the report's stated reason for an
+    allowance at all is that one "can be useful for permitted point sources, especially when new
+    facilities are proposed after a TMDL is developed". A large new industrial flow into a GP2
+    plant is that case. [open] Whether it has been raised with Ohio EPA for American-Bath is not
+    shown by any record held here; the County's Sanitary Engineer and Ohio EPA's Northwest
+    District Office are the custodians who would know.
+
+# --- wet weather -------------------------------------------------------------------------------
+
+combined_sewer_overflows:
+  section: 5.3.1.3
+  pages: [108, 109, 110]
+  lima_is_a_cso_community:
+    table: 10 — "Combined sewer overflow communities in Ohio's portion of the Maumee watershed"
+    page: 56
+    huc8: Auglaize River – 04100007
+    note: Lima is listed under the Auglaize River HUC-8 with Paulding, Ohio City, Payne, Van Wert,
+      Columbus Grove, Delphos and Wapakoneta. Re-read from a render, because the text layer
+      interleaves the table's two halves.
+  lima_method:
+    table: 24 — "Wasteload allocation method for CSO communities"
+    page: 110
+    method: >-
+      "Level-of-control hydraulic model flow and a 0.75 mg/L total phosphorus concentration are
+      used to calculate WLA."
+    shared_with: [Toledo Bay View Park WWTP, Findlay WPCF, Wapakoneta WWTP, Napoleon WWTP, Defiance WWTP]
+  formula:
+    page: 109
+    quote: >-
+      "The wasteload allocation for these facilities is calculated by determining the product of
+      that typical year's flow rate, an assumed total phosphorus concentration of 0.75 mg/L,
+      five-twelfths to calculate the spring season period, and a conversion factor."
+    seasonal_assumption: >-
+      "This assumes the discharge occurrences average out evenly throughout the year ... Ohio EPA
+      has observed that 38– 62 percent of discharge events for the eight most active CSO
+      communities occurred during this TMDL's spring season for 2017–2021. The 42 percent
+      assumption is within this range"
+  what_the_allocation_represents:
+    page: 104
+    quote: >-
+      "These allocations represent a level of control that each CSO community has either completely
+      enacted or is in the process of enacting."
+  implied_typical_year_volume:
+    tag: inference
+    computed: >-
+      Lima's CSO allocation is 0.083 MT (83 kg). Dividing by 0.75 mg/L and by 5/12 gives about 266
+      million litres — roughly 70 million gallons — as the typical-year overflow volume at the
+      completed level of control that would produce the printed figure. The printed 0.083 is
+      rounded to two significant figures, so the back-solve brackets 69.7 to 70.6 million gallons.
+    caveat: >-
+      Back-solved from the formula; the report does not print Lima's model flow, and "a conversion
+      factor" is not specified. Do not cite this as the Long Term Control Plan's figure. The plan
+      and its hydraulic model are the record that would state it; the progress reports in
+      data/extracted/oepa/lima/ report what overflowed, not what the model allows.
+  sanitary_sewer_overflows:
+    page: 109
+    quote: >-
+      "The sanitary sewer overflows (SSOs) are prohibited by the Clean Water Act. All communities
+      with known SSOs must plan to eliminate these sources. Because of this, there are no wasteload
+      allocations given for SSOs (WLA=0)."
+    bears_on: >-
+      Lima's semiannual progress reports under the 2015 consent decree record sanitary sewer
+      overflow events by the hundred (127 in the first half of 2018, 114 in the second — see the
+      progress-report extractions in data/extracted/oepa/lima/). The TMDL gives that source a zero
+      allocation and does not otherwise discuss Lima's. [open] Nothing here quantifies the
+      phosphorus those events carried.
+
+# --- the two TMDLs -----------------------------------------------------------------------------
+
+near_field_footnote:
+  page: 104
+  footnote: 1
+  quote: >-
+    "Total phosphorus wasteload allocations for facilities included in near-field TMDL reports (see
+    Table A5.1 of Appendix 5) in the Maumee River watershed are not impacted by this TMDL and are
+    still applicable and must be considered during the development and/or revision of a NPDES
+    permit. In those instances where there is a WLA calculated as part of this TMDL (see Tables in
+    Appendix 4) and an earlier calculated WLA from a near-field TMDL report (see Table A5.1 of
+    Appendix 5), both WLAs are applicable and must be considered during the development and/or
+    revision of a NPDES permit."
+  corrects: >-
+    The Lima-loop extraction and its README said "neither document says the other is superseded".
+    That was true of the two appendices then read and is now too weak: the report says in terms
+    that the near-field allocation is unaffected and that both apply. U.S. EPA's Decision Document
+    (p. 26) repeats it and adds that the stricter governs an overlapping period.
+
+# --- what changed between the draft and the final, and why Table A4.5 disagrees with A4.1 -------
+
+draft_to_final_changes:
+  source: data/documents/maumee-tmdl/Maumee-Watershed-Nutrient-TMDL-Official-Draft-Responsiveness-Summary.pdf
+  comment_period: 2022-12-30 to 2023-03-08
+  commenters_from_the_lima_loop: [Lima Refinery, Village of Elida]
+  pages: [12, 13]
+  changes:
+  - facility: 'Allen County Shawnee #2 WWTP'
+    quote: >-
+      "The Allen County Shawnee #2 WWTP was authorized to increase the average daily design flow
+      from 2.0 to 3.0 MGD. This increase in design flow was used to update the facility's
+      individual WLA. The facility remains in the GP2 group."
+    design_flow_mgd: {draft: 2.0, final: 3.0}
+  - facility: Elida WWTP
+    quote: >-
+      "The Elida WWTP was authorized to increase the average daily design flow from 0.5 to 0.8 MGD.
+      This increase in design flow was used to update this facility's individual WLA. The facility
+      remains in the GP3 group."
+    design_flow_mgd: {draft: 0.5, final: 0.8}
+  - facility: Lima Refining Company
+    quote: >-
+      "This update did not affect the facility's WLA."
+  gp2_concentration: >-
+    "The concentration used for the allocations in the draft TMDL report was 0.44 mg/L ... These
+    changes reduce the GP2 WLA concentration to 0.43 mg/L ... The loads for GP2 were reallocated
+    instead of the calculated allowance for future growth being reduced." (p. 13)
+  explains_the_a4_5_discrepancy:
+    tag: inference
+    reading: >-
+      The Lima-loop extraction recorded that Appendix 4's Table A4.5 states Shawnee II's WLA as
+      0.51 MT against Table A4.1's 0.75, and Elida's as 0.21 against 0.34, and could not say why.
+      The two design-flow increases account for both: 0.75 / 0.51 is 1.47 against a design-flow
+      ratio of 3.0 / 2.0 = 1.5, and 0.34 / 0.21 is 1.62 against 0.8 / 0.5 = 1.6. On that
+      arithmetic Table A4.5's "WLA" column carries the DRAFT allocations for these two plants and
+      was not updated when Table A4.1 was.
+    caveat: >-
+      The Responsiveness Summary says the allocations were updated; it does not say Table A4.5 was
+      left behind. The match in the ratios is the evidence, and it is close rather than exact
+      (the GP2 concentration also moved, from 0.44 to 0.43 mg/L). The operative figures are
+      unchanged by this: Table A4.1 and OHP000001 agree on 750 kg and 340 kg.
+  a_second_reading_it_supports: >-
+    Elida's reported loads of 0.86-0.99 MT in 2017-2020 were measured against an allocation
+    calculated for a plant that had since been authorised to treat 60% more flow. That is context
+    for the overage the earlier read recorded, not an excuse for it or a finding that it has
+    ended; no post-2021 Elida load is in the corpus.
+
+# --- what the report says about the Ottawa River -----------------------------------------------
+
+ottawa_river:
+  greatest_permitted_wastewater_load:
+    page: 80
+    quote: >-
+      "On Figure 34, the tributary with the greatest permitted wastewater NPDES load is the Ottawa
+      River. This reflects the population and industry in the greater Lima area."
+    basis: Ohio EPA's 2020 Nutrient Mass Balance, water year 2018, seven Maumee subwatersheds
+  most_developed_subwatershed:
+    page: 78
+    quote: >-
+      "The Ottawa River watershed has the greatest percentage of developed land due to it draining
+      the greater Lima area."
+  lima_wwtp_among_the_largest:
+    page: 63
+    quote: >-
+      "The largest dischargers are the city of Toledo Bayview WWTP, Lucas County Water Resource
+      Recovery Facility (WRRF), city of Lima WWTP, city of Findlay WWTP, and city of Perrysburg
+      WWTP."
+  disadvantaged_areas:
+    page: 8
+    quote: >-
+      "several areas within the Maumee Watershed are considered disadvantaged within urbanized
+      areas of Toledo and Lima, as well as some rural areas."
+  ms4:
+    page: 65
+    quote: >-
+      "Several communities within the Maumee watershed are covered by the MS4 General Permit (e.g.,
+      suburban Toledo communities, Findlay, Lima, Defiance, and Bowling Green)."
+  station:
+    usgs_id: '04188100'
+    name: Ottawa River near Kalida
+    drainage_area_sq_mi: 350
+    share_of_waterville_drainage: 5.5 percent — "the Ottawa River's monitoring station drains 350
+      square miles, and the Waterville station drains 6,330 square miles" (p. 115)
+    period_of_record: spring seasons 2014–2020
+    flow_regimes: >-
+      "Flow regimes exceedance percentile range: High 0–10, moist 10–40, mid 40–60, dry 60–90, low
+      90–100."
+  dissolved_reactive_phosphorus:     # Tables 12-15, pp. 88, 90, 92 — re-read from renders
+    units: mg/L of dissolved reactive phosphorus (Tables 12, 13); percent of total-phosphorus load (14, 15)
+    annex_4_target_mg_l: 0.05      # "the Annex 4 FWMC DRP target of 0.05 mg/L"
+    table_12_median_concentration: {high: 0.12, moist: 0.08, mid: 0.08, dry: 0.17, low: 0.24}
+    table_13_75th_percentile_concentration: {high: 0.15, moist: 0.14, mid: 0.15, dry: 0.21, low: 0.28}
+    table_14_median_drp_to_tp_load_percent: {high: 25, moist: 41, mid: 53, dry: 68, low: 71}
+    table_15_75th_percentile_drp_to_tp_load_percent: {high: 32, moist: 51, mid: 63, dry: 74, low: 75}
+    standing_among_the_ten_stations: >-
+      [verified] from the same four tables as printed: the Ottawa River station's low-flow
+      concentration is the highest of the six stations that report a low-flow value, at both the
+      median (0.24; next is 0.18 at Auglaize near Fort Jennings and Black Creek) and the 75th
+      percentile (0.28; next is 0.20). It is the only station whose 75th-percentile concentration
+      is at or above 0.14 mg/L in every one of the five flow regimes. Every Ottawa figure in
+      Tables 12 and 13 is above the 0.05 mg/L target.
+    shape: >-
+      [verified] Concentration at this station is higher at dry and low flow than at mid flow —
+      0.17 and 0.24 against 0.08 at the median — and the dissolved share of the load rises from
+      25% at high flow to 71% at low.
+    reading:
+      tag: inference
+      text: >-
+        A concentration that rises as flow falls is what a steady source diluted by less water
+        looks like, and the report's own Table 16 classes wastewater treatment plants as a source
+        NOT "primarily driven by hydrology" (p. 93). Twelve pages earlier (p. 80) the report says
+        the Ottawa has the greatest permitted wastewater load of the seven tributaries it compares.
+        Read together these point at the Lima area's point sources as the low-flow signal at
+        Kalida.
+      caveat: >-
+        The report does not say so. It discusses five other stations by name after these tables
+        and not this one, and it uses the same "more continuous source" reasoning only for Little
+        Flatrock Creek (p. 91). The Auglaize and Blanchard stations show the same rising shape
+        less strongly. This is a reading of Ohio EPA's table, not Ohio EPA's conclusion.
+  model_verification:               # Table 30, p. 123 — re-read from a render
+    table: 30 — "Model verification results"
+    page: 123
+    units: metric tons of total phosphorus, average spring load 2017–2021
+    observed: 119.5
+    mass_balance_method: 90.6
+    drainage_area_weighted_method: 84.6
+    note: >-
+      The observed spring load at Kalida averaged 119.5 MT against 90.6 MT modelled by the mass
+      balance the TMDL's allocations rest on — the model under-predicts this station by 28.9 MT,
+      about 24% of the observed load (computed from the two printed figures). Of the ten stations,
+      seven are under-predicted by the mass-balance method; the Ottawa's shortfall is the
+      second-largest in absolute terms after the St. Marys River at Wilshire (149.2 observed,
+      108.7 modelled). The report presents Table 30 as verification of the method overall and
+      draws no station-specific conclusion from it.
+    context_for_scale: >-
+      The seven Ottawa-basin point-source allocations in maumee-tp-wla-lima-loop.epa.yaml sum to
+      6.70 MT a spring season. The observed load at Kalida is 119.5 MT. Whatever the point sources
+      contribute to the low-flow CONCENTRATION, the season's LOAD at this station is
+      overwhelmingly not theirs — which is the report's own account of the whole watershed.
+
+# --- the Ottawa River's sub-watersheds, as the TMDL's tracking plan lists them -------------------
+
+huc12_subwatersheds:
+  source: data/documents/maumee-tmdl/Appendix-8-Implementation-Tracking-Plan-Final.pdf
+  document: >-
+    Implementation Tracking Plan for the Maumee Watershed Nutrient TMDL, Tetra Tech for Ohio EPA
+    Division of Surface Water, EPA01-0000010173, March 28, 2023
+  section: 'Appendix D: HUC12 Subwatersheds in the Maumee Watershed'
+  pdf_pages: [50, 51]
+  printed_pages: C-2, C-3   # the section is headed "APPENDIX D" and its pages are numbered C-n; as printed
+  units: square miles
+  ottawa_river_rows:
+  - {huc12: '041000070301', name: Upper Hog Creek, area_sq_mi: 21.66}
+  - {huc12: '041000070302', name: Middle Hog Creek, area_sq_mi: 30.42}
+  - {huc12: '041000070303', name: Little Hog Creek, area_sq_mi: 22.21}
+  - {huc12: '041000070304', name: Lower Hog Creek, area_sq_mi: 16.1}
+  - {huc12: '041000070305', name: Lost Creek, area_sq_mi: 17.4}
+  - {huc12: '041000070306', name: Lima Reservoir-Ottawa River, area_sq_mi: 27.34}
+  - {huc12: '041000070401', name: Little Ottawa River, area_sq_mi: 16.41}
+  - {huc12: '041000070402', name: Dug Run-Ottawa River, area_sq_mi: 28.02}
+  - {huc12: '041000070403', name: Honey Run, area_sq_mi: 13.26}
+  - {huc12: '041000070404', name: Pike Run, area_sq_mi: 13.23}
+  - {huc12: '041000070405', name: Leatherwood Ditch, area_sq_mi: 13.44}
+  - {huc12: '041000070406', name: Beaver Run-Ottawa River, area_sq_mi: 20.82}
+  - {huc12: '041000070501', name: Sugar Creek, area_sq_mi: 64.1}
+  - {huc12: '041000070502', name: Plum Creek, area_sq_mi: 39.81}
+  - {huc12: '041000070503', name: Village of Kalida-Ottawa River, area_sq_mi: 20.57}
+  what_this_is: >-
+    A reference list of every HUC-12 in Ohio's Maumee watershed, with its area. It is the ONLY
+    place Appendix 8 names Pike Run or Dug Run. The tracking plan is about recording nonpoint-source
+    projects by funding programme; it sets no project, target or milestone for either stream, and
+    it does not name Lima, Allen County or the Ottawa River outside this list.
+  two_name_collisions:
+  - >-
+    "Lost Creek" appears twice in the list: 041000060601 (32.29 sq mi) is in the Tiffin River
+    HUC-8, in Williams and Defiance counties; 041000070305 (17.4 sq mi) is Lima's, the one the
+    2015 consent decree's Lost Creek basin drains toward.
+  - >-
+    "Pike Run-Blanchard River" 041000080602 (28.61 sq mi) is a Blanchard HUC-12 in Putnam County.
+    Lima's Pike Run is 041000070404 (13.23 sq mi), the stream American-Bath WWTP discharges to.
+  sum_check: >-
+    The fifteen rows sum to 364.79 square miles (computed), against the 350 square miles the
+    report gives for the Kalida station's drainage. The two are not the same area — a gage drains
+    what is upstream of it, not whole sub-watersheds — and no reconciliation is asserted.
+
+relevance:
+  tags: [verified, open, inference, tmdl, phosphorus, oepa, lima, allen-county, ottawa-river,
+         pike-run, dug-run, lost-creek, american-bath, elida, shawnee-ii, lima-refinery, cso, sso,
+         allowance-for-future-growth, cooling-water, drp, low-flow, near-field, kalida]
+  note: >-
+    The report behind Lima's phosphorus allocations, read for method rather than for numbers. It
+    supplies four things the corpus lacked: the rule that reproduces Lima WWTP's allocation from
+    its design flow; the terms on which a plant in the grouped permit may grow, which is the
+    question a new industrial flow into American-Bath raises; the explanation for a discrepancy in
+    Appendix 4 the earlier read could only flag; and Ohio EPA's own monitoring tables for the
+    Ottawa River below Lima, where dissolved phosphorus is highest when the river is lowest.
+  cross_refs:
+  - data/extracted/maumee-tmdl/maumee-tp-wla-lima-loop.epa.yaml
+  - data/extracted/maumee-tmdl/maumee-tmdl-usepa-approval.epa.yaml
+  - data/extracted/maumee-tmdl/collection-index.yaml
+  - data/reference/hydrology/maumee-tmdl-budget.yaml          # earlier digest; cites PDF pages, not printed ones
+  - data/reference/hydrology/maumee-tmdl-responsiveness.yaml  # earlier digest of the Responsiveness Summary
+  - data/extracted/oepa/2PE00000.npdes.yaml
+  - data/extracted/oepa/oepa-2PH00007-american-bath-permit.npdes.yaml
+  - data/extracted/oepa/lima/2dp00130-surrogate-characterization.yaml
+  - data/extracted/oepa/lima/2dp00130-conveyance-and-authorization.yaml

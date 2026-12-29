@@ -389,6 +389,12 @@ nearfield_tmdl:
     near-field Ottawa River Watershed (Lima Area) TMDL (2014, in-stream aquatic life use)
     allocates a DAILY load. They address different impairments, were approved nine years apart,
     and neither document says the other is superseded.
+    [added 2026-12-29, pointer only] Two other documents in this collection do speak to it, and
+    both say the near-field allocations stay in force: the main report's footnote 1 on p. 104, and
+    U.S. EPA's Decision Document, which adds that a permit must follow the more stringent of the
+    two where they overlap. Read in maumee-tmdl-report-lima-loop.epa.yaml and
+    maumee-tmdl-usepa-approval.epa.yaml. The same reads give the tier method behind each figure
+    here and a design-flow explanation for Table A4.5's disagreement with Table A4.1.
     ⚠️ THEY DO NOT COVER THE SAME FACILITIES, and an earlier reading of this record claimed they
     did. On this record's own two tables, FOUR facilities carry an allocation under both — Lima
     WWTP 2PE00000, Shawnee II 2PK00002, Lima Refining 2IG00001 and Cridersville 2PB00048, all in
@@ -463,6 +469,9 @@ relevance:
     first time, and puts an over-allocation figure on American-Bath — the plant the campus's own
     indirect-discharge application names as its receiving system.
   cross_refs:
+  - data/extracted/maumee-tmdl/maumee-tmdl-usepa-approval.epa.yaml   # what U.S. EPA approved
+  - data/extracted/maumee-tmdl/maumee-tmdl-report-lima-loop.epa.yaml # how the allocations were set
+  - data/extracted/maumee-tmdl/collection-index.yaml                 # read status of all 19 documents
   - data/extracted/oepa/2PE00000.npdes.yaml
   - data/extracted/oepa/oepa-2PK00002-shawnee-ii-permit.npdes.yaml
   - data/extracted/oepa/oepa-2PH00007-american-bath-permit.npdes.yaml
