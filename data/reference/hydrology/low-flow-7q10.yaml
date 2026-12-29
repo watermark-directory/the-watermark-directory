@@ -348,8 +348,9 @@ streams:
   # ORSANCO, the Ohio River commission, states one design low flow per reach of the mainstem, and
   # Ohio EPA uses that figure for every direct Ohio River discharger on the reach. Three fact sheets
   # give 10,000 cfs from the Big Sandy River to Greenup Dam; the Lawson Run sheet gives 10,600 cfs
-  # below the dam. ORSANCO's own table was not read (its site refused an automated fetch), so both
-  # figures are cited as Ohio EPA quotes them. Every entry is bound by `permits:`, never by the
+  # below the dam. Kentucky's fact sheets for its five plants state the same two figures, without a
+  # basis. ORSANCO's own table was not read (its site refused an automated fetch), so both
+  # figures are cited as the two states print them. Every entry is bound by `permits:`, never by the
   # bare name "ohio river", which is a receiving water in basins hundreds of miles apart.
   # Outfall positions are from EPA's `npdes_outfalls_layer` file (published 2026-12-20). The Big
   # Sandy meets the Ohio at 38.4183 N, 82.5936 W (USGS NHDPlus) and the dam is at 82.8604 W.
@@ -366,17 +367,62 @@ streams:
       design_flow_cfs: 2.6303
       note: "Table 12 enters 10000 cfs for the 1Q10 as well, basis \"Direct Ohio River discharger - used 7Q10\": a substitution, not a 1Q10, so none is recorded here. The sheet's own dilution ratio is 381 to 1 (p. 10) because, for average aquatic-life toxics, it credits only 10 percent of the 7Q10; this screen credits all of it and reads about 3,802 to 1. Same inputs, different mixing assumption."
 
-  # One value, six plants. No fact sheet for any of the six is held; what is cited is the reach.
+  ohio river (ashland wwtp outfall 001):
+    seven_q10_cfs: 10000
+    source: document
+    permits: ["KY0022373"]
+    citation: "Kentucky Division of Water fact sheet for KPDES permit KY0022373, Ashland Wastewater Treatment Plant (2020-01-19), Table 1, p. 6 of 31 (0-based PDF page 6) — Ohio River, \"7Q10 Low Flow (cfs)\" 10,000. The impaired segment it names is river mile 319.4 to 340.8. Source: data/documents/kdow/portsmouth/Final Fact Sheet KY0022373.pdf; structured read data/extracted/kdow/portsmouth/Final Fact Sheet KY0022373.npdes.yaml. [verified]"
+    confidence: high
+    context:
+      harmonic_mean_cfs: 38400
+      design_flow_cfs: 17.0195
+      note: "The sheet gives no basis for the figure; it names ORSANCO only for its discharge standards. The permit was to expire 2021-04-30; the portal holds only a draft renewal (filed 2025-03-17), whose fact sheet states the same 7Q10 but uses 5381 MGD, about 8,326 cfs, in its nutrient calculation. That conflict is Kentucky's, in a draft, and is not resolved here."
+
+  ohio river (greenup county environmental commission wwtp outfall 001):
+    seven_q10_cfs: 10000
+    source: document
+    permits: ["KY0048348"]
+    citation: "Kentucky Division of Water fact sheet for KPDES permit KY0048348, Greenup County Environmental Commission WWTP (2025-04-29), Table 2, p. 7 of 24 (0-based PDF page 6) — Ohio River, \"7Q10 Low Flow (cfs)\" 10,000. Outfall at 38.539574 N, 82.699890 W (Table 4, p. 10). Source: data/documents/kdow/portsmouth/Final Fact Sheet KY0048348.pdf; structured read data/extracted/kdow/portsmouth/Final Fact Sheet KY0048348.npdes.yaml. [verified]"
+    confidence: high
+    context:
+      harmonic_mean_cfs: 38400
+      design_flow_cfs: 5.4153
+      note: "The sheet gives no basis for the figure; it names ORSANCO only for its discharge standards. The sheet's flow ratio of 4608 divides 10,000 cfs by 2.17 MGD, a unit mismatch, so it is not comparable with this screen's."
+
+  ohio river (worthington wwtp outfall 001, mile point 329.2):
+    seven_q10_cfs: 10000
+    source: document
+    permits: ["KY0022926"]
+    citation: "Kentucky Division of Water fact sheet for KPDES permit KY0022926, Worthington Wastewater Treatment Plant (2023-02-06), Table 2, p. 7 of 23 (0-based PDF page 6) — Ohio River, \"7Q10 Low Flow (cfs)\" 10,000. Discharge at mile point 329.2 (p. 7). Source: data/documents/kdow/portsmouth/Final Fact Sheet KY0022926.pdf; structured read data/extracted/kdow/portsmouth/Final Fact Sheet KY0022926.npdes.yaml. [verified]"
+    confidence: high
+    context:
+      harmonic_mean_cfs: 38400
+      design_flow_cfs: 0.3094
+      note: "The sheet gives no basis for the figure; it names ORSANCO only for its discharge standards."
+
+  ohio river (greenup joint sewer agency wwtp outfall 001):
+    seven_q10_cfs: 10000
+    source: document
+    permits: ["KY0033553"]
+    citation: "Kentucky Division of Water fact sheet for KPDES permit KY0033553, Greenup Joint Sewer Agency WWTP (2025-06-21), Table 2, p. 7 of 25 (0-based PDF page 6) — Ohio River, \"7Q10 Low Flow (cfs)\" 10,000. Outfall at 38.556111 N, 82.780556 W (Table 4, p. 10). Source: data/documents/kdow/portsmouth/Final Fact Sheet KY0033553.pdf; structured read data/extracted/kdow/portsmouth/Final Fact Sheet KY0033553.npdes.yaml. [verified]"
+    confidence: high
+    context:
+      harmonic_mean_cfs: 38400
+      design_flow_cfs: 1.702
+      note: "The sheet gives no basis for the figure; it names ORSANCO only for its discharge standards."
+
+  # One value, two Ohio plants. Neither plant's own current fact sheet is held; what is cited is the
+  # reach.
   ohio river (big sandy river to greenup dam):
     seven_q10_cfs: 10000
     source: document
-    permits: ["OH0021814", "OH0029432", "0PB00060", "KY0022373", "KY0048348", "KY0033553", "KY0022926"]
+    permits: ["OH0021814", "OH0029432", "0PB00060"]
     binding: reach
-    citation: "Ohio EPA fact sheet for NPDES permit 0IB00032*HD, Hanging Rock Power Company LLC (Public Notice No. 211133, 2025-04-07), Table 8 \"Instream Conditions and Discharger Flow\", p. 28 of 42 (0-based PDF page 27) — 7Q10 10000 cfs, basis \"ORSANCO Big Sandy River to Greenup Dam\" [verified]. Corroborated by the Americas Styrenics sheet (0IF00004*ID, Table 8, p. 33 of 46) and the Ironton WWTP sheet (0PD00007*PD, Table 12, p. 21 of 26), each 10000 cfs. That the reach value covers these six plants is an [inference] from position: each outfall 001 lies on the Ohio between the Big Sandy and the dam. Sources: data/documents/oepa/portsmouth/0IB00032.fs.pdf, 0IF00004.fs.pdf, 0PD00007.fs.pdf."
+    citation: "Ohio EPA fact sheet for NPDES permit 0IB00032*HD, Hanging Rock Power Company LLC (Public Notice No. 211133, 2025-04-07), Table 8 \"Instream Conditions and Discharger Flow\", p. 28 of 42 (0-based PDF page 27) — 7Q10 10000 cfs, basis \"ORSANCO Big Sandy River to Greenup Dam\" [verified]. Corroborated by the Americas Styrenics sheet (0IF00004*ID, Table 8, p. 33 of 46) and the Ironton WWTP sheet (0PD00007*PD, Table 12, p. 21 of 26), each 10000 cfs. That the reach value covers these two plants is an [inference] from position: each outfall 001 lies on the Ohio between the Big Sandy and the dam. Sources: data/documents/oepa/portsmouth/0IB00032.fs.pdf, 0IF00004.fs.pdf, 0PD00007.fs.pdf."
     confidence: medium
     context:
       harmonic_mean_cfs: 38400
-      note: "A REACH value from OTHER plants' fact sheets, not any of these permits' own. South Point (OH0021814): outfall 001 at 38.4243 N, 82.5941 W is just below the Big Sandy confluence, at the very head of the reach. Coal Grove (OH0029432) and the Kentucky plants Ashland (KY0022373), Greenup County (KY0048348), Greenup Joint Sewer Agency (KY0033553) and Worthington (KY0022926) lie downstream of it. Kentucky's Division of Water issues the four KY permits and none has been read, so whether Kentucky uses this figure is [open]. Coal Grove's superseded worksheets state an unlabelled \"critical flow\" of 6400 MGD (about 9,902 cfs), which is close but is not the basis here."
+      note: "A REACH value from OTHER plants' fact sheets, not any of these permits' own. South Point (OH0021814): outfall 001 at 38.4243 N, 82.5941 W is just below the Big Sandy confluence, at the very head of the reach. Coal Grove (OH0029432) lies downstream of it. Kentucky's own fact sheets for four plants on the same reach state the same 10,000 cfs and are bound separately above. Coal Grove's superseded worksheets state an unlabelled \"critical flow\" of 6400 MGD (about 9,902 cfs), which is close but is not the basis here."
 
   ohio river (lawson run wwtp outfall 001, mile point 353.9):
     seven_q10_cfs: 10600
@@ -391,19 +437,30 @@ streams:
       design_flow_cfs: 10.057
       note: "The sheet also gives a 1Q10 of 7960 cfs. Its own chronic ratio is 107 to 1, crediting 10 percent of the 7Q10; this screen credits all of it. The value covers the treatment plant's outfall 001 only: five of the permit's combined sewer overflows discharge to the Scioto."
 
-  # Both plants lie between Greenup Dam and Lawson Run's outfall. Sciotoville was bound to our own
+  ohio river (south shore wwtp outfall 001, mile point 354.4):
+    seven_q10_cfs: 10600
+    source: document
+    permits: ["KY0026131"]
+    citation: "Kentucky Division of Water fact sheet for KPDES permit KY0026131, South Shore Wastewater Treatment Plant (2023-06-16), Table 2, p. 7 of 23 (0-based PDF page 6) — Ohio River, \"7Q10 Low Flow (cfs)\" 10,600. Discharge at mile point 354.4 (p. 7). Source: data/documents/kdow/portsmouth/Final Fact Sheet KY0026131.pdf; structured read data/extracted/kdow/portsmouth/Final Fact Sheet KY0026131.npdes.yaml. [verified]"
+    confidence: high
+    context:
+      harmonic_mean_cfs: 42100
+      design_flow_cfs: 0.6034
+      note: "The sheet gives no basis for the figure; it names ORSANCO only for its discharge standards. The sheet's printed flow ratio, 14642.39, does not follow from the division it shows (6850.95 MGD over 0.263 MGD)."
+
+  # Sciotoville lies between Greenup Dam and Lawson Run's outfall. It was bound to our own
   # derived Greenup Dam value (#886) until this cited reach value was found; the derivation needed
   # the absence of a regulator's figure, and that absence no longer holds.
   ohio river (greenup dam to lawson run):
     seven_q10_cfs: 10600
     source: document
-    permits: ["OH0027201", "0PC00018", "KY0026131"]
+    permits: ["OH0027201", "0PC00018"]
     binding: reach
-    citation: "Ohio EPA fact sheet bound in NPDES permit 0PD00013*PD, City of Portsmouth Lawson Run WWTP, Table 12, p. 21 of 26 (0-based PDF page 57) — 7Q10 annual 10600 cfs, basis \"ORSANCO PCS\" [verified]. That it covers these two plants is an [inference] from position: both outfalls are on the Ohio in the same pool, below Greenup Dam and just above Lawson Run's. Source: data/documents/oepa/portsmouth/0PD00013.pdf."
+    citation: "Ohio EPA fact sheet bound in NPDES permit 0PD00013*PD, City of Portsmouth Lawson Run WWTP, Table 12, p. 21 of 26 (0-based PDF page 57) — 7Q10 annual 10600 cfs, basis \"ORSANCO PCS\" [verified]. That it covers Sciotoville is an [inference] from position: its outfall is on the Ohio in the same pool, below Greenup Dam and just above Lawson Run's. Source: data/documents/oepa/portsmouth/0PD00013.pdf."
     confidence: medium
     context:
       harmonic_mean_cfs: 42100
-      note: "A REACH value from the neighbouring plant's fact sheet. Sciotoville (OH0027201 / 0PC00018): outfall 001 at 38.7558 N, 82.8882 W; its own current fact sheet (PN 167723, 2022-12-20; data/documents/oepa/portsmouth/edoc-2171159.pdf) states no design low flow on any of its six pages [verified]. It was previously bound to the LP3 7Q10 of USGS 03216600 at Greenup Dam, 9463.62 cfs over 1980-2024 (low-flow-7q10.derived.yaml), which gave 10,194 to 1; the verdict is `ok` either way. SUPERSEDED Sciotoville worksheets state a 'Critical Flow' of 9500 cfs (*DX) and 6600 cfs (*CX), neither labelled a 7Q10 (data/documents/oepa/portsmouth/edoc-3520343.pdf, 0-based pp.348, 407) [open]. South Shore (KY0026131): outfall 001 at 38.7270 N, 82.9641 W; its Kentucky permit has not been read."
+      note: "A REACH value from the neighbouring plant's fact sheet. Sciotoville (OH0027201 / 0PC00018): outfall 001 at 38.7558 N, 82.8882 W; its own current fact sheet (PN 167723, 2022-12-20; data/documents/oepa/portsmouth/edoc-2171159.pdf) states no design low flow on any of its six pages [verified]. It was previously bound to the LP3 7Q10 of USGS 03216600 at Greenup Dam, 9463.62 cfs over 1980-2024 (low-flow-7q10.derived.yaml), which gave 10,194 to 1; the verdict is `ok` either way. SUPERSEDED Sciotoville worksheets state a 'Critical Flow' of 9500 cfs (*DX) and 6600 cfs (*CX), neither labelled a 7Q10 (data/documents/oepa/portsmouth/edoc-3520343.pdf, 0-based pp.348, 407) [open]."
 
   # ── Prairie Creek at the Bryan WWTP outfall (#408) ───────────────────────────────────────────
   # Keyed by reach so it can never become the bare "prairie creek" for another discharger. Bound

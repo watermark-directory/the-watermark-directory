@@ -167,6 +167,7 @@ _SKIP_SUFFIXES = frozenset({".md", ".yaml", ".yml", ".sh"})
 _COLLECTION_LABELS: dict[str, str] = {
     "aedg": "AEDG (Allen Economic Development Group)",
     "oepa": "Ohio EPA",
+    "kdow": "Kentucky Division of Water",
     "lacrpc": "LACRPC (regional planning)",
     "maumee-tmdl": "Maumee Watershed Nutrient TMDL",
     "lima": "City of Lima",
