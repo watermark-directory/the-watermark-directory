@@ -268,14 +268,14 @@ a { color: var(--bosc-link); }
   text-decoration: none;
 }
 .nav-dd-item:hover { background: var(--td-tint); }
-.nav-dd-item-label { font-size: var(--fs-meta); font-weight: 700; }
-.nav-dd-item-blurb { font-size: var(--fs-meta); color: var(--bosc-faint); }
+.nav-dd-item-label, .sections .nav-dd-item { font-size: var(--fs-meta); font-weight: 700; }
+.nav-dd-item-blurb { font-weight: 400; font-size: var(--fs-meta); color: var(--bosc-faint); }
 .nav-dd-hr { border: 0; border-top: 1px solid var(--bosc-rule); margin: 0.3rem 0; }
 
 /* "The site" mega-menu (design "Chrome") — two intro tiles + the story spine. The environment and
    economy themes it used to cross are first-class dropdown tabs now (#1307), so this is a single
    spine column. Matches the light bone dropdown aesthetic (not the comp's dark panel). */
-.nav-mega { position: relative; }
+.nav-fold { position: relative; display: flex; }
 .nav-mega-menu {
   position: absolute;
   top: 100%; /* flush under the bar, same as the simple dropdown */
@@ -318,8 +318,15 @@ a { color: var(--bosc-link); }
 .door--draft { cursor: default; opacity: 0.78; background: var(--td-open-bg); }
 .door--draft:hover { transform: none; }
 
-/* The mobile nav sheet (#400) is a phones-only structure — desktop uses .sections. */
-.nav-sheet { display: none; }
+/* One landmark and one set of links. Desktop exposes the current tier alone. */
+#sections-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#sections-name > :last-child { display: none; }
+@media (width > 800px) {
+  .sections .sheet-group:not(.primary), .sections .sheet-grouphead,
+  .sections .sheet-sublabel, .sections .sheet-link,
+  .nav-fold > details:not([open]) + div { display: none; }
+  .sections .primary { display: contents; }
+}
 
 /* ---- Topbar right cluster: Docs · Wiki · | · Ask · Search (constant across tiers) ---- */
 /* Stretched to the bar's height (children stay centered) so the compact "More ▾" menu hangs
@@ -1916,7 +1923,18 @@ details.deck-controls input { margin: 0; flex: none; }
     border-radius: 4px;
   }
   /* Desktop tabs/links are replaced by the sheet on phones; the brand collapses to "w.". */
-  .sections { display: none; }
+  #sections-name > :first-child { display: none; }
+  #sections-name > :last-child { display: inline; }
+  .sections .nav-dd, .sections .is-locked.section-tab, .sections .tab-label-short,
+  .sections .nav-dd-hr, .sections .nav-dd-item-blurb, .sections .nav-mega-tile-blurb,
+  html:root .sections .nav-mega-spine > :not(.nav-mega-spine-head), .sections .nav-mega-spine-count,
+  .sections .nav-mega-lock { display: none; }
+  .sections .tab-label.has-short { display: inline; }
+  .nav-fold, .sections .nav-dd-menu, .nav-mega-menu, .nav-mega-tiles,
+  .nav-mega-cols, .nav-mega-spine { display: contents; }
+  .sections :is(.nav-mega-tile-label, .nav-mega-spine-title) {
+    font: inherit; color: inherit; text-transform: none; letter-spacing: normal;
+  }
   .platform-links, .nav-more, .topbar-div, .topbar-ask, .topbar-submit, .brand-sep { display: none; }
   .brand-word { display: none; }
   .topbar .brand-mark { display: inline-block; }
@@ -1935,8 +1953,9 @@ details.deck-controls input { margin: 0; flex: none; }
 
   /* The section sheet (#400): a labeled "This site / Platform" panel below the topbar,
      toggled (no-JS) by the same burger checkbox. */
-  .nav-sheet {
+  .sections {
     display: none;
+    margin-left: 0;
     position: absolute;
     top: var(--topbar-h);
     left: 0;
@@ -1949,7 +1968,7 @@ details.deck-controls input { margin: 0; flex: none; }
     z-index: 15;
     -webkit-overflow-scrolling: touch;
   }
-  .nav-toggle:checked ~ .topbar .nav-sheet { display: block; }
+  .nav-toggle:checked ~ .topbar .sections { display: block; }
   .sheet-group { padding: var(--sp-1) 0; }
   .sheet-group + .sheet-group {
     margin-top: 0.5rem;
@@ -1964,18 +1983,22 @@ details.deck-controls input { margin: 0; flex: none; }
     font-weight: 700;
     padding: var(--sp-1) var(--sp-2) var(--sp-2);
   }
-  .sheet-link {
+  html:root .sections a:not(.sheet-plink) {
     display: block;
+    background: transparent;
+    border: 0;
+    box-shadow: none !important;
+    white-space: normal;
     padding: var(--sp-2) var(--sp-3);
     color: var(--bosc-ink);
     text-decoration: none;
     font-size: var(--fs-body);
     font-weight: 500;
   }
-  .sheet-link:hover { background: var(--td-tint); color: var(--bosc-ink); }
-  .sheet-link.active { background: var(--td-tint); color: var(--bosc-ink); font-weight: 700; }
+  html:root .sections a:not(.sheet-plink):hover { background: var(--td-tint); color: var(--bosc-ink); }
+  html:root .sections a:not(.sheet-plink).active { background: var(--td-tint); color: var(--bosc-ink); font-weight: 700; }
   .sheet-sublabel { font-size: var(--fs-micro); color: var(--bosc-muted); font-weight: 700; padding: var(--sp-1) var(--sp-3) var(--sp-1); }
-  .sheet-link--sub { padding-left: var(--sp-5); font-size: var(--fs-sm); opacity: 0.92; }
+  html:root .sections .sheet-group a:is(.sheet-link--sub, .nav-dd-item) { padding-left: var(--sp-5); font-size: var(--fs-sm); opacity: 0.92; }
 
   /* The site switcher opens full-screen below the topbar (#400) — the brand summary stays
      in the sticky topbar, so tapping it again closes the panel (no-JS). The panel is a flex

@@ -613,6 +613,20 @@ function checkContextualLeaves() {
 }
 checkContextualLeaves();
 
+// The desktop tier and mobile sheet share one navigation tree (#2575). Reject the
+// old parallel sheet and a second flat copy nested inside the desktop tier. Locked
+// desktop markers intentionally retain a phone-only link to their watch page.
+function sharedNavigation(html) {
+  const menus = html.match(/<nav class="sections"[^>]*>[\s\S]*?<\/nav>/g) ?? [];
+  if (menus.length !== 1 || html.includes('class="nav-sheet"')) return false;
+  const groups = menus[0].split(/<div class="sheet-group(?= |")/).slice(1);
+  const primary = groups.filter((group) => group.startsWith(' primary"'));
+  if (groups.length !== 3 || primary.length !== 1) return false;
+  const links = primary[0].match(/<a class="sheet-link[ "]/g) ?? [];
+  const locks = primary[0].match(/aria-disabled="true"/g) ?? [];
+  return links.length === locks.length;
+}
+
 // -------------------------------------- 7. one shared switcher, no inline registry (#1893, #2573)
 {
   const base = (process.env.BASE_PATH || "").replace(/\/+$/, "");
@@ -654,6 +668,7 @@ checkContextualLeaves();
     problems.push(`cannot read ${asset}: ${error}`);
   }
 
+  const redundantNav = [];
   let chromed = 0;
   for (const { file, route } of all) {
     const html = readFileSync(file, "utf8");
@@ -661,6 +676,7 @@ checkContextualLeaves();
       problems.push(`/${route} contains inline switcher markup`);
     if (!html.includes('class="topbar')) continue;
     chromed++;
+    if (!sharedNavigation(html)) redundantNav.push(route);
     const panels = html.match(/<details class="site-switcher"[^>]*>[\s\S]*?<\/details>/g) ?? [];
     const panel = panels[0] ?? "";
     if (
@@ -672,6 +688,10 @@ checkContextualLeaves();
     if (/switcher-menu-v2|switcher-row-v2|site-selector-v2|data-ssv2/.test(html))
       problems.push(`/${route} carries the retired switcher flag`);
   }
+  if (redundantNav.length)
+    failures.push(
+      `${redundantNav.length} page(s) with missing or duplicated section navigation: ${redundantNav.slice(0, 5).join(", ")}`,
+    );
   if (!chromed) problems.push("no built page carries the topbar");
   if (problems.length) failures.push(`site switcher: ${problems.slice(0, 8).join("; ")}`);
   console.log(`check-routes: shared switcher · ${chromed} chromed pages · ${expected.size} network sites`);

@@ -1,0 +1,119 @@
+---
+import { navItemActive, navItemLinks, type NavItem, type SectionId } from "@watermark/core/nav";
+import { withBase } from "@watermark/core/site";
+import Icon from "./Icon.astro";
+
+interface Props {
+  items: NavItem[];
+  active: SectionId;
+  title: string;
+  primary: boolean;
+}
+const { items, active, title, primary } = Astro.props;
+---
+
+<div class:list={["sheet-group", { primary }]}>
+  <div class="sheet-grouphead">{title}</div>
+  {
+    items.map((item, index) => {
+      const isActive = navItemActive(item, active);
+      // Only the current tier needs desktop controls, blurbs and chapter links.
+      // Locked tabs remain disabled on desktop. Their phone links lead to the watch page.
+      if (!primary || (item.kind === "link" && item.locked)) {
+        const selected = item.kind === "link" && isActive;
+        return (
+          <>
+            {primary && (
+              <span class="section-tab is-locked" aria-disabled="true" title={`${item.label} — coming soon`}>
+                <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
+                {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
+                <Icon name="locked" size={11} class="section-tab-lock" />
+              </span>
+            )}
+            {item.kind === "dropdown" && <div class="sheet-sublabel">{item.label}</div>}
+            {navItemLinks(item).map((link) => (
+              <a class:list={["sheet-link", { "sheet-link--sub": item.kind === "dropdown", active: selected }]}
+                href={withBase(link.href)} aria-current={selected ? "page" : undefined}>
+                {link.label}
+              </a>
+            ))}
+          </>
+        );
+      }
+      if (item.kind === "link") {
+        return (
+          <a class:list={["section-tab", { active: isActive }]} href={withBase(item.href)}
+            aria-current={isActive ? "page" : undefined}>
+            <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
+            {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
+          </a>
+        );
+      }
+
+      // A closed details element hides descendants from keyboard users. Keep the panel
+      // immediately after the disclosure so phones can expose the same links without JS.
+      const panelId = `section-menu-${index}`;
+      const m = item.kind === "mega" ? item.mega : null;
+      return (
+        <div class="nav-fold">
+          <details class:list={["nav-dd", { active: isActive }]}>
+            <summary class="section-tab nav-dd-summary" aria-controls={panelId} aria-current={isActive ? "page" : undefined}>
+              <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
+              {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
+              <span class="nav-dd-caret" aria-hidden="true">▾</span>
+            </summary>
+          </details>
+          {item.kind === "dropdown" ? (
+            <div class="nav-dd-menu" id={panelId}>
+              <div class="sheet-sublabel">{item.label}</div>
+              {item.children.map((child) =>
+                "divider" in child ? (
+                  <hr class="nav-dd-hr" />
+                ) : (
+                  <a class="nav-dd-item" href={withBase(child.href)}>
+                    {child.label}
+                    {child.blurb && <span class="nav-dd-item-blurb">{child.blurb}</span>}
+                  </a>
+                ),
+              )}
+            </div>
+          ) : m && (
+            <div class="nav-mega-menu" id={panelId}>
+              <div class="nav-mega-tiles">
+                {m.tiles.map((t) => (
+                  <a class="nav-mega-tile" href={withBase(t.href)}>
+                    <span class="nav-mega-tile-label">{t.label}</span>
+                    <span class="nav-mega-tile-blurb">{t.blurb}</span>
+                  </a>
+                ))}
+              </div>
+              <div class="nav-mega-cols">
+                <div class="nav-mega-spine">
+                  <a class:list={["nav-mega-spine-head", { "is-locked": m.spine.locked }]} href={withBase(m.spine.href)}>
+                    <span class="nav-mega-spine-title">{m.spine.title}</span>
+                    {m.spine.locked ? (
+                      <Icon name="locked" size={12} class="nav-mega-lock" />
+                    ) : (
+                      <span class="nav-mega-spine-count">{m.spine.count}</span>
+                    )}
+                  </a>
+                  <p class="nav-mega-spine-blurb">{m.spine.blurb}</p>
+                  {m.spine.items.map((it) => (
+                    <a class="nav-mega-link" href={withBase(it.href)}>
+                      <span class="nav-mega-num">{it.num}</span>
+                      <span class="nav-mega-link-main">
+                        <span class="nav-mega-link-label">{it.label}</span>
+                        {it.blurb && <span class="nav-mega-link-blurb">{it.blurb}</span>}
+                      </span>
+                    </a>
+                  ))}
+                  <a class="nav-mega-toc" href={withBase(m.spine.tocHref)}>Open the table of contents →</a>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    })
+  }
+</div>

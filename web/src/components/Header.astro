@@ -1,4 +1,5 @@
 ---
+import NavGroup from "./NavGroup.astro";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 import {
@@ -7,8 +8,6 @@ import {
   platformLinks,
   siteTabs,
   SUBMIT_LINK,
-  navItemActive,
-  navItemLinks,
   type SectionId,
 } from "@watermark/core/nav";
 import { getHypotheses } from "@watermark/core/bundle";
@@ -56,7 +55,6 @@ const platformActive = platformList.some((p) => p.section === active);
 // a built site (or the global-default) gets the real bundle-backed tabs. The desktop left tabs use
 // it on a site page (network tabs off-network); the mobile sheet's "This site" group always does.
 const siteTabsList = current && !here ? comingSoonSiteTabs(current) : siteTabs();
-const leftTabs = current ? siteTabsList : networkTabsList;
 const networkHome = "/";
 
 // The site chip = the breadcrumb + the switcher trigger. Off the network → "All sites".
@@ -107,166 +105,14 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
   </details>
   {herePhase && <span class:list={["phase-pill", herePhase.cls]} title={`Site build phase: ${herePhase.label}`}>{herePhase.label}</span>}
 
-  <!-- Left tabs — swap by tier (site vs network). About is a no-JS dropdown. -->
-  <nav class="sections" id="bosc-sections" aria-label={tier === "site" ? "This site" : "Network"}>
-    {
-      leftTabs.map((item) => {
-        const isActive = navItemActive(item, active);
-        if (item.kind === "mega") {
-          const m = item.mega;
-          return (
-            <details class:list={["nav-dd", "nav-mega", { active: isActive }]}>
-              <summary class="section-tab nav-dd-summary" aria-current={isActive ? "page" : undefined}>
-                <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
-                {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
-                <span class="nav-dd-caret" aria-hidden="true">▾</span>
-              </summary>
-              <div class="nav-mega-menu">
-                <div class="nav-mega-tiles">
-                  {m.tiles.map((t) => (
-                    <a class="nav-mega-tile" href={withBase(t.href)}>
-                      <span class="nav-mega-tile-label">{t.label}</span>
-                      <span class="nav-mega-tile-blurb">{t.blurb}</span>
-                    </a>
-                  ))}
-                </div>
-                <div class="nav-mega-cols">
-                  <div class="nav-mega-spine">
-                    <a class:list={["nav-mega-spine-head", { "is-locked": m.spine.locked }]} href={withBase(m.spine.href)}>
-                      <span class="nav-mega-spine-title">{m.spine.title}</span>
-                      {m.spine.locked ? (
-                        <Icon name="locked" size={12} class="nav-mega-lock" />
-                      ) : (
-                        <span class="nav-mega-spine-count">{m.spine.count}</span>
-                      )}
-                    </a>
-                    <p class="nav-mega-spine-blurb">{m.spine.blurb}</p>
-                    {m.spine.items.map((it) => (
-                      <a class="nav-mega-link" href={withBase(it.href)}>
-                        <span class="nav-mega-num">{it.num}</span>
-                        <span class="nav-mega-link-main">
-                          <span class="nav-mega-link-label">{it.label}</span>
-                          {it.blurb && <span class="nav-mega-link-blurb">{it.blurb}</span>}
-                        </span>
-                      </a>
-                    ))}
-                    <a class="nav-mega-toc" href={withBase(m.spine.tocHref)}>Open the table of contents →</a>
-                  </div>
-                </div>
-              </div>
-            </details>
-          );
-        }
-        if (item.kind === "dropdown") {
-          return (
-            <details class:list={["nav-dd", { active: isActive }]}>
-              <summary class="section-tab nav-dd-summary" aria-current={isActive ? "page" : undefined}>
-                <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
-                {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
-                <span class="nav-dd-caret" aria-hidden="true">▾</span>
-              </summary>
-              <div class="nav-dd-menu">
-                {item.children.map((child) =>
-                  "divider" in child ? (
-                    <hr class="nav-dd-hr" />
-                  ) : (
-                    <a class="nav-dd-item" href={withBase(child.href)}>
-                      <span class="nav-dd-item-label">{child.label}</span>
-                      {child.blurb && <span class="nav-dd-item-blurb">{child.blurb}</span>}
-                    </a>
-                  ),
-                )}
-              </div>
-            </details>
-          );
-        }
-        if (item.locked) {
-          // A coming-soon site's not-yet-built section (#793): a non-navigable marker, not a link
-          // (the page doesn't exist) — the watch page itself lists what will land there.
-          return (
-            <span class="section-tab is-locked" aria-disabled="true" title={`${item.label} — coming soon`}>
-              <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
-              {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
-              <Icon name="locked" size={11} class="section-tab-lock" />
-            </span>
-          );
-        }
-        return (
-          <a
-            class:list={["section-tab", { active: isActive }]}
-            href={withBase(item.href)}
-            aria-current={isActive ? "page" : undefined}
-          >
-            <span class:list={["tab-label", { "has-short": item.shortLabel }]}>{item.label}</span>
-            {item.shortLabel && <span class="tab-label-short">{item.shortLabel}</span>}
-          </a>
-        );
-      })
-    }
-  </nav>
-
-  <!-- Mobile sheet (#400): This site / Network / Platform, toggled by the burger checkbox. -->
-  <nav class="nav-sheet" id="bosc-nav-sheet" aria-label="Site menu">
-    <div class="sheet-group">
-      <div class="sheet-grouphead">This site · {(current ?? activeSite()).place}</div>
-      {
-        siteTabsList.map((item) =>
-          item.kind === "link" ? (
-            <a
-              class:list={["sheet-link", { active: navItemActive(item, active) }]}
-              href={withBase(item.href)}
-              aria-current={navItemActive(item, active) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ) : item.kind === "mega" ? (
-            navItemLinks(item).map((l) => (
-              <a class="sheet-link" href={withBase(l.href)}>
-                {l.label}
-              </a>
-            ))
-          ) : (
-            <>
-              <div class="sheet-sublabel">{item.label}</div>
-              {item.children.map((child) =>
-                "divider" in child ? null : (
-                  <a class="sheet-link sheet-link--sub" href={withBase(child.href)}>
-                    {child.label}
-                  </a>
-                ),
-              )}
-            </>
-          ),
-        )
-      }
-    </div>
-    <div class="sheet-group">
-      <div class="sheet-grouphead">Network</div>
-      {
-        networkTabsList.map((item) =>
-          item.kind === "link" ? (
-            <a
-              class:list={["sheet-link", { active: navItemActive(item, active) }]}
-              href={withBase(item.href)}
-              aria-current={navItemActive(item, active) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          ) : item.kind === "dropdown" ? (
-            <>
-              <div class="sheet-sublabel">{item.label}</div>
-              {item.children.map((child) =>
-                "divider" in child ? null : (
-                  <a class="sheet-link sheet-link--sub" href={withBase(child.href)}>
-                    {child.label}
-                  </a>
-                ),
-              )}
-            </>
-          ) : null,
-        )
-      }
-    </div>
+  {/* The same landmark is the desktop tab bar and the mobile sheet. DOM order is
+      also keyboard order, including when the network group is the desktop tier. */}
+  <nav class="sections" id="bosc-sections" aria-labelledby="sections-name">
+    <span id="sections-name">
+      <span>{current ? "This site" : "Network"}</span><span>Site menu</span>
+    </span>
+    <NavGroup items={siteTabsList} active={active} primary={!!current} title={`This site · ${(current ?? activeSite()).place}`} />
+    <NavGroup items={networkTabsList} active={active} primary={!current} title="Network" />
     <div class="sheet-group">
       <div class="sheet-grouphead">Platform</div>
       <div class="sheet-platform">
