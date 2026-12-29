@@ -205,13 +205,15 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   #     edoc-3824264.pdf p. 60 prints a mobile number. No home address and no resident comment.
   #   · edoc-3824264.pdf p. 62 gives the inventory number of one archaeological site on the six-acre
   #     station parcel, found not eligible for the National Register. The extraction omits the number.
-  # ⚠️ NO `review:` LINE: this was an agent's screen. Add one, or a `withhold:`, on review.
+  # The operator approved all 13 for publication on 2026-12-28, edoc-3824264.pdf included, with both
+  # findings in view. Ohio EPA serves these exact files on its own portal.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-23, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/water, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/vap, basis: public-epa-agency-records }
+  # review: { by: goedelsoup, date: 2026-12-28, result: publish, scope: oepa/portsmouth AEP Althea and Sweetgum files (13), basis: public-epa-agency-records }
   - oepa
   # The whole Findlay collection — 171 files (#1265): the Hancock County Commissioners' and
   # Allen Township trustees' meeting minutes, the township zoning book + map, the WARN
