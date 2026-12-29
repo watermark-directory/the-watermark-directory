@@ -158,6 +158,82 @@ receipt marks. The effective date depends on agency receipt and remains unresolv
   result on 3884586 p. 938 is greater than 5.0 TUc. The numeric ND limits
   appear later and cannot be used to classify these older tests.
 
-[open] The engineering appendices, raw bioassay worksheets and underlying
-monthly discharge reports have not been fully reconciled. The December 2016
-value cited in 3485470 p. 99 is outside the recovered series.
+### Engineering appendices and laboratory records
+
+[verified] The [engineering tables](../../extracted/oepa/lima/2PE00000.engineering.yaml)
+separate simulated overflows, estimated costs, stress tests and tower measurements.
+All four storm volumes and both sets of four costs sum to the printed totals
+in 3894274 pp. 184 and 243–244. The 100-year scenario has 12.44 million gallons
+of modeled overflow, $31.362 million in project costs and $34.581 million in
+present worth including operation and maintenance. Page 246 illustrates a
+potential schedule. It supplies no evidence of actual completion.
+
+[verified] The five stress tests in 3911111 pp. 95–126 also appear in 3863649.
+The separate pilot study in 3911111 pp. 64–68 includes wet and dry days.
+Table 2 reports monthly averages of grab samples, generally collected three
+times a week. The concentrations below are in mg/L. The last month covers
+only two weeks. Negative solids removal in July 2007 is printed in the table.
+
+| Month | Tower CBOD₅ in | Out | Removal % | Tower TSS in | Out | Removal % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2007-06 | 65.2 | 9.8 | 85 | 43 | 17 | 60 |
+| 2007-07 | 63 | 12 | 81 | 17 | 20 | -18 |
+| 2007-08 | 22 | 5.1 | 77 | 43 | 7.4 | 83 |
+| 2007-09 | 27.3 | 9.2 | 66 | 22.6 | 9.4 | 58 |
+| 2007-10 | 33 | 10.5 | 68 | 20 | 9.5 | 53 |
+| 2007-11 | 12.23 | 0.75 | 94 | 14.7 | 7 | 52 |
+| 2007-12 | 4.5 | 2.6 | 42 | 6.8 | 1.5 | 78 |
+| 2008-01 | 9.9 | 7.7 | 22 | 30 | 17 | 43 |
+| 2008-02 | 10.6 | 9.7 | 8 | 36.7 | 15.2 | 59 |
+| 2008-03 | 16.3 | 7.5 | 54 | 56.6 | 25 | 56 |
+| 2008-04 | 11 | 4.3 | 61 | 17.9 | 4.9 | 73 |
+| 2008-05 | 26.1 | 5.4 | 79 | 59.5 | 13.3 | 78 |
+| 2008-06 | 15.3 | 4.4 | 71 | 24.1 | 16.3 | 32 |
+| 2008-07 | 48.1 | 8.1 | 83 | 22 | 12.8 | 42 |
+
+[verified] The later tower report (1678056) has 193 calibration rows on
+pp. 16–20 and 343 influent and 343 effluent grabs on pp. 36–50.
+The rolling maxima on p. 34 agree with the concentrations on p. 11.
+[open] The percentage calculations differ. For example, the seven-day
+TSS maximum of 21.18 mg/L is about 67% below 65 mg/L. Page 11 prints
+a variance of −53%. Keep the reported concentrations for comparison.
+
+[verified] The [replicate tables](../../extracted/oepa/lima/2PE00000.worksheets.yaml)
+link to all 28 lab IDs. The growth and reproduction matrices contain 2,340
+numeric observations and six blanks. The December 2008 laboratory control
+is separate. Preserve the conflicting species headings in 3884587 pp. 79 and
+128 when reviewing those reproduction values.
+
+### Monthly reporting and conflicting references
+
+The [comparison by permit and reporting month](../../extracted/oepa/lima/2PE00000.reconciliation.yaml)
+cites the [EPA ECHO snapshot](../../reference/echo/lima/README.md) by digest
+and line. The 58,778 rows include 217 month ends from October 2008 through
+October 2026. Separate statistics can refer to the same event.
+
+- [inference] Use LD for the December 2012 test. MD took effect January 1,
+  2013 (3485470 p. 338). Line 15992 reports 5.4 TUc against 1.7 at 604.
+  Use item 1.b for the MD replacement schedule as explained above.
+- [verified] Lines 36067–36068 corroborate the 1.1 TUc result in
+  3485470 p. 99 for December 2016. The underlying worksheet is still missing.
+  December 2013 and June 2014 lab results have no numeric counterpart in
+  the corresponding ECHO series. Retain the B codes.
+- [inference] Use 001 for ND chromium and Ceriodaphnia reporting from
+  August 2018. ECHO first shows numeric limits in August 2021 and August
+  2022 respectively. This resolves the reporting choice while leaving
+  the month 36 versus 37 language open.
+- [verified] The OD cover and [PD modification](../../extracted/oepa/lima/edoc-2479810.modification.yaml)
+  establish July 1 and August 1, 2023 effective dates. Neither the MD
+  reference in 2437899 p. 1 nor the OD citation in the 2025 industrial
+  limits approval (4175534 p. 46) changes that sequence.
+- [verified] The annual grids in 1677636 pp. 4–12 contain 145 dated
+  station occurrences across 19 listed stations. The second-half satellite
+  total of seven in 1678077 p. 4 is reproducible. [open] Eleven station-months
+  differ from the ECHO 74062 monthly series. Six have dated occurrences
+  against C. The comparison retains both versions.
+
+[open] The chart export does not supply signed monthly forms. The extractions
+cover response matrices, selected engineering tables and monthly tower
+comparisons. Daily bench chemistry, the full daily plant log, drawings and
+calibration plots remain in the source packages. The September 2019 tower
+TSS digit on 1678056 p. 27 needs a clearer copy.

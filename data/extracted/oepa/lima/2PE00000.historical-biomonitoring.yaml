@@ -44,7 +44,10 @@ parallel_files: >-
   Document 2001280 is an image-only compilation. Its March 2014 report has a matching
   letter on p. 60 but no matching pair of forms immediately following it. Use 3884587
   pp. 563–564 for that pair. The December 2012 copies use different permit suffixes
-  on their letters. Match the report by lab number and date, without assigning a suffix.
+  on their letters. Match the report by lab number and date, retaining both cover references. See the reporting decision below.
+related:
+  replicates: data/extracted/oepa/lima/2PE00000.worksheets.yaml
+  reporting_periods_and_suffixes: data/extracted/oepa/lima/2PE00000.reconciliation.yaml
 agency_context:
   - docid: '3863649'
     page: 385

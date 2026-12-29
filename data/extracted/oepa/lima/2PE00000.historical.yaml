@@ -9,6 +9,8 @@ meta:
     vault record below. Dates refer to the instruments or reports, not portal indexing.
   scope: Selected historical decisions, schedules and reported conditions. No independent compliance determination.
     Cross-references to the same instrument or test are not additional events.
+  permit_and_dmr_comparison: data/extracted/oepa/lima/2PE00000.reconciliation.yaml
+  engineering_tables: data/extracted/oepa/lima/2PE00000.engineering.yaml
 sources:
   '1288856':
     file: data/documents/oepa/lima/edoc-1288856.pdf

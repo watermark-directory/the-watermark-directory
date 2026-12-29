@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T09:01:23.808728+00:00'
+reconciled_at: '2026-12-29T09:19:43.951182+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1561,6 +1561,17 @@ entries:
     stale: false
     standing: current
     site_scope: basin:hocking
+  echo-lima-dmr:
+    exists: true
+    sha256: 229247be38469f74b65fd6745dc40e4889a7c260ee4667101b07a109a73ee778
+    size_bytes: 9946814
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:lima
   echo-little-miami-wwtp:
     exists: true
     sha256: 5d8672af4a5b8927363440204a4c6d2f31f4f5b532f41c55ce1c105a0c2c5dac
@@ -4940,10 +4951,10 @@ entries:
     site_scope: site:lima
   oepa-lima-compliance:
     exists: true
-    sha256: a42235a67dedcc8b723a8c0c22b6b777b4156cad7ef1fc1e89b3f920c65b8b7f
-    size_bytes: 132795
+    sha256: 354167c704e8f8a2e753a80a1ea9175ca304cc873034812d90c574bd9238f53f
+    size_bytes: 228407
     lfs_materialized: true
-    file_count: 8
+    file_count: 11
     missing: []
     asof: null
     stale: false
