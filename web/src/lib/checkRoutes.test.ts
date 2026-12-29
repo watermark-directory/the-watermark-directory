@@ -188,7 +188,7 @@ describe("check-routes guard 7 — shared site switcher", () => {
   const row = (slug: string) =>
     `<a class="switcher-row" data-site="${slug}" href="/network/${slug}">Site</a>`;
   const pages = {
-    network: chip + '<a class="nx-row" id="first" href="/network/first">First</a>',
+    network: `${chip}<a class="nx-row" id="first" href="/network/first">First</a>`,
     "network/first": chip,
   };
   const asset = (rows: string) =>
