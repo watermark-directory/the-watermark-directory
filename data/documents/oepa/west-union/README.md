@@ -102,13 +102,13 @@ EPA's incomplete letter (`edoc-4332211`). The completeness letter (`edoc-4413867
 
 The other 69 downloaded documents are not shelved. They are the application's figures, field forms
 and agency letters filed as separate uploads, and 21 of them are byte-identical copies from the
-November resubmission. The 41 pre-filing documents were not downloaded.
+November resubmission. The 41 pre-filing documents were downloaded and checked, and are
+not shelved: 39 are byte-identical to application documents, and the other two are the 2026-09-08
+form (`edoc-4258262`) and a page of stream use designations (`edoc-4258263`).
 
-**Three uploads were not among the application documents.** The resubmitted form lists
+**Three uploads are missing from the portal.** The resubmitted form lists
 Amazon's response to the incomplete letter, a Dieckbrader reservation letter and a signed credit reservation agreement. None
-was among the 75 application documents served on 2026-12-28. The portal dates the 41 unopened
-pre-filing documents to 2026-09-08, too early for the response or the signed agreement, but the
-reservation letter could be among them. The package holds only an unsigned copy of the
+was among the 116 documents served on 2026-12-28. The package holds only an unsigned copy of the
 agreement (PDF p. 758).
 
 `edoc-4289717` is withheld from the public site pending review.
