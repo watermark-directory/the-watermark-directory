@@ -390,7 +390,7 @@ export function retrieve(units: AskUnit[], query: string, k = 6): Hit[] {
 // --- Hybrid retrieval: vector search + Reciprocal Rank Fusion (#329) ---------------
 
 /** Cosine similarity between two vectors; returns 0 when lengths differ or either is the zero vector. */
-export function cosineScore(a: number[], b: number[]): number {
+export function cosineScore(a: number[], b: number[] | Float32Array): number {
   if (a.length !== b.length) return 0;
   let dot = 0;
   let na = 0;
@@ -407,7 +407,7 @@ export function cosineScore(a: number[], b: number[]): number {
 /** An id + precomputed embedding vector from the ask-embeddings index (#329). */
 export interface EmbeddingEntry {
   id: string;
-  embedding: number[];
+  embedding: number[] | Float32Array;
 }
 
 /**

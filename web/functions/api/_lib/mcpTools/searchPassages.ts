@@ -26,7 +26,7 @@ import {
   resolveKnobs,
   truncateToTokens,
 } from "../mcpGovern";
-import { type PassageRow, loadPassages } from "../passagesLoad";
+import { type PassageRow, loadPassages, loadPassageVectors } from "../passagesLoad";
 import {
   checkScopeSize,
   PassageInputError,
@@ -179,8 +179,9 @@ async function rankPassages(
   for (const row of rows) {
     if (!docFilter || docFilter.has(row.document_id)) byId.set(row.id, row);
   }
-  const embeddingsUrl = new URL("/feeds/passage-embeddings.json", requestUrl).toString();
-  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, embeddingsUrl);
+  const pool = await hybridSearch(prepared, query, prepared.n, env, requestUrl, () =>
+    loadPassageVectors(requestUrl),
+  );
   return { pool, byId, rowsFor: async () => byId };
 }
 

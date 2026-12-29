@@ -55,12 +55,19 @@ The issue posed a fork: **export a passage feed into the bundle**, or **expose t
   feed small — the agent-side full-corpus index would have leaked non-published pages **and**
   blown the size budget.
 
-### Size (why the allowlist scope fits)
+### Pages asset sizes (#2572)
 
-The full corpus is ~11,600 PDF pages (~80 MB of embeddings as JSON) — over Cloudflare's 25 MB
-per-file limit. The **published** set is the whole OEPA collection + the PRR bundle + a permit:
-~2,500 pages across every site → `passages.ndjson` ≈ 6 MB text (committed, ~1.5 MB packed);
-`passage-embeddings.ndjson` ≈ 7 MB. Both far under the limit; no sharding needed.
+With 10,365 published passages, the static text index was 18.10 MiB. Serializing the
+384-dimensional MiniLM vectors as JSON took 80.09 MiB, above the 25 MiB per-file cap.
+The exporter still writes NDJSON. Astro packs the same IDs and float32 values into
+`/feeds/passage-embeddings.f32` (15.52 MiB). The first four bytes give the little-endian
+byte length of a UTF-8 JSON array of IDs. Zero padding aligns the following little-endian
+float32 rows to four bytes. Each ID maps to a row, even when the vector feed is partial.
+
+The Worker reads one buffer and scores views into it. No new storage binding is required.
+Offline builds encode an empty ID list. The encoder rejects oversized output at build
+time. Monitor both the text and vector assets as the published corpus grows. Verify
+a full export with embeddings because offline checks exercise only the empty vector file.
 
 ## 4. LFS independence — the committed artifact
 
@@ -110,8 +117,7 @@ The limit is 160 entries before deduplication. Larger lists return JSON-RPC
 
 `search_passages({ query, document_ids?, …governance knobs })` (`searchPassages.ts`) loads the
 `passages` feed, optionally filters to `document_ids`, ranks the pool with the shared hybrid
-kernel (BM25 + `passage-embeddings` vector RRF, via a `hybridSearch` that now takes an
-`embeddingsUrl` override pointing at `/feeds/passage-embeddings.json`), and returns page-cited
+kernel (BM25 + vector RRF via the `loadPassageVectors` loader), and returns page-cited
 hits `{ id, document_id, collection, title, page, section, text, score, citation }` inside the
 governed envelope. An over-cap excerpt is trimmed to the room left after its citation — the page
 cite is never dropped. Degrades to BM25-only when Workers AI or the embeddings feed is absent.
