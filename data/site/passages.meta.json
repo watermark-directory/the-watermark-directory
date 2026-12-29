@@ -265,7 +265,6 @@
     "oepa/chillicothe/edoc-4238880.pdf",
     "oepa/chillicothe/edoc-4238881.pdf",
     "oepa/chillicothe/edoc-4238883.pdf",
-    "oepa/chillicothe/edoc-4238884.pdf",
     "oepa/chillicothe/edoc-4246443.pdf",
     "oepa/chillicothe/edoc-4260036.pdf",
     "oepa/chillicothe/edoc-4304747.pdf",
@@ -799,6 +798,6 @@
     "west-union/recorder-redacted/2026-2657.redacted.pdf",
     "west-union/recorder-redacted/2026-4269.redacted.pdf"
   ],
-  "documents_with_passages": 638,
-  "passage_count": 14739
+  "documents_with_passages": 637,
+  "passage_count": 14646
 }

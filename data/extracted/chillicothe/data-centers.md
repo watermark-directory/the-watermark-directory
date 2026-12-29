@@ -305,7 +305,7 @@ All `[reference]`: press reports of company statements. None is in a filing.
 
 1. **What Ohio EPA does with the renewal** of permit 0IA00002: any draft permit, fact sheet or
    antidegradation review as they post, and the company's answer to the September notice of
-   violation. The 21 post-transfer documents are held. The 106 other rows the portal lists under
+   violation. The 21 documents cited here are held. The 106 other rows the portal lists under
    Pixelle for Ross County (71 NPDES, 35 air) are not.
 2. **The current NPDES permit and its fact sheet**, for the permitted flow and limits the 27.5 MGD
    would be measured against.

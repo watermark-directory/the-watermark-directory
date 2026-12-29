@@ -110,6 +110,7 @@ pages_read:
 image_pages_read:
 - 0
 - 1
+- 25
 - 31
 - 32
 - 33
@@ -238,7 +239,9 @@ action:
     225 at 007; outfall 009 had no flow. [verified] Appendix A lists 44 spill entries
     from 2006-02-28 to 2018-03-18, one struck through (p. 37).'
 method: 'Scanned PDF with an OCR text layer, read by a delegated session of the same
-  model. Pages 2-30, 36, 38 and 40 were read from the text layer only. The pages in
-  image_pages_read were rendered: pages 0-1 at 60 DPI, the three maps (32-34) whole
-  at 50 DPI and in crops at 110-400 DPI, and the rest at 110 DPI. Figures quoted in
-  the note come from the images.'
+  model. Pages 2-24, 26-30, 36, 38 and 40 were read from the text layer only. The
+  pages in image_pages_read were rendered: pages 0-1 at 60 DPI, the three maps (32-34)
+  whole at 50 DPI and in crops at 110-400 DPI, page 25 at 150 DPI by the recording
+  session, and the rest at 110 DPI. Every quantity and date in the note was read from
+  an image. The statements cited to pages 5, 7, 17 and 19 are wording, read from the
+  text layer.'
