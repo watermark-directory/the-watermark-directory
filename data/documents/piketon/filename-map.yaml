@@ -1,0 +1,125 @@
+meta:
+  subject: >
+    Custody record for the seven documents added to the piketon shelf on 2026-12-29: two
+    Department of Energy categorical exclusion determinations, the Department's fact sheet, two
+    FAST-41 documents from the Permitting Council, and the two files Pike County posts on its
+    PORTS page. It does not cover the earlier documents on this shelf (the groundwater reports,
+    well logs and the annual site environmental report), which predate this map.
+  policy: non-destructive — originals keep as-received names
+  note: >-
+    Per the chain-of-custody rule the files keep the names their servers gave them. Two files had
+    no name to keep: Pike County serves them from extensionless paths with no Content-Disposition
+    header. They are stored as the last path segment plus the extension of the bytes received
+    (`project-overview.pdf`, `overview.png`). Those two extensions are this corpus's addition and
+    are recorded as such below.
+  retrieved: '2026-12-29'
+  gap: >-
+    Not held: the lease the two determinations describe; the Corps of Engineers public notices
+    for LRH-2026-00354-SCR and LRH-2026-00976-SCR; the county term sheet and any abatement
+    resolution; the recorder's instruments. See
+    data/research/piketon-instruments-2026-12-29/manifest.yaml for what was tried.
+
+documents:
+  - filename: doe/nepa/CX-270875.pdf
+    canonical: doe-pppo-cx-270875-lease-of-real-property-batch-1-2025-11-17.pdf
+    type: nepa-categorical-exclusion-determination
+    date: '2025-11-17'
+    date_note: digital signature of the NEPA Compliance Officer, read from the text layer
+    content_verified: text-layer   # the form's entries are fillable-field values; a flat render shows the form blank
+    source_url: https://www.energy.gov/sites/default/files/2025-11/CX-270875.pdf
+    route: plain HTTP GET
+    sha256: 7a6db93b9051295d5c43139c690ed38daa48fc89445ab0c6a7c4e8c0616d39a2
+    bytes: 594385
+    pages: 1
+    extraction: extracted/piketon/doe/nepa/CX-270875.epa.yaml
+
+  - filename: doe/nepa/CX-270956.pdf
+    canonical: doe-pppo-cx-270956-environmental-site-assessment-batch-1-leased-property-2026-04-29.pdf
+    type: nepa-categorical-exclusion-determination
+    date: '2026-04-29'
+    date_note: digital signature of the NEPA Compliance Officer, read from the text layer
+    content_verified: text-layer   # the form's entries are fillable-field values; a flat render shows the form blank
+    source_url: https://www.energy.gov/sites/default/files/2026-04/CX-270956.pdf
+    route: plain HTTP GET
+    sha256: 45ef813e14947415a7e535ad4c00e97ab2c4babb2e4c02383d51205e57128cd2
+    bytes: 579321
+    pages: 1
+    extraction: extracted/piketon/doe/nepa/CX-270956.epa.yaml
+
+  - filename: doe/FACT_SHEET_Portsmouth_AI.pdf
+    canonical: doe-fact-sheet-portsmouth-ai-2026-03.pdf
+    type: agency-fact-sheet
+    date: '2026-03-20'
+    date_note: >-
+      The fact sheet prints no date. This is the PDF's creation timestamp. The text says "In March
+      2026".
+    content_verified: text-layer
+    source_url: https://www.energy.gov/sites/default/files/2026-03/FACT_SHEET_Portsmouth_AI.pdf
+    route: plain HTTP GET
+    sha256: fafb32c2095c097f228059a927001d58a908913811d3aff629f17d4cc38e6f46
+    bytes: 250642
+    pages: 2
+    extraction: null   # a press document; cited in the register as [reference]
+
+  - filename: fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.pdf
+    canonical: fast41-initiation-notice-portsmouth-data-center-sb-energy-2026-06.pdf
+    type: fast41-initiation-notice
+    date: null
+    date_note: >-
+      The notice prints no date. The server's Last-Modified header is 2026-06-18, the Permitting
+      Council's agency-postings page dates the Corps posting 2026-06-18, and the dashboard gives
+      the project's posting date as 2026-06-11.
+    content_verified: text-layer   # pp. 1-2 also checked as page images
+    source_url: https://www.permits.performance.gov/sites/permits.dot.gov/files/FAST-41%20Initiation%20Notice_Portsmouth%20Data%20Center_0.pdf
+    route: >-
+      Browser only. The host answers 403 to a plain HTTP client on every path. The file was
+      fetched in a browser session and its sha256 computed in the page before it was written to
+      disk; the two hashes match.
+    sha256: 151a200cbd2f01e0ffbe4bc3d5828d02843deb57d4215a74c610d2f52e78b14c
+    bytes: 71425
+    pages: 3
+    extraction: extracted/piketon/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.epa.yaml
+
+  - filename: fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.pdf
+    canonical: fast41-executive-director-determination-ports-technology-campus-2026-09-28.pdf
+    type: fast41-executive-director-determination
+    date: '2026-09-28'
+    date_note: heading date; the digital signature is dated 2026-09-29
+    content_verified: text-layer   # p. 2 also checked as a page image
+    source_url: https://www.permits.performance.gov/sites/permits.dot.gov/files/2026-09/PORTS%20Technology%20Campus%20Executive%20Director%20Determination%209-28-2026.pdf
+    route: >-
+      Browser only, as the initiation notice. The in-page and on-disk sha256 match.
+    sha256: 8b35ea902ffb86f580cbb2840d33705ee82ee13fd31c8029ab5c802edca294b6
+    bytes: 252885
+    pages: 3
+    extraction: extracted/piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.epa.yaml
+
+  - filename: county/project-overview.pdf
+    as_received_name: project-overview   # the URL's last segment; the server sent no filename
+    canonical: pike-county-commissioners-ports-pike-technology-campus-fact-sheet-2026-11-18.pdf
+    type: county-fact-sheet
+    date: '2026-11-18'
+    date_note: >-
+      The fact sheet prints no date. This is the PDF's creation timestamp (LibreOffice). The PDF's
+      own title is "PORTS-Pike Technology Campus — Fact Sheet".
+    content_verified: text-layer   # p. 2 also checked as a page image
+    source_url: https://www.pikecountyohcommissioners.gov/ports/file/project-overview
+    route: plain HTTP GET
+    sha256: 2614bb5501c384f75c51bc0cb837983ed0227c0cfee33886a795ea032fd8102c
+    bytes: 155774
+    pages: 3
+    extraction: null   # a county information sheet; cited in the register as [reference]
+
+  - filename: county/overview.png
+    as_received_name: overview   # the URL's last segment; the server sent no filename
+    canonical: pike-county-commissioners-ports-campus-overview-map.png
+    type: campus-overview-map
+    date: null
+    date_note: the image carries no date
+    content_verified: image   # 1421 x 1107 pixels
+    source_url: https://www.pikecountyohcommissioners.gov/ports/file/overview
+    route: plain HTTP GET
+    sha256: bbe2fd020988dd8100cbc5000e55d502aa2c348d28d2a26d4bd6c363d81edea0
+    bytes: 2588682
+    pages: 1
+    extraction: null   # not read for content; it is the map the county's page displays

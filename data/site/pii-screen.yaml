@@ -19557,6 +19557,319 @@ documents:
   oepa/piketon/0PB00031.pdf:
     sha256: 072560273969e9756c1103e23ad784be44fe04ed8071370d028ab9ad169b6682
     result: baseline
+  oepa/piketon/edoc-4132720.pdf:
+    sha256: 24f39eb5e1098be9477ee39496f66c38665431c157d1ae8467c245f36bffbaf9
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4132721.pdf:
+    sha256: 829662a1060457ec8adc3ed810188d950bd18f8170982b358c17f924fd08a295
+    result: clean
+    method: pdf-text
+    pages: 59
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4132722.pdf:
+    sha256: fa28f574940ac6678ae46d638f03e77c855ec5fd342b82f2c1bd4ad40325d0d5
+    result: clean
+    method: pdf-text
+    pages: 4
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4132723.pdf:
+    sha256: 1b306c55d5de92183bd6abb71ab0dfd2c6636e5b1658068a66cdc919ea54cd05
+    result: clean
+    method: pdf-text
+    pages: 28
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4132724.pdf:
+    sha256: d0e4579a97820a191d8edab26c065fd12e617dd90a7e0d576d929d1003f62029
+    result: clean
+    method: pdf-text
+    pages: 4
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4132725.pdf:
+    sha256: 3d79f4ba9b0ac8c739544b05fa9241bb6704d1b179a8c89c1986590a70f09609
+    result: clean
+    method: pdf-text+ocr
+    pages: 4
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4215863.pdf:
+    sha256: 310521a730b6f2dd38eec26a2f9fccfd98014eb86a0afba699d684f74b22e64f
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274718.pdf:
+    sha256: 816bfb1d0ac57322820ace09b1166d6c7efe474fae28185e886feae88b07b0f8
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274719.pdf:
+    sha256: d9d8b215b5f437fbc01127bb9d9ee2b4110de97b49b6881340f025bd05a2340c
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274720.pdf:
+    sha256: b603d7438b090300117ad7bc6af08dec1ddfcd1edf250ff8f0d591fac4306df6
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274721.pdf:
+    sha256: a7d0825b4610a4eb4dc9535159b1a2e49f101d3359e616986e2f0e284f445f9f
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274722.pdf:
+    sha256: 81d88de76ebe19b5e42196592086351e8314c1bd752bf5128564f659544effb5
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274730.pdf:
+    sha256: 1dbfdabe39f4efdf9f90c7b86241380e2a9cff52e032df723e3d597cd10bad1e
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274731.pdf:
+    sha256: a3a8c68b17360aa515c4d10ec82715eb84052c520e5b9156a9df4c9c75e9bd1b
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274732.pdf:
+    sha256: ec82d31f64c8ec427f5f9fb7844ab3bc02edbb3edec0aced69c8e93ca726b660
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274733.pdf:
+    sha256: 3cac277c7a569fcf3b720ef2c7289078f782583af4d81d4342a307071e84a2f8
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274734.pdf:
+    sha256: 1ab8cc239e2e3f61455f3100e33e11cc02dd22312ff512cbae2e8b4e003b6772
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274735.pdf:
+    sha256: c71636db62027f43545fe36ba18446dcf48cb251d881545d4c42806a329bb9df
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4274736.pdf:
+    sha256: 5c5cfd5ee25c4658da29bc29ff007497c26cd3d6271f080d06fc2d42a8a5eab6
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4279568.pdf:
+    sha256: 392847ead08bc1c8f3e186d38e5aadfbb8f93082b4a340f95caf5edcc5dfb7a5
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4283029.pdf:
+    sha256: bcb105ffd4f69adc10dd4f18aafe272e5eb3bbd67afa6440c65bcd168efc7d77
+    result: clean
+    method: pdf-text
+    pages: 7
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4285179.pdf:
+    sha256: 4d2616371d305a763093847bbaa9bd319fb7d5706a1bead929a83fe95f25ce44
+    result: clean
+    method: pdf-text
+    pages: 24
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4285180.pdf:
+    sha256: 747ca433ae51b55bb856bb2e397eb1bab152198ad1c742594071f987bb046bd8
+    result: clean
+    method: pdf-text
+    pages: 8
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4285181.pdf:
+    sha256: 96b86d34d7ed1eab9f84408fad25293d9b118a3657ab0018dd40fae6db01750c
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4286265.pdf:
+    sha256: a36a92a93ad23ca917ebca3579025c9ea376522feed31274d5bb0d046f852bf9
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4287524.pdf:
+    sha256: 97a658d0d0359aa8a0304facfa7216f5b46d7fa415696042a1c15fc3607a4e32
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4287525.pdf:
+    sha256: 00696d01f419fabce6e54c0162b23ce97da60e6c9d39325ecf0edefc249b7477
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4287526.pdf:
+    sha256: d5943c87ca645460a1e09638ff1ea190ce27f57d785430345299d5f776a9b6fb
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4287529.pdf:
+    sha256: cc863045721243717360c91229522889c2ccb84a1911786f367a86b7407d2d34
+    result: clean
+    method: pdf-text+ocr
+    pages: 156
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4297633.pdf:
+    sha256: c224520ba306c45c5bbe1c3205632777c25330abd4da7f141cd0bb950dc3d1d3
+    result: clean
+    method: pdf-text+ocr
+    pages: 5
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4360142.pdf:
+    sha256: f68fd65d381c7b559ab4237a1b43d2085e6f26a7a56ed7c0ee224d4f4986c2f8
+    result: clean
+    method: pdf-text+ocr
+    pages: 4
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4363923.pdf:
+    sha256: bf0c50c594323fa6f285a454c9593c4fa1a191204d6903c9905b740990b49c76
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4363933.pdf:
+    sha256: 6f94e493d5793928ca0dd2538cc164dd3d3ae4329b29aeacb29d3ac028e7f3c1
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4368521.pdf:
+    sha256: 22c2c3500b05b3780f04efc980f6a686330586a29e7bb605b5d48daf66c2a83a
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4368522.pdf:
+    sha256: ea20c7124f8f73500795a893e1a11e0d92fbef8985cb97703744cf0e2bd06463
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4372815.pdf:
+    sha256: c4d33293de611bb49bb72789032403876d7ead561b43a025e5ae86b2ecfa390f
+    result: clean
+    method: pdf-text
+    pages: 18
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4372819.pdf:
+    sha256: ed416a3e17c9c850968f1ca26ed2f9ea21ebf8bc3283f9abd0fdf7f6bd058b8c
+    result: clean
+    method: pdf-text
+    pages: 59
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4410943.pdf:
+    sha256: 0991b3d2df3eacdd2a0c6d989515b5878da16238ba29ef886e7a7a8dd0f7af23
+    result: clean
+    method: pdf-text
+    pages: 17
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4421665.pdf:
+    sha256: 71835eccb52d87e1df81177c4e9ca8dc2338d5e5e919763a9af01aade0fb2b13
+    result: clean
+    method: pdf-text
+    pages: 4
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4424102.pdf:
+    sha256: d7f3bea00db5934fb8d1dd6aa1cec5150852b18df0974c5872d063b9b222efa5
+    result: clean
+    method: pdf-text
+    pages: 5
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/piketon/edoc-4449411.pdf:
+    sha256: d13ad59a32b37c05dd65d78a24fc0a052d23a3e53c1ceb0762efc82ffa278cf8
+    result: pii
+    method: pdf-text
+    pages: 6
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  oepa/piketon/edoc-4450469.pdf:
+    sha256: afc6c9f14cf94da3b148f4180c3e97b5c6c61a920397e0a8ba387fde91e83e0b
+    result: pii
+    method: pdf-text+ocr
+    pages: 24
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    findings:
+    - page: 12
+      kind: personal-email
+      count: 1
+  oepa/piketon/edoc-4450514.pdf:
+    sha256: 668c90881c2ca2c45905a6b0a28945dd83b9b2aa691c9bf7eadc2980af345ade
+    result: pii
+    method: pdf-text+ocr
+    pages: 22
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    findings:
+    - page: 9
+      kind: personal-email
+      count: 1
   oepa/portsmouth/0IB00032.fs.pdf:
     sha256: 95a544463e9f8e8b80836e658bed1664d90437110567de8c0b7d4322eb149e74
     result: clean
@@ -24643,6 +24956,20 @@ documents:
   perry-township/meetings/PERRY-TRUSTEE-SPECIAL-MEETING-FOR-BUDGET-REVIEW-MINUTES-2026.0108.docx.pdf:
     sha256: 6a912f83d740c513f48742a81bbd5792140fc3c231899a5bee9d22b6efc512f6
     result: baseline
+  piketon/county/overview.png:
+    sha256: bbe2fd020988dd8100cbc5000e55d502aa2c348d28d2a26d4bd6c363d81edea0
+    result: clean
+    method: image-ocr
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  piketon/county/project-overview.pdf:
+    sha256: 2614bb5501c384f75c51bc0cb837983ed0227c0cfee33886a795ea032fd8102c
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
   piketon/doe/Enclosure -  Annual Site Environmental Report – 2025 Rev 2 (10038230).pdf:
     sha256: 024b439519c6e44ade35698dd937e7cdb269467c293ef44c937f09dd6da1751f
     result: unreadable
@@ -24652,6 +24979,13 @@ documents:
     tool_version: '1'
     unread_pages:
     - 125
+  piketon/doe/FACT_SHEET_Portsmouth_AI.pdf:
+    sha256: fafb32c2095c097f228059a927001d58a908913811d3aff629f17d4cc38e6f46
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
   piketon/doe/groundwater/2010 GW Report.pdf:
     sha256: d5cf4d0b3a3a48596c2d30a65d433e9b6b36b9946f54641b19fda6a23ce37aef
     result: unreadable
@@ -24919,6 +25253,20 @@ documents:
     - 2
     - 105
     - 141
+  piketon/doe/nepa/CX-270875.pdf:
+    sha256: 7a6db93b9051295d5c43139c690ed38daa48fc89445ab0c6a7c4e8c0616d39a2
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  piketon/doe/nepa/CX-270956.pdf:
+    sha256: 45ef813e14947415a7e535ad4c00e97ab2c4babb2e4c02383d51205e57128cd2
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
   piketon/doe/well-logs/BSIA1-06B.pdf:
     sha256: 475a3c6e450cde6a5317c4fbfbb0767f5a86175fc284c7b92a5891faab392488
     result: clean
@@ -24940,6 +25288,20 @@ documents:
     pages: 1
     screened_at: '2026-12-27'
     tool_version: '1'
+  piketon/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.pdf:
+    sha256: 151a200cbd2f01e0ffbe4bc3d5828d02843deb57d4215a74c610d2f52e78b14c
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.pdf:
+    sha256: 8b35ea902ffb86f580cbb2840d33705ee82ee13fd31c8029ab5c802edca294b6
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
   piketon/opsb/A1001001A26H31B54552D02852.pdf:
     sha256: 37b34d051144b58e6c4a9901c4435099a6e20681f439380937633de77dcb573d
     result: clean

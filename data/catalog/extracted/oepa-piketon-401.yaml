@@ -1,0 +1,110 @@
+id: oepa-piketon-401
+title: Ohio EPA 401 File Extractions (PORTS Technology Campus and sister projects, Pike County)
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Ohio EPA eDocument public portal, 401 Wetlands program, Pike County, fetched by docid on
+    2026-12-29: 43 documents shelved at data/documents/oepa/piketon/ with hashes in that
+    collection's filename-map.yaml. Twenty-one are extracted here. Read by an agent
+    (claude-fable-5-2) from the text layers, with the tables of the December certification and the
+    May analysis checked against page images.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:piketon
+storage:
+- relpath: extracted/oepa/piketon/edoc-4132720.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4132721.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4132722.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4132723.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4132724.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4132725.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4215863.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4274718.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4274730.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4279568.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4283029.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4285179.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4360142.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4363923.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4368522.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4410943.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4421665.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4424102.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4449411.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4450469.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/piketon/edoc-4450514.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- oepa
+- section-401
+- isolated-wetland
+- antidegradation
+- data-center
+- piketon
+- pike-county
+- scioto
+notes: >-
+  Issue #1282. The headline documents are the Director's two final actions of 2026-12-18 for the
+  PORTS Technology Campus: the Section 401 Water Quality Certification (edoc-4450469, Ohio EPA ID
+  262779A2) and the Level Two Isolated Wetland Permit (edoc-4450514, 263075W). They authorize
+  20,089 linear feet of jurisdictional stream, 863 of non-jurisdictional stream, 0.48 acres of
+  jurisdictional wetland, 1.65 acres of isolated wetland and 1 acre of ponds. Neither states an
+  acreage, a megawatt figure or a water quantity.
+  The applicant's November 23 response (edoc-4368522) states the planned water supply: potable
+  water bought from DOE's water treatment plant, sourced from the Scioto Well Field, with no onsite
+  wells. It states no quantity and cites no agreement.
+  The May application package (edoc-4132720 to edoc-4132725) is the agency's copy of the form the
+  register first read from a press-hosted copy, with the jurisdictional determination
+  LRH-2026-00354-SCR, the Item 5 alternatives analysis and the plan sheets. The May analysis called
+  the project water dependent; the October revision (edoc-4285179) withdrew that.
+  The December comment letters on Artemis, Dutch Run and Bobo (edoc-4410943, edoc-4421665,
+  edoc-4424102) state what the agency asked; no response is held.
+  Several long documents were read in part; each extraction's pages_read and warnings say which.
+  Twenty-two held documents are not extracted; the filename map gives the reason for each.
+  The Village of Piketon's NPDES permit in the same shelf is catalogued separately as oepa-piketon.

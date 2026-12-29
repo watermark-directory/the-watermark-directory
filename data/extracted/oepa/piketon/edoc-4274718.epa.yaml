@@ -1,0 +1,58 @@
+doc_id: edoc-4274718-816bfb1d
+source_path: data/documents/oepa/piketon/edoc-4274718.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read:
+- 0
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: '"The project consists of the proposed development of power-generation facilities"'
+action:
+  confidence: high
+  warnings:
+  - >-
+    This is a pre-filing meeting request made on the application form. It is not an application for certification
+    and it states no impact.
+  - >-
+    The form states no capacity, no acreage, no fuel and no schedule. Its whole project description is
+    one line.
+  - >-
+    The applicant is Portsmouth Gas DevCo, LLC. That is a different entity from SE DC DevCo, LLC (edoc-4132720)
+    and from Portsmouth DevCo, LLC (edoc-4274730). The three forms give the same street address, 3 Lagoon Drive in
+    Redwood City, and name the same contact. The suite differs: Suite 300 on the May form (edoc-4132720)
+    and Suite 280 on this form and on edoc-4274730.
+  - >-
+    The delineation map filed with it (edoc-4274720) is titled 'Permitting Area 7, SBEnergy' in its title
+    block, and its features are labelled as delineated by Stantec. The request names the consultant as
+    Verdantas.
+  - >-
+    The form's box for a pre-filing request already submitted is ticked No. The form's last page records
+    it as a submitted pre-filing meeting request.
+  agency: Ohio EPA, Division of Surface Water
+  program: 401 WQC pre-filing meeting request
+  permit_no: DSW401263101P (Application ID 589170645)
+  action: pre-filing meeting request
+  action_date: '2026-09-25'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Portsmouth Gas DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suit 280, Redwood City, CA 94065
+  contact_name: Travis Brown, Env & Permitting
+  contact_email: null
+  contact_firm: Verdantas LLC (219 S Erie Street, Toledo, OH 43604)
+  project_name: Artemis Power Generation Facility
+  site_address: Big Run Road, Piketon, OH 45661 (Pike County); 38.993372, -82.996589
+  affected_resource: HUC-12 050600021602 Big Run-Scioto River
+  parcel_ids: []
+  note: >-
+    Ohio EPA 401 application form used to request a pre-filing meeting, submitted electronically on 2026-09-25.
+    Corps district: Huntington. Other permits: Individual 404 Permit. One file is listed as uploaded,
+    a delineation dated 2026-09-25. The portal serves four one-page Verdantas figures under the same permit
+    id: a project location map (edoc-4274719), an NRCS soils map (edoc-4274721, Figure 3), a National
+    Wetlands Inventory map (edoc-4274722, Figure 5) and a surface water delineation map (edoc-4274720,
+    Figure 6). The figures are dated 09/2026 and carry Verdantas project number 50176.

@@ -1,0 +1,169 @@
+doc_id: edoc-4132723-1b306c55
+source_path: data/documents/oepa/piketon/edoc-4132723.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+image_pages_read:
+- 6
+- 10
+dpi: 100
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "This Project requires access to water resources to fulfill its primary purpose and is therefore water
+  dependent. The Project will need to utilize local water sources in order to cool the proposed data center.
+  Therefore, proximity to a large body of water such as the Scioto River is imperative."
+action:
+  confidence: high
+  warnings:
+  - An application states what the applicant proposes. Neither agency has approved it.
+  - >-
+    The water-dependency paragraph (PDF p. 7) says the project needs local water sources to cool the data
+    center. It names no source, no volume and no cooling design. The document contains no gallons or MGD
+    figure. It does not agree with later public statements that the campus is closed-loop with an initial
+    fill only, and the document itself does not resolve that.
+  - >-
+    The ephemeral length is printed in feet where the other two stream lengths are printed in linear feet
+    (PDF p. 7). Table 2 (PDF p. 11) prints all three as linear feet with the same values.
+  - >-
+    The wetland impact is 2.03 acres in Table 2. The p. 7 text lists four wetland classes that also sum
+    to 2.03 acres (1.50 + 0.35 + 0.08 + 0.10).
+  - >-
+    The stream total is not printed. 11,742 + 29,252 + 22,580 = 63,574 linear feet is this file's arithmetic.
+  - >-
+    The alternatives are sized by grading footprint (about 1,016.4, 865.6 and 441.9 acres). The plan sheets
+    filed with this document (edoc-4132722, edoc-4132724) use a different frame: a property area of about
+    1,316 acres with megawatts per alternative.
+  - >-
+    The document is headed Individual Section 404 Permit Application. It is the Item 5 attachment to the
+    state 401 application and the form lists it as the antidegradation analysis.
+  - >-
+    The feature descriptions on PDF pp. 12 to 27 carry drafting slips, for example a length printed as
+    '1,0661 feet' for Stream 40 and wetland numbers that change inside one paragraph. The per-feature
+    figures are not transcribed here.
+  agency: >-
+    Ohio EPA, Division of Surface Water (filed); U.S. Army Corps of Engineers, Huntington District (addressed)
+  program: 401 WQC antidegradation / Section 404 alternatives analysis
+  permit_no: DSW401262715P
+  action: application
+  action_date: 2026-05
+  plans_received_date: null
+  expiration_date: null
+  applicant: SB Energy (SE DC DevCo, LLC on the state form)
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: Stantec Consulting Services, Inc.
+  project_name: Portsmouth Energy Project
+  site_address: Pike County, Ohio, adjoining the DOE Portsmouth Gaseous Diffusion Plant
+  affected_resource: >-
+    tributaries of Little Beaver Creek and Big Run, Scioto River watershed; Big Beaver Creek (Stream 36)
+    is in the project area with no in-water work planned
+  parcel_ids: []
+  note: >-
+    Item 5, Alternatives Analysis, 28 printed pages dated May 2026. Purpose: a 10 GW AI data center complex,
+    new gas generation and grid upgrades. Stantec delineated the original 930-acre project area in November
+    2025 and the Corps visited on 2026-04-01 and 2026-04-02. The original area holds 29 wetlands (about
+    3.37 acres), 9 ponds (about 2.43 acres) and 81,429 linear feet of stream. The Woodburn Heights parcels
+    add 11 emergent wetlands (about 0.86 acre) and 30,482 linear feet of stream. Tree clearing is planned
+    from 2026-10-01 to 2027-03-31 and excavation and grading from 2026 to 2028. Three on-site alternatives
+    are compared and Alternative 1 is named the preferred alternative and the least environmentally damaging
+    practicable alternative. Off-site alternatives are stated to be infeasible in concept and cost and
+    are not discussed further. The applicant states it owns, has an option to buy, or has rights to all
+    land in the project area (PDF p. 9). Construction stormwater is to be covered under general permit
+    OHC000006 (PDF p. 28).
+  water_dependency:
+    pdf_page: 7
+    statement: >-
+      The Project will need to utilize local water sources in order to cool the proposed data center.
+      Therefore, proximity to a large body of water such as the Scioto River is imperative.
+    source_named: null
+    volume_stated: null
+  resources_delineated:
+    original_930_acre_area:
+      wetlands: 29
+      wetland_acres: ~3.37
+      ponds: 9
+      pond_acres: ~2.43
+      stream_lf: 81429
+      ephemeral_lf: 28054
+      intermittent_lf: 34110
+      perennial_lf: 19265
+    woodburn_heights_parcels:
+      wetlands: 11
+      wetland_acres: ~0.86
+      stream_lf: 30482
+      ephemeral_lf: 10943
+      intermittent_lf: 11307
+      perennial_lf: 8232
+  alternatives:
+  - name: On-site Alternative 1 (preferred, LEDPA)
+    grading_acres: ~1,016.4
+    wetland_acres: 2.03
+    ephemeral_lf: 22580
+    intermittent_lf: 29252
+    perennial_lf: 11742
+    open_water_acres: 0.85
+    floodplain_acres: 0.0
+    practicable: true
+    pdf_page: 11
+  - name: On-site Alternative 2
+    grading_acres: ~865.6
+    wetland_acres: 3.13
+    ephemeral_lf: 26758
+    intermittent_lf: 34246
+    perennial_lf: 17246
+    open_water_acres: 1.78
+    floodplain_acres: 0.0
+    practicable: false
+    pdf_page: 11
+  - name: On-site Alternative 3 (non-degradation)
+    grading_acres: ~441.9
+    wetland_acres: 0.0
+    ephemeral_lf: 0
+    intermittent_lf: 0
+    perennial_lf: 0
+    open_water_acres: 0.0
+    floodplain_acres: 0.0
+    practicable: false
+    reason: does not provide the area or the 10 GW the project needs
+    pdf_page: 11
+  preferred_alternative_wetland_classes:
+    category_1_pem_acres: 1.5
+    category_2_pem_acres: 0.35
+    category_1_pss_acres: 0.08
+    category_2_pfo_acres: 0.1
+    non_jurisdictional_open_water_acres: 0.85
+    pdf_page: 7
+  schedule:
+    tree_clearing: 2026-10-01 to 2027-03-31
+    excavation_and_grading: 2026 to 2028
+    pdf_page: 7

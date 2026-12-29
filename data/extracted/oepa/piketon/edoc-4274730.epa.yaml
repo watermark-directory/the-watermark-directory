@@ -1,0 +1,59 @@
+doc_id: edoc-4274730-1dbfdabe
+source_path: data/documents/oepa/piketon/edoc-4274730.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read:
+- 0
+dpi: 80
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "The proposed project consists of the development of a data storage and computing facility and associated
+  supporting infrastructure"
+action:
+  confidence: high
+  warnings:
+  - >-
+    This is a pre-filing meeting request made on the application form. It is not an application for certification
+    and it states no impact.
+  - >-
+    The form states no capacity, no acreage and no schedule. The acreage is in the consultant's letter
+    of 2026-09-29 (edoc-4360142): an approximately 1,410-acre project area.
+  - >-
+    The applicant is Portsmouth DevCo, LLC. That is a different entity from SE DC DevCo, LLC (edoc-4132720)
+    and from Portsmouth Gas DevCo, LLC (edoc-4274718).
+  - >-
+    The form gives the township as Scioto and both HUC-12s the May application gives. Its coordinates
+    and its delineation map (edoc-4274733) place it east of the federal site, in the area the May plan
+    sheets label North and South property. Whether the two filings cover the same ground, and whether
+    this one replaces the May application, is not stated in this document.
+  agency: Ohio EPA, Division of Surface Water
+  program: 401 WQC pre-filing meeting request
+  permit_no: DSW401263100P (Application ID 589166945)
+  action: pre-filing meeting request
+  action_date: '2026-09-25'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Travis Brown, Director
+  contact_email: null
+  contact_firm: Verdantas LLC (6397 Emerald Parkway, Dublin, OH 43016)
+  project_name: Dutch Run Data Storage Facility
+  site_address: Dutch Run Road, Piketon, OH 45661 (Scioto Township, Pike County); 39.010080, -82.979389
+  affected_resource: >-
+    HUC-12 050600021303 Little Beaver Creek-Big Beaver Creek; HUC-12 050600021602 Big Run-Scioto River
+  parcel_ids: []
+  note: >-
+    Ohio EPA 401 application form used to request a pre-filing meeting, submitted electronically on 2026-09-25.
+    Corps district: Huntington. Other permits: Individual 404 Permit. One file is listed as uploaded,
+    a delineation map dated 2026-09-25. The portal serves six one-page Verdantas figures under the same
+    permit id: two project location maps, aerial and topographic (edoc-4274731, edoc-4274734), an NRCS
+    soils map (edoc-4274732, Figure 3), a 3DHP hydrography map (edoc-4274735, Figure 4), a National Wetlands
+    Inventory map (edoc-4274736, Figure 5) and a surface water delineation map (edoc-4274733, Figure 6).
+    The delineation map draws a project area east and southeast of the federal site, between Hodge Road
+    on the north and Big Run Road on the southwest, with features labelled as delineated by Stantec.

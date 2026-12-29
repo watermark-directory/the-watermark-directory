@@ -293,16 +293,19 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     # The ceiling is the connector-only and DMR records that have no single source document, plus
     # `grid/van-wert/van-wert-haviland-138kv.project.yaml`, whose 612-page OPSB Letter of
     # Notification is deliberately uncommitted — a page cite is never invented — and
-    # `grid/piketon/opsb-26-0746-el-bgn.docket.yaml`, a DIS docket INDEX of 103 filings whose bytes
+    # `grid/piketon/opsb-26-0746-el-bgn.docket.yaml`, a DIS docket INDEX (103 filings when first read) whose bytes
     # sit behind a reCAPTCHA: it has no single source document, so it cannot be joined to one.
     # `grid/sandusky/sandusky-south-substation-26-0527.project.yaml` joins to nothing for the same
     # reason: its 134-page Letter of Notification is vaulted, not catalogued as a single downloadable source.
     # `portsmouth/land-assembly.yaml` (#2256) is a compiled register over the Recorder's index and the
     # CAMA roll, like Bowling Green's and Urbana's: it cites many instruments and joins to none.
     # `west-union/wwtp-oh0028088.dmr.yaml` (#1984) is an ECHO DMR pull, the same shape as its peers.
-    assert len(unjoined) <= 18, unjoined
+    # `grid/piketon/opsb-26-0426-el-btx.docket.yaml` (#1282) is the same shape as its 26-0746
+    # sibling: a DIS docket index, of the Baku-Gavin case and two station cases, with no filing held.
+    assert len(unjoined) <= 19, unjoined
     assert "grid/van-wert/van-wert-haviland-138kv.project.yaml" in unjoined
     assert "grid/piketon/opsb-26-0746-el-bgn.docket.yaml" in unjoined
+    assert "grid/piketon/opsb-26-0426-el-btx.docket.yaml" in unjoined
 
 
 def test_every_record_group_is_reachable_and_labelled() -> None:

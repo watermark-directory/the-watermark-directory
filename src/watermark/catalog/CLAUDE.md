@@ -88,6 +88,10 @@ subsystem audits). Driven by `watermark catalog …` (`cli/catalog.py`).
     grouping files into datasets and templating per-site paths. **Idempotent and prose-preserving**:
     it refreshes mechanical fields (`storage`, `producer`) but never overwrites reviewer-curated
     ones (`title`, `license`, `notes`, `depends_on`, `site_scope`); `reviewed` entries are untouched.
+    A new per-site directory arrives as a `slug-scoped` stub with `{site}` paths, which every site's
+    audit and published catalog then count as a dataset it lacks. When only one site can hold it,
+    narrow the stub to `site:<slug>` and keep the derived id: a refresh pins the template to that
+    owner (`_pin_to_owner`), so the entry stays in sync without waiting for review.
   - `render` (`render.py`) — inject a marker-delimited generated block into
     `data/reference/<collection>/README.md`. Additive + prose-preserving; opt-in (first render adds
     the marker), and `check` gates drift after.

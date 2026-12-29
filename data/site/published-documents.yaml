@@ -223,6 +223,20 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   # 0IB00032.fs.pdf, 0IF00004.fs.pdf). All 114 pages screened by text search, and as thumbnails for
   # layout: agency staff contacts and facility addresses only. Ohio EPA serves these files itself.
   # The operator approved all 3 for publication on 2026-12-29.
+  # ⚠️ AMENDED 2026-12-29 (#1282) — `oepa/piketon/` added **43 documents (106 MB)**, Ohio EPA's 401
+  # file for the PORTS Technology Campus and its sister projects: the May 2026 application package,
+  # the September pre-filing requests, the agency's comment letters and the applicant's replies, and
+  # the Director's Section 401 certification and isolated wetland permit of 2026-12-18. The
+  # `pii-screen` ledger reads 40 clean and 3 with routine contact findings, and
+  # `review-exceptions` reports no new exception. An agent read the letters and viewed the plan
+  # sheets and the jurisdictional determination's maps. What they carry: the applicant's officers'
+  # business telephone and email, consultants' and agency staff's contact blocks, and one mitigation
+  # bank contact's personal-domain email address in the two December permits' copy lists
+  # (edoc-4450469 p. 12, edoc-4450514). No home address and no private individual was found. The
+  # 156-page mitigation plan (edoc-4287529) was screened by the tool and not read page by page.
+  # Two documents are marked "Confidential Business Information" by their author and are withheld
+  # below pending the operator's decision. THIS IS AN AGENT'S SCREEN, NOT A PERSON'S REVIEW: no
+  # `review:` line is added for this pull.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
@@ -892,6 +906,17 @@ withhold:
     # `review_id` to the ledger row, and run `watermark passages`.
     # review: PENDING — withheld by default until the operator confirms or reverses.
     - oepa/chillicothe/edoc-4238884.pdf
+    # Two soil reports in Ohio EPA's 401 file for the PORTS Technology Campus (2026-12-29, #1282):
+    # Stantec's April 10, 2026 summary of soil assessment (18 pp.) and the August 16, 2026 Soil
+    # Sample Characterization Final Report (59 pp.). Their page headers read "Confidential Business
+    # Information". Ohio EPA serves both on its public portal, under two permit ids, and the
+    # applicant's November 23 response rests on them. Only their first pages were read. Applied
+    # fail-safe by the agent, before operator review, because publishing is the irreversible
+    # direction and the author's marking is a question for a person. Reversing it is a two-line
+    # delete plus `watermark passages`.
+    # review: PENDING — withheld by default until the operator confirms or reverses.
+    - oepa/piketon/edoc-4372815.pdf
+    - oepa/piketon/edoc-4372819.pdf
     - west-union/community/ACRWD Water Service Agreement Draft.pdf
     - west-union/community/Info pertaining to 183-00-00-079.000.pdf
     - west-union/community/Land Acquistion and Easement Agreement.pdf

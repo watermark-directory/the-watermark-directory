@@ -14,6 +14,9 @@
 # content of DIS's own summaries (the two ALJ entries are summarized at length by DIS itself).
 # The December 27 follow-up read five PDFs. See data/research/piketon-generation-2026-12-27/
 # for the filing comparison, checksums and 17 subsequent index entries.
+# Re-read 2026-12-29: the index then listed 126 filings. The 23 new rows head the `filings` list and
+# `rulings_2026_12_28` records what DIS's summary of the December 28 entry says. No filing in the
+# index is dated November 17, and the Staff Report's note 40 is an email; see `data_request_responses`.
 meta:
   subject: >-
     OPSB certificate case for the PORTS Energy Center — the behind-the-meter gas generation for the
@@ -21,6 +24,7 @@ meta:
   kind: opsb-siting-docket
   captured_for: issue 1282 (piketon register — "pull the OPSB 26-746-EL-BGN docket")
   read_at: '2026-12-17'
+  reread_at: '2026-12-29'   # index pages fetched over plain HTTP; the filed PDFs stay behind a reCAPTCHA
   method: >-
     The DIS case-record page and its "View All" filing index for each case, read in a browser.
     Summaries are DIS's text with the trailing "electronically filed by …" split into `filed_by`.
@@ -30,9 +34,9 @@ meta:
   sources:
     primary:
       - url: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-0746-EL-BGN
-        what: DIS case record + full filing index (103 filings as of 2026-12-17)
+        what: DIS case record + full filing index (103 filings as of 2026-12-17; 126 as of 2026-12-29)
       - url: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=26-1070-EL-BGN
-        what: DIS case record + filing index (3 filings as of 2026-12-17)
+        what: DIS case record + filing index (3 filings as of 2026-12-17; still 3 on 2026-12-29)
     secondary:
       - url: https://content.govdelivery.com/accounts/OHPUC/bulletins/4301f41
         what: OPSB bulletin, 2026-10-22 (1.77 GW, ~776 ac; prints the evidentiary date as "Jan. 6, 2026")
@@ -80,6 +84,38 @@ participants:
     - {party: 'landowner petitioner group (Rudolph Legal, Ltd.; ~28 named individuals across the 2026-10-13 .. 2026-11-20 petitions)', kind: petitions, filed: '2026-10-13..2026-11-20'}
     - {party: Kyle V. Pfeifer (pro se), kind: petition, filed: '2026-12-08', doc_id: e886fdcd-3e72-4f49-890f-c58efc76ce93, note: applicant filed a memorandum contra 2026-12-16}
     - {party: Bryan Keith Sewell, kind: motion to intervene, filed: '2026-12-02', doc_id: 62f523ec-9e83-4f01-a162-b21d48e42362}
+  rulings_2026_12_28:
+    tag: '[verified]'
+    source: ALJ Entry filed 2026-12-28, DocID a422509c-5d6c-4283-b80f-1a0216031753, 12 pp. (DIS summary; the entry itself is not held)
+    granted:
+      - motion to appear pro hac vice of Nikhil Vijaykar
+      - motion to intervene of Bryan Keith Sewell
+      - petition for leave to intervene of the City of Athens
+      - petition for leave to intervene of Kyle Pfeifer
+    note: >-
+      This settles three of the petitions the scope caveat above leaves open. Which of the
+      landowner petitions the 2026-12-09 entry granted is still [open] until that entry is read.
+  changes_since_2026_12_17:
+    - {date: '2026-12-22', what: "Pike County filed a Notice of Intent Not to File Testimony", doc_id: 1c895259-8064-4b58-80e1-3f0263529fb9}
+    - {date: '2026-12-22', what: "Intervenor Diane D. Boster withdrew", doc_id: 043cc1f7-8fb3-4cee-8265-ae7c90ae4260}
+    - {date: '2026-12-23', what: "Staff filed the testimony of seven witnesses; the Ohio Environmental Council filed three; the landowner intervenors filed one"}
+    - {date: '2026-12-28', what: "The landowner intervenors moved for a ruling on scope and objected to the removal of the Artemis Substation and 345 kV generation tie line", doc_id: 05c38234-8ccf-400d-9247-3d39eaaf3f27}
+    - {date: '2026-12-28', what: "The landowner intervenors moved for an order directing the applicant to file the missing parts of its sound and visual studies", doc_id: f0a150c1-da92-475d-88e4-24035891a7a3}
+  data_request_responses:
+    tag: '[verified]'
+    note: >-
+      The Staff Report's note 40 reads "Applicant's November 17, 2026, email response to Staff"
+      (A1001001A26L04B35557J04224.pdf, note 40; note 49 cites the same date for a grading estimate
+      of approximately 515 acres). It is an email to Staff, not a filing, and the index lists no
+      filing of that date. So it cannot be pulled from the docket. It is a record in Staff's hands.
+      The index lists four filed responses to Staff data requests, below. The dates DIS prints are
+      the dates of Staff's requests: the held fourth response is headed "Responses to Staff's
+      Fourth Set of Data Requests, dated November 19, 2026" (A1001001A26L01B02405H02956.pdf p. 1).
+    items:
+      - {set: 1, request_dated: '2026-09-23', filed: '2026-10-28', pages: 6, doc_id: 3c56e550-f45b-492e-9be7-c5acb4ed2d6c, held: false}
+      - {set: 2, request_dated: '2026-10-15', filed: '2026-10-29', pages: 11, doc_id: 4dbcabb6-8d41-4d26-a342-e190131b92b2, held: false}
+      - {set: 3, request_dated: '2026-11-02', filed: '2026-12-01', pages: 16, doc_id: d28c5636-9918-42e1-8d8a-8636faa0df79, held: false}
+      - {set: 4, request_dated: '2026-11-19', filed: '2026-12-01', pages: 10, doc_id: 9e719665-7024-482e-8c56-0881dbbfd692, held: true}
   applicant_witnesses_2026_12_16:
     - {witness: Karl Brutsaert, pages: 21, doc_id: 89d3da67-7bb7-4859-bb27-694fb61f62b9}
     - {witness: Yosef Shirazi, pages: 8, doc_id: a2feaf36-3d15-4636-a925-0e3e1f99a782}
@@ -137,9 +173,40 @@ capture_priority:
   - {doc_id: 2b334c64-230c-49a8-875a-ca49bac75897, what: Notice of Intervention of Pike County, pages: 5, why: the county's posture (it also holds the Pike 2040 term sheet)}
   - {doc_id: 56789455-93f0-443b-8079-03e7e52ba2cd, what: Local public hearing transcript 2026-12-10, pages: 145, why: public record of the hearing}
   - {doc_id: 447a4650-377c-4718-a2ce-13a01d78ef55, what: 26-1070 pre-application notification letter, pages: 3, why: compare with the October 23 filing}
+  # Added 2026-12-29.
+  - {doc_id: 8fe0c8e8-442e-4d08-9aee-63abae20d3d8, what: Exhibit B Preliminary Grading Plan, pages: 3, why: pond routing and grading limits}
+  - {doc_id: a422509c-5d6c-4283-b80f-1a0216031753, what: ALJ Entry 2026-12-28, pages: 12, why: 'the intervention rulings above, read from the entry itself'}
+  - {doc_id: 05c38234-8ccf-400d-9247-3d39eaaf3f27, what: Motion for a Ruling on Scope, pages: 9, why: says the Artemis Substation and 345 kV tie line were removed from the application}
+  - {doc_id: f0a150c1-da92-475d-88e4-24035891a7a3, what: Motion on the sound and visual studies, pages: 34, why: what the intervenors say the application lacks}
+  - {doc_id: 10f8c554-26dc-4fb6-b74a-448f352e0196, what: Application Exhibit O Project Boundary Map (hearing exhibit reference), pages: 57, why: the project boundary}
 
 # --- The full filing index of 26-0746-EL-BGN, newest first, as DIS lists it ------------------------
 filings:
+  # Added 2026-12-29 from the index re-read that day (126 filings): the 23 filings since 2026-12-17.
+  - {date: '2026-12-28', pages: 9, doc_id: 05c38234-8ccf-400d-9247-3d39eaaf3f27, summary: 'Motion for a Ruling on Scope and Objection to Removal of the Artemis Substation and 345 kV Generation Tie Line and Memorandume in Support', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-12-28', pages: 34, doc_id: f0a150c1-da92-475d-88e4-24035891a7a3, summary: 'Motion for an Order Directing the Applicant to File the Missing Parts of Its Sound and Visual Studies and Memorandum in Support', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-12-28', pages: 11, doc_id: 308db283-a532-4b39-af01-5729775eeb63, summary: 'Motion for Leave to File Direct Testimony Out of Time and Request for Expedited Ruling', filed_by: 'Kyle V Pfeifer for Pfeifer, Kyle V'}
+  - {date: '2026-12-28', pages: 9, doc_id: 8b7a9165-582e-4520-b90b-5838f9b4d7fc, summary: 'Service Notice'}
+  - {date: '2026-12-28', pages: 12, doc_id: a422509c-5d6c-4283-b80f-1a0216031753, summary: 'Administrative Law Judge Entry granting the motion to appear pro hac vice filed by Nikhil Vijaykar; granting the motion to intervene filed by Bryan Keith Sewell; and granting the petitions for leave to intervene filed by the City of Athens and Kyle Pfeifer', filed_by: 'Jessica Grant for David M. Hicks, Administrative Law Judge, Ohio Power Siting Board'}
+  - {date: '2026-12-28', pages: 19, doc_id: fd90b5f8-e415-4ff0-becc-03f39cf76e10, summary: 'Testimony and Exhibits of Kyle Pfeifer', filed_by: 'Kyle V Pfeifer for Pfeifer, Kyle V'}
+  - {date: '2026-12-23', pages: 58, doc_id: dd4fcfdb-ab94-49c2-abb6-eb5f17d9834e, summary: 'Testimony Intervenors'' Notice of Filing Direct Testimony of Cory Nickchen, with Exhibits CN-1 to CN-3', filed_by: 'Wesley Gilliland for landowner petitioners'}
+  - {date: '2026-12-23', pages: 18, doc_id: a66bd3e2-4df8-4a06-8ae7-18f9b9ca82d3, summary: 'Direct Testimony of Ryan Schuessler with Attachment on behalf of the Ohio Environmental Council', filed_by: 'Maria Ukattah for Ohio Environmental Council'}
+  - {date: '2026-12-23', pages: 41, doc_id: 2897c926-40ce-4d03-826b-a89d653658c1, summary: 'Direct Testimony of John Bangsund with Attachments on behalf of the Ohio Environmental Council', filed_by: 'Maria Ukattah for Ohio Environmental Council'}
+  - {date: '2026-12-23', pages: 41, doc_id: 990c0f1f-04a7-41f5-a4d4-edaa36a79bd9, summary: 'Direct Testimony of Judith Horvath with Exhibits on behalf of the Ohio Environmental Council', filed_by: 'Maria Ukattah for Ohio Environmental Council'}
+  - {date: '2026-12-23', pages: 5, doc_id: d3fde397-cbc7-4dba-bbcc-7014899bcb31, summary: 'Prefiled Testimony of Justine Patmon on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Sighting Department', filed_by: 'Mrs. Kimberly M. Naeder for OPSB'}
+  - {date: '2026-12-23', pages: 6, doc_id: f0466682-e3a9-47db-a4b2-a7c37b753bde, summary: 'Prefiled Testimony of Juliana Graham-Price on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Sighting Department', filed_by: 'Mrs. Kimberly M. Naeder for OPSB'}
+  - {date: '2026-12-23', pages: 6, doc_id: 2653692f-7f1b-4872-9d76-31d0988ce0d3, summary: 'Prefiled Testimony of Jason Cross on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Sighting Department', filed_by: 'Mrs. Kimberly M. Naeder for OPSB'}
+  - {date: '2026-12-23', pages: 9, doc_id: 0c1805f6-2190-4003-9e43-c37e963e8a96, summary: 'Prefiled Testimony of Andrew Conway on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Sighting Department', filed_by: 'Mrs. Kimberly M. Naeder for OPSB'}
+  - {date: '2026-12-23', pages: 6, doc_id: 026996b2-6fae-4190-bbf4-fe898b520c7a, summary: 'Prefiled Testimony of Mark Bellamy on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Sighting Department', filed_by: 'Mrs. Kimberly M. Naeder for OPSB'}
+  - {date: '2026-12-23', pages: 6, doc_id: 6e04f5e1-2597-4128-b8f9-530ff4623fd6, summary: 'Prefiled Testimony of Jess Stottsberry on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Sighting Department', filed_by: 'Mrs. Kimberly M. Naeder for PUCO Staff'}
+  - {date: '2026-12-23', pages: 5, doc_id: 81ebace2-e525-4056-9bf8-bd1662c368d0, summary: 'Prefiled Testimony of Richard Gonzales on Behalf of the Staff of the Public Utilities Commission of Ohio, Power Sighting Department', filed_by: 'Mrs. Kimberly M. Naeder for PUCO Staff'}
+  - {date: '2026-12-22', pages: 3, doc_id: 1c895259-8064-4b58-80e1-3f0263529fb9, summary: 'Pike County Ohio''s Notice of Intent Not to File Testimony', filed_by: 'Mr. Steven W Krohne'}
+  - {date: '2026-12-22', pages: 3, doc_id: 043cc1f7-8fb3-4cee-8265-ae7c90ae4260, summary: 'Notice of Withdrawal of Intervenor Diane D. Boster', filed_by: 'Wesley Gilliland for Boster, Diane D'}
+  - {date: '2026-12-21', pages: 3, doc_id: 8f496a49-585e-4ae3-9700-0695fa410161, summary: 'Notice of Deposition of Kyle Pfeifer', filed_by: 'Sommer L. Sheely for applicant'}
+  - {date: '2026-12-21', pages: 57, doc_id: 10f8c554-26dc-4fb6-b74a-448f352e0196, summary: 'Exhibit Reference: Application Exhibit O, 60 Page (Project Boundary Map)', filed_by: 'Esquire Depositions'}
+  - {date: '2026-12-18', pages: 10, doc_id: d9fa2612-2e69-4aed-9e7e-67dfb7e18f3b, summary: 'Reply of Kyle Pfeifer in Support of His Petition for Leave to Intervene', filed_by: 'Kyle V Pfeifer'}
+  - {date: '2026-12-17', pages: 3, doc_id: 655e4e3f-1528-417d-a662-c57dfa4ef1c0, summary: 'Notice of Appearance of Counsel of Wesley W. Gilliland and Christopher A. Wallace for Bryan Keith Sewell', filed_by: 'Wesley Gilliland for Sewell, Bryan Keith'}
+  # The 103 filings of the 2026-12-17 read follow.
   - {date: '2026-12-16', pages: 31, doc_id: e88e21b2-6a23-4e62-acd3-f11e7c8d0afc, summary: 'Reply in Further Support of the Petition to Intervene by the City of Athens, Ohio', filed_by: 'Alicia A. Zaloga for City of Athens'}
   - {date: '2026-12-16', pages: 8, doc_id: 634a2883-f5ac-41f1-9aa5-4fe11284ff07, summary: 'Motion for Permission to Appear Pro Hac Vice', filed_by: 'Alicia A. Zaloga for City of Athens'}
   - {date: '2026-12-16', pages: 21, doc_id: 89d3da67-7bb7-4859-bb27-694fb61f62b9, summary: 'Direct Testimony of Karl Brutsaert', filed_by: applicant}

@@ -5,16 +5,31 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-27T19:21:36+00:00'
+  generated_at: '2026-12-29T17:04:55+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 26
-    bytes: 256399313
-    distinct_addresses: 26
+    artifacts: 33
+    bytes: 260892427
+    distinct_addresses: 33
 artifacts:
+- rel: documents/piketon/county/overview.png
+  sha256: bbe2fd020988dd8100cbc5000e55d502aa2c348d28d2a26d4bd6c363d81edea0
+  bytes: 2588682
+  media_type: image/png
+  redistributable: true
+- rel: documents/piketon/county/project-overview.pdf
+  sha256: 2614bb5501c384f75c51bc0cb837983ed0227c0cfee33886a795ea032fd8102c
+  bytes: 155774
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/piketon/doe/Enclosure -  Annual Site Environmental Report – 2025 Rev 2 (10038230).pdf
   sha256: 024b439519c6e44ade35698dd937e7cdb269467c293ef44c937f09dd6da1751f
   bytes: 10215545
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/FACT_SHEET_Portsmouth_AI.pdf
+  sha256: fafb32c2095c097f228059a927001d58a908913811d3aff629f17d4cc38e6f46
+  bytes: 250642
   media_type: application/pdf
   redistributable: true
 - rel: documents/piketon/doe/groundwater/2010 GW Report.pdf
@@ -97,6 +112,16 @@ artifacts:
   bytes: 13656278
   media_type: application/pdf
   redistributable: true
+- rel: documents/piketon/doe/nepa/CX-270875.pdf
+  sha256: 7a6db93b9051295d5c43139c690ed38daa48fc89445ab0c6a7c4e8c0616d39a2
+  bytes: 594385
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/doe/nepa/CX-270956.pdf
+  sha256: 45ef813e14947415a7e535ad4c00e97ab2c4babb2e4c02383d51205e57128cd2
+  bytes: 579321
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/piketon/doe/well-logs/BSIA1-06B.pdf
   sha256: 475a3c6e450cde6a5317c4fbfbb0767f5a86175fc284c7b92a5891faab392488
   bytes: 85031
@@ -110,6 +135,16 @@ artifacts:
 - rel: documents/piketon/doe/well-logs/WP-01G.pdf
   sha256: 66c5004b81a3cf0589da628c1eb447efc8a833f15d496abe5be30a168c947c91
   bytes: 65241
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/fast41/FAST-41 Initiation Notice_Portsmouth Data Center_0.pdf
+  sha256: 151a200cbd2f01e0ffbe4bc3d5828d02843deb57d4215a74c610d2f52e78b14c
+  bytes: 71425
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/piketon/fast41/PORTS Technology Campus Executive Director Determination 9-28-2026.pdf
+  sha256: 8b35ea902ffb86f580cbb2840d33705ee82ee13fd31c8029ab5c802edca294b6
+  bytes: 252885
   media_type: application/pdf
   redistributable: true
 - rel: documents/piketon/opsb/A1001001A26H31B54552D02852.pdf

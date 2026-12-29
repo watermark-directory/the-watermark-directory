@@ -8,9 +8,9 @@ Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `wate
 
 ## Headline
 
-- **401** catalogued datasets — **341** reviewed.
-- **394** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **278** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **404** catalogued datasets — **341** reviewed.
+- **397** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **281** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -52,11 +52,11 @@ Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 42 | 42 | 0 | 0 |
+| extracted | oepa | 43 | 43 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
-| extracted | piketon | 1 | 1 | 0 | 0 |
+| extracted | piketon | 3 | 3 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 2 | 2 | 0 | 0 |
 | extracted | recorder | 3 | 3 | 0 | 0 |
@@ -150,7 +150,7 @@ Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `wate
 | mansfield | 80 | 54 | 26 |
 | new-albany | 79 | 53 | 26 |
 | ottawa | 83 | 60 | 23 |
-| piketon | 82 | 56 | 26 |
+| piketon | 85 | 59 | 26 |
 | portsmouth | 89 | 76 | 13 |
 | sandusky | 85 | 64 | 21 |
 | shalersville | 80 | 54 | 26 |

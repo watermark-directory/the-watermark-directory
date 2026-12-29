@@ -1,5 +1,5 @@
 id: piketon-grid
-title: Piketon — Grid Posture (OPSB 26-0746-EL-BGN PORTS Energy Center docket and its 26-1070-EL-BGN sibling)
+title: Piketon — Grid Posture (OPSB 26-0746-EL-BGN PORTS Energy Center docket, its 26-1070-EL-BGN sibling, and the Baku–Gavin 765 kV case)
 scope: extracted
 status: needs-review
 producer:
@@ -10,11 +10,17 @@ producer:
     26-1070-EL-BGN ("PORTS-Pike Energy Center II"; 3 filings), read in a browser 2026-12-17.
     December 27 follow-up reviewed the October 23 letter and four Center I filings.
     See data/research/piketon-generation-2026-12-27/manifest.yaml for filenames and hashes.
+    Re-read 2026-12-29 over plain HTTP: 26-0746-EL-BGN now lists 126 filings. The same day's read
+    added the filing indexes of 26-0426-EL-BTX (Baku-Gavin 765 kV, 77 filings), 26-0866-EL-BLN
+    (Monza 345 kV Station, 42) and 26-0867-EL-BLN (Baku 765 kV Station, 11).
 license: Public record (state siting docket)
 access_tier: public
 site_scope: site:piketon
 storage:
 - relpath: extracted/grid/piketon/opsb-26-0746-el-bgn.docket.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/grid/piketon/opsb-26-0426-el-btx.docket.yaml
   media_type: application/x-yaml
   lfs: false
 refresh:
@@ -37,3 +43,9 @@ notes: >-
   including a third-party system impact study; and that 26-1070-EL-BGN exists, filed by the same
   applicant, still at pre-application. Center II proposes up to 5 GW
   [verified] in the October 23 letter. Remaining capture priorities are in the docket record.
+  The 2026-12-29 re-read adds the ALJ entry of December 28 (three interventions granted), the
+  landowners' motion on scope, and a correction: the "November 17 response" of Staff Report note 40
+  is an email to Staff, not a filing. The Baku-Gavin record is an index only, with no filing
+  held. It establishes from DIS's own summary that the Board approved the stipulation and issued
+  the certificate on 2026-12-17, and that the application's cost section was filed under a motion
+  for protective order.

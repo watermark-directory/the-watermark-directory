@@ -1,0 +1,57 @@
+doc_id: edoc-4424102-d7f3bea0
+source_path: data/documents/oepa/piketon/edoc-4424102.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+image_pages_read: []
+dpi: 0
+producer:
+  model: claude-fable-5-2
+  run_on: '2026-12-29'
+source_text_excerpt: >-
+  "Ohio EPA is aware of a project “PORTS-Pike Energy Center II” that is currently in the pre-application
+  phase with the Ohio Power Siting Board (OPSB). That project intends to use the laydown yard identified
+  in the southern portion of the site in the application as an energy center."
+action:
+  confidence: high
+  warnings:
+  - Pages 1-3 of 5 were read from the text layer. The rest of the comments were not read.
+  - A comment letter states what the agency asked. No response is held.
+  - >-
+    The letter's page headers call the project Bobo Data Storage Facility and its subject line Bobo Technology
+    Project. Both are the same Ohio EPA ID.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: DSW401263102A1
+  action: technical comments issued
+  action_date: '2026-12-11'
+  plans_received_date: '2026-10-22'
+  expiration_date: null
+  applicant: Portsmouth DevCo, LLC
+  applicant_address: 3 Lagoon Dr. Suite 280, Redwood City, CA 94065
+  contact_name: Karl Brutsaert
+  contact_email: null
+  contact_firm: null
+  project_name: Bobo Technology Project
+  site_address: near Bobo Road, Pike County (39.0085, -82.9455)
+  affected_resource: >-
+    Millstone Run (2,746 linear feet, Warmwater Habitat, State Resource Water), Little Beaver Creek (5,376
+    linear feet, Warmwater Habitat), Wetland 2-I and Stream 2-028
+  parcel_ids: []
+  note: >-
+    Ohio EPA's technical comments on the Section 401 application for the Bobo Technology Project, five
+    pages. Corps Public Notice LRH-2026-00976-SCR. The application, to construct six data center buildings,
+    was received October 22, 2026 and found administratively complete November 23, 2026. The public comment
+    period ends January 20, 2027. The agency says Midland Mud Salamanders, a state threatened species,
+    were found in Stream 2-028, that the connected Wetland 2-I is therefore a Category 3 wetland, and
+    asks for an alternative that avoids both. It says the PORTS-Pike Energy Center II project, in pre-application
+    at the Power Siting Board, intends to use the laydown yard in the southern portion of the site as
+    an energy center, and asks the applicant to clarify the end use. It records impacts to 2,746 linear
+    feet of Millstone Run and 5,376 linear feet of Little Beaver Creek and asks how they could be avoided.
+  application_received: '2026-10-22'
+  administratively_complete: '2026-11-23'
+  public_comment_period_ends: '2027-01-20'
+  corps_public_notice: LRH-2026-00976-SCR
+  buildings: 6

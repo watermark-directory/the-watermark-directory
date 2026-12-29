@@ -257,6 +257,65 @@ def test_backfill_refreshes_needs_review_preserving_prose(tmp_path: Path) -> Non
     assert len(e.storage) == 2
 
 
+def test_a_narrowed_needs_review_entry_keeps_concrete_paths(tmp_path: Path) -> None:
+    """A ``site:<slug>`` owner survives a refresh with its storage still resolvable (#778/#2138).
+
+    The discovered dataset templates the site segment, and ``site_scope`` is preserved. Writing the
+    template back under the narrowed owner would declare an entry that resolves for no site, so the
+    refresh pins the template to the owner instead, and a second run is a no-op.
+    """
+    settings = _settings(tmp_path)
+    _write(settings, "extracted/piketon/fast41/notice.epa.yaml")
+    _write(settings, "extracted/piketon/fast41/determination.epa.yaml")  # a new file to fold in
+    cat = settings.catalog_dir / "extracted"
+    cat.mkdir(parents=True)
+    (cat / "fast41.yaml").write_text(
+        textwrap.dedent(
+            """\
+            id: fast41
+            title: FAST-41 documents for one campus
+            scope: extracted
+            status: needs-review
+            producer:
+              kind: extracted
+              source: Permitting Council dashboard
+            site_scope: site:piketon
+            storage:
+            - relpath: extracted/piketon/fast41/notice.epa.yaml
+              media_type: application/x-yaml
+            refresh:
+              cadence: on-demand
+            """
+        ),
+        encoding="utf-8",
+    )
+    actions = backfill(scopes=("extracted",), apply=True, settings=settings)
+    assert [a.action for a in actions] == ["refresh"]
+    e = {x.id: x for x in load_entries(settings=settings)}["fast41"]
+    assert e.site_scope == "site:piketon"
+    assert [s.relpath for s in e.storage] == [
+        "extracted/piketon/fast41/determination.epa.yaml",
+        "extracted/piketon/fast41/notice.epa.yaml",
+    ]
+    # idempotent: the pinned form is what the next run renders
+    again = backfill(scopes=("extracted",), apply=True, settings=settings)
+    assert [a.action for a in again] == ["skip-unchanged"]
+
+
+def test_a_slug_scoped_needs_review_entry_keeps_its_template(tmp_path: Path) -> None:
+    """Pinning is for a narrowed owner only: a ``slug-scoped`` refresh still writes ``{site}``."""
+    settings = _settings(tmp_path)
+    _write(settings, "extracted/piketon/fast41/notice.epa.yaml")
+    actions = backfill(scopes=("extracted",), apply=True, settings=settings)
+    assert [a.action for a in actions] == ["create"]
+    e = {x.id: x for x in load_entries(settings=settings)}["fast41"]
+    assert e.site_scope == "slug-scoped"
+    assert [s.relpath for s in e.storage] == ["extracted/{site}/fast41/notice.epa.yaml"]
+    assert [a.action for a in backfill(scopes=("extracted",), settings=settings)] == [
+        "skip-unchanged"
+    ]
+
+
 def test_only_filter_restricts_by_id_prefix(tmp_path: Path) -> None:
     settings = _settings(tmp_path)
     _write(settings, "reference/echo/maumee-wwtp.potw.yaml")
