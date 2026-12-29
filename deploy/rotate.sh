@@ -87,8 +87,25 @@ Set one with:  ./rotate.sh set <config key>      (namespace: ${NAMESPACE})
 Not settable here — different mechanisms, see SECRETS.md:
   TURNSTILE_SECRET_KEY   Pulumi-provisioned  ./rotate.sh turnstile
   ASK_PLUGIN_TOKEN       wrangler-set        cd ../web && wrangler pages secret put ASK_PLUGIN_TOKEN
-  CLOUDFLARE_API_TOKEN   GitHub Actions secret
+  CLOUDFLARE_API_TOKEN_NEXT   GitHub Pages deployment secret
 EOF
+}
+
+# Check before reading a replacement or calling Cloudflare. A successful
+# pulumi up with ignored deploymentConfigs cannot prove a secret was installed.
+require_pages_management() {
+  local mode
+  mode="$(pulumi config --json </dev/null |
+    jq -er --arg key "${NAMESPACE}:preservePagesConfig" '
+      if type != "object" then error("invalid config")
+      elif has($key) then .[$key].value | tostring
+      else "false" end
+    ')" || die "cannot verify Pages ownership from the selected stack"
+  case "$mode" in
+    false) return 0 ;;
+    true) die "preservePagesConfig is enabled. Rotate Pages credentials outside Pulumi. See SECRETS.md." ;;
+    *) die "invalid preservePagesConfig setting" ;;
+  esac
 }
 
 # --- set --------------------------------------------------------------------------------
@@ -101,39 +118,32 @@ cmd_set() {
   multiline="$(secret_field "$key" 3)"
   env_var="$(secret_field "$key" 2)"
 
-  # Capture the value. Piped/redirected stdin wins; otherwise prompt without echo. A
-  # multi-line value (the PKCS#8 PEM) can't come from a no-echo prompt, so require a file.
-  local tmp
-  tmp="$(mktemp)"
-  # shellcheck disable=SC2064  # expand $tmp now, at trap-set time
-  trap "rm -f '$tmp'" EXIT
+  case "$env_var" in
+    "(Hyperdrive origin)"|"(Lambda env)") ;;
+    *) require_pages_management ;;
+  esac
 
+  # Keep plaintext out of files and command arguments. The sentinel stops
+  # command substitution from stripping trailing newlines from PEM input.
+  local value
   if [[ ! -t 0 ]]; then
-    cat > "$tmp"
+    value="$(cat && printf .)" || die "could not read secret"
+    value="${value%.}"
   elif [[ "$multiline" == "yes" ]]; then
-    die "$key is multi-line — pipe it in:  ./rotate.sh set $key < key.pkcs8.pem"
+    die "$key is multi-line — pipe it directly from your secret manager"
   else
-    local value
     read -rsp "New value for ${NAMESPACE}:${key} (not echoed): " value
     echo
-    printf '%s' "$value" > "$tmp"
   fi
-  [[ -s "$tmp" ]] || die "empty value — nothing set"
-
-  # Single-line values pick up a stray newline from every pipe going; strip it. Multi-line
-  # PEMs keep theirs (the trailing newline is part of the armour). Rewritten through a shell
-  # variable rather than a second temp file: a `$tmp.trimmed` would sit outside the EXIT
-  # trap, so an interrupt between writing it and moving it would strand the plaintext secret.
   if [[ "$multiline" != "yes" ]]; then
-    local trimmed
-    trimmed="$(tr -d '\r\n' < "$tmp")"
-    printf '%s' "$trimmed" > "$tmp"
+    value="${value//$'\r'/}"
+    value="${value//$'\n'/}"
   fi
+  [[ -n "$value" ]] || die "empty value — nothing set"
 
   echo "==> pulumi config set --secret ${NAMESPACE}:${key}"
-  pulumi config set --secret "${NAMESPACE}:${key}" < "$tmp"
-  rm -f "$tmp"
-  trap - EXIT
+  printf '%s' "$value" | pulumi config set --secret "${NAMESPACE}:${key}"
+  unset value
 
   echo "==> pulumi up"
   # shellcheck disable=SC2086  # $ASSUME_YES is a deliberate optional flag
@@ -164,6 +174,7 @@ EOF
 
 # --- turnstile --------------------------------------------------------------------------
 cmd_turnstile() {
+  require_pages_management
   local account sitekey
   # CLOUDFLARE_ACCOUNT_ID wins, so CI (pages.yml has no Pulumi login) can reach the API too.
   account="${CLOUDFLARE_ACCOUNT_ID:-$(pulumi config get "${NAMESPACE}:cloudflareAccountId" </dev/null 2>/dev/null || true)}"
