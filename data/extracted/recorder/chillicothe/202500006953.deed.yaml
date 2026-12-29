@@ -178,9 +178,10 @@ deed:
     instruments by US Paper Mill LLC: three open-end mortgages in late 2025, and in
     August 2026 a warranty deed and a lease with Critical Infrastructure I DST and
     a quit-claim deed and easement with US Power and Cattle Company LLC. The six August
-    2026 instruments (202600005413, 202600005414 and 202600005705 to 202600005708)
-    were pulled the same day and are read beside this file; the mortgages are index
-    rows only. All are listed in data/documents/recorder/chillicothe/filename-map.yaml.'
+    2026 instruments (202600005413, 202600005414 and 202600005705 to 202600005708),
+    the first of the mortgages (202500007050) and its 2026 modification (202600005158)
+    were pulled the same day and are read beside this file; the other two mortgages
+    are index rows only. All are listed in data/documents/recorder/chillicothe/filename-map.yaml.'
   grantor_as_described: Pixelle Specialty Solutions LLC, a Delaware limited liability
     company
   grantee_as_described: US Paper Mill LLC, a Delaware limited liability company, whose

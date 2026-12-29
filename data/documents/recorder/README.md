@@ -16,7 +16,7 @@ reads live in the mirrored [`data/extracted/recorder/`](../../extracted/recorder
 | [`bistrozzi-notices/`](bistrozzi-notices/) | Bistrozzi-entity lien-priority notices (R.C. 1311.04 Notices of Commencement). |
 | [`port-authority/`](port-authority/) | Port-authority conveyances (e.g. `…-amazon-deed.pdf`). |
 | [`youngstown/`](youngstown/) | Mahoning County Recorder deeds for the 1775 Logan Ave parcels, Youngstown site. Served as PNG page tiles; see its `filename-map.yaml`. |
-| [`chillicothe/`](chillicothe/) | Ross County Recorder instruments for the former Chillicothe paper mill: the 2025 deed (Pixelle to US Paper Mill) and the six instruments recorded in August 2026 (two deeds, a lease memorandum, a mortgage assumption, a partial release and an easement agreement). Each is served as one PDF; see its `filename-map.yaml`. |
+| [`chillicothe/`](chillicothe/) | Ross County Recorder instruments for the former Chillicothe paper mill: the 2025 deed (Pixelle to US Paper Mill), the first mortgage of October 2025 and its July 2026 modification, and the six instruments recorded in August 2026 (two deeds, a lease memorandum, a mortgage assumption, a partial release and an easement agreement). Each is served as one PDF; see its `filename-map.yaml`. |
 
 Files are named by the Recorder's **instrument number** (e.g.
 `202508130008300.pdf` = recording date + sequence). Keep the as-received names —

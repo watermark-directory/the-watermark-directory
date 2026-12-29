@@ -1,0 +1,442 @@
+doc_id: 202500007050-348fedf0
+source_path: data/documents/recorder/chillicothe/202500007050.pdf
+kind: deed
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+dpi: 120
+source_text_excerpt: ''
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+deed:
+  confidence: high
+  warnings:
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and
+    the entity graph reads those fields as a conveyance. The parties are in the role
+    fields.'
+  - The mortgage states the principal and the maturity date and no interest rate.
+    It refers to "the rate stated in the Note" (page 11). The Note, the Loan and Security
+    Agreement, any Guaranty and the Environmental Indemnity Agreement it names are
+    not attached and are not of record here.
+  - No guarantor, member or manager is named. Guarantors are referred to only in general
+    terms ("any guarantor of the Loan", page 6).
+  - The Property ID list on page 4 gives 28 numbers. Exhibit B of deed 202500006953
+    lists 31. The three the mortgage's list leaves out are 305615001000, 305525023000
+    and 305525022000; Exhibit A of the mortgage nevertheless describes the land under
+    those numbers (Parcel 12, pages 36-37, and Parcel 13, pages 37-38).
+  - Exhibit A begins "Parcels 1 through 3 are intentionally omitted." (page 25) and
+    ends with a line "A.P.N. C050060005800" (page 45) that is not in the form of a
+    Ross County parcel number. The instrument does not say what Parcels 1 to 3 are,
+    where they lie or what the last line refers to.
+  - The form page headed 'EXHIBIT "A" / LEGAL PROPERTY DESCRIPTION' (page 24) is blank;
+    the description follows on pages 25 to 45 in a different typeface, without the
+    form's footer or the Borrower's initials.
+  - Section 13 calls itself "this Section 11" (page 13). Section 16 says the parties'
+    addresses are "on the first page"; they are on the second (page 1). The initials
+    line is blank on page 1 only.
+  - The file number written by hand on page 0 is read as NCS-1270686-STLO, with some
+    digits uncertain. The same number is printed on deed 202500006953.
+  - The date and the names in the acknowledgment (page 23) are handwritten. The date
+    agrees with the typed date on page 1.
+  - Exhibit A names private individuals as an adjoining owner (page 43) and as the
+    parties to a 1906 deed (page 41). No home address appears. The names are not repeated
+    here.
+  instrument_type: Open-End Mortgage, Assignment of Leases and Rents, Fixture Filing,
+    and Security Agreement (Securing Future Advances)
+  instrument_no: '202500007050'
+  recording_date: '2025-10-21'
+  grantors: []
+  grantees: []
+  consideration: null
+  parcel_ids:
+  - '305527014000'
+  - '305527012000'
+  - '305527011000'
+  - '305527010000'
+  - '305527009000'
+  - '305527008000'
+  - '305527007000'
+  - '305527006000'
+  - '305528008000'
+  - '305522061000'
+  - '305523014000'
+  - '305543001000'
+  - '241607070600'
+  - '241607041000'
+  - '251607039000'
+  - '241607042000'
+  - '241607049000'
+  - '305537008000'
+  - '305537025000'
+  - '241607048000'
+  - '241607043000'
+  - '261607292000'
+  - '305608001000'
+  - '305615025000'
+  - '305615024000'
+  - '251608048000'
+  - '251608006000'
+  - '241608007000'
+  county: Ross
+  legal_description: 'Exhibit A (pages 25-45): Parcels 4 through 27, each headed "(Ross
+    County)", partly in the City of Chillicothe and partly in the Township of Scioto.
+    Parcels 1 through 3 are "intentionally omitted" (page 25). Eighteen parcels state
+    an area and the areas add to 501.744 acres; Parcels 18 to 23 state none. Parcel
+    by parcel, the numbering and the stated areas are the same as in Exhibit A of
+    deed 202500006953. The courses were not compared.'
+  note: US Paper Mill LLC mortgages the former paper mill to US Paper Funds LLC to
+    secure a note of $12,000,000.00 that matures on November 1, 2026. Made as of October
+    7, 2025, six days after the deed from Pixelle Specialty Solutions LLC was signed,
+    and recorded 2025-10-21 at OR Vol. 586, pp. 5550-5595, four days after that deed
+    was recorded. Prepared by and returned to Capella Mortgage Corp., Las Vegas.
+  title_on_cover: OPEN-END MORTGAGE, ASSIGNMENT OF LEASES AND RENTS, SECURITY AGREEMENT
+    AND FIXTURE FILING (OHIO) (page 0)
+  mortgagor: US Paper Mill LLC, "a Delaware limited liability company ('Borrower'),
+    whose address is 2001 N. Division St., Harvard, Illinois 60033" (page 1)
+  mortgagee: US Paper Funds LLC, "a Nevada series limited liability company, as mortgagee
+    ('Lender'), whose address is 3765 E. Sunset Road, Ste. B2, Las Vegas, Nevada 89120"
+    (page 1). The Lender does not sign.
+  mortgagor_signer: James Tucker, Authorized Signer (name and title typed; page 22)
+  property_as_stated: 100 E. 8th Street, Chillicothe, Ohio 45601 (pages 1 and 4)
+  loan:
+    note: '"The Secured Note payable by Borrower to the order of Lender in the principal
+      amount of Twelve Million and 00/100 Dollars ($12,000,000.00), which matures
+      on November 1, 2026" (section 1.17, page 6)'
+    principal: $12,000,000.00
+    maximum_indebtedness: '"THE MAXIMUM AMOUNT OF UNPAID LOAN INDEBTEDNESS, EXCLUSIVE
+      OF INTEREST, THAT MAY BE OUTSTANDING AT ANY ONE TIME IS $12,000,000.00." (page
+      1; repeated in section 22, page 16)'
+    maturity: '2026-11-01'
+    interest_rate: not stated in this instrument
+    loan_no: CAP-323760
+    lien_position: '"a first position lien and security interest" (section 11, page
+      12)'
+    future_advances: '"On request by Borrower, Lender, at Lender''s option, may make
+      future advances to Borrower" (section 22, page 16)'
+    statutes_cited: Ohio Revised Code section 5301.233 (section 13, page 13) and section
+      1311.14 (section 39.1, page 20)
+    other_dollar_figures: $2,000.00, the threshold for notifying the Lender of casualty
+      damage (section 4.1, page 8). No other dollar figure appears apart from the
+      recording fee.
+    pages:
+    - 1
+    - 6
+    - 12
+    - 13
+    - 16
+    - 20
+  property_ids_as_listed:
+    count: 28
+    page: 4
+    note: Section 1.16, "Property ID No.:", in the order printed. All 28 are among
+      the 31 parcel numbers in Exhibit B of deed 202500006953.
+  exhibit_a:
+  - parcel: '4'
+    heading_parcel_numbers: 24-16-07-041.000
+    acres_stated: '110.062'
+    pages:
+    - 25
+    - 26
+  - parcel: '5'
+    heading_parcel_numbers: 24-16-07042.000
+    acres_stated: '2.000'
+    pages:
+    - 26
+    - 27
+  - parcel: '6'
+    heading_parcel_numbers: 30-55-43001.000 and 24-16-07070.600
+    acres_stated: '184.357'
+    pages:
+    - 27
+    - 28
+    - 29
+    - 30
+  - parcel: '7'
+    heading_parcel_numbers: 30-55-37-025.000 and 24-16-07048.000
+    acres_stated: '2.487'
+    pages:
+    - 30
+  - parcel: '8'
+    heading_parcel_numbers: 30-56-08001.000, 24-16-07043.000, and 26-16-07292.000
+    acres_stated: '86.421'
+    pages:
+    - 31
+    - 32
+    - 33
+  - parcel: '9'
+    heading_parcel_numbers: 30-55-37008.000 and 24-16-07049.000
+    acres_stated: '4.039'
+    pages:
+    - 33
+    - 34
+  - parcel: '10'
+    heading_parcel_numbers: 30-56-15024.000
+    acres_stated: '2.773'
+    pages:
+    - 34
+    - 35
+  - parcel: '11'
+    heading_parcel_numbers: 30-56-15025.000
+    acres_stated: '3.537'
+    pages:
+    - 35
+    - 36
+  - parcel: '12'
+    heading_parcel_numbers: 30-56-15001.000
+    acres_stated: '0.264'
+    pages:
+    - 36
+    - 37
+  - parcel: '13'
+    heading_parcel_numbers: 30-55-25022.000 and 30-55-25023.000
+    acres_stated: '0.234'
+    pages:
+    - 37
+    - 38
+  - parcel: '14'
+    heading_parcel_numbers: 30-55-23-014.000
+    acres_stated: '7.567'
+    pages:
+    - 38
+  - parcel: '15'
+    heading_parcel_numbers: 30-55-22-061.000
+    acres_stated: '2.102'
+    pages:
+    - 38
+    - 39
+  - parcel: '16'
+    heading_parcel_numbers: 30-55-28008.000
+    acres_stated: '0.190'
+    pages:
+    - 39
+    - 40
+  - parcel: '17'
+    heading_parcel_numbers: 30-55-27014.000
+    acres_stated: '0.358'
+    pages:
+    - 40
+  - parcel: '18'
+    heading_parcel_numbers: 30-55-27012.000
+    acres_stated: null
+    pages:
+    - 41
+  - parcel: '19'
+    heading_parcel_numbers: 30-55-27-011.000
+    acres_stated: null
+    pages:
+    - 41
+  - parcel: '20'
+    heading_parcel_numbers: 30-55-27-010.000
+    acres_stated: null
+    pages:
+    - 41
+  - parcel: '21'
+    heading_parcel_numbers: 30-55-27-009.000
+    acres_stated: null
+    pages:
+    - 41
+  - parcel: '22'
+    heading_parcel_numbers: 30-55-27-008.000
+    acres_stated: null
+    pages:
+    - 41
+  - parcel: '23'
+    heading_parcel_numbers: 30-55-27-007.000 and 30-55-27-006.000
+    acres_stated: null
+    pages:
+    - 42
+  - parcel: '24'
+    heading_parcel_numbers: 25-16-08048.000
+    acres_stated: '60.226'
+    pages:
+    - 42
+  - parcel: '25'
+    heading_parcel_numbers: 25-16-07039.000
+    acres_stated: '9.681'
+    pages:
+    - 42
+    - 43
+  - parcel: '26'
+    heading_parcel_numbers: 24-16-08007.000
+    acres_stated: '22.840'
+    pages:
+    - 43
+    - 44
+  - parcel: '27'
+    heading_parcel_numbers: 25-16-08006.000
+    acres_stated: '2.606'
+    pages:
+    - 44
+    - 45
+  exhibit_a_acres_stated_sum: '501.744'
+  exhibit_a_acres_basis: arithmetic on the 18 areas the exhibit prints; the instrument
+    states no total
+  parcel_8:
+    heading: '"Parcel 8 (Ross County) Parcel #s 30-56-08001.000, 24-16-07043.000,
+      and 26-16-07292.000 / Address: Mead Plant fronting on the E Side of S Bridge
+      St. Eastern Ave & N of RR Tracts 8th & Eastern Ave; Chip Yard fronting on E
+      Side of S Bridge St., Chillicothe, OH 45601" (page 31)'
+    area: '"Containing 86.421 acres, more or less (Area ''A''= 18.629 acres and Area
+      ''B''= 67.792 acres of which 48.831 Acres lies in the City of Chillicothe and
+      37.590 Acres lies in the Township of Scioto" (page 33)'
+    why_noted: This is the only parcel of the 24 that the description attached to
+      the 2026 modification (202600005158) leaves out.
+    pages:
+    - 31
+    - 32
+    - 33
+  terms:
+    use: '"Unless otherwise required by Governmental Requirements or unless Lender
+      otherwise provides prior written consent, Borrower shall not change, nor allow
+      changes in, the use of the Mortgaged Property from the current use of the Mortgaged
+      Property as of the date of this Security Instrument." The Borrower also may
+      not seek a change of zoning without the Lender''s written consent (section 3,
+      pages 7-8). The current use is not described.'
+    alteration: Borrower shall "not substantially alter, remove, or demolish the Mortgaged
+      Property or any of the Improvements" except to replace fixtures and equipment
+      in kind (section 2(b), page 7).
+    transfer: A sale, option or further encumbrance of the property, a transfer of
+      interests in the Borrower, or a change in the character or use of the property
+      lets the Lender accelerate (section 19.1, pages 14-15).
+    leases: Leases are assigned to the Lender and subject to its review (sections
+      6-8, pages 10-12).
+    water_rights: '"All water rights of whatever kind or character, surface or underground,
+      appropriative, decreed, or vested, that are appurtenant to the Mortgaged Property
+      or otherwise used or useful in connection with the intended development of the
+      Mortgaged Property." (section 1.24, page 7). Printed form language; no well,
+      intake or permit is named.'
+    excluded_from_the_security: '"any Guaranty and the Environmental Indemnity Agreement
+      dated the date of this Security Instrument" (section 1.15, page 4)'
+    receiver: The Lender may have a receiver appointed on default (section 36, page
+      19).
+  other_agreements_named:
+  - Loan and Security Agreement ("Loan Agreement"), of even date
+  - Secured Note, of even date
+  - any Guaranty (no guarantor named)
+  - Environmental Indemnity Agreement, of even date
+  - Arbitration Agreement (section 35, page 18)
+  executed: '2025-10-07'
+  executed_basis: 'Page 1: "made as of October 7, 2025". Page 23: acknowledged October
+    7, 2025 (handwritten), State of Nevada, County of Clark.'
+  recording_stamp: '"202500007050 10/21/2025 1:45PM Filed for Record in ROSS County,
+    OH Anthony Maughmer, Rec Rec Fees: $391.00 OE M OR Vol 586 Pgs 5550 - 5595 ERECORDING"
+    (page 0)'
+  auditor_stamp: null
+  acknowledged: State of Nevada, County of Clark, October 7, 2025 (handwritten; page
+    23)
+  prepared_by: Capella Mortgage Corp., 3765 E. Sunset Road, Ste. B2, Las Vegas, Nevada
+    89120 (pages 0 and 1)
+  title_file_no: NCS-1270686-STLO (handwritten, page 0; some digits uncertain)
+  title_company: First American Title Insurance Company - NCS St Louis, 101 S. Hanley,
+    Suite 575, Saint Louis, MO 63105 (printed label, page 45)
+  form: Lightning Docs, v207 (footer, pages 0-24)
+  not_in_the_instrument: As a reading by eye of all 46 pages, the words "data center",
+    "digital", "server", "computing", "megawatt", "MW", "power plant", "cogeneration"
+    and "pulp" do not appear, and "data" appears once, in "title insurance policies
+    and similar data" (page 20). The instrument does not name Aligned, Alignment Engine,
+    Critical Infrastructure, CAI Investments, a tenant or a purchaser. Its descriptions
+    of use are address lines in Exhibit A, such as "Mead Plant" and "Chip Yard" (page
+    31).
+read_method: Every page was rendered from the Recorder's image-only PDF at 120 DPI
+  and read as an image by a delegated reader running the same model, with the figures,
+  parcel numbers, acreages and handwriting re-rendered at 300 DPI. The session that
+  wrote this file then read again, as images, pages 0 to 7 (cover, parties, granting
+  clause, definitions, the Property ID list, the Note and the opening covenants),
+  pages 22 and 23 (signature and acknowledgment), and pages 25, 31, 33 and 45 of Exhibit
+  A; the Property ID list was re-read at 300 DPI. The bearings and distances of the
+  land description were read at page resolution only and are not transcribed. The
+  PDF has no text layer and no OCR was run. It is the Recorder's public download,
+  not a certified copy.
