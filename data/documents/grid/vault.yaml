@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-27T02:05:53+00:00'
+  generated_at: '2026-12-29T06:41:07+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 30
-    bytes: 101003761
-    distinct_addresses: 30
+    artifacts: 33
+    bytes: 109762883
+    distinct_addresses: 33
 artifacts:
 - rel: documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
   sha256: bc4de8082ebdcbed674045cce2b10f73de98fc95e6e783c644b1b6372e7e715f
@@ -86,6 +86,21 @@ artifacts:
 - rel: documents/grid/pjm-202c-2026/pjm-application-202-26-33.pdf
   sha256: c724f785fcd5f735c456b5e10458dc290e1cc3b7ae8e0882c5f93d3d5b2fafcc
   bytes: 156301
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/portsmouth/2021-ohio-state-infrastructure-report.pdf
+  sha256: 7c4b9366b98a5caef73af737d4d7fdff2662f60131873481f2a1f4fe32eb881e
+  bytes: 3076084
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf
+  sha256: c9f63eb8f80fafd6f5482f8eeffbcda32dc47b4e4237b597d6e1ac3e3b837a75
+  bytes: 2592669
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf
+  sha256: 4e393e2548d5bc114f925d4a6fa65ecb7b7af8aab8cfe373311ec604e8aeda18
+  bytes: 3090369
   media_type: application/pdf
   redistributable: true
 - rel: documents/grid/puco-26-1165-el-pip/PUCOGoogle.pdf

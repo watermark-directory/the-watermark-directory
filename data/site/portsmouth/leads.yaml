@@ -71,20 +71,18 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: How many megawatts has AEP Ohio been asked to serve?
+  title: AEP was asked for 1,000 MW. Who signed for it, and how much is for the first two halls?
   detail: >
-    The applicant's June 2026 site exhibit draws a substation and switching yard, a second substation,
-    an "AEP Medium Voltage Substation" and AEP transmission-line corridors, all east of Gallia Pike. It
-    prints no megawatt or voltage figure. No PUCO, OPSB or PJM filing for this site has been found, and
-    tracker estimates of 100-450 MW carry no source. The air permit sizes backup generation (527 MW
-    across all 197 engines, 258.5 MW for DC1/DC2), which bounds the IT load only by inference. AEP's
-    Althea Station and Althea - Sweetgum 138kV files, read on 2026-12-28, do not answer it. They
-    describe a new substation about 3.8 miles north of the campus and the rebuild of an existing 69 kV
-    line at 138 kV. They name no customer and give no load, and AEP's consultants surveyed for
-    both in 2021. An anonymous commenter counts that line as part of the campus project; nothing in
-    AEP's files says so. A load-study request, an AEP service agreement, a PJM supplemental-project
-    filing, or a Power Siting Board filing for the line would answer.
-  source: data/extracted/permits/dazzler-permits/4143041.epa.yaml (site exhibit); data/extracted/oepa/portsmouth/edoc-3824264.epa.yaml and data/extracted/oepa/portsmouth/edoc-4258164.epa.yaml (AEP); data/extracted/oepa/portsmouth/edoc-4243187.epa.yaml (map); data/extracted/permits/dazzler-permits/4132441.epa.yaml (comment)
+    PJM's 2026-12-01 slides show a customer request for 1,000 MW at 345 kV by 2029-05-01, and one for
+    20 MW at 69 kV by 2028-03-31, for a site they call "Dazzler". AEP proposes a new 765/345 kV
+    station, Razzler, in a $416.94 million package still marked "Scoping". The slides name no company,
+    and a request is neither a signed contract nor measured use. The air permit's backup generation is
+    much smaller, at 258.5 MW for DC1/DC2 and 527 MW across all 197 engines (sums of the permitted
+    ratings), and nothing held explains the difference. AEP's Siting Board letter for the station (case
+    26-0960-EL-BLN, 666 pages) has not been read. That letter, a load-study request, or an AEP
+    service agreement would answer. The Althea - Sweetgum line that a commenter ties to the campus is an older
+    PJM project (b2604). The Razzler package does rebuild about half a mile of line at Althea.
+  source: data/extracted/grid/portsmouth/razzler-customer-delivery.interconnection.yaml; data/extracted/oepa/portsmouth/P0140356.pti.yaml (backup generation); data/extracted/permits/dazzler-permits/4132441.epa.yaml (comment)
 - id: WETLAND-AO-SEDIMENT
   kind: signal
   status: unanswered
