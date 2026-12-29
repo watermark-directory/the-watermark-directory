@@ -764,7 +764,7 @@ Dam entry is scoped `basins: [ohio-brush-creek]` because its conservatism holds 
 **below** the dam (82.8604 W), and this unit's frontage runs across it. So the plants screen on cited
 low flows bound to each permit in `reference/hydrology/low-flow-7q10.yaml`: 10,000 cfs for the seven
 Ohio River plants above the dam, 10,600 cfs for three below it, both as Ohio EPA quotes them from
-ORSANCO, and 0.0 cfs for West Portsmouth on Hygean Run. 18 rows report `no_7q10` and 1
+ORSANCO and as Kentucky's own fact sheets print them, and 0.0 cfs for West Portsmouth on Hygean Run. 18 rows report `no_7q10` and 1
 `no_receiving_water`: unscreenable, never unaffected.
 
 Files: `little-scioto-tygarts-wwtp.all-npdes.yaml`, `little-scioto-tygarts-wwtp.potw.yaml`,

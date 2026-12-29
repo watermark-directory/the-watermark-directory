@@ -1,0 +1,67 @@
+doc_id: Final Fact Sheet KY0048348-0fe94950
+source_path: data/documents/kdow/portsmouth/Final Fact Sheet KY0048348.pdf
+kind: npdes
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-29
+pages_read: [0, 4, 6, 7, 9, 14]
+image_pages_read: [6, 14]
+dpi: 75
+source_text_excerpt: >-
+  "KPDES No.: KY0048348 / AI No.: 1594 / Greenup County Environmental Commission Wastewater
+  Treatment Plant / KY-244 / Russell, Greenup County, Kentucky / Date: April 29, 2025"
+# Read from the PDF's own embedded text, with the Table 2 page checked against the page image. Page
+# references are the printed page numbers, which match the PDF page. Read for the
+# plant's position, design flow and the river's design low flow (#2369). The effluent, limits and
+# monitoring tables were not transcribed. The permit itself is not filed.
+permit:
+  confidence: high
+  warnings:
+  - >-
+    The stream-to-effluent flow ratio of 4608 on p. 15 divides 10,000 by 2.17 MGD. The 10,000 is the
+    7Q10 in cfs, entered under an MGD heading, so the ratio mixes units. Do not reuse it.
+  - >-
+    The note under Table 2 places the discharge in the impaired segment from mile point 340.8 to
+    356.6. The outfall coordinates and the 22.2 miles to Portsmouth's intake put it upstream of that
+    segment.
+  - >-
+    The sheet gives no basis for the 7Q10. It names ORSANCO only for its discharge standards.
+  facility_name: Greenup County Environmental Commission Wastewater Treatment Plant
+  permit_no: KY0048348
+  permit_action: renewal
+  applicant: Greenup County Environmental Commission, P.O. Box 471, Russell, Kentucky, 41169
+  application_no: null
+  public_notice_no: null
+  public_notice_date: '2025-02-20'
+  comment_period_end: '2025-03-22'
+  facility_address: KY-244, Russell, Greenup County, Kentucky
+  discharge_address: null
+  receiving_water: Ohio River
+  stream_network: null
+  outfalls:
+  - '001'
+  note: >-
+    Reissuance of a major KPDES permit. Disinfection changed from chlorine to peracetic acid
+    (Section 1.6).
+issuing_agency: Kentucky Department for Environmental Protection, Division of Water
+stream_design_flows:
+  source: Table 2, p. 7 of 24
+  receiving_water: Ohio River
+  seven_q10_cfs: 10000
+  seven_q10_basis: null
+  harmonic_mean_cfs: 38400
+  nearest_downstream_intake:
+    name: Portsmouth, OH
+    miles_downstream: 22.2
+    seven_q10_cfs: 10600
+    harmonic_mean_cfs: 42100
+    source: Table 3, p. 8
+plant_flow:
+  design_capacity_mgd: 3.5
+  design_capacity_source: Table 1, p. 5
+  average_flow_mgd: 2.17
+  average_flow_source: Table 1, p. 5
+outfall_001_location:
+  as_printed: >-
+    38.539574° N, 82.699890° W
+  source: Table 4, p. 10

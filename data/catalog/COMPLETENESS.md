@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T08:06:57.098052+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T09:27:22.694430+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **397** catalogued datasets — **338** reviewed.
-- **390** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **274** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **398** catalogued datasets — **339** reviewed.
+- **391** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **275** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -41,6 +41,7 @@ Snapshot reconciled: **2026-12-29T08:06:57.098052+00:00**. Regenerate with `wate
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
+| extracted | kdow | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
 | extracted | lancaster | 1 | 1 | 0 | 0 |
 | extracted | legal | 26 | 25 | 1 | 0 |
@@ -150,7 +151,7 @@ Snapshot reconciled: **2026-12-29T08:06:57.098052+00:00**. Regenerate with `wate
 | new-albany | 78 | 53 | 25 |
 | ottawa | 82 | 60 | 22 |
 | piketon | 81 | 56 | 25 |
-| portsmouth | 87 | 75 | 12 |
+| portsmouth | 88 | 76 | 12 |
 | sandusky | 84 | 64 | 20 |
 | shalersville | 79 | 54 | 25 |
 | sidney | 87 | 69 | 18 |

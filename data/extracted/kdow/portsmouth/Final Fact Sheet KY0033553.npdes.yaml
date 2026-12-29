@@ -1,0 +1,66 @@
+doc_id: Final Fact Sheet KY0033553-9e524e6c
+source_path: data/documents/kdow/portsmouth/Final Fact Sheet KY0033553.pdf
+kind: npdes
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-29
+pages_read: [0, 4, 6, 7, 9]
+image_pages_read: [6]
+dpi: 75
+source_text_excerpt: >-
+  "KPDES No.: KY033553 / AI No.: 1615 / Greenup Joint Sewer Agency WWTP / 211 Wurts Road / Wurtland,
+  Greenup County, Kentucky / Date: June 21, 2025"
+# Read from the PDF's own embedded text, with the Table 2 page checked against the page image. Page
+# references are the printed page numbers, which match the PDF page. Read for the
+# plant's position, design flow and the river's design low flow (#2369). The effluent, limits and
+# monitoring tables were not transcribed. The permit itself is not filed.
+permit:
+  confidence: high
+  warnings:
+  - >-
+    The face page prints the permit number as "KY033553", one zero short. The page headers and the
+    portal give KY0033553.
+  - >-
+    Table 3 prints a harmonic mean of 41,200 cfs at the Portsmouth intake. The Greenup County and
+    Worthington sheets print 42,100 cfs for the same intake.
+  - >-
+    The sheet gives no basis for the 7Q10. It names ORSANCO only for its discharge standards.
+  facility_name: Greenup Joint Sewer Agency WWTP
+  permit_no: KY0033553
+  permit_action: renewal
+  applicant: Greenup Joint Sewer Agency, 101 Wurts Road, Wurtland, Kentucky, 41144
+  application_no: null
+  public_notice_no: null
+  public_notice_date: '2025-04-02'
+  comment_period_end: '2025-05-02'
+  facility_address: 211 Wurts Road, Wurtland, Greenup County, Kentucky
+  discharge_address: null
+  receiving_water: Ohio River
+  stream_network: null
+  outfalls:
+  - '001'
+  note: >-
+    Reissuance of a major KPDES permit. The agency ended its pretreatment program after its only
+    industrial user left (Section 1.6).
+issuing_agency: Kentucky Department for Environmental Protection, Division of Water
+stream_design_flows:
+  source: Table 2, p. 7 of 25
+  receiving_water: Ohio River
+  seven_q10_cfs: 10000
+  seven_q10_basis: null
+  harmonic_mean_cfs: 38400
+  nearest_downstream_intake:
+    name: Portsmouth, Ohio
+    miles_downstream: 17.9
+    seven_q10_cfs: 10600
+    harmonic_mean_cfs: 41200
+    source: Table 3, p. 8
+plant_flow:
+  design_capacity_mgd: 1.1
+  design_capacity_source: Table 1, p. 5
+  average_flow_mgd: 0.347
+  average_flow_source: Table 1, p. 5
+outfall_001_location:
+  as_printed: >-
+    38.556111° N, 82.780556° W
+  source: Table 4, p. 10

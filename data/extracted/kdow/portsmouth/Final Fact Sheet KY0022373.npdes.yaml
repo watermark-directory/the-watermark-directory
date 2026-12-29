@@ -1,0 +1,66 @@
+doc_id: Final Fact Sheet KY0022373-c44c8fbb
+source_path: data/documents/kdow/portsmouth/Final Fact Sheet KY0022373.pdf
+kind: npdes
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-29
+pages_read: [0, 4, 6, 8]
+image_pages_read: [6]
+dpi: 75
+source_text_excerpt: >-
+  "Ashland Wastewater Treatment Plant / 2600 Riverfront / Ashland, Boyd County, Kentucky / KPDES
+  No.: KY0022373 / AI No.: 308 / Date: January 19, 2020"
+# Read from the PDF's own embedded text, with the Table 1 page checked against the page image. Page
+# references are the printed page numbers; the cover is unnumbered, so PDF page = printed page + 1. Read for the
+# plant's position, design flow and the river's design low flow (#2369). The effluent, limits and
+# monitoring tables were not transcribed. The permit itself is not filed.
+permit:
+  confidence: high
+  warnings:
+  - >-
+    The permit this sheet supports was to expire on 2021-04-30. The renewal the portal holds is a
+    draft filed 2025-03-17 (documents 13333398 and 13333399), not issued on the portal as of
+    2026-12-29. The draft fact sheet states the same 7Q10, 10,000 cfs, but its nutrient calculation
+    uses 5381 MGD, about 8,326 cfs. The draft is not filed here.
+  - >-
+    The sheet gives no basis for the 7Q10. It names ORSANCO only for its discharge standards.
+  facility_name: Ashland Wastewater Treatment Plant
+  permit_no: KY0022373
+  permit_action: modification
+  applicant: City of Ashland, P. O. Box 1839, Ashland, Kentucky 41105-1839
+  application_no: null
+  public_notice_no: null
+  public_notice_date: '2019-12-11'
+  comment_period_end: '2020-01-10'
+  facility_address: 2600 Riverfront Drive, Ashland, Boyd County, Kentucky 41101
+  discharge_address: null
+  receiving_water: Ohio River
+  stream_network: null
+  outfalls:
+  - '001'
+  note: >-
+    Major KPDES permit modification that reduces whole-effluent toxicity testing at outfall 001 from
+    quarterly to annual (Section 1.5). The collection system is combined and has overflows (Section
+    1.3).
+issuing_agency: Kentucky Department for Environmental Protection, Division of Water
+stream_design_flows:
+  source: Table 1, p. 6 of 31
+  receiving_water: Ohio River
+  seven_q10_cfs: 10000
+  seven_q10_basis: null
+  harmonic_mean_cfs: 38400
+  nearest_downstream_intake:
+    name: Russell Water Plant
+    miles_downstream: 5.6
+    seven_q10_cfs: 10000
+    harmonic_mean_cfs: 38400
+    source: Table 2, p. 6
+plant_flow:
+  design_capacity_mgd: 11.0
+  design_capacity_source: Section 1.4, p. 4
+  average_flow_mgd: 6.33
+  average_flow_source: Table 4, p. 8
+outfall_001_location:
+  as_printed: >-
+    38°28'30" N, 82°37'30" W
+  source: Table 3, p. 8
