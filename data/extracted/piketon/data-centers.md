@@ -352,12 +352,13 @@ quality in the Lower Scioto watershed "is necessary".
   authorizes fill of 20,952 feet of stream. It classes 20,089 feet as perennial or intermittent.
   The other 863 feet are two non-jurisdictional streams, of 656 and 207 feet. Its table types
   both as intermittent (p. 4), while its narrative says they "have intermittent and perennial
-  flow" (p. 3). It does not reconcile the two. The October analysis prints the same total as
-  3,873 feet perennial and 17,079 intermittent. That is 207 and 656 feet more than the
-  certification's jurisdictional classes, so that analysis appears to count the 207-foot stream
-  as perennial `[inference]`. The May analysis proposed 40,994 feet of those two classes, so
-  about half `[inference]`. The certification's tables list no ephemeral stream; the May analysis
-  counted 22,580 feet of it.
+  flow" (p. 3). It does not reconcile the two. The 207-foot one is listed as Stream 13, and the
+  jurisdictional table also lists a Stream 13, 2,851 feet typed perennial (p. 2). The October
+  analysis prints the same total as 3,873 feet perennial and 17,079 intermittent. That is 207
+  and 656 feet more than the certification's jurisdictional classes, so that analysis appears to
+  count the 207-foot stream as perennial `[inference]`. The May analysis proposed 40,994 feet of
+  those two classes, so about half `[inference]`. The certification's tables list no ephemeral
+  stream; the May analysis counted 22,580 feet of it.
 
 ### Proposed stream and wetland fill
 
