@@ -14,7 +14,7 @@
  * Two things keep their own leaf at `/record/records/<group>/<id>/`:
  *
  *  - a record **not joined to a source document** — its extraction names no catalogued file
- *    (3 of Lima's 190: one connector pull, and the two OPC estimates, whose YAML carries no
+ *    (3 of Lima's 192: one connector pull, and the two OPC estimates, whose YAML carries no
  *    resolvable `source_path` even though the bundle they were read from is in the corpus);
  *  - a record whose source has **no page on this site** — the documents facet is locked, or the
  *    file is one the route filter excludes (`isRoutableDoc`).

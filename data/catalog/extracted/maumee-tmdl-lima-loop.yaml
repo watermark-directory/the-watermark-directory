@@ -7,7 +7,9 @@ producer:
   source: >-
     Maumee Watershed Nutrient TMDL, Appendix 4 "Individual NPDES Wasteload Allocations" (Tables
     A4.1, A4.3 and A4.5), read together with Ohio EPA general permit OHP000001 (Parts I.C.1,
-    IV.A.1, IV.B, IV.C, IV.D) and the December 2024 TMDL Biennial Report (pp. 17-18). A reviewed
+    IV.A.1, IV.B, IV.C, IV.D) and the December 2024 TMDL Biennial Report (pp. 17-18); and, read
+    2026-12-29, U.S. EPA Region 5's Decision Document, transmittal letter and Attachment 1, the
+    main TMDL report, the Responsiveness Summary and Appendix 8. For the first row, a reviewed
     transcription of the Allen County / Ottawa River rows: each figure was read from the PDF's
     embedded text layer and then RE-READ from a 200 DPI render of the same page, because a
     table's text layer carries the digits without carrying the column they sit in. The same
@@ -18,6 +20,15 @@ access_tier: public
 site_scope: site:lima
 storage:
 - relpath: extracted/maumee-tmdl/maumee-tp-wla-lima-loop.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/maumee-tmdl/maumee-tmdl-usepa-approval.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/maumee-tmdl/maumee-tmdl-report-lima-loop.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/maumee-tmdl/collection-index.yaml
   media_type: application/x-yaml
   lfs: false
 - relpath: extracted/maumee-tmdl/README.md
@@ -39,8 +50,25 @@ tags:
 - general-permit
 - cso
 - lake-erie
+- usepa-approval
+- allowance-for-future-growth
 notes: >-
-  One permits-epa row. The TMDL assigns the City of Lima WWTP (2PE00000) a spring-season
+  Three permits-epa rows and a read-status index for the collection's 19 documents. The second
+  and third rows, read 2026-12-29, add U.S. EPA Region 5's approval and the main report's method.
+  FROM THE APPROVAL: EPA approved the individual allocations and expressly not the watershed
+  general permit or any group allocation (Decision Document p. 24); the near-field allocations
+  stay in force and a permit must follow the more stringent of the two where they overlap
+  (p. 26); the Lima Refinery's allocation rests on 400 million gallons at 0.37 mg/L (p. 25).
+  FROM THE REPORT: Lima WWTP is one of four GP1 plants, allocated its design flow at 0.37 mg/L;
+  1.4 MT is reserved for new or expanding grouped facilities, which the report equates to about
+  6.5 MGD at that level; a new, expanding or upgrading biological plant of 1 MGD or more receives
+  a 0.5 mg/L monthly limit (p. 139); sanitary sewer overflows receive no allocation. Two Allen
+  County design-flow increases between draft and final (Shawnee II 2.0 to 3.0 MGD, Elida 0.5 to
+  0.8) account, by inference, for the A4.5/A4.1 disagreement described below. No document in the
+  collection names a data center or the campus. The index records one disagreement with an
+  earlier digest (data/reference/hydrology/ottawa-lima-tmdl.yaml reads American-Bath as having no
+  phosphorus limit; the report says every GP2 plant has one) and leaves that digest unedited.
+  THE FIRST ROW, read 2026-09-05: The TMDL assigns the City of Lima WWTP (2PE00000) a spring-season
   total-phosphorus wasteload allocation of 4.0 metric tons — third-largest of the 39 facilities in
   the grouped load — plus a separate 0.083 MT for its combined sewer overflows, which is the
   second-largest CSO allocation in the basin behind only Toledo. OHP000001 restates both as

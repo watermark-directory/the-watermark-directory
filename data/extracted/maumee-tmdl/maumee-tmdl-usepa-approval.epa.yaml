@@ -1,0 +1,329 @@
+doc_id: maumee-tmdl-usepa-approval-2023
+source_path: data/documents/maumee-tmdl/2023.9.24_dd_mwn_oh_tmdl.pdf
+companion_sources:
+- data/documents/maumee-tmdl/2023.9.27_1253_transmittal_letter_mwn_tmdl.pdf   # the approval letter
+- data/documents/maumee-tmdl/2023.9.18_att_1_mwn-tmdl-tables.pdf              # Attachment 1, the approved tables
+kind: epa
+pages_read: [0, 1, 18, 19, 22, 23, 24, 25, 26, 27, 28]
+image_pages_read: [23, 24, 25]
+companion_pages_read:
+  2023.9.27_1253_transmittal_letter_mwn_tmdl.pdf: [0, 1, 2]
+  2023.9.18_att_1_mwn-tmdl-tables.pdf: [0, 1, 2, 3, 4, 5, 6, 7]
+companion_image_pages_read:
+  2023.9.18_att_1_mwn-tmdl-tables.pdf: [0, 1, 7]
+dpi: 150
+method: >-
+  A session read, not a `watermark extract` run. The Decision Document, the transmittal letter and
+  Attachment 1 are digitally generated PDFs, so each was read from its embedded text layer; the
+  pages a figure or an operative sentence is quoted from were then re-read from a 150 DPI render
+  (Decision Document pp. 24-26; Attachment 1 pp. 1, 2 and 8). Every figure below is transcribed as
+  printed. The Decision Document is 76 pages and was NOT read end to end: the pages listed in
+  `pages_read` are its sections 1, 3 (in part), 4 (in part) and 5, found by searching every page's
+  text layer for the Lima-loop subjects and the allowance for future growth. Nothing is asserted
+  here about the pages not listed.
+source_text_excerpt: >-
+  Transmittal letter, p. 1: "September 28, 2023 ... Therefore, EPA approves Ohio's three total
+  phosphorus TMDLs." Decision Document, p. 24: "EPA's action approving the MWN TMDL does not
+  address and is not an approval of Ohio's proposed use of a watershed general permit or any
+  potential permit conditions or group WLAs under such a general permit." Decision Document, p.
+  26: "both WLAs are applicable and must be considered during the development and/or revision of a
+  NPDES permit." Attachment 1, Table 1B, p. 2: "2PE00000 Lima WWTP # 4.0 25.9 GP1"; "2PH00007
+  American-Bath WWTP 0.37 2.4 GP2". Attachment 1, Table 1D, p. 8: "2PE00000 Lima WWTP 0.083 0.54".
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - >-
+    The Decision Document is 76 pages and this is a partial read (11 pages, listed in
+    `pages_read`). It is complete for the wasteload-allocation section and for every page whose
+    text layer names Lima, the Lima Refinery or the allowance for future growth. It is not a read
+    of the load-allocation, margin-of-safety, monitoring, implementation, reasonable-assurance or
+    public-participation sections.
+  - >-
+    Attachment 1 states the combined-sewer-overflow wasteload allocation two ways. Table 1A (p. 1)
+    prints the category as 0.37 MT and 2.4 kg/day; Table 1D (p. 8), which lists the 24
+    communities, prints its own TOTAL as 0.38 MT and 2.45 kg/day. Both are transcribed as printed.
+    The difference is not explained in the attachment and no reconciliation is asserted here.
+  - >-
+    "The Ottawa River" on Decision Document p. 15 is NOT Lima's river. It is listed with the
+    Portage and Cedar-Toussaint rivers as an "adjacent" Ohio tributary of the Western Basin, which
+    Lima's Ottawa River — a tributary of the Auglaize, inside the Maumee watershed — cannot be.
+    [inference] from that context, it is the Ottawa River that reaches Lake Erie at Toledo. The
+    document does not disambiguate. The p. 18 mention ("the Ottawa River station", 350 square
+    miles) is Lima's, by its drainage area.
+  agency: U.S. Environmental Protection Agency, Region 5
+  program: Clean Water Act section 303(d) TMDL approval (total phosphorus)
+  permit_no: null
+  action: approved
+  action_date: '2023-09-28'
+  applicant: Ohio Environmental Protection Agency
+  contact_name: Anne M. Vogel
+  contact_firm: Ohio Environmental Protection Agency (Director)
+  project_name: Maumee Watershed Nutrient TMDL — U.S. EPA Region 5 approval
+  affected_resource: >-
+    Lake Erie Western Basin Shoreline, Lake Erie Western Basin Open Water and Lake Erie Islands
+    Shoreline assessment units, through the Ohio portion of the Maumee River watershed
+  note: >-
+    [verified] U.S. EPA Region 5 approved the Maumee Watershed Nutrient TMDL on 2023-09-28. The
+    transmittal letter to Director Vogel says "EPA approves Ohio's three total phosphorus TMDLs";
+    the Decision Document (p. 2) names the three impaired Lake Erie assessment units they address.
+    [verified] WHAT WAS APPROVED IS THE INDIVIDUAL ALLOCATIONS, NOT THE GROUP. Decision Document
+    p. 24: "EPA's action approving the MWN TMDL does not address and is not an approval of Ohio's
+    proposed use of a watershed general permit or any potential permit conditions or group WLAs
+    under such a general permit. For the purposes of this TMDL approval, EPA is approving the
+    individual WLAs assigned to the facilities in Table 1B of Attachment 1 of this Decision
+    Document. As part of its review and decision, EPA is not approving any future watershed
+    general permit loading value (e.g., a cumulative WLA value that covers the facilities in Table
+    1B of Attachment 1 of this Decision Document)."
+    [verified] THE NEAR-FIELD ALLOCATIONS STILL APPLY, AND THE STRICTER ONE GOVERNS WHERE THEY
+    OVERLAP. Decision Document p. 26: "Ohio EPA explains, and EPA agrees, that total phosphorus
+    WLAs from earlier approved near-field TMDLs are not impacted by the MWN TMDL ... are still
+    applicable under 40 C.F.R. 130.7 and must be considered during the development and/or revision
+    of an NPDES permit ... both WLAs are applicable ... if the timing conditions ... overlap, then
+    the conditions of the NPDES permit for that overlapping time must be consistent with the more
+    stringent WLA." The document's own worked example is the Ottawa WWTP (2PD00028) under the
+    Blanchard TMDL — Putnam County's village of Ottawa, not Lima.
+    [open] Neither sentence is applied here to any Allen County permit. Whether Ohio EPA's general
+    permit OHP000001, which judges an individual exceedance against a 39-facility cumulative
+    load, is consistent with the individual allocations U.S. EPA approved is a legal question this
+    record does not answer. What the record does establish is that the group value is Ohio's
+    implementation device and was expressly left outside the federal approval.
+
+# --- what the approval covers ------------------------------------------------------------------
+
+approval:
+  approved_on: '2023-09-28'
+  approving_office: U.S. EPA Region 5 (W-15J), 77 West Jackson Boulevard, Chicago
+  addressee: Anne M. Vogel, Director, Ohio Environmental Protection Agency
+  signed_by: Tera L. Fong, Division Director, Water Division   # digital signature block dated 9/28/2023, letter p. 3
+  tmdls_approved: 3           # "EPA approves Ohio's three total phosphorus TMDLs"
+  spatial_extent: >-
+    The portion of the Maumee River Watershed within Ohio — "all or parts of 18 counties in
+    northwestern Ohio"; an estimated 5,024 square miles of a 6,570 square mile watershed
+    (Decision Document p. 2).
+  impaired_segments:
+  - {segment_id: OHLE041202000201, name: Lake Erie Western Basin Shoreline (≤ 3 meters in depth)}
+  - {segment_id: OHLE041202000301, name: Lake Erie Western Basin Open Water (> 3 meters in depth)}
+  - {segment_id: OHLE041202000101, name: Lake Erie Islands Shoreline (≤ 3 meters in depth)}
+  source: data/documents/maumee-tmdl/2023.9.24_dd_mwn_oh_tmdl.pdf
+  pages: [1, 2]
+  not_approved:
+    quote: >-
+      "EPA's action approving the MWN TMDL does not address and is not an approval of Ohio's
+      proposed use of a watershed general permit or any potential permit conditions or group WLAs
+      under such a general permit."
+    page: 24
+    bears_on: >-
+      data/extracted/maumee-tmdl/maumee-tp-wla-lima-loop.epa.yaml records OHP000001 Part IV.C,
+      under which a plant over its Individual Load Limit is in violation only if the group's
+      Cumulative Load also exceeds the Cumulative Load Limit. This is the federal half of that
+      picture: the individual allocations are what U.S. EPA approved, and the cumulative value is
+      what it declined to address.
+  daily_loads_are_approved:
+    quote: >-
+      "EPA notes that its TMDL approval applies to Ohio EPA's daily total phosphorus load (kg/day)
+      calculations for the individual permittees expressed in Appendix 4 and Tables 1B to 1D of
+      Attachment 1 of this Decision Document."
+    page: 26
+    note: >-
+      Appendix 4's own footnote says the daily column is the spring load divided by 153 days and
+      "is not equivalent to a maximum daily limit". The two statements are compatible: the kg/day
+      figure is the approved expression of the TMDL, and neither document calls it an effluent
+      limit.
+
+near_field_tmdls:
+  page: 26
+  count_identified: 6
+  quote: >-
+    "Ohio EPA explains, and EPA agrees, that total phosphorus WLAs from earlier approved near-field
+    TMDLs are not impacted by the MWN TMDL and the approved WLAs, summarized in Table A5.1 of
+    Appendix 5 of the MWN TMDL, are still applicable under 40 C.F.R. 130.7 and must be considered
+    during the development and/or revision of an NPDES permit (see footnote 1 on pg. 104 of the
+    MWN TMDL), consistent with 40 C.F.R. 122.44(d)(1)(vii)(B)."
+  more_stringent_rule: >-
+    "Additionally, if the timing conditions (e.g., the WLA is applied on an annual, 365-day,
+    basis) applicable to the WLA from the earlier, near-field TMDLs and the WLA from the MWN TMDL
+    overlap, then the conditions of the NPDES permit for that overlapping time must be consistent
+    with the more stringent WLA."
+  resolves: >-
+    The Lima-loop extraction recorded that two TMDLs allocate phosphorus to Lima WWTP, Shawnee II,
+    Lima Refinery and Cridersville and left open which binds. This is the answer both agencies
+    give in general terms: both apply, and for any overlapping period the permit follows the
+    stricter. It is NOT applied to a Lima permit in this document.
+  still_open: >-
+    Which of Lima WWTP's two allocations is the stricter in a given period depends on the
+    near-field TMDL's own timing conditions. Those are in the Ottawa River Watershed (Lima Area)
+    TMDL Report, which this corpus does not hold.
+
+# --- Attachment 1: the approved tables, Lima-loop rows -----------------------------------------
+
+attachment_1:
+  source: data/documents/maumee-tmdl/2023.9.18_att_1_mwn-tmdl-tables.pdf
+  title: 'Attachment #1: Maumee Watershed Nutrient TMDL Tables'
+  running_head: Attachment 1 Approval Maumee Watershed Nutrient TMDL 9/2023
+  pages: 8
+  units: spring-season total phosphorus in metric tons; daily total phosphorus in kilograms per day
+  season: >-
+    "Spring Season is defined as the 153 day time period from March 1 to July 31"; the daily
+    column is "Metric ton converted to kilograms divided by 153 days".
+  table_1a:            # p. 1 — the TMDL equation
+    boundary_condition_michigan: {spring_mt: 48.0, daily_kg: 313.6}
+    boundary_condition_indiana: {spring_mt: 180.7, daily_kg: 1180.9}
+    individual_npdes_facilities_a4_1_plus_a4_2: {spring_mt: 72.2, daily_kg: 471.3}
+    combined_sewage_overflows_a4_3: {spring_mt: 0.37, daily_kg: 2.4}
+    industrial_stormwater: {spring_mt: 1.45, daily_kg: 9.5}
+    small_sanitary_general_permit_ohs000005: {spring_mt: 0.45, daily_kg: 3.0}
+    discharging_hsts_general_permit_ohk000004: {spring_mt: 14.2, daily_kg: 92.9}
+    construction_general_permit_ohc000005: {spring_mt: 0.39, daily_kg: 2.5}
+    ms4_city_of_toledo_2pi00003: {spring_mt: 2.70, daily_kg: 17.8}
+    general_ms4_permit_ohq000004: {spring_mt: 16.1, daily_kg: 105.3}
+    wasteload_allocation_total: {spring_mt: 107.8, daily_kg: 704.8}
+    nonpoint_source_landscape_load: {spring_mt: 547.0, daily_kg: 3575.4}
+    on_site_hsts: {spring_mt: 8.8, daily_kg: 57.8}
+    load_allocation_total: {spring_mt: 555.9, daily_kg: 3633.2}
+    margin_of_safety_3_percent: {spring_mt: 20.6, daily_kg: 134.5}
+    allowance_for_future_growth: {spring_mt: 1.5, daily_kg: 9.8}
+    total: {spring_mt: 914.4, daily_kg: 5976.8}
+  table_1b_lima_loop_rows:   # p. 2 — "Individual facilities to be covered under future Watershed General Permit"
+  - {permit_no: 2PE00000, facility: Lima WWTP, spring_mt: 4.0, daily_kg: 25.9, tier: GP1, prior_tmdl_wla: true}
+  - {permit_no: 2PK00002, facility: Shawnee No 2 WWTP, spring_mt: 0.75, daily_kg: 4.9, tier: GP2, prior_tmdl_wla: true}
+  - {permit_no: 2PC00005, facility: Bluffton WWTP, spring_mt: 0.47, daily_kg: 3.1, tier: GP2, prior_tmdl_wla: true}
+  - {permit_no: 2PH00007, facility: American-Bath WWTP, spring_mt: 0.37, daily_kg: 2.4, tier: GP2, prior_tmdl_wla: false}
+  - {permit_no: 2PH00006, facility: American No 2 WWTP, spring_mt: 0.30, daily_kg: 2.0, tier: GP2, prior_tmdl_wla: false}
+  - {permit_no: 2PB00048, facility: Cridersville WWTP, spring_mt: 0.34, daily_kg: 2.2, tier: GP3, prior_tmdl_wla: true}
+  - {permit_no: 2PB00046, facility: Elida WWTP, spring_mt: 0.34, daily_kg: 2.2, tier: GP3, prior_tmdl_wla: false}
+  - {permit_no: 2IG00001, facility: Lima Refinery, spring_mt: 0.6, daily_kg: 3.7, tier: GPX, prior_tmdl_wla: true}
+  table_1b_footer:           # p. 3
+    allowance_for_future_growth: {spring_mt: 1.4, daily_kg: 9.2}
+    total: {spring_mt: 64.2, daily_kg: 418.8}
+    hash_mark: >-
+      "# = These facilities have an existing WLA from a previously approved TMDL (MWN TMDL, Table
+      A5.1 of Appendix 5)". `prior_tmdl_wla` above records which rows carry it.
+  table_1d_lima_row:         # p. 8 — "WLAs for Combined Sewer Overflows"
+    permit_no: 2PE00000
+    facility: Lima WWTP
+    spring_mt: 0.083
+    daily_kg: 0.54
+    rank: 2nd of 24, behind Toledo Bay View Park WWTP (0.17 / 1.1)
+    table_total: {spring_mt: 0.38, daily_kg: 2.45}
+  agreement_with_appendix_4: >-
+    Every Lima-loop figure in Tables 1B and 1D equals the figure Appendix 4 prints for the same
+    facility in Tables A4.1 and A4.3, as transcribed in maumee-tp-wla-lima-loop.epa.yaml. The
+    attachment is U.S. EPA's restatement of Ohio's tables, so the agreement shows the approved
+    numbers are the appendix's numbers; it is not an independent measurement of anything.
+  a_printed_difference: >-
+    Table 1B's TOTAL is 64.2 MT. Appendix 4's Table A4.1 prints the "Proposed grouped load" as
+    64.1 MT, and OHP000001 sets a 2024 Cumulative Load Limit of 64,170 kg. Three figures for one
+    quantity, each transcribed as printed from its own document; none shows its arithmetic.
+  hash_mark_reading: >-
+    The hash mark restates Appendix 5, so it adds no evidence — but it does put on the face of the
+    federally approved table what the earlier read worked out from two appendices: American-Bath,
+    American No 2 and Elida carry no near-field allocation, and Lima WWTP, Shawnee No 2,
+    Cridersville and the Lima Refinery do.
+
+# --- how the Decision Document describes the Lima-loop allocations ------------------------------
+
+allocation_methods:
+  source: data/documents/maumee-tmdl/2023.9.24_dd_mwn_oh_tmdl.pdf
+  gp1:
+    applies_to: [Lima WWTP 2PE00000]
+    page: 24
+    quote: >-
+      "Individual WLAs were set based on the average design flow for each individual facility and
+      a total phosphorus concentration of 0.37 mg/L for the 153 days of the spring season (March 1
+      to July 31)."
+    basis_note: >-
+      "The total phosphorus concentration of 0.37 mg/L was based by Ohio EPA on an expected
+      long-term discharge concentration average if the facilities were to have monthly limits of
+      0.5 mg/L (MWN TMDL, Table 22)."
+  gp2:
+    applies_to: [Shawnee No 2 WWTP 2PK00002, American-Bath WWTP 2PH00007, American No 2 WWTP 2PH00006, Bluffton WWTP 2PC00005]
+    page: 24
+    quote: >-
+      "Individual WLAs were set based on each individual facility's average design flow and a
+      total phosphrous concentration of 0.43 mg/L for the 153 days of the spring season"
+    basis_note: >-
+      "The total phosphorus concentration of 0.43 mg/L was based on an expected monthly
+      concentration limit of approximately 0.59 mg/L (MWN TMDL, Table 22)." ("phosphrous" is the
+      source's spelling.)
+  gp3:
+    applies_to: [Elida WWTP 2PB00046, Cridersville WWTP 2PB00048]
+    page: 25
+    quote: >-
+      "Individual WLAs were based on permitted averge design flow for each individual facility and
+      a total phosphorus concentration of 0.73 mg/L for the 153 days of the spring season"
+  lima_refinery:
+    permit_no: 2IG00001
+    page: 25
+    quote: >-
+      "The WLA in the MWN TMDL assigned to this facility was based on a flow volume of 400 million
+      gallons discharged over the 153 days of the spring season (March 1 to July 31) at a
+      concentration of 0.37 mg/L. EPA notes that the total phosphorus concentration of 0.37 mg/L
+      is the same concentration target used for facilities in the GP1 category but that the Lima
+      Refinery is not a GP1 facility."
+    spring_volume_million_gallons: 400
+    concentration_mg_l: 0.37
+    arithmetic_check: >-
+      400 million gallons is 1,514 million litres; at 0.37 mg/L that is 560 kg, which rounds to
+      the 0.6 MT printed in Table 1B. Computed here from the two quoted figures, as a check that
+      they are read correctly — the document does not print the product.
+    not_in_the_tmdl_report: >-
+      The 400 million gallon figure is U.S. EPA's. The TMDL report's own paragraph on the refinery
+      (p. 106) gives no flow volume: it says the allocation "accounts for the lower flow values
+      achieved from the water conservation project".
+  combined_sewer_overflows:
+    page: 27
+    communities: 24
+    zero_allocation_communities: 12
+    lima_group: >-
+      Lima is one of "the first six facilities listed in Table 24 of the MWN TMDL" — those "that
+      had hydraulic modeling completed for their individual community to estimate a typical year's
+      CSO discharge at those facilities' completed level of control".
+    quote: >-
+      "The WLAs calculated for these facilities were based on a typical year's flow rate
+      multiplied by an estimated total phosphorus concentration of 0.75 mg/L (MWN TMDL, Section
+      5.2.3), then multiplied by 5/12 (to account for the 5 months of the spring period), and
+      finally multiplied by a conversion factor (MWN TMDL, Section 5.3.1.3)."
+
+allowance_for_future_growth:
+  source: data/documents/maumee-tmdl/2023.9.24_dd_mwn_oh_tmdl.pdf
+  page: 20
+  total_mt: 1.5
+  daily_kg: 9.8
+  components:
+  - mt: 1.4
+    reserved_for: >-
+      "major municipal sewage treatment facilities in subgroups GP1 and/or GP2 (see facilities in
+      Table 23 of the MWN TMDL; and Table 1B of Attachment 1 of this Decision Document)"
+  - mt: 0.1
+    reserved_for: >-
+      "the minor municipal sewage treatment facilities and other permittees in Table A4.2 of
+      Appendix 4, and Table 1C of Attachment 1 of this Decision Document"
+  quote: >-
+    "Ohio EPA calculated an AFG for any new or expanding NPDES permittees, which may discharge
+    total phosphorus to the Ohio portion of MRW."
+  bears_on: >-
+    American-Bath WWTP is a GP2 facility, so on U.S. EPA's description it is within the class the
+    1.4 MT component was set aside for. That is a statement about the class. No document in this
+    corpus shows American-Bath, the County or the campus applying for any part of the allowance.
+
+relevance:
+  tags: [verified, open, inference, tmdl, phosphorus, usepa, region-5, approval, lima, allen-county,
+         ottawa-river, american-bath, lima-refinery, cso, general-permit, ohp000001, near-field,
+         allowance-for-future-growth]
+  note: >-
+    The federal half of Lima's phosphorus record. The allocations were already transcribed from
+    Ohio EPA's Appendix 4; this is what U.S. EPA did with them. Two sentences matter beyond the
+    numbers: the approval reaches the individual allocations and expressly not the group loading
+    value Ohio's general permit runs on, and the earlier near-field allocations remain in force
+    with the stricter governing any overlap.
+  cross_refs:
+  - data/extracted/maumee-tmdl/maumee-tp-wla-lima-loop.epa.yaml
+  - data/extracted/maumee-tmdl/maumee-tmdl-report-lima-loop.epa.yaml
+  - data/extracted/maumee-tmdl/collection-index.yaml
+  - data/reference/hydrology/maumee-tmdl-budget.yaml          # earlier digest; cites PDF pages, not printed ones
+  - data/extracted/oepa/2PE00000.npdes.yaml
+  - data/extracted/oepa/oepa-2PH00007-american-bath-permit.npdes.yaml
