@@ -420,3 +420,68 @@ documents:
     result. Lead-and-copper sites are NOT listed — every system's schedule points to its own
     plan ("LC###"). Recorded in data/site/published-documents.yaml beside the 2026-09-16 Van
     Wert TTHM-point precedent.
+- filename: edoc-4289705.pdf
+  canonical_name: 'Section 401 Water Quality Certification Application — Buck Canyon Phase B (as first submitted)'
+  content_verified_date: '2026-10-15'
+  permit_id: DSW401262922A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4289705
+  sha256: 4dc85d398db133615a80c15872697b24e3ac1f6973147d2165049d13fe2ce4b4
+  bytes: 356478
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: fetched
+  pages: 7
+  note: >-
+    Ohio EPA application 593183245, submitted electronically 10/15/2026. Superseded by edoc-4344164, which differs only in the submitter, the date, the page footers and four added uploads. The figures are the same.
+- filename: edoc-4289717.pdf
+  canonical_name: 'Individual Section 404/401 Permit Application, Buck Canyon (Ramboll for Amazon Data Services)'
+  content_verified_date: '2026-09-08'
+  permit_id: DSW401262922A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4289717
+  sha256: 9b0e012afbcda3d8425b5ea65c7b5255623f11d1f077c2944bc60435b4030a92
+  bytes: 98948367
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: fetched
+  pages: 759
+  note: >-
+    The application package: a 33-page report and 17 attachments, including the signed Corps form (ENG 4345, PDF pp. 48-50), the three site plans (pp. 57-59), the delineation report (pp. 61-614), the NWP 39 verification (pp. 623-627) and an UNSIGNED form of the mitigation credit agreement (pp. 752-759). Withheld from the public site pending review: block 25 of the Corps form gives two adjoining owners' addresses.
+- filename: edoc-4289753.pdf
+  canonical_name: 'USACE Public Notice LRH-2025-00457-OHR-Elk Run (Buck Canyon, individual permit)'
+  content_verified_date: '2026-09-24'
+  permit_id: DSW401262922A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4289753
+  sha256: 2ec9875873dcf8a147ae1b2c9f5477fe794c46a830f14e18ae5d8829ff520a9e
+  bytes: 601896
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: fetched
+  pages: 9
+  note: >-
+    The Huntington District's notice, filed by the applicant as an attachment. Comments to the Corps closed 2026-10-24.
+- filename: edoc-4332211.pdf
+  canonical_name: 'Incomplete Section 401 WQC Application letter, 262922A1'
+  content_verified_date: '2026-11-09'
+  permit_id: DSW401262922A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4332211
+  sha256: 43bb0d6b04cc2b72afe3158c16e4647d4ddfa79bad932e621ab575cf5a801ac1
+  bytes: 311501
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: fetched
+  pages: 4
+  note: >-
+    Ohio EPA to Amazon Data Services. Two deficiencies are marked: the application form and the mitigation plan.
+- filename: edoc-4344164.pdf
+  canonical_name: 'Section 401 Water Quality Certification Application — Buck Canyon Phase B (resubmitted)'
+  content_verified_date: '2026-11-13'
+  permit_id: DSW401262922A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4344164
+  sha256: f259d437609d1041e84ca03903435c0ec6fbbe34ca8c927dbfb2c9d85e454a50
+  bytes: 356430
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: fetched
+  pages: 7
+  note: >-
+    The resubmitted form. It lists two uploads the portal did not serve on 2026-12-28: 'Buck Canyon_Response to 401 Incomplete Letter.pdf' and 'Dieckbrader MB_Buck Canyon P2 Reservation letter.pdf'.

@@ -151,7 +151,8 @@ describe("summarizeCollections — against the committed Lima corpus", () => {
     // Credit Authority minutes (`odd/tca/`). Committed, NOT published; ordinary routable PDFs.
     // 3,431 -> 3,430: Tilted Gate LLC's SOS registration is read as Portsmouth's record (its campus
     // holder), so the PDF left Lima's catalog with its extraction.
-    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3430);
+    // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
+    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3601);
   });
 
   it("finds the one production that is half the catalog", () => {

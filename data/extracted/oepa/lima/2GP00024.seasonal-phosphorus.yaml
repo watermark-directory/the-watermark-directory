@@ -1,0 +1,57 @@
+# City of Lima WWTP — Maumee seasonal phosphorus coverage and reported loads
+producer: {model: gpt-6, run_on: '2026-12-29'}
+site: lima
+meta:
+  method: Visual read of rendered PDF pages, numbered from one.
+  sources:
+  - docid: '2620071'
+    file: data/documents/oepa/lima/edoc-2620071.pdf
+    sha256: 76d44571f2aa8b5eefe928359c1dd8a7283fd06ea63ff59189abbf3968712b64
+    pages:
+    - 1
+  - docid: '3860886'
+    file: data/documents/oepa/lima/edoc-3860886.pdf
+    sha256: 97c04f77caf9a5d498ce4d335ca3533af348ce28fdef2f76bd21e784d91809e6
+    pages:
+    - 1
+  - docid: '4250768'
+    file: data/documents/oepa/lima/edoc-4250768.pdf
+    sha256: de1613cb5d7176a5e29a1bac4e70fa6b3d04fd30d70a25024f1145b1e01ca324
+    pages:
+    - 1
+general_permit: OHP000001
+facility_permit: 2GP00024*AG
+facility_address: 1200 Fort Amanda Road, Lima, Ohio
+approval: {docid: '2620071', page: 1, effective: '2023-11-01', expires: '2028-10-31'}
+season: March through July
+individual_allocation_kg: 4000
+reports:
+  - year: 2025
+    docid: '3860886'
+    page: 1
+    submitted: '2025-08-18'
+    median_mg_l: 0.290
+    volume_million_gallons: 2586.330
+    seasonal_load_kg: 2839.190
+    treatment: Ferrous chloride in use. Neo Water FX trial pending purchasing approval.
+  - year: 2026
+    docid: '4250768'
+    page: 1
+    submitted: '2026-08-13'
+    median_mg_l: 0.410
+    volume_million_gallons: 2591.680
+    seasonal_load_kg: 4022.320
+    reported_over_allocation_kg: 22.32
+    reported_over_allocation_percent: 0.56
+    treatment: >-
+      [verified] The City reports starting a Neo Water FX 300 trial on November 11,
+      2025. It reports an April mean of 0.615 mg/L and an increase in dosing
+      from 36 gallons/day in March to 200 in July, with late July concentrations
+      of 0.18–0.30 mg/L.
+interpretation:
+  rule: OHP000001 Part IV.C.3, pp. 8–9
+  reference: data/extracted/maumee-tmdl/maumee-tp-wla-lima-loop.epa.yaml
+  finding: >-
+    [verified] The City reports exceeding its individual allocation in 2026.
+    [open] The permit also requires a cumulative group exceedance to establish
+    an individual violation. These facility reports do not supply the 2026 group result.

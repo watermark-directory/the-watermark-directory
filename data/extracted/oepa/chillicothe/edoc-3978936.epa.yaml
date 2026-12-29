@@ -1,0 +1,44 @@
+doc_id: edoc-3978936-f82c12c9
+source_path: data/documents/oepa/chillicothe/edoc-3978936.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 110
+source_text_excerpt: '"RE: Pixelle - Revised 2023 & 2024 Wastewater Treatment Sludge
+  Disposal and Reuse"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The letter is Pixelle's, on Pixelle letterhead, sent three months after the permit
+    moved to US Paper Mill LLC. The portal indexes it under US Paper Mill LLC.
+  - The letter gives tons without saying 'dry' on the two figure lines; the heading
+    above them says 'in dry tons'.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: revised annual sludge report (2023 and 2024)
+  action_date: '2026-01-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: Pixelle Specialty Solutions
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Revised 2023 & 2024 Wastewater Treatment Sludge Disposal and Reuse
+  site_address: Chillicothe Mill
+  affected_resource: wastewater treatment sludge
+  parcel_ids: []
+  note: '[verified] 2023: 34,068 tons landfilled and 25,110 tons reused. 2024: 27,715
+    tons landfilled and 28,877 tons reused. Landfilled at Rumpke; reused by land application
+    under plan BENU020719. [verified] The revision corrects accounting errors found
+    at Ohio EPA''s July 2025 inspection of the wastewater plant. The document does
+    not mention a data center, digital infrastructure, a tenant or new power generation.'
+method: Scanned letter with an OCR text layer. The page was rendered and the figures
+  read from the image.

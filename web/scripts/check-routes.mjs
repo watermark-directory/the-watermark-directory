@@ -122,30 +122,19 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * leaves ~9.8 MB, about one more promotion's cost at these sites' ~8-11 MB, so the next one after
  * that should again expect to raise it. A corpus, not chrome.
  *
- * **Raised 510 → 550 MB on 2026-12-29** for Lima's rolling residential outage analysis.
- * The offline build measured 5,962 files / 544.19 MiB. Eight binary series account for
- * 48.83 MiB of that total (495.37 MiB without them). These store 87,639,832 hourly peaks
- * across four layouts and two pollutants, compressed from 334.32 MiB of uint32 data.
- * Each selection fetches one 5.67–6.42 MiB file on demand. The 25 MiB per-file cap and
- * the file count budget stay unchanged. Remaining headroom is about 5.8 MiB.
+ * **Files raised 6,000 → 6,200 on 2026-12-28**, at 6,008 files, when 29 Ohio EPA documents on
+ * Portsmouth's campus were extracted (#2369). Each is a document page under
+ * `network/portsmouth/doc/` and a forwarding stub under `record/records/`: 58 files, so 5,950
+ * without them. The size line is unchanged. A corpus, not chrome.
  *
- * **Raised 550 → 575 MB on 2026-12-29** for the controlled generator placement runs.
- * The preceding build with peak-hour encoding measured 5,962 files / 536.88 MiB.
- * Six extra binary series add 31.62 MiB for the three controls and two pollutants.
- * Only the placement comparison loads five series together for the selected pollutant.
- * The file count and single-file limits are unchanged.
+ * **Raised to 6,400 files / 535 MB for Lima (#2567)**. The offline build measures
+ * 6,236 files / 521 MB after adding 171 Ohio EPA documents and 7,807 passage rows.
+ * The 171 new network/lima/doc pages alone total 15.19 MiB in the local build.
  *
- * **Raised 575 → 645 MB on 2026-12-29** for the row and hub controls.
- * The preceding build measured 5,968 files / 569 MiB. Twelve series add 63.51 MiB
- * for three intermediate arrangements at two centers for each of two pollutants.
- * Only the row breakdown requests these controls, with two decodes at a time.
- * The count and single-file limits stay unchanged.
- *
- * **Raised 645 → 685 MB on 2026-12-29** for directional hall separation.
- * The preceding build measured 5,980 files / 632 MiB. Eight additional series
- * add 42.27 MiB for two directions at two centers for both pollutants. Only
- * the axis comparison loads these controls. Other runs are reused by digest.
- * The file count and single-file limits stay unchanged.
+ * Temporary Lima simulation allowance (2026-12-29). The hydrated air map adds
+ * 36 content-addressed series (~180 MiB) on top of the 535 MiB site budget.
+ * The companion storage change moves them out of the static build. The 6,400-file
+ * and 25 MiB per-file limits are unchanged.
  *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
@@ -157,8 +146,8 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * (it comes from the `sites.ts` registry, not the bundle list), which is what the file count is
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
-const FILE_BUDGET = 6_000;
-const SIZE_BUDGET = 685 * 1024 * 1024;
+const FILE_BUDGET = 6_400;
+const SIZE_BUDGET = 715 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */

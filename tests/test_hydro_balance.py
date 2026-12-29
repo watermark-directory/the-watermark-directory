@@ -42,12 +42,9 @@ def test_derived_low_flow_entries_disclose_their_weakness(hydro_settings: Settin
     """
     flows = lowflow.load_low_flows(settings=hydro_settings)
     derived = {name: pv for name, pv in flows.items() if pv.source != "document"}
-    # Sciotoville (#2256) is the second, added deliberately: its 2022 fact sheet states no low
-    # flow, and the value is its own river's gage directly upstream at ratio 1.0, permit-bound.
-    assert set(derived) == {
-        "lytle creek",
-        "ohio river (sciotoville wwtp outfall 001, below greenup dam)",
-    }, (
+    # Sciotoville (#2256) was the second until #2369 found a regulator's figure for its reach of the
+    # Ohio; it is bound to that cited value now, so the exception is back to one stream.
+    assert set(derived) == {"lytle creek"}, (
         "a new source: derived entry appeared in the CITED low-flow table — that is allowed "
         "only under the verified-negative exception documented in that file's header; add it "
         "here deliberately, never by widening this assertion to make a test pass"

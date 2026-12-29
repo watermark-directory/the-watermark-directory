@@ -1,0 +1,2157 @@
+site: lima
+producer:
+  model: gpt-6
+  run_on: '2026-12-29'
+meta:
+  permit_no: 2PE00000
+  portal_manifest: data/research/oepa-portal-2pe00000-2026-12-29/manifest.yaml
+  scope: Final 153 deferred records. Subjects identify the opening material in mixed files. Selected page-level
+    extractions follow the register.
+  method: One-based PDF pages. Portal dates are index metadata. Portal hashes describe the downloads, including
+    alternate copies. File paths point to the retained evidence. Numeric results and causes are as reported by
+    the filer.
+records:
+  '4189574':
+    portal_date: '2026-06-22'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189574
+    portal_sha256: 2abc4b9f118174fb6ff063db27763d2e9fc67e00968bd41f75150e60848a7c90
+    bytes: 12239559
+    fetched_at: '2026-12-29T08:37:23.721386+00:00'
+    pages: 44
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189574.pdf
+  '4105515':
+    portal_date: '2026-04-06'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4105515
+    portal_sha256: fdc97f91a15db642fceddc1769c1e24525e02e4fbec4af5776f7b22aa4373de7
+    bytes: 466573
+    fetched_at: '2026-12-29T08:37:17.970427+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4105515.pdf
+  '4105332':
+    portal_date: '2026-04-02'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4105332
+    portal_sha256: 265ca6a1fd8251a05c934af02aba00fec5d14539827dcc67b6c57dc0a0119041
+    bytes: 474240
+    fetched_at: '2026-12-29T08:37:18.288473+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4105332.pdf
+  '4105323':
+    portal_date: '2026-03-30'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4105323
+    portal_sha256: 379e794bdc34e5db1edd2667c4d2f81562f77406d40ec8651087778e8ab82b0d
+    bytes: 476890
+    fetched_at: '2026-12-29T08:37:18.528379+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4105323.pdf
+  '4105324':
+    portal_date: '2026-03-30'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4105324
+    portal_sha256: fef9b0afb0b24174a6bec42f1365afc163671d24f28f801074636fe9fa97ad0a
+    bytes: 476920
+    fetched_at: '2026-12-29T08:37:19.429160+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4105324.pdf
+  '4105327':
+    portal_date: '2026-03-30'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4105327
+    portal_sha256: 49e538890d6d6309fcf745488b636450d45916c58bf56a229c13818aa53cdfe6
+    bytes: 469694
+    fetched_at: '2026-12-29T08:37:19.485999+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4105327.pdf
+  '4105329':
+    portal_date: '2026-03-30'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4105329
+    portal_sha256: d5cde8808db0289c37574e884c9715db177a2594b6abfa3dfb16efa23160e2b9
+    bytes: 469778
+    fetched_at: '2026-12-29T08:37:20.372687+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4105329.pdf
+  '4189578':
+    portal_date: '2026-03-23'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189578
+    portal_sha256: 9e52d7a679960b21f294d56d9193c1a7180e762bfef1ac46f86fb99e9da585f3
+    bytes: 11649781
+    fetched_at: '2026-12-29T08:37:26.976853+00:00'
+    pages: 44
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189578.pdf
+  '4189585':
+    portal_date: '2025-12-22'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189585
+    portal_sha256: 98c91998a557c65fa0969cb14d3200a00b565355122e14b66eb7b5514f74ae3f
+    bytes: 11746283
+    fetched_at: '2026-12-29T08:37:27.196757+00:00'
+    pages: 44
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189585.pdf
+  '3860615':
+    portal_date: '2025-10-09'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3860615
+    portal_sha256: d396b21288b7ec2c75d45b3544354757eb1fe422c3a617097560f80f1a5f1513
+    bytes: 7504
+    fetched_at: '2026-12-29T08:37:21.134234+00:00'
+    pages: 1
+    subject: 2024 annual sanitary sewer overflow form
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3860615.pdf
+  '3860617':
+    portal_date: '2025-10-09'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3860617
+    portal_sha256: 65a911ec5aecdd71ce7f1526a2762270bd507f1cb9ea626d227d2ac0744ed7e5
+    bytes: 1312137
+    fetched_at: '2026-12-29T08:37:23.705186+00:00'
+    pages: 12
+    subject: 2024 sanitary sewer overflow spreadsheet
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3860617.pdf
+  '3860618':
+    portal_date: '2025-10-09'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3860618
+    portal_sha256: 4f86bcad04e4e612252e63ecaa6ce6e470b316ae51e6c134690160033df8cde1
+    bytes: 1147544
+    fetched_at: '2026-12-29T08:37:25.685407+00:00'
+    pages: 12
+    subject: 2024 sanitary sewer overflow spreadsheet
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3860618.pdf
+  '3860619':
+    portal_date: '2025-10-09'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3860619
+    portal_sha256: c78a9da78657e7d68f0a28229f672ab41abbec5af5221b238618cfe290db208f
+    bytes: 1298580
+    fetched_at: '2026-12-29T08:37:25.635408+00:00'
+    pages: 12
+    subject: 2024 sanitary sewer overflow spreadsheet
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3860619.pdf
+  '3860620':
+    portal_date: '2025-10-09'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3860620
+    portal_sha256: 785e831a1d13c07cdf67950664a12030e0ea347b192925594f3f862967afaf48
+    bytes: 18346062
+    fetched_at: '2026-12-29T08:37:33.748325+00:00'
+    pages: 68
+    subject: 2024 annual sanitary sewer overflow report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3860620.pdf
+  '4189581':
+    portal_date: '2025-08-25'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189581
+    portal_sha256: eefea6f779c0080d5c9da2ce428d62730478cffaa2933880cd9ff4239c6c4c83
+    bytes: 24025091
+    fetched_at: '2026-12-29T08:37:36.378677+00:00'
+    pages: 84
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189581.pdf
+  '4175534':
+    portal_date: '2025-08-13'
+    portal_type: Plan - Long Term
+    description: LOCAL LIMITS
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4175534
+    portal_sha256: 70e2347455ebc3238bdcbd1b36b19533fe2393d3c4a9a109cbf258d327ed9d2d
+    bytes: 4474371
+    fetched_at: '2026-12-29T08:37:29.981309+00:00'
+    pages: 47
+    subject: Draft pretreatment revisions and Ohio EPA approval
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4175534.pdf
+  '4189593':
+    portal_date: '2025-08-04'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189593
+    portal_sha256: 14bed7cec66aa7fe24625158f3c446ff02a248c2e44f9591828b190db25f40e9
+    bytes: 13821655
+    fetched_at: '2026-12-29T08:37:33.697531+00:00'
+    pages: 50
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189593.pdf
+  '4189591':
+    portal_date: '2025-06-23'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189591
+    portal_sha256: f3b4a65e10cd7ea6ea4b1c042714e48de09e4735ec726b13b9c7e3d63b00ba99
+    bytes: 17187174
+    fetched_at: '2026-12-29T08:37:37.781950+00:00'
+    pages: 62
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189591.pdf
+  '3510903':
+    portal_date: '2025-04-07'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3510903
+    portal_sha256: d3e3d625713a163bbb81ecbe68ef57c09c3e89a96c7dd26a1f89df8a87d76d22
+    bytes: 10348
+    fetched_at: '2026-12-29T08:37:34.660961+00:00'
+    pages: 3
+    subject: Annual sewage sludge report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3510903.pdf
+  '4189577':
+    portal_date: '2025-03-24'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189577
+    portal_sha256: 88261018b94a678049c1a45221c0621935660e2a8d2740d636b71c7993fe4ac8
+    bytes: 13866565
+    fetched_at: '2026-12-29T08:37:40.536662+00:00'
+    pages: 52
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189577.pdf
+  '4189584':
+    portal_date: '2024-12-23'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189584
+    portal_sha256: e070d42039fa09f13ce6350c59e3325a96bc2a3558fb4bcb83d0506f31b2450c
+    bytes: 13866092
+    fetched_at: '2026-12-29T08:37:41.583600+00:00'
+    pages: 52
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189584.pdf
+  '4189580':
+    portal_date: '2024-08-19'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189580
+    portal_sha256: fa52fba3b2e2f91e40a7e07b12856d5c3559bd770c1b0357b3e5b505de243cc7
+    bytes: 21132752
+    fetched_at: '2026-12-29T08:37:45.832377+00:00'
+    pages: 80
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189580.pdf
+  '4189573':
+    portal_date: '2024-06-20'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189573
+    portal_sha256: a1f8fd9de5cceee83b071dfb63f88de0b82802389078b08c1aec55d1782508a3
+    bytes: 13600363
+    fetched_at: '2026-12-29T08:37:43.963979+00:00'
+    pages: 52
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189573.pdf
+  '2934853':
+    portal_date: '2024-06-07'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2934853
+    portal_sha256: 2e4f5ab7999986628d1fc626e64e90a354df6babc873ac5fc62ac7a025417ebb
+    bytes: 24549
+    fetched_at: '2026-12-29T08:37:42.506929+00:00'
+    pages: 9
+    subject: Annual sewage sludge report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2934853.pdf
+  '2934860':
+    portal_date: '2024-06-07'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2934860
+    portal_sha256: 5a534feb3918eff6335782e951cc22fc8a55a125f483049c413631f60dbaf13c
+    bytes: 66162
+    fetched_at: '2026-12-29T08:37:42.852259+00:00'
+    pages: 1
+    subject: Biosolids pathogen and vector attraction reduction
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2934860.pdf
+  '2934863':
+    portal_date: '2024-06-07'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2934863
+    portal_sha256: 96a1e8aff63c58c1e87f391a11ec83270d9bef91829a98cccb2613bc2202f844
+    bytes: 39062
+    fetched_at: '2026-12-29T08:37:43.477418+00:00'
+    pages: 16
+    subject: N-Viro digested cake worksheet
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2408536.pdf
+    duplicate_of: '2408536'
+    retained_sha256: 50d102252977963ca852f8edc325ae4b14003278eb2c826e5761224fa32af41a
+    basis: Matching text and identical 120 dpi render of all 16 pages
+  '2934864':
+    portal_date: '2024-06-07'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2934864
+    portal_sha256: 25d4fa4b1ac74319e965b5dec2d760c7a938b5ab691f712e3af6e293a115e2b7
+    bytes: 9788
+    fetched_at: '2026-12-29T08:37:43.903833+00:00'
+    pages: 2
+    subject: Agronomic rate calculation
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2934864.pdf
+  '2934865':
+    portal_date: '2024-06-07'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2934865
+    portal_sha256: f676e8e7f89b004dd9234cd6d855f102c78bf36519003a897135fb51cd60621f
+    bytes: 132710
+    fetched_at: '2026-12-29T08:37:44.481243+00:00'
+    pages: 2
+    subject: Beneficial user form
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2934865.pdf
+  '2809631':
+    portal_date: '2024-04-18'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2809631
+    portal_sha256: da96db8ee1c8ed089bcea70e03706add28c4cf01046658f5c44a2d8e3ebf33a5
+    bytes: 7445
+    fetched_at: '2026-12-29T08:37:44.751579+00:00'
+    pages: 1
+    subject: 2023 annual sanitary sewer overflow form
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2809631.pdf
+  '2809632':
+    portal_date: '2024-04-18'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2809632
+    portal_sha256: 783be06cfd4865b2bc064798ec39b003dd9a4eb04a5f91707a2373de3c36a524
+    bytes: 590203
+    fetched_at: '2026-12-29T08:37:45.299668+00:00'
+    pages: 9
+    subject: 2023 sanitary sewer overflow spreadsheet
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2809632.pdf
+  '2809633':
+    portal_date: '2024-04-18'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2809633
+    portal_sha256: 316ef042c5b525aaa5612b6395bef0188e32b764ef30eaa0df3611bfff4f9e39
+    bytes: 539192
+    fetched_at: '2026-12-29T08:37:45.828499+00:00'
+    pages: 1
+    subject: Monthly rainfall chart
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2809633.pdf
+  '2809634':
+    portal_date: '2024-04-18'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2809634
+    portal_sha256: a5b63449f34867d85cc45bbf2dc201b7a9164b5e536409b81b070e5f3eb3c31e
+    bytes: 241849
+    fetched_at: '2026-12-29T08:37:46.115349+00:00'
+    pages: 1
+    subject: 2023 sanitary sewer overflow narrative
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2809634.pdf
+  '2809635':
+    portal_date: '2024-04-18'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2809635
+    portal_sha256: 43e84b28ae2e61d14cecace15daf4cdd9db863aaf3c20122379108e42e1d8c3a
+    bytes: 480020
+    fetched_at: '2026-12-29T08:37:46.683919+00:00'
+    pages: 1
+    subject: Annual precipitation totals
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2809635.pdf
+  '2809636':
+    portal_date: '2024-04-18'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2809636
+    portal_sha256: acf61c44b92e2664ac7535ec5f69f26a1c60b4811f3f0983c24191073e91cac7
+    bytes: 595613
+    fetched_at: '2026-12-29T08:37:47.227950+00:00'
+    pages: 9
+    subject: Consent decree modification filing
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2809636.pdf
+  '4189576':
+    portal_date: '2024-03-25'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189576
+    portal_sha256: 629002e16d6a8faee550351a8d25a4f2e120eac19ad793a247afcbf1c450b825
+    bytes: 13585718
+    fetched_at: '2026-12-29T08:37:52.505942+00:00'
+    pages: 52
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189576.pdf
+  '2819901':
+    portal_date: '2024-03-01'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2819901
+    portal_sha256: bf968f5e7fe18544107df7ee6ee26c7cde8be553ae68134af2bc247ca5bcf90c
+    bytes: 6817073
+    fetched_at: '2026-12-29T08:37:51.918577+00:00'
+    pages: 24
+    subject: Annual pollutant minimization program report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2819901.pdf
+  '2754694':
+    portal_date: '2024-02-20'
+    portal_type: Report
+    description: SSO ANNUAL
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2754694
+    portal_sha256: c53517fb3f6965fb56eace9d50ada4f67d8994cf506f2583e0082ee01098bea1
+    bytes: 1385412
+    fetched_at: '2026-12-29T08:37:48.338758+00:00'
+    pages: 8
+    subject: 2023 annual sanitary sewer overflow report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2754694.pdf
+  '4189583':
+    portal_date: '2023-12-18'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189583
+    portal_sha256: 0aa277d7fcff5614b13104d3e3b042f34fe0f180aa5acbb0d6aa8ed46c1a9875
+    bytes: 13984537
+    fetched_at: '2026-12-29T08:37:52.619860+00:00'
+    pages: 53
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189583.pdf
+  '2641392':
+    portal_date: '2023-12-01'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2641392
+    portal_sha256: 4ab9c0024dd08d359b5a98815e0e4215f6250d22054554f22230b6ff790f9305
+    bytes: 570133
+    fetched_at: '2026-12-29T08:37:49.927011+00:00'
+    pages: 2
+    subject: E. coli and ammonia noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2641392.pdf
+  '2653863':
+    portal_date: '2023-11-16'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2653863
+    portal_sha256: 75fa6cfabb7e52570262bf6b54fff4e814954f00912899aaa033be3e518b68e6
+    bytes: 312304
+    fetched_at: '2026-12-29T08:37:51.333061+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2653863.pdf
+  '2549681':
+    portal_date: '2023-09-05'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2549681
+    portal_sha256: 691357031439757715d40862203fc72e9a77bb96f8face2688108e4792fd23d3
+    bytes: 304267
+    fetched_at: '2026-12-29T08:37:52.449840+00:00'
+    pages: 1
+    subject: Low-level mercury noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2549681.pdf
+  '4189579':
+    portal_date: '2023-09-05'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189579
+    portal_sha256: ed43a18179b799ac2fff55b7f051940c6c187e6a7781ca83bedeb9ce8c92f257
+    bytes: 18506395
+    fetched_at: '2026-12-29T08:37:57.910757+00:00'
+    pages: 68
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189579.pdf
+  '2548815':
+    portal_date: '2023-06-27'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2548815
+    portal_sha256: c340b774e5ddc823d71a68f1224a822742c0d1443a8ea3cc40b6a37d1f02f030
+    bytes: 669713
+    fetched_at: '2026-12-29T08:37:53.857254+00:00'
+    pages: 2
+    subject: E. coli, chronic toxicity and missing CBOD data notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2548815.pdf
+  '2437899':
+    portal_date: '2023-06-20'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2437899
+    portal_sha256: dd6c6131b06e6094a5db04e7adbce02419a3c777f63332a43ceec2444839269d
+    bytes: 240988
+    fetched_at: '2026-12-29T08:37:53.905797+00:00'
+    pages: 4
+    subject: Dissolved hexavalent chromium control strategy update
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2437899.pdf
+  '2408533':
+    portal_date: '2023-06-15'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2408533
+    portal_sha256: 9132cd37717474d8496b301a00bd63c5f46c605b4cbe40630a8344e5a9a6c60f
+    bytes: 32294
+    fetched_at: '2026-12-29T08:37:53.683392+00:00'
+    pages: 8
+    subject: Annual sewage sludge report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2408533.pdf
+  '2408535':
+    portal_date: '2023-06-15'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2408535
+    portal_sha256: 4e0108e6623a093209a517711682e5e75fa5cf5ff16c202706643c34d4082f72
+    bytes: 96887
+    fetched_at: '2026-12-29T08:37:54.513383+00:00'
+    pages: 1
+    subject: Biosolids pathogen and vector attraction reduction
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2408535.pdf
+  '2408536':
+    portal_date: '2023-06-15'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2408536
+    portal_sha256: 50d102252977963ca852f8edc325ae4b14003278eb2c826e5761224fa32af41a
+    bytes: 39023
+    fetched_at: '2026-12-29T08:37:54.648199+00:00'
+    pages: 16
+    subject: N-Viro digested cake worksheet
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2408536.pdf
+  '4189572':
+    portal_date: '2023-06-09'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189572
+    portal_sha256: 60e22246d5d506c82d902320a7257d381c5212d350563c55c6f95711edd6616c
+    bytes: 11550207
+    fetched_at: '2026-12-29T08:37:59.799215+00:00'
+    pages: 44
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189572.pdf
+  '2437913':
+    portal_date: '2023-06-07'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2437913
+    portal_sha256: bd20ed6863d6d7f87397877ffa7067268fac536e2a73b95d291e4b2f4a6dc3f8
+    bytes: 352549
+    fetched_at: '2026-12-29T08:37:56.086722+00:00'
+    pages: 1
+    subject: E. coli noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2437913.pdf
+  '2335915':
+    portal_date: '2023-05-05'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2335915
+    portal_sha256: 594e6c6828f61962f885e88dcfd72f34c50d1b29f0884ad182e37745becdd137
+    bytes: 318536
+    fetched_at: '2026-12-29T08:37:55.988245+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2335915.pdf
+  '4189575':
+    portal_date: '2023-04-04'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189575
+    portal_sha256: 87607271de4d540c456c23bf6246e8ed2833699fbd8e4165a5e16f121ad8d4a6
+    bytes: 11936734
+    fetched_at: '2026-12-29T08:38:01.507243+00:00'
+    pages: 44
+    subject: Effluent biomonitoring laboratory report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4189575.pdf
+  '2262091':
+    portal_date: '2023-03-24'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2262091
+    portal_sha256: fed74a2f2a52266d906834e0944c6e2ebab574fc5b92e5788273e478b6aa9baa
+    bytes: 279481
+    fetched_at: '2026-12-29T08:37:57.127286+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2262091.pdf
+  '2237803':
+    portal_date: '2023-03-01'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2237803
+    portal_sha256: 9ba1efb681a9356e2eefa42471a338855be65e73b9f48212ca456fdeb5edc432
+    bytes: 294410
+    fetched_at: '2026-12-29T08:37:58.781390+00:00'
+    pages: 3
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2237803.pdf
+  '2223050':
+    portal_date: '2023-02-15'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2223050
+    portal_sha256: acc861515597a9ed284add6a5f2a67a80d3348914f31dce771a1e3805306adea
+    bytes: 1042848
+    fetched_at: '2026-12-29T08:37:59.424485+00:00'
+    pages: 8
+    subject: 2022 annual sanitary sewer overflow report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2223050.pdf
+  '2152078':
+    portal_date: '2023-01-03'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2152078
+    portal_sha256: 2e62cc51b37159fc87663745767d09d61cfdf18c5a42e8f34f387c786ade1146
+    bytes: 32228
+    fetched_at: '2026-12-29T08:37:59.740373+00:00'
+    pages: 8
+    subject: Annual sewage sludge report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2152078.pdf
+  '2152079':
+    portal_date: '2023-01-03'
+    portal_type: Report
+    description: ANNUAL SEWAGE SLUDGE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2152079
+    portal_sha256: e5076aad7345bdc5394aa74dbee3844546520feb0cba6af6d66212ca6030eca7
+    bytes: 116643
+    fetched_at: '2026-12-29T08:38:00.673518+00:00'
+    pages: 2
+    subject: Biosolids pathogen and vector attraction reduction
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2152079.pdf
+  '2160068':
+    portal_date: '2022-12-07'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2160068
+    portal_sha256: 8375165e32bb18f23af6103aa81849cb184f917f97afcf4dae15d4ffaf7c83ec
+    bytes: 448178
+    fetched_at: '2026-12-29T08:38:01.201713+00:00'
+    pages: 2
+    subject: Suspended solids noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2160068.pdf
+  '1923961':
+    portal_date: '2022-07-19'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1923961
+    portal_sha256: 4579ca50230923b99f4ec3fb310328a20caf328c2b5015ed37e51efeb904d054
+    bytes: 657224
+    fetched_at: '2026-12-29T08:38:01.407491+00:00'
+    pages: 5
+    subject: Dissolved hexavalent chromium control strategy update
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1923961.pdf
+  '1781553':
+    portal_date: '2022-04-11'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1781553
+    portal_sha256: f35b6ea7b44aaf8e7116604c217cd7298b6a80afb30fa57160ef47ac57f955bd
+    bytes: 440393
+    fetched_at: '2026-12-29T08:38:01.945642+00:00'
+    pages: 2
+    subject: Suspended solids noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1781553.pdf
+  '1747012':
+    portal_date: '2021-10-04'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1747012
+    portal_sha256: 5f3e2ca52d581e179fefac3ead5d8506d2c853c89f634f87dbf5c656bd56d706
+    bytes: 360857
+    fetched_at: '2026-12-29T08:38:02.364885+00:00'
+    pages: 2
+    subject: E. coli noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1747012.pdf
+  '1607142':
+    portal_date: '2021-07-26'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1607142
+    portal_sha256: b52d155ca6bf98bd585ed312aae62e9743aebdb797c5bb77441b74af73c983de
+    bytes: 432390
+    fetched_at: '2026-12-29T08:38:02.891249+00:00'
+    pages: 2
+    subject: Operating plan and reduced staffing approval
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1607142.pdf
+  '1714745':
+    portal_date: '2021-07-22'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1714745
+    portal_sha256: 5b2315854881f4e0f88fc6dc2312ad28348b94a7f96729b587233f39a3e185ba
+    bytes: 321669
+    fetched_at: '2026-12-29T08:38:02.851829+00:00'
+    pages: 1
+    subject: E. coli noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1714745.pdf
+  '1677636':
+    portal_date: '2021-04-20'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1677636
+    portal_sha256: f6416e5977db51fd6da346a61e437ef06bc7419e9aae020ef0ff31a0493a09dc
+    bytes: 2826072
+    fetched_at: '2026-12-29T08:38:04.664668+00:00'
+    pages: 14
+    subject: Annual combined sewer overflow report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1677636.pdf
+  '1677946':
+    portal_date: '2021-03-02'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1677946
+    portal_sha256: 09a608ec84cb81c39248e9d0f72357ad72b494f02c89d9c2f1cd76e30a2a7e7a
+    bytes: 11783785
+    fetched_at: '2026-12-29T08:38:07.676041+00:00'
+    pages: 54
+    subject: Wastewater plant performance monitoring report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1677946.pdf
+  '1678077':
+    portal_date: '2021-01-21'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1678077
+    portal_sha256: 66e576eefc52aafaae5702d63fbf47eb3144c587cab2d9326208c327ebfd1c62
+    bytes: 1567733
+    fetched_at: '2026-12-29T08:38:05.426929+00:00'
+    pages: 6
+    subject: Consent decree progress report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1678077.pdf
+  '1678056':
+    portal_date: '2020-12-09'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1678056
+    portal_sha256: 4715bf100047c231fe6821f6336aca14aac3ec94b146f39114dc9df939b7372e
+    bytes: 17235585
+    fetched_at: '2026-12-29T08:38:10.731400+00:00'
+    pages: 50
+    subject: Peak wet weather tower performance report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1678056.pdf
+  '2710531':
+    portal_date: '2020-03-11'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2710531
+    portal_sha256: e5e186bbf40c323acd7a2e27fe6d15778f6764205c2be3f28a5179e9e8833c1f
+    bytes: 357232
+    fetched_at: '2026-12-29T08:38:05.997460+00:00'
+    pages: 2
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2710531.pdf
+  '1288856':
+    portal_date: '2020-02-03'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1288856
+    portal_sha256: 909b2609391bba15ef433cd2e84aaaebc0128cfcd209d0a9d63ab5d915925334
+    bytes: 505223
+    fetched_at: '2026-12-29T08:38:06.689200+00:00'
+    pages: 5
+    subject: Toxicity reduction evaluation correspondence
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1288856.pdf
+  '1288857':
+    portal_date: '2020-02-03'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1288857
+    portal_sha256: 2256f9e281f35995f42534c2c52a02c8983911c5973bca2816aa412a67568b63
+    bytes: 1417895
+    fetched_at: '2026-12-29T08:38:08.011398+00:00'
+    pages: 7
+    subject: Consent decree progress report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1288857.pdf
+  '1118877':
+    portal_date: '2019-08-23'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1118877
+    portal_sha256: 92f287338e4f08be58195e34eb9515974367116e54c38ef14be1db0d04d857c9
+    bytes: 250985
+    fetched_at: '2026-12-29T08:38:08.213886+00:00'
+    pages: 3
+    subject: Class B biosolids beneficial use site authorization
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1118877.pdf
+  '1120852':
+    portal_date: '2019-08-23'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1120852
+    portal_sha256: bceff1de7748d4ad4665a086b19c241765770a2314c2c655c0356ce562777ba4
+    bytes: 3043709
+    fetched_at: '2026-12-29T08:38:10.171166+00:00'
+    pages: 18
+    subject: Class B biosolids beneficial use site authorization
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1120852.pdf
+  '2710533':
+    portal_date: '2019-08-14'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2710533
+    portal_sha256: 2d6e012516ffec212500d0929779853e991372ced9d3a10b102637923804d1bd
+    bytes: 77155
+    fetched_at: '2026-12-29T08:38:09.057704+00:00'
+    pages: 1
+    subject: Chlorine exceedance notice
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2710533.pdf
+  '3927926':
+    portal_date: '2019-03-18'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3927926
+    portal_sha256: dece3661af666444793190978c0924f9081b393676d9d5e6d87b85e47a078cb1
+    bytes: 148312652
+    fetched_at: '2026-12-29T08:38:51.056345+00:00'
+    pages: 499
+    subject: Permit file opening with 2018 mercury minimization report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3927926.pdf
+  '990794':
+    portal_date: '2019-02-04'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=990794
+    portal_sha256: d49e404a450b1fc4b39fec5a250380ef5df36d12498a8c932dd1bb77ecd6edae
+    bytes: 6729338
+    fetched_at: '2026-12-29T08:38:12.978429+00:00'
+    pages: 41
+    subject: Dissolved hexavalent chromium control strategy
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-990794.pdf
+  '3126406':
+    portal_date: '2019-01-30'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126406
+    portal_sha256: 9f25c69085e7c2c13431fbd92eacfb1ccea202e70ab47c54054a269341ba9bec
+    bytes: 5095415
+    fetched_at: '2026-12-29T08:38:14.017310+00:00'
+    pages: 26
+    subject: Mercury minimization report for 2017
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126406.pdf
+  '3126531':
+    portal_date: '2018-11-19'
+    portal_type: Report
+    description: QUARTERLY INDUSTRIAL USER VIOLATION REPORT
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126531
+    portal_sha256: 2f5aca720a7e83831e67ce24e0be33e89a3578a6a0f9d0fa5eb2c2f1344e2c9d
+    bytes: 551851
+    fetched_at: '2026-12-29T08:38:14.826823+00:00'
+    pages: 7
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126531.pdf
+  '1823602':
+    portal_date: '2018-10-19'
+    portal_type: Plan
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1823602
+    portal_sha256: 0bfca2dcaef38b76d8a039df8079d2bfd0b30af12eef153d0d7deec708e85b0a
+    bytes: 32511
+    fetched_at: '2026-12-29T08:38:14.303766+00:00'
+    pages: 1
+    subject: Agency review of revised combined sewer overflow public notification plan
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1823602.pdf
+  '922994':
+    portal_date: '2018-10-15'
+    portal_type: Plan
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=922994
+    portal_sha256: 6ad99c38259de6fd4047956dbdb3ceddfe53a188865b34804970eb6bf66110eb
+    bytes: 1705317
+    fetched_at: '2026-12-29T08:38:16.607537+00:00'
+    pages: 16
+    subject: Combined sewer overflow public notification plan submission
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-922994.pdf
+  '1823601':
+    portal_date: '2018-09-27'
+    portal_type: Plan
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1823601
+    portal_sha256: eca4617c08db0537b9bd757ad499156f3fd1c4a093beb0311cf13313582712fe
+    bytes: 66244
+    fetched_at: '2026-12-29T08:38:15.080154+00:00'
+    pages: 2
+    subject: Agency response to combined sewer overflow public notification plan
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1823601.pdf
+  '3126529':
+    portal_date: '2018-08-07'
+    portal_type: Report
+    description: QUARTERLY INDUSTRIAL USER VIOLATION REPORT
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126529
+    portal_sha256: 41a34316cca93633e6c0c20b6640e6c76c97e95d3ecfc3cac3091c738ebdbbd8
+    bytes: 385904
+    fetched_at: '2026-12-29T08:38:15.964653+00:00'
+    pages: 4
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126529.pdf
+  '3485470':
+    portal_date: '2018-07-31'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3485470
+    portal_sha256: 401695ec44d942951ce57f3debfb37ff2c18797b1580635952267a4688fc49cd
+    bytes: 31628963
+    fetched_at: '2026-12-29T08:38:28.087333+00:00'
+    pages: 563
+    subject: Permit file opening with final permit transmittal
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3485470.pdf
+  '3911111':
+    portal_date: '2018-07-02'
+    portal_type: Plan - Long Term
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3911111
+    portal_sha256: 01f37d5480f139a77cfa7091a9d98a73e641d5febc60d32d357bb6749f662a3b
+    bytes: 7186674
+    fetched_at: '2026-12-29T08:38:21.407494+00:00'
+    pages: 190
+    subject: Plant flow maximization plan submission
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3911111.pdf
+  '3126409':
+    portal_date: '2018-05-17'
+    portal_type: Report
+    description: QUARTERLY INDUSTRIAL USER VIOLATION REPORT
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126409
+    portal_sha256: 0673ce15bcf6eb72e357fdfc78733de8fbe90a0dca6904b20eb6c5df31c2ab23
+    bytes: 302369
+    fetched_at: '2026-12-29T08:38:18.106858+00:00'
+    pages: 4
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126409.pdf
+  '2710556':
+    portal_date: '2018-05-08'
+    portal_type: Plan
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2710556
+    portal_sha256: 0754724175462209c23548e55ee0ef430612562f64b884ab7b1e88e98f12a12f
+    bytes: 1063141
+    fetched_at: '2026-12-29T08:38:21.718894+00:00'
+    pages: 16
+    subject: Draft plant flow maximization plan
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2710556.pdf
+  '2710554':
+    portal_date: '2018-04-25'
+    portal_type: Plan
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2710554
+    portal_sha256: 8f8e374c8eb4a568d5c3f1ec80d2b2a89c26be656384255ac1362bac8d13c0be
+    bytes: 605718
+    fetched_at: '2026-12-29T08:38:24.681273+00:00'
+    pages: 5
+    subject: Draft finding of no significant impact transmittal
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2710554.pdf
+  '3126405':
+    portal_date: '2018-03-23'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126405
+    portal_sha256: b6cbeae35ed6bb34a02083ffdcf0db3b1250671f11b97ea95af0d82ee1656a1b
+    bytes: 6142643
+    fetched_at: '2026-12-29T08:38:27.034280+00:00'
+    pages: 34
+    subject: Annual pretreatment report for 2017
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126405.pdf
+  '3126410':
+    portal_date: '2018-03-22'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126410
+    portal_sha256: 36c93864ac6071cf850c37452fbc8cdbddd81c7ce30248590301971d2c29a96e
+    bytes: 2296018
+    fetched_at: '2026-12-29T08:38:28.209211+00:00'
+    pages: 13
+    subject: Copper minimization report for 2017
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126410.pdf
+  '3126407':
+    portal_date: '2018-02-13'
+    portal_type: Report
+    description: QUARTERLY INDUSTRIAL USER VIOLATION REPORT
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126407
+    portal_sha256: a1b14d0a02bd4673766f8e2ba3cea38400b8df5f6dbb856cdcf621b039b67a61
+    bytes: 240038
+    fetched_at: '2026-12-29T08:38:28.290196+00:00'
+    pages: 3
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126407.pdf
+  '3126408':
+    portal_date: '2017-08-09'
+    portal_type: Report
+    description: QUARTERLY INDUSTRIAL USER VIOLATION REPORT
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126408
+    portal_sha256: 6770af3b7fa7fbc52108a51fcc24062a870cd4172654fbfbd91560d930e75a3f
+    bytes: 339627
+    fetched_at: '2026-12-29T08:38:29.285745+00:00'
+    pages: 4
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126408.pdf
+  '3126537':
+    portal_date: '2017-06-30'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126537
+    portal_sha256: f40bc6803c1e8a637917ec4b519e95dfca6cfa9a5d723e9cc9377458ecf53d3b
+    bytes: 5004738
+    fetched_at: '2026-12-29T08:38:32.247385+00:00'
+    pages: 27
+    subject: Mercury minimization report for 2016
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126537.pdf
+  '3911143':
+    portal_date: '2017-06-26'
+    portal_type: Plan - Long Term
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3911143
+    portal_sha256: 7543cbc4c6744e88e7c5f6d72b701ecfe56732e062c725a064a65885938cefc4
+    bytes: 50209971
+    fetched_at: '2026-12-29T08:38:49.118040+00:00'
+    pages: 758
+    subject: Sanitary sewer capacity, management, operation and maintenance program
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3911143.pdf
+  '3131956':
+    portal_date: '2017-02-06'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3131956
+    portal_sha256: e24dd7979e53daaed0a0ec2c16525af099f599b8009750001f593702b828e8eb
+    bytes: 6999057
+    fetched_at: '2026-12-29T08:38:35.875322+00:00'
+    pages: 39
+    subject: Annual pretreatment report for 2016
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3131956.pdf
+  '3126404':
+    portal_date: '2017-01-23'
+    portal_type: Report
+    description: QUARTERLY INDUSTRIAL USER VIOLATION REPORT
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126404
+    portal_sha256: 0803734e4e699d3c377eaab776679a3017fc4723cf72a87ed919c0fa30415646
+    bytes: 313795
+    fetched_at: '2026-12-29T08:38:33.325741+00:00'
+    pages: 4
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126404.pdf
+  '3884587':
+    portal_date: '2016-12-22'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3884587
+    portal_sha256: 3e554f902c3a305da730bdc21bf318e14972d35157c59e5a82118491d9eb4ba8
+    bytes: 179605571
+    fetched_at: '2026-12-29T08:39:25.165792+00:00'
+    pages: 614
+    subject: Laboratory data and permit file
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3884587.pdf
+  '3170420':
+    portal_date: '2016-10-20'
+    portal_type: Report
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170420
+    portal_sha256: 235bee3bb066f5de270a672fede6fdfee23b9fdae6d0b2c87ec1392c2756c797
+    bytes: 302644
+    fetched_at: '2026-12-29T08:38:38.428724+00:00'
+    pages: 2
+    subject: Sanitary sewer overflow follow-up
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170420.pdf
+  '3170419':
+    portal_date: '2016-08-15'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170419
+    portal_sha256: d32e6a27110d0e74066dfaba5a0c7a7b39c82b25b82e47b09b8647b0cfbcc7d9
+    bytes: 122947
+    fetched_at: '2026-12-29T08:38:39.470037+00:00'
+    pages: 1
+    subject: E. coli noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170419.pdf
+  '3170034':
+    portal_date: '2016-07-28'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170034
+    portal_sha256: 685266cbb376d06f5039e34b818df7dafe82211f06972dbf394f242c2aba7e9a
+    bytes: 271816
+    fetched_at: '2026-12-29T08:38:40.623351+00:00'
+    pages: 2
+    subject: Temporary classification request decision
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170034.pdf
+  '3126535':
+    portal_date: '2016-06-30'
+    portal_type: Report
+    description: QUARTERLY INDUSTRIAL USER VIOLATION REPORT
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126535
+    portal_sha256: 27cce73c187881dc7784b7967ff35218fe4f4ae72de49a3f96f9388016dc9eb2
+    bytes: 292093
+    fetched_at: '2026-12-29T08:38:41.736431+00:00'
+    pages: 3
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126535.pdf
+  '3170358':
+    portal_date: '2016-04-25'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170358
+    portal_sha256: ba9d120447754a29e213e1e2d83b27e2e1056fe1628809c0ee767be36b027dd9
+    bytes: 84707
+    fetched_at: '2026-12-29T08:38:42.707607+00:00'
+    pages: 1
+    subject: Possible sodium hypochlorite exceedance
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170358.pdf
+  '3170360':
+    portal_date: '2016-02-28'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170360
+    portal_sha256: 26673784c88f0fbbc8ff78dc1bce6141fe93a374cef37e264ff30c7877ebcc2a
+    bytes: 89357
+    fetched_at: '2026-12-29T08:38:43.710586+00:00'
+    pages: 1
+    subject: Suspended solids noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170360.pdf
+  '2722344':
+    portal_date: '2016-02-25'
+    portal_type: Plan
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2722344
+    portal_sha256: ad0ae65a3d2db0ff846f9d35ee8fc4283125792e9b2c307e5a53e57398905664
+    bytes: 819247
+    fetched_at: '2026-12-29T08:38:45.770387+00:00'
+    pages: 5
+    subject: Combined sewer overflow long-term control plan review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2722344.pdf
+  '3170361':
+    portal_date: '2016-02-17'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170361
+    portal_sha256: a0691e16f0dd82771d6afaeea4c15d93b32bdbaa91f24bb2325874c1896fa690
+    bytes: 4524163
+    fetched_at: '2026-12-29T08:38:48.923378+00:00'
+    pages: 27
+    subject: Mercury minimization report for 2015
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170361.pdf
+  '3126533':
+    portal_date: '2016-02-17'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3126533
+    portal_sha256: 3f4d4f03fb49d8b8d0adfc52d3e419842ab52681efe760804c40e9cddab0f418
+    bytes: 7029676
+    fetched_at: '2026-12-29T08:38:53.855352+00:00'
+    pages: 43
+    subject: Annual pretreatment report for 2015
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3126533.pdf
+  '3170362':
+    portal_date: '2016-02-10'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170362
+    portal_sha256: 53081bc7d4037f522336814e7d63c09ecf3e63a49b435fcc0a9a2cf5f9b25668
+    bytes: 2268186
+    fetched_at: '2026-12-29T08:38:52.622793+00:00'
+    pages: 13
+    subject: Copper minimization report for 2015
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170362.pdf
+  '3170398':
+    portal_date: '2015-05-13'
+    portal_type: Plan
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170398
+    portal_sha256: 1c8e6b0a9e2ff0fdf46b335a9b5886d6daebaa0c1980ecbcafc989d54f0ba9bd
+    bytes: 14369840
+    fetched_at: '2026-12-29T08:38:58.489785+00:00'
+    pages: 86
+    subject: Combined sewer system operational plan
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170398.pdf
+  '3296409':
+    portal_date: '2015-05-13'
+    portal_type: Plan
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3296409
+    portal_sha256: af2e830702289fa1e3f36161b96cbd76d7627cf051ca9c95fd066dc35c36d0ee
+    bytes: 5298706
+    fetched_at: '2026-12-29T08:38:57.299325+00:00'
+    pages: 86
+    subject: Combined sewer system operational plan
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170398.pdf
+    duplicate_of: '3170398'
+    retained_sha256: 1c8e6b0a9e2ff0fdf46b335a9b5886d6daebaa0c1980ecbcafc989d54f0ba9bd
+    basis: Same plan and drawings across 86 pages with scan and rotation differences
+  '2956100':
+    portal_date: '2014-11-18'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2956100
+    portal_sha256: b58f60238fa14a43a37b6e4e78754111931468dd513938419126bd70cdabf76c
+    bytes: 159596
+    fetched_at: '2026-12-29T08:38:55.327454+00:00'
+    pages: 2
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2955961.pdf
+    duplicate_of: '2955961'
+    retained_sha256: f28733fa5287cfce90ec6059ca8889c455cb9f9175d1c59b430247195ce9219a
+    basis: Same signed quarterly report and reporting period, different scan marks
+  '2955961':
+    portal_date: '2014-11-18'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2955961
+    portal_sha256: f28733fa5287cfce90ec6059ca8889c455cb9f9175d1c59b430247195ce9219a
+    bytes: 160279
+    fetched_at: '2026-12-29T08:38:56.290677+00:00'
+    pages: 2
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2955961.pdf
+  '3927923':
+    portal_date: '2014-09-29'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3927923
+    portal_sha256: 3bcd2cb5bca0915d14c9d7c116d97f7ff164c5c2d4193f3f8019491fcb13a628
+    bytes: 13964818
+    fetched_at: '2026-12-29T08:39:02.301439+00:00'
+    pages: 171
+    subject: Local industrial discharge limits approval
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3927923.pdf
+  '3170403':
+    portal_date: '2014-09-21'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170403
+    portal_sha256: 5516c2273d2fdd558f3096276723118580c64048b0848cff3a459fe3ecb130d4
+    bytes: 241322
+    fetched_at: '2026-12-29T08:38:57.971629+00:00'
+    pages: 1
+    subject: E. coli noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170403.pdf
+  '3170413':
+    portal_date: '2014-09-18'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3170413
+    portal_sha256: 2b6565f6a85e664b1e13012b53acbb665050e22f3d6fa5274eca18a1ae0da34e
+    bytes: 241238
+    fetched_at: '2026-12-29T08:38:59.174295+00:00'
+    pages: 1
+    subject: E. coli noncompliance notification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3170413.pdf
+  '2956101':
+    portal_date: '2014-08-20'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2956101
+    portal_sha256: 9876f3cfa6315f48085124b57d1f5a2f75f429712026af8dc1cf6ff9801a1708
+    bytes: 283395
+    fetched_at: '2026-12-29T08:38:59.979408+00:00'
+    pages: 3
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2955963.pdf
+    duplicate_of: '2955963'
+    retained_sha256: d5f710232f02f49cef7e57be366660b50949d43e727d0204bbd25666986d815a
+    basis: Same signed quarterly report and reporting period, different scan marks
+  '2955963':
+    portal_date: '2014-08-20'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2955963
+    portal_sha256: d5f710232f02f49cef7e57be366660b50949d43e727d0204bbd25666986d815a
+    bytes: 283771
+    fetched_at: '2026-12-29T08:39:00.547345+00:00'
+    pages: 3
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2955963.pdf
+  '2955965':
+    portal_date: '2014-08-20'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2955965
+    portal_sha256: 2460ac9a49aa8f225d0ea418edda9d2ba767bd4595b0c02d890575b78e1e39de
+    bytes: 284443
+    fetched_at: '2026-12-29T08:39:01.140071+00:00'
+    pages: 3
+    subject: Quarterly industrial user violation report
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2955963.pdf
+    duplicate_of: '2955963'
+    retained_sha256: d5f710232f02f49cef7e57be366660b50949d43e727d0204bbd25666986d815a
+    basis: Same signed quarterly report and reporting period, different scan marks
+  '2001280':
+    portal_date: '2014-07-31'
+    portal_type: Monitoring or Sampling
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2001280
+    portal_sha256: a2370523c4dc7329642d8d9895260612c6dd5c6efc689adbf224456f99a25931
+    bytes: 29654553
+    fetched_at: '2026-12-29T08:39:12.364594+00:00'
+    pages: 729
+    subject: Whole effluent toxicity laboratory results for 2011–2014
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2001280.pdf
+  '2955964':
+    portal_date: '2014-05-20'
+    portal_type: Plan
+    description: LOCAL LIMITS
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2955964
+    portal_sha256: 074735a5d8241f4772e12ff3deee2f2bbd2d10d24bcbfb101d44a869984e7f8e
+    bytes: 371827
+    fetched_at: '2026-12-29T08:39:03.319965+00:00'
+    pages: 4
+    subject: Staff opinion on proposed local limits
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2955964.pdf
+  '3884586':
+    portal_date: '2013-10-15'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3884586
+    portal_sha256: f929be2b44a0bb1ebaf2d331924552974cf75905d3a6aab2a29695353a80af96
+    bytes: 105496643
+    fetched_at: '2026-12-29T08:39:38.634272+00:00'
+    pages: 991
+    subject: Laboratory data and permit file
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3884586.pdf
+  '3879475':
+    portal_date: '2011-12-27'
+    portal_type: Plan - Long Term
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3879475
+    portal_sha256: ababcab3071706e657152523945ee43a5034f938107f6dfe2bd2f9a313d04648
+    bytes: 5423688
+    fetched_at: '2026-12-29T08:39:09.887749+00:00'
+    pages: 71
+    subject: Integrated planning initiative
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3879475.pdf
+  '3879476':
+    portal_date: '2011-05-23'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3879476
+    portal_sha256: 2b11863a50e3146c658d81605f32830810960a3af74b7d1b65cebf58cee498e9
+    bytes: 8942102
+    fetched_at: '2026-12-29T08:39:14.372381+00:00'
+    pages: 118
+    subject: Draft permit public notice correspondence
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3879476.pdf
+  '3927924':
+    portal_date: '2011-02-08'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3927924
+    portal_sha256: 18fa86c44d6f7434c63b236042e51ecebcfce9bb4cebb32de6975d9bb174cbc1
+    bytes: 40778067
+    fetched_at: '2026-12-29T08:39:26.526424+00:00'
+    pages: 278
+    subject: Pretreatment enforcement response plan modification
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3927924.pdf
+  '3863649':
+    portal_date: '2010-07-30'
+    portal_type: Permit - Long Term
+    description: CORRESPONDENCE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3863649
+    portal_sha256: 468a2d546a2c58d229a8822fbcf18cf68a0468795d09fec78cf85daab9a29d5d
+    bytes: 126303768
+    fetched_at: '2026-12-29T08:39:53.735382+00:00'
+    pages: 432
+    subject: Peak wet weather correspondence and permit file
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3863649.pdf
+  '3894274':
+    portal_date: '2009-12-04'
+    portal_type: Plan - Long Term
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3894274
+    portal_sha256: 3296edfabd72bdd1b49b1d9015bc1e06cc7cc6cff28d36285bff82c972566a96
+    bytes: 17305723
+    fetched_at: '2026-12-29T08:39:35.317345+00:00'
+    pages: 250
+    subject: Sanitary sewer overflow abatement master plan appendix
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3894274.pdf
+  '2152521':
+    portal_date: '2007-07-31'
+    portal_type: Plan
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2152521
+    portal_sha256: af38293e686269fa1b9451a197442e89ca8bcb6af34a474d1ae88751e5f35017
+    bytes: 44992607
+    fetched_at: '2026-12-29T08:39:45.242010+00:00'
+    pages: 179
+    subject: Hydraulic modeling upstream of regulators
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2152521.pdf
+  '3879553':
+    portal_date: '2007-04-16'
+    portal_type: Plan - Long Term
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3879553
+    portal_sha256: dd1fc869e64b0183355aee12b49e4217a6b11805363f63af103c2e4c03157000
+    bytes: 4758259
+    fetched_at: '2026-12-29T08:39:39.778399+00:00'
+    pages: 74
+    subject: Cost of monitoring combined sewer outfalls
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3879553.pdf
+  '3957821':
+    portal_date: '2005-06-24'
+    portal_type: Permit - Long Term
+    description: PUBLIC NOTICE OR PUBLIC RESPONSE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3957821
+    portal_sha256: 9bcb926a9235f02854d954691fd6ffc34bdd8cb76faf98d1b8b994c6f753e9f1
+    bytes: 287190
+    fetched_at: '2026-12-29T08:39:41.108689+00:00'
+    pages: 8
+    subject: Draft permit public notice for 2PE00000*KD
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3957821.pdf
+  '3957820':
+    portal_date: '2005-05-06'
+    portal_type: Permit - Long Term
+    description: PUBLIC NOTICE OR PUBLIC RESPONSE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3957820
+    portal_sha256: 11f6bd03316e7af2ef15a6f182d93a356f489d95dad5bddcfc8fa291cd7c5cc1
+    bytes: 48465
+    fetched_at: '2026-12-29T08:39:42.079298+00:00'
+    pages: 2
+    subject: Draft permit public notice for 2PE00000*KD
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3957820.pdf
+  '3957822':
+    portal_date: '2005-04-25'
+    portal_type: Plan - Long Term
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3957822
+    portal_sha256: 3c290d37528d40e69dcbdb04a28d64276fa9ed0684706da323861e7cbb8774e1
+    bytes: 309194
+    fetched_at: '2026-12-29T08:39:42.231379+00:00'
+    pages: 9
+    subject: Long-term control plan comments
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3957822.pdf
+  '3894289':
+    portal_date: '2004-08-24'
+    portal_type: Permit - Long Term
+    description: CORRESPONDENCE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3894289
+    portal_sha256: 4f984daa72ff606dcc35f843d2e7b2d3c96a2fefcc5ecc3164f24468c24f162c
+    bytes: 2911643
+    fetched_at: '2026-12-29T08:39:44.577148+00:00'
+    pages: 70
+    subject: Sewer use ordinance and local limit revisions
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3894289.pdf
+  '3969810':
+    portal_date: '2003-06-10'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3969810
+    portal_sha256: cc8c95f1593137e241ef9f2dd48cbc7a3aac70de7a30f834d018d4ffea118531
+    bytes: 4764591
+    fetched_at: '2026-12-29T08:39:46.379533+00:00'
+    pages: 36
+    subject: Pretreatment reconnaissance inspection
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3969810.pdf
+  '3967352':
+    portal_date: '2003-03-12'
+    portal_type: Plan - Long Term
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3967352
+    portal_sha256: a5484d4298f15ca01dec92a9675a7df0d90468bd65f4c72763161656f96b33f4
+    bytes: 4854855
+    fetched_at: '2026-12-29T08:39:49.044560+00:00'
+    pages: 67
+    subject: Flow tradeoff credits for combined sewer screens
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3967352.pdf
+  '3894296':
+    portal_date: '2002-12-24'
+    portal_type: Permit - Long Term
+    description: CORRESPONDENCE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3894296
+    portal_sha256: 4810bacee1f815d9250db5c123ff9597248e286245f508fc1dacd72ca72a25c9
+    bytes: 223508
+    fetched_at: '2026-12-29T08:39:46.246108+00:00'
+    pages: 4
+    subject: Sanitary sewer overflow general plan update
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3894296.pdf
+  '3894297':
+    portal_date: '2000-09-06'
+    portal_type: Plan - Long Term
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3894297
+    portal_sha256: e3b432c93eb9418451e6ec5245cbd73f3dcffea7969fbcfd3fe373f473fffb50
+    bytes: 998374
+    fetched_at: '2026-12-29T08:39:47.773925+00:00'
+    pages: 33
+    subject: Overdue pretreatment and sludge reporting correspondence
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3894297.pdf
+  '4112362':
+    portal_date: '1999-12-15'
+    portal_type: Plan - Long Term
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4112362
+    portal_sha256: 92adc104eff035d88e0e2f04150ebfebb5ad18464322084c253995dec5bc9252
+    bytes: 1133179
+    fetched_at: '2026-12-29T08:39:48.934668+00:00'
+    pages: 30
+    subject: Flow tradeoff credit correspondence
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4112362.pdf
+  '2152488':
+    portal_date: '1999-07-30'
+    portal_type: Plan
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2152488
+    portal_sha256: d44b1bada0b264ac988a0c1f18396e8a9d31a7f78262badb3098ff232f5dd6b3
+    bytes: 3145367
+    fetched_at: '2026-12-29T08:39:51.135770+00:00'
+    pages: 125
+    subject: Combined sewer system operational plan
+    subject_page: 2
+    file: data/documents/oepa/lima/edoc-2152488.pdf
+  '1301525':
+    portal_date: '1998-08-12'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301525
+    portal_sha256: be7b6caf358ac9bf34cd7a0683f23ad5ca979e96809e076bebbbe68d277a36a0
+    bytes: 2374307
+    fetched_at: '2026-12-29T08:39:52.624033+00:00'
+    pages: 12
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301525.pdf
+  '1301523':
+    portal_date: '1997-09-10'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301523
+    portal_sha256: 6400b8f550874b73a129686158463bfdaff9ac23773bb4553d0d2354ec2f104a
+    bytes: 2232146
+    fetched_at: '2026-12-29T08:39:51.646426+00:00'
+    pages: 12
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301523.pdf
+  '1301384':
+    portal_date: '1997-07-21'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301384
+    portal_sha256: 579655bbc0c155cb9d174739cbf3d0ef54f1c61ab6cfc45fb0e725a965a28c7e
+    bytes: 2369757
+    fetched_at: '2026-12-29T08:39:54.702924+00:00'
+    pages: 9
+    subject: Sludge land application inspection request
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301384.pdf
+  '3967454':
+    portal_date: '1996-02-23'
+    portal_type: Plan - Long Term
+    description: COMBINED SEWER OVERFLOW PLAN
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3967454
+    portal_sha256: 58e9b2f9b435a0a20ec980916c0f0e9fed79d3de722f0f028f2ee62a34935751
+    bytes: 368311
+    fetched_at: '2026-12-29T08:39:52.975793+00:00'
+    pages: 7
+    subject: Combined sewer overflow operational plan review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3967454.pdf
+  '1301520':
+    portal_date: '1995-11-28'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301520
+    portal_sha256: abf9845dea77ad72267a3917ab8635a95994d0f3693d3c30d526a1bcbd5e7d86
+    bytes: 352119
+    fetched_at: '2026-12-29T08:39:54.021351+00:00'
+    pages: 3
+    subject: Replacement of October 1995 sludge site letter
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301520.pdf
+  '1301518':
+    portal_date: '1995-10-24'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301518
+    portal_sha256: 744f14675c31327294c31b1e45cec4b83bf7b301fa7340b9d11773375806fab1
+    bytes: 3595573
+    fetched_at: '2026-12-29T08:39:55.678749+00:00'
+    pages: 19
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301518.pdf
+  '1301381':
+    portal_date: '1995-08-21'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301381
+    portal_sha256: cd19ad38350786135cd9f10bd6606e9201e17774c82ace20a60169a887fd2145
+    bytes: 1958447
+    fetched_at: '2026-12-29T08:39:57.605550+00:00'
+    pages: 9
+    subject: Sludge land application inspection request
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301381.pdf
+  '2194677':
+    portal_date: '1995-02-24'
+    portal_type: Plan
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2194677
+    portal_sha256: 38c3a8aea323e0098de44f2cf0eb8b7c8e40f3b0b518148741b060980d96d0c7
+    bytes: 11235279
+    fetched_at: '2026-12-29T08:40:00.494069+00:00'
+    pages: 205
+    subject: Interim sanitary sewer overflow abatement master plan
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-2194677.pdf
+  '3967351':
+    portal_date: '1994-09-15'
+    portal_type: Permit - Long Term
+    description: CORRESPONDENCE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3967351
+    portal_sha256: a51e15290ca7a5878363dca90feea0853c649c91549a77b2312b23d7d34125d1
+    bytes: 435487
+    fetched_at: '2026-12-29T08:39:55.829126+00:00'
+    pages: 17
+    subject: Preliminary stress test data summary
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3967351.pdf
+  '1305674':
+    portal_date: '1993-06-23'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1305674
+    portal_sha256: 9267cdddfad766198c11363724016e8b6999606820fd93baf4b2f43829987be9
+    bytes: 6413117
+    fetched_at: '2026-12-29T08:39:59.993662+00:00'
+    pages: 19
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1305674.pdf
+  '1301536':
+    portal_date: '1992-12-24'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301536
+    portal_sha256: f12895db891f35ae86f86fe7581c1d26779b3c05b2a1da103ef3c10f4930228e
+    bytes: 1124949
+    fetched_at: '2026-12-29T08:39:57.409932+00:00'
+    pages: 6
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301536.pdf
+  '1301538':
+    portal_date: '1992-06-23'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301538
+    portal_sha256: a1a5f9de017ea091750325b2de0732df9741fcce7bb00f5f43d89c47b7c7b52a
+    bytes: 2613218
+    fetched_at: '2026-12-29T08:39:59.478661+00:00'
+    pages: 11
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301538.pdf
+  '4060879':
+    portal_date: '1992-05-15'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4060879
+    portal_sha256: c5ad85738cefab269450f40d0c04a8b4be52ecf665e3491f86fb225010e4342e
+    bytes: 5934203
+    fetched_at: '2026-12-29T08:40:02.053303+00:00'
+    pages: 13
+    subject: Permit processing memorandum
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-4060879.pdf
+  '1301621':
+    portal_date: '1991-08-27'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301621
+    portal_sha256: 786377eae09e7e85e8430530d33006864d19b969c9898430d4dbe04b4e22299a
+    bytes: 7070584
+    fetched_at: '2026-12-29T08:40:03.570444+00:00'
+    pages: 30
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301621.pdf
+  '1301558':
+    portal_date: '1991-07-12'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301558
+    portal_sha256: cc149848d19d2f1c48f5da3524a20fcc756a0ceb02bc1cff7f2df6ad78b5b647
+    bytes: 12789977
+    fetched_at: '2026-12-29T08:40:06.083606+00:00'
+    pages: 58
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301558.pdf
+  '1301627':
+    portal_date: '1990-07-10'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301627
+    portal_sha256: 63246cd56f6200418b95dbcc3f1f80df3ee02e8d764e56ea12f6705101e72c16
+    bytes: 15950349
+    fetched_at: '2026-12-29T08:40:09.297059+00:00'
+    pages: 64
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301627.pdf
+  '1301401':
+    portal_date: '1990-04-27'
+    portal_type: Director's Authorization
+    description: null
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=1301401
+    portal_sha256: 6336058d1e68e7b7fcffba584db3ec3de7ccfcee531699336b03a847f5453420
+    bytes: 616577
+    fetched_at: '2026-12-29T08:40:04.744353+00:00'
+    pages: 6
+    subject: Sludge land application site review
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-1301401.pdf
+  '3939684':
+    portal_date: '1988-03-07'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3939684
+    portal_sha256: 8e432c27cb08ac024e5b6244fe5caf95706d95f08f0848127bc083d7fd8a155b
+    bytes: 40519576
+    fetched_at: '2026-12-29T08:40:16.357719+00:00'
+    pages: 128
+    subject: Significant pretreatment modification submission
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3939684.pdf
+  '3874913':
+    portal_date: '1977-05-10'
+    portal_type: Permit - Long Term
+    description: BACKFILE
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3874913
+    portal_sha256: e4f9674231fcac30b77ad80eafc6fe197c0900ff8f156b4613d0f5e74bc2c3bf
+    bytes: 10939077
+    fetched_at: '2026-12-29T08:40:11.303098+00:00'
+    pages: 162
+    subject: Plan approval for project SP-21A
+    subject_page: 1
+    file: data/documents/oepa/lima/edoc-3874913.pdf
+pretreatment:
+  scope: Local industrial discharges to the municipal system. These are not plant effluent limits.
+  earlier_actions:
+  - docid: '3927924'
+    page: 1
+    decision: Ohio EPA found the non-substantial enforcement response plan modification acceptable.
+  - docid: '3927923'
+    page: 1
+    decision: Conditional approval of pretreatment modification. The five numeric limits match the prior column
+      below.
+  docid: '4175534'
+  pages:
+  - 1
+  - 46
+  - 47
+  city_transmittal: '2025-08-13'
+  approval_date: '2025-10-22'
+  permit_as_printed: 2PE00000*OD
+  decision: Substantial program modification approved subject to the application, commitments and applicable law.
+    The letter does not establish a new permit suffix or the initial submission date.
+  limits_page: 46
+  units: lb/day
+  prior_key: -- denotes a dash in the table. BMP is preserved as printed.
+  limits:
+  - pollutant: Arsenic
+    prior: --
+    approved: 0.16
+  - pollutant: Cadmium
+    prior: --
+    approved: 0.11
+  - pollutant: Total chromium
+    prior: 24.0
+    approved: 48
+  - pollutant: Hexavalent chromium
+    prior: --
+    approved: 0.45
+  - pollutant: Copper
+    prior: 12.0
+    approved: 2.6
+  - pollutant: Cyanide
+    prior: --
+    approved: 0.46
+  - pollutant: Lead
+    prior: 5.04
+    approved: 11
+  - pollutant: Mercury
+    prior: BMP
+    approved: 0.006
+  - pollutant: Molybdenum
+    prior: --
+    approved: 893
+  - pollutant: Nickel
+    prior: 8.55
+    approved: 2.4
+  - pollutant: Selenium
+    prior: --
+    approved: 0.44
+  - pollutant: Silver
+    prior: --
+    approved: 0.42
+  - pollutant: Zinc
+    prior: 19.2
+    approved: 2.5
+  - pollutant: Phosphorus
+    prior: --
+    approved: 275
+  - pollutant: Ammonia
+    prior: --
+    approved: 10203
+  - pollutant: CBOD
+    prior: --
+    approved: 231
+  - pollutant: Oil and grease
+    prior: --
+    approved: 2233
+quarterly_industrial_reports:
+- docid: '2955963'
+  pages:
+  - 1
+  - 2
+  - 3
+  period_end: '2014-07-15'
+  user: Lima Tank Wash
+  parameter: Copper
+  date: '2014-06-27'
+  limit_mg_L: 0.84
+  reported_mg_L: 11.4
+  follow_up_mg_L: 0.066
+  follow_up_received: '2014-08-12'
+  notice: '2014-08-15'
+- docid: '2955961'
+  pages:
+  - 1
+  - 2
+  period_end: '2014-10-15'
+  note: No violations reported. Page 2 starts the period July 16, 2014. The cover gives 2013.
+annual_overflow_reports:
+- docid: '2223050'
+  page: 5
+  year: 2022
+  water_in_basement_incidents: 1
+- docid: '2809634'
+  page: 1
+  year: 2023
+  water_in_basement_incidents: 0
+  sso_events: 113
+  note: No volume estimates from the block and string method. Fourteen of 34 monitors deployed in January 2024.
+- docid: '3860620'
+  page: 65
+  year: 2024
+  water_in_basement_incidents: 0
+- docid: '3860615'
+  page: 1
+  year: 2024
+  note: 0.001 is an upload placeholder for unmeasured overflows. Exclude placeholders from volume estimates.
+overflow_follow_ups:
+- docid: '4105515'
+  page: 1
+  start_local: 2026-04-04 10:00
+  end_local: 2026-04-04 15:00
+  location: 1250 N Cable Road
+  cause: Pipe crack
+  receiving_water: Dug Run Ditch
+  destination: Ground and storm sewer to receiving water
+  estimated_million_gallons: 0.015
+- docid: '4105332'
+  page: 1
+  start_local: 2026-03-31 14:15
+  end_local: 2026-03-31 15:45
+  location: 1150 Greely Chapel Road, rear manhole
+  cause: Debris and grease
+  receiving_water: Lost Creek Ditch
+  destination: Ground and storm sewer to receiving water
+  estimated_million_gallons: 0.015
+- docid: '4105324'
+  page: 1
+  start_local: 2026-03-28 11:00
+  end_local: 2026-03-28 14:00
+  location: 951 N Cable Road
+  cause: Pipe crack
+  receiving_water: Dug Run Ditch
+  destination: Ground and storm sewer to receiving water
+  estimated_million_gallons: 0.01
+- docid: '4105329'
+  page: 1
+  start_local: 2026-03-27 23:30
+  end_local: 2026-03-28 04:30
+  location: 1250 N Cable Road
+  cause: Pipe crack
+  receiving_water: Dug Run Ditch
+  destination: Ground and storm sewer to receiving water
+  estimated_million_gallons: 0.01
+- docid: '4105323'
+  page: 1
+  start_local: 2026-03-27 14:15
+  end_local: 2026-03-27 18:15
+  location: 951 N Cable Road
+  cause: Pipe crack
+  receiving_water: Dug Run Ditch
+  destination: Ground and storm sewer to receiving water
+  estimated_million_gallons: 0.01
+- docid: '4105327'
+  page: 1
+  start_local: 2026-03-27 08:30
+  end_local: 2026-03-27 13:30
+  location: 1250 N Cable Road
+  cause: Pipe crack
+  receiving_water: Dug Run Ditch
+  destination: Ground and storm sewer to receiving water
+  estimated_million_gallons: 0.01
+- docid: '2653863'
+  page: 1
+  start_local: 2023-11-15 10:00
+  end_local: 2023-11-15 14:00
+  location: Chapman and Bible Road
+  cause: Pipe crack
+  destination: Ground
+  estimated_million_gallons: null
+- docid: '2335915'
+  page: 1
+  start_local: 2023-05-04 00:00
+  end_local: 2023-05-04 08:00
+  cause: Equipment failure
+  destination: Direct
+  receiving_water: Lost Creek Ditch
+  estimated_million_gallons: null
+- docid: '2262091'
+  page: 1
+  start_local: 2023-03-23 00:00
+  end_local: 2023-03-23 08:00
+  location: 2000 block N Cole
+  cause: Pump station, extreme weather and equipment
+  receiving_water: Pike Run Ditch
+  estimated_million_gallons: 0.01
+- docid: '2237803'
+  page: 1
+  start_local: 2023-02-28 17:00
+  end_local: 2023-02-28 22:30
+  location: 1280 N Cable Road
+  cause: Pipe crack
+  receiving_water: Dug Run Ditch
+  estimated_million_gallons: 0.0102
+- docid: '2710531'
+  page: 1
+  date: '2020-03-11'
+  note: Digester via storm drain, after 04:30 to 08:50. Less than 5,000 gallons.
+  receiving_water: Ottawa River
+- docid: '3170420'
+  page: 1
+  start_date: '2016-10-17'
+  end_local: 2016-10-19 15:30
+  cause: Equipment failure
+  destination: Ground
+  receiving_water: Tributary to Ottawa River
+  rate_as_printed: 0.00432 MGD
+selected_noncompliance_results:
+- docid: '2641392'
+  page: 1
+  parameter: E. coli
+  period: week 2
+  units: per 100 mL
+  limit: 284
+  reported: 986.969
+- docid: '2641392'
+  page: 1
+  parameter: E. coli
+  period: monthly
+  units: per 100 mL
+  limit: 126
+  reported: 140.378
+- docid: '2641392'
+  page: 1
+  parameter: Ammonia
+  period: weekly
+  units: mg/L
+  limit: 2.4
+  reported: 4.25
+- docid: '2549681'
+  page: 1
+  parameter: Mercury
+  period: monthly
+  units: ng/L
+  limit: 3.5
+  reported: 6.67
+- docid: '2548815'
+  page: 1
+  parameter: E. coli
+  period: week 2
+  units: per 100 mL
+  limit: 284
+  reported: 403.76
+- docid: '2548815'
+  page: 2
+  parameter: C. daphnia chronic toxicity
+  period: monthly
+  units: TUc
+  limit: 1.0
+  reported: 1.2
+- docid: '2437913'
+  page: 1
+  parameter: E. coli
+  period: week 2
+  units: per 100 mL
+  limit: 284
+  reported: 286.29
+- docid: '2437913'
+  page: 1
+  parameter: E. coli
+  period: week 3
+  units: per 100 mL
+  limit: 284
+  reported: 680.35
+- docid: '2160068'
+  page: 1
+  parameter: Total suspended solids
+  period: week 1
+  units: mg/L
+  limit: 20
+  reported: 26.9
+- docid: '2160068'
+  page: 1
+  parameter: Total suspended solids
+  period: monthly
+  units: mg/L
+  limit: 14
+  reported: 15.3
+reporting_notes:
+- docid: '2548815'
+  page: 2
+  note: CBOD5 code AB attributed to a lost raw data sheet.
+- docid: '2641392'
+  page: 1
+  note: The form prints mg/Kg for weekly ammonia load. No mass conversion applied.

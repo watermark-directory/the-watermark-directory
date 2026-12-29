@@ -143,7 +143,8 @@ describe("documentId — the corpus it has to address", () => {
     // `12emwx6e`, `3avybtjy`, `f5p6m0n3`, `ngj2ka35` and `tx2w8x4p`. Checked as a set.
     // 3,431 -> 3,430: Tilted Gate LLC's SOS registration is read as Portsmouth's record (its campus
     // holder), so the PDF left Lima's catalog with its extraction.
-    expect(rels.length).toBe(3430); // a corpus change should surface here, not a silent collision
+    // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
+    expect(rels.length).toBe(3601); // a corpus change should surface here, not a silent collision
     const ids = new Set(rels.map(documentId));
     expect(ids.size).toBe(rels.length);
   });

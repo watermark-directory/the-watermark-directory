@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from watermark.site.document_id import (
     DOCUMENT_ID_LENGTH,
@@ -216,7 +217,49 @@ def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
     # read as Portsmouth's record (an exact-path `corpus_relpaths` entry on that profile); the byte
     # did not move. Reviewed: 3430 rels, 3430 distinct handles; the handle that left is in
     # Portsmouth's bundle, so nothing was dropped from the network.
-    assert len(rels) == 3430, "a corpus change belongs in review, not a silent collision"
+    # Lima adds two WWTP reports, three phosphorus filings and four MS4 documents.
+    lima_edocs = {2620071, 3860886, 4250768, 4252326, 4277021, 4300897, 4300898, 4300899, 4300900}
+    assert {f"oepa/lima/edoc-{docid}.pdf" for docid in lima_edocs} <= set(rels)
+    # Fifteen deferred compliance filings. The January ammonia form already has a City copy.
+    compliance_edocs = {
+        2710559,
+        2802768,
+        2802773,
+        2809395,
+        3170356,
+        3170421,
+        3272078,
+        3860613,
+        3860664,
+        3860854,
+        3889227,
+        4173552,
+        4173553,
+        4184003,
+    }
+    assert {f"oepa/lima/edoc-{docid}.pdf" for docid in compliance_edocs} <= set(rels)
+    assert "oepa/lima/edoc-4183993.pdf" not in rels
+    # The remaining 153 filings include five alternate scans or refiled attachments.
+    register = REPO_ROOT / "data/extracted/oepa/lima/2PE00000.backfill.yaml"
+    records = yaml.safe_load(register.read_text())["records"]
+    aliases = {key: row["duplicate_of"] for key, row in records.items() if "duplicate_of" in row}
+    assert len(records) == 153
+    assert aliases == {
+        "2934863": "2408536",
+        "3296409": "3170398",
+        "2956100": "2955961",
+        "2956101": "2955963",
+        "2955965": "2955963",
+    }
+    paths = set(rels)
+    for key, row in records.items():
+        rel = f"oepa/lima/edoc-{aliases.get(key, key)}.pdf"
+        assert row["file"] == f"data/documents/{rel}"
+        assert rel in paths
+        if key in aliases:
+            assert f"oepa/lima/edoc-{key}.pdf" not in paths
+            assert row["retained_sha256"] == records[aliases[key]]["portal_sha256"]
+    assert len(rels) == 3601, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

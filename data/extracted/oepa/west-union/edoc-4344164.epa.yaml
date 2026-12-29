@@ -1,0 +1,40 @@
+doc_id: edoc-4344164-f259d437
+source_path: data/documents/oepa/west-union/edoc-4344164.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6]
+image_pages_read: [4]
+dpi: 100
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Phase B of the Buck Canyon Project will include eighteen data center buildings, ancillary buildings, two electrical substations, associated backup generators, water storage tanks and other operational equipment"
+action:
+  confidence: high
+  warnings:
+  - >-
+    The project description reads as though Phase B alone has eighteen buildings. The report filed
+    with it (edoc-4289717, PDF p. 5) says the whole project grew from fifteen to eighteen.
+  - >-
+    The form totals the stream acreage as 0.99. The report gives 1.012 for the same 5,054 feet. The
+    form's rows carry two decimals.
+  - >-
+    Three uploads named here were not among the 116 documents the state portal served on
+    2026-12-28: Amazon's response to the incomplete letter, the Dieckbrader reservation letter and
+    the signed credit reservation agreement. The package (edoc-4289717, PDF pp. 752-759) holds an unsigned copy of the agreement.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: 262922A1
+  action: application resubmitted
+  action_date: '2026-11-13'
+  applicant: Amazon Data Services, Inc.
+  applicant_address: 1812 Boren Ave, Seattle, WA 98109
+  contact_name: Jamie VanDusen
+  contact_firm: Ramboll Americas Engineering Solutions, Inc.
+  project_name: Buck Canyon
+  site_address: U.S. 52, Sprigg Township, OH 45144
+  affected_resource: Stream 20, Elk Run, Opossum Hollow and Carter Hollow (5,054 linear feet)
+  construction_start: '2027-10-01'
+  construction_end: '2031-10-01'
+  note: >-
+    [verified] First submitted 2026-10-15 (edoc-4289705) with the same figures.

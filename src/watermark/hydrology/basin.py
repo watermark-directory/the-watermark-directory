@@ -34,6 +34,7 @@ from watermark.hydrology.lowflow import (
     load_low_flows,
     load_permit_low_flows,
     load_permits_without_low_flow,
+    load_reach_bound_permits,
     normalize_permit,
 )
 from watermark.hydrology.lowflow_frequency import compute_low_flow_frequency
@@ -813,6 +814,9 @@ class ScreenLowFlows(BaseModel):
     # Permits whose regulator states no stream design low flow at the outfall (#2371): no
     # name-keyed value may stand in for one, so the screen reports them `no_7q10`.
     no_stream_low_flow: dict[str, str] = Field(default_factory=dict)
+    # Permits in ``by_permit`` whose value is a reach figure from another permit's fact sheet,
+    # bound by position (#2369): screened the same way, but never labelled as cited at the outfall.
+    reach_bound: frozenset[str] = Field(default_factory=frozenset)
 
 
 def build_screen_lookup(*, settings: Settings | None = None) -> ScreenLowFlows:
@@ -822,6 +826,7 @@ def build_screen_lookup(*, settings: Settings | None = None) -> ScreenLowFlows:
         by_name=build_low_flow_lookup(settings=settings),
         by_permit=load_permit_low_flows(settings=settings),
         no_stream_low_flow=load_permits_without_low_flow(settings=settings),
+        reach_bound=load_reach_bound_permits(settings=settings),
     )
 
 
@@ -836,7 +841,7 @@ def _permit_keys(fac: dict[str, Any]) -> list[str]:
 def _match_permit_low_flow(
     fac: dict[str, Any], by_permit: dict[str, ProvenancedValue]
 ) -> ProvenancedValue | None:
-    """This facility's OWN fact-sheet 7Q10, if the committed table binds one to its permit."""
+    """The cited 7Q10 the committed table binds to this facility's permit, if it binds one."""
     if not by_permit:
         return None
     for key in ("npdes_id", "permit_no", "permit_id", "source_id"):
@@ -875,8 +880,8 @@ def screen_facility(
         return None, "no_receiving_water"
     if any(k in lookup.no_stream_low_flow for k in _permit_keys(fac)):
         return None, "no_7q10"
-    at_outfall = _match_permit_low_flow(fac, lookup.by_permit)
-    q7 = at_outfall or _match_low_flow(str(water), lookup.by_name)
+    permit_bound = _match_permit_low_flow(fac, lookup.by_permit)
+    q7 = permit_bound or _match_low_flow(str(water), lookup.by_name)
     if q7 is None:
         return None, "no_7q10"
     mgd = fac.get("design_flow_mgd")
@@ -886,6 +891,12 @@ def screen_facility(
     ratio = q7.value / discharge_cfs if discharge_cfs else 0.0
     flag = dilution_flag(ratio)
     name = str(water).split(",")[0].strip().title()
+    if permit_bound is None:
+        basis = str(q7.source)
+    elif any(k in lookup.reach_bound for k in _permit_keys(fac)):
+        basis = "cited for this REACH, bound by position"
+    else:
+        basis = "cited AT THIS OUTFALL"
     check = AssimilativeCheck(
         receiving_water=name,
         discharger=str(fac.get("name") or fac.get("npdes_id") or "?"),
@@ -900,7 +911,7 @@ def screen_facility(
         flag=flag,
         detail=(
             f"{name} 7Q10 {q7.value:.2f} cfs "
-            f"({'cited AT THIS OUTFALL' if at_outfall is not None else q7.source}) vs discharge "
+            f"({basis}) vs discharge "
             f"{discharge_cfs:.2f} cfs -> {_ratio_text(ratio)}:1 dilution ({flag})"
         ),
     )

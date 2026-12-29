@@ -1,0 +1,34 @@
+doc_id: 4326324-100b8eb0
+source_path: data/documents/permits/dazzler-permits/4326324.pdf
+kind: epa
+pages_read: [0, 1]
+image_pages_read: []
+dpi: 0
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is 0.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Applicant Name: Timothy Chadwick. Title: Facility Manager. Electronically submitted on 11/02/2026."
+action:
+  confidence: high
+  warnings:
+  - >-
+    Total land disturbance is 12.81 acres. Do not add it to Parts 1 and 2; whether the parts overlap is
+    not stated.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES Construction Stormwater General Permit OHC000006
+  permit_no: 0GC05133*AG
+  action: application
+  action_date: '2026-11-02'
+  applicant: Tilted Gate LLC
+  applicant_address: 1600 Amphitheatre Parkway, Mountain View, CA 94043
+  contact_name: Timothy Chadwick
+  contact_email: timchadwick@google.com
+  project_name: Project Dazzler Mass Excavation Part 3
+  site_address: 2868 Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Ginat Creek; Ohio River
+  note: >-
+    [verified] The same applicant, Mountain View address and contact as Parts 1 and 2. This is the only
+    one of the three that names the Ohio River as a receiving water beside Ginat Creek. Proposed dates
+    2026-11-09 to 2027-12-31.

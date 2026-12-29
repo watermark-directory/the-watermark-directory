@@ -16,7 +16,7 @@ preserved.
 | `Meeting_Minutes_6.2.2025.pdf` | June 2, 2025 | ark data centers JCTC terminated (no credits issued); Cologix + Lambada |
 | `Meeting_Minutes_10.27.2025.pdf` | October 27, 2025 | **The Constant Company, LLC** (City of Springfield, Clark Co.) data-center tax exemption, 50% / 10 yrs; EdgeConneX (New Albany) |
 | `Meeting_Minutes_TCA_1.28.2026_gyzb8y.pdf` | January 28, 2026 | Chair: Eric Lindner; Bath & Body Works restructuring; WAF set 21.286% |
-| `Meeting_Minutes_TCA_3.2.2026_pn7x3l.pdf` | March 2, 2026 | ark data centers, LLC exemption, 50% / 10 yrs; no item for any network site |
+| `Meeting_Minutes_TCA_3.2.2026_pn7x3l.pdf` | March 2, 2026 | ark data centers, LLC exemption, 50% / 10 yrs; two grantees added to The Constant Company, LLC's agreement |
 | `Meeting_Minutes_TCA_3.30.2026.pdf` | March 30, 2026 | Vantage Data Centers OH21 grantees added; Vertiv Ironton + Westerville extension |
 | `TCA_Meeting_Minutes_6.1.2026.pdf` | June 1, 2026 | **Cologix data center tax exemption, 50% / 10 yrs** — the last one granted |
 | `Meeting_Minutes_TCA_6.29.2026.pdf` | June 29, 2026 | First meeting wholly under the pause: 7 projects, **zero** data-center exemptions |
@@ -68,7 +68,10 @@ minutes' own header. All three are born-digital with a full text layer.
   vote 4-0. The minutes give **no address** and do not name 5C or CMH01. Read in
   [`data/extracted/springfield/incentive-instruments.yaml`](../../../extracted/springfield/incentive-instruments.yaml).
 - **2026-03-02** (`Meeting_Minutes_TCA_3.2.2026_pn7x3l.pdf`, 5 pp., `…/business/stateincentives/`):
-  one data-center item, `ark data centers, LLC`, 50% for 10 years. **A dated negative for the
+  one new data-center project, `ark data centers, LLC`, 50% for 10 years (Akron/Independence,
+  vote 3-1), and on p. 3 two grantees added to The Constant Company, LLC's existing agreement,
+  `The Constant Company GPU Ohio DH3 LLC` and `The Constant Company GPU Ohio DH2 LLC`. The
+  minutes give no location for either grantee. **A dated negative for the rest of the
   network:** no entry names Amazon, Google, Meta, Liames, QTS, Bistrozzi, J5, Aligned or Crusoe, or
   Allen, Wood, Clinton, Adams, Miami, Hancock, Van Wert or Scioto County.
 

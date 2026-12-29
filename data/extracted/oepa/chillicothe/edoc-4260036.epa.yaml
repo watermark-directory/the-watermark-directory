@@ -1,0 +1,48 @@
+doc_id: edoc-4260036-a6cfd6e1
+source_path: data/documents/oepa/chillicothe/edoc-4260036.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read: []
+dpi: 0
+source_text_excerpt: '"Ohio EPA DSW determined the following eight treatment additives
+  require approval prior for use as required by 3745-33-03(G) of the Ohio Administrative
+  Code (OAC)."'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The letter places the company 'at 401 South Paint Street in Chillicothe Ohio'.
+    Its address block and every other document in the file give 232 East 8th Street.
+  - The letter's closing refers to an 'enclosed inspection report'. None is in this
+    file.
+  - The letter addresses only the additives. It says nothing about flow, cooling or
+    the 'Digital Infrastructure Manufacturing' line in the application.
+  agency: Ohio EPA, Division of Surface Water, Southeast District Office
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: notice of violation
+  action_date: '2026-09-10'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill, LLC
+  applicant_address: 232 East 8th Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Notice of Violation correspondence
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: process water treatment additives
+  parcel_ids: []
+  note: '[verified] Ohio EPA reviewed the renewal application on 2026-08-21 and found
+    that eight of the nine listed additives need approval before use: the four cooling
+    tower additives, two of the three No. 1 Filter Plant additives and the two reverse
+    osmosis additives. Sodium hypochlorite is the one not listed. [verified] The company
+    is asked to submit Additive Form A within 30 days. Addressed to the company''s
+    chief revenue officer; signed by a district compliance specialist.'
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is
+  0.

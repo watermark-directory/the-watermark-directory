@@ -80,12 +80,21 @@ entity:
         Lead" as applicant contact.
       tag: '[verified]'
       cite: data/extracted/permits/dazzler-permits/4081890.epa.yaml
+    - claim: >-
+        Tilted Gate's three construction stormwater applications give its own mailing address as
+        1600 Amphitheatre Parkway, Mountain View CA, with Timothy Chadwick (google.com) as contact.
+      tag: '[verified]'
+      cite: data/extracted/permits/dazzler-permits/4174481.epa.yaml
+    - claim: The 2026 wetland annual reports list Google as Construction Manager.
+      tag: '[verified]'
+      cite: data/extracted/permits/dazzler-permits/4450898.epa.yaml
     - claim: Google is the end user.
       tag: '[inference]'
       note: >-
-        From the google.com contact alone. No instrument the corpus holds — SOS, deed index,
-        CAMA, permit — names Google as owner, tenant or party, and the Recorder's index returns
-        no entry for GOOGLE (2026-12-21).
+        From the google.com contacts, the Mountain View address and the Construction Manager entry
+        (updated 2026-12-28). No instrument the corpus holds — SOS, deed index, CAMA, permit —
+        names Google as owner, tenant or party, and the Recorder's index returns no entry for
+        GOOGLE (2026-12-21).
     - claim: >-
         Ohio EPA addressed the final PTI's cover letter to "Mikhail Yakhnitskiy, Tilted Gate
         LLC", at the intersection of Morse Rd and Beech Rd SW, New Albany OH 43054.

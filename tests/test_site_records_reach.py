@@ -158,7 +158,7 @@ def test_meta_kind_allowlist_claims_exactly_its_members() -> None:
         if kind in _META_KIND_TO_GROUP:
             census.setdefault(str(kind), []).append(rel)
     assert {k: len(v) for k, v in sorted(census.items())} == {
-        "grid-interconnection-need": 1,
+        "grid-interconnection-need": 2,  # + Portsmouth, AEP-2025-OH014 / AEP-2026-OH043 (#2369)
         "grid-siting-project": 4,
         "npdes-renewal-fact-sheet": 2,
         "opsb-siting-case": 2,  # + Springfield 24-0809-EL-BNR (#1416)

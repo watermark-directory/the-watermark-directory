@@ -1,0 +1,414 @@
+# Capture / alias manifest: Project Dazzler's Division of Surface Water file (Green Township, Scioto
+# County), Ohio EPA eDocument portal (#2369).
+#
+# Covers the 29 documents fetched 2026-12-28. The ten earlier files on this shelf (4071697-4081910)
+# predate this map and their fetch was not recorded, so none is backfilled here.
+meta:
+  portal_filenames: bare
+  subject: >-
+    Project Dazzler 401 certification, isolated wetland permit, Section 10 coordination and construction
+    stormwater records, 2026-05-28 to 2026-12-18
+  collection: permits/dazzler-permits/
+  captured_by: '#2369'
+  generated_at: '2026-12-28'
+  policy: >-
+    non-destructive: as-served bytes. The portal serves no filename, so <docid>.pdf keeps the server's
+    own document identity.
+  discovery: >-
+    Entity search "*DAZZLER*" on 2026-12-28 returned 118 rows under program 401 WETLANDS and 14 under
+    NPDES, both complete. All 14 NPDES rows and the 15 wetland rows from 2026-05-28 on are held. The other
+    93 unheld wetland rows are applications and attachments dated 2025-12-05 to 2026-04-15.
+  edoc_published_note: >-
+    edoc_published is the portal's Doc Date. content_verified_date is read from the document, except 4150832,
+    which prints none and takes its approval letter's date.
+  publication_note: >-
+    This shelf is in no cleared collection, so nothing here publishes. 4132441 and 4134594 carry residents'
+    contact details; screen them before clearing the shelf.
+documents:
+- filename: 4132441.pdf
+  canonical_name: >-
+    Ohio EPA technical-review comments on isolated wetland permit application 262431W, with the public
+    comments attached
+  content_verified_date: '2026-05-28'
+  edoc_docid: 4132441
+  permit_id: 262431W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132441
+  edoc_published: '2026-05-28'
+  sha256: 586c66db7b3a5887d4f957221b3e14ed05f2872f973910cac78abbe5a5fda0b8
+  bytes: 745616
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4134594.pdf
+  canonical_name: >-
+    Ohio EPA technical-review comments on 401 application 252253A1, with the public comments attached
+  content_verified_date: '2026-05-29'
+  edoc_docid: 4134594
+  permit_id: 252253A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4134594
+  edoc_published: '2026-05-29'
+  sha256: 182fa9622723fd0f14c7c97061ebb8f51682c441cdb4ffcae804e36219a24748
+  bytes: 725312
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4143041.pdf
+  canonical_name: >-
+    EMH&T response to Ohio EPA's comments on 401 application 252253A1, with a revised site exhibit
+  content_verified_date: '2026-06-05'
+  edoc_docid: 4143041
+  permit_id: 252253A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4143041
+  edoc_published: '2026-06-05'
+  sha256: 4585ad6b902c247b8b0e7a711e27709a28390293b614229f14d86de23a3d2fac
+  bytes: 965741
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4143049.pdf
+  canonical_name: >-
+    EMH&T response to Ohio EPA's comments on isolated wetland permit application 262431W, with a revised
+    site exhibit
+  content_verified_date: '2026-06-05'
+  edoc_docid: 4143049
+  permit_id: 262431W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4143049
+  edoc_published: '2026-06-05'
+  sha256: 406338b49e3e7d160c0c67e365548f8f31db23ac8ffcc94450591db695336942
+  bytes: 962637
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4150832.pdf
+  canonical_name: Notice of Intent for construction stormwater coverage, Mass Excavation Part 1 (0GC04936)
+  content_verified_date: '2026-06-10'
+  edoc_docid: 4150832
+  permit_id: 0GC04936*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4150832
+  edoc_published: '2026-06-10'
+  sha256: 7a840e3440cea67ab10cb3f699cb5a9e95ed7e2fb02a462f8445833dff62cab4
+  bytes: 10064
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4150833.pdf
+  canonical_name: NOI exhibit, Mass Grading Part 1
+  content_verified_date: '2026-02-19'
+  edoc_docid: 4150833
+  permit_id: 0GC04936*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4150833
+  edoc_published: '2026-06-10'
+  sha256: 5e513c6147ab307c3f05b31d7fc210a44c165437d51af4d277f53c2feac6c257
+  bytes: 575001
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4150834.pdf
+  canonical_name: Ohio EPA approval of construction stormwater coverage, Mass Excavation Part 1 (0GC04936)
+  content_verified_date: '2026-06-10'
+  edoc_docid: 4150834
+  permit_id: 0GC04936*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4150834
+  edoc_published: '2026-06-10'
+  sha256: 935f8f23971b025e169d463d542c523bb82f9620dad891732c7663854e7c39bf
+  bytes: 139181
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4151012.pdf
+  canonical_name: Isolated Wetland Permit 262431W, granted, with impact map and response to comments
+  content_verified_date: '2026-06-10'
+  edoc_docid: 4151012
+  permit_id: 262431W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4151012
+  edoc_published: '2026-06-10'
+  sha256: 1ed70aa468253c71a42c7eeb248d3d92a075363af078b2ea487fa3c1e9acd6c0
+  bytes: 2033522
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4151018.pdf
+  canonical_name: >-
+    Section 401 Water Quality Certification 252253A1, granted, with impact map and response to comments
+  content_verified_date: '2026-06-10'
+  edoc_docid: 4151018
+  permit_id: 252253A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4151018
+  edoc_published: '2026-06-10'
+  sha256: 891ac87bbdc39df7066e2a74030009c46d8347a52e22bf65b6665449bf332712
+  bytes: 2174803
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4151739.pdf
+  canonical_name: Red Stone Farm receipt for 25.3 wetland mitigation credits
+  content_verified_date: '2026-06-11'
+  edoc_docid: 4151739
+  permit_id: 262431W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4151739
+  edoc_published: '2026-06-11'
+  sha256: f8dc67b264b57a3c049c5c451e9982a3af621160c33cf87abd4abd0d82a60dce
+  bytes: 282341
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: page_image
+- filename: 4151818.pdf
+  canonical_name: Stream + Wetlands Foundation receipt for 28.1 in-lieu fee credits (262431W)
+  content_verified_date: '2026-06-11'
+  edoc_docid: 4151818
+  permit_id: 262431W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4151818
+  edoc_published: '2026-06-11'
+  sha256: 38fa3a464e36699403535a6c98d7ec4dd01321b8e02f074b24f0f952cc3082a4
+  bytes: 161664
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4155021.pdf
+  canonical_name: 'Ohio EPA letter: mitigation complete for 262431W'
+  content_verified_date: '2026-06-12'
+  edoc_docid: 4155021
+  permit_id: 262431W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4155021
+  edoc_published: '2026-06-12'
+  sha256: 1ec8d5cf73f82f345478d693208efafb775a988383dceada78be3ad939c92905
+  bytes: 176690
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4171411.pdf
+  canonical_name: EMH&T request to extend the 401 mitigation deadline (252253A1)
+  content_verified_date: '2026-06-29'
+  edoc_docid: 4171411
+  permit_id: 252253A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4171411
+  edoc_published: '2026-06-29'
+  sha256: 51368959d9aff33592237d948155cbe55bba4613033374359548d5c0746bbf2f
+  bytes: 109700
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4174481.pdf
+  canonical_name: Notice of Intent for construction stormwater coverage, Mass Excavation Part 2 (0GC05003)
+  content_verified_date: '2026-06-24'
+  edoc_docid: 4174481
+  permit_id: 0GC05003*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4174481
+  edoc_published: '2026-06-30'
+  sha256: a5aa796f59cf23ba2759c3ad922c65f0b69cecb838d3e46d711d0df6a94673a7
+  bytes: 10056
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4174484.pdf
+  canonical_name: NOI exhibit, Mass Grading Part 2
+  content_verified_date: '2026-06-16'
+  edoc_docid: 4174484
+  permit_id: 0GC05003*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4174484
+  edoc_published: '2026-06-30'
+  sha256: 9285a8f66d4d58e7c65494154750a66e6e3dc9adcbd1e38aabb33112232e0be1
+  bytes: 680176
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4174488.pdf
+  canonical_name: Ohio EPA approval of construction stormwater coverage, Mass Excavation Part 2 (0GC05003)
+  content_verified_date: '2026-06-30'
+  edoc_docid: 4174488
+  permit_id: 0GC05003*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4174488
+  edoc_published: '2026-06-30'
+  sha256: cc912d5ba5788f89a77958818d4ee3617344990369dd4c233de39ecfe58b4c1f
+  bytes: 139182
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4207783.pdf
+  canonical_name: Stream + Wetlands Foundation receipt for 7.4 in-lieu fee credits (252253A1)
+  content_verified_date: '2026-07-29'
+  edoc_docid: 4207783
+  permit_id: 252253A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4207783
+  edoc_published: '2026-07-29'
+  sha256: 8284ca6ccaa8e09c02ea8e70550a4dd1bccef64675300af778f7ea20dde8632e
+  bytes: 585629
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4210308.pdf
+  canonical_name: 'Ohio EPA letter: mitigation complete for 252253A1'
+  content_verified_date: '2026-07-30'
+  edoc_docid: 4210308
+  permit_id: 252253A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4210308
+  edoc_published: '2026-07-30'
+  sha256: edfab6975ad77635aa23b9724a0a38191c319ce7d4003db9171b53e5788b3354
+  bytes: 164065
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4210998.pdf
+  canonical_name: Section 10 coordination form for the Project Dazzler barge and jetty (262896P)
+  content_verified_date: '2026-07-31'
+  edoc_docid: 4210998
+  permit_id: 262896P
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4210998
+  edoc_published: '2026-07-31'
+  sha256: e2d8294996f3c6e746527413b55ab8e98c4363b97bbaf23b120a4df527a124b2
+  bytes: 209570
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4244402.pdf
+  canonical_name: Ohio EPA Notice of Violation, Mass Excavation Part 1 (0GC04936), with inspection checklist
+  content_verified_date: '2026-08-26'
+  edoc_docid: 4244402
+  permit_id: 0GC04936
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4244402
+  edoc_published: '2026-08-26'
+  sha256: f5583a25589811e5849467a694c872b5613403ebbcbdd803d66e581f1ac05908
+  bytes: 1046992
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4248481.pdf
+  canonical_name: >-
+    Ohio EPA co-permittee approval, Clay Cameron, Project Dazzler Mass Excavation Part 1 (0GC04936)
+  content_verified_date: '2026-08-28'
+  edoc_docid: 4248481
+  permit_id: 0GC04936*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4248481
+  edoc_published: '2026-08-28'
+  sha256: 780521abe43e57916e88c8c9ed951c77b2ba0329ca51265c6b33c7ec5bd64713
+  bytes: 138768
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4248482.pdf
+  canonical_name: >-
+    Ohio EPA co-permittee approval, Clay Cameron, Project Dazzler Mass Excavation Part 2 (0GC05003)
+  content_verified_date: '2026-08-28'
+  edoc_docid: 4248482
+  permit_id: 0GC05003*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4248482
+  edoc_published: '2026-08-28'
+  sha256: 7669036650fe3d4cb8b88a185c67495880c6ad7581f4a9fa1271f7d6cb9c3877
+  bytes: 138773
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4258227.pdf
+  canonical_name: Ohio EPA co-permittee approval, Holder Construction, Mass Excavation Part 1 (0GC04936)
+  content_verified_date: '2026-09-08'
+  edoc_docid: 4258227
+  permit_id: 0GC04936*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4258227
+  edoc_published: '2026-09-08'
+  sha256: 3c8bffd60ecbe4c75cc10cadbf48fa1ece6e2098e099c430a5b13eddafeb5e7b
+  bytes: 138812
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4326324.pdf
+  canonical_name: Notice of Intent for construction stormwater coverage, Mass Excavation Part 3 (0GC05133)
+  content_verified_date: '2026-11-02'
+  edoc_docid: 4326324
+  permit_id: 0GC05133*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4326324
+  edoc_published: '2026-11-05'
+  sha256: 100b8eb053e96e90edfae26961f5ba87ae360b029a25b70b739a98918aa94c1e
+  bytes: 10076
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4326325.pdf
+  canonical_name: NOI exhibit, Mass Grading Part 3
+  content_verified_date: '2026-10-27'
+  edoc_docid: 4326325
+  permit_id: 0GC05133*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4326325
+  edoc_published: '2026-11-05'
+  sha256: d9db3854ca6c6cbd0776043deb28e8fc516b982ed5e1fec76816f7dbd9393976
+  bytes: 659337
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4326327.pdf
+  canonical_name: Ohio EPA approval of construction stormwater coverage, Mass Excavation Part 3 (0GC05133)
+  content_verified_date: '2026-11-05'
+  edoc_docid: 4326327
+  permit_id: 0GC05133*AG
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4326327
+  edoc_published: '2026-11-05'
+  sha256: 274ac8764d062ebbf78f05e6740df224c9bcd68c9019b6cd0d1645c5101b4660
+  bytes: 139179
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4330894.pdf
+  canonical_name: Ohio EPA Resolution of Violation, Mass Excavation Part 1 (0GC04936)
+  content_verified_date: '2026-11-09'
+  edoc_docid: 4330894
+  permit_id: 0GC04936
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4330894
+  edoc_published: '2026-11-09'
+  sha256: bc583acc4eba1eafcdd43bf0b11e6e482d60b9cef2ee38766dfd2a9d8148a91e
+  bytes: 1158825
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4450898.pdf
+  canonical_name: 2026 annual update report, 401 certification 252253A1
+  content_verified_date: '2026-12-18'
+  edoc_docid: 4450898
+  permit_id: 252253A1
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4450898
+  edoc_published: '2026-12-18'
+  sha256: 0da6931ae4e9715a7d9fc3631b4673e310066d9db2bc39736b49cf5a63794810
+  bytes: 135524
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text
+- filename: 4450951.pdf
+  canonical_name: >-
+    2026 annual update report, isolated wetland permit 262431W, with encroachment and sedimentation notices
+  content_verified_date: '2026-12-18'
+  edoc_docid: 4450951
+  permit_id: 262431W
+  source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4450951
+  edoc_published: '2026-12-18'
+  sha256: 79207f1fd8988924dad49b28c20559f0b6a8a043cf1b01b6c453113ef41b271b
+  bytes: 10482142
+  content_type: application/pdf
+  fetched_at: '2026-12-28'
+  status: downloaded
+  evidence: native_text

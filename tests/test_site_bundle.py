@@ -711,6 +711,10 @@ def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
         # transfers to Amazon Data Services, and its pending Phase B 401 application.
         "oepa/west-union/edoc-4185790.epa.yaml",
         "oepa/west-union/edoc-4185792.epa.yaml",
+        "oepa/west-union/edoc-4289717.epa.yaml",
+        "oepa/west-union/edoc-4289753.epa.yaml",
+        "oepa/west-union/edoc-4332211.epa.yaml",
+        "oepa/west-union/edoc-4344164.epa.yaml",
         "oepa/west-union/edoc-4390366.epa.yaml",
         "oepa/west-union/edoc-4413867.epa.yaml",
         "oepa/west-union/edoc-4414521.epa.yaml",

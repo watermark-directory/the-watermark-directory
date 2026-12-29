@@ -1,0 +1,224 @@
+site: lima
+producer:
+  model: gpt-6
+  run_on: '2026-12-29'
+sources:
+  '3884586':
+    file: data/documents/oepa/lima/edoc-3884586.pdf
+    sha256: f929be2b44a0bb1ebaf2d331924552974cf75905d3a6aab2a29695353a80af96
+    pages: 991
+  '3884587':
+    file: data/documents/oepa/lima/edoc-3884587.pdf
+    sha256: 3e554f902c3a305da730bdc21bf318e14972d35157c59e5a82118491d9eb4ba8
+    pages: 614
+  '2001280':
+    file: data/documents/oepa/lima/edoc-2001280.pdf
+    sha256: a2370523c4dc7329642d8d9895260612c6dd5c6efc689adbf224456f99a25931
+    pages: 729
+  '3485470':
+    file: data/documents/oepa/lima/edoc-3485470.pdf
+    sha256: 401695ec44d942951ce57f3debfb37ff2c18797b1580635952267a4688fc49cd
+    pages: 563
+  '3187290':
+    file: data/documents/oepa/lima/edoc-3187290.pdf
+    sha256: 0c196f7860ec6628970cba6872432dedc5f4853afb837eb08ada739d281965d6
+    pages: 10
+  '1288856':
+    file: data/documents/oepa/lima/edoc-1288856.pdf
+    sha256: 909b2609391bba15ef433cd2e84aaaebc0128cfcd209d0a9d63ab5d915925334
+    pages: 5
+  '2437899':
+    file: data/documents/oepa/lima/edoc-2437899.pdf
+    sha256: dd6c6131b06e6094a5db04e7adbce02419a3c777f63332a43ceec2444839269d
+    pages: 4
+  '4175534':
+    file: data/documents/oepa/lima/edoc-4175534.pdf
+    sha256: 70e2347455ebc3238bdcbd1b36b19533fe2393d3c4a9a109cbf258d327ed9d2d
+    pages: 47
+  '3863649':
+    file: data/documents/oepa/lima/edoc-3863649.pdf
+    sha256: 468a2d546a2c58d229a8822fbcf18cf68a0468795d09fec78cf85daab9a29d5d
+    pages: 432
+  '1288857':
+    file: data/documents/oepa/lima/edoc-1288857.pdf
+    sha256: 2256f9e281f35995f42534c2c52a02c8983911c5973bca2816aa412a67568b63
+    pages: 7
+  '1678077':
+    file: data/documents/oepa/lima/edoc-1678077.pdf
+    sha256: 66e576eefc52aafaae5702d63fbf47eb3144c587cab2d9326208c327ebfd1c62
+    pages: 6
+  '1677636':
+    file: data/documents/oepa/lima/edoc-1677636.pdf
+    sha256: f6416e5977db51fd6da346a61e437ef06bc7419e9aae020ef0ff31a0493a09dc
+    pages: 14
+
+permit_root: 2PE00000
+npdes_id: OH0026069
+dmr: data/reference/echo/lima/OH0026069.csv
+dmr_sha256: 229247be38469f74b65fd6745dc40e4889a7c260ee4667101b07a109a73ee778
+method: >-
+  One-based PDF pages. CSV lines include header as line 1. Use instrument effective dates
+  for permit history, replacement pages for modified clauses and ECHO for observed
+  reporting practice. No independent legal determination. Preserve conflicting source text.
+
+permit_interpretation:
+  - topic: L12-21046-01
+    evidence: ['3884586 pp. 173, 175–176', '2001280 pp. 331, 333–334', '3485470 p. 338', 'CSV line 15992']
+    use: LD for the December 2012 reporting period
+    reason: >-
+      The LD and MD copies have the same lab ID, report date and results. MD was issued
+      December 12 but took effect January 1. The December 604 chronic daily maximum
+      was 5.4 against a 1.7 limit with E90. Count one test.
+  - topic: MD minor modification
+    evidence: ['3485470 pp. 318, 321–324, 326, 329, 362', '3187290 pp. 1–10']
+    use: Item 1.b.i–iii for the six lift stations
+    reason: >-
+      The signed reference to 1.a and correction letter reference to 2.a conflict.
+      The revised letter and the actual replacement agree on 1.b. Permit-relative months
+      6, 9 and 14 become 10, 13 and 18. Completion stays at 24. Collett Street is unchanged.
+      February 5, 7 and 11 receipt marks leave the precise modification date open.
+  - topic: ND chromium and Ceriodaphnia station
+    evidence: ['3485470 pp. 3–11, 14, 31–33', '1288856 pp. 1–5', 'CSV lines 35720, 36060, 36080, 28366, 28542, 28546']
+    use: Station 001 from August 2018 for these parameters
+    reason: >-
+      Part I.A, follow-up testing and ECHO support 001 despite the 604 references in I.C.
+      Last observed 604 rows are July 2018 for 01220 and June 2018 for 61425 and 61426.
+      All three appear at 001 in August. Retain 604 separately for solids and CBOD.
+  - topic: ND limit timing
+    evidence: ['3485470 pp. 4–11, 31–33', 'CSV lines 39155, 48525, 48539']
+    use: First numeric ECHO limits at 001 for historical comparisons
+    reason: >-
+      Chromium table month 36 and schedule month 37 differ. July 2021 still has monitoring.
+      August 2021 has 11 monthly and 16 daily ug/L and 1.88 and 2.73 kg/day respectively.
+      August 2022 first shows 1.0 TUa daily and 1.0 TUc monthly after 48 months.
+      Reporting practice cannot settle the legal start date.
+  - topic: Subsequent suffixes
+    evidence:
+      - 2437899 p. 1
+      - data/extracted/oepa/2PE00000.npdes.yaml (OD cover p. 1)
+      - data/extracted/oepa/lima/edoc-2479810.modification.yaml (letter and PD p. 1, variance list p. 3)
+      - 4175534 pp. 46–47
+    use: ND follow-up in June 2023, OD effective July 1, PD effective August 1
+    reason: >-
+      The June letter calls the new permit MD. The renewal and modification chain
+      establishes OD then PD. July ECHO 01220 retains numeric limits and August shows
+      monitoring only. The October 2025 pretreatment approval quotes OD. Preserve that
+      citation for the industrial limits without changing the plant permit back to OD.
+
+reported_comparisons:
+  - lines: [16060, 5771]
+    evidence: 3863649 pp. 193–194
+    note: March 2010 weekly CBOD maximum 20.15 and May daily chlorine maximum 0.18 capture the higher result of each pair in the notice. The lower 15.16 and 0.16 remain in the notice only.
+  - lines: [36067, 36068]
+    evidence: 3485470 p. 99
+    note: The December 2016 chronic monthly and daily values of 1.1 at 604 support the December 7 result. The rows lack a lab ID and cannot supply its worksheet.
+  - lines: [39358, 39694]
+    evidence: 1288857 p. 4 and 3485470 p. 5
+    note: August 2019 chlorine has Q and no value despite the reported 0.25. October pH minimum 6.3 agrees with the recorded result. Retain bench reading 6.56 separately. ND defines 6.5 as a minimum.
+  - lines: [38445, 45194]
+    evidence: 1678077 p. 3 and 3485470 p. 4
+    note: July 2020 total phosphorus as P 1.019 rounds to the reported 1.02 labeled PO4. No species conversion inferred. November weekly TSS maximum 24.5 matches.
+  - evidence: 1677636 pp. 4–12 and 1678077 p. 4
+    note: >-
+      July–December satellite counts at 007, 008, 034 and 035 are 4, 1, 1 and 1.
+      This accounts for all seven in the progress report. Stations 002–006 are outside that table.
+      The annual daily grids differ from monthly ECHO in 11 station-months including six with C
+      against dated occurrences. Retain both series without substituting zeros for C.
+
+lab_month_crosswalk:
+  comparison: >-
+    Link 2PE00000.historical-biomonitoring.yaml and 2PE00000.worksheets.yaml by lab ID.
+    List CSV lines at 604 in the report month for MO AVG and DAILY MX only. Empty lists mean
+    no matching statistic. Month and parameter alone cannot identify a unique sample.
+    ECHO labels these rows Raw Sewage Influent while the lab forms identify effluent.
+    Keep B separate from lab AA. December 2013 greater than 5 TUc (3884586 p. 938)
+    and June 2014 0.2 TUa (3884587 p. 507) have B in the corresponding monthly series.
+  columns: [lab_id, month, ceriodaphnia_61425, ceriodaphnia_61426, pimephales_61427, pimephales_61428]
+  rows:
+    - [LP08-4085-001, '2008-12', [4499, 4500], [4503, 4504], [4505, 4506, 4507, 4508], [4509, 4510, 4511, 4512]]
+    - [LP10-2145-01, '2010-03', [15939, 15940], [15971, 15972], [15993, 15994, 15995, 15996], [16025, 16026, 16027, 16028]]
+    - [LP10-4239-01, '2010-06', [15943, 15944], [15975, 15976], [15997, 15998, 15999, 16000], [16029, 16030, 16031, 16032]]
+    - [LP10-5169-01, '2010-08', [15947, 15948], [15979, 15980], [16001, 16002, 16003, 16004], [16033, 16034, 16035, 16036]]
+    - [LP10-7589-01, '2010-12', [15951, 15952], [15983, 15984], [16005, 16006, 16007, 16008], [16037, 16038, 16039, 16040]]
+    - [LP11-2294-01, '2011-03', [15953, 15954], [15985], [16009, 16010], [16041]]
+    - [LP11-4056-01, '2011-06', [15955, 15956], [15986], [16011, 16012], [16042]]
+    - [LP11-5669-01, '2011-08', [15957, 15958], [15987], [16013, 16014], [16043]]
+    - [LP11-8852-01, '2011-12', [15959, 15960], [15988], [16015, 16016], [16044]]
+    - [L12-12138-01, '2012-03', [15961, 15962], [15989], [16017, 16018], [16045]]
+    - [L12-15184-01, '2012-06', [15963, 15964], [15990], [16019, 16020], [16046]]
+    - [L12-16929-01, '2012-08', [15965, 15966], [15991], [16021, 16022], [16047]]
+    - [L12-21046-01, '2012-12', [15967, 15968], [15992], [16023, 16024], [16048]]
+    - [L13-11949-01, '2013-03', [25997, 25998], [26021, 26022], [], []]
+    - [L13-14810-01, '2013-06', [25999, 26000], [26023, 26024], [], []]
+    - [L13-16376-01, '2013-08', [26001, 26002], [26025, 26026], [26045, 26046], [26051, 26052]]
+    - [L13-19654-01, '2013-12', [26003, 26004], [26027, 26028], [], []]
+    - [L14-11422-01, '2014-03', [26005, 26006], [26029, 26030], [], []]
+    - [L14-14240-01, '2014-06', [26007, 26008], [26031, 26032], [], []]
+    - [L14-16859-01, '2014-08', [26009, 26010], [26033, 26034], [26047, 26048], [26053, 26054]]
+    - [L14-20748-01, '2014-12', [26011, 26012], [26035, 26036], [], []]
+    - [L15-11506-01, '2015-03', [26013, 26014], [26037, 26038], [], []]
+    - [L15-14371-01, '2015-06', [26015, 26016], [26039, 26040], [], []]
+    - [L15-16544-01, '2015-08', [26017, 26018], [26041, 26042], [26049, 26050], [26055, 26056]]
+    - [L15-20124-01, '2015-12', [26019, 26020], [26043, 26044], [], []]
+    - [L16-11527-01, '2016-03', [36041, 36042], [36061, 36062], [], []]
+    - [L16-15189-01, '2016-06', [36043, 36044], [36063, 36064], [], []]
+    - [L16-17509-01, '2016-09', [], [], [], []]
+
+combined_overflows_2020:
+  docid: '1677636'
+  comparison: >-
+    Count occurrence dates per station in the annual daily grids. Compare with
+    ECHO 74062 MO AVG as returned, retaining NODI codes and explicit zeros.
+    Each vector runs January through December. No sum across parallel statistics.
+    An empty ECHO cell indicates no row. A date can appear at several stations.
+  columns: [page, station, dates_MM_DD, daily_counts_by_month, echo_by_month]
+  rows:
+    - [4, '002', ['01-10', '01-11', '01-12', '01-18', '02-09', '02-10', '03-10', '03-12', '03-13', '03-18', '03-19', '03-20', '03-29', '04-07', '05-15', '05-18', '05-19', '05-25', '06-23', '07-10', '07-22', '07-27', '09-07', '09-08', '09-13', '10-21', '10-29'], [4, 2, 7, 1, 4, 1, 3, 0, 3, 2, 0, 0], [4.0, 2.0, 7.0, 1.0, 4.0, 1.0, 3.0, C, 3.0, 2.0, C, C]]
+    - [5, '003', ['01-10', '01-11', '01-12', '01-18', '02-09', '02-10', '03-10', '03-12', '03-13', '03-18', '03-19', '03-20', '03-29', '04-07', '05-15', '05-18', '05-19', '05-20', '05-25', '06-23', '07-10', '07-22', '07-27', '09-07', '09-08', '09-13', '10-21', '10-29'], [4, 2, 7, 1, 5, 1, 3, 0, 3, 2, 0, 0], [4.0, 2.0, 7.0, 1.0, 5.0, 1.0, 3.0, C, 3.0, 2.0, C, C]]
+    - [6, '004', ['01-10', '01-11', '01-12', '02-10', '03-12', '03-13', '03-18', '03-19', '03-20', '03-29', '05-15', '05-18', '05-19', '05-20', '05-25', '06-23', '07-10', '07-27', '09-07', '09-08', '10-21', '10-29'], [3, 1, 6, 0, 5, 1, 2, 0, 2, 2, 0, 0], [3.0, 1.0, 6.0, 0.0, 5.0, 1.0, 3.0, C, 2.0, 2.0, C, C]]
+    - [7, '005', ['01-11', '01-12', '03-12', '03-29', '05-15', '05-18', '05-19', '05-20', '05-25', '06-23', '07-10', '07-27', '09-07', '09-08', '10-21', '10-29'], [2, 0, 2, 0, 5, 1, 2, 0, 2, 2, 0, 0], [2.0, C, 2.0, C, 4.0, 1.0, 1.0, C, 2.0, 2.0, C, C]]
+    - [8, '006', ['01-11', '01-12', '02-10', '03-12', '03-13', '03-18', '03-19', '03-20', '03-29', '05-15', '05-18', '05-19', '05-25', '06-23', '07-27', '09-07', '10-21'], [2, 1, 6, 0, 4, 1, 1, 0, 1, 1, 0, 0], [2.0, 1.0, 3.0, C, 4.0, 1.0, C, C, 1.0, C, C, C]]
+    - [9, '007', ['01-10', '01-11', '01-12', '02-10', '03-13', '03-19', '03-20', '03-23', '03-29', '04-08', '05-25', '07-10', '07-28', '09-08', '10-21'], [3, 1, 5, 1, 1, 0, 2, 0, 1, 1, 0, 0], [C, 1.0, 5.0, 1.0, 1.0, C, 2.0, C, 1.0, 1.0, C, C]]
+    - [9, '008', ['01-10', '01-11', '01-12', '02-10', '03-29', '04-07', '05-25', '09-08'], [3, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0], [C, 1.0, 1.0, 1.0, 1.0, C, C, C, 1.0, C, C, C]]
+    - [9, '009', [], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, C, C, C, C, C, C, C, C]]
+    - [9, '011', [], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, C, C, C, C, C, C, C, C]]
+    - [10, '012', ['01-19'], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, C, C, C, C, C, C, C, C]]
+    - [10, '013', [], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, C, C, C, C, C, C, C, C]]
+    - [10, '014', ['01-19'], [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, 1.0, C, C, C, C, C, C, C]]
+    - [10, '015', [], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, C, C, C, C, C, C, C, C]]
+    - [11, '016', [], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, C, C, C, C, C, C, C, C]]
+    - [11, '033', ['03-29'], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, 1.0, C, C, C, C, C, C, C, C, C]]
+    - [11, '034', ['08-02'], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0], [C, C, C, C, C, C, C, 1.0, C, C, C, C]]
+    - [12, '035', ['03-29', '05-25', '09-08'], [0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0], [C, C, 1.0, C, 1.0, C, C, C, 1.0, C, C, C]]
+    - [12, '037', ['02-10', '03-13', '03-23', '03-29', '04-07'], [0, 1, 3, 1, 0, 0, 0, 0, 0, 0, 0, 0], [C, 1.0, 3.0, 1.0, C, C, C, C, C, C, C, C]]
+    - [12, '038', [], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [C, C, C, C, C, C, C, C, C, C, C, C]]
+
+tower_monthly_604:
+  docid: '1678056'
+  columns: [page, printed_date, TSS_mg_L, cBOD_mg_L, echo_TSS_mg_L, echo_CBOD_mg_L, echo_lines]
+  method: >-
+    Appendix B monthly columns compared with station 604 MO AVG concentration rows
+    for 00530 and 80082 in the month of the printed row date. The table places
+    these figures on the first of the month. Do not shift dates, equate internal
+    operational calculations with DMR statistics or replace either source.
+    The first TSS digit for September 2019 is unclear on the scan. Retain a
+    question mark. January 2019 lacks a corresponding printed figure. Page 33 includes July 1, 2020.
+  rows:
+    - [22, '2019-02-01', 7.2, 2.7, 7.21, 2.5, [45109, 45325]]
+    - [23, '2019-03-01', 6.9, 4.0, 7.18, 4.4, [45113, 45329]]
+    - [23, '2019-04-01', 11.0, 3.0, 11.0, 2.6, [45117, 45333]]
+    - [24, '2019-05-01', 11.9, 4.2, 11.9, 4.1, [45121, 45337]]
+    - [25, '2019-06-01', 9.2, 4.1, 9.46, 4.2, [45125, 45341]]
+    - [25, '2019-07-01', 10.0, 4.7, 10.0, 4.5, [45129, 45345]]
+    - [26, '2019-08-01', 7.1, 3.1, 7.15, 3.1, [45133, 45349]]
+    - [27, '2019-09-01', '?.9', 3.0, 8.87, 3.4, [45137, 45353]]
+    - [27, '2019-10-01', 6.8, 4.1, 6.81, 4.0, [45141, 45357]]
+    - [28, '2019-11-01', 8.0, 4.0, 8.12, 4.0, [45145, 45361]]
+    - [28, '2019-12-01', 7.7, 3.0, 7.7, 2.7, [45149, 45365]]
+    - [29, '2020-01-01', 6.2, 2.2, 6.21, 1.6, [45153, 45369]]
+    - [30, '2020-02-01', 7.2, 3.0, 7.24, 2.8, [45157, 45373]]
+    - [30, '2020-03-01', 10.3, 3.6, 10.3, 3.3, [45161, 45377]]
+    - [31, '2020-04-01', 8.0, 3.0, 8.03, 3.0, [45165, 45381]]
+    - [32, '2020-05-01', 11.5, 5.5, 11.5, 5.38, [45169, 45385]]
+    - [32, '2020-06-01', 9.9, 3.7, 9.86, 3.7, [45173, 45389]]
+    - [33, '2020-07-01', 12.4, 3.0, 12.4, 2.8, [45177, 45393]]

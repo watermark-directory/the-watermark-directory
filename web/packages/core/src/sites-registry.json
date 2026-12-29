@@ -703,6 +703,22 @@
       "map_lat": 39.8763,
       "map_lon": -82.7438,
       "map_zoom": 12
+    },
+    {
+      "slug": "chillicothe",
+      "place": "Chillicothe \u00b7 Ross",
+      "basin": "Paint Creek \u00b7 Scioto",
+      "basin_major": "scioto",
+      "state": "OH",
+      "county": "Ross County, OH",
+      "codename": null,
+      "mono": "CHL",
+      "status": "tracking",
+      "selectable": false,
+      "issue": "2557",
+      "map_lat": 39.3405,
+      "map_lon": -82.9961,
+      "map_zoom": 12
     }
   ]
 }

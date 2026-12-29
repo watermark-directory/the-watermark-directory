@@ -29,9 +29,12 @@ Synchronous (``httpx.Client``) to match BOSC's otherwise-sync pipeline layer.
 
 from __future__ import annotations
 
+import csv
+import io
+import json
 import math
 from collections.abc import Callable
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, cast
 
 from pydantic import BaseModel, ConfigDict
@@ -640,6 +643,44 @@ def fetch_effluent_chart(
         params=len(parameters),
     )
     return chart
+
+
+def dmr_rows_csv(npdes_id: str, *, start: date, end: date, settings: Settings) -> str:
+    """Export every chart row in bounded windows, preserving parallel series and NODIs.
+
+    Use disjoint windows of at most three calendar years to bound response size.
+    Finish fetching before the caller replaces a previous snapshot.
+    """
+    if start > end:
+        raise EchoDmrError("Start must be on or before end")
+    output = io.StringIO()
+    feature_fields = [k for k in DmrParameter.model_fields if k != "rows"]
+    fields = ["npdes_id", "window_start", "window_end", *feature_fields, *DmrRow.model_fields]
+    writer = csv.DictWriter(output, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    while start <= end:
+        stop = min(end, date(start.year + 2, 12, 31))
+        chart = fetch_effluent_chart(
+            npdes_id, start_date=start.isoformat(), end_date=stop.isoformat(), settings=settings
+        )
+        if chart.npdes_id.upper() != npdes_id.upper():
+            raise EchoDmrError(f"Expected {npdes_id}, received {chart.npdes_id}")
+        for feature in chart.parameters:
+            context = feature.model_dump(exclude={"rows"})
+            for row in feature.rows:
+                values = row.model_dump()
+                values["violations"] = json.dumps(values["violations"], separators=(",", ":"))
+                writer.writerow(
+                    dict(
+                        npdes_id=chart.npdes_id,
+                        window_start=start,
+                        window_end=stop,
+                        **context,
+                        **values,
+                    )
+                )
+        start = stop + timedelta(days=1)
+    return output.getvalue()
 
 
 def _norm(token: str | None) -> str:

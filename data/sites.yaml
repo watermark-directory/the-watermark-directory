@@ -827,3 +827,29 @@ sites:
     map_lat: 39.8763
     map_lon: -82.7438
     map_zoom: 12
+
+  # ── Opened 2026-12-28 on a filed discharge-permit renewal (#2557) ─────────────────────────
+  # The former Chillicothe paper mill (NPDES 0IA00002, transferred to US Paper Mill LLC on
+  # 2025-10-07) filed a renewal in August 2026 whose water-flow schematic shows a "Digital
+  # Infrastructure Manufacturing" use at 15.8 MGD and outfall 001 to Paint Creek at 27.5 MGD by
+  # Q4 2026. A data hall there is announced in the press only; no zoning application or air
+  # permit for new generation is on the record. The coordinate is the Census gazetteer PLACE
+  # centroid (2024_gaz_place_39, 3914184), in HUC-8 05060002 Lower Scioto; the mill's outfall is
+  # in 05060003 Paint (USGS WBD point queries, 2026-12-28). Upstream of Piketon and Portsmouth on
+  # the Scioto.
+
+  - slug: chillicothe
+    place: "Chillicothe · Ross"
+    basin_label: "Paint Creek · Scioto"
+    basin_major: "scioto"
+    receiving_water: null
+    state: "OH"
+    county: "Ross County, OH"
+    codename: null
+    mono: "CHL"
+    status: "tracking"
+    selectable: false
+    issue: "2557"
+    map_lat: 39.3405
+    map_lon: -82.9961
+    map_zoom: 12

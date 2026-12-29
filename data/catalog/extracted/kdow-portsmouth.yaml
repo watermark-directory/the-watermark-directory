@@ -1,0 +1,45 @@
+id: kdow-portsmouth
+title: Kentucky Division of Water fact sheets for five Ohio River sewage plants (Portsmouth)
+scope: extracted
+status: reviewed
+producer:
+  kind: extracted
+  source: Kentucky Division of Water KPDES fact sheets for permits KY0022373 (Ashland), KY0048348 (Greenup
+    County Environmental Commission), KY0033553 (Greenup Joint Sewer Agency), KY0022926 (Worthington)
+    and KY0026131 (South Shore); retrieved from the state's eSearch portal 2026-12-29
+  external_url: https://dep.gateway.ky.gov/eSearch/SearchDocuments
+license: Public record
+access_tier: public
+site_scope: site:portsmouth
+storage:
+- relpath: extracted/kdow/portsmouth/Final Fact Sheet KY0022373.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/kdow/portsmouth/Final Fact Sheet KY0048348.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/kdow/portsmouth/Final Fact Sheet KY0033553.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/kdow/portsmouth/Final Fact Sheet KY0022926.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/kdow/portsmouth/Final Fact Sheet KY0026131.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- kdow
+- npdes
+- low-flow
+- ohio-river
+- portsmouth
+- kentucky
+notes: >-
+  Each sheet states the Ohio River 7Q10 Kentucky uses at that plant: 10,000 cfs above Greenup Dam (four
+  plants) and 10,600 cfs below it (South Shore), the same figures Ohio EPA quotes from ORSANCO. The sheets
+  give no basis. They are the cited basis for five permit bindings in
+  reference/hydrology/low-flow-7q10.yaml (#2369). Only the flow, position and permit-identity facts were
+  extracted. The source PDFs are not cleared for public download.

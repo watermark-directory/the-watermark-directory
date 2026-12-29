@@ -1,0 +1,291 @@
+doc_id: edoc-4077196-de85b635
+source_path: data/documents/oepa/chillicothe/edoc-4077196.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+- 41
+- 42
+- 43
+- 44
+- 45
+- 46
+- 47
+- 48
+- 49
+- 50
+- 51
+- 52
+- 53
+- 54
+- 55
+- 56
+- 57
+- 58
+- 59
+- 60
+- 61
+- 62
+- 63
+- 64
+- 65
+- 66
+- 67
+- 68
+- 69
+- 70
+- 71
+- 72
+- 73
+- 74
+- 75
+- 76
+- 77
+- 78
+- 79
+- 80
+- 81
+- 82
+- 83
+- 84
+- 85
+- 86
+- 87
+- 88
+- 89
+- 90
+- 91
+- 92
+- 93
+- 94
+- 95
+- 96
+- 97
+- 98
+- 99
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+- 120
+- 121
+- 122
+- 123
+- 124
+- 125
+- 126
+- 127
+- 128
+- 129
+- 130
+- 131
+- 132
+- 133
+- 134
+- 135
+- 136
+- 137
+- 138
+- 139
+- 140
+- 141
+- 142
+- 143
+- 144
+- 145
+- 146
+- 147
+- 148
+- 149
+- 150
+- 151
+- 152
+- 153
+- 154
+- 155
+- 156
+- 157
+- 158
+- 159
+- 160
+- 161
+- 162
+- 163
+- 164
+- 165
+- 166
+- 167
+- 168
+- 169
+- 170
+- 171
+- 172
+- 173
+- 174
+- 175
+- 176
+- 177
+- 178
+- 179
+- 180
+- 181
+- 182
+- 183
+- 184
+- 185
+- 186
+- 187
+- 188
+- 189
+- 190
+- 191
+- 192
+- 193
+- 194
+- 195
+- 196
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 12
+- 17
+- 18
+- 21
+- 22
+- 23
+- 24
+- 26
+- 28
+- 36
+- 44
+- 45
+- 49
+- 66
+- 79
+- 83
+- 98
+- 133
+- 139
+- 148
+- 164
+- 169
+- 171
+- 173
+- 176
+- 182
+- 185
+- 192
+- 196
+dpi: 120
+source_text_excerpt: '"Administrative permit modification to update the ownership
+  from Pixelle Specialty Solutions LLC to US Paper Mill Company, LLC."'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - Page numbers here are 0-based. The permit's printed page number is one higher.
+  - The 'Facility Description' on the authorization page still reads 'Pixelle Specialty
+    Solutions - Chillicothe Facility'.
+  - The table of contents cites pages up to 216 in a 197-page document.
+  - No application date is printed.
+  - The permit carries full operating terms for the pulp mill, recovery furnace, lime
+    kiln, bleach plant and paper machines. It does not say whether any of them is
+    running.
+  - The permit does not mention a data center, digital infrastructure, a tenant or
+    a lease, and lists no new generator, turbine or engine.
+  agency: Ohio EPA, Division of Air Pollution Control
+  program: Title V
+  permit_no: P0138974
+  action: issued (final; administrative permit modification)
+  action_date: '2026-04-09'
+  plans_received_date: null
+  expiration_date: '2029-07-11'
+  applicant: US Paper Mill Company, LLC
+  applicant_address: 232 East 8th Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Final Title V permit, facility 0671010028, application A0080521
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: air emissions
+  parcel_ids: []
+  note: '[verified] Permit description (p. 5): the modification updates the ownership
+    and makes ''No changes to the permit terms and conditions.'' It supersedes P0123685.
+    [verified] Boilers: B002 No. 7, 422 MMBtu/hr, and B003 No. 8, 555 MMBtu/hr, both
+    natural gas with fuel oil backup (pp. 22-23, 28, 36); B013 No. 6, a 539 MMBtu/hr
+    wood residue boiler ''derated to 400 MMBtu/hr'' (p. 44); B014 and B015 package
+    boilers, 189.5 MMBtu/hr each, natural gas (p. 66). [verified] B002 and B003 are
+    ''non-electric generating unit'' NOx budget units (p. 22). [verified] Other units:
+    lime kiln P001, recovery furnace P005 at 836.2 MMBtu/hr, bleach plant P008, pulp
+    processing P014, chlorine dioxide plant P017, paper machines P400 and P500, woodyard
+    P902. [verified] Two cooling towers are listed: P029 at 1,641 gal/min (p. 169)
+    and P030, the pulp mill tower, at 6,100 gal/min (p. 171). [verified] The only
+    generator is insignificant unit B016, a turbine room standby generator, with no
+    size printed (pp. 24, 26). [verified] Facility-wide SO2 is capped at 1,800 tons
+    per rolling 12 months (p. 23). [verified] No coal-fired unit is listed.'
+method: Born-digital PDF, read in full from its text layer by a delegated session
+  of the same model. The pages in image_pages_read were also rendered, pages 0-5 and
+  22-24 at 130 DPI and the rest at 120 DPI, and every capacity and date in the note
+  was confirmed from an image. Page 4 holds only a logo.

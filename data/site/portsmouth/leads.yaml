@@ -9,14 +9,15 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Is Google the end user of the Tilted Gate campus?
+  title: What is Google's legal interest in the Tilted Gate campus?
   detail: >
-    The applicant on every permit and the grantee on every deed is Tilted Gate LLC. The one Google
-    link on the record is an applicant contact with a google.com address on the Ohio EPA 401
-    application. No instrument the corpus holds names Google as owner, tenant or party, and the
-    Scioto County Recorder's index returns nothing for GOOGLE. The CRA agreement, a lease or
-    memorandum of lease, or an AEP service agreement would name the end user if any instrument does.
-  source: data/extracted/portsmouth/land-assembly.yaml (entity links); data/extracted/portsmouth/data-centers.md §1 (Google link)
+    Google's role is now on filed documents. Tilted Gate's stormwater applications give its own mailing
+    address as 1600 Amphitheatre Parkway, Mountain View, and a google.com contact who submits as its
+    "Facility Manager". The December 2026 wetland reports list "Construction Manager: Google". What
+    is still missing is an instrument that says whether Google owns, leases or controls the company or
+    the campus. The Scioto County Recorder's index returned nothing for GOOGLE on 2026-12-21. The
+    CRA agreement, a lease or memorandum of lease, or an AEP service agreement could say.
+  source: data/extracted/permits/dazzler-permits/4174481.epa.yaml (address, Facility Manager); data/extracted/permits/dazzler-permits/4450898.epa.yaml (Construction Manager)
 - id: YAKHNITSKIY
   kind: question
   status: unanswered
@@ -55,50 +56,70 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: Who supplies the campus's water, and how much has been asked for?
+  title: Which system supplies the campus's water, how much, and which plant takes its wastewater?
   detail: >
-    No supplier, withdrawal or consumption figure is on the record. Press reports a county
-    sanitary-engineer capacity study tied to the Wheelersburg system, paid in part by Google, and
-    an isolated-wetland permit near the Scioto Water Inc. Sugar Camp source-protection area; both
-    are reference-grade. A will-serve letter, a water-service agreement or a WWFRP registration
-    would answer. The wastewater side is open too: air PTI P0140356 permits two generators with
-    equipment IDs WWTPGEN1 and WWTPGEN2 (P195-P196), which a commenter tied to an on-site
-    wastewater plant (Comment 26) and Ohio EPA neither confirmed nor denied, so whether the campus
-    would discharge through Portsmouth's Lawson Run WWTP or a plant of its own is unknown.
-  source: data/extracted/portsmouth/data-centers.md §1 (water / hydrology hook); data/extracted/oepa/portsmouth/P0140356.pti.yaml (equipment_id_note)
+    The applicant told Ohio EPA on 2026-06-05 that water "will be provided via municipal water. No wells
+    or surface water intakes are planned." It named no supplier and no volume. Ohio EPA wrote on
+    2026-06-10 that "the current plan is for the project's wastewater to be treated by Scioto County at
+    a future wastewater treatment plant", with no location, capacity or date. Press reports a county
+    sanitary-engineer capacity study tied to the Wheelersburg system, paid in part by Google
+    (reference-grade). Air PTI P0140356 permits two generators with equipment IDs WWTPGEN1 and
+    WWTPGEN2 (P195-P196), which may or may not serve that plant. A will-serve letter, a water-service
+    agreement, or a permit-to-install for the plant would answer.
+  source: data/extracted/permits/dazzler-permits/4143041.epa.yaml (water); data/extracted/permits/dazzler-permits/4151018.epa.yaml (wastewater, Response 10); data/extracted/oepa/portsmouth/P0140356.pti.yaml (equipment_id_note)
 - id: INTERCONNECTION
   kind: question
   status: unanswered
   tag: open
-  title: How many megawatts has AEP Ohio been asked to serve?
+  title: AEP was asked for 1,000 MW. Who signed for it, and how much is for the first two halls?
   detail: >
-    The developer says AEP is building a substation beside the campus. No PUCO, OPSB or PJM filing
-    for this site has been found, and tracker estimates of 100-450 MW carry no source. The air
-    permit sizes backup generation (527 MW across all 197 engines, 258.5 MW for DC1/DC2), which
-    bounds the IT load only by inference.
-  source: data/extracted/portsmouth/data-centers.md §1 (power); src/watermark/sites/_profiles.py (_PORTSMOUTH facility)
-- id: NOV-0GC04936
+    PJM's 2026-12-01 slides show a customer request for 1,000 MW at 345 kV by 2029-05-01, and one for
+    20 MW at 69 kV by 2028-03-31, for a site they call "Dazzler". AEP proposes a new 765/345 kV
+    station, Razzler, in a $416.94 million package still marked "Scoping". The slides name no company,
+    and a request is neither a signed contract nor measured use. The air permit's backup generation is
+    much smaller, at 258.5 MW for DC1/DC2 and 527 MW across all 197 engines (sums of the permitted
+    ratings), and nothing held explains the difference. AEP's Siting Board letter for the station (case
+    26-0960-EL-BLN, 666 pages) has not been read. That letter, a load-study request, or an AEP
+    service agreement would answer. The Althea - Sweetgum line that a commenter ties to the campus is an older
+    PJM project (b2604). The Razzler package does rebuild about half a mile of line at Althea.
+  source: data/extracted/grid/portsmouth/razzler-customer-delivery.interconnection.yaml; data/extracted/oepa/portsmouth/P0140356.pti.yaml (backup generation); data/extracted/permits/dazzler-permits/4132441.epa.yaml (comment)
+- id: WETLAND-AO-SEDIMENT
   kind: signal
   status: unanswered
   tag: open
-  title: What did Ohio EPA's 2026-08-26 Notice of Violation on the mass-excavation permit find?
+  title: What will Ohio EPA do about sediment and fencing in the wetlands the permit protects?
   detail: >
-    The eDocument portal indexes a Notice of Violation dated 2026-08-26 under construction
-    stormwater coverage 0GC04936 ("PROJECT DAZZLER MASS EXCAVATION PART 1") and a response dated
-    2026-11-09. Only the index rows have been seen; neither document has been read.
-  source: data/extracted/portsmouth/data-centers.md §1 (stormwater)
+    On 2026-12-18 the permit holder reported sediment-laden water in Stream 7 and Wetland AO, seen three
+    days earlier, and a security fence driven inside Wetlands I and K. Neither AO nor I may be filled
+    under the permits. In October it had reported silt fence inside Wetland AO, since removed. No Ohio
+    EPA response is held. These are separate from the stormwater violation of 2026-08-26 (missing
+    sediment basins), which Ohio EPA marked resolved on 2026-11-09 while reserving penalties.
+  source: data/extracted/permits/dazzler-permits/4450951.epa.yaml; data/extracted/permits/dazzler-permits/4244402.epa.yaml (violation); data/extracted/permits/dazzler-permits/4330894.epa.yaml (resolution)
+- id: USACE-404
+  kind: question
+  status: unanswered
+  tag: open
+  title: What does the Corps' 404 permit allow, and does it cover the barge and jetty?
+  detail: >
+    The applicant's consultant told Ohio EPA that the Corps issued the 404 permit (LRH-2025-00939-OHR) on
+    2026-12-18 and that the 3.12 acres of Wetland P had not yet been filled. The permit is not held. Its
+    conditions, and whether it includes the Section 10 authorization for a moored barge and a 150-foot
+    jetty on the Ohio River, are unknown.
+  source: data/extracted/permits/dazzler-permits/4450898.epa.yaml (issuance); data/extracted/permits/dazzler-permits/4210998.epa.yaml (barge and jetty)
 - id: HALLS-ON-PARCELS
   kind: question
   status: unanswered
   tag: open
-  title: Which parcels carry DC1/DC2, and which the "speculative" DC3/DC4?
+  title: Where would the "speculative" DC3/DC4 go, and which parcels carry DC1/DC2?
   detail: >
-    The committed holding is two principal blocks (~485 ac east, ~225 ac west) separated by a
-    7.7 m strip outside it. The air permit puts DC1/DC2 east of Gallia Pike and DC3/DC4 west of
-    it. Neither the strip's identity nor any parcel-to-hall assignment is on the record; the
-    Notice of Commencement's attached plat (2026R-4783) and the site plans in the stormwater
-    coverages are the instruments that would show it.
-  source: data/reference/portsmouth/parcel-assemblage.geojson (bosc:provenance caveats); data/extracted/portsmouth/land-assembly.yaml (other_instruments)
+    The applicant's June 2026 site exhibit draws two data halls, DC01 and DC02, both east of Gallia Pike,
+    which agrees with the air permit. It draws no third or fourth hall: the ground west of the Pike
+    carries stockpiles, laydown and temporary parking that the applicant expects to stay at least five
+    years. The exhibit has not been matched to parcel numbers; the plat attached to the Notice of
+    Commencement (2026R-4783), not yet read, may do that. The committed holding is two principal
+    blocks (~485 ac east, ~225 ac west) separated by a 7.7 m strip outside it, whose identity is not on
+    the record.
+  source: data/extracted/permits/dazzler-permits/4143041.epa.yaml (site exhibit); data/reference/portsmouth/parcel-assemblage.geojson (bosc:provenance caveats)
 - id: ROLL-MISMATCH
   kind: signal
   status: unanswered
@@ -121,14 +142,16 @@ leads:
     "closer to a 50% effective rate". The CRA agreement and the 2026-01-22 resolution would settle
     the terms and name the signatory. An Open Meetings Act suit (McDavid v. Board of
     Commissioners) alleges the CRA was created in improper executive sessions; its docket is
-    unsearched.
+    unsearched. An anonymous commenter to Ohio EPA gives the case number as 26CIH00167 and says each
+    of the three commissioners signed a non-disclosure agreement with Tilted Gate; neither the docket
+    nor the agreements are held.
     SEARCHED 2026-12-23, AND WHERE IT STOPPED: Scioto County publishes no commissioners' agendas,
     minutes or resolutions online, and the domain sciotocountyohio.com is parked. The Green Local
     Schools site refused the request (HTTP 403) and the county career-technical center's site
     (sciototech.org) returned a server error (HTTP 520), so neither board's record was read. The
     Common Pleas docket search was not submitted. Nothing was obtainable, so this site carries no
     incentive register, and the producer of the gap is the Scioto County Board of Commissioners.
-  source: data/extracted/portsmouth/data-centers.md §1 (financial / tax instruments)
+  source: data/extracted/portsmouth/data-centers.md §1 (financial / tax instruments); data/extracted/permits/dazzler-permits/4132441.epa.yaml (case number, comment)
   note: >-
     The request that would be needed: R.C. 149.43 to the Scioto County Commissioners for the
     2026-01-22 resolution, the CRA agreement and any PILOT or school compensation agreement, and

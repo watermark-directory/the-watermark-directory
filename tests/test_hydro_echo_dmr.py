@@ -910,3 +910,44 @@ def test_screenable_not_n_obs_selects_the_outfall_to_screen() -> None:
     assert {o.outfall for o in record.outfalls} == {"001", "002"}
     primary = record.primary_effluent
     assert primary is not None and primary.outfall == "002"  # not 001, despite both having n_obs
+
+
+def test_dmr_rows_preserve_windows_and_missing_values(
+    hydro_settings: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import csv
+    import io
+    import json
+    from datetime import date
+
+    chart = echo_dmr.fetch_effluent_chart(
+        "IN0032191", start_date="2023-01-01", end_date="2023-12-31", settings=hydro_settings
+    )
+    windows = []
+
+    def fetch(
+        npdes_id: str, *, start_date: str, end_date: str, settings: Settings
+    ) -> echo_dmr.EffluentChart:
+        windows.append((start_date, end_date))
+        flag = echo_dmr.DmrViolation(code="D80", desc="a,b", severity=None, severity_desc=None)
+        feature = chart.parameters[0].model_copy(
+            update={
+                "rows": [
+                    _row(value=None).model_copy(update={"nodi": "B", "violations": [flag]}),
+                    _row(value=0, stat_base="DAILY MX"),
+                ]
+            }
+        )
+        return chart.model_copy(update={"parameters": [feature]})
+
+    monkeypatch.setattr(echo_dmr, "fetch_effluent_chart", fetch)
+    start, end = date(2020, 2, 29), date(2023, 1, 31)
+    text = echo_dmr.dmr_rows_csv(chart.npdes_id, start=start, end=end, settings=hydro_settings)
+    rows = list(csv.DictReader(io.StringIO(text)))
+    assert windows == [("2020-02-29", "2022-12-31"), ("2023-01-01", "2023-01-31")]
+    assert len(rows) == 4
+    assert rows[0]["nodi"] == "B" and rows[0]["value"] == ""
+    assert json.loads(rows[0]["violations"])[0]["desc"] == "a,b"
+    assert rows[1]["stat_base"] == "DAILY MX" and rows[1]["value"] == "0.0"
+    with pytest.raises(echo_dmr.EchoDmrError):
+        echo_dmr.dmr_rows_csv(chart.npdes_id, start=end, end=start, settings=hydro_settings)

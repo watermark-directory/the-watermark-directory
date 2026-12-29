@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T10:05:38.972633+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **390** catalogued datasets — **334** reviewed.
-- **383** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **267** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **401** catalogued datasets — **341** reviewed.
+- **394** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **278** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -26,6 +26,7 @@ Snapshot reconciled: **2026-12-29T10:05:38.972633+00:00**. Regenerate with `wate
 | extracted | athens | 1 | 1 | 0 | 0 |
 | extracted | bowling-green | 2 | 2 | 0 | 0 |
 | extracted | canton | 1 | 1 | 0 | 0 |
+| extracted | chillicothe | 2 | 2 | 0 | 0 |
 | extracted | cleveland | 1 | 1 | 0 | 0 |
 | extracted | commissioners | 3 | 3 | 0 | 0 |
 | extracted | coshocton | 1 | 1 | 0 | 0 |
@@ -36,10 +37,11 @@ Snapshot reconciled: **2026-12-29T10:05:38.972633+00:00**. Regenerate with `wate
 | extracted | fort-wayne | 5 | 5 | 0 | 0 |
 | extracted | fremont | 1 | 1 | 0 | 0 |
 | extracted | greenville | 1 | 1 | 0 | 0 |
-| extracted | grid | 9 | 9 | 0 | 0 |
+| extracted | grid | 10 | 10 | 0 | 0 |
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
+| extracted | kdow | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
 | extracted | lancaster | 1 | 1 | 0 | 0 |
 | extracted | legal | 26 | 25 | 1 | 0 |
@@ -50,14 +52,14 @@ Snapshot reconciled: **2026-12-29T10:05:38.972633+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 38 | 38 | 0 | 0 |
+| extracted | oepa | 42 | 42 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
 | extracted | piketon | 1 | 1 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 2 | 2 | 0 | 0 |
-| extracted | recorder | 2 | 2 | 0 | 0 |
+| extracted | recorder | 3 | 3 | 0 | 0 |
 | extracted | regulatory | 2 | 2 | 0 | 0 |
 | extracted | sandusky | 3 | 3 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
@@ -84,7 +86,7 @@ Snapshot reconciled: **2026-12-29T10:05:38.972633+00:00**. Regenerate with `wate
 | reference | bowling-green | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
 | reference | datacenter-industry | 1 | 1 | 0 | 0 |
-| reference | echo | 15 | 15 | 0 | 0 |
+| reference | echo | 17 | 17 | 0 | 0 |
 | reference | economics | 2 | 2 | 0 | 0 |
 | reference | eia | 4 | 4 | 0 | 0 |
 | reference | federal | 1 | 1 | 0 | 0 |
@@ -131,6 +133,7 @@ Snapshot reconciled: **2026-12-29T10:05:38.972633+00:00**. Regenerate with `wate
 | bowling-green | 84 | 63 | 21 |
 | bryan | 81 | 54 | 27 |
 | canton | 80 | 54 | 26 |
+| chillicothe | 80 | 49 | 31 |
 | cleveland | 80 | 53 | 27 |
 | columbus | 79 | 53 | 26 |
 | coshocton | 81 | 55 | 26 |
@@ -142,13 +145,13 @@ Snapshot reconciled: **2026-12-29T10:05:38.972633+00:00**. Regenerate with `wate
 | greenville | 81 | 55 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
 | lancaster | 80 | 54 | 26 |
-| lima | 142 | 134 | 8 |
+| lima | 144 | 136 | 8 |
 | lordstown | 80 | 54 | 26 |
 | mansfield | 80 | 54 | 26 |
 | new-albany | 79 | 53 | 26 |
 | ottawa | 83 | 60 | 23 |
 | piketon | 82 | 56 | 26 |
-| portsmouth | 84 | 71 | 13 |
+| portsmouth | 89 | 76 | 13 |
 | sandusky | 85 | 64 | 21 |
 | shalersville | 80 | 54 | 26 |
 | sidney | 88 | 69 | 19 |

@@ -23,7 +23,7 @@
 # lists files whose SOS lines are not a pull this manifest owns, each with its reason; an exemption
 # whose file stops tripping the scan must be deleted.
 meta:
-  updated: '2026-12-22'
+  updated: '2026-12-29'
   epic: 1950
   runbook: docs/sos-runbook.md
 entities:
@@ -841,4 +841,112 @@ entities:
   reason: The register does not name these entities. Resolve the names from the Franklin County Auditor
     owner layer first; a search against a guessed name is not a search.
   blocked_by: 1962
+- id: us-paper-mill
+  name: US Paper Mill LLC
+  variants:
+  - US Paper Mill Company, LLC
+  - U.S. Paper Mill Company LLC
+  - US Paper Mill Company
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  covers:
+  - path: extracted/chillicothe/data-centers.md
+    text: "letterhead). Whether these are one registered entity is `[open]` until the Secretary of State"
+  question: Are "US Paper Mill LLC" (the NPDES permit) and "US Paper Mill Company, LLC" (the Title
+    V permit) one registered entity or two? For each, domestic or foreign, jurisdiction, agent and
+    registration date, and whether the registration predates the 2025-10-07 permit transfer.
+  status: unsearched
+- id: alignment-engine
+  name: Alignment Engine
+  variants:
+  - Alignment Engine Inc.
+  - Aligned
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  question: What is the legal entity behind the data hall the press calls "Aligned" and "Alignment
+    Engine"? No filing read names it. Search both names; record jurisdiction, agent and
+    registration date, and whether any Ohio registration exists at all.
+  status: unsearched
+- id: critical-infrastructure-i-dst
+  name: Critical Infrastructure I DST
+  variants:
+  - Critical Infrastructure I, DST
+  - Critical Infrastructure I Parent LLC
+  - Critical Infrastructure I Parent, LLC
+  - Critical Infrastructure I ST, LLC
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  - extracted/chillicothe/us-paper-mill.parcels.yaml
+  question: Who is the trust that took a limited warranty deed to 43.789 acres of the mill from US
+    Paper Mill LLC (Ross County 202600005413, recorded 2026-08-03) and leased it back
+    (202600005705)? Its deed calls it a Delaware statutory trust with a Las Vegas address, and it
+    signs through "Critical Infrastructure I ST, LLC", a Delaware company, as signatory trustee.
+    Is there any Ohio registration for the trust, the signatory trustee or "Critical
+    Infrastructure I Parent, LLC" (named in 202600005706 and 202600005707)? Record agent,
+    trustee or manager, and registration date. The home filings are Delaware's.
+  status: unsearched
+- id: us-power-and-cattle-company
+  name: US Power and Cattle Company LLC
+  variants:
+  - US Power and Cattle Company, LLC
+  - U.S. Power and Cattle Company LLC
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  - extracted/chillicothe/us-paper-mill.parcels.yaml
+  question: The company that took a quit-claim deed to the 6.721-acre power-plant lot from US Paper
+    Mill LLC (Ross County 202600005414, recorded 2026-08-03). The deed calls it an Ohio limited
+    liability company at the mill's own address, 232 E. Eighth Street, and 202600005706 certifies
+    that its owners are the same as US Paper Mill LLC's. Record its registration date, agent and
+    organizer, and whether it shares an agent or organizer with US Paper Mill LLC.
+  status: unsearched
+- id: wpp-general-service-company
+  name: WPP General Service Company LLC
+  variants:
+  - WPP General Service Company, LLC
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  - extracted/recorder/chillicothe/202600005706.mortgage-assumption.yaml
+  question: One of the two 46 percent members of US Paper Mill LLC and of US Power and Cattle Company
+    LLC, by Schedule 1 of Ross County instrument 202600005706. The schedule gives no state or
+    address. Is there an Ohio registration? Record jurisdiction, agent and registration date.
+  status: unsearched
+- id: 100-e-8th
+  name: 100 E 8th LLC
+  variants:
+  - 100 E 8th, LLC
+  - 100 E. 8th LLC
+  - 100 East 8th LLC
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  - extracted/recorder/chillicothe/202600005706.mortgage-assumption.yaml
+  question: The other 46 percent member of US Paper Mill LLC and of US Power and Cattle Company LLC,
+    by Schedule 1 of Ross County instrument 202600005706; it also recorded an affidavit in Ross
+    County on 2026-11-04 (202600007662, not held). Its name is the mill's street address as the
+    lender writes it. Is there an Ohio registration? Record jurisdiction, agent and registration
+    date.
+  status: unsearched
 exempt: []

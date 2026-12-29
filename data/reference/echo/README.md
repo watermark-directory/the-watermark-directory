@@ -759,20 +759,18 @@ newer files differ in nine added NON-POTW general-permit facilities, Deering Ele
 Worthington WWTP's `compliance_status` (now "No Violation Identified"), and Ironton WWTP's
 HUC-12 (050901030104 → 050901030105). No figure the screen reads changed.
 
-**The screen reads 0 of 30, and that is the honest result.** No gage is registered for this
-unit. The nine POTWs naming the `OHIO RIVER` do not match the Greenup Dam entry, which is
-scoped `basins: [ohio-brush-creek]` because its conservatism holds only for frontage **below**
-the dam (82.8604 W). This unit's frontage runs across the dam: six of those nine sit east of
-it, upstream (Ashland, South Point, Coal Grove, Worthington, and the two Greenup County plants),
-and so does the Portsmouth campus (82.8392 W). Three sit downstream (Sciotoville, New Boston,
-South Shore). The `basins:` scope is per basin, not per facility, so serving Greenup to this
-unit would overstate dilution for the six upstream plants. 27 rows report `no_7q10` and 3
-`no_receiving_water`: unscreenable, never unaffected, until an at-reach gage is registered with
-its rationale.
+**The screen reads 11 of 30 (2026-12-29, #2369).** No gage is registered for this unit. The Greenup
+Dam entry is scoped `basins: [ohio-brush-creek]` because its conservatism holds only for frontage
+**below** the dam (82.8604 W), and this unit's frontage runs across it. So the plants screen on cited
+low flows bound to each permit in `reference/hydrology/low-flow-7q10.yaml`: 10,000 cfs for the seven
+Ohio River plants above the dam, 10,600 cfs for three below it, both as Ohio EPA quotes them from
+ORSANCO and as Kentucky's own fact sheets print them, and 0.0 cfs for West Portsmouth on Hygean Run. 18 rows report `no_7q10` and 1
+`no_receiving_water`: unscreenable, never unaffected.
 
 Files: `little-scioto-tygarts-wwtp.all-npdes.yaml`, `little-scioto-tygarts-wwtp.potw.yaml`,
-`little-scioto-tygarts-wwtp.huc-counts.yaml`. There is no curated receiving-water overlay for
-this unit.
+`little-scioto-tygarts-wwtp.huc-counts.yaml`. The curated overlay
+`curation/little-scioto-tygarts-wwtp.receiving-water.yaml` supplies the receiving water ECHO lacks
+for Ironton (OH0025852) and Lawson Run (OH0027197).
 
 ## Known gaps & caveats (read before using)
 
@@ -892,6 +890,16 @@ Regenerate: `watermark npdes --basin hocking`
 | `reference/echo/hocking-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/hocking-wwtp.potw.yaml` | application/x-yaml | no |
 
+### `echo-lima-dmr` — Lima WWTP discharge monitoring rows from EPA ECHO
+
+Source: EPA ECHO eff_rest_services.get_effluent_chart · License: U.S. Government work (public domain) · Access: throttled · Site scope: site:lima · Refresh: static
+
+Regenerate: `watermark dmr-rows OH0026069 --start 2007-01-01 --end 2026-11-30 --out data/reference/echo/lima/OH0026069.csv`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/lima/OH0026069.csv` | text/csv | no |
+
 ### `echo-little-miami-wwtp` — Little Miami-basin NPDES discharger inventory (EPA ECHO)
 
 Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:little-miami · Refresh: quarterly (ttl 180d), last 2026-12-11
@@ -903,6 +911,14 @@ Regenerate: `watermark npdes --basin little-miami`
 | `reference/echo/little-miami-wwtp.all-npdes.yaml` | application/x-yaml | no |
 | `reference/echo/little-miami-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/little-miami-wwtp.potw.yaml` | application/x-yaml | no |
+
+### `echo-little-scioto-tygarts-receiving-water` — Curated receiving-water overlay for the Little Scioto-Tygarts ECHO NPDES inventory
+
+Source: Hand-authored, document-cited corrections to ECHO's receiving-water field: the Ohio EPA fact sheet for permit 0PD00007*PD (City of Ironton WWTP) and permit 0PD00013*PD with its bound fact sheet (City of Portsmouth Lawson Run WWTP) · License: Public record (Ohio R.C. 149.43) — the cited permit and fact sheets are Ohio EPA records · Access: public · Site scope: basin:little-scioto-tygarts · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/curation/little-scioto-tygarts-wwtp.receiving-water.yaml` | application/x-yaml | no |
 
 ### `echo-little-scioto-tygarts-wwtp` — Little Scioto-Tygarts-unit NPDES discharger inventory (EPA ECHO bulk downloads)
 

@@ -23,8 +23,8 @@ permit:
   confidence: high
   warnings:
   - No public notice number, date, or comment period end date found in the document.
-  - Permit action inferred as 'renewal' based on context (existing facility, expiration/reissuance
-    dates); not explicitly stated.
+  - Ohio EPA identifies ND as a renewal in edoc-3485470.pdf p. 2. The corresponding
+    draft notice is on pp. 209 and 211. See 2PE00000.historical.yaml for the source.
   - OCR rendered permit number as '2PE0000O*ND' (with letter O) but image clearly
     shows '2PE00000*ND' (with zero); image value used.
   - Stream network downstream of Ottawa River not stated in the document.

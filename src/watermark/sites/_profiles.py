@@ -4605,7 +4605,16 @@ _WEST_UNION = SiteProfile(
             ),
             # ⚠️ THE LOAD IS DELIBERATELY [open] — do not fill this in from the 1,300 MW.
             #
-            # The only megawatt figure on the record is AES Ohio's PJM TEAC filing of 2026-02-03,
+            # UPDATED 2026-12-28: Amazon's signed Corps form (ENG 4345, block 19; signed 2026-09-02)
+            # says the campus is "designed to fully utilize the 1,300 Megawatts (MW) of electrical
+            # capacity available and deliverable to the campus" [verified] —
+            # data/extracted/oepa/west-union/edoc-4289717.epa.yaml. So an instrument now names both
+            # the operator and the figure. It is SITE capacity, though, and `it_load_mw` is IT load
+            # that gets multiplied by PUE, so keying 1,300 here would overstate the draw. Whether to
+            # derive an IT load from it is an open modeling decision. The rest of this comment is the
+            # reasoning as it stood before that filing.
+            #
+            # Until then the only megawatt figure was AES Ohio's PJM TEAC filing of 2026-02-03,
             # Need `Dayton-2026-001`: "AES Ohio has a customer request for service in the vicinity
             # of its Stuart Substation in Adams County, OH", ramping 100 MW (11/2028) → 400 →
             # 700 → 1,100 → **1,300 MW (03/2032)**. That filing names **no customer** — AES Ohio
@@ -4630,7 +4639,10 @@ _WEST_UNION = SiteProfile(
             # No air permit exists — so no genset count, no rating, no N+1 derivation. Amazon
             # states the generators are Tier 4 and run "less than 10 hours per generator per
             # year" but discloses neither a count nor a per-engine rating.
-            facility_type="hyperscale data-center campus — twelve buildings (USACE NWP 39 scope)",
+            facility_type=(
+                "hyperscale data-center campus — eighteen buildings proposed (Section 401 application "
+                "262922A1), twelve in the USACE NWP 39 scope"
+            ),
             disclosed_investment_usd=10_000_000_000.0,
             disclosure_citation=(
                 "[verified] '$10B planned investment in Adams County' and '500 planned jobs' — "
@@ -4638,8 +4650,10 @@ _WEST_UNION = SiteProfile(
                 "2026). The twelve-building scope is [verified] from the USACE Nationwide Permit "
                 "39 verification of 2026-02-18 ('twelve buildings, internal roadways, five "
                 "stormwater basins, and utility infrastructure'), north and east of Ginger Ridge "
-                "Road, west of U.S. Route 52, Sprigg Township. GROSS FLOOR AREA IS [open] — it is "
-                "not disclosed anywhere, so no floor-area screening bracket is available here "
+                "Road, west of U.S. Route 52, Sprigg Township. The eighteen-building campus is "
+                "[verified] as Amazon's proposal from its Section 401/404 application of 2026-09-08 "
+                "(data/extracted/oepa/west-union/edoc-4289717.epa.yaml). GROSS FLOOR AREA "
+                "IS [open] — it is not disclosed anywhere, so no floor-area screening bracket is available here "
                 "(unlike Urbana #1327 / Troy-Piqua #1482 / Bowling Green #1435)."
             ),
             # Cooling: a DISCLOSED archetype, which is rare on this network — Amazon states the
@@ -5282,10 +5296,12 @@ _PORTSMOUTH = SiteProfile(
                 "[verified] the applicant and permittee on Ohio EPA air PTI P0140356 (final, "
                 "2026-11-17), on every Ohio EPA / USACE wetland filing (permits/dazzler-permits/), "
                 "and a Delaware LLC registered in Ohio 2025-09-29 (SOS 202527204518; "
-                "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml). The 401 application's contact "
-                "is a google.com address [verified]; that Google is the end user is an "
-                "[inference] from it, and no instrument held names Google as owner, tenant or "
-                "party. The deed owner of the campus land is [open]."
+                "permits/sos-tilted-gate-llc-2025-09-29.sos.yaml). Its stormwater applications give "
+                "its address as 1600 Amphitheatre Parkway, Mountain View, and its 2026-12-18 "
+                "wetland reports list Google as Construction Manager [verified] "
+                "(permits/dazzler-permits/4174481.epa.yaml, 4450898.epa.yaml). That Google is the "
+                "end user is an [inference] from those, and no instrument held names Google as "
+                "owner, tenant or party. The deed owner of the campus land is [open]."
             ),
             facility_type="data center campus (Tilted Gate LLC; four buildings permitted, two planned)",  # [verified] P0140356 permit description + Response 15
             # [verified] P0140356 Section C.1 (p. 60) and the authorization list (pp. 17, 23, 28),
@@ -5341,8 +5357,10 @@ _PORTSMOUTH = SiteProfile(
                 "Cooling: Ohio EPA says DC1/DC2 'are expected to be air-cooled' and DC3/DC4 'may be "
                 "water-cooled if constructed', each of 32 towers at a 5,160 gpm maximum "
                 "recirculation rate [verified as the regulator's account; not a withdrawal]; the "
-                "cooling-water source is [open]. The CRA abatement terms, investment and MW "
-                "interconnection are [open] (press figures [reference] only). See "
+                "cooling-water source is [open]. The CRA abatement terms and investment "
+                "are [open] (press figures [reference] only). PJM's 1,000 MW and 20 MW requests are "
+                "for grid service, not IT load, and do not size this facility "
+                "(grid/portsmouth/razzler-customer-delivery.interconnection.yaml). See "
                 "data/extracted/portsmouth/data-centers.md."
             ),
         ),
@@ -5351,9 +5369,10 @@ _PORTSMOUTH = SiteProfile(
     serving_utility_citation=(
         "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service Areas layer "
         "returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392 (queried "
-        "2026-12-17) [verified]. That AEP is building a substation alongside the campus is the "
-        "developer's own statement (projectdazzler.com) [reference]; no PUCO/OPSB/PJM filing "
-        "for it is found, and the campus load in MW is [open]."
+        "2026-12-17) [verified]. PJM's 2026-12-01 AEP slides carry customer requests for 1,000 MW "
+        "at 345 kV (AEP-2025-OH014) and 20 MW at 69 kV (AEP-2026-OH043) for a site they call "
+        "Dazzler [verified] (grid/portsmouth/razzler-customer-delivery.interconnection.yaml). "
+        "They are requests, not a contract or an IT load."
     ),
     lmp_usd_mwh=45.81,  # connector-sourced AEP-zone 2025 day-ahead annual mean (same PJM AEP zone as Lima)
     lmp_citation=(
@@ -6326,6 +6345,75 @@ _VIOLET_TOWNSHIP = SiteProfile(
 )
 
 
+# Chillicothe / Ross County (#2557). Registered 2026-12-28 on a filed figure: the August 2026 renewal of
+# NPDES permit 0IA00002 by the owner of the former paper mill shows a "Digital Infrastructure
+# Manufacturing" use at 15.8 MGD and outfall 001 to Paint Creek at 27.5 MGD by Q4 2026. A data
+# hall is announced in the press only; see data/extracted/chillicothe/data-centers.md. The
+# centroid is in HUC-8 05060002 Lower Scioto and the mill's outfall in 05060003 Paint: both
+# scioto, upstream of piketon and portsmouth.
+# `facilities=()` until an instrument is pinned: the renewal names a use and a flow, not a
+# facility, and the megawatt figure is a spoken one. Registration only: identity + the verifiable
+# knobs; every other field is an unfilled scaffold TODO. The profile gives `chillicothe/` its own
+# eponymous corpus scope, so the register never falls into Lima's scope.
+_CHILLICOTHE = SiteProfile(
+    slug="chillicothe",
+    basin="scioto",  # [verified] centroid in HUC-8 05060002 Lower Scioto (USGS WBD point query, 2026-12-28)
+    nwis_sites=["TODO"],  # [open] pending a receiving-reach gage with live IV discharge
+    nasa_power_lat=39.3405,  # [verified] Census Gazetteer place centroid (2024_gaz_place_39, GEOID 3914184)
+    nasa_power_lon=-82.9961,  # the watershed point, NOT a facility location
+    rsei_fips="39141",  # [verified] Ross County, OH
+    econ_fips="39141",
+    eia861_utility_number=14006,  # [reference] Ohio Power Co (AEP Ohio), the certified territory at the centroid
+    eia_state="OH",
+    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,  # [verified] UTM 17N (~83.00 degW; zone 17 spans 84-78 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.3405,  # [verified] Census Gazetteer place centroid = NOAA Atlas-14 point
+    design_lon=-82.9961,
+    corridor_name="Lower Scioto corridor (Chillicothe)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/chillicothe/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/chillicothe/bosc-site-footprint.yaml",  # [open] pending the deed and parcel record
+    climatology_relpath="reference/hydrology/chillicothe/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/chillicothe/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/chillicothe/baseline.yaml",
+    rsei_relpath="reference/rsei/chillicothe/inventory.yaml",
+    consumer_energy_relpath="reference/eia/chillicothe/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/chillicothe/demand-pressure.yaml",
+    grid_relpath="reference/eia/chillicothe/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no pinned SiteFacility; a permit renewal names a use and a flow, not a facility
+    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_citation=(
+        "[reference] The Census place centroid falls in Ohio Power Co (AEP Ohio)'s certified electric territory "
+        "(PUCO Electric_Certified_Territory MapServer layer 2, company id 23, aepohio.com; queried "
+        "2026-12-28); EIA-861 2024 utility #14006, BA Code PJM. The territory at the WATERSHED "
+        "POINT, not a service arrangement: the data-hall company is reported as saying it will "
+        "generate its own power, and no filing states a load."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    county_name="Ross County, OH",  # [verified] FIPS 39141
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -6367,6 +6455,7 @@ SITES: dict[str, SiteProfile] = {
     _SHALERSVILLE.slug: _SHALERSVILLE,
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
     _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
+    _CHILLICOTHE.slug: _CHILLICOTHE,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so

@@ -1,0 +1,57 @@
+doc_id: edoc-4238880-f92d46ca
+source_path: data/documents/oepa/chillicothe/edoc-4238880.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+image_pages_read:
+- 1
+- 2
+- 3
+- 4
+dpi: 110
+source_text_excerpt: '"NPDES Permit Application - Form 2C - Part V. Intake and Effluent
+  Characteristics"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: medium
+  warnings:
+  - Only Part A (page 1) is transcribed. Parts B and C (pages 1-4) were viewed but
+    their rows were not transcribed.
+  - The data collection period, 1/1/2025 to 8/1/2026, spans the months Pixelle ran
+    the mill and the months after it stopped. The table does not separate them.
+  - The long-term average flow printed here is 27.7 mgd. The schematic filed with
+    it (edoc-4238876.pdf) labels current flow at outfall 001 as 13.7 MGD and anticipated
+    flow as 27.5 MGD. Recorded as printed, without a conclusion.
+  - The action date is the portal's.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*LD
+  action: effluent data (Form 2C Part V), filed with the renewal application
+  action_date: '2026-08-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill Company, LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Form 2C Part V, outfall 001
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: Outfall 001
+  parcel_ids: []
+  note: '[verified] Outfall 001, Part A (p. 1), as maximum daily / maximum 30-day
+    / long-term average, with the number of analyses. Flow: 32.1 / 28.2 / 27.7 mgd
+    (365). BOD: 35 / 12.8 / 9.9 mg/l (151). COD: 801 / 514 / 247 mg/l (370). TSS:
+    448 / 73.6 / 16 mg/l (365). Ammonia as N: 2.98 / 0.745 / 0.32 mg/l (55). Winter
+    temperature: 34 / 32 / 28 degrees C (181). Summer temperature: 37 / 33 / 32 degrees
+    C (184). pH: minimum 6.7 and maximum 9.8 daily; 7.6 and 8.7 over 30 days (370).'
+method: Printed spreadsheet with an OCR text layer. Page 0 was read from the text
+  layer. Pages 1-4 were rendered at 110 DPI, and Part A on page 1 again at 300 DPI;
+  every figure in the note comes from the 300 DPI image.

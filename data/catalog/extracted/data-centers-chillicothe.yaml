@@ -1,0 +1,33 @@
+id: data-centers-chillicothe
+title: "Chillicothe / Ross Co., OH — Data-Center Activity Register"
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Manual records check (2026-12-28): Ohio EPA eDocument portal (NPDES 0IA00002 transfer and
+    renewal application APP285476632, Title V permit P0138974, Ross County air-permit sweep),
+    Chillicothe City Council minutes 2026-08-24 and 2026-09-14, the City's 2026-11-10 release,
+    Census gazetteer, USGS WBD, PUCO certified territory, local press — verify every figure
+    against its cited source before promoting status to reviewed.
+license: Curated from cited public sources
+access_tier: public
+site_scope: site:chillicothe
+storage:
+- relpath: extracted/chillicothe/data-centers.md
+  media_type: text/markdown
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+tags:
+- data-center
+- chillicothe
+notes: >-
+  Opened for a registered tracking site (#2557) on a filed figure: the mill owner's August 2026 NPDES
+  renewal shows a "Digital Infrastructure Manufacturing" use at 15.8 MGD and outfall 001 at
+  27.5 MGD by Q4 2026. The megawatt, acreage and investment figures are press reports of company
+  statements. No zoning application, air permit for new generation or incentive is found. The
+  Ohio EPA documents are cited by portal docid and are held under `data/documents/oepa/chillicothe/`
+  (catalog entry `oepa-chillicothe-us-paper-mill`). Residents who spoke at Council are deliberately
+  not recorded by name.

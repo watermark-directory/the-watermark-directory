@@ -1,0 +1,38 @@
+doc_id: 4210998-e2d82949
+source_path: data/documents/permits/dazzler-permits/4210998.pdf
+kind: epa
+pages_read: [0, 1, 2]
+image_pages_read: [0, 1, 2]
+dpi: 100
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "The applicant had now requested to install a temporary jetty approximately 100 feet downstream of the
+  moored barge. The temporary jetty would be 150-feet long"
+action:
+  confidence: high
+  warnings:
+  - >-
+    The form names the U.S. Army Corps of Engineers as applicant and an Ohio EPA supervisor as signatory.
+    It is coordination between the agencies, not a filing by Tilted Gate.
+  - >-
+    The form gives the Corps district as Buffalo. The project manager's address and every other document
+    say Huntington. Recorded as printed.
+  agency: U.S. Army Corps of Engineers / Ohio EPA
+  program: Section 10 coordination (401 form)
+  permit_no: 262896P
+  action: application
+  action_date: '2026-07-31'
+  applicant: U.S. Army Corps of Engineers
+  applicant_address: 502 Eighth St, Huntington, WV 25701
+  contact_name: Kayla Osborne
+  project_name: 'Section 10 Coordination: Project Dazzler'
+  site_address: State Route 52, Franklin Furnace, OH 45629
+  affected_resource: Ohio River
+  note: >-
+    [verified] A moored barge and a temporary 150-foot jetty on the Ohio River, with construction materials
+    moved to the site by ramp and conveyor. Both would stay anchored "for the duration of the project".
+    The Section 10 decision is not in this document.

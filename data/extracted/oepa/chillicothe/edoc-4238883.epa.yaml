@@ -1,0 +1,42 @@
+doc_id: edoc-4238883-abcc7d74
+source_path: data/documents/oepa/chillicothe/edoc-4238883.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read: []
+dpi: 0
+source_text_excerpt: '"The following additives are currently used for process water
+  treatment"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The list is undated. The application names the file '2026 NPDES Renewal Application
+    - Additives (08-20-2026).pdf'. The action date is the portal's.
+  - The list names four cooling-tower additives. Form 1 in the same application marks
+    'NO' to cooling water use (edoc-4238874.pdf).
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: additives list, filed with the renewal application
+  action_date: '2026-08-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: 232 East Eighth Street, Chillicothe, OH 45601
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: US Paper Mill LLC Additives
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: process water treatment
+  parcel_ids: []
+  note: '[verified] Nine additives ''currently used'': four cooling tower water additives
+    (Monitrol 2302, MBC-215P, Trexcide 311, CW-7302L); three at the No. 1 Filter Plant
+    (sodium hypochlorite 12.5%, Nalco ACTI-BROM 1338, Nalco CAT-FLOC 8103 Plus); and
+    two for reverse osmosis water treatment (Nalco 7408, Nalco CL-50).'
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is
+  0.

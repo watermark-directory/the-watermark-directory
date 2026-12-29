@@ -1,0 +1,70 @@
+id: oepa-portsmouth-aep-althea
+title: AEP Althea Station and Althea–Sweetgum 138kV Extractions (Scioto County wetland / stormwater)
+scope: extracted
+status: reviewed
+producer:
+  kind: extracted
+  source: Ohio EPA eDocument portal — construction stormwater coverages 0GC04794 and 0GC05066, and
+    wetland files DSW401252067 and DSW401263040, for AEP Ohio Transmission Company, Inc.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:portsmouth
+storage:
+- relpath: extracted/oepa/portsmouth/edoc-3808971.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-3808972.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-3808981.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-3824262.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-3824263.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-3824264.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-3861803.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-4243186.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-4243187.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-4243191.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-4258164.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-4258165.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/edoc-4278029.epa.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- npdes
+- section-401
+- wetland
+- transmission
+- aep
+- portsmouth
+- scioto-county
+notes: >-
+  Thirteen documents fetched 2026-12-28 (#2369) to test whether AEP's Althea substation and its 138 kV
+  line to Sweetgum serve the Project Dazzler campus. They name no customer and state no load. Both
+  projects were under study in 2021, before Tilted Gate LLC registered in Ohio (2025-09-29): the line
+  rebuild's field forms are dated November 2021, the State Historic Preservation Office received
+  correspondence about the station on 2021-12-06 and cites a 2021 survey of it, and ODNR gave both
+  projects 2021 numbers.

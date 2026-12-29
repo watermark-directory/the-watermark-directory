@@ -1,5 +1,37 @@
 # Secret rotation runbook (`deploy/`)
 
+## Production ownership
+
+Production uses `watermark-deploy:preservePagesConfig=true`. Cloudflare Pages holds the
+live write-only secrets. Treat older encrypted Tips values and Turnstile outputs as
+historical. Do not copy CI or developer credentials into Pages. A missing Anthropic
+entry in Pulumi does not imply that the live binding is missing.
+
+1. Run the Pages workflow with `credentials_only=true` and `deploy=false` to check
+   the four encrypted bindings and storage metadata. This cannot verify secret values.
+2. Keep preservation enabled. The program omits deployment settings from its desired
+   inputs, protects Pages and Turnstile against deletion, and rejects creation and
+   updates for both resources. The rotation helper refuses Pages changes before it
+   reads a new value or calls the widget rotation endpoint. These safeguards only
+   operate when using the updated code. Protection must be recorded in state before
+   it can guard a standalone destroy.
+3. For a future return to Pulumi ownership, first inventory production and preview
+   separately, including routing, feature flags, KV, D1 and R2. Obtain current values
+   through an approved secret store or stage fresh credentials with overlap. Confirm
+   the Tips installation and key together. Verify Honeycomb is in use before enabling
+   it. Never populate missing values with placeholders.
+4. Review a refreshed preview with read-only provider access. Stop on a Pages or
+   Turnstile write, a replacement, or unexpected changes elsewhere. Refresh cannot
+   recover write-only Pages secrets. Do not switch off preservation to clear a failed
+   preview. An ownership change needs a separate reviewed plan and recovery material.
+5. After an authorized change, check each consumer with a controlled request before
+   retiring its predecessor. Revert using verified active credentials if necessary.
+
+The procedures below for writing Pages settings and rotating the widget apply only
+to stacks where Pulumi manages those settings.
+
+## Managed stack rotation
+
 Rotation is the moment these secrets are most likely to take the live site down — a
 mis-ordered roll lands us in the same user-facing `500 {"error":"endpoint is misconfigured"}`
 that [#1539](https://github.com/watermark-directory/the-watermark-directory/issues/1539) was

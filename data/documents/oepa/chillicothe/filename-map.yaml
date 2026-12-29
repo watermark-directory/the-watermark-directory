@@ -1,0 +1,370 @@
+meta:
+  subject: OEPA/DAM permit download manifest
+  policy: non-destructive — originals keep as-received names
+  generated_at: '2026-12-29'
+documents:
+# ── US Paper Mill LLC, the former Pixelle / Glatfelter mill at 232 East 8th Street (#2557) ─────
+# Fetched 2026-12-29 (UTC) from the public eDocument portal by docid. Ross County sweeps of
+# 2026-12-28: entity "*PAPER MILL*" returned 17 rows under NPDES and 1 under AIR PERMIT, both
+# complete, and all 18 are held. Entity "*PIXELLE*" returned 74 rows under NPDES and 35 under
+# AIR PERMIT; three of the NPDES rows are held (the storm water plan and the two transfer
+# forms) and the other 106 are not.
+# content_verified_date is the document's own printed date, and null where it prints none.
+# edoc_published is the portal's date for the row. evidence says how the content was read.
+  - filename: edoc-3823012.pdf
+    canonical_name: Storm Water Pollution Prevention Plan, Pixelle Specialty Solutions Chillicothe Facility, Revision 9 (permit 0IA00002*KD). 105 pp.
+    content_verified_date: null
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3823012
+    edoc_docid: 3823012
+    edoc_entity: PIXELLE SPECIALTY SOLUTIONS LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPROVAL OR ACKNOWLEDGEMENT
+    edoc_published: '2025-09-11'
+    sha256: ee8553da5dacfb957ef1be3717b4411853541a9f855b597cd0eabb9291fb917e
+    bytes: 20049760
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: mixed
+  - filename: edoc-3858854.pdf
+    canonical_name: Application for Transfer of Ohio NPDES Individual Permit 0IA00002*LD, P.H. Glatfelter Company to US Paper Mill LLC (application 284371600), unsigned form
+    content_verified_date: '2025-10-07'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3858854
+    edoc_docid: 3858854
+    edoc_entity: PIXELLE SPECIALTY SOLUTIONS LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP284371600
+    edoc_published: '2025-10-08'
+    sha256: 01c678d8d9e17629866368e1848aa77f5d5dd11df1cfcb885d980b37bbb8842c
+    bytes: 10224
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: native_text
+  - filename: edoc-3858855.pdf
+    canonical_name: Application for Transfer of Ohio NPDES Individual Permit 0IA00002*LD (application 284371600), scan with the transferor's signature
+    content_verified_date: '2025-10-07'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3858855
+    edoc_docid: 3858855
+    edoc_entity: PIXELLE SPECIALTY SOLUTIONS LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP284371600
+    edoc_published: '2025-10-08'
+    sha256: ffa79dc28ba44f17c81153ba587afb2d927f1326a526af7d6013bd5977c7173d
+    bytes: 154792
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-3859188.pdf
+    canonical_name: Ohio EPA approval of the transfer of NPDES permit 0IA00002*LD to US Paper Mill LLC, effective October 7, 2025
+    content_verified_date: '2025-10-08'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3859188
+    edoc_docid: 3859188
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPROVAL OR ACKNOWLEDGEMENT
+    edoc_published: '2025-10-08'
+    sha256: 88ac055f840d9a188e7fc9f8d56692456595187339ad88b56906f23f9732155a
+    bytes: 138528
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: native_text
+  - filename: edoc-3978936.pdf
+    canonical_name: 'Pixelle letter: revised 2023 and 2024 wastewater treatment sludge disposal and reuse report'
+    content_verified_date: '2026-01-21'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3978936
+    edoc_docid: 3978936
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Inspection or Compliance Review
+    edoc_program: NPDES
+    edoc_description: CORRESPONDENCE
+    edoc_published: '2026-01-21'
+    sha256: 45b64a10078afc35cf565df88e5962401a1f1247ce3e9434a86cab9ac61e8e05
+    bytes: 105980
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4045385.pdf
+    canonical_name: "E-mail chain: US Paper Mill request to end daily COD testing under the BMP plan, and Ohio EPA's acceptance"
+    content_verified_date: '2026-03-16'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4045385
+    edoc_docid: 4045385
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: CORRESPONDENCE
+    edoc_published: '2026-03-16'
+    sha256: 2665f5ee9bc35ae1bbaab6c042f65d2690039371f3dceb97a729f8566a82e422
+    bytes: 671206
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: mixed
+  - filename: edoc-4077196.pdf
+    canonical_name: Final Title V permit P0138974, US Paper Mill Company, LLC, facility 0671010028 (administrative permit modification). 197 pp.
+    content_verified_date: '2026-04-09'
+    permit_id: '0671010028'
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4077196
+    edoc_docid: 4077196
+    edoc_entity: US PAPER MILL COMPANY LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: AIR PERMIT
+    edoc_description: APPROVAL OR ACKNOWLEDGEMENT - P0138974
+    edoc_published: '2026-04-09'
+    sha256: 38d7f44d37eff33ed2735eb3dcfe9b48e6d2c8d1a0fb64d909a0371107899654
+    bytes: 48152675
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: mixed
+  - filename: edoc-4092638.pdf
+    canonical_name: 'US Paper Mill Company, LLC letter: 2025 wastewater treatment sludge disposal and reuse report'
+    content_verified_date: '2026-01-29'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4092638
+    edoc_docid: 4092638
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: CORRESPONDENCE
+    edoc_published: '2026-01-29'
+    sha256: 910cf17484adc38093dec07e46ff341dc22a72ae572ffbd8314bdaac4c38ef35
+    bytes: 138836
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4238874.pdf
+    canonical_name: 'NPDES renewal application 285476632: Form 1, antidegradation addendum, Form 2C and Form 2F. 14 pp.'
+    content_verified_date: '2026-08-21'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238874
+    edoc_docid: 4238874
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 4c34627ef1d59ed715e7746e26bad48632e9cb158fc4a51e0e1a36c6997e4413
+    bytes: 366182
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: mixed
+  - filename: edoc-4238875.pdf
+    canonical_name: Cover letter to the updated NPDES renewal application, June 18, 2026
+    content_verified_date: '2026-06-18'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238875
+    edoc_docid: 4238875
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 21754a170747309db07993635ba8ef1c5ca45b1ebac3097baf72f4be067404b7
+    bytes: 474009
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4238876.pdf
+    canonical_name: "Schematic of Water Flow, Form 2C item II.A: 'June 2026 (Current)' and 'Q4 2026 (Anticipated)'. 2 pp."
+    content_verified_date: null
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238876
+    edoc_docid: 4238876
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 08ac01c6b94f49a59f124852357b5f07228259ef4d7ea3f72a7183fa923b8ff5
+    bytes: 51338
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4238877.pdf
+    canonical_name: Cover letter to the NPDES renewal application, February 28, 2026
+    content_verified_date: '2026-02-28'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238877
+    edoc_docid: 4238877
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 193fb7a62509f2e057495aed8895d0ed4fc4fc5db89e998e70eea0172e267b0f
+    bytes: 141197
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4238878.pdf
+    canonical_name: Mill topographic map and outfall location map, filed with the renewal application. 2 pp.
+    content_verified_date: null
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238878
+    edoc_docid: 4238878
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 58748ef633a3d03c20b5c4d35036f8885f5ab667aae8142f322e607502505d08
+    bytes: 617071
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4238879.pdf
+    canonical_name: Drawing 6P-2007-P-M, SWPPP Figure 1 Site Drainage Map, revision 3
+    content_verified_date: '2026-02-17'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238879
+    edoc_docid: 4238879
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 1db6e6d0efbcd18212df8627eeaa1281f429dc2d9e2351d651b7b69d7a5621a6
+    bytes: 1037573
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4238880.pdf
+    canonical_name: Form 2C Part V, intake and effluent characteristics, outfall 001. 5 pp.
+    content_verified_date: null
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238880
+    edoc_docid: 4238880
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 629d80e844f92bd10240d10de1a8dea9cb481338fc4b7bce7be118f6489f344a
+    bytes: 1027707
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: mixed
+  - filename: edoc-4238881.pdf
+    canonical_name: Cover letter to the updated NPDES renewal application, August 20, 2026
+    content_verified_date: '2026-08-20'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238881
+    edoc_docid: 4238881
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 813e3ed803444ff511cb438a931fdfb183511a3411f2e9dd51aa2a5d939176fb
+    bytes: 479990
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4238883.pdf
+    canonical_name: Additives list filed with the renewal application
+    content_verified_date: null
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238883
+    edoc_docid: 4238883
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 2462da33a254a50e3311c00bced2ec00ccc0e866de57b463f8d7474c2041081c
+    bytes: 191323
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: native_text
+  - filename: edoc-4238884.pdf
+    canonical_name: Form 2F Part VII, storm water discharge information, outfalls 003, 005, 007 and 009. 205 pp.
+    content_verified_date: null
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4238884
+    edoc_docid: 4238884
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: APPLICATION AND SUPPORT - APP285476632
+    edoc_published: '2026-08-21'
+    sha256: 78b5ae8f5c2cf1b993eff5fdf9e87b6511ae4009b44ca59f3a76caa9997c9d2e
+    bytes: 25747352
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4246443.pdf
+    canonical_name: Glove Line Process Flow Diagram, US Paper Mill LLC
+    content_verified_date: null
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4246443
+    edoc_docid: 4246443
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Permit - Long Term
+    edoc_program: NPDES
+    edoc_description: CORRESPONDENCE
+    edoc_published: '2026-08-27'
+    sha256: fe043da25244d22be329445b4a673ac7b6abc2098ba9fe9aa8a9d35f4be22c2e
+    bytes: 54358
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: page_image
+  - filename: edoc-4260036.pdf
+    canonical_name: Ohio EPA notice of violation on treatment additives, US Paper Mill, LLC
+    content_verified_date: '2026-09-10'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4260036
+    edoc_docid: 4260036
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: NOV
+    edoc_program: NPDES
+    edoc_description: null
+    edoc_published: '2026-09-10'
+    sha256: d98d599fe6fd8918cc1d9c4c507a8ebff6cead76efe0cc7e397f4291326f8aa1
+    bytes: 286265
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: native_text
+  - filename: edoc-4304747.pdf
+    canonical_name: Non-compliance notification for exceedance of a daily maximum discharge limit (pH), October 2025
+    content_verified_date: '2025-11-24'
+    permit_id: 0IA00002
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4304747
+    edoc_docid: 4304747
+    edoc_entity: US PAPER MILL LLC
+    edoc_doc_type: Report
+    edoc_program: NPDES
+    edoc_description: NONCOMPLIANCE
+    edoc_published: '2026-10-30'
+    sha256: 435d698c727993f922f070056edbccadf075cdb9c9765696c75df2ff5e947de0
+    bytes: 10150
+    content_type: application/pdf
+    fetched_at: '2026-12-29'
+    status: downloaded
+    evidence: native_text

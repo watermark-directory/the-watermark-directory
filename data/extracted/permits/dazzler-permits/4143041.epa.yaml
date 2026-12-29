@@ -1,0 +1,44 @@
+doc_id: 4143041-4585ad6b
+source_path: data/documents/permits/dazzler-permits/4143041.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4]
+image_pages_read: [4]
+dpi: 170
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "Water service for the site will be provided via municipal water. No wells or surface water intakes
+  are planned."
+action:
+  confidence: high
+  warnings:
+  - >-
+    These are the applicant's consultant's statements to the agency. They are not findings by Ohio EPA.
+  - >-
+    The letter calls the attached drawing "Exhibit 11". The sheet bound into this PDF is titled "Isolated
+    Wetland Impact Exhibit - Option B".
+  - '"Municipal water" names no supplier and no volume.'
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification
+  permit_no: 252253A1
+  action: applicant response to comments
+  action_date: '2026-06-05'
+  applicant: Tilted Gate LLC
+  contact_name: Heather Dardinger
+  contact_email: hdardinger@emht.com
+  contact_firm: EMH&T
+  project_name: Project Dazzler
+  site_address: Gallia Pike & Braunlin Road, Franklin Furnace, OH 45629
+  affected_resource: jurisdictional Wetland P (3.12 acres)
+  note: >-
+    [verified] as the applicant's statement: municipal water, no wells, no surface intake. The nearest
+    source water protection area is about 0.4 mile north (Scioto Water Inc. - Sugar Camp). The Scioto
+    County Floodplain Manager approved a Special Flood Hazard Area Development Permit application dated
+    2026-05-21. [verified] on the exhibit, read from the page image: DC01 and DC02 are the only data center
+    buildings drawn, both east of Gallia Pike; the west side carries stockpiles, laydown and temporary
+    parking. The east side also shows a "Substation + Switching Yard", a separate "Substation", an "AEP
+    Medium Voltage Substation", "AEP T-Line Corridor" strips, an existing AEP transmission easement, and
+    a "Water Booster + Fire Tank". No megawatt or voltage figure is printed.

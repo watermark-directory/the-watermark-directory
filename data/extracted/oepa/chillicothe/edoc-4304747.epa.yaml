@@ -1,0 +1,46 @@
+doc_id: edoc-4304747-48a54178
+source_path: data/documents/oepa/chillicothe/edoc-4304747.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read: []
+dpi: 0
+source_text_excerpt: '"Continuous pH monitoring indicated a maximum daily pH above
+  9.0; however, this was due to a pH instrument issue."'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The form is dated November 24, 2025. The portal files it under 2026-10-30, eleven
+    months later. The action date is the form's.
+  - The cause is the company's own account. The form holds no Ohio EPA response.
+  - The 'period of exceedance' field gives 0.20 hours and one date, 10/05/2025, for
+    nine listed days.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002*LD
+  action: noncompliance notification (daily maximum pH)
+  action_date: '2025-11-24'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Non-compliance notification, application 23278123
+  site_address: null
+  affected_resource: final effluent
+  parcel_ids: []
+  note: '[verified] Nine daily maximum pH readings above the 9.0 limit, from 9.1 to
+    9.8, on 2025-10-05, 10-07, 10-12, 10-20, 10-21, 10-23, 10-25, 10-26 and 10-27.
+    The daily grab sample on each day was 8.1 to 8.3. [verified] The company attributes
+    the readings to the continuous pH probe, which it cleaned and calibrated on 2025-10-31.
+    One of the nine days, 2025-10-05, falls before the transfer''s effective date,
+    2025-10-07.'
+method: Born-digital PDF, read from its text layer. No page was rendered, so dpi is
+  0.

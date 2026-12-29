@@ -1,0 +1,41 @@
+doc_id: edoc-4246443-d779171b
+source_path: data/documents/oepa/chillicothe/edoc-4246443.pdf
+kind: epa
+pages_read:
+- 0
+image_pages_read:
+- 0
+dpi: 110
+source_text_excerpt: '"US Paper Mill LLC Glove Line Process Flow Diagram"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: high
+  warnings:
+  - The diagram is undated and has no cover. The portal files it as correspondence
+    under 2026-08-27, six days after the renewal update. The action date is the portal's.
+  - The diagram states no flow and no volume.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: process flow diagram (glove line), filed as correspondence
+  action_date: '2026-08-27'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Glove Line Process Flow Diagram
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: process sewer
+  parcel_ids: []
+  note: '[verified] The glove line runs from acid and alkaline washes through coagulant
+    and nitrile dips, three pre-leach steps, a polymer dip, curing ovens, stripping,
+    testing and packing. [verified] Five steps are marked ''To tote then process sewer'':
+    the acid rinse, the alkaline rinse and pre-leach 1, 2 and 3. The document does
+    not mention a data center, digital infrastructure, a tenant or new power generation.'
+method: One-page diagram with a text layer. The page was rendered and read as an image.

@@ -1,0 +1,49 @@
+doc_id: 0IB00032.fs-95a54446
+source_path: data/documents/oepa/portsmouth/0IB00032.fs.pdf
+kind: npdes
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-29
+pages_read: [0, 6, 7, 8, 9, 12, 13, 16, 17, 27]
+image_pages_read: [27]
+dpi: 110
+source_text_excerpt: >-
+  "Regarding an NPDES Permit To Discharge to Waters of the State of Ohio for Hanging Rock Power
+  Company LLC / Public Notice No.: 211133 Ohio EPA Permit No.: 0IB00032*HD / Public Notice Date:
+  April 7, 2025 Application No.: OH0127931 / Receiving Water: Ohio River"
+# Read from the PDF's own embedded text, with Table 8 checked against the page image. Page references
+# are the printed "Page N of 42". Held because Table 8 names the river reach its 7Q10 covers (#2369).
+# The monitoring, limits and aquatic-life tables were not transcribed. The plant is not a Portsmouth
+# campus facility, and nothing here connects the two.
+permit:
+  confidence: high
+  warnings: []
+  facility_name: Hanging Rock Power Company LLC
+  permit_no: 0IB00032*HD
+  permit_action: renewal
+  applicant: Hanging Rock Power Company LLC, 1395 County Road 1A, Ironton, OH 45638
+  application_no: OH0127931
+  public_notice_no: '211133'
+  public_notice_date: '2025-04-07'
+  comment_period_end: '2025-05-07'
+  facility_address: 1395 County Road 1A, Ironton, OH 45638, Lawrence County
+  discharge_address: null
+  receiving_water: Ohio River
+  stream_network: Mississippi River
+  outfalls:
+  - '001'
+  - '002'
+  - '003'
+  - '004'
+  note: >-
+    Natural gas-fired steam electric station, 1,340 MW (p. 7). Outfall 001 (cooling tower and boiler
+    blowdown, average 0.736 MGD) to the Ohio River at Mile Point 333; outfalls 002-004 are storm water
+    to an unnamed tributary of Big Thief Creek (pp. 7, 17).
+stream_design_flows:
+  source: Table 8, p. 28 of 42
+  receiving_water: Ohio River
+  reach_as_printed: Big Sandy River to Greenup Dam
+  seven_q10_cfs: 10000
+  seven_q10_basis: ORSANCO Big Sandy River to Greenup Dam
+  harmonic_mean_cfs: 38400
+  outfall_001_flow_cfs: 1.5782

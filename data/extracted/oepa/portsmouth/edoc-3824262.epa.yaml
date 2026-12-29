@@ -1,0 +1,38 @@
+doc_id: edoc-3824262-135d180a
+source_path: data/documents/oepa/portsmouth/edoc-3824262.pdf
+kind: epa
+pages_read: [0, 1, 2]
+image_pages_read: [0, 1]
+dpi: 70
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: >-
+  "the proposed Althea Station Project, which would involve the construction of a new electric substation
+  facility."
+action:
+  confidence: high
+  warnings:
+  - >-
+    The form was submitted by the Corps' project manager, Lee Arco ("Archaeologist"), not by AEP. The
+    filing it opens is a wetland category check for the Nationwide Permit (3824263).
+  - >-
+    The document names no customer and states no load in megawatts. It does not mention Tilted Gate, Google,
+    Project Dazzler or a data center.
+  agency: Ohio EPA, Division of Surface Water
+  program: Section 401 Water Quality Certification (Nationwide Permit 57)
+  permit_no: DSW401252067
+  action: application
+  action_date: '2025-09-12'
+  applicant: AEP Ohio Transmission Company, Inc.
+  applicant_address: 8600 Smiths Mill Rd, New Albany, OH 43054
+  contact_name: Jennifer Walker
+  contact_email: jlwalker2@aep.com
+  project_name: Althea Station
+  site_address: 6965 Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Wetlands 1 and 2 (0.195 acre); Stream 1
+  note: >-
+    [verified] The project would permanently fill 0.195 acre of wetland and 12.63 linear feet of one ephemeral
+    stream. AEP submitted for Nationwide Permit 57 on 2025-09-09.

@@ -1,0 +1,402 @@
+kind: collection_index
+subject: Maumee Watershed Nutrient TMDL collection — read status of all 19 documents and what each
+  does and does not say about the Lima loop
+
+provenance:
+  source_dir: data/documents/maumee-tmdl/
+  content_verified: '2026-12-29'
+  evidence: Ohio EPA's final TMDL report, its nine appendices, fact sheet, responsiveness summary
+    and biennial report, and U.S. EPA Region 5's approval package — public agency records
+  read_by: claude-fable-5-2, in session, 2026-12-29 (the three documents marked `read_earlier`
+    were read on 2026-07-31 and 2026-09-05 and are not re-read here)
+  method: >-
+    All 19 PDFs are digitally generated and carry a text layer on every page but two (one
+    near-empty page each in Appendix 1 and the main report). The text layer of every page of
+    every document was extracted and searched for the Lima-loop subjects — lima, allen (the bare
+    word, so county columns in tables are caught), ottawa river, pike run, dug run, lost creek, american-bath, elida, shawnee, bluffton, the
+    refinery, permit numbers 2PE00000 and 2PH00007, combined sewer, data center, the allowance for
+    future growth and the general permit. Pages the search found were then read in full, with the
+    section around them, and each table a figure was taken from was re-read from a 150 DPI render.
+    `read` below says how far that went for each document: `full` (every page read), `partial`
+    (the pages listed were read; the rest were searched only), or `searched` (opening page read,
+    every page searched, nothing found to read further). A `searched` entry is a documented
+    negative for the listed subjects and nothing more — it is not a summary of the document.
+
+purpose: >-
+  The TMDL is a basin instrument, not a Lima one. Sixteen of its nineteen documents had no
+  extraction under data/extracted/, and nothing recorded which of them mattered to Lima. Twelve of
+  the sixteen are cited by no committed file at all. The other four — Attachment 1, the main
+  report, the Responsiveness Summary and Appendix 6 — had been digested earlier into
+  data/reference/hydrology/ (see `earlier_digests`), which a search of data/extracted/ does not
+  see. This index records the answer per document so a later reader does not re-open a 197-page
+  report, or a 48-page modelling memorandum, to rediscover what it says or that it is silent.
+
+earlier_digests:
+  note: >-
+    Four hand-authored reference digests already drew on this collection. They are not
+    extractions and carry no `pages_read`, so they are named here rather than restated. ⚠️ THEY
+    CITE 1-BASED PDF PAGES; the two extractions written on 2026-12-29 cite the report's PRINTED
+    page, which is 22 lower. The same sentence is "p.126" in maumee-tmdl-budget.yaml and "p. 104"
+    in maumee-tmdl-report-lima-loop.epa.yaml.
+  files:
+  - file: data/reference/hydrology/maumee-tmdl-budget.yaml
+    draws_on: [2023.9.18_att_1_mwn-tmdl-tables.pdf, Maumee-Watershed-Nutrient-TMDL-Final.pdf]
+    holds: Attachment 1's Table 1A (the whole-watershed budget), the tier of each local facility
+      from Tables 1B/1C, and the reduction target from the main report.
+  - file: data/reference/hydrology/maumee-tmdl-wla.yaml
+    draws_on: [Appendix-4-Individual-NPDES-Wasteload-Allocations-Final.pdf]
+    holds: The Lima-loop rows of Appendix 4.
+  - file: data/reference/hydrology/maumee-tmdl-responsiveness.yaml
+    draws_on: [Maumee-Watershed-Nutrient-TMDL-Official-Draft-Responsiveness-Summary.pdf]
+    holds: >-
+      The local commenters, the design-flow increases (Shawnee #2, Elida, Wapakoneta, Swanton),
+      and the rule for new and expanding dischargers, pp. 1, 12-13, 20-22.
+  - file: data/reference/hydrology/ottawa-lima-tmdl.yaml
+    draws_on: [Appendix-5-Nearfield-TMDLs-Final.pdf,
+               Appendix-6-Cost-Evaluation-for-Phosphorus-Removal-Final.pdf]
+    holds: Appendix 5's near-field allocations and a qualitative digest of Appendix 6's cost
+      method, facility groups and findings.
+  agreement: >-
+    Every figure the two 2026-12-29 extractions share with these digests agrees — Table 1A's
+    0.37 MT CSO line and 1.5 MT allowance, the 1.4 MT grouped allowance, Table 1B's 64.2 MT total,
+    each Lima-loop allocation and tier, the 2.0 to 3.0 and 0.5 to 0.8 MGD design-flow changes, and
+    the 0.44 to 0.43 mg/L GP2 concentration.
+  one_difference: >-
+    ⚠️ ottawa-lima-tmdl.yaml's `cost_evaluation.bosc_relevance` reads American-Bath and American
+    No 2 as "small plants with NO current TP limit (Group-3 profile)", and tags it [inference].
+    The main report says otherwise of their tier. Both plants are GP2 in Table 23, the GP2 tier
+    has 18 members in Table 1B, and p. 107 says of it: "This tier has 18 major municipal WWTPs
+    with average design flows of less than 10 MGD. All these facilities have an existing monthly
+    total phosphorus limit of 1.0 mg/L in their permits." By the report's own statement they are
+    Appendix 6's Group 2, whose costed step is from a 1.0 to a 0.5 mg/L limit, not Group 3's first
+    phosphorus removal. The held permit extractions for 2PH00007 and 2PH00006 record no phosphorus
+    limit either way, so the corpus cannot confirm the report's sentence against a permit page.
+    The digest is left as written; correcting it is a separate, reviewed change.
+
+headline: >-
+  [verified] FOUR OF THE SIXTEEN NEWLY READ DOCUMENTS CARRY LIMA-LOOP CONTENT: the main report, U.S.
+  EPA's Decision Document, its Attachment 1 and the Responsiveness Summary. Their content is in
+  maumee-tmdl-report-lima-loop.epa.yaml and maumee-tmdl-usepa-approval.epa.yaml. Appendix 8 names
+  Pike Run and Dug Run only as two rows of a reference list of sub-watersheds. The other eleven
+  name no Lima-loop facility, stream or party; where "Allen" appears in them it is a county row
+  in a table (see `keyword_traps`).
+  [verified negative] NO DOCUMENT IN THIS COLLECTION NAMES A DATA CENTER, PROJECT BOSC, BISTROZZI,
+  GOOGLE, OR ANY FACILITY AT THE CAMPUS. The TMDL was approved on 2023-09-28. That is a statement
+  about these nineteen documents, searched page by page; it says nothing about what Ohio EPA has
+  considered since.
+
+keyword_traps:
+- >-
+  "Data Center" returns one hit in the whole collection: Appendix 9 (works cited), p. A8-8, "Ohio
+  Population Interactive Data Center", a Miami University demography site. Not a facility.
+- >-
+  "The Ottawa River" is two rivers in this collection. In the main report and in the Decision
+  Document's p. 18 it is Lima's — the Auglaize tributary gaged near Kalida, "the Ottawa River
+  station is 350 square miles". On the Decision Document's p. 15 it is listed with the Portage and Cedar-Toussaint rivers as an "adjacent"
+  watershed of the Western Basin, which Lima's cannot be; by that context it is the Ottawa River
+  at Toledo. And "Ottawa WWTP (2PD00028)" is the village of Ottawa in Putnam County, on the
+  Blanchard — a network peer site, not Lima.
+- >-
+  "Lost Creek" and "Pike Run" each name two sub-watersheds in Appendix 8's HUC-12 list. Lima's are
+  041000070305 (Lost Creek, 17.4 sq mi) and 041000070404 (Pike Run, 13.23 sq mi); 041000060601 is a
+  Tiffin River Lost Creek and 041000080602 is "Pike Run-Blanchard River" in Putnam County.
+- >-
+  "Shawnee" hits Appendix 2 twice and neither is Shawnee Township or the Shawnee II plant — both
+  are "Shawnee switchgrass", a grass cultivar in the modelled cropping scenarios (PDF pp. 6, 35).
+- >-
+  A bare "Allen" is a county column, an author, or a list entry everywhere outside the two
+  extractions' pages: rows of Appendix 3's county tables (PDF pp. 2, 10), one of the counties
+  Appendix 8 lists for the watershed (PDF p. 10), one of 27 counties in a programme list in the
+  main report (PDF p. 188), and "Allen, A.L." / "Allen, A." in three bibliographies. Appendix 4's
+  Allen County rows are the allocations already extracted.
+
+documents:
+
+# ---- U.S. EPA approval package ---------------------------------------------------------------
+
+- file: 2023.9.27_1253_transmittal_letter_mwn_tmdl.pdf
+  body: U.S. EPA Region 5
+  document: Approval letter to the Director of Ohio EPA
+  date: '2023-09-28'
+  pages: 3
+  read: full
+  lima_loop_subjects: none
+  extraction: maumee-tmdl-usepa-approval.epa.yaml
+  note: >-
+    [verified] The approval itself: "EPA approves Ohio's three total phosphorus TMDLs." Signed by
+    Tera L. Fong, Division Director, Water Division. Names no facility. Two sentences are about
+    emphasis rather than allocation and are worth knowing exist: EPA "expects Ohio to use all
+    tools at its disposal, including regulation and enforcement, to reduce DRP loadings", and it
+    states that CAFOs "contribute (10%-12%) to nutrient loading in the basin".
+
+- file: 2023.9.24_dd_mwn_oh_tmdl.pdf
+  body: U.S. EPA Region 5
+  document: Decision Document for the Maumee Watershed Nutrient TMDL
+  date: '2023-09-28'
+  pages: 76
+  read: partial
+  pages_read_printed: [1, 2, 19, 20, 23, 24, 25, 26, 27, 28, 29]
+  lima_loop_subjects: [lima-refinery, ottawa-river, cso, allowance-for-future-growth, general-permit]
+  extraction: maumee-tmdl-usepa-approval.epa.yaml
+  note: >-
+    [verified] Three statements no committed record here carried before this read (each searched
+    for by phrase across data/extracted, data/reference and docs). (1) The approval reaches the INDIVIDUAL
+    wasteload allocations and "is not an approval of Ohio's proposed use of a watershed general
+    permit or any potential permit conditions or group WLAs" (p. 24). (2) Near-field allocations
+    "are still applicable", and where timing overlaps a permit "must be consistent with the more
+    stringent WLA" (p. 26). (3) The Lima Refinery's allocation "was based on a flow volume of 400
+    million gallons discharged over the 153 days of the spring season ... at a concentration of
+    0.37 mg/L" (p. 25) — a figure the Ohio report does not print.
+    The only page naming Lima is p. 25, and only as "Lima Refinery". Pages 15 and 18 are cited in
+    `keyword_traps` from the page search, not from a read. Sections 6 onward (margin of
+    safety, monitoring, implementation, reasonable assurance, public participation) were searched
+    and not read.
+
+- file: 2023.9.18_att_1_mwn-tmdl-tables.pdf
+  body: U.S. EPA Region 5
+  document: 'Decision Document Attachment #1 — Maumee Watershed Nutrient TMDL Tables'
+  date: '2023-09'
+  pages: 8
+  read: full
+  lima_loop_subjects: [lima-wwtp, american-bath, american-ii, shawnee-ii, elida, cridersville,
+                       bluffton, lima-refinery, cso]
+  extraction: maumee-tmdl-usepa-approval.epa.yaml
+  note: >-
+    [verified] The federally approved restatement of Appendix 4. Its Table 1A was already
+    transcribed in data/reference/hydrology/maumee-tmdl-budget.yaml. Table 1B prints each grouped
+    facility's allocation, its tier, and a hash mark where a near-field allocation already
+    exists: "2PE00000 Lima WWTP # 4.0 25.9 GP1", "2PH00007 American-Bath WWTP 0.37 2.4 GP2". Table
+    1D gives Lima WWTP's combined-sewer allocation as 0.083 MT / 0.54 kg/day. Every Lima-loop
+    figure equals Appendix 4's.
+    ⚠️ Table 1A prints the CSO category as 0.37 MT / 2.4 kg/day while Table 1D's own TOTAL row
+    reads 0.38 / 2.45. As printed; unexplained.
+
+- file: 2023.9.23_att_2_drp_discussion.pdf
+  body: U.S. EPA Region 5
+  document: 'Decision Document Attachment #2 — EPA Review of Dissolved Reactive Phosphorus Information'
+  date: '2023-09'
+  pages: 8
+  read: searched
+  lima_loop_subjects: none
+  note: >-
+    EPA's review of why the TMDL allocates total phosphorus rather than dissolved reactive
+    phosphorus. No facility, county or tributary of the Lima loop is named.
+
+- file: 2023.9.23_att_3_considerations_on_cafos.pdf
+  body: U.S. EPA Region 5
+  document: 'Decision Document Attachment #3 — EPA Consideration of CAFOs'
+  date: '2023-09'
+  pages: 6
+  read: searched
+  lima_loop_subjects: none
+  note: Concentrated animal feeding operations and the agricultural stormwater exemption. Nothing
+    on point-source wastewater or on any Lima-loop subject.
+
+- file: maumee-watershed-nutrient-tmdl-faqs.pdf
+  body: U.S. EPA
+  document: Maumee Watershed Nutrient TMDL FAQs
+  date: '2023-09-29'
+  pages: 10
+  read: searched
+  lima_loop_subjects: none
+  note: >-
+    A general-audience explainer issued the day after approval. It names no facility and adds
+    nothing to the Decision Document; p. 2 points to Attachment 1 for the TMDL equation.
+
+# ---- Ohio EPA: the report and its companions --------------------------------------------------
+
+- file: Maumee-Watershed-Nutrient-TMDL-Final.pdf
+  body: Ohio EPA, Division of Surface Water
+  document: Maumee Watershed Nutrient TMDL — final report
+  date: '2023-06'
+  pages: 197
+  read: partial
+  pages_read_printed: [8, 56, 63, 65, 77, 78, 79, 80, 88, 90, 91, 92, 93, 104, 105, 106, 107, 108,
+                       109, 110, 115, 118, 119, 123, 124, 133, 134, 136, 137, 138, 139, 140]
+  page_numbering: The report prints a page number 22 lower than the 1-based PDF page.
+  lima_loop_subjects: [lima-wwtp, american-bath, american-ii, shawnee-ii, elida, cridersville,
+                       bluffton, lima-refinery, ottawa-river, allen-county, cso, sso,
+                       allowance-for-future-growth, general-permit]
+  extraction: maumee-tmdl-report-lima-loop.epa.yaml
+  note: >-
+    [verified] The method behind Lima's allocations. Lima WWTP is one of four GP1 plants, allocated
+    its design flow at 0.37 mg/L (Table 22, p. 105). A 1.4 MT allowance is reserved for new or
+    expanding grouped facilities, enough for "about 6.5 MGD at the 0.37 mg/L (GP1) level", and a
+    new, expanding or upgrading plant of 1 MGD or more "will receive a monthly average
+    concentration limit of 0.5 mg/L" (p. 139). Lima's CSO allocation comes from its own
+    level-of-control hydraulic model; sanitary sewer overflows are given none (p. 109). Footnote 1
+    on p. 104 keeps the near-field allocations in force.
+    [verified] On the river: "the tributary with the greatest permitted wastewater NPDES load is
+    the Ottawa River. This reflects the population and industry in the greater Lima area" (p. 80).
+    At the Ottawa River station near Kalida, dissolved reactive phosphorus is highest at low flow
+    — a median of 0.24 mg/L against a 0.05 mg/L target, the highest low-flow figure in Table 12.
+    The report offers no interpretation of that row.
+    The page naming "Allen County" (p. 118) is about population: the county "lost 3.9 percent"
+    between the 2010 and 2020 censuses, cited as a reason the growth allowance is small.
+    165 pages were searched and not read: chapters 1-3, most of 4, 6, most of 7, and 8.
+
+- file: Maumee-Watershed-Nutrient-TMDL-Official-Draft-Responsiveness-Summary.pdf
+  body: Ohio EPA, Division of Surface Water
+  document: Responsiveness Summary on the draft TMDL report
+  date: null     # states the comment period (2022-12-30 to 2023-03-08) and no date of its own
+  pages: 28
+  read: partial
+  pages_read_printed: [1, 12, 13, 14, 20, 21, 22]
+  lima_loop_subjects: [lima-refinery, elida, shawnee-ii, allowance-for-future-growth, general-permit]
+  extraction: maumee-tmdl-report-lima-loop.epa.yaml
+  note: >-
+    [verified] Two Lima-loop parties commented on the draft — "Lima Refinery" and "Village of
+    Elida" are in the list of organisations on p. 1. The comments themselves are not reproduced;
+    this document summarises by theme.
+    [verified] Two Allen County allocations were raised between draft and final because design
+    flows had been authorised to increase (already held in
+    data/reference/hydrology/maumee-tmdl-responsiveness.yaml; restated here with its pages): Shawnee #2 from 2.0 to 3.0 MGD and Elida from 0.5 to
+    0.8 MGD (pp. 12-13). [inference] That accounts for Appendix 4's Table A4.5 printing 0.51 and
+    0.21 MT where Table A4.1 prints 0.75 and 0.34 — the ratios match the design-flow ratios.
+    [verified] On growth, p. 21: new and expanding facilities "will add more load to the system,
+    which will need to be justified against a limited allowance for future growth."
+    The page naming "Allen County" (p. 12) is the Shawnee #2 sentence.
+
+- file: Maumee-TMDL-FS.pdf
+  body: Ohio EPA, Division of Surface Water
+  document: 'Fact Sheet: Maumee Watershed Nutrient Total Maximum Daily Load Report'
+  date: '2023-06'
+  pages: 3
+  read: partial
+  pages_read_printed: [1, 2]
+  lima_loop_subjects: none
+  note: A three-page outline of the report's sections. Names no facility or tributary.
+
+- file: 2024_Maumee_Biennial_Report_Final_clean.pdf
+  body: Ohio EPA
+  document: Maumee Watershed Nutrient TMDL Biennial Report
+  date: '2024-12'
+  pages: 57
+  read: read_earlier
+  extraction: maumee-tp-wla-lima-loop.epa.yaml   # `group_performance_2024`
+  note: >-
+    Read on 2026-07-31 (issue 1460) and not re-read here. It supplies the phosphorus general
+    permit's first reported season. This session's page search adds one thing the earlier read
+    did not record: its only other "Lima" is a nonpoint-source grant on PDF pp. 13 and 15 — "OSU
+    Lima Branch $327,450 OSU-Lima Regional Campus Agricultural Runoff Treatment System Project",
+    followed by an "Allen SWCD $322,550" row. PDF p. 15 also funds drainage-management systems
+    "in the Lost Creek Watershed" without saying which of the basin's two Lost Creeks. Text-layer
+    reads of a table; the dollar figures are not verified against a render.
+
+# ---- Ohio EPA: the nine appendices ------------------------------------------------------------
+
+- file: Appendix-1-Dissolved-Reactive-Phosphorus-Final.pdf
+  document: Appendix 1 — Dissolved Reactive Phosphorus
+  date: null
+  pages: 13
+  read: searched
+  lima_loop_subjects: none
+  note: Why DRP matters to the blooms and why the TMDL allocates total phosphorus anyway. One
+    passing mention of CSOs (p. 9); no Lima-loop subject.
+
+- file: Appendix-2-Soil-and-Water-Assessment-Tool-Models-and-Publications-Final.pdf
+  document: Appendix 2 — SWAT Models and Publications (Tetra Tech memorandum to Ohio EPA)
+  date: '2022-06-16'
+  pages: 48
+  read: searched
+  lima_loop_subjects: none
+  note: A review of watershed-model literature. See `keyword_traps` for its two "Shawnee" hits.
+
+- file: Appendix-3-Methods-For-Manure-Fertilizer-and-Crop-Removal-Calculations-Final.pdf
+  document: Appendix 3 — Methods for Manure, Fertilizer, and Crop Removal Calculations
+  date: null
+  pages: 10
+  read: searched
+  lima_loop_subjects: [allen-county]
+  note: >-
+    County-level livestock and crop arithmetic for the nonpoint-source analysis. Allen County is a
+    row in its tables, as every watershed county is — its first table puts the whole county in
+    the Maumee watershed ("Allen 258835.2 258323.6 100"). Nothing on Lima or any facility.
+
+- file: Appendix-4-Individual-NPDES-Wasteload-Allocations-Final.pdf
+  document: Appendix 4 — Individual NPDES Wasteload Allocations
+  date: null
+  pages: 10
+  read: read_earlier
+  extraction: maumee-tp-wla-lima-loop.epa.yaml
+  note: Read on 2026-09-05. The allocations themselves — Tables A4.1, A4.3 and A4.5.
+
+- file: Appendix-5-Nearfield-TMDLs-Final.pdf
+  document: Appendix 5 — Near-Field TMDL Reports in the Maumee Watershed
+  date: null
+  pages: 3
+  read: read_earlier
+  extraction: maumee-tp-wla-lima-loop.epa.yaml   # `nearfield_tmdl`
+  note: Read on 2026-09-05. The Ottawa River (Lima Area) near-field allocations, in summary.
+
+- file: Appendix-6-Cost-Evaluation-for-Phosphorus-Removal-Final.pdf
+  document: Appendix 6 — Cost Evaluation for Phosphorus Removal at Wastewater Treatment Facilities
+    (Tetra Tech report for Ohio EPA)
+  date: '2022-12-21'
+  pages: 40
+  read: searched
+  lima_loop_subjects: none
+  note: >-
+    Names no plant. It costs phosphorus-removal upgrades for three generic facility groups —
+    Group 1 over 10 MGD with a 1.0 mg/L limit, Group 2 from 1 to 10 MGD with a 1.0 mg/L limit,
+    Group 3 from 0.5 to 1 MGD with no limit — so it is the costing behind the 0.5 mg/L condition
+    on a growing plant, by size class rather than by name. Digested earlier, qualitatively, in
+    data/reference/hydrology/ottawa-lima-tmdl.yaml (`cost_evaluation`); see
+    `earlier_digests.one_difference` for which group American-Bath belongs to. Not read here for
+    its cost figures: none is transcribed, and the earlier digest says they sit in charts.
+
+- file: Appendix-7-Additional-Considerations-Final.pdf
+  document: Appendix 7 — Additional Considerations (R.C. 6111.562 factors)
+  date: null
+  pages: 15
+  read: searched
+  lima_loop_subjects: [allowance-for-future-growth, general-permit]
+  note: >-
+    Ohio EPA's statutory findings under R.C. 6111.562(B) and (C). On point sources it restates the
+    report's sections 5.3.1 and 7.3.1.2 — the grouped load, the general permit, the 1.4 MT
+    allowance — without adding a figure or naming a facility.
+
+- file: Appendix-8-Implementation-Tracking-Plan-Final.pdf
+  document: Appendix 8 — Implementation Tracking Plan (Tetra Tech for Ohio EPA, EPA01-0000010173)
+  date: '2023-03-28'
+  pages: 55
+  read: partial
+  pages_read_printed: [cover, title, 3, C-4, 'Appendix D C-1 to C-5', E-2]
+  lima_loop_subjects: [pike-run, dug-run, lost-creek, ottawa-river]
+  extraction: maumee-tmdl-report-lima-loop.epa.yaml   # `huc12_subwatersheds`
+  note: >-
+    [verified] A plan for tracking nonpoint-source projects by funding programme. Its only
+    Lima-loop content is fifteen rows of "Appendix D: HUC12 Subwatersheds in the Maumee Watershed"
+    — among them "041000070404 Pike Run 13.23", "041000070402 Dug Run-Ottawa River 28.02" and
+    "041000070306 Lima Reservoir-Ottawa River 27.34". It sets no project, target or milestone for
+    any of them.
+    ⚠️ This corrects the standing note that Appendix 8 "names Pike Run and Dug Run", which read as
+    if it said something about them. It lists them.
+
+- file: Appendix-9-Works-Cited-Final.pdf
+  document: Appendix 9 — Works Cited
+  date: null
+  pages: 15
+  read: searched
+  lima_loop_subjects: none
+  note: Bibliography. Its pages are numbered A8-n, not A9-n — the source's own slip. See
+    `keyword_traps` for its "Data Center" hit.
+
+still_open:
+- >-
+  The Ottawa River Watershed (Lima Area) TMDL Report (approved 2014-04-15) is not in the corpus.
+  It is now needed for a second reason: U.S. EPA says the stricter of two overlapping allocations
+  governs, and only that report states the near-field allocation's timing conditions.
+- >-
+  The 2026 biennial report. The main report schedules a second biennial progress report for 2026
+  (section 7.2.2). Whether Ohio EPA has published it was not checked in this session; the shelf
+  holds only the December 2024 report.
+- >-
+  [open] American-Bath and Elida seasonal loads remain unresolved. [verified] Lima WWTP's
+  2025 and 2026 reports are held separately under data/extracted/oepa/lima/2GP00024.seasonal-phosphorus.yaml
+  (Ohio EPA 3860886 and 4250768, p. 1 each).
+- >-
+  The nine documents marked `searched` were not read beyond their opening page, and the five
+  marked `partial` were read only on the pages listed. If a question
+  arises that the listed subjects do not cover — the modelling, the margin of safety, the
+  agricultural analysis — they are unread for it.

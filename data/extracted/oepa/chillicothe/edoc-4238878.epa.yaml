@@ -1,0 +1,44 @@
+doc_id: edoc-4238878-8a238436
+source_path: data/documents/oepa/chillicothe/edoc-4238878.pdf
+kind: epa
+pages_read:
+- 0
+- 1
+image_pages_read:
+- 0
+- 1
+dpi: 110
+source_text_excerpt: '"US Paper Mill Outfall 001 Outfall 003 Outfall 005 Outfall 007
+  Outfall 009 US Paper Mill Company, LLC OH0004481"'
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+action:
+  confidence: medium
+  warnings:
+  - The sheets are undated. The action date is the portal's.
+  - The base maps are a USGS quadrangle and an aerial photograph at small scale. Outfall
+    positions are read from the labels, not measured.
+  - The dashed outline is unlabelled; it is not stated to be a property line.
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES individual permit
+  permit_no: 0IA00002
+  action: topographic and outfall location maps, filed with the renewal application
+  action_date: '2026-08-21'
+  plans_received_date: null
+  expiration_date: null
+  applicant: US Paper Mill Company, LLC
+  applicant_address: null
+  contact_name: null
+  contact_email: null
+  contact_firm: null
+  project_name: Mill topographic map
+  site_address: 232 East 8th Street, Chillicothe, OH 45601
+  affected_resource: Paint Creek (outfall 001); outfalls 003, 005, 007, 009
+  parcel_ids: []
+  note: '[verified] Page 0 marks the mill and outfall 001 on the Chillicothe East
+    quadrangle. [verified] Page 1 marks outfall 001 on Paint Creek south of the mill
+    and outfalls 003, 005, 007 and 009 around the mill buildings, on an aerial photograph.'
+method: Two map sheets with a text layer for the labels only. Both were rendered and
+  read as images.

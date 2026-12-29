@@ -89,3 +89,26 @@ telephone are printed on the NOI, the approval letter and the site map. Publishe
 the same footing as the Bowling Green OPSB service-list home address: a permit applicant's contact
 block is intrinsic to the instrument, Ohio EPA publishes these exact PDFs itself, and the
 documents are load-bearing. Recorded there rather than left to be discovered.
+
+## Added 2026-12-28: the Phase B Section 401 application
+
+A portal search on `*262922*` returned 116 documents, not truncated: 75 under `DSW401262922A1` and
+41 pre-filing documents under `DSW401262922P`. The controls behaved (`*252171W*` returned 33 rows,
+`*ZZQX999*` none).
+
+Five are shelved here: the application package (`edoc-4289717`), the form as submitted and as
+resubmitted (`edoc-4289705`, `edoc-4344164`), the Corps public notice (`edoc-4289753`) and Ohio
+EPA's incomplete letter (`edoc-4332211`). The completeness letter (`edoc-4413867`) was already held.
+
+The other 69 downloaded documents are not shelved. They are the application's figures, field forms
+and agency letters filed as separate uploads, and 21 of them are byte-identical copies from the
+November resubmission. The 41 pre-filing documents were downloaded and checked, and are
+not shelved: 39 are byte-identical to application documents, and the other two are the 2026-09-08
+form (`edoc-4258262`) and a page of stream use designations (`edoc-4258263`).
+
+**Three uploads are missing from the portal.** The resubmitted form lists
+Amazon's response to the incomplete letter, a Dieckbrader reservation letter and a signed credit reservation agreement. None
+was among the 116 documents served on 2026-12-28. The package holds only an unsigned copy of the
+agreement (PDF p. 758).
+
+`edoc-4289717` is withheld from the public site pending review.

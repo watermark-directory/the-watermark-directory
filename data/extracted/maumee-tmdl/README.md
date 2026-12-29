@@ -12,6 +12,13 @@ slug-scoped subtree. This collection holds the reads made from the reference bui
 | file | subject |
 |---|---|
 | [`maumee-tp-wla-lima-loop.epa.yaml`](maumee-tp-wla-lima-loop.epa.yaml) | The eight Allen County allocations — Lima WWTP `2PE00000`, Shawnee II, Lima Refining, American-Bath, American II, Elida, Cridersville, Bluffton — from Appendix 4, with the general permit `OHP000001` carrying the Table A4.1 allocations as enforceable Individual Load Limits; plus the ten allocations Appendix 5 lists from the **near-field** Ottawa River (Lima Area) TMDL |
+| [`maumee-tmdl-usepa-approval.epa.yaml`](maumee-tmdl-usepa-approval.epa.yaml) | U.S. EPA Region 5's approval of 2023-09-28: the Decision Document, its transmittal letter and Attachment 1. What was approved and what was not, EPA's rule where the far-field and near-field allocations overlap, and Attachment 1's restatement of the Lima-loop allocations with each facility's tier |
+| [`maumee-tmdl-report-lima-loop.epa.yaml`](maumee-tmdl-report-lima-loop.epa.yaml) | The main report's method as it bears on Lima: how each tier's allocation was set, the allowance for future growth and the 0.5 mg/L condition on a growing plant, the combined-sewer allocation, the draft-to-final design-flow changes from the Responsiveness Summary, the report's text and tables on the Ottawa River, and the Ottawa River sub-watersheds listed in Appendix 8 |
+| [`collection-index.yaml`](collection-index.yaml) | Read status of all 19 documents: which were read in full, in part, or only searched, what each says about the Lima loop, the keyword traps, and the earlier digests under `data/reference/hydrology/` |
+
+**Page numbers.** The two extractions written on 2026-12-29 cite the main report's *printed* page.
+The older digests under `data/reference/hydrology/` cite the 1-based *PDF* page, which is 22
+higher. The same sentence is p. 104 in one and p.126 in the other.
 
 ## Reading these safely
 
@@ -39,7 +46,17 @@ from a 200 DPI render of its page before being written down.
 The far-field **Maumee Watershed Nutrient TMDL** (2023) is about Lake Erie's western-basin algal
 blooms and allocates a **spring-season** load. A separate **Ottawa River Watershed (Lima Area)
 TMDL** (approved 2014-04-15) is about in-stream aquatic life use in Lima's own river and allocates
-a **daily** load. Neither document says the other is superseded.
+a **daily** load. Both apply. The report says so in a footnote: the near-field allocations "are
+not impacted by this TMDL and are still applicable" (p. 104, footnote 1). U.S. EPA's Decision
+Document goes further and gives the rule for an overlap: a permit "must be consistent with the
+more stringent WLA" (p. 26). Which of Lima WWTP's two allocations is the more stringent in a given
+month is not worked out here. That needs the 2014 report's timing conditions, and the report is
+not held.
+
+⚠️ **U.S. EPA approved the individual allocations, not the general permit.** The Decision Document
+says its approval "is not an approval of Ohio's proposed use of a watershed general permit or any
+potential permit conditions or group WLAs" (p. 24). `OHP000001` is Ohio's instrument; the
+federally approved figures are the per-facility ones in Attachment 1's Table 1B.
 
 ⚠️ **They do not reach the same facilities**, and this file said they did until 2026-09-05. Four
 carry an allocation under both — Lima WWTP `2PE00000`, Shawnee II `2PK00002`, Lima Refining

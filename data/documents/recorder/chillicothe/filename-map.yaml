@@ -1,0 +1,302 @@
+meta:
+  collection: recorder/chillicothe
+  county: Ross County, Ohio (Recorder)
+  note: 'Nine recorded instruments on the former Chillicothe paper mill, pulled 2026-12-29 from the Ross County
+    Recorder''s public index for issue #2557: the 2025 deed from Pixelle Specialty Solutions LLC to US Paper Mill
+    LLC, the first mortgage US Paper Mill LLC gave four days later and its July 2026 modification, and the six
+    instruments recorded on 3 and 13 August 2026. The Recorder''s site serves
+    a whole instrument as one PDF under the name <instrument_no>.pdf; each file is kept unaltered under that name.
+    Each is the public download, not a certified copy. The viewer overlays a "Printed for" watermark on screen;
+    the downloaded PDF does not carry it. Pages after the first carry the Recorder''s footer strip (county,
+    recording time, OR volume and page, instrument number, page count). Dates come from each instrument''s own
+    recording stamp, not from the index. The index rows listed under `searches` are finding aids: an instrument
+    not listed under `documents` was not pulled and has not been read.'
+  route: countyfusion9.kofiletech.us/countyweb/loginDisplay.action?countyname=RossOH (CountyFusion, the Ross County
+    Recorder's online services). "Login as Guest", then accept the Recorder's terms-of-use disclaimer; no account
+    and no fee. Search Public Records, All Names. The page header read "Certified 01/01/1974 through 12/22/26" on
+    the day of the pull. An instrument opens in a viewer; "Save Image", "Download All Pages" serves the PDF.
+  name_search_behaviour: The All Names search matches from the start of a party name. CRITICAL INFRASTRUCTURE
+    returned "CRITICAL INFRASTRUCTURE I DST" and "CRITICAL INFRASTRUCTURE I PARENT LLC"; US PAPER MILL returned
+    "US PAPER MILL LLC". That is the positive control for the negative below.
+  role_codes: In an index row, R marks the grantor-side party and E the grantee-side party (the 2025 deed lists
+    Pixelle as R and US Paper Mill as E).
+  searches:
+  - query: all names US PAPER MILL
+    run: '2026-12-29'
+    result: '23 rows, 19 instruments.
+      WARRANTY DEED 202500006953 (Pixelle Specialty Solutions LLC to US Paper Mill LLC, OR 586 p. 4940,
+      10/17/2025; shelved here).
+      OPEN END MORTGAGE 202500007050 (US Paper Mill LLC to US Paper Funds LLC, OR 586 p. 5550, 10/21/2025).
+      OPEN END MORTGAGE 202500007874 (to I B I Volcano Investments LLC, OR 587 p. 4005, 11/21/2025).
+      OPEN END MORTGAGE 202500008494 (to Capella Funds LLC, OR 588 p. 1287, 12/15/2025).
+      MECHANICS LIEN 202600001387 (Sherwin Williams Company, OR 589 p. 4379, 03/04/2026).
+      SATISFACTION OF MORTGAGE 202600003646 (Capella Funds LLC Kimpton Series, OR 591 p. 5226, 05/29/2026).
+      MECHANICS LIEN 202600004144 (Claypool Electric Inc, OR 592 p. 2237, 06/15/2026).
+      RELEASE IN MORTGAGE INDEX 202600004975 (Sherwin Williams Company, OR 593 p. 785, 07/17/2026).
+      MODIFICATION AGREEMENT IN MORTGAGE INDEX 202600005158 (US Paper Funds LLC, OR 593 p. 1729, 07/24/2026).
+      WARRANTY DEED 202600005413 (US Paper Mill LLC to Critical Infrastructure I DST, OR 593 p. 3285, 08/03/2026;
+      legal column "CHILLICOTHE, CITY 43.698A & 0.091A Parcel 30-5543002").
+      QUIT CLAIM DEED 202600005414 (US Paper Mill LLC to US Power and Cattle Company LLC, OR 593 p. 3292,
+      08/03/2026; "CHILLICOTHE, CITY 6.721A Parcel 30-5543003").
+      LEASE 202600005705 (Critical Infrastructure I DST as R, US Paper Mill LLC as E, OR 593 p. 5106, 08/13/2026;
+      "CHILLICOTHE, CITY 43.698A").
+      MORTGAGE ASSUMPTION 202600005706 (US Paper Mill LLC and others; US Power and Cattle Company LLC and others,
+      OR 593 p. 5113, 08/13/2026; "6.721A").
+      PARTIAL RELEASE OF MORTGAGE 202600005707 (US Paper Funds LLC, OR 593 p. 5131, 08/13/2026; "43.698A").
+      EASEMENT 202600005708 (between US Paper Mill LLC and others and US Power and Cattle Company LLC and others,
+      OR 593 p. 5139, 08/13/2026; "EASEMENT 6.721A").
+      MECHANICS LIEN 202600005868 (Alltracon LLC and others, OR 594 p. 55, 08/20/2026).
+      AFFIDAVIT RELATING TO DEED DOCUMENT 202600005896 (Columbia Gas of Ohio Inc, OR 594 p. 223, 08/20/2026).
+      AFFIDAVIT RELATING TO DEED DOCUMENT 202600007662 (100 E 8th LLC and others, OR 595 p. 4249, 11/04/2026).
+      AFFIDAVIT RELATING TO MORTGAGE DOCUMENT 202600008042 (Columbia Gas of Ohio Inc, OR 596 p. 627, 11/19/2026).
+      Shelved here: the 2025 deed, OPEN END MORTGAGE 202500007050, MODIFICATION AGREEMENT 202600005158 and the
+      six August 2026 instruments 202600005413, 202600005414 and 202600005705 to 202600005708. The others are
+      index rows only.'
+  - query: all names CRITICAL INFRASTRUCTURE
+    run: '2026-12-29'
+    result: '4 rows, 3 instruments: WARRANTY DEED 202600005413, LEASE 202600005705 and MORTGAGE ASSUMPTION
+      202600005706, all listed above. The assumption''s second row names "CRITICAL INFRASTRUCTURE I PARENT LLC".
+      All three are shelved here.'
+  - query: all names US POWER AND CATTLE
+    run: '2026-12-29'
+    result: '5 rows, 3 instruments: QUIT CLAIM DEED 202600005414, MORTGAGE ASSUMPTION 202600005706 and EASEMENT
+      202600005708, all listed above. All three are shelved here.'
+  - query: instrument number 202600005413 to 202600005414
+    run: '2026-12-29'
+    result: '2 rows. WARRANTY DEED 202600005413 (OR 593 p. 3285, 08/03/2026; R US PAPER MILL LLC, E CRITICAL
+      INFRASTRUCTURE I DST) and QUIT CLAIM DEED 202600005414 (OR 593 p. 3292, 08/03/2026; R US PAPER MILL LLC,
+      E US POWER AND CATTLE COMPANY LLC). Both downloaded.'
+  - query: instrument number 202600005705 to 202600005708
+    run: '2026-12-29'
+    result: '4 rows. LEASE 202600005705 (OR 593 p. 5106; R CRITICAL INFRASTRUCTURE I DST, E US PAPER MILL LLC;
+      "CHILLICOTHE, CITY 43.698A +").
+      MORTGAGE ASSUMPTION 202600005706 (OR 593 p. 5113; "6.721A +"). The R side lists one individual, CAI
+      INVESTMENTS LLC, FOUR PILLARS LEGACY TRUST, LIFE PILLARS LLC, US PAPER FUNDS LLC, US PAPER MILL LLC and
+      US POWER AND CATTLE COMPANY LLC; the E side lists the same parties and adds CRITICAL INFRASTRUCTURE I DST
+      and CRITICAL INFRASTRUCTURE I PARENT LLC.
+      PARTIAL RELEASE OF MORTGAGE 202600005707 (OR 593 p. 5131; R US PAPER MILL LLC, E US PAPER FUNDS LLC;
+      "43.698A +").
+      EASEMENT 202600005708 (OR 593 p. 5139; US PAPER MILL LLC and US POWER AND CATTLE COMPANY LLC on both
+      sides; "EASEMENT 6.721A +").
+      All four recorded 08/13/2026. All four downloaded.'
+  - query: instrument number 202500007050
+    run: '2026-12-29'
+    result: '1 row. OPEN END MORTGAGE 202500007050 (Book 586 Page 5550, 10/21/2025; R US PAPER MILL LLC, E US PAPER
+      FUNDS LLC; the legal column begins "SCIOTO TOWNSHIP 110.062" and is cut off on screen). The viewer gave 46
+      pages. Downloaded.'
+  - query: instrument number 202600005158
+    run: '2026-12-29'
+    result: '1 row. MODIFICATION AGREEMENT IN MORTGAGE INDEX 202600005158 (Book 593 Page 1729, 07/24/2026; R US PAPER
+      MILL LLC, E US PAPER FUNDS LLC). The viewer gave 28 pages. Downloaded.'
+  - query: all names ALIGN
+    run: '2026-12-29'
+    result: '"No documents were found that match the specified criteria." No party whose indexed name begins
+      ALIGN, which covers "Aligned" and "Alignment Engine". A dated negative, as of an index certified through
+      12/22/2026. It does not reach a party indexed under another name.'
+  - query: all names PIXELLE
+    run: '2026-12-29'
+    result: '24 rows, 19 instruments, 11/14/2018 to 10/17/2025.
+      WARRANTY DEEDs from P H Glatfelter Company to Pixelle Specialty Solutions LLC: 201800008328 (OR 529 p. 2078,
+      11/14/2018), 201800008329 (OR 529 p. 2088, 11/14/2018) and 201900007207 (OR 535 p. 5932, 10/09/2019).
+      WARRANTY DEED 202000000029 (Pixelle to Pixelle, OR 537 p. 5500, 01/02/2020). These four are the "Prior
+      Instrument Reference" on page 1 of the 2025 deed.
+      WARRANTY DEED 202000000030 (Pixelle to Adena Health System, OR 537 p. 5503, 01/02/2020).
+      OPEN END MORTGAGEs to Credit Suisse AG 201900007208 (OR 536 p. 1, 10/09/2019) and 202200008127 (OR 564
+      p. 1869, 10/20/2022), with modification 202000003319 and satisfaction 202200004081.
+      UCC filings 202300001519, 202300004049 and 202300004051 (Corporation Service Company, 2023), terminated by
+      202500006911, 202500006912 and 202500006913 on 10/16/2025.
+      MECHANICS LIEN 202500003544 (Industrial Reliability and Repair LLC, 06/03/2025), released by 202500004916.
+      SATISFACTION OF MORTGAGE 202500006952 (UBS AG, OR 586 p. 4933, 10/17/2025), the instrument recorded
+      immediately before the deed.
+      WARRANTY DEED 202500006953 (shelved here).
+      No row is an environmental covenant. Index rows only, apart from the 2025 deed.'
+documents:
+  - instrument_no: '202500006953'
+    filename: 202500006953.pdf
+    canonical: 2025-10-17-limited-warranty-deed-pixelle-to-us-paper-mill-202500006953.pdf
+    title: Limited Warranty Deed, Pixelle Specialty Solutions LLC to US Paper Mill LLC (Exhibit A Parcels 4-27; 31
+      parcel numbers)
+    recorded: '2025-10-17'
+    date_basis: 'Recorder stamp, page 1: "202500006953 10/17/2025 1:22PM Filed for Record in ROSS County, OH Anthony
+      Maughmer, Rec Rec Fees: $343.00 WD OR Vol 586 Pgs 4940 - 4979 ERECORDING"'
+    official_record: OR Vol. 586, pages 4940-4979
+    pages: 40
+    index_row: WARRANTY DEED · recorded 10/17/2025 · PIXELLE SPECIALTY SOLUTIONS LLC (R) → US PAPER MILL LLC (E) ·
+      Book 586 Page 4940 · legal "SCIOTO TOWNSHIP 110.062A Parcel 24-1607041 +"
+    served_as: 202500006953.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202500006953
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: 83ad55cef82d2d5361c13a6335c5f0267c7e47db7498cf8be221d8c92dc009ad
+    bytes: 1791934
+    fetched_at: '2026-12-29T06:46:02Z'
+  - instrument_no: '202600005413'
+    filename: 202600005413.pdf
+    canonical: 2026-08-03-limited-warranty-deed-us-paper-mill-to-critical-infrastructure-i-dst-202600005413.pdf
+    title: Limited Warranty Deed, US Paper Mill LLC to Critical Infrastructure I, DST (43.698 and 0.091 acres; new parcel
+      30-55-43-002.000)
+    recorded: '2026-08-03'
+    date_basis: 'Recorder stamp, page 1: "202600005413 08/03/2026 04:24 PM Filed for Record in ROSS County, OH Anthony
+      Maughmer, Rec Rec Fees: $99.00 WD OR Vol 593 Pgs 3285 - 3291"'
+    official_record: OR Vol. 593, pages 3285-3291
+    pages: 7
+    index_row: WARRANTY DEED · recorded 08/03/2026 · US PAPER MILL LLC (R) → CRITICAL INFRASTRUCTURE I DST (E) · Book 593
+      Page 3285 · legal "CHILLICOTHE, CITY 43.698A & 0.091A Parcel 30-5543002"
+    served_as: 202600005413.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202600005413
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: cf3aab53f8fb03770f92131d093c880dfcc5267b2e28291b3576a2bffb59df04
+    bytes: 192051
+    fetched_at: '2026-12-29T07:15:06Z'
+  - instrument_no: '202600005414'
+    filename: 202600005414.pdf
+    canonical: 2026-08-03-quit-claim-deed-us-paper-mill-to-us-power-and-cattle-company-202600005414.pdf
+    title: Quit Claim Deed, US Paper Mill LLC to US Power and Cattle Company LLC (6.721 acres, "Proposed Power Plant Lot";
+      new parcel 305543003.000)
+    recorded: '2026-08-03'
+    date_basis: 'Recorder stamp, page 1: "202600005414 08/03/2026 04:24 PM Filed for Record in ROSS County, OH Anthony
+      Maughmer, Rec Rec Fees: $83.00 QCD OR Vol 593 Pgs 3292 - 3296"'
+    official_record: OR Vol. 593, pages 3292-3296
+    pages: 5
+    index_row: QUIT CLAIM DEED · recorded 08/03/2026 · US PAPER MILL LLC (R) → US POWER AND CATTLE COMPANY LLC (E) · Book
+      593 Page 3292 · legal "CHILLICOTHE, CITY 6.721A Parcel 30-5543003"
+    served_as: 202600005414.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202600005414
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: c94dfef16933d38b6a68dbd67ed5166741ca1bbf59bf299c64133cdee0a01ba9
+    bytes: 128609
+    fetched_at: '2026-12-29T07:15:40Z'
+  - instrument_no: '202600005705'
+    filename: 202600005705.pdf
+    canonical: 2026-08-13-memorandum-of-lease-critical-infrastructure-i-dst-to-us-paper-mill-202600005705.pdf
+    title: Memorandum of Lease, Critical Infrastructure I, DST (lessor) and US Paper Mill LLC (lessee), Project Lease dated
+      as of July 14, 2026
+    recorded: '2026-08-13'
+    date_basis: 'Recorder stamp, page 1: "202600005705 08/13/2026 1:50PM Filed for Record in ROSS County, OH Anthony Maughmer,
+      Rec Rec Fees: $99.00 L OR Vol 593 Pgs 5106 - 5112 ERECORDING"'
+    official_record: OR Vol. 593, pages 5106-5112
+    pages: 7
+    index_row: LEASE · recorded 08/13/2026 · CRITICAL INFRASTRUCTURE I DST (R) → US PAPER MILL LLC (E) · Book 593 Page
+      5106 · legal "CHILLICOTHE, CITY 43.698A +"
+    served_as: 202600005705.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202600005705
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: c5d6335968d9c283bb57678c64c69c418159bd78b4fb23a38911eab20639db98
+    bytes: 401495
+    fetched_at: '2026-12-29T07:16:29Z'
+  - instrument_no: '202600005706'
+    filename: 202600005706.pdf
+    canonical: 2026-08-13-tract-2-transfer-assumption-and-consent-agreement-202600005706.pdf
+    title: Tract 2 Transfer, Assumption, and Consent Agreement (US Paper Mill LLC, US Power and Cattle Company LLC, the
+      guarantors and US Paper Funds LLC), effective June 15, 2026
+    recorded: '2026-08-13'
+    date_basis: 'Recorder stamp, page 1: "202600005706 08/13/2026 1:50PM Filed for Record in ROSS County, OH Anthony Maughmer,
+      Rec Rec Fees: $175.00 ASUM OR Vol 593 Pgs 5113 - 5130 ERECORDING"'
+    official_record: OR Vol. 593, pages 5113-5130
+    pages: 18
+    index_row: MORTGAGE ASSUMPTION · recorded 08/13/2026 · Book 593 Page 5113 · legal "6.721A +" · parties as listed under
+      the instrument-number search above
+    served_as: 202600005706.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202600005706
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: 3a3cab5ef6e9281f469cf94997be9d3fdf549daaefe09e57d2b6857365cfc43b
+    bytes: 743479
+    fetched_at: '2026-12-29T07:16:59Z'
+  - instrument_no: '202600005707'
+    filename: 202600005707.pdf
+    canonical: 2026-08-13-partial-release-of-mortgage-us-paper-funds-tract-1-202600005707.pdf
+    title: Partial Release of Mortgage (Ohio Real Property - Full Release of Tract 1), US Paper Funds LLC, executed as
+      of June 15, 2026
+    recorded: '2026-08-13'
+    date_basis: 'Recorder stamp, page 1: "202600005707 08/13/2026 1:50PM Filed for Record in ROSS County, OH Anthony Maughmer,
+      Rec Rec Fees: $115.00 PTRL OR Vol 593 Pgs 5131 - 5138 ERECORDING"'
+    official_record: OR Vol. 593, pages 5131-5138
+    pages: 8
+    index_row: PARTIAL RELEASE OF MORTGAGE · recorded 08/13/2026 · US PAPER MILL LLC (R) · US PAPER FUNDS LLC (E) · Book
+      593 Page 5131 · legal "43.698A +"
+    served_as: 202600005707.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202600005707
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: 8c13f8eb9669cfb7b1448adf3a256d1e4d1b68f30fcddc61b6121468a8f98964
+    bytes: 267988
+    fetched_at: '2026-12-29T07:17:22Z'
+  - instrument_no: '202600005708'
+    filename: 202600005708.pdf
+    canonical: 2026-08-13-reciprocal-easement-and-operating-agreement-us-power-and-cattle-us-paper-mill-202600005708.pdf
+    title: Reciprocal Easement and Operating Agreement, US Power and Cattle Company LLC (Power Site Owner) and US Paper
+      Mill LLC (Remainder Owner), dated as of July 23, 2026
+    recorded: '2026-08-13'
+    date_basis: 'Recorder stamp, page 1: "202600005708 08/13/2026 1:50PM Filed for Record in ROSS County, OH Anthony Maughmer,
+      Rec Rec Fees: $255.00 EASE OR Vol 593 Pgs 5139 - 5167 ERECORDING"'
+    official_record: OR Vol. 593, pages 5139-5167
+    pages: 29
+    index_row: EASEMENT · recorded 08/13/2026 · US PAPER MILL LLC and US POWER AND CATTLE COMPANY LLC on both sides · Book
+      593 Page 5139 · legal "EASEMENT 6.721A +"
+    served_as: 202600005708.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202600005708
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: eef23b41825a28bebbeec7be0d5b29e7f46d2f62fb32532f9468fe43f810d906
+    bytes: 1623401
+    fetched_at: '2026-12-29T07:17:48Z'
+  - instrument_no: '202500007050'
+    filename: 202500007050.pdf
+    canonical: 2025-10-21-open-end-mortgage-us-paper-mill-to-us-paper-funds-202500007050.pdf
+    title: Open-End Mortgage, Assignment of Leases and Rents, Fixture Filing, and Security Agreement (Securing Future
+      Advances), US Paper Mill LLC to US Paper Funds LLC, made as of October 7, 2025
+    recorded: '2025-10-21'
+    date_basis: 'Recorder stamp, page 1: "202500007050 10/21/2025 1:45PM Filed for Record in ROSS County, OH Anthony Maughmer,
+      Rec Rec Fees: $391.00 OE M OR Vol 586 Pgs 5550 - 5595 ERECORDING"'
+    official_record: OR Vol. 586, pages 5550-5595
+    pages: 46
+    index_row: OPEN END MORTGAGE · recorded 10/21/2025 · US PAPER MILL LLC (R) · US PAPER FUNDS LLC (E) · Book 586 Page
+      5550 · legal begins "SCIOTO TOWNSHIP 110.062" (cut off on screen)
+    served_as: 202500007050.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202500007050
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: a0d464205f0e9541837148683cb56f3aee15da86af183a16c58109c4625090a2
+    bytes: 3017839
+    fetched_at: '2026-12-29T08:08:03Z'
+  - instrument_no: '202600005158'
+    filename: 202600005158.pdf
+    canonical: 2026-07-24-modification-of-open-end-mortgage-us-paper-mill-us-paper-funds-202600005158.pdf
+    title: Modification of Open-End Mortgage, Assignment of Leases and Rents, Fixture Filing, and Security Agreement
+      (Ohio) (Securing Future Advances), US Paper Mill LLC and US Paper Funds LLC, made as of June 15, 2026
+    recorded: '2026-07-24'
+    date_basis: 'Recorder stamp, page 1: "202600005158 07/24/2026 10:59AM Filed for Record in ROSS County, OH Anthony Maughmer,
+      Rec Rec Fees: $271.00 MDAG OR Vol 593 Pgs 1729 - 1756 ERECORDING"'
+    official_record: OR Vol. 593, pages 1729-1756
+    pages: 28
+    index_row: MODIFICATION AGREEMENT IN MORTGAGE INDEX · recorded 07/24/2026 · US PAPER MILL LLC (R) · US PAPER FUNDS
+      LLC (E) · Book 593 Page 1729
+    served_as: 202600005158.pdf (download/downloadImages.do, pdfformat=true, printopt=printall, redacted=true)
+    pdf_title: Document 202600005158
+    pdf_producer: County Fusion for Ross County / Neumo Records Management using BFO PDF
+    content_type: application/pdf
+    content_verified: image
+    text_layer: none
+    sha256: 28a42d9fd3a23b41c0783f1d672d4be4dc6ed5d0b8e0b394ead54d1f12a40a2a
+    bytes: 1439883
+    fetched_at: '2026-12-29T08:08:44Z'
