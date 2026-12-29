@@ -202,7 +202,7 @@ tower_monthly_604:
     these figures on the first of the month. Do not shift dates, equate internal
     operational calculations with DMR statistics or replace either source.
     The first TSS digit for September 2019 is unclear on the scan. Retain a
-    question mark. January 2019 and July 2020 lack a corresponding printed figure.
+    question mark. January 2019 lacks a corresponding printed figure. Page 33 includes July 1, 2020.
   rows:
     - [22, '2019-02-01', 7.2, 2.7, 7.21, 2.5, [45109, 45325]]
     - [23, '2019-03-01', 6.9, 4.0, 7.18, 4.4, [45113, 45329]]

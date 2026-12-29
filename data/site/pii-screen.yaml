@@ -16584,6 +16584,12 @@ documents:
     - page: 56
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 00f2eb064d61296505bc8e9408f2b8c7a978d4dfd62a1dd52ee2bc2a0983df32
   oepa/lima/edoc-1305674.pdf:
     sha256: 9267cdddfad766198c11363724016e8b6999606820fd93baf4b2f43829987be9
     result: clean
@@ -16892,6 +16898,12 @@ documents:
     - page: 677
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 4d3a61cbbabb6a98ba3a25a75a27e00d08c092c7e81e7dd27f1cd7de69553fae
   oepa/lima/edoc-2152078.pdf:
     sha256: 2e62cc51b37159fc87663745767d09d61cfdf18c5a42e8f34f387c786ade1146
     result: clean
@@ -16919,6 +16931,12 @@ documents:
     - page: 123
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found an engineering drawing.
+      review_id: cfa87b043a5ea26de66b3afbea6dc101217f1261edb23578d673b90090e6f510
   oepa/lima/edoc-2152521.pdf:
     sha256: af38293e686269fa1b9451a197442e89ca8bcb6af34a474d1ae88751e5f35017
     result: unreadable
@@ -16942,6 +16960,12 @@ documents:
     - 129
     - 146
     - 163
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 5f5f7855da6ba303378e82d62963ba6e9aa3d9722f35d6022b33724d22abfcfa
   oepa/lima/edoc-2160068.pdf:
     sha256: 8375165e32bb18f23af6103aa81849cb184f917f97afcf4dae15d4ffaf7c83ec
     result: clean
@@ -16958,6 +16982,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 37
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 96435621353dd4096ed213b633b502939e99708ab4ab006df37a8e3d3fad90f0
   oepa/lima/edoc-2223050.pdf:
     sha256: acc861515597a9ed284add6a5f2a67a80d3348914f31dce771a1e3805306adea
     result: clean
@@ -16981,6 +17011,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 30213b2c7b087bf082b13ec1295810762bac83cadb27f55b32a3007a2687e6ba
   oepa/lima/edoc-2335915.pdf:
     sha256: 594e6c6828f61962f885e88dcfd72f34c50d1b29f0884ad182e37745becdd137
     result: clean
@@ -17078,6 +17114,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 1d9e3705df3f265c92e05210f722f30eed9e20d3ade4e3ded88955d68b9b19db
   oepa/lima/edoc-2710530.pdf:
     sha256: 5bffb4fac044c677a5498629dc88f927de5e3d3c70df7e9ffbfb18e6d227862f
     result: baseline
@@ -17130,6 +17172,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 8265ec12300b9d1a514f9c3e0d3311d5b45fe7e5c251bb6ef12f06c66b784842
   oepa/lima/edoc-2722344.pdf:
     sha256: ad0ae65a3d2db0ff846f9d35ee8fc4283125792e9b2c307e5a53e57398905664
     result: clean
@@ -17186,6 +17234,12 @@ documents:
     - 6
     - 8
     - 9
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found only blank or sparse table cells.
+      review_id: c360d4ec43af9dd202f62516001d73af38bf3c46e79595abe458aebe509890ae
   oepa/lima/edoc-2809633.pdf:
     sha256: 316ef042c5b525aaa5612b6395bef0188e32b764ef30eaa0df3611bfff4f9e39
     result: clean
@@ -17711,6 +17765,12 @@ documents:
     - 66
     - 69
     - 72
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 41c7ff6b5dadecb42d7c3cc1c84e01cc181dfdae54dfe0b1aeddc3ddfddf9206
   oepa/lima/edoc-3170400.pdf:
     sha256: 1cee1bd396cd48aa825f7844523bb1f008fac005099217ed737bb24edda5ecb8
     result: baseline
@@ -17873,6 +17933,12 @@ documents:
     - 3
     - 5
     - 6
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found only blank or sparse table cells.
+      review_id: a0daccd803c8a814298d6f967044a96c825cddece31bcca59a2d4662b1bf580c
   oepa/lima/edoc-3860618.pdf:
     sha256: 4f86bcad04e4e612252e63ecaa6ce6e470b316ae51e6c134690160033df8cde1
     result: unreadable
@@ -17886,6 +17952,12 @@ documents:
     - 6
     - 9
     - 12
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found only blank or sparse table cells.
+      review_id: 1c88cf49ab40e52e833882334611a14bf3c161a67d177fbdf2c35daf7fe0ca9e
   oepa/lima/edoc-3860619.pdf:
     sha256: c78a9da78657e7d68f0a28229f672ab41abbec5af5221b238618cfe290db208f
     result: unreadable
@@ -17897,6 +17969,12 @@ documents:
     - 3
     - 5
     - 6
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found only blank or sparse table cells.
+      review_id: ed54bf3e07e84009a183d3c62103c85936fd53b2a85e6667330ba12de5375e3d
   oepa/lima/edoc-3860620.pdf:
     sha256: 785e831a1d13c07cdf67950664a12030e0ea347b192925594f3f862967afaf48
     result: clean
@@ -17966,6 +18044,12 @@ documents:
     - page: 384
       kind: personal-phone
       count: 2
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Appendix dividers reviewed visually. Page 199 identifies an incident reference.
+      review_id: de3e22898b15b2915a96e89b847e2351adb17afb7b2fe610c7ecefa9cb8ae32c
   oepa/lima/edoc-3874913.pdf:
     sha256: e4f9674231fcac30b77ad80eafc6fe197c0900ff8f156b4613d0f5e74bc2c3bf
     result: pii
@@ -18003,6 +18087,12 @@ documents:
     - page: 58
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found plotted engineering data.
+      review_id: d6bd4f975ebe9585ce6e461717a3361a50493f6a31f7471b3c4739d4c1b49c26
   oepa/lima/edoc-3879476.pdf:
     sha256: 2b11863a50e3146c658d81605f32830810960a3af74b7d1b65cebf58cee498e9
     result: clean
@@ -18221,6 +18311,12 @@ documents:
     - page: 947
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: f443e8cf6e76841d50ad7ac831c321386d9f6a668fec8c7e142f716809a85421
   oepa/lima/edoc-3884587.pdf:
     sha256: 3e554f902c3a305da730bdc21bf318e14972d35157c59e5a82118491d9eb4ba8
     result: pii
@@ -18347,6 +18443,12 @@ documents:
     - page: 571
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 3bc28a49ded5da0aaab73f0f755090d21b8b7f89dfb40bdfaa7065634530b2d0
   oepa/lima/edoc-3889227.pdf:
     sha256: 49cae6b0b3207fe6e3e59194e8cd7f22fd9bd0eddd4e2a9f479593f1916c6d1d
     result: clean
@@ -18389,6 +18491,12 @@ documents:
     unread_pages:
     - 19
     - 24
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: f1d62c178d988992d402dc3afb73da33fca2bf186f86fb8345489d6584348bf5
   oepa/lima/edoc-3911111.pdf:
     sha256: 01f37d5480f139a77cfa7091a9d98a73e641d5febc60d32d357bb6749f662a3b
     result: unreadable
@@ -18398,6 +18506,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 94
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 89d66ba9d9b498dd3d771d00ea55ba08f4f94af6f7362715fdefd515f672606d
   oepa/lima/edoc-3911143.pdf:
     sha256: 7543cbc4c6744e88e7c5f6d72b701ecfe56732e062c725a064a65885938cefc4
     result: pii
@@ -18480,6 +18594,12 @@ documents:
     - page: 359
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found blank pages and appendix dividers.
+      review_id: 675e2a36339391f417e608229aee6a48495b26868085809235e949736e9e1415
   oepa/lima/edoc-3927923.pdf:
     sha256: 3bcd2cb5bca0915d14c9d7c116d97f7ff164c5c2d4193f3f8019491fcb13a628
     result: clean
@@ -18644,6 +18764,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 915f50aea453303ba3333058e5039f41c93be3996d746bb2f757adc841b45571
   oepa/lima/edoc-4105324.pdf:
     sha256: fef9b0afb0b24174a6bec42f1365afc163671d24f28f801074636fe9fa97ad0a
     result: unreadable
@@ -18653,6 +18779,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 1ac170913089933e14ab8564f60ba828b26e1f8e67c737c4b024c6cbfe1ad34b
   oepa/lima/edoc-4105327.pdf:
     sha256: 49e538890d6d6309fcf745488b636450d45916c58bf56a229c13818aa53cdfe6
     result: unreadable
@@ -18662,6 +18794,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: b860836a2231d8381a92a3dbdef44247db5670c4a3401028244d3c7770b2bba8
   oepa/lima/edoc-4105329.pdf:
     sha256: d5cde8808db0289c37574e884c9715db177a2594b6abfa3dfb16efa23160e2b9
     result: unreadable
@@ -18671,6 +18809,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 1b1b4861b490c37dd23c7b2b6e09aa898e8095a6139bafad52925a3a28b015dd
   oepa/lima/edoc-4105332.pdf:
     sha256: 265ca6a1fd8251a05c934af02aba00fec5d14539827dcc67b6c57dc0a0119041
     result: clean
@@ -18687,6 +18831,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 7875238cec0cd91e102f0203de9e40f7014e89ca07b0ee6ca1d604ef2f52ef4c
   oepa/lima/edoc-4112362.pdf:
     sha256: 92adc104eff035d88e0e2f04150ebfebb5ad18464322084c253995dec5bc9252
     result: pii
@@ -18698,6 +18848,12 @@ documents:
     - page: 24
       kind: ssn
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Page 24 identifies an EPA form code in the footer.
+      review_id: dc2adc1145a9175fab293795f6906fc086a941d8e256f51afba303c9e2dc1618
   oepa/lima/edoc-4116201.pdf:
     sha256: 25c0f3cd7cf6dd1ec8f30e9693330bf70e77f7db7885544f61ff9fe3c0f98ad3
     result: baseline
@@ -18753,6 +18909,12 @@ documents:
     tool_version: '2'
     unread_pages:
     - 3
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found location maps without sensitive identifiers.
+      review_id: 54d217d76f14874e252267015f79139815317684e8c0afcd63b7f1204093314c
   oepa/lima/edoc-4175534.pdf:
     sha256: 70e2347455ebc3238bdcbd1b36b19533fe2393d3c4a9a109cbf258d327ed9d2d
     result: clean
@@ -18787,6 +18949,12 @@ documents:
     - page: 3
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 9e838d88c20e5527fce6c027607cc76ddf66c1b2543910f95bedf4f3d9285993
   oepa/lima/edoc-4189573.pdf:
     sha256: a1f8fd9de5cceee83b071dfb63f88de0b82802389078b08c1aec55d1782508a3
     result: pii
@@ -18807,6 +18975,12 @@ documents:
     - page: 3
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 4e70d90b338a38259e210f9facbba1e1494ff3e463ff8d49183fca35391ddff3
   oepa/lima/edoc-4189574.pdf:
     sha256: 2abc4b9f118174fb6ff063db27763d2e9fc67e00968bd41f75150e60848a7c90
     result: unreadable
@@ -18817,6 +18991,12 @@ documents:
     unread_pages:
     - 8
     - 42
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 2ef1fd38523c54532fec4778309c9a2aa7d5fa5cf583555f4e6af1ddd098530a
   oepa/lima/edoc-4189575.pdf:
     sha256: 87607271de4d540c456c23bf6246e8ed2833699fbd8e4165a5e16f121ad8d4a6
     result: pii
@@ -18837,6 +19017,12 @@ documents:
     - page: 3
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: f33d624b670c28e01096001b7ba7c431ed89ead098cec84620b150d4ea9d7fc3
   oepa/lima/edoc-4189576.pdf:
     sha256: 629002e16d6a8faee550351a8d25a4f2e120eac19ad793a247afcbf1c450b825
     result: pii
@@ -18857,6 +19043,12 @@ documents:
     - page: 3
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 4152d432e386b669b523c79ad8ab1e629e472e259828289ffc4e824e555ad538
   oepa/lima/edoc-4189577.pdf:
     sha256: 88261018b94a678049c1a45221c0621935660e2a8d2740d636b71c7993fe4ac8
     result: pii
@@ -18880,6 +19072,12 @@ documents:
     - page: 4
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 3d484b4ecbdb5752df5c6cd1a8f71640c4d072645aabb5906ec7b56c998fe34f
   oepa/lima/edoc-4189578.pdf:
     sha256: 9e52d7a679960b21f294d56d9193c1a7180e762bfef1ac46f86fb99e9da585f3
     result: pii
@@ -18903,6 +19101,12 @@ documents:
     - page: 4
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: e19e2b94683f5bce2a0332aac09832f7dd7a2e046f1062dad2fbb0d29bcc4e99
   oepa/lima/edoc-4189579.pdf:
     sha256: ed43a18179b799ac2fff55b7f051940c6c187e6a7781ca83bedeb9ce8c92f257
     result: pii
@@ -18923,6 +19127,12 @@ documents:
     - page: 3
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 65f75289884b5257f51a384a0e10cc3a6ae109bfddb9602d384f6ae8d4880f3c
   oepa/lima/edoc-4189580.pdf:
     sha256: fa52fba3b2e2f91e40a7e07b12856d5c3559bd770c1b0357b3e5b505de243cc7
     result: pii
@@ -18943,6 +19153,12 @@ documents:
     - page: 3
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 915a4287d5f1ead174fb95a88038678208d918cc3612b324d2be0fe3da92fa81
   oepa/lima/edoc-4189581.pdf:
     sha256: eefea6f779c0080d5c9da2ce428d62730478cffaa2933880cd9ff4239c6c4c83
     result: pii
@@ -18972,6 +19188,12 @@ documents:
     - page: 6
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: f9c572d0a100738ed350931754ed3e0ff7a33bbaec7cff61acfdc58be2638e45
   oepa/lima/edoc-4189583.pdf:
     sha256: 0aa277d7fcff5614b13104d3e3b042f34fe0f180aa5acbb0d6aa8ed46c1a9875
     result: pii
@@ -18992,6 +19214,12 @@ documents:
     - page: 3
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: a6f7aadb03b30bb53bebd73825f524d99dbf453c9d26cc3fdd5f7e11dcb22188
   oepa/lima/edoc-4189584.pdf:
     sha256: e070d42039fa09f13ce6350c59e3325a96bc2a3558fb4bcb83d0506f31b2450c
     result: pii
@@ -19015,6 +19243,12 @@ documents:
     - page: 4
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: d641dd0b8c65c3ac91e0f1d7a3eb94f7e8750dc34c7543c52485ee12ecfd6b62
   oepa/lima/edoc-4189585.pdf:
     sha256: 98c91998a557c65fa0969cb14d3200a00b565355122e14b66eb7b5514f74ae3f
     result: pii
@@ -19038,6 +19272,12 @@ documents:
     - page: 4
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 95b3db45141692ddecf03338292eb9c59e76798a5b04489693f4940756daf9f7
   oepa/lima/edoc-4189591.pdf:
     sha256: f3b4a65e10cd7ea6ea4b1c042714e48de09e4735ec726b13b9c7e3d63b00ba99
     result: pii
@@ -19061,6 +19301,12 @@ documents:
     - page: 4
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 40f24bc44e9a1326e3bebf81fe4e6c09951844106b5c04ba6cba35e3290a9328
   oepa/lima/edoc-4189593.pdf:
     sha256: 14bed7cec66aa7fe24625158f3c446ff02a248c2e44f9591828b190db25f40e9
     result: pii
@@ -19084,6 +19330,12 @@ documents:
     - page: 4
       kind: residential-roster
       count: 1
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: d817ca2080bb4d07d026fa0a04278886b72fdae11aa1891410e8fb99ed897d11
   oepa/lima/edoc-4192699.pdf:
     sha256: cffc11900a525344e586e8171d7ba77436dc988dd526580977c9aed092727487
     result: baseline
@@ -19110,6 +19362,12 @@ documents:
     unread_pages:
     - 11
     - 67
+    override:
+      result: publish
+      by: Codex
+      date: '2026-12-29'
+      basis: Visual review found appendix dividers or sparse title pages.
+      review_id: 2c0d15f417dcba3416a3dadd657b727b7ac6be0e1d8064c9818492af188a0d15
   oepa/lima/edoc-4277021.pdf:
     sha256: 59cc8d5b611105f274e2b4fa2c05e9d09e98ef0ebf10b6dc760257f89726f20a
     result: clean

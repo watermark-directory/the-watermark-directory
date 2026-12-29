@@ -64,6 +64,10 @@ _LEGACY_SUFFIXES = frozenset({".doc", ".dot", ".xls", ".rtf"})
 _SSN_RE = re.compile(r"(?<![\d-])(\d{3})-(\d{2})-(\d{4})(?![\d-])")
 # A form/document number that happens to fit the SSN shape: "EPA 4104 (720-05-3910)", "Form …".
 _SSN_FORM_CONTEXT_RE = re.compile(r"(form|epa|permit|case|docket)[^\n]{0,14}$", re.I)
+# A wrapped EPA form code or an incident reference with its literal I prefix.
+_SSN_REFERENCE_RE = re.compile(
+    r"\b(?:EPA[ \t]+[0-9]{4}[ \t]*\r?\n[ \t]*\(|Incident[ \t]*#[ \t]*I)\Z", re.I
+)
 _SSN_LABEL_RE = re.compile(r"\b(ssn|social\s+security|ss\s?#|soc\.?\s*sec)\b", re.I)
 
 
@@ -195,7 +199,9 @@ def _ssn_hits(text: str) -> int:
         if area == 0 or area == 666 or area >= 900 or m.group(2) == "00" or m.group(3) == "0000":
             continue
         before = text[max(0, m.start() - 40) : m.start()]
-        if _SSN_FORM_CONTEXT_RE.search(before) and not _SSN_LABEL_RE.search(before):
+        if (
+            _SSN_FORM_CONTEXT_RE.search(before) or _SSN_REFERENCE_RE.search(before)
+        ) and not _SSN_LABEL_RE.search(before):
             continue
         hits += 1
     return hits + sum(
