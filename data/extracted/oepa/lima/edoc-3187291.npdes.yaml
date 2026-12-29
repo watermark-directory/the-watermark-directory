@@ -22,14 +22,14 @@ source_text_excerpt: "Pa~e 1 \n2PE00000*MD \nApplication No. OH0026069 \nIssue D
 permit:
   confidence: high
   warnings:
-  - Permit action not explicitly stated (renewal/new/modification); inferred as 'new'
-    from document context.
+  - Ohio EPA identifies MD as a renewal on the invoice in edoc-3485470.pdf p. 337.
+    See 2PE00000.historical.yaml for that source and the later minor modification.
   - No public notice number or comment period end date present in the provided pages.
   - OCR layer had multiple errors; all key fields verified against page image.
   - Stream network downstream of Ottawa River not stated in this document.
   facility_name: City of Lima WWTP
   permit_no: 2PE00000*MD
-  permit_action: new
+  permit_action: renewal
   applicant: City of Lima
   application_no: OH0026069
   public_notice_no: null
@@ -45,8 +45,6 @@ permit:
   - 2PE00000603
   - 2PE00000604
   note: 'Issue Date: 2012-12-12. Effective Date: 2013-01-01. Expiration Date: 2015-02-28.
-    No public notice number or comment period end date found in document. Permit action
-    recorded as ''new'' as no explicit renewal/modification language is present on
-    the cover page; this is a final permit issuance. Outfall 2PE00000001 is the final
-    effluent outfall; 2PE00000602 and 2PE00000603 are bypass internal monitoring stations;
-    2PE00000604 is an internal monitoring station with tertiary treatment limits.'
+    The renewal invoice in edoc-3485470.pdf p. 337 resolves the action type. The draft
+    notice in edoc-3879476.pdf p. 77 precedes this final issuance. Station 001 is the
+    final effluent outfall and 602, 603 and 604 are internal monitoring stations.'

@@ -142,18 +142,18 @@ describe("check-routes guard 9 — every built route is reachable", () => {
 describe("check-routes guard 8 — the deploy budget", () => {
   it("fails over the file-count budget before Cloudflare does", () => {
     const pages: Record<string, string> = { ...REACHABLE };
-    for (let i = 0; i < 6_201; i++) pages[`p${i}`] = '<a href="/">home</a>';
+    for (let i = 0; i < 6_401; i++) pages[`p${i}`] = '<a href="/">home</a>';
     const out = runGuard(pages);
-    expect(out).toContain("over the 6,200-file budget");
+    expect(out).toContain("over the 6,400-file budget");
     expect(out).toContain("20,000");
   });
 
   it("fails over the total-artifact budget", () => {
-    // 22 × 24 MiB = 528 MB, and not one file over the per-file limit — so this can only be the
+    // 23 × 24 MiB = 552 MiB, and not one file over the per-file limit — so this can only be the
     // total tripping, not the per-file check standing in for it.
-    const sparse = Array.from({ length: 22 }, (_, i) => ({ name: `big${i}.bin`, bytes: 24 * 1024 * 1024 }));
+    const sparse = Array.from({ length: 23 }, (_, i) => ({ name: `big${i}.bin`, bytes: 24 * 1024 * 1024 }));
     const out = runGuard(REACHABLE, sparse);
-    expect(out).toContain("over the 510 MB artifact budget");
+    expect(out).toContain("over the 535 MB artifact budget");
     expect(out).not.toContain("per-file limit");
   });
 

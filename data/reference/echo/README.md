@@ -890,6 +890,16 @@ Regenerate: `watermark npdes --basin hocking`
 | `reference/echo/hocking-wwtp.huc-counts.yaml` | application/x-yaml | no |
 | `reference/echo/hocking-wwtp.potw.yaml` | application/x-yaml | no |
 
+### `echo-lima-dmr` — Lima WWTP discharge monitoring rows from EPA ECHO
+
+Source: EPA ECHO eff_rest_services.get_effluent_chart · License: U.S. Government work (public domain) · Access: throttled · Site scope: site:lima · Refresh: static
+
+Regenerate: `watermark dmr-rows OH0026069 --start 2007-01-01 --end 2026-11-30 --out data/reference/echo/lima/OH0026069.csv`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/lima/OH0026069.csv` | text/csv | no |
+
 ### `echo-little-miami-wwtp` — Little Miami-basin NPDES discharger inventory (EPA ECHO)
 
 Source: EPA ECHO — cwa_rest_services (CWA v2017-10-13) · License: U.S. Government work (public domain) · Access: throttled · Site scope: basin:little-miami · Refresh: quarterly (ttl 180d), last 2026-12-11

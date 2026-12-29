@@ -1,0 +1,38 @@
+# Lima WWTP — September 28, 2026 foaming incident at outfall 001
+producer: {model: gpt-6, run_on: '2026-12-29'}
+site: lima
+meta:
+  method: Visual read of rendered PDF pages, numbered from one.
+  sources:
+  - docid: '4277021'
+    file: data/documents/oepa/lima/edoc-4277021.pdf
+    sha256: 59cc8d5b611105f274e2b4fa2c05e9d09e98ef0ebf10b6dc760257f89726f20a
+    pages:
+    - 1
+    - 3
+    - 5
+permit_no: 2PE00000
+outfall: '001'
+receiving_water: Ottawa River
+observed_date: '2026-09-28'
+approximate_observation_time: '05:30'
+forwarded_date: '2026-09-29'
+observations: >-
+  [verified] The supervisor reported foam throughout the plant, including aeration
+  basins and outfall 001 (p. 1). The attached event report describes passage into
+  the river (p. 3). Page 5 shows the final effluent channel and the river outfall.
+reporting: >-
+  [verified] The September 28 email states a formal noncompliance report was
+  submitted via STREAMS under the 24-hour reporting obligation (p. 1).
+  [open] No separate filing receipt or agency determination is established here.
+investigation:
+  pages: [1, 3]
+  mumaugh_road_wet_well_check: '08:00'
+  foam_at_check: false
+  surfactant_samples_taken: false
+  total_cost_as_printed: N/A
+  source: null
+  note: >-
+    [open] The City notified Procter & Gamble and requested an investigation.
+    The City explicitly left the source unresolved. The cost heading does
+    not establish liability or an assessed charge.

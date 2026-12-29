@@ -1,0 +1,55 @@
+id: oepa-lima-compliance
+title: Lima WWTP compliance, pretreatment, seasonal phosphorus and City stormwater screening
+scope: extracted
+status: reviewed
+producer:
+  kind: extracted
+  source: Ohio EPA eDocument portal, Allen County NPDES filings retrieved August and December 2026
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:lima
+storage:
+- relpath: extracted/oepa/lima/2PE00000.engineering.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/2PE00000.worksheets.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/2PE00000.reconciliation.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/2PE00000.historical.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/2PE00000.historical-biomonitoring.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/2PE00000.backfill.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/2PE00000.compliance-filings.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/edoc-4252326.biomonitoring.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/edoc-4277021.foaming.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/2GP00024.seasonal-phosphorus.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/lima/edoc-4300897.ms4-screening.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags: [oepa, npdes, wastewater, phosphorus, stormwater, lima]
+notes: >-
+  The 15 compliance filings and the register of 153 remaining portal records cover all 168 earlier deferrals.
+  Engineering tables and laboratory replicates accompany the permit and ECHO crosswalk.
+  Historical packages add MD and ND permit schedules, the signed MD modification, consent decree
+  reports and station 604 biomonitoring results with duplicate tests linked. The register includes industrial limits, overflow reports and selected noncompliance results. The municipal plant permit (2PE00000),
+  its Maumee phosphorus coverage (2GP00024) and the municipal storm sewer permit
+  (2GQ00021) have separate obligations. See data/research/oepa-portal-2pe00000-2026-12-29/.

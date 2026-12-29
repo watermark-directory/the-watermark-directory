@@ -127,6 +127,10 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * `network/portsmouth/doc/` and a forwarding stub under `record/records/`: 58 files, so 5,950
  * without them. The size line is unchanged. A corpus, not chrome.
  *
+ * **Raised to 6,400 files / 535 MB for Lima (#2567)**. The offline build measures
+ * 6,236 files / 521 MB after adding 171 Ohio EPA documents and 7,807 passage rows.
+ * The 171 new network/lima/doc pages alone total 15.19 MiB in the local build.
+ *
  * Raising these numbers is a legitimate edit — that is what a budget is for. Raising them without
  * saying what got bigger is not, which is why the guard prints the measurement either way.
  *
@@ -137,8 +141,8 @@ const TRAILLESS_ROUTES = new Set(["", "pre-launch"]);
  * (it comes from the `sites.ts` registry, not the bundle list), which is what the file count is
  * mostly made of — so the count is a faithful guard and the byte total is a close approximation.
  */
-const FILE_BUDGET = 6_200;
-const SIZE_BUDGET = 510 * 1024 * 1024;
+const FILE_BUDGET = 6_400;
+const SIZE_BUDGET = 535 * 1024 * 1024;
 /** Cloudflare's own per-file hard limit — not a budget, an upload failure. */
 const PAGES_MAX_FILE_BYTES = 25 * 1024 * 1024;
 /** Cloudflare's own per-deployment file cap, quoted so the headroom below is checkable. */

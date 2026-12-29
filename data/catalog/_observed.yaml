@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T10:03:33.016472+00:00'
+reconciled_at: '2026-12-29T16:19:43.467380+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1583,6 +1583,17 @@ entries:
     stale: false
     standing: current
     site_scope: basin:hocking
+  echo-lima-dmr:
+    exists: true
+    sha256: 229247be38469f74b65fd6745dc40e4889a7c260ee4667101b07a109a73ee778
+    size_bytes: 9946814
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:lima
   echo-little-miami-wwtp:
     exists: true
     sha256: 5d8672af4a5b8927363440204a4c6d2f31f4f5b532f41c55ce1c105a0c2c5dac
@@ -4765,8 +4776,8 @@ entries:
     site_scope: site:mansfield
   maumee-tmdl-lima-loop:
     exists: true
-    sha256: 5fe9d8643e2720b9f49ccac66ee0bfdbc34aab11bcc511c5b7da92c5ab1ba312
-    size_bytes: 113524
+    sha256: aa0e8e181a8e03ac3235bbeb42469e6eaf9c794e9ebadc70c820e6c842ba61ac
+    size_bytes: 113729
     lfs_materialized: true
     file_count: 5
     missing: []
@@ -4885,10 +4896,10 @@ entries:
     site_scope: state:OH
   oepa:
     exists: true
-    sha256: 4665e2792dbb06b8eb0d2e0cd69ec59a4a130a57f56d64fc99fb61a50a98e1c9
-    size_bytes: 24094
+    sha256: fd93e5862d35ea3a32737941927f6f32579f94f95eab4ee9d3b43dc4c60d0289
+    size_bytes: 31065
     lfs_materialized: true
-    file_count: 11
+    file_count: 12
     missing: []
     asof: null
     stale: false
@@ -4982,12 +4993,23 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:lima
+  oepa-lima-compliance:
+    exists: true
+    sha256: 610e2ef72cdcd873b79dd013a3c6df4e71260e8878a0a38d8493c75c315df3e6
+    size_bytes: 228425
+    lfs_materialized: true
+    file_count: 11
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:lima
   oepa-lima-enforcement:
     exists: true
-    sha256: 3bb7553ddcbc5b4984afe5f8eca697ae8942f3149ffb30871c011290523a59ed
-    size_bytes: 471327
+    sha256: 21a5f55a72525b83e27d0ede8821a5f0417d7cf818979d7ed65d744bf3e2c780
+    size_bytes: 480310
     lfs_materialized: true
-    file_count: 91
+    file_count: 92
     missing: []
     asof: null
     stale: false

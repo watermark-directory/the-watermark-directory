@@ -16,6 +16,9 @@ def _kinds(text: str) -> set[str]:
 @pytest.mark.parametrize(
     ("text", "kind"),
     [
+        ("Incident# 123-45-6789", "ssn"),
+        ("Incident# I123-45-6789\nSSN: 123-45-6789", "ssn"),
+        ("SSN: EPA 1234\n(123-45-6789)", "ssn"),
         ("Applicant SSN: 123-45-6789", "ssn"),
         ("Name: J. Doe  DOB: 04/12/1961", "dob"),
         ("Date of Birth March 3, 1970", "dob"),
@@ -40,6 +43,8 @@ def test_each_detector_fires(text: str, kind: str) -> None:
     "text",
     [
         "EPA Form 4104 (720-05-3910)",  # a form number in the SSN shape
+        "EPA 1234 \n(123-45-6789)",
+        "Incident# I123-45-6789",
         "Permit No. 123-45-6789",
         "Questions? email jane.smith@epa.ohio.gov or call 614-555-0100",  # institutional
         "Lima City Council met; Mayor Sharetta Smith presided.",  # names are not PII here

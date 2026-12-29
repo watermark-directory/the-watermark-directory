@@ -42,6 +42,9 @@ storage:
 - relpath: extracted/oepa/2DP00130.npdes.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/oepa/2PE00000.effluent-limits.yaml
+  media_type: application/x-yaml
+  lfs: false
 - relpath: extracted/oepa/2PE00000.npdes.yaml
   media_type: application/x-yaml
   lfs: false
@@ -56,7 +59,9 @@ tags:
 - receiving-wwtp
 - indirect-discharge
 - data-center
-notes: One file per source PDF — issued permit, fact sheet, and draft public notice across the three receiving
+notes: The 2PE00000.effluent-limits.yaml companion transcribes all 34 rows of the final outfall
+  table and the station notes (printed pages 2–4) from the issued OD permit. The other files
+  cover the issued permit, fact sheet, and draft public notice across the three receiving
   WWTP permits; figures read from the document image/text, never inferred. `2PE00000` is the City of Lima
   WWTP renewal permit (a text-layer read of a digital PDF) — the municipal receiving plant, outfall
   2PE00000001 to the Ottawa River at RM 37.6, 18.5 MGD average design flow; its reported effluent record is

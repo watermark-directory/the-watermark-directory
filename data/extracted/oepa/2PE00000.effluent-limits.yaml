@@ -1,0 +1,212 @@
+# City of Lima WWTP — final outfall 001, Part I.A.1 of the issued OD permit
+source_path: data/documents/oepa/2PE00000.pdf
+sha256: b140e19c5e26d40af055656d02832451621d2cabef1ef6d67fe9c5bd34183c88
+producer: {model: gpt-6, run_on: '2026-12-29'}
+read_method: Visual transcription of printed pages 2–4 rendered with Poppler at 1050 px wide.
+permit_no: 2PE00000*OD
+outfall: '2PE00000001'
+scope: >-
+  Table as issued. Omitted limit fields represent printed dashes. Part II conditions
+  and subsequent modifications are outside this transcription. Page numbers are one-based.
+modification_record: data/extracted/oepa/lima/edoc-2479810.modification.yaml
+notes_page: 4
+loading_design_flow_mgd: 18.5
+part_ii_items:
+  free_cyanide: [U]
+  orthophosphate: [V]
+  bis_2_ethylhexyl_phthalate: [W]
+  mercury: [Y, Z, AA]
+  selenium: [AB]
+  biomonitoring: [AC]
+  peak_flow_rate: [AE]
+rows:
+  - code: '00010'
+    parameter: Water temperature
+    page: 2
+    unit: 'C'
+    monitoring: {frequency: 1/Day, sample: Maximum Indicating Thermometer, months: All}
+  - code: '00045'
+    parameter: Total precipitation
+    page: 2
+    unit: 'Inches'
+    monitoring: {frequency: 1/Day, sample: 24hr Total, months: All}
+  - code: '00300'
+    parameter: Dissolved oxygen
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 1/Day, sample: Continuous, months: All}
+    limits: {min: 5.0}
+  - code: '00530'
+    parameter: Total suspended solids
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 3/Week, sample: 24hr Composite, months: All}
+    limits: {weekly: 20, monthly: 14}
+    loading_kg_day: {weekly: 1402, monthly: 982}
+  - code: '00552'
+    parameter: Oil and grease, hexane extraction method
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 1/Week, sample: Grab, months: All}
+    limits: {max: 10}
+  - code: '00610'
+    parameter: Ammonia nitrogen
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 5/Week, sample: 24hr Composite, months: Summer}
+    limits: {weekly: 2.4, monthly: 1.6}
+    loading_kg_day: {weekly: 168, monthly: 112}
+  - code: '00610'
+    parameter: Ammonia nitrogen
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 5/Week, sample: 24hr Composite, months: Winter}
+    limits: {weekly: 2.6, monthly: 1.7}
+    loading_kg_day: {weekly: 182, monthly: 119}
+  - code: '00625'
+    parameter: Total Kjeldahl nitrogen
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 1/2 Weeks, sample: 24hr Composite, months: All}
+  - code: '00630'
+    parameter: Total nitrite plus nitrate
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 1/2 Weeks, sample: 24hr Composite, months: All}
+  - code: '00665'
+    parameter: Total phosphorus (P)
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 2/Week, sample: 24hr Composite, months: All}
+    limits: {weekly: 1.5, monthly: 1.0}
+    loading_kg_day: {weekly: 105, monthly: 70}
+  - code: '00671'
+    parameter: Dissolved orthophosphate (as P)
+    page: 2
+    unit: 'mg/l'
+    monitoring: {frequency: 1/Month, sample: Grab, months: All}
+  - code: '01074'
+    parameter: Total recoverable nickel
+    page: 2
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '01094'
+    parameter: Total recoverable zinc
+    page: 2
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '01113'
+    parameter: Total recoverable cadmium
+    page: 2
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '01114'
+    parameter: Total recoverable lead
+    page: 3
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '01118'
+    parameter: Total recoverable chromium
+    page: 3
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '01119'
+    parameter: Total recoverable copper
+    page: 3
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '01147'
+    parameter: Total selenium (Se)
+    page: 3
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '01220'
+    parameter: Dissolved hexavalent chromium
+    page: 3
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: Grab, months: All}
+  - code: '31648'
+    parameter: E. coli
+    page: 3
+    unit: '#/100ml'
+    monitoring: {frequency: 1/Day, sample: Grab, months: Summer}
+    limits: {weekly: 284, monthly: 126}
+  - code: '39100'
+    parameter: Bis(2-ethylhexyl) phthalate
+    page: 3
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: Composite, months: All}
+  - code: '50047'
+    parameter: Peak flow rate
+    page: 3
+    unit: 'MGD'
+    monitoring: {frequency: When Disch., sample: 24hr Total, months: All}
+  - code: '50050'
+    parameter: Flow rate
+    page: 3
+    unit: 'MGD'
+    monitoring: {frequency: 1/Day, sample: 24hr Total, months: All}
+  - code: '50060'
+    parameter: Total residual chlorine
+    page: 3
+    unit: 'mg/l'
+    monitoring: {frequency: 1/Day, sample: Multiple Grab, months: Summer}
+    limits: {max: 0.019}
+  - code: '50092'
+    parameter: Total mercury (low level)
+    page: 3
+    unit: 'ng/l'
+    monitoring: {frequency: 1/Month, sample: Grab, months: All}
+    limits: {max: 1700, monthly: 3.5}
+    loading_kg_day: {daily: 0.12, monthly: 0.00025}
+  - code: '51173'
+    parameter: Free cyanide (low level)
+    page: 3
+    unit: 'ug/l'
+    monitoring: {frequency: 1/Month, sample: Grab, months: All}
+  - code: '61425'
+    parameter: Acute toxicity, Ceriodaphnia dubia
+    page: 3
+    unit: 'TUa'
+    monitoring: {frequency: 1/Quarter, sample: 24hr Composite, months: Quarterly}
+    limits: {max: 1.0}
+  - code: '61426'
+    parameter: Chronic toxicity, Ceriodaphnia dubia
+    page: 3
+    unit: 'TUc'
+    monitoring: {frequency: 1/Quarter, sample: 24hr Composite, months: Quarterly}
+    limits: {monthly: 1.0}
+  - code: '61427'
+    parameter: Acute toxicity, Pimephales promelas
+    page: 3
+    unit: 'TUa'
+    monitoring: {frequency: 1/Year, sample: 24hr Composite, months: August}
+  - code: '61428'
+    parameter: Chronic toxicity, Pimephales promelas
+    page: 3
+    unit: 'TUc'
+    monitoring: {frequency: 1/Year, sample: 24hr Composite, months: August}
+  - code: '61941'
+    parameter: pH maximum
+    page: 3
+    unit: 'S.U.'
+    monitoring: {frequency: 1/Day, sample: Multiple Grab, months: All}
+    limits: {max: 9.0}
+  - code: '61942'
+    parameter: pH minimum
+    page: 3
+    unit: 'S.U.'
+    monitoring: {frequency: 1/Day, sample: Multiple Grab, months: All}
+    limits: {min: 6.5}
+  - code: '70300'
+    parameter: Total filterable residue
+    page: 3
+    unit: 'mg/l'
+    monitoring: {frequency: 1/Month, sample: 24hr Composite, months: All}
+  - code: '80082'
+    parameter: CBOD 5 day
+    page: 3
+    unit: 'mg/l'
+    monitoring: {frequency: 3/Week, sample: 24hr Composite, months: All}
+    limits: {weekly: 10, monthly: 7}
+    loading_kg_day: {weekly: 701, monthly: 491}

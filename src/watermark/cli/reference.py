@@ -233,6 +233,34 @@ def _write_npdes(plan: _NpdesPlan, curated: tuple[list[Facility], Curation], tar
         console.print(f"[green]Wrote[/] {label}: {path}")
 
 
+@app.command(name="dmr-rows")
+def dmr_rows(
+    npdes_id: str,
+    start: str = typer.Option(..., help="First day, ISO YYYY-MM-DD."),
+    end: str = typer.Option(..., help="Last day, ISO YYYY-MM-DD."),
+    out: str = typer.Option(..., help="Destination CSV for all parameters and stations."),
+    offline: bool = typer.Option(False, "--offline", help="Replay cached ECHO responses only."),
+) -> None:
+    """Export individual EPA ECHO reporting rows without collapsing statistics or stations."""
+    from datetime import date
+
+    from watermark.hydrology.connectors import echo_dmr
+
+    try:
+        text = echo_dmr.dmr_rows_csv(
+            npdes_id,
+            start=date.fromisoformat(start),
+            end=date.fromisoformat(end),
+            settings=offline_settings("hydro", offline),
+        )
+    except (ValueError, echo_dmr.EchoDmrError) as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    target = Path(out)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8", newline="")
+    console.print(f"Wrote {out}")
+
+
 @app.command(name="dmr")
 def dmr(
     npdes_id: str = typer.Argument(..., help="NPDES permit id, e.g. IN0032191."),

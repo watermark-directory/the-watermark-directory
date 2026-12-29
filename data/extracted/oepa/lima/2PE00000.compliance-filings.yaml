@@ -1,0 +1,274 @@
+# Lima WWTP — ten noncompliance notifications and five sanitary sewer overflow follow-ups
+site: lima
+producer: {model: gpt-6, run_on: '2026-12-29'}
+meta:
+  method: >-
+    [verified] Visual read of the filed forms and attachments. Page numbers are one-based.
+    The source index below links each Ohio EPA docid to its bytes. Portal dates describe
+    the index. Dates and times in the records come from the forms, in local time as printed.
+  scope: >-
+    The 15 reports deferred in the August 2026 sweep with descriptions NONCOMPLIANCE
+    and 5-DAY FOLLOW-UP REPORT. These are facility reports. Causes and corrective actions
+    are the reporters' accounts. Rows do not count distinct violations or agency findings.
+  portal_manifest: data/research/oepa-portal-2pe00000-2026-12-29/deferred-compliance.yaml
+  sources:
+    '4183993':
+      file: data/documents/legal/prr-mandamus/prr-production-2026-08-24-lima/January_2026_Noncompliance_Report_Ammonia.pdf
+      pages: [1, 2]
+      portal_date: '2026-07-09'
+    '4184003':
+      file: data/documents/oepa/lima/edoc-4184003.pdf
+      pages: [1]
+      portal_date: '2026-07-09'
+    '4173552':
+      file: data/documents/oepa/lima/edoc-4173552.pdf
+      pages: [1, 2, 3]
+      portal_date: '2026-06-09'
+    '4173553':
+      file: data/documents/oepa/lima/edoc-4173553.pdf
+      pages: [1, 2, 3]
+      portal_date: '2026-05-29'
+    '3889227':
+      file: data/documents/oepa/lima/edoc-3889227.pdf
+      pages: [1, 2]
+      portal_date: '2025-11-03'
+    '3860613':
+      file: data/documents/oepa/lima/edoc-3860613.pdf
+      pages: [1, 2]
+      portal_date: '2025-10-09'
+    '3860664':
+      file: data/documents/oepa/lima/edoc-3860664.pdf
+      pages: [1]
+      portal_date: '2025-10-09'
+    '3860854':
+      file: data/documents/oepa/lima/edoc-3860854.pdf
+      pages: [1]
+      portal_date: '2025-10-09'
+    '3272078':
+      file: data/documents/oepa/lima/edoc-3272078.pdf
+      pages: [1]
+      portal_date: '2024-10-29'
+    '2809395':
+      file: data/documents/oepa/lima/edoc-2809395.pdf
+      pages: [1]
+      portal_date: '2024-04-18'
+    '2802768':
+      file: data/documents/oepa/lima/edoc-2802768.pdf
+      pages: [1, 2]
+      portal_date: '2024-04-12'
+    '2802773':
+      file: data/documents/oepa/lima/edoc-2802773.pdf
+      pages: [1, 2]
+      portal_date: '2024-04-12'
+    '2710559':
+      file: data/documents/oepa/lima/edoc-2710559.pdf
+      pages: [1, 2, 3, 4]
+      portal_date: '2020-03-04'
+    '3170421':
+      file: data/documents/oepa/lima/edoc-3170421.pdf
+      pages: [1, 2, 3]
+      portal_date: '2017-01-13'
+    '3170356':
+      file: data/documents/oepa/lima/edoc-3170356.pdf
+      pages: [1, 2]
+      portal_date: '2016-06-27'
+duplicate:
+  docid: '4183993'
+  application_id: '23595882'
+  portal_sha256: aa1f99f5f5f46e15b72e4265eeeacf740da2336202e1f7132487afacf45cbcd3
+  city_sha256: e261a5b80f0b39cafa6c05ff7dc242ef36ed1b84500900ad8bc854ce4c18ec10
+  common_pdftotext_sha256: b699f08932cd46f53154e07c91133ec9892ac5316d98341f4f65cdded180e3d5
+  common_pdftoppm_120dpi_sha256: db324f5c96b88ae0d87317e803881cc3814f277d1cd62134587e72ceb04e8724
+  disposition: >-
+    Same January ammonia form as the City production. Both pages match in text and
+    rendered pixels despite different PDF bytes. Use the existing City PDF and record
+    below once. Hash inputs were stdout of pdftotext FILE - and pdftoppm -r 120 FILE.
+  existing_extraction: data/extracted/legal/prr-mandamus/prr-production-2026-08-lima/lima-wwtp-noncompliance-notifications-2026.notification.yaml
+
+overflow_follow_ups:
+  # Page 1 supplies event data and checked boxes. Page 2 supplies the response.
+  - docid: '3170356'
+    permit_no: 2PE00000*MD
+    form_date: '2016-06-27'
+    event_date: '2016-06-23'
+    start: '05:00'
+    end: '07:30'
+    location: Woodbriar lift station
+    destinations: [direct to receiving water]
+    receiving_water: tributary to Ottawa River
+    component: pump station
+    cause: Extreme weather
+    volume_as_printed: '.100 mgd'
+    volume_gallons: null
+    note: '[open] The volume field contains a rate. No volume conversion assumed. Response fields blank.'
+  - docid: '3170421'
+    permit_no: 2PE00000*MD
+    form_date: '2017-01-13'
+    event_date: '2017-01-12'
+    start: '14:35'
+    end: '15:50'
+    location: Lost Creek Pump Station, I-75 and Bellefontaine Avenue
+    destinations: [ground, storm sewer to receiving water]
+    receiving_water: Lost Creek
+    component: pump station
+    cause: Previously sealed pipe to the wet well failed.
+    estimated_gallons_range: [3000, 4000]
+    response: >-
+      Crews pumped to the street to prevent station flooding, then redirected discharge
+      to a manhole. The City proposed extending the access pipe to the roof.
+  - docid: '2710559'
+    permit_no: 2PE00000*ND
+    form_date: '2020-03-04'
+    signed_date: '2020-03-06'
+    event_date: '2020-03-04'
+    start_approx: '06:30'
+    end: '07:45'
+    location: Lost Creek Golf Course manhole, OEPA SSO 302
+    destinations: [direct to receiving water]
+    receiving_water: Lost Creek
+    components: [constructed overflow, pump station]
+    cause: Power failure at Lost Creek Pump Station
+    volume_gallons: null
+    volume_as_printed: Unknown
+    response: Power restored. The City reported high ditch flow obscured any impact.
+  - docid: '4173553'
+    permit_no: 2PE00000*PD
+    form_date: '2026-06-01'
+    event_date: '2026-05-29'
+    start_approx: '07:00'
+    end_approx: '12:00'
+    location: 951 N. Cable Road
+    destinations: [ground, storm sewer to receiving water]
+    receiving_water: Dug Run Ditch
+    component: pipe crack
+    cause: Line deterioration
+    estimated_million_gallons: 0.010
+    response: Station shut down, force main repaired, drain protected and catch basins cleaned.
+  - docid: '4173552'
+    permit_no: 2PE00000*PD
+    form_date: '2026-06-09'
+    event_date: '2026-06-07'
+    start_approx: '17:00'
+    end_approx: '20:00'
+    location: 951 N. Cable Road
+    destinations: [ground, storm sewer to receiving water]
+    receiving_water: Dug Run Ditch
+    component: pipe crack
+    cause: Line deterioration
+    estimated_million_gallons: 0.010
+    response: Station shut down, force main repaired, drain protected and catch basins cleaned.
+overflow_note: >-
+  [verified] The two Cable Road forms show similar maps on p. 3 and repeat the
+  mitigation account, but p. 1 gives distinct event dates and hours. Neither form
+  specifies the fraction of its estimated volume that reached Dug Run Ditch.
+
+notification_permit_no: 2PE00000*PD
+notification_notes: >-
+  [verified] Values below follow the printed tables on p. 1, grouped by code and
+  statistic in source order. Measures sharing a row group remain separate readings.
+  Some ammonia quantity fields print mg/l despite the permit using kg/day for loads.
+  Keep those units as filed. The TSS limits on 2809395 also differ from the final
+  outfall 001 table. The forms alone do not establish which station applies.
+permit_comparison: data/extracted/oepa/2PE00000.effluent-limits.yaml
+parameters:
+  '00530': Total suspended solids
+  '00610': Ammonia nitrogen
+  '00300': Dissolved oxygen
+  '61426': Chronic toxicity, Ceriodaphnia dubia
+  '61425': Acute toxicity, Ceriodaphnia dubia
+  '31648': E. coli
+  '61942': pH minimum
+notifications:
+  - docid: '2809395'
+    application_id: '18164965'
+    period_start: '2024-01-12T15:30:00'
+    hours: 3
+    rows:
+      - {code: '00530', statistic: daily max, unit: mg/l, limit: 65, measured: [71.6]}
+      - {code: '00530', statistic: 30-day average, unit: mg/l, limit: 45, measured: [66.8]}
+    station_note: >-
+      [inference] The 65 and 45 mg/l limits and peak wet weather narrative match
+      internal monitoring station 604 (data/documents/oepa/lima/edoc-2479810.pdf,
+      p. 6, Part I.A.3). The notification does not expressly name the station.
+    account: The City suspected biomass sloughing during brief peak wet weather flows during construction.
+  - docid: '2802773'
+    application_id: '19434054'
+    reporting_month: '2024-02'
+    expected_duration_field: {date: '2024-02-02T12:00:00', hours: 720, page: 2}
+    rows:
+      - {code: '00610', statistic: 30-day average, unit: mg/l, limit: 1.7, measured: [3.5658]}
+      - {code: '00610', statistic: 30-day quantity average, unit: mg/l, limit: 119, measured: [146.032]}
+      - {code: '00610', statistic: 7-day max, unit: mg/l, limit: 2.6, measured: [3.67, 4.0292, 3.8114, 2.7526]}
+      - {code: '00300', statistic: daily min, unit: mg/l, limit: 5, measured: [4.4, 3.8, 3.9]}
+    account: >-
+      Gate failure and planned tower outage impaired nitrification. The City questioned
+      the manual oxygen readings after analyzer failure and reported retraining staff (p. 2).
+  - docid: '2802768'
+    application_id: '20522317'
+    period_start: '2024-03-01T12:00:00'
+    hours: 360
+    rows:
+      - {code: '00610', statistic: 30-day quantity average, unit: mg/l, limit: 119, measured: [123.912]}
+      - {code: '00610', statistic: 30-day average, unit: mg/l, limit: 1.7, measured: [2.15475]}
+      - {code: '00610', statistic: 7-day max, unit: mg/l, limit: 2.6, measured: [3.0678, 3.0432]}
+      - {code: '00610', statistic: 7-day quantity max, unit: mg/l, limit: 182, measured: [212.597]}
+    account: Nitrification towers out during construction were returned to service and being reseeded.
+  - docid: '3272078'
+    application_id: '20669945'
+    period_start: '2024-08-01T00:00:00'
+    hours: 24
+    rows:
+      - {code: '61426', statistic: 30-day average, unit: TUc, limit: 1, measured: [1.2]}
+    account: The City suspected a construction interruption coinciding with bioassay sampling.
+  - docid: '3860613'
+    application_id: '21013392'
+    period_start: '2025-01-01T00:00:00'
+    hours: 744
+    rows:
+      - {code: '00610', statistic: 7-day quantity max, unit: mg/l, limit: 182, measured: [218, 380]}
+      - {code: '00610', statistic: 30-day average, unit: mg/l, limit: 1.7, measured: [3.8]}
+      - {code: '00610', statistic: 30-day quantity average, unit: mg/l, limit: 119, measured: [179]}
+      - {code: '00610', statistic: 7-day max, unit: mg/l, limit: 2.6, measured: [4.8, 8.1]}
+    account: Limited return sludge pumping during construction. Pump seal repaired and new waste sludge pump installed (p. 2).
+  - docid: '3860664'
+    application_id: '21757870'
+    period_start: '2025-02-01T00:00:00'
+    hours: 672
+    rows:
+      - {code: '00610', statistic: 30-day average, unit: mg/l, limit: 1.7, measured: [1.8]}
+      - {code: '00610', statistic: 7-day max, unit: mg/l, limit: 2.6, measured: [2.9]}
+    account: The City reported restoration of full return sludge pumping capacity on February 25.
+  - docid: '3860854'
+    application_id: '23214029'
+    expected_duration_field: {date: '2025-06-10T00:00:00', hours: 168, page: 1}
+    rows:
+      - {code: '61426', statistic: 30-day average, unit: TUc, limit: 1, measured: [1], qualifier: AE}
+      - {code: '61425', statistic: daily max, unit: TUa, limit: 1, measured: [1], qualifier: AE}
+    account: >-
+      Lab control mortality of 58.3% invalidated the test. Repeat sampling completed
+      the week of July 13. Results pending on this form. Do not treat the two printed
+      values as confirmed exceedances.
+  - docid: '3889227'
+    application_id: '23267492'
+    period_start: '2025-09-01T00:00:00'
+    hours: 24
+    rows:
+      - {code: '31648', statistic: 7-day max, unit: '#/100 ml', limit: 284, measured: [1], qualifier: AE}
+      - {code: '61942', statistic: daily min, unit: S.U., limit: 6.5, measured: [6.4]}
+    account: >-
+      September 1 pH low of 6.43 in the narrative, rounded to 6.4 in the table,
+      during excess bisulfite feed. The September 30 E. coli sample was described
+      as too numerous to count. The printed 1 is not a usable count. The City
+      reported restoring normal chlorination after meter installation (p. 2).
+  - docid: '4184003'
+    application_id: '23280128'
+    form_date: '2025-12-03'
+    sample_date: '2025-10-31'
+    limit_exceedance_reported: false
+    permit_condition_noncompliance_reported: true
+    rows: []
+    account: E. coli sample left beyond incubation time on November 1 and reported as AE.
+  - docid: '4183993'
+    application_id: '23595882'
+    form_date: '2026-02-20'
+    disposition: See duplicate.existing_extraction for both January ammonia readings. Count once.

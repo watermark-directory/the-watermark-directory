@@ -47,7 +47,8 @@ action:
   - >-
     The most recent per-facility spring load on this record is 2021. No post-2021 figure for any
     of these plants is asserted here; the annual Season Report required by OHP000001 Part IV.D is
-    the record that would carry one, and none is in the corpus.
+    the record that carries later values. See data/extracted/oepa/lima/2GP00024.seasonal-phosphorus.yaml
+    for the City of Lima WWTP's 2025 and 2026 filings (Ohio EPA 3860886 and 4250768, p. 1 each).
   agency: Ohio Environmental Protection Agency
   program: TMDL wasteload allocation + NPDES watershed general permit (total phosphorus)
   permit_no: OHP000001 (general) / 2PE00000 (individual) / OH0026069 (application)
@@ -304,9 +305,10 @@ general_permit:
   season_report:
     part: IV.D
     due: September 1 of each year
-    status: '[open] — no Season Report for any Allen County facility is in the corpus. They are
-      the records that would say whether American-Bath and Elida are still over. A
-      records-request lead.'
+    status: >-
+      [verified] Lima WWTP reports for 2025 and 2026 are filed under 2GP00024*AG
+      (Ohio EPA 3860886 and 4250768, p. 1 each). [open] American-Bath and Elida
+      require their own seasonal reports.
 
 # --- the OTHER TMDL: the Ottawa River (Lima Area) near-field allocations -----------------------
 # Appendix 5 of the far-field TMDL summarises six approved NEAR-FIELD TMDLs in the basin and

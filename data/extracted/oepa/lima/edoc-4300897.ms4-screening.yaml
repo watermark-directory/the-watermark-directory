@@ -1,0 +1,60 @@
+# City of Lima — municipal storm sewer dry-weather screening, reporting year 2025
+producer: {model: gpt-6, run_on: '2026-12-29'}
+site: lima
+meta:
+  method: Visual read of rendered PDF pages, numbered from one.
+  sources:
+  - docid: '4300897'
+    file: data/documents/oepa/lima/edoc-4300897.pdf
+    sha256: 7b534041e21898514d155e98cd4f31497253f70b77ec3fb8e8259cef6cbe63ad
+    pages:
+    - 1
+    - 10
+    - 11
+  - docid: '4300898'
+    file: data/documents/oepa/lima/edoc-4300898.pdf
+    sha256: 1abc691b194a68c194d7a05a87db3fff927f17f2a204f2c69c3907ce4af4f56b
+    pages:
+    - 1
+  - docid: '4300899'
+    file: data/documents/oepa/lima/edoc-4300899.pdf
+    sha256: 868d77026bf26fb36919e94de6f093c424e91dd3e8c137729262f0ea07e1d855
+    pages:
+    - 1
+  - docid: '4300900'
+    file: data/documents/oepa/lima/edoc-4300900.pdf
+    sha256: 7c27323bf4093cd3d863987a75e99a9473f1dca5af0089598ce4d3f6003b3c3c
+    pages:
+    - 1
+general_permit: OHQ000004
+facility_permit: 2GQ00021*DG
+report_year: 2025
+submitted: '2026-03-30'
+application_id: '23536088'
+scope: >-
+  [verified] Annual form p. 1 and selected illicit discharge detection and
+  elimination results on pp. 10–11. Storm sewer outfalls are a separate
+  inventory from the WWTP combined sewer overflow stations.
+screening:
+  page: 11
+  responsible_party: Allen SWCD
+  total_outfalls: 348
+  screened_in_reporting_year: 13
+  dry_weather_flows: 2
+  flows_with_measurable_ammonia: 1
+  illicit_discharges_identified: 1
+  illicit_discharges_eliminated: 1
+  context: The City reports all outfalls screened by 2025. The 13 revisited previous problem areas.
+incident_log:
+  page: 10
+  potential_incidents: 4
+  city_findings:
+    - South Scott Street inspections found no active discharge.
+    - The City reports about 1,000 gallons of expired milk discharged to a storm drain on Harding Highway.
+    - Pike Run follow-up traced flow to a potable water leak. The City withdrew the illicit discharge classification.
+    - Lost Creek Tributary odor and discoloration occurred during drought. The City reports the permittee followed its protocol.
+  caveat: The screening table does not identify which incident it counts as eliminated.
+companion_documents:
+  - {docid: '4300898', page: 1, subject: Dry-weather monitoring schedule map}
+  - {docid: '4300899', page: 1, subject: 2025 Allen SWCD services contract}
+  - {docid: '4300900', page: 1, subject: Erosion and sediment control inspection summary}

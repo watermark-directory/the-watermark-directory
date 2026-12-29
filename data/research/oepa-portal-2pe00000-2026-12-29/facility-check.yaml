@@ -1,0 +1,119 @@
+search:
+  subject: "Ohio EPA eDocument portal sweep \u2014 ALLEN x NPDES x *LIMA*"
+  county: ALLEN
+  program: NPDES
+  entity: '*LIMA*'
+  permit_id: null
+  doc_types: all
+  generated_at: '2026-12-29'
+  counts:
+    documents: 1150
+    permits: 92
+  coverage:
+    truncated: false
+    rows_served: 1150
+    pages_walked: 2
+    total_pages: 2
+    note: 'complete: the walk exhausted the reported pages.'
+selection: Selected records inspected, including two excluded industrial filings.
+  Counts above describe the full query.
+results:
+- docid: '4331016'
+  entity: LIMA WWTP
+  doc_type: Permit - Short Term
+  doc_date: 11/9/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GR02525
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4331016
+- docid: '4331052'
+  entity: LIMA WWTP
+  doc_type: Permit - Short Term
+  doc_date: 11/9/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GR02525
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4331052
+- docid: '4300897'
+  entity: CITY OF LIMA
+  doc_type: Report
+  doc_date: 10/29/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GQ00021
+  description: MS4 ANNUAL
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4300897
+- docid: '4300898'
+  entity: CITY OF LIMA
+  doc_type: Report
+  doc_date: 10/29/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GQ00021
+  description: MS4 ANNUAL
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4300898
+- docid: '4300899'
+  entity: CITY OF LIMA
+  doc_type: Report
+  doc_date: 10/29/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GQ00021
+  description: MS4 ANNUAL
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4300899
+- docid: '4300900'
+  entity: CITY OF LIMA
+  doc_type: Report
+  doc_date: 10/29/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GQ00021
+  description: MS4 ANNUAL
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4300900
+- docid: '4277021'
+  entity: LIMA WWTP
+  doc_type: Monitoring or Sampling
+  doc_date: 9/29/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2PE00000
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4277021
+- docid: '4250768'
+  entity: LIMA WWTP
+  doc_type: Report
+  doc_date: 8/31/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GP00024
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4250768
+- docid: '4252326'
+  entity: LIMA WWTP
+  doc_type: Monitoring or Sampling
+  doc_date: 8/2/2026
+  program: NPDES
+  county: ALLEN
+  permit_id: 2PE00000
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4252326
+- docid: '3860886'
+  entity: LIMA WWTP
+  doc_type: Report
+  doc_date: 10/9/2025
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GP00024
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3860886
+- docid: '2620071'
+  entity: LIMA WWTP
+  doc_type: Permit - Short Term
+  doc_date: 11/1/2023
+  program: NPDES
+  county: ALLEN
+  permit_id: 2GP00024
+  description: null
+  url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2620071
