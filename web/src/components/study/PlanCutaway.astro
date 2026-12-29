@@ -27,6 +27,17 @@ const features = [
     y: g.anchor[1] + (g.above ? -84 : g.side < 0 ? 64 : 58),
   })),
 ];
+// Balance multiword labels across at most two rows inside the fixed callout.
+function calloutLines(name: string) {
+  const words = name.trim().split(/\s+/);
+  if (words.length === 1) return words;
+  const breaks = words.slice(1).map((_, i) => [
+    words.slice(0, i + 1).join(" "),
+    words.slice(i + 1).join(" "),
+  ]);
+  const width = (pair: string[]) => Math.max(...pair.map((line) => line.length));
+  return breaks.sort((a, b) => width(a) - width(b))[0];
+}
 // Reuse one illustrative cabinet, oriented along the local building axes.
 const origin = at(0, 0);
 const offset = (u: number, v: number, z = 0) => at(u, v, z).map((n, i) => n - origin[i]);
@@ -88,9 +99,12 @@ const w = 0.027,
       <a class="callout" href="#facility-4" data-pick={name} aria-label={`Inspect ${name}`}>
         <path d={`M${a} ${b}L${x} ${(y+b)/2}V${y}`} fill="none" stroke="currentColor" stroke-width="1.5"/>
         <circle cx={a} cy={b} r="4" fill="currentColor" stroke="var(--bosc-bg)"/>
-        <rect x={x-82} y={y-25} width="164" height="50" fill="var(--bosc-surface)" stroke="currentColor" stroke-width="1.5" rx="3"/>
+        <rect x={x-82} y={y-25} width="164" height="50" fill="var(--bosc-surface)" stroke="currentColor" stroke-width="1.5"/>
         <text x={x} y={y} fill="currentColor" text-anchor="middle" font-size="18" font-weight="650">
-          {name.split(" ").map((word,i)=><tspan x={x} dy={i===0?-3:19}>{word}</tspan>)}
+          {calloutLines(name).map((line,i,lines)=>(
+            <tspan x={x} y={y + (lines.length===1 ? 6 : i===0 ? -3 : 16)}
+              textLength={line.length>14 ? 146 : undefined} lengthAdjust="spacingAndGlyphs">{line}</tspan>
+          ))}
         </text>
       </a>
     ))}
