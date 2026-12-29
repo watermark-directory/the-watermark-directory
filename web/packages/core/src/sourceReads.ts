@@ -90,7 +90,7 @@ export function sourceReadsFor(rel: string, slug: string = activeSite()): Source
 //
 // A record's citation locates its read: `page` is the first 1-based page, `pages` the whole span
 // when the read covered more than one. Both are present only where the extraction genuinely
-// recorded them — 168 of Lima's 190 records carry a page, and the 22 that don't must read as
+// recorded them — 170 of Lima's 192 records carry a page, and the 22 that don't must read as
 // "not recorded", never as page 1.
 
 /** The 1-based pages a citation was read from, ascending and de-duplicated. `[]` = not recorded. */
