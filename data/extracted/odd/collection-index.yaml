@@ -46,6 +46,10 @@ documents:
     been issued any tax credits". ⚠️ The company's name is truncated in the PDF's text layer to
     "…ark data centers, LLC" — most likely Newark, but the full name was NOT read off a render and
     is therefore [open]. Do not cite the name from this index.
+    [verified, 2026-12-29] RESOLVED FROM A RENDER: the name is not truncated. Page 2 prints "ark
+    data centers, LLC" in full, bold and underlined at the left margin, in lower case, and the
+    2026-03-02 minutes print the same name the same way. "Newark" was a guess and is withdrawn;
+    the company is "ark data centers, LLC" as printed.
 - file: tca/Meeting_Minutes_TCA_1.28.2026_gyzb8y.pdf
   body: Ohio Tax Credit Authority
   meeting_date: '2026-01-28'
@@ -54,6 +58,31 @@ documents:
   note: >-
     No data-center matter. The `_gyzb8y` suffix is part of the as-received filename (a CDN cache
     token) and is kept — the name is evidence.
+- file: tca/Meeting_Minutes_TCA_3.2.2026_pn7x3l.pdf
+  body: Ohio Tax Credit Authority
+  meeting_date: '2026-03-02'
+  pages: 5
+  corridor_subjects: [datacenter]
+  read_on: '2026-12-29'   # added after the index's 2026-09-05 pass; all five pages read, p. 1 from a render
+  note: >-
+    [verified] Three data-center actions, none in the Lima corridor. (1) NEW PROJECTS, p. 1: "ark
+    data centers, LLC appeared before the Tax Credit Authority requesting a tax exemption for a
+    project in the City of Akron/Independence, Summit/Cuyahoga County", approved at "50 percent
+    for 10 years" against 10 full-time equivalent employees, $1,100,000 in new annual payroll and
+    $2,003,000 retained, from 1/1/2026 to 12/31/2035. "The vote was 3-1. Evangelista voted yes and
+    McGraw voted no." — the only divided vote on a new project at this meeting. This is the company
+    whose earlier agreement the Authority terminated on 2025-06-02 (above); the minutes do not
+    connect the two. (2) and (3) OTHER BUSINESS, p. 3: THE CONSTANT COMPANY, LLC, twice — "Add
+    The Constant Company GPU Ohio DH3 LLC (FEIN 39-4151944) as a grantee" and "Add The Constant
+    Company GPU Ohio DH2 LLC (FEIN 39-4105177) as a grantee", each 3-0 with Kelly abstaining.
+    Constant is the operator named in the Springfield thread, and these two precede the third
+    grantee added on 2026-03-30 (below).
+    ⚠️ The shelf README calls this meeting "one data-center item". It is one NEW data-center
+    project and two grantee additions to an existing data-center agreement.
+    [verified negative] No entry names Lima, Allen County, Google, Bistrozzi or Project BOSC. One
+    new project is in a network city — "Newman Technology, Inc. ... City of Mansfield, Richland
+    County" (p. 2) — and it is not a data center. The `_pn7x3l` suffix is part of the as-received
+    filename and is kept.
 - file: tca/Meeting_Minutes_TCA_3.30.2026.pdf
   body: Ohio Tax Credit Authority
   meeting_date: '2026-03-30'
