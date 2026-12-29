@@ -49,3 +49,199 @@ notes:
   - 'Dug Run also receives the American II WWTP (NPDES 2PH00006) outfall — already a cited assimilative dilution violation (7Q10 0.78 cfs, effluent undiluted at design low flow); Dug Run is designated Warmwater Habitat and is impaired (aquatic life, recreation).'
   - 'detention_design_shown=false is read off the 95% SPS grading & storm sheet (lma1a.storm-inventory.yaml shows no detention/retention storage). The ESC inspections show basins under construction by 2026-06-05 (topsoil being placed on the main-basin slopes; a temporary SW basin "has started") — field storage appearing after the 95% design, to reconcile against the as-built record.'
   - 'The 60-inch storm outfall is a separate bypass trunk: it does NOT appear in the 95% grading sheet pipe schedule (lma1a.storm-inventory.yaml lists only <=15-inch on-site conveyance).'
+
+# Local drawing pixels. Render the intact second draw:page at 1550 px wide.
+building_plan:
+  document: plans/bistrozzi-plans/LMA1A-95-SPS-2025-10-28.odg
+  record: plans/LMA1A-95-SPS-2025-10-28.plan.yaml
+  page: 2
+  north: up
+  scope_note: >-
+    The project website describes two data-center buildings. The January 2026
+    wetland application proposes three. Neither assigns the additional buildings
+    to specific pads. The air permit groups equipment by hall, independently of location.
+  project_url: https://www.allencountydatacenter.com/
+  # Sheet 3112 is one column left and two rows below 3107 (via 3110
+  # and 3109). At width 1550, translate the existing centerline crossing
+  # (1018,491) by (-1301,+2098). Graphic scale 60 ft / 64.6 pixels.
+  # Cole Street follows the western edge of parcel 36-1200-02-001.001.
+  registration:
+    origin: [-283, 2589]
+    longitude: -84.128202
+    latitude: 40.794819
+    metres_per_pixel: 0.2831
+    bearing: 88.8
+    record: plans/4091286.engineering.yaml
+    basis: >-
+      Approximate placement from the Beery Road and Cole Street intersection
+      in the stormwater plan, using the grading sheets’ match lines, graphic
+      scale and the western parcel edge.
+  caption: 'Sheets 1A-C-3107, 3108 and 3111 · 95% grading plan, October 2025 · Not for construction'
+  citation: >-
+    [inference] Approximate trace of proposed BLDG 01, the rectangular pad row,
+    MCP-01 through MCP-12 and MWT-01/02 on sheet 1A-C-3107, EMH&T, 2025-10-28,
+    data/documents/plans/bistrozzi-plans/LMA1A-95-SPS-2025-10-28.odg.
+    The archive has a CRC error. The second page is intact within the first seven
+    complete draw:page elements of content.xml. Later incomplete content excluded.
+    [inference] Matching unlabeled rectangles on pp. 3 and 6 to the p. 2 frame
+    uses the sheet grid (one column east, then one row south). Copernicus
+    Sentinel-2 L2A imagery at 10 m per pixel from July to December 2026
+    (scene IDs and checksums below) shows rectangular surface changes. The plan
+    supplies the outlines. The imagery cannot establish roof edges or occupancy.
+    [verified] Ohio EPA 4230061, data/documents/permits/bistrozzi-permits/4230061.pdf,
+    p. 4, sheet 1A-C-5000, labels PROP HUB (BY OTHERS), LUNCH TRAILER & STRETCH
+    & FLEX TENT, PRKG BLDG 1 and PRKG BLDG 2. Page 5 repeats the hub label.
+    [verified] Ohio EPA 3974496, data/documents/permits/bistrozzi-permits/3974496.pdf,
+    p. 1, section C proposes three data-center buildings and paved parking.
+    EMH&T response 3966517, data/documents/permits/bistrozzi-permits/3966517.pdf,
+    pp. 1–2 places the proposed buildings in Area 1, the northern substation in
+    Area 3 and rules out Area 2 under the zoning described there. [inference]
+    Compare with 4230061 p. 4 for the southern logistics area and northern substation.
+    [inference] Areas are registered by Building 01 and the square, excluding
+    them from building totals. [open] The air permit identifies P115 as HUBGEN
+    but neither the sanitary plan nor the images locate an individual unit.
+  outlines:
+    Building 01: [[287,356],[1235,356],[1235,705],[287,705]]
+  equipment:
+    - label: Rectangular pads
+      detail: 34 long pad outlines across six banks. The sheet does not identify them by air permit unit.
+      rings:
+        - [[348,137],[365,137],[365,209],[348,209]]
+        - [[371,137],[388,137],[388,209],[371,209]]
+        - [[393,137],[410,137],[410,209],[393,209]]
+        - [[416,137],[433,137],[433,209],[416,209]]
+        - [[438,137],[455,137],[455,209],[438,209]]
+        - [[461,137],[478,137],[478,209],[461,209]]
+        - [[484,137],[501,137],[501,209],[484,209]]
+        - [[516,137],[533,137],[533,209],[516,209]]
+        - [[538,137],[555,137],[555,209],[538,209]]
+        - [[561,137],[578,137],[578,209],[561,209]]
+        - [[584,137],[601,137],[601,209],[584,209]]
+        - [[606,137],[623,137],[623,209],[606,209]]
+        - [[661,137],[678,137],[678,209],[661,209]]
+        - [[684,137],[701,137],[701,209],[684,209]]
+        - [[706,137],[723,137],[723,209],[706,209]]
+        - [[729,137],[746,137],[746,209],[729,209]]
+        - [[751,137],[768,137],[768,209],[751,209]]
+        - [[802,137],[819,137],[819,209],[802,209]]
+        - [[824,137],[841,137],[841,209],[824,209]]
+        - [[847,137],[864,137],[864,209],[847,209]]
+        - [[869,137],[886,137],[886,209],[869,209]]
+        - [[892,137],[909,137],[909,209],[892,209]]
+        - [[947,137],[964,137],[964,209],[947,209]]
+        - [[969,137],[986,137],[986,209],[969,209]]
+        - [[992,137],[1009,137],[1009,209],[992,209]]
+        - [[1014,137],[1031,137],[1031,209],[1014,209]]
+        - [[1037,137],[1054,137],[1054,209],[1037,209]]
+        - [[1060,137],[1077,137],[1077,209],[1060,209]]
+        - [[1092,137],[1109,137],[1109,209],[1092,209]]
+        - [[1114,137],[1131,137],[1131,209],[1114,209]]
+        - [[1137,137],[1154,137],[1154,209],[1137,209]]
+        - [[1160,137],[1177,137],[1177,209],[1160,209]]
+        - [[1182,137],[1199,137],[1199,209],[1182,209]]
+        - [[1205,137],[1222,137],[1222,209],[1205,209]]
+    - label: MCP pads
+      detail: Twelve numbered pads, MCP-01 through MCP-12, in sheet order from left to right.
+      rings:
+        - [[458,774],[512,774],[512,831],[458,831]]
+        - [[524,774],[578,774],[578,831],[524,831]]
+        - [[589,774],[643,774],[643,831],[589,831]]
+        - [[655,774],[709,774],[709,831],[655,831]]
+        - [[721,774],[775,774],[775,831],[721,831]]
+        - [[786,774],[840,774],[840,831],[786,831]]
+        - [[852,774],[906,774],[906,831],[852,831]]
+        - [[917,774],[971,774],[971,831],[917,831]]
+        - [[982,774],[1036,774],[1036,831],[982,831]]
+        - [[1048,774],[1102,774],[1102,831],[1048,831]]
+        - [[1113,774],[1167,774],[1167,831],[1113,831]]
+        - [[1179,774],[1233,774],[1233,831],[1179,831]]
+    - label: MWT pair
+      detail: Two circular features labeled MWT-01 and MWT-02 on the grading plan.
+      rings:
+        - [[588, 921], [587, 929], [583, 936], [577, 942], [570, 946], [562, 947], [554, 946], [547, 942], [541, 936], [537, 929], [536, 921], [537, 913], [541, 906], [547, 900], [554, 896], [562, 895], [570, 896], [577, 900], [583, 906], [587, 913]]
+        - [[647, 921], [646, 929], [642, 936], [636, 942], [629, 946], [621, 947], [613, 946], [606, 942], [600, 936], [596, 929], [595, 921], [596, 913], [600, 906], [606, 900], [613, 896], [621, 895], [629, 896], [636, 900], [642, 906], [646, 913]]
+
+  # Traced at 1550 px. Sheet 3108 offsets (+1301,0), 3111 (+1301,+1049).
+  # Keep these out of the confirmed building area and permit equipment totals.
+  candidates:
+    - label: East pad
+      plan_use: East parking
+      scenario: Two halls · add east
+      detail: >-
+        PRKG BLDG 1 on sheet 5000. Stronger candidate. The rectangle on sheet 3108
+        matches Building 01 in size and alignment. A gray surface spreads eastward
+        between September 28 and October 30. A parallel bright strip appears north
+        of both rectangles. Paving and roof work can look similar at 10 m.
+      rings:
+        - [[1405,356],[2353,356],[2353,705],[1405,705]]
+    - label: South pad
+      plan_use: South parking
+      scenario: Three halls · add east and south
+      detail: >-
+        PRKG BLDG 2 on sheet 5000. Weaker candidate. Sheet 3111 matches the hall
+        dimensions, but the bright rectangle persists from July through December
+        without the east site's progression or a distinct equipment row.
+        Future reuse remains possible.
+      rings:
+        - [[1405,1678],[2353,1678],[2353,2027],[1405,2027]]
+  context_plan:
+    document: permits/bistrozzi-permits/4230061.pdf
+    record: permits/4230061.plan.yaml
+    page: 4
+    caption: Overall sanitary plan · 1A-C-5000 · 2026
+    note: >-
+      East and south are marked for parking. East develops a gray surface after Building 01.
+      South stays bright. Neither is confirmed as a hall.
+    alternatives: >-
+      EMH&T places the proposed data centers in Area 1, the central industrial tract.
+      Its January 2026 filing assigns the north to a substation and excludes the
+      residential tract to the south. Sheet 5000 shows trailers and parking farther
+      south. Within Area 1, the proposed hub and pump facilities occupy part of the
+      southwest. No other hall-sized match is as clear in the reviewed plans and images.
+    references:
+      Three buildings · p. 1: permits/3974496.epa.yaml
+      Zoning map · pp. 1–2: permits/3966517.epa.yaml
+    areas:
+      # [inference] On p. 4 rendered 5400 px wide, BLDG 01 spans
+      # (1154,745)–(1652,928). Transfer the PROP HUB outline
+      # (1409,1144)–(1624,1353) to the grading frame using that rectangle.
+      - label: Proposed hub
+        possible_unit: P115
+        detail: >-
+          Sheet 1A-C-5000 marks this area “PROP HUB (BY OTHERS)”. A small bright
+          patch appears near its east side in November and December. At 10 m per
+          pixel it cannot identify P115 or establish a building footprint.
+          The P115 badge refers to the area only.
+        rings:
+          - [[773,1117],[1182,1117],[1182,1515],[773,1515]]
+      - label: Trailer site
+        detail: >-
+          The square on grading sheet 3111 aligns with the lunch trailer and
+          stretch & flex tent on sheet 1A-C-5000. The images show a
+          bright square here. Its use comes from the plan, not the pixels.
+        rings:
+          - [[1405,1172],[1621,1172],[1621,1387],[1405,1387]]
+  # watermark imagery pull data-center-campus --collection sentinel-2-l2a
+  # Select the T17TKF visual asset on each listed date. Lossless PNG copies
+  # in web/public/imagery use the unaltered 92 x 207 window (EPSG:32617,
+  # upper left 236030,4521940, step 10,-10). Source clip SHA-256 below.
+  imagery:
+    corners:
+      - [-84.129320495, 40.806045470]
+      - [-84.118429466, 40.806340623]
+      - [-84.128445403, 40.787425615]
+    scenes:
+      # ee1245fed7d8283de780775d0122e76a4fdc2710daa3e771572424230ae6ab17
+      '2026-12-12': S2B_MSIL2A_20261212T163709_R083_T17TKF_20261212T183525
+      # 823577b018b15c46c5e4dfce915f71f3f80b10e3b25a8a5b0b56dc96b36d4450
+      '2026-12-09': S2B_MSIL2A_20261209T162659_R040_T17TKF_20261209T183310
+      # 45ca95fe6ab65a4bc6c9aad6cde84f961b4ead653fcf5e493d518cbe73fd5eac
+      '2026-11-24': S2C_MSIL2A_20261124T162611_R040_T17TKF_20261124T195905
+      # e74746230595c8a8e8f61081f6be786fecfee101b18f23524ad20cd593a5a0a7
+      '2026-10-30': S2B_MSIL2A_20261030T162419_R040_T17TKF_20261030T200303
+      # 34d45506326efe926d0902b48e528d5da9b96c399ca011f314e4d1205c787a0a
+      '2026-09-28': S2C_MSIL2A_20260928T163051_R083_T17TKF_20260928T200725
+      # fd1da24b755455036daa3179940b4312aefa68357f1d4da5312fecb7da24a08d
+      '2026-08-09': S2C_MSIL2A_20260809T162831_R083_T17TKF_20260809T214104
+      # 7c6b8ae77d8837c2691af6cb0dce48fd7a92dafa7d3e11259422865b6b6f23af
+      '2026-07-15': S2B_MSIL2A_20260715T162829_R083_T17TKF_20260715T202342

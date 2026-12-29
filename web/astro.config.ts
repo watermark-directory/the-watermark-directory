@@ -47,6 +47,9 @@ const limaBase = `${base}${SITE_BASE}`;
 const exportSites = [...new Set([...exportedSiteSlugs(), adamsSite, fortRecoverySite])];
 
 export default defineConfig({
+  // The gate runs Astro check and build concurrently. Their atomic content-store
+  // writes otherwise compete for the same data-store.json.tmp on a clean checkout.
+  cacheDir: process.env.npm_lifecycle_event === "check" ? "./node_modules/.astro-check" : undefined,
   site,
   base: process.env.BASE_PATH || undefined,
   // The sitemap needs an absolute `site`; only register it in production builds
@@ -68,6 +71,15 @@ export default defineConfig({
     rehypePlugins: [[rehypeDocLinks, { base: limaBase }], [rehypeStudyLinks, { base }], rehypeReaderText],
   },
   vite: {
+    // Astro dev has no Pages Functions. A local mirror can override the published origin.
+    server: {
+      proxy: {
+        "/api/simulations/": {
+          target: process.env.WATERMARK_SIMULATIONS_ORIGIN || "https://the.watermark.directory",
+          changeOrigin: true,
+        },
+      },
+    },
     plugins: [
       watermarkBundle({
         sites: exportSites,

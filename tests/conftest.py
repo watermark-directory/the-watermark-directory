@@ -513,3 +513,15 @@ def facility_settings() -> Settings:
     path ever grows a connector fallback.
     """
     return Settings(data_dir=REPO_ROOT / "data", hydro_offline=True)
+
+
+@pytest.fixture
+def hydrated_simulations() -> None:
+    """Only the scientific integration tests require the actual annual series."""
+    from watermark.simulations import inventory
+
+    root = REPO_ROOT / "data/scenarios"
+    manifest = inventory(root, get_settings().site)
+    if not any((root / rel).is_file() for rel in manifest.objects):
+        pytest.skip("Run python -m watermark.simulations hydrate for the scientific audit")
+    assert all((root / rel).is_file() for rel in manifest.objects)

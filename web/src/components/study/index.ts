@@ -18,14 +18,16 @@ import Heat from "./chapters/Heat.astro";
 import Labor from "./chapters/Labor.astro";
 import Missing from "./chapters/Missing.astro";
 import Power from "./chapters/Power.astro";
+import Project from "./chapters/Project.astro";
 import Stormwater from "./chapters/Stormwater.astro";
 import WaterSupply from "./chapters/WaterSupply.astro";
 
-/** Bespoke sections by chapter id — every screened chapter + the annex. Four ride the generic
- *  renderer: the two front-matter chapters (method / project) and the two corpus-keyed ones
+/** Bespoke sections by chapter id — every screened chapter + the annex. Three ride the generic
+ *  renderer: the method chapter and the two corpus-keyed ones
  *  (assembly / governance, #1969), whose screen is a record count plus the site's authored note —
  *  a bespoke conveyance-chain / roll-call section is the natural follow-up, not a blocker. */
 export const CHAPTER_SECTIONS: Record<string, typeof DefaultChapterSection> = {
+  project: Project,
   "water-supply": WaterSupply,
   discharge: Discharge,
   heat: Heat,

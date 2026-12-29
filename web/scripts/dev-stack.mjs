@@ -84,6 +84,10 @@ async function main() {
   // Pre-launch so the server sees it on boot; best-effort (needs a real bundle + `git lfs pull`
   // for bytes, else docs just 404). Skip with DEV_STACK_NO_SEED=1; seed more via seed-r2 directly.
   if (process.env.DEV_STACK_NO_SEED !== "1") {
+    await new Promise((res, rej) => {
+      const seed = run("seed-simulations", "node", ["scripts/seed-simulations.mjs"], {});
+      seed.on("exit", (code) => (code === 0 ? res() : rej(new Error("Simulation seed failed"))));
+    });
     console.log("[dev-stack] seeding local R2 with the published documents…");
     await new Promise((res) => {
       const seed = run("seed-r2", "node", ["scripts/seed-r2.mjs"], {});

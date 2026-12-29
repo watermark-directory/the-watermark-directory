@@ -123,6 +123,7 @@ class RemoteHead:
 
     size: int
     etag: str  # the ETag, quotes stripped (== the body MD5 for a single-part PUT)
+    sha256: str | None = None  # optional publisher metadata
 
 
 class ObjectStore(Protocol):
@@ -298,6 +299,7 @@ class R2Store:
         resp.raise_for_status()
         return RemoteHead(
             size=int(resp.headers.get("content-length", "0")),
+            sha256=resp.headers.get("x-amz-meta-sha256"),
             etag=resp.headers.get("etag", "").strip('"'),
         )
 

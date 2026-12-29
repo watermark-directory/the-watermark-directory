@@ -146,6 +146,9 @@ _PRODUCER_HINTS: dict[str, _ProducerHint] = {
 _PRODUCER_HINTS_BY_ID: dict[str, _ProducerHint] = {
     # Hand-authored and cited: what `air met` reads, never what it writes. It sits beside the
     # connector-produced station record, so the collection's hint would call it regenerable.
+    "air-residential": _ProducerHint(
+        kind="connector", command="air residential", connector_ref="watermark.air.residential"
+    ),
     "air-met-inputs": _ProducerHint(kind="manual"),
 }
 

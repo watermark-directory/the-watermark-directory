@@ -1,0 +1,36 @@
+name: Publish simulation objects
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Promote reviewed objects from development to production (otherwise audit production)
+        default: false
+permissions:
+  contents: read
+concurrency: simulation-publication
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    environment: simulations
+    env:
+      WATERMARK_SIMULATIONS_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: ./.github/actions/setup-python-env
+      - name: Hydrate and verify all bytes against reviewed indexes
+        env:
+          WATERMARK_SIMULATIONS_BUCKET: ${{ inputs.publish && 'watermark-simulations-dev' || 'watermark-simulations' }}
+          WATERMARK_SIMULATIONS_ACCESS_KEY_ID: ${{ secrets.SIMULATIONS_READ_ACCESS_KEY_ID }}
+          WATERMARK_SIMULATIONS_SECRET_ACCESS_KEY: ${{ secrets.SIMULATIONS_READ_SECRET_ACCESS_KEY }}
+        run: uv run python -m watermark.simulations hydrate
+      - name: Cross-check annual peaks, event decks and replay grids
+        run: uv run pytest tests/test_air_{windows,placement,schedules}.py tests/test_simulations.py
+      - name: Upload missing objects and verify remote bytes
+        if: inputs.publish
+        env:
+          WATERMARK_SIMULATIONS_ACCESS_KEY_ID: ${{ secrets.SIMULATIONS_WRITE_ACCESS_KEY_ID }}
+          WATERMARK_SIMULATIONS_SECRET_ACCESS_KEY: ${{ secrets.SIMULATIONS_WRITE_SECRET_ACCESS_KEY }}
+        run: uv run python -m watermark.simulations publish

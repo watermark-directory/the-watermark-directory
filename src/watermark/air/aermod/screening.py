@@ -104,6 +104,7 @@ class ScreeningDeck:
     grid: ReceptorGrid | None = None
     boundary: AmbientBoundary | None = None
     fenceline: list[tuple[float, float]] = field(default_factory=list)
+    discrete_only: tuple[tuple[float, float], ...] = ()
     # How modeled NOx becomes NO2 (AQ-09; ``None`` for any other pollutant) and the rank each
     # short-term period reports — the statistic the NAAQS form calls for.
     no2_conversion: No2Conversion | None = None

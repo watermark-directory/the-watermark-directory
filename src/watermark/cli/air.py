@@ -787,3 +787,11 @@ def run_cmd(
         "[dim]No monitored background is added: a peak under a standard is a lower bound on the "
         "ambient concentration, never a clearance.[/]"
     )
+
+
+@air_app.command("residential")
+def air_residential() -> None:
+    """Refresh dwelling points within the modeled domain from USA Structures."""
+    from watermark.air.residential import refresh
+
+    console.print(str(refresh(get_settings())))

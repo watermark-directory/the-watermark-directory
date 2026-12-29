@@ -1,0 +1,260 @@
+# AERMOD run for lima CO — written by `WATERMARK_SITE=lima uv run python scripts/air_layouts.py`.
+# Regenerate; never hand-edit. The export publishes it only while aermod.inp still matches
+# the deck the current permit, fleet and profile generate.
+# Made as 10 executions, each over a subset of the deck's receptors (`parts`, below).
+# The plotfiles hold the parts' own rows in the unsplit order; the receptor total in their
+# header is restated for the whole deck, and is the one number no single execution printed.
+schema_version: 1
+site: lima
+pollutant: CO
+factors_basis: permit
+load_regime: load
+no2_conversion: null
+terrain: FLAT
+model_options:
+- NonDFAULT
+- CONC
+- FLAT
+- RURAL
+- ADJ_U*
+run_date: '2026-12-29'
+engine:
+  version: '*** AERMOD - VERSION 26135 *** *** Watermark AERMOD screening: lima CO
+    (permit), 77 units, 2 hall layo *** 12/29/26'
+  binary_sha256: b7b1eab2d7cf839da947f5a329cbfdfb6bd25c1ecdd9fb642619a17f3b2054e6
+  build:
+    version: '26135'
+    source_url: https://gaftp.epa.gov/Air/aqmg/SCRAM/models/preferred/aermod/aermod_source.zip
+    source_sha256: 5092c1d68b77d9407c9f67d497b440a79d2ee746f9ed6515a63ad4a5b11cd8ed
+    source_bytes: '674503'
+    compiler: GNU Fortran (Homebrew GCC 16.2.0) 16.2.0
+    flags: -fbounds-check -Wuninitialized -O2
+    binary_sha256: b7b1eab2d7cf839da947f5a329cbfdfb6bd25c1ecdd9fb642619a17f3b2054e6
+    built: '2026-12-29'
+deck:
+  name: aermod.inp
+  sha256: b6053c6d23c3941b8ff1dfed9ff15b7229e29fbf1ddbd07a43a20ef5dfff1396
+  bytes: 13527
+met:
+  year: 2023
+  surface_wban: 04850
+  upperair_wmo: '72426'
+  surface_file:
+    name: lima.sfc
+    sha256: a76b8edf861ae5806b67d2bb350c512b88f6bf1fc0080b8cd15e5c2ebb3dcedd
+    bytes: 1541912
+  profile_file:
+    name: lima.pfl
+    sha256: 0c39476e22bda3ccf07ae3752b6976d2ae4cd20ecde0288ff42171d2e97f1c76
+    bytes: 595680
+  sfc_header: '40.708N 84.021W UA_ID: 72426 SF_ID: 4850 OS_ID: VERSION: 26135 THRESH_1MIN
+    = 0.50 m/s; ADJ_U* CCVR_Sub TEMP_Sub'
+  aermet_version: '26135'
+  aermet_source: https://gaftp.epa.gov/Air/aqmg/SCRAM/models/met/aermet/aermet_source.zip
+    (sha256 11b0f7efaaa384fe20651d6553aed6c3604803f0a3e8bd103b925e88f7088686), built
+    2026-12-23 with GNU Fortran (Homebrew GCC 16.2.0) 16.2.0
+  surface_characteristics:
+    method: AERSURFACE at the met tower (EPA AERSURFACE over NLCD 2021 land cover,
+      impervious surface and tree canopy)
+    standing: '[derived]'
+    citation: 'data/reference/air/lima/met/aersurface-sfcchar.txt (tower 40.70806,
+      -84.02140; project owner, 2026-12-23: option A of docs/AERMOD.md)'
+    detail: 'Roughness within 1 km of the tower in 12 sectors, monthly; Bowen ratio
+      and albedo over AERSURFACE''s 10 km square. Developed land read as airport (the
+      tower stands on the airfield of Lima Allen County Airport, so developed land
+      within 1 km is read as runway and apron rather than buildings; applied to every
+      sector, not sector by sector - an assumption); surface moisture DRY (2023 precipitation
+      for Allen County OH was 34.06 in, below the 30th percentile (35.74 in) of 1991-2020,
+      which the AERSURFACE User''s Guide (EPA-454/B-26-007, 3.2.8) classes as DRY;
+      NOAA NCEI Climate at a Glance county series OH-003. Classed on the annual total,
+      where the guide recommends seasonal or monthly); no continuous winter snow cover
+      (no winter month of 2023 had snow on the ground more than half the time (the
+      User''s Guide''s criterion, 3.2.8): days with snow depth of 1 in or more at
+      Lima WWTP (USC00334551) were 3 / 0 / 0 for Jan / Feb / Dec 2023 (ACIS)); non-arid
+      (northwest Ohio is not an arid region). Months are assigned to seasons as AERSURFACE
+      defaults them (winter Dec-Feb, spring Mar-May, summer Jun-Aug, autumn Sep-Nov
+      (User''s Guide Table 3-2). No Ohio EPA assignment was found. November is therefore
+      read as autumn with unharvested cropland; if the fields around the tower are
+      harvested by then, that month''s roughness is on the high side).'
+  inputs:
+  - name: 724298-04850.ishd
+    sha256: e5fc0f4e3834f748ddafcc26b43c413a9b7ee8ca64f08e0af3c8b4877fac750e
+    bytes: 4744117
+  - name: USM00072426.igra
+    sha256: 436ad984e7304db4fb70568f4f0816aba1df5cfbf4640ab7399fc2c7a025fed6
+    bytes: 7956451
+  - name: asos-1min-pg1-KAOH-202301.dat
+    sha256: 2b8e3830385619fee6ea2ff4516498fad55d9937363133018800b0c44f3106d8
+    bytes: 4492993
+  - name: asos-1min-pg1-KAOH-202302.dat
+    sha256: 78e2b2b3171868b47fabb80ad4ffa79930dde7c613bf6335c76588126606cb82
+    bytes: 3937259
+  - name: asos-1min-pg1-KAOH-202303.dat
+    sha256: fe0ae489e3fafef6f2a4447b504e4a4472b7f6c4471a47ef0c70ea6c16200d8f
+    bytes: 4503841
+  - name: asos-1min-pg1-KAOH-202304.dat
+    sha256: b80c10f3d0ff8d0787c180647e00712b28c31eb9a9fbdb52596df9931bc7d844
+    bytes: 4660459
+  - name: asos-1min-pg1-KAOH-202305.dat
+    sha256: 2de14bd98707ea79707f8cb3825cd262c8c84c24ba8162af7cadefa4b60a7b28
+    bytes: 4622152
+  - name: asos-1min-pg1-KAOH-202306.dat
+    sha256: 1073878fa2ec46e886ab2ffcd293feb8c951777de9e5395b93e455c5fb26f6c7
+    bytes: 1460751
+  - name: asos-1min-pg1-KAOH-202307.dat
+    sha256: 28ad1fec5d3e37ccb5d8b06ea3b053a01c7e89bacd62caa653dde021dcd2df24
+    bytes: 4214674
+  - name: asos-1min-pg1-KAOH-202308.dat
+    sha256: 3678098ca663950fc8e55d82d60389813c53f513391a25af81ea592b2dd9d7be
+    bytes: 4574014
+  - name: asos-1min-pg1-KAOH-202309.dat
+    sha256: e9556a1d00e18055f6d1754cb94a2bb90bfe4814b1530caa48fc2e6a92e5b759
+    bytes: 4432651
+  - name: asos-1min-pg1-KAOH-202310.dat
+    sha256: cb492133edad1af6df21e47d84859bfe39f85168e48814fb312b7ec0c80a5606
+    bytes: 4979345
+  - name: asos-1min-pg1-KAOH-202311.dat
+    sha256: 80ed5aefcc9b6a9b25bc09b845ceafd616d8122e00ef33fc1c5d3b33711c2065
+    bytes: 4873803
+  - name: asos-1min-pg1-KAOH-202312.dat
+    sha256: 4b951948034d13a87fc6e4dd775b86473aa43144a2cf589bc91db0a3f688ceb9
+    bytes: 5023415
+  - name: aerminute_hourly.dat
+    sha256: f3a1a852f65f54d5edf99bf2c33d8c3e9c94dc6baa1df0ac412f0923cc0e6941
+    bytes: 219104
+  - name: 2021_R05_IN-OH_Land_Cover.tif
+    sha256: 6c3211e43c42b525f50c718b1d7faf5ef323fb9bfa9b6ef4cfe0c8b1d934f49c
+    bytes: 479685103
+  - name: 2021_R05_IN-OH_Impervious.tif
+    sha256: 6c695d3c55bdb6dd5d62cb6066f17739ead8b9ec0fd32cd733d035c850236be7
+    bytes: 479685103
+  - name: 2021_R05_IN-OH_Canopy.tif
+    sha256: 2252605fd2162273470a3eb54e41d70baa51854f83cc13efcbfd419e6818b877
+    bytes: 479685085
+  - name: aersurface-sfcchar.txt
+    sha256: 776c6d635b9c7156b98353f10dd8df38e4f1b240a001c431c985f4450c6b2fa0
+    bytes: 9295
+  notes:
+  - Ohio EPA's default meteorology for Allen County is Dayton surface data with Wilmington
+    mixing heights (Engineering Guide 69, rev. 2018-11-14, Table 1), not Lima Allen
+    County Airport. This file follows the site's station record, which takes the nearest
+    station with a full 2023 record; whether either represents the facility is [open].
+  - 'Anemometer height 10.05 m (33 ft: AERMET 26135''s own ASOS table (mod_surface.f90,
+    KAOH: 33.00 ft / 10.05 m), which AERMET checks NWS_HGT against (W71); the NWS
+    "ASOS Sites by Equipment" list of 2025-03-18 (sheet "Wind Tower Height") agrees).'
+  - '1-minute ASOS winds folded in by AERMINUTE 26135 (threshold 0.5 m/s; Appendix
+    W 8.4.2(a): 1-minute ASOS winds "should be used, in most cases"; 0.5 m/s is the
+    threshold EPA recommends for them (AERMINUTE User''s Guide; EPA memo of 2013-03-08));
+    ice-free wind sensor commissioned 2006-09-19 (NWS "Ice Free Wind Installation
+    Dates for NWS and FAA owned ASOS sites" (IFW_stat.pdf, data as of 2009-10-27):
+    AOH LIMA OH 9/19/2006; NCEI HOMR shows the same change of sensor).'
+  - 'Stable-boundary-layer friction velocity adjusted (METHOD STABLEBL ADJ_U*): EPA''s
+    regulatory option for the stable boundary layer since AERMET 16216 and the 2017
+    revision of Appendix W; it addresses over-prediction for low-level releases in
+    light winds.'
+  - 'Tools: aerminute 26135 (source sha256 88f445e1ab71, binary sha256 f4e125e648a6);
+    aersurface 26135 (source sha256 281b25f3fae7, binary sha256 39592aa84aba); aermet
+    26135 (source sha256 11b0f7efaaa3, binary sha256 f5ff218cd4f8); GNU Fortran (Homebrew
+    GCC 16.2.0) 16.2.0.'
+  - 'AERMET messages: {''W30'': 100, ''W31'': 1, ''W33'': 1, ''W76'': 365}.'
+plotfiles:
+- name: 1.plt
+  sha256: 9a328fda7a22cb173ae6c718aa0a042fa7b64dabea7543417d7a6c7a6bba37ba
+  bytes: 337735
+  averaging_period: '1'
+  receptors: 2855
+  statistic: 'PLOT FILE OF HIGH 2ND HIGH 1-HR VALUES FOR SOURCE GROUP: ALL'
+- name: 8.plt
+  sha256: 9f584ad103dab59dbd2ad7187931f249ebf18810fc984f006ce2d25d625a4b2a
+  bytes: 337735
+  averaging_period: '8'
+  receptors: 2855
+  statistic: 'PLOT FILE OF HIGH 2ND HIGH 8-HR VALUES FOR SOURCE GROUP: ALL'
+fatal_errors: 0
+warnings: 51
+warning_tally:
+- code: W186
+  pathway: ME
+  count: 1
+  first: 'MEOPEN: THRESH_1MIN 1-min ASOS wind speed threshold used 0.50'
+- code: W187
+  pathway: ME
+  count: 1
+  first: 'MEOPEN: ADJ_U* Option for Stable Low Winds used in AERMET'
+- code: W733
+  pathway: CN
+  count: 49
+  first: 'AVER: 8-hr avg, < 6 hours of data, calms policy used. 2023040108'
+output_sha256: 7dbf361fc7374de463909172eab8bf75818521a6a6a6d148059bd0788939856f
+parts:
+- receptors: 306
+  deck_sha256: eed3eb4cf45e41bb3727a4e6984b3ae0d64d206576b0fd9b133a49029de14153
+  output_sha256: 69106b733d98cacb2b5803b1602e446e887ec7fc5ac5e0e21b6f88317822df9c
+  warnings: 51
+  plotfiles:
+    '1': a7acabec4739f49048089b9aff078b9687a8eeb09c3263733d98e9effdf062cd
+    '8': baf31d96704988d0cade3c1a112abfd32d0328334d3a81a2a6417f61ca4a8113
+- receptors: 284
+  deck_sha256: 3e4e37f733cb93feb0c71dbb5af0a86be99887c1c68fa33193190b38c6fdd15f
+  output_sha256: 534f3ee9fba51ec1572a2e5c2049ee63053b2409474427391ce6ea0112405b71
+  warnings: 51
+  plotfiles:
+    '1': d8e1140b5aec30dd7cb4fa3615fb43b4c48d7df5c1e745028c78f7db09f89465
+    '8': 15888b4bed42ba3d31ee831339a1ff4249baa721274865f46f8f94a95fa5163b
+- receptors: 284
+  deck_sha256: 6df0988d9a67949a82959e35081f0cb282ea1377d88960f6e18be9b1381ff505
+  output_sha256: 5bb11d0f38a3aed32c353d9d6bf7e54ac679884a404333ac7c29ce81eb253ba3
+  warnings: 51
+  plotfiles:
+    '1': 7293f87992381fb0db2a70a014c546b2ef287b9dda2609331796b704d3613081
+    '8': fabb64583ae1578d43584d9ada5ffb5a2a76b3a1cc74a6854ede7744ed644201
+- receptors: 283
+  deck_sha256: 473390522e6787fe441f607bacd5f95f6121595aa17befe349eecb99b4816cae
+  output_sha256: 0004040c9147fda5e25ca857ba5cb6f5df828246168640259d26aa0eb2595250
+  warnings: 51
+  plotfiles:
+    '1': 6690ea6a9de4a812ffb9672b3275ce582a5f863ad7eb4bc179e960c5c5f07363
+    '8': 78ae14773baeb84c01659ddcdc1fb90794f16551e4c023663056c2e1f6692046
+- receptors: 283
+  deck_sha256: 0433fdd3168321631a16bd645097fc4c4e35c3dd46925ee3474898aea1a94f70
+  output_sha256: b094013c53436b00ffc25bf819f2cdd97abc5b1595d4e9168624676e93749fb9
+  warnings: 51
+  plotfiles:
+    '1': e6868745337fa801a56c67ea4cefea32bbd087b02b746c7e569725fdd0887c34
+    '8': 867cd8a3cfc0e5f5cd627e2f9279415417db3bca90254caa94567e1d630b4333
+- receptors: 283
+  deck_sha256: b6f5643d75e69c573a3237defddf18e52291b7a0c07867193147bd9219910cb7
+  output_sha256: a145790cc0ba6f8362c5d26adcf3cb527118665c8c5ca022551a98196f012cc3
+  warnings: 51
+  plotfiles:
+    '1': 60f40027f361e5378abb9a4af29091ea939214459222435bc71698b6e3337593
+    '8': 064ef5bc0b72bab9e498b48b329caf3981942dd75676931d4c592ead09e9d09d
+- receptors: 283
+  deck_sha256: 1fb63bb58912a3aff51688bc558f91cc3f4212b5e931796cb736cb0fe0d9e46c
+  output_sha256: 60794fb5185dea2a77c28e93c0020c42a0b604790a195b4542cdffc694eedc79
+  warnings: 51
+  plotfiles:
+    '1': f9b89226cad4e50dc280e81ebde2a212fe8a3bd1ef48edad01040190ceedb651
+    '8': d0880a6060937d4011f54eaf929e664907c546a867c7f7d140811e90cce5f360
+- receptors: 283
+  deck_sha256: 4855ecef655f70aaf271ef5759a2c8c2b200a7f91c31da753b4539fac467b0c8
+  output_sha256: 0d42d44f8a57ef95726a8c96f2495254b06f0a27356f643248c766b6a90bcd76
+  warnings: 51
+  plotfiles:
+    '1': e8bf974403b789368a894989df6565862baf4313eee6754d41d38da83104b8be
+    '8': 3c02d58447b9d3e956e2fb64b8130dca6b60515ea25a8c8863e1e33102a5a313
+- receptors: 283
+  deck_sha256: 88294b5d65b2ce70f12d7856616429ec5d7a12a2aaae0bad4450b515cd5603e8
+  output_sha256: 7ba11fff1661a97364426e42707e56c0b1497fd2e1602fce6ff690947787da4d
+  warnings: 51
+  plotfiles:
+    '1': f54b32d7c5a0edf3e6a702a3e0487cd217f7b010ed62c0e83e4dcd58fa6a208f
+    '8': 173d3785a2b85cfc268d5fb0fe177a85c0b61f6a5e8520ce54812c2050ff1030
+- receptors: 283
+  deck_sha256: a7737e60d5d59eaa23150be1717be7325a17fc0d466ffbac7423b02f8022719a
+  output_sha256: 9485a970dd8de8acb86b18d840c0e53c7cf84fc6795862f70c778d213893b823
+  warnings: 51
+  plotfiles:
+    '1': bdbea01978f486a1823928c62f76ee555203d21ac742a0dbdc6d8fe76e5b54b3
+    '8': faae73a7c51d6bcae1dc34c7a5fa4a22692f332f2b31c81d56f09158757a1190
+synthetic: false

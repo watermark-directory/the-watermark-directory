@@ -1,0 +1,43 @@
+---
+import type { EquipmentRow } from "@watermark/core/facilityModel";
+interface Props {
+  rows: EquipmentRow[];
+  id: string;
+}
+const { rows, id } = Astro.props;
+---
+{rows.length>0 && <>
+  <defs>
+    <g id={`${id}-generators`} stroke="currentColor" stroke-width=".95">
+      <path d="M-6.2 3.2v-5.5L-.5-10v5.5Z" fill="currentColor"/>
+      <path d="M-6.2 3.2L.5 4.6V-.9L-6.2-2.3Z" fill="#afcaff"/>
+      <path d="M.5 4.6L6.2-3.2V-8.7L.5-.9Z" fill="#7496de"/>
+      <path d="M-6.2-2.3L-.5-10 6.2-8.7 .5-.9Z" fill="#e5efff"/>
+      <path d="M-4-2.8L-.3-7.8M-1.8-2.3L1.9-7.3M3-5v-6" fill="none"/>
+    </g>
+    <g id={`${id}-towers`} stroke="currentColor" stroke-width="1.4">
+      <path d="M-10-9V0a10 5.5 0 0 0 20 0v-9Z" fill="#a5dcf3"/>
+      <path d="M-7-5v8M-3-4v9M1-4v9M5-5v9" opacity=".55"/>
+      <ellipse cy="-9" rx="10" ry="5.5" fill="#f3fcff"/>
+      <ellipse cy="-9" rx="6" ry="3.3" fill="currentColor"/>
+      <path d="M-5-9H5M0-12V-6" stroke="#f3fcff" stroke-width="1.25"/>
+    </g>
+  </defs>
+  {rows.map(row=>
+    <a href={row.kind==="generators"?"#facility-2":"#facility-3"}
+       data-system={row.kind} data-feature={row.label} data-info={row.detail}
+       data-hall={row.inferredHall?row.hall:undefined} aria-label={`Inferred · ${row.label}`}>
+      <title>{row.label} · {row.detail}</title>
+      <polyline points={row.centres.join(" ")} stroke="currentColor" stroke-width={row.scale*(row.kind==="generators"?18:26)} stroke-opacity=".12" fill="none"/>
+      {row.centres.map(([x,y])=>
+        <use href={`#${id}-${row.kind}`} transform={`translate(${x} ${y}) scale(${row.scale})`}/>
+      )}
+    </a>
+  )}
+</>}
+<style>
+  a { color:#354ba0;cursor:pointer; }
+  a[data-system="towers"] { color:#075f85; }
+  a:is(:hover,:focus-visible,.selected) {color:var(--bosc-ink);}
+  a:is(:hover,:focus-visible,.selected) polyline { stroke-opacity:.42; }
+</style>

@@ -11,8 +11,10 @@ skipped) / summary absent for a site with no disclosed facility, exactly like th
 from __future__ import annotations
 
 from watermark.config import Settings, get_settings
+from watermark.facility_plan import BuildingPlan
 from watermark.site.feeds import FacilityItem, FacilitySummary
 from watermark.sites import SiteFacility, SiteProfile, active_profile
+from watermark.yamlio import safe_load
 
 
 def _committed_geometry(
@@ -54,6 +56,24 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
         parcels, footprint = _committed_geometry(
             profile, fac, is_primary=(i == 0), settings=settings
         )
+        # Only the resolved facility footprint can supply a plan. Parcel and floor
+        # areas cannot stand in for a measured building footprint.
+        drawing = None
+        equipment_plan = None
+        acres = None
+        citation = None
+        if footprint:
+            data = safe_load((settings.data_dir / footprint).read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                if data.get("building_plan") is not None:
+                    drawing = BuildingPlan.model_validate(data["building_plan"])
+                if data.get("equipment_plan") is not None:
+                    equipment_plan = BuildingPlan.model_validate(data["equipment_plan"])
+                area = data.get("building_footprint_acres")
+                if isinstance(area, dict) and area.get("value") is not None:
+                    if area.get("unit") != "acre" or not area.get("citation"):
+                        raise ValueError(f"{footprint}: expected cited building area in acres")
+                    acres, citation = area["value"], area["citation"]
         items.append(
             FacilityItem(
                 key=fac.key,
@@ -92,8 +112,16 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 cooling_model=fac.cooling_model,
                 cooling_model_source=fac.cooling_model_source,
                 cooling_model_citation=fac.cooling_model_citation,
+                equipment=fac.equipment,
+                building_plan=drawing,
+                equipment_plan=equipment_plan,
+                building_footprint_acres=acres,
+                building_footprint_citation=citation,
                 makeup_mgd=fac.makeup_mgd,
                 makeup_citation=fac.makeup_citation,
+                blowdown_mgd=fac.blowdown_mgd,
+                blowdown_citation=fac.blowdown_citation,
+                blowdown_is_ceiling=fac.blowdown_is_ceiling,
                 parcels_relpath=parcels,
                 footprint_relpath=footprint,
             )

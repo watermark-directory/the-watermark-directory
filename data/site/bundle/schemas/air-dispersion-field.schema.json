@@ -43,6 +43,125 @@
         "title": "Periods",
         "type": "array"
       },
+      "sources_m": {
+        "items": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        "title": "Sources M",
+        "type": "array"
+      },
+      "screens": {
+        "items": {
+          "$ref": "#/$defs/ConcentrationScreen"
+        },
+        "title": "Screens",
+        "type": "array"
+      },
+      "boundary_m": {
+        "items": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "type": "array"
+        },
+        "title": "Boundary M",
+        "type": "array"
+      },
+      "residential": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ResidentialInventory"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "residential_run": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/DispersionRun"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "layouts": {
+        "items": {
+          "$ref": "#/$defs/HallField"
+        },
+        "title": "Layouts",
+        "type": "array"
+      },
+      "schedules": {
+        "items": {
+          "$ref": "#/$defs/ScheduledField"
+        },
+        "title": "Schedules",
+        "type": "array"
+      },
+      "wind": {
+        "items": {
+          "anyOf": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": "Wind",
+        "type": "array"
+      },
+      "placement": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PlacementExperiment"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "windows": {
+        "items": {
+          "$ref": "#/$defs/WindowRun"
+        },
+        "title": "Windows",
+        "type": "array"
+      },
       "stack_is_assumption": {
         "default": true,
         "title": "Stack Is Assumption",
@@ -76,6 +195,166 @@
     "type": "object"
   },
   "$defs": {
+    "ConcentrationScreen": {
+      "additionalProperties": false,
+      "description": "A modeled concentration for one averaging period, screened against the NAAQS.\n\n``max_conc_ug_m3`` is the highest value of ``statistic`` over the **ambient** receptors\n(AQ-08) — the rank the standard's form calls for (AQ-09), not a first-high unless the form\nis one. ``in_property_max_ug_m3`` is the same statistic over the receptors the ambient-air\nboundary excludes, kept so the boundary's effect is on the record, not argued.",
+      "properties": {
+        "pollutant": {
+          "title": "Pollutant",
+          "type": "string"
+        },
+        "averaging_period": {
+          "title": "Averaging Period",
+          "type": "string"
+        },
+        "max_conc_ug_m3": {
+          "title": "Max Conc Ug M3",
+          "type": "number"
+        },
+        "statistic": {
+          "default": "highest value at each receptor",
+          "title": "Statistic",
+          "type": "string"
+        },
+        "rank": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rank"
+        },
+        "naaqs_ug_m3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Naaqs Ug M3"
+        },
+        "naaqs_species": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Naaqs Species"
+        },
+        "naaqs_basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Naaqs Basis"
+        },
+        "pct_of_naaqs": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pct Of Naaqs"
+        },
+        "exceeds_naaqs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exceeds Naaqs"
+        },
+        "peak_x_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak X M"
+        },
+        "peak_y_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peak Y M"
+        },
+        "peak_at_domain_edge": {
+          "default": false,
+          "title": "Peak At Domain Edge",
+          "type": "boolean"
+        },
+        "ambient_receptors": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ambient Receptors"
+        },
+        "in_property_receptors": {
+          "default": 0,
+          "title": "In Property Receptors",
+          "type": "integer"
+        },
+        "in_property_max_ug_m3": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "In Property Max Ug M3"
+        }
+      },
+      "required": [
+        "pollutant",
+        "averaging_period",
+        "max_conc_ug_m3"
+      ],
+      "title": "ConcentrationScreen",
+      "type": "object"
+    },
     "DispersionGeoRef": {
       "additionalProperties": false,
       "description": "The model grid's WGS84 corner box — how the frontend places the field on the map.\n\nThe source sits at ``(source_lon, source_lat)``; ``sw``/``ne`` bound the axis-aligned grid\n(a deck.gl ``[west, south, east, north]`` box). Derived by a local flat-earth projection of\nthe metre grid about the source, so it inherits the field's ``assumption`` provenance.",
@@ -173,6 +452,44 @@
           "title": "Averaging Period",
           "type": "string"
         },
+        "residential_values": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Residential Values",
+          "type": "array"
+        },
+        "onsite": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Onsite",
+          "type": "array"
+        },
+        "boundary_values": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Boundary Values",
+          "type": "array"
+        },
         "values": {
           "items": {
             "anyOf": [
@@ -228,6 +545,1032 @@
         "averaging_period"
       ],
       "title": "DispersionPeriodField",
+      "type": "object"
+    },
+    "DispersionRun": {
+      "additionalProperties": false,
+      "description": "A committed run as a feed row publishes it: the manifest plus where it stands today.",
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "default": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "site": {
+          "title": "Site",
+          "type": "string"
+        },
+        "pollutant": {
+          "title": "Pollutant",
+          "type": "string"
+        },
+        "factors_basis": {
+          "enum": [
+            "ap42",
+            "permit"
+          ],
+          "title": "Factors Basis",
+          "type": "string"
+        },
+        "load_regime": {
+          "anyOf": [
+            {
+              "enum": [
+                "idle",
+                "load"
+              ],
+              "type": "string"
+            },
+            {
+              "const": "hourly",
+              "type": "string"
+            }
+          ],
+          "title": "Load Regime"
+        },
+        "no2_conversion": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "No2 Conversion"
+        },
+        "terrain": {
+          "default": "FLAT",
+          "title": "Terrain",
+          "type": "string"
+        },
+        "model_options": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Model Options",
+          "type": "array"
+        },
+        "run_date": {
+          "format": "date",
+          "title": "Run Date",
+          "type": "string"
+        },
+        "engine": {
+          "$ref": "#/$defs/EngineIdentity"
+        },
+        "deck": {
+          "$ref": "#/$defs/FileIdentity"
+        },
+        "met": {
+          "$ref": "#/$defs/RunMet"
+        },
+        "plotfiles": {
+          "items": {
+            "$ref": "#/$defs/PlotfileIdentity"
+          },
+          "title": "Plotfiles",
+          "type": "array"
+        },
+        "fatal_errors": {
+          "title": "Fatal Errors",
+          "type": "integer"
+        },
+        "warnings": {
+          "title": "Warnings",
+          "type": "integer"
+        },
+        "warning_tally": {
+          "items": {
+            "$ref": "#/$defs/WarningTally"
+          },
+          "title": "Warning Tally",
+          "type": "array"
+        },
+        "output_sha256": {
+          "title": "Output Sha256",
+          "type": "string"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/$defs/RunPart"
+          },
+          "title": "Parts",
+          "type": "array"
+        },
+        "synthetic": {
+          "default": false,
+          "title": "Synthetic",
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "current",
+            "stale"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "artifact": {
+          "title": "Artifact",
+          "type": "string"
+        }
+      },
+      "required": [
+        "site",
+        "pollutant",
+        "factors_basis",
+        "load_regime",
+        "run_date",
+        "engine",
+        "deck",
+        "met",
+        "plotfiles",
+        "fatal_errors",
+        "warnings",
+        "output_sha256",
+        "state",
+        "artifact"
+      ],
+      "title": "DispersionRun",
+      "type": "object"
+    },
+    "EngineIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "title": "Version",
+          "type": "string"
+        },
+        "binary_sha256": {
+          "title": "Binary Sha256",
+          "type": "string"
+        },
+        "build": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Build",
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "binary_sha256"
+      ],
+      "title": "EngineIdentity",
+      "type": "object"
+    },
+    "FileIdentity": {
+      "additionalProperties": false,
+      "description": "A file named by its content: what was read or written, never where it sat.",
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "bytes"
+      ],
+      "title": "FileIdentity",
+      "type": "object"
+    },
+    "HallField": {
+      "additionalProperties": false,
+      "description": "An independent AERMOD sensitivity run on the parent field's grid and met pair.",
+      "properties": {
+        "halls": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Halls",
+          "type": "array"
+        },
+        "hub_id": {
+          "title": "Hub Id",
+          "type": "string"
+        },
+        "sources_m": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Sources M",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Assumptions",
+          "type": "array"
+        },
+        "fleet_emission_g_s": {
+          "title": "Fleet Emission G S",
+          "type": "number"
+        },
+        "residential_run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DispersionRun"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DispersionRun"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "periods": {
+          "items": {
+            "$ref": "#/$defs/DispersionPeriodField"
+          },
+          "title": "Periods",
+          "type": "array"
+        },
+        "screens": {
+          "items": {
+            "$ref": "#/$defs/ConcentrationScreen"
+          },
+          "title": "Screens",
+          "type": "array"
+        },
+        "provenance": {
+          "const": "assumption",
+          "default": "assumption",
+          "title": "Provenance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "halls",
+        "hub_id",
+        "sources_m",
+        "source_ids",
+        "assumptions",
+        "fleet_emission_g_s",
+        "run",
+        "periods",
+        "screens"
+      ],
+      "title": "HallField",
+      "type": "object"
+    },
+    "OutageWeather": {
+      "additionalProperties": false,
+      "description": "AERMET surface observations over one noon-to-06:00 window in standard time.",
+      "properties": {
+        "day": {
+          "title": "Day",
+          "type": "string"
+        },
+        "season": {
+          "title": "Season",
+          "type": "string"
+        },
+        "mean_speed_ms": {
+          "title": "Mean Speed Ms",
+          "type": "number"
+        },
+        "mean_from_deg": {
+          "title": "Mean From Deg",
+          "type": "number"
+        },
+        "direction_consistency": {
+          "title": "Direction Consistency",
+          "type": "number"
+        },
+        "hourly": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Hourly",
+          "type": "array"
+        }
+      },
+      "required": [
+        "day",
+        "season",
+        "mean_speed_ms",
+        "mean_from_deg",
+        "direction_consistency",
+        "hourly"
+      ],
+      "title": "OutageWeather",
+      "type": "object"
+    },
+    "PlacementExperiment": {
+      "additionalProperties": false,
+      "properties": {
+        "halls": {
+          "title": "Halls",
+          "type": "integer"
+        },
+        "main_units": {
+          "title": "Main Units",
+          "type": "integer"
+        },
+        "hub_id": {
+          "title": "Hub Id",
+          "type": "string"
+        },
+        "north_m": {
+          "title": "North M",
+          "type": "number"
+        },
+        "east_m": {
+          "title": "East M",
+          "type": "number"
+        },
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/PlacementRun"
+          },
+          "title": "Cases",
+          "type": "array"
+        },
+        "row_geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RowGeometry"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "plume_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plume Sha256"
+        }
+      },
+      "required": [
+        "halls",
+        "main_units",
+        "hub_id",
+        "north_m",
+        "east_m",
+        "cases"
+      ],
+      "title": "PlacementExperiment",
+      "type": "object"
+    },
+    "PlacementRun": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "$ref": "#/$defs/WindowIndex"
+        },
+        "run": {
+          "$ref": "#/$defs/DispersionRun"
+        },
+        "case": {
+          "enum": [
+            "ew",
+            "ns",
+            "north-ew",
+            "north-ns",
+            "north",
+            "spread",
+            "north-spread",
+            "compact",
+            "apart",
+            "turned",
+            "north-compact",
+            "north-apart",
+            "north-turned"
+          ],
+          "title": "Case",
+          "type": "string"
+        },
+        "sources_m": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Sources M",
+          "type": "array"
+        }
+      },
+      "required": [
+        "index",
+        "run",
+        "case",
+        "sources_m"
+      ],
+      "title": "PlacementRun",
+      "type": "object"
+    },
+    "PlotfileIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "sha256": {
+          "title": "Sha256",
+          "type": "string"
+        },
+        "bytes": {
+          "title": "Bytes",
+          "type": "integer"
+        },
+        "averaging_period": {
+          "title": "Averaging Period",
+          "type": "string"
+        },
+        "receptors": {
+          "title": "Receptors",
+          "type": "integer"
+        },
+        "statistic": {
+          "default": "",
+          "title": "Statistic",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "sha256",
+        "bytes",
+        "averaging_period",
+        "receptors"
+      ],
+      "title": "PlotfileIdentity",
+      "type": "object"
+    },
+    "ResidentialInventory": {
+      "properties": {
+        "site": {
+          "title": "Site",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "query": {
+          "title": "Query",
+          "type": "string"
+        },
+        "extent": {
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Extent",
+          "type": "array"
+        },
+        "credit": {
+          "title": "Credit",
+          "type": "string"
+        },
+        "retrieved": {
+          "title": "Retrieved",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "maxItems": 5,
+            "minItems": 5,
+            "prefixItems": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "site",
+        "source",
+        "query",
+        "extent",
+        "credit",
+        "retrieved",
+        "points"
+      ],
+      "title": "ResidentialInventory",
+      "type": "object"
+    },
+    "RowGeometry": {
+      "additionalProperties": false,
+      "description": "Dimensions of the counterfactual controls in local model coordinates.",
+      "properties": {
+        "per_row": {
+          "title": "Per Row",
+          "type": "integer"
+        },
+        "compact_gap_m": {
+          "title": "Compact Gap M",
+          "type": "number"
+        },
+        "pitch_m": {
+          "title": "Pitch M",
+          "type": "number"
+        },
+        "angle_deg": {
+          "title": "Angle Deg",
+          "type": "number"
+        },
+        "centers_m": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "type": "array"
+          },
+          "title": "Centers M",
+          "type": "array"
+        },
+        "hub_move_m": {
+          "title": "Hub Move M",
+          "type": "number"
+        }
+      },
+      "required": [
+        "per_row",
+        "compact_gap_m",
+        "pitch_m",
+        "angle_deg",
+        "centers_m",
+        "hub_move_m"
+      ],
+      "title": "RowGeometry",
+      "type": "object"
+    },
+    "RunMet": {
+      "additionalProperties": false,
+      "description": "The meteorology one run read, by identity.",
+      "properties": {
+        "year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Year"
+        },
+        "surface_wban": {
+          "title": "Surface Wban",
+          "type": "string"
+        },
+        "upperair_wmo": {
+          "title": "Upperair Wmo",
+          "type": "string"
+        },
+        "surface_file": {
+          "$ref": "#/$defs/FileIdentity"
+        },
+        "profile_file": {
+          "$ref": "#/$defs/FileIdentity"
+        },
+        "sfc_header": {
+          "title": "Sfc Header",
+          "type": "string"
+        },
+        "aermet_version": {
+          "title": "Aermet Version",
+          "type": "string"
+        },
+        "aermet_source": {
+          "default": "",
+          "title": "Aermet Source",
+          "type": "string"
+        },
+        "surface_characteristics": {
+          "$ref": "#/$defs/SurfaceCharacteristics"
+        },
+        "inputs": {
+          "items": {
+            "$ref": "#/$defs/FileIdentity"
+          },
+          "title": "Inputs",
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "year",
+        "surface_wban",
+        "upperair_wmo",
+        "surface_file",
+        "profile_file",
+        "sfc_header",
+        "aermet_version",
+        "surface_characteristics"
+      ],
+      "title": "RunMet",
+      "type": "object"
+    },
+    "RunPart": {
+      "additionalProperties": false,
+      "description": "One execution of a run that was made as several, each over a subset of the receptors.\n\nNone of a part's own files is committed. What is kept is enough to say which execution it\nwas: the deck it ran (re-derivable from the committed deck by\n:func:`watermark.air.aermod.split.plan_split`, which is how staleness checks it) and the\nhashes of what it wrote.",
+      "properties": {
+        "receptors": {
+          "title": "Receptors",
+          "type": "integer"
+        },
+        "deck_sha256": {
+          "title": "Deck Sha256",
+          "type": "string"
+        },
+        "output_sha256": {
+          "title": "Output Sha256",
+          "type": "string"
+        },
+        "warnings": {
+          "title": "Warnings",
+          "type": "integer"
+        },
+        "plotfiles": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Plotfiles",
+          "type": "object"
+        }
+      },
+      "required": [
+        "receptors",
+        "deck_sha256",
+        "output_sha256",
+        "warnings"
+      ],
+      "title": "RunPart",
+      "type": "object"
+    },
+    "ScheduledField": {
+      "additionalProperties": false,
+      "description": "An independent hourly scenario sharing only geography with the continuous field.",
+      "properties": {
+        "schedule": {
+          "title": "Schedule",
+          "type": "string"
+        },
+        "weather": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OutageWeather"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DispersionRun"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "residential_run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DispersionRun"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "periods": {
+          "items": {
+            "$ref": "#/$defs/DispersionPeriodField"
+          },
+          "title": "Periods",
+          "type": "array"
+        },
+        "screens": {
+          "items": {
+            "$ref": "#/$defs/ConcentrationScreen"
+          },
+          "title": "Screens",
+          "type": "array"
+        },
+        "layouts": {
+          "items": {
+            "$ref": "#/$defs/HallField"
+          },
+          "title": "Layouts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schedule",
+        "basis",
+        "year",
+        "run",
+        "residential_run",
+        "periods",
+        "screens",
+        "layouts"
+      ],
+      "title": "ScheduledField",
+      "type": "object"
+    },
+    "SurfaceCharacteristics": {
+      "additionalProperties": false,
+      "description": "How AERMET's METPREP was given albedo, Bowen ratio and surface roughness.\n\nA modelling choice with evidentiary weight, so it is stated by whoever made the met and\ncarried verbatim: ``method`` names the tool or table, ``standing`` is the evidence tag the\nchoice earns (``[derived]`` / ``[reference]`` / ``[inference]``), ``citation`` is where the\nvalues can be read.",
+      "properties": {
+        "method": {
+          "title": "Method",
+          "type": "string"
+        },
+        "standing": {
+          "title": "Standing",
+          "type": "string"
+        },
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "detail": {
+          "default": "",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "standing",
+        "citation"
+      ],
+      "title": "SurfaceCharacteristics",
+      "type": "object"
+    },
+    "WarningTally": {
+      "additionalProperties": false,
+      "description": "One AERMOD warning code as the run reported it (``aermod.out`` is not committed).",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "pathway": {
+          "title": "Pathway",
+          "type": "string"
+        },
+        "count": {
+          "title": "Count",
+          "type": "integer"
+        },
+        "first": {
+          "title": "First",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "pathway",
+        "count",
+        "first"
+      ],
+      "title": "WarningTally",
+      "type": "object"
+    },
+    "WindowIndex": {
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "const": "rle-peak-hour-v2",
+          "default": "rle-peak-hour-v2",
+          "title": "Encoding",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "hours": {
+          "title": "Hours",
+          "type": "integer"
+        },
+        "width": {
+          "default": 18,
+          "title": "Width",
+          "type": "integer"
+        },
+        "scale": {
+          "default": 100000,
+          "title": "Scale",
+          "type": "integer"
+        },
+        "receptors": {
+          "title": "Receptors",
+          "type": "integer"
+        },
+        "starts": {
+          "title": "Starts",
+          "type": "integer"
+        },
+        "complete": {
+          "title": "Complete",
+          "type": "integer"
+        },
+        "calm": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Calm",
+          "type": "array"
+        },
+        "missing": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "post_sha256": {
+          "title": "Post Sha256",
+          "type": "string"
+        },
+        "deck_sha256": {
+          "title": "Deck Sha256",
+          "type": "string"
+        },
+        "output_sha256": {
+          "title": "Output Sha256",
+          "type": "string"
+        },
+        "quality_sha256": {
+          "title": "Quality Sha256",
+          "type": "string"
+        },
+        "series_sha256": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Series Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "year",
+        "hours",
+        "receptors",
+        "starts",
+        "complete",
+        "calm",
+        "missing",
+        "post_sha256",
+        "deck_sha256",
+        "output_sha256",
+        "quality_sha256",
+        "series_sha256"
+      ],
+      "title": "WindowIndex",
+      "type": "object"
+    },
+    "WindowRun": {
+      "additionalProperties": false,
+      "properties": {
+        "index": {
+          "$ref": "#/$defs/WindowIndex"
+        },
+        "run": {
+          "$ref": "#/$defs/DispersionRun"
+        },
+        "halls": {
+          "title": "Halls",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "index",
+        "run",
+        "halls"
+      ],
+      "title": "WindowRun",
       "type": "object"
     }
   }

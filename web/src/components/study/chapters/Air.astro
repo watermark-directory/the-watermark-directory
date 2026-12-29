@@ -155,8 +155,9 @@ const stackClause = stackAssumed
 
       {airAnnex && (
         <p class="air-annexline">
-          The full gridded field — switch pollutant and period, hover receptors, toggle the
-          NAAQS isopleth — is in the <a href={withSite("/environment/air")}>air annex</a>.
+          {fields[0]?.layouts?.length ? <>
+            This screen uses a uniform generator grid. <a href={withSite("/environment/air/")+"#layout-model"}>Compare the inferred hall layouts</a> at a fixed receptor or across the full map.
+          </> : <>Explore the concentration grid by pollutant and period in the <a href={withSite("/environment/air")}>air annex</a>.</>}
         </p>
       )}
       {imageryAnnex && (

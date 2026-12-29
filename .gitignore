@@ -215,3 +215,9 @@ runs/
 # RSEI v2.3.12 offline test fixture (a small committed Allen County slice zip). The
 # user's global gitignore excludes *.zip, so re-include just this fixture (#1148).
 !tests/fixtures/rsei/*.zip
+
+# Reproducible simulation outputs. Keep indexes and input decks under review.
+/data/scenarios/air-windows/**/windows.deflate
+/data/scenarios/air-placement/**/windows.deflate
+/data/scenarios/air-plumes/**/plumes.deflate
+/data/scenarios/air-schedules/**/*.plt

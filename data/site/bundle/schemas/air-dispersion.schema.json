@@ -634,12 +634,20 @@
           "type": "string"
         },
         "load_regime": {
-          "enum": [
-            "idle",
-            "load"
+          "anyOf": [
+            {
+              "enum": [
+                "idle",
+                "load"
+              ],
+              "type": "string"
+            },
+            {
+              "const": "hourly",
+              "type": "string"
+            }
           ],
-          "title": "Load Regime",
-          "type": "string"
+          "title": "Load Regime"
         },
         "no2_conversion": {
           "anyOf": [

@@ -39,6 +39,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import lzma
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -223,7 +224,7 @@ class CommittedRun(BaseModel):
     site: str
     pollutant: str
     factors_basis: FactorBasis
-    load_regime: LoadRegime
+    load_regime: LoadRegime | Literal["hourly"]
     no2_conversion: str | None = None
     # Both read from AERMOD's own ``MODELING OPTIONS USED`` line, never from the deck: a deck
     # can ask for an option the engine overrides (FLAT under DFAULT, W206).
@@ -322,7 +323,9 @@ def deck_sha256(deck: ScreeningDeck) -> str:
 
 
 def expected_receptors(deck: ScreeningDeck) -> int | None:
-    """How many rows each plotfile of a FLAT deck holds: grid nodes plus fenceline receptors."""
+    """Rows per FLAT plotfile for a discrete network or a grid with boundary points."""
+    if deck.discrete_only:
+        return len(deck.discrete_only)
     if deck.grid is None or deck.terrain is not None:
         return None
     return deck.grid.nx * deck.grid.ny + len(deck.fenceline)
@@ -390,12 +393,18 @@ def plotfile_problems(
     """
     labels = read_plotfile_labels(text)
     rank = deck.ranks.get(ave)
-    std = naaqs_for(pollutant, ave, settings=settings)
+    duration = "1" if ave in ("1MAX", "EVENT") else ave
+    std = naaqs_for(pollutant, duration, settings=settings)
     problems = plotfile_label_problems(
         labels,
-        ave_period=ave,
+        ave_period=duration,
         rank=rank,
-        daily_max=bool(std is not None and std.daily_max and rank is not None),
+        daily_max=bool(
+            "CO POLLUTID  NO2 H1H" not in deck.inp_text
+            and std is not None
+            and std.daily_max
+            and rank is not None
+        ),
     )
     ran = options_terrain(labels.model_options)
     if ran != deck_terrain(deck):
@@ -434,7 +443,9 @@ def engine_pin_drift(run: CommittedRun) -> str | None:
     )
 
 
-def parts_problems(parts: Sequence[RunPart], deck_text: str, *, periods: list[str]) -> list[str]:
+def parts_problems(
+    parts: Sequence[RunPart], deck_text: str, *, periods: list[str], discrete_only: bool = False
+) -> list[str]:
     """Every way ``parts`` is not the split of ``deck_text`` into that many executions.
 
     The part decks are not committed, so they are cut again from the committed deck and compared
@@ -442,7 +453,7 @@ def parts_problems(parts: Sequence[RunPart], deck_text: str, *, periods: list[st
     """
     n = len(parts)
     try:
-        plan = plan_split(deck_text, n)
+        plan = plan_split(deck_text, n, discrete_only=discrete_only)
     except SplitError as exc:
         return [
             f"the manifest records a run made in {n} part(s), which is not a split of the "
@@ -601,6 +612,7 @@ def write_committed_run(
     met: MetProvenance,
     run_date: dt.date | None = None,
     synthetic: bool = False,
+    regeneration: str | None = None,
     settings: Settings | None = None,
 ) -> tuple[CommittedRun, Path]:
     """Cut a committed run from one execution of ``deck``, or from the parts of a split one.
@@ -679,7 +691,7 @@ def write_committed_run(
         site=settings.site,
         pollutant=pollutant,
         factors_basis=PUBLISHED_BASIS,
-        load_regime=PUBLISHED_LOAD_REGIME,
+        load_regime="hourly" if "SO HOUREMIS " in deck.inp_text else PUBLISHED_LOAD_REGIME,
         no2_conversion=deck.no2_conversion,
         terrain=options_terrain(model_options),
         model_options=model_options,
@@ -714,9 +726,10 @@ def write_committed_run(
         parts=done.parts,
         synthetic=synthetic,
     )
+    command = regeneration or f"watermark --site {settings.site} air run --pollutant {pollutant}"
     header = (
         f"# AERMOD run for {settings.site} {pollutant} — written by "
-        f"`watermark --site {settings.site} air run --pollutant {pollutant}`.\n"
+        f"`{command}`.\n"
         "# Regenerate; never hand-edit. The export publishes it only while aermod.inp still "
         "matches\n# the deck the current permit, fleet and profile generate.\n"
     )
@@ -746,6 +759,15 @@ def load_committed_run(
         return None
     run = CommittedRun.model_validate(safe_load(manifest.read_text(encoding="utf-8")))
     return run, directory
+
+
+def plot_bytes(path: Path) -> bytes:
+    """Read a local raw result or its lossless, offline schedule input."""
+    if not path.exists() and "air-schedules" in path.parts:
+        packed = path.with_suffix(".plt.xz")
+        if packed.is_file():
+            return lzma.decompress(packed.read_bytes())
+    return path.read_bytes()
 
 
 def stale_reasons(
@@ -779,7 +801,10 @@ def stale_reasons(
         reasons.append(f"the committed {run.deck.name} does not match the hash recorded for it")
     elif run.parts:
         reasons += parts_problems(
-            run.parts, deck_file.read_text(encoding="utf-8"), periods=sorted(deck.plotfiles)
+            run.parts,
+            deck_file.read_text(encoding="utf-8"),
+            periods=sorted(deck.plotfiles),
+            discrete_only=bool(deck.discrete_only),
         )
     recorded = {p.averaging_period: p for p in run.plotfiles}
     if set(recorded) != set(deck.plotfiles):
@@ -790,7 +815,11 @@ def stale_reasons(
     want = expected_receptors(deck)
     for ident in recorded.values():
         path = directory / ident.name
-        if not path.is_file() or sha256_file(path) != ident.sha256:
+        try:
+            raw = plot_bytes(path)
+        except (FileNotFoundError, lzma.LZMAError):
+            raw = b""
+        if not raw or sha256_bytes(raw) != ident.sha256:
             reasons.append(f"plotfile {ident.name} does not match the hash recorded for it")
         elif want is not None and ident.receptors != want:
             reasons.append(
@@ -799,7 +828,7 @@ def stale_reasons(
         else:
             # The file answers for itself: its own columns and header, not the manifest's label.
             labels, problems = plotfile_problems(
-                path.read_text(encoding="utf-8"),
+                raw.decode("utf-8"),
                 pollutant=cast("Pollutant", pollutant),
                 ave=ident.averaging_period,
                 deck=deck,
@@ -839,7 +868,11 @@ class ResolvedRun:
 
 
 def resolve_committed_run(
-    deck: ScreeningDeck, pollutant: Pollutant, settings: Settings | None = None
+    deck: ScreeningDeck,
+    pollutant: Pollutant,
+    settings: Settings | None = None,
+    *,
+    layout_root: Path | None = None,
 ) -> ResolvedRun:
     """The committed run for ``deck`` as an :class:`AermodResult` — never a live execution.
 
@@ -847,14 +880,20 @@ def resolve_committed_run(
     saying why. A current run → its plotfiles parsed exactly as a live run's are.
     """
     settings = settings or get_settings()
-    found = load_committed_run(pollutant, settings)
+    # A separate sensitivity run tree changes the lookup, never the synthetic-data guard.
+    lookup = (
+        settings
+        if layout_root is None
+        else settings.model_copy(update={"air_runs_dir": layout_root})
+    )
+    found = load_committed_run(pollutant, lookup)
     if found is None:
         return ResolvedRun(result=AermodResult(available=False, note=NO_RUN_NOTE))
     run, directory = found
     try:
         artifact = directory.relative_to(settings.data_dir).as_posix()
     except ValueError:  # an overridden runs dir outside the data tree
-        artifact = directory.relative_to(runs_root(settings)).as_posix()
+        artifact = directory.relative_to(runs_root(lookup)).as_posix()
     reasons = stale_reasons(run, directory, deck, pollutant=pollutant, settings=settings)
     record = DispersionRun(
         **run.model_dump(),
@@ -883,7 +922,7 @@ def resolve_committed_run(
         rec
         for ident in run.plotfiles
         for rec in parse_plotfile(
-            (directory / ident.name).read_text(encoding="utf-8"),
+            plot_bytes(directory / ident.name).decode("utf-8"),
             ave_period=ident.averaging_period,
         )
     ]

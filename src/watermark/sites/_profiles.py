@@ -48,8 +48,10 @@ from watermark.sites._model import (
     FacilityLifecycle,
     FederalInstallation,
     GensetRatingBasis,
+    HallLayout,
     ItLoadGrounding,
     PaperMill,
+    PermitEquipment,
     SanitaryTieIn,
     SiteFacility,
     SiteProfile,
@@ -60,6 +62,23 @@ from watermark.sites._model import (
 # see tests/test_sites.py for the zero-drift golden snapshot.
 _LIMA = SiteProfile(
     slug="lima",
+    air_outage_dates=(
+        "2023-07-01",
+        "2023-01-07",
+        "2023-04-08",
+        "2023-10-14",
+        "2023-02-04",
+        "2023-03-18",
+        "2023-06-03",
+        "2023-09-16",
+    ),
+    air_testing_basis=(
+        "Ohio EPA permit P0138965, responses 50-52 and 55 (PDF pp. 16-17), B.4 and C.1.d(2) "
+        "(p. 59). Similar Ohio facilities typically test for up to 12 hours per engine annually. "
+        "The ordinary maintenance and readiness limit is 100 hours per engine per year. "
+        "The 500 hours used for potential emissions are not a schedule. All operation counts "
+        "toward the rolling 12-month fleet limits of 235.62 tons NOₓ and 96.06 tons CO."
+    ),
     basin="maumee",
     # config knobs
     nwis_sites=["04187100", "04186500"],
@@ -232,6 +251,43 @@ _LIMA = SiteProfile(
             ),
             # end_use left [open] on purpose — which type the Lima campus is (and who can use it) is the
             # unresolved question the end-use explorer (endUse.ts / docs/end-use-and-workloads.md) turns on.
+            equipment=PermitEquipment(
+                record="permits/4132514.epa.yaml",
+                generators=115,
+                generator_groups={"GEN 1": 38, "GEN 2": 38, "GEN 3": 38, "Hub": 1},
+                towers=36,
+                hall_layout=HallLayout(
+                    reference_hall="Building 01",
+                    generator_row="Rectangular pads",
+                    tower_row="MCP pads",
+                    generator_groups=("GEN 1", "GEN 2", "GEN 3"),
+                    tower_groups={"TWR 1": 12, "TWR 2": 12, "TWR 3": 12},
+                    hall_evidence={
+                        "Building 01": (
+                            "Sheet 3107 shows long pads by a fuel cabinet to the north and "
+                            "12 MCP pads near the MWT pair to the south. The December image "
+                            "shows strips on both sides. Equipment assignments are inferred."
+                        ),
+                        "East pad": (
+                            "The November and December images show a strip north of the east pad "
+                            "aligned with the long pads at Building 01. The tower row is a weaker "
+                            "inference based on the matching hall dimensions."
+                        ),
+                        "South pad": (
+                            "Lowest confidence. Imagery supports a graded rectangle but does not "
+                            "resolve either equipment row. Both rows repeat the Building 01 pattern."
+                        ),
+                    },
+                    basis=(
+                        "The permit lists three equal groups per system without mapping group "
+                        "numbers to buildings. The model spreads 38 generator symbols across "
+                        "the span of 34 traced pads and places 12 tower symbols over the MCP "
+                        "row. P115 is separate from these hall groups. Sentinel-2 pixels "
+                        "cover 10 m and cannot confirm individual units."
+                    ),
+                ),
+                scope="P001-P114 serve the halls. P115 is a smaller hub generator. The permit lists three groups of 38 hall generators and three groups of 12 towers.",
+            ),
             genset_count=114,
             genset_mw=2.75,  # MW each (~2,750 ekW), per the air permit
             # [verified: draft] the ~2,750 ekW rating is on the draft public notice and CBI-redacted
@@ -796,6 +852,13 @@ _FORT_WAYNE = SiteProfile(
             # The fleet is the one the operating permit in force covers: IDEM Significant Permit
             # Modification 003-48840-00530, issued 2026-06-01 (#1450). It replaced the 2024 permit's
             # 34 engines, rated by heat input only.
+            equipment=PermitEquipment(
+                record="idem/fort-wayne/48840f.idem.yaml",
+                generators=177,
+                generator_groups={"2024 main": 34, "2026 main": 140, "Ancillary": 3},
+                towers=64,
+                scope="Conditions A.2-A.3 list 174 main generators and three ancillary generators. The tower groups cover 15 and 49 units.",
+            ),
             genset_count=174,  # [verified] Gen 1-34 (approved 2024) + Gen 35-174 (approved 2025), A.2
             # [inference] The permit states ENGINE output, "4,043 Bhp (3,015 kW)", not what the
             # generator delivers. 3.015 MW x ~0.96 generator efficiency [assumption] = ~2.9 MWe, so
@@ -2177,6 +2240,12 @@ _SPRINGFIELD = SiteProfile(
             # printed pp. 17-18, image). The three existing 2 MW Kohler engines B001-B003 "remain
             # authorized under PBR" (Response to Comments, PDF p. 3, image) — a separate
             # authorization, so outside the identical fleet this field counts.
+            equipment=PermitEquipment(
+                record="oepa/springfield/P0137676.ptio.yaml",
+                generators=48,
+                towers=None,
+                scope="Section C.1 covers 48 new generators. Three existing engines have separate authorization.",
+            ),
             genset_count=48,
             genset_mw=2.0,
             genset_rating_basis=GensetRatingBasis.DISCLOSED,
@@ -3193,6 +3262,13 @@ _SIDNEY = SiteProfile(
             # 0.40 MW, P186 at 0.25 MW, P187-P190 at 1.60 MW each; 7.05 MW together) are named
             # in the citation and excluded from the product. Restating the count as 190 would
             # multiply six engines by a rating the draft does not give them.
+            equipment=PermitEquipment(
+                record="oepa/sidney/4330768.epa.yaml",
+                generators=190,
+                generator_groups={"Group 1 · MTU": 132, "Group 2 · Cat": 52, "Smaller units": 6},
+                towers=None,
+                scope="The draft lists 184 generators at 2.75 MW and six smaller units. The final permit may differ.",
+            ),
             genset_count=184,  # [verified: draft] 132 + 52 units rated 2.75 MW (eDoc 4330768)
             genset_mw=2.75,  # [verified: draft] stated per-engine rating, both 2.75 MW groups
             genset_rating_basis=GensetRatingBasis.DRAFT_PENDING,
@@ -4316,6 +4392,19 @@ _SANDUSKY = SiteProfile(
             facility_type="data center campus (Aligned NEO-01; tenant and end use not named)",  # [verified] the incentives are for a data center; type beyond that [open]
             # [verified] final PTI P0137086, Section C: Groups 1-4 = 14 + 28 + 63 + 77 generators,
             # each "3000 ekW", diesel-fired (printed pp. 33, 41, 49, 58). House units P183-P186 excluded.
+            equipment=PermitEquipment(
+                record="oepa/sandusky/P0137086.pti.yaml",
+                generators=186,
+                generator_groups={
+                    "Group 1": 14,
+                    "Group 2": 28,
+                    "Group 3": 63,
+                    "Group 4": 77,
+                    "House": 4,
+                },
+                towers=None,
+                scope="Groups 1-4 cover 182 hall generators. Four more serve the buildings.",
+            ),
             genset_count=182,
             genset_mw=3.0,
             genset_rating_basis=GensetRatingBasis.DISCLOSED,
@@ -5218,6 +5307,19 @@ _PORTSMOUTH = SiteProfile(
             # [verified] P0140356 Section C.1 (p. 60) and the authorization list (pp. 17, 23, 28),
             # read off the images: P001-P047 = DC1_G001..G047 and P048-P094 = DC2_G001..G047,
             # each "2,750 eKW diesel fired emergency generator".
+            equipment=PermitEquipment(
+                record="oepa/portsmouth/P0140356.pti.yaml",
+                generators=197,
+                generator_groups={
+                    "East · DC1": 47,
+                    "East · DC2": 47,
+                    "Possible west · DC3": 38,
+                    "Possible west · DC4": 38,
+                    "Hall unspecified": 27,
+                },
+                towers=32,
+                scope="Response 15 (p. 8) places DC1 and DC2 east of Gallia Pike. Only these halls enter the load estimate. DC3 and DC4 west of the road and their tower cooling are possibilities. Counts follow the equipment IDs on pp. 16-52.",
+            ),
             genset_count=94,
             genset_mw=2.75,
             genset_rating_basis=GensetRatingBasis.DISCLOSED,

@@ -23,8 +23,8 @@ and options. The rows are then put back in the order one execution would have wr
 That a subset reproduces the whole is **measured, not documented by AERMOD** (``docs/AERMOD.md``
 has the numbers): on the published decks a split run's merged plotfiles are the unsplit run's.
 It was measured for a FLAT deck of one ``GRIDCART … XYINC`` network plus ``DISCCART x y``
-receptors, which is the only shape :func:`plan_split` accepts. Anything else is refused rather
-than split on the expectation that it would also work.
+receptors. Residential runs explicitly opt into a discrete-only pathway. They distribute
+successive coordinates round-robin across parts and restore the inventory order on merge.
 """
 
 from __future__ import annotations
@@ -110,13 +110,12 @@ def _grid_coords(m: re.Match[str]) -> list[Coord]:
     return [(x0 + i * dx, y0 + j * dy) for j in range(ny) for i in range(nx)]
 
 
-def plan_split(inp_text: str, parts: int) -> SplitPlan:
+def plan_split(inp_text: str, parts: int, *, discrete_only: bool = False) -> SplitPlan:
     """Cut ``inp_text`` into ``parts`` decks that differ only in which receptors they hold.
 
-    Raises :class:`SplitError` for a deck this module has not been measured on: anything in the
-    ``RE`` pathway other than one ``GRIDCART … XYINC`` network followed by ``DISCCART x y``
-    lines (so an ELEV deck, whose receptors carry elevations, is refused), or a ``parts`` that
-    would leave a part with fewer than two grid rows.
+    By default require one GRIDCART XYINC network followed by optional DISCCART
+    lines, with at least two grid rows per part. With discrete_only, require only
+    distinct DISCCART x y points. Both modes reject elevation-bearing records.
     """
     if parts < 2:
         raise SplitError(f"a split needs at least 2 parts, not {parts}")
@@ -146,6 +145,18 @@ def plan_split(inp_text: str, parts: int) -> SplitPlan:
             brackets.append(f"{m.group(2)} {m.group(1)}")
         else:
             raise SplitError(f"the RE pathway holds a line this split does not handle: {mark!r}")
+    if discrete_only:
+        if grid or brackets or len(discrete) < parts or len(set(discrete_xy)) != len(discrete):
+            raise SplitError("Expected distinct DISCCART receptors only, at least one per part")
+        return SplitPlan(
+            inp_text=inp_text,
+            inp_texts=tuple(
+                "".join([*lines[: start + 1], *discrete[k::parts], *lines[end:]])
+                for k in range(parts)
+            ),
+            coords=tuple(tuple(discrete_xy[k::parts]) for k in range(parts)),
+            order=tuple((i % parts, i // parts) for i in range(len(discrete))),
+        )
     if grid is None:
         raise SplitError("the RE pathway has no GRIDCART … XYINC network")
     net = grid.group(1)

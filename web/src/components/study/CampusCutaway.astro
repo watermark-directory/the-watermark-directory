@@ -1,0 +1,78 @@
+---
+import { campusSection } from "@watermark/core/facilityModel";
+import type { BuildingPlan } from "@watermark/core/feeds";
+
+import InferredEquipment from "./InferredEquipment.astro";
+import type { EquipmentRow } from "@watermark/core/facilityModel";
+interface Props {
+  rows: EquipmentRow[];
+  plan: BuildingPlan;
+  id: string;
+}
+const { plan, id, rows } = Astro.props;
+const features = campusSection(plan, rows.length > 0);
+const grid = `${id}-grid`;
+const hatch = `${id}-hatch`;
+---
+<div class="campus">
+  <div class="key">
+    <span>Traced outlines</span>
+    <label><input type="checkbox" checked/> Inferred heights</label>
+  </div>
+  <svg viewBox="0 0 720 400" role="group" aria-label={plan.caption} stroke-linejoin="round">
+    <defs>
+      <pattern id={grid} width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="scale(1 .55) rotate(22.5)">
+        <path d="M36 0H0V36" fill="none" stroke="var(--bosc-rule)"/>
+      </pattern>
+      <pattern id={hatch} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d="M0 0V5" stroke="var(--amber)" stroke-width="2"/>
+      </pattern>
+    </defs>
+    <rect width="720" height="400" fill={`url(#${grid})`}/>
+    {features.map(feature=>(
+      <a href="#facility-4" data-candidate={feature.planUse} data-area={feature.siteArea || undefined} data-feature={feature.label} data-info={feature.detail} aria-label={feature.label}>
+        <title>{feature.label} · {feature.detail}</title>
+        {feature.rings.map(ring=><polygon class:list={["floor",{yard:feature.equipment}]} points={ring.join(" ")}/>)}
+        {!(feature.equipment && plan.candidates?.length) && <g class="height" stroke="var(--amber)" stroke-width="1" stroke-dasharray="4 2">
+          {feature.walls.map(w=><path d={w.path} fill={w.rear ? `url(#${hatch})` : "var(--warm)"}/>)}
+        </g>}
+        {feature.rings.map(ring=><polygon points={ring.join(" ")} class="edge" fill="none" stroke-width="1.7"/>)}
+      </a>
+    ))}
+    <InferredEquipment rows={rows} id={id}/>
+    {features.map(({label,x,y,top,bottom,equipment,planUse,siteArea,possibleUnit})=>{
+      if(plan.candidates?.length && equipment) return null;
+      const small=bottom-top<21;
+      const name=siteArea?label:label.replace(/^Hub /,"H");
+      const cy=small?top-18:y;
+      return <a href="#facility-4" data-candidate={planUse} data-pick={label} aria-label={`Inspect ${label}`}>
+        {small && <path d={`M${x} ${top}V${cy}`} stroke="currentColor"/>}
+        <text x={x} y={cy} dy={possibleUnit?-2:5} text-anchor="middle" font-weight="700" font-size={siteArea?12:small?12:equipment?15:14}>{planUse || name}</text>
+        {possibleUnit && <text data-system="hub" x={x} y={cy+14} text-anchor="middle" font-weight="700" font-size="13">{possibleUnit}?</text>}
+      </a>
+    })}
+  </svg>
+</div>
+<style>
+  .campus { --amber:color-mix(in srgb,#c67218 75%,var(--bosc-ink)); --warm:color-mix(in srgb,var(--amber) 40%,var(--bosc-bg)); }
+  .key { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:space-between; font-size:var(--fs-sm-rel); font-weight:600; padding:.8rem 1rem; }
+  .key span,label { display:flex; gap:.5rem; align-items:center; }
+  .key span::before,label::before { content:"";width:1.5rem;border-top:3px solid var(--bosc-forest); }
+  label::before { border-top:2px dashed var(--amber); }
+  input { accent-color:var(--amber); }
+  svg { display:block;width:100%; }
+  a,label { cursor:pointer; }
+  .floor { fill:color-mix(in srgb,var(--bosc-forest) 22%,var(--bosc-bg)); }
+  .yard { fill:color-mix(in srgb,var(--bosc-forest) 44%,var(--bosc-bg)); }
+  [data-candidate]:not([data-active]) .height {display:none;}
+  [data-active] .floor {fill:color-mix(in srgb,var(--amber) 24%,var(--bosc-bg));}
+  [data-active] .edge { stroke:var(--amber);stroke-dasharray:5 3;stroke-width:2.5; }
+  [data-active] text { fill:var(--amber); }
+  [data-area] .floor {fill:color-mix(in srgb,var(--bosc-forest) 13%,var(--bosc-bg));}
+  text[data-system] {fill:#354ba0;stroke:#e5efff;stroke-width:4px;}
+  .edge { stroke:var(--bosc-forest); }
+  .campus:has(input:not(:checked)) .height { display:none; }
+  text { fill:var(--bosc-ink);stroke:var(--bosc-bg);stroke-width:3px;paint-order:stroke;pointer-events:bounding-box; }
+  a:is(:hover,:focus-visible,.selected) .floor { fill:var(--bosc-forest); }
+  a:is(:hover,:focus-visible,.selected) text { fill:var(--bosc-bg);stroke:var(--bosc-ink);stroke-width:5px; }
+</style>

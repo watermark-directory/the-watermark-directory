@@ -573,6 +573,13 @@ class Settings(BaseSettings):
     # empty means catalog-only (the default).
     documents_mirror_base_url: str = ""
 
+    # Dedicated R2 credentials. Never borrow access to documents or submissions.
+    simulations_account_id: str = ""
+    simulations_access_key_id: str = ""
+    simulations_secret_access_key: str = ""
+    simulations_bucket: str = "watermark-simulations"
+    simulations_endpoint: str = ""
+
     # --- Source-document object store (epic #274, B) -----------------------
     # Cloudflare R2 (S3-compatible) holds the corpus bytes that the /api/doc Pages
     # Function (B2 / #278) streams; `watermark objectstore sync` (B3 / #279) uploads

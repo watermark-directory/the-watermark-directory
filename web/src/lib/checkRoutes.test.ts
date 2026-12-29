@@ -148,12 +148,18 @@ describe("check-routes guard 8 — the deploy budget", () => {
     expect(out).toContain("20,000");
   });
 
+  it("rejects even small simulation payloads", () => {
+    expect(runGuard(REACHABLE, [{ name: "small.bin", bytes: 10 }])).toContain(
+      "Simulation payload in static deployment",
+    );
+  });
+
   it("fails over the total-artifact budget", () => {
     // 23 × 24 MiB = 552 MiB, and not one file over the per-file limit — so this can only be the
     // total tripping, not the per-file check standing in for it.
-    const sparse = Array.from({ length: 23 }, (_, i) => ({ name: `big${i}.bin`, bytes: 24 * 1024 * 1024 }));
+    const sparse = Array.from({ length: 23 }, (_, i) => ({ name: `big${i}.txt`, bytes: 24 * 1024 * 1024 }));
     const out = runGuard(REACHABLE, sparse);
-    expect(out).toContain("over the 535 MB artifact budget");
+    expect(out).toContain("over the 545 MB artifact budget");
     expect(out).not.toContain("per-file limit");
   });
 
