@@ -1,0 +1,560 @@
+doc_id: 202500006953-c720c974
+source_path: data/documents/recorder/chillicothe/202500006953.pdf
+kind: deed
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+dpi: 110
+source_text_excerpt: ''
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+deed:
+  confidence: high
+  warnings:
+  - The deed states no price. It recites "for valuable consideration paid" (page 0),
+    so consideration is null. The Auditor's stamp on page 0 prints a conveyance fee
+    of $31,200.00 and a transfer fee of $15.50. The fee schedule is not read here.
+  - Exhibit A begins "Parcels 1 through 3 are intentionally omitted" (page 2) and
+    describes Parcels 4 through 27. Exhibit C has no section for a parcel numbered
+    below 4. What Parcels 1-3 were is not stated.
+  - Exhibit B lists 31 parcel numbers. Exhibit A's descriptions name 23 further parcel
+    numbers that Exhibit B does not list (for example 24-16-07282.000 with 6.627 acres
+    and 24-16-07294.000 with 5.432 acres). Exhibit B's own note (page 24) says its
+    order does not match the legal descriptions one to one. parcel_ids holds Exhibit
+    B's 31, as printed there.
+  - Eighteen of the 24 descriptions state an area, and those areas add to 501.744
+    acres. Parcels 18-23, six lots on South Paint Street, state none. The sum is arithmetic
+    on the deed's figures, not a figure the deed prints. Exhibit C item 5 says acreage
+    references are informational and not insured.
+  - Parcel 15's header prints parcel 30-55-22-061.000 and its body says the land is
+    part of parcel 30-55-22060.000 (pages 15-16). Parcel 7's header prints 30-55-37-025.000,
+    which its body does not repeat (page 7). Parcel 13's two lots are printed as 5,094
+    and 5,093 square feet against a stated total of 10,193 (page 15). Parcel 9's address
+    reads "N of Paint St" in Exhibit A and "N of Paint Creek" in Exhibit B. All are
+    reported as printed.
+  - The page images are the Recorder's public download, not a certified copy.
+  - 'Two descriptions name private individuals: the owners of a tract adjoining Parcel
+    25 (page 20) and the parties to a 1906 deed cited for Parcel 20 (page 18). No
+    home address or telephone number appears. The names are not repeated here.'
+  instrument_type: Limited Warranty Deed
+  instrument_no: '202500006953'
+  recording_date: '2025-10-17'
+  grantors:
+  - Pixelle Specialty Solutions LLC
+  grantees:
+  - US Paper Mill LLC
+  consideration: null
+  parcel_ids:
+  - '241607041000'
+  - '241607042000'
+  - '241607070600'
+  - '241607048000'
+  - '305537025000'
+  - '241607049000'
+  - '305537008000'
+  - '305543001000'
+  - '241607043000'
+  - '261607292000'
+  - '305608001000'
+  - '305615025000'
+  - '305615024000'
+  - '305615001000'
+  - '305525023000'
+  - '305525022000'
+  - '305523014000'
+  - '305522061000'
+  - '305528008000'
+  - '305527014000'
+  - '305527012000'
+  - '305527011000'
+  - '305527010000'
+  - '305527009000'
+  - '305527008000'
+  - '305527007000'
+  - '305527006000'
+  - '251608048000'
+  - '251607039000'
+  - '241608007000'
+  - '251608006000'
+  county: Ross
+  legal_description: 'Exhibit A (pages 2-22): Parcels 4 through 27, in the City of
+    Chillicothe and the Township of Scioto, Ross County. Parcels 1 through 3 are "intentionally
+    omitted". The largest descriptions are Parcel 6 (184.357 acres: Outlots 17-19,
+    part of 20 and 21-34 of the 1821 Amended Plat of Chillicothe and part of Virginia
+    Military Surveys 509 and 592, addressed S. Paint St. & Cooks Hill Rd. and 401
+    S. Paint St.), Parcel 4 (110.062 acres on Paint Creek and Cooks Hill Road), Parcel
+    8 (86.421 acres, the "Mead Plant" and "Chip Yard" east of South Bridge Street)
+    and Parcel 24 (60.226 acres, vacant land at Southern Ave. and Stauffer Ln.). Water
+    bodies named are Paint Creek, Honey Creek, the Scioto River and the abandoned
+    Ohio Canal. Exhibit B (pages 23-24) lists 31 parcel numbers with addresses. Exhibit
+    C (pages 25-39) lists 143 exceptions to title.'
+  note: 'Grantor: Pixelle Specialty Solutions LLC, a Delaware limited liability company.
+    Grantee: US Paper Mill LLC, a Delaware limited liability company, tax mailing
+    address 2001 N. Division Street, Harvard, Illinois 60033. Signed 2025-10-01, recorded
+    2025-10-17 at OR Vol. 586, pp. 4940-4979. The deed conveys Parcels 4-27 of its
+    Exhibit A (31 parcel numbers in Exhibit B) subject to the 143 exceptions in Exhibit
+    C. It states no price. The Recorder''s index, searched 2026-12-29, lists later
+    instruments by US Paper Mill LLC: three open-end mortgages in late 2025, and in
+    August 2026 a warranty deed and a lease with Critical Infrastructure I DST and
+    a quit-claim deed and easement with US Power and Cattle Company LLC. The six August
+    2026 instruments (202600005413, 202600005414 and 202600005705 to 202600005708)
+    were pulled the same day and are read beside this file; the mortgages are index
+    rows only. All are listed in data/documents/recorder/chillicothe/filename-map.yaml.'
+  grantor_as_described: Pixelle Specialty Solutions LLC, a Delaware limited liability
+    company
+  grantee_as_described: US Paper Mill LLC, a Delaware limited liability company, whose
+    tax mailing address is 2001 N. Division Street, Harvard, Illinois 60033
+  covenants: grants with limited warranty covenants (page 0)
+  grantor_signer: Robert Stremmel, Chief Financial Officer, Pixelle Specialty Solutions
+    LLC
+  executed: '2025-10-01'
+  executed_basis: 'Page 1: "Signed this 1st day of October, 2025", the day and month
+    typed. The notary''s block, filled in by hand, also reads the 1st day of October,
+    2025, in York County, Pennsylvania.'
+  prepared_by: Joanne I. Goldhand, Esq., Ice Miller LLP, 250 West Street, Columbus,
+    OH 43215
+  file_reference: NCS-1270686-STLO, printed under the title (page 0)
+  title_company: First American Title Insurance Company - NCS St Louis, 101 S. Hanley
+    Suite 575, Saint Louis, MO 63105 (printed on page 39)
+  recording: 'Recorder''s stamp, page 0: "202500006953 10/17/2025 1:22PM Filed for
+    Record in ROSS County, OH Anthony Maughmer, Rec Rec Fees: $343.00 WD OR Vol 586
+    Pgs 4940 - 4979 ERECORDING".'
+  auditor_stamp: 'Page 0: "TRANSFERRED 10/17/2025 ... Jeff Lehner ROSS COUNTY OHIO
+    AUDITOR" and "This conveyance has been examined and the Grantor has complied with
+    Section 319.202 of the Revised Code. 1025 Transfer Fee: $15.50 Conveyance Fee:
+    $31,200.00 Exempt: [blank]". Also stamped "DESCRIPTIONS IDENTIFIED FOR TAX MAP
+    TRANSFER ONLY. ROSS CO. ENGINEER".'
+  conveyance_fee: 31200.0
+  transfer_fee: 15.5
+  prior_instruments: 'Page 0: "OR Book 535, Page 5932; OR Book 529, Page 2088; OR
+    Volume 537, Page 5500; and OR Volume 529, Page 2078, Ross County, Ohio Recorder''s
+    Office". Most Exhibit A descriptions cite the land as conveyed to P.H. Glatfelter
+    Co. in Volume 322, Pages 1879, 1914, 1919, 1932 and 1936 (and Volume 411, Pages
+    2400 and 2402 for Parcel 8). Parcel 15 cites the conveyance to Pixelle Specialty
+    Solutions LLC in Volume 535, Pages 5932-5998.'
+  exhibit_a:
+  - parcel: '4'
+    header_parcel_nos:
+    - 24-16-07-041.000
+    acres: 110.062
+    pages:
+    - 2
+    - 3
+    where: Township of Scioto
+    address: S Paint St. Chillicothe, OH 45601
+    stated: 110.062 Acres (24-16-07041.000 with 108.572 Acres and 24-16-07277.000
+      with 1.490 Acres)
+    names: Paint Creek at low water mark; Cooks Hill Road (County Route 602)
+  - parcel: '5'
+    header_parcel_nos:
+    - 24-16-07042.000
+    acres: 2.0
+    pages:
+    - 3
+    - 4
+    where: Township of Scioto
+    address: Between Southern Ave & US RT 23, Chillicothe, OH 45601
+    stated: 2.000 acres
+    names: South Bridge Street (Route 104); Southern Avenue
+  - parcel: '6'
+    header_parcel_nos:
+    - 30-55-43001.000
+    - 24-16-07070.600
+    acres: 184.357
+    pages:
+    - 4
+    - 5
+    - 6
+    - 7
+    where: partly City of Chillicothe, partly Township of Scioto
+    address: S. Paint St. & Cooks Hill Rd., Chillicothe, OH 45601 & 401 S. Paint St.,
+      Chillicothe, OH 45601
+    stated: 184.357 Acres (24-16-07282.000 with 6.627; 30-55-43001.000 with 121.555;
+      24-16-07068.600 with 8.033; 24-16-07069.600 with 0.804; 24-16-07070.600 with
+      34.822; 30-55-36011.600 with 3.768; 30-55-37023.600 with 8.748)
+    names: Outlots 17-19, part of 20, and 21-34 of the Amended Plat of Chillicothe
+      dated 1821, and part of Virginia Military Surveys 509 and 592. Saves and excepts
+      a part of Outlots 25 and 26 described as Baltimore and Ohio Railroad Company
+      land. Subject to the riparian rights of Paint Creek and Honey Creek
+  - parcel: '7'
+    header_parcel_nos:
+    - 30-55-37-025.000
+    - 24-16-07048.000
+    acres: 2.487
+    pages:
+    - 7
+    where: partly City of Chillicothe, partly Township of Scioto
+    address: Parking Lot between S. Bridge St. & Southern Ave., Chillicothe, OH 45601
+      & 353 Southern Ave., Chillicothe, OH 45601
+    stated: 2.487 acres (24-16-07048.000 with 0.371; part of 24-16-07049.000 with
+      0.780; part of 30-55-37008.000 with 1.336)
+    names: South Bridge Street (Route 104); Southern Avenue
+  - parcel: '8'
+    header_parcel_nos:
+    - 30-56-08001.000
+    - 24-16-07043.000
+    - 26-16-07292.000
+    acres: 86.421
+    pages:
+    - 8
+    - 9
+    - 10
+    where: partly City of Chillicothe, partly Township of Scioto
+    address: Mead Plant fronting on the E Side of S Bridge St. Eastern Ave & N of
+      RR Tracts 8th & Eastern Ave; Chip Yard fronting on E Side of S Bridge St., Chillicothe,
+      OH 45601
+    stated: 86.421 acres (Area "A" = 18.629 and Area "B" = 67.792), of which 48.831
+      lie in the City and 37.590 in the Township; fifteen parcel numbers are listed
+      with their areas, the largest 30-56-08001.000 with 29.943 and 24-16-07043.000
+      with 28.094
+    names: B. & O. Railroad; Norfolk and Western Railroad; South Bridge Street (Route
+      104)
+  - parcel: '9'
+    header_parcel_nos:
+    - 30-55-37008.000
+    - 24-16-07049.000
+    acres: 4.039
+    pages:
+    - 10
+    - 11
+    where: partly City of Chillicothe, partly Township of Scioto
+    address: N of Paint St and S of Southern Ave., Chillicothe, OH 45601
+    stated: 4.039 acres (2.356 in the City, 1.683 in the Township)
+    names: Southern Avenue
+  - parcel: '10'
+    header_parcel_nos:
+    - 30-56-15024.000
+    acres: 2.773
+    pages:
+    - 11
+    - 12
+    where: City of Chillicothe
+    address: Trailer Lot E of Old Canal Land & E. of RR Tracts & S. side of Eastern
+      Ave., Chillicothe, OH 45601
+    stated: 2.773 acres or 120,798 square feet (30-56-15024.000 with 1.528; 30-56-15043.000
+      with 1.245)
+    names: Eastern Avenue; B. & O. Railroad
+  - parcel: '11'
+    header_parcel_nos:
+    - 30-56-15025.000
+    acres: 3.537
+    pages:
+    - 12
+    - 13
+    where: City of Chillicothe
+    address: Strip of Old Canal Land E of Plant & S. Eastern Ave., Chillicothe, OH
+      45601
+    stated: 3.537 acres
+    names: the abandoned Ohio Canal; Canal Street; Norfolk and Western Railroad; B.
+      & O. Railroad
+  - parcel: '12'
+    header_parcel_nos:
+    - 30-56-15001.000
+    acres: 0.264
+    pages:
+    - 13
+    - 14
+    where: City of Chillicothe
+    address: 396 Eastern Ave., Chillicothe, OH 45601
+    stated: 0.264 acres or 11,484 square feet
+  - parcel: '13'
+    header_parcel_nos:
+    - 30-55-25022.000
+    - 30-55-25023.000
+    acres: 0.234
+    pages:
+    - 14
+    - 15
+    where: City of Chillicothe
+    address: Parking Lot corner of the N side of 8th St. & The E. side of Hickory
+      St., Chillicothe, OH 45601
+    stated: 0.234 Acres (10,193 square feet)
+    names: Hickory Street
+  - parcel: '14'
+    header_parcel_nos:
+    - 30-55-23-014.000
+    acres: 7.567
+    pages:
+    - 15
+    where: City of Chillicothe
+    address: 271 Mulberry St., Chillicothe, OH 45601
+    stated: 7.567 acres
+    names: Mulberry Street; Eighth Street; Hickory Street
+  - parcel: '15'
+    header_parcel_nos:
+    - 30-55-22-061.000
+    acres: 2.102
+    pages:
+    - 15
+    - 16
+    where: City of Chillicothe
+    address: Corner of 8th and Mulberry, Chillicothe, OH 45601
+    stated: 2.102 Acres (91,551 square feet) out of Parcel 30-55-22060.000
+    names: Caldwell Street; Mulberry Street
+  - parcel: '16'
+    header_parcel_nos:
+    - 30-55-28008.000
+    acres: 0.19
+    pages:
+    - 16
+    - 17
+    where: City of Chillicothe
+    address: 327 S Paint St., Chillicothe, OH 45601
+    stated: 0.190 Acres (8,267 square feet)
+  - parcel: '17'
+    header_parcel_nos:
+    - 30-55-27014.000
+    acres: 0.358
+    pages:
+    - 17
+    where: City of Chillicothe
+    address: Parking Lot corner of S. Paint & 8th St., Chillicothe, OH 45601
+    stated: 0.358 Acres (15,605 square feet)
+    names: West Eighth Street
+  - parcel: '18'
+    header_parcel_nos:
+    - 30-55-27012.000
+    acres: null
+    pages:
+    - 18
+    where: City of Chillicothe
+    address: Parking Lot corner of 8th St & S Paint St.
+    stated: none stated
+  - parcel: '19'
+    header_parcel_nos:
+    - 30-55-27-011.000
+    acres: null
+    pages:
+    - 18
+    where: City of Chillicothe
+    address: 346 S. Paint St.
+    stated: none stated
+  - parcel: '20'
+    header_parcel_nos:
+    - 30-55-27-010.000
+    acres: null
+    pages:
+    - 18
+    where: City of Chillicothe
+    address: 350 S Paint St.
+    stated: none stated
+  - parcel: '21'
+    header_parcel_nos:
+    - 30-55-27-009.000
+    acres: null
+    pages:
+    - 18
+    where: City of Chillicothe
+    address: S Paint St.
+    stated: none stated
+  - parcel: '22'
+    header_parcel_nos:
+    - 30-55-27-008.000
+    acres: null
+    pages:
+    - 18
+    where: City of Chillicothe
+    address: S Paint St.
+    stated: none stated
+  - parcel: '23'
+    header_parcel_nos:
+    - 30-55-27-007.000
+    - 30-55-27-006.000
+    acres: null
+    pages:
+    - 19
+    where: City of Chillicothe
+    address: S. Paint St., Chillicothe, OH 45601
+    stated: none stated
+  - parcel: '24'
+    header_parcel_nos:
+    - 25-16-08048.000
+    acres: 60.226
+    pages:
+    - 19
+    where: Township of Scioto
+    address: Vacant Land Southern Ave. & Stauffer Ln., Chillicothe, OH 45601
+    stated: 60.226 acres
+    names: Southern Avenue; B. & O. Railroad, Toledo Division
+  - parcel: '25'
+    header_parcel_nos:
+    - 25-16-07039.000
+    acres: 9.681
+    pages:
+    - 19
+    - 20
+    where: Township of Scioto
+    address: Vacant Land N of Cooks Hill Rd. & NE Side of Paint Creek, Chillicothe,
+      OH 45601
+    stated: 9.681 Acres
+    names: Paint Creek at low water mark
+  - parcel: '26'
+    header_parcel_nos:
+    - 24-16-08007.000
+    acres: 22.84
+    pages:
+    - 20
+    - 21
+    where: Township of Scioto
+    address: ADJ to Quarry, Chillicothe, OH 45601
+    stated: 22.840 acres (24-16-08007.000 with 22.723; 24-16-04024.000 with 0.117)
+    names: U.S. Route 35; the Scioto River bank at low water mark
+  - parcel: '27'
+    header_parcel_nos:
+    - 25-16-08006.000
+    acres: 2.606
+    pages:
+    - 21
+    - 22
+    where: Township of Scioto
+    address: 910 TR 1237, Chillicothe, OH 45601
+    stated: 2.606 acres
+    names: east bank of the Scioto River
+  exhibit_a_acres_stated_sum: 501.744
+  exhibit_a_parcels_without_acreage:
+  - '18'
+  - '19'
+  - '20'
+  - '21'
+  - '22'
+  - '23'
+  exhibit_b_note: 'Page 24: "Please be advised that the order of the Parcel Numbers
+    and Tax Identification Numbers listed above do not correspond directly to the
+    legal descriptions. All referenced parcels and tax IDs are correct and associated
+    with the property being conveyed, but they may not appear in matching sequence
+    or one-to-one alignment. This note is included to avoid confusion for future reference
+    and ensure clarity in interpreting the deed."'
+  exceptions:
+    count: 143
+    pages:
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 37
+    - 38
+    - 39
+    as_to_all_parcels: 'Items 1-5 (page 25): oil and gas leases or pipeline agreements
+      arising after the Date of Policy; coal, oil, natural gas or other mineral interests
+      "now or previously conveyed, transferred, leased, excepted or reserved"; taxes
+      and assessments for 2025 and later years; rights of the public and public utilities
+      in dedicated streets; and that any acreage reference "is for informational purposes
+      only and the accuracy of the area stated is not insured".'
+    recorded_instruments: Items 6-143 are grouped by parcel. Nearly all are easements
+      identified only by document title, recording date and volume and page, recorded
+      between 1907 and 1996. No item names a party or a beneficiary. Titles include
+      Easement for Highway Purposes, Right of Way Easement, Easement for Pipe and
+      Power Line (Vol. 3, p. 125), Easement for Pole Line Along (Vol. 277, p. 128),
+      Easement for Storm Sewer (Vol. 399, p. 447), Deed of Easements and Bill of Sale
+      (Vol. 431, p. 447), Ordinance No. 1651-46 (Vol. 282, p. 394), and "Snagging
+      and Clearing" easements recorded in November 1971 (Vol. 370). Thirteen items
+      are plat building lines, easements and restrictions.
+    riparian: 'Ten items except riparian rights: in Paint Creek for Parcels 4, 6 and
+      25 (items 21-22, 46-47, 129-130) and in the Scioto River for Parcels 26 and
+      27 (items 136-137, 142-143). Each reserves the rights of other riparian owners,
+      the State and the public to the waters and their uninterrupted flow "free of
+      pollution from" the insured premises.'
+    railroad: Items 79, 89 and 122 except rights of way for railroads, switch tracks
+      or spur tracks.
+    not_present: No exception is an environmental covenant, a use restriction or institutional
+      control, a groundwater or well restriction, a lease by recording reference,
+      an option or a right of first refusal. None names a landfill or a lagoon.
+  not_in_the_deed: The deed does not mention a data center, digital infrastructure,
+    power generation, a purchase price, a right retained by the seller, or any environmental
+    agency or program. It does not name Aligned or Alignment Engine.
+read_method: Image-only PDF with no text layer, as downloaded from the Ross County
+  Recorder's public search. Every page was rendered at 110 DPI and read as an image,
+  with no OCR. The recording session read pages 0-2 and re-read pages 3, 7, 10, 23,
+  24, 25 and 39 against the delegated read. A delegated session of the same model
+  read pages 3-39 twice, at 110 DPI and from its own 180 DPI renders, and reported
+  that the two reads agree. The metes-and-bounds courses were read but are not transcribed
+  here.

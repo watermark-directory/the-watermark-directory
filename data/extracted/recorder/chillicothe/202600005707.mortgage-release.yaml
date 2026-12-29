@@ -1,0 +1,132 @@
+doc_id: 202600005707-8ad65cef
+source_path: data/documents/recorder/chillicothe/202600005707.pdf
+kind: deed
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+dpi: 120
+source_text_excerpt: ''
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+deed:
+  confidence: high
+  warnings:
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and
+    the entity graph reads those fields as a conveyance. The parties are in the role
+    fields.'
+  - Recital D and section 5 say Tract 1 is conveyed "to Critical Infrastructure I
+    Parent, LLC ... (and, by subsequent assignment, to Critical Infrastructure I,
+    DST)". The recorded deed 202600005413 runs from US Paper Mill LLC directly to
+    the trust. No deed to the Parent LLC is in the Recorder's index rows found.
+  - Section 5 says this release is to be recorded "immediately preceding the recording
+    of the deed conveying Tract 1". It was recorded on 13 August 2026, ten days after
+    the deed (3 August 2026).
+  - The recording date and instrument number of the modification ("July 24", "202600005158")
+    are filled into blanks in a different typeface.
+  - The release states no release price, no current balance and no amount of the proceeds
+    assigned.
+  - The day of the acknowledgment (22 June 2026) is handwritten.
+  instrument_type: Partial Release of Mortgage (Ohio Real Property - Full Release
+    of Tract 1)
+  instrument_no: '202600005707'
+  recording_date: '2026-08-13'
+  grantors: []
+  grantees: []
+  consideration: null
+  parcel_ids:
+  - '305543001000'
+  county: Ross
+  legal_description: 'Exhibit A (pages 4-7), on BLEW Surveying letterhead, "PROPOSED
+    TRACT 1 DESCRIPTION": part of parcel number 30-55-43-001.000, 43.698 acres (1903498
+    square feet) and also 0.091 acres (3944 square feet), on a survey performed in
+    September 2025 under Jerome D. Brunner, Ohio Professional Surveyor No. 8541 of
+    Blew & Associates, Inc. The description is the one attached to deed 202600005413.
+    Page 0 gives the tract as "approximately 43.789 acres".'
+  note: US Paper Funds LLC releases Tract 1 (43.698 and 0.091 acres, "on which the
+    principal industrial manufacturing facility is located") from its first mortgage
+    on the mill, so that it can be conveyed, and keeps its lien on Tract 2 and the
+    remainder. The mortgage secures a note of $12,000,000.00 original principal, raised
+    to a $23,000,000.00 maximum on 15 June 2026; the lender took an assignment of
+    proceeds of the Tract 1 conveyance as additional security. Executed as of 15 June
+    2026, recorded 2026-08-13 at OR Vol. 593, pp. 5131-5138.
+  mortgagee: US Paper Funds LLC, a Nevada limited liability company, c/o Capella Mortgage
+    Corp., 3765 E. Sunset Road, Ste. B2, Las Vegas, Nevada 89120
+  mortgagor: US Paper Mill LLC, a Delaware limited liability company (not a signatory)
+  mortgagee_signer: Capella Mortgage Corp., a Nevada corporation, its Manager, by
+    Corinne Cordon, CEO (page 3)
+  property_as_stated: 100 E. 8th Street, Chillicothe, Ohio 45601
+  loan:
+    note: Promissory Note dated October 7, 2025
+    original_principal: $12,000,000.00
+    maximum_principal_as_modified: $23,000,000.00
+    mortgage: Open-End Mortgage, Assignment of Leases and Rents, Security Agreement
+      and Fixture Filing dated October 7, 2025, recorded October 21, 2025 as Instrument
+      No. 202500007050, OR Volume 586, Page 5550
+    modification: dated as of June 15, 2026, recorded July 24, 2026 as Instrument
+      No. 202600005158
+    loan_no: CAP-323760
+    pages:
+    - 0
+    - 1
+  land_as_recited:
+    mortgaged_property: '"the real property located at 100 E. 8th Street, Chillicothe,
+      Ross County, Ohio 45601, originally consisting of approximately 368 acres"'
+    tract_1: '"a tract of approximately 43.789 acres on which the principal industrial
+      manufacturing facility is located (''Tract 1'')"'
+    tract_2: '"a tract of approximately four (4) acres on which the cogeneration power
+      plant is located (''Tract 2'')"'
+    remainder: '"the balance of the Mortgaged Property (the ''Remainder Parcel'')"'
+    divided_by: '"a Lot Line Adjustment recorded (or to be recorded)"'
+    page: 1
+  terms:
+    release: The mortgagee releases Tract 1 from the lien of the Mortgage (section
+      1, page 1).
+    remaining: The Mortgage continues as "a valid and subsisting first-priority lien"
+      on the rest, "including without limitation Tract 2, the Remainder Parcel" (section
+      2, pages 1-2). No guarantor is released.
+    consideration: '"Mortgagee, having received the consideration described in the
+      Loan Documents (including, without limitation, that certain Assignment of Proceeds
+      dated June 15, 2026, by which Mortgagor has assigned to Mortgagee certain proceeds
+      of the conveyance of Tract 1 as additional security)" (Recital D, page 1)'
+  other_agreements_named:
+  - Real Estate Purchase and Contribution Agreement (Mortgagor to Critical Infrastructure
+    I Parent, LLC; undated here)
+  - Assignment of Proceeds dated June 15, 2026 (Mortgagor to Mortgagee)
+  - a Lot Line Adjustment, recorded or to be recorded
+  executed: '2026-06-15'
+  executed_basis: 'Page 3: executed "as of June 15, 2026"; acknowledged 22 June 2026.'
+  recording_stamp: '"202600005707 08/13/2026 1:50PM Filed for Record in ROSS County,
+    OH Anthony Maughmer, Rec Rec Fees: $115.00 PTRL OR Vol 593 Pgs 5131 - 5138 ERECORDING"
+    (page 0)'
+  auditor_stamp: null
+  acknowledged: State of Nevada, County of Clark, 22 June 2026 (day handwritten)
+  prepared_by: Capella Mortgage Corp., 3765 E. Sunset Road, Ste. B2, Las Vegas, Nevada
+    89120
+  title_file_no: NCS-1286263-STLO (stamped, page 0)
+  not_in_the_instrument: The words "data center", "digital infrastructure", "computing",
+    "natural gas", "turbine", "substation" and "paper mill" do not appear. The instrument
+    does not name Aligned, Alignment Engine, CAI Investments, I B I Volcano Investments
+    or Pixelle.
+read_method: Every page was rendered from the Recorder's image-only PDF at 120 DPI
+  and read as an image by a delegated reader running the same model, with small print
+  and handwriting re-rendered at 240 to 400 DPI; the pages carrying the parties, the
+  figures and the grants were then read again by the session that wrote this file.
+  The PDF has no text layer and no OCR was run. It is the Recorder's public download,
+  not a certified copy.

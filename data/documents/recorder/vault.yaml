@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-18T20:00:47+00:00'
+  generated_at: '2026-12-29T07:19:40+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 543
-    bytes: 17684295
-    distinct_addresses: 543
+    artifacts: 550
+    bytes: 22833252
+    distinct_addresses: 550
 artifacts:
 - rel: documents/recorder/bistrozzi-deeds/202508130008300.pdf
   sha256: 5cf40f7e47f11c0d2a71357cfe64bc816b69b03de2f92755bf0863d61d8e18ce
@@ -40,6 +40,41 @@ artifacts:
 - rel: documents/recorder/bistrozzi-notices/202606250006699.pdf
   sha256: 855cca09d86e15b4927bb09004c1d34b3b2aaf6d4ea6cf363c3b61c7943651ea
   bytes: 6437675
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/recorder/chillicothe/202500006953.pdf
+  sha256: 83ad55cef82d2d5361c13a6335c5f0267c7e47db7498cf8be221d8c92dc009ad
+  bytes: 1791934
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/recorder/chillicothe/202600005413.pdf
+  sha256: cf3aab53f8fb03770f92131d093c880dfcc5267b2e28291b3576a2bffb59df04
+  bytes: 192051
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/recorder/chillicothe/202600005414.pdf
+  sha256: c94dfef16933d38b6a68dbd67ed5166741ca1bbf59bf299c64133cdee0a01ba9
+  bytes: 128609
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/recorder/chillicothe/202600005705.pdf
+  sha256: c5d6335968d9c283bb57678c64c69c418159bd78b4fb23a38911eab20639db98
+  bytes: 401495
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/recorder/chillicothe/202600005706.pdf
+  sha256: 3a3cab5ef6e9281f469cf94997be9d3fdf549daaefe09e57d2b6857365cfc43b
+  bytes: 743479
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/recorder/chillicothe/202600005707.pdf
+  sha256: 8c13f8eb9669cfb7b1448adf3a256d1e4d1b68f30fcddc61b6121468a8f98964
+  bytes: 267988
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/recorder/chillicothe/202600005708.pdf
+  sha256: eef23b41825a28bebbeec7be0d5b29e7f46d2f62fb32532f9468fe43f810d906
+  bytes: 1623401
   media_type: application/pdf
   redistributable: true
 - rel: documents/recorder/port-authority/202511180011830-amazon-deed.pdf

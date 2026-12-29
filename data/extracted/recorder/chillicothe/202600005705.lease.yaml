@@ -1,0 +1,108 @@
+doc_id: 202600005705-2a155c87
+source_path: data/documents/recorder/chillicothe/202600005705.pdf
+kind: deed
+pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+image_pages_read:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+dpi: 120
+source_text_excerpt: ''
+producer:
+  model: claude-fable-5-2
+  response_model: null
+  run_on: 2026-12-29
+deed:
+  confidence: high
+  warnings:
+  - 'grantors/grantees are deliberately empty: this instrument conveys no title, and
+    the entity graph reads those fields as a conveyance. The parties are in the role
+    fields.'
+  - This is a memorandum of a lease, not the lease. The Project Lease itself is not
+    recorded and is not held; the memorandum states no rent and no permitted use.
+  - The memorandum is "dated as of July 14, 2026". The lessee's signature is dated
+    4/8/26 by hand and acknowledged 8 April 2026; the lessor's acknowledgment is dated
+    21 July 2026. As filed.
+  - The lessee signer's handwritten name reads approximately "Alex Todoroki"; it is
+    not typed in this instrument and is not relied on.
+  - Paragraph 5 uses "USPM Owner", a term the memorandum does not define.
+  instrument_type: Memorandum of Lease
+  instrument_no: '202600005705'
+  recording_date: '2026-08-13'
+  grantors: []
+  grantees: []
+  consideration: null
+  parcel_ids:
+  - '305543001000'
+  county: Ross
+  legal_description: 'Exhibit A, on BLEW Surveying letterhead, headed "PROPOSED TRACT
+    1 DESCRIPTION": a tract in the City of Chillicothe, part of parcel number 30-55-43-001.000,
+    beginning from the centerline intersection of South Paint Street and East Eighth
+    Street, running along South Bridge Street, South Paint Street and the south right-of-way
+    line of East Eighth Street, "containing therein 43.698 acres (1903498 square feet)
+    more or less"; "and also" a second piece "containing therein 0.091 acres (3944
+    square feet) more or less". Written under the supervision of Jerome D. Brunner,
+    Ohio Professional Surveyor No. 8541 of Blew & Associates, Inc., on a survey performed
+    in September 2025. The seal on this copy is dated 7/29/26. The description is
+    the one attached to deed 202600005413.'
+  note: 'Critical Infrastructure I, DST leases back to US Paper Mill LLC the 43.698
+    and 0.091 acres it took by deed 202600005413: a Project Lease dated as of 14 July
+    2026, for 25 years with two ten-year extension options, carrying a right of recapture
+    in favour of "USPM Owner". The trust acts through Critical Infrastructure I ST,
+    LLC, its signatory trustee, and gives its address in care of CAI Investments LLC
+    in Las Vegas. Recorded 2026-08-13 at OR Vol. 593, pp. 5106-5112. The lease itself
+    is not of record.'
+  lessor: Critical Infrastructure I, DST
+  lessee: US Paper Mill LLC
+  parties_as_described: '"CRITICAL INFRASTRUCTURE I, DST, a Delaware statutory trust
+    (''Lessor''), and US PAPER MILL LLC, a Delaware limited liability company (''Lessee'')"
+    (page 0).'
+  lessor_address_as_filed: 'c/o CAI Investments LLC, Attn: Christopher Beavor, 1930
+    Village Center Circle, Suite 3-231, Las Vegas, NV 89134'
+  lessee_address_as_filed: 'Attn: Andrew King, 232 East 8th Street, Chillicothe, OH
+    45601'
+  lessor_signer: Critical Infrastructure I ST, LLC, a Delaware limited liability company,
+    its Signatory Trustee, by Christopher Beavor, Manager (page 2)
+  lessee_signer: Manager of US Paper Mill LLC (name handwritten; page 3)
+  dated: '2026-07-14'
+  title_file_no: NCS-1286263-STLO (typed under the title, page 0)
+  recording_stamp: '"202600005705 08/13/2026 1:50PM Filed for Record in ROSS County,
+    OH Anthony Maughmer, Rec Rec Fees: $99.00 L OR Vol 593 Pgs 5106 - 5112 ERECORDING"
+    (page 0)'
+  auditor_stamp:
+    text: RECEIVED 08/13/2026, Jeff Lehner, Ross County Ohio Auditor
+    page: 0
+  terms:
+    lease: a "certain Lease dated as of July 14, 2026 (the 'Project Lease')" of the
+      demised premises on Exhibit A (the "Project Site")
+    term: '"shall commence on the date hereof, and will expire on the date occurring
+      twenty-five (25) years thereafter"'
+    renewal: '"Tenant has two (2) options to extend the term for ten (10) years each."'
+    recapture: '"The Project Lease contains a Right of Recapture in favor of USPM
+      Owner as defined in, and on terms and conditions more particularly described
+      in, the Project Lease."'
+    rent: not stated
+    permitted_use: not stated
+  acknowledged: 'Lessor: State of Nevada, County of Clark, 21 July 2026. Lessee: State
+    of Illinois, County of DuPage, 8 April 2026 (handwritten).'
+  prepared_by: Joanne I. Goldhand, Ice Miller LLP, 250 West Street, Columbus, OH 43215
+  return_to: First American Title Insurance Company - NCS St Louis, 101 S. Hanley,
+    Suite 575, Saint Louis, MO 63105
+  not_in_the_instrument: The memorandum does not mention a data center, digital infrastructure,
+    power generation, a rent, a use or a subtenant. It does not name Aligned or Alignment
+    Engine.
+read_method: Every page was rendered from the Recorder's image-only PDF at 120 DPI
+  and read as an image; the handwritten fee, date and signature blocks were re-rendered
+  at 300 DPI. The PDF has no text layer and no OCR was run. It is the Recorder's public
+  download, not a certified copy.
