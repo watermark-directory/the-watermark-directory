@@ -283,6 +283,11 @@ export default function DispersionMap({ src }: { src: string }): JSX.Element {
       : pin == null
         ? null
         : (pin.boundary ? p?.boundary_values : displayPeriod(p)?.values)?.[pin.index];
+  // Use one zero-based scale for the displayed peaks or pinned receptor values.
+  const layoutValues = cases.map((c) =>
+    c.period ? (pinned ? reading(c.period) : c.screen?.max_conc_ug_m3) : null,
+  );
+  const layoutMax = Math.max(0, ...layoutValues.map((v) => v ?? 0));
   const pinXY =
     pin == null || !field
       ? null
@@ -733,7 +738,7 @@ export default function DispersionMap({ src }: { src: string }): JSX.Element {
           </div>
           <div className="air-cases" role="group" aria-label="Generator layouts">
             {cases.map((c, i) => {
-              const value = !pinned ? c.screen?.max_conc_ug_m3 : reading(c.period);
+              const value = layoutValues[i];
               return (
                 <button
                   type="button"
@@ -750,6 +755,11 @@ export default function DispersionMap({ src }: { src: string }): JSX.Element {
                 >
                   <span>{c.name}</span>
                   <strong>{c.period ? format(value) : c.status === "stale" ? "Stale" : "Unavailable"}</strong>
+                  {value != null && layoutMax > 0 && (
+                    <span className="air-magnitude" aria-hidden="true">
+                      <i style={{ width: `${(100 * value) / layoutMax}%` }} />
+                    </span>
+                  )}
                   <small>{c.points.length} generators</small>
                 </button>
               );

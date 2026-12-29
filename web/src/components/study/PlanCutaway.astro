@@ -88,9 +88,9 @@ const w = 0.027,
       <a class="callout" href="#facility-4" data-pick={name} aria-label={`Inspect ${name}`}>
         <path d={`M${a} ${b}L${x} ${(y+b)/2}V${y}`} fill="none" stroke="currentColor" stroke-width="1.5"/>
         <circle cx={a} cy={b} r="4" fill="currentColor" stroke="var(--bosc-bg)"/>
-        <rect x={x-82} y={y-26} width="164" height="52" fill="currentColor" rx="2"/>
-        <text x={x} y={y} fill="var(--bosc-bg)" text-anchor="middle" font-size="21" font-weight="650">
-          {name.split(" ").map((word,i)=><tspan x={x} dy={i===0?-3:22} textLength={word.length>9?146:undefined} lengthAdjust="spacingAndGlyphs">{word}</tspan>)}
+        <rect x={x-82} y={y-25} width="164" height="50" fill="var(--bosc-surface)" stroke="currentColor" stroke-width="1.5" rx="3"/>
+        <text x={x} y={y} fill="currentColor" text-anchor="middle" font-size="18" font-weight="650">
+          {name.split(" ").map((word,i)=><tspan x={x} dy={i===0?-3:19}>{word}</tspan>)}
         </text>
       </a>
     ))}
@@ -114,6 +114,8 @@ const w = 0.027,
   .trace { stroke:var(--documented); fill:color-mix(in srgb,var(--documented) 42%,var(--bosc-bg)); }
   .trace.slab { fill:color-mix(in srgb,var(--documented) 13%,var(--bosc-bg)); }
   .callout { color:var(--documented); }
+  .callout:is(:hover,:focus-visible,.selected) rect { fill:currentColor; }
+  .callout:is(:hover,:focus-visible,.selected) text { fill:var(--bosc-bg); }
   .trace:is(:focus-visible,:hover,.selected) { stroke:var(--bosc-ink); fill:color-mix(in srgb,var(--documented) 74%,var(--bosc-bg)); }
   .callout:is(:focus-visible,:hover,.selected) { color:var(--bosc-ink); }
   .perimeter,.inferred { pointer-events:none; }
