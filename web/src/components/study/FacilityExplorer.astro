@@ -297,6 +297,19 @@ const counts = equipment
       }
       if(!select || !output) continue;
       select.hidden=false;
+      const drawing=figure.querySelector<HTMLElement>(".drawing");
+      const zoom=figure.querySelector<HTMLInputElement>(".zoom input");
+      // Pan only the enlarged drawing. Keep the selector and page in place.
+      const centerSelection=()=>{
+        if(!drawing || !zoom?.checked || drawing.scrollWidth<=drawing.clientWidth) return;
+        const target=features[select.selectedIndex-1] ?? drawing.querySelector("svg");
+        if(!target) return;
+        const box=target.getBoundingClientRect();
+        const frame=drawing.getBoundingClientRect();
+        drawing.scrollBy(box.left-frame.left+(box.width-drawing.clientWidth)/2,
+          box.top-frame.top+(box.height-drawing.clientHeight)/2);
+      };
+      zoom?.addEventListener("change",centerSelection);
       const choose=(index:number)=>{
         features.forEach((item,i)=>item.classList.toggle("selected",i===index));
         select.selectedIndex=index+1;
@@ -346,7 +359,10 @@ const counts = equipment
       }
       layout?.addEventListener("change",syncLayers);
       syncLayers();
-      select.addEventListener("change",()=>choose(select.selectedIndex-1));
+      select.addEventListener("change",()=>{
+        choose(select.selectedIndex-1);
+        centerSelection();
+      });
       [...features,...labels].forEach((feature,i)=>{
         const index=i<features.length ? i : Array.from(features).findIndex(item=>item.dataset.feature===feature.dataset.pick);
         feature.addEventListener("click",(event)=>{

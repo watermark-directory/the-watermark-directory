@@ -722,7 +722,8 @@ export default function DispersionMap({ src }: { src: string }): JSX.Element {
                 ? `Dwelling ${home.id} · discrete AERMOD receptor`
                 : pinXY
                   ? `${pin?.boundary ? "Boundary" : pin && period?.values[pin.index] == null ? "On-site · excluded from ambient screen" : "Grid"} point · ${Math.abs(pinXY[0])} m ${pinXY[0] < 0 ? "west" : "east"}, ${Math.abs(pinXY[1])} m ${pinXY[1] < 0 ? "south" : "north"} of center`
-                  : "Ambient peak including the parcel boundary"}
+                  : "Ambient peak including the parcel boundary"}{" "}
+              <span>· µg/m³</span>
             </b>
             {pinned && (
               <button

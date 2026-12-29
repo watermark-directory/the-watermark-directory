@@ -14,9 +14,22 @@
 .win-tabs button {flex:1;align-self:stretch;padding:.9rem .5rem;border:none;}
 .win-tabs button:not([aria-pressed=true]):hover {background:var(--control-tint);}
 .win-metrics button,.win-filter button {min-height:2.5rem;}
-.win-mode button[aria-pressed=true] {
-  color:var(--bosc-ink);background:var(--control-tint);
-  border-color:var(--bosc-forest);box-shadow:inset 0 -3px var(--bosc-forest);
+.win-metrics > strong {flex-basis:100%;font-size:.85rem;}
+.win-metrics button:focus-visible,.win-tabs button:focus-visible {
+ outline:2px solid var(--bosc-forest);outline-offset:2px;
+}
+@media(max-width:620px) {
+ .win-filter form {width:100%;align-items:end;}
+ .win-filter form label {flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;}
+ .win-filter form label span {grid-column:1/-1;}
+ .win-filter form input[type=number] {width:100%;min-width:0;min-height:2.75rem;}
+ .win-filter form button {min-height:2.75rem;}
+ .win-mode,.win-measure {
+   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;
+   align-items:stretch;padding:.75rem;
+ }
+ .win-metrics > strong,:is(.win-mode,.win-measure) > button:last-of-type:nth-of-type(odd) {grid-column:1/-1;}
+ .win .win-metrics button {font-size:.82rem;line-height:1.25;padding:.5rem .3rem;overflow-wrap:anywhere;min-height:2.75rem;}
 }
 .win-filter label,.win-filter form {min-width:0;max-width:100%;}
 .win button:disabled {opacity:.45;cursor:default}
