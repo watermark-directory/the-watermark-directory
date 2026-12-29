@@ -1,0 +1,31 @@
+doc_id: edoc-4258165-3d84e6bd
+source_path: data/documents/oepa/portsmouth/edoc-4258165.pdf
+kind: epa
+pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+image_pages_read: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+dpi: 90
+method: The scan was read from its page image.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: '"Althea-Sweetgum 138kV Line Rebuild. Michael de Villiers. 11/19/2021"'
+action:
+  confidence: high
+  warnings:
+  - >-
+    A scan with no text layer, read from the page images. The action date is the date on the form.
+  agency: Stantec, filed with Ohio EPA
+  program: ORAM wetland category verification (Nationwide Permit 57)
+  permit_no: DSW401263040
+  action: wetland assessment form
+  action_date: '2021-11-19'
+  applicant: AEP Ohio Transmission Company, Inc.
+  applicant_address: 8600 Smiths Mill Rd, New Albany, OH 43054
+  contact_firm: Stantec Consulting Services Inc.
+  project_name: Althea - Sweetgum 138kV Transmission Project
+  site_address: Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Wetland 13
+  note: >-
+    [verified] Stantec scored Wetland 13 (2.15 acres inside the project, more than 3 in all, Porter Township)
+    on 2021-11-19: 37 points, Category 2. A second record that the line rebuild was under study in November
+    2021.

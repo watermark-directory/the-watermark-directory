@@ -1,0 +1,29 @@
+doc_id: edoc-3861803-df2d2d70
+source_path: data/documents/oepa/portsmouth/edoc-3861803.pdf
+kind: epa
+pages_read: [0, 1, 2]
+image_pages_read: [1, 2]
+dpi: 80
+method: >-
+  Born-digital PDF, read from its text layer. The pages in image_pages_read were also read as images.
+producer:
+  model: claude-opus-5-6
+  run_on: 2026-12-28
+source_text_excerpt: '"Ohio EPA agrees with the ORAM category presented"'
+action:
+  confidence: high
+  warnings:
+  - The "agrees" box is ticked on the page image. The text layer does not show it.
+  - >-
+    This confirms wetland categories only. It is not a permit, and the Corps' decision is not held.
+  agency: Ohio EPA, Division of Surface Water
+  program: ORAM wetland category verification (Nationwide Permit 57)
+  permit_no: DSW401252067
+  action: verified
+  action_date: '2025-10-09'
+  applicant: AEP Ohio Transmission Company, Inc.
+  applicant_address: 8600 Smiths Mill Rd, New Albany, OH 43054
+  project_name: Althea Station
+  site_address: 6965 Gallia Pike, Franklin Furnace, OH 45629
+  affected_resource: Wetlands 1 and 2 (0.195 acre)
+  note: '[verified] Ohio EPA agreed on 2025-10-09 that both wetlands are Category 2.'

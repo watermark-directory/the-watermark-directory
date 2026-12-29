@@ -16672,6 +16672,109 @@ documents:
       by: agent
       date: '2026-12-27'
       basis: already-public-on-main-under-its-recorded-review
+  oepa/portsmouth/edoc-3808971.pdf:
+    sha256: 46090032987c86ddcda6bccb6b953c62a0b35f0fa25698da05b8755da2bac5e4
+    result: pii
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  oepa/portsmouth/edoc-3808972.pdf:
+    sha256: 0a360fb9812efb2356903cbaabfc3aca29664e3b4ac93188594b56a194426c7c
+    result: clean
+    method: pdf-text+ocr
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-3808981.pdf:
+    sha256: 17efca029b0ab731949ff3850090e04b5298916bf21754408dc8d418eaaa5573
+    result: pii
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+  oepa/portsmouth/edoc-3824262.pdf:
+    sha256: 135d180a4b8a476767b9d768e64963d7cee9e840fa00c03947e277fbf9172a5c
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-3824263.pdf:
+    sha256: 8b9524d1c1f9e9148866c7872fcc1ba56b94d80fb4208a1300551e62ce55c225
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-3824264.pdf:
+    sha256: 7fd7190d2ef081362cdbbd2e2ed2dbbcfac4ed95c1718395b1e5669f50c53146
+    result: pii
+    method: pdf-text+ocr
+    pages: 62
+    screened_at: '2026-12-28'
+    tool_version: '2'
+    findings:
+    - page: 60
+      kind: personal-phone
+      count: 1
+  oepa/portsmouth/edoc-3861803.pdf:
+    sha256: df2d2d705973988a00d17a409d95f67b7330881751492ea95b053fb7130dd8f4
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-4243186.pdf:
+    sha256: 76c69cbaf55f44913d97e0607d3e880b6ec57de5f6d9b017db6c4ccf4b79b0b7
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-4243187.pdf:
+    sha256: bba31d94d133255b5a4c54788eced58d5325952729f1de52e08fba407e4a7862
+    result: clean
+    method: pdf-text+ocr
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-4243191.pdf:
+    sha256: f17ab2d336642324e3629712fa0d2a4ad364f8d02a47e2d00a8c6bdf14a7e5ea
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-4258164.pdf:
+    sha256: e88b11bec2c4cb8c1659f3d4a51589c3306f6fd89c94f2510ab0400dc765f9a2
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-4258165.pdf:
+    sha256: 3d84e6bd1b501f8ac83ca33a3e7518c1b5682e9e70ab4aed630eba48ba605558
+    result: clean
+    method: pdf-text+ocr
+    pages: 11
+    screened_at: '2026-12-28'
+    tool_version: '2'
+  oepa/portsmouth/edoc-4278029.pdf:
+    sha256: f89f1a429fd1b5a062c002352fd13bd5ed523e33b37db54e12d146ffd0b5b3d5
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-28'
+    tool_version: '2'
   oepa/sandusky/2PF00001.pdf:
     sha256: 6fe19aeec55f1bd2de61bff9efb1d74c08cc0e8de209c99af0c41d28f30e9d52
     result: baseline

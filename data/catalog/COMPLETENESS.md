@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T02:15:47.513716+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-29T02:48:35.969154+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **389** catalogued datasets — **334** reviewed.
-- **382** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **266** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **390** catalogued datasets — **335** reviewed.
+- **383** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **267** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -50,7 +50,7 @@ Snapshot reconciled: **2026-12-29T02:15:47.513716+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 38 | 38 | 0 | 0 |
+| extracted | oepa | 39 | 39 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
@@ -148,7 +148,7 @@ Snapshot reconciled: **2026-12-29T02:15:47.513716+00:00**. Regenerate with `wate
 | new-albany | 78 | 53 | 25 |
 | ottawa | 82 | 60 | 22 |
 | piketon | 81 | 56 | 25 |
-| portsmouth | 83 | 71 | 12 |
+| portsmouth | 84 | 72 | 12 |
 | sandusky | 84 | 64 | 20 |
 | shalersville | 79 | 54 | 25 |
 | sidney | 87 | 69 | 18 |

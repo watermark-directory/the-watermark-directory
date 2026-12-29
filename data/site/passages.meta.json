@@ -405,6 +405,19 @@
     "oepa/portsmouth/edoc-3520297.pdf",
     "oepa/portsmouth/edoc-3520343.pdf",
     "oepa/portsmouth/edoc-3779422.pdf",
+    "oepa/portsmouth/edoc-3808971.pdf",
+    "oepa/portsmouth/edoc-3808972.pdf",
+    "oepa/portsmouth/edoc-3808981.pdf",
+    "oepa/portsmouth/edoc-3824262.pdf",
+    "oepa/portsmouth/edoc-3824263.pdf",
+    "oepa/portsmouth/edoc-3824264.pdf",
+    "oepa/portsmouth/edoc-3861803.pdf",
+    "oepa/portsmouth/edoc-4243186.pdf",
+    "oepa/portsmouth/edoc-4243187.pdf",
+    "oepa/portsmouth/edoc-4243191.pdf",
+    "oepa/portsmouth/edoc-4258164.pdf",
+    "oepa/portsmouth/edoc-4258165.pdf",
+    "oepa/portsmouth/edoc-4278029.pdf",
     "oepa/sandusky/2PF00001.pdf",
     "oepa/sandusky/air/edoc-3252475.pdf",
     "oepa/sandusky/air/edoc-3298300.pdf",
@@ -766,6 +779,6 @@
     "west-union/recorder-redacted/2026-2657.redacted.pdf",
     "west-union/recorder-redacted/2026-4269.redacted.pdf"
   ],
-  "documents_with_passages": 612,
-  "passage_count": 14328
+  "documents_with_passages": 622,
+  "passage_count": 14409
 }

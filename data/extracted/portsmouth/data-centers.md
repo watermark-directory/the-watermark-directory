@@ -110,8 +110,26 @@ substation and switching yard, an "AEP Medium Voltage Substation" and AEP line c
 **Leads from the public comments** `[reference]`. An anonymous commenter gives the Open Meetings Act
 case number as **26CIH00167**, says each commissioner signed a non-disclosure agreement with Tilted
 Gate, and ties an "Althea-Sweetgum" line corridor to the project (`4132441`). None of those
-instruments is held. Ohio EPA's portal lists an Althea Station Project (DSW401252067) and an Althea –
-Sweetgum 138kV Transmission Project (DSW401263040) in Scioto County; neither has been read.
+instruments is held.
+
+**AEP's Althea and Sweetgum projects** (13 Ohio EPA documents, read 2026-12-28; `oepa/portsmouth/edoc-*`).
+They do not state the campus's load, and they do not mention the campus.
+
+- **What they are.** AEP Ohio Transmission Company has filed for a new Althea substation at 6965 Gallia
+  Pike (`edoc-3808971`) and to rebuild an existing 69 kV line at 138 kV between Althea and a new
+  Sweetgum substation near Wheelersburg (`edoc-4258164`, `edoc-4243187`) `[verified]`. Ohio EPA
+  approved stormwater coverage for the station on 2025-08-29 and for the line on 2026-08-25.
+- **They were planned first.** Stantec's field forms for the "Althea-Sweetgum 138kV Line Rebuild" are
+  dated November 2021, and the State Historic Preservation Office wrote about the Althea Station on
+  2022-01-03 (`edoc-3824264`, `edoc-4258165`) `[verified]`. Tilted Gate LLC registered in Ohio on
+  2025-09-29, nearly four years after the first survey. Whether AEP later resized or hurried the
+  projects for the campus is `[open]`.
+- **Where they are.** Althea is about 3.8 miles north of the campus point, and the proposed work stops
+  there `[inference, from coordinates]`. An existing line, drawn on the map, continues south (`edoc-4243187`).
+- **The commenter's claim** that the line corridor is part of the campus project stays `[reference]`.
+  Nothing in AEP's files supports it. They give no reason for the work, so they do not rule it out.
+- **Not held:** the Corps' decisions on either project, Sweetgum Station (0GC04837) and the Sadiq –
+  Sweetgum 138kV line (0GC04378).
 
 ## 1 — Tilted Gate LLC / "Project Dazzler" (Green Twp, Scioto Co.)
 
@@ -281,9 +299,10 @@ Sweetgum 138kV Transmission Project (DSW401263040) in Scioto County; neither has
 5. ~~**Recorder / auditor**~~ — index read 2026-12-21 (see Land and ownership). Next: the deed
    **images** for 956/51 and 956/75 (a paid download), and the Notice of Commencement's plat
    (2026R-4783).
-6. **AEP / PJM** — the Althea Station and Althea – Sweetgum 138kV files on the Ohio EPA portal, the
-   substation the developer describes, and any TEAC need near Franklin
-   Furnace or Wheelersburg; that would state the load.
+6. **AEP / PJM** — ~~the Althea Station and Althea – Sweetgum 138kV files on the Ohio EPA portal~~
+   (read 2026-12-28; no load figure). Next: the PJM supplemental-project need and any Power Siting Board
+   filing for those projects, which would give AEP's reason for them, and any filing for the
+   substations drawn on the campus itself, which would state the load.
 
 ## Sources
 
@@ -291,6 +310,8 @@ Sweetgum 138kV Transmission Project (DSW401263040) in Scioto County; neither has
   under `data/documents/oepa/portsmouth/air/`) `[verified]`.
 - `data/extracted/permits/dazzler-permits/` — 39 extractions of the Project Dazzler 404 / 401 /
   isolated wetland / JD / mitigation / construction stormwater file (sources under `data/documents/permits/dazzler-permits/`).
+- `data/extracted/oepa/portsmouth/edoc-*.epa.yaml` — 13 extractions of AEP Ohio Transmission's Althea
+  Station and Althea – Sweetgum 138kV files (sources under `data/documents/oepa/portsmouth/`).
 - `data/extracted/portsmouth/land-assembly.yaml` — the Recorder's index against the auditor's
   roll `[verified]` as index entries; no deed image read.
 - `data/reference/portsmouth/parcel-assemblage.geojson` — the 26-parcel holding from Scioto
