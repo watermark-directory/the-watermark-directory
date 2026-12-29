@@ -23,7 +23,7 @@
 # lists files whose SOS lines are not a pull this manifest owns, each with its reason; an exemption
 # whose file stops tripping the scan must be deleted.
 meta:
-  updated: '2026-12-22'
+  updated: '2026-12-28'
   epic: 1950
   runbook: docs/sos-runbook.md
 entities:
@@ -841,4 +841,38 @@ entities:
   reason: The register does not name these entities. Resolve the names from the Franklin County Auditor
     owner layer first; a search against a guessed name is not a search.
   blocked_by: 1962
+- id: us-paper-mill
+  name: US Paper Mill LLC
+  variants:
+  - US Paper Mill Company, LLC
+  - U.S. Paper Mill Company LLC
+  - US Paper Mill Company
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  covers:
+  - path: extracted/chillicothe/data-centers.md
+    text: "letterhead). Whether these are one registered entity is `[open]` until the Secretary of State"
+  question: Are "US Paper Mill LLC" (the NPDES permit) and "US Paper Mill Company, LLC" (the Title
+    V permit) one registered entity or two? For each, domestic or foreign, jurisdiction, agent and
+    registration date, and whether the registration predates the 2025-10-07 permit transfer.
+  status: unsearched
+- id: alignment-engine
+  name: Alignment Engine
+  variants:
+  - Alignment Engine Inc.
+  - Aligned
+  sites:
+  - chillicothe
+  issue:
+  - 2557
+  sources:
+  - extracted/chillicothe/data-centers.md
+  question: What is the legal entity behind the data hall the press calls "Aligned" and "Alignment
+    Engine"? No filing read names it. Search both names; record jurisdiction, agent and
+    registration date, and whether any Ohio registration exists at all.
+  status: unsearched
 exempt: []

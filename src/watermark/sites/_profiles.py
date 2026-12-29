@@ -6240,6 +6240,75 @@ _VIOLET_TOWNSHIP = SiteProfile(
 )
 
 
+# Chillicothe / Ross County (#2557). Registered 2026-12-28 on a filed figure: the August 2026 renewal of
+# NPDES permit 0IA00002 by the owner of the former paper mill shows a "Digital Infrastructure
+# Manufacturing" use at 15.8 MGD and outfall 001 to Paint Creek at 27.5 MGD by Q4 2026. A data
+# hall is announced in the press only; see data/extracted/chillicothe/data-centers.md. The
+# centroid is in HUC-8 05060002 Lower Scioto and the mill's outfall in 05060003 Paint: both
+# scioto, upstream of piketon and portsmouth.
+# `facilities=()` until an instrument is pinned: the renewal names a use and a flow, not a
+# facility, and the megawatt figure is a spoken one. Registration only: identity + the verifiable
+# knobs; every other field is an unfilled scaffold TODO. The profile gives `chillicothe/` its own
+# eponymous corpus scope, so the register never falls into Lima's scope.
+_CHILLICOTHE = SiteProfile(
+    slug="chillicothe",
+    basin="scioto",  # [verified] centroid in HUC-8 05060002 Lower Scioto (USGS WBD point query, 2026-12-28)
+    nwis_sites=["TODO"],  # [open] pending a receiving-reach gage with live IV discharge
+    nasa_power_lat=39.3405,  # [verified] Census Gazetteer place centroid (2024_gaz_place_39, GEOID 3914184)
+    nasa_power_lon=-82.9961,  # the watershed point, NOT a facility location
+    rsei_fips="39141",  # [verified] Ross County, OH
+    econ_fips="39141",
+    eia861_utility_number=14006,  # [reference] Ohio Power Co (AEP Ohio), the certified territory at the centroid
+    eia_state="OH",
+    parcels_url="TODO",  # [open] pending the county parcel REST endpoint
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,  # [verified] UTM 17N (~83.00 degW; zone 17 spans 84-78 degW)
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.3405,  # [verified] Census Gazetteer place centroid = NOAA Atlas-14 point
+    design_lon=-82.9961,
+    corridor_name="Lower Scioto corridor (Chillicothe)",  # [inference] the HUC-8 the centroid falls in; receiving reach [open]
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/chillicothe/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    footprint_relpath="extracted/chillicothe/bosc-site-footprint.yaml",  # [open] pending the deed and parcel record
+    climatology_relpath="reference/hydrology/chillicothe/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/chillicothe/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/chillicothe/baseline.yaml",
+    rsei_relpath="reference/rsei/chillicothe/inventory.yaml",
+    consumer_energy_relpath="reference/eia/chillicothe/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/chillicothe/demand-pressure.yaml",
+    grid_relpath="reference/eia/chillicothe/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),  # [open] no pinned SiteFacility; a permit renewal names a use and a flow, not a facility
+    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_citation=(
+        "[reference] The Census place centroid falls in Ohio Power Co (AEP Ohio)'s certified electric territory "
+        "(PUCO Electric_Certified_Territory MapServer layer 2, company id 23, aepohio.com; queried "
+        "2026-12-28); EIA-861 2024 utility #14006, BA Code PJM. The territory at the WATERSHED "
+        "POINT, not a service arrangement: the data-hall company is reported as saying it will "
+        "generate its own power, and no filing states a load."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    county_name="Ross County, OH",  # [verified] FIPS 39141
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -6281,6 +6350,7 @@ SITES: dict[str, SiteProfile] = {
     _SHALERSVILLE.slug: _SHALERSVILLE,
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
     _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
+    _CHILLICOTHE.slug: _CHILLICOTHE,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so

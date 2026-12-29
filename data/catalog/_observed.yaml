@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T03:32:10.542793+00:00'
+reconciled_at: '2026-12-29T04:17:53.139716+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -716,10 +716,10 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: ea2baefa349a70472e45f10aea2b15c67dc0bd3a8e1d46f7f947cc407105ca18
-    size_bytes: 947361
+    sha256: aa9866e3d20e113f27785b36046d775f1f7f2a60e9d943201830a704841b0abc
+    size_bytes: 970006
     lfs_materialized: true
-    file_count: 38
+    file_count: 39
     missing: []
     asof: null
     stale: false
@@ -766,6 +766,15 @@ entries:
         exists: true
         sha256: 1f26cb0f9e9cb55418a866902cd790fdcecfa6824c7d6a327980f3934d5271f3
         size_bytes: 5227
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      chillicothe:
+        exists: true
+        sha256: 2eee50123ac1066760e136ff9de3e31fd1daedccc87ee443cb7c9db06d4a9240
+        size_bytes: 22645
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1112,6 +1121,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:canton
+  data-centers-chillicothe:
+    exists: true
+    sha256: 2eee50123ac1066760e136ff9de3e31fd1daedccc87ee443cb7c9db06d4a9240
+    size_bytes: 22645
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:chillicothe
   data-centers-cleveland:
     exists: true
     sha256: 3293af4e768cc840ca5a7ac4da8a4f8c00ae1d4a2094e346e45763766d9c49f6
@@ -3686,10 +3706,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: a8a17ae771e03ca52687e8e3d0f41f8026c2b5611d8226d93561101d11cbf2a1
-    size_bytes: 105946
+    sha256: 57945b2121679bcd0702bbaf1f64c481ee1d6689acda283b5931414141aa5b8e
+    size_bytes: 108601
     lfs_materialized: true
-    file_count: 40
+    file_count: 41
     missing: []
     asof: null
     stale: false
@@ -3745,6 +3765,15 @@ entries:
         exists: true
         sha256: f9ce06baef73f02197f6edfb7324e0422fed5e7103cdd2fdd81a31b66d036f5e
         size_bytes: 2653
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      chillicothe:
+        exists: true
+        sha256: 1fb7a1b9ae83451995c0a753978b676a8af6ea86ba343b767edd3bf5af4ee82f
+        size_bytes: 2655
         lfs_materialized: true
         file_count: 1
         asof: null
