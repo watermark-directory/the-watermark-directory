@@ -25,9 +25,14 @@ afterAll(() => {
 });
 
 /** Write a synthetic dist and return everything `check-routes.mjs` printed. */
-function runGuard(pages: Record<string, string>, sparse: { name: string; bytes: number }[] = []): string {
+function runGuard(
+  pages: Record<string, string>,
+  sparse: { name: string; bytes: number }[] = [],
+  switcher?: string,
+): string {
   const root = mkdtempSync(join(tmpdir(), "check-routes-"));
   roots.push(root);
+  if (switcher) writeFileSync(join(root, "site-switcher.json"), switcher);
   for (const [route, html] of Object.entries(pages)) {
     const file = join(root, route === "" ? "index.html" : `${route}/index.html`);
     mkdirSync(dirname(file), { recursive: true });
@@ -174,5 +179,44 @@ describe("check-routes guard 8 — the deploy budget", () => {
     expect(out).toContain("check-routes: deploy 4 files");
     expect(out).not.toContain("budget (Cloudflare");
     expect(out).not.toContain("artifact budget");
+  });
+});
+
+describe("check-routes guard 7 — shared site switcher", () => {
+  const chip =
+    '<header class="topbar"><details class="site-switcher" data-switcher-src="/site-switcher.json"><summary>Sites</summary><a href="/network">All sites</a></details></header>';
+  const row = (slug: string) =>
+    `<a class="switcher-row" data-site="${slug}" href="/network/${slug}">Site</a>`;
+  const pages = {
+    network: `${chip}<a class="nx-row" id="first" href="/network/first">First</a>`,
+    "network/first": chip,
+  };
+  const asset = (rows: string) =>
+    JSON.stringify({ html: `<div class="switcher-menu"><input id="switcher-filter">${rows}</div>` });
+  const good = asset(row("first"));
+
+  it("accepts a single shared registry with no inline rows", () => {
+    expect(runGuard(pages, [], good)).not.toContain("site switcher:");
+  });
+
+  it("rejects inline registry copies even with a valid shared asset", () => {
+    expect(runGuard({ ...pages, network: pages.network + row("first") + row("first") }, [], good)).toContain(
+      "inline switcher markup",
+    );
+  });
+
+  it("requires a fallback on site pages and a loadable asset", () => {
+    expect(runGuard({ ...pages, "network/first": chip.replace('href="/network"', "") }, [], good)).toContain(
+      "needs one switcher",
+    );
+    expect(runGuard(pages)).toContain("cannot read site-switcher.json");
+  });
+
+  it("rejects missing, repeated and misdirected rows", () => {
+    expect(runGuard(pages, [], asset(""))).toContain("missing switcher row");
+    expect(runGuard(pages, [], asset(row("first") + row("first")))).toContain("duplicate switcher row");
+    expect(runGuard(pages, [], good.replace("/network/first", "/network/other"))).toContain(
+      "unexpected switcher destination",
+    );
   });
 });

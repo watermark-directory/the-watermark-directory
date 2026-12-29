@@ -1,7 +1,6 @@
 ---
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
-import SwitcherRow from "./SwitcherRow.astro";
 import {
   comingSoonSiteTabs,
   networkTabs,
@@ -15,14 +14,7 @@ import {
 import { getHypotheses } from "@watermark/core/bundle";
 import { searchShardRefs } from "@watermark/core/search";
 import { withBase } from "@watermark/core/site";
-import {
-  activeSite,
-  currentSiteForPath,
-  groupSites,
-  SITE_STATUS_META,
-  SITES,
-  siteForPath,
-} from "@watermark/core/sites";
+import { activeSite, currentSiteForPath, SITE_STATUS_META, siteForPath } from "@watermark/core/sites";
 
 interface Props {
   active: SectionId;
@@ -72,26 +64,6 @@ const chipPlace = current ? current.place : "All sites";
 const chipCodename = current?.codename ?? null;
 const herePhase = current ? SITE_STATUS_META[current.status] : null;
 
-// The site selector (#307/#308, design "Site Selector") — the whole registry, grouped by basin.
-//
-// ONE panel, one grouping (#1893). Two complete implementations used to render here — v1 and v2,
-// both in every document, with CSS showing whichever `localStorage('site-selector-v2')` picked —
-// and each of them rendered all 38 sites TWICE so a no-JS radio could pivot between a State and a
-// Basin lens. Four copies of the registry in the chrome of 4,078 pages. The registry belongs to
-// one place now: `/network` (#1888) is the canonical listing and carries the facets and the sorts.
-// What survives here is what a switcher is for — jumping to a site you already know.
-const basinGroups = groupSites("basin");
-const hereSlug = current?.slug ?? null;
-const totalSites = SITES.length;
-const basinCount = basinGroups.length;
-const lockedCount = SITES.filter((s) => s.locked).length;
-// What a reader can actually ENTER — the registry's `selectable`, not "everything minus the
-// locked ones", which no site is, so the panel used to advertise all 38 as open (#1888). The
-// switcher, the home, and `/network` now all count the same way; the index is where the full
-// listing lives, and this panel is the jump affordance over it.
-const openCount = SITES.filter((s) => s.selectable).length;
-const indexHref = withBase("/network");
-
 // Auth chip — only rendered when the PUBLIC_ build vars are set (kill switch mirrors submit/ask).
 const cognitoDomain = import.meta.env.PUBLIC_COGNITO_DOMAIN ?? "";
 const cognitoClientId = import.meta.env.PUBLIC_COGNITO_CLIENT_ID ?? "";
@@ -115,7 +87,7 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
   <span class="brand-sep" aria-hidden="true">/</span>
 
   <!-- The site chip — the breadcrumb into a site and the switcher trigger (no-JS <details>). -->
-  <details class="site-switcher">
+  <details class="site-switcher" data-switcher-src={withBase("/site-switcher.json")} data-current-site={current?.slug}>
     <summary class="site-chip" aria-label={current ? `Current site: ${chipPlace} — switch site` : "All sites — open the site selector"}>
       {
         tier === "network" && (
@@ -129,100 +101,8 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
       {chipCodename && <span class="chip-codename">{chipCodename}</span>}
       <span class="chip-caret" aria-hidden="true">▾</span>
     </summary>
-    <div class="switcher-menu">
-      <div class="switcher-head">
-        <div class="switcher-head-row">
-          <span class="switcher-title">Switch site</span>
-          <span class="switcher-count">{totalSites} sites · {basinCount} basins</span>
-          <span class="switcher-stats">
-            <span class="switcher-open">{openCount} open</span>
-            {lockedCount > 0 && (
-              <span class="switcher-restricted">
-                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="5" y="11" width="14" height="9" rx="1"/>
-                  <path d="M8 11 V7.5 A4 4 0 0 1 16 7.5 V11"/>
-                </svg>
-                {lockedCount} restricted
-              </span>
-            )}
-          </span>
-          <label class="switcher-filter" for="switcher-filter">
-            <span class="switcher-filter-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="6.5"/>
-                <line x1="16" y1="16" x2="21" y2="21"/>
-              </svg>
-            </span>
-            <input type="text" id="switcher-filter" placeholder="Filter by place…" aria-label="Filter sites by place" autocomplete="off" spellcheck="false" />
-          </label>
-        </div>
-        <p class="switcher-blurb">
-          Each <b>site</b> is one Watermark investigation. The <b>page</b> color says what opens; the <b>campus</b> line is the build on the ground — two different clocks.
-        </p>
-      </div>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="switcher-facility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="4" y="4.5" width="16" height="6.5" rx="1.4"/>
-          <rect x="4" y="13" width="16" height="6.5" rx="1.4"/>
-          <line x1="7" y1="7.75" x2="7.2" y2="7.75"/>
-          <line x1="7" y1="16.25" x2="7.2" y2="16.25"/>
-        </symbol>
-      </svg>
-      <div class="switcher-scroll">
-        {
-          basinGroups.map((g) => (
-            <>
-              {g.showRegion && (
-                <div class="switcher-region">
-                  <span class="switcher-region-tag">{g.regionTag}</span>
-                  <span class="switcher-region-label">{g.regionLabel}</span>
-                  <span class="switcher-region-count">{g.regionCount} sites</span>
-                </div>
-              )}
-              <div class="switcher-group">
-                <div class="switcher-grouphead">
-                  {g.tag && <span class="switcher-grouptag">{g.tag}</span>}
-                  <span class="switcher-grouplabel">{g.label}</span>
-                  <span class="switcher-groupcount">{g.sites.length}</span>
-                </div>
-                <div class="switcher-grouprows">
-                  {g.sites.map((s) => (
-                    <SwitcherRow site={s} activeSlug={hereSlug} />
-                  ))}
-                </div>
-              </div>
-            </>
-          ))
-        }
-      </div>
-      <div class="switcher-foot">
-        <div class="switcher-foot-col">
-          <span class="switcher-foot-label">The page — what opens on Watermark</span>
-          <span class="switcher-foot-legend">
-            <span class="switcher-fl-item switcher-fl-open">Open · Draft<span class="switcher-fl-arrow">→</span><span class="switcher-fl-note">full record</span></span>
-            <span class="switcher-fl-item switcher-fl-queued">Queued · Watching<span class="switcher-fl-arrow">→</span><span class="switcher-fl-note">preview page</span></span>
-            <span class="switcher-fl-item switcher-fl-locked">
-              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="5" y="11" width="14" height="9" rx="1"/>
-                <path d="M8 11 V7.5 A4 4 0 0 1 16 7.5 V11"/>
-              </svg>
-              Restricted<span class="switcher-fl-note">request access</span>
-            </span>
-          </span>
-        </div>
-        <div class="switcher-foot-col">
-          <span class="switcher-foot-label">The campus — the build on the ground</span>
-          <span class="switcher-foot-legend">
-            <span class="switcher-fl-campus switcher-fl-inv">Investigating</span>
-            <span class="switcher-fl-campus switcher-fl-confirmed">Confirmed</span>
-            <span class="switcher-fl-campus switcher-fl-construction">Under construction</span>
-            <span class="switcher-fl-campus switcher-fl-operational">In service</span>
-          </span>
-        </div>
-        {/* The panel is a jump affordance, not the network's only listing (#1888) — the canonical,
-            linkable, filterable, sortable index of all {totalSites} sites is `/network`. */}
-        <a class="switcher-foot-index" href={indexHref}>All {totalSites} sites — the network index →</a>
-      </div>
+    <div class="switcher-menu switcher-fallback">
+      <a class="switcher-foot-index" href={withBase("/network")}>All sites — the network index →</a>
     </div>
   </details>
   {herePhase && <span class:list={["phase-pill", herePhase.cls]} title={`Site build phase: ${herePhase.label}`}>{herePhase.label}</span>}
@@ -503,6 +383,9 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
 </header>
 
 <script>
+  import { initSiteSwitcher } from "../scripts/siteSwitcher";
+  initSiteSwitcher();
+
   // Keep the client-only account control in a shared chunk. Hydrating a separate
   // island on every static document repeats the island runtime across the corpus.
   const root = document.getElementById("account-chip-root");
@@ -554,41 +437,6 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
     // Escape collapses all open dropdowns and restores focus to their summary.
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeDropdowns(function () { return true; }, true);
-    });
-  })();
-
-  // The switcher's place filter — progressive enhancement over the no-JS panel (which lists the
-  // whole registry, grouped by basin). A group whose every row is filtered out is hidden with its
-  // rows, and so is a region header that ends up introducing nothing: leaving empty basin headings
-  // behind reads as "no site here matches" when the truth is that the basin has no match at all.
-  (function () {
-    var input = document.getElementById("switcher-filter");
-    var scroll = document.querySelector(".switcher-scroll");
-    if (!input || !scroll) return;
-    input.addEventListener("input", function () {
-      var q = input.value.toLowerCase().trim();
-      scroll.querySelectorAll(".switcher-group").forEach(function (group) {
-        var shown = 0;
-        group.querySelectorAll(".switcher-row").forEach(function (row) {
-          var hit = q === "" || (row.dataset.place || "").toLowerCase().includes(q);
-          row.hidden = !hit;
-          if (hit) shown++;
-        });
-        group.hidden = shown === 0;
-      });
-      // A region header introduces the groups that follow it, up to the next region header.
-      var region = null;
-      var regionHasRows = false;
-      Array.prototype.forEach.call(scroll.children, function (el) {
-        if (el.classList.contains("switcher-region")) {
-          if (region) region.hidden = !regionHasRows;
-          region = el;
-          regionHasRows = false;
-        } else if (el.classList.contains("switcher-group") && !el.hidden) {
-          regionHasRows = true;
-        }
-      });
-      if (region) region.hidden = !regionHasRows;
     });
   })();
 </script>

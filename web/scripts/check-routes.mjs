@@ -613,67 +613,68 @@ function checkContextualLeaves() {
 }
 checkContextualLeaves();
 
-// -------------------------------------- 7. one site switcher, one copy of the registry (#1893)
-//
-// The acceptance criterion of the nav diet: "exactly one site-switcher implementation in the built
-// HTML". It has to be asserted against `dist/` because the failure was invisible in the source —
-// two panels were rendered deliberately, with CSS and a `localStorage` flag choosing between them
-// at runtime, so both were correct-looking code and both shipped on all 4,078 pages.
-//
-// Two things are counted, because the duplication had two independent axes and killing one would
-// have left the other: how many PANELS a page carries, and how many times the registry is rendered
-// INSIDE one. A panel used to hold every site twice — once per State/Basin lens — so "one panel"
-// alone would still have allowed 76 rows for 38 sites. Rows carry `data-place`, so the second
-// question is answerable without knowing the registry: a page renders the network once when its
-// row count equals its distinct-place count.
+// -------------------------------------- 7. one shared switcher, no inline registry (#1893, #2573)
 {
-  const PANEL = /<div class="switcher-menu"/g;
-  const ROW = /class="switcher-row[ "]/g;
-  const PLACE = /data-place="([^"]*)"/g;
-  // The retired flag and its dead panel. A page that still names any of these is one where the
-  // deletion was reverted or half-applied.
-  const RETIRED = ["switcher-menu-v2", "switcher-row-v2", "site-selector-v2", "data-ssv2"];
+  const base = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+  const asset = "site-switcher.json";
+  const routes = new Set(all.map(({ route }) => route));
+  const problems = [];
+  const ROW = /<a\b[^>]*\bclass="switcher-row(?: [^"]*)?"[^>]*>/g;
+  const attr = (tag, key) => tag.match(new RegExp(`\\s${key}="([^"]*)"`))?.[1];
+  // The no-JS network listing independently renders every registry entry. Check the
+  // actual destinations as well as slugs so a swapped or broken link cannot pass.
+  const expected = new Map();
+  if (routes.has("network")) {
+    const index = readFileSync(join(DIST, "network/index.html"), "utf8");
+    for (const [tag] of index.matchAll(/<a\b[^>]*\bclass="nx-row(?: [^"]*)?"[^>]*>/g)) {
+      const slug = attr(tag, "id");
+      if (!slug || expected.has(slug) || !routes.has(`network/${slug}`))
+        problems.push(`bad network index entry: ${slug}`);
+      expected.set(slug, attr(tag, "href"));
+    }
+  }
+  if (!expected.size) problems.push("missing network index rows");
+  try {
+    const { html } = JSON.parse(readFileSync(join(DIST, asset), "utf8"));
+    if (html.match(/class="switcher-menu"/g)?.length !== 1 || !html.includes('id="switcher-filter"'))
+      problems.push("expected one shared panel with a filter");
+    const seen = new Set();
+    for (const [tag] of html.matchAll(ROW)) {
+      const slug = attr(tag, "data-site");
+      const href = attr(tag, "href");
+      if (seen.has(slug)) problems.push(`duplicate switcher row: ${slug}`);
+      if (!expected.has(slug) || href !== expected.get(slug) || href !== `${base}/network/${slug}`)
+        problems.push(`unexpected switcher destination: ${slug} → ${href}`);
+      seen.add(slug);
+    }
+    for (const slug of expected.keys()) {
+      if (!seen.has(slug)) problems.push(`missing switcher row: ${slug}`);
+    }
+  } catch (error) {
+    problems.push(`cannot read ${asset}: ${error}`);
+  }
 
-  const wrongPanelCount = [];
-  const duplicated = [];
-  const retired = [];
-  let rowsPerPage = 0;
   let chromed = 0;
   for (const { file, route } of all) {
-    const html = readFileSync(file, "utf-8");
-    // `/pre-launch` deliberately bypasses `Base.astro` and ships no chrome at all — no topbar,
-    // so no switcher to count. Keyed off the topbar rather than a route list so a future
-    // chrome-less page is exempt by being chrome-less, not by being remembered here.
+    const html = readFileSync(file, "utf8");
+    if (html.match(ROW) || html.includes('class="switcher-menu"'))
+      problems.push(`/${route} contains inline switcher markup`);
     if (!html.includes('class="topbar')) continue;
     chromed++;
-    const panels = (html.match(PANEL) ?? []).length;
-    if (panels !== 1) wrongPanelCount.push(`/${route} — ${panels} panel(s)`);
-    const rows = (html.match(ROW) ?? []).length;
-    const places = new Set([...html.matchAll(PLACE)].map((m) => m[1]));
-    if (rows !== places.size) duplicated.push(`/${route} — ${rows} rows for ${places.size} sites`);
-    rowsPerPage = Math.max(rowsPerPage, rows);
-    const found = RETIRED.filter((token) => html.includes(token));
-    if (found.length > 0) retired.push(`/${route} — ${found.join(", ")}`);
+    const panels = html.match(/<details class="site-switcher"[^>]*>[\s\S]*?<\/details>/g) ?? [];
+    const panel = panels[0] ?? "";
+    if (
+      panels.length !== 1 ||
+      attr(panel, "data-switcher-src") !== `${base}/${asset}` ||
+      !panel.includes(`href="${base}/network"`)
+    )
+      problems.push(`/${route} needs one switcher with a network link and shared asset`);
+    if (/switcher-menu-v2|switcher-row-v2|site-selector-v2|data-ssv2/.test(html))
+      problems.push(`/${route} carries the retired switcher flag`);
   }
-  const report = (list, what) => {
-    if (list.length === 0) return;
-    failures.push(
-      `${list.length} page(s) ${what}:\n` +
-        list
-          .slice(0, 5)
-          .map((r) => `      ${r}`)
-          .join("\n"),
-    );
-  };
-  report(wrongPanelCount, "without exactly one site-switcher panel");
-  report(duplicated, "rendering the site registry more than once in the switcher");
-  report(retired, "still carrying the retired v2-switcher flag");
-  // A build with no chrome at all would pass every assertion above by having nothing to check.
-  if (chromed === 0) failures.push("no built page carries the topbar — the chrome assertions are vacuous");
-  console.log(
-    `check-routes: one switcher panel on ${chromed.toLocaleString("en-US")} chromed pages · ` +
-      `${rowsPerPage} site rows each`,
-  );
+  if (!chromed) problems.push("no built page carries the topbar");
+  if (problems.length) failures.push(`site switcher: ${problems.slice(0, 8).join("; ")}`);
+  console.log(`check-routes: shared switcher · ${chromed} chromed pages · ${expected.size} network sites`);
 }
 
 // ------------------------------------------------- 8. the deploy budget (#1894)

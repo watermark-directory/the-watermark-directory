@@ -1,0 +1,111 @@
+---
+import SwitcherRow from "./SwitcherRow.astro";
+import { groupSites, SITES } from "@watermark/core/sites";
+import { withBase } from "@watermark/core/site";
+
+const basinGroups = groupSites("basin");
+const totalSites = SITES.length;
+const basinCount = basinGroups.length;
+const lockedCount = SITES.filter((s) => s.locked).length;
+// What a reader can actually ENTER — the registry's `selectable`, not "everything minus the
+// locked ones", which no site is, so the panel used to advertise all 38 as open (#1888). The
+// switcher, the home, and `/network` now all count the same way; the index is where the full
+// listing lives, and this panel is the jump affordance over it.
+const openCount = SITES.filter((s) => s.selectable).length;
+const indexHref = withBase("/network");
+---
+<div class="switcher-menu">
+  <div class="switcher-head">
+    <div class="switcher-head-row">
+      <span class="switcher-title">Switch site</span>
+      <span class="switcher-count">{totalSites} sites · {basinCount} basins</span>
+      <span class="switcher-stats">
+        <span class="switcher-open">{openCount} open</span>
+        {lockedCount > 0 && (
+          <span class="switcher-restricted">
+            <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="1"/>
+              <path d="M8 11 V7.5 A4 4 0 0 1 16 7.5 V11"/>
+            </svg>
+            {lockedCount} restricted
+          </span>
+        )}
+      </span>
+      <label class="switcher-filter" for="switcher-filter">
+        <span class="switcher-filter-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="6.5"/>
+            <line x1="16" y1="16" x2="21" y2="21"/>
+          </svg>
+        </span>
+        <input type="text" id="switcher-filter" placeholder="Filter by place…" aria-label="Filter sites by place" autocomplete="off" spellcheck="false" />
+      </label>
+    </div>
+    <p class="switcher-blurb">
+      Each <b>site</b> is one Watermark investigation. The <b>page</b> color says what opens; the <b>campus</b> line is the build on the ground — two different clocks.
+    </p>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="switcher-facility-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="4" y="4.5" width="16" height="6.5" rx="1.4"/>
+      <rect x="4" y="13" width="16" height="6.5" rx="1.4"/>
+      <line x1="7" y1="7.75" x2="7.2" y2="7.75"/>
+      <line x1="7" y1="16.25" x2="7.2" y2="16.25"/>
+    </symbol>
+  </svg>
+  <div class="switcher-scroll">
+    {
+      basinGroups.map((g) => (
+        <>
+          {g.showRegion && (
+            <div class="switcher-region">
+              <span class="switcher-region-tag">{g.regionTag}</span>
+              <span class="switcher-region-label">{g.regionLabel}</span>
+              <span class="switcher-region-count">{g.regionCount} sites</span>
+            </div>
+          )}
+          <div class="switcher-group">
+            <div class="switcher-grouphead">
+              {g.tag && <span class="switcher-grouptag">{g.tag}</span>}
+              <span class="switcher-grouplabel">{g.label}</span>
+              <span class="switcher-groupcount">{g.sites.length}</span>
+            </div>
+            <div class="switcher-grouprows">
+              {g.sites.map((s) => (
+                <SwitcherRow site={s} />
+              ))}
+            </div>
+          </div>
+        </>
+      ))
+    }
+  </div>
+  <div class="switcher-foot">
+    <div class="switcher-foot-col">
+      <span class="switcher-foot-label">The page — what opens on Watermark</span>
+      <span class="switcher-foot-legend">
+        <span class="switcher-fl-item switcher-fl-open">Open · Draft<span class="switcher-fl-arrow">→</span><span class="switcher-fl-note">full record</span></span>
+        <span class="switcher-fl-item switcher-fl-queued">Queued · Watching<span class="switcher-fl-arrow">→</span><span class="switcher-fl-note">preview page</span></span>
+        <span class="switcher-fl-item switcher-fl-locked">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="11" width="14" height="9" rx="1"/>
+            <path d="M8 11 V7.5 A4 4 0 0 1 16 7.5 V11"/>
+          </svg>
+          Restricted<span class="switcher-fl-note">request access</span>
+        </span>
+      </span>
+    </div>
+    <div class="switcher-foot-col">
+      <span class="switcher-foot-label">The campus — the build on the ground</span>
+      <span class="switcher-foot-legend">
+        <span class="switcher-fl-campus switcher-fl-inv">Investigating</span>
+        <span class="switcher-fl-campus switcher-fl-confirmed">Confirmed</span>
+        <span class="switcher-fl-campus switcher-fl-construction">Under construction</span>
+        <span class="switcher-fl-campus switcher-fl-operational">In service</span>
+      </span>
+    </div>
+    {/* The panel is a jump affordance, not the network's only listing (#1888) — the canonical,
+        linkable, filterable, sortable index of all {totalSites} sites is `/network`. */}
+    <a class="switcher-foot-index" href={indexHref}>All {totalSites} sites — the network index →</a>
+  </div>
+</div>

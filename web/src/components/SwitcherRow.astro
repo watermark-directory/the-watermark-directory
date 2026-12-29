@@ -21,10 +21,8 @@ import { withBase } from "@watermark/core/site";
 
 interface Props {
   site: NetworkSite;
-  activeSlug: string | null;
 }
-const { site: s, activeSlug } = Astro.props;
-const isActive = activeSlug !== null && s.slug === activeSlug;
+const { site: s } = Astro.props;
 const locked = Boolean(s.locked);
 
 const ACCESS_META: Record<SiteStatus, { label: string; cls: string }> = {
@@ -52,9 +50,9 @@ const FAC_SHORT: Record<FacilityStatus, string> = {
 ---
 
 <a
-  class:list={["switcher-row", { "is-active": isActive, "is-locked": locked }]}
+  class:list={["switcher-row", { "is-locked": locked }]}
   href={withBase(s.href)}
-  aria-current={isActive ? "page" : undefined}
+  data-site={s.slug}
   title={locked ? `${s.place} — restricted` : `${s.place} — ${acc.label}`}
   data-place={s.place}
 >
@@ -87,5 +85,4 @@ const FAC_SHORT: Record<FacilityStatus, string> = {
       </span>
     </span>
   </span>
-  {isActive && <span class="switcher-check" aria-hidden="true">✓</span>}
 </a>
