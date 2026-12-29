@@ -1900,3 +1900,66 @@ def test_sandusky_zoning_schema_is_the_perkins_layer_and_says_it_is_dated() -> N
     assert SITES["sandusky"].zoning_url == z.meta.source_url  # profile endpoint matches schema
     assert any("2019-05-23" in c and "stale" in c for c in z.meta.caveats)
     assert any("I-2" in c and "2025-03-25" in c for c in z.meta.caveats)
+
+
+def test_facility_feed_distinguishes_capacity_from_projected_return() -> None:
+    from watermark.config import Settings
+    from watermark.site.facility import build_facility_feed
+
+    ceiling = (build_facility_feed(Settings(site="lima")) or [])[0]
+    assert ceiling.blowdown_mgd == 2.5 and ceiling.blowdown_is_ceiling is True
+    assert ceiling.blowdown_citation and "firm capacity" in ceiling.blowdown_citation
+    projection = (build_facility_feed(Settings(site="sidney")) or [])[0]
+    assert projection.blowdown_mgd == 0.00318 and not projection.blowdown_is_ceiling
+    assert projection.blowdown_citation and "PROJECTED" in projection.blowdown_citation
+    assert projection.makeup_mgd == 0.0126
+
+
+def test_facility_drawing_sources_and_scopes() -> None:
+    from watermark.config import Settings
+    from watermark.site.facility import build_facility_feed
+
+    for slug, modeled, listed, towers in (
+        ("lima", 114, 115, 36),
+        ("fort-wayne", 174, 177, 64),
+        ("portsmouth", 94, 197, 32),
+        ("sidney", 184, 190, None),
+        ("springfield", 48, 48, None),
+        ("sandusky", 182, 186, None),
+    ):
+        settings = Settings(site=slug)
+        row = (build_facility_feed(settings) or [])[0]
+        assert row.genset_count == modeled
+        assert row.equipment and row.equipment.generators == listed
+        assert row.equipment.towers == towers
+        assert (settings.extracted_dir / row.equipment.record).is_file()
+        if slug == "fort-wayne":
+            assert row.building_footprint_acres == 46
+            assert row.building_plan and row.building_plan.page == 9
+            assert len(row.building_plan.outlines) == 10
+            assert len(row.building_plan.outlines["DC-01"]) == 16
+            assert row.equipment_plan and row.equipment_plan.page == 257
+            assert len(row.equipment_plan.equipment) == 3
+        elif slug == "lima":
+            assert row.building_plan and row.building_plan.page == 2
+            assert len(row.building_plan.outlines) == 1
+            assert len(row.building_plan.candidates) == 2
+            context = row.building_plan.context_plan
+            assert context and context.page == 4
+            hub, trailer = context.areas
+            assert hub.possible_unit == "P115" and trailer.possible_unit is None
+            assert max(x for x, _ in hub.rings[0]) < min(x for x, _ in trailer.rings[0])
+            layout = row.equipment.hall_layout
+            assert layout and layout.reference_hall in row.building_plan.outlines
+            assert set(layout.hall_evidence) == {"Building 01", "East pad", "South pad"}
+            assert {layout.generator_row, layout.tower_row} <= {
+                g.label for g in row.building_plan.equipment
+            }
+            assert sum(row.equipment.generator_groups[k] for k in layout.generator_groups) == 114
+            assert sum(layout.tower_groups.values()) == 36
+            assert row.building_plan.imagery and len(row.building_plan.imagery.scenes) == 7
+            assert [len(group.rings) for group in row.building_plan.equipment] == [34, 12, 2]
+            assert row.building_footprint_acres is None
+        else:
+            assert row.building_plan is None
+            assert row.building_footprint_acres is None

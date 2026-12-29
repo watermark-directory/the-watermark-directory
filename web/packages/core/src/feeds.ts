@@ -1805,6 +1805,41 @@ export type FacilityKind = "data_center" | "federal_installation" | "steam_elect
  *  `[inference]`, so a total resting on it is never rendered as verified. */
 export type GensetRatingBasis = "disclosed" | "draft_only" | "draft_pending" | "derived";
 
+export interface BuildingPlan {
+  candidates?: (BuildingPlan["equipment"][number] & { plan_use: string; scenario: string })[];
+  context_plan?:
+    | (Pick<BuildingPlan, "document" | "record" | "page" | "caption"> & {
+        note: string;
+        references: Record<string, string>;
+        alternatives: string;
+        areas: (BuildingPlan["equipment"][number] & { possible_unit?: string | null })[];
+      })
+    | null;
+  imagery?: {
+    corners: [[number, number], [number, number], [number, number]];
+    scenes: Record<string, string>;
+  } | null;
+  scope_note?: string | null;
+  project_url?: string | null;
+  registration?: {
+    origin: [number, number];
+    latitude: number;
+    longitude: number;
+    bearing: number;
+    metres_per_pixel: number;
+    basis: string;
+    record?: string | null;
+  } | null;
+  document: string;
+  record: string;
+  page: number;
+  caption: string;
+  citation: string;
+  outlines: Record<string, [number, number][]>;
+  north: "up" | "left";
+  equipment: { label: string; detail: string; rings: [number, number][][] }[];
+}
+
 /** One disclosed facility — the `facility` feed row (`bosc.site.feeds.FacilityItem`, #1628/#1664). */
 export interface FacilityItem {
   key: string;
@@ -1856,8 +1891,33 @@ export interface FacilityItem {
   /** The cooling-water intake an instrument states for this facility (2.30.0, #1837). */
   makeup_mgd?: number | null;
   makeup_citation?: string | null;
+  /** Cooling discharge basis. A capacity ceiling must never be read as a flow. */
+  blowdown_mgd?: number | null;
+  blowdown_citation?: string | null;
+  blowdown_is_ceiling?: boolean | null;
   parcels_relpath?: string | null;
   footprint_relpath?: string | null;
+  /** Full instrument inventory. genset_count may cover a smaller modeled fleet. */
+  equipment?: {
+    record: string;
+    generators: number;
+    generator_groups: Record<string, number>;
+    hall_layout?: {
+      reference_hall: string;
+      generator_row: string;
+      tower_row: string;
+      hall_evidence: Record<string, string>;
+      generator_groups: string[];
+      tower_groups: Record<string, number>;
+      basis: string;
+    } | null;
+    towers: number | null;
+    scope: string;
+  } | null;
+  building_plan?: BuildingPlan | null;
+  equipment_plan?: BuildingPlan | null;
+  building_footprint_acres?: number | null;
+  building_footprint_citation?: string | null;
 }
 
 /** The manifest's compact facility block (`bosc.site.feeds.FacilitySummary`, #1628) — the primary
@@ -1962,6 +2022,9 @@ export interface DispersionGeoRef {
 
 /** One averaging period's gridded surface + its NAAQS reference line. */
 export interface DispersionPeriodField {
+  residential_values?: number[]; // same order as residential.points, never the grid
+  onsite?: [number, number][];
+  boundary_values?: (number | null)[];
   averaging_period: string; // AERMOD AVE token: "1" | "8" | "24" | "ANNUAL" | ...
   values: (number | null)[]; // µg/m³, row-major `values[iy * nx + ix]`; null = no receptor
   max_conc_ug_m3: number | null;
@@ -1977,7 +2040,62 @@ export interface DispersionPeriodField {
  * concentration is `[inference]`, never `[verified]`. `available` is false (with empty `values`)
  * when the AERMOD binary/met was absent: the geometry/geo_ref/NAAQS lines are real, nothing faked.
  */
+export type RowCase = "compact" | "apart" | "turned" | "north-compact" | "north-apart" | "north-turned";
+export type AxisCase = "ew" | "ns" | "north-ew" | "north-ns";
+export type PlacementCase = "north" | "spread" | "north-spread" | RowCase | AxisCase;
+export interface PlacementExperiment {
+  plume_sha256?: string | null;
+  row_geometry?: {
+    per_row: number;
+    compact_gap_m: number;
+    pitch_m: number;
+    angle_deg: number;
+    centers_m: [number, number][];
+    hub_move_m: number;
+  } | null;
+  north_m: number;
+  east_m: number;
+  halls: number;
+  main_units: number;
+  hub_id: string;
+  cases: { case: PlacementCase; sources_m: [number, number][]; index: WindowIndex; run: DispersionRun }[];
+}
 export interface DispersionField {
+  placement?: PlacementExperiment | null;
+  wind?: ([number, number] | null)[];
+  windows?: { halls: number; run: DispersionRun; index: WindowIndex }[];
+  schedules?: {
+    schedule: string;
+    weather?: {
+      day: string;
+      season: string;
+      mean_speed_ms: number;
+      mean_from_deg: number;
+      direction_consistency: number;
+      hourly: [number, number][];
+    } | null;
+    year: number;
+    basis: string;
+    run: DispersionRun | null;
+    residential_run: DispersionRun | null;
+    periods: DispersionPeriodField[];
+    screens: ConcentrationScreen[];
+    layouts: HallField[];
+  }[];
+  residential_run?: DispersionRun | null;
+  residential?: {
+    site: string;
+    source: string;
+    query: string;
+    credit: string;
+    retrieved: string;
+    extent: [number, number, number, number];
+    points: [number, number, number, string, number][];
+  } | null;
+  boundary_m?: [number, number][];
+  sources_m?: [number, number][];
+  screens?: ConcentrationScreen[];
+  layouts?: HallField[];
   site: string;
   pollutant: string;
   unit: string; // "ug/m3"
@@ -1998,7 +2116,23 @@ export interface DispersionField {
 // whether it is still `current` (a `stale` one publishes no screens).
 
 /** One averaging period screened against its NAAQS, over ambient receptors. */
+export interface HallField {
+  residential_run?: DispersionRun | null;
+  source_ids: string[];
+  assumptions: string[];
+  halls: string[];
+  sources_m: [number, number][];
+  hub_id: string;
+  fleet_emission_g_s: number;
+  provenance: "assumption";
+  run: DispersionRun | null;
+  periods: DispersionPeriodField[];
+  screens: ConcentrationScreen[];
+}
+
 export interface ConcentrationScreen {
+  peak_x_m?: number | null;
+  peak_y_m?: number | null;
   pollutant: string;
   averaging_period: string;
   max_conc_ug_m3: number;
@@ -2059,6 +2193,10 @@ export interface ScreenStandard {
 
 /** One pollutant's screen row of the `air-dispersion` feed. */
 export interface DispersionResult {
+  stack?: Record<
+    "height_m" | "diameter_m" | "exit_velocity_ms" | "exit_temp_k",
+    { value: number; unit: string }
+  >;
   site: string;
   pollutant: string;
   available: boolean;
@@ -2529,4 +2667,22 @@ export function formatBytes(n: number): string {
   const i = Math.min(units.length - 1, Math.floor(Math.log(n) / Math.log(1024)));
   const v = n / 1024 ** i;
   return `${v >= 100 || i === 0 ? Math.round(v) : v.toFixed(1)} ${units[i]}`;
+}
+
+export interface WindowIndex {
+  encoding: "rle-peak-hour-v2";
+  year: number;
+  width: number;
+  scale: number;
+  hours: number;
+  receptors: number;
+  starts: number;
+  complete: number;
+  calm: number[];
+  missing: number[];
+  series_sha256: string;
+  post_sha256: string;
+  deck_sha256: string;
+  output_sha256: string;
+  quality_sha256: string;
 }

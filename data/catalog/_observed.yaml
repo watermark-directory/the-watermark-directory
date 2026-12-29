@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-28T21:24:46.309494+00:00'
+reconciled_at: '2026-12-29T10:05:38.972633+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -394,6 +394,27 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: basin-shared
+  air-residential:
+    exists: true
+    sha256: 3d844bfbe9e9caef91f722c15515c67f0f5ffd41835e63aab3ec6a223acc720c
+    size_bytes: 74142
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: slug-scoped
+    sites:
+      lima:
+        exists: true
+        sha256: 3d844bfbe9e9caef91f722c15515c67f0f5ffd41835e63aab3ec6a223acc720c
+        size_bytes: 74142
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
   allen-boe:
     exists: true
     sha256: 6cfa719a0612de2530e0d4e0cc80b3b8233d6d24ca9161ee342bf62fb4faaaf0
@@ -484,8 +505,8 @@ entries:
     site_scope: lima-legacy
   bosc-site-footprint:
     exists: true
-    sha256: 2694ce09f93616b8869ea80909b257ac0343f7897b1e8fd524de45b15dd8647d
-    size_bytes: 149152
+    sha256: 89a80f9e322a5b57d23c04567080f635242889ce8957b699a36243588ee08ac3
+    size_bytes: 154076
     lfs_materialized: true
     file_count: 11
     missing: []
@@ -514,8 +535,8 @@ entries:
         standing: uncheckable
       fort-wayne:
         exists: true
-        sha256: b094f41f5bae63f7bea1a926a2b6aa5037ab4021a16102760efd4cb705b705d4
-        size_bytes: 5500
+        sha256: b3377a632938ff4faf2b426c21af165595adef724178224648c724339ffb528f
+        size_bytes: 9096
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -568,8 +589,8 @@ entries:
         standing: uncheckable
       urbana:
         exists: true
-        sha256: 3dc979cbc074b78d8b68b54f8d241694c2209dc97541bf9c66a1df4caf3140cf
-        size_bytes: 6518
+        sha256: ff98197e28a331c05c50381f9e2519ba097e605da8296db4f4736fc9bd1bc15f
+        size_bytes: 7846
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -6258,8 +6279,8 @@ entries:
     site_scope: basin-shared
   plans:
     exists: true
-    sha256: db28cfe82cdf9f25173e06ed16fa25847becc92e6d227705b55ddb402fafec5f
-    size_bytes: 20896
+    sha256: b41f75d163bc23318d52606a897539e45f8c42d75f6c6966ef40485aae4ca8d8
+    size_bytes: 31934
     lfs_materialized: true
     file_count: 4
     missing: []

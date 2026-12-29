@@ -1,0 +1,120 @@
+---
+import type { FacilityItem } from "@watermark/core/feeds";
+import type { FigureStatData } from "@watermark/core/viz";
+interface Props {
+  facility: FacilityItem;
+  load?: FigureStatData;
+}
+const { facility: f, load } = Astro.props;
+const equipment = f.equipment;
+const labels = [
+  load ? `${load.value} MW` : "Server hall",
+  equipment ? `${equipment.generators} generators` : "Backup",
+  equipment?.towers ? `${equipment.towers} towers` : "Cooling",
+  f.building_footprint_acres
+    ? `~${f.building_footprint_acres} acres`
+    : f.gross_floor_area_sqft
+      ? `${f.gross_floor_area_sqft.toLocaleString("en-US")} sq ft`
+      : "Buildings",
+];
+const series = (n: number) => Array.from({ length: n }, (_, i) => i);
+// One icon per listed unit. The yard layout is illustrative: a permit count
+// supplies no equipment coordinates. Sort back to front to preserve depth.
+function yard(count: number, x: number, y: number, width: number, depth: number, pitch: number) {
+  const columns = Math.ceil(Math.sqrt((count * width) / depth));
+  const rows = Math.ceil(count / columns);
+  const dx = width / columns;
+  const dy = depth / rows;
+  const scale = Math.min(dx, dy) / pitch;
+  return series(count)
+    .map((i) => {
+      const a = ((i % columns) + 0.5) * dx;
+      const b = (Math.floor(i / columns) + 0.5) * dy;
+      return { x: x + a - b, y: y + (a + b) / 2 };
+    })
+    .sort((a, b) => a.y - b.y)
+    .map((p) => `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${scale.toFixed(3)})`);
+}
+const engines = equipment && yard(equipment.generators, 174, 148, 146, 84, 40);
+const towers = equipment?.towers && yard(equipment.towers, 452, 75, 134, 51, 34);
+const markers = [
+  [323, 163, 290, 36, "Server hall"],
+  [157, 195, 85, 104, "Backup"],
+  [493, 116, 560, 44, "Cooling"],
+  [461, 255, 585, 283, "Buildings"],
+];
+---
+<svg viewBox="0 0 680 344" role="group" aria-label="Explore the four facility systems" fill="none" stroke="currentColor" stroke-linejoin="round">
+  <defs>
+    <pattern id="campus-grid" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 11L22 0 44 11 22 22Z" stroke="var(--bosc-rule)" stroke-width=".55"/>
+    </pattern>
+    <g id="rack">
+      <path d="M0 0l16 8v-43l-16-8Z" fill="var(--bosc-ink)"/>
+      <path d="M16 8l12-6v-43l-12 6Z" fill="var(--bosc-muted)"/>
+      <path d="M0-43l12-6 16 8-12 6Z" fill="var(--bosc-bg)"/>
+      {series(7).map(i => <path d={`M3 ${-37+i*5}l10 5`} stroke="var(--bosc-bg)" stroke-width=".8"/>)}
+    </g>
+    <g id="engine">
+      <path d="M0 0l36 18v-22l-36-18Z" fill="var(--bosc-bg)"/>
+      <path d="M36 18l21-10v-22L36-4Z" fill="var(--bosc-muted)"/>
+      <path d="M0-22l21-10 36 18L36-4Z" fill="var(--bosc-surface)"/>
+      {series(5).map(i => <path d={`M4 ${-16+i*3}l12 6`}/>)}
+      <path d="M24-9v-17h4v17" fill="var(--bosc-ink)"/>
+    </g>
+    <g id="fan">
+      <path d="M-22 0v-22h44V0a22 11 0 0 1-44 0" fill="var(--bosc-surface)"/>
+      <ellipse cy="-22" rx="22" ry="11" fill="var(--bosc-bg)"/>
+      <ellipse cy="-22" rx="16" ry="8" fill="var(--bosc-muted)"/>
+      <g transform="translate(0 -22) scale(1 .5)" fill="var(--bosc-bg)" stroke="none">
+        {series(6).map(i => <path transform={`rotate(${60*i})`} d="M0 0Q12-10 15 0L3 2Z"/>)}
+      </g>
+    </g>
+  </defs>
+  <rect width="680" height="344" fill="url(#campus-grid)" stroke="none"/>
+  <path d="M60 190L330 55 620 200 350 335Z" fill="var(--bosc-surface)"/>
+  <path d="M60 190v6l290 145 270-135v-6L350 335Z" fill="var(--bosc-rule)"/>
+  {towers && <path d="M391 101L452 70 596 142 535 173Z" fill="var(--bosc-surface)"/>}
+  <a href="#facility-1" aria-label="Server hall details">
+  <path d="M215 157L351 89 514 171 378 239Z" fill="var(--bosc-bg)"/>
+  <path d="M215 157v-59L351 30v59Z" fill="var(--bosc-rule)"/>
+  <path d="M351 30L514 112v59L351 89Z" fill="var(--bosc-bg)"/>
+  {series(9).map(i => <path d={`M${227+i*14} ${92-i*7}v59`} stroke="var(--bosc-faint)"/>)}
+  {series(3).map(j => series(7).map(i => <use href="#rack" x={325-j*39+i*19} y={107+j*19.5+i*9.5}/>))}
+  <path d="M215 157l163 82 136-68v-12l-136 68-163-82Z" fill="var(--bosc-bg)"/>
+  </a>
+  <a href="#facility-3" aria-label="Cooling and water details">
+  {towers ? towers.map(transform=><use href="#fan" transform={transform}/>) : <use href="#fan" x="485" y="148"/>}
+  </a>
+  <a href="#facility-2" aria-label="Backup power details">
+  {engines ? engines.map(transform=><use href="#engine" transform={transform} x="-28"/>) : <use href="#engine" x="130" y="197"/>}
+  </a>
+  <a href="#facility-4" aria-label="Building details">
+  <path d="M316 283l133-67 67 34-133 67Z" fill="var(--bosc-rule)"/>
+  <path d="M316 283v-32l67 34v32Z" fill="var(--bosc-muted)"/>
+  <path d="M383 317v-32l133-67v32Z" fill="var(--bosc-bg)"/>
+  <path d="M316 251l133-67 67 34-133 67Z" fill="var(--bosc-surface)"/>
+  {series(10).map(i => <path d={`M${390+12*i} ${287-6*i}v12l8-4v-12Z`} fill="var(--bosc-ink)"/>)}
+  </a>
+  {markers.map(([x,y,a,b,label],i) => (
+    <g class={`pin pin-${i}`}>
+      <path d={`M${x} ${y}L${a} ${b}`} stroke="var(--bosc-bg)" stroke-width="5"/>
+      <path d={`M${x} ${y}L${a} ${b}`} stroke-width="2"/>
+      <circle cx={x} cy={y} r="4" fill="currentColor" stroke="var(--bosc-bg)"/>
+      <a href={`#facility-${i+1}`} aria-label={`${label} · ${labels[i]}`}>
+        <g transform={`translate(${a} ${b})`} stroke="none">
+        <rect class="pin-short" display="none" x="-25" y="-25" width="50" height="50" fill="currentColor"/>
+        <text class="pin-short" display="none" text-anchor="middle" y="11" fill="var(--bosc-bg)" font-size="32" font-weight="700">{i+1}</text>
+        <rect class="pin-long" x="-68" y="-17" width="136" height="34" fill="currentColor"/>
+        <text class="pin-long" text-anchor="middle" y="6" fill="var(--bosc-bg)" font-size={labels[i].length > 12 ? "14" : "16"} font-weight="700">{labels[i]}</text>
+        </g>
+      </a>
+    </g>
+  ))}
+</svg>
+<style>
+  a { color:inherit; cursor:pointer; }
+  a:is(:hover,:focus-visible) { color:var(--bosc-forest); }
+  svg > a:is(:hover,:focus-visible) { stroke:var(--bosc-forest); stroke-width:2; }
+  svg { display:block; width:100%; color:var(--bosc-ink); }
+</style>

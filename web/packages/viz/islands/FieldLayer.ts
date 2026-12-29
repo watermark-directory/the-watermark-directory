@@ -205,9 +205,9 @@ void main(void) {
     uv = getUV(lnglat_to_mercator(vTexPos));
   }
 
-  // Bilinear interpolation across the four surrounding texels (centers at +0.5).
+  // Bounds span the first and last sample centers, matching the probe and contours.
   ivec2 sz = ivec2(field.gridSize);
-  vec2 p = uv * field.gridSize - 0.5;
+  vec2 p = uv * (field.gridSize - vec2(1.0));
   vec2 f = fract(p);
   ivec2 i0 = ivec2(floor(p));
   float v00 = texelValue(i0, sz);

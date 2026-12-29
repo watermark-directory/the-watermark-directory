@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import math
+import shutil
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -46,18 +47,48 @@ from watermark.air.aermod.dispersion import (
     committed_calibration_dispersion,
     naaqs_for,
     naaqs_periods,
+    screen_receptors,
     screening_caveats,
 )
+from watermark.air.aermod.engine import AermodResult
+from watermark.air.aermod.layouts import hall_scenarios
 from watermark.air.aermod.model import ReceptorGrid
+from watermark.air.aermod.placement import ALL_CASES, CASES, ROW_CASES, Placement, placement_design
 from watermark.air.aermod.runs import (
     NO_RUN_NOTE,
     PUBLISHED_GRID_HALF_EXTENT_M,
     PUBLISHED_GRID_SPACING_M,
     PUBLISHED_POLLUTANTS,
+    DispersionRun,
     published_deck,
     resolve_committed_run,
 )
+from watermark.air.aermod.schedules import (
+    Schedule,
+    schedule_dates,
+    schedule_root,
+    scheduled_deck,
+    weather_for,
+)
+from watermark.air.aermod.screening import ScreeningDeck
+from watermark.air.aermod.windows import (
+    SERIES,
+    PlacementExperiment,
+    PlacementRun,
+    WindowRun,
+    current_windows,
+    hourly_wind,
+    plume_asset,
+    window_root,
+)
 from watermark.air.domain import air_domain_center
+from watermark.air.model import Pollutant
+from watermark.air.residential import (
+    ResidentialInventory,
+    receptor_inventory,
+    residential_deck,
+    residential_root,
+)
 from watermark.air.scenario import AirScenarioResult
 from watermark.candidates import (
     load_cloud_consumer_candidates,
@@ -145,6 +176,7 @@ from watermark.site.feeds import (
     FeedKind,
     FeedRef,
     GeoFeatureCollection,
+    HallField,
     ImpactStudyItem,
     LeadItem,
     LocalIncentiveItem,
@@ -159,6 +191,7 @@ from watermark.site.feeds import (
     ReachNetwork,
     RecordItem,
     RelationshipEdge,
+    ScheduledField,
     SeasonalField,
     SeasonalMonthCell,
     SiteReadiness,
@@ -459,7 +492,86 @@ def _on_node(grid: ReceptorGrid, x_m: float, y_m: float) -> bool:
     return abs(fx - round(fx)) < 1e-3 and abs(fy - round(fy)) < 1e-3
 
 
-def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
+def _ambient_grid(
+    deck: ScreeningDeck, rgrid: ReceptorGrid, result: AermodResult
+) -> dict[str, list[tuple[float, float, float]]]:
+    # The field is the ambient grid (AQ-08): in-property nodes are left null, as the screen
+    # leaves them out, and the off-grid fenceline receptors are not snapped onto nodes.
+    ambient = ambient_flags(deck.boundary, [(r.x_m, r.y_m) for r in result.receptors])
+    per_period: dict[str, list[tuple[float, float, float]]] = {str(p): [] for p in deck.plotfiles}
+    for rec, is_amb in zip(result.receptors, ambient, strict=True):
+        if is_amb and _on_node(rgrid, rec.x_m, rec.y_m):
+            per_period.setdefault(rec.ave_period, []).append((rec.x_m, rec.y_m, rec.conc))
+    return per_period
+
+
+def _attach_boundary(field: DispersionField, deck: ScreeningDeck, result: AermodResult) -> None:
+    """Keep off-grid samples separate, indexed identically across the scenarios."""
+    field.boundary_m = list(deck.fenceline)
+    if not result.available or not deck.fenceline:
+        return
+    points = [(r.x_m, r.y_m) for r in result.receptors]
+    values = {
+        (r.ave_period, r.x_m, r.y_m): r.conc
+        for r, ok in zip(result.receptors, ambient_flags(deck.boundary, points), strict=True)
+        if ok
+    }
+    grid = field.grid
+    # Recover the exact grid records excluded from the ambient screen. Keep
+    # discrete fenceline points separate even when close to a grid node.
+    onsite: dict[str, list[tuple[int, float]]] = {}
+    if deck.grid:
+        for r in result.receptors:
+            if (r.ave_period, r.x_m, r.y_m) in values or not _on_node(deck.grid, r.x_m, r.y_m):
+                continue
+            ix = round((r.x_m - grid.x0_m) / grid.dx_m)
+            iy = round((r.y_m - grid.y0_m) / grid.dy_m)
+            if 0 <= ix < grid.nx and 0 <= iy < grid.ny:
+                onsite.setdefault(r.ave_period, []).append((iy * grid.nx + ix, r.conc))
+    for period in field.periods:
+        period.onsite = onsite.get(period.averaging_period, [])
+        period.boundary_values = [
+            values.get((period.averaging_period, x, y)) for x, y in deck.fenceline
+        ]
+
+
+def _attach_residential(
+    field: DispersionField,
+    inventory: ResidentialInventory | None,
+    base: ScreeningDeck,
+    pollutant: Pollutant,
+    halls: int,
+    settings: Settings,
+    schedule: Schedule | None = None,
+) -> DispersionRun | None:
+    """Publish only current discrete results, joined by receptor coordinates, never grid index."""
+    if not inventory or not inventory.points:
+        return None
+    deck = residential_deck(settings, base, inventory)
+    root = (
+        schedule_root(settings, schedule, halls, True)
+        if schedule
+        else residential_root(settings, halls)
+    )
+    resolved = resolve_committed_run(deck, pollutant, settings, layout_root=root)
+    if resolved.result.available:
+        rows = resolved.result.receptors
+        values = {(r.ave_period, r.x_m, r.y_m): r.conc for r in rows}
+        expected = {
+            (p.averaging_period, x, y) for p in field.periods for x, y in deck.discrete_only
+        }
+        if len(values) != len(rows) or values.keys() != expected:
+            raise ValueError(
+                "Residential plotfiles do not cover the dwelling coordinates exactly once per period"
+            )
+        for p in field.periods:
+            p.residential_values = [values[p.averaging_period, x, y] for x, y in deck.discrete_only]
+    return resolved.record
+
+
+def _dispersion_field(
+    settings: Settings, *, assets: Path | None = None
+) -> list[DispersionField] | None:
     """The gridded AERMOD concentration surfaces (one per pollutant) for the deck.gl field viz.
 
     Reference-site gated like ``routed-hydrograph`` (the field is a single-site screening artifact,
@@ -476,6 +588,7 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
     if profile.campus is None:
         return None
     fields: list[DispersionField] = []
+    scenarios = hall_scenarios(settings)
     anchor = air_domain_center(settings)
     for pollutant in PUBLISHED_POLLUTANTS:
         periods = naaqs_periods(pollutant, settings=settings)
@@ -487,13 +600,7 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
         rgrid = deck.grid or ReceptorGrid.centered(
             half_extent_m=PUBLISHED_GRID_HALF_EXTENT_M, spacing_m=PUBLISHED_GRID_SPACING_M
         )
-        # The field is the ambient grid (AQ-08): in-property nodes are left null, as the screen
-        # leaves them out, and the off-grid fenceline receptors are not snapped onto nodes.
-        ambient = ambient_flags(deck.boundary, [(r.x_m, r.y_m) for r in result.receptors])
-        per_period: dict[str, list[tuple[float, float, float]]] = {str(p): [] for p in periods}
-        for rec, is_amb in zip(result.receptors, ambient, strict=True):
-            if is_amb and _on_node(rgrid, rec.x_m, rec.y_m):
-                per_period.setdefault(rec.ave_period, []).append((rec.x_m, rec.y_m, rec.conc))
+        per_period = _ambient_grid(deck, rgrid, result)
         naaqs = {
             str(p): (
                 std.standard_ug_m3
@@ -547,6 +654,170 @@ def _dispersion_field(settings: Settings) -> list[DispersionField] | None:
                 ),
             )
         )
+        field = fields[-1]
+        field.residential = receptor_inventory(settings, deck)
+        field.residential_run = _attach_residential(
+            field, field.residential, deck, pollutant, 0, settings
+        )
+        if field.residential and scenarios:
+            designs: list[tuple[int | Placement, ScreeningDeck]] = [
+                (0, deck),
+                *((len(sc.halls), sc.deck(deck)) for sc in scenarios),
+            ]
+            full = scenarios[-1]
+            design = placement_design(deck, full.deck(deck))
+            designs.extend((case, design.deck(case)) for case in ALL_CASES)
+            experiments: list[PlacementRun] = []
+            for key, layout in designs:
+                record = current_windows(
+                    settings, key, pollutant, residential_deck(settings, layout, field.residential)
+                )
+                if not record:
+                    continue
+                if not field.windows:
+                    field.wind = hourly_wind(settings, record)
+                elif (
+                    field.windows[0].run.met.surface_file.sha256
+                    != record.run.met.surface_file.sha256
+                    or field.windows[0].run.met.profile_file.sha256
+                    != record.run.met.profile_file.sha256
+                ):
+                    raise ValueError("Inconsistent weather across layouts")
+                if isinstance(key, int):
+                    field.windows.append(WindowRun(halls=key, index=record.index, run=record.run))
+                else:
+                    experiments.append(
+                        PlacementRun(
+                            case=key,
+                            index=record.index,
+                            run=record.run,
+                            sources_m=[(s.x_m, s.y_m) for s in layout.sources],
+                        )
+                    )
+                if assets:
+                    assets.mkdir(exist_ok=True, parents=True)
+                    source = window_root(settings, key) / settings.site / pollutant.lower() / SERIES
+                    shutil.copyfile(source, assets / (record.index.series_sha256 + ".bin"))
+            available_cases = {exp.case for exp in experiments}
+            if set(CASES) <= available_cases and {0, len(full.halls)}.issubset(
+                w.halls for w in field.windows
+            ):
+                field.placement = PlacementExperiment(
+                    halls=len(full.halls),
+                    main_units=len(full.positions),
+                    hub_id=full.hub_id,
+                    north_m=design.north_m,
+                    east_m=design.east_m,
+                    row_geometry=design.geometry() if set(ROW_CASES) <= available_cases else None,
+                    cases=experiments,
+                )
+                field.placement.plume_sha256 = plume_asset(
+                    settings, pollutant, field.placement, assets
+                )
+        _attach_boundary(field, deck, result)
+        field.sources_m = [(src.x_m, src.y_m) for src in deck.sources]
+        field.screens = screen_receptors(
+            pollutant, result.receptors, boundary=deck.boundary, grid=rgrid, settings=settings
+        )
+        for schedule in (
+            (None, *schedule_dates(settings))
+            if scenarios and profile.air_testing_basis
+            else (None,)
+        ):
+            if schedule and not schedule_root(settings, schedule, 0, False).parent.exists():
+                continue
+            if schedule:
+                scheduled, _hourly = scheduled_deck(settings, deck, deck, schedule)
+                del _hourly
+                baseline = resolve_committed_run(
+                    scheduled,
+                    pollutant,
+                    settings,
+                    layout_root=schedule_root(settings, schedule, 0, False),
+                )
+                uniform = DispersionField.from_receptors(
+                    site=settings.site,
+                    pollutant=pollutant,
+                    grid=field.grid,
+                    geo_ref=field.geo_ref,
+                    period_receptors=_ambient_grid(scheduled, rgrid, baseline.result),
+                    naaqs=naaqs,
+                    available=baseline.result.available,
+                )
+                _attach_boundary(uniform, scheduled, baseline.result)
+                assert deck.met_stations
+                item = ScheduledField(
+                    schedule=schedule,
+                    weather=weather_for(settings, deck, schedule),
+                    year=deck.met_stations.year,
+                    basis=profile.air_testing_basis,
+                    run=baseline.record,
+                    residential_run=_attach_residential(
+                        uniform, field.residential, scheduled, pollutant, 0, settings, schedule
+                    ),
+                    periods=uniform.periods,
+                    screens=screen_receptors(
+                        pollutant,
+                        baseline.result.receptors,
+                        boundary=deck.boundary,
+                        grid=rgrid,
+                        settings=settings,
+                    ),
+                    layouts=[],
+                )
+                field.schedules.append(item)
+                layouts = item.layouts
+            else:
+                layouts = field.layouts
+            for scenario in scenarios:
+                variant = scenario.deck(deck)
+                root = scenario.root(settings)
+                if schedule:
+                    variant, _hourly = scheduled_deck(settings, deck, variant, schedule)
+                    del _hourly
+                    root = schedule_root(settings, schedule, len(scenario.halls), False)
+                resolved_layout = resolve_committed_run(
+                    variant, pollutant, settings, layout_root=root
+                )
+                raw = resolved_layout.result
+                surface = DispersionField.from_receptors(
+                    site=settings.site,
+                    pollutant=pollutant,
+                    grid=field.grid,
+                    geo_ref=field.geo_ref,
+                    period_receptors=_ambient_grid(variant, rgrid, raw),
+                    naaqs=naaqs,
+                    available=raw.available,
+                )
+                _attach_boundary(surface, variant, raw)
+                layouts.append(
+                    HallField(
+                        halls=scenario.halls,
+                        hub_id=scenario.hub_id,
+                        source_ids=[src.src_id for src in variant.sources],
+                        assumptions=list(scenario.assumptions),
+                        sources_m=[(src.x_m, src.y_m) for src in variant.sources],
+                        fleet_emission_g_s=variant.fleet_rate_g_s,
+                        residential_run=_attach_residential(
+                            surface,
+                            field.residential,
+                            variant,
+                            pollutant,
+                            len(scenario.halls),
+                            settings,
+                            schedule,
+                        ),
+                        run=resolved_layout.record,
+                        periods=surface.periods,
+                        screens=screen_receptors(
+                            pollutant,
+                            raw.receptors,
+                            boundary=variant.boundary,
+                            grid=rgrid,
+                            settings=settings,
+                        ),
+                    )
+                )
     return fields or None
 
 
@@ -698,7 +969,9 @@ def _thermal_screen(settings: Settings) -> ThermalDischargeInventory | None:
     return inv
 
 
-def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
+def _collect_feeds(
+    settings: Settings, *, window_assets: Path | None = None
+) -> tuple[list[_Feed], Corpus]:
     """Load the corpus once and assemble every feed.
 
     Returns the loaded corpus beside the feeds so the mirror projection can reuse it rather
@@ -1026,7 +1299,11 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
         ("air-dispersion", DispersionResult, lambda: _air_dispersion(settings)),
         # The gridded concentration surface for the deck.gl field viz (epic #1237 / #1232) —
         # reference-site gated like routed-hydrograph, `assumption`-provenanced (CBI-redacted stack).
-        ("air-dispersion-field", DispersionField, lambda: _dispersion_field(settings)),
+        (
+            "air-dispersion-field",
+            DispersionField,
+            lambda: _dispersion_field(settings, assets=window_assets),
+        ),
         # The seasonal net-atmospheric-withdrawal climograph for the deck.gl water field (epic
         # #1237 / #1236) — an object feed, reference-site gated. The climograph is cited climate
         # normals (`reference`); the per-month low-flow multiple screens the modeled draw ([inference]).
@@ -1339,7 +1616,7 @@ def export_bundle(
     schemas_dir.mkdir(parents=True, exist_ok=True)
     feeds_dir.mkdir(parents=True, exist_ok=True)
 
-    feeds, corpus = _collect_feeds(settings)
+    feeds, corpus = _collect_feeds(settings, window_assets=out / "air-windows")
     # The normalized facts feed (#1587) — a projection over the just-assembled provenanced feeds,
     # so it is built before the catalog index (which then indexes `facts` as a dataset too) and
     # after `_collect_feeds`. Skipped (None) for a site with no projectable facts.

@@ -6,13 +6,14 @@
  * chapters are a stated gap, and fifteen near-empty pages would hide that. Each chapter is an
  * anchor (`studyHref(slug, chapter, key)`).
  *
- * It renders the chapter MODEL and nothing else. The bespoke chapter sections the site's own study
+ * It renders only this facility’s own row and chapter models. The bespoke chapter sections the site's own study
  * mounts read site-level feeds, which describe the primary campus; mounting one here would print
  * the primary's water or load under this project's name.
  */
 import Base from "~/layouts/Base.astro";
 import FigureStat from "~/components/FigureStat.astro";
 import ReaderText from "~/components/ReaderText.astro";
+import FacilityModel from "~/components/study/FacilityModel.astro";
 import StudyGap from "~/components/study/StudyGap.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
@@ -37,6 +38,7 @@ export function getStaticPaths() {
 const { slug, facilityKey } = Astro.props as { slug: string; facilityKey: string };
 const place = siteForSlug(slug)?.place ?? slug;
 const facility = facilityFindings(slug).find((f) => f.key === facilityKey)!;
+const campus = resolveStudyFacility(slug, facilityKey)!;
 const stage = FACILITY_STATUS_META[facility.status];
 const primary = resolveStudyFacility(slug);
 const toc = studyToc(slug, facilityKey);
@@ -112,7 +114,9 @@ const POINTERS: Record<string, { text: string; href?: string; link?: string }> =
                 ) : (
                   <>
                     <StudyStatusChip status={model.status} reasons={reasons} />
-                    {model.stats.length > 0 && (
+                    {ch.def.id === "project" ? (
+                      <FacilityModel facility={campus} model={model} slug={slug} />
+                    ) : model.stats.length > 0 && (
                       <div class="facstudy-stats">{model.stats.map((s) => <FigureStat stat={s} />)}</div>
                     )}
                     {model.gaps.map((gap) => <StudyGap gap={gap} inventory={false} />)}

@@ -184,6 +184,296 @@ Tests build runs from **synthetic plotfiles** written to a temp directory. A man
 `synthetic: true` is honoured only from an explicit `WATERMARK_AIR_RUNS_DIR` override, and a
 test fails if one is ever committed under `data/`.
 
+### Inferred hall layouts
+
+After building the pinned engine and preparing the site's meteorology, run
+
+```sh
+WATERMARK_SITE=lima uv run python scripts/air_layouts.py --parts 10
+```
+
+The script skips current runs unless given `--force`. Each layout gets its own
+`data/scenarios/air-layouts/<count>-hall/<site>/<pollutant>/` directory. Export checks the
+input deck, weather and output hashes independently for each case. The original
+`air-dispersion` run remains the uniform-array reference. The `air-dispersion-field` feed
+adds source offsets in metres east and north of the grid origin, the ambient screens
+(including boundary receptors) and the masked concentration grids under `layouts`. Period `boundary_values`
+correspond to the common `boundary_m` points in deck order. They are kept separate
+from the 100 m grid so they can be queried without snapping to a grid cell.
+
+Lima's sanitary plan shows Building 01 and two parking areas. The east, then south
+hall additions are hypotheses. Use the registered cutaway row span across 34 traced
+pads, placing 38 equal intervals per hall with a source at each midpoint. Translate the
+row to each candidate footprint. The final source in every deck is P115 at the center
+of the proposed hub area, a proxy with its own permit rate and the same assumed stack
+as the other engines. None of these points is a surveyed exhaust location.
+
+All 39, 77 or 115 engines in a case run continuously at the permit load-point rates.
+Only the 115-engine comparison holds emissions constant. Compare the same receptor
+across cases separately from comparing maxima, which can move. The runs retain the
+reference screen's single weather year, flat terrain, ARM2 for NO₂, averaging periods
+and ranks. They exclude background and other facilities. These sensitivity tests
+cannot establish actual exposure or compliance.
+
+### Residential receptor comparisons
+
+```sh
+WATERMARK_SITE=lima uv run python scripts/air_layouts.py --residential --parts 10
+```
+
+Use the committed [USA Structures inventory](../data/reference/air/README.md)
+for every layout and the uniform generator array. The script replaces only the
+RE pathway of each deck. It projects each building point into the parcel-centered
+metre frame, rounds to 0.01 m for the input file and supplies a DISCCART receptor.
+That precision describes the input format. The inventory does not locate people,
+windows or air intakes. The original grid and boundary peak statistics remain separate.
+
+Runs live under `data/scenarios/air-residential/<uniform or N-hall>/<site>/<pollutant>/`.
+Each part receives every Nth point and the merge checks the coordinate on every row.
+The export checks the current deck, input and output hashes and joins each period by
+coordinate. The feed's `residential_values` follow `residential.points` in BUILD_ID
+order. An unavailable residential run leaves its values empty. The map never fills
+gaps with the shaded grid's interpolated concentrations.
+
+### Hourly testing and outage scenarios
+
+```bash
+WATERMARK_SITE=lima uv run python scripts/air_schedules.py
+```
+
+The [final Ohio EPA permit](https://edocpub.epa.ohio.gov/publicportal/ViewDocument.aspx?docid=4132514)
+(P0138965, PDF pp. 16–17, responses 50–52 and 55, pp. 52–53, B.4 tables, and
+p. 59, C.1.d(2)) describes typical testing at similar facilities of up to 12 hours
+per year per engine. The ordinary maintenance and readiness limit is 100 hours.
+The 500 hours used to calculate potential emissions do not describe expected use.
+Emergency operation also counts toward the rolling emissions caps. The permit
+does not supply the actual test calendar, simultaneous unit count or outage dates.
+
+- **Testing** assigns each engine one hour per month, sequentially by permit ID,
+  weekdays starting at 08:00 through the slot ending at 16:00 local standard time.
+  Holidays count as weekdays. Absent units leave their slots empty. The hub keeps
+  the same hour across layouts. Tests use the at-or-below-25% rate.
+- **Outage** adds an assumed loss of utility supply from July 1 at noon to July 2
+  at 06:00 in the original example, all included engines above 25% load. This illustrative 18-hour interval
+  has complete wind data in the 2023 met file. No grid sales or routine dispatch
+  are assumed. The hub has a single rate across both bands.
+
+Both scenarios retain assumed stack parameters across loads. Each deck references
+a generated HOUREMIS file with a record for each hour ending 1–24 and each unit,
+including explicit zero rates. The script regenerates this temporary file and binds
+its SHA-256 to the deck. Export recomputes the same hash before using any results
+in `data/scenarios/air-schedules/<schedule>/<grid or homes>/<layout>/<site>/<pollutant>/`.
+Scheduled hours include any calm or missing weather hours, which remain subject to
+AERMOD's normal processing. The extra `1MAX` field uses the 1-hour first-high plot
+without a standard comparison. It can capture a brief outage missed by the ranked
+statistic. Each difference uses the uniform run for the same schedule.
+
+### Seasonal outage windows
+
+The site's `air_outage_dates` lists two Saturdays per meteorological season.
+Dates were chosen from the same met year for contrasting winds before examining
+concentrations. Each date is an alternative, with no outages accumulated across
+dates. The first date preserves the original `outage` run. Other annual runs
+use `outage-YYYY-MM-DD`. The 18-hour interruption is hypothetical. The feed reports
+the observed AERMET surface wind speed and direction (columns 16 and 17), the
+arithmetic mean speed and the circular mean wind origin with equal hourly weights.
+The resultant vector length describes how consistently the wind blows from one
+direction. No mean wind replaces the input series.
+
+A second set of runs (`event-YYYY-MM-DD`, regenerate with the same command and
+`--events-only`) isolates the highest hour during the outage. `ME STARTEND`
+includes hours ending 13 through 24 on Saturday and 1 through 6 on Sunday.
+The same load rates apply throughout. `NO2 H1H` retains ARM2 and requests
+first-high hourly output without annual daily-maximum processing (W276).
+The runner checks for 18 processed hours, zero calm and zero missing. The feed
+labels the result `EVENT` and makes no comparison to a standard. For identical
+receptors the maximum of this event peak and the tests-only first high should
+match the corresponding combined annual first high. The map ranks buildings
+individually and resolves equal peaks in favor of the earliest date. These
+windows provide examples, with no probability or return period attached.
+
+### Every 18-hour outage start
+
+Run `WATERMARK_SITE=lima uv run python scripts/air_windows.py` with the pinned
+engine and met files. The script skips current artifacts. It writes one
+residential run per layout and pollutant to `data/scenarios/air-windows/`.
+The site export publishes a metadata index and a separate SHA-256-addressed
+binary for each current run. The map fetches the selected series on demand.
+
+For an outage alone, the emission rate above 25% load is constant. In this
+steady-state setup each hour is independent, so one annual hourly POSTFILE
+supplies all contiguous 18-hour runs. There is no startup ramp, concurrent
+testing or background. For NO₂ we use H1H and ARM2. The engine's separate
+PLOTFILE maxima check the hourly series at every dwelling. A one-receptor
+pass on the same meteorology captures I440 and I460 flags, checked against
+the full run totals. AERMOD hour ending 01 corresponds to start 00:00 local
+standard time. Starts never wrap into the next year.
+
+For each building in receptor order, store the largest available hourly
+contribution in each window to five decimal places. The index contains
+zero-based calm and missing hour offsets. Any flagged hour excludes a window
+from percentiles and complete-window frequencies. Its available peak can
+still establish a threshold hit. With no usable hours the peak is unknown.
+Starts overlap and are equally weighted. Frequencies are conditional on
+this weather record and layout, not forecasts of actual residential exposure.
+
+The v2 zlib stream expands to six byte planes of equal length. The first
+contains run lengths, the second the winning hour offset from the run's
+first start, and the last four the little-endian bytes of the concentration
+scaled by 100,000. A run ends when the winning hour changes or at a dwelling
+boundary. Offsets use the earliest unrounded maximum. A stored zero has no
+attributed peak hour (255). The surface file supplies hourly wind from
+degrees and speed in m/s. Its hash and timestamps must match the model run.
+
+Wind attribution counts a layout-only threshold hit at the layout peak hour,
+and a grid-only hit at the grid peak hour. Their difference sums to the
+change in complete-window hits. Multiple starts can share one peak hour.
+Compare each dwelling's highest complete-window peaks separately, since
+a layout can move the maximum to another hour.
+
+### Separating translation from the three-hall pattern
+
+The same window script writes three additional annual runs per pollutant
+under `data/scenarios/air-placement/`. These are controlled experiments.
+No land suitability or actual equipment location is implied. Keep the
+original receptor order, meteorology, release parameters and rates fixed.
+Measure displacement between the two centroids of the equal-rate main
+engines in local model coordinates, rounded to the nearest centimeter.
+For Lima this gives 384.56 m north and 67.05 m east across 114 main units.
+Translate the auxiliary unit with its template. Its placement relative to
+the main units changes with the pattern, so spreading includes that change.
+
+| Symbol | Run | Pattern | Main engine center |
+| --- | --- | --- | --- |
+| G | uniform | grid | original |
+| N | north | grid | original plus north |
+| S | spread | three halls | original |
+| C | north-spread | three halls | original plus north |
+| F | 3-hall | three halls | inferred, including east |
+
+Compute the selected statistic at each dwelling for each run on identical
+starts before taking differences. For example, the maximum may fall on
+different dates. North alone gives N − G and spreading alone gives S − G.
+The difference between the combined change and their sum is the interaction
+I = C − N − S + G. The default map averages the two orders of applying
+the changes, assigning half of I to each. East is always applied last
+(F − C), so that term includes its interactions. All three contributions
+then sum to F − G. The separate interaction view exposes the two direct
+effects and I without allocating it. Frequency uses percentage points.
+The tradeoff subset selects homes with more hits and a lower maximum
+in F than G on complete starts in the selected period.
+
+### Separating the steps within spreading
+
+The same script generates six more annual controls per pollutant at
+`data/scenarios/air-placement/`. Each row represents one hall. Replay this
+sequence once at the original center and once with the common northward
+translation (prefix the control names with `north-`). Keep the eastward
+translation out of both paths. The five configurations for each path are
+
+1. Start from the grid at the selected center, including its hub location.
+2. In `compact`, form three parallel east–west rows. For Lima each holds
+   38 main generators at approximately 6.52 m pitch. Align the row centers
+   on the main centroid's meridian and space them by the grid pitch of 15 m.
+   This isolates repacking the array, including the change in linear density.
+3. In `apart`, use the three inferred row centers. Preserve each source's
+   signed distance along its row and keep the rows parallel to the x axis.
+   Separating the halls includes displacements along both axes.
+4. In `turned`, use the inferred main coordinates exactly, rotating the
+   rows about their centers by approximately 1.2° toward north from east.
+   Coordinates in every deck are rounded to centimeters.
+5. End at `spread` or `north-spread` by moving only the auxiliary unit
+   to its inferred relative position, approximately 315 m away.
+
+For each complete-start statistic, take differences between successive
+configurations at each home. The first path sums to S − G, the second
+to C − N. Their equal-weight mean recovers the spreading contribution in
+the translation experiment. A single start uses the same arithmetic on
+that start's peaks. The eastward shift plays no part in this subtotal.
+This is a sequential allocation. Interactions are attributed to the later
+step and the attribution is conditional on the chosen order and compact
+spacing. The optional tradeoff filter still compares F to G for both paths.
+
+### East–west versus north–south hall separation
+
+The same script also runs `ew`, `ns`, `north-ew` and `north-ns` for each
+pollutant. The endpoints from the row experiment already supply two
+corners of a two-factor comparison. At each center define the following
+four configurations in the local east/north coordinate system.
+
+| Corner | Main generator x | Main generator y |
+| --- | --- | --- |
+| K (compact) | compact | compact |
+| X (ew) | apart | compact |
+| Y (ns) | compact | apart |
+| A (apart) | apart | apart |
+
+Use matching unit IDs, unchanged row order, east–west orientation, pitch,
+rates and stack parameters. Hold the hub at its grid slot for that center.
+The controls are geometric projections. They need not be practical hall
+sites. In particular Y retains the actual northing difference of the two
+nearly aligned rows. Do not collapse them onto each other or reassign rows
+to minimize translation. Neither factor is a shift of the whole site.
+
+Compute each statistic first per dwelling over identical complete starts
+(or one selected start). East–west alone is X − K and north–south alone is
+Y − K. Their interaction is A − X − Y + K. Average each isolated change
+with its corresponding second-step effect (A − Y for east–west and A − X
+for north–south). These directional contributions add to A − K. Average
+over the original and north-shifted centers to recover the Hall spacing
+component of the preceding experiment. Neither subtraction of maxima nor
+averaging of effects implies coincident peak hours. The cohort filter
+remains based on F and G, independently of the four corners.
+
+### Wind and start attribution for the directional peak gap
+
+For each dwelling, group by the larger absolute directional contribution
+after averaging the two orders and the selected centers. Keep signs when
+taking means. The east–west contribution minus north–south reduces to X − Y.
+Positive differences mean the north–south-only maximum is lower. A home
+can have a larger absolute contribution from an increase, so counts by
+magnitude and counts by signed advantage answer different questions.
+
+For each center separately take maxima over complete starts in the period.
+Assign X − Y to the peak wind of the higher isolated maximum. Split this
+amount equally among all complete starts attaining that stored maximum,
+using each window's stored winning hour. Ignore equal maxima. Weight both
+centers equally in the combined view. Keep the denominator fixed when
+filtering wind direction, speed, three-hour start block, start day, exact
+start or peak hour. With filters cleared the signed contributions recover
+the period gap exactly up to floating point rounding. Wind is from the
+surface record in degrees from north. The reported hour is the beginning
+of the model hour in local standard time. These allocations describe which
+windows contain extremes. They are neither probabilities nor a simulation
+of interventions on weather.
+
+### Same-hour row overlap
+
+Run `uv run python scripts/air_plumes.py` after the annual placement series.
+Select the 25 largest positive mean X − Y gaps across both centers over
+all complete starts. At each center take the union of the two isolated
+layouts’ winning hours at those buildings. Replay each hour in both layouts
+with ME STARTEND (hour ending), the original receptors and a 20 m grid
+extending at least 200 m beyond these buildings and sources. Keep emissions,
+conversion, meteorology and all sources together. Add SO SRCGROUP for
+each consecutive main row and the auxiliary unit. Read five concurrent
+POSTFILEs. Require the groups to sum to ALL at every node and building,
+and check the winning totals against annual values at published precision.
+
+The deflated JSON holds row-major grids from southwest, one byte per
+node per group times a common frame scale. The map blends row colors
+by concentration and interpolates between nodes. Building figures use
+separate discrete outputs to six decimals. The sum beyond the strongest
+main row excludes the hub and describes simultaneous contributions.
+A same-hour drop can exceed the drop between annual maxima when another
+hour takes over. These are hypothetical placements under observed weather.
+The exercise does not isolate wind speed from other meteorological changes.
+
+Each frame records an input digest. The index binds the payload to all
+four parent indexes, including deck, weather quality and series hashes.
+The exporter omits stale replays. This fixed sample is independent of
+monthly, center-specific and conditional rankings.
+
 ### A run made in parts
 
 AERMOD is single-threaded, and a published deck is long: 115 sources at Lima and 197 at

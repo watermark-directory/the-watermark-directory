@@ -307,6 +307,63 @@
         "title": "Cooling Model Citation",
         "type": "string"
       },
+      "equipment": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/PermitEquipment"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "building_plan": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BuildingPlan"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "equipment_plan": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/BuildingPlan"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "building_footprint_acres": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Building Footprint Acres"
+      },
+      "building_footprint_citation": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Building Footprint Citation"
+      },
       "makeup_mgd": {
         "anyOf": [
           {
@@ -330,6 +387,42 @@
         ],
         "default": null,
         "title": "Makeup Citation"
+      },
+      "blowdown_mgd": {
+        "anyOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Blowdown Mgd"
+      },
+      "blowdown_citation": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Blowdown Citation"
+      },
+      "blowdown_is_ceiling": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Blowdown Is Ceiling"
       },
       "parcels_relpath": {
         "anyOf": [
@@ -369,6 +462,205 @@
     "type": "object"
   },
   "$defs": {
+    "BuildingPlan": {
+      "additionalProperties": false,
+      "description": "Keep each sheet independent, even when several describe one campus.",
+      "properties": {
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "record": {
+          "title": "Record",
+          "type": "string"
+        },
+        "page": {
+          "exclusiveMinimum": 0,
+          "title": "Page",
+          "type": "integer"
+        },
+        "north": {
+          "enum": [
+            "left",
+            "up"
+          ],
+          "title": "North",
+          "type": "string"
+        },
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "citation": {
+          "title": "Citation",
+          "type": "string"
+        },
+        "outlines": {
+          "additionalProperties": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "minItems": 3,
+            "type": "array"
+          },
+          "minProperties": 1,
+          "title": "Outlines",
+          "type": "object"
+        },
+        "equipment": {
+          "items": {
+            "$ref": "#/$defs/PlanGroup"
+          },
+          "title": "Equipment",
+          "type": "array"
+        },
+        "registration": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PlanRegistration"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scope_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Note"
+        },
+        "project_url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Url"
+        },
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/HallCandidate"
+          },
+          "title": "Candidates",
+          "type": "array"
+        },
+        "context_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContextPlan"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "imagery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SatelliteSeries"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "document",
+        "record",
+        "page",
+        "north",
+        "caption",
+        "citation",
+        "outlines"
+      ],
+      "title": "BuildingPlan",
+      "type": "object"
+    },
+    "ContextPlan": {
+      "additionalProperties": false,
+      "description": "Additional plan annotations registered to the base drawing.",
+      "properties": {
+        "document": {
+          "title": "Document",
+          "type": "string"
+        },
+        "record": {
+          "title": "Record",
+          "type": "string"
+        },
+        "page": {
+          "exclusiveMinimum": 0,
+          "title": "Page",
+          "type": "integer"
+        },
+        "caption": {
+          "title": "Caption",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "references": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "References",
+          "type": "object"
+        },
+        "alternatives": {
+          "title": "Alternatives",
+          "type": "string"
+        },
+        "areas": {
+          "items": {
+            "$ref": "#/$defs/SiteArea"
+          },
+          "minItems": 1,
+          "title": "Areas",
+          "type": "array"
+        }
+      },
+      "required": [
+        "document",
+        "record",
+        "page",
+        "caption",
+        "note",
+        "alternatives",
+        "areas"
+      ],
+      "title": "ContextPlan",
+      "type": "object"
+    },
     "CoolingModelType": {
       "description": "The cooling-water archetype of a data-center facility, keyed on physical mechanism.\n\nEach member selects one spec in :data:`watermark.hydrology.cooling_models.COOLING_MODELS` —\nits own consumptive/withdrawal math and parameter set. The enum lives here (not in\n``watermark.hydrology``) because the archetype is a **per-site facility attribute**\n(:class:`SiteFacility.cooling_model`) and ``watermark.config`` imports this package,\nso hydrology modules cannot be imported from here.\n\nNaming ([reference]): the enum is keyed on mechanism because the data-center industry's\n\"open loop / closed loop\" labels are ambiguous — EPA WaterSense at Work (§6, Cooling\nTowers) calls a recirculating wet tower an *open recirculating* system, which trade\nusage shortens to \"open loop\", while \"closed loop\" is used both for sealed dry/air-\ncooled circuits and (confusingly) for tower condenser-water loops. The open/closed\nlabels are display-only **aliases**, documented per spec in\n:mod:`watermark.hydrology.cooling_models`; the engine never dispatches on them.\n\n``unknown`` means \"facility disclosed, cooling method not on record\" — never \"no\ncooling\". It yields a bracketed range, not a single figure. ``off`` is the explicit\nno-cooling-water-load case; ``SiteProfile.facility is None`` also resolves to it.",
       "enum": [
@@ -430,6 +722,114 @@
       "title": "GensetRatingBasis",
       "type": "string"
     },
+    "HallCandidate": {
+      "additionalProperties": false,
+      "description": "Each successive scenario adds one candidate in evidence order.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "rings": {
+          "items": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "minItems": 3,
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Rings",
+          "type": "array"
+        },
+        "plan_use": {
+          "title": "Plan Use",
+          "type": "string"
+        },
+        "scenario": {
+          "title": "Scenario",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "detail",
+        "rings",
+        "plan_use",
+        "scenario"
+      ],
+      "title": "HallCandidate",
+      "type": "object"
+    },
+    "HallLayout": {
+      "additionalProperties": false,
+      "description": "Scenario for repeating one yard arrangement across equal permit groups.\n\nGroup numbers are not assignments to specific buildings.",
+      "properties": {
+        "reference_hall": {
+          "title": "Reference Hall",
+          "type": "string"
+        },
+        "generator_row": {
+          "title": "Generator Row",
+          "type": "string"
+        },
+        "tower_row": {
+          "title": "Tower Row",
+          "type": "string"
+        },
+        "hall_evidence": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Hall Evidence",
+          "type": "object"
+        },
+        "generator_groups": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Generator Groups",
+          "type": "array"
+        },
+        "tower_groups": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Tower Groups",
+          "type": "object"
+        },
+        "basis": {
+          "title": "Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reference_hall",
+        "generator_row",
+        "tower_row",
+        "hall_evidence",
+        "generator_groups",
+        "tower_groups",
+        "basis"
+      ],
+      "title": "HallLayout",
+      "type": "object"
+    },
     "ItLoadGrounding": {
       "description": "The evidentiary grounding of a facility's disclosed IT load — the grade #1630 keys facility\nreadiness (``watermark.site.readiness``) on, so a permit-grounded and a screening-only facility\nproduce distinguishable readiness instead of collapsing to one ``live`` label.\n\n``permit``/``disclosure`` are **instrument-grounded** ([verified]): an air permit disclosing the\nbackup (Lima/Fort Wayne → N+1 IT) or a filed primary-instrument load disclosure (Findlay's SEC\nForm S-1: \"30 MW operating / 150 MW take-or-pay\"). ``screening`` is an [inference] bracket\n(floor-area / investment; Urbana, Sidney, Troy-Piqua, Wilmington); ``reference`` is a\n[reference] announced \"up to\" ceiling / press peak (Van Wert, Bowling Green, Springfield). The\nlast two are on the record but **not instrument-documented** — they SEED the facility domain\nrather than lifting it to ``live``. A screening bracket is [inference] by construction (epic\n#1626); never collapse it with a [verified] disclosure.",
       "enum": [
@@ -440,6 +840,301 @@
       ],
       "title": "ItLoadGrounding",
       "type": "string"
+    },
+    "PermitEquipment": {
+      "additionalProperties": false,
+      "description": "Equipment listed by an instrument, independent of the fleet used to size the load.",
+      "properties": {
+        "record": {
+          "minLength": 1,
+          "title": "Record",
+          "type": "string"
+        },
+        "generators": {
+          "exclusiveMinimum": 0,
+          "title": "Generators",
+          "type": "integer"
+        },
+        "towers": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Towers"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "generator_groups": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Generator Groups",
+          "type": "object"
+        },
+        "hall_layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/HallLayout"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "record",
+        "generators",
+        "scope"
+      ],
+      "title": "PermitEquipment",
+      "type": "object"
+    },
+    "PlanGroup": {
+      "additionalProperties": false,
+      "description": "Related features sharing one explanation and one selection target.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "rings": {
+          "items": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "minItems": 3,
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Rings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "label",
+        "detail",
+        "rings"
+      ],
+      "title": "PlanGroup",
+      "type": "object"
+    },
+    "PlanRegistration": {
+      "additionalProperties": false,
+      "description": "Local similarity transform. Sheet y points clockwise from sheet x.",
+      "properties": {
+        "origin": {
+          "maxItems": 2,
+          "minItems": 2,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Origin",
+          "type": "array"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "latitude": {
+          "exclusiveMaximum": 90,
+          "exclusiveMinimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "metres_per_pixel": {
+          "exclusiveMinimum": 0,
+          "title": "Metres Per Pixel",
+          "type": "number"
+        },
+        "bearing": {
+          "description": "Sheet x azimuth clockwise from north",
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Bearing",
+          "type": "number"
+        },
+        "basis": {
+          "minLength": 1,
+          "title": "Basis",
+          "type": "string"
+        },
+        "record": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Record"
+        }
+      },
+      "required": [
+        "origin",
+        "longitude",
+        "latitude",
+        "metres_per_pixel",
+        "bearing",
+        "basis"
+      ],
+      "title": "PlanRegistration",
+      "type": "object"
+    },
+    "SatelliteSeries": {
+      "additionalProperties": false,
+      "description": "Co-registered, native-resolution Sentinel-2 visual clips.",
+      "properties": {
+        "corners": {
+          "maxItems": 3,
+          "minItems": 3,
+          "prefixItems": [
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            }
+          ],
+          "title": "Corners",
+          "type": "array"
+        },
+        "scenes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "minProperties": 1,
+          "title": "Scenes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "corners",
+        "scenes"
+      ],
+      "title": "SatelliteSeries",
+      "type": "object"
+    },
+    "SiteArea": {
+      "additionalProperties": false,
+      "description": "A labeled site use, without assuming a building or equipment footprint.",
+      "properties": {
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "rings": {
+          "items": {
+            "items": {
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "integer"
+                }
+              ],
+              "type": "array"
+            },
+            "minItems": 3,
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Rings",
+          "type": "array"
+        },
+        "possible_unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Possible Unit"
+        }
+      },
+      "required": [
+        "label",
+        "detail",
+        "rings"
+      ],
+      "title": "SiteArea",
+      "type": "object"
     }
   }
 }

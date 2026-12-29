@@ -93,3 +93,31 @@ notes:
   - 'Highland55 Investments LLC K48-25-11-01-32-005-00 is a multipart parcel returned as two polygon features in the geojson — the 85.619 ac is not double-counted (parcel_acres uses planar polygon area; the CAMA sum counts the parcel once).'
   - 'Deed references [verified] (#1328): auditor CAMA Official-Record book/page — Urbana Owner I OR601/4948; Urbana Owner II (both parcels, one deed) OR606/3352; Highland55 OR603/1927. The conveyance register (grantor/grantee/consideration/date/deed) is data/extracted/urbana/land-assembly.yaml. The recorder instrument numbers + Ohio SoS registered agents remain [open].'
   - 'This record commits the boundary + measured acreage + the SSURGO-validated HSG so the onboard SSURGO/HSG step no longer skips (it had been skipped for want of a committed footprint).'
+
+# pdftoppm -f 3 -singlefile -scale-to 4500 -x 1275 -y 2040 -W 500 -H 300
+building_plan:
+  document: urbana/council/project_overview_-_urbana_technolody_hub.pdf
+  record: urbana/incentive-instruments.yaml
+  page: 3
+  north: up
+  caption: 'Urbana Technology Hub · Developer overview · Undated concept'
+  citation: >-
+    [inference] Approximate outline and flanking rows traced from the small project
+    inset on page 3 of data/documents/urbana/council/project_overview_-_urbana_technolody_hub.pdf.
+    The scan does not resolve equipment labels, individual units, surveyed limits or
+    building dimensions. Excludes the neighboring Rittal site and proposed road.
+  outlines:
+    Project building: [[49,105],[425,105],[425,189],[49,189]]
+  equipment:
+    - label: Upper row
+      detail: Repeated features on the upper side of the building. Their function and count are unclear.
+      rings:
+        - [[46,39],[163,39],[163,103],[46,103]]
+        - [[183,39],[288,39],[288,103],[183,103]]
+        - [[304,39],[405,39],[405,103],[304,103]]
+    - label: Lower row
+      detail: Three visible blocks along the lower edge. The scan does not identify the units.
+      rings:
+        - [[48,191],[163,191],[163,254],[48,254]]
+        - [[183,191],[288,191],[288,254],[183,254]]
+        - [[304,191],[405,191],[405,254],[304,254]]

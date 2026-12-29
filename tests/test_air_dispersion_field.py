@@ -97,7 +97,7 @@ def test_reference_export_emits_the_field_feed(lima_bundle: Path) -> None:
     current, and are empty when there is none or it has gone stale; either state is legal here,
     because a permit correction must be able to land on a machine with no engine."""
     manifest = json.loads((lima_bundle / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["contract_version"] == "2.30.0"
+    assert manifest["contract_version"] == "2.31.1"
     ref = next((f for f in manifest["feeds"] if f["name"] == "air-dispersion-field"), None)
     assert ref is not None, "reference build must emit the air-dispersion-field feed"
 
@@ -117,6 +117,10 @@ def test_reference_export_emits_the_field_feed(lima_bundle: Path) -> None:
         for period in row["periods"]:
             assert len(period["values"]) == (nodes if row["available"] else 0)
         if row["available"]:
+            for period in row["periods"]:
+                masked = {i for i, value in enumerate(period["values"]) if value is None}
+                assert {i for i, _ in period["onsite"]} == masked
+                assert all(v >= 0 for _, v in period["onsite"])
             assert "AERMOD" in row["engine_version"]
             assert any(v is None for v in row["periods"][0]["values"]), "in-property nodes"
             assert any(v for v in row["periods"][0]["values"])

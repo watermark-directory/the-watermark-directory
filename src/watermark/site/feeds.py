@@ -28,6 +28,12 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, computed_field, model_validator
 
+from watermark.air.aermod.dispersion import ConcentrationScreen
+from watermark.air.aermod.runs import DispersionRun
+from watermark.air.aermod.schedules import OutageWeather
+from watermark.air.aermod.windows import PlacementExperiment, WindowRun
+from watermark.air.residential import ResidentialInventory
+from watermark.facility_plan import BuildingPlan
 from watermark.provenance import Confidence as Confidence
 from watermark.provenance import EvidenceRegister, source_is_verified
 from watermark.provenance import SourceKind as SourceKind
@@ -40,6 +46,7 @@ from watermark.sites import (
     GensetRatingBasis,
     ItLoadGrounding,
 )  # the facility vocab (#1628 / #1664 / #1771)
+from watermark.sites._model import PermitEquipment
 
 # --- bundle contract version ---------------------------------------------------
 # Bumped per the back-compat policy in data/site/bundle/README.md: PATCH for additive
@@ -975,7 +982,9 @@ from watermark.sites import (
 #   records; no site-level screen is attributed to it. New on `facility[]`: `it_load_grounding`,
 #   the grade of that facility's load and nothing else, and `makeup_mgd` / `makeup_citation`, the
 #   cooling-water intake an instrument states. Additive fields — MINOR, schema refresh required.
-CONTRACT_VERSION = "2.30.0"
+# 2.31.0: facility discharge basis, equipment inventory and optional building and equipment plans.
+# 2.31.1: optional source points, ambient screens and hall scenarios with discrete residential runs on air-dispersion-field.
+CONTRACT_VERSION = "2.31.1"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1219,8 +1228,16 @@ class FacilityItem(BaseModel):
     cooling_model_citation: str
     # The cooling-water intake an instrument states for this facility (2.30.0, #1837), with its
     # citation. None = the record states none.
+    equipment: PermitEquipment | None = None
+    building_plan: BuildingPlan | None = None
+    equipment_plan: BuildingPlan | None = None
+    building_footprint_acres: float | None = None
+    building_footprint_citation: str | None = None
     makeup_mgd: float | None = None
     makeup_citation: str | None = None
+    blowdown_mgd: float | None = None
+    blowdown_citation: str | None = None
+    blowdown_is_ceiling: bool | None = None
     parcels_relpath: str | None = (
         None  # resolved geometry link (only when the artifact exists on disk)
     )
@@ -2565,6 +2582,12 @@ class DispersionPeriodField(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     averaging_period: str  # the AERMOD AVE token: "1", "8", "24", "ANNUAL", ...
+    residential_values: list[float] = Field(
+        default_factory=list
+    )  # discrete run, in residential.points order
+    # Exact on-property grid samples for display only, never used in ambient statistics.
+    onsite: list[tuple[int, float]] = Field(default_factory=list)
+    boundary_values: list[float | None] = Field(default_factory=list)  # in boundary_m order
     values: list[float | None] = Field(default_factory=list)  # µg/m³, row-major; null = no receptor
     max_conc_ug_m3: float | None = None  # peak over the grid, when receptors are present
     naaqs_ug_m3: float | None = None  # the standard for this (pollutant, period), when one exists
@@ -2572,6 +2595,38 @@ class DispersionPeriodField(BaseModel):
     # ``any_naaqs_exceeded``: ``None`` when there is no peak or no standard to compare, so a
     # field nothing was modeled for never reads "not over".
     exceeds_naaqs: bool | None = None
+
+
+class HallField(BaseModel):
+    """An independent AERMOD sensitivity run on the parent field's grid and met pair."""
+
+    model_config = ConfigDict(extra="forbid")
+    halls: tuple[str, ...]
+    hub_id: str
+    sources_m: list[tuple[float, float]]  # hub proxy last
+    source_ids: list[str]
+    assumptions: list[str]
+    fleet_emission_g_s: float
+    residential_run: DispersionRun | None = None
+    run: DispersionRun | None
+    periods: list[DispersionPeriodField]
+    screens: list[ConcentrationScreen]
+    provenance: Literal["assumption"] = "assumption"
+
+
+class ScheduledField(BaseModel):
+    """An independent hourly scenario sharing only geography with the continuous field."""
+
+    model_config = ConfigDict(extra="forbid")
+    schedule: str
+    weather: OutageWeather | None = None
+    basis: str
+    year: int
+    run: DispersionRun | None
+    residential_run: DispersionRun | None
+    periods: list[DispersionPeriodField]
+    screens: list[ConcentrationScreen]
+    layouts: list[HallField]
 
 
 class DispersionField(BaseModel):
@@ -2596,6 +2651,16 @@ class DispersionField(BaseModel):
     grid: DispersionGrid
     geo_ref: DispersionGeoRef
     periods: list[DispersionPeriodField] = Field(default_factory=list)
+    sources_m: list[tuple[float, float]] = Field(default_factory=list)
+    screens: list[ConcentrationScreen] = Field(default_factory=list)
+    boundary_m: list[tuple[float, float]] = Field(default_factory=list)
+    residential: ResidentialInventory | None = None
+    residential_run: DispersionRun | None = None
+    layouts: list[HallField] = Field(default_factory=list)
+    schedules: list[ScheduledField] = Field(default_factory=list)
+    wind: list[tuple[float, float] | None] = Field(default_factory=list)
+    placement: PlacementExperiment | None = None
+    windows: list[WindowRun] = Field(default_factory=list)
     stack_is_assumption: bool = True
     engine_version: str = ""
     caveats: list[str] = Field(default_factory=list)

@@ -1,0 +1,126 @@
+---
+import { DC_TYPES } from "@watermark/core/endUse";
+import { FACILITY_STATUS_META } from "@watermark/core/sites";
+import type { FacilityItem } from "@watermark/core/feeds";
+import { facilitySystems } from "@watermark/core/facilityModel";
+import { withBase, withSite } from "@watermark/core/site";
+import { citeRecord, citedSourcesIn } from "@watermark/core/cite";
+import { studyHref, type StudyChapterModel } from "@watermark/core/study";
+import EvidenceTag from "../EvidenceTag.astro";
+import ReaderText from "../ReaderText.astro";
+import FacilityExplorer from "./FacilityExplorer.astro";
+
+interface Props {
+  facility: FacilityItem;
+  model: StudyChapterModel;
+  slug: string;
+}
+const { facility, model, slug } = Astro.props;
+const stage = FACILITY_STATUS_META[facility.status];
+const endUse = DC_TYPES.find((t) => t.key === facility.end_use)?.label;
+const sources = [facility.operator_citation, facility.end_use_citation].filter((s): s is string => !!s);
+const chapters = [
+  ["power", "Power and the grid"],
+  ["air", "Air emissions"],
+  ["water-supply", "Water supply"],
+  ["assembly", "Land assembly"],
+];
+const systems = facilitySystems(facility, model.stats).map((system, i) => {
+  const [chapter, title] = chapters[i];
+  const links = citedSourcesIn(system.citations, slug);
+  const record =
+    i === 3
+      ? facility.building_plan?.record
+      : i !== 2 || facility.equipment?.towers
+        ? facility.equipment?.record
+        : null;
+  const source = record && citeRecord(record, slug);
+  if (source && !links.some((link) => link.href === source.href)) links.unshift(source);
+  return {
+    ...system,
+    links,
+    titleLink: title,
+    href: withBase(studyHref(slug, chapter, facility.is_primary ? undefined : facility.key)),
+  };
+});
+---
+{systems.length > 0 && (
+  <section class="facility">
+    <header>
+      <h3>{facility.name}</h3>
+      {facility.is_primary && (
+        <>
+          <div class="identity">
+            <b style={`color:${stage.color};background:${stage.bg}`}>{stage.label}</b>
+            <span>Operator · {facility.operator ?? <EvidenceTag kind="open" />}</span>
+            <span>End use · {endUse ?? <EvidenceTag kind="open" />}</span>
+          </div>
+          {sources.length > 0 && (
+            <details>
+              <summary>Project sources</summary>
+              {sources.map(text => <p class="source"><ReaderText text={text} slug={slug} note /></p>)}
+            </details>
+          )}
+        </>
+      )}
+    </header>
+    <FacilityExplorer facility={facility} slug={slug} load={model.stats.find(stat=>stat.label==="IT load")} />
+    <div class="systems">
+      {systems.map((system, i) => (
+        <div class="system" id={`facility-${i+1}`} tabindex="-1">
+          <h4><span>{i+1}</span>{system.title}</h4>
+          {system.facts.map(fact => (
+            <div class="fact">
+              <div class="label">{fact.label} <EvidenceTag kind={fact.evidence} /></div>
+              <strong class:list={{empty:fact.evidence==="open"}}>{fact.value}{fact.unit && ` ${fact.unit}`}</strong>
+              {fact.sub && <p><ReaderText text={fact.sub} slug={slug}/></p>}
+              {fact.source && <p><ReaderText text={fact.source} slug={slug}/></p>}
+            </div>
+          ))}
+          <nav aria-label={`${system.title} details`}>
+            <a href={system.href}>{system.titleLink} →</a>
+            {system.links.map(link=><a href={withSite(link.href)}>{link.label} →</a>)}
+          </nav>
+          <details>
+            <summary>{system.citations.length ? "Explanation and sources" : "How to read this"}</summary>
+            <p>{system.explanation}</p>
+            {system.citations.map(text => <p class="source"><ReaderText text={text} slug={slug} note /></p>)}
+          </details>
+          <a class="back" href="#facility-views">↑ Back to diagram</a>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+<style>
+  .facility { container-type: inline-size; margin:1.25rem 0; border:1px solid var(--bosc-rule); }
+  h3, h4, p { margin:0; }
+  header { padding:.8rem 1rem; border-top:3px solid var(--bosc-ink); overflow-wrap:anywhere; }
+  h3 { font-size:1.2rem; }
+  .identity { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; margin-top:.5rem; font-size:var(--fs-sm-rel); }
+  .identity b { font:700 var(--fs-caption-rel) var(--bosc-mono); padding:.2rem .45rem; text-transform:uppercase; }
+  p, summary, .label { font-size:var(--fs-sm-rel); line-height:1.5; color:var(--bosc-muted); }
+  nav { display:grid; gap:.3rem; margin-top:.65rem; font-size:var(--fs-sm-rel); }
+  .back { display:inline-block; margin-top:.8rem; font-size:var(--fs-caption-rel); }
+  .system { scroll-margin-top:5rem; }
+  .system:target { box-shadow:inset 4px 0 var(--bosc-forest); }
+  .systems { display:grid; gap:1px; background:var(--bosc-rule); border-top:1px solid var(--bosc-rule); }
+  @container (min-width: 34rem) { .systems { grid-template-columns:1fr 1fr; } }
+  .system { padding:1rem; background:var(--bosc-bg); overflow-wrap:anywhere; min-width:0; }
+  h4 { display:flex; align-items:center; gap:.6rem; font-size:1.05rem; }
+  h4 span { background:var(--bosc-ink); color:var(--bosc-bg); font:700 .9rem/1.6rem var(--bosc-mono); width:1.6rem; text-align:center; }
+  .fact, details { margin-top:.85rem; }
+  strong { font:600 1.3rem/1.4 var(--bosc-mono); }
+  .empty { color:var(--bosc-muted); font-size:1rem; }
+  p { margin-top:.35rem; }
+  .source { border-top:1px solid var(--bosc-rule); margin-top:.6rem; padding-top:.6rem; }
+  summary { color:var(--bosc-link); cursor:pointer; font-weight:600; }
+  .facility:has(.system:nth-child(1):is(:hover,:focus-within)) :global(.pin-0),
+  .facility:has(.system:nth-child(2):is(:hover,:focus-within)) :global(.pin-1),
+  .facility:has(.system:nth-child(3):is(:hover,:focus-within)) :global(.pin-2),
+  .facility:has(.system:nth-child(4):is(:hover,:focus-within)) :global(.pin-3) { color:var(--bosc-forest); }
+  @container (max-width: 32rem) {
+    .facility :global(.pin-long) { display:none; }
+    .facility :global(.pin-short) { display:inline; }
+  }
+</style>

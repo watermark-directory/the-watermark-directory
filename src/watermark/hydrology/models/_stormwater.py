@@ -6,6 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from watermark.facility_plan import BuildingPlan
 from watermark.hsg import DrainageCondition, resolve_hsg
 from watermark.hydrology.models._core import ProvenancedValue
 
@@ -180,6 +181,7 @@ class SiteFootprint(BaseModel):
     # so a record that declares nothing is held to this whole schema and fails loudly.
     record_kind: Literal["permit"] = "permit"
     site: str
+    building_plan: BuildingPlan | None = None
     citation_index: str  # rel path to the producing PRR response-index
     parcel_acres: ProvenancedValue  # declared total parcel area
     developed_acres: ProvenancedValue  # declared area to be developed

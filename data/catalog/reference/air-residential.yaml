@@ -1,0 +1,25 @@
+id: air-residential
+title: Residential structures in the air model domain
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: air residential
+  connector_ref: watermark.air.residential
+  source: FEMA and Oak Ridge National Laboratory USA Structures via Esri USA_Structures_View
+license: CC BY 4.0
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/air/{site}/residential/structures.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.air.residential.ResidentialInventory
+tags:
+- air
+- dispersion
+- reference
+notes: Filtered structure points from historical imagery. No occupant or address data. See data/reference/air/README.md.

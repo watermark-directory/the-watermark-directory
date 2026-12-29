@@ -89,3 +89,71 @@ receiving_water: >-
 notes:
   - 'The air permit (47378f.idem.yaml) discloses 34 diesel emergency generators (26.4 MMBTU/hr each) — the data-hall backup fleet — but no developed-area or impervious-area figure; those require the stormwater permit.'
   - 'A surveyed developed footprint (and the developed/impervious split the Tier-0 stormwater model needs) remains the open dependency; this record commits the boundary + measured acreage + the SSURGO-validated HSG so the HSG onboarding step no longer skips.'
+
+# Approximate outlines digitized from the reviewed plan, not surveyed coordinates.
+# To reproduce the local frame, render p.9 with pdftoppm -scale-to 2200 and
+# crop at x=408, y=385. North points left on the sheet. Omit parking and yards.
+building_plan:
+  document: idem/fort-wayne/notice_20260403_401_wqc001454.pdf
+  record: idem/fort-wayne/wqc001454.idem.yaml
+  page: 9
+  north: left
+  # Exhibit 7, 990 px page width. Permit perimeter corners (188,632)
+  # and (662,642) correspond to parcel 1 vertices (-85.057758,41.038553)
+  # and (-85.057509,41.025884). Convert to the 2200 px crop above.
+  registration:
+    origin: [9.78, 1019.44]
+    longitude: -85.0577579
+    latitude: 41.0385529
+    metres_per_pixel: 1.336
+    bearing: 177.94
+    basis: >-
+      Approximate fit of the Phase 3 permit boundary to the two western
+      corners of the large northern ownership parcel. The earlier equipment
+      yards belong to a different design and are excluded.
+  caption: 'Exhibit 7 · Alternative B · Phase 3'
+  citation: >-
+    [inference] Approximate outlines traced from the tan building fill on page 9 of
+    data/documents/idem/fort-wayne/notice_20260403_401_wqc001454.pdf.
+    The seven data centers and three labeled hubs follow the exhibit orientation.
+    The notice describes a proposed expansion. It does not establish construction status.
+  outlines:
+    DC-01: [[494,35],[858,35],[858,41],[846,41],[846,59],[684,59],[684,121],[846,121],[846,144],[481,144],[481,138],[494,138],[494,121],[656,121],[656,59],[494,59]]
+    DC-02: [[630,398],[705,398],[705,602],[630,602]]
+    DC-03: [[172,707],[247,707],[247,911],[172,911]]
+    DC-04: [[1299,630],[1505,630],[1505,705],[1299,705]]
+    DC-05: [[41,375],[246,375],[246,450],[41,450]]
+    DC-06: [[1258,294],[1463,294],[1463,370],[1258,370]]
+    DC-07: [[1258,15],[1463,15],[1463,90],[1258,90]]
+    Hub 1: [[555,308],[577,308],[577,326],[592,326],[592,348],[577,348],[577,352],[563,352],[563,331],[555,331]]
+    Hub 2: [[648,307],[671,307],[671,326],[685,326],[685,348],[671,348],[671,352],[655,352],[655,331],[648,331]]
+    Hub 3: [[745,300],[773,300],[773,318],[782,318],[782,341],[758,341],[758,323],[745,323]]
+
+# Separate design vintage. Render PDF p.257 with pdftoppm -scale-to 2200,
+# then crop at (355,435). Do not register against Exhibit 7.
+equipment_plan:
+  document: idem/fort-wayne/48840f.pdf
+  record: idem/fort-wayne/48840f.idem.yaml
+  page: 257
+  north: left
+  caption: 'Figure 1-1 · Preliminary layout, December 2023 · Separate from the expansion plan'
+  citation: >-
+    [inference] Yard limits and support building traced approximately from the
+    preliminary site layout in data/documents/idem/fort-wayne/48840f.pdf,
+    PDF p. 257 (technical support addendum p. 143). The original labels identify
+    areas only. Individual unit positions and the later fleet split are unknown.
+  outlines:
+    Support building: [[431,308],[458,308],[458,323],[476,323],[476,342],[458,342],[458,345],[440,345],[440,327],[431,327]]
+  equipment:
+    - label: Generator and cooling tower yard
+      detail: The preliminary exhibit groups both systems here without locating individual units.
+      rings:
+        - [[321,70],[769,62],[774,179],[321,184]]
+    - label: Equipment yard
+      detail: Separate yard alongside the generator and cooling tower area.
+      rings:
+        - [[324,193],[678,185],[678,228],[324,234]]
+    - label: Owner substation
+      detail: Approximate electrical yard boundary. The adjacent switching station is excluded.
+      rings:
+        - [[690,213],[810,211],[810,193],[889,191],[890,269],[692,272]]

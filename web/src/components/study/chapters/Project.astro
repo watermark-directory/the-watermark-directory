@@ -1,0 +1,17 @@
+---
+import { facilityKind } from "@watermark/core/facility";
+import { resolveStudyFacility, type StudyChapterDef, type StudyChapterModel } from "@watermark/core/study";
+import FacilityModel from "../FacilityModel.astro";
+import DefaultChapterSection from "./DefaultChapterSection.astro";
+
+interface Props {
+  def: StudyChapterDef;
+  model: StudyChapterModel;
+  slug: string;
+}
+const { def, model, slug } = Astro.props;
+const facility = resolveStudyFacility(slug);
+const show = facility && facilityKind(facility) === "data_center" && model.status !== "na";
+---
+{show && <FacilityModel facility={facility} model={model} slug={slug} />}
+<DefaultChapterSection def={def} model={show ? {...model, stats: []} : model} slug={slug} />

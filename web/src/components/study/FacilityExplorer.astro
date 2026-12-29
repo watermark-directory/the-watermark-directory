@@ -1,0 +1,414 @@
+---
+import { hasFeed } from "@watermark/core/bundle";
+import { citeDocument, citeRecord } from "@watermark/core/cite";
+import { equipmentRows, facilityDrawings, facilitySection, planShapes } from "@watermark/core/facilityModel";
+import type { FacilityItem } from "@watermark/core/feeds";
+import { withBase, withSite } from "@watermark/core/site";
+import type { FigureStatData } from "@watermark/core/viz";
+import CampusCutaway from "./CampusCutaway.astro";
+import PlanCutaway from "./PlanCutaway.astro";
+import FacilityDrawing from "./FacilityDrawing.astro";
+
+interface Props {
+  facility: FacilityItem;
+  slug: string;
+  load?: FigureStatData;
+}
+const { facility, slug, load } = Astro.props;
+const { buildings, parcels, overlay, rasterTransform } = facilityDrawings(slug, facility);
+const plan = facility.building_plan;
+const equipment = facility.equipment;
+const context = plan?.context_plan;
+const sources = Object.entries(context?.references ?? {}).map(([title, record]) => ({
+  title,
+  ref: citeRecord(record, slug),
+}));
+const contextSource = context && citeDocument(context.document, slug);
+const contextRecord = context && citeRecord(context.record, slug);
+const unit = context?.areas.find((area) => area.possible_unit)?.possible_unit;
+const permit = equipment && citeRecord(equipment.record, slug);
+function sheet(name: string, drawing: NonNullable<FacilityItem["building_plan"]>, shapes: typeof buildings) {
+  return {
+    name,
+    shapes,
+    plan: {
+      ...drawing,
+      source: citeDocument(drawing.document, slug),
+      reviewed: citeRecord(drawing.record, slug),
+    },
+  };
+}
+const section = facilitySection(plan);
+const inferred = !!plan?.candidates?.length;
+const scenes = Object.entries(plan?.imagery?.scenes ?? {}).map(([date, id]) => ({
+  date,
+  src: withBase(`/imagery/${id}.png`),
+  record: `https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/${id}`,
+}));
+const early = facility.equipment_plan;
+const buildingView = plan && sheet(early ? "Expansion plan" : "Building plan", plan, buildings);
+const cutaway = {
+  name: early ? "Expansion 3D" : inferred ? "Campus 3D" : "Cutaway",
+  shapes: buildings,
+  plan: buildingView?.plan ?? null,
+};
+const detailView =
+  inferred && section
+    ? { ...cutaway, name: section.label, shapes: buildings.filter((s) => !s.inferred && !s.siteArea) }
+    : null;
+const detailCutaway = detailView ?? cutaway;
+const yardView = early && sheet("Early plan", early, planShapes(early));
+const yardSection = yardView && { ...yardView, name: "Early 3D" };
+const mapView = {
+  name: "Parcel map",
+  shapes: [...parcels, ...overlay],
+  plan: overlay.length ? (buildingView?.plan ?? null) : null,
+};
+const registrationRecord = mapView.plan?.registration?.record;
+const anchor = registrationRecord && citeRecord(registrationRecord, slug);
+const views = [
+  cutaway,
+  ...(detailView ? [detailView] : []),
+  ...(buildingView ? [buildingView] : []),
+  ...(yardView && yardSection ? [yardSection, yardView] : []),
+  ...(parcels.length ? [mapView] : []),
+];
+const campusRows = equipmentRows(facility);
+const detailRows = detailView ? equipmentRows(facility, true) : [];
+const groups = Object.entries(equipment?.generator_groups ?? {});
+const counts = equipment
+  ? [
+      { label: "Generators", count: equipment.generators, used: facility.genset_count, link: "#facility-2" },
+      { label: "Cooling towers", count: equipment.towers, used: null, link: "#facility-3" },
+    ]
+  : [];
+---
+<div class="explorer" id="facility-views">
+  {views.length>1 && <div class="switch" role="group" aria-label="Facility view" hidden>
+    {views.map((view,i)=><button type="button" aria-pressed={i===0} aria-controls={`drawing-${i}`}>{view.name}</button>)}
+  </div>}
+  {views.map((view,i)=>{
+    const rows=view===cutaway?campusRows:view===detailView?detailRows:[];
+    const showContext=context && view!==detailView && view.plan;
+    return <figure id={`drawing-${i}`} aria-label={view.name}>
+      {view.plan && early && <div class="phase"><strong>{view.plan.caption}</strong>
+        <span>{view===yardSection || view===yardView ? "This earlier design locates yards and a support building. Individual equipment positions are unknown." : "The expansion shows seven data centers and three hubs. The earlier yards are omitted."}</span>
+      </div>}
+      {inferred && view!==detailView && <div class="layers">
+        <label>Layout
+          <select class="scenario">
+            <option value="0">Sanitary plan</option>
+            {plan?.candidates?.map((c,n)=><option value={n+1} data-hall-name={c.label}>{c.scenario}</option>)}
+          </select>
+        </label>
+        <span>Solid · plan use <em>Dashed · inferred hall</em></span>
+      </div>}
+      {showContext && unit && <div class="layers fleet">
+        <span>{context?.caption}</span>
+        <label><input type="checkbox" checked data-toggle="hub"/> {unit}? · possible hub generator</label>
+        <small>{context?.note} {hasFeed("air-dispersion-field",slug)&&<a data-air href={withSite("/environment/air/")+"?halls=1#layout-model"}>Model air for this layout →</a>}</small>
+      </div>}
+      {rows.length>0 && <div class="layers fleet">
+        <b>Inferred equipment · per hall</b>
+        {rows.slice(0,2).map(row=><label>
+          <input type="checkbox" checked data-toggle={row.kind}/>
+          <span class={row.kind} aria-hidden="true"></span>
+          {row.centres.length} {row.kind==="generators"?"generators":"cooling towers"}
+        </label>)}
+      </div>}
+      {view===mapView && rasterTransform && <div class="layers">
+        <label>Satellite image <select class="scene" hidden>
+          {scenes.map(({date})=><option value={date}>{date}</option>)}
+          <option value="">Off</option>
+        </select></label>
+        <label><input class="show-trace" type="checkbox" checked/> Show layout</label>
+      </div>}
+      {view.shapes.length ? (
+        <>
+          {view===detailCutaway && section ? <PlanCutaway section={section} rows={rows}/> : (view===cutaway || view===yardSection) && view.plan ? <CampusCutaway plan={view.plan} rows={rows} id={`campus-${i}`}/> : <svg viewBox={view===mapView && overlay.length?"130 0 420 344":"0 0 680 344"} role="group" aria-label={view.name}>
+            {view===mapView && rasterTransform && scenes.map(({src,date},idx)=>
+              <image data-date={date} style={idx ? "display:none" : ""} href={src} width="1" height="1" preserveAspectRatio="none" transform={rasterTransform}/>
+            )}
+            <text x={view===mapView && overlay.length?142:12} y="20" font-size="16" fill="currentColor">{view!==mapView && view.plan?.north==="left" ? "← N" : "N ↑"}</text>
+            {view.shapes.map((shape,index)=>(
+              <a data-candidate={shape.planUse} class:list={{parcel:view===mapView && index<parcels.length,overlay:view===mapView && index>=parcels.length}} href={view!==mapView || index>=parcels.length ? "#facility-4" : withSite("/environment/map/")} data-feature={shape.label} data-info={shape.detail} aria-label={shape.label}>
+                <title>{shape.label}</title>
+                <path class:list={{yard:shape.equipment}} d={shape.path} fill-rule="evenodd"/>
+                {view===mapView && shape.siteArea && <g class="area-tag" transform={`translate(${shape.x} ${shape.y})`}>
+                  <line x2={shape.possibleUnit?-29:29} stroke="#fff" stroke-width="1.2"/>
+                  <text text-anchor={shape.possibleUnit?"end":"start"} x={shape.possibleUnit?-30:30} y="3" font-size="9" font-weight="700">{shape.label}</text>
+                  {shape.possibleUnit && <text data-system="hub" x="-30" y="14" text-anchor="end" font-size="9" font-weight="700">{shape.possibleUnit}?</text>}
+                </g>}
+                {view===mapView && shape.planUse && <g class="area-tag" transform={`translate(${shape.x} ${shape.y})`}>
+                  <line x1="20" x2="38" stroke="#fff" stroke-width="1.2"/>
+                  <text x="40" y="3" font-size="9" font-weight="700">{shape.planUse}</text>
+                </g>}
+                {view!==mapView && view.plan && <text x={shape.x} y={shape.y} text-anchor="middle" dy="5" font-size="14" font-weight="700">{shape.planUse || shape.label.replace(/^Hub /,"H")}</text>}
+                {view!==mapView && shape.possibleUnit && <text data-system="hub" x={shape.x} y={shape.y+20} text-anchor="middle" font-size="13" font-weight="700">{shape.possibleUnit}?</text>}
+              </a>
+            ))}
+          </svg>}
+          <div class="selection">
+            <select hidden aria-label={view===mapView && overlay.length ? "Choose a parcel or feature" : view.plan ? "Choose a plan feature" : "Choose a parcel"}>
+              <option value="">{view===mapView && overlay.length ? "Select a parcel or feature" : view.plan ? "Select a plan feature" : "Select a parcel"}</option>
+              {view.shapes.map((shape,index)=><option data-candidate={shape.inferred || undefined} value={index}>{shape.planUse || shape.label}</option>)}
+              {rows.map((row,j)=><option value={view.shapes.length+j}>{row.label} (inferred)</option>)}
+            </select>
+            {view!==mapView ? <a href="#facility-4">Footprint details →</a> : <a href={withSite("/environment/map/")}>Open watershed map →</a>}
+          </div>
+          <output aria-live="polite"></output>
+          <figcaption>
+            {view.plan ? <>
+              {view===mapView && view.plan.registration && <>
+                {scenes.length ? <p>Contains modified Copernicus Sentinel-2 data (2026) · 10 m pixels · Microsoft Planetary Computer.
+                  {scenes.map(({date,record})=><a href={record}>{date} scene →</a>)}
+                </p> : <p><b>Green · approximate layout</b> · Gray · {parcels.length} ownership parcels</p>}
+                <p>{view.plan.registration.basis} Placement is approximate.</p>
+                {anchor && <a href={withSite(anchor.href)}>Intersection record →</a>}
+              </>}
+              {showContext && context && <div class="rationale">
+                {!unit && <p>{context.note}</p>}
+                <details>
+                  <summary>Where else could the halls go?</summary>
+                  <p>{context.alternatives}</p>
+                  {plan?.candidates?.map(c=><p><b>{c.label}</b> · {c.detail}</p>)}
+                  {sources.map(({title,ref})=>ref && <a href={withSite(ref.href)}>{title} →</a>)}
+                </details>
+                {contextSource && <a href={withSite(contextSource.href)}>Drawing record · p. {context.page} →</a>}
+                {contextRecord && <a href={withSite(contextRecord.href)}>Sanitary record →</a>}
+                {permit && <a href={withSite(permit.href)}>Air permit →</a>}
+              </div>}
+              {rows.length>0 && equipment?.hall_layout && <div class="rationale">
+                <b>Permit counts · estimated positions</b>
+                <p>{equipment.hall_layout.basis}</p>
+                {!showContext && permit && <a href={withSite(permit.href)}>Air permit →</a>}
+                <a href="#facility-2">Backup power →</a> <a href="#facility-3">Cooling →</a>
+                <details>
+                  <summary>How the rows were placed</summary>
+                  {rows.filter(r=>r.kind==="generators").map(r=><p><strong>{r.hall}</strong> · {equipment.hall_layout?.hall_evidence[r.hall]}</p>)}
+                  {scenes.map(({date,record})=><a href={record}>{date} scene →</a>)}
+                </details>
+              </div>}
+              {view===detailCutaway && section && <>
+                <p>Solid outlines follow the sheet. Switch off the dashed layer to hide the assumed heights and interior. Rack quantities are illustrative.</p>
+                {equipment && !rows.length && <p>The campus permit does not match individual units to these pads. <a href="#facility-2">Backup power →</a> <a href="#facility-3">Cooling →</a></p>}
+              </>}
+              {inferred && view!==detailView && <p>Sheets 3108 (p. 3) and 3111 (p. 6) show graded rectangles. Satellite images support the locations. Select a pad for evidence.</p>}
+              {view.plan.scope_note && <p>{view.plan.scope_note} {view.plan.project_url && <a href={view.plan.project_url}>Project website →</a>}</p>}
+              {!early && `${view.plan.caption} · `}Approximate trace.
+              {view.plan.source && <a href={withSite(view.plan.source.href)}>Drawing record · p. {view.plan.page} →</a>}
+              {view.plan.reviewed && <a href={withSite(view.plan.reviewed.href)}>Reviewed record →</a>}
+            </> : <>{parcels.length} mapped parcel{parcels.length===1?"":"s"} · Boundaries show land ownership. Building locations cannot be inferred from them.</>}
+          </figcaption>
+        </>
+      ) : (
+        <>
+          <FacilityDrawing facility={facility} load={load}/>
+          <figcaption>Select a system for details and sources. {equipment ? "Equipment positions are illustrative. Each listed unit has one symbol." : "The equipment and positions are illustrative."}{!plan && " Building outlines are unavailable."}</figcaption>
+        </>
+      )}
+    </figure>
+  })}
+  {equipment && (
+    <section class="inventory">
+      <div class="line">
+        <b>{facility.genset_rating_basis==="draft_pending" ? "Draft air permit" : "Air permit"} · equipment listed</b>
+        {permit && <a href={withSite(permit.href)}>Read the permit record →</a>}
+      </div>
+      <div class="counts">
+        {counts.map(({label,count,used,link})=>count != null && (
+          <a class="count" href={link}>
+            <b>{count} {label.toLowerCase()} →</b>
+            <svg viewBox={`0 0 240 ${Math.ceil(count/20)*10}`} aria-hidden="true">
+              {Array.from({length:count},(_,index)=>(
+                <rect x={index%20*12+1} y={Math.floor(index/20)*10+1} width="8" height="6"
+                  fill={used != null && index>=used ? "none" : "currentColor"} stroke="currentColor"/>
+              ))}
+            </svg>
+            {used != null && <span>{used} used in the load estimate{count>used ? ` · ${count-used} ${count-used===1?"other":"others"} outlined` : ""}</span>}
+          </a>
+        ))}
+      </div>
+      <p>Each mark represents one listed unit. The permit does not establish how many are operating.</p>
+      {groups.length>0 && <details>
+        <summary>Generators by permit group</summary>
+        <dl>{groups.map(([label,count])=><div class="group">
+          <dt>{label}</dt><dd><meter min="0" max={equipment.generators} value={count} aria-label={label}/>{count}</dd>
+        </div>)}</dl>
+      </details>}
+      <p>{equipment.scope}</p>
+    </section>
+  )}
+</div>
+<script>
+  for (const explorer of document.querySelectorAll<HTMLElement>(".explorer")) {
+    const controls = explorer.querySelector<HTMLElement>(".switch");
+    const buttons = explorer.querySelectorAll("button[aria-controls]");
+    const figures = explorer.querySelectorAll("figure");
+    function show(i:number) {
+      buttons.forEach((button,index)=>button.setAttribute("aria-pressed",String(index===i)));
+      figures.forEach((figure,index)=>{figure.hidden=index!==i;});
+    }
+    if (controls) {
+      buttons.forEach((button,i)=>button.addEventListener("click",()=>show(i)));
+      show(0);
+      controls.hidden=false;
+    }
+    for (const figure of figures) {
+      const features=figure.querySelectorAll<SVGAElement>("[data-feature]");
+      const labels=figure.querySelectorAll<SVGAElement>("[data-pick]");
+      const output=figure.querySelector("output");
+      const select=figure.querySelector<HTMLSelectElement>(".selection select");
+      const scene=figure.querySelector<HTMLSelectElement>(".scene");
+      if(scene){
+        scene.hidden=false;
+        const update=()=>{
+          figure.classList.toggle("has-image",!!scene.value);
+          figure.querySelectorAll<SVGImageElement>("image[data-date]").forEach(image=>{
+            image.style.display=image.dataset.date===scene.value?"":"none";
+          });
+        };
+        scene.addEventListener("change",update);
+        update();
+      }
+      if(!select || !output) continue;
+      select.hidden=false;
+      const choose=(index:number)=>{
+        features.forEach((item,i)=>item.classList.toggle("selected",i===index));
+        select.selectedIndex=index+1;
+        const selected=features[index]?.dataset;
+        labels.forEach(item=>item.classList.toggle("selected",item.dataset.pick===selected?.feature));
+        output.textContent=selected ? [selected.feature,selected.info].filter(Boolean).join(" · ") : "";
+      };
+      const scenario=figure.querySelector<HTMLSelectElement>(".scenario");
+      const layout=figure.querySelector<HTMLInputElement>(".show-trace");
+      const toggles=Array.from(figure.querySelectorAll<HTMLInputElement>("[data-toggle]"));
+      const syncLayers=()=>{
+        const air=figure.querySelector<HTMLAnchorElement>("[data-air]");
+        if(air&&scenario){
+          const url=new URL(air.href);
+          url.searchParams.set("halls",String(Number(scenario.value)+1));
+          air.href=url.href;
+        }
+        const active=new Set(Array.from(scenario?.options??[]).slice(1,Number(scenario?.value)+1).map(o=>o.dataset.hallName));
+        features.forEach((f,i)=>{
+          if(f.dataset.candidate && f.dataset.feature){
+            const on=active.has(f.dataset.feature);
+            const name=on ? f.dataset.feature+" · possible hall" : f.dataset.candidate;
+            const label=Array.from(labels).find(l=>l.dataset.pick===f.dataset.feature);
+            f.toggleAttribute("data-active",on);
+            label?.toggleAttribute("data-active",on);
+            f.setAttribute("aria-label",name);
+            label?.setAttribute("aria-label","Inspect "+name);
+            select.options[i+1].text=name;
+            const text=(label??f).querySelector("text");
+            if(text) text.textContent=on?f.dataset.feature+"?":f.dataset.candidate;
+          }
+          if(f.dataset.hall) f.toggleAttribute("data-active",active.has(f.dataset.hall));
+          const hidden=toggles.some(t=>t.dataset.toggle===f.dataset.system && !t.checked) || (f.dataset.hall && !active.has(f.dataset.hall)) || (layout && !layout.checked && f.classList.contains("overlay"));
+          select.options[i+1].disabled=!!hidden;
+          if(hidden && select.selectedIndex===i+1) choose(-1);
+        });
+      };
+      toggles.forEach(toggle=>toggle.addEventListener("change",syncLayers));
+      if(scenario){
+        scenario.addEventListener("change",()=>{
+          for(const other of explorer.querySelectorAll<HTMLSelectElement>(".scenario")){
+            other.value=scenario.value;
+            other.dispatchEvent(new Event("layoutchange"));
+          }
+        });
+        scenario.addEventListener("layoutchange",syncLayers);
+      }
+      layout?.addEventListener("change",syncLayers);
+      syncLayers();
+      select.addEventListener("change",()=>choose(select.selectedIndex-1));
+      [...features,...labels].forEach((feature,i)=>{
+        const index=i<features.length ? i : Array.from(features).findIndex(item=>item.dataset.feature===feature.dataset.pick);
+        feature.addEventListener("click",(event)=>{
+          if(event.metaKey||event.ctrlKey||event.shiftKey) return;
+          event.preventDefault();
+          choose(index);
+        });
+      });
+    }
+    function reveal(){
+      const section = document.getElementById(location.hash.slice(1));
+      if(section?.matches(".system")) {
+        const details=section.querySelector("details");
+        if(details) details.open=true;
+      }
+    }
+    window.addEventListener("hashchange",reveal);
+    explorer.querySelectorAll('a[href^="#facility-"]:not([data-feature],[data-pick])').forEach(link=>link.addEventListener("click",()=>{
+      const details=document.querySelector(`${link.getAttribute("href")} details`);
+      if(details instanceof HTMLDetailsElement) details.open=true;
+    }));
+    reveal();
+  }
+</script>
+<style>
+  .explorer { scroll-margin-top:8rem; }
+  .switch:not([hidden]),.selection,.line { display:flex; gap:.5rem 1rem; flex-wrap:wrap; align-items:center; }
+  .switch:not([hidden]) { gap:0; border-block:1px solid var(--bosc-rule); background:var(--bosc-surface); }
+  button { font:600 var(--fs-sm-rel) var(--bosc-sans); color:var(--bosc-link); cursor:pointer; border:0; background:none; padding:.75rem; flex:1; }
+  @media(max-width:600px) { button { flex:1 0 30%;padding:.65rem .25rem; } }
+  button[aria-pressed=true] { background:var(--bosc-ink); color:var(--bosc-bg); }
+  button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
+  figure { max-width:760px; margin:auto; }
+  svg { display:block; width:100%; }
+  path { fill:var(--bosc-rule); stroke:var(--bosc-ink); stroke-width:1; }
+  .layers { padding:.65rem 1rem; font-size:var(--fs-sm-rel);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;background:var(--bosc-surface);border-bottom:1px solid var(--bosc-rule); }
+  .layers label,.layers span {display:flex;gap:.45rem;align-items:center;font-weight:600;cursor:pointer;}
+  .layers span {color:var(--bosc-forest);cursor:default;}
+  .layers input {accent-color:#a35910;}
+  .layers em {font-style:normal;color:#a35910;border-left:1px solid var(--bosc-rule);padding-left:.5rem;}
+  figure :global([data-hall]:not([data-active])), figure:has(.show-trace:not(:checked)) .overlay {display:none;}
+  figure.has-image .parcel:not(.selected) path {fill:transparent; stroke:white;stroke-width:.65; }
+  figure.has-image .overlay path {fill-opacity:.18;stroke: #77ffdd;stroke-width:.8;}
+  figure.has-image .overlay.selected path {fill-opacity:.8;}
+  figure.has-image .overlay path.yard {stroke-width:.2;}
+  a[data-active] path { fill:#e09a45;fill-opacity:.34;stroke:#a35910;stroke-dasharray:4 2;stroke-width:1.5; }
+  figure.has-image a[data-active] path {stroke:#ffbb45;stroke-width:1.15;fill-opacity:.12;}
+  figure.has-image image {image-rendering:pixelated;}
+  .area-tag text {fill:#fff;stroke:#17392e;stroke-width:3px;}
+  a text[data-system="hub"] {fill:#283d92;stroke:#e5efff;}
+  figure:has([data-toggle="hub"]:not(:checked)) :global([data-system="hub"]),
+  figure:has([data-toggle="generators"]:not(:checked)) :global([data-system="generators"]),
+  figure:has([data-toggle="towers"]:not(:checked)) :global([data-system="towers"]) {display:none;}
+  .fleet {align-items:center;}
+  .fleet small {font-size:inherit;line-height:1.45;text-align:left;}
+  .fleet input {accent-color:#354ba0;}
+  .fleet span.generators,.fleet span.towers { width:.95rem;height:.62rem;background:#afcaff;border:2px solid #354ba0; }
+  .fleet span.towers {border-radius:50%;background:#a5dcf3;border-color:#075f85;}
+  .rationale { text-align:left;color:var(--bosc-ink);margin-bottom:.7rem; }
+  .rationale a { margin: .4rem .9rem 0 0; }
+  .phase { padding:.85rem 1rem; display:grid; gap:.45rem; font-size:var(--fs-sm-rel); }
+  .phase span { color:var(--bosc-muted); }
+  .overlay path { fill:color-mix(in srgb,var(--bosc-forest) 62%,var(--bosc-bg)); stroke:var(--bosc-forest);stroke-width:.65; }
+  .overlay path.yard { fill:var(--bosc-forest);stroke-width:.2; }
+  .overlay:is(.selected,:hover,:focus-visible) path { fill:var(--bosc-ink);stroke:var(--bosc-bg); }
+  path.yard { fill:color-mix(in srgb,var(--bosc-forest) 38%,var(--bosc-bg));stroke:var(--bosc-forest); }
+  details { margin:.75rem 0; }
+  summary { color:var(--bosc-link); font-weight:600; cursor:pointer; }
+  .group { display:grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap:.5rem; }
+  dd { display:flex; gap:.5rem; align-items:center; margin:0; font-variant-numeric:tabular-nums; }
+  meter { width:100%; min-width:0; }
+  a text { pointer-events:bounding-box; fill:var(--bosc-ink); stroke:var(--bosc-bg); stroke-width:3px; paint-order:stroke; }
+  a[data-feature] { cursor:pointer; }
+  a:is(.selected,:hover,:focus-visible) path { fill:var(--bosc-forest); }
+  .selection,.line { justify-content:space-between; }
+  .selection { padding:.65rem 1rem; background:var(--bosc-surface); overflow-wrap:anywhere; }
+  select { font:inherit; color:var(--bosc-ink); background:var(--bosc-bg); padding:.4rem; max-width:100%; border:1px solid var(--bosc-rule); }
+  output:not(:empty) { display:block; padding:.65rem 1rem; overflow-wrap:anywhere; }
+  output { font:600 var(--fs-sm-rel) var(--bosc-mono); }
+  .selection,.inventory { font-size:var(--fs-sm-rel); line-height:1.5; }
+  figcaption { padding:.65rem 1rem; font-size:var(--fs-caption-rel); text-align:center; line-height:1.65; color:var(--bosc-muted); }
+  figcaption a { display:inline-block; margin-left:.75rem; }
+  .inventory { padding:1rem; border-top:1px solid var(--bosc-rule); }
+  .counts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:1rem; margin:.75rem 0; }
+  .count { display:block; text-decoration:none; background:var(--bosc-surface); padding:.75rem; }
+  .count:hover b { text-decoration:underline; }
+  .count svg { max-width:275px; color:var(--bosc-ink); margin:.55rem 0; }
+  p,.count span { color:var(--bosc-muted); margin:.25rem 0 0; }
+</style>

@@ -38,7 +38,13 @@ export interface AirScreenRow {
 }
 
 export const periodLabel = (ave: string): string =>
-  ave.toUpperCase() === "ANNUAL" ? "Annual" : `${ave}-hour`;
+  ave === "EVENT"
+    ? "Outage peak hour"
+    : ave === "1MAX"
+      ? "Highest hour"
+      : ave.toUpperCase() === "ANNUAL"
+        ? "Annual"
+        : `${ave}-hour`;
 
 export function screenVerdict(peak: number | null, exceeds: boolean | null): AirScreenVerdict {
   if (peak == null) return "not-modeled";

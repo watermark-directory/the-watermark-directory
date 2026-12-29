@@ -1,4 +1,6 @@
 ---
+import type { PlacementCase } from "@watermark/core/feeds";
+import { hasAxes, templateName } from "@watermark/core/airPlacement";
 import { siteForSlug } from "@watermark/core/sites";
 import { offeredFacetPaths } from "@watermark/core/readiness";
 // Built only where the Environment/Land landing offers this door (#1908): the leaf route,
@@ -12,7 +14,22 @@ import StudyAnnexBanner from "~/components/study/StudyAnnexBanner.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { VERDICT_LABEL, airScreenRows, publishedRun, runLine } from "@watermark/core/airScreen";
 import type { DispersionField, DispersionResult } from "@watermark/core/feeds";
-import { isReferenceSite } from "@watermark/core/readiness";
+import {
+  airSpecies,
+  compareLayouts,
+  dwellingChanges,
+  scheduleNames,
+  scheduleField,
+  scheduleType,
+  weatherCases,
+  highestByHome,
+  dateLabel,
+  fromDirection,
+} from "@watermark/core/airLayouts";
+import { periodLabel } from "@watermark/core/airScreen";
+import { citeRecord } from "@watermark/core/cite";
+import { withSite } from "@watermark/core/site";
+import type { FacilityItem } from "@watermark/core/feeds";
 import { siteHref } from "@watermark/core/site";
 
 // The air-dispersion field view (#1234, epic #1237): the deck.gl FieldLayer island over the
@@ -21,7 +38,6 @@ import { siteHref } from "@watermark/core/site";
 // stack as CBI — so every figure is [inference], flagged by the banner and every table tag.
 const { slug } = Astro.props as { slug: string };
 const site = siteForSlug(slug);
-const isRef = isReferenceSite(slug);
 
 // Build-time: the same feed the island fetches, used here to server-render the peak table.
 const fields: DispersionField[] = hasFeed("air-dispersion-field", slug)
@@ -38,12 +54,67 @@ const rows = airScreenRows(results, fields);
 const modeled = rows.some((r) => r.peak != null);
 const anyStale = rows.some((r) => r.verdict === "stale");
 const run = publishedRun(results);
-const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(2));
+const fmt = (v: number | null): string => (v == null ? "—" : v.toFixed(v > 0 && v < 1 ? 5 : 2));
 
-const fieldLead = isRef
-  ? "the JSMC campus emergency-generator plant (114 gensets, ~2,750 ekW/engine)"
-  : `${site?.place}'s disclosed emergency-generator plant`;
+const layouts = fields[0]?.layouts ?? [];
+const stack = results[0]?.stack;
+const facility = hasFeed("facility", slug) ? loadFeed<FacilityItem[]>("facility", slug)[0] : undefined;
+const permit = facility?.equipment && citeRecord(facility.equipment.record, slug);
+const plan = facility?.building_plan;
+const sanitary = plan?.context_plan && citeRecord(plan.context_plan.record, slug);
+const grading = plan && citeRecord(plan.record, slug);
+const anchor = plan?.registration?.record && citeRecord(plan.registration.record, slug);
+const groups = facility?.equipment?.hall_layout;
+const hallSize = groups && facility?.equipment?.generator_groups[groups.generator_groups[0]];
+const project = siteHref(slug, "/study/project/");
+const hourly = fields[0]?.schedules?.[0];
+const schedules = ["continuous", ...(fields[0]?.schedules ?? []).map((s) => s.schedule)];
+const scheduleTitle = (id: string) => {
+  const weather = fields[0]?.schedules?.find((s) => s.schedule === id)?.weather;
+  return [scheduleNames[scheduleType(id)], weather && dateLabel(weather.day)].filter(Boolean).join(" · ");
+};
+const events = fields.flatMap((f) => {
+  const windows = weatherCases(f, "event", "EVENT");
+  const layout = f.layouts?.length ?? 0;
+  const winners = highestByHome(f, windows, layout);
+  return windows.map(({ weather, cases }) => {
+    const values = cases[layout]?.period?.residential_values;
+    return {
+      weather,
+      species: airSpecies(f.pollutant),
+      peak: values?.length ? Math.max(...values) : null,
+      count: values?.length ? winners.filter((h) => h.day === weather.day).length : null,
+    };
+  });
+});
+const comparison = schedules.flatMap((id) =>
+  fields.flatMap((original) => {
+    const f = scheduleField(original, id);
+    if (!f) return [];
+    return f.periods.map((p) => ({
+      schedule: scheduleTitle(id),
+      pollutant: airSpecies(f.pollutant),
+      period: periodLabel(p.averaging_period),
+      standard: p.naaqs_ug_m3,
+      cases: compareLayouts(f, p.averaging_period),
+      field: f,
+    }));
+  }),
+);
 // This site's own feed — the network-root one was Lima's, whatever page fetched it.
+const dwellings = fields[0]?.residential?.points.length ?? 0;
+const experiment = fields.find((f) => f.placement)?.placement;
+const rowGeometry = experiment?.row_geometry;
+const placementQuery = (key: PlacementCase) => {
+  if (key === "north" || key === "spread" || key === "north-spread")
+    return `compare=placement&effect=${key === "north-spread" ? "combined" : key}`;
+  const center = key.startsWith("north-") ? "northern" : "original";
+  if (key.endsWith("ew") || key.endsWith("ns"))
+    return `compare=axes&center=${center}&effect=${key.endsWith("ew") ? "ewOnly" : "nsOnly"}`;
+  const effect = key.endsWith("compact") ? "formation" : key.endsWith("apart") ? "spacing" : "orientation";
+  return `compare=spacing&center=${center}&effect=${effect}`;
+};
+const windows = fields.find((f) => f.windows?.length)?.windows?.[0]?.index;
 const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
 ---
 
@@ -52,35 +123,223 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
     <h1>Air dispersion</h1>
     <StudyAnnexBanner chapters={["air"]} />
     <p class="section-lead">
-      A Tier-1 AERMOD screening of the criteria-pollutant concentrations {fieldLead} would
-      disperse across the surrounding grid. Switch pollutant and averaging period, toggle the
-      NAAQS isopleth, and hover the field for the modeled µg/m³ at a receptor. Cells over the
-      national ambient standard tint oxblood.
+      {hasAxes(experiment)&&<><a href="?view=frequency&amp;compare=axes&amp;metric=maximum&amp;drivers=peaks#layout-model">Explore why peak reductions differ by wind and outage start →</a><br/></>}
+      {hasAxes(experiment)&&<><a href="?view=frequency&amp;compare=axes#layout-model">Separate east–west and north–south hall spacing →</a><br/></>}
+      {rowGeometry&&<><a href="?view=frequency&amp;compare=spacing#layout-model">Compare hall spacing, row orientation and the hub move →</a><br/></>}
+      {experiment&&<><a href="?view=frequency&amp;compare=placement#layout-model">Separate the north shift from spreading across halls →</a><br/></>}
+      {windows&&<><a href="?view=frequency#layout-model">Explore every 18-hour outage by dwelling →</a> · <a href="?view=frequency&amp;compare=grid#layout-model">Compare with the original grid →</a><br/>{fields[0]?.wind?.length && <><a href="?view=frequency&amp;compare=grid&amp;drivers=1#layout-model">See which winds and start times drive the change →</a><br/></>}</>}
+      {events.length>0&&<><a href="?schedule=event#layout-model">Explore outages by wind and season →</a><br/></>}
+      Compare modeled concentrations around {site?.place} {hourly?"during monthly testing, a hypothetical power outage and continuous operation.":"under continuous generator operation."}
+      {layouts.length>0 && " The uniform grid and the full buildout have the same emissions. Smaller layouts change both the number of engines and where they run."}
     </p>
 
     <div class="callout callout--inference">
-      <p class="callout-title">Modeled screening data — <EvidenceTag kind="inference" /></p>
+      <p class="callout-title">AERMOD screening · <EvidenceTag kind="inference" /></p>
       <p>
-        The issued Air PTI withholds the emergency-generator make, model, and stack geometry as
-        confidential business information, so the stack parameters driving this run are an
-        <strong>assumption</strong>. Every concentration on this field is <code>[inference]</code> —
-        a labelled screening estimate, <strong>never <code>[verified]</code></strong> and not a
-        measured value or a permit-violation finding. It shows where a modeled plume would fall, not
-        what a monitor recorded.
+        {layouts.length>0 && <>The <a href={project+"#facility-views"}>facility plan</a> marks the east and south pads for parking.
+        Their use as future halls is hypothetical. Generator positions and stack dimensions are assumed. </>}
+        The model excludes background pollution and nearby sources. These estimates cannot establish compliance or a violation.
       </p>
     </div>
-
-    <div class="deck-surface">
+  </article>
+    <div id="layout-model" class="air-surface">
       <DispersionMap client:only="react" src={mapSrc} />
       <noscript>
         <div class="deck-loading">
-          The interactive field needs JavaScript and WebGL — the peak-concentration table below
-          carries the same modeled figures.
+          The interactive map needs JavaScript and WebGL. The table below lists the modeled peaks.
         </div>
       </noscript>
     </div>
 
-    <h2 id="peaks">Peak modeled concentrations</h2>
+    {layouts.length>0&&<>
+      <article class="prose">
+        {windows && <>
+          <h2 id="window-method">How often would an outage reach a given concentration?</h2>
+          <p><a href="?view=frequency#layout-model">Explore all {windows.starts.toLocaleString("en-US")} starts</a> from January 1 at 00:00 through December 31 at 06:00 in {windows.year}, local standard time. Each starts on the hour and fits entirely within the year. Adjacent windows share 17 hours. We weight each start equally. These shares describe the weather sampled, not the probability of an outage.</p>
+          <p>For each layout, all included generators run together above 25% load at fixed modeled rates. AERMOD computes each hour independently. We take the highest hourly contribution in each 18-hour window at each dwelling from the hourly output. The scenarios omit testing, startup transients and background pollution. Generator positions and building use are inferred. Results do not measure personal exposure or determine compliance.</p>
+          <p>AERMOD flagged {windows.calm.length} calm and {windows.missing.length} missing hours. Frequency counts complete windows that reach or exceed your threshold at least once, divided by the {windows.complete.toLocaleString("en-US")} complete starts for the year or the complete starts in the chosen month. Monthly filters use the start date. Peaks are rounded to five decimals before comparison. Percentiles use the nearest rank. Ties for the maximum show the earliest start.</p>
+          <p>For the other {(windows.starts-windows.complete).toLocaleString("en-US")} starts, available peaks are lower bounds. The low estimate counts known hits across all starts. The high estimate counts every incomplete window as a hit. Choose a specific start to see coverage. Export the ranked buildings as CSV from the map or inspect the <a href={mapSrc}>hour flags and run records</a>.</p>
+          <p><a href="?view=frequency&amp;compare=grid#layout-model">Compare each inferred layout with the uniform grid</a> at the same residential coordinates. Frequency changes use percentage points. Severity changes compare each layout’s median, 95th percentile or maximum hourly peak across identical complete starts. The two maxima can occur on different dates. Select a specific start to compare a single outage.</p>
+          {!!fields[0]?.wind?.length&&<>
+            <h3 id="peak-wind">Why can more outages reach a home while the worst peak falls?</h3>
+            <p>The uniform grid concentrates the same fleet in a compact area. The three-hall scenario spreads the sources into rows and shifts them north. A wider range of wind directions can carry emissions from part of the site toward a home, while fewer sources may line up during the hour that produced its largest grid peak. The model changes location and spacing together, so their separate effects remain uncertain.</p>
+            <p><a href="?view=frequency&amp;compare=grid&amp;drivers=1#layout-model">Wind &amp; timing</a> selects homes with more hits and a lower maximum over identical complete starts. A hit means an hourly peak at or above the chosen threshold. Each added hit occurs only in the inferred layout and each removed hit only in the grid. Starts above the threshold in both layouts cancel. The net count divided by complete starts across the selected homes gives the change in percentage points.</p>
+            <p>We use the wind at the first hour of the highest modeled concentration within each crossing window, before rounding. The wind comes from the layout that reached the threshold. The eight compass sectors are centered on their named directions. Surface winds from AERMET station {fields[0].windows?.[0]?.run.met.surface_wban} are weather inputs, not observations at the home or a full description of the plume. Speed bins include their lower edge. Start times use local standard time. Adjacent starts overlap, so one peak hour can contribute up to 18 starts at each home.</p>
+            <p>The peak severity panel compares each home’s maximum over the full selected period. The group summary takes the median of those maxima and counts each home once at its earliest peak hour. Open a start to see the peak winds in both scenarios. <a href={mapSrc}>Hourly surface winds and AERMOD run records</a></p>
+          </>}
+          {experiment&&<>
+            <h3 id="placement-method">How much comes from movement and how much from spacing?</h3>
+            <p><a href="?view=frequency&amp;compare=placement#layout-model">Compare five placements</a> for the same {experiment.main_units+1} generators. We ran three hypothetical configurations in addition to the original grid and inferred layout. All use the same dwelling receptors, emissions, stack parameters, terrain settings and hourly weather. The test arrangements are mathematical controls and may fall outside practical equipment yards.</p>
+            <ol>
+              <li><strong>North only</strong> translates the compact grid {experiment.north_m} m north.</li>
+              <li><strong>Spread only</strong> centers the inferred rows on the original main-generator center.</li>
+              <li><strong>North + spread</strong> translates those rows {experiment.north_m} m north. Moving this arrangement {experiment.east_m} m east completes the inferred layout.</li>
+            </ol>
+            <p>The center is the average position of the {experiment.main_units} equal-rate main generators. We round translations to 0.01 m. The smaller {experiment.hub_id} follows the compact or row layout. Spreading therefore includes changes in orientation, row shape and the hub’s relative position. The eastward effect is measured last and includes any interactions with the other changes.</p>
+            <p>For each home we calculate the statistic separately for every placement, using the same complete starts. The default view averages the northward effect before and after spreading and the spreading effect before and after moving north. These two contributions plus the eastward effect sum to the overall difference before rounding.</p>
+            <p><a href="?view=frequency&amp;compare=placement&amp;effect=interaction#layout-model">Show the interaction separately</a> to see how much the combined change exceeds or falls short of the sum of the two isolated changes. Percentiles and maxima can arise from different hours in different runs. Use a specific start for a matched outage. Group values are means of home-level statistics. The subset with more hits and a lower maximum is defined by the two endpoints, so those directions are expected within that group.</p>
+            {rowGeometry&&<>
+              <h4 id="row-method">What changes when the generators spread out?</h4>
+              <p>We reran the model at the original center and {experiment.north_m} m north. Each sequence starts with the compact grid at that center and ends at the corresponding three-hall arrangement. The eastward shift is excluded throughout.</p>
+              <ol>
+                <li><a href="?view=frequency&amp;compare=spacing&amp;effect=formation#layout-model">Form rows.</a> Repack the main engines into {experiment.halls} east–west rows of {rowGeometry.per_row}. Set the pitch along each row to approximately {rowGeometry.pitch_m} m and use the grid’s {rowGeometry.compact_gap_m} m separation between rows. This step includes the change in row length and density.</li>
+                <li><a href="?view=frequency&amp;compare=spacing&amp;effect=spacing#layout-model">Separate the halls.</a> Translate each row to its own inferred center while holding its angle and length fixed. In the original-center experiment these row centers are {rowGeometry.centers_m.map(([x,y])=>`(${x}, ${y})`).join(", ")} m east and north of the model origin.</li>
+                <li><a href="?view=frequency&amp;compare=spacing&amp;effect=orientation#layout-model">Turn the rows.</a> Rotate each around its center to the registered bearing, about {rowGeometry.angle_deg}° from east toward north. The baseline follows the east–west lines of the original grid.</li>
+                <li><a href="?view=frequency&amp;compare=spacing&amp;effect=hub#layout-model">Move the hub unit.</a> Keep every main generator fixed and move {experiment.hub_id} approximately {rowGeometry.hub_move_m} m from its grid slot to its inferred position within the pattern.</li>
+              </ol>
+              <p>Subtract consecutive results for each dwelling. The <a href="?view=frequency&amp;compare=spacing&amp;effect=allRows#layout-model">mean of the two sequences</a> recovers the spreading component above. Interactions count toward the step that comes later. A different order or compact reference could change the breakdown. Positions are rounded to centimeters for the model and remain hypothetical.</p>
+            </>}
+            {rowGeometry&&hasAxes(experiment)&&<>
+              <h4 id="axis-method">How much of hall spacing comes from each direction?</h4>
+              <p>Keep the same east–west rows and leave {experiment.hub_id} at its grid position. For each of the two fleet centers, use four configurations. Start with the rows {rowGeometry.compact_gap_m} m apart. In the <a href="?view=frequency&amp;compare=axes&amp;effect=ewOnly#layout-model">east–west run</a> replace each generator’s x coordinate with its value in Halls apart, retaining its original y. The <a href="?view=frequency&amp;compare=axes&amp;effect=nsOnly#layout-model">north–south run</a> replaces only y. <a href="?view=frequency&amp;compare=axes&amp;effect=bothAxes#layout-model">Both directions</a> uses the same Halls apart run as before.</p>
+              <p>These are changes in separation within the fleet. The whole-site shift is held fixed. We preserve the same row assignments throughout, even where projected rows would overlap in a physical design. The directions refer to equipment positions, independent of wind direction.</p>
+              <p>For each dwelling and metric, the <a href="?view=frequency&amp;compare=axes&amp;effect=axisInteraction#layout-model">interaction</a> is the combined change minus the two isolated changes. The default map averages the effect of moving along each axis first and last. That gives each axis half the interaction and recovers the Hall spacing subtotal before rounding. The Mean column weights the original and northern centers equally. Individual peaks can occur at different times. The tradeoff filter still compares the inferred layout to the original grid.</p>
+              {fields.some(f=>f.placement?.plume_sha256) && <><h4 id="row-plume-method">How much do the generator rows overlap?</h4>
+              <p><a href="?view=frequency&amp;compare=axes&amp;metric=maximum&amp;drivers=peaks&amp;cohort=west&amp;peak_dir=2#layout-model">Explore western homes in easterly winds</a>. The western subset lies west of the model origin among the annual top 25. Compare each row at the higher peak hour, then at each layout’s own peak. The second comparison includes changes in peak timing. These are contributions within two whole-fleet simulations. Separating a single row on the map only changes what is displayed.</p>
+              <p><a href="?view=frequency&amp;compare=axes&amp;metric=maximum&amp;drivers=peaks&amp;cohort=tail#layout-model">Replay the 25 largest north–south advantages</a> across both fleet centers. Each pair uses identical weather at a peak hour from a complete outage window. AERMOD reports each main row and the hub separately with the entire fleet operating. The four contributions sum to the modeled total. Moving the rows changes both their distance and alignment with a home. Wind speed alone cannot explain the change.</p>
+              <p>The map counts main rows above a shared display cutoff on a 20 m grid. Read exact contributions from the building table, including rows below the cutoff. The 25 buildings are ranked by their average difference between annual maxima. The selected hour can differ between layouts. The comparison uses hypothetical spacing, inferred source locations and assumed stack parameters.</p></>}
+              <h4 id="peak-wind-method">Which winds and outage starts explain the peak gap?</h4>
+              <p><a href="?view=frequency&amp;compare=axes&amp;metric=maximum&amp;drivers=peaks#layout-model">Peak winds and timing</a> compares the sizes of the two contributions at each home with their signed means. A large absolute change can be an increase. For the signed gap, subtract the north–south contribution from east–west. The compact and combined terms cancel exactly, leaving the east–west-only maximum minus the north–south-only maximum. A positive gap means north–south leaves a lower peak.</p>
+              <p>At each center we assign this difference to wind from the surface weather record at the higher isolated peak. If east–west leaves the higher peak, this identifies the weather where north–south avoided that extreme. The two maxima may occur in different hours. Each complete start attaining the higher stored peak gets an equal fraction of the gap. The model records the earliest winning hour within each window before rounding. The mean of both centers gives each center half weight.</p>
+              <p>The charts split the selected period’s gap into contributions. They use all homes in the chosen group, including zeros, or just the selected home. Wind and time filters keep these weights fixed. They do not recalculate maxima for a new weather subset. Overlapping windows are dependent. This accounting describes modeled peaks under the selected weather record and inferred source geometry. It cannot establish a causal role for a start time or predict outage likelihood.</p>
+            </>}
+            <details><summary>Placement experiments · AERMOD runs and warnings</summary>
+              <p><a href={mapSrc}>Source coordinates, hourly weather and model records</a></p>
+              {fields.map(f=>f.placement?.cases.map(({case:key,index,run})=><details>
+                 <summary>{airSpecies(f.pollutant)} · {templateName[key]} · {run.state}</summary>
+                 <p><a href={`?view=frequency&pollutant=${f.pollutant}&${placementQuery(key)}#layout-model`}>Map this comparison</a> · <a href={siteHref(slug,`/feeds/air/${index.series_sha256}.bin`)} download>Download binary series</a></p>
+                 <p>{run.engine.version} · {run.run_date} · {run.warnings} warnings · {index.complete.toLocaleString("en-US")} complete starts</p>
+                 <p class="hash">Input SHA-256 <code>{index.deck_sha256}</code></p>
+                 <p class="hash">Hourly output SHA-256 <code>{index.post_sha256}</code></p>
+                 <ul>{run.warning_tally.map(w=><li>{w.code} × {w.count} · {w.first}</li>)}</ul>
+              </details>))}
+            </details>
+          </>}
+          <details><summary>Outage series, model inputs and warnings</summary>
+            <p>Each file contains rolling peaks for {dwellings.toLocaleString("en-US")} historical building coordinates from <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24">USA Structures</a>. Use the map for CSV. Binary files use zlib compression and run-length encoding in building order.</p>
+            {fields.map(f=>f.windows?.map(({halls,index,run})=><details>
+              <summary>{airSpecies(f.pollutant)} · {halls===0?"Uniform grid":f.layouts?.[halls-1]?.halls.join(" + ")} · {run.state}</summary>
+              <p><a href={`?view=frequency&pollutant=${f.pollutant}&halls=${halls}#layout-model`}>Map this run</a> · <a href={siteHref(slug,`/feeds/air/${index.series_sha256}.bin`)} download>Download binary series</a></p>
+              <p>{run.engine.version} · {run.run_date} · {run.warnings} warnings</p>
+              <p class="hash">Input SHA-256 <code>{index.deck_sha256}</code></p>
+              <p class="hash">Hourly output SHA-256 <code>{index.post_sha256}</code></p>
+              <ul>{run.warning_tally.map(w=><li>{w.code} × {w.count} · {w.first}</li>)}</ul>
+            </details>))}
+          </details>
+        </>}
+        {hourly && <>
+          <h2 id="operating-schedules">When do the generators run?</h2>
+          <p>{permit && <a href={withSite(permit.href)}>Read the final permit →</a>} {hourly.basis}</p>
+          <p>The permit leaves the test calendar and number of simultaneous tests open. The following schedules are assumptions using {hourly.year} weather and local standard time. We have no operator logs.</p>
+          <ul>
+            <li><a href="?schedule=testing&amp;view=difference#layout-model">Monthly tests</a> · One hour per engine each month at or below 25% load. Tests run in permit ID order, one engine at a time, weekdays from 08:00 to 16:00 starting at the beginning of each month. Absent engines leave empty slots.</li>
+            <li><a href="?schedule=outage&amp;period=peak&amp;view=difference#layout-model">Tests plus a utility outage</a> · The same tests plus 18 hours above 25% load for every included unit from noon to 06:00 the next day. Choose one weather window per run. This is a hypothetical interruption with complete wind data. A different date or wind direction could shift the largest changes to other buildings.</li>
+            <li><a href="?schedule=event#layout-model">Outage only</a> · Highest hour within the selected 18 hours. These separate AERMOD runs exclude monthly testing. The NO₂ H1H option disables annual ranking, which accounts for warning W276.</li>
+            <li><a href="?view=difference#layout-model">Continuous operation</a> · Every engine runs together above 25% load all year. This stress test is outside routine operation.</li>
+          </ul>
+          <p>The permit’s B.4 tables (PDF pp. 52–53) supply the rates for each load band. The hub rate stays fixed. Exhaust speed and temperature are assumed constant even at low load. AERMOD applies its usual handling of calm and missing weather hours.</p>
+          <p><strong>Highest hour</strong> shows each receptor’s largest hourly value over a year of testing with or without an outage. A short outage can be easy to miss in the ranked results. The 1-hour NO₂ screen uses the eighth-highest daily maximum. Both CO screens use the second-highest value. The highest hour has no standard comparison here.</p>
+        </>}
+        {events.length>0&&<>
+          <h2 id="outage-results">Which of eight example outages produced the highest value at each home?</h2>
+          <p>For the {layouts.length}-hall layout, each building counts once per pollutant, under the date with its highest hourly value. Ties go to the earliest date. The peak column shows the largest residential value for that date. Select a date to inspect homes and compare layouts.</p>
+          <p>The dates are hypothetical Saturdays with complete wind data, chosen for contrast across seasons. They cannot establish the frequency or worst possible impact of an outage. Speeds average the 18 hourly wind speeds. Directions show where winds came from using a circular mean. AERMOD uses the full hourly weather record. See the <a href={mapSrc}>wind series and run records</a>.</p>
+          <div class="dtable"><table>
+            <thead><tr><th>Start</th><th>Wind from</th><th>Species</th><th>Peak µg/m³</th><th>Homes peaking</th></tr></thead>
+            <tbody>{events.map(({weather:w,species,peak,count})=><tr>
+              <th scope="row"><a href={`?schedule=event&day=${w.day}&pollutant=${species==="CO"?"CO":"NOx"}#layout-model`}>{dateLabel(w.day)}</a></th>
+              <td>{fromDirection(w.mean_from_deg)} · {w.mean_speed_ms.toFixed(1)} m/s</td><td>{species}</td>
+              <td class="num">{fmt(peak)}</td><td class="num">{count??"—"}</td>
+            </tr>)}</tbody>
+          </table></div>
+        </>}
+        {dwellings>0 && <>
+          <h2 id="dwelling-results">Changes at residential buildings</h2>
+          <p>AERMOD calculated each layout at the same {dwellings.toLocaleString("en-US")} historical building coordinates. Each cell counts buildings where the modeled value rose or fell relative to the uniform generator grid on the same schedule. Only the three-hall comparison holds emissions constant.</p>
+          <p><a href="?view=difference#layout-model">Compare individual dwelling receptors on the map →</a></p>
+        </>}
+      </article>
+      {dwellings>0 && <div class="dtable">
+        <table>
+          <thead><tr><th>Schedule</th><th>Pollutant</th><th>Period</th>{comparison[0]?.cases.slice(1).map(c=><th>{c.name}<br/>↑ Higher · ↓ Lower</th>)}</tr></thead>
+          <tbody>{comparison.map(row=><tr>
+            <th scope="row">{row.schedule}</th><td>{row.pollutant}</td><td>{row.period}</td>
+            {row.cases.slice(1).map(c=>{
+              const changes=dwellingChanges(row.field,row.cases[0].period,c.period);
+              const higher=changes.filter(r=>r.delta>0).length;
+              const lower=changes.filter(r=>r.delta<0).length;
+              const unchanged=changes.length-higher-lower;
+              return <td class="num">{changes.length ? <><span class="rise">↑ {higher.toLocaleString("en-US")}</span> · <span class="fall">↓ {lower.toLocaleString("en-US")}</span>{unchanged>0 && <> · {unchanged} unchanged</>}</> : "—"}</td>
+            })}
+          </tr>)}</tbody>
+        </table>
+      </div>}
+      <article class="prose">
+        <h2 id="layout-peaks">Grid and boundary peaks by layout</h2>
+        <p>Each value is the highest modeled result for the specified statistic outside or on the parcel boundary, in µg/m³. Dots mark {fields[0].boundary_m?.length} boundary receptors. The parcel line is an assumed limit of public access. A dash means the run is missing or its inputs have changed.</p>
+      </article>
+      <div class="dtable">
+        <table>
+          <thead><tr><th>Schedule</th><th>Pollutant</th><th>Period</th>{comparison[0]?.cases.map(c=><th>{c.name}<br/>{c.points.length} units</th>)}<th>NAAQS</th></tr></thead>
+          <tbody>{comparison.map(row=><tr>
+            <th scope="row">{row.schedule}</th><td>{row.pollutant}</td><td>{row.period}</td>
+            {row.cases.map(c=><td class="num">{fmt(c.screen?.max_conc_ug_m3??null)}{c.screen?.peak_at_domain_edge?"*":""}</td>)}
+            <td class="num">{fmt(row.standard??null)}</td>
+          </tr>)}</tbody>
+        </table>
+        {comparison.some(row=>row.cases.some(c=>c.screen?.peak_at_domain_edge))&&<p>* Peak on the grid edge. It may be higher outside the domain.</p>}
+      </div>
+      <article class="prose">
+        <h3>How the scenarios were built</h3>
+        <p>Each hall adds {hallSize} generators at the applicable permit rate. The model spaces them evenly across the {facility?.building_plan?.equipment.find(g=>g.label===groups?.generator_row)?.rings.length} traced pads north of Building 01 and repeats the row at each candidate hall. The smaller {layouts[0].hub_id} runs at its own rate in every layout. Its modeled position is the center of the proposed hub area. The actual exhaust locations are unknown.</p>
+        <details>
+          <summary>Evidence for each generator row</summary>
+          {plan?.registration && <p>{plan.registration.basis}</p>}
+          <ul>{Object.entries(groups?.hall_evidence??{}).map(([name,note])=><li><strong>{name}</strong> · {note}</li>)}</ul>
+          <p>{grading&&<a href={withSite(grading.href)}>Grading plan →</a>} {sanitary&&<a href={withSite(sanitary.href)}>Sanitary plan →</a>} {anchor&&<a href={withSite(anchor.href)}>Map alignment →</a>}</p>
+        </details>
+        <p>The single year of weather ({run?.met.year??layouts.find(l=>l.run)?.run?.met.year}) is held fixed. AERMOD uses flat terrain and ARM2 to convert NOₓ to NO₂. Only the continuous screen runs the entire fleet all year.</p>
+        {stack&&<p>All engines share assumed stack parameters of {stack.height_m.value} m height, {stack.diameter_m.value} m diameter, {stack.exit_velocity_ms.value} m/s exhaust speed and {stack.exit_temp_k.value} K exhaust temperature.</p>}
+        <p><a href={project+"#facility-views"}>Inspect the layouts and imagery →</a> {permit&&<a href={withSite(permit.href)}>Air permit record →</a>}</p>
+        {hourly && <details><summary>Hourly runs and warnings</summary>
+          <p><a href={mapSrc}>Download all schedules, concentrations and run records</a></p>
+          {fields.map(f=>f.schedules?.map(s=>[s,...s.layouts].map((c,i)=>[c.run,c.residential_run].map((r,j)=><details>
+            <summary>{scheduleTitle(s.schedule)} · {airSpecies(f.pollutant)} · {i===0?"Uniform grid":s.layouts[i-1].halls.join(" + ")} · {j?"Dwellings":"Grid and boundary"} · {r?.state??"missing"}</summary>
+            {r&&<><p>{r.engine.version} · {r.run_date} · {r.warnings} warnings</p>
+              <p class="hash">Input SHA-256 <code>{r.deck.sha256}</code></p>
+              <ul>{r.reasons.map(t=><li>{t}</li>)}{r.warning_tally.map(w=><li>{w.code} × {w.count} · {w.first}</li>)}</ul></>}
+          </details>))))}
+        </details>}
+        {dwellings>0 && <details><summary>Continuous operation · residential AERMOD runs and warnings</summary>
+          <p>The residential runs replace only the receptor list. Each uses a discrete point at the building reference coordinate from <a href="https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24">FEMA and Oak Ridge National Laboratory’s USA Structures</a>. Building records can be outdated. These outdoor screening estimates cannot establish individual exposure.</p>
+          <p><a href={mapSrc}>Download building coordinates, concentrations and run records</a></p>
+          {fields.map(f=>[f,...(f.layouts??[])].map((c,i)=>{
+            const r=c.residential_run;
+            return <details>
+              <summary>{airSpecies(f.pollutant)} · {i===0?"Uniform grid":f.layouts?.[i-1]?.halls.join(" + ")} · {r?.state??"missing"}</summary>
+              {r && <>
+                <p>{r.engine.version} · {r.run_date} · {r.warnings} warnings</p>
+                <p class="hash">Input SHA-256 <code>{r.deck.sha256}</code></p>
+                <ul>{r.reasons.map(t=><li>{t}</li>)}{r.warning_tally.map(w=><li>{w.code} × {w.count} · {w.first}</li>)}</ul>
+              </>}
+            </details>
+          }))}
+        </details>}
+        <details><summary>Continuous operation · grid and boundary run records and warnings</summary>
+          <p><a href={mapSrc}>Download the fields, receptor peaks and run metadata</a></p>
+          {fields.map(f=>f.layouts?.map(l=><details>
+            <summary>{airSpecies(f.pollutant)} · {l.halls.join(" + ")} · {l.run?.state??"missing"}</summary>
+            {l.run&&<>
+              <p>{l.run.engine.version} · {l.run.run_date} · {l.fleet_emission_g_s.toFixed(3)} g/s {f.pollutant} · {l.run.warnings} warnings</p>
+              <p class="hash">Input SHA-256 <code>{l.run.deck.sha256}</code></p>
+              <ul>{l.run.reasons.map(r=><li>{r}</li>)}{l.run.warning_tally.map(w=><li>{w.code} × {w.count} · {w.first}</li>)}</ul>
+            </>}
+          </details>))}
+        </details>
+      </article>
+    </>}
+    <article class="prose">
+    <h2 id="peaks">{layouts.length?"Uniform grid · reference screen":"Peak modeled concentrations"}</h2>
     {
       rows.length === 0 ? (
         <p class="section-lead">
@@ -91,7 +350,7 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
         <p class="card-meta">
           {modeled
             ? "The highest modeled concentration in the air the public can reach, per pollutant and averaging period, against the National Ambient Air Quality Standard. The model adds no background, so a peak below a standard is a lower bound on what the air would hold, not a finding that the standard is met."
-            : "The standards a run would be screened against, per pollutant and averaging period. No AERMOD run is published for this site, so no concentration is shown."}{" "}
+            : "The reference screen has no current run. Only the standards are shown here."}{" "}
           Every modeled figure is <EvidenceTag kind="inference" /> — a screening estimate on an
           assumed stack.
         </p>
@@ -115,7 +374,7 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
           <tbody>
             {rows.map((r) => (
               <tr>
-                <td>{r.pollutant}</td>
+                <td>{airSpecies(r.pollutant)}</td>
                 <td>{r.statistic ? `${r.period} — ${r.statistic}` : r.period}</td>
                 <td class="num">{fmt(r.peak)}</td>
                 <td class="num">{fmt(r.naaqs)}</td>
@@ -146,3 +405,11 @@ const mapSrc = siteHref(slug, "/feeds/air/dispersion.json");
     )
   }
 </Base>
+
+<style>
+  .rise {color:#aa3907;} .fall {color:#105c98;}
+  .air-surface {max-width:60rem;margin:auto;scroll-margin-top:5rem;}
+  .hash code {overflow-wrap:anywhere;white-space:normal;}
+  details {padding:.55rem 0;}
+  summary {cursor:pointer;font-weight:650;}
+</style>

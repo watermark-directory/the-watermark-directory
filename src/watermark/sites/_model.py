@@ -12,7 +12,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from watermark.connectors.gis_schema import GisFloodSchema, GisParcelSchema, GisZoningSchema
 from watermark.hsg import DEFAULT_DRAINAGE_BASIS, DrainageCondition
@@ -514,6 +514,57 @@ class SteamElectricStation(_IndustrialFacility):
     """A steam electric generating station documented by its NPDES record."""
 
 
+class HallLayout(BaseModel):
+    """Scenario for repeating one yard arrangement across equal permit groups.
+
+    Group numbers are not assignments to specific buildings.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    reference_hall: str
+    generator_row: str
+    tower_row: str
+    hall_evidence: dict[str, str] = Field(min_length=1)
+    generator_groups: tuple[str, ...]
+    tower_groups: dict[str, int]
+    basis: str
+
+
+class PermitEquipment(BaseModel):
+    """Equipment listed by an instrument, independent of the fleet used to size the load."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    record: str = Field(min_length=1)
+    generators: int = Field(gt=0)
+    towers: int | None = Field(default=None, gt=0)
+    scope: str = Field(min_length=1)
+    generator_groups: dict[str, int] = Field(default_factory=dict)
+    hall_layout: HallLayout | None = None
+
+    @model_validator(mode="after")
+    def check_groups(self) -> PermitEquipment:
+        if self.generator_groups:
+            counts = self.generator_groups.values()
+            if min(counts) <= 0 or sum(counts) != self.generators:
+                raise ValueError("Generator groups must partition the listed fleet")
+        if layout := self.hall_layout:
+            halls = len(layout.hall_evidence)
+            if (
+                layout.reference_hall not in layout.hall_evidence
+                or len(layout.generator_groups) != halls
+                or len(set(layout.generator_groups)) != halls
+                or not set(layout.generator_groups) <= self.generator_groups.keys()
+                or len({self.generator_groups[k] for k in layout.generator_groups}) != 1
+                or len(layout.tower_groups) != halls
+                or len(set(layout.tower_groups.values())) != 1
+                or min(layout.tower_groups.values()) <= 0
+                or sum(layout.tower_groups.values()) != self.towers
+            ):
+                raise ValueError("Hall layout requires one equal permit group per hall and system")
+        return self
+
+
 class SiteFacility(BaseModel):
     """A site's disclosed data-center facility power basis.
 
@@ -627,6 +678,7 @@ class SiteFacility(BaseModel):
     # disclosed on-site generation (a site-plan-grounded facility): the power basis then
     # carries no backup / implied-PUE cross-check and the air-dispatch fleet model
     # (:mod:`watermark.air.scenario`) refuses cleanly rather than modeling a fabricated fleet.
+    equipment: PermitEquipment | None = None
     genset_count: int | None = None  # emergency gensets disclosed in the air permit
     genset_mw: float | None = None  # MW each (ekW)
     # How the per-engine rating above is grounded (#1771) — travels with the pair, because the
@@ -779,6 +831,7 @@ class SiteFacility(BaseModel):
             ("it_load_citation", self.it_load_citation),
             ("it_load_source", self.it_load_source),
             ("load_scope", self.load_scope),
+            ("equipment", self.equipment),
             ("air_permit_citation", self.air_permit_citation),
             ("air_permit_relpath", self.air_permit_relpath),
             ("genset_count", self.genset_count),
@@ -934,6 +987,15 @@ class SiteFacility(BaseModel):
             label="the genset fleet",
             note="(or all left None)",
         )
+        if self.equipment and (
+            not self.air_permit_citation
+            or self.equipment.record not in self.air_permit_citation
+            or self.genset_count is None
+            or self.genset_count > self.equipment.generators
+        ):
+            raise ValueError(
+                "equipment must cite the fleet permit and cover the modeled generators"
+            )
         self._check_genset_total()
         # Site-plan disclosure attributes (type / floor area / investment) carry
         # [reference]/[verified] claims — they travel with disclosure_citation (both or
@@ -1566,6 +1628,8 @@ class SiteProfile(BaseModel):
     # terrain domain needs no separate knob — it centres on ``watermark.air.domain.air_domain_center``
     # (the facility parcel centroid; with no committed parcel geometry, the hydrology loop centroid
     # as a logged, recorded substitution — not the facility) + ``air_terrain_halfwidth_deg``.
+    air_outage_dates: tuple[str, ...] = ()  # First date retains the original outage key
+    air_testing_basis: str = ""  # Permit evidence for hourly testing scenarios
     air_surface_station: str = ""  # NOAA ISD 'USAF-WBAN' surface station id
     air_upperair_station: str = ""  # NOAA IGRA v2 upper-air sounding station id
     # The met stations' civil IANA zone (AQ-05) — AERMET's GMT field is its STANDARD-time offset.
