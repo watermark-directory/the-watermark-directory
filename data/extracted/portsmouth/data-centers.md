@@ -1,7 +1,7 @@
 # Portsmouth / Scioto Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Portsmouth watershed point (the Ohio River mainstem in Scioto
-County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-28** (#484, #2256, #2369). Tags
+County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-29** (#484, #2256, #2369). Tags
 are BOSC evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. Unlike most tracking-site registers, **this one rests
@@ -101,7 +101,7 @@ condition. This points away from Lawson Run but does not rule it out.
 
 **Layout.** The June 2026 exhibit draws two halls, DC01 and DC02, both east of Gallia Pike, with a
 substation and switching yard, an "AEP Medium Voltage Substation" and AEP line corridors (`4143041`)
-`[verified]`. No megawatt figure is printed, so the load is still `[open]`.
+`[verified]`. It prints no megawatt figure. The PJM requests are under "The load request" below.
 
 **Two acreages for one coverage.** The Part 1 application gives 157.018 acres of disturbance
 (`4150832`). The Notice of Violation gives 411.9 for the same coverage (`4244402`). Part 2 gives
@@ -111,6 +111,30 @@ substation and switching yard, an "AEP Medium Voltage Substation" and AEP line c
 case number as **26CIH00167**, says each commissioner signed a non-disclosure agreement with Tilted
 Gate, and ties an "Althea-Sweetgum" line corridor to the project (`4132441`). None of those
 instruments is held.
+
+**The load request** (PJM slides, read 2026-12-29;
+`data/extracted/grid/portsmouth/razzler-customer-delivery.interconnection.yaml`).
+
+| PJM need | Request | Voltage | Asked for by | First shown |
+|---|---|---|---|---|
+| AEP-2025-OH014 | 1,000 MW peak | 345 kV | 2029-05-01 | 2025-08-05 |
+| AEP-2026-OH043 | 20 MW | 69 kV | 2028-03-31 | 2026-10-16 |
+
+- **What AEP proposes** `[verified]`: a new 765/345 kV station, Razzler, with two double-circuit 345 kV
+  extensions of about 1.25 miles to "the Customer site (Dazzler)", and a 69 kV station for
+  "approximately 18 MW of campus load". The total is $416.94 million, the projected in-service date is 2028-11-07, and
+  the status is "Scoping".
+- **What ties it to this campus** `[inference]`: the Dazzler name, Scioto County and Franklin Furnace. The
+  slides name no company.
+- **What it is not:** a signed contract, measured use or an IT load. The slides do not say whether the
+  20 MW is part of the 1,000 MW, so **do not add them**.
+- **It is far above the backup generation.** The permitted engines total 258.5 MW for DC1/DC2 and 527.0 MW
+  in all `[inference, arithmetic]`. Why the request is larger is `[open]`.
+- **Timing:** the 1,000 MW request was public on 2025-08-05, before Tilted Gate LLC registered in Ohio on
+  2025-09-29 `[verified]`.
+- **Siting Board:** AEP's public notice gives case 26-0960-EL-BLN for the station and 26-0959-EL-BLN for a
+  138 kV line from Hanging Rock, both to serve "a customer facility" `[reference]`. The station's 666-page
+  letter has not been read, and the Board's decisions are `[open]`.
 
 **AEP's Althea and Sweetgum projects** (13 Ohio EPA documents, read 2026-12-28; `oepa/portsmouth/edoc-*`).
 They do not state the campus's load, and they do not mention the campus.
@@ -126,8 +150,12 @@ They do not state the campus's load, and they do not mention the campus.
   projects for the campus is `[open]`.
 - **Where they are.** Althea is about 3.8 miles north of the campus point, and the proposed work stops
   there `[inference, from coordinates]`. An existing line, drawn on the map, continues south (`edoc-4243187`).
-- **The commenter's claim** that the line corridor is part of the campus project stays `[reference]`.
-  Nothing in AEP's files supports it. They give no reason for the work, so they do not rule it out.
+- **Why AEP is building them.** PJM lists both stations and the line between them under baseline project
+  b2604, with a required in-service date of 2019-06-01 `[verified]` (2021 Ohio report, p. 18). That is an
+  older grid project, separate from the campus requests.
+- **The commenter's claim** that the line corridor is part of the campus project is not supported: b2604
+  predates both requests. The two do touch, because the Razzler package rebuilds about 0.5 miles of line between
+  Franklin Furnace Switch and Althea `[verified]` (2026-12-01 slides, slide 20).
 - **Not held:** the Corps' decisions on either project, Sweetgum Station (0GC04837) and the Sadiq –
   Sweetgum 138kV line (0GC04378).
 
@@ -152,9 +180,10 @@ They do not state the campus's load, and they do not mention the campus.
 - **Power:** the footprint lies in **AEP Ohio** territory (Ohio Power Co, EIA-861 #14006, PJM AEP
   zone) — the PUCO Electric Service Areas layer returns AEP Ohio and no co-op at
   38.6067,−82.8392 `[verified]` (queried 2026-12-17). The developer says AEP is building a
-  substation alongside the campus `[reference]` (projectdazzler.com). **Interconnection MW
-  `[open]`**: no PUCO, OPSB or PJM filing for this site was found; tracker estimates of 100–450 MW
-  carry no source and are not used.
+  substation alongside the campus `[reference]` (projectdazzler.com). **Requested
+  load: 1,000 MW at 345 kV and 20 MW at 69 kV** `[verified]` as PJM's slides state it (see "The load
+  request"). The signed service terms are `[open]`. Tracker estimates of 100–450 MW carry no source and
+  are not used.
 - **Backup generation (the sizing evidence):** Ohio EPA final air PTI **P0140356** (facility
   0773000253), issued 2026-11-17 to Tilted Gate LLC, permits **197 emergency diesel generators** —
   186 × 2,750 eKW, 6 × 1,750 eKW, 5 × 1,000 eKW — and **32 cooling towers** `[verified]`
@@ -299,10 +328,9 @@ They do not state the campus's load, and they do not mention the campus.
 5. ~~**Recorder / auditor**~~ — index read 2026-12-21 (see Land and ownership). Next: the deed
    **images** for 956/51 and 956/75 (a paid download), and the Notice of Commencement's plat
    (2026R-4783).
-6. **AEP / PJM** — ~~the Althea Station and Althea – Sweetgum 138kV files on the Ohio EPA portal~~
-   (read 2026-12-28; no load figure). Next: the PJM supplemental-project need and any Power Siting Board
-   filing for those projects, which would give AEP's reason for them, and any filing for the
-   substations drawn on the campus itself, which would state the load.
+6. **AEP / PJM** — ~~the Althea and Sweetgum files~~ (read 2026-12-28) and ~~the PJM need~~ (read 2026-12-29:
+   1,000 MW and 20 MW). Next: AEP's Letters of Notification in **26-0960-EL-BLN** and **26-0959-EL-BLN**,
+   linked from <https://www.aeptransmission.com/ohio/filings.php>, and any AEP service agreement.
 
 ## Sources
 
@@ -312,6 +340,8 @@ They do not state the campus's load, and they do not mention the campus.
   isolated wetland / JD / mitigation / construction stormwater file (sources under `data/documents/permits/dazzler-permits/`).
 - `data/extracted/oepa/portsmouth/edoc-*.epa.yaml` — 13 extractions of AEP Ohio Transmission's Althea
   Station and Althea – Sweetgum 138kV files (sources under `data/documents/oepa/portsmouth/`).
+- `data/extracted/grid/portsmouth/razzler-customer-delivery.interconnection.yaml` — PJM needs AEP-2025-OH014 and
+  AEP-2026-OH043 (sources under `data/documents/grid/portsmouth/`) `[verified]`.
 - `data/extracted/portsmouth/land-assembly.yaml` — the Recorder's index against the auditor's
   roll `[verified]` as index entries; no deed image read.
 - `data/reference/portsmouth/parcel-assemblage.geojson` — the 26-parcel holding from Scioto

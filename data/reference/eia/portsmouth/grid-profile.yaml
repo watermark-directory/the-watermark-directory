@@ -4,9 +4,10 @@ serving_utility:
     source: reference
     citation: 'AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service
       Areas layer returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392
-      (queried 2026-12-17) [verified]. That AEP is building a substation alongside
-      the campus is the developer''s own statement (projectdazzler.com) [reference];
-      no PUCO/OPSB/PJM filing for it is found, and the campus load in MW is [open].'
+      (queried 2026-12-17) [verified]. PJM''s 2026-12-01 AEP slides carry customer
+      requests for 1,000 MW at 345 kV (AEP-2025-OH014) and 20 MW at 69 kV (AEP-2026-OH043)
+      for a site they call Dazzler [verified] (grid/portsmouth/razzler-customer-delivery.interconnection.yaml).
+      They are requests, not a contract or an IT load.'
     confidence: high
   holding_company:
     value: American Electric Power (AEP)

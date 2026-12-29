@@ -4166,6 +4166,27 @@ documents:
   grid/pjm-202c-2026/pjm-application-202-26-33.pdf:
     sha256: c724f785fcd5f735c456b5e10458dc290e1cc3b7ae8e0882c5f93d3d5b2fafcc
     result: baseline
+  grid/portsmouth/2021-ohio-state-infrastructure-report.pdf:
+    sha256: 7c4b9366b98a5caef73af737d4d7fdff2662f60131873481f2a1f4fe32eb881e
+    result: clean
+    method: pdf-text
+    pages: 65
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf:
+    sha256: c9f63eb8f80fafd6f5482f8eeffbcda32dc47b4e4237b597d6e1ac3e3b837a75
+    result: clean
+    method: pdf-text
+    pages: 10
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf:
+    sha256: 4e393e2548d5bc114f925d4a6fa65ecb7b7af8aab8cfe373311ec604e8aeda18
+    result: clean
+    method: pdf-text
+    pages: 52
+    screened_at: '2026-12-29'
+    tool_version: '2'
   grid/puco-26-1165-el-pip/PUCOGoogle.pdf:
     sha256: 239a11794c4d50d3d81ba43ed8c683afcf066121c41d07ae922c2b3d562376a4
     result: baseline

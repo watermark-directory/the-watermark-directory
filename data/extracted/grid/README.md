@@ -49,6 +49,12 @@ The air half of this instrument is **not** here — it mirrors its own source ag
 | [`findlay/megawatt-hub-interconnection.gap.yaml`](findlay/megawatt-hub-interconnection.gap.yaml) | The **+300 MW "standalone interconnection site"**: the claim's provenance (one sentence in a withdrawn Form S-1) and the per-source negative for its instrument, including the Hancock-Wood cooperative re-check. |
 | [`findlay/behind-the-meter-generation.yaml`](findlay/behind-the-meter-generation.yaml) | One Power's Hancock County behind-the-meter fleet — 15.0 MW of Wind for Industry at three manufacturers' plants, Whirlpool's Net Zero project, the hub's digital substation — against Schedule DCT's netting and interconnection-agreement obligations. |
 
+### `portsmouth/` — the Project Dazzler load request (issue #2369)
+
+| File | Subject |
+|---|---|
+| [`portsmouth/razzler-customer-delivery.interconnection.yaml`](portsmouth/razzler-customer-delivery.interconnection.yaml) | **PJM M-3 needs AEP-2025-OH014 and AEP-2026-OH043**: customer requests for 1,000 MW at 345 kV and 20 MW at 69 kV at a site AEP calls "Dazzler", and the $416.94M Razzler 765/345 kV station package. The slides name no company. Also places the Althea and Sweetgum work under the older baseline project b2604. |
+
 ### `wilmington/` — Clinton County power instruments (issue #1469)
 
 | File | Subject |

@@ -5255,8 +5255,10 @@ _PORTSMOUTH = SiteProfile(
                 "Cooling: Ohio EPA says DC1/DC2 'are expected to be air-cooled' and DC3/DC4 'may be "
                 "water-cooled if constructed', each of 32 towers at a 5,160 gpm maximum "
                 "recirculation rate [verified as the regulator's account; not a withdrawal]; the "
-                "cooling-water source is [open]. The CRA abatement terms, investment and MW "
-                "interconnection are [open] (press figures [reference] only). See "
+                "cooling-water source is [open]. The CRA abatement terms and investment "
+                "are [open] (press figures [reference] only). PJM's 1,000 MW and 20 MW requests are "
+                "for grid service, not IT load, and do not size this facility "
+                "(grid/portsmouth/razzler-customer-delivery.interconnection.yaml). See "
                 "data/extracted/portsmouth/data-centers.md."
             ),
         ),
@@ -5265,9 +5267,10 @@ _PORTSMOUTH = SiteProfile(
     serving_utility_citation=(
         "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PUCO Electric Service Areas layer "
         "returns AEP Ohio, and no co-op, at the Dazzler footprint 38.6067,-82.8392 (queried "
-        "2026-12-17) [verified]. That AEP is building a substation alongside the campus is the "
-        "developer's own statement (projectdazzler.com) [reference]; no PUCO/OPSB/PJM filing "
-        "for it is found, and the campus load in MW is [open]."
+        "2026-12-17) [verified]. PJM's 2026-12-01 AEP slides carry customer requests for 1,000 MW "
+        "at 345 kV (AEP-2025-OH014) and 20 MW at 69 kV (AEP-2026-OH043) for a site they call "
+        "Dazzler [verified] (grid/portsmouth/razzler-customer-delivery.interconnection.yaml). "
+        "They are requests, not a contract or an IT load."
     ),
     lmp_usd_mwh=45.81,  # connector-sourced AEP-zone 2025 day-ahead annual mean (same PJM AEP zone as Lima)
     lmp_citation=(
