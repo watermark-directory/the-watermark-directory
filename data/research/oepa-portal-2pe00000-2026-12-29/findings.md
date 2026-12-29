@@ -5,7 +5,7 @@ returned 263 documents under secondary ID 2PE00000 across all programs. All 261 
 [the August 22 sweep](../oepa-portal-2pe00000-2026-08-22/manifest.yaml) remain in
 [the new inventory](manifest.yaml). Both new IDs are Monitoring or Sampling.
 No new permit modification, inspection, or enforcement notice appeared in that difference.
-The earlier 168 deferred records remain outside this refresh.
+The compliance backfill below resolves 15 of the 168 earlier deferrals, leaving 153.
 
 - [verified] [4252326](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4252326)
   pp. 1–5. August outfall 001 tests under 2PE00000*PD report both species below detection
@@ -31,7 +31,7 @@ on two pages. [Selected rows](facility-check.yaml) retain the search totals and 
   2395 St. John's Road. [inference] Excluded that filing and its NOI 4331016 from the
   municipal plant record despite the shared Lima WWTP name.
 
-The nine retained PDFs are indexed by hash in the [source map](../../documents/oepa/lima/filename-map.yaml).
+The initial nine retained PDFs are indexed by hash in the [source map](../../documents/oepa/lima/filename-map.yaml).
 The privacy screen flagged the municipal contact block on 4300897 p. 1 as a possible roster.
 Visual review shows agency and business contacts. The unreadable pages on 4252326
 (pp. 11 and 67) are appendix dividers. The automated findings are preserved.
@@ -40,7 +40,11 @@ Visual review shows agency and business contacts. The unreadable pages on 425232
 
 [verified] Among the 168 deferred rows, the portal labels ten NONCOMPLIANCE and five
 5-DAY FOLLOW-UP REPORT. The [download comparison](deferred-compliance.yaml) found no
-byte-identical document in the vault for those 15. Different bytes can describe the
+byte-identical document in the pre-ingestion vault for those 15. The
+[filing register](../../extracted/oepa/lima/2PE00000.compliance-filings.yaml) covers all 15.
+Fourteen were added to the vault. Both pages of 4183993 match the existing City copy
+in extracted text and rendered pixels. The two automated reading gaps in this batch
+were maps on page 3 of 2710559 and 4173553. Both were visually reviewed. Different bytes can describe the
 same event. The four with 2026 portal dates illustrate why filing dates need care.
 
 | Ohio EPA document, PDF page 1 | Portal date | What the City reported |

@@ -16571,6 +16571,36 @@ documents:
   oepa/lima/edoc-2710558.pdf:
     sha256: bbf02340d9cbc19303095d8ec541e56a1ae7cc7b56f5a04687f3585dcd754b0b
     result: baseline
+  oepa/lima/edoc-2710559.pdf:
+    sha256: 37cbd4b327c9de9ef4f3d1679bb302799a380af000a32167af68a9387b748ed2
+    result: unreadable
+    method: pdf-text+ocr
+    pages: 4
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    unread_pages:
+    - 3
+  oepa/lima/edoc-2802768.pdf:
+    sha256: 12d904487dc02ab0ed5a2c3d362e4999ec2b5998c7538fdba217090a739bb8fa
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-2802773.pdf:
+    sha256: 8568a10fdaf666693310ca650d15b3017e33a409374d223572f615262f6047d4
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-2809395.pdf:
+    sha256: 7f81a6cccca67d9c1b3ffc6adb1014bed4e65a7bb12cda68b3a104e02561a8cb
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-2955962.pdf:
     sha256: e98f8b61d2a556b180e60e585d331cfc8230ea91e700d92428dd6dd3882dfee7
     result: baseline
@@ -16589,6 +16619,13 @@ documents:
   oepa/lima/edoc-3170036.pdf:
     sha256: f04f85361e648f026c7af8551a35943b8325ef4b72889996e46194be1e3c041c
     result: baseline
+  oepa/lima/edoc-3170356.pdf:
+    sha256: b24e54f12ec4a9f87c5898a26a128d29d6e1e76f8f54123d0a85262c3cf51333
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-3170357.pdf:
     sha256: aca729676416a9b2282965c57916181a68aa624f4ffb37ee4d532d4351a86d16
     result: baseline
@@ -16622,6 +16659,13 @@ documents:
   oepa/lima/edoc-3170417.pdf:
     sha256: 58e9ffec7ee388ce74137ac9795d78172be3d6230b788f324f07c0b537770a70
     result: baseline
+  oepa/lima/edoc-3170421.pdf:
+    sha256: 4de45021a4b1f6bc5663db228d86cd262ae4c39b818bafc178bdf262b6a0d85e
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-3170422.pdf:
     sha256: 88ce0578b5365dcc835c8d1abaebbe97ef8f0a50f0fc19cd436625a5e49eaa19
     result: baseline
@@ -16643,12 +16687,40 @@ documents:
   oepa/lima/edoc-3223944.pdf:
     sha256: 59c6f982e7df7cf95401a7514d252e12cb7d0c63407a6a3b597b14606019fe76
     result: baseline
+  oepa/lima/edoc-3272078.pdf:
+    sha256: 1ac4423de562168f52e5d072a72a445cd28ea01c7b82233fbf5b51e256e96b16
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-3296408.pdf:
     sha256: c21593607089d961c0a5402b69150d6d710f31fb334c2fd1d9606a43a68db82a
     result: baseline
   oepa/lima/edoc-3296496.pdf:
     sha256: 6b19afa0f7d3fe55b246c456497bcead006ed1e398fee86a9fac29de8ae525bd
     result: baseline
+  oepa/lima/edoc-3860613.pdf:
+    sha256: 2f7a20f248931141657768655b44ccddfdf75acbf28ab19795fd6e7e43669ddc
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-3860664.pdf:
+    sha256: 66df5f7e5ece7a047908fb9aa19a67c66815a935ffe31902bc41992c082d8a6e
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-3860854.pdf:
+    sha256: 8c05118b034bff471243ac907d0cf46ee79f0c63995e08e7bf1c8d98b4a6a80a
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-3860886.pdf:
     sha256: 97c04f77caf9a5d498ce4d335ca3533af348ce28fdef2f76bd21e784d91809e6
     result: clean
@@ -16659,6 +16731,13 @@ documents:
   oepa/lima/edoc-3862689.pdf:
     sha256: 34d277e9b5a61fe69e257f96bc5a2be6bf509a2c78a7d7bb49bcdec1086d7518
     result: baseline
+  oepa/lima/edoc-3889227.pdf:
+    sha256: 49cae6b0b3207fe6e3e59194e8cd7f22fd9bd0eddd4e2a9f479593f1916c6d1d
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-3957823.pdf:
     sha256: 91449439752c5f821cd7ce687e6ae30c90025a6d93021fdaae70a7d28ec3b4aa
     result: baseline
@@ -16707,6 +16786,29 @@ documents:
   oepa/lima/edoc-412983.pdf:
     sha256: 4e8425d55c3ed888d2376a03a2edcc2710a8f3625790d826182b7e949abd1b53
     result: baseline
+  oepa/lima/edoc-4173552.pdf:
+    sha256: b9e9eba04b11886993d95b752d81f3a1ba57ad7fa018ef97c32080262b36f9e9
+    result: clean
+    method: pdf-text
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+  oepa/lima/edoc-4173553.pdf:
+    sha256: fa67f2f2167cc0ce414b6cb75be974abe48fb571832baba591bdfd6873a84fd8
+    result: unreadable
+    method: pdf-text+ocr
+    pages: 3
+    screened_at: '2026-12-29'
+    tool_version: '2'
+    unread_pages:
+    - 3
+  oepa/lima/edoc-4184003.pdf:
+    sha256: b769d78284b5c07dd8cf67ce5ea1d6120b022839bced3c1a5319a097e2d83bd8
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2026-12-29'
+    tool_version: '2'
   oepa/lima/edoc-4192699.pdf:
     sha256: cffc11900a525344e586e8171d7ba77436dc988dd526580977c9aed092727487
     result: baseline

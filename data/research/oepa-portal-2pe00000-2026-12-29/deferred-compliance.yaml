@@ -1,7 +1,8 @@
-scope: 2PE00000 reports with the two specified portal descriptions. Compared by SHA-256
-  against data/documents/*/vault.yaml. No exact file matches. These downloads are
-  comparison copies only, outside the nine newly vaulted sources. Portal dates are
-  not event dates.
+scope: >-
+  Fifteen 2PE00000 reports initially deferred in August. None matched the pre-ingestion
+  document vault byte for byte. Fourteen added to documents/oepa/lima. Docid 4183993
+  resolves to the existing City copy by text and page comparison. Dates are portal dates.
+extraction: data/extracted/oepa/lima/2PE00000.compliance-filings.yaml
 results:
 - docid: '4183993'
   doc_date: 7/9/2026

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T08:14:05.744410+00:00'
+reconciled_at: '2026-12-29T08:21:29.068019+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -4940,10 +4940,10 @@ entries:
     site_scope: site:lima
   oepa-lima-compliance:
     exists: true
-    sha256: a88c982c3a765ab10952e3dac4effdfec4c4bdadfc849ffac8e90c5b32b3c12f
-    size_bytes: 8017
+    sha256: 2adbbeea5ec5fa641f0159c5a5c25ca843fe55b7db9f417e203ae3b41185cda3
+    size_bytes: 20376
     lfs_materialized: true
-    file_count: 4
+    file_count: 5
     missing: []
     asof: null
     stale: false
