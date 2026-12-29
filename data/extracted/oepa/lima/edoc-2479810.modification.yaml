@@ -1,0 +1,177 @@
+# City of Lima WWTP — Ohio EPA permit modification from 2PE00000*OD to 2PE00000*PD
+site: lima
+producer: {model: gpt-6, run_on: '2026-12-29'}
+read_method: >-
+  Compared rendered permit pages with the revision letter, the OD outfall extraction
+  and Ohio EPA's January 2026 variance list. Pages are one-based. This comparison
+  covers selected monitoring and pretreatment provisions, not every permit condition.
+sources:
+  od:
+    file: data/documents/oepa/2PE00000.pdf
+    sha256: b140e19c5e26d40af055656d02832451621d2cabef1ef6d67fe9c5bd34183c88
+    pages: [2, 3, 4, 8, 20, 22, 37, 40]
+  letter:
+    file: data/documents/oepa/lima/edoc-2479808.pdf
+    sha256: 2435275b6ff34b45c127c21f0af156fc584cf38c96970a84a76e2d2ca4a6472d
+    pages: [1]
+  pd:
+    file: data/documents/oepa/lima/edoc-2479810.pdf
+    sha256: 98e47bbdf1ae394b7fcb3e0bafaf64fc303e184c43f70488a38057a826b868aa
+    pages: [1, 2, 3, 4, 7, 8, 20, 22, 26, 37, 40, 41]
+  variances:
+    file: data/documents/oepa/Jan_2026_List_of_Variances.pdf
+    sha256: 7407b98d5333e6d7a476bbd44cd4e6e4eb64ec25dd908078293e4e61aa1e7e7e
+    pages: [3]
+
+application_no: OH0026069
+previous_permit: 2PE00000*OD
+permit_no: 2PE00000*PD
+letter_date: '2023-07-28'
+proposed_action_date: '2023-07-28'
+proposed_effective_date: '2023-08-01'
+effective_date: '2023-08-01'
+expiration_date: '2028-06-30'
+date_evidence: >-
+  PD p. 1 labels action and effective dates proposed. The later Ohio EPA variance
+  list p. 3 gives the effective and expiration dates for Lima WWTP under PD.
+  The letter p. 1 identifies the prior permit and unchanged application number.
+
+final_outfall:
+  station: '2PE00000001'
+  section: Part I.A.1
+  baseline: data/extracted/oepa/2PE00000.effluent-limits.yaml
+  unchanged_rows: 34
+  comparison: >-
+    OD and PD pp. 2–4 match for limits, loadings, frequency, sample type, months
+    and station notes. CBOD (80082) moves from p. 3 to p. 4 in PD.
+  mercury:
+    monthly_effluent_limit_ng_l: 3.5  # PD p. 3, code 50092
+    modified_allowable_ambient_concentration_ng_l: 3.36  # Variances p. 3, Ottawa River
+  peak_flow:
+    section: Part II.AE
+    pages: [40, 41]
+    normal_capacity_mgd: 18.5
+    flow_code: '50050'
+    peak_code: '50047'
+    reporting: >-
+      During excessive or extended wet weather flow treatment, when daily flow
+      exceeds 18.5 MGD, report at least 18.5 MGD under 50050. Only excess flow
+      may use 50047. Exclude 50047 from mass loading calculations. Concentration
+      limits still apply. OD p. 40 contains the same rule.
+
+# The two changes specified by Ohio EPA in the letter, checked against both p. 8s.
+cso_revisions:
+  section: Part I.B.2
+  introductory_station_before: '2PE00000002'
+  introductory_station_after: '2PE00000007'
+  added_to_monitoring_list: '2PE00000034'
+  interpretation: >-
+    OD already captions the table 007. PD corrects the introductory text and
+    adds 034 to the station list and notes. Station 002 remains in Item 1.
+    The letter describes an omission, so this does not establish construction
+    of a new overflow.
+
+# PD pp. 7–8 define the groups. PD p. 26 supplies locations and streams as printed.
+cso_monitoring:
+  frequency: When Disch.
+  months: All
+  parameters:
+    '74062': {name: Overflow Occurrence, unit: No./Month, sample: Total}
+    '74063': {name: Overflow Volume, unit: Million Gallons, sample: 24hr Total}
+  groups:
+    - section: Part I.B.1
+      page: 7
+      codes: ['74062', '74063']
+      stations:
+        '2PE00000002': {location: Collett Street Control Structure, stream: Ottawa River}
+        '2PE00000003': {location: Heindel Street Control Structure, stream: Ottawa River}
+        '2PE00000004': {location: McDonel Street Control Structure, stream: Ottawa River}
+        '2PE00000005': {location: Central Avenue Control Structure, stream: Ottawa River}
+        '2PE00000006': {location: Lovers Lane Control Structure, stream: Ottawa River}
+    - section: Part I.B.2
+      page: 8
+      codes: ['74062']
+      stations:
+        '2PE00000007': {location: South Central Avenue, stream: Ottawa River}
+        '2PE00000008': {location: "Timerlake Sewer, west of Baxter Street", stream: Ottawa River}
+        '2PE00000009': {location: Oxford Avenue at Collett Street, stream: Ottawa River}
+        '2PE00000011': {location: Burch Avenue at O'Connor Avenue, stream: Pike Run}
+        '2PE00000012': {location: McDonel Street at O'Connor Avenue, stream: Pike Run}
+        '2PE00000013': {location: Metcalf Street at O'Connor Avenue, stream: Pike Run}
+        '2PE00000014': {location: Metcalf Street at Tremont Avenue, stream: Pike Run}
+        '2PE00000015': {location: Metcalf Street at Runyan Avenue, stream: Pike Run}
+        '2PE00000016': {location: Metcalf Street at Ashton Avenue, stream: Pike Run}
+        '2PE00000033': {location: Nixon Avenue at Kunneke Avenue, stream: Ottawa River}
+        '2PE00000034': {location: Judkins Avenue at Kunneke Avenue, stream: Ottawa River}
+        '2PE00000035': {location: Lakewood Avenue at Charles Street, stream: Ottawa River}
+        '2PE00000037': {location: North Shore Drive at Cole Street, stream: Ottawa River}
+        '2PE00000038': {location: West Street at O'Connor Avenue, stream: Pike Run}
+  station_notes:
+    discharge_condition: Wet weather when flow exceeds sewer capacity, subject to permit conditions.
+    dmr: >-
+      Submit a monthly DMR for each station. If monitored with no discharge,
+      check No Discharge. If unmonitored, leave data blank and enter Monitoring
+      not required in Remarks. PIN the eDMR in either case.
+    occurrences: >-
+      Count intermittent discharges within a day once. Count discharge spanning
+      multiple days from one continuing precipitation event once. Enter the
+      monthly total on Day 1 of the DMR.
+    volume: Item 1 requires volume for each discharge day.
+    estimates: Estimates are allowed when a measuring device is unavailable.
+
+# Additional differences observed in the permits, beyond the letter's list.
+other_comparisons:
+  upstream_biomonitoring:
+    page: 20
+    station: '2PE00000801'
+    od_reference: Part II.AB
+    pd_reference: Part II.AC
+    sampling: Sample common parameters on the same day as outfall 001.
+  pretreatment_program:
+    page: 37
+    od_heading: Part II.AE
+    pd_heading: Part II.AD
+    note: Peak Flow Rate retains AE on p. 40 in both versions.
+  local_limits:
+    page: 22
+    section: Part I.C
+    event_code: '52599'
+    report: Effluent Limits For Pollutants
+    od_due: 24 months after the permit effective date
+    pd_due: '2025-07-01'
+    scope: >-
+      Submit technical justification for retaining or revising local industrial
+      user limits, with a program modification request for revisions. The schedule
+      alone does not establish submission or acceptance.
+
+# Each later approval cites the base permit. None of these letters revises the
+# final effluent table or assigns a new permit suffix. Dates are letter dates.
+later_operator_approvals:
+  - date: '2024-09-20'
+    file: data/documents/oepa/lima/edoc-3215065.pdf
+    sha256: c34d154083752ab04d61d85a89f6f4674ece6de24b135df1847fff6228741eab
+    page: 1
+    action: Temporary classification exemption under OAC 3745-7-02(E)
+    until: '2026-07-31'
+    conditions: Maintain Class III certificates. The letter specifies up to 30 months over five years.
+  - date: '2024-09-26'
+    file: data/documents/oepa/lima/edoc-3223944.pdf
+    sha256: 59c6f982e7df7cf95401a7514d252e12cb7d0c63407a6a3b597b14606019fe76
+    page: 1
+    action: Conditional approval of operating plan and reduced operator-of-record presence
+    minimum_hours_per_week: 20
+    days_per_week: 5
+    conditions: >-
+      Physical presence of a Class IV operator or Class III under approved 2E exemption.
+      Changed circumstances trigger return to standard minimum staffing.
+  - date: '2026-08-04'
+    file: data/documents/oepa/lima/edoc-4215450.pdf
+    sha256: 50e3f454abaf88f5398af62c0d7a952e3888f5927957225f561e4e205a032236
+    page: 1
+    action: Temporary classification exemption under OAC 3745-7-04(C)(3)(c)
+    until: '2027-01-31'
+    facility_staffing_hours_per_week: 40
+    days_per_week: 5
+    conditions: >-
+      Maintain a Class III certified operator at the Class IV facility. The letter
+      describes facility staffing hours and does not expressly rescind the 2024 plan.

@@ -115,6 +115,9 @@ storage:
 - relpath: extracted/oepa/lima/edoc-2479808.epa.yaml
   media_type: application/x-yaml
   lfs: false
+- relpath: extracted/oepa/lima/edoc-2479810.modification.yaml
+  media_type: application/x-yaml
+  lfs: false
 - relpath: extracted/oepa/lima/edoc-2479810.npdes.yaml
   media_type: application/x-yaml
   lfs: false
@@ -355,9 +358,9 @@ notes: "The enforcement half of the Lima WWTP record, kept separate from the per
   \  issued 2012-12-12, effective 2013-01-01  (edoc-3187291, 106pp)\n  2PE00000*ND  issued 2018-07-31,\
   \ effective 2018-08-01  (edoc-2710532, 94pp; draft PN edoc-2710555)\n  2PE00000*OD  action  2023-06-02,\
   \ effective 2023-07-01  (fact sheet edoc-2363111; the permit\n               itself is `oepa/2PE00000.npdes.yaml`,\
-  \ already extracted from the DAM copy)\n  2PE00000*PD  proposed 2023-07-28                       (edoc-2479810)\n\
+  \ already extracted from the DAM copy)\n  2PE00000*PD  proposed 2023-07-28, effective 2023-08-01 (edoc-2479810.modification.yaml, Ohio EPA variance list p. 3)\n\
   \nplus seven permit ACTIONS (modification approvals, \"no permit required\" determinations, the 2026-08-04\n\
-  modification) and the 2022 renewal application behind *OD.\n\n⚠️ THE 2022 APPLICATION CONTRADICTS THE\
+  temporary operator classification exemption) and the 2022 renewal application behind *OD.\n\n⚠️ THE 2022 APPLICATION CONTRADICTS THE\
   \ CONSENT DECREE ON THE DESIGN STORM. `edoc-1840393` (EPA Form\n3510-1, Application ID 256207483, Section\
   \ II.G.1) tells Ohio EPA that all SEVEN SSO basin projects are\n\"sized to convey 25 year, 6 hour storm\"\
   . The decree's Appendix A Table A.1 sizes only three that way\nand sizes Lost Creek, COLE ST., Findlay\

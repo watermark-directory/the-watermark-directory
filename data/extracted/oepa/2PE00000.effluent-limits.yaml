@@ -8,6 +8,7 @@ outfall: '2PE00000001'
 scope: >-
   Table as issued. Omitted limit fields represent printed dashes. Part II conditions
   and subsequent modifications are outside this transcription. Page numbers are one-based.
+modification_record: data/extracted/oepa/lima/edoc-2479810.modification.yaml
 notes_page: 4
 loading_design_flow_mgd: 18.5
 part_ii_items:
