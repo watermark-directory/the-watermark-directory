@@ -8,9 +8,9 @@ Snapshot reconciled: **2026-12-29T09:19:43.951182+00:00**. Regenerate with `wate
 
 ## Headline
 
-- **395** catalogued datasets — **338** reviewed.
-- **388** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **272** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **399** catalogued datasets — **340** reviewed.
+- **392** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **276** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -26,7 +26,7 @@ Snapshot reconciled: **2026-12-29T09:19:43.951182+00:00**. Regenerate with `wate
 | extracted | athens | 1 | 1 | 0 | 0 |
 | extracted | bowling-green | 2 | 2 | 0 | 0 |
 | extracted | canton | 1 | 1 | 0 | 0 |
-| extracted | chillicothe | 1 | 1 | 0 | 0 |
+| extracted | chillicothe | 2 | 2 | 0 | 0 |
 | extracted | cleveland | 1 | 1 | 0 | 0 |
 | extracted | commissioners | 3 | 3 | 0 | 0 |
 | extracted | coshocton | 1 | 1 | 0 | 0 |
@@ -51,14 +51,14 @@ Snapshot reconciled: **2026-12-29T09:19:43.951182+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 41 | 41 | 0 | 0 |
+| extracted | oepa | 42 | 42 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
 | extracted | piketon | 1 | 1 | 0 | 0 |
 | extracted | plans | 1 | 1 | 0 | 0 |
 | extracted | portsmouth | 2 | 2 | 0 | 0 |
-| extracted | recorder | 2 | 2 | 0 | 0 |
+| extracted | recorder | 3 | 3 | 0 | 0 |
 | extracted | regulatory | 2 | 2 | 0 | 0 |
 | extracted | sandusky | 3 | 3 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
@@ -85,7 +85,7 @@ Snapshot reconciled: **2026-12-29T09:19:43.951182+00:00**. Regenerate with `wate
 | reference | bowling-green | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
 | reference | datacenter-industry | 1 | 1 | 0 | 0 |
-| reference | echo | 16 | 16 | 0 | 0 |
+| reference | echo | 17 | 17 | 0 | 0 |
 | reference | economics | 2 | 2 | 0 | 0 |
 | reference | eia | 4 | 4 | 0 | 0 |
 | reference | federal | 1 | 1 | 0 | 0 |
@@ -132,7 +132,7 @@ Snapshot reconciled: **2026-12-29T09:19:43.951182+00:00**. Regenerate with `wate
 | bowling-green | 83 | 63 | 20 |
 | bryan | 80 | 54 | 26 |
 | canton | 79 | 54 | 25 |
-| chillicothe | 77 | 47 | 30 |
+| chillicothe | 79 | 49 | 30 |
 | cleveland | 79 | 53 | 26 |
 | columbus | 78 | 53 | 25 |
 | coshocton | 80 | 55 | 25 |
@@ -150,7 +150,7 @@ Snapshot reconciled: **2026-12-29T09:19:43.951182+00:00**. Regenerate with `wate
 | new-albany | 78 | 53 | 25 |
 | ottawa | 82 | 60 | 22 |
 | piketon | 81 | 56 | 25 |
-| portsmouth | 85 | 73 | 12 |
+| portsmouth | 87 | 75 | 12 |
 | sandusky | 84 | 64 | 20 |
 | shalersville | 79 | 54 | 25 |
 | sidney | 87 | 69 | 18 |

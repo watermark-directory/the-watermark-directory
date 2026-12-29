@@ -42,5 +42,7 @@ notes: 'Inventory of selected ICIS permit records (latest version, status EFF/AD
   states=KY,OH,WV) above the Scioto confluence, so most rows hold Kentucky permits. Opened 2026-12-18
   for the portsmouth point (#2256), located by a USGS WBD point query at the Dazzler footprint. No
   gage is registered for the unit and the Greenup Dam Ohio River entry stays scoped to ohio-brush-creek,
-  so every row reports no_7q10 or no_receiving_water: UNSCREENABLE, NEVER UNAFFECTED. Headline counts
+  so a row screens only on a low flow bound to its own permit in reference/hydrology/low-flow-7q10.yaml
+  (#2369); every other row reports no_7q10 or no_receiving_water: UNSCREENABLE, NEVER UNAFFECTED.
+  Headline counts
   for a given pull are dated in data/reference/echo/README.md rather than restated here.'

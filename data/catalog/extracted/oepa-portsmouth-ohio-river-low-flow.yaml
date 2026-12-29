@@ -1,0 +1,38 @@
+id: oepa-portsmouth-ohio-river-low-flow
+title: Ohio EPA fact sheets stating the Ohio River's design low flow above Greenup Dam (Portsmouth)
+scope: extracted
+status: reviewed
+producer:
+  kind: extracted
+  source: Ohio EPA NPDES fact sheets for permits 0PD00007*PD (City of Ironton WWTP), 0IB00032*HD (Hanging
+    Rock Power Company LLC) and 0IF00004*ID (Americas Styrenics LLC, Hanging Rock); retrieved from the
+    Ohio EPA DAM permit slot 2026-12-29
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:portsmouth
+storage:
+- relpath: extracted/oepa/portsmouth/0PD00007.fs.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/0IB00032.fs.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/oepa/portsmouth/0IF00004.fs.npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- npdes
+- low-flow
+- ohio-river
+- portsmouth
+- lawrence-county
+notes: >-
+  Three fact sheets, one shared fact: Ohio EPA uses an ORSANCO 7Q10 of 10,000 cfs for the Ohio River
+  between the Big Sandy River and Greenup Dam. The Hanging Rock Power sheet names the reach. They are
+  the cited basis for the upstream permit bindings in reference/hydrology/low-flow-7q10.yaml (#2369).
+  ORSANCO's own 2019 standards were not read. Only the flow, position and permit-identity facts were
+  extracted, plus Ironton's overflow and consent-order facts.

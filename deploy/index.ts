@@ -50,6 +50,17 @@ import * as yaml from "js-yaml";
 //     `siteDomain` + `route53ZoneId` are set) and Cognito (when `authEnabled`).
 
 const config = new pulumi.Config();
+const preservePagesConfig = config.getBoolean("preservePagesConfig") ?? false;
+
+// ignoreChanges reuses checkpoint inputs, which can contain obsolete credentials.
+// Refuse provider writes even if an unrelated property causes an update.
+function credentialGuard(resource: string): pulumi.CustomResourceOptions | undefined {
+    if (!preservePagesConfig) return undefined;
+    const block = new pulumi.ResourceHook("preserve-" + resource, () => {
+        throw new Error("preservePagesConfig blocks writes to " + resource + ". See deploy/SECRETS.md.");
+    }, { onDryRun: true });
+    return { protect: true, hooks: { beforeCreate: [block], beforeUpdate: [block] } };
+}
 
 // ---------------------------------------------------------------------------
 // features.yaml — committed feature kill switches applied by `pulumi up`
@@ -109,11 +120,11 @@ const features = validateFeatures(
 // An empty string is a truthy Output, so the feature guards below would pass it through to
 // Pages; minLength makes `pulumi up` refuse an empty value outright.
 const NON_EMPTY = { minLength: 1 };
-const anthropicApiKey = config.getSecret("anthropicApiKey", NON_EMPTY);
-const honeycombApiKey = config.getSecret("honeycombApiKey");
-const tipsAppId = config.getSecret("tipsAppId", NON_EMPTY);
-const tipsAppPrivateKey = config.getSecret("tipsAppPrivateKey", NON_EMPTY);
-const earlyAccessSecret = config.getSecret("earlyAccessSecret");
+const anthropicApiKey = preservePagesConfig ? undefined : config.getSecret("anthropicApiKey", NON_EMPTY);
+const honeycombApiKey = preservePagesConfig ? undefined : config.getSecret("honeycombApiKey");
+const tipsAppId = preservePagesConfig ? undefined : config.getSecret("tipsAppId", NON_EMPTY);
+const tipsAppPrivateKey = preservePagesConfig ? undefined : config.getSecret("tipsAppPrivateKey", NON_EMPTY);
+const earlyAccessSecret = preservePagesConfig ? undefined : config.getSecret("earlyAccessSecret");
 const notifyGithubUsers = config.get("notifyGithubUsers") ?? "";
 
 // The Lakebase (Databricks managed Postgres) connection string backing user-authored
@@ -173,7 +184,7 @@ const turnstile = new cloudflare.TurnstileWidget("submissions-turnstile", {
     name: "watermark-submissions",
     domains: turnstileDomains,
     mode: "managed",
-});
+}, credentialGuard("turnstile"));
 
 // Docs
 const documentsBucket = new cloudflare.R2Bucket("documents", {
@@ -699,7 +710,6 @@ void notifyDigestPermission;
 // The live Pages secret values are write-only. During database provisioning
 // preserve the entire environment map, including keys absent from stack state.
 // Use explicit D1 targets as well so no Pages API write occurs.
-const preservePagesConfig = config.getBoolean("preservePagesConfig") ?? false;
 if (!preservePagesConfig && features.ask && !anthropicApiKey) {
     throw new Error(
         "features.yaml: ask=true but watermark-deploy:anthropicApiKey is not set in Pulumi config. " +
@@ -789,7 +799,7 @@ new cloudflare.PagesProject("site-project", {
     accountId,
     name: pagesProject,
     productionBranch: "main",
-    deploymentConfigs: {
+    deploymentConfigs: preservePagesConfig ? undefined : {
         production: {
             failOpen: true,
             envVars: pageEnvVars,
@@ -799,7 +809,10 @@ new cloudflare.PagesProject("site-project", {
             envVars: repository ? routing : undefined,
         }
     },
-}, preservePagesConfig ? { ignoreChanges: ["deploymentConfigs"] } : {});
+}, preservePagesConfig ? {
+    ...credentialGuard("pages-project"),
+    ignoreChanges: ["deploymentConfigs"],
+} : {});
 
 // ---------------------------------------------------------------------------
 // Outputs — wire these into the rest of the seam (see README + docs/)

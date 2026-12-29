@@ -218,6 +218,11 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   #   · edoc-4238884.pdf (Form 2F Part VII, 205 pp.) is in `withhold:` below too. The `pii-screen`
   #     ledger leaves 120 of its pages unread, and that gap needs a person's decision.
   # ⚠️ NO `review:` LINE: this was an agent's screen. Add one, or a `withhold:`, on review.
+  # ⚠️ AMENDED 2026-12-29 (#2369) — `oepa/portsmouth/` added **3 documents (3.6 MB)**, Ohio EPA fact
+  # sheets for Ironton WWTP, Hanging Rock Power and Americas Styrenics (0PD00007.fs.pdf,
+  # 0IB00032.fs.pdf, 0IF00004.fs.pdf). All 114 pages screened by text search, and as thumbnails for
+  # layout: agency staff contacts and facility addresses only. Ohio EPA serves these files itself.
+  # The operator approved all 3 for publication on 2026-12-29.
   # review: { by: goedelsoup, date: 2026-07-10, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-17, result: publish, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-08-22, result: publish, basis: public-epa-agency-records }
@@ -225,6 +230,7 @@ collections:      # whole data/documents/<slug> trees, e.g.  - aedg
   # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/water, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-12-25, result: publish, scope: oepa/sandusky/vap, basis: public-epa-agency-records }
   # review: { by: goedelsoup, date: 2026-12-28, result: publish, scope: oepa/portsmouth AEP Althea and Sweetgum files (13), basis: public-epa-agency-records }
+  # review: { by: goedelsoup, date: 2026-12-29, result: publish, scope: oepa/portsmouth Ohio River fact sheets (3), basis: public-epa-agency-records }
   - oepa
   # The whole Findlay collection — 171 files (#1265): the Hancock County Commissioners' and
   # Allen Township trustees' meeting minutes, the township zoning book + map, the WARN

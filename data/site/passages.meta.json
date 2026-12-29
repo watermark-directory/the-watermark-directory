@@ -586,6 +586,9 @@
     "oepa/ottawa/edoc-4208516.pdf",
     "oepa/ottawa/edoc-4255174.pdf",
     "oepa/piketon/0PB00031.pdf",
+    "oepa/portsmouth/0IB00032.fs.pdf",
+    "oepa/portsmouth/0IF00004.fs.pdf",
+    "oepa/portsmouth/0PD00007.fs.pdf",
     "oepa/portsmouth/0PD00013.pdf",
     "oepa/portsmouth/air/edoc-4087151.pdf",
     "oepa/portsmouth/air/edoc-4087153.pdf",
@@ -969,6 +972,6 @@
     "west-union/recorder-redacted/2026-2657.redacted.pdf",
     "west-union/recorder-redacted/2026-4269.redacted.pdf"
   ],
-  "documents_with_passages": 801,
-  "passage_count": 22453
+  "documents_with_passages": 804,
+  "passage_count": 22567
 }

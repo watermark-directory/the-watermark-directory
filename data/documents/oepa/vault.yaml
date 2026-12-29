@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-29T08:42:53+00:00'
+  generated_at: '2026-12-29T10:03:52+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 619
-    bytes: 3535641382
-    distinct_addresses: 611
+    artifacts: 622
+    bytes: 3539202572
+    distinct_addresses: 614
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -1825,6 +1825,21 @@ artifacts:
 - rel: documents/oepa/piketon/0PB00031.pdf
   sha256: 072560273969e9756c1103e23ad784be44fe04ed8071370d028ab9ad169b6682
   bytes: 437290
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/portsmouth/0IB00032.fs.pdf
+  sha256: 95a544463e9f8e8b80836e658bed1664d90437110567de8c0b7d4322eb149e74
+  bytes: 1353502
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/portsmouth/0IF00004.fs.pdf
+  sha256: 007900854a7f9c46e052c89c79ec7b9fb3e92f1df6990b2737e8154cd24b7734
+  bytes: 1138231
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/portsmouth/0PD00007.fs.pdf
+  sha256: 79bc421c8c74c0c031660e1c6f9b7bf2296414cf92d9c530f0d89a90c2cced99
+  bytes: 1069457
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/portsmouth/0PD00013.pdf

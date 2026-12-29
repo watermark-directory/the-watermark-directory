@@ -17,6 +17,14 @@ schematic shows a use it calls "Digital Infrastructure Manufacturing" going from
 from **13.7 MGD** to **27.5 MGD** `[verified]`. No megawatt figure, no air permit for new
 generation and no zoning application has been found on any public record `[open]`.
 
+**The land record shows a sale and a leaseback, not a tenant.** In August 2026 the owner deeded
+43.789 acres of the mill to a Delaware statutory trust with a Las Vegas address, took a 25-year
+lease of the same land back, and moved the mill's cogeneration plant onto its own 6.721-acre lot
+under a sister company `[verified]` (section 1). The mill is mortgaged to a Nevada lender on a
+loan that was raised to $23,000,000.00 in June 2026 "to fund continuing operating expenses", at
+16 percent, due 1 November 2026 `[verified]`. None of the eight later instruments read here names
+a data center, a tenant or a megawatt figure.
+
 ## Disambiguation guardrail — run first, always
 
 - **Chillicothe, Ross County, Ohio** is the scope (Census place 3914184). Chillicothe, Missouri and
@@ -25,11 +33,27 @@ generation and no zoning application has been found on any public record `[open]
 - **The owner's name appears in two forms in its own filings** `[verified]`: "US Paper Mill LLC"
   (the NPDES permit) and "US Paper Mill Company, LLC" (the Title V air permit, the company's
   letterhead). Whether these are one registered entity is `[open]` until the Secretary of State
-  record is pulled. This register writes "US Paper Mill" for both.
+  record is pulled. This register writes "US Paper Mill" for both. The deed into the owner names
+  the grantee "US Paper Mill LLC, a Delaware limited liability company" `[verified]` (Ross County
+  deed 202500006953, p. 1), so its home registry is Delaware's and any Ohio record would be a
+  foreign registration.
 - **"Aligned" and "Alignment Engine" are the names in the press, not in any filing.** The July 2
   release says "Aligned"; later reporting and the council minutes say "Alignment Engine". No
   instrument read here names the data-hall company at all, so its legal identity is `[open]`. Do
-  not equate it with any other company that uses the word "Aligned".
+  not equate it with any other company that uses the word "Aligned". The Ross County Recorder's
+  index held no party whose name begins "ALIGN" on 2026-12-29 `[verified]` (a dated negative; the
+  search and its control are in `data/documents/recorder/chillicothe/filename-map.yaml`).
+- **Three more sets of names are on the recorded instruments, and none is tied to the data-hall
+  company** `[verified]` as names. The buyer of Tract 1 is "Critical Infrastructure I, DST", a
+  Delaware statutory trust that signs through "Critical Infrastructure I ST, LLC", its signatory
+  trustee, and gives its address in care of "CAI Investments LLC" in Las Vegas (lease memorandum
+  202600005705, pp. 1 and 3); two instruments say the land passed first to "Critical
+  Infrastructure I Parent, LLC" (202600005706, p. 2; 202600005707, p. 2). The power-plant lot's
+  owner is "US Power and Cattle Company LLC", an Ohio company with the same owners as US Paper
+  Mill (202600005706, pp. 3 and 16). The lender is "US Paper Funds LLC", a Nevada company managed
+  by "Capella Mortgage Corp." (202600005707, pp. 1 and 4). No instrument read here names Aligned
+  or Alignment Engine, or says what any of these is to the data-hall company `[open]`. Do not
+  equate them with it, or with any other company of a similar name.
 - **The mill is in a different HUC-8 from the city centroid** `[verified]`. The centroid is in
   05060002 Lower Scioto (HUC-12 050600020503, Ross Lake-Scioto River). The mill's outfall 001 is in
   05060003 Paint (HUC-12 050600031003, Outlet Paint Creek). Both are the Scioto basin.
@@ -58,11 +82,162 @@ generation and no zoning application has been found on any public record `[open]
   idled". It reported an average load to the treatment plant of about 3,100 lb COD/day since
   January 2026, against action levels of 214,000 and 230,000 lb/day set for the working pulp mill.
   Ohio EPA accepted an end to daily COD testing on 2026-03-16 (docid 4045385).
-- **Acreage is stated two ways in the press** `[reference]`: 462 acres (Scioto Post, 2026-08-09)
-  and 490 acres (WSYX, 2026-09-08, quoting the data-hall company). The deed and the auditor's
-  parcel record settle it `[open]`.
-- **Purchase price, seller of record and deed:** `[open]`. The Ohio EPA file names P.H. Glatfelter
-  Company as the former permit holder. The press names Pixelle Specialty Solutions as the seller.
+- **The deed** `[verified]`: Pixelle Specialty Solutions LLC, a Delaware limited liability
+  company, conveyed the mill to US Paper Mill LLC, a Delaware limited liability company with a tax
+  mailing address at 2001 N. Division Street, Harvard, Illinois, by limited warranty deed signed
+  2025-10-01 and recorded 2025-10-17 (Ross County instrument 202500006953, OR Vol. 586,
+  pp. 4940-4979; pp. 1-2). The seller of record is Pixelle. P.H. Glatfelter Company, the former
+  permit holder in the Ohio EPA file, appears in the deed only as the earlier owner the legal
+  descriptions trace to.
+- **What the deed conveys** `[verified]`: Parcels 4 through 27 of its Exhibit A, in the City of
+  Chillicothe and Scioto Township, listed in Exhibit B as 31 county parcel numbers (pp. 3-25).
+  Exhibit A opens "Parcels 1 through 3 are intentionally omitted" (p. 3); what those were is
+  `[open]`. The descriptions name Paint Creek, Honey Creek, the Scioto River and the abandoned
+  Ohio Canal. One is addressed "Mead Plant" and "Chip Yard" (p. 9).
+- **What the deed is subject to** `[verified]`: 143 exceptions to title in Exhibit C
+  (pp. 26-40). Nearly all are easements identified only by title, date and volume and page, with
+  no party named. Ten except the riparian rights of others in Paint Creek and the Scioto River,
+  including flow "free of pollution from" the property. **None is an environmental covenant, a
+  use restriction, a groundwater or well restriction, a lease or an option**, and none names a
+  landfill or a lagoon. That is what this deed excepts. It is not a search for a covenant
+  recorded under another name.
+- **Price:** the deed states none; it recites "valuable consideration paid" (p. 1) `[verified]`.
+  The County Auditor's stamp on the deed prints a conveyance fee of $31,200.00 and a transfer
+  fee of $15.50 `[verified]` (p. 1). The Auditor's parcel pages show the sale as $7,800,000
+  for 31 parcels, seller Pixelle Specialty Solutions LLC `[reference]` (read 2026-12-29, not
+  held). The fee is 0.4 percent of that figure and the transfer fee is 31 times $0.50
+  `[inference]`.
+- **Acreage is stated several ways, and none is settled** `[open]`. The press gives 462 acres
+  (Scioto Post, 2026-08-09) and 490 acres (WSYX, 2026-09-08, quoting the data-hall company)
+  `[reference]`. Eighteen of the deed's 24 descriptions state an area and those add to **501.744
+  acres**; six lots on South Paint Street state none `[inference]` (arithmetic on the deed's
+  figures, pp. 4-23). The Auditor's 31 parcels add to **492.498 acres** `[reference]`. The deed's
+  own Exhibit C says its acreages are informational (item 5, p. 26). The lender's 2026 instruments
+  say the mill property "originally" consisted of "approximately 368 acres" `[verified]`
+  (202600005706, p. 2; 202600005707, p. 2), and the easement agreement describes a Remainder
+  Parcel of 184.357 acres in seven parcel numbers `[verified]` (202600005708, pp. 26 and 29).
+  That area and those seven numbers are Parcel 6 of the 2025 deed's Exhibit A (pp. 5-8), though
+  five of the seven are not among the 31 numbers in the deed's Exhibit B `[verified]`. The land
+  description attached to the 2026 loan modification adds to 415.323 acres `[inference]`
+  (arithmetic on its 17 stated areas; 202600005158, pp. 8-28). No instrument reconciles these.
+- **The mill was split into three in 2026** `[verified]`. The lender's instruments recite that
+  the mill property was divided "pursuant to a lot line adjustment" into Tract 1, Tract 2 and a
+  Remainder Parcel (202600005706, p. 2; 202600005707, p. 2). All six instruments below carry one
+  title-company file number, NCS-1286263-STLO. They were signed between March and July 2026 and
+  recorded on 3 and 13 August.
+- **Tract 1 went to a Delaware trust** `[verified]`. By limited warranty deed dated 18 March
+  2026 (the day and month are handwritten) and recorded 2026-08-03, US Paper Mill LLC conveyed
+  43.698 acres and a further 0.091 acres, cut from parcel 305543001000 as new parcel
+  30-55-43-002.000, to **Critical Infrastructure I, DST**, "a Delaware statutory trust" with a
+  tax mailing address at 9325 W. Sahara Avenue, Las Vegas (instrument 202600005413, OR Vol. 593,
+  pp. 3285-3291; pp. 1-2 and 4-6). The tract lies south of East Eighth Street between South Paint
+  Street and South Bridge Street (pp. 4-5). The lender calls it the tract "on which the principal
+  industrial manufacturing facility is located" (202600005707, p. 2). The deed names no use, and
+  its exhibit of permitted exceptions is a blank page (p. 7).
+- **Price of Tract 1:** the deed states none `[verified]`. The County Auditor's stamp on it
+  records conveyance no. 757 and a fee of $306,100.00, both handwritten `[verified]` (p. 1). The
+  Auditor's parcel page shows the sale at $76,525,000 `[reference]` (read 2026-12-29, not held);
+  the fee is 0.4 percent of that figure `[inference]`. The same pages show $7,800,000 for all 31
+  parcels in October 2025.
+- **The route of that sale is recited two ways** `[verified]`. The lender's instruments say
+  Tract 1 is conveyed "to Critical Infrastructure I Parent, LLC (and subsequently to Critical
+  Infrastructure I, DST)" under a "Real Estate Purchase and Contribution Agreement"
+  (202600005706, p. 2; 202600005707, p. 2). The recorded deed runs from US Paper Mill LLC straight
+  to the trust. The agreement is not of record and its terms are `[open]`.
+- **The trust leased Tract 1 back to US Paper Mill** `[verified]`. A memorandum of lease
+  recorded 2026-08-13 gives notice of a "Project Lease" dated as of 14 July 2026 from the trust
+  to US Paper Mill LLC over the same 43.698 and 0.091 acres, for 25 years with two ten-year
+  options to extend, with "a Right of Recapture in favor of USPM Owner" (instrument 202600005705,
+  OR Vol. 593, pp. 5106-5112; p. 1). The memorandum states no rent and no permitted use, and the
+  lease itself is not recorded `[open]`.
+- **Tract 2, the power-plant lot, went to a sister company** `[verified]`. By quit-claim deed
+  recorded the same minute as the deed of Tract 1, US Paper Mill LLC conveyed 6.721 acres, cut
+  from parcel 305543001000 as new parcel 305543003.000, to **US Power and Cattle Company LLC**,
+  "an Ohio limited liability company" whose tax mailing address is the mill's own (instrument
+  202600005414, OR Vol. 593, pp. 3292-3296; p. 1). The surveyor's description is headed
+  "Proposed Power Plant Lot" (p. 4). The Auditor marked the transfer exempt (p. 1). The two
+  companies certify that their ownership is identical: WPP General Service Company LLC 46
+  percent, 100 E 8th LLC 46 percent, and five individuals 8 percent between them (202600005706,
+  p. 16). The lender's instruments call Tract 2 "approximately four (4) acres on which the
+  cogeneration power plant is located"; the description attached to them is the 6.721 acres
+  (202600005706, pp. 2 and 18).
+- **The first mortgage** `[verified]`. By a mortgage made as of 7 October 2025, six days after
+  Pixelle signed the deed, US Paper Mill LLC mortgaged the mill to US Paper Funds LLC of Las
+  Vegas (instrument 202500007050, recorded 2025-10-21, OR Vol. 586, pp. 5550-5595; pp. 1-2 and
+  23-24). It secures a note of $12,000,000.00 that "matures on November 1, 2026" (p. 7). It
+  describes the same Parcels 4 to 27 as the deed, with the same stated areas (pp. 26-46). It
+  states no interest rate and names no guarantor; the note, the loan agreement, the guaranties
+  and an environmental indemnity agreement it refers to are not of record (pp. 5 and 7). The
+  borrower may not change the use of the property "from the current use", or seek a change of
+  zoning, without the lender's written consent (pp. 8-9). The current use is not described. The
+  mortgage calls the lender "a Nevada series limited liability company" (p. 2); the 2026
+  instruments call it "a Nevada limited liability company" managed by Capella Mortgage Corp.
+- **The loan was raised in 2026 to cover running costs** `[verified]`. By a modification made
+  as of 15 June 2026 and recorded 2026-07-24 (instrument 202600005158, OR Vol. 593, pp.
+  1729-1756), the loan became $23,000,000.00. The agreement says the borrower asked for the
+  increase on 15 May 2026 "to formalize the additional advances and to fund continuing operating
+  expenses, interest due on outstanding mortgage debt, payroll, insurance, and other expenses"
+  (p. 1). It says "the interest rate remains the same at Sixteen Percent (16%)", payable monthly
+  as interest only, with interest guaranteed on the full $23,000,000.00 from 1 July 2026, and
+  "the maturity (balloon) date remains November 1, 2026" (p. 2). The written consent of WPP
+  General Service Company LLC and 100 E 8th LLC was a condition (p. 2). The agreement states no
+  other purpose for the money, names no guarantor and describes no project.
+- **What happened when the loan fell due is not of record** `[open]`. The Recorder's index,
+  certified through 2026-12-22 and searched under US Paper Mill's name on 2026-12-29, showed no
+  satisfaction, extension or further modification of this mortgage `[reference]`. Its one later
+  row that refers to a mortgage is an affidavit recorded by Columbia Gas of Ohio on 2026-11-19,
+  not read. A lender can extend a loan without recording anything, so the index does not settle
+  it.
+- **Release and assumption** `[verified]`. The lender released Tract 1 so it could be sold, took
+  an assignment of proceeds of that sale as further security, and kept its first lien on Tract 2
+  and the remainder (202600005707, pp. 2-3). US Power and Cattle Company LLC assumed the loan as
+  co-obligor, and the guarantors reaffirmed: one individual, CAI Investments LLC, Life Pillars,
+  LLC and Four Pillars Legacy Trust, with a "MUFON TRUST" that is named and does not sign
+  (202600005706, pp. 2, 4-5 and 12-15).
+- **The 86 acres east of South Bridge Street** `[verified]`. The 2025 deed and the mortgage both
+  describe a "Parcel 8" of 86.421 acres, addressed "Mead Plant fronting on the E Side of S Bridge
+  St." and "Chip Yard fronting on E Side of S Bridge St." (deed 202500006953, pp. 9-11; mortgage
+  202500007050, pp. 32-34). The land description attached to the 2026 modification runs from
+  Parcel 7 straight to Parcel 9 and leaves Parcel 8 out (202600005158, p. 15). The modification
+  does not say the land securing the loan changed, and the page it heads "Exhibit A" is an
+  unfilled placeholder (p. 7). No release of Parcel 8 was among the index rows found, and the
+  Auditor still showed the first of its parcel numbers (305608001000, 48.83 acres on the Auditor's
+  page) in US Paper Mill's name on 2026-12-29 `[reference]`. Why Parcel 8 is missing from that description is `[open]`.
+  The press placed the data hall east of South Bridge Street `[reference]` (section 3); that
+  Parcel 8 is that ground is `[inference]` from the address lines alone.
+- **The same names are on both sides of the sale** `[verified]`. CAI Investments LLC is the
+  care-of address of the trust that bought Tract 1 (202600005705, p. 1) and a guarantor of the
+  seller's mortgage loan (202600005706, pp. 2 and 15). The manager who signs for the trust's
+  signatory trustee (202600005705, p. 3) is the individual guarantor of that loan (202600005706,
+  pp. 12 and 14). What the relation between buyer and seller is, no instrument says `[open]`.
+- **The cogeneration plant and its easements** `[verified]`. A Reciprocal Easement and
+  Operating Agreement between US Power and Cattle Company LLC and US Paper Mill LLC, dated as of
+  23 July 2026 and acknowledged 30 March 2026, was recorded 2026-08-13 (instrument 202600005708,
+  OR Vol. 593, pp. 5139-5167; pp. 1 and 20-21). It says the Power Parcel "comprises a
+  cogeneration electrical power plant" that is "capable of producing power from steam and other
+  means" (p. 1). Each owner grants the other perpetual easements over the mill's existing power,
+  water, sewer, gas, steam and data lines and its roads, in their existing locations (pp. 3-4).
+  The plant's owner operates it and bills the sites by consumption, at no more than the utility's
+  prevailing commercial rate, and "may sell" excess electricity "to the area electric utility via
+  net metering" (pp. 6 and 10-11). The recitals say the parties "desire to redevelop" both
+  parcels and that the mill's owner "may sell other portions of the Remainder Parcel to other
+  parties" (p. 2). The Remainder Parcel is described subject to "the existing Riparian Rights of
+  Paint Creek and Honey Creek" (p. 29).
+- **What these instruments do and do not show.** They show a sale of the mill's main tract to a
+  trust, a 25-year lease of it back to the seller, and the power plant set on its own lot under
+  common ownership with easements to serve the rest. As a read of all 74 pages, none contains
+  the words data center, digital infrastructure or computing, names a tenant, a megawatt figure,
+  a fuel for the plant or a new generating unit, or names Aligned or Alignment Engine `[verified]`.
+  The same holds for the 74 pages of the mortgage and its modification `[verified]`. Whether
+  Tract 1 is the announced data-hall site is `[open]`: the press placed the data hall in the
+  "Chilpaco" part east of South Bridge Street `[reference]` (section 3), and Tract 1 lies west of
+  South Bridge Street by its own description `[verified]`. The release that announced the
+  project is dated 2026-07-02, after the deed was signed and a month before it was recorded.
+- **Other rows on the Recorder's index** `[reference]` (searched 2026-12-29, not held): two more
+  open-end mortgages by US Paper Mill LLC, to I B I Volcano Investments LLC (2025-11-21) and to
+  Capella Funds LLC (2025-12-15, shown satisfied 2026-05-29); three mechanics' liens in 2026; and
+  affidavits recorded by Columbia Gas of Ohio (2026-08-20 and 2026-11-19) and by 100 E 8th LLC
+  (2026-11-04).
 
 ## 2 — What the owner filed with Ohio EPA
 
@@ -192,6 +367,10 @@ All `[reference]`: press reports of company statements. None is in a filing.
   2026-09-24); whether it did is `[open]`.
 - **Location within the mill** `[reference]`: the "Chilpaco" part, east of South Bridge Street
   (Scioto Post, 2026-08-09 and 08-13). A parcel split was described to council as not yet filed.
+  Two new parcels were cut from the mill's main parcel by deeds recorded 2026-08-03 `[verified]`
+  (section 1). Tract 1 lies west of South Bridge Street by its description. The 2025 deed and
+  mortgage describe 86.421 acres on the east side of South Bridge Street as their Parcel 8
+  `[verified]` (section 1); none of the later instruments read here conveys or leases it.
 
 ## 4 — What the City has done
 
@@ -258,6 +437,12 @@ All `[reference]`: press reports of company statements. None is in a filing.
   insignificant with no size (pp. 25 and 27). It does not contain the words data center, digital,
   tenant or lease. Its two cooling towers are existing mill units of 1,641 and 6,100 gallons per
   minute (pp. 170 and 172).
+- **The mill has its own power plant, and it now sits on a separate lot** `[verified]`. The
+  2026 easement agreement describes "a cogeneration electrical power plant" on the 6.721-acre
+  Power Parcel, "capable of producing power from steam and other means, historically from the
+  raw materials from and for the benefit of the Property" (Ross County instrument 202600005708,
+  p. 1). It lets the plant's owner sell excess electricity to the area utility by net metering
+  (p. 10). It states no capacity and names no fuel, turbine or new unit.
 - **Whether "self-generated" power means the mill's existing boilers and turbines, or new units,**
   is not stated anywhere `[open]`. New combustion units would need a permit-to-install.
 - **Megawatts:** 85 MW "at capacity" is a spoken figure `[reference]`. No filing states a load
@@ -295,7 +480,19 @@ All `[reference]`: press reports of company statements. None is in a filing.
 - A zoning application, site plan or building permit for a data hall. The mayor was reported as
   saying none had been received as of September `[reference]`.
 - The legal entity behind "Aligned" / "Alignment Engine", and any lease, option or sale between it
-  and US Paper Mill.
+  and US Paper Mill. The Recorder's index has no party under a name beginning "ALIGN"
+  (2026-12-29), and none of the six August 2026 instruments names it. The recorded lease of
+  Tract 1 runs from the trust back to US Paper Mill, not to a data-hall company.
+- The Project Lease of 14 July 2026, the Real Estate Purchase and Contribution Agreement, the
+  assignment of proceeds, the guaranties, the note and loan agreement of 7 October 2025, the
+  amended note of June 2026 and the environmental indemnity agreement. The recorded instruments
+  name them; none is of record.
+- Any record of what became of the first mortgage after it fell due on 2026-11-01.
+- Any deed to or from Critical Infrastructure I Parent, LLC. The Recorder's index lists that
+  name only as a party to the assumption agreement.
+- An environmental covenant on the mill land. The 2025 deed excepts none, and the Recorder's
+  index rows under Pixelle's name (2018 to 2025) include none. A covenant indexed under another
+  party's name has not been searched for.
 - Any megawatt figure, interconnection request or fuel-supply agreement in a filing.
 - The text of Ord. 44-26.
 - The July 2 news release itself. The wire copy refused an automated request; it is quoted here
@@ -313,10 +510,21 @@ All `[reference]`: press reports of company statements. None is in a filing.
    public records. A request to the City's chief building official.
 4. **Ord. 44-26 and the Council record for 09-28 onward**, plus the Planning Commission's record on
    the draft standards.
-5. **Ross County Auditor and Recorder:** the deed into US Paper Mill, the parcels, and any split of
-   the Chilpaco tract.
-6. **Ohio Secretary of State:** US Paper Mill LLC, US Paper Mill Company, LLC, and the data-hall
-   company under each of its two names.
+5. **Ross County Recorder, the rest of the chain:** the two other 2025 mortgages (to I B I
+   Volcano Investments LLC and to Capella Funds LLC), the 2026 mechanics' liens, and the
+   affidavits recorded by Columbia Gas of Ohio and by 100 E 8th LLC. The 2025 deed, the first
+   mortgage and its modification, and the six August 2026 instruments are held. Search the index
+   again under US Paper Mill's name once it is certified past 2026-12-22, for a satisfaction,
+   extension or release of the first mortgage. The Ross County Clerk of Courts has not been
+   searched for any case naming US Paper Mill LLC. The plats of the two new lots are at the
+   County Engineer's map office, by a note on each description.
+6. **Secretaries of State:** in Ohio, US Paper Mill LLC, US Paper Mill Company, LLC, US Power and
+   Cattle Company LLC, WPP General Service Company LLC, 100 E 8th LLC, the data-hall company
+   under each of its two names, and any foreign registration of Critical Infrastructure I, DST.
+   The Ohio business search sits behind a human-verification check, so it is a by-hand session
+   (`docs/sos-runbook.md`); not yet run. By their instruments US Paper Mill LLC, the trust, its
+   signatory trustee and its Parent LLC are Delaware entities, and US Paper Funds LLC, Capella
+   Mortgage Corp. and CAI Investments LLC are Nevada ones, so those states hold the home filings.
 7. **ODNR water withdrawal registration** for the mill's wells and any surface intake, with the
    annual reported withdrawals.
 8. **Ohio EPA air:** any permit-to-install application at facility 0671010028 or under a new
@@ -358,6 +566,34 @@ and last 7 characters.
 
 Portal sweeps, 2026-12-28: Ross County × NPDES for `*PIXELLE*` (74 documents) and `*PAPER MILL*`
 (17); Ross County × air permit, all entities (387, complete).
+
+Ross County Recorder and Auditor, 2026-12-29:
+
+- Limited warranty deed, instrument 202500006953, recorded 2025-10-17 (40 pp.), downloaded from
+  the Recorder's public search (CountyFusion, guest login). Held as
+  `data/documents/recorder/chillicothe/202500006953.pdf` (sha256 `83ad55ce…dc009ad`) and read in
+  `data/extracted/recorder/chillicothe/202500006953.deed.yaml`. Page numbers above are the
+  Recorder's "Page N of 40". The day's index searches, with every row they returned, are in that
+  folder's `filename-map.yaml`.
+- Six instruments recorded 2026-08-03 and 2026-08-13, downloaded the same way and held in the same
+  folder under their instrument numbers. Each is read in `data/extracted/recorder/chillicothe/`.
+  Page numbers above are the Recorder's "Page N of" each instrument.
+  - Limited warranty deed 202600005413 (7 pp., sha256 `cf3aab53…b59df04`), `202600005413.deed.yaml`
+  - Quit-claim deed 202600005414 (5 pp., sha256 `c94dfef1…0a01ba9`), `202600005414.deed.yaml`
+  - Memorandum of lease 202600005705 (7 pp., sha256 `c5d63359…639db98`), `202600005705.lease.yaml`
+  - Tract 2 Transfer, Assumption, and Consent Agreement 202600005706 (18 pp., sha256
+    `3a3cab5e…5cfc43b`), `202600005706.mortgage-assumption.yaml`
+  - Partial release of mortgage 202600005707 (8 pp., sha256 `8c13f8eb…8f98964`),
+    `202600005707.mortgage-release.yaml`
+  - Reciprocal Easement and Operating Agreement 202600005708 (29 pp., sha256 `eef23b41…810d906`),
+    `202600005708.easement.yaml`
+- The first mortgage and its modification, downloaded the same way on the same day:
+  - Open-end mortgage 202500007050, recorded 2025-10-21 (46 pp., sha256 `a0d46420…625090a2`),
+    `202500007050.mortgage.yaml`
+  - Modification 202600005158, recorded 2026-07-24 (28 pp., sha256 `28a42d9f…2a40a2a`),
+    `202600005158.mortgage-modification.yaml`
+- Auditor's property search, <https://auditor.rosscountyohio.gov/Search>, read in a browser and
+  not held. The values are in `data/extracted/chillicothe/us-paper-mill.parcels.yaml`.
 
 City of Chillicothe:
 

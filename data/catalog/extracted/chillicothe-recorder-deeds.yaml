@@ -1,0 +1,86 @@
+id: chillicothe-recorder-deeds
+title: Chillicothe — Ross County Recorder instruments for the former paper mill (2025 deed, the first mortgage and its modification, and the six August 2026 instruments)
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Ross County Recorder, public index and document images (CountyFusion at
+    countyfusion9.kofiletech.us, guest login), pulled 2026-12-29. The Recorder serves each
+    instrument as one image-only PDF, shelved unaltered with its hash and the day's index
+    searches in data/documents/recorder/chillicothe/filename-map.yaml, and read from page
+    images at 110 to 120 DPI with no OCR. The three longer August 2026 instruments, the
+    mortgage and its modification were read by a delegated reader on the same model and their
+    key pages re-read.
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:chillicothe
+storage:
+- relpath: extracted/recorder/chillicothe/202500006953.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005413.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005414.deed.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005705.lease.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005706.mortgage-assumption.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005707.mortgage-release.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005708.easement.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202500007050.mortgage.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/recorder/chillicothe/202600005158.mortgage-modification.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: document
+tags:
+- chillicothe
+- ross-county
+- recorder
+- deeds
+- leases
+- easements
+- mortgages
+- parcels
+- data-center
+notes: >-
+  Issue #2557. Limited warranty deed 202500006953, signed 2025-10-01 and recorded 2025-10-17 (OR
+  Vol. 586, pp. 4940-4979, 40 pages): Pixelle Specialty Solutions LLC to US Paper Mill LLC, both
+  described as Delaware limited liability companies, the grantee with a tax mailing address in
+  Harvard, Illinois. [verified] as to the deed; the image is the Recorder's public download, not a
+  certified copy. Exhibit A describes Parcels 4-27 (Parcels 1-3 "intentionally omitted"), Exhibit
+  B lists 31 parcel numbers and Exhibit C lists 143 exceptions to title, none of them an
+  environmental covenant, a use restriction, a lease or an option. The deed states no price; its
+  Auditor stamp prints a conveyance fee of $31,200.00. It does not mention a data center. The
+  filename-map records the 2026-12-29 index searches, including the dated negative for a party
+  name beginning ALIGN. Six instruments recorded 2026-08-03 and 2026-08-13 (74 pages) are read
+  beside it, [verified] as to each instrument: limited warranty deed 202600005413 of 43.698 and
+  0.091 acres to Critical Infrastructure I, DST, a Delaware statutory trust (no price stated;
+  Auditor's fee stamp $306,100.00); quit-claim deed 202600005414 of the 6.721-acre "Proposed
+  Power Plant Lot" to US Power and Cattle Company LLC; memorandum of lease 202600005705 (the
+  trust leases the 43.789 acres back to US Paper Mill LLC for 25 years); Tract 2 Transfer,
+  Assumption, and Consent Agreement 202600005706 and partial release 202600005707 (US Paper
+  Funds LLC's first mortgage, $12,000,000.00 original principal and $23,000,000.00 maximum); and
+  Reciprocal Easement and Operating Agreement 202600005708 for the cogeneration plant. None
+  names a data center, a tenant or a megawatt figure. The first mortgage 202500007050 (46 pages,
+  made 2025-10-07, $12,000,000.00, maturing 2026-11-01) and its modification 202600005158 (28
+  pages, made as of 2026-06-15, raising the loan to $23,000,000.00 at 16 percent "to fund
+  continuing operating expenses") are read beside them, [verified] as to each instrument; the
+  description attached to the modification omits the 86.421-acre Parcel 8 that the deed and the
+  mortgage describe east of South Bridge Street. The lease, assumption, release, easement,
+  mortgage and modification readings leave grantors and grantees empty because they convey no
+  title. The recorder
+  collection is outside the cleared publication scope, so the PDFs are not published.
