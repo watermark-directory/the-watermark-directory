@@ -220,3 +220,22 @@ describe("check-routes guard 7 — shared site switcher", () => {
     );
   });
 });
+
+describe("one navigation tree for desktop and mobile (#2575)", () => {
+  const menu = (primary: string) =>
+    `<header class="topbar"><nav class="sections" id="bosc-sections"><div class="sheet-group primary">${primary}</div><div class="sheet-group"></div><div class="sheet-group"></div></nav></header>`;
+  const tab = '<a class="section-tab" href="/a">A</a>';
+  const duplicate = '<a class="sheet-link" href="/a">A</a>';
+  const error = "missing or duplicated section navigation";
+
+  it("accepts shared tabs and disabled markers with phone-only links", () => {
+    expect(
+      runGuard({ a: menu(tab), b: menu(`<span aria-disabled="true">A</span>${duplicate}`) }),
+    ).not.toContain(error);
+  });
+
+  it("rejects a separate sheet or a repeated flat list inside the shared tier", () => {
+    expect(runGuard({ a: `${menu(tab)}<nav class="nav-sheet">${duplicate}</nav>` })).toContain(error);
+    expect(runGuard({ a: menu(`${tab}${duplicate}`) })).toContain(error);
+  });
+});
