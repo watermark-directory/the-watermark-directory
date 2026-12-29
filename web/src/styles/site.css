@@ -502,6 +502,8 @@ a { color: var(--bosc-link); }
   padding: 0;
 }
 
+.switcher-menu.switcher-fallback { bottom: auto; padding: 12px 18px; }
+
 /* Head — the counts, the place filter, and what the two clocks mean. */
 .switcher-head { padding: 14px 18px 10px; border-bottom: 1px solid var(--bosc-rule); flex: 0 0 auto; }
 .switcher-head-row { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; }
@@ -617,7 +619,7 @@ a { color: var(--bosc-link); }
 /* The campus clock — the build on the ground. */
 .switcher-campus { display: inline-flex; align-items: center; gap: 6px; }
 .switcher-facility { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-nano); font-weight: 700; }
-.switcher-check { flex: 0 0 auto; width: 12px; align-self: center; color: var(--bosc-forest); font-weight: 800; font-size: var(--fs-sm); text-align: center; }
+.switcher-row.is-active::after { content: "✓"; flex: 0 0 auto; width: 12px; align-self: center; color: var(--bosc-forest); font-weight: 800; font-size: var(--fs-sm); text-align: center; }
 
 /* Foot — the two legends, then the jump out to the canonical listing (#1888): the panel is an
    affordance for switching between sites you already know; `/network` is where the network is
