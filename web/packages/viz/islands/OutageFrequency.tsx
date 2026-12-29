@@ -513,6 +513,7 @@ export default function OutageFrequency({
         )}
       </div>
       <div className="win-metrics win-mode" role="group" aria-label="Outage comparison">
+        <strong>Compare layouts</strong>
         <button
           type="button"
           aria-pressed={!comparing}
@@ -560,7 +561,8 @@ export default function OutageFrequency({
             );
           })}
       </div>
-      <div className="win-metrics" role="group" aria-label="Window metric">
+      <div className="win-metrics win-measure" role="group" aria-label="Window metric">
+        <strong>Measure</strong>
         {(Object.keys(metricLabels) as WindowMetric[]).map((k) => (
           <button
             key={k}
@@ -652,7 +654,7 @@ export default function OutageFrequency({
             }}
           >
             <label>
-              Hourly peak ≥
+              <span>Hourly peak ≥</span>
               <input
                 name="cut"
                 required

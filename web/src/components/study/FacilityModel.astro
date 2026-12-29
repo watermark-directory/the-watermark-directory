@@ -47,13 +47,15 @@ const systems = facilitySystems(facility, model.stats).map((system, i) => {
 {systems.length > 0 && (
   <section class="facility">
     <header>
-      <h3>{facility.name}</h3>
+      <div class="title">
+        <h3>{facility.name}</h3>
+        {facility.is_primary && <b style={`color:${stage.color};background:${stage.bg}`}>{stage.label}</b>}
+      </div>
       {facility.is_primary && (
         <>
           <div class="identity">
-            <b style={`color:${stage.color};background:${stage.bg}`}>{stage.label}</b>
-            <span>Operator · {facility.operator ?? <EvidenceTag kind="open" />}</span>
-            <span>End use · {endUse ?? <EvidenceTag kind="open" />}</span>
+            <span><b>Operator</b> {facility.operator ?? <EvidenceTag kind="open" />}</span>
+            <span><b>End use</b> {endUse ?? <EvidenceTag kind="open" />}</span>
           </div>
           {sources.length > 0 && (
             <details>
@@ -95,22 +97,25 @@ const systems = facilitySystems(facility, model.stats).map((system, i) => {
 <style>
   .facility { container-type: inline-size; margin:1.25rem 0; border:1px solid var(--bosc-rule); }
   h3, h4, p { margin:0; }
-  header { padding:.8rem 1rem; border-top:3px solid var(--bosc-ink); overflow-wrap:anywhere; }
-  h3 { font-size:1.2rem; }
+  header { padding:1.25rem; border-top:3px solid var(--bosc-forest); overflow-wrap:anywhere; }
+  h3 { font-size:clamp(1.35rem,4cqi,1.9rem); line-height:1.15; letter-spacing:-.025em; }
+  .title { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; }
+  .identity b { color:var(--bosc-muted); margin-right:.25rem; }
   .identity { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1rem; margin-top:.5rem; font-size:var(--fs-sm-rel); }
-  .identity b { font:700 var(--fs-caption-rel) var(--bosc-mono); padding:.2rem .45rem; text-transform:uppercase; }
+  .title b { font:700 var(--fs-caption-rel) var(--bosc-mono); padding:.2rem .45rem; text-transform:uppercase; }
   p, summary, .label { font-size:var(--fs-sm-rel); line-height:1.5; color:var(--bosc-muted); }
-  nav { display:grid; gap:.3rem; margin-top:.65rem; font-size:var(--fs-sm-rel); }
-  .back { display:inline-block; margin-top:.8rem; font-size:var(--fs-caption-rel); }
+  nav a:first-child { font-weight:700; }
+  nav { display:grid; gap:.45rem; padding-top:.8rem; border-top:1px solid var(--bosc-rule); margin-top:1rem; font-size:var(--fs-sm-rel); }
+  .back { display:inline-block; margin-top:auto; padding-top:1rem; align-self:flex-start; font-size:var(--fs-caption-rel); }
   .system { scroll-margin-top:5rem; }
   .system:target { box-shadow:inset 4px 0 var(--bosc-forest); }
   .systems { display:grid; gap:1px; background:var(--bosc-rule); border-top:1px solid var(--bosc-rule); }
   @container (min-width: 34rem) { .systems { grid-template-columns:1fr 1fr; } }
-  .system { padding:1rem; background:var(--bosc-bg); overflow-wrap:anywhere; min-width:0; }
+  .system { padding:1.25rem; background:var(--bosc-bg); display:flex; flex-direction:column; overflow-wrap:anywhere; min-width:0; }
   h4 { display:flex; align-items:center; gap:.6rem; font-size:1.05rem; }
-  h4 span { background:var(--bosc-ink); color:var(--bosc-bg); font:700 .9rem/1.6rem var(--bosc-mono); width:1.6rem; text-align:center; }
+  h4 span { background:var(--bosc-forest); color:var(--bosc-bg); font:700 .9rem/1.6rem var(--bosc-mono); width:1.6rem; text-align:center; }
   .fact, details { margin-top:.85rem; }
-  strong { font:600 1.3rem/1.4 var(--bosc-mono); }
+  strong { font:650 1.45rem/1.35 var(--bosc-sans); font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
   .empty { color:var(--bosc-muted); font-size:1rem; }
   p { margin-top:.35rem; }
   .source { border-top:1px solid var(--bosc-rule); margin-top:.6rem; padding-top:.6rem; }

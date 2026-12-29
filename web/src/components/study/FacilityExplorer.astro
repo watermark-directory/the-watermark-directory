@@ -73,6 +73,11 @@ const views = [
   ...(yardView && yardSection ? [yardSection, yardView] : []),
   ...(parcels.length ? [mapView] : []),
 ];
+const icons = {
+  model: "M3 7 12 2l9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10",
+  plan: "M3 3h18v18H3ZM10 3v7M3 14h7v7M15 10h6",
+  map: "M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17",
+};
 const campusRows = equipmentRows(facility);
 const detailRows = detailView ? equipmentRows(facility, true) : [];
 const groups = Object.entries(equipment?.generator_groups ?? {});
@@ -85,7 +90,12 @@ const counts = equipment
 ---
 <div class="explorer" id="facility-views">
   {views.length>1 && <div class="switch" role="group" aria-label="Facility view" hidden>
-    {views.map((view,i)=><button type="button" aria-pressed={i===0} aria-controls={`drawing-${i}`}>{view.name}</button>)}
+    {views.map((view,i)=><button type="button" aria-pressed={i===0} aria-controls={`drawing-${i}`}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={view===mapView ? icons.map : view===buildingView || view===yardView ? icons.plan : icons.model}/>
+      </svg>
+      {view.name}
+    </button>)}
   </div>}
   {views.map((view,i)=>{
     const rows=view===cutaway?campusRows:view===detailView?detailRows:[];
@@ -94,60 +104,72 @@ const counts = equipment
       {view.plan && early && <div class="phase"><strong>{view.plan.caption}</strong>
         <span>{view===yardSection || view===yardView ? "This earlier design locates yards and a support building. Individual equipment positions are unknown." : "The expansion shows seven data centers and three hubs. The earlier yards are omitted."}</span>
       </div>}
-      {inferred && view!==detailView && <div class="layers">
-        <label>Layout
-          <select class="scenario">
-            <option value="0">Sanitary plan</option>
-            {plan?.candidates?.map((c,n)=><option value={n+1} data-hall-name={c.label}>{c.scenario}</option>)}
-          </select>
-        </label>
-        <span>Solid · plan use <em>Dashed · inferred hall</em></span>
-      </div>}
-      {showContext && unit && <div class="layers fleet">
-        <span>{context?.caption}</span>
-        <label><input type="checkbox" checked data-toggle="hub"/> {unit}? · possible hub generator</label>
-        <small>{context?.note} {hasFeed("air-dispersion-field",slug)&&<a data-air href={withSite("/environment/air/")+"?halls=1#layout-model"}>Model air for this layout →</a>}</small>
-      </div>}
-      {rows.length>0 && <div class="layers fleet">
-        <b>Inferred equipment · per hall</b>
-        {rows.slice(0,2).map(row=><label>
-          <input type="checkbox" checked data-toggle={row.kind}/>
-          <span class={row.kind} aria-hidden="true"></span>
-          {row.centres.length} {row.kind==="generators"?"generators":"cooling towers"}
-        </label>)}
-      </div>}
-      {view===mapView && rasterTransform && <div class="layers">
-        <label>Satellite image <select class="scene" hidden>
-          {scenes.map(({date})=><option value={date}>{date}</option>)}
-          <option value="">Off</option>
-        </select></label>
-        <label><input class="show-trace" type="checkbox" checked/> Show layout</label>
-      </div>}
-      {view.shapes.length ? (
+      <div class="workspace">
+        <div class="tools">
+          {inferred && view!==detailView && <div class="layers">
+            <label>Layout
+              <select class="scenario">
+                <option value="0">Sanitary plan</option>
+                {plan?.candidates?.map((c,n)=><option value={n+1} data-hall-name={c.label}>{c.scenario}</option>)}
+              </select>
+            </label>
+            <span class="symbols">Plan use <em>Inferred hall</em></span>
+          </div>}
+          {rows.length>0 && <div class="layers fleet">
+            <b>Inferred positions per hall</b>
+            {rows.slice(0,2).map(row=><label>
+              <input type="checkbox" checked data-toggle={row.kind}/>
+              <span class={row.kind} aria-hidden="true"></span>
+              {row.centres.length} {row.kind==="generators"?"generators":"cooling towers"}
+            </label>)}
+          </div>}
+          {showContext && unit && <div class="layers fleet">
+            <label><input type="checkbox" checked data-toggle="hub"/> {unit}? · possible hub generator</label>
+            {hasFeed("air-dispersion-field",slug)&&<a data-air href={withSite("/environment/air/")+"?halls=1#layout-model"}>Model air for this layout →</a>}
+          </div>}
+          {view===mapView && rasterTransform && <div class="layers">
+            <label>Satellite image <select class="scene" hidden>
+              {scenes.map(({date})=><option value={date}>{date}</option>)}
+              <option value="">Off</option>
+            </select></label>
+            <label><input class="show-trace" type="checkbox" checked/> Show layout</label>
+          </div>}
+        </div>
+        <div class="canvas">
+          <label class="zoom"><input type="checkbox"/> Enlarge drawing · scroll to explore</label>
+          <div class="drawing">
+            {view.shapes.length > 0 ? (
+              <>
+                {view===detailCutaway && section ? <PlanCutaway section={section} rows={rows}/> : (view===cutaway || view===yardSection) && view.plan ? <CampusCutaway plan={view.plan} rows={rows} id={`campus-${i}`}/> : <svg viewBox={view===mapView && overlay.length?"130 0 420 344":"0 0 680 344"} role="group" aria-label={view.name}>
+                  {view===mapView && rasterTransform && scenes.map(({src,date},idx)=>
+                    <image data-date={date} style={idx ? "display:none" : ""} href={src} width="1" height="1" preserveAspectRatio="none" transform={rasterTransform}/>
+                  )}
+                  <text x={view===mapView && overlay.length?142:12} y="20" font-size="16" fill="currentColor">{view!==mapView && view.plan?.north==="left" ? "← N" : "N ↑"}</text>
+                  {view.shapes.map((shape,index)=>(
+                    <a data-candidate={shape.planUse} class:list={{parcel:view===mapView && index<parcels.length,overlay:view===mapView && index>=parcels.length}} href={view!==mapView || index>=parcels.length ? "#facility-4" : withSite("/environment/map/")} data-feature={shape.label} data-info={shape.detail} aria-label={shape.label}>
+                      <title>{shape.label}</title>
+                      <path class:list={{yard:shape.equipment}} d={shape.path} fill-rule="evenodd"/>
+                      {view===mapView && shape.siteArea && <g class="area-tag" transform={`translate(${shape.x} ${shape.y})`}>
+                        <line x2={shape.possibleUnit?-29:29} stroke="#fff" stroke-width="1.2"/>
+                        <text text-anchor={shape.possibleUnit?"end":"start"} x={shape.possibleUnit?-30:30} y="3" font-size="9" font-weight="700">{shape.label}</text>
+                        {shape.possibleUnit && <text data-system="hub" x="-30" y="14" text-anchor="end" font-size="9" font-weight="700">{shape.possibleUnit}?</text>}
+                      </g>}
+                      {view===mapView && shape.planUse && <g class="area-tag" transform={`translate(${shape.x} ${shape.y})`}>
+                        <line x1="20" x2="38" stroke="#fff" stroke-width="1.2"/>
+                        <text x="40" y="3" font-size="9" font-weight="700">{shape.planUse}</text>
+                      </g>}
+                      {view!==mapView && view.plan && <text x={shape.x} y={shape.y} text-anchor="middle" dy="5" font-size="14" font-weight="700">{shape.planUse || shape.label.replace(/^Hub /,"H")}</text>}
+                      {view!==mapView && shape.possibleUnit && <text data-system="hub" x={shape.x} y={shape.y+20} text-anchor="middle" font-size="13" font-weight="700">{shape.possibleUnit}?</text>}
+                    </a>
+                  ))}
+                </svg>}
+              </>
+            ) : <FacilityDrawing facility={facility} load={load}/>}
+          </div>
+        </div>
+      </div>
+      {view.shapes.length > 0 ? (
         <>
-          {view===detailCutaway && section ? <PlanCutaway section={section} rows={rows}/> : (view===cutaway || view===yardSection) && view.plan ? <CampusCutaway plan={view.plan} rows={rows} id={`campus-${i}`}/> : <svg viewBox={view===mapView && overlay.length?"130 0 420 344":"0 0 680 344"} role="group" aria-label={view.name}>
-            {view===mapView && rasterTransform && scenes.map(({src,date},idx)=>
-              <image data-date={date} style={idx ? "display:none" : ""} href={src} width="1" height="1" preserveAspectRatio="none" transform={rasterTransform}/>
-            )}
-            <text x={view===mapView && overlay.length?142:12} y="20" font-size="16" fill="currentColor">{view!==mapView && view.plan?.north==="left" ? "← N" : "N ↑"}</text>
-            {view.shapes.map((shape,index)=>(
-              <a data-candidate={shape.planUse} class:list={{parcel:view===mapView && index<parcels.length,overlay:view===mapView && index>=parcels.length}} href={view!==mapView || index>=parcels.length ? "#facility-4" : withSite("/environment/map/")} data-feature={shape.label} data-info={shape.detail} aria-label={shape.label}>
-                <title>{shape.label}</title>
-                <path class:list={{yard:shape.equipment}} d={shape.path} fill-rule="evenodd"/>
-                {view===mapView && shape.siteArea && <g class="area-tag" transform={`translate(${shape.x} ${shape.y})`}>
-                  <line x2={shape.possibleUnit?-29:29} stroke="#fff" stroke-width="1.2"/>
-                  <text text-anchor={shape.possibleUnit?"end":"start"} x={shape.possibleUnit?-30:30} y="3" font-size="9" font-weight="700">{shape.label}</text>
-                  {shape.possibleUnit && <text data-system="hub" x="-30" y="14" text-anchor="end" font-size="9" font-weight="700">{shape.possibleUnit}?</text>}
-                </g>}
-                {view===mapView && shape.planUse && <g class="area-tag" transform={`translate(${shape.x} ${shape.y})`}>
-                  <line x1="20" x2="38" stroke="#fff" stroke-width="1.2"/>
-                  <text x="40" y="3" font-size="9" font-weight="700">{shape.planUse}</text>
-                </g>}
-                {view!==mapView && view.plan && <text x={shape.x} y={shape.y} text-anchor="middle" dy="5" font-size="14" font-weight="700">{shape.planUse || shape.label.replace(/^Hub /,"H")}</text>}
-                {view!==mapView && shape.possibleUnit && <text data-system="hub" x={shape.x} y={shape.y+20} text-anchor="middle" font-size="13" font-weight="700">{shape.possibleUnit}?</text>}
-              </a>
-            ))}
-          </svg>}
           <div class="selection">
             <select hidden aria-label={view===mapView && overlay.length ? "Choose a parcel or feature" : view.plan ? "Choose a plan feature" : "Choose a parcel"}>
               <option value="">{view===mapView && overlay.length ? "Select a parcel or feature" : view.plan ? "Select a plan feature" : "Select a parcel"}</option>
@@ -166,29 +188,32 @@ const counts = equipment
                 <p>{view.plan.registration.basis} Placement is approximate.</p>
                 {anchor && <a href={withSite(anchor.href)}>Intersection record →</a>}
               </>}
-              {showContext && context && <div class="rationale">
-                {!unit && <p>{context.note}</p>}
-                <details>
-                  <summary>Where else could the halls go?</summary>
-                  <p>{context.alternatives}</p>
-                  {plan?.candidates?.map(c=><p><b>{c.label}</b> · {c.detail}</p>)}
-                  {sources.map(({title,ref})=>ref && <a href={withSite(ref.href)}>{title} →</a>)}
-                </details>
-                {contextSource && <a href={withSite(contextSource.href)}>Drawing record · p. {context.page} →</a>}
-                {contextRecord && <a href={withSite(contextRecord.href)}>Sanitary record →</a>}
-                {permit && <a href={withSite(permit.href)}>Air permit →</a>}
-              </div>}
-              {rows.length>0 && equipment?.hall_layout && <div class="rationale">
-                <b>Permit counts · estimated positions</b>
-                <p>{equipment.hall_layout.basis}</p>
-                {!showContext && permit && <a href={withSite(permit.href)}>Air permit →</a>}
-                <a href="#facility-2">Backup power →</a> <a href="#facility-3">Cooling →</a>
-                <details>
-                  <summary>How the rows were placed</summary>
-                  {rows.filter(r=>r.kind==="generators").map(r=><p><strong>{r.hall}</strong> · {equipment.hall_layout?.hall_evidence[r.hall]}</p>)}
-                  {scenes.map(({date,record})=><a href={record}>{date} scene →</a>)}
-                </details>
-              </div>}
+              <div class="notes">
+                {showContext && context && <div class="rationale">
+                  <b>{context.caption}</b>
+                  <p>{context.note}</p>
+                  <details>
+                    <summary>Where else could the halls go?</summary>
+                    <p>{context.alternatives}</p>
+                    {plan?.candidates?.map(c=><p><b>{c.label}</b> · {c.detail}</p>)}
+                    {sources.map(({title,ref})=>ref && <a href={withSite(ref.href)}>{title} →</a>)}
+                  </details>
+                  {contextSource && <a href={withSite(contextSource.href)}>Drawing record · p. {context.page} →</a>}
+                  {contextRecord && <a href={withSite(contextRecord.href)}>Sanitary record →</a>}
+                  {permit && <a href={withSite(permit.href)}>Air permit →</a>}
+                </div>}
+                {rows.length>0 && equipment?.hall_layout && <div class="rationale">
+                  <b>Permit counts · estimated positions</b>
+                  <p>{equipment.hall_layout.basis}</p>
+                  {!showContext && permit && <a href={withSite(permit.href)}>Air permit →</a>}
+                  <a href="#facility-2">Backup power →</a> <a href="#facility-3">Cooling →</a>
+                  <details>
+                    <summary>How the rows were placed</summary>
+                    {rows.filter(r=>r.kind==="generators").map(r=><p><strong>{r.hall}</strong> · {equipment.hall_layout?.hall_evidence[r.hall]}</p>)}
+                    {scenes.map(({date,record})=><a href={record}>{date} scene →</a>)}
+                  </details>
+                </div>}
+              </div>
               {view===detailCutaway && section && <>
                 <p>Solid outlines follow the sheet. Switch off the dashed layer to hide the assumed heights and interior. Rack quantities are illustrative.</p>
                 {equipment && !rows.length && <p>The campus permit does not match individual units to these pads. <a href="#facility-2">Backup power →</a> <a href="#facility-3">Cooling →</a></p>}
@@ -203,7 +228,6 @@ const counts = equipment
         </>
       ) : (
         <>
-          <FacilityDrawing facility={facility} load={load}/>
           <figcaption>Select a system for details and sources. {equipment ? "Equipment positions are illustrative. Each listed unit has one symbol." : "The equipment and positions are illustrative."}{!plan && " Building outlines are unavailable."}</figcaption>
         </>
       )}
@@ -218,10 +242,10 @@ const counts = equipment
       <div class="counts">
         {counts.map(({label,count,used,link})=>count != null && (
           <a class="count" href={link}>
-            <b>{count} {label.toLowerCase()} →</b>
+            <b><strong>{count}</strong> {label.toLowerCase()} →</b>
             <svg viewBox={`0 0 240 ${Math.ceil(count/20)*10}`} aria-hidden="true">
               {Array.from({length:count},(_,index)=>(
-                <rect x={index%20*12+1} y={Math.floor(index/20)*10+1} width="8" height="6"
+                <rect x={index%20*12+1} y={Math.floor(index/20)*10+1} width="8" height="6" rx={link==="#facility-3"?3:0}
                   fill={used != null && index>=used ? "none" : "currentColor"} stroke="currentColor"/>
               ))}
             </svg>
@@ -273,6 +297,19 @@ const counts = equipment
       }
       if(!select || !output) continue;
       select.hidden=false;
+      const drawing=figure.querySelector<HTMLElement>(".drawing");
+      const zoom=figure.querySelector<HTMLInputElement>(".zoom input");
+      // Pan only the enlarged drawing. Keep the selector and page in place.
+      const centerSelection=()=>{
+        if(!drawing || !zoom?.checked || drawing.scrollWidth<=drawing.clientWidth) return;
+        const target=features[select.selectedIndex-1] ?? drawing.querySelector("svg");
+        if(!target) return;
+        const box=target.getBoundingClientRect();
+        const frame=drawing.getBoundingClientRect();
+        drawing.scrollBy(box.left-frame.left+(box.width-drawing.clientWidth)/2,
+          box.top-frame.top+(box.height-drawing.clientHeight)/2);
+      };
+      zoom?.addEventListener("change",centerSelection);
       const choose=(index:number)=>{
         features.forEach((item,i)=>item.classList.toggle("selected",i===index));
         select.selectedIndex=index+1;
@@ -322,7 +359,10 @@ const counts = equipment
       }
       layout?.addEventListener("change",syncLayers);
       syncLayers();
-      select.addEventListener("change",()=>choose(select.selectedIndex-1));
+      select.addEventListener("change",()=>{
+        choose(select.selectedIndex-1);
+        centerSelection();
+      });
       [...features,...labels].forEach((feature,i)=>{
         const index=i<features.length ? i : Array.from(features).findIndex(item=>item.dataset.feature===feature.dataset.pick);
         feature.addEventListener("click",(event)=>{
@@ -350,19 +390,62 @@ const counts = equipment
 <style>
   .explorer { scroll-margin-top:8rem; }
   .switch:not([hidden]),.selection,.line { display:flex; gap:.5rem 1rem; flex-wrap:wrap; align-items:center; }
-  .switch:not([hidden]) { gap:0; border-block:1px solid var(--bosc-rule); background:var(--bosc-surface); }
-  button { font:600 var(--fs-sm-rel) var(--bosc-sans); color:var(--bosc-link); cursor:pointer; border:0; background:none; padding:.75rem; flex:1; }
-  @media(max-width:600px) { button { flex:1 0 30%;padding:.65rem .25rem; } }
-  button[aria-pressed=true] { background:var(--bosc-ink); color:var(--bosc-bg); }
+  .switch:not([hidden]) { gap:1px; border-block:1px solid var(--bosc-rule); background:var(--bosc-rule); }
+  button {
+    display:flex; align-items:center; justify-content:center; gap:.5rem;
+    font:650 var(--fs-sm-rel) var(--bosc-sans); color:var(--bosc-ink);
+    cursor:pointer; border:0; background:var(--bosc-surface); padding:.85rem .35rem; flex:1;
+  }
+  button svg { width:1.15rem; flex:none; }
+  button path { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; }
+  button:hover { background:var(--bone-band); }
+  button[aria-pressed=true] { background:var(--bosc-forest); color:var(--bosc-bg); }
   button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
-  figure { max-width:760px; margin:auto; }
-  svg { display:block; width:100%; }
-  path { fill:var(--bosc-rule); stroke:var(--bosc-ink); stroke-width:1; }
-  .layers { padding:.65rem 1rem; font-size:var(--fs-sm-rel);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem;background:var(--bosc-surface);border-bottom:1px solid var(--bosc-rule); }
-  .layers label,.layers span {display:flex;gap:.45rem;align-items:center;font-weight:600;cursor:pointer;}
-  .layers span {color:var(--bosc-forest);cursor:default;}
-  .layers input {accent-color:#a35910;}
-  .layers em {font-style:normal;color:#a35910;border-left:1px solid var(--bosc-rule);padding-left:.5rem;}
+  figure { margin:0; }
+  .workspace { display:flex; flex-direction:column; background:var(--bosc-surface); }
+  .tools { display:flex; flex-wrap:wrap; align-content:start; background:var(--bone-band); }
+  .tools:not(:has(.layers)) { display:none; }
+  .canvas { flex:1; min-width:0; align-self:center; width:100%; }
+  .zoom { display:none; }
+  @container (max-width:40rem) {
+    .zoom {
+      display:flex; align-items:center; gap:.5rem; padding:.7rem .8rem;
+      font-weight:600; font-size:var(--fs-sm-rel); cursor:pointer;
+      accent-color:var(--bosc-forest); border-bottom:1px solid var(--bosc-rule);
+    }
+    .zoom input { margin:0; width:1rem; height:1rem; }
+    .zoom:has(:checked) + .drawing { overflow:auto; max-height:65vh; }
+    .zoom:has(:checked) + .drawing :global(svg) { min-width:45rem; }
+    .fleet b { width:100%; }
+  }
+  .drawing > svg { display:block; width:100%; }
+  :where(.drawing) path { fill:var(--bosc-rule); stroke:var(--bosc-ink); stroke-width:1; }
+  .layers {
+    flex:1 1 auto; padding:.8rem 1rem; font-size:var(--fs-sm-rel); display:flex;
+    align-items:center; flex-wrap:wrap; gap:.65rem 1rem; border-bottom:1px solid var(--bosc-rule);
+  }
+  .layers label { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; font-weight:600; cursor:pointer; max-width:100%; }
+  .layers input { margin:0; width:1rem; height:1rem; flex:none; }
+  .layers b,.layers label:has(select) { font-weight:700; }
+  .symbols,.symbols em { display:flex; gap:.4rem; align-items:center; color:var(--bosc-forest); font-weight:600; }
+  .symbols { flex-wrap:wrap; column-gap:.65rem; }
+  .symbols em { font-style:normal; color:var(--bosc-inference); }
+  .symbols::before,.symbols em::before { content:""; width:1.1rem; border-top:2px solid; }
+  .symbols em::before { border-top-style:dashed; }
+  @container (min-width:48rem) {
+    .workspace:has(.layers + .layers) { flex-direction:row; }
+    .tools:has(.layers + .layers) { width:14rem; border-right:1px solid var(--bosc-rule); }
+    .tools:has(.layers + .layers) .layers { display:grid; grid-template-columns:minmax(0,1fr); padding:1rem; }
+    .layers label:has(input) { flex-wrap:nowrap; }
+    .symbols { display:grid; grid-template-columns:auto 1fr; }
+    .symbols em { grid-column:1/-1; }
+    .layers select { width:100%; font-size:.81rem; font-weight:500; padding-inline:.35rem; }
+  }
+  @container (max-width:40rem) {
+    button { flex:1 0 30%; flex-direction:column; padding:.65rem .15rem; gap:.25rem; font-size:.8rem; }
+    .switch:has(button:nth-child(4):last-child) button { flex-basis:45%; }
+    .layers { width:100%; padding:.65rem .8rem; }
+  }
   figure :global([data-hall]:not([data-active])), figure:has(.show-trace:not(:checked)) .overlay {display:none;}
   figure.has-image .parcel:not(.selected) path {fill:transparent; stroke:white;stroke-width:.65; }
   figure.has-image .overlay path {fill-opacity:.18;stroke: #77ffdd;stroke-width:.8;}
@@ -377,11 +460,14 @@ const counts = equipment
   figure:has([data-toggle="generators"]:not(:checked)) :global([data-system="generators"]),
   figure:has([data-toggle="towers"]:not(:checked)) :global([data-system="towers"]) {display:none;}
   .fleet {align-items:center;}
-  .fleet small {font-size:inherit;line-height:1.45;text-align:left;}
+  .fleet a { font-weight:650; }
   .fleet input {accent-color:#354ba0;}
   .fleet span.generators,.fleet span.towers { width:.95rem;height:.62rem;background:#afcaff;border:2px solid #354ba0; }
   .fleet span.towers {border-radius:50%;background:#a5dcf3;border-color:#075f85;}
-  .rationale { text-align:left;color:var(--bosc-ink);margin-bottom:.7rem; }
+  .rationale { color:var(--bosc-ink); margin-bottom:.7rem; padding-bottom:.85rem; border-bottom:1px solid var(--bosc-rule); }
+  @container (min-width:44rem) {
+    .notes:has(.rationale + .rationale) { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+  }
   .rationale a { margin: .4rem .9rem 0 0; }
   .phase { padding:.85rem 1rem; display:grid; gap:.45rem; font-size:var(--fs-sm-rel); }
   .phase span { color:var(--bosc-muted); }
@@ -398,17 +484,21 @@ const counts = equipment
   a[data-feature] { cursor:pointer; }
   a:is(.selected,:hover,:focus-visible) path { fill:var(--bosc-forest); }
   .selection,.line { justify-content:space-between; }
-  .selection { padding:.65rem 1rem; background:var(--bosc-surface); overflow-wrap:anywhere; }
-  select { font:inherit; color:var(--bosc-ink); background:var(--bosc-bg); padding:.4rem; max-width:100%; border:1px solid var(--bosc-rule); }
-  output:not(:empty) { display:block; padding:.65rem 1rem; overflow-wrap:anywhere; }
+  .selection { padding:.85rem 1rem; background:var(--bone-band); border-block:1px solid var(--bosc-rule); overflow-wrap:anywhere; }
+  select { margin:0; font:inherit; color:var(--bosc-ink); background:var(--bosc-bg); padding:.55rem; min-width:0; max-width:100%; cursor:pointer; border:1px solid var(--bosc-rule); }
+  output:not(:empty) { display:block; padding:1rem; border-left:3px solid var(--bosc-forest); background:var(--bosc-surface); overflow-wrap:anywhere; }
   output { font:600 var(--fs-sm-rel) var(--bosc-mono); }
   .selection,.inventory { font-size:var(--fs-sm-rel); line-height:1.5; }
-  figcaption { padding:.65rem 1rem; font-size:var(--fs-caption-rel); text-align:center; line-height:1.65; color:var(--bosc-muted); }
-  figcaption a { display:inline-block; margin-left:.75rem; }
-  .inventory { padding:1rem; border-top:1px solid var(--bosc-rule); }
+  figcaption { padding:1rem 1.25rem; font-size:var(--fs-sm-rel); text-align:left; line-height:1.55; color:var(--bosc-muted); }
+  figcaption a { display:inline-block; margin-right:.75rem; }
+
+  .inventory { padding:1.25rem; border-top:1px solid var(--bosc-rule); }
   .counts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:1rem; margin:.75rem 0; }
   .count { display:block; text-decoration:none; background:var(--bosc-surface); padding:.75rem; }
   .count:hover b { text-decoration:underline; }
-  .count svg { max-width:275px; color:var(--bosc-ink); margin:.55rem 0; }
+  .count strong { margin-right:.25rem; font-size:1.85rem; line-height:1; letter-spacing:-.04em; }
+  .count svg { display:block; width:100%; max-width:275px; color:#354ba0; margin:.55rem 0; }
+  .count[href="#facility-3"] svg { color:#075f85; }
+  .count:is(:hover,:focus-visible) { outline:1px solid var(--bosc-forest); }
   p,.count span { color:var(--bosc-muted); margin:.25rem 0 0; }
 </style>
