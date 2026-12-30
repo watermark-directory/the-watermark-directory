@@ -1,0 +1,61 @@
+meta:
+  topic: Jeffersonville L-H Battery and Rattlesnake Sewer District No. 1
+  site: jeffersonville
+  issue: 2620
+  generated_at: '2026-12-30'
+  model: GPT-6
+  method: Ohio EPA permit and eDocument review, district ECHO monthly averages and comparison to operator reporting
+  findings: findings.md
+sources:
+  portal:
+    index: documents.csv
+    program: all
+    filters: State permit ID prefix for each numbered query and Fayette County entity searches *RATTLESNAKE* (ratt)
+      and *BATTERY* (batt). Results overlap.
+    queries:
+      4PH00007:
+        rows_served: 49
+        pages_walked: 1
+        truncated: false
+      4DP00034:
+        rows_served: 11
+        pages_walked: 1
+        truncated: false
+      ratt:
+        rows_served: 98
+        pages_walked: 1
+        truncated: false
+      batt:
+        rows_served: 16
+        pages_walked: 1
+        truncated: false
+  echo:
+    service: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart
+    p_id: OH0036196
+    start_date: 01/01/2024
+    end_date: 12/30/2026
+    parameter_codes:
+    - '50050'
+    - '00600'
+    - '00665'
+    - '00610'
+    output: monthly.csv
+    sha256: 9f2dd2fb26e14b0c7d6985cf2d8dc4afe9e214377b9881291d6edf1563eef4bf
+  company:
+    url: https://lhbattery.com/l-h-battery-company-begins-mass-production-of-ess-battery-cells-in-fayette-county-ohio/
+  4PH00007:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PH00007.pdf
+    sha256: 965b4a27c43e41ebcbe43d92ea2e21ba8f72d147ddbbedcbabc04d88a44c061f
+  4PH00007.fs:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PH00007.fs.pdf
+    sha256: 57be1bde6e07f71e222f71104353d1d5e2ec450a88c9c0270b7e96fbc9b41bf7
+  4DP00034:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4DP00034.pdf
+    sha256: fda6aaa5d84b62f38977f1e21da634ce2c5e380406504571bca290a7c96487df
+review:
+  status: needs-review
+  files:
+  - documents.csv
+  - monthly.csv
+  - replay.py
+proposals: []
