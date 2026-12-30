@@ -1,0 +1,73 @@
+category	project	register	permit_roots	assessment
+Gap	Cipher Ulysses	—	0GC05121 0GC05171	Same applicant and 442 Center Bend Road. Obtain boundaries and revision history before combining phases.
+Support	Cipher Ulysses	—	0GC05082	Substation serving Ulysses. No independent campus.
+Gap	Amazon Warner Road	columbus	4GC08113	Named campus outside the Franklin County register. Compare lot plans with Industrial Parkway.
+Gap	Amazon Industrial Parkway	columbus	4GC08755	Named campus outside the Franklin County register. Verify plat and service boundaries.
+Gap	Amazon Project Cosmos	—	4GC10384	Marysville planning packet proposes two buildings. Treat as one project.
+Gap	R+L Carriers	wilmington	1GC09448	Enterprise site on Gillam Road separate from AWS on US 68.
+Support	R+L Carriers	wilmington	1GC09823	Pole barn on Curry Road. Check relationship to Gillam Road before linking footprints.
+Gap	CENTRA CMH1	new-albany	4GC10998	Operator address matches. Different county and address from Springfield CMH01.
+Gap	STACK NAL01B	new-albany	4GC11142	New Albany planning packet matches operator and intersection. Check final plan limits.
+Gap	Bitdeer Erie Creek	—	0GC05102	Distinct address and applicant from PIT100. Verify entity and development phase against port authority exhibits.
+Support	Bitdeer and Hannibal	—	0GC05123	Transmission company project. No additional data hall.
+Lead	Arkon Hannibal PIT100	—	0GC04999	Confirm successor and whether this expands the acquired Hannibal facility.
+Lead	Alledonia Redevelopment	—	0GC05013	Match the permit coordinates to Atlantic HPC land and zoning documents before attributing.
+Lead	Strata Expanse Ironton	—	0GC04971	Facility field names a data center but the permitted work is solar. Locate the underlying building.
+Lead	Project Mink	johnstown new-albany	4GC11620	Sidecat permit. Determine jurisdiction and whether this extends an existing Meta campus.
+Lead	Gold Jacket	canton	3GC17026	Local union identifies DAMAC. Obtain boundary and compare with MDG and Shelby.
+Lead	Amazon Proschel	hamilton-middletown	1GC10913	Wayne Madison Road differs from Mila. Resolve against the withdrawn annexation and successor site plan.
+Context	Amazon Fayette	wilmington sidney	4GC10374 4GC10385	Sites A and B. County discussed elsewhere but needs its own coverage. Check CMH205 and related files by parcel.
+Support	Amazon Fayette	wilmington	4GC10679	Road improvements only.
+Context	Millersport VDC OH-E	lancaster	4GC10971	Lancaster excludes this separate point. Confirm developer through site plans and authorization.
+Correction	Cologix Columbus	columbus	4GC08888 4GC10275	COL4 and COL5 address corrections. Green Meadows is Delaware County.
+Known	Trenton Mila	hamilton-middletown	1GC10644	Separate Prologis project.
+Known	Springfield CMH01	springfield	1GC10043	Benjamin Drive.
+Known	Wilmington AWS	wilmington	1GC10581	US 68 campus.
+Support	Wilmington AWS	wilmington	1GC11129	Offsite water and sanitary extensions.
+Known	Aligned Conesville	coshocton	0GC04677	County Road 273.
+Known	Aligned Sandusky	sandusky	2GC07739	Hayes Avenue.
+Gap	Google Whiley Road	lancaster	4GC07992	City packet confirms Google at 35 Whiley Road. Ruble boundary link remains provisional.
+Support	Lancaster Ruble	lancaster	4GC09111 4GC11344	Hub and landscape work.
+Known	Penguin	new-albany	4GC07066 4GC06521	Beech Road phases in two counties. Do not split on county line.
+Known	Magellan	columbus	4GC07941	Rathmell Road project. Verify boundary against Google Hartman Farm.
+Support	Magellan	columbus	4GC09112	Hub building.
+Known	Amazon Hilliard	columbus	4GC08128 4GC08930	Cosgray and Scioto Darby sites already covered.
+Known	QTS New Albany	new-albany	4GC09223 4GC09310	Two Beech Road records.
+Support	QTS New Albany	new-albany	4GC10137	Stockpile only.
+Known	Amazon New Albany	new-albany	4GC07989 4GC08704 4GC09913 4GC10365	Existing cluster. Confirm Newton Court and Beech Road phases before counting campuses.
+Known	Meta cluster	new-albany	4GC08212 4GC10457 4GC10479 4GC10530 4GC10805	Why, Why II, LCO 3, NAB and NAH. Operator covered. Exact building joins remain open.
+Known	DBT-Data	new-albany	4GC09772	Jug and Harrison.
+Known	Microsoft	new-albany	4GC09861 4GC09923 4GC10382	CMH02, CMH18 and CMH47. Distinguish grading from vertical construction.
+Known	CyrusOne New Albany	new-albany	4GC09931	Jug Street.
+Known	Vantage New Albany	new-albany	4GC10056	Horizon Court.
+Support	Vantage New Albany	new-albany	4GC10684	Parking.
+Known	South Site	new-albany	4GC10537	Prior construction row. End user unresolved.
+Support	Clover Valley logistics	new-albany	4GC10717	Temporary logistics.
+Known	Cologix Johnstown	johnstown	4GC10864	One permit for COL7 and COL8.
+Known	Aligned Pataskala	new-albany	4GC11184	Permit predates reported plan rejection.
+Support	Piper Farms	johnstown	4GC11326	Logistics, not evidence of final annexation or approval.
+Support	Will-Power	new-albany	4GC11287 4GC11290 4GC11193 4GC10588 4GC10593 4GC10720 4GC10868 4GC10961 4GC11351 4GC11481 4GC11619	Generation, pipeline, storage or staging only. Verify Neo service boundary.
+Support	CMH 70	new-albany	4GC08651	Station. Customer not established by code.
+Support	Klondike	troy-piqua	1GC10864	Tree clearing only.
+Known	Ashville	ashville	4GC11212	SR 752 contractor row. Confirm identity and status with approved plan.
+Known	PORTS	piketon	0GC05095 0GC05132 0GC05149	Shared project name. Third address appears out of state. Verify site plans.
+Known	Dazzler	portsmouth	0GC04936 0GC05003 0GC05133	Three excavation records.
+Known	Amazon Sidney	sidney	1GC10596	Millcreek Road.
+Support	Sidney power	sidney	1GC11198	Bridging power.
+Known	Midwest Digital Gateway	canton	3GC17126	Millerton at Central.
+Known	Shelby	canton	3GC17156	Georgetown Road project.
+Known	Ark Akron	akron	3GC15358	Miller Avenue.
+Known	QTS Van Wert	van-wert	2GC08872	Mendon Road.
+Known	CyrusOne Lebanon	lebanon	1GC09774	Registered site. Verify building allocation.
+Known	Accordion	bowling-green	2GC08130	Middleton Pike.
+Known	Oppidan	bowling-green	2GC08145	Woodstream Drive.
+Support	Bowling Green power	bowling-green	2GC08236 2GC08564 2GC08709 2GC08774 2GC08921	Transmission, generation, pipeline and staging.
+Support	Caliber	—	4GC11491	Transmission work. End user unconfirmed.
+Excluded	Amazon logistics	lima	2GC08346	Sloane warehouse at Jay Begg Parkway.
+Excluded	Commerce and fulfillment	—	4GC09974 4GC10420 4GC11309	Fulfillment or logistics identifiers. No computing use established.
+Excluded	Hopedale	—	0GC04299	Town overlaps MARA reporting. No proof linking Crown 56 to that facility.
+Excluded	Thor	—	4GC10846 4GC11231	A shared code across different applicants and addresses does not establish data-center use.
+Known	Buck Canyon	west-union	0GC04922	Manchester postal address. Applicant field omitted from export.
+Excluded	Foxconn EV	lordstown	3GC16366	Hallock Young address overlaps later reporting. EV filing alone cannot establish compute use.
+Excluded	Intel Ohio	new-albany	4GC08519 4GC11176	Manufacturing project and tree clearing.
+Excluded	Airport	—	4GC09770	CMH in this case denotes airfield maintenance.
