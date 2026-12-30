@@ -9,12 +9,12 @@ scope_note: >-
 # Network NPDES inventories (EPA ECHO)
 
 Verified inventories of CWA-permitted facilities per watershed basin, pulled from
-EPA's **ECHO Clean Water Act REST services** (`cwa_rest_services`). Every facility,
-NPDES ID, and value here was returned by the ECHO API — nothing is fabricated or
+EPA's **ECHO Clean Water Act REST services** (`cwa_rest_services`) and bulk downloads.
+The facility records and NPDES IDs come from EPA — nothing is fabricated or
 inferred. The one exception is a **curated receiving water**, which is never invented
 either: it is a document-cited correction declared in the
 [curated overlay](#curated-receiving-water-the-refresh-path) and always marked as such on
-the row. Eleven basins are committed today, each with its own
+the row. Fourteen basins are committed today, each with its own
 `<basin>-wwtp.*` fileset: the **Maumee** (`watermark npdes`, the default), the **Great
 Miami** (`watermark npdes --basin great-miami`, the Miami-basin sites — Urbana, Springfield,
 WPAFB, Troy-Piqua, Hamilton-Middletown), the **Little Miami** (`watermark npdes --basin
@@ -30,11 +30,11 @@ sandusky`, the Sandusky / Fremont / Tiffin / Bucyrus points — a single HUC-8 `
 three single-HUC-8 basins opened by the 2026-11-02 sweep: the **Cuyahoga** (`--basin cuyahoga`,
 Akron and Shalersville — `04110002`), the **Mahoning** (`--basin mahoning`, Lordstown and
 Youngstown — `05030103`, crossing into Pennsylvania), and the **Hocking** (`--basin hocking`,
-Lancaster and Athens — `05030204`). The **Upper Wabash** (`--basin wabash --bulk`, Fort
-Recovery — `05120101`, mostly in Indiana) is the one basin built from EPA's **bulk downloads**
-rather than the live service; see its section for why and for what that changes. So is
-**Little Scioto–Tygarts** (`--basin little-scioto-tygarts --bulk`, Portsmouth / Project Dazzler
-— `05090103`, both banks of the Ohio above the Scioto confluence; #2256).
+Lancaster and Athens — `05030204`). Three inventories use EPA bulk downloads.
+
+- **Upper Wabash** (`--basin wabash --bulk`, Fort Recovery, 05120101)
+- **Little Scioto–Tygarts** (`--basin little-scioto-tygarts --bulk`, Portsmouth, 05090103)
+- **Middle Ohio–Laughery** (`--basin middle-ohio-laughery --bulk`, Cincinnati, 05090203)
 
 **Every basin a registered site sits on now has a committed inventory, and two guards in
 `tests/test_shared_registries.py` keep it that way.** Until they were added, three basins
@@ -772,6 +772,16 @@ Files: `little-scioto-tygarts-wwtp.all-npdes.yaml`, `little-scioto-tygarts-wwtp.
 `curation/little-scioto-tygarts-wwtp.receiving-water.yaml` supplies the receiving water ECHO lacks
 for Ironton (OH0025852) and Lawson Run (OH0027197).
 
+## Middle Ohio–Laughery unit (`middle-ohio-laughery-wwtp.*`, #2597)
+
+The 2026-12-30 run used EPA archives published December 20 and retrieved December 29.
+For HUC-8 05090203, the connector selected 830 permit rows and retained 755 facilities
+after deduplication by FRS Registry ID, including 32 publicly owned treatment works.
+Mill Creek and Laughery Creek enter the Ohio separately. The inventory alone cannot
+identify which sewer serves a downtown Cincinnati building or where it discharges.
+
+Regenerate with `watermark npdes --basin middle-ohio-laughery --bulk`.
+
 ## Known gaps & caveats (read before using)
 
 1. **No CWNS ID.** The ECHO CWA facility service has *no* CWNS column, so the
@@ -963,6 +973,18 @@ Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyNam
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/echo/curation/maumee-wwtp.receiving-water.yaml` | application/x-yaml | no |
+
+### `echo-middle-ohio-laughery-wwtp` — Middle Ohio–Laughery NPDES discharger inventory (EPA ECHO bulk downloads)
+
+Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:middle-ohio-laughery · Refresh: quarterly (ttl 180d), last 2026-12-29
+
+Regenerate: `watermark npdes --basin middle-ohio-laughery --bulk`
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/echo/middle-ohio-laughery-wwtp.all-npdes.yaml` | application/x-yaml | no |
+| `reference/echo/middle-ohio-laughery-wwtp.huc-counts.yaml` | application/x-yaml | no |
+| `reference/echo/middle-ohio-laughery-wwtp.potw.yaml` | application/x-yaml | no |
 
 ### `echo-muskingum-wwtp` — Muskingum-basin NPDES discharger inventory (EPA ECHO)
 

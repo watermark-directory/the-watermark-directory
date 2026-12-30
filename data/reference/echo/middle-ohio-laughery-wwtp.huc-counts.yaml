@@ -1,0 +1,21 @@
+meta:
+  subject: Middle Ohio-Laughery NPDES inventory — per-HUC counts
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
+    + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
+  pull:
+    retrieved: '2026-12-29'
+    replayed: false
+    published:
+      echo_exporter.zip: '2026-12-20'
+      npdes_downloads.zip: '2026-12-20'
+  watershed: Middle Ohio-Laughery — 1 HUC-8 subbasin (05090203), subregion 0509
+huc_counts:
+- huc8: 05090203
+  name: Middle Ohio-Laughery
+  reported_count: null
+  rows_pulled: 830
+  potw_rows_pulled: 32
+totals:
+  raw: 830
+  deduped: 755
+  potw: 32

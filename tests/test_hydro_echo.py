@@ -46,6 +46,9 @@ def test_basin_registry_and_resolve() -> None:
     # The Little Miami is a single HUC-8 (Xenia + Wilmington/Todd Fork); Mill Creek excluded.
     assert list(echo.LITTLE_MIAMI_HUC8S) == ["05090202"]
     assert "05090203" not in echo.LITTLE_MIAMI_HUC8S
+    cincinnati = echo.resolve_basin("middle-ohio-laughery")
+    assert cincinnati.huc8s == {"05090203": "Middle Ohio-Laughery"}
+    assert cincinnati.file_stem == "middle-ohio-laughery-wwtp"
     assert echo.LITTLE_MIAMI.file_stem == "little-miami-wwtp"
     # The Scioto is its three HUC-8s (Upper/Lower Scioto + Paint).
     assert list(echo.SCIOTO_HUC8S) == ["05060001", "05060002", "05060003"]

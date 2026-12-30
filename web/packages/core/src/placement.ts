@@ -108,6 +108,14 @@ export const BASINS: readonly MajorBasin[] = [
     region: "southeast",
     divide: "ohio",
   },
+  // Cincinnati shares the Miamis region, but Mill Creek drains directly to the Ohio.
+  {
+    slug: "middle-ohio-laughery",
+    label: "Middle Ohio–Laughery",
+    abbr: "MOL",
+    region: "miamis",
+    divide: "ohio",
+  },
   // The Wabash drains Ohio's far-west edge to the Ohio River via Indiana — outside every Ohio
   // tributary basin. Fort Recovery (#2245) sits ~20 mi north of Greenville on the same
   // Darke/Mercer till plain, so it nests in the Miamis region while grouping under its OWN basin

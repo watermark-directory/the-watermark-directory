@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-30T16:02:53.930856+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-30T17:49:19.342459+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **404** catalogued datasets — **341** reviewed.
-- **396** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **22** current · **8** overdue · **93** on a schedule but undated · **281** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **405** catalogued datasets — **341** reviewed.
+- **397** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **281** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -86,7 +86,7 @@ Snapshot reconciled: **2026-12-30T16:02:53.930856+00:00**. Regenerate with `wate
 | reference | bowling-green | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
 | reference | datacenter-industry | 1 | 1 | 0 | 0 |
-| reference | echo | 17 | 17 | 0 | 0 |
+| reference | echo | 18 | 18 | 0 | 0 |
 | reference | economics | 2 | 2 | 0 | 0 |
 | reference | eia | 4 | 4 | 0 | 0 |
 | reference | federal | 1 | 1 | 0 | 0 |
@@ -134,6 +134,7 @@ Snapshot reconciled: **2026-12-30T16:02:53.930856+00:00**. Regenerate with `wate
 | bryan | 81 | 54 | 27 |
 | canton | 80 | 54 | 26 |
 | chillicothe | 80 | 49 | 31 |
+| cincinnati | 76 | 44 | 32 |
 | cleveland | 80 | 53 | 27 |
 | columbus | 79 | 53 | 26 |
 | coshocton | 81 | 55 | 26 |

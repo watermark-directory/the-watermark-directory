@@ -241,6 +241,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "chillicothe",
       "johnstown",
       "lebanon",
+      "cincinnati",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
   });
@@ -311,9 +312,9 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 47 sites across 13 basins", () => {
-    expect(SITES.length).toBe(47);
-    expect(groupSites("basin").length).toBe(13);
+  it("the full network the selector depicts — 48 sites across 14 basins", () => {
+    expect(SITES.length).toBe(48);
+    expect(groupSites("basin").length).toBe(14);
   });
 });
 
@@ -364,7 +365,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
     expect(groups.find((g) => g.label === "Indiana")?.sites.map((s) => s.slug)).toEqual(["fort-wayne"]);
     expect(groups.find((g) => g.label === "Ohio")?.tag).toBe("OH");
   });
-  it("by basin: the thirteen basins nested under four regions (design 'Site Selector')", () => {
+  it("by basin: the fourteen basins nested under four regions (design 'Site Selector')", () => {
     const groups = groupSites("basin");
     // Region order (maumee → the two miamis → southeastern → northeast), basins within each.
     expect(groups.map((g) => g.label)).toEqual([
@@ -372,6 +373,7 @@ describe("grouped selector — State / Basin lenses (#307/#308)", () => {
       "Portage",
       "Great Miami",
       "Little Miami",
+      "Middle Ohio–Laughery",
       "Wabash",
       "Scioto",
       "Muskingum",
@@ -584,7 +586,7 @@ describe("siteForPath — the switcher's current-site resolution (#316)", () => 
   });
 
   it("does not mistake an unknown /network/<slug> for a real site", () => {
-    expect(siteForPath("/network/cincinnati")).toBeNull();
+    expect(siteForPath("/network/unregistered-test-site")).toBeNull();
   });
 
   it("strips a non-root Astro base before matching", () => {

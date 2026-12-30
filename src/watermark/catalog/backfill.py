@@ -150,6 +150,13 @@ _PRODUCER_HINTS_BY_ID: dict[str, _ProducerHint] = {
         kind="connector", command="air residential", connector_ref="watermark.air.residential"
     ),
     "air-met-inputs": _ProducerHint(kind="manual"),
+    # Keep the Cincinnati inventory on the bulk path during catalog review. Plain npdes
+    # would regenerate the default basin instead.
+    "echo-middle-ohio-laughery-wwtp": _ProducerHint(
+        kind="connector",
+        command="npdes --basin middle-ohio-laughery --bulk",
+        connector_ref="watermark.hydrology.connectors.echo_bulk",
+    ),
 }
 
 

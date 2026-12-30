@@ -34,5 +34,7 @@ tags:
 - wastewater
 notes: Inventory of active CWA-permitted dischargers across the Little Miami watershed (HUC-8 05090202),
   deduplicated to one record per facility by FRS Registry ID; every value is ECHO-returned, nulls are
-  genuine. Large basin (127+ facilities) — regenerate with WATERMARK_HYDRO_REQUEST_TIMEOUT_S=120. See
+  genuine. Mill Creek in Cincinnati falls outside this inventory. See echo-middle-ohio-laughery-wwtp
+  for the adjacent Middle Ohio–Laughery unit (HUC-8 05090203).
+  Large basin (127+ facilities) — regenerate with WATERMARK_HYDRO_REQUEST_TIMEOUT_S=120. See
   data/reference/echo/README.md.
