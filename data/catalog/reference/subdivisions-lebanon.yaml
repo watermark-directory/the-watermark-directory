@@ -3,18 +3,15 @@ title: Warren County Political-Subdivision Meeting-Records Registry (Lebanon)
 scope: reference
 status: needs-review
 producer:
-  kind: manual
+  kind: connector
+  command: onboard lebanon --offline
+  connector_ref: watermark.onboard
   source: >-
-    Hand-curated registry, scaffolded empty by `watermark onboard lebanon` (2026-12-30). No
-    Warren County roster is committed yet, so no body is enumerated and no discovery sweep
-    has run. When one lands, publishing blocks come from a read-only discovery pass
-    (`watermark --site lebanon subdivisions discover`) folded in by hand — discovery never
-    rewrites this file, so it is not a regenerator.
+    Empty registry generated from the Lebanon site profile in a fresh data directory.
+    Onboarding preserves existing registries. No Warren County roster or publication
+    findings are included.
 license: Public records (local government open data)
 access_tier: public
-# A peer registry, slug-scoped like subdivisions-canton and deliberately not a `{site}`-templated
-# entry: each is grounded in its own county's roster and reviewed body by body. Empty is the
-# honest state until a roster lands, and it does not make `record` live.
 site_scope: site:lebanon
 storage:
 - relpath: reference/subdivisions/lebanon/subdivisions.yaml
@@ -31,5 +28,5 @@ tags:
 - lebanon
 - meeting-records
 notes: >-
-  Empty registry (#2596). Use a Warren County roster to identify meeting bodies and
-  verify their publication schedules before adding them.
+  This command reproduces only the empty scaffold (#2596). A populated registry needs
+  its own reproducible source and build. Discovery is read-only.

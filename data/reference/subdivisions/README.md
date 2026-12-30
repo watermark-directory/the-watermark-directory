@@ -196,7 +196,9 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard lancaster`
 
 ### `subdivisions-lebanon` — Warren County Political-Subdivision Meeting-Records Registry (Lebanon)
 
-Source: Hand-curated registry, scaffolded empty by `watermark onboard lebanon` (2026-12-30). No Warren County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lebanon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:lebanon · Refresh: on-demand
+Source: Empty registry generated from the Lebanon site profile in a fresh data directory. Onboarding preserves existing registries. No Warren County roster or publication findings are included. · License: Public records (local government open data) · Access: public · Site scope: site:lebanon · Refresh: on-demand
+
+Regenerate: `watermark onboard lebanon --offline`
 
 | file | type | lfs |
 | --- | --- | --- |

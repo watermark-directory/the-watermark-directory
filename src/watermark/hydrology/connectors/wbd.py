@@ -224,7 +224,7 @@ def boundary_geojson(
         "caveats": [
             "Geometry is verbatim from the USGS WBD (WGS84 / EPSG:4326), display-only — "
             "no reprojection or simplification.",
-            "Selected as the HU containing the queried point (the tracked-AOI centroid).",
+            "Selected as the HU containing the queried point.",
         ],
     }
     if queried_point is not None:
