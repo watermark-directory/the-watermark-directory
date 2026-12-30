@@ -873,3 +873,22 @@ sites:
     map_lat: 40.1491
     map_lon: -82.6869
     map_zoom: 12
+
+  # Lebanon (#2596). Ohio Tax Credit Authority, 2023-12-11, CyrusOne exemption.
+  # Census 2024 place 3942364 lies in Dry Run–Turtle Creek (WBD 050902020803).
+  # The map point represents the city. Campus outfalls remain unverified.
+  - slug: lebanon
+    place: "Lebanon · Warren"
+    basin_label: "Turtle Creek · Little Miami"
+    basin_major: "little-miami"
+    receiving_water: null
+    state: "OH"
+    county: "Warren County, OH"
+    codename: null
+    mono: "LEB"
+    status: "tracking"
+    selectable: false
+    issue: "2596"
+    map_lat: 39.4242
+    map_lon: -84.2180
+    map_zoom: 12
