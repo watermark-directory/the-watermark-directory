@@ -853,3 +853,23 @@ sites:
     map_lat: 39.3405
     map_lon: -82.9961
     map_zoom: 12
+
+  # Johnstown (#2593). Ohio EPA 4PC00001*MD (OH0020508), Part I.C, schedules the
+  # municipal wastewater plant expansion. Its outfall reaches Raccoon Creek at RM 23.8.
+  # The water plant (4IW01002*JD) discharges to a tributary. Neither is the map point.
+  # Census 2024_gaz_place_39, GEOID 3939340, in USGS WBD HUC-8 05040006 (Licking).
+  - slug: johnstown
+    place: "Johnstown · Licking"
+    basin_label: "Raccoon Creek · Licking River"
+    basin_major: "muskingum"
+    receiving_water: null
+    state: "OH"
+    county: "Licking County, OH"
+    codename: null
+    mono: "JHN"
+    status: "tracking"
+    selectable: false
+    issue: "2593"
+    map_lat: 40.1491
+    map_lon: -82.6869
+    map_zoom: 12

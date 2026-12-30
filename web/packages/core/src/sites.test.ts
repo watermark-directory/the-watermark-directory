@@ -239,6 +239,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "fort-recovery",
       "violet-township",
       "chillicothe",
+      "johnstown",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
   });
@@ -309,8 +310,8 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 45 sites across 13 basins", () => {
-    expect(SITES.length).toBe(45);
+  it("the full network the selector depicts — 46 sites across 13 basins", () => {
+    expect(SITES.length).toBe(46);
     expect(groupSites("basin").length).toBe(13);
   });
 });

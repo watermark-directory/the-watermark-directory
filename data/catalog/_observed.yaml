@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-29T20:24:17.924534+00:00'
+reconciled_at: '2026-12-30T14:31:39.237833+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -3793,10 +3793,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: 57945b2121679bcd0702bbaf1f64c481ee1d6689acda283b5931414141aa5b8e
-    size_bytes: 108601
+    sha256: 6cdfe0ccff42f40bcb69b6fe61fa536312a29e2aa63f97b24c0a2214e18dda2f
+    size_bytes: 111256
     lfs_materialized: true
-    file_count: 41
+    file_count: 42
     missing: []
     asof: null
     stale: false
@@ -3951,6 +3951,15 @@ entries:
         exists: true
         sha256: f23a58a5e9f067bb04ae29fa93bb16479b46d849566a38f98bd81f06180fa0bb
         size_bytes: 2656
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      johnstown:
+        exists: true
+        sha256: 989c7dc5bf70e2f918409964d674b689bd141a65e50b0d1ca2ff25bac67e860f
+        size_bytes: 2655
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -7742,8 +7751,8 @@ entries:
     file_count: 1
     missing: []
     asof: null
-    stale: false
-    standing: current
+    stale: true
+    standing: overdue
     site_scope: site:sidney
   wwtp-oh0027952-wapakoneta:
     exists: true

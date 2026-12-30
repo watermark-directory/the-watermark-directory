@@ -6414,6 +6414,65 @@ _CHILLICOTHE = SiteProfile(
 )
 
 
+# Johnstown (#2593). Census 2024 Gazetteer place 3939340 lies in HUC-8 05040006
+# (USGS WBD point query). Ohio EPA permit 4PC00001*MD covers the municipal WWTP
+# expansion on Raccoon Creek. No industrial customer is inferred from that permit.
+_JOHNSTOWN = SiteProfile(
+    slug="johnstown",
+    county_name="Licking County, OH",
+    basin="muskingum",
+    nwis_sites=["TODO"],
+    nasa_power_lat=40.1491,
+    nasa_power_lon=-82.6869,
+    rsei_fips="39089",
+    econ_fips="39089",
+    eia861_utility_number=14006,
+    eia_state="OH",
+    parcels_url="TODO",
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=40.1491,
+    design_lon=-82.6869,
+    corridor_name="Raccoon Creek (Johnstown)",
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/johnstown/bosc-parcels.geojson",
+    footprint_relpath="extracted/johnstown/bosc-site-footprint.yaml",
+    climatology_relpath="reference/hydrology/johnstown/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/johnstown/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/johnstown/baseline.yaml",
+    rsei_relpath="reference/rsei/johnstown/inventory.yaml",
+    consumer_energy_relpath="reference/eia/johnstown/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/johnstown/demand-pressure.yaml",
+    grid_relpath="reference/eia/johnstown/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at the city centroid "
+        "(2026-12-30), boundary 54, company 23, aepohio.com. Ohio Power Co, EIA-861 "
+        "utility 14006. Service to individual customers remains [open]."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing point pending service records",
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -6456,6 +6515,7 @@ SITES: dict[str, SiteProfile] = {
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
     _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
     _CHILLICOTHE.slug: _CHILLICOTHE,
+    _JOHNSTOWN.slug: _JOHNSTOWN,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so

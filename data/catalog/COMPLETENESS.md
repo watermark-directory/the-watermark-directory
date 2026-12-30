@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-30T14:31:39.237833+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
 - **404** catalogued datasets — **341** reviewed.
-- **397** present · **7** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **7** overdue · **93** on a schedule but undated · **281** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **396** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **22** current · **8** overdue · **93** on a schedule but undated · **281** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -64,7 +64,7 @@ Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `wate
 | extracted | sandusky | 3 | 3 | 0 | 0 |
 | extracted | shalersville | 1 | 1 | 0 | 0 |
 | extracted | shawnee-township | 1 | 0 | 1 | 0 |
-| extracted | sidney | 5 | 5 | 0 | 0 |
+| extracted | sidney | 5 | 4 | 1 | 0 |
 | extracted | sos | 1 | 1 | 0 | 0 |
 | extracted | springfield | 2 | 2 | 0 | 0 |
 | extracted | tiffin | 2 | 2 | 0 | 0 |
@@ -144,6 +144,7 @@ Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `wate
 | fremont | 80 | 53 | 27 |
 | greenville | 81 | 55 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
+| johnstown | 76 | 44 | 32 |
 | lancaster | 80 | 54 | 26 |
 | lima | 144 | 136 | 8 |
 | lordstown | 80 | 54 | 26 |
@@ -180,3 +181,4 @@ Snapshot reconciled: **2026-12-29T20:24:17.924534+00:00**. Regenerate with `wate
 | `meetings` | extracted | stale |
 | `perry-township-meetings` | extracted | stale |
 | `shawnee-township-meetings` | extracted | stale |
+| `wwtp-oh0027421-sidney` | extracted | stale |
