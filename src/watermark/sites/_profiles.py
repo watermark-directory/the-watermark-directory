@@ -6476,9 +6476,8 @@ _JOHNSTOWN = SiteProfile(
 # Lebanon (#2596). Census 2024 place 3942364, USGS WBD 050902020803.
 # Ohio EPA 1PC00003*JD names Turtle Creek and the Little Miami for the regional
 # plant. The state exemption does not establish CIN5 or CIN7 utility connections.
-_LEBANON = SiteProfile(
+_LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies required county_name.
     slug="lebanon",
-    county_name="Warren County, OH",
     basin="little-miami",
     nwis_sites=["TODO"],
     nasa_power_lat=39.4242,
