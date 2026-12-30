@@ -1,0 +1,26 @@
+id: data-centers-johnstown
+title: "Johnstown / Licking County, OH — Data-Center Activity Register"
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Johnstown council packets (2026-08-18, 09-01, 12-01), November planning packet,
+    Ohio EPA drafts and discharge permits, city bid and election notices, Central
+    Ohio Parcels and Cologix disclosures checked 2026-12-30. See inline citations.
+license: Curated from cited public sources
+access_tier: public
+site_scope: site:johnstown
+storage:
+- relpath: extracted/johnstown/data-centers.md
+  media_type: text/markdown
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: reference
+tags:
+- data-center
+- johnstown
+notes: >-
+  Tracking issue 2593. The proposed district capacity schedule is shared. Neither
+  reserved capacity nor generator nameplate measures a customer's consumption.

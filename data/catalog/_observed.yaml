@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-30T17:49:19.342459+00:00'
+reconciled_at: '2026-12-30T19:11:29.478767+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -759,10 +759,10 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: dc053f3d4e0d77e143dbf22b9c9d35db643bafb1e1296dcd8e5fbfc73c9321b1
-    size_bytes: 1016188
+    sha256: a5fa0c8e70a23d1b3b925302be0c83751dad6084e0f1303bde294a42dc3da98d
+    size_bytes: 1031226
     lfs_materialized: true
-    file_count: 39
+    file_count: 40
     missing: []
     asof: null
     stale: false
@@ -913,6 +913,15 @@ entries:
         asof: null
         stale: false
         standing: uncheckable
+      johnstown:
+        exists: true
+        sha256: 345cf86f6d92f4108449f7a7d81d02610bd9846d20702ac8274b13ce6a80a236
+        size_bytes: 10558
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
       lancaster:
         exists: true
         sha256: 18d87d4f1d8d3bed61e287ab9373494740a0eebe21f9153d53c41abda7b24c84
@@ -942,8 +951,8 @@ entries:
         standing: uncheckable
       new-albany:
         exists: true
-        sha256: 269547a3900072acc03921c6f12bdbb36bcf3693f47e293c7a8b6a96387eff6a
-        size_bytes: 22834
+        sha256: 418583f1e433f6289cb78036196056587696f224d5e8a2ceaf4ae509405da3d6
+        size_bytes: 27314
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1263,6 +1272,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:hamilton-middletown
+  data-centers-johnstown:
+    exists: true
+    sha256: 345cf86f6d92f4108449f7a7d81d02610bd9846d20702ac8274b13ce6a80a236
+    size_bytes: 10558
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:johnstown
   data-centers-lancaster:
     exists: true
     sha256: 18d87d4f1d8d3bed61e287ab9373494740a0eebe21f9153d53c41abda7b24c84

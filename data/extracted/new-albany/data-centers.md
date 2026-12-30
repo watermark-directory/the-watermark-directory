@@ -313,3 +313,67 @@ counts, is **not recorded**. It cites no instrument, and Microsoft's own pages s
   <https://content.govdelivery.com/accounts/OHPUC/bulletins/42b0fab>
 - ABC6 (Pataskala site plan; ballot) —
   <https://abc6onyourside.com/news/local/pataskala-rejects-proposed-data-center-voters-to-decide-potential-ban-in-november>
+
+## Clover Valley Road
+
+[verified] Two Licking County addresses in the Johnstown-Monroe school district
+fall in **New Albany City, Jersey Township**. On 2026-12-30 the
+[regional parcels layer](https://maps.columbus.gov/arcgis/rest/services/CityServices/KeyLayers/MapServer/3)
+returned these matches by SITEADDRESS and COUNTY. The district and the 43031 ZIP
+code alone cannot assign a project to Johnstown.
+
+| Address | Parcel and listed owner | Instrument |
+| --- | --- | --- |
+| 3356 Clover Valley Road NW | 095-111720-00.000 · EdgeConneX MCN New Albany North Propco 1 LLC | [Ohio EPA P0140005](https://ohioepa.commentinput.com/?id=6TNaMPdx29) · data center and power generation |
+| 3439 Clover Valley Road | 095-111732-00.003 · Will-Power OH LLC | [Ohio EPA P0139969](https://ohioepa.commentinput.com/?id=8SDuGx26b5) · generation for Meta |
+
+[verified] The [North draft](https://scs-public.s3-us-gov-west-1.amazonaws.com/env_production/oid372/did200149/pid_215575/project-documents/P0140005.pdf#page=3)
+(facility 0145000626, PDF p. 3) lists 30 gas engines, including six redundant
+units, nine emergency diesel engines, four black-start diesels and two fire pumps.
+The emissions calculation uses 24 nonredundant gas engines. The notice extended
+comments through December 30, 2026 at 11:59 p.m. [open] Check for final action.
+The parcel is outside the 22 listed in the [Johnstown Piper Farms proposal](../johnstown/data-centers.md#land-and-control).
+
+[verified] The [city hearing notice](https://newalbanyohio.org/event/ohio-epa-public-meeting-meta-will-power-socrates-the-younger-draft-air-permit/)
+identifies **Socrates the Younger** as generation serving Meta. [open] Reconcile its
+service boundary with the Morse Road generation described above before adding any
+capacity. A generator address alone cannot establish another data hall.
+
+[open] The layer also lists EdgeConneX MCN New Albany South Propco 2 LLC on
+095-112056-00.006, 095-112080-02.001 and 095-112188-00.000. Check the deeds,
+approved site plans and air applications before counting another campus.
+
+[verified] The [October 27, 2025 Ohio Tax Credit Authority minutes](https://dam.assets.ohio.gov/image/upload/development.ohio.gov/business/stateincentives/Meeting_Minutes_10.27.2025.pdf#page=2)
+identify South Propco 2 alongside South Propco 1 and South Opco 1. The 4–0 vote
+approved a 50% equipment sales and use tax exemption for 2026–2035 with commitments
+of $1B investment, 32 full-time equivalents and $4M in new annual payroll. These
+are commitments for the South project. Keep them separate from Piper Farms.
+
+## Licking County construction records
+
+[verified] Selected rows of the [Ohio EPA construction stormwater list](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=403)
+dated December 29, 2026. The last column measures total land disturbance in acres.
+The PDF changes in place. Match by permit number on later editions.
+
+| PDF p. | Permit | Facility and location | Acres |
+| ---: | --- | --- | ---: |
+| 403 | `4GC09913*BG` | Amazon Data Services, Miller Road NW | 132.73 |
+| 403 | `4GC09923*AG` | Microsoft CMH18, 129 North High Street, Hebron | 210.50 |
+| 403 | `4GC09931*AG` | CyrusOne New Albany, 12181 Jug Street Road | 55.65 |
+| 404 | `4GC10056*AG` | Vantage OH-11, Horizon Court | 54.49 |
+| 409 | `4GC10537*CG` | Burr Computer Environments, South Site Data Center, Clover Valley Road | 68.52 |
+| 411 | `4GC10717*CG` | Burr, temporary construction logistics, Clover Valley Road | 168.41 |
+| 416 | `4GC11184*AG` | Aligned Data Centers (Pataskala) Propco LLC, CMH01, 6770 Mink Street | 86.00 |
+| 418 | `4GC11351*AG` | Will-Power OH, STY generation, 3439 Clover Valley Road | 76.57 |
+| 419 | `4GC11481*AG` | Will-Power OH, additional STY laydown yard, 3445 Clover Valley Road | 34.72 |
+
+[inference] The 3439 address and applicant match P0139969. Treat 3445 as a support
+yard even though its postal city is Johnstown. The South Site row lacks a parcel
+identifier linking it to the South tax award. [open] Obtain the construction
+plans, notices of intent and termination records. In particular, the March 13,
+2026 Aligned permit predates the reported Pataskala rejection above. It does
+not establish subsequent local approval. Do not sum potentially overlapping
+disturbance areas or use them as impervious acres.
+
+[verified] SHA-256 of the December 29 list used here and for Johnstown:
+`c075a4b8ca232fe6bbf381789fe3224643a83e72147980721b1f48ea1e03a27b`.

@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-30T17:49:19.342459+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-30T19:11:29.478767+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **405** catalogued datasets — **341** reviewed.
-- **397** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **281** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **406** catalogued datasets — **341** reviewed.
+- **398** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **282** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -41,6 +41,7 @@ Snapshot reconciled: **2026-12-30T17:49:19.342459+00:00**. Regenerate with `wate
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
+| extracted | johnstown | 1 | 1 | 0 | 0 |
 | extracted | kdow | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
 | extracted | lancaster | 1 | 1 | 0 | 0 |
@@ -145,7 +146,7 @@ Snapshot reconciled: **2026-12-30T17:49:19.342459+00:00**. Regenerate with `wate
 | fremont | 80 | 53 | 27 |
 | greenville | 81 | 55 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
-| johnstown | 76 | 44 | 32 |
+| johnstown | 77 | 46 | 31 |
 | lancaster | 80 | 54 | 26 |
 | lebanon | 76 | 44 | 32 |
 | lima | 144 | 136 | 8 |
