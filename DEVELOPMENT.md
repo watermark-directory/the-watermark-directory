@@ -105,8 +105,11 @@ runs the command on the 2nd of each month and opens a pull request with whatever
   to the diff for those datasets.
 - **Always from the default branch.** The workflow checks out the default branch even when a
   manual run is started from another one, and refuses any change outside `data/reference/`
-  and the two catalog files, whether or not reference data changed.
-- **It does not advance a clock.** A pull rewrites data. It writes no `last_refreshed`.
+  and the catalog snapshot, completeness report and check dates.
+- **Check dates.** The workflow passes `--record-checks` to record each successful connector
+  run in `data/catalog/_checks.json` by site and dataset (UTC). Review a date-only PR even
+  when data is identical. Skips and failures preserve prior dates. A check can use cached
+  or pinned inputs, so it leaves `last_refreshed` and freshness calculations alone.
 
 ### Staleness — a report, never a gate
 

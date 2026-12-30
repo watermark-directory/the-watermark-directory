@@ -139,14 +139,11 @@ export function newestRefresh(items: readonly CatalogItem[]): string | null {
 }
 
 /**
- * One pulled source as the site holding it reads it (#2420): its schedule, the two dates the
+ * One pulled source as the site holding it reads it (#2420): its schedule, the dates the
  * record has for it, and where it stands.
  *
- * The two dates answer different questions and are kept apart on purpose. `pulled` is the
- * declared one: typed into the catalog entry, one value for every site that holds the dataset,
- * and the date the standing is measured against. `changed` is this site's own: when its copy
- * last changed in the repository, read from git. Neither is "last checked". A pull that returns
- * identical data changes nothing and is recorded nowhere, so `changed` is a floor.
+ * Keep the declared network pull date, the site's last successful connector run and the
+ * last Git change separate. Only the declared date contributes to the freshness calculation.
  */
 export interface SourceClock {
   id: string;
@@ -156,6 +153,7 @@ export interface SourceClock {
   cadence: string;
   pulled: string | null;
   changed: string | null;
+  checked: string | null;
   freshness: CatalogFreshness;
 }
 
@@ -179,6 +177,7 @@ export function sourceClocks(items: readonly CatalogItem[]): SourceClock[] {
       cadence: c.cadence,
       pulled: isoDate(c.last_refreshed),
       changed: isoDate(c.last_changed),
+      checked: isoDate(c.last_checked),
       freshness: catalogFreshness(c.observed, c.site_scope),
     }))
     .sort((a, b) => (b.changed ?? "").localeCompare(a.changed ?? "") || a.title.localeCompare(b.title));

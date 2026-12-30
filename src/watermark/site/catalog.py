@@ -26,6 +26,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from watermark.catalog import CatalogEntry, ProducerKind, load_entries
+from watermark.catalog.floor import load_checks
 from watermark.catalog.reconcile import ObservedEntry, _members, load_observed
 from watermark.catalog.resolve import site_members
 from watermark.catalog.sites import owner_matches, site_title
@@ -183,6 +184,7 @@ def export_catalog(
     """
     settings = settings or get_settings()
     snapshot = load_observed(settings=settings)
+    checks = load_checks(settings.catalog_dir / "_checks.json").get(settings.site, {})
     entries = [e for e in load_entries(settings=settings) if _in_site_scope(e, settings.site)]
     paths = {e.id: _site_paths(e, settings.site, settings) for e in entries}
     if git_dates is None:
@@ -193,6 +195,7 @@ def export_catalog(
     items: list[CatalogItem] = []
     for entry in entries:
         obs = snapshot.entries.get(entry.id) if snapshot else None
+        checked = checks.get(entry.id) if paths[entry.id] else None
         items.append(
             CatalogItem(
                 id=entry.id,
@@ -214,6 +217,7 @@ def export_catalog(
                 cadence=entry.refresh.cadence,
                 ttl_days=entry.refresh.ttl_days,
                 last_refreshed=entry.refresh.last_refreshed,
+                last_checked=checked.isoformat() if checked else None,
                 last_changed=_last_changed(paths[entry.id], git_dates),
                 tags=list(entry.tags),
                 storage=[

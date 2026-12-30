@@ -39,7 +39,7 @@ const states = tally(rows.map((c) => freshnessLabel(catalogFreshness(c.observed,
 // site's pull, and "the most recent pull in this set" must not be one that never happened here.
 const refreshed = newestRefresh(rows.filter((c) => c.observed?.exists === true));
 
-// When each source last moved (#2420). The lede above counts states; this names the dates
+// Source checks and changes (#2420). The lede above counts states; this names the dates
 // behind them, one row per source the site pulls and holds. It reads the WHOLE site catalog and
 // not just the rows behind the documented datasets, which were 8 of Sidney's 26 pulled sources:
 // a source with no README of its own is still one the reader is relying on.
@@ -109,14 +109,14 @@ const anyChange = clocks.some((c) => c.changed !== null);
       clocks.length > 0 && (
         <section class="srcclock" aria-labelledby="srcclock-head">
           <h2 class="hub-subhead" id="srcclock-head">
-            When each source last moved
+            Source checks and changes
           </h2>
           <p class="srcclock-say">
             The <span class="num">{clocks.length}</span> outside sources this site pulls, most
-            recently changed first. Two dates, kept apart. The <strong>pull date</strong> is
-            typed into the catalog when a source is pulled, and it is one date for every site
-            that holds the source. <strong>Last changed</strong> is this site's own copy: the
-            day it last changed in the repository.
+            recently changed first. <strong>Last checked</strong> shows when this site's automated
+            pull last succeeded, even if the data stayed the same. <strong>Last changed</strong>
+            shows when this site's files last changed in the repository. The catalog records
+            one <strong>pull date</strong> across all sites for each source.
           </p>
           <div class="srcclock-scroll">
             <table class="srcclock-table">
@@ -125,6 +125,7 @@ const anyChange = clocks.some((c) => c.changed !== null);
                   <th scope="col">Source</th>
                   <th scope="col">Refreshes</th>
                   <th scope="col">Pull date</th>
+                  <th scope="col">Last checked</th>
                   <th scope="col">Last changed</th>
                   <th scope="col">Standing</th>
                 </tr>
@@ -142,6 +143,7 @@ const anyChange = clocks.some((c) => c.changed !== null);
                     </th>
                     <td>{cadenceLabel(c.cadence)}</td>
                     <td class="srcclock-date">{c.pulled ?? <span class="srcclock-none">none on file</span>}</td>
+                    <td class="srcclock-date">{c.checked ?? <span class="srcclock-none">unrecorded</span>}</td>
                     <td class="srcclock-date">{c.changed ?? <span class="srcclock-none">no history</span>}</td>
                     <td>{freshnessLabel(c.freshness)}</td>
                   </tr>
@@ -150,8 +152,8 @@ const anyChange = clocks.some((c) => c.changed !== null);
             </table>
           </div>
           <p class="hublede-cite">
-            Neither date is a check date. A pull that returns the same data changes nothing and is
-            recorded nowhere, so a source may have been looked at since its copy last changed.
+            We record checks for automated pulls of economic, energy, grid and toxics data.
+            A pull can use cached data or a specific release. Check dates do not affect standing.
             {!anyChange &&
               " This build had no repository history to read, so no change dates are shown."}
           </p>

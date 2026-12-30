@@ -84,6 +84,8 @@ root [`CLAUDE.md`](../../../CLAUDE.md).
   `catalog check` compares on depth-1 checkouts where git has no answer. `catalog[].own` rides
   along: false only on the reference build's rows for other sites' datasets, so a per-site
   listing there does not have to re-derive `owner_matches` in TypeScript.
+- **`catalog[].last_checked`** (#2420) comes only from recorded connector successes in
+  `data/catalog/_checks.json` for that site and dataset. Leave missing dates unknown.
 - **`objectstore.py`** backs the object-store CLI (serving real source bytes from R2), not the
   bundle.
 - The legacy Python SSG (`build.py` / `render.py` / `nav` / `templates/` / `assets/`, the

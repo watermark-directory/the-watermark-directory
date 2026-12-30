@@ -398,3 +398,15 @@ def test_collection_helper_direct() -> None:
 
     assert _collection(e("reference/echo/maumee-wwtp.all-npdes.yaml")) == "echo"
     assert _collection(e(None)) == "reference"  # no storage -> scope
+
+
+def test_check_dates_are_site_specific_and_independent_of_git(tmp_path: Path) -> None:
+    settings = _per_site_tree(tmp_path)
+    (settings.catalog_dir / "_checks.json").write_text(
+        '{"mansfield":{"parcel-assemblage":"2026-12-29"},"lima":{"parcel-assemblage":"2026-12-30"}}'
+    )
+    row = _dated(settings, "mansfield", {})
+    assert row.last_checked == "2026-12-29"
+    assert row.last_changed is None
+    assert _dated(settings, "fort-wayne", {}).last_checked is None
+    assert _dated(settings, "lima", {}).last_checked is None  # no copy
