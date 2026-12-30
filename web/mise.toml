@@ -55,7 +55,7 @@ env = { WATERMARK_SKIP_EXPORT = "1", WATERMARK_BUNDLE_DIR = "sites" }
 # weeks. A gate you cannot tell apart from a skipped gate is not a gate.
 #
 # The steps are INDEPENDENT until the build's artifact exists, so they run concurrently in two
-# waves: lint / markdown / types / tests alongside the build (the critical path), then the five
+# waves: lint / markdown / types / tests alongside the build (the critical path), then the six
 # `dist/` guards together. Each step's output is captured and printed whole, in the fixed order
 # below, so a parallel run reads exactly like the serial one did. The #2026 contract is unchanged:
 # every step runs, nothing is fail-fast, failures are aggregated.
@@ -101,23 +101,25 @@ finish types    "types (astro + tsc)"     || true
 finish tests    "tests (vitest)"          || true
 finish build    "build (astro, offline)"  || built=0
 
-# The five post-build guards read `dist/`. If the build failed there is no artifact to check, so
-# they are REPORTED as unrun rather than either cascading five misleading failures or vanishing.
+# The six post-build guards read `dist/`. If the build failed there is no artifact to check, so
+# they are REPORTED as unrun rather than either cascading six misleading failures or vanishing.
 if [ "$built" = "1" ]; then
   start links     pnpm run check:links
   start routes    pnpm run check:routes
   start sitescope pnpm run check:site-scope
   start docgate   pnpm run check:doc-gate
+  start privacy    pnpm run check:privacy
   start readertext pnpm run check:reader-text
 
   finish links     "links"                || true
   finish routes    "routes (#1887)"       || true
   finish sitescope "site-scope (#2005)"   || true
   finish docgate   "doc-gate (#2149)"     || true
+  finish privacy    "privacy (#2510)"     || true
   finish readertext "reader-text (#2521)" || true
 else
-  printf '\n\033[33mskipped (no build artifact):\033[0m links, routes, site-scope, doc-gate, reader-text\n'
-  failures="${failures}  - build failed, so links / routes / site-scope / doc-gate / reader-text did not run
+  printf '\n\033[33mskipped (no build artifact):\033[0m links, routes, site-scope, doc-gate, privacy, reader-text\n'
+  failures="${failures}  - build failed, so links / routes / site-scope / doc-gate / privacy / reader-text did not run
 "
 fi
 
@@ -125,7 +127,7 @@ if [ -n "$failures" ]; then
   printf '\n\033[31m//web:check FAILED\033[0m\n%s' "$failures"
   exit 1
 fi
-printf '\n\033[32m//web:check passed\033[0m — all 10 steps.\n'
+printf '\n\033[32m//web:check passed\033[0m — all 11 steps.\n'
 '''
 
 [tasks.test]

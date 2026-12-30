@@ -3,23 +3,17 @@
 // the commitment is the platform's, not one watershed point's, so it lives beside
 // /about, /wiki, /ask (see the GLOBAL_ROUTE allowlist in lib/rehype-doc-links.ts).
 //
-// Content discipline (#1315): this is not boilerplate — every claim tracks a real
-// data surface in the code. Anonymous reading is static + trackerless; the paragraphs
-// below describe the *only* places user data is touched: the optional performance beacon
-// (functions/api/rum.ts), Ask (functions/api/ask.ts), Submit (functions/api/submit.ts),
-// and accounts (functions/api/account/* + auth/*, identity via Cognito, prefs in Lakebase
-// `user_prefs`). Account features ship dark behind AUTH_ENABLED, so they're framed as
-// conditional. Static + JS-off: no islands, no interactivity.
+// Keep service disclosures in sync with the live edge, browser RUM and API traces.
 import Base from "~/layouts/Base.astro";
 
 // Single source of truth for the stamp — bump when the policy's substance changes.
-const LAST_UPDATED = "8 July 2026";
+const LAST_UPDATED = "30 December 2026";
 ---
 
 <Base
   title="Privacy"
   section="about"
-  description="What Watermark does and doesn't collect: static, trackerless reading, and an honest account of the few surfaces that touch user data."
+  description="How Watermark uses Cloudflare, Google Fonts and Honeycomb, and what happens when you ask a question, submit a tip or sign in."
 >
   <article class="prose privacy">
     <p class="crumb"><a href="/about">← About</a></p>
@@ -28,44 +22,37 @@ const LAST_UPDATED = "8 July 2026";
       <span class="eyebrow-rule" aria-hidden="true"></span>
       <span class="eyebrow-label">Privacy policy</span>
     </div>
-    <h1>Read without being watched<span class="period">.</span></h1>
+    <h1>Reading Watermark without an account<span class="period">.</span></h1>
 
     <p class="lead">
-      Watermark is a static, public-record site. Reading it takes no account, sets no
-      cookies, and runs no analytics or advertising trackers — every page reads with
-      JavaScript off. This page states that plainly, and gives an honest account of the
-      few places where using the site does touch your data.
+      You can read Watermark without signing in. We don’t use advertising trackers or session
+      replay. Cloudflare provides hosting and analytics, Google serves our fonts, and we use
+      Honeycomb for performance and error monitoring when enabled.
     </p>
 
-    <p class="scope-note">
-      This describes the current build. Some surfaces below — accounts, email digests —
-      ship behind a switch and may not be live in this pre-launch site yet; when they are,
-      this is how they behave.
-    </p>
-
-    <h2 id="reading">Reading anonymously</h2>
-    <p>
-      The site is a set of static files served from <strong>Cloudflare Pages</strong>. Reading
-      any page — a record, a document, a report — requires no login and stores nothing on your
-      device for us. There are <strong>no advertising trackers, no analytics cookies, and no
-      third-party tags</strong>, and no page depends on JavaScript to be read.
-    </p>
-    <p>
-      Two small exceptions, both first-party and neither identifying you:
-    </p>
+    <h2 id="reading">What gets sent when you read</h2>
     <ul>
       <li>
-        <strong>Edge logs.</strong> Like any web host, Cloudflare processes your IP address and
-        request in transit to serve the page and block abuse. We use it transiently for
-        rate-limiting the interactive endpoints below; we don't build a profile from it.
+        <strong>Cloudflare</strong> hosts Watermark, handles requests and helps prevent abuse.
+        Its analytics script reports page visits and loading performance. Cloudflare receives
+        your IP address when your browser connects.
       </li>
       <li>
-        <strong>Performance telemetry (optional).</strong> When enabled, the browser may send an
-        anonymous beacon of page-load timings (Core Web Vitals) and JavaScript errors to our
-        monitoring backend (Honeycomb) so we can keep the site fast and unbroken. It carries no
-        account, no name, and no reading history — just the technical shape of the page load.
+        <strong>Google Fonts</strong> provides the typefaces used on this site. When your browser
+        requests a stylesheet or font from Google, Google receives your IP address directly.
+      </li>
+      <li>
+        <strong>Honeycomb</strong> helps us diagnose slow pages and errors. When browser monitoring
+        is enabled, your browser sends Watermark the page path, timing and connection information,
+        and details of JavaScript errors. We forward those reports to Honeycomb. Error details
+        can include messages, filenames and stack traces.
       </li>
     </ul>
+    <p>
+      When service monitoring is enabled, we send Honeycomb technical details about Ask requests,
+      including response times, the model used and how many records matched. For requests through
+      our MCP interface, reports can include the session ID, method, tool name and response time.
+    </p>
     <p>
       Interactive forms (Ask, Submit) use <strong>Cloudflare Turnstile</strong>, a
       privacy-preserving alternative to CAPTCHA that verifies you're not a bot without the
@@ -106,7 +93,7 @@ const LAST_UPDATED = "8 July 2026";
 
     <h2 id="accounts">If you create an account</h2>
     <p>
-      An account is entirely optional — nothing on the reading side requires one. If you do sign
+      Account features and email digests may not be available yet. If you do sign
       up, identity is handled by <strong>AWS Cognito</strong>, which holds your email address, a
       verified-email flag, and a stable user identifier. Sign-in uses a standard authorization-code
       flow; your session's refresh token is kept in an <code>HttpOnly</code>, <code>Secure</code>
@@ -181,15 +168,6 @@ const LAST_UPDATED = "8 July 2026";
     margin: 1.1rem 0 1.4rem;
     max-width: 40ch;
     text-wrap: pretty;
-  }
-
-  .privacy .scope-note {
-    font-size: var(--fs-sm-rel);
-    line-height: 1.6;
-    color: var(--bosc-muted);
-    border-left: 3px solid var(--bosc-rule);
-    padding: 0.15rem 0 0.15rem 0.9rem;
-    margin: 0 0 2rem;
   }
 
   .privacy p,
