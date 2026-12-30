@@ -330,6 +330,8 @@ jobs:
           url="$(grep -oiE 'https://[a-z0-9._-]+\.pages\.dev' deploy.log | tail -n 1)"
           echo "deployment-url=$url" >> "$GITHUB_OUTPUT"
       - name: Check public privacy disclosures after edge injection
+        env:
+          SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
         run: node web/scripts/check-privacy.mjs "$SITE_URL"
       - name: Smoke-test annual and replay downloads
         env:
