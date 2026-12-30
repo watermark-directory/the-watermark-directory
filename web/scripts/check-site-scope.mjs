@@ -81,13 +81,21 @@ if (!existsSync(NETWORK)) {
 
 // route (path below the site root) -> content hash -> [site, …], plus one sample region per hash
 // so the empty-state exemption can inspect what actually collided.
+const titles = new Map();
+const titleErrors = [];
 const byRoute = new Map();
 const regionByHash = new Map();
 for (const site of readdirSync(NETWORK)) {
   const siteDir = join(NETWORK, site);
   if (!statSync(siteDir).isDirectory()) continue;
   for (const file of pages(siteDir)) {
-    const region = contentRegion(readFileSync(file, "utf-8"));
+    const html = readFileSync(file, "utf-8");
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
+    if (!title) titleErrors.push(`Missing network title in ${file}`);
+    else if (titles.has(title)) {
+      titleErrors.push(`duplicate network title "${title}" in ${file} and ${titles.get(title)}`);
+    } else titles.set(title, file);
+    const region = contentRegion(html);
     if (region === null) continue; // no prose article (redirects, shells) — nothing to compare
     const route = relative(siteDir, file).replace(/(^|\/)index\.html$/, "") || "(root)";
     const hash = createHash("md5").update(region).digest("hex");
@@ -339,6 +347,11 @@ if (leaks.length > 0) {
       "the whole build. Read `Astro.props` and pass the slug explicitly to every bundle read, and " +
       "declare `getStaticPaths` as a function declaration rather than an arrow expression.",
   );
+  process.exit(1);
+}
+
+if (titleErrors.length) {
+  console.error(titleErrors.join("\n"));
   process.exit(1);
 }
 

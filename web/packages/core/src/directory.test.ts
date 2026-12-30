@@ -10,6 +10,7 @@ import {
   TIER_DEPTH_ORDER,
   TIER_PILL,
 } from "./directory";
+import { loadFeed } from "./bundle";
 import type { FacilityStatus, HypothesisAssessmentItem, HypothesisItem } from "./feeds";
 import { SITE_BASE } from "./routes";
 import { SITES, type SiteRollup } from "./sites";
@@ -316,7 +317,16 @@ describe("directory hypotheses — one network, read three ways (#308)", () => {
   });
 
   it("counts assessment progress in the hypothesis-card line, and the network in the water line", () => {
-    expect(hypothesisCount("water", DATA)).toBe(`${SITES.length} sites · 13 basins`);
+    // Neither the fallback text nor the exported thesis should carry a second count.
+    const water = loadFeed<HypothesisItem[]>("hypotheses", "lima").find((h) => h.id === "water");
+    expect(water).toBeDefined();
+    for (const cfg of [hypothesisConfig("water"), hypothesisConfig("water", water)]) {
+      expect(`${cfg.blurb} ${cfg.axisTitle}`).not.toMatch(
+        /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen) basins?\b/i,
+      );
+    }
+    const basins = new Set(SITES.map((site) => site.basinMajor)).size;
+    expect(hypothesisCount("water", DATA)).toBe(`${SITES.length} sites · ${basins} basins`);
     expect(hypothesisCount("defense", DATA)).toBe(`6 assessed · ${SITES.length - 6} to review`);
     expect(hypothesisCount("surveillance", DATA)).toBe(`4 assessed · ${SITES.length - 4} to review`);
   });

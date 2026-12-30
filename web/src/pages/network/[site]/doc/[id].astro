@@ -49,6 +49,7 @@ import { teardownForRel } from "@watermark/core/teardowns";
 
 type DocProps = {
   entry: DocumentEntry;
+  duplicateName: boolean;
   collectionTitle: string;
   collectionSlug: string;
   containerSlug: string | null;
@@ -63,6 +64,15 @@ export function getStaticPaths() {
   return withSitePaths((slug: string) => {
     if (!facetAvailable(slug, "documents")) return [];
     const feed = hasFeed("documents") ? loadFeed<DocumentCollectionItem[]>("documents") : [];
+    // Separate documents can have identical filenames even within one collection.
+    const names = new Set<string>();
+    const duplicates = new Set<string>();
+    for (const collection of feed) {
+      for (const entry of collection.entries.filter(isRoutableDoc)) {
+        if (names.has(entry.name)) duplicates.add(entry.name);
+        names.add(entry.name);
+      }
+    }
     const summaries = new Map(summarizeCollections(feed).map((s) => [s.slug, s]));
     return feed.flatMap((collection) => {
       const summary = summaries.get(collection.slug);
@@ -87,6 +97,7 @@ export function getStaticPaths() {
           params: { id: documentId(entry.rel) },
           props: {
             entry,
+            duplicateName: duplicates.has(entry.name),
             collectionTitle: collection.title,
             collectionSlug: collection.slug,
             containerSlug: containerOf(entry.rel),
@@ -99,8 +110,17 @@ export function getStaticPaths() {
     });
   });
 }
-const { entry, collectionTitle, collectionSlug, containerSlug, containerRouted, prev, next, slug } =
-  Astro.props as unknown as DocProps & { slug: string };
+const {
+  entry,
+  duplicateName,
+  collectionTitle,
+  collectionSlug,
+  containerSlug,
+  containerRouted,
+  prev,
+  next,
+  slug,
+} = Astro.props as unknown as DocProps & { slug: string };
 
 const access = docAccess(entry);
 const accessChip = {
@@ -184,7 +204,8 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
 ---
 
 <Base
-  title={entry.name}
+  title={duplicateName ? `${entry.name} · ${documentId(entry.rel)}` : entry.name}
+  trailLeaf={entry.name}
   description={description}
   section="site"
   trailInsert={trailInsert}

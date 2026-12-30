@@ -672,6 +672,9 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Check privacy disclosures and external resources
+        run: pnpm run check:privacy
+
       - name: Check internal links
         run: pnpm run check:links
 

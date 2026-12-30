@@ -19,6 +19,7 @@
     "check:routes": "node scripts/check-routes.mjs",
     "check:site-scope": "node scripts/check-site-scope.mjs",
     "check:doc-gate": "node scripts/check-doc-gate.mjs",
+    "check:privacy": "node scripts/check-privacy.mjs",
     "check:reader-text": "node scripts/check-reader-text.mjs",
     "gen:icons": "node scripts/gen-icons.mjs",
     "test": "vitest run",

@@ -36,6 +36,7 @@ import {
   studyCoverSummary,
   studyHref,
   studySiblings,
+  studyInventory,
   studyStatusSummary,
   studyToc,
 } from "@watermark/core/study";
@@ -49,6 +50,7 @@ const facility = resolveStudyFacility(slug);
 const siblings = studySiblings(slug);
 const toc = studyToc(slug);
 const summary = studyStatusSummary(slug);
+const inventory = studyInventory(slug);
 const facStatus = facilityStatus(slug);
 const facMeta = FACILITY_STATUS_META[facStatus];
 
@@ -125,7 +127,7 @@ const pad = (n: number): string => String(n).padStart(2, "0");
       }
       <p class="studycover-count">
         {summary.data} of {summary.total} chapters on the record · {summary.partial} partial ·{" "}
-        {summary.gap} {summary.gap === 1 ? "gap" : "gaps"} named{
+        {inventory.summary}{
           summary.na > 0 && ` · ${summary.na} watching`
         }
       </p>

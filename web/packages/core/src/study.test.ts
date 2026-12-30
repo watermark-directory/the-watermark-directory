@@ -28,6 +28,7 @@ import {
   studyCoverSummary,
   studyChapterModel,
   studyGapLeads,
+  studyInventory,
   studyHref,
   studyPreview,
   studyStatusSummary,
@@ -378,6 +379,20 @@ describe("studyToc / studyStatusSummary — the cover strip's model", () => {
       expect(ch.href).toContain("/study/");
       expect(["data", "partial", "gap", "na"]).toContain(ch.status);
     }
+  });
+
+  it("counts distinct linked leads and the remaining local questions once", () => {
+    const { rows, openQuestions, summary } = studyInventory("lima");
+    const ids = new Set(
+      rows.flatMap((row) => [...row.leadIds, ...row.gaps.flatMap((gap) => gap.leadIds ?? [])]),
+    );
+    expect(ids.size).toBeGreaterThan(0);
+    for (const q of openQuestions) {
+      expect(ids.has(q.id)).toBe(false);
+      if (q.origin === "hypothesis") expect(q.id.endsWith(":lima")).toBe(true);
+      ids.add(q.id);
+    }
+    expect(summary).toContain(`${ids.size} open question`);
   });
 
   it("summarizes verdict counts for the home cards", () => {

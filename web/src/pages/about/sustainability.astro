@@ -41,8 +41,8 @@ const greenopsPrinciples: { icon: string; title: string; body: string }[] = [
   },
   {
     icon: "locked",
-    title: "No tracker sprawl",
-    body: "No analytics scripts, ad pixels, or session replay. Less fetched and less run, on every single page view.",
+    title: "What loads on a visit",
+    body: "We use Cloudflare for hosting and analytics and Google Fonts for typefaces. When enabled, performance and error reports go through Watermark to Honeycomb. We don’t use ad pixels or session replay.",
   },
   {
     icon: "filter",
@@ -1128,7 +1128,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
 
   @media (max-width: 640px) {
     .sust { padding: 28px 20px 80px; }
-    .sust-charts-grid { grid-template-columns: 1fr; }
+    .sust-charts-grid { grid-template-columns: minmax(0, 1fr); }
     .sust-greenops-grid { grid-template-columns: 1fr; }
     .sust-ai-grid { grid-template-columns: 1fr; }
   }

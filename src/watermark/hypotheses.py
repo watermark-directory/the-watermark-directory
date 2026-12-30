@@ -169,7 +169,7 @@ HYPOTHESES: dict[str, Hypothesis] = {
         thesis=(
             "The original thesis: hyperscale compute lands where it can pull power and "
             "water, and a data center's intake, discharge, and downstream effects are "
-            "basin facts. Sites nest by drainage — two divides, nine basins. Lima is the "
+            "basin facts. Sites nest by drainage. Lima is the "
             "live, fully-assembled reference. "
             "A coercion sub-thesis: in municipalities with declining populations, "
             "the receiving WWTP may be running lean on influent — below the biological-treatment "

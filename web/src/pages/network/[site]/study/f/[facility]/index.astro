@@ -89,7 +89,7 @@ const POINTERS: Record<string, { text: string; href?: string; link?: string }> =
       }
       <p class="facstudy-count">
         {summary.data} of {summary.total} chapters on the record · {summary.partial} partial ·{" "}
-        {summary.gap} {summary.gap === 1 ? "gap" : "gaps"} named
+        {summary.gap} {summary.gap === 1 ? "chapter" : "chapters"} awaiting records
       </p>
       <StudyVerdictStrip toc={toc} />
     </header>
