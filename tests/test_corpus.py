@@ -683,7 +683,10 @@ def test_the_committed_compliance_genres_all_load() -> None:
     }
     # 30 -> 31: `oepa/wapakoneta/edoc-3793658.inspection.yaml`, Ohio EPA's 2025-07-29 CEI of the
     # Wapakoneta WRF (#2184).
-    assert len(corpus.inspections) == 31
+    assert len(corpus.inspections) == 32
+    assert any(
+        rel == "oepa/jeffersonville/edoc-4345789.inspection.yaml" for rel, _ in corpus.inspections
+    )
     # 9 -> 10 (#2175): `legal/2025_CSO_Annual_Report.progress-report.yaml`, Lima's CY2025 CSO
     # annual report, the last of the WWTP production. It keys `progress_report:` because that is
     # the genre a clause-by-clause report against a consent order is — the CSO report answers the

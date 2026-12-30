@@ -107,6 +107,7 @@ def test_the_registry_holds_exactly_these_non_data_center_facilities() -> None:
     assert other == {
         "wpafb": FacilityKind.FEDERAL_INSTALLATION,
         DEFIANCE: FacilityKind.PAPER_MILL,
+        "jeffersonville": FacilityKind.BATTERY_MANUFACTURER,
     }
 
 
@@ -166,6 +167,7 @@ def test_the_campus_only_list_covers_every_sizing_field_on_the_model() -> None:
         "installation",
         "mill",
         "station",
+        "battery",
         "operator",
         "operator_citation",
         "footprint_relpath",
@@ -388,8 +390,7 @@ def test_the_study_computes_no_campus_chapter_for_the_mill(
     for cid in watch:
         (reason,) = rows[cid]["statusReasons"]
         assert reason.startswith(
-            "The facility on this site's record, First Quality Tissue Midwest, is a paper mill, "
-            "not a data center."
+            "First Quality Tissue Midwest is a paper mill. This chapter uses a data-center model"
         ), cid
         assert rows[cid]["facilityKey"] is None
         assert rows[cid]["stats"] == []
@@ -403,7 +404,7 @@ def test_a_federal_installation_is_still_the_studys_project(
     assert rows["project"]["model"]["status"] == "data"
     assert rows["water-supply"]["facility_key"] == "wright-patterson-afb"
     assert all(
-        "not a data center" not in reason
+        "This chapter uses a data-center model" not in reason
         for r in rows.values()
         for reason in r["model"]["statusReasons"]
     )

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-30T22:54:55.786766+00:00'
+reconciled_at: '2026-12-30T23:25:48.104030+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -5139,6 +5139,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:hamilton-middletown
+  oepa-jeffersonville:
+    exists: true
+    sha256: 0c2e54f09119995bc6d85f493765f03ce5976c63bb0c2f233feefe00e04adf38
+    size_bytes: 2098
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:jeffersonville
   oepa-lima-2dp00130-application:
     exists: true
     sha256: b2127df818f32a14ef1b8d8954d7d857b4d15bb5eb393b7f5cfa53c224199ba3

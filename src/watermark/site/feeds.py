@@ -44,6 +44,7 @@ from watermark.sites import (
     FacilityKind,
     FacilityLifecycle,
     GensetRatingBasis,
+    IndirectDischarge,
     ItLoadGrounding,
 )  # the facility vocab (#1628 / #1664 / #1771)
 from watermark.sites._model import PermitEquipment
@@ -985,7 +986,8 @@ from watermark.sites._model import PermitEquipment
 # 2.31.0: facility discharge basis, equipment inventory and optional building and equipment plans.
 # 2.31.1: optional source points, ambient screens and hall scenarios with discrete residential runs on air-dispersion-field.
 # 2.32.0: catalog[].last_checked records successful per-site connector runs (#2420).
-CONTRACT_VERSION = "2.32.0"
+# 2.33.0: battery manufacturers, industrial wastewater identity and primary facility kind.
+CONTRACT_VERSION = "2.33.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1180,6 +1182,10 @@ class FacilityItem(BaseModel):
     # consumer must branch on this rather than reading an all-null IT load as "a campus that
     # hasn't disclosed its MW yet".
     kind: FacilityKind = FacilityKind.DATA_CENTER
+    # Only the facility's own direct permits. An empty list leaves direct discharge open.
+    npdes_permits: tuple[str, ...] = ()
+    npdes_citation: str | None = None
+    indirect_discharge: IndirectDischarge | None = None
     operator: str | None = None
     operator_citation: str | None = None
     end_use: DcEndUse | None = None  # None ⇒ end use is [open] (never asserted — Lima's question)
@@ -1264,6 +1270,7 @@ class FacilitySummary(BaseModel):
     count: int  # number of disclosed facilities on the site
     primary_name: str
     primary_operator: str | None = None
+    primary_kind: FacilityKind = FacilityKind.DATA_CENTER
     primary_end_use: DcEndUse | None = None
 
 

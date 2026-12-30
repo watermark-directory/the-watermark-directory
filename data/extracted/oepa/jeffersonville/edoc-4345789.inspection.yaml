@@ -1,0 +1,49 @@
+doc_id: edoc-4345789-36be771f
+source_path: data/documents/oepa/jeffersonville/edoc-4345789.pdf
+kind: inspection
+producer:
+  model: gpt-6
+  run_on: '2026-12-30'
+pages_read: [0, 1, 5]
+image_pages_read: [0, 1, 5]
+dpi: 72
+source_text_excerpt: "This facility is a battery manufacturer that specializes in energy storage solutions (ESS) and hybrid electric vehicles (HEV)."
+meta:
+  site: jeffersonville
+  source: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4345789
+  sha256: cdd7f8c1d7e13dbb8383a64a5e359e83d159e5d4d07a6a6abeaa00a34f9370ca
+  extracted_at: '2026-12-30'
+  scope: Facility identity and wastewater destination. PDF pages 1–2 and 6 (checklist item 10).
+inspection:
+  confidence: high
+  agency: Ohio EPA, Division of Surface Water
+  program: NPDES
+  inspection_type: Industrial User Inspection
+  facility: L-H Battery Company
+  facility_address: 1 Innovation Way, Jeffersonville, Ohio 43128
+  county: Fayette
+  inspection_date: '2026-08-26'
+  report_date: '2026-11-13'
+  permit_no: 4DP00034*AP
+  classification: battery manufacturer
+  receiving_plant: Rattlesnake Sewer District No. 1 Wastewater Treatment Plant
+  receiving_plant_permit: 4PH00007
+  units_in_service: Energy storage cells in production during construction
+  summary: >-
+    [verified] Ohio EPA observed battery manufacturing for energy storage during the visit.
+    The facility sends wastewater to the district for treatment.
+  observations:
+    - kind: finding
+      number: '2'
+      text: >-
+        [verified] PDF p. 1 and checklist item 10 on PDF p. 6 describe partial production
+        for energy storage. Hybrid vehicle production was prospective.
+    - kind: finding
+      number: '3'
+      text: >-
+        [verified] PDF p. 2 identifies Rattlesnake Sewer District No. 1 as the receiving
+        treatment plant. The district holds the surface discharge permit 4PH00007.
+  note: >-
+    [verified] The industrial user's indirect permit appears on PDF pp. 1 and 6.
+    The checklist lists OHP000375 as the Ohio number. Neither identifier is a federal
+    surface discharge permit for L-H.

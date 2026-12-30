@@ -1790,7 +1790,12 @@ export interface NodeActivity {
  *  A `steam_electric_station` (2.29.0) has its own NPDES record and no campus dimensions.
  *  A `paper_mill` (2.27.0, #2418) is a mill grounded by its own issued discharge permit. It
  *  carries none of those columns either, and `campusToSize` refuses it. */
-export type FacilityKind = "data_center" | "federal_installation" | "steam_electric_station" | "paper_mill";
+export type FacilityKind =
+  | "data_center"
+  | "federal_installation"
+  | "steam_electric_station"
+  | "battery_manufacturer"
+  | "paper_mill";
 
 /** How a facility's PER-ENGINE genset rating is grounded (`bosc.sites.GensetRatingBasis`, #1771).
  *
@@ -1852,6 +1857,15 @@ export interface FacilityItem {
   status_reached?: FacilityStatus | null;
   status_citation?: string | null;
   kind?: FacilityKind;
+  /** Industrial permits held directly, separate from a treatment provider's permit. */
+  npdes_permits?: string[];
+  npdes_citation?: string | null;
+  indirect_discharge?: {
+    permit: string;
+    receiving_plant: string;
+    receiving_plant_permit: string;
+    citation: string;
+  } | null;
   operator?: string | null;
   operator_citation?: string | null;
   end_use?: FacilityEndUse | null;
@@ -1929,6 +1943,7 @@ export interface FacilitySummary {
   count: number;
   primary_name: string;
   primary_operator?: string | null;
+  primary_kind?: FacilityKind;
   primary_end_use?: FacilityEndUse | null;
 }
 export interface WatershedNode {

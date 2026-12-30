@@ -79,7 +79,11 @@ const chapters = (n: number): string => `${n} ${n === 1 ? "chapter" : "chapters"
 const missing = study
   ? [
       ...(study.summary.gap > 0 ? [`${chapters(study.summary.gap)} with a gap in the records`] : []),
-      ...(study.summary.na > 0 ? [`${chapters(study.summary.na)} waiting on a project to study`] : []),
+      ...(study.summary.na > 0
+        ? [
+            `${chapters(study.summary.na)} ${study.otherFacility ? "outside the scope of this facility" : "waiting on a project to study"}`,
+          ]
+        : []),
     ]
   : [];
 const tipHref = withBase("/submit");
@@ -207,7 +211,7 @@ const doors = [
         <section class="netsite-study" aria-labelledby="netsite-study-h">
           <div class="netsite-kicker">The impact study so far</div>
           <h2 class="netsite-study-h" id="netsite-study-h">
-            {study.hasFacility
+            {(study.hasFacility || study.otherFacility)
               ? `What the records can already tell you about ${site.place}`
               : `Where an impact study of ${site.place} would start`}
           </h2>
@@ -215,14 +219,14 @@ const doors = [
             {study.hasFacility
               ? `An impact study looks at water, land, power, and money before a town grants a tax break or a rezoning. Ours has ${study.summary.total} chapters. This is how much of each one the records can fill in.`
               : study.otherFacility
-                ? `The facility on record here, ${study.otherFacility.name}, is ${study.otherFacility.label}, not a data center. An impact study has ${study.summary.total} chapters, and most are computed for a data-center campus. Some can be filled in now, and the rest wait until a data-center project is on the record.`
+                ? `${study.otherFacility.name} is ${study.otherFacility.label}. ${study.otherFacility.wastewater} The study covers local conditions and public records. Chapters that rely on a data-center model do not apply to this facility.`
                 : `We have no project on record here. An impact study has ${study.summary.total} chapters. Some can be filled in now, and the rest wait until there is a project to study.`}
           </p>
           <p class="netsite-study-count">
             {study.summary.data} filled in · {study.summary.partial} partly filled in ·{" "}
             {study.summary.gap} with a gap{
               study.summary.na > 0 &&
-                ` · ${study.summary.na} waiting on a ${study.otherFacility ? "data-center project" : "project"}`
+                ` · ${study.summary.na} ${study.otherFacility ? "outside scope" : "waiting on a project"}`
             }
           </p>
           <StudyVerdictStrip toc={study.toc} linked={false} />
@@ -241,8 +245,8 @@ const doors = [
           {
             studyWatching.length > 0 && (
               <p class="netsite-study-watch">
-                <strong>Waiting on a project: {chapters(studyWatching.length)}.</strong> We'll fill these in once
-                there's a project on record here: {studyWatching.map((ch) => ch.def.title).join(", ")}.
+                <strong>{study.otherFacility ? "Outside scope" : "Waiting on a project"} · {chapters(studyWatching.length)}</strong>
+                {" — "}{studyWatching.map((ch) => ch.def.title).join(", ")}.
               </p>
             )
           }

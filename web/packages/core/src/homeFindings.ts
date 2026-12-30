@@ -25,7 +25,13 @@
 import { hasFeed, loadFeed } from "./bundle";
 import { type CitedSource, citedSourcesIn, citeDocument, citeRecord } from "./cite";
 import { DC_TYPES } from "./endUse";
-import { campusToSize, facilityKind, facilityKindLabel, isEndedFacilityStatus } from "./facility";
+import {
+  campusToSize,
+  facilityKind,
+  facilityKindLabel,
+  isEndedFacilityStatus,
+  wastewaterDescription,
+} from "./facility";
 import {
   type EnclaveFeed,
   type FacilityItem,
@@ -261,7 +267,14 @@ export function facilityFigures(
   if (facility.status === "decommissioned" && facilityKind(facility) === "steam_electric_station") {
     return {
       figures: [],
-      note: "The station was decommissioned. Its historical water use is excluded from campus demand.",
+      note: [
+        "The station was decommissioned. Its historical water use is excluded from campus demand.",
+        facility.npdes_permits?.length
+          ? `Historical discharge permits include ${facility.npdes_permits.join(", ")}.`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
     };
   }
   if (isEndedFacilityStatus(facility.status)) {
@@ -273,10 +286,11 @@ export function facilityFigures(
   const kind = facilityKind(facility);
   if (kind === "data_center") return dataCenterFigures(slug, facility, rows);
   if (kind === "federal_installation") return enclaveFigures(slug);
-  return {
-    figures: [],
-    note: `This is ${facilityKindLabel(kind)}, not a data center. We report what its own permits state and compute no load or water demand for it.`,
-  };
+  const notes = [wastewaterDescription(facility)];
+  notes.push(
+    `We do not estimate electricity or water demand for ${facilityKindLabel(kind)} from computing load.`,
+  );
+  return { figures: [], note: notes.filter(Boolean).join(" ") };
 }
 
 function sourceOf(label: string, text: string | null | undefined, slug: string): HomeSource[] {
@@ -296,6 +310,8 @@ function facilitySources(slug: string, f: FacilityItem): HomeSource[] {
     ...sourceOf("Stage", f.status_citation, slug),
     ...sourceOf("Operator", f.operator_citation, slug),
     ...sourceOf("End use", f.end_use_citation, slug),
+    ...sourceOf("Discharge permit", f.npdes_citation, slug),
+    ...sourceOf("Wastewater treatment", f.indirect_discharge?.citation, slug),
   ];
   return cited.length > 0 ? cited : sourceOf("On the record from", f.disclosure_citation, slug);
 }

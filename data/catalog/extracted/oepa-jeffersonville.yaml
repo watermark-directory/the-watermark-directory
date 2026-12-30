@@ -1,0 +1,22 @@
+id: oepa-jeffersonville
+title: Ohio EPA industrial user inspection of L-H Battery Company (Jeffersonville)
+scope: extracted
+status: reviewed
+producer:
+  kind: extracted
+  source: Ohio EPA Division of Surface Water, eDocument 4345789, November 13, 2026
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: site:jeffersonville
+storage:
+- relpath: extracted/oepa/jeffersonville/edoc-4345789.inspection.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags: [oepa, inspection, wastewater, jeffersonville, fayette-county, scioto]
+notes: >-
+  [verified] The August 26 inspection identifies an operating battery manufacturer
+  and its wastewater destination. The industrial user holds 4DP00034*AP.
+  Rattlesnake Sewer District No. 1 holds 4PH00007.

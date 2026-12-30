@@ -16469,6 +16469,13 @@ documents:
   oepa/hamilton-middletown/1PE00003.pdf:
     sha256: 23d0cea76b5fc93406e5e319431cbef667d71779cd5f26ed5b725bdea4d0f10d
     result: baseline
+  oepa/jeffersonville/edoc-4345789.pdf:
+    sha256: cdd7f8c1d7e13dbb8383a64a5e359e83d159e5d4d07a6a6abeaa00a34f9370ca
+    result: clean
+    method: pdf-text
+    pages: 18
+    screened_at: '2026-12-30'
+    tool_version: '2'
   oepa/lima/edoc-1048228.pdf:
     sha256: 9bd30ce48466b7f9d6b468ea0f8efa233e5f8725067b1f00ed345b113d1cd4c5
     result: baseline

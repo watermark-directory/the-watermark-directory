@@ -173,6 +173,7 @@ _STUDY_PROJECT_KINDS = frozenset(
 )
 # How a refused kind is named in the sentence a reader sees.
 _KIND_LABELS = {
+    FacilityKind.BATTERY_MANUFACTURER.value: "a battery manufacturer",
     FacilityKind.PAPER_MILL.value: "a paper mill",
     FacilityKind.STEAM_ELECTRIC_STATION.value: "a steam electric generating station",
 }
@@ -948,9 +949,8 @@ def _na_reason(ctx: _Ctx) -> str:
         kind = _row_kind(other)
         label = _KIND_LABELS.get(kind, f"a {kind.replace('_', ' ')}")
         return (
-            f"The facility on this site's record, {other['name']}, is {label}, not a data "
-            "center. This chapter is computed for a data-center campus. What the facility's "
-            "own instruments state is on the facility record."
+            f"{other['name']} is {label}. This chapter uses a data-center model "
+            "that does not apply to this facility. See the facility record for documented activity."
         )
     return _NA_REASON
 
