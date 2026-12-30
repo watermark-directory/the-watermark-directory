@@ -235,7 +235,7 @@ stack — state in a self-managed **S3** backend, secrets via **awskms**, AWS au
 ## Bootstrap (one-time)
 
 Nothing is live until these steps are done: until then the endpoint returns `503`
-(`SUBMISSIONS_ENABLED` unset) and the form shows a disabled placeholder
+(`SUBMISSIONS_ENABLED` unset) and Astro omits the form
 (`PUBLIC_TURNSTILE_SITE_KEY` unset). Steps are grouped by phase. The GitHub-App half
 (Phase 4a) is independent of the host; the Cloudflare secrets (4b) can only be set once
 the Pages project exists (Phase 1).
@@ -282,10 +282,10 @@ the Pages project exists (Phase 1).
 
 6. Cloudflare Pages project → Settings → environment variables, for the production env:
    `TIPS_APP_ID`, `TIPS_APP_PRIVATE_KEY` (PKCS#8 contents) and `TURNSTILE_SECRET_KEY` as
-   **secrets**; `SUBMISSIONS_ENABLED=true` as a plain var (the kill switch).
+   **secrets**. Set `submissions: true` in `deploy/features.yaml` and
+   `SUBMISSIONS_ENABLED="true"` in both Wrangler environments.
 7. In the **frontend build env** (the Actions deploy step / Pages build settings) set
-   `PUBLIC_TURNSTILE_SITE_KEY` to the Turnstile site key, and rebuild so the live form
-   renders in place of the placeholder.
+   `PUBLIC_TURNSTILE_SITE_KEY` to the Turnstile site key, and rebuild to publish the form.
 
 ### Verify
 
@@ -320,8 +320,9 @@ defaults (5 / 3600s) with the `RATE_LIMIT_MAX` / `RATE_LIMIT_WINDOW_SEC` vars if
 
 ### Turning it off
 
-Set `SUBMISSIONS_ENABLED` to anything but `true` (the endpoint returns `503`; the form
-shows the placeholder on the next build), or uninstall the App.
+Set `submissions: false` in `deploy/features.yaml` and `SUBMISSIONS_ENABLED="false"` in
+both Wrangler environments, then redeploy. The API returns `503` and the build omits
+the network and site submission routes. Keep the shared Turnstile key for Ask.
 
 ## Local testing
 
@@ -342,7 +343,7 @@ Two ways to exercise this endpoint locally without filing a real issue, both det
 | --- | --- |
 | This contract (schema, mapping, abuse model, identity) | **defined** (#74) |
 | Interim endpoint (`web/functions/api/submit.ts`: Turnstile + create issue) | **built** — dormant until bootstrapped (`SUBMISSIONS_ENABLED`) |
-| Frontend form (`/submit`) + query-param `target` pre-fill | **built** — disabled placeholder until `PUBLIC_TURNSTILE_SITE_KEY` is set |
+| Frontend form (`/submit`) + query-param `target` pre-fill | **built** — requires the submissions switch and `PUBLIC_TURNSTILE_SITE_KEY` |
 | `submission` label (Pulumi) | **coded** (Phase 4 — `pulumi up` to apply) |
 | Cloudflare Pages host migration | **wired** (Phase 1 — `pages.yml` Wrangler deploy + `wrangler.toml`; needs the CF project + `CLOUDFLARE_*` secrets) |
 | `bosc-tips-bot` App + secrets | planned (Phase 4 — manual bootstrap, below) |

@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The basin view (#308/#323; design "Basin — Maumee", branch design/basin-view) — every
  * watershed point in the basin read against the one drainage it draws from: a hero ledger,
@@ -398,7 +399,7 @@ const EV_INK: Record<string, string> = {
       </div>
       <div class="basin-foot-actions">
         <a class="basin-btn is-ghost" href={withBase("/")}>← Directory</a>
-        <a class="basin-btn is-forest" href={withBase("/submit")}>Submit a lead</a>
+        {features.submissions && (<a class="basin-btn is-forest" href={withBase("/submit")}>Submit a lead</a>)}
       </div>
     </div>
   </div>

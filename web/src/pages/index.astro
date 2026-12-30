@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The network directory — the "Directory" tab (network tier). The lighter overview
  * (design "Directory - Home"): a hero, the network-at-a-glance ledger, the five LENSES,
@@ -156,12 +157,12 @@ const doors = [
   {
     nn: "03",
     title: "Contribute a lead",
-    meta: "NO ACCOUNT NEEDED",
+    meta: features.auth ? "SIGN-IN REQUIRED" : "NO ACCOUNT NEEDED",
     desc: "Know something, or spotted a mistake? Send us a document, a name, or a correction.",
     href: "/submit",
     cta: "Send a tip",
   },
-];
+].filter((card) => features.submissions || card.href !== "/submit");
 
 // A featured slice across the network for the home table (the scorecard holds every site). Ranked
 // by the record each site's own export has assembled — deepest tier, then its records/documents

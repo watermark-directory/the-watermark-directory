@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * Section-level "not on the record yet" state (#781) — shown when a partial network site doesn't
  * yet carry the data a section needs (e.g. Fort Wayne's timeline / people / exhibits). This is the
@@ -6,9 +7,10 @@
  *   - an organic empty ("0 events — nothing dated yet, but the section works"), and
  *   - the whole-site policy lock (`SiteLocked` — a *sealed* record, an access decision).
  * Here the section is simply *awaiting a source*: it reads as an open invitation to contribute,
- * not as broken, barren, or restricted. The CTA routes to the always-present submissions seam so
+ * not as broken, barren, or restricted. The CTA routes to the submission form when enabled so
  * "here's a gap" leads straight to "send us the source." Never fabricates the missing data.
  */
+import { siteForSlug } from "@watermark/core/sites";
 import { withSite } from "@watermark/core/site";
 import { SECTION_META, type ReadinessSection } from "@watermark/core/readiness";
 
@@ -25,6 +27,7 @@ interface Props {
 const { section, holds, label, note } = Astro.props as Props;
 const meta = SECTION_META[section];
 const blurb = holds ?? meta.holds;
+const place = siteForSlug(Astro.locals.site)?.place ?? "This site";
 const heading = label ?? meta.label;
 const REPO_URL = "https://github.com/watermark-directory/the-watermark-directory";
 ---
@@ -41,13 +44,13 @@ const REPO_URL = "https://github.com/watermark-directory/the-watermark-directory
   </div>
   <h2 class="seclock-h">{heading} is still being assembled.</h2>
   <p class="seclock-dek">
-    This site doesn't yet carry {blurb}. We don't fill the gap with another site's record —
+    {place} doesn't yet carry {blurb}. We don't fill the gap with another site's record —
     the section opens the moment a source does.
   </p>
   {note && <p class="seclock-note">{note}</p>}
   <div class="seclock-actions">
-    <a class="seclock-btn" href={withSite("/submit")}>Have a source? Submit it →</a>
-    <a class="seclock-watch" href={REPO_URL} rel="noopener noreferrer">Or watch the repository for when it lands →</a>
+    {features.submissions && (<a class="seclock-btn" href={withSite("/submit")}>Have a source? Submit it →</a>)}
+    <a class="seclock-watch" href={REPO_URL} rel="noopener noreferrer">Watch the repository for when it lands →</a>
   </div>
 </section>
 

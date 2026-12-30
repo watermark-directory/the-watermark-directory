@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * Study §IV — The gap inventory (the missing-impact-study epic, PR5). Every gap this study
  * names, as ONE inventory: the per-chapter rollup (each ask with its chapter, its tracked
@@ -64,9 +65,9 @@ const { rows, openQuestions, summary } = studyInventory(slug);
                     Open lead: {leadTitle(id)} →
                   </a>
                 ))}
-                <a class="mis-submit" href={withSite("/submit")}>
+                {features.submissions && (<a class="mis-submit" href={withSite("/submit")}>
                   Submit the record →
-                </a>
+                </a>)}
               </div>
             </div>
           ))}

@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import LowFlowTerm from "~/components/LowFlowTerm.astro";
 import { readerText } from "@watermark/core/readerText";
 import { selectableSitePaths } from "@watermark/core/sites";
@@ -250,10 +251,10 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
               — not an estimate. A single headline would fabricate the site's most load-bearing
               number; the section stays locked until the method is disclosed.
             </p>
-            <p class="card-meta">
+            {features.submissions && (<p class="card-meta">
               Have a water contract, wastewater permit, or cooling-plant spec?{" "}
               <a href={withSite("/submit")}>Submit the disclosure →</a>
-            </p>
+            </p>)}
           </div>
         );
       })

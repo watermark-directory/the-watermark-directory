@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * `/network` — the canonical site index (#1888, epic #1884 phase 4).
  *
@@ -370,8 +371,8 @@ const description =
       </p>
       <p class="nx-foot nx-foot--links">
         Reading the network by thesis instead? The <a href={withBase("/research/hypotheses")}>hypothesis
-        scorecard</a> groups these same sites by which boom-origin thesis they bear on. Know something
-        about a site we're still tracking? <a href={withBase("/submit")}>Submit a lead</a>.
+        scorecard</a> groups these same sites by which boom-origin thesis they bear on. {features.submissions && (<>Know something
+        about a site we're still tracking? <a href={withBase("/submit")}>Submit a lead</a>.</>)}
       </p>
     </section>
   </div>

@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The page for a registered place that isn't open yet (#305). One parameterized route renders any
  * non-selectable registry site; the switcher and the network index link here. No JS: "follow along"
@@ -145,7 +146,7 @@ const doors = [
           <span class="netsite-dot" aria-hidden="true"></span>
           Not open yet
         </span>
-        <a class="netsite-issue" href={tipHref}>Send a tip about {site.place} →</a>
+        {features.submissions && (<a class="netsite-issue" href={tipHref}>Send a tip about {site.place} →</a>)}
         {
           issueUrl && (
             <a class="netsite-issue" href={issueUrl} rel="noopener noreferrer">

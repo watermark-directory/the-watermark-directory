@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 // /privacy — the privacy policy. A network-global route (site root, NOT site-prefixed):
 // the commitment is the platform's, not one watershed point's, so it lives beside
 // /about, /wiki, /ask (see the GLOBAL_ROUTE allowlist in lib/rehype-doc-links.ts).
@@ -13,7 +14,7 @@ const LAST_UPDATED = "30 December 2026";
 <Base
   title="Privacy"
   section="about"
-  description="How Watermark uses Cloudflare, Google Fonts and Honeycomb, and what happens when you ask a question, submit a tip or sign in."
+  description="How Watermark uses Cloudflare, Google Fonts and Honeycomb, and how we handle personal information."
 >
   <article class="prose privacy">
     <p class="crumb"><a href="/about">← About</a></p>
@@ -48,27 +49,29 @@ const LAST_UPDATED = "30 December 2026";
         can include messages, filenames and stack traces.
       </li>
     </ul>
+    {(features.ask || features.mcp) && (
+      <p>
+        When service monitoring is enabled, we send Honeycomb technical details about requests.
+        {features.ask && " Ask reports include response times, the model used and how many records matched."}
+        {features.mcp && " MCP reports can include the session ID, method, tool name and response time."}
+      </p>
+    )}
     <p>
-      When service monitoring is enabled, we send Honeycomb technical details about Ask requests,
-      including response times, the model used and how many records matched. For requests through
-      our MCP interface, reports can include the session ID, method, tool name and response time.
-    </p>
-    <p>
-      Interactive forms (Ask, Submit) use <strong>Cloudflare Turnstile</strong>, a
+      Interactive forms use <strong>Cloudflare Turnstile</strong>, a
       privacy-preserving alternative to CAPTCHA that verifies you're not a bot without the
       cross-site tracking a conventional CAPTCHA does.
     </p>
 
-    <h2 id="ask">When you ask the corpus</h2>
+    {features.ask && (<><h2 id="ask">When you ask the corpus</h2>
     <p>
       <a href="/ask">Ask the corpus</a> answers a question using only the extracted record. When
       you submit a question, the text of that question is sent to <strong>Anthropic's API</strong>
       to generate a cited answer from the retrieved sources, and your IP is used transiently to
       rate-limit the endpoint. Your question isn't tied to an account and isn't kept as a profile
       of you. Don't paste anything private into it — treat it like a public search box.
-    </p>
+    </p></>)}
 
-    <h2 id="submit">When you submit a tip or correction</h2>
+    {features.submissions && (<><h2 id="submit">When you submit a tip or correction</h2>
     <p>
       <a href="/submit">Submitting a tip, document, or correction</a> proposes an entry to a
       <strong>public case file</strong>: what you type is used to open a labeled issue on our
@@ -89,9 +92,9 @@ const LAST_UPDATED = "30 December 2026";
         Your IP is used transiently to rate-limit the endpoint and, with Turnstile, to keep out
         spam. Sources are never named without consent.
       </li>
-    </ul>
+    </ul></>)}
 
-    <h2 id="accounts">If you create an account</h2>
+    {features.auth && (<><h2 id="accounts">If you create an account</h2>
     <p>
       Account features and email digests may not be available yet. If you do sign
       up, identity is handled by <strong>AWS Cognito</strong>, which holds your email address, a
@@ -113,7 +116,7 @@ const LAST_UPDATED = "30 December 2026";
       carries a <strong>one-click unsubscribe</strong> that works from a signed link without
       logging in, and you can change or clear these preferences any time from your
       <a href="/account">account</a>.
-    </p>
+    </p></>)}
 
     <h2 id="never">What we never do</h2>
     <p>
@@ -122,14 +125,14 @@ const LAST_UPDATED = "30 December 2026";
       The record is funded by <a href="/about/contributing">contributions</a>, not by your data.
     </p>
 
-    <h2 id="rights">Access, correction &amp; deletion</h2>
+    {features.submissions && (<><h2 id="rights">Access, correction &amp; deletion</h2>
     <p>
       You can reach the record team through the <a href="/submit">submission form</a> for any
       privacy request — to see what's associated with your account, correct it, or have it deleted.
       Deleting your account removes your stored preferences; an optional contact left with a
       submission expires on its own. Corrections to the record itself run through the same
       <a href="/submit">correction path</a>, published with a provenance note.
-    </p>
+    </p></>)}
 
     <p class="stamp">Last updated {LAST_UPDATED}</p>
   </article>
