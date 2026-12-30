@@ -8,8 +8,8 @@
 #
 # What it will and will not do:
 #   - It opens a PR. It never pushes to main, and nothing auto-merges.
-#   - Writes are asserted to land under data/reference/** plus the two catalog files a data
-#     change regenerates (_observed.yaml, COMPLETENESS.md). Anything else aborts the run.
+#   - Writes are limited to data/reference/** and three files in data/catalog/
+#     (_checks.json, _observed.yaml, COMPLETENESS.md). Anything else aborts the run.
 #   - data/documents/** is never touched; the run aborts if it is.
 #   - A dataset whose API key is not configured is SKIPPED and named in the PR and the run
 #     summary. It is never pulled keyless: the economics baseline, run without its Census key,
@@ -79,7 +79,7 @@ jobs:
           FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
-          args=(catalog floor --markdown "$RUNNER_TEMP/floor.md")
+          args=(catalog floor --record-checks --markdown "$RUNNER_TEMP/floor.md")
           if [ "${FORCE:-false}" = "true" ]; then args+=(--force); fi
           # A failed pull must still reach the PR step with what did succeed, so its exit
           # code is caught here and carried to the last step, which fails the run.
@@ -109,7 +109,7 @@ jobs:
           refuse_outside() {
             git add -A
             outside=$(git diff --cached --name-only \
-              | grep -vE '^(data/reference/|data/catalog/_observed\.yaml$|data/catalog/COMPLETENESS\.md$)' \
+              | grep -vE '^(data/reference/|data/catalog/_checks\.json$|data/catalog/_observed\.yaml$|data/catalog/COMPLETENESS\.md$)' \
               || true)
             if [ -n "$outside" ]; then
               echo "::error::Refusing — changes outside the floor's own files:"
@@ -120,16 +120,18 @@ jobs:
           # Before the no-change exit, not after it: a pull that wrote only outside its own
           # files changed no reference data, and would otherwise leave here as a clean run.
           refuse_outside
-          if git diff --cached --quiet -- data/reference; then
+          if git diff --cached --quiet -- data/reference data/catalog/_checks.json; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No reference data changed — nothing to open."
+            echo "No reference data or check dates changed — nothing to open."
             exit 0
           fi
           # The snapshot records each dataset's hash, so new data without a new snapshot is a
           # PR that fails `catalog check`. Only when data changed: a reconcile alone rewrites
           # its own timestamp, and would open a PR about nothing every month.
-          uv run watermark catalog reconcile
-          uv run watermark catalog audit --apply
+          if ! git diff --cached --quiet -- data/reference; then
+            uv run watermark catalog reconcile
+            uv run watermark catalog audit --apply
+          fi
           # Again, over what the two commands above wrote.
           refuse_outside
           echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -148,7 +150,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
           git commit -m "data(refresh): scheduled floor pull" \
-            -m "Regenerated the always-pull floor from a GitHub Actions runner (watermark catalog floor). Writes confined to data/reference/ and the catalog snapshot; inert until reviewed."
+            -m "Regenerated the always-pull floor from a GitHub Actions runner (watermark catalog floor). Includes successful checks even when the data stayed the same."
           git push -u origin "$branch"
           {
             cat "$RUNNER_TEMP/floor.md"

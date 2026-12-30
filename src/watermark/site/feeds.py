@@ -984,7 +984,8 @@ from watermark.sites._model import PermitEquipment
 #   cooling-water intake an instrument states. Additive fields — MINOR, schema refresh required.
 # 2.31.0: facility discharge basis, equipment inventory and optional building and equipment plans.
 # 2.31.1: optional source points, ambient screens and hall scenarios with discrete residential runs on air-dispersion-field.
-CONTRACT_VERSION = "2.31.1"
+# 2.32.0: catalog[].last_checked records successful per-site connector runs (#2420).
+CONTRACT_VERSION = "2.32.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -2346,6 +2347,7 @@ class CatalogItem(BaseModel):
     # returned identical bytes leaves no commit. `None` when git has no answer (an uncommitted
     # file, a site holding no copy, a shallow clone); render that as no date, never as today.
     last_changed: str | None = None
+    last_checked: str | None = None
     tags: list[str] = Field(default_factory=list)
     storage: list[CatalogStorageFile] = Field(default_factory=list)
     # THIS SITE's observation (#2066). For a `slug-scoped` dataset that is the site's own file,

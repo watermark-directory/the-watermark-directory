@@ -252,3 +252,33 @@ def test_the_workflow_cuts_its_branch_from_the_default_branch_and_checks_paths_f
     rebuilt, second = body.index("catalog audit --apply"), body.rindex("refuse_outside")
     assert first < early_exit < rebuilt < second
     assert "catalog floor" not in (_WORKFLOWS / "ci.yml").read_text()
+
+
+def test_only_successful_checks_advance_even_when_data_is_unchanged(tmp_path: Path) -> None:
+    from datetime import date
+
+    from watermark.catalog.floor import load_checks, record_checks
+
+    path = tmp_path / "_checks.json"
+    planned = FloorReport(
+        steps=[
+            _step("sidney", "rsei-inventory"),
+            _step("lima", "rsei-inventory"),
+            _step("lima", "eia-consumer-energy", "no-key"),
+            _step("lima", "eia-grid-profile"),
+            _step("sidney", "economics-baseline", "skip-fresh"),
+        ]
+    )
+    record_checks(planned, path)
+    assert not path.exists()
+    path.write_text('{"lima":{"rsei-inventory":"2026-01-01"}}')
+    result = floor_run(planned, execute=lambda argv: int("lima" in argv), upstream=_UPSTREAM)
+    assert [s.status for s in result.steps] == ["ran", "failed", "no-key", "aborted", "fresh"]
+    record_checks(result, path)
+    assert load_checks(path) == {
+        "lima": {"rsei-inventory": date(2026, 1, 1)},
+        "sidney": {"rsei-inventory": result.steps[0].checked},
+    }
+    before = path.read_bytes()
+    record_checks(result, path)
+    assert path.read_bytes() == before

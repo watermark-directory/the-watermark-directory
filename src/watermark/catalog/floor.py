@@ -25,17 +25,18 @@ thirty-eight sites' results, so every site is attempted. Within a site, a failed
 the steps that depend on it. The report lists every failure and the command exits non-zero, so
 the workflow run goes red with the cause in its summary.
 
-What this does not do is advance a clock. A pull rewrites data; nothing here writes a
-``last_refreshed`` or a ``meta.asof``. Whether an unattended pull should stamp the catalog is a
-decision about who vouches for a date, and it is left to a person.
+The workflow records successful connector runs separately from freshness. A connector may
+reuse cached inputs or a pinned release. Its completion date says nothing about data vintage.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
+from datetime import UTC, date, datetime
+from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 from watermark.catalog.reconcile import ObservedEntry, reconcile
 from watermark.catalog.runner import PlanStep, _argv, _subprocess_execute, plan
@@ -72,6 +73,7 @@ class FloorStep(BaseModel):
     missing_keys: tuple[str, ...] = ()  # the `Settings` fields absent, when action is `no-key`
     status: FloorStatus = "planned"
     exit_code: int | None = None
+    checked: date | None = None
 
 
 class FloorReport(BaseModel):
@@ -210,11 +212,36 @@ def floor_run(
         except Exception:  # a timeout, a fork failure: a failed step, not a crashed run
             code = None
         if code == 0:
-            done.append(step.model_copy(update={"status": "ran", "exit_code": 0}))
+            done.append(
+                step.model_copy(
+                    update={"status": "ran", "exit_code": 0, "checked": datetime.now(UTC).date()}
+                )
+            )
         else:
             bad.add(step.entry_id)
             done.append(step.model_copy(update={"status": "failed", "exit_code": code}))
     return FloorReport(steps=done, executed=True)
+
+
+_CHECKS = TypeAdapter(dict[str, dict[str, date]])
+
+
+def load_checks(path: Path) -> dict[str, dict[str, date]]:
+    """Last successful connector run by site and dataset. Refuse a damaged ledger."""
+    return _CHECKS.validate_json(path.read_bytes(), strict=True) if path.exists() else {}
+
+
+def record_checks(report: FloorReport, path: Path) -> None:
+    """Keep prior successes for skipped or failed steps, even in a partial run."""
+    if not report.executed or not report.with_status("ran"):
+        return
+    checks = load_checks(path)
+    for step in report.with_status("ran"):
+        assert step.checked is not None
+        checks.setdefault(step.site, {})[step.entry_id] = step.checked
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_bytes(_CHECKS.dump_json(checks, indent=2) + b"\n")
+    tmp.replace(path)
 
 
 def render_markdown(report: FloorReport) -> str:

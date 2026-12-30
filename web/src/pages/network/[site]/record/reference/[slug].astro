@@ -62,9 +62,7 @@ const scopeLabel = scope.startsWith("basin:")
 const holding = site ? [site.place, site.county].filter(Boolean).join(" · ") : null;
 const files = view.instances.flatMap((i) => i.files);
 const commands = [...new Set(view.instances.map((i) => i.command).filter((c): c is string => !!c))];
-// When this site's copy last moved (#2420): one line per catalog row the site holds. The pull
-// date is the declared one, shared by every site holding the dataset; "last changed" is this
-// site's own copy, from git. Either can be absent and is then said to be, never filled in.
+// Keep connector checks, declared pulls and changes in Git separate (#2420).
 const clocks = view.instances.filter((i) => i.files.length > 0);
 ---
 
@@ -99,6 +97,7 @@ const clocks = view.instances.filter((i) => i.files.length > 0);
               <p class="refscope-regen">
                 {clocks.length > 1 && `${i.id}: `}
                 refreshes {cadenceLabel(i.cadence)} · pull date {isoDate(i.lastRefreshed) ?? "none on file"} ·
+                last checked by automated pull {isoDate(i.lastChecked) ?? "— unrecorded"} ·
                 this copy last changed {isoDate(i.lastChanged) ?? "unknown"} · {freshnessLabel(i.freshness)}
               </p>
             ))}

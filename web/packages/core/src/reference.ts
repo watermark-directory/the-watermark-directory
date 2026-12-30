@@ -320,6 +320,7 @@ export interface DatasetInstance {
   lastRefreshed: string | null;
   /** When this site's own copy last changed in the repository (from git); null if unknown. */
   lastChanged: string | null;
+  lastChecked: string | null;
   freshness: CatalogFreshness;
 }
 
@@ -389,6 +390,7 @@ export function referenceForSite(slug: string): SiteReferenceEntry[] {
         cadence: row.cadence,
         lastRefreshed: row.last_refreshed ?? null,
         lastChanged: row.last_changed ?? null,
+        lastChecked: row.last_checked ?? null,
         freshness: catalogFreshness(row.observed, row.site_scope),
       })),
     note: instanceNoteId(dataset.slug, slug),

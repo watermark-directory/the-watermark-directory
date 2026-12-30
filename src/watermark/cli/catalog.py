@@ -145,6 +145,9 @@ def catalog_floor_cmd(
     force: bool = typer.Option(
         False, "--force", help="Ignore the clock; pull every floor dataset that has its key."
     ),
+    stamp: bool = typer.Option(
+        False, "--record-checks", help="Record successful connector dates in the catalog."
+    ),
     markdown: str = typer.Option(
         "", "--markdown", help="Also write the run as Markdown to this path (a PR body)."
     ),
@@ -162,7 +165,7 @@ def catalog_floor_cmd(
     """
     from pathlib import Path
 
-    from watermark.catalog.floor import floor_plan, floor_run, render_markdown
+    from watermark.catalog.floor import floor_plan, floor_run, record_checks, render_markdown
 
     if site and site not in SITES:
         raise typer.BadParameter(
@@ -171,6 +174,8 @@ def catalog_floor_cmd(
     report = floor_plan(sites=[site] if site else None, force=force)
     if not dry_run:
         report = floor_run(report)
+        if stamp:
+            record_checks(report, get_settings().catalog_dir / "_checks.json")
 
     colors = {
         "planned": "green",

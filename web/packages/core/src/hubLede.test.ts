@@ -246,6 +246,17 @@ describe("tally / roleTally / newestRefresh", () => {
     const [row] = sourceClocks([pulled("a", { last_refreshed: "2026-07-04" })]);
     expect(row.pulled).toBe("2026-07-04");
     expect(row.changed).toBeNull();
+    expect(row.checked).toBeNull();
+  });
+
+  it("shows a successful check even when the file did not change", () => {
+    const [row] = sourceClocks([pulled("a", { last_checked: "2026-12-29", last_changed: "2026-06-23" })]);
+    expect(row).toMatchObject({
+      checked: "2026-12-29",
+      changed: "2026-06-23",
+      pulled: null,
+      freshness: "undated",
+    });
   });
 
   it("leaves out what the site does not pull, does not hold, or does not own", () => {

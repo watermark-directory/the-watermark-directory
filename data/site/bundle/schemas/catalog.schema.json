@@ -135,6 +135,18 @@
         "default": null,
         "title": "Last Changed"
       },
+      "last_checked": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Last Checked"
+      },
       "tags": {
         "items": {
           "type": "string"

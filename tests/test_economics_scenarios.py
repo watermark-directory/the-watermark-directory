@@ -35,7 +35,7 @@ from watermark.economics.scenarios import (
 )
 from watermark.site.feeds import CONTRACT_VERSION
 
-_CV = "2.31.1"
+_CV = "2.32.0"
 _PEER = "urbana"  # a selectable peer with no abatement instrument on the record
 
 

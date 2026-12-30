@@ -2505,6 +2505,8 @@ export interface CatalogItem {
    *  #2420). A floor, not a check date: a pull that returned identical data leaves no commit.
    *  Null when git has no answer (an uncommitted file, a shallow clone). Never show today. */
   last_changed?: string | null;
+  /** UTC date of a recorded connector success for this site (2.32.0). */
+  last_checked?: string | null;
   tags: string[];
   storage: CatalogStorageFile[];
   observed?: CatalogObserved | null;
