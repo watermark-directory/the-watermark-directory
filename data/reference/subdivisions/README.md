@@ -194,6 +194,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard lancaster`
 | --- | --- | --- |
 | `reference/subdivisions/lancaster/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-lebanon` — Warren County Political-Subdivision Meeting-Records Registry (Lebanon)
+
+Source: Hand-curated registry, scaffolded empty by `watermark onboard lebanon` (2026-12-30). No Warren County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lebanon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:lebanon · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/lebanon/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-lordstown` — Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:lordstown · Refresh: on-demand

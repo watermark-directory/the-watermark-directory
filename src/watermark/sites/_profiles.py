@@ -6485,6 +6485,9 @@ _LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies re
     rsei_fips="39165",
     econ_fips="39165",
     eia861_utility_number=10830,
+    # EIA-861 Sales_Ult_Cust_2024, utility 10830 (OH), bundled sales, BA Code.
+    ba_code="PJM",
+    rto_name="PJM Interconnection",
     eia_state="OH",
     parcels_url="TODO",
     zoning_url="TODO",
@@ -6523,7 +6526,7 @@ _LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies re
     facilities=(),
     serving_utility_citation=(
         "[reference] EIA-861 Utility_Data_2024, City of Lebanon - (OH), municipal "
-        "utility 10830. Campus service remains [open] pending utility agreements."
+        "utility 10830. Sales_Ult_Cust_2024 lists PJM. Campus service remains [open]."
     ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing point pending service records",

@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-30T19:11:29.478767+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-30T21:40:45.113098+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **406** catalogued datasets — **341** reviewed.
-- **398** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **282** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **408** catalogued datasets — **341** reviewed.
+- **400** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **284** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -97,6 +97,7 @@ Snapshot reconciled: **2026-12-30T19:11:29.478767+00:00**. Regenerate with `wate
 | reference | gleif | 1 | 1 | 0 | 0 |
 | reference | greenops | 5 | 5 | 0 | 0 |
 | reference | hydrology | 14 | 14 | 0 | 0 |
+| reference | lebanon | 1 | 1 | 0 | 0 |
 | reference | lima-gis | 1 | 1 | 0 | 0 |
 | reference | lsc | 1 | 1 | 0 | 0 |
 | reference | network | 1 | 1 | 0 | 0 |
@@ -114,7 +115,7 @@ Snapshot reconciled: **2026-12-30T19:11:29.478767+00:00**. Regenerate with `wate
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
 | reference | springfield-gis | 1 | 1 | 0 | 0 |
-| reference | subdivisions | 23 | 23 | 0 | 0 |
+| reference | subdivisions | 24 | 24 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -148,7 +149,7 @@ Snapshot reconciled: **2026-12-30T19:11:29.478767+00:00**. Regenerate with `wate
 | hamilton-middletown | 81 | 56 | 25 |
 | johnstown | 77 | 46 | 31 |
 | lancaster | 80 | 54 | 26 |
-| lebanon | 76 | 44 | 32 |
+| lebanon | 78 | 51 | 27 |
 | lima | 144 | 136 | 8 |
 | lordstown | 80 | 54 | 26 |
 | mansfield | 80 | 54 | 26 |

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-30T19:11:29.478767+00:00'
+reconciled_at: '2026-12-30T21:40:45.113098+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1791,10 +1791,10 @@ entries:
     site_scope: basin:wabash
   economics-baseline:
     exists: true
-    sha256: 6fc63ecd97359011e7abf34c276ba341af4d5d32eb70937caff72b0e177c5d5d
-    size_bytes: 1255305
+    sha256: 69db7e1ef4e740b93a161edbe847c6cb16215b53fa91953d7ed7c2377f31b8d1
+    size_bytes: 1290127
     lfs_materialized: true
-    file_count: 39
+    file_count: 40
     missing: []
     asof: null
     stale: false
@@ -1949,6 +1949,15 @@ entries:
         exists: true
         sha256: 7400b00b4edbf1df97732aa4a6df50e53a767337672d41859497c4d29f1daeb6
         size_bytes: 34823
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      lebanon:
+        exists: true
+        sha256: c474d03ea13f6ff91047b8df132cf68d00b46aa50d0802e4c6a00d53bc26a873
+        size_bytes: 34822
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2165,10 +2174,10 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 0c105c175360f0275335a06c4540ce81c39ee0641c9ed89bfa0896e20d2e648b
-    size_bytes: 155860
+    sha256: a9a8971a5b747c1dc09bf40e0af28ab35712bf0273ebfcc5cdbb4ade975288a9
+    size_bytes: 161241
     lfs_materialized: true
-    file_count: 39
+    file_count: 40
     missing: []
     asof: null
     stale: false
@@ -2320,6 +2329,15 @@ entries:
         stale: false
         standing: undated
       lancaster:
+        exists: true
+        sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
+        size_bytes: 5381
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      lebanon:
         exists: true
         sha256: 2077107cfb0a40853a97357027b7ffb28e7823a2ec81a5aace265a4221955fb3
         size_bytes: 5381
@@ -2648,10 +2666,10 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: bff88f2468a5d3b7fe9fe48840e2e9b819a858dd6a3935ef50e165713e1c0a3c
-    size_bytes: 170115
+    sha256: bbdb5bbdcb7466805b5823c390dec3cf54381da4c9aa17fc6ae0b5984ff08a10
+    size_bytes: 173853
     lfs_materialized: true
-    file_count: 36
+    file_count: 37
     missing: []
     asof: null
     stale: false
@@ -2779,6 +2797,15 @@ entries:
         exists: true
         sha256: c1fe700b12a18462d8f0474e19bb2eaafc4a8a4f7c4069e7f17928631dafe359
         size_bytes: 3902
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      lebanon:
+        exists: true
+        sha256: 4c82f7f01fb646b45451b7ff5c9e9eacdf0728273e14fb8058c752ddccbfdc58
+        size_bytes: 3738
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3312,10 +3339,10 @@ entries:
     site_scope: basin:maumee
   hydrology-atlas14-corridor-ddf:
     exists: true
-    sha256: 0e092306ef3144b1b2d0fe09bb9227f9c04862d673d779c57bbc020da4a4ea07
-    size_bytes: 33437
+    sha256: 4d62e1cb11fb77b7855812e08722b098a3ee74d8a297d64135dff06fa2cf36e8
+    size_bytes: 34286
     lfs_materialized: true
-    file_count: 39
+    file_count: 40
     missing: []
     asof: null
     stale: false
@@ -3470,6 +3497,15 @@ entries:
         exists: true
         sha256: 09e19544717dd9e3576ec486a58e8c5428ab583d46af35492959d12975ef4832
         size_bytes: 834
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      lebanon:
+        exists: true
+        sha256: 4e7e26cbbeffab25eebab57171a25f94f5d81e289e550cee69e80d0d2648dc02
+        size_bytes: 849
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4457,6 +4493,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: lima-legacy
+  hydrology-wbd-lebanon:
+    exists: true
+    sha256: 2964d9ebab69674fee3125e2a04b2598df2649ff40d352b9f08c69d3fe90a488
+    size_bytes: 415657
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:lebanon
   idem:
     exists: true
     sha256: c81f37f53fd6454a0ce32fd581da4892c4bd268acf8073148cde1af114080e8a
@@ -6586,10 +6633,10 @@ entries:
     site_scope: basin-shared
   rsei-inventory:
     exists: true
-    sha256: 60ef4a8ec7f9e57e3b678a69ea894a7f8657ebe20d23240b98579bc17aa4f439
-    size_bytes: 6681029
+    sha256: 8584fd67ed37827253b820ce85844457648ded9bda5c2f644513314ad727e588
+    size_bytes: 6834599
     lfs_materialized: true
-    file_count: 40
+    file_count: 41
     missing: []
     asof: null
     stale: false
@@ -6744,6 +6791,15 @@ entries:
         exists: true
         sha256: 65a14ed5452d6405f710e0b46331e6d179ad5f74110e566ff3e4b8ac36aef57b
         size_bytes: 64991
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: current
+      lebanon:
+        exists: true
+        sha256: 084622e2fb52cd90e415b281b61622887cf3ede3051ff65c364ee46ceba297d4
+        size_bytes: 153570
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -7254,6 +7310,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:lancaster
+  subdivisions-lebanon:
+    exists: true
+    sha256: 459f4bfb7399b4de4b58d5469193b7f30ae6f6458abf3763337397c4c0cf6ae0
+    size_bytes: 1226
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:lebanon
   subdivisions-lordstown:
     exists: true
     sha256: 72f2c8c507fdc5e6d6891fdd5e69116958c603c54a03755e2e4c762e0cde5dbf

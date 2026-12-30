@@ -8,6 +8,11 @@ places it in Dry Run–Turtle Creek (050902020803), Little Miami (05090202).
 [Ohio EPA permit 1PC00003*JD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PC00003.pdf)
 identifies Turtle Creek and the Little Miami River as regional wastewater plant
 receiving waters. The city point establishes no campus location or discharge path.
-Atlas-14 rainfall depths and other onboarding data remain outstanding.
 
-Regenerate with `uv run watermark --site lebanon nasa-power --write`.
+NOAA Atlas 14 supplies point rainfall depths for four durations and five return
+periods at the rounded city coordinates. SSURGO soil validation awaits parcel
+geometry. The USGS polygons in [the site directory](../../lebanon/hydrology/wbd/)
+use the full Census coordinates.
+
+Regenerate the climate and rainfall files with `uv run watermark onboard lebanon`.
+The watershed command is in the [site README](../../lebanon/README.md).
