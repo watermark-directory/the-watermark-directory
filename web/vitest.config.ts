@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 //
 // One config and one `pnpm test` run, but each workspace package owns its test scope via
 // `include`, so the run no longer straddles the trees the way the old single flat config did:
-//   • site      → web/src            (basin, the search engine)
+//   • site      → web/src, plugins   (basin, the search engine)
 //   • core      → @watermark/core    (the DOM-free domain logic)
 //   • charts    → @watermark/charts  (the SVG geometry builders)
 //   • viz       → @watermark/viz     (the island layer/data models)
@@ -21,7 +21,7 @@ export default defineConfig({
     // Fails fast, with the command to run, when the generated `sites/` bundles are absent.
     globalSetup: ["./vitest.global-setup.ts"],
     projects: [
-      { test: { name: "site", include: ["src/**/*.test.ts"], testTimeout } },
+      { test: { name: "site", include: ["src/**/*.test.ts", "plugins/**/*.test.ts"], testTimeout } },
       { test: { name: "core", include: ["packages/core/**/*.test.ts"], testTimeout } },
       { test: { name: "charts", include: ["packages/charts/**/*.test.ts"], testTimeout } },
       { test: { name: "viz", include: ["packages/viz/**/*.test.ts"], testTimeout } },

@@ -11,7 +11,8 @@ interface TurnstileApi {
     el: HTMLElement,
     opts: { sitekey: string; callback: (token: string) => void; "expired-callback"?: () => void },
   ) => string;
-  reset: (id?: string) => void;
+  reset: (id: string) => void;
+  remove: (id: string) => void;
 }
 declare global {
   interface Window {
@@ -51,15 +52,17 @@ export function useTurnstile(siteKey?: string): {
 } {
   const [token, setToken] = useState("");
   const widgetId = useRef<string | undefined>(undefined);
-  const elRef = useRef<HTMLDivElement | null>(null);
+  // Both forms mount their widget only after the reader opens the form.
+  // A plain ref change would not rerun the effect when the container appears.
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!siteKey || !elRef.current) return;
+    if (!siteKey || !element) return;
     let cancelled = false;
     loadScript()
       .then(() => {
-        if (cancelled || !elRef.current || !window.turnstile) return;
-        widgetId.current = window.turnstile.render(elRef.current, {
+        if (cancelled || !window.turnstile) return;
+        widgetId.current = window.turnstile.render(element, {
           sitekey: siteKey,
           callback: (t) => setToken(t),
           "expired-callback": () => setToken(""),
@@ -70,17 +73,18 @@ export function useTurnstile(siteKey?: string): {
       .catch(() => {});
     return () => {
       cancelled = true;
+      if (widgetId.current !== undefined) window.turnstile?.remove(widgetId.current);
+      widgetId.current = undefined;
+      setToken("");
     };
-  }, [siteKey]);
+  }, [element, siteKey]);
 
   return {
-    ref: (el) => {
-      elRef.current = el;
-    },
+    ref: setElement,
     token,
     reset: () => {
       setToken("");
-      if (window.turnstile) window.turnstile.reset(widgetId.current);
+      if (widgetId.current !== undefined) window.turnstile?.reset(widgetId.current);
     },
   };
 }
