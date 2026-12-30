@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { build } from "vite";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { featureIslands } from "../../plugins/feature-islands";
+import { featureIslands } from "./feature-islands";
 
 afterEach(() => vi.unstubAllEnvs());
 
