@@ -190,6 +190,7 @@ describe("the coverage declaration", () => {
     const mustCount = [
       "/network/lima/doc/7k3m9qpb/",
       "/network/lima/record/records/deeds/",
+      "/network/example/record/records/permits/standalone-yaml/",
       "/network/fort-wayne/record/documents/",
       "/wiki/concepts/consumptive-use/",
       "/docs/course/",

@@ -23,8 +23,8 @@
  * is returned only when that document's page is actually built for the site being rendered.
  * Anything else falls back to the leaf, which always exists. No caller can mint a link into a 404.
  *
- * Every other route for the same record — the old leaf of a record that moved — is a forwarding
- * stub (`records/[group]/[id].astro`), so a citation printed before this change still lands.
+ * Every other route for the same record — the old leaf of a record that moved — is served by the
+ * record redirect Function (#2583), so a citation printed before this change still lands.
  *
  * Before this module the leaf path was spelled out in six files, with and without its trailing
  * slash. `recordHref` is now the only function that may build one.
@@ -54,7 +54,7 @@ export function recordAnchor(rel: string): string {
 
 /**
  * The record's own leaf, `/record/records/<group>/<id>/`. This is the address a record-only page
- * is served at and the address a forwarding stub occupies — **not** where to link a record. Link
+ * is served at and the address a legacy citation uses — **not** where to link a record. Link
  * with `recordHref`.
  */
 export function recordLeafPath(record: Pick<RecordItem, "rel" | "group">): string {
