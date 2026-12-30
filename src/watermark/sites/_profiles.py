@@ -6590,6 +6590,61 @@ _CINCINNATI = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies
 )
 
 
+# Jeffersonville (#2620). Census 2024 place 3938920 in Paint Creek (05060003),
+# Scioto subregion 0506. Ohio EPA 4DP00034 links L-H Battery to the district,
+# whose discharge enters Rattlesnake Creek away from the village point.
+_JEFFERSONVILLE = SiteProfile(
+    slug="jeffersonville",
+    basin="scioto",
+    nwis_sites=["TODO"],
+    nasa_power_lat=39.6534,
+    nasa_power_lon=-83.5516,
+    rsei_fips="39047",
+    econ_fips="39047",
+    eia861_utility_number=0,
+    eia_state="OH",
+    parcels_url="TODO",
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.6534,
+    design_lon=-83.5516,
+    corridor_name="Sugar Creek (Jeffersonville)",
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/jeffersonville/bosc-parcels.geojson",
+    footprint_relpath="extracted/jeffersonville/bosc-site-footprint.yaml",
+    climatology_relpath="reference/hydrology/jeffersonville/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/jeffersonville/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/jeffersonville/baseline.yaml",
+    rsei_relpath="reference/rsei/jeffersonville/inventory.yaml",
+    consumer_energy_relpath="reference/eia/jeffersonville/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/jeffersonville/demand-pressure.yaml",
+    grid_relpath="reference/eia/jeffersonville/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),
+    serving_utility_citation="[open] Confirm the serving utility from service territory and customer records.",
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] Pricing point pending utility confirmation",
+    county_name="Fayette County, OH",
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -6635,6 +6690,7 @@ SITES: dict[str, SiteProfile] = {
     _JOHNSTOWN.slug: _JOHNSTOWN,
     _LEBANON.slug: _LEBANON,
     _CINCINNATI.slug: _CINCINNATI,
+    _JEFFERSONVILLE.slug: _JEFFERSONVILLE,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so
