@@ -78,7 +78,7 @@ def main() -> None:
         assert row[1].startswith(prefix.replace(" ", ""))
         assert row[2] == permit and row[7:] == [date, acres], permit
     choices = {}
-    with (OUT / "decisions.tsv").open() as f:
+    with (OUT / "decisions.tsv").open(encoding="utf-8") as f:
         for item in csv.DictReader(f, delimiter="\t"):
             for root in item["permit_roots"].split():
                 assert root not in choices
@@ -117,7 +117,7 @@ def main() -> None:
             ]
         )
     assert not choices and len(totals) == 88, choices
-    with (OUT / "permits.csv").open("w", newline="") as f:
+    with (OUT / "permits.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(
             [
@@ -138,7 +138,7 @@ def main() -> None:
             ]
         )
         writer.writerows(results)
-    with (OUT / "counties.csv").open("w", newline="") as f:
+    with (OUT / "counties.csv").open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["county", "all_permits", "screened_in", "gap_rows", "lead_rows"])
         for c in sorted(totals):
