@@ -1,0 +1,50 @@
+meta:
+  topic: Ohio construction stormwater screen across seven watershed tracking categories
+  generated_at: '2026-12-30'
+  model: GPT-6
+  method: Statewide permit name screen, targeted exclusions, selected coverage checks and source follow-up
+  baseline: 4707e7d23ae233fa1f40b6329bb93942e5f06574
+  findings: findings.md
+sources:
+  construction:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+    sha256: c075a4b8ca232fe6bbf381789fe3224643a83e72147980721b1f48ea1e03a27b
+    report_time_local: '2026-12-29 18:15:06'
+    pages: 779
+    unique_permits: 8761
+    counties: 88
+  battery:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4DP00034.pdf
+    sha256: fda6aaa5d84b62f38977f1e21da634ce2c5e380406504571bca290a7c96487df
+  rattlesnake:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PH00007.pdf
+    sha256: 965b4a27c43e41ebcbe43d92ea2e21ba8f72d147ddbbedcbabc04d88a44c061f
+  rattlesnake_fact_sheet:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PH00007.fs.pdf
+    sha256: 57be1bde6e07f71e222f71104353d1d5e2ec450a88c9c0270b7e96fbc9b41bf7
+  raccoon:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PQ00007.pdf
+    sha256: 82616628790e9b77044fbf0f98fb1bfb86358c1c51937e69ab4a48cbb2e89290
+  dillon_local:
+    url: https://ruralaction.org/news/2025/restoring-wetlands-at-dillon-wildlife-area/
+  dillon_sponsor:
+    url: https://www.intel.com/content/www/us/en/environment/water-restoration-ohio.html
+  dillon_engineer:
+    url: https://www.cecinc.com/project/dillon-reservoir-wetland-treatment-train-project/
+  convoy:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/nps/Approved%209-Element%20Plans/Upper%20Blue%20Creek_Version%200.1_10-30-2023.pdf
+  perry:
+    url: https://www.nrc.gov/facilities-safety/facility-finder/reactors/perr1
+  faircrest:
+    url: https://metallus.com/about-us/our-locations/
+review:
+  status: needs-review
+  matched: 909
+  retained: 864
+  by_permit_nonexclusive: {advanced: 13, materials: 32, processing: 32, livestock: 32, energy: 370, water: 297, restoration: 95}
+  selected_permits: 52
+  selected_counties: 24
+  groups: {documented: 6, lead: 26, existing: 7}
+  files: [permits.csv, counties.csv, review.tsv, replay.py]
+  reproduction: See findings.md for source edition, parser dependency and manual review scope.
+proposals: []
