@@ -7,8 +7,8 @@
  * Functions; this only governs whether the UI is shown, never whether a write is accepted (that stays
  * server-authoritative).
  */
-export function contactsUiEnabled(): boolean {
-  return import.meta.env.PUBLIC_CONTACTS_ENABLED === "true";
+export function contactsUiEnabled(env: Record<string, unknown> = import.meta.env): boolean {
+  return env.PUBLIC_CONTACTS_ENABLED === "true";
 }
 
 /** The Turnstile site key, when configured — the islands render the widget only when it's present

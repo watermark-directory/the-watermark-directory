@@ -7,10 +7,10 @@
  */
 import { selectableSitePaths } from "./sites";
 
-export function storiesUiEnabled(): boolean {
+export function storiesUiEnabled(env: Record<string, unknown> = import.meta.env): boolean {
   return (
-    Boolean(import.meta.env.PUBLIC_COGNITO_DOMAIN && import.meta.env.PUBLIC_COGNITO_CLIENT_ID) &&
-    import.meta.env.PUBLIC_STORIES_ENABLED === "true"
+    Boolean(env.PUBLIC_COGNITO_DOMAIN && env.PUBLIC_COGNITO_CLIENT_ID) &&
+    env.PUBLIC_STORIES_ENABLED === "true"
   );
 }
 

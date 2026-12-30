@@ -9,6 +9,7 @@ import { SITE_BASE } from "@watermark/core/routes";
 import { adamsSite } from "@watermark/core/adamsRecords";
 import { fortRecoverySite } from "@watermark/core/fortRecoveryRecords";
 import { exportedSiteSlugs } from "@watermark/core/sites";
+import { featureIslands } from "./plugins/feature-islands";
 import { watermarkBundle } from "./plugins/watermark-bundle";
 
 // Static build (the default). `site`/`base` come from the environment so the
@@ -81,6 +82,7 @@ export default defineConfig({
       },
     },
     plugins: [
+      featureIslands(),
       watermarkBundle({
         sites: exportSites,
         cmd: ["uv", "run", "watermark"],
