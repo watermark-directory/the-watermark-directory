@@ -218,6 +218,7 @@ def test_civic_scaffold_creates_registry_stub_and_readme(tmp_path, monkeypatch) 
     readme = base / "README.md"
     assert readme.is_file()
     assert "Fort Wayne" in readme.read_text(encoding="utf-8")
+    assert "watermark onboard fw --offline" in readme.read_text(encoding="utf-8")
 
     # The stub is load-clean for the active site and starts empty (evidence-gated — no bodies).
     from watermark.civic import load_registry

@@ -398,7 +398,7 @@ def enclave_from_federal_land(settings: Settings | None = None) -> GeoFeatureCol
 
 
 def export_watershed_geo(settings: Settings | None = None) -> GeoFeatureCollection | None:
-    """The ``watershed`` feed — USGS WBD HU boundaries framing the campus AOI (#61).
+    """The ``watershed`` feed — USGS WBD HU boundaries containing the queried point (#61).
 
     Reads the committed reference boundaries (``data/reference/hydrology/wbd/*.geojson``,
     regenerable via ``watermark wbd``) and assembles one typed feed. Geometry is WGS84
@@ -408,7 +408,7 @@ def export_watershed_geo(settings: Settings | None = None) -> GeoFeatureCollecti
     """
     settings = settings or get_settings()
     # Per-site (#762): Lima reads the flat `reference/hydrology/wbd/`; a sibling site reads its own
-    # `reference/<slug>/hydrology/wbd/` (absent today => no watershed feed, not Lima's Ottawa HUCs).
+    # `reference/<slug>/hydrology/wbd/` (no feed when absent).
     wbd_dir = (
         site_scoped_path(settings.reference_dir, settings.site, is_dir=True) / "hydrology" / "wbd"
     )
@@ -450,7 +450,7 @@ def export_watershed_geo(settings: Settings | None = None) -> GeoFeatureCollecti
         feed="watershed",
         meta={
             "crs": "WGS84 (EPSG:4326)",
-            "subject": "USGS WBD watershed boundaries framing the data-center campus AOI",
+            "subject": "USGS WBD watershed boundaries containing the queried point",
             "source": "USGS National Map Watershed Boundary Dataset (WBD)",
             "levels": sorted({lvl for lvl, _ in ranked}),
         },
