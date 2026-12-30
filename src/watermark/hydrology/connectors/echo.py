@@ -575,6 +575,17 @@ LITTLE_SCIOTO_TYGARTS = Basin(
         "reports no_7q10 — UNSCREENABLE, NEVER UNAFFECTED.",
     ),
 )
+MIDDLE_OHIO_LAUGHERY = Basin(
+    slug="middle-ohio-laughery",
+    huc8s={"05090203": "Middle Ohio-Laughery"},
+    watershed="Middle Ohio-Laughery — 1 HUC-8 subbasin (05090203), subregion 0509",
+    subject="Middle Ohio-Laughery NPDES wastewater dischargers",
+    file_stem="middle-ohio-laughery-wwtp",
+    caveats=(
+        "Mill Creek and Laughery Creek reach the Ohio River separately. Check each outfall "
+        "before comparing discharges or applying a low flow.",
+    ),
+)
 BASINS: dict[str, Basin] = {
     b.slug: b
     for b in (
@@ -591,6 +602,7 @@ BASINS: dict[str, Basin] = {
         HOCKING,
         WABASH,
         LITTLE_SCIOTO_TYGARTS,
+        MIDDLE_OHIO_LAUGHERY,
     )
 }
 

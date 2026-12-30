@@ -181,7 +181,7 @@ describe("directory hypotheses — one network, read three ways (#308)", () => {
 
   it("H1 groups all sites by basin, nested under the two divides", () => {
     const v = buildHypothesisView("water", ROLLUP, DATA, FAC_STATUS);
-    expect(v.groups).toHaveLength(13); // thirteen basins
+    expect(v.groups).toHaveLength(14); // fourteen basins
     const total = v.groups.reduce((n, g) => n + g.rows.length, 0);
     expect(total).toBe(SITES.length);
     // Exactly two groups open a divide banner (Lake Erie, Ohio River), in drainage order.
@@ -201,6 +201,7 @@ describe("directory hypotheses — one network, read three ways (#308)", () => {
       "Hocking",
       "Ohio Brush Creek",
       "Little Scioto–Tygarts",
+      "Middle Ohio–Laughery",
       "Wabash",
     ]);
   });

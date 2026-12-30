@@ -78,6 +78,7 @@ OHIO_BASIN_ZONES: dict[str, str] = {
     "mahoning": "ohio_river_basin_general",
     "ohio-brush-creek": "ohio_river_basin_general",
     "little-scioto-tygarts": "ohio_river_basin_general",
+    "middle-ohio-laughery": "ohio_river_basin_general",
     "wabash": "ohio_river_basin_general",
 }
 _RIS_TOLERANCES_RELPATH = "thermal/great-lakes-ris-thermal-tolerances.yaml"

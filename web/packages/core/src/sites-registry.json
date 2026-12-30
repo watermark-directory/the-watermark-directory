@@ -735,6 +735,22 @@
       "map_lat": 40.1491,
       "map_lon": -82.6869,
       "map_zoom": 12
+    },
+    {
+      "slug": "cincinnati",
+      "place": "Cincinnati \u00b7 Hamilton",
+      "basin": "Mill Creek \u00b7 Ohio River",
+      "basin_major": "middle-ohio-laughery",
+      "state": "OH",
+      "county": "Hamilton County, OH",
+      "codename": null,
+      "mono": "CIN",
+      "status": "tracking",
+      "selectable": false,
+      "issue": "2597",
+      "map_lat": 39.1402,
+      "map_lon": -84.5058,
+      "map_zoom": 12
     }
   ]
 }

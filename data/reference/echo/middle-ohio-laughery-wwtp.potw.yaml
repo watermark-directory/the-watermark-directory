@@ -1,0 +1,721 @@
+meta:
+  subject: Middle Ohio-Laughery NPDES wastewater dischargers
+  scope: POTWs only (ICIS_PERMITS FACILITY_TYPE_INDICATOR == POTW, on the primary
+    permit or one merged into it at the same FRS facility)
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC)
+    + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS)
+  pull:
+    retrieved: '2026-12-29'
+    replayed: false
+    published:
+      echo_exporter.zip: '2026-12-20'
+      npdes_downloads.zip: '2026-12-20'
+  watershed: Middle Ohio-Laughery — 1 HUC-8 subbasin (05090203), subregion 0509
+  huc8s:
+    05090203: Middle Ohio-Laughery
+  dedup_key: FRS RegistryID
+  count: 32
+  caveats:
+  - The POTW flag rests on ICIS_PERMITS FACILITY_TYPE_INDICATOR; dedup keeps a POTW
+    designation carried by any selected permit at the same FRS facility.
+  - Facilities link to HUCs via the ECHO Exporter's FAC_DERIVED_HUC; a facility that
+    didn't geocode can be missed.
+  - design_flow_mgd is null where ICIS returned no value; it is never estimated.
+  - npdes_ids_secondary lists only other permits that passed the same selection at
+    the same FRS facility; the Exporter's NPDES_IDS association list is not used.
+  - Built from EPA's bulk downloads, not the live ECHO service; reported_count is
+    null because no live QueryRows was retrieved with the rows.
+  - 'Membership: every permit at an FRS facility whose FAC_DERIVED_HUC is in the basin,
+    on its latest ICIS version, with status EFF/ADC/EXP/NON (permit_status on each
+    row). This is not ECHO''s p_act=Y rule, which no ICIS status rule reproduced across
+    25 live HUC-8 counts.'
+  - 'Measured against live pulls (Hocking, Maumee, 2026-12-16): name, FRS id, POTW
+    flag, permit type, HUC-8, county and formal-action count agree; receiving_water
+    (ICIS STATE_WATER_BODY_NAME, upper-cased) agreed on ~72% of Maumee rows, the live
+    field being sourced elsewhere; design_flow_mgd is the latest permit version''s
+    and was null on ~4% of rows that had one live.'
+  - compliance_status is the ECHO Exporter's facility-level CWA_COMPLIANCE_STATUS,
+    a different vocabulary from the live per-permit CWPSNCStatus; a blank CWA_INFORMAL_COUNT
+    or CWA_FORMAL_ACTION_COUNT stays null (the live service reported 0 for some such
+    rows).
+  - Mill Creek and Laughery Creek reach the Ohio River separately. Check each outfall
+    before comparing discharges or applying a low flow.
+facilities:
+- frs_registry_id: '110006765009'
+  name: AURORA COMBINED COLLECTION SYSTEM
+  npdes_id: IN0050903
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.0
+  design_flow_missing: false
+  receiving_water: SOUTH DEARBORN RSD (OHIO RIVER)
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030802
+  county: DEARBORN
+  latitude: 39.057111
+  longitude: -84.899583
+  compliance_status: No Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110006645452'
+  name: BATESVILLE WWTP, CITY OF
+  npdes_id: IN0039268
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 2.644
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR (LITTLE) TO OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030502
+  county: FRANKLIN
+  latitude: 39.297111
+  longitude: -85.240889
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: 1
+  queried_huc8: 05090203
+- frs_registry_id: '110006317431'
+  name: BOARD OF TRUSTEES OF GREEN TWP
+  npdes_id: OH0112461
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: TRIB OF TAYLOR CREEK
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050800020905
+  county: HAMILTON
+  latitude: 39.18131
+  longitude: -84.6044
+  compliance_status: Terminated Permit
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110072191985'
+  name: DEARBORN COUNTY RSD - GUILFORD WWTP
+  npdes_id: IN0064949
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.05
+  design_flow_missing: false
+  receiving_water: null
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030304
+  county: DEARBORN
+  latitude: 39.157132
+  longitude: -84.892688
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110056000697'
+  name: DEARBORN COUNTY RSD HIGH RIDGE WWTP
+  npdes_id: IN0063525
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.02
+  design_flow_missing: false
+  receiving_water: UNNAMED TRIB TO S HOGAN CREEK
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: null
+  county: DEARBORN
+  latitude: 39.0386
+  longitude: -85.0414
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 5
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110009739042'
+  name: DILLSBORO WWTP
+  npdes_id: IN0022781
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.5
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR VIA PETER CREEK TRIB
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: null
+  county: DEARBORN
+  latitude: 39.018889
+  longitude: -85.075611
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110009977212'
+  name: EAST ENTERPRISE RSD
+  npdes_id: IN0058041
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.0401
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR VIA WILLOW CR VIA TRIB
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: null
+  county: SWITZERLAND
+  latitude: 38.89086
+  longitude: -84.97834
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110011248220'
+  name: FLORENCE REGIONAL SEWER DISTRICT
+  npdes_id: IN0059200
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.23
+  design_flow_missing: false
+  receiving_water: OHIO RIVER VIA LOG LICK CREEK
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902031007
+  county: SWITZERLAND
+  latitude: 38.787833
+  longitude: -84.932306
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110006682928'
+  name: FLORENCE, CITY OF
+  npdes_id: KYP000015
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: SIN
+  permit_status: ADC
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: 'SD #1 DRY CREEK'
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: null
+  county: BOONE
+  latitude: 38.98801
+  longitude: -84.63658
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110011248186'
+  name: FRIENDSHIP RSD WWTP
+  npdes_id: IN0060411
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.03
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR TO OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030604
+  county: RIPLEY
+  latitude: 38.965222
+  longitude: -85.138167
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110006312533'
+  name: GLENDALE WWTP
+  npdes_id: OH0020141
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: 0.75
+  design_flow_missing: false
+  receiving_water: TOWN RUN CREEK
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030103
+  county: HAMILTON
+  latitude: 39.27116
+  longitude: -84.44853
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110008574177'
+  name: INDIAN CREEK WWTP
+  npdes_id: OH0024678
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: 1.5
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030204
+  county: HAMILTON
+  latitude: 39.14858
+  longitude: -84.74999
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110009605917'
+  name: LITTLE MIAMI WASTEWATER TREATMENT PLANT
+  npdes_id: OH0025453
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: 55.0
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030201
+  county: HAMILTON
+  latitude: 39.10242
+  longitude: -84.43184
+  compliance_status: Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: 1
+  queried_huc8: 05090203
+- frs_registry_id: '110006680127'
+  name: MILAN WWTP
+  npdes_id: IN0023779
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.45
+  design_flow_missing: false
+  receiving_water: HOGAN CR (S FK) TO OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030402
+  county: RIPLEY
+  latitude: 39.118722
+  longitude: -85.127722
+  compliance_status: Effluent - Monthly Average Limit
+  informal_enf_count: 6
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110010530568'
+  name: MILL CREEK WWTP
+  npdes_id: OH0025461
+  npdes_ids_secondary:
+  - OHL025461
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: null
+  design_flow_missing: true
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030105
+  county: HAMILTON
+  latitude: 39.10749
+  longitude: -84.54556
+  compliance_status: Violation Identified
+  informal_enf_count: null
+  formal_enf_count: 1
+  queried_huc8: 05090203
+- frs_registry_id: '110009739195'
+  name: MOORES HILL WWTP
+  npdes_id: IN0023817
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.2
+  design_flow_missing: false
+  receiving_water: OHIO R/HOGAN CR/WHITAKER CREEK
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030402
+  county: DEARBORN
+  latitude: 39.10271
+  longitude: -85.09767
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110000555177'
+  name: MUDDY CREEK WASTEWATER TREATMENT PLANT
+  npdes_id: OH0025470
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: 15.0
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030203
+  county: HAMILTON
+  latitude: 39.10286
+  longitude: -84.68153
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: null
+  formal_enf_count: 1
+  queried_huc8: 05090203
+- frs_registry_id: '110012011713'
+  name: NAPOLEON WWTP
+  npdes_id: IN0023868
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.04
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR TO OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030501
+  county: RIPLEY
+  latitude: 39.20567
+  longitude: -85.3306
+  compliance_status: Violation Identified
+  informal_enf_count: 5
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110039639736'
+  name: NORTHERN KY SANITATION DISTRICT 1- DRY CREEK
+  npdes_id: KY0021466
+  npdes_ids_secondary:
+  - KYL021466
+  - KYR10R806
+  - KYR10R942
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 46.5
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902011207
+  county: KENTON
+  latitude: 39.058611
+  longitude: -84.618056
+  compliance_status: Violation Identified
+  informal_enf_count: 7
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110006766632'
+  name: OSGOOD WWTP
+  npdes_id: IN0021695
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.5
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR (BIG) TO OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030506
+  county: RIPLEY
+  latitude: 39.137389
+  longitude: -85.282056
+  compliance_status: Compliance/Permit Schedule - Violations
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110028094416'
+  name: PATRIOT WWTP
+  npdes_id: IN0056391
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.021
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902031004
+  county: SWITZERLAND
+  latitude: 38.834889
+  longitude: -84.831306
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110009974563'
+  name: PICNIC WOODS DEVELOPMENT
+  npdes_id: IN0053759
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.48
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR VIA TURKEY CR VIA TRIB
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030304
+  county: DEARBORN
+  latitude: 39.215139
+  longitude: -84.867694
+  compliance_status: Violation Identified
+  informal_enf_count: 7
+  formal_enf_count: 2
+  queried_huc8: 05090203
+- frs_registry_id: '110009737918'
+  name: RISING SUN, CITY OF
+  npdes_id: IN0024431
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.6
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030803
+  county: OHIO
+  latitude: 38.941083
+  longitude: -84.858111
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110009935160'
+  name: RIVERSHORE FARMS SUBDIVISION
+  npdes_id: KY0094072
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.06
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: null
+  county: BOONE
+  latitude: 39.129722
+  longitude: -84.718889
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110064243082'
+  name: SOUTH DEARBORN RSD
+  npdes_id: IN0024538
+  npdes_ids_secondary:
+  - INL024538
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 6.0
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030802
+  county: DEARBORN
+  latitude: 39.074917
+  longitude: -84.870528
+  compliance_status: No Violation Identified
+  informal_enf_count: null
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110012002135'
+  name: SUNMAN WWTP
+  npdes_id: IN0021679
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.225
+  design_flow_missing: false
+  receiving_water: LAUGHERY CR VIA RIPLEY CREEK BRANCH
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030503
+  county: RIPLEY
+  latitude: 39.228556
+  longitude: -85.109139
+  compliance_status: Violation Identified
+  informal_enf_count: 5
+  formal_enf_count: 2
+  queried_huc8: 05090203
+- frs_registry_id: '110000915047'
+  name: UPPER MILL CREEK REGIONAL WRF
+  npdes_id: OH0072087
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EXP
+  design_flow_mgd: 16.0
+  design_flow_missing: false
+  receiving_water: EAST FORK MILL CREEK
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030101
+  county: BUTLER
+  latitude: 39.3041
+  longitude: -84.42436
+  compliance_status: Violation Identified
+  informal_enf_count: 2
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110064243180'
+  name: VEVAY WWTP
+  npdes_id: IN0020231
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: EFF
+  design_flow_mgd: 0.4
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902031010
+  county: SWITZERLAND
+  latitude: 38.746428
+  longitude: -85.076943
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110006654101'
+  name: WALTON STP
+  npdes_id: KY0039756
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.85
+  design_flow_missing: false
+  receiving_water: MCCOYS FORK / UT
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: null
+  county: BOONE
+  latitude: 38.856667
+  longitude: -84.630833
+  compliance_status: No Violation Identified
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110006751719'
+  name: WARSAW STP
+  npdes_id: KY0028118
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.6
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902031006
+  county: GALLATIN
+  latitude: 38.775
+  longitude: -84.904167
+  compliance_status: Effluent - Non-monthly Average Limit
+  informal_enf_count: 8
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110055043705'
+  name: WESTERN REGIONAL WATER RECLAMATION FACILITY
+  npdes_id: KY0107239
+  npdes_ids_secondary:
+  - KYL107239
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 20.0
+  design_flow_missing: false
+  receiving_water: OHIO RIVER
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: 050902030804
+  county: BOONE
+  latitude: 39.00703
+  longitude: -84.84121
+  compliance_status: No Violation Identified
+  informal_enf_count: 1
+  formal_enf_count: null
+  queried_huc8: 05090203
+- frs_registry_id: '110009933652'
+  name: WILLOW POINTE SANITATION CO
+  npdes_id: KY0102954
+  npdes_ids_secondary: []
+  ownership: POTW
+  facility_type: POTW
+  permit_type: NPDES Individual Permit
+  permit_status: ADC
+  design_flow_mgd: 0.035
+  design_flow_missing: false
+  receiving_water: NAPOLEON BR
+  huc8: 05090203
+  huc8_name: Middle Ohio-Laughery
+  huc12: null
+  county: GALLATIN
+  latitude: 38.758056
+  longitude: -84.7825
+  compliance_status: No Violation Identified
+  informal_enf_count: 3
+  formal_enf_count: null
+  queried_huc8: 05090203

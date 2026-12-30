@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-30T14:31:39.237833+00:00'
+reconciled_at: '2026-12-30T16:16:00.867908+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1692,6 +1692,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: basin:maumee
+  echo-middle-ohio-laughery-wwtp:
+    exists: true
+    sha256: ef55c9b83c26f2c7c4db34155f471887206296ce215a30698e9ead154667208f
+    size_bytes: 451084
+    lfs_materialized: true
+    file_count: 3
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: basin:middle-ohio-laughery
   echo-muskingum-wwtp:
     exists: true
     sha256: f243f7cd068f82180fa65feedec26be74262994add1027c2f8298d3d2dd7025f
@@ -3793,10 +3804,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: 6cdfe0ccff42f40bcb69b6fe61fa536312a29e2aa63f97b24c0a2214e18dda2f
-    size_bytes: 111256
+    sha256: 1918e550ec089570c4ceb12d99e8f212dfe9548ef25d234bb9bbcfd00d2fe8c4
+    size_bytes: 113914
     lfs_materialized: true
-    file_count: 42
+    file_count: 43
     missing: []
     asof: null
     stale: false
@@ -3861,6 +3872,15 @@ entries:
         exists: true
         sha256: 1fb7a1b9ae83451995c0a753978b676a8af6ea86ba343b767edd3bf5af4ee82f
         size_bytes: 2655
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      cincinnati:
+        exists: true
+        sha256: 10031640d21b1903668d1c9838e94cc31e306e9157e53239afeb5cb6421c824d
+        size_bytes: 2658
         lfs_materialized: true
         file_count: 1
         asof: null

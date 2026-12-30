@@ -873,3 +873,22 @@ sites:
     map_lat: 40.1491
     map_lon: -82.6869
     map_zoom: 12
+
+  # Cincinnati (#2597). Council established data-center overlay 89 on 2026-02-11.
+  # Census 2024 place 3915000 lies in West Fork Mill Creek-Mill Creek (USGS WBD
+  # 050902030105). The point represents the city, not CIN2 or a sewer outfall.
+  - slug: cincinnati
+    place: "Cincinnati · Hamilton"
+    basin_label: "Mill Creek · Ohio River"
+    basin_major: "middle-ohio-laughery"
+    receiving_water: null
+    state: "OH"
+    county: "Hamilton County, OH"
+    codename: null
+    mono: "CIN"
+    status: "tracking"
+    selectable: false
+    issue: "2597"
+    map_lat: 39.1402
+    map_lon: -84.5058
+    map_zoom: 12

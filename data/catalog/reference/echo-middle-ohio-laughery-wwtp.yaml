@@ -1,0 +1,40 @@
+id: echo-middle-ohio-laughery-wwtp
+title: Middle Ohio–Laughery NPDES discharger inventory (EPA ECHO bulk downloads)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: npdes --basin middle-ohio-laughery --bulk
+  connector_ref: watermark.hydrology.connectors.echo_bulk
+  source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip
+    (ICIS_FACILITIES, ICIS_PERMITS)
+  external_url: https://echo.epa.gov/tools/data-downloads
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: basin:middle-ohio-laughery
+storage:
+- relpath: reference/echo/middle-ohio-laughery-wwtp.all-npdes.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/echo/middle-ohio-laughery-wwtp.huc-counts.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: reference/echo/middle-ohio-laughery-wwtp.potw.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2026-12-30'
+provenance: connector
+schema_ref: watermark.hydrology.connectors.echo.Facility
+tags:
+- npdes
+- cwa
+- middle-ohio-laughery
+- ohio-river
+- wastewater
+notes: 'HUC-8 05090203 covers Mill Creek, Laughery Creek and Ohio River frontage. The connector selects
+  ICIS permits by status and deduplicates facilities by FRS Registry ID. Check individual outfalls and
+  receiving waters before comparing discharges. Cincinnati registration and records follow-up are tracked
+  in #2597.'
