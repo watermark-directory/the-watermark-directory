@@ -282,3 +282,39 @@ def test_only_successful_checks_advance_even_when_data_is_unchanged(tmp_path: Pa
     before = path.read_bytes()
     record_checks(result, path)
     assert path.read_bytes() == before
+
+
+def test_concurrent_checks_preserve_every_site(tmp_path: Path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import date
+    from threading import Barrier
+
+    from watermark.catalog.floor import load_checks, record_checks
+
+    path = tmp_path / "_checks.json"
+    sites = sorted(SITES)[:8]
+    start = Barrier(len(sites), timeout=10)
+    day = date(2026, 12, 30)
+
+    def write(site: str) -> None:
+        step = _step(site, "rsei-inventory", status="ran", checked=day)
+        start.wait()
+        record_checks(FloorReport(steps=[step], executed=True), path)
+
+    with ThreadPoolExecutor(max_workers=len(sites)) as pool:
+        list(pool.map(write, sites))
+
+    assert load_checks(path) == {site: {"rsei-inventory": day} for site in sites}
+    assert not list(tmp_path.glob("*.part"))
+
+
+def test_late_writer_cannot_move_a_check_backwards(tmp_path: Path) -> None:
+    from datetime import date
+
+    from watermark.catalog.floor import load_checks, record_checks
+
+    path = tmp_path / "_checks.json"
+    for day in (date(2026, 12, 30), date(2026, 12, 29)):
+        step = _step("sidney", "rsei-inventory", status="ran", checked=day)
+        record_checks(FloorReport(steps=[step], executed=True), path)
+    assert load_checks(path)["sidney"]["rsei-inventory"] == date(2026, 12, 30)

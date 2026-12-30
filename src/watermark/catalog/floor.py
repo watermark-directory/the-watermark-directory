@@ -38,6 +38,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
+from watermark._atomic import locked, replace_atomic
 from watermark.catalog.reconcile import ObservedEntry, reconcile
 from watermark.catalog.runner import PlanStep, _argv, _subprocess_execute, plan
 from watermark.config import Settings, get_settings
@@ -233,15 +234,19 @@ def load_checks(path: Path) -> dict[str, dict[str, date]]:
 
 def record_checks(report: FloorReport, path: Path) -> None:
     """Keep prior successes for skipped or failed steps, even in a partial run."""
-    if not report.executed or not report.with_status("ran"):
+    ran = report.with_status("ran")
+    if not report.executed or not ran:
         return
-    checks = load_checks(path)
-    for step in report.with_status("ran"):
-        assert step.checked is not None
-        checks.setdefault(step.site, {})[step.entry_id] = step.checked
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_bytes(_CHECKS.dump_json(checks, indent=2) + b"\n")
-    tmp.replace(path)
+    # Lock before reading so every writer merges against the last completed replacement.
+    with locked(path):
+        checks = load_checks(path)
+        for step in ran:
+            assert step.checked is not None
+            site = checks.setdefault(step.site, {})
+            # A longer run can finish after a newer check for this same dataset.
+            site[step.entry_id] = max(site.get(step.entry_id, date.min), step.checked)
+        payload = _CHECKS.dump_json(checks, indent=2) + b"\n"
+        replace_atomic(path, lambda tmp: tmp.write_bytes(payload))
 
 
 def render_markdown(report: FloorReport) -> str:
