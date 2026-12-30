@@ -251,8 +251,8 @@ export const HYPOTHESIS_VIEW: Record<HypothesisId, HypothesisConfig> = {
     question: "Is a town's acceptance compelled by its own Clean Water Act exposure?",
     claim: "Where discharge becomes leverage.",
     blurb:
-      "The original thesis: hyperscale compute lands where it can pull power and water, and a data center's intake, discharge, and downstream effects are basin facts. Sites nest by drainage — two divides, eleven basins. Lima is the live, fully-assembled reference. A coercion sub-thesis: in municipalities with declining populations, the receiving WWTP may be running lean on influent — below the biological-treatment minimum that keeps it in NPDES compliance. A datacenter's high-volume, consistent discharge provides the flow buffer the plant needs, structurally compelling municipal acceptance. The Clean Water Act is the backstop that makes the need non-negotiable.",
-    axisTitle: "Two divides · eleven basins",
+      "The original thesis: hyperscale compute lands where it can pull power and water, and a data center's intake, discharge, and downstream effects are basin facts. Sites nest by drainage. Lima is the live, fully-assembled reference. A coercion sub-thesis: in municipalities with declining populations, the receiving WWTP may be running lean on influent — below the biological-treatment minimum that keeps it in NPDES compliance. A datacenter's high-volume, consistent discharge provides the flow buffer the plant needs, structurally compelling municipal acceptance. The Clean Water Act is the backstop that makes the need non-negotiable.",
+    axisTitle: "River basins by divide",
     scoreTitle: "Every point, by drainage",
     scoreNote:
       "Build phase, readiness tier, and facility status are three clocks — our progress on the site, the record it has assembled, and the plant in the ground — kept distinct.",

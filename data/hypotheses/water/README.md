@@ -5,7 +5,7 @@ data center's intake, discharge, and downstream effects are basin facts. Lima is
 live, fully-assembled reference.
 
 The **directory hypothesis** is rendered from the site registry (`watermark.sites.SITES`) + the
-basin network (`watermark.network`), grouped by drainage — two divides, nine basins. The
+basin network (`watermark.network`), grouped by drainage. The
 primary "assessment" is the assembled hydrology itself.
 
 ## Coercion sub-thesis (#903)
