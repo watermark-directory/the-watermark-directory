@@ -5,6 +5,7 @@ section: about
 description: "Who keeps Watermark, where the record is stored, what would survive if we stopped, and what you may reuse."
 ---
 
+import { features } from "@watermark/core/features";
 import { withBase } from "@watermark/core/site";
 
 # How this record is kept
@@ -18,7 +19,7 @@ that aren't finished.
 Watermark is kept by the record team. We're independent. We have no tie to any developer,
 county, or party to a project we follow.
 
-To reach us, <a href={withBase("/submit")}>send a tip or a correction</a>, or open an issue in
+To reach us, {features.submissions && <><a href={withBase("/submit")}>send a tip or a correction</a>, or </>}open an issue in
 the <a href="https://github.com/watermark-directory/the-watermark-directory" rel="noopener">public repository</a>.
 
 ## Where it's kept

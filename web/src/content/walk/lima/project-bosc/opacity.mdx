@@ -9,6 +9,7 @@ pageTitle: "Why you had to dig for this — Chapter 6"
 description: "Seven clauses, statutes and gaps in the production keep parts of the deal out of public view. Read each one, then see how much the public record still shows."
 ---
 
+import { features } from "@watermark/core/features";
 import { OPACITY_TEARDOWN } from "@watermark/core/teardowns";
 import { withSite } from "@watermark/core/site";
 
@@ -83,6 +84,6 @@ where the request was directed. That gap is a fight you can win.
   <p>Now it's yours. Pick any figure and follow its citation to the source.</p>
   <div class="walk-coda-cta">
     <a class="btn" href={withSite("/record/")}>Browse the full archive →</a>
-    <a class="walk-cta-secondary" href={withSite("/submit")}>or submit a correction or tip</a>
+    {features.submissions && (<a class="walk-cta-secondary" href={withSite("/submit")}>or submit a correction or tip</a>)}
   </div>
 </div>

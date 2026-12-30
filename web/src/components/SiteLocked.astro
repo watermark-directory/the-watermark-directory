@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The restricted-site screen (design "Site Locked"). A locked site exists in the directory but
  * its record is sealed — source protection, legal sensitivity, or an embargo. Rendered inside
@@ -62,6 +63,7 @@ const doors = [
   },
   {
     t: "Contribute anyway",
+    requiresSubmissions: true,
     b: "you can still submit a lead for this site; it queues against the sealed record.",
   },
 ];
@@ -127,7 +129,7 @@ const meta = [
 
       <div class="locked-kicker locked-kicker--gap">What you can do</div>
       <div class="locked-doors">
-        {doors.map((d) => (
+        {doors.filter(d => !d.requiresSubmissions || features.submissions).map((d) => (
           <div class="locked-door">
             <span class="locked-door-dot" aria-hidden="true"></span>
             <div class="locked-door-text"><b>{d.t}</b> — {d.b}</div>

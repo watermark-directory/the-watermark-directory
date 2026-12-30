@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 // /about/contributing — how to contribute to Watermark Directory.
 // Network-global route (no withSite wrapper). Three sections: Donate (gated),
 // Code (open source contribution guide), Research (tip/document/correction submissions).
@@ -23,7 +24,7 @@ const CONTRIBUTING_URL =
 <Base
   title="Contributing — Watermark Directory"
   section="about"
-  description="Three ways to help build the Watermark record: keep it funded, keep it running, or bring what you know."
+  description="How to help build the Watermark record."
 >
   <article class="contributing-page">
 
@@ -35,13 +36,12 @@ const CONTRIBUTING_URL =
       </div>
       <h1 class="hero-title">Help build the record<span class="period">.</span></h1>
       <p class="hero-body">
-        Watermark is built in the open, by people who want the record to exist. Three ways in:
-        keep it funded, keep it running, or bring what you know.
+        Watermark is built in the open, by people who want the record to exist.
       </p>
       <div class="hero-ctas">
         {SHOW_DONATE && <a href="#donate" class="cta-primary">Donate →</a>}
         <a href="#code" class="cta-secondary">View the repo →</a>
-        <a href="#research" class="cta-link">Submit a lead →</a>
+        {features.submissions && (<a href="#research" class="cta-link">Submit a lead →</a>)}
       </div>
     </section>
 
@@ -190,7 +190,7 @@ const CONTRIBUTING_URL =
     </section>
 
     <!-- RESEARCH -->
-    <section id="research" class="content-section">
+    {features.submissions && (<section id="research" class="content-section">
       <div class="section-header">
         <span class="section-label">Research</span>
         <span class="header-rule" aria-hidden="true"></span>
@@ -254,7 +254,7 @@ const CONTRIBUTING_URL =
           in whole or in part, with provenance noted. We do not share contact information.
         </p>
       </div>
-    </section>
+    </section>)}
 
   </article>
 </Base>

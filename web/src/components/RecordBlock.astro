@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * Record Block — the library's per-record unit (design "Record Block"), one
  * family with the Record Teardown at reference density. Two densities:
@@ -115,7 +116,7 @@ const { record: r, density = "full" } = Astro.props;
               ↗ {r.verify.label}
             </a>
           )}
-          {r.correctHref && (
+          {features.submissions && r.correctHref && (
             <a class="rb-correct" href={r.correctHref}>
               ✎ Suggest a correction
             </a>

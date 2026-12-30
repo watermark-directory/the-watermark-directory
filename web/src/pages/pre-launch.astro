@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The platform pre-launch landing (design "Pre-Launch"). Standalone — its own minimal bar, NOT
  * the data nav (the record isn't open yet). Shown before the public go-live: the shape of the
@@ -9,8 +10,8 @@ import { SITES } from "@watermark/core/sites";
 import { withBase } from "@watermark/core/site";
 import "../styles/site.css";
 
-const cognitoDomain = import.meta.env.PUBLIC_COGNITO_DOMAIN;
-const authEnabled = Boolean(cognitoDomain && import.meta.env.PUBLIC_COGNITO_CLIENT_ID);
+const authEnabled = features.auth;
+const canSubmit = features.submissions && !features.preLaunch;
 const loginHref = authEnabled ? withBase("/account/login") : null;
 
 const pad2 = (n: number): string => String(n).padStart(2, "0");
@@ -92,7 +93,7 @@ const repoHref = "https://github.com/watermark-directory/the-watermark-directory
       <div class="pl-bar">
         <span class="pl-word">Watermark<span class="pl-dot">.</span></span>
         <span class="pl-status"><span class="pl-status-dot" aria-hidden="true"></span>Pre-launch</span>
-        <a class="pl-bar-submit" href={submitHref}>Submit a lead →</a>
+        {canSubmit && (<a class="pl-bar-submit" href={submitHref}>Submit a lead →</a>)}
       </div>
 
       <!-- hero -->
@@ -110,9 +111,9 @@ const repoHref = "https://github.com/watermark-directory/the-watermark-directory
               <div class="pl-notify-kicker">Follow the build</div>
               <div class="pl-notify-fields">
                 <a class="pl-notify-btn" href={repoHref} rel="noopener noreferrer">Watch on GitHub →</a>
-                <a class="pl-notify-btn pl-notify-btn--ghost" href={submitHref}>Contribute a lead →</a>
+                {canSubmit && (<a class="pl-notify-btn pl-notify-btn--ghost" href={submitHref}>Contribute a lead →</a>)}
               </div>
-              <div class="pl-notify-fine">There's no mailing list. The record is assembled in the open — watch the repository to follow it to launch, or contribute a lead now.</div>
+              <div class="pl-notify-fine">There's no mailing list. The record is assembled in the open — watch the repository to follow it to launch.</div>
             </div>
           </div>
 
@@ -174,16 +175,16 @@ const repoHref = "https://github.com/watermark-directory/the-watermark-directory
       </div>
 
       <!-- contributor CTA -->
-      <div class="pl-cta">
+      {canSubmit && (<div class="pl-cta">
         <div class="pl-section pl-cta-inner">
           <div class="pl-cta-text">
             <div class="pl-cta-kicker">You don't have to wait for launch</div>
             <div class="pl-cta-h">Every confirmed figure starts as a lead.</div>
-            <div class="pl-cta-b">A document, a name, a parcel that moved. If you know something about a site in the build-out, the record is already listening — no account needed.</div>
+            <div class="pl-cta-b">A document, a name, a parcel that moved. If you know something about a site in the build-out, the record is already listening.</div>
           </div>
           <a class="pl-cta-btn" href={submitHref}>Submit a lead →</a>
         </div>
-      </div>
+      </div>)}
 
       <!-- footer -->
       <div class="pl-foot">

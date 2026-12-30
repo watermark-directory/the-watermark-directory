@@ -52,6 +52,21 @@ through `node_modules`); the surviving `~/*` alias is **site-internal only** (`.
 own tree (site / core / charts / viz / functions), so the run no longer straddles the trees.
 Biome lints the whole `web/` tree from the single [`biome.json`](biome.json).
 
+## Feature switches
+
+Astro reads [deploy/features.yaml](../deploy/features.yaml) before routing.
+Mirror the switches in both Wrangler environments. Pages checks them before deployment.
+Changing the public UI requires a rebuild. The Functions check their own flags on every request.
+
+- Ask and Submit each require their own switch and `PUBLIC_TURNSTILE_SITE_KEY`.
+- Account pages require both public Cognito identifiers. Signed unsubscribe links remain usable.
+- The documents switch controls access to files. Catalog entries and citations stay visible.
+- MCP controls Connect, discovery and the playground. Research records remain readable.
+
+For a local build with selected features off, set `WATERMARK_DISABLE_FEATURES=ask,submissions,mcp,docs`.
+This only removes features from the build. It cannot enable a disabled endpoint.
+[The build checks](plugins/check-features.ts) verify routes, navigation, search and discovery files.
+
 ## Develop
 
 ```sh
@@ -270,9 +285,8 @@ TOC rail, and the search index).
 - **Development surfaces build in development.** The three component galleries
   (`/showcase/charts` · `/showcase/icons` · `/showcase/teardown`) are how a change to a shared
   primitive gets looked at, and they are not part of the deployed site: `showcase/[gallery].astro`
-  is one dynamic route whose `getStaticPaths` returns `[]` outside `astro dev`. A static `.astro`
-  page always emits, so `getStaticPaths` is the only place a page can decline to exist — which is
-  also how the story-authoring routes wait for `stories: true` in `deploy/features.yaml`
+  is one dynamic route whose `getStaticPaths` returns `[]` outside `astro dev`. Optional static pages live in `src/optional` and are registered by
+  [featureRoutes](plugins/features.ts). Dynamic routes use `getStaticPaths`, which is how the story-authoring routes wait for `stories: true` in `deploy/features.yaml`
   (`storyToolPaths`). Note that Astro **hoists** `getStaticPaths` out of the component, so it must
   `import` what it reads ([`lib/showcase.ts`](src/lib/showcase.ts)) rather than close over a
   frontmatter `const` — a closed-over binding throws in `astro dev` and is *invisible* in a

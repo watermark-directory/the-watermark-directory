@@ -1,3 +1,4 @@
+import { features } from "@watermark/core/features";
 import type { APIRoute } from "astro";
 
 // Emitted as a build-time endpoint (not a static public/ file) so the `Sitemap:`
@@ -7,7 +8,7 @@ const AI_CRAWLERS = ["GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Perplex
 
 export const GET: APIRoute = ({ site }) => {
   const sitemap = site ? `\nSitemap: ${new URL("sitemap-index.xml", site).href}` : "";
-  const mcp = site ? `\nMCP: ${new URL(".well-known/mcp.json", site).href}` : "";
+  const mcp = features.mcp && site ? `\nMCP: ${new URL(".well-known/mcp.json", site).href}` : "";
 
   const defaultBlock = `User-agent: *\nAllow: /${sitemap}${mcp}`;
   const crawlerBlocks = AI_CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /${sitemap}${mcp}`).join("\n\n");

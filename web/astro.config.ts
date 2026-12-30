@@ -9,6 +9,7 @@ import { SITE_BASE } from "@watermark/core/routes";
 import { adamsSite } from "@watermark/core/adamsRecords";
 import { fortRecoverySite } from "@watermark/core/fortRecoveryRecords";
 import { exportedSiteSlugs } from "@watermark/core/sites";
+import { featureRoutes } from "./plugins/features";
 import { featureIslands } from "./plugins/feature-islands";
 import { watermarkBundle } from "./plugins/watermark-bundle";
 
@@ -60,6 +61,7 @@ export default defineConfig({
   // built needs no filter — and `/pre-launch` is the standalone landing the Pages middleware
   // rewrites `/` to when `preLaunch` is on, so it ships and stays out of the sitemap.
   integrations: [
+    featureRoutes(process.env),
     react(),
     mdx(),
     ...(site ? [sitemap({ filter: (page) => !page.includes("/pre-launch") })] : []),

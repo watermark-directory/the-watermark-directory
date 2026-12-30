@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import Base from "../layouts/Base.astro";
 import { withBase } from "@watermark/core/site";
 ---
@@ -57,10 +58,10 @@ import { withBase } from "@watermark/core/site";
         <strong>Independent.</strong> No affiliation with the developer, the county, or
         any party to the project — this is public-records research, not advocacy.
       </li>
-      <li>
+      {features.submissions && (<li>
         <strong>Reachable.</strong> Found an error, or have a document the record is
         missing? <a href={withBase("/submit")}>Submit a tip or correction →</a>
-      </li>
+      </li>)}
       <li>
         <strong>Accountable to the source.</strong> The standard is the same one we hold
         the record to: cite it, or don't claim it. Read the

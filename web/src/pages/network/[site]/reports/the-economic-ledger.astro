@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import { openSectionPaths } from "@watermark/core/readiness";
 // Only where the section is open (#1894): a locked peer built this route to render the identical
 // generic "Reports" lock, seven times over. Its index still builds and still carries that lock.
@@ -152,7 +153,7 @@ const countyJobsAsof = eb?.latest.total_employment?.asof ?? null;
         sales-and-use rate. Those are one county's numbers, not a general model of an abatement,
         so the give for this site stays <code>[open]</code> rather than being computed off
         another county's terms.
-        Have this site's agreement? <a href={withSite("/submit")}>Submit it →</a>
+        {features.submissions && (<>Have this site's agreement? <a href={withSite("/submit")}>Submit it →</a></>)}
       </p>
     </div>
     )}</ReportShell>
