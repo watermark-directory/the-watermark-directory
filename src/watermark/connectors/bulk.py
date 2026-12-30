@@ -18,19 +18,18 @@ committed fixtures for tests. A bulk archive has no fixture; tests build tiny st
 
 from __future__ import annotations
 
-import fcntl
 import hashlib
 import json
 import os
 import shutil
 import tempfile
-from collections.abc import Callable, Iterator, Sequence
-from contextlib import contextmanager
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, BinaryIO
 
+from watermark._atomic import locked, replace_atomic
 from watermark.logging import get_logger
 
 log = get_logger(__name__)
@@ -112,42 +111,13 @@ def sha256(path: Path) -> str:
         return _hash_handle(fh)
 
 
-@contextmanager
-def _locked(path: Path) -> Iterator[None]:
-    """Hold an exclusive inter-process lock on ``path``'s archive for the block."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.with_name(path.name + ".lock").open("a") as fh:
-        fcntl.flock(fh, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(fh, fcntl.LOCK_UN)
-
-
-def _replace_atomic(dst: Path, fill: Callable[[Path], object]) -> None:
-    """Write ``dst`` through a sibling temp file and ``os.replace`` it into place.
-
-    ``fill(tmp_path)`` writes the content. An interruption leaves the old ``dst`` (or none),
-    never a partial file a later run would take for a complete one.
-    """
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(dir=dst.parent, prefix=f"{dst.name}.", suffix=".part")
-    os.close(fd)
-    tmp = Path(tmp_name)
-    try:
-        fill(tmp)
-        os.replace(tmp, dst)
-    finally:
-        tmp.unlink(missing_ok=True)
-
-
 def _copy_atomic(src: Path, dst: Path) -> None:
-    _replace_atomic(dst, lambda tmp: shutil.copy2(src, tmp))
+    replace_atomic(dst, lambda tmp: shutil.copy2(src, tmp))
 
 
 def _write_sidecar(path: Path, meta: dict[str, Any]) -> None:
     text = json.dumps(meta, indent=2) + "\n"
-    _replace_atomic(sidecar(path), lambda tmp: tmp.write_text(text, encoding="utf-8"))
+    replace_atomic(sidecar(path), lambda tmp: tmp.write_text(text, encoding="utf-8"))
 
 
 def download(url: str, path: Path, *, timeout_s: float) -> None:
@@ -250,7 +220,7 @@ def ensure(
     if refresh and offline:
         raise offline_error(f"cannot refresh bulk archive {source}/{name}: offline is set")
     downloaded = False
-    with _locked(path):
+    with locked(path):
         if not path.is_file() and not refresh:
             _adopt_legacy(path, legacy_paths)
         present = path.is_file() and path.stat().st_size > 0

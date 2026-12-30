@@ -48,6 +48,10 @@ node_modules/
 # under data/extracted are the durable research artifact.
 # Only regenerable working files are ignored:
 data/cache/
+
+# Local floor refresh coordination and interrupted atomic writes
+/data/catalog/_checks.json.lock
+/data/catalog/_checks.json.*.part
 data/scratch/
 
 # Hearing audio is multi-GB and belongs in an evidence bucket, not git. The WAVs were
