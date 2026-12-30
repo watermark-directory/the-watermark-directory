@@ -126,28 +126,6 @@ function routes() {
 const failures = [];
 const all = routes();
 
-/**
- * Forwarding stubs — a record's old leaf (`/record/records/<group>/<id>/`), now an anchor on its
- * source document's page. Declared by the page itself: a `<meta http-equiv="refresh"
- * data-forward="record">` in its head (`pages/network/[site]/record/records/[group]/[id].astro`).
- *
- * Collected once, up here, because two guards need the set. Guard 9 has to know these routes are
- * unlinked ON PURPOSE — and unlike `UNLINKED_BY_DESIGN` that cannot be said with a pattern, since
- * a record with no source document keeps a real, linked page at the very same route shape. Guard
- * 10 then proves each stub earns the exemption: it forwards somewhere that exists.
- *
- * Maps the stub's route → the root-relative URL it forwards to (with its `#anchor`).
- */
-const FORWARD_META = /<meta\b[^>]*\bdata-forward="record"[^>]*>/i;
-const forwardStubs = new Map();
-for (const { file, route } of all) {
-  if (!/^network\/[^/]+\/record\/records\/[^/]+\/[^/]+$/.test(route)) continue;
-  const meta = FORWARD_META.exec(readFileSync(file, "utf-8"));
-  if (!meta) continue;
-  const url = /\bcontent="\s*0\s*;\s*url=([^"]*)"/i.exec(meta[0]);
-  forwardStubs.set(route, url ? url[1] : null);
-}
-
 // ---------------------------------------------------------------- 1. depth
 {
   const deep = [];
@@ -206,14 +184,7 @@ for (const { file, route } of all) {
   // `min` collapses the floor and every document page looks megabytes over budget. That is a
   // false CI failure waiting for whoever adds the next lightweight route, and it showed up the
   // first time this guard was exercised against a synthetic tree.
-  //
-  // Forwarding stubs are left out of the sample altogether: they are bare ~1 KB signposts with no
-  // chrome at all, and there are hundreds of them, so they are not an outlier the percentile can
-  // shrug off — enough of them would BECOME the tenth percentile and collapse the floor.
-  const sizes = sitePages
-    .filter(({ route }) => !forwardStubs.has(route))
-    .map(({ file }) => statSync(file).size)
-    .sort((a, b) => a - b);
+  const sizes = sitePages.map(({ file }) => statSync(file).size).sort((a, b) => a - b);
   const floor = sizes[Math.floor(sizes.length * 0.1)] ?? 0;
   const docPages = sitePages.filter(
     ({ route }) => route.includes(`/${DOCS_LANDING}`) || /\/doc\/[^/]+$/.test(route),
@@ -266,10 +237,7 @@ for (const { file, route } of all) {
   for (const { file, route } of all) {
     const html = readFileSync(file, "utf-8");
     if (!sawCanonical && html.includes('<link rel="canonical"')) sawCanonical = true;
-    // A forwarding stub carries no chrome, so no trail — and needs none: the condition this guard
-    // exists to remove is a page that cannot tell a reader where they are, and a stub's entire
-    // content is where the record went. Guard 10 proves it says so truthfully.
-    if (TRAILLESS_ROUTES.has(route) || forwardStubs.has(route)) continue;
+    if (TRAILLESS_ROUTES.has(route)) continue;
     if (!html.includes('<nav class="trail"')) missingTrail.push(`/${route}`);
     else {
       trailed++;
@@ -380,6 +348,7 @@ checkPermalinkCoverage();
 // doesn't reimplement `documentId`. Content routes are the built routes minus the families declared
 // `not-content` or `represented`; a family declared `gap` stays in the denominator on purpose, so a
 // known miss lowers the number instead of being defined away.
+const indexedRecords = new Set();
 function checkSearchCoverage() {
   const declPath = join(DIST, "search-coverage.json");
   if (!existsSync(declPath)) {
@@ -415,6 +384,7 @@ function checkSearchCoverage() {
     // A row's URL may carry an anchor (a section's TOC entry, an exhibit); the route is the part
     // before it. Normalized with a trailing slash to match `routes()`.
     for (const d of shard) {
+      if (d.kind === "Record") indexedRecords.add(d.url);
       const path = d.url.split("#")[0].split("?")[0];
       indexed.add(path.endsWith("/") ? path : `${path}/`);
     }
@@ -703,25 +673,7 @@ function sharedNavigation(html) {
     .filter(([, n]) => n === 0)
     .map(([r]) => r)
     .sort();
-  // A forwarding stub is an orphan by construction — every internal link to a record goes through
-  // `recordHref` and lands on the record itself. That is declared by the stub's own markup rather
-  // than by a pattern here (see `forwardStubs`), and guard 10 is what makes it safe to excuse.
-  const undeclared = orphans.filter(
-    (r) => !forwardStubs.has(r) && !UNLINKED_BY_DESIGN.some((d) => d.pattern.test(r)),
-  );
-  // The converse is a defect, and only this guard can see it: a page that LINKS to a stub is
-  // sending a reader through a client-side forward to reach a record it could have named directly.
-  const linkedStubs = [...forwardStubs.keys()].filter((r) => (inbound.get(key(r)) ?? 0) > 0).sort();
-  if (linkedStubs.length > 0) {
-    failures.push(
-      `${linkedStubs.length} forwarding stub(s) are linked from another page — link the record ` +
-        "through `recordHref` (`@watermark/core/recordRoute`) instead of its old leaf:\n" +
-        linkedStubs
-          .slice(0, 10)
-          .map((r) => `      /${r}`)
-          .join("\n"),
-    );
-  }
+  const undeclared = orphans.filter((r) => !UNLINKED_BY_DESIGN.some((d) => d.pattern.test(r)));
   if (undeclared.length > 0) {
     failures.push(
       `${undeclared.length} built route(s) are linked from no other page. Link them, stop building ` +
@@ -743,71 +695,54 @@ function sharedNavigation(html) {
     );
   }
   if (undeclared.length === 0 && stale.length === 0) {
-    const byRule = orphans.filter((r) => !forwardStubs.has(r)).length;
-    console.log(
-      `check-routes: every route reachable · ${byRule} declared unlinked ` +
-        `(${UNLINKED_BY_DESIGN.length} rule${UNLINKED_BY_DESIGN.length === 1 ? "" : "s"}) · ` +
-        `${orphans.length - byRule} forwarding stubs unlinked by construction`,
-    );
+    console.log(`check-routes: every route reachable · ${orphans.length} declared unlinked`);
   }
 }
 
-// ------------------------------- 10. every forwarding stub lands on a real anchor
-//
-// A record's old leaf forwards to the record's anchor on its source document's page. The forward
-// is a `<meta refresh>` — not a 301 — because Cloudflare Pages caps `_redirects` at 2,000 static
-// rules and, unlike a document handle, a record → document mapping cannot be recomputed at the
-// edge. So the stub is the only thing keeping a citation printed before the unified page alive,
-// and `check-links.mjs` cannot vouch for it: that script resolves the PATH of an href and stops at
-// the `#`. A stub that forwarded to a real page with no such anchor would pass every other guard
-// and silently drop the reader at the top of an 800-page bundle.
-//
-// So this checks the whole address: the page exists, the anchor is an element id on it, and the
-// stub's visible link (what a reader without the refresh clicks) names the same URL.
+// 10. Check both directions independently of the redirect generator. Group rows
+// list every record and link directly to its canonical page. Their ids are the
+// final segment of the old citation. check-links alone cannot verify fragments.
 {
-  const BASE = (process.env.BASE_PATH || "").replace(/\/+$/, "");
-  const bad = [];
-  for (const [route, url] of forwardStubs) {
-    if (!url) {
-      bad.push(`/${route} — declares a forward but its <meta refresh> carries no url`);
-      continue;
-    }
-    const [path, anchor = ""] = url.split("#");
-    let sitePath = path;
-    if (BASE && (sitePath === BASE || sitePath.startsWith(`${BASE}/`)))
-      sitePath = sitePath.slice(BASE.length);
-    const target = join(DIST, sitePath.replace(/^\//, ""), "index.html");
-    if (!/^\/network\/[^/]+\/doc\/[^/]+\/$/.test(sitePath) || !existsSync(target)) {
-      bad.push(`/${route} → ${url} — not a built document page`);
-      continue;
-    }
-    if (anchor === "" || !readFileSync(target, "utf-8").includes(` id="${anchor}"`)) {
-      bad.push(`/${route} → ${url} — the document page has no element with that id`);
-      continue;
-    }
-    const own = readFileSync(join(DIST, route, "index.html"), "utf-8");
-    const link = /<a\b[^>]*\bdata-forward-to\b[^>]*>/i.exec(own);
-    const href = link ? /\bhref="([^"]*)"/i.exec(link[0]) : null;
-    if (!href) {
-      bad.push(`/${route} — no visible link to its forward target (a reader with refresh off is stranded)`);
-    } else if (href[1] !== url) {
-      bad.push(`/${route} — its visible link (${href[1]}) and its <meta refresh> (${url}) disagree`);
+  const path = join(DIST, "record-redirects.json");
+  const redirects = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : null;
+  if (!redirects) failures.push("Missing record-redirects.json");
+  const expected = new Map();
+  const base = (process.env.BASE_PATH || "").replace(/\/+$/, "");
+  for (const { route, file } of all) {
+    const group = /^(network\/[^/]+)\/record\/records\/[^/]+$/.exec(route);
+    if (!group) continue;
+    const html = readFileSync(file, "utf8");
+    for (const [tag] of html.matchAll(/<a\b[^>]* class="rb-row"[^>]*>/g)) {
+      const id = / id="([^"]+)"/.exec(tag)?.[1];
+      const href = / href="([^"]+)"/.exec(tag)?.[1];
+      const leaf = `/${route}/${id}/`;
+      if (!id || !href?.startsWith(`${base}/`)) {
+        failures.push(`Invalid record link in /${route}`);
+        continue;
+      }
+      const target = href.slice(base.length);
+      if (!indexedRecords.has(target)) failures.push(`Missing record search destination: ${target}`);
+      const hasPage = existsSync(join(DIST, leaf, "index.html"));
+      if (target === leaf && hasPage) continue;
+      if (hasPage || expected.has(leaf)) failures.push(`Record citation collision: ${leaf}`);
+      expected.set(leaf, target);
+      const [doc, anchor] = target.split("#");
+      if (
+        !doc.startsWith(`/${group[1]}/doc/`) ||
+        !/^\/network\/[^/]+\/doc\/[a-z0-9]+\/$/.test(doc) ||
+        anchor !== id ||
+        !existsSync(join(DIST, doc, "index.html")) ||
+        !readFileSync(join(DIST, doc, "index.html"), "utf8").includes(` id="${id}"`)
+      ) {
+        failures.push(`Missing record page or anchor: ${leaf} → ${target}`);
+      }
+      if (redirects?.[leaf] !== target) failures.push(`Expected record redirect: ${leaf} → ${target}`);
     }
   }
-  if (bad.length > 0) {
-    failures.push(
-      `${bad.length} forwarding stub(s) do not land on their record:\n` +
-        bad
-          .slice(0, 10)
-          .map((b) => `      ${b}`)
-          .join("\n"),
-    );
-  } else {
-    console.log(
-      `check-routes: ${forwardStubs.size.toLocaleString("en-US")} forwarding stubs, ` +
-        "each landing on its record's anchor",
-    );
+  for (const leaf of Object.keys(redirects ?? {})) {
+    if (!expected.has(leaf)) failures.push(`Unexpected record redirect: ${leaf}`);
   }
+  console.log(`check-routes: ${expected.size} legacy record citations`);
 }
 
 if (failures.length === 0) {

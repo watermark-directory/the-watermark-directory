@@ -29,9 +29,11 @@ function runGuard(
   pages: Record<string, string>,
   sparse: { name: string; bytes: number }[] = [],
   switcher?: string,
+  assets: Record<string, unknown> = {},
 ): string {
   const root = mkdtempSync(join(tmpdir(), "check-routes-"));
   roots.push(root);
+  for (const [name, value] of Object.entries(assets)) writeFileSync(join(root, name), JSON.stringify(value));
   if (switcher) writeFileSync(join(root, "site-switcher.json"), switcher);
   for (const [route, html] of Object.entries(pages)) {
     const file = join(root, route === "" ? "index.html" : `${route}/index.html`);
@@ -237,5 +239,44 @@ describe("one navigation tree for desktop and mobile (#2575)", () => {
   it("rejects a separate sheet or a repeated flat list inside the shared tier", () => {
     expect(runGuard({ a: `${menu(tab)}<nav class="nav-sheet">${duplicate}</nav>` })).toContain(error);
     expect(runGuard({ a: menu(`${tab}${duplicate}`) })).toContain(error);
+  });
+});
+
+describe("legacy record citations (#2583)", () => {
+  const group = "network/example/record/records/permits";
+  const doc = "network/example/doc/abc12345";
+  const leaf = `/${group}/permit-yaml/`;
+  const target = `/${doc}/#permit-yaml`;
+  const pages = {
+    [group]: `<a class="rb-row" href="${target}" id="permit-yaml">Permit</a>`,
+    [doc]: '<article id="permit-yaml"></article>',
+  };
+  const check = (map: Record<string, string>, extra = {}, indexed = target) =>
+    runGuard({ ...pages, ...extra }, [], undefined, {
+      "record-redirects.json": map,
+      "search-coverage.json": {
+        families: [],
+        shards: ["search-index.json"],
+        floor: 0,
+        shardGzipBudget: 1024,
+      },
+      "search-index.json": [{ kind: "Record", url: indexed }],
+    });
+  const valid = { [leaf]: target };
+
+  it("checks the map against direct group links, including the exact anchor", () => {
+    const output = check(valid);
+    expect(output).toContain("1 legacy record citations");
+    expect(output).not.toMatch(/Expected record redirect|Missing record|Unexpected record redirect/);
+    expect(check(valid, {}, leaf)).toContain("Missing record search destination");
+    expect(check({})).toContain("Expected record redirect");
+    expect(check({ [leaf]: "/network/other/doc/abc12345/#permit-yaml" })).toContain(
+      "Expected record redirect",
+    );
+    expect(check({ ...valid, "/unknown/": target })).toContain("Unexpected record redirect");
+    expect(check(valid, { [doc]: '<article id="wrong"></article>' })).toContain(
+      "Missing record page or anchor",
+    );
+    expect(check(valid, { [leaf.slice(1, -1)]: "duplicate" })).toContain("Record citation collision");
   });
 });
