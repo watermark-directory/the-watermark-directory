@@ -240,6 +240,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "violet-township",
       "chillicothe",
       "johnstown",
+      "lebanon",
       "cincinnati",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
@@ -311,8 +312,8 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 47 sites across 14 basins", () => {
-    expect(SITES.length).toBe(47);
+  it("the full network the selector depicts — 48 sites across 14 basins", () => {
+    expect(SITES.length).toBe(48);
     expect(groupSites("basin").length).toBe(14);
   });
 });
@@ -585,7 +586,7 @@ describe("siteForPath — the switcher's current-site resolution (#316)", () => 
   });
 
   it("does not mistake an unknown /network/<slug> for a real site", () => {
-    expect(siteForPath("/network/cincinnati")).toBeNull();
+    expect(siteForPath("/network/unregistered-test-site")).toBeNull();
   });
 
   it("strips a non-root Astro base before matching", () => {

@@ -976,7 +976,7 @@ Source: Hand-authored, document-cited corrections to ECHO's CWPStateWaterBodyNam
 
 ### `echo-middle-ohio-laughery-wwtp` — Middle Ohio–Laughery NPDES discharger inventory (EPA ECHO bulk downloads)
 
-Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:middle-ohio-laughery · Refresh: quarterly (ttl 180d), last 2026-12-30
+Source: EPA ECHO bulk downloads — echo_exporter.zip (FRS facility, FAC_DERIVED_HUC) + npdes_downloads.zip (ICIS_FACILITIES, ICIS_PERMITS) · License: U.S. Government work (public domain) · Access: public · Site scope: basin:middle-ohio-laughery · Refresh: quarterly (ttl 180d), last 2026-12-29
 
 Regenerate: `watermark npdes --basin middle-ohio-laughery --bulk`
 

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-30T16:16:00.867908+00:00'
+reconciled_at: '2026-12-30T17:49:19.342459+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -3804,10 +3804,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: 1918e550ec089570c4ceb12d99e8f212dfe9548ef25d234bb9bbcfd00d2fe8c4
-    size_bytes: 113914
+    sha256: 0d26b123b878e4419294b4e8e3e8e8af1393b225a3e598aa2184d52cd1762021
+    size_bytes: 116565
     lfs_materialized: true
-    file_count: 43
+    file_count: 44
     missing: []
     asof: null
     stale: false
@@ -3989,6 +3989,15 @@ entries:
         exists: true
         sha256: 17d327323656089d95f3d3123a73a67ede847336dc73a71cbb89fda6066965c0
         size_bytes: 2648
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      lebanon:
+        exists: true
+        sha256: e2c7aba11a7bc02c9efa3295458d66d11ea2c00aa0452ba9a4c80459485e8a13
+        size_bytes: 2651
         lfs_materialized: true
         file_count: 1
         asof: null

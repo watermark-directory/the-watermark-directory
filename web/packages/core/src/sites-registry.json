@@ -737,6 +737,22 @@
       "map_zoom": 12
     },
     {
+      "slug": "lebanon",
+      "place": "Lebanon \u00b7 Warren",
+      "basin": "Turtle Creek \u00b7 Little Miami",
+      "basin_major": "little-miami",
+      "state": "OH",
+      "county": "Warren County, OH",
+      "codename": null,
+      "mono": "LEB",
+      "status": "tracking",
+      "selectable": false,
+      "issue": "2596",
+      "map_lat": 39.4242,
+      "map_lon": -84.218,
+      "map_zoom": 12
+    },
+    {
       "slug": "cincinnati",
       "place": "Cincinnati \u00b7 Hamilton",
       "basin": "Mill Creek \u00b7 Ohio River",

@@ -6473,8 +6473,65 @@ _JOHNSTOWN = SiteProfile(
 )
 
 
+# Lebanon (#2596). Census 2024 place 3942364, USGS WBD 050902020803.
+# Ohio EPA 1PC00003*JD names Turtle Creek and the Little Miami for the regional
+# plant. The state exemption does not establish CIN5 or CIN7 utility connections.
+_LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies required county_name.
+    slug="lebanon",
+    basin="little-miami",
+    nwis_sites=["TODO"],
+    nasa_power_lat=39.4242,
+    nasa_power_lon=-84.2180,
+    rsei_fips="39165",
+    econ_fips="39165",
+    eia861_utility_number=10830,
+    eia_state="OH",
+    parcels_url="TODO",
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32616,
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.4242,
+    design_lon=-84.2180,
+    corridor_name="Turtle Creek (Lebanon)",
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/lebanon/bosc-parcels.geojson",
+    footprint_relpath="extracted/lebanon/bosc-site-footprint.yaml",
+    climatology_relpath="reference/hydrology/lebanon/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/lebanon/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/lebanon/baseline.yaml",
+    rsei_relpath="reference/rsei/lebanon/inventory.yaml",
+    consumer_energy_relpath="reference/eia/lebanon/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/lebanon/demand-pressure.yaml",
+    grid_relpath="reference/eia/lebanon/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(),
+    serving_utility_citation=(
+        "[reference] EIA-861 Utility_Data_2024, City of Lebanon - (OH), municipal "
+        "utility 10830. Campus service remains [open] pending utility agreements."
+    ),
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] PJM pricing point pending service records",
+)
+
+
 # Cincinnati (#2597). Census 2024 place 3915000, USGS WBD 050902030105.
-_CINCINNATI = SiteProfile(
+_CINCINNATI = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies required county_name.
     slug="cincinnati",
     basin="middle-ohio-laughery",
     nwis_sites=["TODO"],
@@ -6526,7 +6583,6 @@ _CINCINNATI = SiteProfile(
     ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing point pending service records",
-    county_name="Hamilton County, OH",
     ba_code="PJM",
 )
 
@@ -6574,6 +6630,7 @@ SITES: dict[str, SiteProfile] = {
     _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
     _CHILLICOTHE.slug: _CHILLICOTHE,
     _JOHNSTOWN.slug: _JOHNSTOWN,
+    _LEBANON.slug: _LEBANON,
     _CINCINNATI.slug: _CINCINNATI,
 }
 
