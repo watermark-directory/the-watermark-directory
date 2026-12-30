@@ -101,7 +101,7 @@ const trailLabels: Record<string, string> = {
 ---
 
 <Base
-  title={`${heading} — documents`}
+  title={isContainer ? `${heading} — ${collectionTitle} documents` : `${heading} — documents`}
   section="site"
   trailLabels={trailLabels}
 >

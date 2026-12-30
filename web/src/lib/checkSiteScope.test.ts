@@ -19,7 +19,7 @@ afterAll(() => {
 
 /** A per-site page whose content region is unique to its site, optionally carrying `extra` markup. */
 const page = (site: string, extra = ""): string =>
-  `<main><article class="prose"><h1>${site}</h1>${extra}</article></main>`;
+  `<title>${site}</title><main><article class="prose"><h1>${site}</h1>${extra}</article></main>`;
 
 /** Write a synthetic dist (path → body) and return everything the guard printed. */
 function runGuard(files: Record<string, string>): string {
@@ -52,6 +52,11 @@ const CLEAN: Record<string, string> = {
 };
 
 describe("check-site-scope — per-site JSON feeds", () => {
+  it("rejects duplicate titles even when page bodies differ", () => {
+    const out = runGuard({ ...CLEAN, "network/lima/other/index.html": page(REF, "different") });
+    expect(out).toContain("duplicate network title");
+  });
+
   it("passes the control", () => {
     expect(runGuard(CLEAN)).toContain("check-site-scope: clean");
   });
