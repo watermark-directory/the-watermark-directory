@@ -102,7 +102,7 @@ Everything the other two registers forbid still applies here. Plain does not mea
 | a site home's Start-here path and researcher row | `web/src/pages/network/[site]/index.astro` |
 | a thinner site's home: its fallback lead, early-build note, study door, ask card | `web/src/components/PartialSiteHome.astro` |
 | the opening of About | `web/src/pages/about.mdx` (the paragraphs above the method strip) |
-| the leads on Ask and Submit | `web/src/pages/ask.astro`, `web/src/components/SubmitForm.astro` |
+| the leads on Ask and Submit | `web/src/optional/ask.astro`, `web/src/components/SubmitForm.astro` |
 | not-found and coming-soon copy | `web/src/pages/404.astro`, `web/src/components/story/StoryComingSoon.astro` |
 | every page `description` and the site default | `description=` props, `SITE_DESCRIPTION` in `@watermark/core`'s `site.ts` |
 

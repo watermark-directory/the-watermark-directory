@@ -28,7 +28,7 @@ is whether that fits — on **bundle size**, **WebGPU support**, and the **Swiss
 design system — as an embeddable feature.
 
 The context that decides it: BOSC **already has** a grounded "ask the corpus" surface —
-[`web/src/pages/ask.astro`](../web/src/pages/ask.astro) + the `/api/ask` Cloudflare Pages Function
+[`web/src/optional/ask.astro`](../web/src/optional/ask.astro) + the `/api/ask` Cloudflare Pages Function
 — which retrieves passages and answers with **Claude**, streaming, with citations, behind a
 Turnstile check, under a hard rule: _"an answer drawn **only from the extracted corpus**, with
 citations back to the source. If the record is silent, the answer says so — it never guesses."_
