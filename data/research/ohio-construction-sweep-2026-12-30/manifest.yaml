@@ -1,0 +1,32 @@
+meta:
+  topic: Ohio construction stormwater permits and gaps in data-center coverage
+  generated_at: '2026-12-30'
+  model: GPT-6
+  method: Statewide PDF table extraction, targeted name and alias screening, manual register comparison and public-record follow-up
+  findings: findings.md
+  baseline: 09c763acdd3e7ce544c66adb3e51d7e6a5614220
+  site_registry: data/sites.yaml
+  activity_registers: data/extracted/*/data-centers.md
+sources:
+  construction:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+    report_time_local: '2026-12-29 18:15:06'
+    sha256: c075a4b8ca232fe6bbf381789fe3224643a83e72147980721b1f48ea1e03a27b
+    unique_permits: 8761
+    pages: 779
+    counties: 88
+  copermittee:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/PUBLIC/DSW/Copermittee.pdf
+    report_time_local: '2026-12-29 17:00:41'
+    sha256: 57e7440fcf5e2cba1e88c5f3d163b20087a0413af819d7d5755b69f1ac2f37e1
+    rows: 2043
+    join: Exact permit ID including suffix. Rows are neither unique contractors nor additional permits.
+review:
+  status: needs-review
+  rows: 110
+  counties_with_matches: 30
+  project_gaps: 9
+  counts_by_permit: {Gap: 10, Lead: 6, Context: 3, Correction: 2, Known: 46, Support: 32, Excluded: 11}
+  files: [permits.csv, counties.csv, decisions.tsv, replay.py]
+  reproduction: Python 3.11 and Poppler pdftotext 26.04.0. See findings.md for snapshot and review limits.
+proposals: []
