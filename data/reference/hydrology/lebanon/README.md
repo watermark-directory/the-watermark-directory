@@ -10,8 +10,8 @@ identifies Turtle Creek and the Little Miami River as regional wastewater plant
 receiving waters. The city point establishes no campus location or discharge path.
 
 NOAA Atlas 14 supplies point rainfall depths for four durations and five return
-periods at the rounded city coordinates. SSURGO soil validation awaits parcel
-geometry. The USGS polygons in [the site directory](../../lebanon/hydrology/wbd/)
+periods at the rounded city coordinates. See the [parcel survey](../../lebanon/README.md)
+for the SSURGO sample and its limits. The USGS polygons in [the site directory](../../lebanon/hydrology/wbd/)
 use the full Census coordinates.
 
 Regenerate the climate and rainfall files with `uv run watermark onboard lebanon`.

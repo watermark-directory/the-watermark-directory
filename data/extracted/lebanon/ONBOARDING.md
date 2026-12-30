@@ -4,7 +4,7 @@ Living record for the Lebanon · Warren watershed point (basin: little-miami), s
 
 ## Dimension coverage
 
-- [ ] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)
+- [x] **Hydrology** — onboard reach connectors (low-flows, corridor DDF, SSURGO HSG, climatology)
 - [x] **Economics** — county baseline, RSEI toxics, consumer energy, grid profile
 - [ ] **Data-center activity** — extracted permits/records + entity graph (corpus extraction; seed proposals via `watermark onboard --research`, #247)
 - [ ] **Civic records** — per-site subdivisions registry + meeting minutes/agendas (feeds record; scaffolded empty, evidence-gated)
@@ -29,10 +29,17 @@ Written once, when this file was created; later runs print their results to the 
 | demand-pressure | skipped | no disclosed facility, or its IT load is entirely [open] |
 | grid-profile | ok | reference/eia/lebanon/grid-profile.yaml |
 
+## Parcel follow-up (2026-12-30)
+
+The [Warren County parcel and SSURGO survey](../../reference/lebanon/README.md)
+supersede the initial soil skip. The current campus boundary covers one tax
+parcel. Group C dominates the rated points. Zoning and building-specific
+footprints remain open.
+
 ## Review gate (blocking)
 
 - [ ] Every written reference value is reviewed against a cited source (no fabricated values).
-- [ ] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation.
+- [x] SSURGO dominant HSG matches the profile, or the SiteProfile is updated with a citation.
 - [ ] basin-screen coverage is sane for this site's receiving waters.
 - [ ] A per-jurisdiction County/City GIS connector exists (the known lift — see docs/onboarding.md).
 - [ ] Civic registry: verify a reproducible build for 'lebanon' from a committed roster and publication evidence. `watermark --site lebanon subdivisions discover` is read-only.

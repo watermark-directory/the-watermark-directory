@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-30T22:39:02.212799+00:00'
+reconciled_at: '2026-12-30T22:56:38.713870+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -6341,10 +6341,10 @@ entries:
     site_scope: site:urbana
   parcel-assemblage:
     exists: true
-    sha256: 556934d962664fd89ea04394b42099b4de3d8993fee0b55e0846b6fd18e660d4
-    size_bytes: 675158
+    sha256: 41b6a568204bc59edd373b536726eb17d78f83a133364089097bdec7d7fdce4d
+    size_bytes: 680642
     lfs_materialized: true
-    file_count: 14
+    file_count: 15
     missing: []
     asof: null
     stale: false
@@ -6373,6 +6373,15 @@ entries:
         exists: true
         sha256: bb267c62bf54da26a0ac944fc31d5da4ec02ad4edec0efe09ef1b3a9c97b775f
         size_bytes: 136410
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      lebanon:
+        exists: true
+        sha256: 0e7b5e2a5ce8ada85163fac38f32abc34bcadba4d975b30c2938db45c1cecf8d
+        size_bytes: 5484
         lfs_materialized: true
         file_count: 1
         asof: null
