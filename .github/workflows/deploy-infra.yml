@@ -54,7 +54,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # AWS creds for the S3 state backend, the awskms secrets provider, and the
+      # AWS creds for the S3 state backend, KMS on new stacks, and the
       # Route53 record — assumed via OIDC, so no static keys live in the repo.
       - name: Configure AWS credentials (OIDC)
         uses: aws-actions/configure-aws-credentials@v4
@@ -67,7 +67,7 @@ jobs:
           # preview on PRs, apply on push to main.
           command: ${{ github.event_name == 'pull_request' && 'preview' || 'up' }}
           stack-name: ${{ vars.DEPLOY_PULUMI_STACK }} # the S3-backend stack, e.g. `prod`
-          cloud-url: ${{ vars.PULUMI_BACKEND_URL }} # s3://<bucket>/bosc-deploy
+          cloud-url: ${{ vars.PULUMI_BACKEND_URL }} # s3://<bucket> (bucket root)
           work-dir: deploy
           comment-on-pr: true
           refresh: true

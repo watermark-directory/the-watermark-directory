@@ -41,11 +41,10 @@ provider, the exact Pulumi sequence, and the overlap ordering that keeps the for
 Provisioning a secret for the *first* time is the easy case and lives in
 [`Pulumi.prod.yaml`](Pulumi.prod.yaml). This file is about replacing one that is already live.
 
-> **The config namespace is `watermark-deploy:`** — the Pulumi **project** name
-> ([`Pulumi.yaml`](Pulumi.yaml)), not the `bosc-deploy` S3 state prefix. `pulumi config set`
-> accepts any namespace silently, so `pulumi config set --secret bosc-deploy:anthropicApiKey`
-> "succeeds", writes a key nothing reads, and the rotation lands nowhere. The commands below
-> are the correct ones.
+> Use the project namespace `watermark-deploy:` from [Pulumi.yaml](Pulumi.yaml).
+> Follow [production state and drift checks](README.md#production-state-and-drift-checks)
+> before changing settings. Pulumi silently accepts keys in other namespaces,
+> which this program will never read.
 
 ## Before you start
 
@@ -53,14 +52,14 @@ Rotation runs from an operator's machine. [`deploy-infra.yml`](../.github/workfl
 is skipped until the `DEPLOY_PULUMI_STACK` repo variable is set, so today no CI job applies this
 stack for you. Clear all four of these **before touching a provider console**:
 
-1. **State backend.** From `deploy/`, after `npm ci`: `pulumi stack select prod` succeeds (needs the
-   AWS profile named in the backend URL).
+1. **State backend.** Follow the [production backend checks](README.md#production-state-and-drift-checks)
+   with `AWS_PROFILE` set in the shell. From `deploy/`, confirm `pulumi stack select prod` succeeds.
 2. **Secrets provider.** `pulumi config get watermark-deploy:tipsAppId > /dev/null` exits 0. Don't use
    a bare `pulumi config` for this: it masks secrets without decrypting them, so it passes with a
    wrong passphrase or none. The committed
    `Pulumi.prod.yaml` carries an `encryptionsalt` and no `secretsprovider: awskms://…`, which is
-   Pulumi's **passphrase** provider: expect to need `PULUMI_CONFIG_PASSPHRASE`, whatever
-   [`README.md`](README.md) says about awskms. This repo is public, so the committed ciphertext is
+   Pulumi's **passphrase** provider. Supply `PULUMI_CONFIG_PASSPHRASE` locally.
+   This repo is public, so the committed ciphertext is
    only as strong as that passphrase. Moving to KMS is
    `pulumi stack change-secrets-provider "awskms://<key-arn>"`; it does not protect ciphertext
    already in git history, so rotate those values after the move.

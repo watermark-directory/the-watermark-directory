@@ -6,7 +6,7 @@ description: >-
   managed as code. Separate from the GitHub repo-config stack (../.github/config).
 
 # State backend (decided #240): a self-managed **S3** bucket in the project's AWS
-# account — `pulumi login s3://<bucket>/bosc-deploy` — so state sits beside the Route53
+# account — `PULUMI_BACKEND_URL=s3://<bucket>` — so state sits beside the Route53
 # zone this stack manages, with no third-party SaaS. Pulumi locks within the bucket, so
 # (unlike Terraform) no DynamoDB lock table is needed. Production secrets use the existing stack passphrase.
 # The README KMS bootstrap example is for a new stack only. No backend is

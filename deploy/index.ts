@@ -43,7 +43,7 @@ import * as yaml from "js-yaml";
 //     <accountId>/<projectName>
 //
 // State + auth (see README):
-//   • Backend  — self-managed **S3** (`pulumi login s3://…`); secrets via **awskms**.
+//   • Backend  — production S3 bucket root in us-east-2, with passphrase encryption.
 //   • Cloudflare — default provider reads `CLOUDFLARE_API_TOKEN` (KV + Turnstile +
 //     Pages-domain + R2 edit + PagesProject).
 //   • AWS — standard credential chain (env / OIDC role); used for Route53 (when
@@ -106,8 +106,8 @@ const features = validateFeatures(
 // answers `500 endpoint is misconfigured` — which the post-deploy probe in pages.yml
 // (`rotate.sh verify`) turns into a red deploy (#1540).
 //
-// The namespace is the Pulumi PROJECT name — `watermark-deploy` (Pulumi.yaml) — not the
-// `bosc-deploy` S3 state prefix. `pulumi config set` accepts any namespace without
+// The config namespace is the Pulumi project name `watermark-deploy` (Pulumi.yaml).
+// Production state lives at the S3 bucket root. `pulumi config set` accepts any namespace without
 // complaint, so a key set under the wrong one is simply never read here.
 //
 // ROTATION (as opposed to first provisioning) has an ordering the bare command below
