@@ -244,8 +244,7 @@ The name exists in **two** places, and Pulumi owns only the first:
 
 1. the Pages Function secret (`watermark-deploy:anthropicApiKey` → `pulumi up`);
 2. the **`ANTHROPIC_API_KEY` GitHub Actions secret**, read by
-   [`research.yml`](../.github/workflows/research.yml),
-   [`agent-worker.yml`](../.github/workflows/agent-worker.yml) and
+   [`research.yml`](../.github/workflows/research.yml) and
    [`ask-eval.yml`](../.github/workflows/ask-eval.yml).
 
 Nothing records whether they hold the same key. Check in the Console before deleting the old one,
@@ -317,8 +316,7 @@ one of which Pulumi owns.
 
 1. the Pages Function secret (`watermark-deploy:honeycombApiKey` → `pulumi up`);
 2. the **`HONEYCOMB_API_KEY` GitHub Actions secret**, read by
-   [`research.yml`](../.github/workflows/research.yml) and
-   [`agent-worker.yml`](../.github/workflows/agent-worker.yml);
+   [`research.yml`](../.github/workflows/research.yml);
 3. local `.env` files — `WATERMARK_HONEYCOMB_API_KEY`, the settings-prefixed name (see
    [`.env.example`](../.env.example)), on every developer's machine.
 

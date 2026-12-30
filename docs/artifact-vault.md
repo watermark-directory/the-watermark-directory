@@ -176,7 +176,7 @@ All 19 are source PDFs behind derived CSV/YAML datasets; no test or module reads
 
 ## Measurements
 
-Taken 2026-09-03, at HEAD. The `~5.4 GB` in `agent-worker.yml`, the `~5 GB across ~1,600 files` in
+Taken 2026-09-03, at HEAD. The `~5.4 GB` in the retired agent workflow, the `~5 GB across ~1,600 files` in
 [object-store.md](object-store.md) and the `~2.8 GB` in `bundle-freshness.yml` are all stale
 (#2148).
 

@@ -94,24 +94,15 @@ git commit -m "research: <topic>"
 
 The `findings.md` and `manifest.yaml` inside are the reviewable artifacts.
 
-## Custom PR description
-
-The Orlop agent harness sets `$AGENT_PR_BODY_FILE` to a temp file path. Write a
-markdown PR body there before the process exits and the harness will use it as the
-PR description. If the file is absent or empty, the harness generates a default body
-from the issue title and body.
-
 ## Issue & PR labels
 
 The label vocabulary is **managed as code** in
 [`.github/config/`](.github/config/README.md) (`index.ts`, applied by Pulumi); run
 `gh label list` for the live set. The namespaces an agent interacts with:
 
-- **`agent:*`** — the work queue. `agent:available` = staged for pickup (claim per the
-  Orlop queue protocol: assign yourself + swap to `agent:claimed`); `agent:claimed` =
-  in flight; `agent:needs-human` = blocked (see below).
-- **`orlop:*`** — board-managed by the [Orlop](https://github.com/tonnetz-io/orlop) HITL
-  board; **agents don't set these**. `orlop:hold` means *do not pick up or merge*.
+- Check the assignee and existing discussion before starting work. Respect
+  any maintainer hold, including a legacy `orlop:hold`. Do not pick up or merge
+  held work. Leave historical `agent:*` and `orlop:*` labels unchanged.
 - **`status:*`** — triage state on proposed work: `status:agent-proposed` (opened by a
   research run), `status:needs-triage` (inert until a maintainer reviews), `status:blocked`.
 - **`type:*` / `area:*` / `lead:*`** — the categorization a PR/issue carries (kind, subsystem,
@@ -119,9 +110,9 @@ The label vocabulary is **managed as code** in
 
 ## Stuck / blocked
 
-Exit with a non-zero status code. The harness catches it, adds `agent:needs-human`
-to the issue, and stops — a human will review and unblock. Never silently swallow
-errors that prevent the task from being completed correctly.
+Report the blocker, what you tried and what would unblock the work. Exit with
+a non-zero status when a required check fails. No queue service updates the issue
+automatically.
 
 ## Site axis
 
