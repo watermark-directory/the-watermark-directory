@@ -27,7 +27,7 @@ import {
   siteState,
 } from "@watermark/core/sites";
 import type { FigureStatData } from "@watermark/core/viz";
-import { studyStatusSummary } from "@watermark/core/study";
+import { studyInventory, studyStatusSummary } from "@watermark/core/study";
 import { activeWalk, chapterHref } from "@watermark/core/walk";
 import { buildWaterBudget } from "@watermark/core/waterBudget";
 import { withBase, withSite, withStory } from "@watermark/core/site";
@@ -67,6 +67,7 @@ const waterShare = isReferenceSite(slug) ? (buildWaterBudget()?.campusSharePct ?
 // itself is `siteHomePromotions()`, a declared navigation surface (#1893): the study is carried by
 // exactly two — this band and the header tab — and it left the footer to stay under that ceiling.
 const study = studyStatusSummary(slug);
+const inventory = studyInventory(slug);
 const [studyDoor] = siteHomePromotions();
 
 // Dataset JSON-LD — gated on Astro.site (production builds only).
@@ -188,8 +189,7 @@ const stats: FigureStatData[] = [
         </div>
         <div class="home-study-side">
           <span class="home-study-count">
-            {study.data} of {study.total} chapters on the record · {study.gap}{" "}
-            {study.gap === 1 ? "gap" : "gaps"} named
+            {study.data} of {study.total} chapters on the record · {inventory.summary}
           </span>
           <span class="home-study-go">Open the study →</span>
         </div>

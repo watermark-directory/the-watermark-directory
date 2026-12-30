@@ -27,7 +27,7 @@ import {
   isAvailable,
   lockedSections,
 } from "@watermark/core/readiness";
-import { studyStatusSummary } from "@watermark/core/study";
+import { studyInventory, studyStatusSummary } from "@watermark/core/study";
 import { withBase, withSite, withStory } from "@watermark/core/site";
 import { type NetworkSite, comingSoonWalks, surfacedWalks } from "@watermark/core/sites";
 
@@ -113,6 +113,7 @@ const needsCount = lockedSections(slug).length;
 // The impact study — THE reframe for a thin peer (the promotion pass): its missing sections
 // stop being deficits and become the study's named findings. The rollup is real per-site.
 const study = studyStatusSummary(slug);
+const inventory = studyInventory(slug);
 ---
 
 <div class="psite">
@@ -154,7 +155,7 @@ const study = studyStatusSummary(slug);
     </span>
     <span class="psite-study-count">
       {study.data} of {study.total} chapters on the record · {study.partial} partial ·{" "}
-      {study.gap} {study.gap === 1 ? "gap" : "gaps"} named{
+      {inventory.summary}{
         study.na > 0 ? ` · ${study.na} watching` : ""
       }
     </span>

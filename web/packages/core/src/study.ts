@@ -53,6 +53,7 @@ import {
   primaryFacility,
   siblingCampuses,
 } from "./facility";
+import { siteOpenQuestions, type OpenQuestionItem } from "./feeds";
 import type {
   CampusFloodzoneFeed,
   CoolingModel,
@@ -2522,7 +2523,7 @@ export function studyPreview(slug: string): StudyPreview | null {
   };
 }
 
-/** The verdict rollup for home cards: "N on the record · n partial · n gaps named". */
+/** The verdict rollup for home cards: "N on the record · n partial · n chapters with gaps". */
 export function studyStatusSummary(
   slug: string,
   facilityKey?: string,
@@ -2532,4 +2533,36 @@ export function studyStatusSummary(
     out[studyChapterModel(def.id, slug, facilityKey).status] += 1;
   }
   return out;
+}
+
+/** Count each tracked question once, whether linked from chapters or listed separately.
+ * The reference feed also carries other sites' hypothesis threads. */
+export function studyInventory(slug: string) {
+  const rows = studyToc(slug)
+    .flatMap((p) => p.chapters)
+    .filter((ch) => ch.def.id !== "missing" && ch.status !== "na")
+    .map((ch) => {
+      const m = studyChapterModel(ch.def.id, slug);
+      return {
+        num: ch.num,
+        title: ch.def.title,
+        href: ch.href,
+        status: ch.status,
+        reasons: ch.reasons,
+        // A local assessment's asks are inventoried under the chapter that hosts it.
+        gaps: [...m.gaps, ...studyModules(slug, ch.def.id).flatMap((mod) => mod.gaps)],
+        leadIds: studyGapLeads(slug, ch.def.id),
+      };
+    })
+    .filter((r) => r.gaps.length > 0 || r.leadIds.length > 0);
+  const claimed = new Set(rows.flatMap((r) => [...r.leadIds, ...r.gaps.flatMap((g) => g.leadIds ?? [])]));
+  const openQuestions = hasFeed("open-questions", slug)
+    ? siteOpenQuestions(loadFeed<OpenQuestionItem[]>("open-questions", slug), slug).filter(
+        (q) => !claimed.has(q.id),
+      )
+    : [];
+  const count = claimed.size + openQuestions.length;
+  const gaps = rows.reduce((sum, row) => sum + row.gaps.length, 0);
+  const summary = `${gaps} chapter ${gaps === 1 ? "gap" : "gaps"} · ${count} open ${count === 1 ? "question" : "questions"}`;
+  return { rows, openQuestions, summary };
 }
