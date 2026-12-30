@@ -15,8 +15,8 @@
  * until they expire or EARLY_ACCESS_SECRET is rotated. For the beta cohort this
  * window is acceptable; rotate the secret if immediate revocation is required.
  *
- * All other requests pass straight through to the static Astro output or the
- * api/* Pages Functions.
+ * After the gate, old record citations redirect to their document anchors (#2583).
+ * Other requests pass through to static assets or the API.
  *
  * ## Host canonicalization (runs first, independent of the pre-launch flag)
  *
@@ -34,6 +34,7 @@
  * With `APP_BASE_URL` unset (`wrangler pages dev`, tests) the step is a no-op.
  */
 
+import { recordRedirect } from "./api/_lib/recordRedirect";
 import { isValidEaCookie } from "./api/_lib/eaCookie";
 
 interface Env {
@@ -115,7 +116,10 @@ export const onRequest: PagesFunction = async (context) => {
   const host = new URL(request.url).hostname;
   const redirect = canonicalRedirect(request, env.APP_BASE_URL);
   if (redirect) return redirect;
-  const res = await preLaunchGate(context);
+  const res = await preLaunchGate({
+    ...context,
+    next: async () => (await recordRedirect(request, env.ASSETS)) ?? context.next(),
+  });
   return env.APP_BASE_URL && isPagesDevHost(host) ? withNoindex(res) : res;
 };
 

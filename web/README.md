@@ -72,7 +72,7 @@ too (see [`web/mise.toml`](mise.toml)).
 The last two steps read `dist/` rather than the source, and answer opposite questions.
 [`check-links.mjs`](scripts/check-links.mjs) proves every emitted href **resolves**,
 a document-relative one against the URL its page is served at;
-[`check-routes.mjs`](scripts/check-routes.mjs) holds nine budgets on the shape of the build —
+[`check-routes.mjs`](scripts/check-routes.mjs) checks the shape of the build —
 route depth, machine exhaust kept out of the URL space, document page weight, breadcrumb
 coverage, one permalink per routable document, search coverage, contextual-leaf reachability,
 the **deploy budget** (file count and total bytes against Cloudflare Pages' 20,000-file and
@@ -82,6 +82,12 @@ or declared unlinked with a reason). The last two land with
 failure branches are exercised against synthetic trees in
 [`src/lib/checkRoutes.test.ts`](src/lib/checkRoutes.test.ts), because a budget nobody has
 watched fail is only a guess that it works.
+
+Legacy record citations (#2583) use a single generated `record-redirects.json` lookup.
+The Pages middleware redirects a joined record to its source document and exact anchor.
+Standalone records keep their HTML pages. The route guard checks the lookup against
+record group links, document anchors and search results. Use `mise exec -- wrangler pages dev`
+from `web/` after building to test redirects locally. Static preview only serves files.
 
 The offline gate omits embedding vectors. On both build-only and deploy runs,
 `pages.yml` runs `node scripts/check-deploy.mjs` from `web/` immediately before upload.
