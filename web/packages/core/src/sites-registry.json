@@ -719,6 +719,22 @@
       "map_lat": 39.3405,
       "map_lon": -82.9961,
       "map_zoom": 12
+    },
+    {
+      "slug": "johnstown",
+      "place": "Johnstown \u00b7 Licking",
+      "basin": "Raccoon Creek \u00b7 Licking River",
+      "basin_major": "muskingum",
+      "state": "OH",
+      "county": "Licking County, OH",
+      "codename": null,
+      "mono": "JHN",
+      "status": "tracking",
+      "selectable": false,
+      "issue": "2593",
+      "map_lat": 40.1491,
+      "map_lon": -82.6869,
+      "map_zoom": 12
     }
   ]
 }
