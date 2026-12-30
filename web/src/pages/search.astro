@@ -14,7 +14,6 @@ import Base from "../layouts/Base.astro";
 import { searchShardRefs } from "@watermark/core/search";
 import { withBase, withSite } from "@watermark/core/site";
 
-const q = Astro.url.searchParams.get("q") ?? "";
 const base = import.meta.env.BASE_URL || "/";
 const indexUrl = withBase("/search-index.json");
 const shards = searchShardRefs().map((s) => ({ ...s, url: withBase(s.path) }));
@@ -40,7 +39,6 @@ const shards = searchShardRefs().map((s) => ({ ...s, url: withBase(s.path) }));
         class="search-page-input"
         type="search"
         name="q"
-        value={q}
         placeholder="Search the record…"
         autocomplete="off"
         spellcheck="false"

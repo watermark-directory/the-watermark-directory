@@ -33,9 +33,13 @@ if (input && out) {
   }
   const siteNames = new Map(shards.map((s) => [s.slug, s.label]));
 
+  const params = new URLSearchParams(window.location.search);
+  // Static HTML cannot see the visitor's query. Restore it before the first search.
+  const query = params.get("q");
+  if (query !== null) input.value = query;
+
   // Where the reader came from. `?site=` is set by the header box's hand-off; with no site in play
   // there is nothing to narrow to, so the scope control doesn't render and the search is network-wide.
-  const params = new URLSearchParams(window.location.search);
   const homeSlug = params.get("site") || input.dataset.site || null;
   const home = homeSlug ? shards.find((s) => s.slug === homeSlug) : undefined;
   let scope: SearchScope = params.get("scope") === "network" || !home ? "network" : "site";
