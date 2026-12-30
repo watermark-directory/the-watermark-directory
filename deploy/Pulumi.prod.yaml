@@ -29,7 +29,7 @@
 # OpenTelemetry / Honeycomb (#953): honeycombApiKey above covers the Pages Function.
 # The key also goes to two other surfaces (not managed by Pulumi):
 #   1. GitHub repo → Settings → Secrets → Actions: HONEYCOMB_API_KEY
-#      Referenced in research.yml and agent-worker.yml.
+#      Referenced in research.yml.
 #   2. Local dev: add to .env (see .env.example).
 #
 # While preservePagesConfig is true, changes to deploy/features.yaml do not

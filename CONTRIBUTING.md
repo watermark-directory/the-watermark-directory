@@ -79,9 +79,8 @@ The `oepa-permit` mise task does this automatically for permit runs.
   per PR. The label vocabulary is **managed as code** in
   [`.github/config/`](.github/config/README.md) (`index.ts`, applied by Pulumi) —
   `type:*` (bug/docs/enhancement/chore/gap/…), `area:*` (the subsystem), `status:*`
-  (triage state), plus the automation namespaces `agent:*`/`orlop:*` (the agent work
-  queue, see [AGENTS.md](AGENTS.md)) and `lead:*` (open-leads board). Run
-  `gh label list` for the live set; don't invent an off-vocabulary label.
+  (triage state) and `lead:*` (open-leads board). Check `gh label list` for the
+  live set. Leave historical queue labels unchanged and respect existing holds.
 - Run `mise run check` (backend) or `mise run //web:check` (frontend)
   before opening a PR. Both must pass on `mise run ci`.
 - Markdown edits: run `pnpm exec markdownlint-cli2` locally. Common failures are

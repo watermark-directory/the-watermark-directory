@@ -139,16 +139,11 @@ for (const label of runtimeLabels) {
 }
 
 // ---------------------------------------------------------------------------
-// Orlop board + agent queue labels (Epic #870)
+// Historical queue labels (Epic #870)
 // ---------------------------------------------------------------------------
-// Labels consumed by the Orlop HITL board (https://github.com/tonnetz-io/orlop).
-// The `orlop:*` namespace is board-managed (the Orlop App writes them); the
-// `agent:*` namespace is the agent work queue. Both augment the board's derived
-// lane logic — they never override the underlying GitHub state.
-//
-// Colors and names must match Orlop's own schema exactly (docs/labels.md in the
-// Orlop repo). Resource keys use `-` instead of `:` (Pulumi resource name rule).
-const orlopLabels = [
+// Preserve resource names so a future Pulumi update keeps existing labels and
+// issue history. No queue worker or dashboard integration is required.
+const historicalQueueLabels = [
     {
         name: "agent:available",
         color: "2da44e", // green — staged and ready for agent pickup
@@ -180,7 +175,7 @@ const orlopLabels = [
         description: "Board-managed (Orlop): reviewed and cleared; may be promoted to agent:available.",
     },
 ];
-for (const label of orlopLabels) {
+for (const label of historicalQueueLabels) {
     new github.IssueLabel(label.name.replace(":", "-"), {
         repository: repoName,
         name: label.name,
