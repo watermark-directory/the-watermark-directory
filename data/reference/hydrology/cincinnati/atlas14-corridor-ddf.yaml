@@ -1,0 +1,47 @@
+meta:
+  subject: NOAA Atlas-14 design-storm depths — Mill Creek (Cincinnati)
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)
+  point:
+    latitude: 39.1402
+    longitude: -84.5058
+  units: inches (point precipitation depth)
+ddf:
+  latitude: 39.1402
+  longitude: -84.5058
+  durations:
+  - 60-min
+  - 6-hr
+  - 12-hr
+  - 24-hr
+  return_periods:
+  - 2
+  - 10
+  - 25
+  - 50
+  - 100
+  depths_in:
+    60-min:
+      '2': 1.39
+      '10': 1.94
+      '25': 2.25
+      '50': 2.48
+      '100': 2.71
+    6-hr:
+      '2': 2.08
+      '10': 2.93
+      '25': 3.43
+      '50': 3.83
+      '100': 4.23
+    12-hr:
+      '2': 2.47
+      '10': 3.44
+      '25': 4.0
+      '50': 4.44
+      '100': 4.89
+    24-hr:
+      '2': 2.84
+      '10': 3.95
+      '25': 4.59
+      '50': 5.09
+      '100': 5.59
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)

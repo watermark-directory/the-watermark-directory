@@ -2699,7 +2699,7 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
     rsei_fips="39017",  # [verified] Butler County, OH (seat = City of Hamilton; NOT Hamilton County/Cincinnati)
     econ_fips="39017",
     eia861_utility_number=3542,  # Duke Energy Ohio (dominant Butler Co IOU, PJM DEOK) — EIA-861 2024 Service_Territory [verified]; Hamilton muni #7977 is the Hamilton-side split [inference]
-    ba_code="PJM",  # off the confirmed _UTILITY_GRID map (#3542), so pin the BA (Duke = PJM DEOK) — B2/#1639
+    ba_code="PJM",  # Duke Energy Ohio, DEOK zone
     rto_name="PJM Interconnection",
     parcels_url="TODO",  # [open] pending the Butler County, OH GIS REST endpoint discovery
     zoning_url="TODO",  # [open] pending the City of Hamilton / Middletown GIS REST endpoint discovery
@@ -6583,7 +6583,10 @@ _CINCINNATI = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies
     ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing point pending service records",
-    ba_code="PJM",
+    serving_utility_territory_check=(
+        "PUCO certified territory 94 at the Cincinnati city point only (2026-12-30). "
+        "Service to CIN2 remains open"
+    ),
 )
 
 

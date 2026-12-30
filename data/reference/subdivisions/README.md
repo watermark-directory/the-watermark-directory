@@ -146,6 +146,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard canton` (2
 | --- | --- | --- |
 | `reference/subdivisions/canton/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-cincinnati` — Cincinnati and Hamilton County public meeting registry
+
+Source: Empty registry created by `watermark onboard cincinnati` for #2597. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:cincinnati · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/cincinnati/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-cleveland` — Cuyahoga County Political-Subdivision Meeting-Records Registry (Cleveland)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard cleveland` (2026-12-22). No Cuyahoga County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site cleveland subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:cleveland · Refresh: on-demand

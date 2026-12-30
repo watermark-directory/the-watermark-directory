@@ -102,6 +102,18 @@ SERVING_UTILITIES: dict[int, UtilityIdentity] = {
         "American Municipal Power (EIA-861S BA Code PJM)",
         rto_citation="PJM is the FERC-jurisdictional wholesale-market RTO for Bryan (AMP/PJM)",
     ),
+    3542: UtilityIdentity(
+        short="Duke Energy Ohio",
+        operating_company="Duke Energy Ohio, Inc.",
+        files_form1=True,
+        holding_company="Duke Energy Corporation",
+        holding_citation=(
+            "Duke Energy Corporation 2025 Form 10-K, Exhibit 21, lists Duke Energy Ohio, Inc. "
+            "as a subsidiary (SEC accession 0001326160-26-000014)"
+        ),
+        ba_citation="PJM DEOK Transmission Zone 2026 local plan, Duke Energy Ohio and Kentucky",
+        rto_citation="PJM Attachment H-22A, DEOK 2025-26, Duke Energy Ohio FERC Form 1 data",
+    ),
     4922: UtilityIdentity(
         # The Miami-basin serving IOU (WPAFB #442, Xenia #444) — Dayton Power & Light,
         # d/b/a AES Ohio, the AES Corporation operating company; its transmission zone is

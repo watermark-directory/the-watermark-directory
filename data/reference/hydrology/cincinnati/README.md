@@ -13,4 +13,26 @@ for 229 West Seventh (39.10308, −84.51732) falls in Dry Creek–Ohio River
 Neither point establishes a sewer connection, water use or an outfall for
 [CIN2](https://www.cyrusone.com/data-centers/north-america/cincinnati-ohio).
 
-Regenerate with `uv run watermark --site cincinnati nasa-power --write`.
+## Design rainfall and basin coverage
+
+The [NOAA Atlas 14 point query](https://hdsc.nws.noaa.gov/pfds/) returned
+[design rainfall depths](atlas14-corridor-ddf.yaml) for the same city point.
+The 24-hour depths range from 2.84 inches for a 2-year event to 5.59 inches
+for a 100-year event. Estimating parcel runoff still requires a verified
+footprint and soil group.
+
+The [Middle Ohio–Laughery inventory](../../echo/middle-ohio-laughery-wwtp.potw.yaml)
+contains 32 publicly owned treatment works. On 2026-12-30, 31 lacked an applicable
+seven-day, ten-year low flow (7Q10) and one lacked a receiving water.
+The screen could assess none of them. Check each permit and its receiving reach
+before drawing a conclusion about dilution.
+
+## Regenerate
+
+```sh
+uv run watermark onboard cincinnati
+uv run watermark --site cincinnati basin-screen
+```
+
+The [city watershed boundaries](../../cincinnati/README.md) have a separate
+point-specific regeneration command.
