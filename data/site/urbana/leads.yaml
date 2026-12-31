@@ -43,6 +43,9 @@ leads:
   tag: open
   title: 'The "office building" water claim is untestable by any state instrument — and the City holds the only record that could settle it'
   detail: >
+    [reference] The project website describes rejection of heat to air without
+    evaporative or geothermal cooling. [open] Seek the equipment schedule and
+    separate any water used for humidification from cooling.
     The disclosed closed-loop cooling claim — water use "comparable to a standard office building",
     stated at the February-2026 City meeting — is the sentence that took the Mad River
     buried-valley abstraction thesis off the table for this site, and the framing then propagated
@@ -63,7 +66,7 @@ leads:
     figure the developer's claim never states. Note the campus is not built — its site plan was
     denied as "incomplete", a 12-month moratorium is in force, and the zoning is in federal
     litigation — so what exists now is the service and capacity record, not a meter history.
-  source: 'data/extracted/urbana/cooling-water-account.md · data/reference/oepa/cooling-reconciliation.yaml (route_blind row) · data/reference/ohio-water-withdrawal/champaign.yaml · Ord. 4612-24 Exhibit A in data/documents/urbana/council/'
+  source: 'https://www.urbanaohiodatacenter.com/sustainability · data/extracted/urbana/cooling-water-account.md · data/reference/oepa/cooling-reconciliation.yaml (route_blind row) · data/reference/ohio-water-withdrawal/champaign.yaml · Ord. 4612-24 Exhibit A in data/documents/urbana/council/'
   issue: 1684
 - id: URB-CRA-GAP
   kind: signal
@@ -173,7 +176,9 @@ leads:
   detail: >
     PJM's 2025-07-08 slides carry a customer request near AES Ohio's Urbana Substation (need
     Dayton-2025-006): 150 MW by October 2026 and 300 MW by June 2030. `[verified]`. This record had
-    said no such request existed. The filing names no customer. It is probably the Thor campus, because
+    said no such request existed. NV5's proposal to Thor describes a 150 MW data center
+    (November 3 council packet, p. 140) [verified]. The proposal gives no phase or IT share.
+    The filing names no customer. It is probably the Thor campus, because
     the star on PJM's map falls about 0.1 mile from its parcels, though the map is only good to about
     a mile. `[inference]`. No later Dayton deck read here carries the need, so whether it was
     changed or dropped after the City rejected the site plan is `[open]`. The site's load

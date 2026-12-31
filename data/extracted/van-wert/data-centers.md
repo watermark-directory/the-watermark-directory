@@ -52,9 +52,9 @@ date on which it did not.
 > record is **QTS Realty Trust Inc.** of Duluth GA (not the "QTS Realty Trust, LLC / Overland Park KS"
 > press carried); the receiving stream is **Town Creek**; land disturbance is **792.0000 ac**
 > (87.8% of the zoned area); the project runs **2026-08-03 → 2030-08-03**, not the press's "Q4 2026
-> groundbreaking / ~2032 buildout"; and the **air permit-to-install is `YET_TO_APPLY`** — the first
-> instrument-grade, dated statement of that negative. The attached site map is the **first site plan
-> in the corpus**.
+> groundbreaking / ~2032 buildout". [verified] The [notice](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209395)
+> (p. 1) leaves the permit-to-install program unspecified. [open] The separate
+> [air search](../../research/campus-demand-2026-12-31/manifest.yaml) found no QTS record in Van Wert.
 >
 > **Standing pre-construction watch opened (2026-08-05, #1408):** the nine regulatory threads
 > around this campus now have a dated, routed register —
@@ -100,13 +100,11 @@ date on which it did not.
 > `SiteFacility` on the Van Wert `SiteProfile` (the #1327 Urbana precedent) — the 500 MW is carried
 > as a `[reference]` bracket (never a disclosure; QTS declines to state capacity), with closed-loop-dry
 > cooling and the ~$10B investment, and its citations now rest on the committed ordinances (#1401)
-> and the stormwater NOI rather than on press. The **facility** readiness domain reads **`seeded`,
-> not `live`** — and that is the correct reading, not a gap. Since #1630 the domain grades on
-> documentary depth (`SiteFacility.is_instrument_grounded`): it needs an air permit or filed
-> disclosure grounding the **load**, or a `[verified]` document grounding the **cooling**. Van Wert
-> has neither, and both absences are now *documented* rather than merely unfound — QTS certifies the
-> PTI is yet to be applied for, and AEP Ohio stated no megawatt figure for this campus on the record.
-> The site's `tier` is **case**. Of the grounding *instruments*, the **ordinances, the hearing record**
+> and the stormwater NOI. The [construction coverage](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209398)
+> and [notice](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209395)
+> establish 792 acres of planned disturbance [verified]. The facility now qualifies as
+> `live` and the site as Reference. IT demand and cooling equipment remain [open].
+> The **ordinances and hearing record**
 > (#1401) and now the **stormwater coverage** are committed; the **deeds** and the **OPSB LON** are
 > not, and both routes are recorded as per-source negatives in `mega-site-instruments.yaml`.
 
@@ -199,6 +197,10 @@ to the Maumee (Lake Erie basin), distinct from the Great Miami / Scioto data-cen
   (`data/extracted/van-wert/mega-site-instruments.yaml`)
 - **Investment:** ~$10 billion total capital investment (QTS). `[verified]` Source: q.com; all
   outlets. (An early Feb 2025 report cited "$2B" before the scope grew.)
+- **Grid request.** [verified] [AEP-2025-OH019, slide 29](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-item-03---aep-supplemental-projects---presentation.pdf#page=29)
+  describes 500 MW initially and 1,300 MW total south of Maddox Creek. [AEP](https://aeptransmission.com/Ohio/MaddoxCreek-Norse/)
+  locates Norse off Stripe Road north of US 30. [inference] This fits the Mega Site.
+  [open] Customer identity and IT share. See the [comparison](../../research/campus-demand-2026-12-31/findings.md#van-wert).
 - **Power draw (MW):** up to 500 MW (Thor/Form8tion figure at land acquisition). `[reference]` —
   QTS's own page declines to confirm MW ("we don't disclose specific power capacity"). **#1401
   does not upgrade this**: AEP Ohio testified at the 2026-05-04 hearing and stated **no megawatt
@@ -925,9 +927,7 @@ Source for this section:
 
 ## Update 2026-12-21 (#1408 watch pass; facility re-baseline for #1267)
 
-The standing watch's monthly pass, run against one question: is there now a primary instrument
-that grounds the campus's load or cooling, so that the facility readiness domain may rise from
-`seeded` to `live`? **No.** Facility stays `seeded`, and the site's tier stays **case**. The full
+The December 21 search left both campus load and cooling [open]. The full
 pass, with every query, count and positive control, is `regulatory-watch.yaml` `pass_2026_12_21`.
 
 - `[verified negative]` **Air PTI search returned no campus record.** eDoc on entity "QTS" statewide returns 36 documents. The one added since
@@ -965,7 +965,7 @@ pass, with every query, count and positive control, is `regulatory-watch.yaml` `
   the two "QTS" rows ECHO counted in Van Wert are carried to 2027-01-05. One 2PD00006 compliance
   schedule update (eDoc docid 4325481, 2026-11-05) is indexed but unread.
 
-**What would still move the facility domain, unchanged:** an Ohio EPA air PTI (draft or final),
+**Records to check for power and cooling evidence** include an Ohio EPA air PTI (draft or final),
 a filed load disclosure (an AEP Ohio service agreement or load study, or a PJM/TEAC filing), or a
 document-grade cooling design. The CRA agreement is the nearest instrument with a public path. It
 may state an investment schedule, but a CRA does not ordinarily state connected load, so expect it

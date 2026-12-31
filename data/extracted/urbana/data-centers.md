@@ -52,7 +52,10 @@ Champaign County — there is no evidentiary link.
   figures, repeated in its July 2026 direct-mail and ad campaign (Springfield News-Sun,
   2026-07-30). These are a developer's claims, not findings.
 - **Power:** serving utility AES Ohio (Dayton Power & Light), PJM **DAY** zone. `[verified]` The
-  **MW load is not disclosed.** The profile carries only an `[inference]` floor-area screening
+  **IT demand remains [open].** [verified] NV5’s [October 2 proposal to Thor](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/2026-11-03_regular_meeting_packet.pdf#page=140)
+  describes 150 MW without specifying IT demand or phase. Council recorded withdrawal of the
+  settlement offer on November 17. [reference] The [project site](https://www.urbanaohiodatacenter.com/sustainability)
+  specifies air heat rejection without evaporative cooling. The profile carries only an `[inference]` floor-area screening
   bracket. A PJM large-load request near AES Ohio's Urbana Substation, 300 MW by 6/2030, is
   probably this campus `[inference]` but names no customer (corrected 2026-12-26). Full record:
   [`datacenter-facility.md`](datacenter-facility.md) §4 and

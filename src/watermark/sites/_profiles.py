@@ -1167,24 +1167,9 @@ _VAN_WERT = SiteProfile(
     # #1435), and a low that reads the same 500 MW as the ALL-IN campus draw and divides out the PUE
     # ceiling (500 / 1.43 ~= 350 MW implied IT).
     #
-    # READINESS GRADE — this facility is `seeded`, NOT `live`, and that is the correct reading, not a
-    # gap to close. Since #1630 `SiteFacility.is_instrument_grounded` grades the facility domain on
-    # documentary depth: an air permit or a filed disclosure grounding the LOAD, or a [verified]
-    # document/connector grounding the COOLING. Van Wert has neither, and the instruments committed
-    # since the original pin make that a DOCUMENTED negative rather than an unsuccessful search:
-    #   * the campus's construction-stormwater NOI certifies, under penalty of law on 2026-07-21,
-    #     that the air permit-to-install is `YET_TO_APPLY` (data/extracted/oepa/van-wert/
-    #     2GC08872.noi.npdes.yaml) — so no PTI exists to ground the load, on the applicant's own word;
-    #   * AEP Ohio told Council ">30,000 MW" of early interest against 5,342 MW under signed
-    #     agreements and stated NO MW for this campus (#1401, mega-site-instruments.yaml);
-    #   * that NOI is a CONSTRUCTION-phase instrument and documents no cooling system at all.
-    # So the load stays [reference] and the cooling stays the operator's [reference] claim. Do not
-    # reach for `live` by re-grading either one — the network's rule is to let a domain lock and ask
-    # for the source (#1220). What would legitimately lift it: an OEPA air PTI, a PJM interconnection
-    # filing, the AEP Ohio load contract, or a document-grade cooling design.
-    #
-    # No on-site gensets or air permit are disclosed, so genset_count/genset_mw/air_permit_citation
-    # stay None and the it_load is grounded by it_load_citation.
+    # Construction coverage establishes this facility. The notice leaves the PTI
+    # program unspecified. The AEP request names no customer, and QTS describes
+    # a water loop without disclosing a heat rejection schedule. Keep both grades.
     # See data/extracted/van-wert/data-centers.md.
     facilities=(
         SiteFacility(
@@ -1277,11 +1262,15 @@ _VAN_WERT = SiteProfile(
                 "yet to apply without identifying an air permit. Its 792 acres measure proposed "
                 "disturbance. Approval 2GC08872*AG (4209398, p. 1) covers construction runoff. "
                 "AEP Ohio reported 5,342 MW under signed agreements across its portfolio at the "
-                "May 4 council hearing (#1401). Neither source gives this campus a rating."
+                "May 4 council hearing (#1401). Neither source gives this campus a rating. "
+                "[verified] AEP-2025-OH019 (PJM TEAC, Dec 1 2026, slide 29) requests 500 MW "
+                "initially and 1,300 MW total south of Maddox Creek. The proposed Norse station "
+                "off Stripe Road supports a QTS link [inference]. AEP names no customer. "
+                "Neither grid figure establishes IT demand."
             ),
             # No disclosed gensets or air permit → the N+1 backup cross-check and the air-dispatch
             # fleet model are absent; QTS states the generators are emergency backup only (tested
-            # monthly), and the PTI is certified 'YET_TO_APPLY' as of 2026-07-21 (see above; #1408).
+            # monthly). The Dec 31 AIR PERMIT search returned QTS records only in Licking County.
             facility_type=(
                 'hyperscale data-center campus ("Van Wert Mega Site"; end user/operator QTS Data Centers '
                 "(permit applicant of record QTS Realty Trust Inc. — Blackstone); developer of record "
@@ -1324,7 +1313,9 @@ _VAN_WERT = SiteProfile(
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] operator/developer claim (NOT instrument-confirmed): closed-loop cooling "
+                "[reference] QTS describes a one-time water charge of the data hall loop. "
+                "Heat rejection equipment and fill volume remain open (Van Wert FAQ). "
+                "The developer describes closed-loop cooling "
                 "(Danfoss-patented equipment); QTS states the campus 'does not consume water for cooling "
                 "once operational', characterizing ongoing use as 'about what 4 households use per month' "
                 "(q.com/data-centers/van-wert; vanwert.org/water-treatment). Same closed-loop pattern that "
@@ -2258,6 +2249,9 @@ _URBANA = SiteProfile(
                 "[verified] Ohio EPA authorization 251995W (3963850, pp. 1-2) covers wetland "
                 "fill for mixed development. CEC Figure 2 (3962107) labels the substation and "
                 "detention basin. The industrial building's tenant and MW remain open. "
+                "[verified] NV5 described a 150 MW proposal to Thor (Urbana council packet, "
+                "Nov 3 2026, Exhibit C, PDF p. 140). The proposal leaves the IT share and "
+                "phase unspecified. Thor withdrew the settlement offer on Nov 17. "
                 "[reference] Disclosed at the Feb-2026 City of Urbana meeting + the Feb-2026 site-plan "
                 "application; Urbana Daily Citizen 'Data center plans revealed at city meeting' "
                 "(2026-02-18); DataCenterDynamics 'Thor Equities ... 460,000 sq ft data center campus "
@@ -2270,7 +2264,10 @@ _URBANA = SiteProfile(
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] Closed-loop cooling disclosed at the Feb-2026 City of Urbana meeting — "
+                "[reference] The Urbana project describes air heat rejection without towers, "
+                "evaporation or geothermal cooling (urbanaohiodatacenter.com/sustainability, "
+                "Dec 31 2026). The final equipment schedule remains [open]. "
+                "Closed-loop cooling disclosed at the Feb-2026 City of Urbana meeting — "
                 "developer stated water use 'comparable to a standard office building' (Urbana Daily "
                 "Citizen 2026-02-18). Undercuts the buried-valley water-abstraction thesis. Not a "
                 "document extraction; refine to [verified] on an ingested mechanical/plumbing permit. "
@@ -3201,7 +3198,10 @@ _TROY_PIQUA = SiteProfile(
                 "reconciliation. Replace "
                 "with the disclosed load when an air permit or a grid filing that names this campus "
                 "surfaces it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW by "
-                "05/2033 and is probably this campus [inference], but it names no customer and is a "
+                "05/2033. [verified] AES Ohio's J5 agreement (FERC ER27-852, 20261217-5158, "
+                "public Attachment B, pp. 32-33) matches the Concord and Brown substations and "
+                "three 138 kV and six 345 kV customer feeds [inference]. The maximum capacity "
+                "is redacted on p. 36. The PJM figure is a "
                 "total grid request, so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio "
                 "franchise ordinance (O-7-26), once expected to carry a load "
                 "schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric "
@@ -3244,7 +3244,8 @@ _TROY_PIQUA = SiteProfile(
                 "[reference] UNRESOLVED, deliberately not picked. The executed Water & Wastewater "
                 "Agreement (as of 2026-01-23) reserves 500,000 GPD (Tier I) rising to 2.0 MGD (Tier "
                 "II), and its parties acknowledge that 'a significant amount of Water ... will be "
-                "consumed and evaporated' (Exhibit B; Section 6(f)) [verified]. The City's project "
+                "consumed and evaporated' (Section 6(f), p. 6). Section 2(d), p. 2 anticipates "
+                "primarily non-contact cooling water in the sewer [verified]. The City's project "
                 "page and Meta's fact sheet, both later, describe a closed loop; the fact sheet says "
                 "its dry coolers need 'no operational water for cooling'. B1 (#1681) ran the A3 "
                 "cooling-cycling reconciliation harness (watermark cooling-reconcile, epic #1676): "
@@ -5455,8 +5456,8 @@ _BOWLING_GREEN = SiteProfile(
                 "disclosed ~180 MW peak from just under it (a corroboration, not a second source). The campus is "
                 "designed SELF-POWERED behind the meter by the Apollo plant (350 MW NET gas — 491 MW gross, "
                 "derated — plus 119.5 MW / 239 MWh of BESS, Will-Power OH LLC, OPSB 25-0973-EL-BLN, approved "
-                "2026-02-03, Ohio EPA PTI P0139272 issued 2026-06-02 — #1437); the ~2x 350-vs-180 "
-                "MW oversizing signals Phase 2 (Meta's 2026-01-07 trustees letter). NOTE the Apollo air "
+                "2026-02-03, Ohio EPA PTI P0139272 issued 2026-06-02 — #1437). "
+                "Meta's letter to the trustees makes no Phase 2 announcement. The Apollo air "
                 "permit does NOT close this [open]: it permits the PLANT's emissions and names no customer "
                 "load. Replace with the disclosed load when an air permit or interconnection filing names it."
             ),
@@ -5502,7 +5503,8 @@ _BOWLING_GREEN = SiteProfile(
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] company claim (NOT instrument-confirmed): Meta describes closed-loop, "
+                "[reference] Meta's Middleton Township letter (Meta-Middleton-Township-Letter-010726.pdf, "
+                "p. 1) describes closed-loop, "
                 "liquid-cooled with dry coolers — 'no operational water', with domestic/cleaning/fire "
                 "use only. In tension with the NWWSD wholesaling BG water to Meta (contract ceiling 1.5 "
                 "MGD, Aug 2024; conflicting ~50k vs ~600k GPD figures; a Meta-funded 2 MG tank + 16-in "

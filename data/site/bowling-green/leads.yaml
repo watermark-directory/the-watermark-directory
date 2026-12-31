@@ -296,19 +296,15 @@ leads:
     kind: question
     status: unanswered
     tag: open
-    title: The data center has its own backup generators and no permit for them is in the corpus
+    title: What electrical load can the seven Liames emergency generators support?
     detail: >-
-      Meta's 2026-01-07 letter says the campus "runs its backup generators as minimally as
-      possible ... and in compliance within our air permits" and that Meta is "working to fuel all
-      on site generators with renewable diesel fuel". These are distinct from the Apollo plant,
-      which is a separately certified and separately permitted facility (OPSB 25-0973-EL-BLN,
-      Ohio EPA PTI P0139272) belonging to Will-Power OH, LLC. Their count, rating and permit are
-      unknown, which is why SiteFacility.genset_count and genset_mw are null rather than
-      estimated. At peer sites in this fleet a data center's own genset bank is hundreds of
-      megawatts and is the site's largest air instrument.
+      [verified] Ohio EPA permit P0140430 lists seven emergency generators separately from
+      three fire pumps (pp. 18 and 26). The July 2 report identifies equipment under the
+      earlier permit P0137221. Do not combine those lists. [open] The public ratings and
+      backed loads are missing. Seek a public electrical schedule identifying which units
+      feed IT equipment and which serve other buildings. Exclude the Apollo plant.
     source: >-
-      data/documents/bowling-green/middleton-township/Meta-Middleton-Township-Letter-010726.pdf ·
-      data/extracted/bowling-green/record-watch.yaml
+      data/extracted/bowling-green/data-centers.md · Ohio EPA 4178421 and 4189722
     issue: 1438
 
   - id: CONSTRUCTION-DEWATERING

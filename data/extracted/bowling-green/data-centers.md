@@ -79,7 +79,7 @@ Meta (Middleton Twp) and Oppidan (city proper) — are **distinct projects**; do
   **Toledo Edison / ATSI** — Wood County is named in that company's own **filed tariff**
   (§3a); but the campus is designed **self-powered behind the meter** by the
   **Apollo** plant (**350 MW gas + ~120 MW BESS**, see §3). The **350-vs-180 MW oversizing** (~2x)
-  is a **Phase-2 signal**, consistent with the 2026-01-07 Phase-2 letter. What Toledo Edison
+  may indicate expansion [inference]. Meta’s [letter](https://www.middletontownship.com/wp-content/uploads/2026/01/Meta-Middleton-Township-Letter-010726.pdf) makes no Phase 2 announcement. What Toledo Edison
   actually **sells** this customer — full-requirements backup, standby, or nothing — is `[open]`
   and is the largest single unknown on the power side.
 - **Cooling / water:** the company describes **closed-loop, liquid-cooled with dry coolers —
