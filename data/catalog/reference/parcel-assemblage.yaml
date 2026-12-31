@@ -243,3 +243,6 @@ notes: >-
   Toledo uses the Lucas County AREIS parcels connector. See docs/treatment-works.md.
   Johnstown uses the Licking County Auditor in scripts/county_treatment_parcels.py.
   Athens and Logan use the county address points in scripts/industrial_parcels.py.
+  Run uv run python scripts/project_parcels.py for New Albany, Newark and Lordstown.
+  The site registers distinguish QTS address matches from Trumbull owner holdings. Newark uses the shared
+  monitoring point in 4PE00001*PD (PDF page 25).

@@ -377,3 +377,25 @@ disturbance areas or use them as impervious acres.
 
 [verified] SHA-256 of the December 29 list used here and for Johnstown:
 `c075a4b8ca232fe6bbf381789fe3224643a83e72147980721b1f48ea1e03a27b`.
+
+## QTS New Albany I at 1225 Beech Road SW
+
+[verified] Ohio EPA issued [PTIO P0134868](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=2696198)
+on January 4, 2024. PDF pages 1, 7–8 and 25 identify QTS New Albany I, LLC,
+facility 0145000602 and units P001–P102. Each diesel emergency generator may
+be rated at 2,250 or 2,500 kWe. The permit covers this address alone. It gives
+no basis for adding the separate 785 Beech Road fleet.
+
+[inference] The permitted fleet spans 229.5–255 MWe. For comparison with the
+other generator screens, the upper-rating scenario uses 102 × 2.5 × 0.88 =
+224.4 MW of IT load. The lower bound uses 102 × 2.25 × 0.80 = 183.6 MW and
+the upper uses 102 × 2.5 × 0.96 = 244.8 MW. [open] Actual installations,
+redundancy (including possible 2N), demand and cooling design. A fully
+duplicated fleet could support less load than the screen suggests.
+
+[verified] The [Licking County Auditor](https://gis.lickingcounty.gov/server/rest/services/Auditor/Parcels/MapServer/0)
+lists 094-106404-00.009 (QTS New Albany I LLC) and 094-106404-00.010
+(QTS New Albany I DC2 LLC) at 1225 Beech Rd SW. The map includes just those
+two tax lots. It does not assign units to buildings or include 1235 Beech.
+
+Permit SHA-256 `268ab9123f5351533c1312acb13add85c4f7fb4ea4e544e0f8ae12c3f4922db0`.

@@ -170,13 +170,11 @@ describe("facility-domain gating", () => {
     expect(facilityLoadAvailable("lima")).not.toBe(facilityLoadAvailable("urbana"));
   });
 
-  it("is closed for a facility-less site (no campus load to read)", () => {
-    expect(facilityState("xenia")).toBe("live");
-    expect(facilityLoadAvailable("xenia")).toBe(false);
-    // lordstown carries no SiteFacility → facility absent → the load read is off, not fabricated.
-    expect(facilityState("lordstown")).toBe("absent");
-    expect(domainPresent("lordstown", "facility")).toBe(false);
-    expect(facilityLoadAvailable("lordstown")).toBe(false);
+  it("does not infer campus loads from public works or generating stations", () => {
+    for (const slug of ["xenia", "lordstown", "piketon", "ottawa", "newark", "shalersville"]) {
+      expect(facilityState(slug)).toBe("live");
+      expect(facilityLoadAvailable(slug)).toBe(false);
+    }
   });
 });
 
@@ -220,8 +218,16 @@ describe("lensStatus (#1913)", () => {
     }
   });
 
-  it("keeps land and power locked when only discharge reports are present", () => {
-    expect(statuses("lordstown")).toEqual({
+  it("keeps land and power locked when only discharge reports are present", async () => {
+    const root = makePeerBundle("peer", [], {
+      tier: "case",
+      domains: { ...LIVE, facility: "absent", record: "live" },
+    });
+    const r = await loadReadiness(root);
+    expect(r.facilityState("peer")).toBe("absent");
+    expect(r.domainPresent("peer", "facility")).toBe(false);
+    expect(r.facilityLoadAvailable("peer")).toBe(false);
+    expect(Object.fromEntries(LENS_ORDER.map((id) => [id, r.lensStatus("peer", id)]))).toEqual({
       land: "locked",
       power: "locked",
       environment: "available",

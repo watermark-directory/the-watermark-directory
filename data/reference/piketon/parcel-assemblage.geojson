@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "source": "OGRIP Ohio Statewide Parcels Public View",
+    "source_url": "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0",
+    "where": "County='Pike' AND LocalParcelID IN ('210000196000', '210050020000')",
+    "crs": "EPSG:4326",
+    "regenerate": "uv run python scripts/treatment_parcels.py piketon",
+    "scope": "Historic public tax lots. See docs/treatment-works.md for permit evidence and address limitations."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.0269015626835,
+              39.0621885012779
+            ],
+            [
+              -83.0268736959816,
+              39.0621230119741
+            ],
+            [
+              -83.0279185607632,
+              39.0621614433072
+            ],
+            [
+              -83.0279240758762,
+              39.0621612965577
+            ],
+            [
+              -83.0282418279825,
+              39.06217333133
+            ],
+            [
+              -83.0283054493924,
+              39.062349016371
+            ],
+            [
+              -83.0289300333398,
+              39.0640737026297
+            ],
+            [
+              -83.0286810455769,
+              39.0641692052894
+            ],
+            [
+              -83.0286718271322,
+              39.0641727650868
+            ],
+            [
+              -83.0282334439929,
+              39.0643625889561
+            ],
+            [
+              -83.0280877265466,
+              39.0644212692332
+            ],
+            [
+              -83.0278420127313,
+              39.0645177550642
+            ],
+            [
+              -83.0269015626835,
+              39.0621885012779
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "210050020000",
+        "situs_address": "VACANT LAND ON PIKETON RD SEAL TWP",
+        "land_use": "699: Exm-Custom Code",
+        "current_to": "2023-07-10"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.0362234653587,
+              39.0601941650974
+            ],
+            [
+              -83.035178626128,
+              39.0602270558522
+            ],
+            [
+              -83.0351892919466,
+              39.0600665533576
+            ],
+            [
+              -83.035218934259,
+              39.0596227247523
+            ],
+            [
+              -83.03621929189,
+              39.0596462411417
+            ],
+            [
+              -83.0362227464684,
+              39.0600997844437
+            ],
+            [
+              -83.0362234653587,
+              39.0601941650974
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "210000196000",
+        "situs_address": "PIKETON RD SEAL TWP",
+        "land_use": "620: Exm-County",
+        "current_to": "2023-07-10"
+      }
+    }
+  ]
+}

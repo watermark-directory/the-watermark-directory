@@ -45,12 +45,12 @@ def test_power_and_cooling_read_one_source_for_the_it_load() -> None:
         assert not hasattr(cooling_models, gone), f"{gone} re-introduced a per-site constant"
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_power_basis_is_none_without_a_facility() -> None:
     """A registered site with no documented facility has no power basis (no fabrication)."""
     from watermark.config import Settings
 
-    # lordstown is deliberately facility-less (Findlay now carries a disclosed SiteFacility, #1459).
-    assert derive_power_basis(settings=Settings(site="lordstown")) is None
+    assert derive_power_basis(settings=Settings(site="piketon")) is None
 
 
 def test_site_plan_grounded_facility_has_no_genset_basis() -> None:
@@ -183,15 +183,15 @@ def test_site_facility_refuses_the_default_cooling_citation_on_a_pinned_archetyp
     assert fac.cooling_model_citation == UNDISCLOSED_COOLING_CITATION
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_compute_capacity_refuses_a_facility_less_site() -> None:
     """The compute-capacity estimate needs a facility power basis — it refuses for a
     facility-less site instead of reusing Lima's air-permit disclosure."""
     from watermark.config import Settings
     from watermark.facility.compute import derive_compute_capacity
 
-    # lordstown is deliberately facility-less (Findlay now carries a disclosed SiteFacility, #1459).
     with pytest.raises(ValueError, match="no derivable facility power basis"):
-        derive_compute_capacity(settings=Settings(site="lordstown"))
+        derive_compute_capacity(settings=Settings(site="piketon"))
 
 
 def test_generation_cycle_efficiency_coefficient() -> None:

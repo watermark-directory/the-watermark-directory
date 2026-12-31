@@ -45,6 +45,7 @@ def test_backdrop_live_seeded_absent() -> None:
 
 
 # --- facility -------------------------------------------------------------------------------
+@pytest.mark.usefixtures("without_facility")
 def test_facility_states() -> None:
     # Facility readiness grades on DOCUMENTARY DEPTH (#1630), independent of the demand-pressure
     # feed: instrument-grounded → live, screening/announcement → seeded, facility-less → absent.
@@ -80,11 +81,10 @@ def test_facility_states() -> None:
     assert springfield.facility.it_load_grounding is ItLoadGrounding.PERMIT
     assert domain_states(springfield, _counts())["facility"] == "live"
     # No facility disclosed → absent (grid backdrop only, no fabricated campus load share).
-    lordstown = SITES["lordstown"]
-    assert lordstown.facility is None
+    piketon = SITES["piketon"]
+    assert piketon.facility is None
     assert (
-        domain_states(lordstown, _counts(**{"economics-demand-pressure": 1}))["facility"]
-        == "absent"
+        domain_states(piketon, _counts(**{"economics-demand-pressure": 1}))["facility"] == "absent"
     )
 
 
@@ -308,14 +308,15 @@ def test_tier_case_urbana() -> None:
     assert site_tier(states) == "case"
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_tier_backdrop_leads_only() -> None:
     # The floor-plus-a-leads-board-only shape: no facility, no structured corpus, no committed
     # parcels. record/places/facility absent, so the tier is `backdrop`. A leads board buys NOTHING
     # now (#1971): it fed the retired `story` domain, and a site could once ride it to a higher
-    # tier. (Springfield was this shape pre-#1412; Lordstown carries it now.)
-    lordstown = SITES["lordstown"]
-    assert lordstown.facility is None
-    states = domain_states(lordstown, _counts(leads=2))
+    # tier.
+    piketon = SITES["piketon"]
+    assert piketon.facility is None
+    states = domain_states(piketon, _counts(leads=2))
     assert states["record"] == "absent"
     assert states["places"] == "absent"
     assert states["facility"] == "absent"
@@ -323,10 +324,11 @@ def test_tier_backdrop_leads_only() -> None:
     assert site_tier(states) == "backdrop"
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_tier_backdrop_staged() -> None:
-    # Floor on disk, nothing above → backdrop. Uses lordstown (facility=None) —
+    # Floor on disk, nothing above → backdrop. Uses piketon (facility=None) —
     # Findlay now carries a disclosed SiteFacility (#1459), so it is a Case site, not a backdrop one.
-    prof = SITES["lordstown"]
+    prof = SITES["piketon"]
     states = domain_states(prof, _counts())
     assert states["backdrop"] == "live"
     assert all(states[d] == "absent" for d in DOMAINS if d != "backdrop")
@@ -342,8 +344,9 @@ def test_tier_stub() -> None:
 
 
 # --- compute_readiness block + invariants ---------------------------------------------------
+@pytest.mark.usefixtures("without_facility")
 def test_compute_readiness_block_shape() -> None:
-    block = compute_readiness(SITES["lordstown"], _counts(leads=2))
+    block = compute_readiness(SITES["piketon"], _counts(leads=2))
     assert set(block) == {"domains", "tier"}
     assert set(block["domains"]) == set(DOMAINS)  # type: ignore[arg-type]
     assert block["tier"] == "backdrop"

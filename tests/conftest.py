@@ -525,3 +525,12 @@ def hydrated_simulations() -> None:
     if not any((root / rel).is_file() for rel in manifest.objects):
         pytest.skip("Run python -m watermark.simulations hydrate for the scientific audit")
     assert all((root / rel).is_file() for rel in manifest.objects)
+
+
+@pytest.fixture
+def without_facility(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Exercise an empty registry entry even when every real site has a facility."""
+    from watermark.sites import SITES
+
+    site = SITES["piketon"]
+    monkeypatch.setitem(SITES, site.slug, site.model_copy(update={"facilities": ()}))
