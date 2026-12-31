@@ -478,10 +478,7 @@ describe("facility-status rail — the facility clock (#401, five stages since #
     expect(facilityStatusOrNull("toledo")).toBeNull();
     expect(facilityStatusOrNull("lima")).toBe("construction");
     expect(facilityStatusOrNull("fort-wayne")).toBe("live");
-    // A registered site with no committed bundle at all — also null, never floored.
-    const unbuilt = SITES.find((s) => siteRollup(s.slug).tier === null);
-    expect(unbuilt, "expected at least one registered site with no committed bundle").toBeDefined();
-    if (unbuilt) expect(facilityStatusOrNull(unbuilt.slug)).toBeNull();
+    expect(facilityStatusOrNull("no-such-site")).toBeNull();
   });
 });
 
@@ -510,11 +507,12 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     expect(siteRollup("lima").tier).toBe("reference");
   });
 
-  it("reports nulls — not zeros — for a registered site with no committed bundle", () => {
-    // Bucyrus is registered (tracked at the Sandusky headwaters) but carries no profile, so it has
-    // never been exported. (Lordstown held this role until the 2026-11-02 sweep gave it a bundle,
-    // then Tiffin until its 2026-12-18 backdrop onboard, #1287.)
-    expect(siteRollup("bucyrus")).toEqual({ documents: null, records: null, tier: null });
+  it("keeps missing bundles distinct from measured backdrop sites", () => {
+    expect(siteRollup("no-such-site")).toEqual({ documents: null, records: null, tier: null });
+    for (const slug of ["newark", "zanesville", "bucyrus", "logan"]) {
+      expect(siteRollup(slug).tier, slug).toBe("backdrop");
+      expect(facilityStatusOrNull(slug), slug).toBeNull();
+    }
   });
 
   it("sums the network over built sites only, holding the unbuilt out of every tier", () => {
@@ -522,7 +520,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     const tiered = Object.values(net.byTier).reduce((a, b) => a + b, 0);
     // Every registered site is counted exactly once — either at a tier, or as unbuilt.
     expect(tiered + net.unbuilt).toBe(SITES.length);
-    expect(net.unbuilt).toBeGreaterThan(0);
+    expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
     // Eight now: Lima, Findlay (#1466), Sidney (its draft air permit, 2026-12-20), Sandusky (its final
     // air PTI P0137086, #1377), Springfield (its final air FEPTIO P0137676, #1414), Portsmouth (its
     // final air PTI P0140356 and the Tilted Gate parcel holding, #2256), and — since

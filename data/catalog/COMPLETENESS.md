@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T13:47:03.336368+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **419** catalogued datasets — **342** reviewed.
-- **403** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **295** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **427** catalogued datasets — **342** reviewed.
+- **411** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **303** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -85,6 +85,7 @@ Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `wate
 | reference | allen-boe | 4 | 4 | 0 | 0 |
 | reference | allen-gis | 1 | 1 | 0 | 0 |
 | reference | bowling-green | 1 | 1 | 0 | 0 |
+| reference | bucyrus | 1 | 1 | 0 | 0 |
 | reference | chillicothe | 1 | 1 | 0 | 0 |
 | reference | cincinnati | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
@@ -103,8 +104,10 @@ Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `wate
 | reference | johnstown | 1 | 1 | 0 | 0 |
 | reference | lebanon | 1 | 1 | 0 | 0 |
 | reference | lima-gis | 1 | 1 | 0 | 0 |
+| reference | logan | 1 | 1 | 0 | 0 |
 | reference | lsc | 1 | 1 | 0 | 0 |
 | reference | network | 1 | 1 | 0 | 0 |
+| reference | newark | 1 | 1 | 0 | 0 |
 | reference | odd | 3 | 3 | 0 | 0 |
 | reference | odd-local-incentives | 2 | 2 | 0 | 0 |
 | reference | odot | 1 | 1 | 0 | 0 |
@@ -119,7 +122,7 @@ Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `wate
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
 | reference | springfield-gis | 1 | 1 | 0 | 0 |
-| reference | subdivisions | 29 | 29 | 0 | 0 |
+| reference | subdivisions | 33 | 33 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -129,6 +132,7 @@ Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `wate
 | reference | violet-township | 1 | 1 | 0 | 0 |
 | reference | wilmington | 1 | 1 | 0 | 0 |
 | reference | wqs | 3 | 3 | 0 | 0 |
+| reference | zanesville | 1 | 1 | 0 | 0 |
 
 ## Per-site coverage
 
@@ -139,6 +143,7 @@ Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `wate
 | athens | 80 | 53 | 27 |
 | bowling-green | 84 | 63 | 21 |
 | bryan | 81 | 54 | 27 |
+| bucyrus | 78 | 51 | 27 |
 | canton | 80 | 54 | 26 |
 | chillicothe | 82 | 56 | 26 |
 | cincinnati | 78 | 51 | 27 |
@@ -157,9 +162,11 @@ Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `wate
 | lancaster | 80 | 54 | 26 |
 | lebanon | 78 | 52 | 26 |
 | lima | 144 | 136 | 8 |
+| logan | 78 | 51 | 27 |
 | lordstown | 80 | 54 | 26 |
 | mansfield | 80 | 54 | 26 |
 | new-albany | 79 | 53 | 26 |
+| newark | 78 | 51 | 27 |
 | ottawa | 83 | 60 | 23 |
 | piketon | 85 | 59 | 26 |
 | portsmouth | 89 | 76 | 13 |
@@ -179,6 +186,7 @@ Snapshot reconciled: **2026-12-31T13:26:25.912992+00:00**. Regenerate with `wate
 | wpafb | 84 | 61 | 23 |
 | xenia | 80 | 55 | 25 |
 | youngstown | 82 | 57 | 25 |
+| zanesville | 78 | 51 | 27 |
 
 ## Integrity gaps
 

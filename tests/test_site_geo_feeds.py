@@ -81,6 +81,10 @@ def test_export_imagery_geo_has_aoi_and_wayback_ladder() -> None:
 @pytest.mark.parametrize(
     ("slug", "watershed", "subwatershed"),
     [
+        ("bucyrus", "0410001104", "041000110403"),
+        ("logan", "0503020406", "050302040605"),
+        ("newark", "0504000602", "050400060205"),
+        ("zanesville", "0504000403", "050400040305"),
         ("violet-township", "0506000117", "050600011704"),
         ("johnstown", "0504000603", "050400060301"),
         ("chillicothe", "0506000205", "050600020503"),

@@ -485,8 +485,10 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
     }
   });
 
-  it("is null for a registered site with no bundle — nothing shipped, nothing shown", () => {
-    expect(studyPreview("newark")).toBeNull();
+  it("offers tracking studies only when a study feed has shipped", () => {
+    for (const slug of ["newark", "zanesville", "bucyrus", "logan"]) {
+      expect(studyPreview(slug)?.toc.length, slug).toBeGreaterThan(0);
+    }
     expect(studyPreview("no-such-site")).toBeNull();
   });
 });

@@ -6708,6 +6708,129 @@ _JEFFERSONVILLE = SiteProfile(
 )
 
 
+# These four municipal points have verified streamflow stations and electric territories.
+# Their permits, Census IDs and gage limitations are recorded in data/reference/<slug>/.
+def _ohio_city_backdrop(
+    *,
+    slug: str,
+    basin: str,
+    county: str,
+    fips: str,
+    lat: float,
+    lon: float,
+    corridor: str,
+    stations: list[str],
+    territory: int,
+) -> SiteProfile:
+    return SiteProfile(
+        slug=slug,
+        basin=basin,
+        nwis_sites=stations,
+        nasa_power_lat=lat,
+        nasa_power_lon=lon,
+        design_lat=lat,
+        design_lon=lon,
+        county_name=county,
+        rsei_fips=fips,
+        econ_fips=fips,
+        hydro_utm_epsg=32617,
+        corridor_name=corridor,
+        eia861_utility_number=14006,
+        serving_utility_territory_check=(
+            f"PUCO certified territory {territory} at the {slug.title()} Census point only "
+            "(2026-12-31). Individual customer service remains open"
+        ),
+        serving_utility_citation=(
+            f"[reference] PUCO Electric_Certified_Territory MapServer layer 2 at "
+            f"({lat}, {lon}), 2026-12-31, boundary {territory}, company 23, AEP Ohio. "
+            "Ohio Power Co, EIA-861 utility 14006."
+        ),
+        lmp_usd_mwh=0.0,
+        lmp_citation="[open] PJM pricing point pending service records",
+        parcels_url="TODO",
+        zoning_url="TODO",
+        floodzone_url="TODO",
+        gis_parcel=None,
+        gis_zoning=None,
+        gis_flood=None,
+        dominant_hsg="TODO",
+        hsg_citation="TODO",
+        pre_cover="TODO",
+        post_cover="TODO",
+        developed_pervious_cover="TODO",
+        noaa_fallback_24h_depth_in={},
+        parcels_relpath=f"reference/{slug}/bosc-parcels.geojson",
+        footprint_relpath=f"extracted/{slug}/bosc-site-footprint.yaml",
+        climatology_relpath=f"reference/hydrology/{slug}/nasa-power-climatology.yaml",
+        corridor_ddf_relpath=f"reference/hydrology/{slug}/atlas14-corridor-ddf.yaml",
+        baseline_relpath=f"reference/economics/{slug}/baseline.yaml",
+        rsei_relpath=f"reference/rsei/{slug}/inventory.yaml",
+        consumer_energy_relpath=f"reference/eia/{slug}/consumer-energy.yaml",
+        grid_relpath=f"reference/eia/{slug}/grid-profile.yaml",
+        toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+        plant_receiving={},
+        # Streamflow context alone cannot identify an intake or a refill agreement.
+        abstraction_gage="TODO",
+        supply_gage_primary="TODO",
+        supply_gage_secondary="TODO",
+        passby_primary_cfs=0.0,
+        passby_secondary_cfs=0.0,
+        facilities=(),
+    )
+
+
+# #1288 · Ohio EPA 2PD00021 · Census place 3910030 · USGS WBD HUC-8 04100011
+_BUCYRUS = _ohio_city_backdrop(
+    slug="bucyrus",
+    county="Crawford County, OH",
+    basin="sandusky",
+    fips="39033",
+    lat=40.8051,
+    lon=-82.9716,
+    corridor="Sandusky River (Bucyrus)",
+    stations=["04196000"],
+    territory=404,
+)
+
+# #1295 · Ohio EPA 0PD00009 · Census place 3944632 · USGS WBD HUC-8 05030204
+_LOGAN = _ohio_city_backdrop(
+    slug="logan",
+    county="Hocking County, OH",
+    basin="hocking",
+    fips="39073",
+    lat=39.5384,
+    lon=-82.4064,
+    corridor="Hocking River (Logan)",
+    stations=["03157500"],
+    territory=372,
+)
+
+# #1284 · Ohio EPA 4PE00001 · Census place 3954040 · USGS WBD HUC-8 05040006
+_NEWARK = _ohio_city_backdrop(
+    slug="newark",
+    county="Licking County, OH",
+    basin="muskingum",
+    fips="39089",
+    lat=40.0715,
+    lon=-82.4242,
+    corridor="Licking River (Newark)",
+    stations=["03146500"],
+    territory=372,
+)
+
+# #1285 · Ohio EPA 0PE00000 · Census place 3988084 · USGS WBD HUC-8 05040004
+_ZANESVILLE = _ohio_city_backdrop(
+    slug="zanesville",
+    county="Muskingum County, OH",
+    basin="muskingum",
+    fips="39119",
+    lat=39.956,
+    lon=-82.0135,
+    corridor="Muskingum River (Zanesville)",
+    stations=["03144500", "03150000"],
+    territory=372,
+)
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -6750,6 +6873,10 @@ SITES: dict[str, SiteProfile] = {
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
     _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
     _CHILLICOTHE.slug: _CHILLICOTHE,
+    _BUCYRUS.slug: _BUCYRUS,
+    _LOGAN.slug: _LOGAN,
+    _NEWARK.slug: _NEWARK,
+    _ZANESVILLE.slug: _ZANESVILLE,
     _JOHNSTOWN.slug: _JOHNSTOWN,
     _LEBANON.slug: _LEBANON,
     _CINCINNATI.slug: _CINCINNATI,

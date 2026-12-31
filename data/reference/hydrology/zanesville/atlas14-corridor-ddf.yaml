@@ -1,0 +1,47 @@
+meta:
+  subject: NOAA Atlas-14 design-storm depths — Muskingum River (Zanesville)
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)
+  point:
+    latitude: 39.956
+    longitude: -82.0135
+  units: inches (point precipitation depth)
+ddf:
+  latitude: 39.956
+  longitude: -82.0135
+  durations:
+  - 60-min
+  - 6-hr
+  - 12-hr
+  - 24-hr
+  return_periods:
+  - 2
+  - 10
+  - 25
+  - 50
+  - 100
+  depths_in:
+    60-min:
+      '2': 1.26
+      '10': 1.85
+      '25': 2.19
+      '50': 2.46
+      '100': 2.73
+    6-hr:
+      '2': 1.85
+      '10': 2.75
+      '25': 3.36
+      '50': 3.88
+      '100': 4.44
+    12-hr:
+      '2': 2.18
+      '10': 3.2
+      '25': 3.9
+      '50': 4.5
+      '100': 5.17
+    24-hr:
+      '2': 2.53
+      '10': 3.68
+      '25': 4.48
+      '50': 5.17
+      '100': 5.93
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)

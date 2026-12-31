@@ -138,6 +138,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard athens` (2
 | --- | --- | --- |
 | `reference/subdivisions/athens/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-bucyrus` — Bucyrus and Crawford County public meeting registry
+
+Source: Empty registry created by `watermark onboard bucyrus` for #1288. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:bucyrus · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/bucyrus/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-canton` — Stark County Political-Subdivision Meeting-Records Registry (Canton)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard canton` (2026-11-17). No Stark County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site canton subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:canton · Refresh: on-demand
@@ -236,6 +244,14 @@ Regenerate: `watermark onboard lebanon --offline`
 | --- | --- | --- |
 | `reference/subdivisions/lebanon/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-logan` — Logan and Hocking County public meeting registry
+
+Source: Empty registry created by `watermark onboard logan` for #1295. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:logan · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/logan/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-lordstown` — Trumbull County Political-Subdivision Meeting-Records Registry (Lordstown)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard lordstown` (2026-12-19). No Trumbull County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site lordstown subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:lordstown · Refresh: on-demand
@@ -243,6 +259,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard lordstown`
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/lordstown/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-newark` — Newark and Licking County public meeting registry
+
+Source: Empty registry created by `watermark onboard newark` for #1284. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:newark · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/newark/subdivisions.yaml` | application/x-yaml | no |
 
 ### `subdivisions-piketon` — Pike County Political-Subdivision Meeting-Records Registry (Piketon)
 
@@ -401,5 +425,13 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard youngstown
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/youngstown/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-zanesville` — Zanesville and Muskingum County public meeting registry
+
+Source: Empty registry created by `watermark onboard zanesville` for #1285. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:zanesville · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/zanesville/subdivisions.yaml` | application/x-yaml | no |
 
 <!-- catalog:end -->
