@@ -1,5 +1,5 @@
 ---
-import { selectableSitePaths } from "@watermark/core/sites";
+import { siteForSlug, selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
 import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
@@ -12,6 +12,7 @@ import { scopedReference } from "@watermark/core/reference";
 import { withBase, withSite } from "@watermark/core/site";
 
 const { slug } = Astro.props as { slug: string };
+const site = siteForSlug(slug)!;
 // Every door is a record FACET, and each is dropped when this site has nothing of its own behind
 // it (#1886) — the reference door already worked this way (#1260); the rest advertised a page that
 // either stood empty or, in legal's case, served the reference build's filings. `RECORD_FACETS`
@@ -60,8 +61,7 @@ const BANDS: { id: Band; title: string; blurb: string }[] = [
   {
     id: "sources",
     title: "The sources",
-    blurb:
-      "Start here: the documents as received, the records read out of them, and the order things happened in.",
+    blurb: "Browse original files, follow the facts drawn from them and trace events over time.",
   },
   { id: "who", title: "Who & where", blurb: "The people, places and proceedings the sources name." },
   {
@@ -77,101 +77,83 @@ interface Door {
   /** The record facet this door opens — dropped when the facet is locked for this site. A door
    *  with no facet is not a facet (the environment cross-link) and is always shown. */
   facet?: RecordFacet;
-  kind: string;
   href: string;
   count: string;
   title: string;
   desc: string;
-  note: string;
 }
 const allDoors: Door[] = [
   {
     id: "documents",
     band: "sources",
     facet: "documents",
-    kind: "Catalog",
     href: withSite("/record/documents/"),
     count: num(nFiles),
     title: "Documents",
-    desc: "Source-document catalog, grouped by collection — names, types, sizes, LFS status.",
-    note: `${documents.length} collections`,
+    desc: "Original scans, filings and correspondence grouped by collection.",
   },
   {
     id: "records",
     band: "sources",
     facet: "records",
-    kind: "Structured records",
     href: withSite("/record/records/"),
     count: num(count("records")),
     title: "Records",
-    desc: "Structured record groups read from the corpus — deeds, permits, filings, plans, cost estimates.",
-    note: "the per-record unit",
+    desc: "Deeds, permits, plans and estimates transcribed from source documents.",
   },
   {
     id: "timeline",
     band: "sources",
     facet: "timeline",
-    kind: "Chronology",
     href: withSite("/timeline"),
     count: num(timeline.length),
     title: "Timeline",
-    desc: "Events in sequence — the spine the story pays off into.",
-    note: "cause → consequence",
+    desc: "Dated events in chronological order, with evidence labels.",
   },
   {
     id: "commitments",
     band: "sources",
     facet: "commitments",
-    kind: "Promises & later records",
     href: withSite("/record/commitments"),
     count: num(count("commitments")),
     title: "Commitments",
     desc: "What each party promised in the incentive instruments, and what a later public record shows.",
-    note: "promised · recorded",
   },
   {
     id: "exhibits",
     band: "context",
     facet: "exhibits",
-    kind: "Curated excerpts",
     href: withSite("/record/exhibits"),
     count: num(count("exhibits")),
     title: "Exhibits",
     desc: "Curated, citable slices of the source record.",
-    note: "downloadable",
   },
   {
     id: "people",
     band: "who",
     facet: "people",
-    kind: "Profiles",
     href: withSite("/record/people/"),
     count: num(count("people")),
     title: "People",
     desc: "Individual profiles — roles, affiliations, aliases, sources.",
-    note: "the human detail",
   },
   {
     id: "places",
     band: "who",
     facet: "places",
-    kind: "Geography",
     href: withSite("/record/places/"),
     count: num(count("places")),
     title: "Places & parcels",
     desc: "The campus, the corridor sites, and the parcels the record turns on.",
-    note: "geographic detail",
   },
   {
     id: "legal",
     band: "who",
     facet: "legal",
-    kind: "Filings & analysis",
     href: withSite("/record/legal"),
-    count: num(meetings.length),
+    count: `${num(meetings.length)} meetings`,
     title: "Legal history",
-    desc: "Meeting summaries, PRR & mandamus, and Select-Committee testimony.",
-    note: "filings & analysis",
+    desc: "Meeting summaries, public records requests, court filings and testimony.",
   },
   {
     // Not a facet: the glossary is the network's shared vocabulary and builds ONCE, on the wiki
@@ -179,33 +161,27 @@ const allDoors: Door[] = [
     // canonical build; the record's own `[[wiki links]]` resolve there too.
     id: "concepts",
     band: "context",
-    kind: "Glossary",
     href: withBase("/wiki/concepts/"),
-    count: num(count("concepts")),
+    count: "Wiki",
     title: "Glossary",
-    desc: "Term and method definitions — the network's shared vocabulary, kept once on the wiki. The terms this site's record uses link straight into it.",
-    note: "network-global · wiki",
+    desc: "Definitions of terms and methods used across the network.",
   },
   {
     id: "reference",
     band: "context",
     facet: "reference",
-    kind: "External data",
     href: withSite("/record/reference/"),
     count: num(refCount),
     title: "Reference datasets",
     desc: "Authoritative external datasets, each documented with its provenance and gaps.",
-    note: "EPA · USGS · BLS …",
   },
   {
     id: "environment",
     band: "context",
-    kind: "Hydrology, air & toxics",
     href: withSite("/lens/environment"),
-    count: "live",
+    count: "",
     title: "The environment",
-    desc: "Hydrology dashboards, the watershed map, before/during/after imagery, air dispersion, and RSEI toxics — the environment the campus sits in.",
-    note: "USGS · NOAA · EPA",
+    desc: "Water, air, land and imagery for this watershed.",
   },
 ];
 const doors = allDoors.filter((d) => d.facet === undefined || facetAvailable(slug, d.facet));
@@ -218,51 +194,35 @@ const bands = BANDS.map((b) => ({ ...b, doors: doors.filter((d) => d.band === b.
 
 <Base title="The record" section="site" rail={false}>
   <div class="hub">
-    <div class="hub-head">
+    <header class="archive-head">
       <div>
-        <div class="hub-eyebrow">Section · the record</div>
-        <h1>The source record</h1>
-        <p class="hub-lead">
-          Everything the project is built from — documents, the structured records
-          read from them, the timeline, people &amp; places, the legal history,
-          external reference datasets, and the environmental data.
-        </p>
+        <div class="archive-kicker">Public record · {site.county || site.place}</div>
+        <h1>The {site.place} record</h1>
+        <a class="archive-water" href={withBase(`/basins/#${site.basinMajor}`)}>{site.basin} ↗</a>
+        <p>Trace a local decision from the original document to the people, places and events it names.</p>
+        <nav aria-label="Record sections">
+          {bands.map(b => <a href={`#band-${b.id}`}>{b.title} ↓</a>)}
+        </nav>
       </div>
-      <span class="hub-count">{num(nFiles)} source files indexed</span>
-    </div>
+      {!empty && <dl>
+        {doors.filter(d => ["documents","records","timeline"].includes(d.id)).map(d =>
+          <div><dt><a href={d.href}>{d.title} →</a></dt><dd>{d.count}</dd></div>
+        )}
+      </dl>}
+    </header>
 
     <HubLede
-      label="What the record holds"
-      absent={empty
-        ? "Nothing has been ingested for this site yet — no source documents, no extractions, no dated events. That's the honest state, not a placeholder: the doors below open as each facet lands, and a document you hold is the fastest way to open the first one."
-        : null}
-      cite={`Counted from this site's own documents / records / timeline feeds${exported ? `, exported ${exported}` : ""}. Nothing here is carried over from another site.`}
+      label={latest.length ? "Latest events" : "Record coverage"}
+      absent={empty ? "We haven’t collected local documents, records or dated events here yet." : null}
+      cite={`Source · ${site.place} public record${exported ? ` · Exported ${exported}` : ""}`}
       href={timelineHref}
-      cta={timelineHref ? "Open the timeline" : null}
+      cta={timelineHref ? "Full timeline" : null}
     >
-      <p class="hublede-say">
-        <span class="num">{num(nFiles)}</span> source files across{" "}
-        <span class="num">{documents.length}</span> {documents.length === 1 ? "collection" : "collections"},
-        read into <span class="num">{num(records.length)}</span> structured records{
-          span ? (
-            <Fragment>
-              {" "}and <span class="num">{num(timeline.length)}</span> dated events spanning{" "}
-              <span class="num">{year(span.first)}–{year(span.last)}</span>.
-            </Fragment>
-          ) : (
-            "."
-          )
-        }
-        {flagged.length > 0 && recordsHref && (
-          <Fragment>
-            {" "}
-            <a href={recordsHref}>
-              {num(flagged.length)} of those records carry a transcription warning
-            </a>{" "}
-            — read them against the page they came off.
-          </Fragment>
-        )}
-      </p>
+      {span && <p class="archive-span">Timeline · {year(span.first)}–{year(span.last)}</p>}
+      {!latest.length && <p>{num(nFiles)} files in {documents.length} collections · {num(records.length)} structured records</p>}
+      {flagged.length > 0 && recordsHref && <p class="archive-warning">
+        <a href={recordsHref}>{num(flagged.length)} {flagged.length === 1 ? "record has" : "records have"} transcription warnings.</a> Check the original files before quoting figures.
+      </p>}
       {
         latest.length > 0 && timelineHref && (
           <ul class="hublede-list">
@@ -293,19 +253,11 @@ const bands = BANDS.map((b) => ({ ...b, doors: doors.filter((d) => d.band === b.
           <p class="hub-band-blurb">{band.blurb}</p>
           <div class="hub-grid">
             {band.doors.map((d) => (
-          <a class="hub-door" id={d.id} href={d.href}>
-            <div class="hub-door-top">
-              <span class="hub-door-kind">{d.kind}</span>
-              <span class="hub-door-count">{d.count}</span>
-            </div>
-            <div class="hub-door-title">{d.title}</div>
-            <div class="hub-door-desc">{d.desc}</div>
-            <div class="hub-door-foot">
-              <span class="hub-door-browse">Browse</span>
-              <span class="hub-door-note">{d.note}</span>
-              <span class="hub-door-arrow" aria-hidden="true">›</span>
-            </div>
-          </a>
+              <a class="archive-row" id={d.id} href={d.href}>
+                <strong>{d.title}</strong>
+                <span>{d.desc}</span>
+                <b>{d.count} <span aria-hidden="true">→</span></b>
+              </a>
             ))}
           </div>
         </section>
@@ -313,3 +265,37 @@ const bands = BANDS.map((b) => ({ ...b, doors: doors.filter((d) => d.band === b.
     }
   </div>
 </Base>
+
+
+<style>
+  .archive-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(15rem,30%); gap:2rem; padding:1.65rem 0 .4rem; align-items:center; }
+  .archive-kicker { font:650 .74rem/1.5 var(--bosc-mono); color:var(--bosc-forest); letter-spacing:.09em; text-transform:uppercase; }
+  h1 { font:400 clamp(2.55rem,5.3vw,4.35rem)/1.05 Georgia,serif; letter-spacing:-.055em; margin:.4rem 0 .65rem; text-wrap:balance; overflow-wrap:anywhere; }
+  .archive-water { font:italic 1.18rem/1.35 Georgia,serif; color:#305f6c; text-decoration:none; }
+  .archive-water:hover { text-decoration:underline; }
+  .archive-head p { font-size:1.05rem; line-height:1.5; max-width:54ch; margin:.9rem 0; }
+  nav { display:flex; flex-wrap:wrap; gap:.7rem 1.35rem; }
+  nav a { font-size:.93rem; font-weight:650; color:var(--bosc-forest); text-underline-offset:.25em; }
+  dl { background:var(--bosc-forest); color:white; padding:.4rem 1.2rem; margin:0; }
+  dl div { display:flex; align-items:center; justify-content:space-between; padding:.75rem 0; gap:.7rem; }
+  dl div + div { border-top:1px solid #ffffff55; }
+  dt a { color:white; font-size:.95rem; font-weight:600; text-decoration:none; }
+  dt a:hover { text-decoration:underline; }
+  dd { margin:0; font:400 1.85rem/1 Georgia,serif; }
+  .archive-span { font:500 .85rem var(--bosc-mono); color:var(--bosc-muted); margin:.5rem 0; }
+  .archive-warning { font-size:.95rem; line-height:1.45; }
+  .hub-band { margin-top:2.25rem; }
+  .hub-band .hub-subhead { border:0; padding:0; margin:0; scroll-margin-top:5rem; }
+  .hub-band .hub-grid { grid-template-columns:minmax(0,1fr); border-block:1px solid var(--bosc-ink); }
+  .archive-row { display:grid; grid-template-columns:1fr 2fr minmax(7rem,auto); align-items:baseline; gap:1rem; padding:1.1rem .25rem; text-decoration:none; scroll-margin-top:5rem; }
+  .archive-row + .archive-row { border-top:1px solid var(--bosc-rule); }
+  .archive-row:hover strong { text-decoration:underline; }
+  .archive-row strong { color:var(--bosc-forest); font-size:1.08rem; }
+  .archive-row > span { font-size:.95rem; color:var(--bosc-muted); line-height:1.45; }
+  .archive-row b { text-align:right; font:600 .88rem var(--bosc-mono); }
+  @media(max-width:730px) {
+    .archive-head { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    .archive-row { grid-template-columns:1fr auto; gap:.4rem; }
+    .archive-row > span { grid-column:1/-1; grid-row:2; }
+  }
+</style>

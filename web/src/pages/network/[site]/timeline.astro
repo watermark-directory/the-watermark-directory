@@ -40,17 +40,15 @@ const items: TimelineItem[] = ordered.map((e) => {
 <Base
   title="Timeline"
   section="timeline"
-  description="Every dated event in the record, ordered — confidentiality first, the public reveal last."
+  description="Events in the local public record, ordered by date."
 >
   <article class="prose">
-    <h1>How the record was assembled — and withheld</h1>
+    <h1>Timeline</h1>
     <p class="section-lead">
-      {entries.length} events, cause → consequence — each traceable to the
-      extraction that supplied it, the evidence node colored by its citation.
-      Every beat carries its standing: verified events are sourced; open events
-      mark where the record is still being fought for. The <strong>order is the
-      argument</strong>: the confidentiality went on before the public ever heard
-      the name.
+      {entries.length} {entries.length === 1 ? "event" : "events"} in the local record.
+      {dated.length > 0 && <> Dated entries run from {dated[0].date} to {dated[dated.length - 1].date}.</>}
+      {entries.length > dated.length && " Undated entries follow."}
+      Evidence labels show which events have a verified source and which still need confirmation.
     </p>
   </article>
   <div class="rb-list">

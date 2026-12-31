@@ -1,0 +1,117 @@
+---
+import { RECORD_FACETS, facetAvailable, type RecordFacet } from "@watermark/core/readiness";
+import { withSite } from "@watermark/core/site";
+import type { NetworkSite } from "@watermark/core/sites";
+
+interface Props {
+  site: NetworkSite;
+}
+const { site } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "");
+const home = withSite("/record/");
+const isHub = path === home.slice(0, -1);
+const links = isHub
+  ? []
+  : (Object.keys(RECORD_FACETS) as RecordFacet[])
+      .filter((key) => facetAvailable(site.slug, key))
+      .map((key) => {
+        const { label, route } = RECORD_FACETS[key];
+        const href = withSite(route);
+        const root = href.replace(/\/$/, "");
+        const current: "page" | "location" | undefined =
+          path === root
+            ? "page"
+            : path.startsWith(root + "/") || (key === "documents" && path.startsWith(withSite("/doc/")))
+              ? "location"
+              : undefined;
+        return { label, href, current };
+      });
+---
+<div class="record-atlas">
+  {!isHub && <nav aria-label="Local record" class="record-nav">
+    <a href={home}>← {site.place} record</a>
+    <details>
+      <summary>Browse record</summary>
+      <div>
+        {links.map(link => <a href={link.href} aria-current={link.current}>{link.label}</a>)}
+      </div>
+    </details>
+  </nav>}
+  <slot />
+</div>
+<style>
+  .record-atlas { max-width:60rem; margin-inline:auto; border-top:2px solid var(--bosc-ink); }
+  .record-atlas:has(> :global(.srcpage)) { max-width:none; }
+  .record-nav { display:flow-root; margin:.9rem 0 1.55rem; font-size:.94rem; }
+  .record-nav a, summary { color:var(--bosc-forest); font-weight:650; text-underline-offset:.2em; }
+  summary { cursor:pointer; width:fit-content; margin-left:auto; }
+  @media(min-width:540px) {
+    .record-nav > a { float:left; margin-right:1rem; }
+  }
+  @media(max-width:539px) {
+    summary { margin:.55rem 0 0; }
+  }
+  details div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1px; background:var(--bosc-rule); border:1px solid var(--bosc-rule); margin-top:.75rem; }
+  details a { padding:.7rem .8rem; background:var(--bosc-bg); text-decoration:none; }
+  details a:hover { text-decoration:underline; }
+  details a[aria-current] { background:var(--bosc-forest); color:white; }
+</style>
+<style is:global>
+  .record-atlas :is(.prose,.hub,.ph,.rb-list,.rec) { max-width:100%; }
+  .record-atlas :is(.hub-head h1,.prose h1,.ph-name,.record-title) {
+    font:400 clamp(2.4rem,5vw,4.15rem)/1.06 Georgia,serif;
+    letter-spacing:-.05em; text-wrap:balance; margin:.4rem 0 .7rem; overflow-wrap:anywhere;
+  }
+  .record-atlas :is(.ph-name,.record-title,.prose h1.docpage-title,.srcpage h1) {
+    font:400 clamp(1.85rem,3.8vw,3rem)/1.14 Georgia,serif; letter-spacing:-.03em; overflow-wrap:anywhere;
+  }
+  .record-atlas .hub-head { align-items:center; gap:1rem; margin-bottom:1rem; }
+  .record-atlas .hub-head > div { flex:1 1 30rem; min-width:0; }
+  .record-atlas .hub-head .hub-eyebrow { display:none; }
+  .record-atlas .hub-count { background:var(--bosc-forest); color:white; padding:.65rem .95rem; font:500 .9rem var(--bosc-mono); border:0; border-radius:0; }
+  .record-atlas :is(.section-lead,.hub-lead) { max-width:66ch; font-size:1.05rem; line-height:1.55; margin:.65rem 0; color:var(--bosc-ink); }
+  .record-atlas .hublede { margin:1.25rem 0; padding:1rem 0; background:transparent; border:solid var(--bosc-rule); border-width:1px 0; }
+  .record-atlas .hublede-list { max-width:none; }
+  .record-atlas .hublede-item-t { font-size:.96rem; }
+  .record-atlas .hublede-item-m { font-size:.87rem; }
+  .record-atlas :is(.hublede-label,.ph-kind,.srcpage-eyebrow,.rec-part) { font:650 .76rem/1.5 var(--bosc-mono); color:var(--bosc-forest); letter-spacing:.07em; text-transform:uppercase; overflow-wrap:anywhere; }
+  .record-atlas :is(.hub-subhead,.prose h2:not(.doccoll-title)) { font:400 1.9rem/1.17 Georgia,serif; letter-spacing:-.035em; text-transform:none; color:var(--bosc-ink); }
+  .record-atlas :is(.hub-grid,.cards,.doccoll-grid) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:0 2rem; margin-top:1.2rem; }
+  .record-atlas :is(.hub-door,.card,.doccoll) {
+    border:0; border-top:1px solid var(--bosc-rule); background:none; box-shadow:none;
+    padding:1rem 0; border-radius:0; min-width:0; overflow-wrap:anywhere;
+  }
+  .record-atlas :is(.hub-door:hover,a.card:hover,.doccoll:focus-within,.doccoll:hover) { border-color:var(--bosc-forest); box-shadow:none; transform:none; }
+  .record-atlas :is(.hub-door-title,.card-title,.doccoll-title) { color:var(--bosc-forest); font-weight:650; font-size:1.12rem; line-height:1.3; margin:0; }
+  .record-atlas :is(.hub-door:hover .hub-door-title,.doccoll-link:hover .doccoll-title,a.card:hover .card-title) { text-decoration:underline; text-underline-offset:.2em; }
+  .record-atlas :is(.hub-door-desc,.doccoll-desc,.card-meta) { line-height:1.5; font-size:.94rem; margin-top:.35rem; }
+  .record-atlas .hub-door:has(.hub-door-count) { flex-direction:row; align-items:baseline; justify-content:space-between; gap:1rem; }
+  .record-atlas .hub-door-count { font-size:.95rem; white-space:nowrap; }
+  .record-atlas :is(.doccoll,.hub-door,.card)[hidden] { display:none; }
+  .record-atlas :is(.ph,.rb,.rb-row,.tl-box,.docpager-page,.docpager-step,.refscope) { border-radius:0; box-shadow:none; }
+  .record-atlas :is(.ph,.rb,.tl-box) { border-top:2px solid var(--bosc-ink); }
+  .record-atlas .ph-id { align-items:flex-start; flex-wrap:wrap; }
+  .record-atlas .ph-id-main { flex:1 1 20rem; }
+  .record-atlas .ph-bar { display:none; }
+  .record-atlas :is(.rb-head-main,.ph-name-row,.doccoll-counts,.hub-door-top) { min-width:0; overflow-wrap:anywhere; }
+  .record-atlas .rb-row { border:0; border-top:1px solid var(--bosc-rule); margin:0; padding:1rem 0; }
+  .record-atlas .rb-row-bar { display:none; }
+  .record-atlas .rb-row-title { flex-wrap:wrap; color:var(--bosc-forest); }
+  .record-atlas .rb-row:hover b { text-decoration:underline; }
+  .record-atlas :is(.rb-row-title b,.rb-row-id,.rb-row-headline) { white-space:normal; overflow-wrap:anywhere; }
+  .record-atlas .rb-row-headline { max-width:35%; }
+  .record-atlas .rb-title { line-height:1.22; overflow-wrap:anywhere; }
+  .record-atlas .tl-year-num { font:400 2rem Georgia,serif; }
+  .record-atlas .srcpage-part { color:var(--bosc-forest); letter-spacing:.08em; }
+  .record-atlas .prose table { font-size:.95rem; }
+  @media(max-width:640px) {
+    .record-atlas .prose table { display:block; overflow:auto; }
+    .record-atlas .rb-row { flex-wrap:wrap; gap:.45rem; }
+    .record-atlas .rb-row-main { flex-basis:100%; }
+    .record-atlas .rb-row-headline { max-width:100%; text-align:left; }
+    .record-atlas .rb-row-chevron { margin-left:auto; }
+    .record-atlas .ph-id { padding:1rem; }
+    .record-atlas .hub-head { gap:.15rem; }
+    .record-atlas :is(.srail-fact,.srcpage,.prose,.rb,.read) { overflow-wrap:anywhere; }
+  }
+</style>
