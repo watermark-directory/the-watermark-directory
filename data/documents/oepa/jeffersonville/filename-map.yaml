@@ -1,0 +1,14 @@
+meta:
+  subject: OEPA/DAM permit download manifest
+  policy: non-destructive — originals keep as-received names
+  generated_at: '2026-12-30'
+documents:
+  - filename: edoc-4345789.pdf
+    permit_id: 4DP00034
+    source_url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4345789
+    sha256: cdd7f8c1d7e13dbb8383a64a5e359e83d159e5d4d07a6a6abeaa00a34f9370ca
+    bytes: 503433
+    content_type: application/pdf
+    fetched_at: '2026-12-30T23:13:21.901247+00:00'
+    status: downloaded
+    note: null

@@ -208,6 +208,9 @@ class FacilityKind(StrEnum):
     exactly as an installation is. A mill has no IT load, and the river water it takes in is
     process water, not cooling makeup, so no campus model has anything of its to size.
 
+    A battery manufacturer carries its industrial inspection. An indirect permit identifies
+    the customer and the receiving treatment works separately.
+
     A steam electric station carries its NPDES identity in the station block. Its historical
     intake and discharges stay in the record even after generation ends.
 
@@ -220,6 +223,7 @@ class FacilityKind(StrEnum):
     DATA_CENTER = "data_center"  # the network's default subject (every campus)
     FEDERAL_INSTALLATION = "federal_installation"  # a federal enclave (WPAFB)
     STEAM_ELECTRIC_STATION = "steam_electric_station"
+    BATTERY_MANUFACTURER = "battery_manufacturer"
     PAPER_MILL = "paper_mill"  # a paper mill grounded by its own discharge permit (Defiance)
 
 
@@ -449,6 +453,19 @@ class FederalInstallation(BaseModel):
         return self
 
 
+class IndirectDischarge(BaseModel):
+    """An industrial user's connection to a separately permitted treatment works."""
+
+    model_config = ConfigDict(
+        extra="forbid", frozen=True, str_strip_whitespace=True, str_min_length=1
+    )
+
+    permit: str
+    receiving_plant: str
+    receiving_plant_permit: str
+    citation: str
+
+
 class _IndustrialFacility(BaseModel):
     """An industrial facility and the instrument documenting its water record."""
 
@@ -466,6 +483,9 @@ class _IndustrialFacility(BaseModel):
     record_relpath: str
     record_citation: str
     record_source: Literal["document", "connector", "reference", "assumption"] = "document"
+
+    # An indirect connection does not confer ownership of the receiving works' outfall.
+    indirect_discharge: IndirectDischarge | None = None
 
     # --- Wastewater identity --------------------------------------------------
     # The facility's own NPDES permits, by the federal id. Empty = ``[open]``, never "no discharge".
@@ -485,12 +505,19 @@ class _IndustrialFacility(BaseModel):
                     f"{name} is empty — {type(self).__name__} is named and grounded by an instrument, "
                     f"and each of the four says which one"
                 )
+        link = self.indirect_discharge
+        if link and {link.permit, link.receiving_plant_permit}.intersection(self.npdes_permits):
+            raise ValueError("Indirect and receiving plant permits cannot be facility outfalls")
         if bool(self.npdes_permits) != (self.npdes_citation is not None):
             raise ValueError(
                 "npdes_permits and npdes_citation must be set together (or both left empty/None "
                 "— the facility's outfalls are [open], which is not the same as 'no discharge')"
             )
         return self
+
+
+class BatteryManufacturer(_IndustrialFacility):
+    """Battery production documented by an industrial inspection or permit."""
 
 
 class PaperMill(_IndustrialFacility):
@@ -630,6 +657,7 @@ class SiteFacility(BaseModel):
     installation: FederalInstallation | None = None
     # The ``paper_mill`` block (#2418). Set exactly when ``kind`` is ``paper_mill``.
     mill: PaperMill | None = None
+    battery: BatteryManufacturer | None = None
     station: SteamElectricStation | None = None
     operator: str | None = None
     operator_citation: str | None = None
@@ -813,6 +841,7 @@ class SiteFacility(BaseModel):
             (FacilityKind.FEDERAL_INSTALLATION, "installation", self.installation),
             (FacilityKind.STEAM_ELECTRIC_STATION, "station", self.station),
             (FacilityKind.PAPER_MILL, "mill", self.mill),
+            (FacilityKind.BATTERY_MANUFACTURER, "battery", self.battery),
         )
         for kind, field_name, block in blocks:
             if (self.kind is kind) != (block is not None):
@@ -1120,6 +1149,11 @@ class SiteFacility(BaseModel):
             )
 
     @property
+    def industrial_record(self) -> _IndustrialFacility | None:
+        """The industrial instrument for this row, irrespective of its primary status."""
+        return self.mill or self.station or self.battery
+
+    @property
     def is_data_center(self) -> bool:
         """True for a data-center campus — the subject the power / cooling / air models size."""
         return self.kind is FacilityKind.DATA_CENTER
@@ -1175,7 +1209,7 @@ class SiteFacility(BaseModel):
         A **paper mill** (#2418) is graded the same way, on the record its block points at: an
         issued discharge permit, committed and extracted.
         """
-        block = self.installation or self.mill or self.station
+        block = self.installation or self.industrial_record
         if block is not None:
             return block.record_source in ("document", "connector")
         return self.it_load_grounding in (

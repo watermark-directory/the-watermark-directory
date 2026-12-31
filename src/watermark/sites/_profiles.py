@@ -42,6 +42,7 @@ from watermark.sites._gis_schemas import (
     WOOD_PARCEL_SCHEMA,
 )
 from watermark.sites._model import (
+    BatteryManufacturer,
     CoolingModelType,
     DcEndUse,
     DischargeReach,
@@ -50,6 +51,7 @@ from watermark.sites._model import (
     FederalInstallation,
     GensetRatingBasis,
     HallLayout,
+    IndirectDischarge,
     ItLoadGrounding,
     PaperMill,
     PermitEquipment,
@@ -6642,7 +6644,40 @@ _JEFFERSONVILLE = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),
+    facilities=(
+        SiteFacility(
+            key="lh-battery",
+            name="L-H Battery Company",
+            kind=FacilityKind.BATTERY_MANUFACTURER,
+            # Production was underway while construction continued (inspection p. 1).
+            status=FacilityLifecycle.LIVE,
+            operator="L-H Battery Company",
+            operator_citation=(
+                "[verified] Ohio EPA inspected L-H Battery Company on August 26, 2026. "
+                "The plant was producing cells for energy storage while construction continued. "
+                "PDF pp. 1 and 6, data/extracted/oepa/jeffersonville/edoc-4345789.inspection.yaml"
+            ),
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation="[assumption] IT load cannot estimate water demand for battery manufacturing.",
+            battery=BatteryManufacturer(
+                classification="battery manufacturer",
+                classification_citation="[verified] Ohio EPA industrial user checklist, item 10, PDF p. 6.",
+                record_relpath="oepa/jeffersonville/edoc-4345789.inspection.yaml",
+                record_citation="[verified] Ohio EPA industrial user inspection dated November 13, 2026, PDF pp. 1-2 and 6.",
+                indirect_discharge=IndirectDischarge(
+                    permit="4DP00034*AP",
+                    receiving_plant="Rattlesnake Sewer District No. 1 Wastewater Treatment Plant",
+                    receiving_plant_permit="4PH00007",
+                    citation=(
+                        "[verified] Ohio EPA identifies the industrial user on page 1 and "
+                        "the receiving plant in finding 3 on page 2. "
+                        "data/extracted/oepa/jeffersonville/edoc-4345789.inspection.yaml"
+                    ),
+                ),
+            ),
+        ),
+    ),
     serving_utility_citation="[open] Confirm the serving utility from service territory and customer records.",
     lmp_usd_mwh=0.0,
     lmp_citation="[open] Pricing point pending utility confirmation",

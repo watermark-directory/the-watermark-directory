@@ -157,8 +157,20 @@ describe("home findings — the shapes a place can take", () => {
     const [mill] = facilityFindings("defiance");
     expect(mill.kind).toBe("Paper mill");
     expect(mill.figures).toEqual([]);
-    expect(mill.note).toContain("a paper mill, not a data center");
+    expect(mill.note).toContain("a paper mill");
+    expect(mill.note).toContain("OH0151754");
     expect(mill.operator).toBe("First Quality Tissue Midwest, LLC");
+  });
+
+  it("identifies the industrial user and receiving plant separately", () => {
+    const [battery] = facilityFindings("jeffersonville");
+    expect(battery.kind).toBe("Battery manufacturer");
+    expect(battery.figures).toEqual([]);
+    expect(battery.endUse).toBeUndefined();
+    expect(battery.note).toContain("indirect discharge permit 4DP00034*AP");
+    expect(battery.note).toContain("Rattlesnake Sewer District No. 1");
+    expect(battery.note).toContain("treatment plant holds discharge permit 4PH00007");
+    expect(battery.sources.some((s) => s.label === "Wastewater treatment")).toBe(true);
   });
 
   it("keeps both retired Adams County stations separate from Buck Canyon", () => {
@@ -171,8 +183,10 @@ describe("home findings — the shapes a place can take", () => {
       // The generic ended-project note says "decommissioned" too, so match the station's own words.
       expect(station.note).toContain("historical water use is excluded from campus demand");
       expect(station.figures).toEqual([]);
-      expect(station.sources.map((s) => s.label)).toEqual(["Stage", "Operator"]);
+      expect(station.sources.map((s) => s.label)).toEqual(["Stage", "Operator", "Discharge permit"]);
     }
+    expect(stations[0].note).toContain("OH0004316");
+    expect(stations[1].note).toContain("OH0060046");
     expect(stations.map((s) => s.operator)).toEqual(["Dayton Power & Light", "AES Ohio Generation, LLC"]);
   });
 

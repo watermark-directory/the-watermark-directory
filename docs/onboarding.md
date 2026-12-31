@@ -86,6 +86,20 @@ a facility of that kind
 data-center sweep (`watermark sweep data-centers`) is one way to find a decision. It is not the
 only one, and a clean sweep is not a reason to refuse a place that has another ground.
 
+For a documented industrial facility, use the kind that matches the source.
+Defiance's mill lists its own direct permits. Jeffersonville's battery manufacturer
+sends wastewater to a separately permitted treatment plant. Put that connection in
+`indirect_discharge` with the industrial permit, receiving plant, plant permit and
+citation. Keep `npdes_permits` for permits the facility itself holds. Leave it
+empty when direct discharge is unknown. Cite the classification and link the
+committed extraction in the facility's record block.
+
+A facility can be in service while the site is still in tracking. Ohio EPA's
+[Jeffersonville inspection](../data/extracted/oepa/jeffersonville/edoc-4345789.inspection.yaml)
+documents production while construction continued, which supports `live` for the
+facility. The site's `selectable` flag stays off until promotion. Use
+`profile.campus` and `campusToSize` for models that require a computing load.
+
 **Write the ground down.** The site's readiness issue opens with a "Why it is registered"
 paragraph, as #2245 does: the ground, its evidence tag, and the instruments to pull. A row whose
 reason is not on the record cannot be re-examined later.

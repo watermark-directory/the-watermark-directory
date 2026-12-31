@@ -64,6 +64,7 @@ const PROJECT_KINDS: ReadonlySet<string> = new Set(STUDY_PROJECT_KINDS);
 
 /** How a refused kind is named in a sentence a reader sees. */
 const KIND_LABELS: Partial<Record<FacilityKind, string>> = {
+  battery_manufacturer: "a battery manufacturer",
   paper_mill: "a paper mill",
   steam_electric_station: "a steam electric generating station",
 };
@@ -115,4 +116,22 @@ export function siblingCampuses(rows: readonly FacilityItem[]): FacilityItem[] {
   return rows.filter(
     (f) => f !== primary && !isEndedFacilityStatus(f.status) && facilityKind(f) === "data_center",
   );
+}
+
+/** Permit identities describe who handles the water, not a flow or an allocation. */
+export function wastewaterDescription(facility: FacilityItem): string {
+  const connection = facility.indirect_discharge;
+  const permits = facility.npdes_permits ?? [];
+  const notes = [];
+  if (connection) {
+    notes.push(
+      `Under indirect discharge permit ${connection.permit}, ${facility.name} sends wastewater to ${connection.receiving_plant}. The treatment plant holds discharge permit ${connection.receiving_plant_permit}.`,
+    );
+  }
+  if (permits.length) {
+    notes.push(
+      `The facility holds ${permits.length === 1 ? "discharge permit" : "discharge permits"} ${permits.join(", ")}.`,
+    );
+  }
+  return notes.join(" ");
 }

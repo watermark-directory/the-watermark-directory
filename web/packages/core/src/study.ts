@@ -50,6 +50,7 @@ import {
   facilityKindLabel,
   isEndedFacilityStatus,
   otherKindPrimary,
+  wastewaterDescription,
   primaryFacility,
   siblingCampuses,
 } from "./facility";
@@ -512,7 +513,7 @@ export function studyNaReason(rows: readonly FacilityItem[]): string {
   const other = otherKindPrimary(rows);
   if (other) {
     const label = facilityKindLabel(facilityKind(other));
-    return `The facility on this site's record, ${other.name}, is ${label}, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.`;
+    return `${other.name} is ${label}. This chapter uses a data-center model that does not apply to this facility. See the facility record for documented activity.`;
   }
   return NA_REASON;
 }
@@ -2466,7 +2467,7 @@ export interface StudyPreview {
    * `null`. `hasFacility` is false for it, and "no project on record" would be false too, so
    * the landing page names it.
    */
-  otherFacility: { name: string; label: string } | null;
+  otherFacility: { name: string; label: string; wastewater: string } | null;
 }
 
 /**
@@ -2519,7 +2520,13 @@ export function studyPreview(slug: string): StudyPreview | null {
     toc,
     summary,
     hasFacility: facility !== null,
-    otherFacility: other ? { name: other.name, label: facilityKindLabel(facilityKind(other)) } : null,
+    otherFacility: other
+      ? {
+          name: other.name,
+          label: facilityKindLabel(facilityKind(other)),
+          wastewater: wastewaterDescription(other),
+        }
+      : null,
   };
 }
 

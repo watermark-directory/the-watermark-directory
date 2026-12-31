@@ -38,6 +38,13 @@ describe("the facility lifecycle past `live` (#2418)", () => {
     expect(isEndedFacilityStatus(undefined)).toBe(false);
   });
 
+  it("keeps an active battery manufacturer out of campus sizing", () => {
+    const battery = row({ kind: "battery_manufacturer", status: "live" });
+    expect(campusToSize([battery])).toBeNull();
+    expect(otherKindPrimary([battery])).toBe(battery);
+    expect(studyNaReason([battery])).toContain("a battery manufacturer");
+  });
+
   it("treats operating as progress, so an operating campus is still sized", () => {
     const operating = row({ status: "operating" });
     expect(campusToSize([operating])).toBe(operating);
@@ -121,7 +128,7 @@ describe("a facility that is not a campus (#2418)", () => {
   it("names the kind in the sentence a reader sees", () => {
     expect(facilityKindLabel("paper_mill")).toBe("a paper mill");
     expect(studyNaReason([mill])).toBe(
-      "The facility on this site's record, First Quality Tissue Midwest, is a paper mill, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.",
+      "First Quality Tissue Midwest is a paper mill. This chapter uses a data-center model that does not apply to this facility. See the facility record for documented activity.",
     );
   });
 });
