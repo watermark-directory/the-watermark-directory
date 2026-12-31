@@ -1456,7 +1456,23 @@ def _compose_project(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition
     it_load = facility.get("it_load_mw")
     low = facility.get("it_load_low_mw")
     high = facility.get("it_load_high_mw")
-    if low is not None or it_load is not None:
+    if (
+        it_load is not None
+        and low == it_load == high
+        and facility.get("it_load_grounding") == "disclosure"
+    ):
+        stats.append(
+            StudyStat(
+                label="IT load",
+                value=_js_num(it_load),
+                unit="MW",
+                evidence="verified",
+                basis="grounded",
+                sub="Approximate design capacity. Actual demand remains open.",
+                source=facility.get("it_load_citation"),
+            )
+        )
+    elif low is not None or it_load is not None:
         grounded = _facility_load_available(ctx, facility)
         value = (
             f"{_js_num(_js_round(low))}{_EN_DASH}{_js_num(_js_round(high))}"

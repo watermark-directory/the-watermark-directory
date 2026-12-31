@@ -569,8 +569,11 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
     feed_counts = {f["name"]: f["count"] for f in manifest["feeds"]}
     # `inquiry` (#1971) reads the study's own verdicts, so the recompute needs the shipped
     # `impact-study` feed as well as the counts.
+    # The site study comes first. Later sets describe other campuses independently.
+    rows = _impact_study_rows(bundle_dir)
+    site_key = rows[0]["facility_key"] if rows else None
     study_statuses = {
-        row["chapter"]: row["model"]["status"] for row in _impact_study_rows(bundle_dir)
+        row["chapter"]: row["model"]["status"] for row in rows if row["facility_key"] == site_key
     }
     implied = compute_readiness(get_profile(slug), feed_counts, study_statuses)
     assert implied == manifest["readiness"]

@@ -395,15 +395,13 @@ It states **four** reserved capacities where this register previously had one.
   screened 0.0195 cfs / 0.08% off it. The agreement calls it the annual cooling water **volume**
   and books the return separately, so the old figure overstated consumption by ~34%. The
   conclusion — no assimilative flag on water-quantity grounds — is unchanged and now stronger.*
-- **The cooling mechanism finally appears in a record.** `[verified]` The City's 2026-04-27 staff
-  presentation states "All wastewater, **including cooling tower discharges**, are required to be
-  discharged to the sanitary sewer." That is the only description of the cooling design on the
-  public record.
-  **Back-solved cycles of concentration ≈ 4.0** `[inference]` — makeup 4,600,000 ÷ blowdown
-  1,160,000 = 3.97, the signature of a closed-loop evaporative tower. This is the first
-  documentary handle on the campus's cooling model, which `_SIDNEY.facility` still carries as
-  `UNKNOWN` (#1378). It is a *projection* in a service agreement, not a design disclosure — it
-  brackets the model, it does not close it.
+- **Cooling design.** [reference] Amazon described outside air alone about 97% of the year
+  with evaporative assistance in hot weather during the [September 3 webinar, 28:57–29:18](https://redtaperecordings.com/m/sidney-oh-2026-09-09-amazon-data-center-community-information-session-webinar-9?t=1737).
+  The [City summary](https://sidneyoh.com/526/Sidney-Data-Center-FAQ) confirms the seasonal
+  share and reports approximately five million gallons per year at full buildout. That rounded
+  water projection has a different scope from §1.1 cooling withdrawal. Retain the executed
+  volumes above. [open] The April staff presentation routes any tower discharge to the sewer.
+  Neither that condition nor the projected ratio of 3.97 establishes a tower installation.
 - **The City contracted away its data-center rate class.** `[verified]` §2.1: "During the Term of
   this Agreement, Provider **shall not take steps to create a separate class of water or sewer
   rates for data centers** or similar high level, but highly variable, users." Ten years, renewing

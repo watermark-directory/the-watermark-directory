@@ -1970,3 +1970,34 @@ def test_facility_drawing_sources_and_scopes() -> None:
         else:
             assert row.building_plan is None
             assert row.building_footprint_acres is None
+
+
+def test_public_campus_disclosures_stay_separate_from_treatment_works() -> None:
+    from watermark.site.facility import build_facility_feed
+
+    for slug, cooling in (
+        ("piketon", "closed_loop_dry"),
+        ("johnstown", "closed_loop_dry"),
+        ("coshocton", "closed_loop_dry"),
+        ("canton", "unknown"),
+        ("hamilton-middletown", "hybrid_adiabatic"),
+    ):
+        rows = build_facility_feed(Settings(site=slug))
+        assert rows is not None
+        works, campus = rows
+        assert works.is_primary and works.it_load_mw is None
+        assert not campus.is_primary
+        assert campus.cooling_model == cooling and campus.cooling_model_source == "reference"
+        if slug == "piketon":
+            assert campus.it_load_grounding == "disclosure"
+            assert campus.it_load_mw == 8000
+        elif slug == "canton":
+            assert campus.it_load_grounding == "screening"
+            assert campus.it_load_mw == 161.8
+        else:
+            assert campus.it_load_mw is None
+
+    aligned = SITES["sandusky"].facilities[0]
+    assert aligned.cooling_model == "closed_loop_dry"
+    assert aligned.cooling_model_source == "reference"
+    assert aligned.it_load_grounding == "permit"

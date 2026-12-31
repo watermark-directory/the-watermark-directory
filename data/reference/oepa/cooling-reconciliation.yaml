@@ -11,8 +11,8 @@ meta:
     discrepancy: 0
     corroborated: 1
     reservation_conflict: 2
-    gap: 3
-    route_blind: 2
+    gap: 5
+    route_blind: 3
   discipline: 'The harness RECOMMENDS; it never mutates cooling_model — re-archetyping is a reviewed B1-B6
     edit with the instrument cited. A back-solved cycles-of-concentration is an [inference] bracket, never
     a headline scalar. A gap (no documented makeup/blowdown) is an [open] records-request lead for C2
@@ -81,45 +81,40 @@ candidates:
   is_control: false
   claimed_archetype: closed_loop_dry
   claim_source: reference
-  claim_citation: '[reference] company claim (NOT instrument-confirmed): Meta describes closed-loop, liquid-cooled
-    with dry coolers — ''no operational water'', with domestic/cleaning/fire use only. In tension with
-    the NWWSD wholesaling BG water to Meta (contract ceiling 1.5 MGD, Aug 2024; conflicting ~50k vs ~600k
-    GPD figures; a Meta-funded 2 MG tank + 16-in main) — that reconciliation is tracked at the water sub-issue
-    #1439, not decided here. B5 (#1685) RAN that tension through the A3 cooling harness and the pin SURVIVES,
-    but as a reservation_conflict rather than an untested claim: the district-linked ~600,000 gpd design
-    commitment is a demand signal independent of Meta''s own account of its cooling, and is disproportionate
-    to ''no operational water''. It cannot re-archetype the pin — a negotiated ceiling is not a withdrawal
-    or discharge instrument — and the harness confirmed there is no instrument to be had: the campus buys
-    finished water (so the Ohio DNR withdrawal registry, which records withdrawals from waters of the
-    state, carries no Meta/Liames/Accordion/NWWSD registration in Wood County at all), and a full ECHO
-    sweep of the county finds every campus-linked record under the CONSTRUCTION stormwater general permit
-    with no process outfall and no DMR. With OHD000001 withdrawn 2026-07-21, an INDIVIDUAL NPDES permit
-    is the only remaining instrument on the DIRECT-DISCHARGE path — but that is not the only path, and
-    here it may well be the wrong one: this campus''s discharge route is not established, and a facility
-    blowing down to a sanitary sewer files no DMR at all and is disclosed instead by the City/district
-    industrial-pretreatment (IU) permit and sewer-use agreement, which is what the records ask actually
-    seeks. See data/reference/oepa/cooling-reconciliation.yaml. Replace with a documented cooling design
-    when an NPDES/water instrument lands.'
+  claim_citation: '[reference] Meta''s Middleton Township letter (Meta-Middleton-Township-Letter-010726.pdf,
+    p. 1) describes closed-loop cooling. Epoch AI projects 68 unidentified dry coolers in Q2 2027 (Meta
+    Bowling Green, Cooling). Meta describes a system that is liquid-cooled with dry coolers — ''no operational
+    water'', with domestic/cleaning/fire use only. In tension with the NWWSD wholesaling BG water to Meta
+    (contract ceiling 1.5 MGD, Aug 2024; conflicting ~50k vs ~600k GPD figures; a Meta-funded 2 MG tank
+    + 16-in main) — that reconciliation is tracked at the water sub-issue #1439, not decided here. B5
+    (#1685) RAN that tension through the A3 cooling harness and the pin SURVIVES, but as a reservation_conflict
+    rather than an untested claim: the district-linked ~600,000 gpd design commitment is a demand signal
+    independent of Meta''s own account of its cooling, and is disproportionate to ''no operational water''.
+    It cannot re-archetype the pin — a negotiated ceiling is not a withdrawal or discharge instrument
+    — and the harness confirmed there is no instrument to be had: the campus buys finished water (so the
+    Ohio DNR withdrawal registry, which records withdrawals from waters of the state, carries no Meta/Liames/Accordion/NWWSD
+    registration in Wood County at all), and a full ECHO sweep of the county finds every campus-linked
+    record under the CONSTRUCTION stormwater general permit with no process outfall and no DMR. With OHD000001
+    withdrawn 2026-07-21, an INDIVIDUAL NPDES permit is the only remaining instrument on the DIRECT-DISCHARGE
+    path — but that is not the only path, and here it may well be the wrong one: this campus''s discharge
+    route is not established, and a facility blowing down to a sanitary sewer files no DMR at all and
+    is disclosed instead by the City/district industrial-pretreatment (IU) permit and sewer-use agreement,
+    which is what the records ask actually seeks. See data/reference/oepa/cooling-reconciliation.yaml.
+    Replace with a documented cooling design when an NPDES/water instrument lands.'
   account:
     archetype: closed_loop_dry
     it_load:
       value: 180.0
       unit: MW
       source: derived
-      citation: '[reference] the disclosed ''up to ~180 MW at peak'' for the initial phase — reported
-        via the Apollo OPSB filings (25-0973-EL-BLN) in press (BG Independent, Data Center Dynamics),
-        NOT an air-permit or PJM-interconnection disclosure of the data center''s own load, so the official/interconnection
-        MW stays [open]. Carried as the it_load central per #1435; it is a design CEILING (peak), so downstream
-        figures (peak x PUE x load factor) run conservative-high. The low bound is a floor-area SCREENING
-        floor — the disclosed 715,000 sq ft initial building x 75 W/sq ft whole-building IT density (53.6
-        MW); the same screen at 250 W/sq ft yields 178.75 MW, closely corroborating the disclosed ~180
-        MW peak from just under it (a corroboration, not a second source). The campus is designed SELF-POWERED
-        behind the meter by the Apollo plant (350 MW NET gas — 491 MW gross, derated — plus 119.5 MW /
-        239 MWh of BESS, Will-Power OH LLC, OPSB 25-0973-EL-BLN, approved 2026-02-03, Ohio EPA PTI P0139272
-        issued 2026-06-02 — #1437); the ~2x 350-vs-180 MW oversizing signals Phase 2 (Meta''s 2026-01-07
-        trustees letter). NOTE the Apollo air permit does NOT close this [open]: it permits the PLANT''s
-        emissions and names no customer load. Replace with the disclosed load when an air permit or interconnection
-        filing names it.'
+      citation: '[reference] The initial 180 MW peak estimate comes from press reporting (BG Independent
+        and Data Center Dynamics). Epoch AI projects 163 MW of IT power for the first two buildings in
+        April 2027 and 422 MW for four in January 2028 (Meta Bowling Green, Buildout). [verified] FirstEnergy
+        names Liames and two data centers in OPSB 25-0040-EL-BNR (PDF pp. 2-4, 18), with about 220 MVA
+        proposed. PJM''s 2024 ATSI local plan, slides 52-53 (ATSI-2023-044, s3361.1), gives 220 MW anticipated
+        grid load. Neither is IT demand. [inference] The lower bound uses 715,000 sq ft at 75 W/sq ft.
+        The model retains the reported peak as a conservative IT scenario. Actual IT load and grid purchases
+        remain [open].'
       confidence: medium
       asof: null
       low: null
@@ -483,6 +478,427 @@ candidates:
     evaporative architecture (125 permitted cooling towers); Tier II is silent. Corroborators are SECONDARY
     and do not change the outcome — an openly disclosed evaporative design still leaves the water account
     unreachable, which is precisely the point the control was supposed to test.'
+- site: piketon
+  facility: PORTS-Pike Technology Campus
+  is_control: false
+  claimed_archetype: closed_loop_dry
+  claim_source: reference
+  claim_citation: '[reference] OpenAI, openai.com/index/openai-joins-ports-pike-project, August 17, 2026.
+    Air-cooled recirculating loops for the data center. Initial fill, makeup and the separate generation
+    facilities are outside this claim.'
+  account:
+    archetype: closed_loop_dry
+    it_load:
+      value: 8000.0
+      unit: MW
+      source: derived
+      citation: '[verified] SB Energy S-1/A, accession 0001628280-26-075026, definitions of PORTS-Pike
+        Technology Campus and GW-IT. Approximately 8 GW of critical IT capacity across 17 planned buildings,
+        excluding ancillary loads. Repeated endpoints express one disclosed design value. Actual demand
+        remains open.'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'sealed closed loop, dry/air heat rejection: ~0 consumptive at screening grade (initial
+        fill + minor leakage makeup only)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'central consumptive = 0 MGD intake x 0 consumptive fraction (sealed closed loop, dry/air
+        heat rejection: ~0 consumptive at screening grade (initial fill + minor leakage makeup only))'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 0 - evaporation 0 MGD for the closed_loop_dry archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: piketon
+    facility: PORTS-Pike Technology Campus
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving piketon; Ohio EPA / regional air agency (DAPC);
+      SERC / LEPC
+    rationale: closed_loop_dry claim (source=reference) with no facility-own discharge permit and no documented
+      makeup — resolve whether blowdown goes to sewer under a City agreement not visible in ECHO/NPDES,
+      or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: no air permit wired for PORTS-Pike Technology Campus (SiteFacility.air_permit_relpath
+        is None)
+      tag: '[open]'
+      confidence: low
+      finding: 'No air permit on file for PORTS-Pike Technology Campus: whether its cooling towers are
+        permitted PM (drift) sources cannot be checked against the closed_loop_dry claim — a records-request
+        item (facility air PTI/PTIO), never read as ''no cooling tower''.'
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for PORTS-Pike Technology Campus:
+        heavy biocide / scale-inhibitor treatment scales with evaporative cycling and would corroborate
+        over-cycling against the closed_loop_dry claim — a records-request item (LEPC/SERC filing), not
+        yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for PORTS-Pike Technology Campus (air permit + Tier II)
+      — both are C2 records-request items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for PORTS-Pike Technology Campus: the closed_loop_dry claim
+    (source=reference) cannot yet be tested against records — an [open] gap, not ''confirmed dry'' (→
+    C2 records request #1688). Predicted makeup 0 MGD. Neither corroborator is on record for PORTS-Pike
+    Technology Campus (air permit + Tier II) — both are C2 records-request items, not read as confirming
+    the claim.'
+- site: sandusky
+  facility: Aligned NEO-01 (Perkins Township)
+  is_control: false
+  claimed_archetype: closed_loop_dry
+  claim_source: reference
+  claim_citation: '[reference] Aligned lists closed-loop chilled water for its Ohio campuses (aligneddc.com/northeast-ohio-data-centers/).
+    For NEO-01 in Perkins Township, Aligned specifies air-cooled chillers in Spectrum News, December 3,
+    2026. This describes the announced design. Equipment across all four permitted buildings and actual
+    makeup remain open.'
+  account:
+    archetype: closed_loop_dry
+    it_load:
+      value: 480.0
+      unit: MW
+      source: derived
+      citation: 'Ohio EPA Air PTI P0137086 (Facility 0322022037), FINAL, issued 2024-12-27, committed
+        data/extracted/oepa/sandusky/P0137086.pti.yaml: 186 emergency ULSD generators — 182 hall units
+        x 3000 ekW (Groups 1-4, rating stated in the issued permit) + 4 house units at 14.14 mmBtu/hr;
+        facility-wide synthetic-minor caps NOx 215.0 / CO 207.9 tpy (rolling 12 mo, fuel-use formula).
+        Permitted build-out across four buildings (NEO01 = 42 units; NEO02-NEO04 = 140, per Ohio EPA''s
+        write-up in the draft); a PTI authorizes installation, not what is built. IT load is DERIVED [inference]
+        at the network''s N+1 ratios; a 2N fleet would roughly halve it, and the redundancy configuration
+        is not on the record.'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'sealed closed loop, dry/air heat rejection: ~0 consumptive at screening grade (initial
+        fill + minor leakage makeup only)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'central consumptive = 0 MGD intake x 0 consumptive fraction (sealed closed loop, dry/air
+        heat rejection: ~0 consumptive at screening grade (initial fill + minor leakage makeup only))'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 0 - evaporation 0 MGD for the closed_loop_dry archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: sandusky
+    facility: Aligned NEO-01 (Perkins Township)
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving sandusky; Ohio EPA / regional air agency (DAPC);
+      SERC / LEPC
+    rationale: closed_loop_dry claim (source=reference) with no facility-own discharge permit and no documented
+      makeup — resolve whether blowdown goes to sewer under a City agreement not visible in ECHO/NPDES,
+      or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: no air permit wired for Aligned NEO-01 (Perkins Township) (SiteFacility.air_permit_relpath
+        is None)
+      tag: '[open]'
+      confidence: low
+      finding: 'No air permit on file for Aligned NEO-01 (Perkins Township): whether its cooling towers
+        are permitted PM (drift) sources cannot be checked against the closed_loop_dry claim — a records-request
+        item (facility air PTI/PTIO), never read as ''no cooling tower''.'
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for Aligned NEO-01 (Perkins
+        Township): heavy biocide / scale-inhibitor treatment scales with evaporative cycling and would
+        corroborate over-cycling against the closed_loop_dry claim — a records-request item (LEPC/SERC
+        filing), not yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for Aligned NEO-01 (Perkins Township) (air permit + Tier
+      II) — both are C2 records-request items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for Aligned NEO-01 (Perkins Township): the closed_loop_dry
+    claim (source=reference) cannot yet be tested against records — an [open] gap, not ''confirmed dry''
+    (→ C2 records request #1688). Predicted makeup 0 MGD. Neither corroborator is on record for Aligned
+    NEO-01 (Perkins Township) (air permit + Tier II) — both are C2 records-request items, not read as
+    confirming the claim.'
+- site: sidney
+  facility: AWS Sidney Data Center Campus
+  is_control: false
+  claimed_archetype: hybrid_adiabatic
+  claim_source: reference
+  claim_citation: '[reference] Amazon''s Sidney webinar (2026-09-03, 28:57-29:18) describes outside air
+    with evaporative assistance during the hottest 3% of the year. The City (sidneyoh.com/526) summarizes
+    about 5 million gallons annually at seven buildings. Use the executed agreement for projected cooling
+    withdrawals and sewer returns. Neither the seasonal share nor the ratio of contracted volumes measures
+    tower cycles or actual consumption. See data/extracted/sidney/data-centers.md.'
+  account:
+    archetype: hybrid_adiabatic
+    it_load:
+      value: 445.0
+      unit: MW
+      source: derived
+      citation: '[verified: draft] Ohio EPA DRAFT air Permit-to-Install P0141118 (eDocument 4330768, action
+        date 2026-11-09; facility ID 0375015024, application A0082227, ''CMH232 Campus''), committed data/extracted/oepa/sidney/4330768.epa.yaml.
+        A DRAFT: public hearing 2026-12-15, comment period closed 2026-12-18, and NO final permit had
+        issued when this was written — a final can differ from its draft, and at Lima the issued permit
+        redacted the per-engine rating its draft stated. The draft lists 190 emergency generators fired
+        on ULSD or HVO: 132 MTU units at 2.75 MW (P001-P112, P165-P184) and 52 Caterpillar units at 2.75
+        MW (P113-P164) — the 184 carried as genset_count — plus six smaller units not in that product
+        (P185 0.40 MW, P186 0.25 MW, P187-P190 1.60 MW each). It states no fleet total and NO operating
+        or IT load: 506 MW (184 x 2.75) and the 405-485 MW IT band (central 445) are [inference], the
+        latter by the network''s N+1 convention (IT ~0.88 x backup, Lima''s 275/313). That band sits above
+        the ~150-353 MW investment screen it replaced ($3B over a ~$8.5-20M per MW-IT [reference] cost
+        norm; watermark.facility.screening); the two are not reconciled. Also on the draft and unresolved:
+        the facility-wide NOx cap is stated twice, as 164.0 and as 165.0 tons per rolling 12 months; the
+        printed address is 2852 W Millcreek Rd, which matches no situs elsewhere in this record; and the
+        applicant''s legal person is not established by the extraction ([open]). The air program files
+        this campus as ''CMH232 Campus'' (no hyphen); the 401 program files it ''CMH-232''. Re-read against
+        the FINAL when it issues and regrade genset_rating_basis from what the final states. See data/extracted/sidney/regulatory-watch.yaml.'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 3.17
+      unit: MGD
+      source: derived
+      citation: 'annual average: warm-season makeup x 6/12 assist months (MAY-OCT); assist window = ET0
+        > precip months from the committed NASA POWER normals + FAO-56 ET0 (see hydrology climatology
+        artifact)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 2.536
+      unit: MGD
+      source: derived
+      citation: central consumptive = 3.17 MGD intake x 0.8 consumptive fraction ((CoC-1)/CoC at CoC=5,
+        during assist months only)
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.634
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 3.17 - evaporation 2.536 MGD for the hybrid_adiabatic archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup:
+      value: 0.0126
+      unit: MGD
+      source: document
+      citation: '[verified] City of Sidney / Amazon Web Services, Inc. Water and Wastewater Service Agreement
+        (Execution Version), authorized by Resolution 26-26 adopted 2026-04-27, Sec. 1.1 reserved capacity:
+        cooling water 1.0 MGD maximum at 694 gpm with 4,600,000 gallons PROJECTED ANNUAL VOLUME = ~12,603
+        gpd = 0.0126 MGD. The 1.0 MGD is a reserved CEILING (14.3% of the City''s 7 MGD plant, and what
+        the impact-fee schedule prices), not a demand — modelling the ceiling as the draw would overstate
+        the intake ~79x. Structured read: data/extracted/sidney/incentive-instruments.yaml (`water_and_wastewater_service_agreement.reserved_capacity`);
+        resolution record: data/extracted/sidney/council/2026-04-27-res-26-26-water-and-wastewater-service.resolution.yaml
+        (#1380 / #2003).'
+      confidence: high
+      asof: null
+      low: null
+      high: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route:
+      supply: municipal
+      discharge: sanitary_sewer
+      citation: '[verified] Sidney and AWS Water and Wastewater Service Agreement §1.1 (Resolution 26-26,
+        data/extracted/sidney/incentive-instruments.yaml). City supply and sanitary return. The projected
+        1.16 million gallons returned annually do not measure blowdown.'
+      tag: '[verified]'
+      confidence: high
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: route_blind
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: hybrid_adiabatic
+  lead:
+    kind: records-request
+    site: sidney
+    facility: AWS Sidney Data Center Campus
+    subject: cooling-water account — the metered municipal record, because the withdrawal registry and
+      the NPDES discharge record cannot reach this facility
+    records_sought:
+    - metered municipal water-service consumption for the campus (the meter that records the makeup the
+      withdrawal registry cannot see)
+    - industrial pretreatment / indirect-discharge (IU) permit + its reported flow
+    - sewer-use agreement / capacity reservation for the campus
+    - water-service agreement or will-serve letter (the contracted supply the campus draws on)
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City of Sidney; Ohio EPA (INDIVIDUAL NPDES — OHD000001 withdrawn 2026-07-21, no general permit
+      to seek); Ohio EPA / regional air agency (DAPC); SERC / LEPC
+    rationale: 'The hybrid_adiabatic claim (source=reference) cannot be tested against A1/A2 at all: this
+      facility is outside their reach on the side(s) that matter — makeup (purchased municipal supply
+      — outside the A1 withdrawal registry); blowdown (to a POTW sanitary sewer — outside the A2 NPDES/DMR
+      record). Their ~0 is an absence of jurisdiction, not a measurement, so it must never be read as
+      documented ~0 water (which would corroborate a dry claim on nothing). Pulling A1/A2 harder cannot
+      resolve it; the record that can is City-held (#1688 (C2)).'
+    epic_ref: '#1688 (C2); #1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: no air permit wired for AWS Sidney Data Center Campus (SiteFacility.air_permit_relpath
+        is None)
+      tag: '[open]'
+      confidence: low
+      finding: 'No air permit on file for AWS Sidney Data Center Campus: whether its cooling towers are
+        permitted PM (drift) sources cannot be checked against the hybrid_adiabatic claim — a records-request
+        item (facility air PTI/PTIO), never read as ''no cooling tower''.'
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for AWS Sidney Data Center
+        Campus: heavy biocide / scale-inhibitor treatment scales with evaporative cycling and would corroborate
+        over-cycling against the hybrid_adiabatic claim — a records-request item (LEPC/SERC filing), not
+        yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for AWS Sidney Data Center Campus (air permit + Tier II)
+      — both are C2 records-request items, not read as confirming the claim.
+  tag: '[verified]'
+  confidence: high
+  finding: 'The hybrid_adiabatic claim for AWS Sidney Data Center Campus (source=reference) cannot be
+    tested by this harness at all — the facility is outside the reach of the instruments it reads on makeup
+    (purchased municipal supply — outside the A1 withdrawal registry); blowdown (to a POTW sanitary sewer
+    — outside the A2 NPDES/DMR record). Their ~0 is an absence of jurisdiction, NOT a documented ~0, so
+    it can neither corroborate nor contradict the claim and must never upgrade the source. The operator''s
+    own disclosed draw (0.0126 MGD) is a self-report, unverified and not an instrument. The record that
+    would answer it is City-held — metered water-service consumption + the industrial pretreatment / IU
+    permit (→ C2 records request #1688). Neither corroborator is on record for AWS Sidney Data Center
+    Campus (air permit + Tier II) — both are C2 records-request items, not read as confirming the claim.'
 - site: springfield
   facility: 5C Data Centers "CMH01"
   is_control: false
@@ -706,10 +1122,12 @@ candidates:
         screening bracket, within the screening estimate''s uncertainty (a ~3% gap, not rounding), not
         a reconciliation. Replace with the disclosed load when an air permit or a grid filing that names
         this campus surfaces it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW
-        by 05/2033 and is probably this campus [inference], but it names no customer and is a total grid
-        request, so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio franchise ordinance (O-7-26),
-        once expected to carry a load schedule, is now held and states no MW; the 10 MW in the 2026-08-03
-        Electric Services Agreement is construction power only.'
+        by 05/2033. [verified] AES Ohio''s J5 agreement (FERC ER27-852, 20261217-5158, public Attachment
+        B, pp. 32-33) matches the Concord and Brown substations and three 138 kV and six 345 kV customer
+        feeds [inference]. The maximum capacity is redacted on p. 36. The PJM figure is a total grid request,
+        so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio franchise ordinance (O-7-26), once
+        expected to carry a load schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric
+        Services Agreement is construction power only.'
       confidence: medium
       asof: null
       low: null
@@ -858,13 +1276,15 @@ candidates:
   is_control: false
   claimed_archetype: closed_loop_dry
   claim_source: reference
-  claim_citation: '[reference] Closed-loop cooling disclosed at the Feb-2026 City of Urbana meeting —
-    developer stated water use ''comparable to a standard office building'' (Urbana Daily Citizen 2026-02-18).
-    Undercuts the buried-valley water-abstraction thesis. Not a document extraction; refine to [verified]
-    on an ingested mechanical/plumbing permit. B4 (#1684) reviewed it against the record and the pin is
-    KEPT unchanged, because neither instrument the reconciliation harness reads can reach this campus:
-    the City''s own Pre-Annexation Agreement (Ord. 4612-24) obliges it to ''provide water and sewer'',
-    so the campus buys City water (invisible to the Ohio DNR withdrawal registry — it is absent from all
+  claim_citation: '[reference] The Urbana project describes air heat rejection without towers, evaporation
+    or geothermal cooling (urbanaohiodatacenter.com/sustainability, Dec 31 2026). The final equipment
+    schedule remains [open]. Closed-loop cooling disclosed at the Feb-2026 City of Urbana meeting — developer
+    stated water use ''comparable to a standard office building'' (Urbana Daily Citizen 2026-02-18). Undercuts
+    the buried-valley water-abstraction thesis. Not a document extraction; refine to [verified] on an
+    ingested mechanical/plumbing permit. B4 (#1684) reviewed it against the record and the pin is KEPT
+    unchanged, because neither instrument the reconciliation harness reads can reach this campus: the
+    City''s own Pre-Annexation Agreement (Ord. 4612-24) obliges it to ''provide water and sewer'', so
+    the campus buys City water (invisible to the Ohio DNR withdrawal registry — it is absent from all
     31 Champaign County registrations) and discharges to the City WPCF''s sewer (no NPDES outfall, so
     no DMR). Outcome route_blind, NOT ''confirmed dry''. The claim also states no figure at all, and its
     two readings are three orders of magnitude apart: an evaporative read at this facility''s own screening
@@ -886,12 +1306,13 @@ candidates:
         below GB200-class rack densities. Replace with the disclosed load when a PJM interconnection application
         or an air permit surfaces it. RETAINED after a search for a naming instrument (#1353, 2026-07-10;
         PJM half corrected 2026-12-26): PJM need Dayton-2025-006 asks for 150 MW by 10/2026 and 300 MW
-        by 6/2030 near AES Ohio''s Urbana Substation and is probably this campus [inference], but it names
-        no customer and is a total grid request, so it is not adopted here (lead URB-PJM-NEED). The only
-        Champaign generation queue item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA ECHO
-        ICIS-AIR shows no campus air permit at the SR-55/US-68 site (7 pre-existing Urbana sources only).
-        No MW was disclosed at the Feb-2026 city meeting; no figure fabricated. NB: the 100 MW->1.3 GW
-        AES Ohio figure is ADAMS COUNTY (Stuart substation) and the ~500 MW figure is Thor''s VAN WERT
+        by 6/2030 near AES Ohio''s Urbana Substation. NV5''s 150 MW proposal (Nov 3 2026 council packet,
+        p. 140) leaves the power basis unspecified. The PJM request probably relates to this campus [inference],
+        but it names no customer and is a total grid request, so it is not adopted here (lead URB-PJM-NEED).
+        The only Champaign generation queue item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA
+        ECHO ICIS-AIR shows no campus air permit at the SR-55/US-68 site (7 pre-existing Urbana sources
+        only). No MW was disclosed at the Feb-2026 city meeting; no figure fabricated. NB: the 100 MW->1.3
+        GW AES Ohio figure is ADAMS COUNTY (Stuart substation) and the ~500 MW figure is Thor''s VAN WERT
         campus — neither is Urbana. Full record: data/extracted/urbana/facility-power-instrument-search.md.'
       confidence: medium
       asof: null
@@ -1075,7 +1496,8 @@ candidates:
   is_control: false
   claimed_archetype: closed_loop_dry
   claim_source: reference
-  claim_citation: '[reference] operator/developer claim (NOT instrument-confirmed): closed-loop cooling
+  claim_citation: '[reference] QTS describes a one-time water charge of the data hall loop. Heat rejection
+    equipment and fill volume remain open (Van Wert FAQ). The developer describes closed-loop cooling
     (Danfoss-patented equipment); QTS states the campus ''does not consume water for cooling once operational'',
     characterizing ongoing use as ''about what 4 households use per month'' (q.com/data-centers/van-wert;
     vanwert.org/water-treatment). Same closed-loop pattern that undercut the Urbana water thesis (#1327).
@@ -1123,16 +1545,15 @@ candidates:
         #1327 / Troy-Piqua #1482 / Bowling Green #1435). Replace with the disclosed load when an OEPA
         air PTI, a PJM interconnection filing, or the AEP Ohio load contract (PUCO tariff 24-508-EL-ATA)
         surfaces it; the AEP Ohio Transco Van Wert-Haviland 138 kV LON (OPSB 25-0697-EL-BLN, $45M, in-service
-        Dec 2026) is a [reference] transmission signal whose stated need is generic (#1401). TWO COMMITTED
-        INSTRUMENTS NOW DATE THE ABSENCE rather than merely failing to find a source. (1) The air PTI
-        does not exist yet ON THE APPLICANT''S OWN CERTIFICATION: the campus''s construction-stormwater
-        NOI, signed under penalty of law 2026-07-21, answers the Ohio EPA permit-status field ''PTI: YET_TO_APPLY''
-        (data/extracted/oepa/van-wert/2GC08872.noi.npdes.yaml). That converts ''no PTI found'' from an
-        unsuccessful search into a dated, instrument-grade negative — it does NOT promise a filing, and
-        it does not establish that one is required. (2) AEP Ohio addressed Council on the record with
-        ''>30,000 MW'' of early interest against 5,342 MW under signed agreements and stated NO megawatt
-        figure for this campus (#1401). Neither instrument discloses a load, which is exactly why this
-        stays a [reference] bracket.'
+        Dec 2026) is a [reference] transmission signal whose stated need is generic (#1401). The construction
+        stormwater notice (Ohio EPA 4209395, p. 1) marks PTI as yet to apply without identifying an air
+        permit. Its 792 acres measure proposed disturbance. Approval 2GC08872*AG (4209398, p. 1) covers
+        construction runoff. AEP Ohio reported 5,342 MW under signed agreements across its portfolio at
+        the May 4 council hearing (#1401). Neither source gives this campus a rating. [verified] AEP-2025-OH019
+        (PJM TEAC, Dec 1 2026, slide 29) requests 500 MW initially and 1,300 MW total south of Maddox
+        Creek. The proposed Norse station off Stripe Road and the 500 MW by 2028 in both AEP''s original
+        request (Aug 5 2025, slide 7) and Thor''s Aug 19 release support a QTS link [inference]. AEP names
+        no customer. Neither grid figure establishes IT demand.'
       confidence: medium
       asof: null
       low: null
@@ -1269,15 +1690,11 @@ candidates:
   facility: Cosler Farm campus
   is_control: false
   claimed_archetype: hybrid_adiabatic
-  claim_source: reference
-  claim_citation: '[reference] DIRECT EVAPORATIVE cooling disclosed in the joint Port Authority / City
-    Data Center FAQs, with a projected ~6M gal/yr cooling-water CONSUMPTION and water-cooled operation
-    only ~11 days/yr (dry/free-cooling otherwise) — mapped to the HYBRID_ADIABATIC archetype (dry with
-    seasonal evaporative assist). The disclosed ~6M gal/yr at the screening IT load implies a very low
-    water-use effectiveness (near-dry operation), which UNDERCUTS a large-abstraction premise — the water-thesis
-    finding. Not a document extraction; the reserved withdrawal MGD, the Caesar Creek Lake source contract,
-    and the WUE/back-solve reconciliation are the water plan (#1472). Wastewater returns to the City WWTP
-    -> NPDES OH0028134 -> Lytle Creek -> Todd Fork -> Little Miami.'
+  claim_source: document
+  claim_citation: '[verified] Bohler, LLC, March 2, 2026 response to City of Wilmington Planning, pp.
+    3-4, data/extracted/wilmington/data-centers.md. The proposed air handlers use direct evaporative cooling
+    with optional in-row liquid heat exchangers. The applicant projects water use on 11 days per year
+    and about 6 million gallons annually. Installed equipment, actual use and IT demand remain open.'
   account:
     archetype: hybrid_adiabatic
     it_load:
@@ -1385,9 +1802,9 @@ candidates:
     - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
     holder: City / municipal water-sewer authority serving wilmington; Ohio EPA / regional air agency
       (DAPC); SERC / LEPC
-    rationale: hybrid_adiabatic claim (source=reference) with no facility-own discharge permit and no
-      documented makeup — resolve whether blowdown goes to sewer under a City agreement not visible in
-      ECHO/NPDES, or the loop is genuinely dry.
+    rationale: hybrid_adiabatic claim (source=document) with no facility-own discharge permit and no documented
+      makeup — resolve whether blowdown goes to sewer under a City agreement not visible in ECHO/NPDES,
+      or the loop is genuinely dry.
     epic_ref: '#1688 (C2)'
     tag: '[open]'
   corroborators:
@@ -1419,7 +1836,7 @@ candidates:
       C2 records-request items, not read as confirming the claim.
   tag: '[open]'
   confidence: low
-  finding: 'No documented makeup or blowdown for Cosler Farm campus: the hybrid_adiabatic claim (source=reference)
+  finding: 'No documented makeup or blowdown for Cosler Farm campus: the hybrid_adiabatic claim (source=document)
     cannot yet be tested against records — an [open] gap, not ''confirmed dry'' (→ C2 records request
     #1688). Predicted makeup 1.86 MGD. Neither corroborator is on record for Cosler Farm campus (air permit
     + Tier II) — both are C2 records-request items, not read as confirming the claim.'

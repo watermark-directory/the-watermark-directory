@@ -226,17 +226,26 @@ def test_cohort_is_registry_derived_gaps_plus_troy_piqua_and_intel_control() -> 
     assert all(r.claimed_archetype in {"closed_loop_dry", "hybrid_adiabatic"} for r in claim_cohort)
     # A2's registry-derived cohort facilities resolve to a gap today: no facility-own DMR is on
     # record, and OHD000001 — which would have been the other route to one — was withdrawn rather
-    # than finalized (2026-07-21), so no general-permit coverage will ever appear either. Two
+    # than finalized (2026-07-21), so no general-permit coverage will ever appear either. Three
     # exceptions, and they fail to be gaps for different reasons. Bowling Green (B5, #1685) has an
     # independently-sourced reservation ceiling — a quantified figure of its own — so it is a
     # reservation_conflict. Urbana (B4, #1684) has no figure at all, but its ROUTE to the City's
     # water and sewer is itself on the record, so its absence of documents is a blind instrument
-    # rather than an unfinished lookup.
+    # rather than an unfinished lookup. Sidney also has municipal service under contract.
     cohort = [
-        r for r in live if r.site not in {"troy-piqua", "new-albany", "bowling-green", "urbana"}
+        r
+        for r in live
+        if r.site not in {"troy-piqua", "new-albany", "bowling-green", "urbana", "sidney"}
     ]
     assert cohort
     assert all(r.outcome is cr.ReconcileOutcome.GAP for r in cohort)
+    (sidney,) = [r for r in live if r.site == "sidney"]
+    assert sidney.outcome is cr.ReconcileOutcome.ROUTE_BLIND
+    assert sidney.claimed_archetype == "hybrid_adiabatic"
+    assert sidney.account.disclosed_makeup is not None
+    assert sidney.account.disclosed_makeup.value == 0.0126
+    assert sidney.account.documented_makeup is None
+    assert sidney.account.documented_blowdown is None
     urbana = [r for r in live if r.site == "urbana"]
     assert len(urbana) == 1
     assert urbana[0].outcome is cr.ReconcileOutcome.ROUTE_BLIND

@@ -603,7 +603,8 @@ water_and_wastewater_service_agreement:
         (both [verified], §1.1.1 and §1.1.4). A makeup-to-blowdown ratio near 4 is the signature
         of a closed-loop evaporative cooling tower, and the City's own presentation names
         "cooling tower discharges" in terms. This is the first documentary handle on this
-        campus's cooling design, which the profile still carries as UNKNOWN.
+        campus's cooling design in these instruments. For Amazon's later description of seasonal
+        evaporative assistance, see data/extracted/sidney/data-centers.md (September 3 webinar).
     - claim: "Projected consumptive loss is 3,440,000 gallons per year, not 4,600,000."
       value_gal_per_year: 3440000
       tag: "[inference]"

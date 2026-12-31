@@ -246,9 +246,8 @@ def _screenable_makeup(settings: Settings) -> tuple[ProvenancedValue, str] | Non
       gallons a year of cooling-water consumption (roughly 0.016 MGD). A derived stress needs a
       permit- or disclosure-grounded load (#1626: a screening bracket is never collapsed with one).
 
-    A **stated** makeup is the first rung and is not subject to the method test: Sidney's method
-    is undisclosed and its contracted 0.0126 MGD is on the record. A stated quantity beats an
-    envelope; the envelope is the sweep, not the site.
+    A **stated** makeup takes priority. Sidney's contracted 0.0126 MGD applies even
+    with a disclosed hybrid design.
     """
     from watermark.hydrology.cooling import derive_cooling_basis, underivable_reason
     from watermark.hydrology.scenario import _stated_cooling_account

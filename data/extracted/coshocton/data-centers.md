@@ -30,7 +30,9 @@ developer's own material.
 
 ### Water / hydrology hook
 
-`[open]` — nothing disclosed. The former plant's water infrastructure on the Muskingum is the
+[reference] The [Coshocton County FAQ, p. 2](https://aligneddc.com/wp-content/uploads/2026/06/Aligned_Community-FAQs_Coshocton-County.pdf#page=2)
+describes an air-cooled system recirculating deionized water with initial fill and maintenance
+needs. [open] Actual volumes and source. The former plant's water infrastructure on the Muskingum is the
 obvious candidate supply; that it will be reused is an `[inference]` with no source.
 
 ### Hydrology screen

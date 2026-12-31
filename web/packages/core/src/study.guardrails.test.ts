@@ -77,7 +77,14 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
   it("a second campus's study answers for itself and carries nothing sized for the primary", () => {
     const pairs = bundled.flatMap((slug) => studySiblings(slug).map((f) => [slug, f.key] as const));
     // Stuart and Killen, West Union's retired stations, are on the record and get no study.
-    expect(pairs).toEqual([["wilmington", "ardent-tac-corridor"]]);
+    expect(pairs.sort()).toEqual([
+      ["canton", "midwest-digital-gateway"],
+      ["coshocton", "aligned-cmh-02"],
+      ["hamilton-middletown", "project-mila"],
+      ["johnstown", "cologix-johnstown"],
+      ["piketon", "ports-pike"],
+      ["wilmington", "ardent-tac-corridor"],
+    ]);
     for (const [slug, key] of pairs) {
       const labels = STUDY_CHAPTERS.flatMap((def) => {
         const m = studyChapterModel(def.id, slug, key);
@@ -93,12 +100,17 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
         expect(studyModules(slug, def.id, key), where).toEqual([]);
         return m.stats.map((s) => s.label);
       });
-      expect(labels.sort()).toEqual([
-        "Cooling",
-        "County employment",
-        "County-benchmark utility",
-        "Legislative instruments",
-      ]);
+      const expected = ["Cooling", "County employment", "County-benchmark utility"];
+      if (["wilmington", "piketon"].includes(slug)) expected.push("Legislative instruments");
+      if (["piketon", "canton"].includes(slug)) expected.push("IT load");
+      expect(labels.sort(), slug).toEqual(expected.sort());
+      if (slug === "piketon") {
+        expect(studyChapterModel("project", slug, key).stats[0]).toMatchObject({
+          value: "8000",
+          evidence: "verified",
+          basis: "grounded",
+        });
+      }
       expect(studyStatusSummary(slug, key).total).toBe(STUDY_CHAPTERS.length);
       for (const ch of studyToc(slug, key).flatMap((p) => p.chapters)) {
         expect(ch.href).toBe(`/network/${slug}/study/f/${key}/#${ch.def.id}`);

@@ -1764,7 +1764,22 @@ export function projectStats(facility: FacilityItem, grounded: boolean): FigureS
       source: facility.design_capacity.citation,
     });
   }
-  if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
+  if (
+    facility.it_load_mw != null &&
+    facility.it_load_low_mw === facility.it_load_mw &&
+    facility.it_load_high_mw === facility.it_load_mw &&
+    facility.it_load_grounding === "disclosure"
+  ) {
+    stats.push({
+      label: "IT load",
+      value: String(facility.it_load_mw),
+      unit: "MW",
+      evidence: "verified",
+      basis: "grounded",
+      sub: "Approximate design capacity. Actual demand remains open.",
+      source: facility.it_load_citation ?? undefined,
+    });
+  } else if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
     const low = facility.it_load_low_mw;
     const high = facility.it_load_high_mw;
     stats.push({

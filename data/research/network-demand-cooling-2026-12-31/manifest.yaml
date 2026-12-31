@@ -1,0 +1,402 @@
+meta:
+  reviewed: '2026-12-31'
+  base: ae6c7fda8
+  network_sites: 49
+  campuses_before: 15
+  campuses_after: 20
+  public_records_requests_sent: 0
+sources:
+- site: Piketon
+  url: https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm
+  locator: Definitions of PORTS-Pike Technology Campus and GW-IT
+- site: Piketon
+  url: https://openai.com/index/openai-joins-ports-pike-project
+  locator: August 17 project announcement and water commitments
+- site: Canton
+  url: https://affiniuscapital.com/projects/mdg/
+  locator: Project description and power agreement summary
+- site: Canton
+  url: https://www.mdgcanton.com/
+  locator: Water section
+- site: Coshocton
+  url: https://aligneddc.com/wp-content/uploads/2026/06/Aligned_Community-FAQs_Coshocton-County.pdf#page=2
+  locator: Regional water supply question, page 2
+- site: Coshocton and Sandusky
+  url: https://aligneddc.com/northeast-ohio-data-centers/
+  locator: Campus addresses and cooling specifications
+- site: Sandusky
+  url: https://spectrumnews1.com/oh/cleveland/news/2026/12/03/lake-erie--data-centers--water--great-lakes--health
+  locator: NEO-01 operator statement on air-cooled chillers
+- site: Sidney
+  url: https://sidneyoh.com/526/Sidney-Data-Center-FAQ
+  locator: September 3 webinar summary, water use
+- site: Sidney
+  url: https://redtaperecordings.com/m/sidney-oh-2026-09-09-amazon-data-center-community-information-session-webinar-9?t=1737
+  locator: Webinar transcript, 28:57 to 29:18, checked against city summary
+- site: Johnstown
+  url: https://cologix.com/news/cologix-shares-johnstown-data-center-project-update-reinforces-commitment-to-local-community/
+  locator: November 13 construction and water update
+- site: Johnstown
+  url: https://cologix.com/data-centers/columbus/col7/
+  locator: Power and cooling specifications
+- site: Johnstown
+  url: https://cologix.com/data-centers/columbus/col8/
+  locator: Site capacity
+- site: Hamilton-Middletown
+  url: https://www.wosu.org/2026-03-25/data-center-trenton-plans-pushback
+  locator: March 2 Prologis presentation reported March 25
+- site: Hamilton-Middletown
+  url: https://www.wcpo.com/news/local-news/prologis-sues-trenton-over-voter-approved-data-center-restrictions-as-project-mila-construction-continues
+  locator: Construction and dispute over project size
+- site: Toledo
+  url: https://oregonohio.org/wp-content/uploads/2026/10/Vantage-Presentation.pdf
+  locator: Slides 10 to 13, proposed campus
+- site: Toledo
+  url: https://www.13abc.com/2026/11/05/vantage-data-centers-says-it-will-not-move-forward-after-oregon-voters-approve-issue-25-ban/
+  locator: Vantage response to Issue 25
+- site: New Albany
+  url: https://q.com/data-centers/new-albany-1/
+  locator: DC1 and DC2 addresses and corporate resource links
+- site: New Albany
+  url: https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/
+  locator: Company cooling approach, no DC2 schedule
+- site: Akron
+  url: https://www.arkdna.com/data-centers/ohio/akron/
+  locator: Akron I and II facility and exchange tables
+- site: Shalersville
+  url: https://www.news5cleveland.com/news/local-news/oh-portage/data-center-project-team-hosts-portage-co-neighbors-to-discuss-257-acre-development
+  locator: Phase one water and recirculation claims
+- site: Wapakoneta
+  url: https://www.sec.gov/Archives/edgar/data/1396536/000107997326001535/duos_10q-093026.htm
+  locator: Project Atlas, separate from CTS
+- site: Portsmouth
+  url: https://sciotocountydailynews.com/big-changes-in-googles-data-center-water-plans/
+  locator: Air cooling under consideration
+sites:
+  akron:
+    record: data/extracted/akron/data-centers.md
+    campuses: []
+  ashville:
+    record: data/extracted/ashville/data-centers.md
+    campuses: []
+  athens:
+    record: data/extracted/athens/data-centers.md
+    campuses: []
+  bowling-green:
+    record: data/extracted/bowling-green/data-centers.md
+    campuses:
+    - name: Bowling Green Data Center (Project Accordion)
+      key: bowling-green-data-center-project-accordion
+      status: confirmed
+      it_load_mw: 180.0
+      it_load_low_mw: 53.6
+      it_load_high_mw: 180.0
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: reference
+  bryan:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  bucyrus:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  canton:
+    record: data/extracted/canton/data-centers.md
+    campuses:
+    - name: Midwest Digital Gateway
+      key: midwest-digital-gateway
+      status: confirmed
+      it_load_mw: 161.8
+      it_load_low_mw: 74.7
+      it_load_high_mw: 248.9
+      cooling_model: unknown
+      cooling_model_source: reference
+      it_load_grounding: screening
+  chillicothe:
+    record: data/extracted/chillicothe/data-centers.md
+    campuses: []
+  cincinnati:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  cleveland:
+    record: data/extracted/cleveland/data-centers.md
+    campuses: []
+  columbus:
+    record: data/extracted/columbus/data-centers.md
+    campuses: []
+  coshocton:
+    record: data/extracted/coshocton/data-centers.md
+    campuses:
+    - name: Aligned CMH-02 (Conesville)
+      key: aligned-cmh-02
+      status: confirmed
+      it_load_mw: null
+      it_load_low_mw: null
+      it_load_high_mw: null
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: null
+  defiance:
+    record: data/extracted/defiance/data-centers.md
+    campuses: []
+  findlay:
+    record: data/extracted/findlay/data-centers.md
+    campuses:
+    - name: Findlay Megawatt Hub (MWHub 01)
+      key: findlay-megawatt-hub-mwhub-01
+      status: live
+      it_load_mw: 150.0
+      it_load_low_mw: 30.0
+      it_load_high_mw: 150.0
+      cooling_model: unknown
+      cooling_model_source: reference
+      it_load_grounding: disclosure
+  fort-recovery:
+    record: data/extracted/fort-recovery/data-centers.md
+    campuses: []
+  fort-wayne:
+    record: data/extracted/fort-wayne/data-centers.md
+    campuses:
+    - name: Project Zodiac
+      key: project-zodiac
+      status: live
+      it_load_mw: 445.0
+      it_load_low_mw: 405.0
+      it_load_high_mw: 485.0
+      cooling_model: evaporative_tower
+      cooling_model_source: document
+      it_load_grounding: permit
+  fremont:
+    record: data/extracted/fremont/data-centers.md
+    campuses: []
+  greenville:
+    record: data/extracted/greenville/data-centers.md
+    campuses: []
+  hamilton-middletown:
+    record: data/extracted/hamilton-middletown/data-centers.md
+    campuses:
+    - name: Project Mila (Trenton)
+      key: project-mila
+      status: construction
+      it_load_mw: null
+      it_load_low_mw: null
+      it_load_high_mw: null
+      cooling_model: hybrid_adiabatic
+      cooling_model_source: reference
+      it_load_grounding: null
+  jeffersonville:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  johnstown:
+    record: data/extracted/johnstown/data-centers.md
+    campuses:
+    - name: Cologix Johnstown (COL7 and COL8)
+      key: cologix-johnstown
+      status: construction
+      it_load_mw: null
+      it_load_low_mw: null
+      it_load_high_mw: null
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: null
+  lancaster:
+    record: data/extracted/lancaster/data-centers.md
+    campuses: []
+  lebanon:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  lima:
+    record: data/extracted/lima/data-centers.md
+    campuses:
+    - name: Project BOSC
+      key: project-bosc
+      status: construction
+      it_load_mw: 275.0
+      it_load_low_mw: 250.0
+      it_load_high_mw: 300.0
+      cooling_model: evaporative_tower
+      cooling_model_source: assumption
+      it_load_grounding: permit
+  logan:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  lordstown:
+    record: data/extracted/lordstown/data-centers.md
+    campuses: []
+  mansfield:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  new-albany:
+    record: data/extracted/new-albany/data-centers.md
+    campuses:
+    - name: QTS New Albany I
+      key: qts-new-albany-i
+      status: confirmed
+      it_load_mw: 224.4
+      it_load_low_mw: 183.6
+      it_load_high_mw: 244.8
+      cooling_model: unknown
+      cooling_model_source: assumption
+      it_load_grounding: permit
+  newark:
+    record: src/watermark/sites/_profiles.py
+    campuses: []
+  ottawa:
+    record: data/extracted/ottawa/data-centers.md
+    campuses: []
+  piketon:
+    record: data/extracted/piketon/data-centers.md
+    campuses:
+    - name: PORTS-Pike Technology Campus
+      key: ports-pike
+      status: confirmed
+      it_load_mw: 8000.0
+      it_load_low_mw: 8000.0
+      it_load_high_mw: 8000.0
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: disclosure
+  portsmouth:
+    record: data/extracted/portsmouth/data-centers.md
+    campuses:
+    - name: Tilted Gate LLC / Project Dazzler (Green Township)
+      key: tilted-gate-llc-project-dazzler-green-township
+      status: construction
+      it_load_mw: 227.5
+      it_load_low_mw: 206.8
+      it_load_high_mw: 248.2
+      cooling_model: unknown
+      cooling_model_source: assumption
+      it_load_grounding: permit
+  sandusky:
+    record: data/extracted/sandusky/data-centers.md
+    campuses:
+    - name: Aligned NEO-01 (Perkins Township)
+      key: aligned-neo-01-perkins-township
+      status: confirmed
+      it_load_mw: 480.0
+      it_load_low_mw: 437.0
+      it_load_high_mw: 524.0
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: permit
+  shalersville:
+    record: data/extracted/shalersville/data-centers.md
+    campuses: []
+  sidney:
+    record: data/extracted/sidney/data-centers.md
+    campuses:
+    - name: AWS Sidney Data Center Campus
+      key: cmh-232
+      status: construction
+      it_load_mw: 445.0
+      it_load_low_mw: 405.0
+      it_load_high_mw: 485.0
+      cooling_model: hybrid_adiabatic
+      cooling_model_source: reference
+      it_load_grounding: permit
+  springfield:
+    record: data/extracted/springfield/data-centers.md
+    campuses:
+    - name: 5C Data Centers "CMH01"
+      key: 5c-data-centers-cmh01
+      status: construction
+      it_load_mw: 84.0
+      it_load_low_mw: 77.0
+      it_load_high_mw: 92.0
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: permit
+  tiffin:
+    record: data/extracted/tiffin/data-centers.md
+    campuses: []
+  toledo:
+    record: data/extracted/toledo/data-centers.md
+    campuses: []
+  troy-piqua:
+    record: data/extracted/troy-piqua/data-centers.md
+    campuses:
+    - name: Project Klondike
+      key: project-klondike
+      status: confirmed
+      it_load_mw: 113.8
+      it_load_low_mw: 52.5
+      it_load_high_mw: 175.0
+      cooling_model: unknown
+      cooling_model_source: reference
+      it_load_grounding: screening
+  urbana:
+    record: data/extracted/urbana/data-centers.md
+    campuses:
+    - name: Urbana Technology Hub
+      key: urbana-technology-hub
+      status: confirmed
+      it_load_mw: 74.8
+      it_load_low_mw: 34.5
+      it_load_high_mw: 115.0
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: screening
+  van-wert:
+    record: data/extracted/van-wert/data-centers.md
+    campuses:
+    - name: Van Wert Mega Site
+      key: van-wert-mega-site
+      status: confirmed
+      it_load_mw: 500.0
+      it_load_low_mw: 349.7
+      it_load_high_mw: 500.0
+      cooling_model: closed_loop_dry
+      cooling_model_source: reference
+      it_load_grounding: reference
+  violet-township:
+    record: data/extracted/violet-township/data-centers.md
+    campuses: []
+  wapakoneta:
+    record: data/extracted/wapakoneta/data-centers.md
+    campuses: []
+  west-union:
+    record: data/extracted/west-union/data-centers.md
+    campuses:
+    - name: Buck Canyon
+      key: buck-canyon
+      status: construction
+      it_load_mw: null
+      it_load_low_mw: null
+      it_load_high_mw: null
+      cooling_model: hybrid_adiabatic
+      cooling_model_source: reference
+      it_load_grounding: null
+  wilmington:
+    record: data/extracted/wilmington/data-centers.md
+    campuses:
+    - name: Cosler Farm campus
+      key: cosler-farm-campus
+      status: confirmed
+      it_load_mw: 312.1
+      it_load_low_mw: 144.0
+      it_load_high_mw: 480.1
+      cooling_model: hybrid_adiabatic
+      cooling_model_source: document
+      it_load_grounding: screening
+    - name: Ardent/TAC corridor
+      key: ardent-tac-corridor
+      status: confirmed
+      it_load_mw: null
+      it_load_low_mw: null
+      it_load_high_mw: null
+      cooling_model: unknown
+      cooling_model_source: assumption
+      it_load_grounding: null
+  wpafb:
+    record: data/extracted/wpafb/data-centers.md
+    campuses: []
+  xenia:
+    record: data/extracted/xenia/data-centers.md
+    campuses: []
+  youngstown:
+    record: data/extracted/youngstown/data-centers.md
+    campuses: []
+  zanesville:
+    record: src/watermark/sites/_profiles.py
+    campuses: []

@@ -14,7 +14,9 @@ the plant can be read from the size of the proposed expansion.
 [November 13 update](https://cologix.com/news/cologix-shares-johnstown-data-center-project-update-reinforces-commitment-to-local-community/)
 reports two buildings under construction with completion expected by the end of 2027
 and in early 2028. It describes recirculating cooling
-and dry coolers. [open] Obtain the actual water allocation, initial fill, makeup and
+and dry coolers. [reference] [COL7](https://cologix.com/data-centers/columbus/col7/)
+lists 50 MW of site capacity and air-cooled chillers. [COL8](https://cologix.com/data-centers/columbus/col8/)
+lists 21 MW of site capacity. Neither figure specifies IT demand. [open] Obtain the actual water allocation, initial fill, makeup and
 discharge terms. The update does not assign the completion dates by building number.
 
 [verified] Ohio EPA's [draft P0141465](https://scs-public.s3-us-gov-west-1.amazonaws.com/env_production/oid372/did200149/pid_216500/project-documents/P0141465D.pdf#page=3)

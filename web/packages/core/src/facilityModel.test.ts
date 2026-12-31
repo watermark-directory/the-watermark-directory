@@ -31,9 +31,9 @@ describe("facility cutaway", () => {
     expect(backup.sub).toContain("engine rating");
   });
 
-  it("keeps an unknown method open alongside a contracted intake and projected discharge", () => {
+  it("shows seasonal assistance alongside the contracted intake and projected discharge", () => {
     const water = systems("sidney")[2];
-    expect(water.facts.map((f) => f.value)).toEqual(["not disclosed", "0.0126", "0.00318"]);
+    expect(water.facts.map((f) => f.value)).toEqual(["hybrid adiabatic", "0.0126", "0.00318"]);
     expect(water.facts[2].label).toBe("Planned discharge");
   });
 
