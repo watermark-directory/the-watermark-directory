@@ -2,9 +2,11 @@ import {
   type FilterAxis,
   filterUrl,
   matchesFacility,
+  matchesQuery,
   matchesSite,
   type NetworkFilters,
   readFilters,
+  requiresFacility,
 } from "~/lib/networkFilters";
 
 type RecordLine = { location: string; kind: string; stage: string; description: string };
@@ -17,6 +19,16 @@ export function bindNetworkFilters(
   const directory = root.querySelector<HTMLFormElement>(".nx-controls")!;
   const rows = new Map([...root.querySelectorAll<HTMLElement>(".nx-row")].map((row) => [row.id, row]));
   const axes = new Map<string, FilterAxis>();
+  const search = directory.querySelector<HTMLInputElement>('[name="q"]')!;
+  axes.set("q", { values: [], initial: "", multiple: false });
+  const quick = directory.querySelectorAll<HTMLSelectElement>("[data-quick]");
+  const watershedList = root.querySelector<HTMLElement>(".nx-watersheds")!;
+  const watersheds = watershedList.querySelectorAll<HTMLButtonElement>("[data-watershed]");
+  const results = root.querySelector<HTMLElement>("#network-results")!;
+  const table = root.querySelector<HTMLElement>(".nx-table")!;
+  const projectList = root.querySelector<HTMLElement>(".nx-facility-list")!;
+  const projects = projectList.querySelectorAll<HTMLAnchorElement>("[data-project]");
+  const map = root.querySelector<HTMLElement>(".nx-map")!;
   const groups = [...root.querySelectorAll<HTMLElement>("[data-filter]")].map((group) => {
     const key = group.dataset.filter!;
     const inputs = [...group.querySelectorAll<HTMLInputElement>("input")];
@@ -32,14 +44,53 @@ export function bindNetworkFilters(
   if (picker) {
     axes.set("location", { values: options.map((option) => option.value), initial: "", multiple: false });
     picker.addEventListener("change", () => apply({ ...current, location: picker.value }, true));
+    const section = picker.closest("section")!;
+    const locations = new Set(options.map((option) => option.value));
+    for (const project of projects) {
+      const id = project.dataset.project!;
+      // Unmapped facilities retain the ordinary site link.
+      if (!locations.has(id)) continue;
+      const link = new URL(location.pathname, location.origin);
+      link.searchParams.set("view", "facilities");
+      link.searchParams.set("location", id);
+      link.hash = section.id;
+      project.href = link.href;
+      project.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        picker.value = id;
+        picker.dispatchEvent(new Event("change", { bubbles: true }));
+        picker.focus({ preventScroll: true });
+        section.scrollIntoView({ block: "start" });
+      });
+    }
   }
   const summary = form.querySelector<HTMLAnchorElement>(".nmap-applied")!;
-  const directoryOnly = groups.filter(({ key }) => ["access", "tier", "state", "facility"].includes(key));
+  const directoryOnly = groups.filter(
+    ({ key, group }) =>
+      directory.contains(group) && ["access", "tier", "state", "facility", "phase", "divide"].includes(key),
+  );
   const output = directory.querySelector<HTMLOutputElement>("output")!;
+  const advanced = directory.querySelector("summary")!;
   let current: NetworkFilters = {};
-  function apply(filters: NetworkFilters, push = false) {
-    const basinChanged = current.basin !== filters.basin;
+  function apply(filters: NetworkFilters, push: boolean | "replace" = false) {
+    if (current.view !== filters.view || current.sort !== filters.sort || current.q !== filters.q)
+      results.scrollTop = 0;
+    const basinChanged = current.basin !== filters.basin || current.layout !== filters.layout;
     current = filters;
+    if (push !== "replace") search.value = filters.q ?? "";
+    for (const select of quick) {
+      select.value = filters[select.dataset.quick!] ?? "";
+      if (select.selectedIndex < 0) select.value = "_custom";
+    }
+    const byBasin = filters.view === "watersheds";
+    const split = filters.layout !== "table";
+    root.classList.toggle("nx-split", split);
+    map.hidden = !split;
+    const byProject = split && filters.view === "facilities";
+    projectList.hidden = !byProject;
+    table.hidden = byBasin || byProject;
+    watershedList.hidden = !byBasin;
     for (const { key, inputs } of groups) {
       const value = filters[key];
       for (const input of inputs) {
@@ -50,15 +101,20 @@ export function bindNetworkFilters(
       inputs.filter((i) => i.checked && i.value).map((i) => i.dataset.optionLabel),
     );
     summary.hidden = !labels.length;
+    advanced.textContent = ["More filters and sorting", ...labels].join(" · ");
     summary.textContent = `Index filters · ${labels.join(" · ")}`;
     const facilities = filters.view === "facilities";
-    root.classList.toggle("nx-facilities", facilities);
     const matches = new Map<string, RecordLine[]>();
+    const totals = new Map<string, number>();
+    let facilityCount = 0;
     for (const [slug, row] of rows) {
       const records: RecordLine[] = [];
+      const placeMatch = matchesQuery(filters.q, row.dataset.place ?? "");
       for (const line of row.querySelectorAll<HTMLElement>("[data-kind]")) {
         const { kind, stage, status } = line.dataset;
-        line.hidden = !matchesFacility(filters, kind!, stage!, status!);
+        line.hidden =
+          !matchesFacility(filters, kind!, stage!, status!) ||
+          (!placeMatch && !matchesQuery(filters.q, line.dataset.description!));
         if (!line.hidden)
           records.push({
             location: line.dataset.location!,
@@ -67,11 +123,22 @@ export function bindNetworkFilters(
             description: line.dataset.description!,
           });
       }
-      row.hidden = !matchesSite(row.dataset, filters) || (facilities && !records.length);
-      if (!row.hidden) matches.set(slug, records);
+      row.hidden =
+        !matchesSite(row.dataset, filters) || ((requiresFacility(filters) || !placeMatch) && !records.length);
+      if (!row.hidden) {
+        matches.set(slug, records);
+        facilityCount += records.length;
+        const basin = row.dataset.basin!;
+        totals.set(basin, (totals.get(basin) ?? 0) + 1);
+      }
     }
+    for (const button of watersheds) {
+      const count = totals.get(button.dataset.watershed!) ?? 0;
+      button.hidden = !count;
+      button.querySelector("span")!.textContent = count === 1 ? "1 place →" : `${count} places →`;
+    }
+    const ids = new Set([...matches.values()].flatMap((lines) => lines.map((line) => line.location)));
     if (picker) {
-      const ids = new Set([...matches.values()].flatMap((lines) => lines.map((line) => line.location)));
       if (!facilities || !ids.has(filters.location)) delete filters.location;
       const available = options.filter((option) => ids.has(option.value));
       picker.replaceChildren(...available);
@@ -85,17 +152,53 @@ export function bindNetworkFilters(
         land.classList.toggle("is-matched", ids.has(land.dataset.land!));
       }
     }
+    for (const project of projects) {
+      project.hidden = !ids.has(project.dataset.project!);
+      if (project.dataset.project === picker?.value) project.setAttribute("aria-current", "true");
+      else project.removeAttribute("aria-current");
+    }
+    const counts = [
+      `${matches.size} ${matches.size === 1 ? "place" : "places"}`,
+      `${facilityCount} ${facilityCount === 1 ? "facility" : "facilities"}`,
+      `${totals.size} ${totals.size === 1 ? "watershed" : "watersheds"}`,
+    ];
     output.textContent = matches.size
-      ? `${matches.size} of ${rows.size} sites shown`
-      : "No matching sites. Clear filters to see all sites.";
+      ? counts.map((count) => count.replace(" ", "\u00a0")).join(" · ")
+      : "No matches. Reset the filters to see all places.";
     render(filters, matches);
     if (basinChanged) form.dispatchEvent(new Event("network-basin"));
     if (push) {
       const url = filterUrl(new URL(location.href), axes, filters);
-      if (url.href !== location.href) history.pushState(null, "", url);
+      if (url.href !== location.href) {
+        if (push === "replace") history.replaceState(null, "", url);
+        else history.pushState(null, "", url);
+      }
     }
   }
 
+  directory.addEventListener("submit", (event) => event.preventDefault());
+  search.addEventListener("input", () => {
+    const params = new URLSearchParams(current);
+    params.set("q", search.value);
+    apply(readFilters(params, axes), "replace");
+  });
+  for (const select of quick) {
+    select.addEventListener("change", () => {
+      const params = new URLSearchParams(current);
+      const key = select.dataset.quick!;
+      params.set(key, select.value);
+      apply(readFilters(params, axes), true);
+    });
+  }
+  for (const button of watersheds) {
+    button.addEventListener("click", () => {
+      const params = new URLSearchParams(current);
+      params.delete("view");
+      params.set("basin", button.dataset.watershed!);
+      apply(readFilters(params, axes), true);
+      results.focus({ preventScroll: true });
+    });
+  }
   for (const { key, group, inputs } of groups) {
     group.addEventListener("change", () => {
       const axis = axes.get(key)!;
@@ -115,6 +218,7 @@ export function bindNetworkFilters(
   const restore = () => apply(readFilters(new URLSearchParams(location.search), axes));
   window.addEventListener("popstate", restore);
   restore();
+  root.classList.add("nx-enhanced");
   for (const el of root.querySelectorAll<HTMLElement>("[data-sync]")) el.hidden = false;
   for (const button of root.querySelectorAll<HTMLButtonElement>("[data-copy-filters]")) {
     button.addEventListener("click", async () => {

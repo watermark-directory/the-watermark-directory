@@ -12,7 +12,10 @@ export function readFilters(params: URLSearchParams, axes: Map<string, FilterAxi
   for (const [key, axis] of axes) {
     const raw = params.get(key);
     if (raw === null) continue;
-    if (axis.multiple) {
+    if (key === "q") {
+      const query = raw.slice(0, 120).trim();
+      if (query) filters.q = query;
+    } else if (axis.multiple) {
       const selected = axis.values.filter((value) => raw.split(",").includes(value));
       // Explicitly clearing all checkboxes is different from the default (all selected).
       if (raw === "none") filters[key] = "none";
@@ -20,6 +23,11 @@ export function readFilters(params: URLSearchParams, axes: Map<string, FilterAxi
     } else if (axis.values.includes(raw) && raw !== axis.initial) filters[key] = raw;
   }
   return filters;
+}
+
+/** Place matches include its whole record. A project match narrows just that record. */
+export function matchesQuery(query: string | undefined, text: string): boolean {
+  return !query || text.toLowerCase().includes(query.toLowerCase());
 }
 
 export function filterUrl(current: URL, axes: Map<string, FilterAxis>, filters: NetworkFilters): URL {
@@ -40,8 +48,12 @@ export function matchesSite(data: Record<string, string | undefined>, filters: N
 export function matchesFacility(filters: NetworkFilters, kind: string, stage: string, status: string) {
   return (
     (!filters.facility || filters.facility === status) &&
-    (filters.view !== "facilities" ||
-      ((!filters.kind || filters.kind.split(",").includes(kind)) &&
-        (!filters.stage || filters.stage.split(",").includes(stage))))
+    (!filters.kind || filters.kind.split(",").includes(kind)) &&
+    (!filters.stage || filters.stage.split(",").includes(stage))
   );
+}
+
+/** Keep places with no disclosed projects until the reader requests facility evidence. */
+export function requiresFacility(filters: NetworkFilters): boolean {
+  return filters.view === "facilities" || Boolean(filters.kind || filters.stage);
 }

@@ -23,6 +23,9 @@ import { features } from "@watermark/core/features";
  * would have made this page unreachable in production while working perfectly in dev, in the
  * build, and in the link check. `redirects.test.ts` guards it.
  */
+import AtlasStories from "~/components/AtlasStories.astro";
+import AtlasFeature from "~/components/AtlasFeature.astro";
+import FacilitySymbol from "~/components/FacilitySymbol.astro";
 import Base from "~/layouts/Base.astro";
 import NetworkMap from "~/components/NetworkMap.astro";
 import { basinForSlug, DIVIDES } from "@watermark/core/placement";
@@ -99,13 +102,14 @@ const filterCss = facets
 // property per row and selected here. No JS, and the DOM order (the registry) stays the crawlable
 // one regardless of what the reader picked.
 const sortCss = NETWORK_SORTS.map(
-  (s) => `.nx:has(#nx-sort-${s.key}:checked) .nx-row{order:var(--o-${s.key})}`,
+  (s) => `.nx:has(#nx-sort-${s.key}:checked) :is(.nx-row,[data-project]){order:var(--o-${s.key})}`,
 ).join("\n");
 
 const orderStyle = (row: (typeof rows)[number]): string =>
   NETWORK_SORTS.map((s) => `--o-${s.key}:${row.order[s.key]}`).join(";");
 
-const title = "The network";
+const title = "Network explorer";
+const watersheds = facets.find((f) => f.key === "basin")!.options;
 const description =
   `Every place Watermark follows: ${counts.total} towns and sites, ${counts.open} ready to read today. ` +
   `Filter by state, river basin, how much we've gathered, and where each project stands.`;
@@ -117,21 +121,273 @@ const description =
       layout slot so it lands in the document body rather than after `</html>`. */}
   <style is:inline set:html={`${filterCss}\n${sortCss}`}></style>
   <div class="nx">
-    <!-- hero — the honest count, never a bare total -->
-    <section class="nx-hero">
-      <div class="nx-eyebrow">The Watermark network</div>
-      <h1 class="nx-h1">Every site on the record.</h1>
-      <p class="nx-lead">
-        We follow <b>{counts.total} places</b> in {counts.states} states, grouped by the river basin
-        they drain to. <b>{counts.open} are ready to read today.</b> We're still gathering records for
-        the other {counts.watch}, and each one has a page that says what we have and what's missing.
+    <section id="network-index" class="nx-index" aria-label="Network explorer">
+      <div class="nx-hero">
+        <h1 class="nx-h1">Network explorer</h1>
+        <div class="nx-tabs" role="radiogroup" aria-label="Explore by" data-filter="view" hidden data-sync>
+          {["Sites", "Facilities", "Watersheds"].map(view => (
+            <Fragment>
+              <input type="radio" class="nx-radio" id={inputId("view",view)} name="nx-view" value={view.toLowerCase()} checked={view==="Sites"} />
+              <label for={inputId("view",view)}>{view === "Sites" ? "Places" : view}</label>
+            </Fragment>
+          ))}
+        </div>
+      </div>
+      <noscript>Browse all {counts.total} places below. {counts.open} full investigations are open to read.</noscript>
+      <form class="nx-controls">
+        <div class="nx-quick" hidden data-sync>
+          <input aria-label="Find a place or facility" type="search" placeholder="Place, county or facility…" maxlength="120" name="q" />
+          {[
+            { key: "kind", label: "All facility types", options: Object.entries(SYMBOLS).map(([value,s])=>({value,label:s.label})) },
+            { key: "stage", label: "All stages", options: Object.entries(STAGES).map(([value,label])=>({value,label})) },
+            { key: "basin", label: "All watersheds", options: watersheds },
+          ].map(({key,label,options})=>(
+            <select data-quick={key} aria-label={label}>
+              <option value="">{label}</option>
+              {options.map(o=><option value={o.value}>{o.label}</option>)}
+              {key !== "basin" && <option value="_custom" disabled>Custom selection</option>}
+            </select>
+          ))}
+          <button type="reset" class="nx-reset">Reset</button>
+        </div>
+        <details class="nx-advanced">
+          <summary>More filters and sorting</summary>
+          <div class="nx-layers">
+            {[
+              {key:"kind",label:"Facility type",options:Object.entries(SYMBOLS).map(([value,s])=>[value,s.label])},
+              {key:"stage",label:"Lifecycle",options:Object.entries(STAGES)}
+            ].map(axis=>(
+              <fieldset class="nx-facet" data-filter={axis.key}>
+                <legend class="nx-facet-legend">{axis.label}</legend>
+                <div class="nx-facet-opts">
+                  {axis.options.map(([value,label])=>(
+                    <label class="nx-chip"><input type="checkbox" value={value} checked />{label}</label>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+          <div class="nx-facets">
+            {
+              facets.map((f) => (
+                <fieldset class="nx-facet" data-filter={f.key}>
+                  <legend class="nx-facet-legend">
+                    {f.label}
+                    <span class="nx-facet-note">{f.note}</span>
+                  </legend>
+                  <div class="nx-facet-opts">
+                    <input
+                      type="radio"
+                      name={`nx-f-${f.key}`}
+                      value="" id={inputId(f.key, "all")}
+                      class="nx-radio"
+                      checked
+                    />
+                    <label class="nx-chip nx-chip--all" for={inputId(f.key, "all")}>
+                      All <span class="nx-chip-n">{counts.total}</span>
+                    </label>
+                    {f.options.map((o) => (
+                      <>
+                        <input
+                          type="radio"
+                          name={`nx-f-${f.key}`}
+                          value={o.value} data-option-label={o.label} id={inputId(f.key, o.value)}
+                          class="nx-radio"
+                        />
+                        <label class="nx-chip" for={inputId(f.key, o.value)}>
+                          {o.dot && <span class="nx-dot" style={`background:${o.dot}`} />}
+                          {o.label} <span class="nx-chip-n">{o.count}</span>
+                        </label>
+                      </>
+                    ))}
+                  </div>
+                </fieldset>
+              ))
+            }
+          </div>
+          <div class="nx-sortbar">
+            <fieldset class="nx-facet nx-facet--sort" data-filter="sort">
+              <legend class="nx-facet-legend">Sort</legend>
+              <div class="nx-facet-opts">
+                {
+                  NETWORK_SORTS.map((s, i) => (
+                    <>
+                      <input
+                        type="radio"
+                        name="nx-sort"
+                        value={s.key} id={`nx-sort-${s.key}`}
+                        class="nx-radio"
+                        checked={i === 0}
+                      />
+                      <label class="nx-chip" for={`nx-sort-${s.key}`}>
+                        {s.label}
+                      </label>
+                    </>
+                  ))
+                }
+              </div>
+            </fieldset>
+            {/* Native form reset — restores every default-checked radio at once, no script. */}
+            <button type="reset" class="nx-reset">Clear filters</button>
+          </div>
+          <p class="nx-controls-note">
+            The same facility must match the selected type and status in every view.
+            <b>Clear filters</b> restores all sites.
+          </p>
+        </details>
+        <div class="nx-shared" hidden data-sync>
+          <output aria-live="polite"></output>
+          <a class="nx-jump" href="#network-results">Jump to results ↓</a>
+          <button class="nx-reset" type="button" data-copy-filters>Copy link</button>
+          <div class="nx-tabs" role="radiogroup" aria-label="Results layout" data-filter="layout">
+            {["Map + list", "Table"].map((label,i)=>(
+              <Fragment>
+                <input class="nx-radio" type="radio" id={`nx-layout-${i}`} name="nx-layout" value={i ? "table" : "map"} checked={!i} />
+                <label for={`nx-layout-${i}`}>{label}</label>
+              </Fragment>
+            ))}
+          </div>
+        </div>
+      </form>
+      <div class="nx-workspace">
+        <section id="network-map" class="nx-map" aria-label="The network, mapped">
+          <NetworkMap model={mapModel} facilities={facilities} idPrefix="nxmap" label="Every Watermark site, mapped" />
+        </section>
+        <div id="network-results" tabindex="-1">
+          <div class="nx-facility-list" hidden>
+            {rows.map(r => facilities.get(r.slug)?.flatMap(({kind,stage,rows: projects}) =>
+              projects.map(project => (
+                <a href={withBase(r.href)} data-project={`${r.slug}:${project.key}`} style={orderStyle(r)}>
+                  <svg viewBox="-9 -9 18 18" aria-hidden="true"><FacilitySymbol kind={kind} stage={stage} /></svg>
+                  <span>
+                    <b>{project.name}</b>
+                    <small>{r.place} · {SYMBOLS[kind].label}</small>
+                    <small>{FACILITY_STATUS_META[project.status].label}</small>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              ))
+            ))}
+          </div>
+          <div class="nx-watersheds" hidden>
+            {watersheds.map(({value,label})=>(
+              <button type="button" data-watershed={value}>{label}<span></span></button>
+            ))}
+          </div>
+          <div class="nx-table">
+            <div class="nx-head" aria-hidden="true">
+              <span>Code</span>
+              <span>Place</span>
+              <span>Basin</span>
+              <span>Build phase</span>
+              <span>Record</span>
+              <span>Facility</span>
+              <span class="is-right">Docs</span>
+              <span class="is-right">Records</span>
+              <span class="is-right">Access</span>
+            </div>
+            <div class="nx-rows">
+              {
+                rows.map((r) => (
+                  <a
+                    class:list={["nx-row", { "is-open": r.open }]}
+                    id={r.slug}
+                    href={withBase(r.href)}
+                    style={orderStyle(r)}
+                    data-divide={divideOf(r.basinSlug)}
+                    data-place={[r.place, r.county, r.stateName, r.basinLabel, r.basin, r.badge].join(" ")}
+                    {...rowData(r)}
+                  >
+                    <span class="nx-td-code">{r.badge}</span>
+                    <span class="nx-td-place">
+                      <span class="nx-td-placename">{r.place}</span>
+                      <span class="nx-td-sub">{r.county ?? r.stateName}</span>
+                    </span>
+                    <span class="nx-td-basin">
+                      <span class="nx-td-basinname">{r.basinLabel}</span>
+                      <span class="nx-td-sub">{r.basin}</span>
+                    </span>
+                    <span class="nx-td-pill">
+                      <span
+                        class="nx-pill"
+                        style={`color:${PHASE_PILL[r.status].color};background:${PHASE_PILL[r.status].bg}`}
+                      >
+                        <span class="nx-dot" style={`background:${PHASE_PILL[r.status].dot}`} />
+                        {PHASE_PILL[r.status].label}
+                      </span>
+                    </span>
+                    <span class="nx-td-pill">
+                      {r.tier ? (
+                        <span
+                          class="nx-pill"
+                          style={`color:${TIER_PILL[r.tier].color};background:${TIER_PILL[r.tier].bg}`}
+                        >
+                          <span class="nx-dot" style={`background:${TIER_PILL[r.tier].dot}`} />
+                          {TIER_PILL[r.tier].label}
+                        </span>
+                      ) : (
+                        <span class="nx-none" title="No committed bundle — nothing measured here yet">—</span>
+                      )}
+                    </span>
+                    <span class="nx-td-pill nx-projects">
+                      {facilities.get(r.slug)?.length ? facilities.get(r.slug)?.flatMap(({kind,stage,rows})=>rows.map(row=>(
+                        <span class="nx-facility" data-location={`${r.slug}:${row.key}`} data-kind={kind} data-stage={stage} data-status={row.status}
+                          data-description={facilityDescription(row)} title={row.name}>
+                          <b style={`color:${SYMBOLS[kind].color}`}>{SYMBOLS[kind].label}</b>
+                          <span>{row.name}</span>
+                          <span>{FACILITY_STATUS_META[row.status].label}</span>
+                        </span>
+                      ))) : r.facility ? (
+                        <span
+                          class="nx-pill"
+                          style={`color:${FACILITY_STATUS_META[r.facility].color};background:${FACILITY_STATUS_META[r.facility].bg}`}
+                        >
+                          <span class="nx-dot" style={`background:${FACILITY_STATUS_META[r.facility].dot}`} />
+                          {FACILITY_STATUS_META[r.facility].label}
+                        </span>
+                      ) : (
+                        <span
+                          class="nx-none"
+                          title={
+                            r.facilityFacet === "undisclosed"
+                              ? "Exported — no facility on the record"
+                              : "No committed bundle — nothing measured here yet"
+                          }
+                        >
+                          {r.facilityFacet === "undisclosed" ? "None disclosed" : "—"}
+                        </span>
+                      )}
+                    </span>
+                    {/* A dash and a zero are different claims: "—" is unmeasured, 0 is an export that
+                        ran and found none. Never collapse one into the other. */}
+                    <span class="nx-td-n">{r.documents === null ? "—" : num(r.documents)}</span>
+                    <span class="nx-td-n">{r.records === null ? "—" : num(r.records)}</span>
+                    <span class="nx-td-access">{r.open ? "Open →" : "Preview →"}</span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="nx-report"><AtlasFeature compact /></div>
+      <div class="nx-river"><AtlasStories river /></div>
+      <p class="nx-foot">
+        <b>Three clocks, and they move independently.</b> <b>Build phase</b> is our progress
+        assembling the website. <b>Record</b> is how much of the record that site's own export has
+        assembled — a standing property recomputed at every export, so it rises when a source lands
+        and falls when one dries up. <b>Facility</b> is the plant in the ground. A queued site can
+        document a live facility, and a built site can document one still under investigation. A
+        dash means no committed bundle has measured that figure yet — it is not a zero, and it is
+        not a finding.
+      </p>
+      <p class="nx-foot nx-foot--links">
+        Reading the network by thesis instead? The <a href={withBase("/research/hypotheses")}>hypothesis
+        scorecard</a> groups these same sites by which boom-origin thesis they bear on. {features.submissions && (<>Know something
+        about a site we're still tracking? <a href={withBase("/submit")}>Submit a lead</a>.</>)}
       </p>
     </section>
-
-    <section id="network-map" class="nx-map" aria-label="The network, mapped">
-      <NetworkMap model={mapModel} facilities={facilities} idPrefix="nxmap" label="Every Watermark site, mapped" />
-    </section>
-
     <!-- what's open — the reader's actual question, answered before the table -->
     <section class="nx-open" aria-label="Sites open to read">
       <div class="nx-sechead">
@@ -218,223 +474,6 @@ const description =
       )
     }
 
-    <!-- the index proper -->
-    <section id="network-index" class="nx-index" aria-label="Every registered site">
-      <div class="nx-sechead">
-        <span class="nx-kicker">The index</span>
-        <span class="nx-sechead-sub">— all {counts.total}, filterable and sortable.</span>
-      </div>
-
-      <form class="nx-controls">
-        <div class="nx-shared" hidden data-sync>
-          <fieldset class="nx-facet" data-filter="view">
-            <legend class="nx-facet-legend">Map and index</legend>
-            <div class="nx-facet-opts">
-              {["Sites","Facilities"].map(view => (
-                <Fragment>
-                  <input type="radio" class="nx-radio" id={inputId("view",view)} name="nx-view" value={view.toLowerCase()} checked={view==="Sites"} />
-                  <label class="nx-chip" for={inputId("view",view)}>{view}</label>
-                </Fragment>
-              ))}
-            </div>
-          </fieldset>
-          <output aria-live="polite"></output>
-          <a class="nx-reset" href="#network-map">View map</a>
-          <button class="nx-reset" type="button" data-copy-filters>Copy link</button>
-        </div>
-        <div class="nx-layers">
-          {[
-            {key:"kind",label:"Facility type",options:Object.entries(SYMBOLS).map(([value,s])=>[value,s.label])},
-            {key:"stage",label:"Lifecycle",options:Object.entries(STAGES)}
-          ].map(axis=>(
-            <fieldset class="nx-facet" data-filter={axis.key}>
-              <legend class="nx-facet-legend">{axis.label}</legend>
-              <div class="nx-facet-opts">
-                {axis.options.map(([value,label])=>(
-                  <label class="nx-chip"><input type="checkbox" value={value} checked />{label}</label>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-        </div>
-        <div class="nx-facets">
-          {
-            facets.map((f) => (
-              <fieldset class="nx-facet" data-filter={f.key}>
-                <legend class="nx-facet-legend">
-                  {f.label}
-                  <span class="nx-facet-note">{f.note}</span>
-                </legend>
-                <div class="nx-facet-opts">
-                  <input
-                    type="radio"
-                    name={`nx-f-${f.key}`}
-                    value="" id={inputId(f.key, "all")}
-                    class="nx-radio"
-                    checked
-                  />
-                  <label class="nx-chip nx-chip--all" for={inputId(f.key, "all")}>
-                    All <span class="nx-chip-n">{counts.total}</span>
-                  </label>
-                  {f.options.map((o) => (
-                    <>
-                      <input
-                        type="radio"
-                        name={`nx-f-${f.key}`}
-                        value={o.value} data-option-label={o.label} id={inputId(f.key, o.value)}
-                        class="nx-radio"
-                      />
-                      <label class="nx-chip" for={inputId(f.key, o.value)}>
-                        {o.dot && <span class="nx-dot" style={`background:${o.dot}`} />}
-                        {o.label} <span class="nx-chip-n">{o.count}</span>
-                      </label>
-                    </>
-                  ))}
-                </div>
-              </fieldset>
-            ))
-          }
-        </div>
-        <div class="nx-sortbar">
-          <fieldset class="nx-facet nx-facet--sort" data-filter="sort">
-            <legend class="nx-facet-legend">Sort</legend>
-            <div class="nx-facet-opts">
-              {
-                NETWORK_SORTS.map((s, i) => (
-                  <>
-                    <input
-                      type="radio"
-                      name="nx-sort"
-                      value={s.key} id={`nx-sort-${s.key}`}
-                      class="nx-radio"
-                      checked={i === 0}
-                    />
-                    <label class="nx-chip" for={`nx-sort-${s.key}`}>
-                      {s.label}
-                    </label>
-                  </>
-                ))
-              }
-            </div>
-          </fieldset>
-          {/* Native form reset — restores every default-checked radio at once, no script. */}
-          <button type="reset" class="nx-reset">Clear filters</button>
-        </div>
-        <p class="nx-controls-note">
-          A site must match every filter. In Facilities view, the same facility must match the selected type and status.
-          <b>Clear filters</b> restores all sites.
-        </p>
-      </form>
-
-      <div class="nx-table">
-        <div class="nx-head" aria-hidden="true">
-          <span>Code</span>
-          <span>Place</span>
-          <span>Basin</span>
-          <span>Build phase</span>
-          <span>Record</span>
-          <span>Facility</span>
-          <span class="is-right">Docs</span>
-          <span class="is-right">Records</span>
-          <span class="is-right">Access</span>
-        </div>
-        <div class="nx-rows">
-          {
-            rows.map((r) => (
-              <a
-                class:list={["nx-row", { "is-open": r.open }]}
-                id={r.slug}
-                href={withBase(r.href)}
-                style={orderStyle(r)}
-                data-divide={divideOf(r.basinSlug)}
-                {...rowData(r)}
-              >
-                <span class="nx-td-code">{r.badge}</span>
-                <span class="nx-td-place">
-                  <span class="nx-td-placename">{r.place}</span>
-                  <span class="nx-td-sub">{r.county ?? r.stateName}</span>
-                </span>
-                <span class="nx-td-basin">
-                  <span class="nx-td-basinname">{r.basinLabel}</span>
-                  <span class="nx-td-sub">{r.basin}</span>
-                </span>
-                <span class="nx-td-pill">
-                  <span
-                    class="nx-pill"
-                    style={`color:${PHASE_PILL[r.status].color};background:${PHASE_PILL[r.status].bg}`}
-                  >
-                    <span class="nx-dot" style={`background:${PHASE_PILL[r.status].dot}`} />
-                    {PHASE_PILL[r.status].label}
-                  </span>
-                </span>
-                <span class="nx-td-pill">
-                  {r.tier ? (
-                    <span
-                      class="nx-pill"
-                      style={`color:${TIER_PILL[r.tier].color};background:${TIER_PILL[r.tier].bg}`}
-                    >
-                      <span class="nx-dot" style={`background:${TIER_PILL[r.tier].dot}`} />
-                      {TIER_PILL[r.tier].label}
-                    </span>
-                  ) : (
-                    <span class="nx-none" title="No committed bundle — nothing measured here yet">—</span>
-                  )}
-                </span>
-                <span class="nx-td-pill">
-                  {facilities.get(r.slug)?.length ? facilities.get(r.slug)?.flatMap(({kind,stage,rows})=>rows.map(row=>(
-                    <span class="nx-facility" data-location={`${r.slug}:${row.key}`} data-kind={kind} data-stage={stage} data-status={row.status}
-                      data-description={facilityDescription(row)} title={row.name}>
-                      <b style={`color:${SYMBOLS[kind].color}`}>{SYMBOLS[kind].label}</b>
-                      {facilities.get(r.slug)?.some(g=>g.rows.length > 1) && <span>{row.name}</span>}
-                      <span>{FACILITY_STATUS_META[row.status].label}</span>
-                    </span>
-                  ))) : r.facility ? (
-                    <span
-                      class="nx-pill"
-                      style={`color:${FACILITY_STATUS_META[r.facility].color};background:${FACILITY_STATUS_META[r.facility].bg}`}
-                    >
-                      <span class="nx-dot" style={`background:${FACILITY_STATUS_META[r.facility].dot}`} />
-                      {FACILITY_STATUS_META[r.facility].label}
-                    </span>
-                  ) : (
-                    <span
-                      class="nx-none"
-                      title={
-                        r.facilityFacet === "undisclosed"
-                          ? "Exported — no facility on the record"
-                          : "No committed bundle — nothing measured here yet"
-                      }
-                    >
-                      {r.facilityFacet === "undisclosed" ? "None disclosed" : "—"}
-                    </span>
-                  )}
-                </span>
-                {/* A dash and a zero are different claims: "—" is unmeasured, 0 is an export that
-                    ran and found none. Never collapse one into the other. */}
-                <span class="nx-td-n">{r.documents === null ? "—" : num(r.documents)}</span>
-                <span class="nx-td-n">{r.records === null ? "—" : num(r.records)}</span>
-                <span class="nx-td-access">{r.open ? "Open →" : "Watch ›"}</span>
-              </a>
-            ))
-          }
-        </div>
-      </div>
-
-      <p class="nx-foot">
-        <b>Three clocks, and they move independently.</b> <b>Build phase</b> is our progress
-        assembling the website. <b>Record</b> is how much of the record that site's own export has
-        assembled — a standing property recomputed at every export, so it rises when a source lands
-        and falls when one dries up. <b>Facility</b> is the plant in the ground. A queued site can
-        document a live facility, and a built site can document one still under investigation. A
-        dash means no committed bundle has measured that figure yet — it is not a zero, and it is
-        not a finding.
-      </p>
-      <p class="nx-foot nx-foot--links">
-        Reading the network by thesis instead? The <a href={withBase("/research/hypotheses")}>hypothesis
-        scorecard</a> groups these same sites by which boom-origin thesis they bear on. {features.submissions && (<>Know something
-        about a site we're still tracking? <a href={withBase("/submit")}>Submit a lead</a>.</>)}
-      </p>
-    </section>
   </div>
 </Base>
 
@@ -458,7 +497,7 @@ const description =
 
   /* hero */
   .nx-hero {
-    padding: 0.5rem 0 1.5rem;
+    display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-bottom: 1.5rem;
   }
   .nx-h1 {
     font-size: clamp(1.9rem, 4vw, 2.9rem);
@@ -467,17 +506,6 @@ const description =
     font-weight: 700;
     margin: 0.5rem 0 0;
   }
-  .nx-lead {
-    font-size: var(--fs-body-rel);
-    line-height: 1.6;
-    color: var(--bosc-muted);
-    max-width: 46rem;
-    margin: 0.9rem 0 0;
-  }
-  .nx-lead b {
-    color: var(--bosc-ink);
-  }
-
   /* section heads */
   .nx-sechead {
     display: flex;
@@ -628,23 +656,92 @@ const description =
     border-bottom: 1px solid var(--bosc-rule);
   }
 
+  .nx-river, .nx:has(#nx-basin-maumee:checked) .nx-report { display: none; }
+  .nx:has(#nx-basin-maumee:checked) .nx-river { display: block; }
+
   /* controls */
-  .nx-map, .nx-index { scroll-margin-top: 4rem; }
-  .nx-index {
-    padding: 1.9rem 0 0;
+  .nx-tabs:not([hidden]) { display: flex; flex-wrap: wrap; gap: 1px; }
+  .nx-tabs label { padding: .65rem .9rem; font-size: .9rem; cursor: pointer; border: 1px solid var(--bosc-rule); }
+  .nx-tabs input:checked + label { color: var(--bosc-bg); background: var(--bosc-ink); }
+  .nx-tabs input:focus-visible + label { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
+  .nx-quick:not([hidden]) { display: grid; grid-template-columns: 1.85fr 1.4fr 1fr 1.25fr auto; gap: .6rem; }
+  .nx-quick :is(input, select) { border: 1px solid var(--bosc-rule); color: var(--bosc-ink); font: inherit; background: var(--bone-raised); min-width: 0; padding: .65rem; border-radius: 0; }
+  .nx-advanced summary { font-weight: 600; font-size: .9rem; cursor: pointer; padding: .8rem 0; }
+  .nx-advanced[open] { padding-bottom: 1rem; }
+  .nx-watersheds button { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: .6rem; border: none; border-bottom: 1px solid var(--bosc-rule); background: transparent; color: var(--bosc-ink); padding: 1rem; font: 600 1rem var(--bosc-sans); cursor: pointer; text-align: left; }
+  .nx-watersheds button:hover, .nx-split .nx-row:hover { background: var(--bone-raised); }
+  .nx-watersheds button[hidden] { display: none; }
+  .nx-watersheds span { flex-shrink: 0; font: .75rem var(--bosc-mono); }
+  .nx-split .nx-workspace { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); border-top: 1px solid var(--bosc-ink); }
+  .nx-split .nx-map { grid-column: 2; grid-row: 1; }
+  #network-results { min-width: 0; scroll-margin-top: 5rem; }
+  .nx-split #network-results { overflow: auto; max-height: 46rem; }
+  .nx-split .nx-table { border: none; }
+  .nx-facility-list:not([hidden]) { display: flex; flex-direction: column; }
+  .nx-facility-list a:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr auto;
+    align-items: baseline;
+    gap: .7rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--bosc-rule);
+    text-decoration: none;
+    color: var(--bosc-ink);
+    overflow-wrap: anywhere;
   }
-  .nx-shared:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .nx-facility-list svg { align-self: start; }
+  .nx-facility-list small { display: block; margin-top: .25rem; color: var(--bosc-muted); }
+  .nx-facility-list a:hover, .nx-facility-list a[aria-current] { background: var(--bone-raised); box-shadow: inset 3px 0 var(--bosc-forest); }
+  .nx-jump { display: none; }
+  .nx-split .nx-row { min-width: 0; grid-template-columns: minmax(0,1fr) auto; gap: .5rem; padding: 1rem; }
+  .nx-split :is(.nx-head, .nx-td-code, .nx-td-n, .nx-td-pill:not(.nx-projects)) { display: none; }
+  .nx-split .nx-td-access { grid-column: 2; grid-row: 1; }
+  .nx-split :is(.nx-projects, .nx-td-basin) { grid-column: 1 / -1; }
+  .nx-split .nx-td-basin .nx-td-sub { display: none; }
+  .nx-split .nx-facility:not([hidden]) { display: flex; gap: .35rem .7rem; flex-wrap: wrap; }
+  .nx-split .nx-facility b { color: var(--bosc-forest); }
+  .nx-split .nx-td-placename { font-size: 1.05rem; }
+  .nx-split .nx-map :global(.nmap) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "canvas" "key" "location" "filters" "off" "cap";
+    grid-template-rows: auto;
+  }
+  .nx-split .nx-map :global(.nmap-geography) { border: none; padding: .8rem; }
+  .nx-split .nx-map :global(.nmap-geography [data-axis]),
+  .nx-split .nx-map :global(.nmap-types),
+  .nx-split .nx-map :global(.nmap-applied),
+  .nx-split .nx-map :global(.nmap-filter-head) { display: none; }
+  .nx-map[hidden], .nx-table[hidden] { display: none; }
+  @media (max-width: 820px) {
+    .nx-split .nx-jump { display: block; font-size: .85rem; }
+    .nx-controls .nx-shared:not([hidden]) { gap: .6rem; }
+    .nx-split #network-results { max-height: none; }
+    .nx-quick:not([hidden]) { grid-template-columns: 1fr 1fr; }
+    .nx-quick input { grid-column: 1/-1; }
+    .nx-split .nx-workspace { grid-template-columns: minmax(0,1fr); }
+    .nx-split .nx-map { grid-column: 1; }
+    .nx-split .nx-row { padding: .85rem .5rem; }
+    .nx-tabs label { font-size: .8rem; padding: .7rem .55rem; }
+  }
+  @media (max-width: 480px) {
+    .nx-quick:not([hidden]) { grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; }
+    .nx-quick select { grid-column: 1 / -1; }
+    .nx-quick input { grid-column: 1; }
+    .nx-quick .nx-reset { grid-column: 2; grid-row: 1; }
+    .nx-quick :is(input, select) { padding: .55rem; }
+  }
+  .nx-map, .nx-index { scroll-margin-top: 4rem; }
+
+  .nx-shared:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; background: var(--bone-raised); padding: .6rem; }
   .nx-shared output { margin-right: auto; font: 600 var(--fs-caption-rel) var(--bosc-mono); }
   .nx-layers, .nx-row[hidden] { display: none; }
-  .nx-facilities .nx-layers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .nx-enhanced .nx-layers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; margin-bottom: 1rem; }
   .nx-layers input { accent-color: var(--bosc-forest); }
   .nx-facility:not([hidden]) { display: grid; overflow-wrap: anywhere; font-size: var(--fs-caption-rel); line-height: 1.35; }
   .nx-facility + .nx-facility { margin-top: .4rem; }
   .nx-controls {
     border-top: 1px solid var(--bosc-rule);
-    border-bottom: 1px solid var(--bosc-rule);
-    padding: 1rem 0;
-    margin-bottom: 1.2rem;
+    padding: 1rem 0 0;
   }
   .nx-facets {
     display: grid;

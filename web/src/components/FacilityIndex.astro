@@ -1,0 +1,46 @@
+---
+import { withBase } from "@watermark/core/site";
+import type { FacilityKind } from "@watermark/core/feeds";
+import type { mapFacilities } from "~/lib/networkMap";
+import { SYMBOLS } from "~/lib/mapFacilities";
+import FacilitySymbol from "./FacilitySymbol.astro";
+
+interface Props {
+  facilities: ReadonlyMap<string, ReturnType<typeof mapFacilities>>;
+}
+const { facilities } = Astro.props;
+const counts = new Map<FacilityKind, number>();
+for (const groups of facilities.values()) {
+  for (const { kind, rows } of groups ?? []) {
+    counts.set(kind, (counts.get(kind) ?? 0) + rows.length);
+  }
+}
+const kinds = [...counts].sort(([, a], [, b]) => b - a);
+const total = kinds.reduce((sum, [, n]) => sum + n, 0);
+const max = kinds[0]?.[1] ?? 1;
+---
+<section aria-label="Facility index">
+  <div class="heading">
+    <h2>Facility index</h2>
+    <a href={withBase("/network/?view=facilities")}>All {total} →</a>
+  </div>
+  {kinds.map(([kind, n]) => (
+    <a class="kind" href={withBase(`/network/?view=facilities&kind=${kind}`)}>
+      <svg viewBox="-9 -9 18 18" aria-hidden="true"><FacilitySymbol kind={kind} stage="operating" /></svg>
+      {SYMBOLS[kind].label}
+      <span class="track"><span style={`width:${100 * n / max}%`}></span></span>
+      <b>{n}</b>
+    </a>
+  ))}
+  <p>Counts include proposed and former facilities. Choose a type to see each facility’s status.</p>
+</section>
+<style>
+  .heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 1rem; }
+  h2, .heading a { font: 600 .75rem var(--bosc-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--bosc-forest); margin: 0; }
+  .kind { display: grid; grid-template-columns: 1.1rem 1fr 22% 2.5ch; gap: .8rem; align-items: center; padding: 1.24rem 0; border-top: 1px solid var(--bosc-rule); color: var(--bosc-ink); font-weight: 600; text-decoration: none; }
+  .kind:hover { text-decoration: underline; color: var(--bosc-forest); }
+  .track { background: var(--bosc-rule); }
+  .track span { display: block; height: .45rem; background: var(--bosc-forest); }
+  b { font: 500 1rem var(--bosc-mono); text-align: right; }
+  p { color: var(--bosc-muted); font-size: .86rem; margin: 0; padding-top: .9rem; border-top: 1px solid var(--bosc-rule); }
+</style>
