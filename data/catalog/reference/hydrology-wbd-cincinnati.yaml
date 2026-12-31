@@ -1,0 +1,31 @@
+id: hydrology-wbd-cincinnati
+title: Cincinnati city point in the Mill Creek watershed (HU10 and HU12)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: wbd --point=-84.5058,39.1402 --levels 12,10 --write --out data/reference/cincinnati/hydrology/wbd
+  connector_ref: watermark.hydrology.connectors.wbd
+  source: USGS National Map Watershed Boundary Dataset, layers 5 and 6
+  external_url: https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:cincinnati
+storage:
+- relpath: reference/cincinnati/hydrology/wbd/0509020301-mill-creek.geojson
+  media_type: application/geo+json
+  lfs: false
+- relpath: reference/cincinnati/hydrology/wbd/050902030105-west-fork-mill-creek-mill-creek.geojson
+  media_type: application/geo+json
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.hydrology.connectors.wbd.HucBoundary
+tags:
+- wbd
+- watershed-boundary
+- cincinnati
+notes: >-
+  The query uses the Census place point for Cincinnati (#2597). These polygons describe
+  the drainage around that point. CIN2 parcel boundaries and sewer routing remain open.

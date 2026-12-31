@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-30T23:25:48.104030+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **409** catalogued datasets — **342** reviewed.
-- **401** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **285** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **411** catalogued datasets — **342** reviewed.
+- **403** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **287** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -85,6 +85,7 @@ Snapshot reconciled: **2026-12-30T23:25:48.104030+00:00**. Regenerate with `wate
 | reference | allen-boe | 4 | 4 | 0 | 0 |
 | reference | allen-gis | 1 | 1 | 0 | 0 |
 | reference | bowling-green | 1 | 1 | 0 | 0 |
+| reference | cincinnati | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
 | reference | datacenter-industry | 1 | 1 | 0 | 0 |
 | reference | echo | 18 | 18 | 0 | 0 |
@@ -115,7 +116,7 @@ Snapshot reconciled: **2026-12-30T23:25:48.104030+00:00**. Regenerate with `wate
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
 | reference | springfield-gis | 1 | 1 | 0 | 0 |
-| reference | subdivisions | 24 | 24 | 0 | 0 |
+| reference | subdivisions | 25 | 25 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -136,7 +137,7 @@ Snapshot reconciled: **2026-12-30T23:25:48.104030+00:00**. Regenerate with `wate
 | bryan | 81 | 54 | 27 |
 | canton | 80 | 54 | 26 |
 | chillicothe | 80 | 49 | 31 |
-| cincinnati | 76 | 44 | 32 |
+| cincinnati | 78 | 51 | 27 |
 | cleveland | 80 | 53 | 27 |
 | columbus | 79 | 53 | 26 |
 | coshocton | 81 | 55 | 26 |

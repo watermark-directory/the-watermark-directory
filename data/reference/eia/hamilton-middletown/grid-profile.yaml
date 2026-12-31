@@ -9,10 +9,10 @@ serving_utility:
       [verified]'
     confidence: high
   holding_company:
-    value: Duke Energy Ohio Inc
+    value: Duke Energy Corporation
     source: reference
-    citation: Duke Energy Ohio Inc parent/holding company — identified from the EIA-861
-      record
+    citation: Duke Energy Corporation 2025 Form 10-K, Exhibit 21, lists Duke Energy
+      Ohio, Inc. as a subsidiary (SEC accession 0001326160-26-000014)
     confidence: high
   balancing_authority:
     value: PJM Interconnection

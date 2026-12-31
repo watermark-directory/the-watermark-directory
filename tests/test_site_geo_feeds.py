@@ -35,6 +35,16 @@ def test_export_watershed_geo_is_coarse_to_fine() -> None:
     assert fc.meta["levels"] == [10, 12]
 
 
+def test_cincinnati_watershed_frames_the_city_point() -> None:
+    fc = gismap.export_watershed_geo(Settings(data_dir=REPO_ROOT / "data", site="cincinnati"))
+    assert fc is not None
+    assert "campus" not in fc.meta["subject"].lower()
+    assert [(f.properties.model_extra or {})["huc"] for f in fc.features] == [
+        "0509020301",
+        "050902030105",
+    ]
+
+
 def test_lebanon_watershed_uses_the_city_point() -> None:
     fc = gismap.export_watershed_geo(Settings(site="lebanon", data_dir=REPO_ROOT / "data"))
     assert fc is not None

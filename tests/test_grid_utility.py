@@ -141,16 +141,26 @@ def test_ba_unlisted_utility_is_unconfirmed_not_pjm() -> None:
 
 
 def test_ba_off_map_pinned_site_uses_pin() -> None:
-    """B2/#1639: an off-map but ba_code-pinned site (Hamilton/Duke) resolves its pinned BA."""
+    """B2/#1639: a site with a pinned BA uses that pin even for an unregistered utility."""
     from watermark.grid._registry import utility_identity
     from watermark.grid.utility import _balancing_authority
     from watermark.sites import get_profile
 
-    prof = get_profile("hamilton-middletown")
-    ba = _balancing_authority(
-        prof, utility_identity(prof.eia861_utility_number, "Duke Energy Ohio")
-    )
+    prof = get_profile("hamilton-middletown").model_copy(update={"eia861_utility_number": 999_999})
+    ba = _balancing_authority(prof, utility_identity(prof.eia861_utility_number))
     assert ba.confirmed is True and ba.ba_code == "PJM"
+
+
+def test_cincinnati_grid_distinguishes_utility_from_parent() -> None:
+    from watermark.grid._registry import utility_identity
+    from watermark.grid.utility import _balancing_authority
+    from watermark.sites import get_profile
+
+    prof = get_profile("cincinnati")
+    identity = utility_identity(prof.eia861_utility_number)
+    assert identity.operating_company == "Duke Energy Ohio, Inc."
+    assert identity.holding_company == "Duke Energy Corporation"
+    assert _balancing_authority(prof, identity).ba_code == "PJM"
 
 
 def test_committed_grid_profile_loads() -> None:
