@@ -1,0 +1,97 @@
+---
+import type { TocEntry } from "@watermark/core/nav";
+import { withBase } from "@watermark/core/site";
+import { wikiDirectory } from "~/lib/wikiDirectory";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  trailLeaf?: string;
+  toc?: TocEntry[];
+}
+const { toc = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const parent = wikiDirectory.find(({ href }) => {
+  const url = withBase(href);
+  return path.startsWith(url) && path !== url;
+});
+---
+<Base {...Astro.props} section="wiki">
+  <div class="wiki-page" id="wiki-top">
+    <nav aria-label="Wiki navigation" class="wiki-nav">
+      <a href={withBase(parent?.href ?? "/wiki/")}>← {parent?.title ?? "Wiki"}</a>
+      <details>
+        <summary>Browse Wiki</summary>
+        <div>
+          {wikiDirectory.map(({href,title}) =>
+            <a href={withBase(href)} aria-current={path === withBase(href) ? "page" : undefined}>{title}</a>
+          )}
+        </div>
+      </details>
+    </nav>
+    {toc.length > 0 && <details class="wiki-outline">
+      <summary>On this page</summary>
+      {toc.map(t => <a href={`#${t.anchor}`}>{t.label}</a>)}
+    </details>}
+    <slot />
+    <a class="wiki-return" href="#wiki-top">Back to top ↑</a>
+  </div>
+</Base>
+<style>
+  .wiki-page { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); overflow-wrap:anywhere; }
+  .wiki-nav { display:flow-root; margin:.9rem 0 1.6rem; }
+  .wiki-nav > a { float:left; margin-right:.8rem; }
+  a,summary { color:var(--bosc-forest); font-size:.95rem; font-weight:650; text-underline-offset:.2em; }
+  summary { cursor:pointer; width:fit-content; }
+  .wiki-nav summary { margin-left:auto; }
+  .wiki-nav details > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.35rem; padding:1rem 0; margin-top:.9rem; border-block:1px solid var(--bosc-rule); }
+  details a { display:block; padding:.5rem .65rem; line-height:1.4; text-decoration:none; }
+  details a:hover { text-decoration:underline; }
+  details a[aria-current] { background:var(--bosc-forest); color:white; }
+  .wiki-return { display:inline-block; margin:2rem 0 1rem; }
+  .wiki-outline { display:none; margin-bottom:1.35rem; }
+  @media(max-width:1000px) { .wiki-outline { display:block; } }
+</style>
+<style is:global>
+  .layout:has(.wiki-page) .section-toc { background:none; padding-top:2rem; }
+  .layout:has(.wiki-page) .section-toc a { border-radius:0; padding:.5rem; align-items:baseline; line-height:1.4; }
+  .layout:has(.wiki-page) .section-toc a.active { background:var(--bosc-forest); color:white; }
+  .layout:has(.wiki-page) .section-toc a.active .toc-num { color:inherit; }
+  .wiki-page > .prose { max-width:none; }
+  .wiki-page :is(h1,h2,.hyx-name) { font:400 clamp(2.25rem,4.7vw,3.95rem)/1.08 Georgia,serif; text-wrap:balance; letter-spacing:-.045em; margin:.5rem 0 1rem; }
+  .wiki-page :is(h2,.hyx-name) { font-size:clamp(1.65rem,3vw,2.15rem); letter-spacing:-.03em; line-height:1.18; }
+  .wiki-page .prose h2 { margin-top:2.25rem; padding-bottom:.6rem; }
+  .wiki-page :is([id],h2) { scroll-margin-top:5rem; }
+  .wiki-page .section-lead,.wiki-page .ph-descriptor { font-size:1.06rem; line-height:1.58; max-width:68ch; color:var(--bosc-ink); }
+  .wiki-page :is(.ph-kind,.cx-kicker,.gx-kicker,.oq-kicker,.hyp-kicker,.hyx-kicker),.layout:has(.wiki-page) .section-toc-title {
+    font:650 .76rem/1.5 var(--bosc-mono); text-transform:uppercase; letter-spacing:.07em; color:var(--bosc-forest);
+  }
+  .wiki-page .ph { max-width:none; background:none; border:none; border-radius:0; box-shadow:none; }
+  .wiki-page .ph-id { padding:0 0 1.2rem; flex-wrap:wrap; }
+  .wiki-page .ph-bar { display:none; }
+  .wiki-page .ph-id-main { flex:1 1 26rem; }
+  .wiki-page .ph-name { margin:0; }
+  .wiki-page .ph-stats { background:var(--bosc-forest); color:white; }
+  .wiki-page .ph-stats * { color:inherit; }
+  .wiki-page .ph-attrs { padding-inline:0; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:0 1.5rem; }
+  .wiki-page .ph-attr,.wiki-page .ph-attr-value-wrap { flex-wrap:wrap; gap:.45rem 1rem; }
+  .wiki-page .ph-attr-value { text-align:left; }
+  .wiki-page .ph-rel { display:inline-block; }
+  .wiki-page .ph-rel-kind { margin-right:.5rem; }
+  .wiki-page .fs-dot { border:1px solid white; }
+  .wiki-page .ph-stats .fs-sm { min-width:0; }
+  .wiki-page :is(.ph-variant,.ph-rel) { border-radius:0; white-space:normal; }
+  .wiki-page .neighborhood { list-style:none; padding:0; max-width:none; }
+  .wiki-page .neighborhood li { border-top:1px solid var(--bosc-rule); padding:.7rem 0; margin:0; }
+  .wiki-page .prose table { display:block; overflow:auto; font-size:.92rem; line-height:1.48; font-variant-numeric:tabular-nums; overflow-wrap:normal; }
+  .wiki-page .prose :is(th,td) { min-width:6rem; padding:.65rem; }
+  .wiki-page .prose th { background:var(--bosc-forest); color:white; }
+  .wiki-page .prose tr:nth-child(even) { background:var(--bosc-surface); }
+  @media(max-width:1000px) { .layout:has(.wiki-page) .section-toc { display:none; } }
+  @media(max-width:640px) {
+    .wiki-page .ph-id-right { flex-direction:row; flex-wrap:wrap; align-items:center; gap:1rem; }
+    .wiki-page .ph-attr { flex-direction:column; }
+    .wiki-page .ph-stats { padding:1rem; gap:1rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+</style>

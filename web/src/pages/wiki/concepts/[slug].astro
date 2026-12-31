@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import ConceptAsk from "~/components/ConceptAsk.astro";
 import ReaderText from "~/components/ReaderText.astro";
 import ProfileHeader from "~/components/ProfileHeader.astro";
@@ -79,8 +79,7 @@ const sections = [
 const profileToc = sections.length >= 2 ? sections : [];
 ---
 
-<Base title={concept.title} section="wiki" description={concept.summary} toc={profileToc}>
-  <p class="prose"><a href={withBase("/wiki/concepts/")}>← Concepts</a></p>
+<Wiki title={concept.title} description={concept.summary} toc={profileToc}>
   <div id="overview"><ProfileHeader profile={header} /></div>
 
   <article class="prose">
@@ -147,4 +146,4 @@ const profileToc = sections.length >= 2 ? sections : [];
 
     <ConceptAsk conceptTitle={concept.title} nodes={neighborNodes} />
   </article>
-</Base>
+</Wiki>

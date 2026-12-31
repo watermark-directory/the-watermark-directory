@@ -15,7 +15,7 @@
  */
 import ReaderText from "~/components/ReaderText.astro";
 import type { GetStaticPaths } from "astro";
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import ProfileHeader from "~/components/ProfileHeader.astro";
 import { slugify } from "@watermark/core/feeds";
 import type { ProfileAttr, ProfileHeaderData, ProfileRel } from "@watermark/core/profile";
@@ -102,18 +102,18 @@ if (entity.federal_obligations != null)
 
 const attrs: ProfileAttr[] = [];
 if (entity.classification)
-  attrs.push({ label: "Classification", value: entity.classification, tag: "verified" });
+  attrs.push({ label: "Classification", value: entity.classification.replaceAll("_", " "), tag: "verified" });
 if (entity.signals?.length)
-  attrs.push({ label: "Signals", value: entity.signals.join(", "), tag: "inference" });
+  attrs.push({ label: "Signals", value: entity.signals.join(", ").replaceAll("_", " "), tag: "inference" });
 if (entity.lei) attrs.push({ label: "LEI", value: entity.lei, tag: "verified" });
 if (entity.uei) attrs.push({ label: "UEI", value: entity.uei, tag: "verified" });
 
 const rels: ProfileRel[] = outEdges
   .slice(0, 5)
-  .map((r) => ({ kind: r.rel, label: label(r.dst), href: entityHref(r.dst) }));
+  .map((r) => ({ kind: r.rel.replaceAll("_", " "), label: label(r.dst), href: entityHref(r.dst) }));
 
 const header: ProfileHeaderData = {
-  kindLabel: `Entity · ${entity.kind}`,
+  kindLabel: `Entity · ${entity.kind.replaceAll("_", " ")}`,
   name: entity.display,
   variants: entity.variants.filter((v) => v.toLowerCase() !== entity.display.toLowerCase()).slice(0, 3),
   evidence: entity.signals?.length ? "inference" : "verified",
@@ -161,8 +161,7 @@ const roleLine = (roles: Record<string, number>): string =>
     .join(", ");
 ---
 
-<Base title={entity.display} section="wiki" toc={profileToc}>
-  <p class="prose"><a href={withBase("/wiki/entities/")}>← Entities</a></p>
+<Wiki title={entity.display} toc={profileToc}>
   <div id="overview"><ProfileHeader profile={header} /></div>
 
   <article class="prose">
@@ -248,7 +247,7 @@ const roleLine = (roles: Record<string, number>): string =>
             const h = entityHref(r.dst);
             return (
               <li>
-                <span class="rel-arrow">{r.rel} →</span>{" "}
+                <span class="rel-arrow">{r.rel.replaceAll("_", " ")} →</span>{" "}
                 {h ? <a href={h}>{label(r.dst)}</a> : <span>{label(r.dst)}</span>}
                 {r.source && <span class="card-meta"> (<ReaderText text={r.source} />)</span>}
                 {multiSite && <span class="card-meta"> — {sites.map(placeOf).join(", ")}</span>}
@@ -260,7 +259,7 @@ const roleLine = (roles: Record<string, number>): string =>
             return (
               <li>
                 {h ? <a href={h}>{label(r.src)}</a> : <span>{label(r.src)}</span>}{" "}
-                <span class="rel-arrow">→ {r.rel}</span>
+                <span class="rel-arrow">→ {r.rel.replaceAll("_", " ")}</span>
                 {r.source && <span class="card-meta"> (<ReaderText text={r.source} />)</span>}
                 {multiSite && <span class="card-meta"> — {sites.map(placeOf).join(", ")}</span>}
               </li>
@@ -297,7 +296,7 @@ const roleLine = (roles: Record<string, number>): string =>
                 <span class="card-meta">
                   {" "}
                   — {r.node.kind}
-                  {r.node.classification ? ` · ${r.node.classification}` : ""}
+                  {r.node.classification ? ` · ${r.node.classification.replaceAll("_", " ")}` : ""}
                   {r.roleTotal ? ` · ${roleLine(r.roles)}` : ""}
                   {r.node.sources.length
                     ? ` · ${r.node.sources.length} source${r.node.sources.length === 1 ? "" : "s"}`
@@ -420,4 +419,4 @@ const roleLine = (roles: Record<string, number>): string =>
       )
     }
   </article>
-</Base>
+</Wiki>

@@ -11,10 +11,9 @@
  * so the pages exist on the reference build and `getStaticPaths` yields none on a build without it.
  */
 import type { GetStaticPaths } from "astro";
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import ReaderText from "~/components/ReaderText.astro";
-import Icon from "~/components/Icon.astro";
 import { getHypotheses, hasFeed, loadFeed } from "@watermark/core/bundle";
 import { SIGNAL_META, type Signal } from "@watermark/core/directory";
 import type { HypothesisAssessmentItem, HypothesisItem, OpenQuestionItem } from "@watermark/core/feeds";
@@ -68,15 +67,13 @@ const toc = [
 ];
 ---
 
-<Base
+<Wiki
   title={`${hyp.number} · ${hyp.name}`}
-  section="wiki"
   trailLeaf={hyp.name}
   description={`${hyp.question ?? hyp.claim} — the ${hyp.number} reading of the data-center build-out, its evidence matrix, and the concepts, entities, and open questions it bears on.`}
   toc={toc}
 >
   <div class="hyp">
-    <p class="prose"><a href={withBase("/wiki/hypotheses/")}>← Hypotheses</a></p>
 
     <div class="hyp-head" id="overview">
       <div class="hyp-kicker">Wiki · hypothesis · {hyp.number}</div>
@@ -237,7 +234,7 @@ const toc = [
       )
     }
   </div>
-</Base>
+</Wiki>
 
 <style>
   .hyp {

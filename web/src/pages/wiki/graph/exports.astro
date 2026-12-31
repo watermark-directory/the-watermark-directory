@@ -10,7 +10,7 @@
  * degrades honestly: a build whose bundle carries no `exports[]` (a redirected/test export, a thin
  * peer, a pre-1.28 fixture) shows the "generated at build" note rather than dead links.
  */
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import Icon from "~/components/Icon.astro";
 import { type ExportRef, getExports, loadManifest } from "@watermark/core/bundle";
 import { withBase } from "@watermark/core/site";
@@ -46,13 +46,11 @@ const edgeCount = exports[0]?.edge_count ?? 0;
 const meta = (e: ExportRef) => FORMAT_META[e.format] ?? { label: e.format, blurb: "", tool: "" };
 ---
 
-<Base
+<Wiki
   title="Graph exports"
-  section="wiki"
   description="Download the entity graph — the corpus mirror serialized as RDF (Turtle + JSON-LD) and GraphML for external graph tools, generated at every export."
 >
   <article class="gx">
-    <p class="prose"><a href={withBase("/wiki/graph/")}>← Entity graph</a></p>
     <div class="gx-head">
       <div class="gx-kicker">Wiki · graph exports</div>
       <h1>Download the entity graph</h1>
@@ -121,7 +119,7 @@ const meta = (e: ExportRef) => FORMAT_META[e.format] ?? { label: e.format, blurb
       )
     }
   </article>
-</Base>
+</Wiki>
 
 <style>
   .gx-head { margin-bottom: var(--sp-5); }

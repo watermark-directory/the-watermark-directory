@@ -12,7 +12,7 @@
  * without it degrades gracefully.
  */
 import ReaderText from "~/components/ReaderText.astro";
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { type KindGroup, groupByKind, summarizeByKind, topByDegree } from "@watermark/core/corpusIndex";
 import type { CorpusNodeItem, CorpusNodeKind } from "@watermark/core/feeds";
@@ -48,21 +48,17 @@ const sectionHref = (g: KindGroup): string | undefined => SECTION_HREF[g.kind];
 const toc = groups.map((g) => ({ anchor: g.kind, label: `${g.label} · ${g.nodes.length}` }));
 ---
 
-<Base
+<Wiki
   title="Corpus map"
-  section="wiki"
   description="The at-a-glance node map of the whole corpus — every entity, concept, relationship, lead, and open thread, with its degree and freshness."
   toc={toc}
 >
   <div class="cx">
-    <p class="prose"><a href={withBase("/wiki/")}>← Wiki</a></p>
     <div class="cx-head">
       <div class="cx-kicker">Wiki · corpus map</div>
       <h1>Corpus map</h1>
       <p class="section-lead">
-        Every node in the record, in one table — the projected <strong>corpus mirror</strong>
-        (<code>yidam corpus-index</code>), grouped by kind with its in/out degree, line count, and
-        freshness. {nodes.length} nodes{asOf && <> · newest source {asOf}</>}.
+        Browse the record by type. Each row shows incoming and outgoing links, length in lines and the last update. {nodes.length} nodes{asOf && <> · newest source {asOf}</>}.
       </p>
     </div>
 
@@ -139,7 +135,7 @@ const toc = groups.map((g) => ({ anchor: g.kind, label: `${g.label} · ${g.nodes
       )
     }
   </div>
-</Base>
+</Wiki>
 
 <style>
   .cx-head { margin-bottom: var(--sp-5); }
