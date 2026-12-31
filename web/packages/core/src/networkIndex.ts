@@ -98,6 +98,8 @@ export interface NetworkIndexRow {
   facility: FacilityStatus | null;
   /** {@link FacilityFacet} — `facility`, widened with the two reasons it can be absent. */
   facilityFacet: FacilityFacet;
+  /** A mixed site counts once for each distinct status it documents. */
+  facilityStatuses: FacilityStatus[];
   /** Precomputed sort positions, one per {@link NETWORK_SORTS} key — the no-JS sort is CSS
    *  `order`, so every ordering has to be resolved at build time. */
   order: Record<SortKey, number>;
@@ -111,7 +113,7 @@ export function rowData(row: NetworkIndexRow): Record<string, string> {
     "data-basin": row.basinSlug,
     "data-tier": row.tier ?? UNMEASURED,
     "data-phase": row.status,
-    "data-facility": row.facilityFacet,
+    "data-facility": row.facilityStatuses.join(" ") || row.facilityFacet,
   };
 }
 
@@ -123,7 +125,7 @@ export function rowData(row: NetworkIndexRow): Record<string, string> {
  */
 export function buildNetworkIndex(
   rollupOf: (slug: string) => SiteRollup,
-  facilityOf: (slug: string) => FacilityStatus | null,
+  facilityOf: (slug: string) => FacilityStatus | readonly FacilityStatus[] | null,
   sites: readonly NetworkSite[] = SITES,
 ): NetworkIndexRow[] {
   const rows = sites.map((site): Omit<NetworkIndexRow, "order"> => {
@@ -136,7 +138,11 @@ export function buildNetworkIndex(
       );
     }
     const roll = rollupOf(site.slug);
-    const facility = facilityOf(site.slug);
+    const stages = facilityOf(site.slug);
+    const facilityStatuses = [
+      ...new Set(stages === null ? [] : typeof stages === "string" ? [stages] : stages),
+    ];
+    const facility = facilityStatuses[0] ?? null;
     // `tier === null` IS the no-bundle seam — `siteRollup` returns all-nulls only when
     // `manifestOrNull` found nothing, which is the same test `directory.ts` reads "—" from.
     return {
@@ -159,6 +165,7 @@ export function buildNetworkIndex(
       documents: roll.documents,
       records: roll.records,
       facility,
+      facilityStatuses,
       facilityFacet: facility ?? (roll.tier === null ? "unmeasured" : "undisclosed"),
     };
   });
@@ -324,7 +331,7 @@ export function networkFacets(rows: readonly NetworkIndexRow[]): Facet[] {
       value: status,
       label: FACILITY_STATUS_META[status].label,
       dot: FACILITY_STATUS_META[status].dot,
-      count: count((r) => r.facilityFacet === status),
+      count: count((r) => r.facilityStatuses.includes(status)),
     })),
     { value: "undisclosed", label: "None disclosed", count: count((r) => r.facilityFacet === "undisclosed") },
     { value: "unmeasured", label: UNMEASURED_LABEL, count: count((r) => r.facilityFacet === "unmeasured") },
@@ -368,9 +375,9 @@ export function networkFacets(rows: readonly NetworkIndexRow[]): Facet[] {
     },
     {
       key: "facility",
-      label: "Facility",
+      label: "Facility status",
       attr: "data-facility",
-      note: "The plant in the ground — a separate clock.",
+      note: "A site can have facilities at different stages.",
       options: facilities,
     },
   ];

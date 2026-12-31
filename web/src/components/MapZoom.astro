@@ -70,6 +70,7 @@ const { width, height, enabled = true } = Astro.props;
       zoom(view.zoom, view);
     }
     basins?.addEventListener("change", fitBasin);
+    form?.addEventListener("network-basin", fitBasin);
     if (basins) fitBasin();
     form?.addEventListener("reset", () => zoom(1));
 
