@@ -342,3 +342,10 @@ export function buildLensView(id: LensId, sites: readonly NetworkSite[], r: Lens
     groups,
   };
 }
+
+/** A locked topic must never look like a measured zero. */
+export function topicReadings(id: LensId, slug: string, resolvers: LensResolvers) {
+  const state = lensSiteState(slug, resolvers);
+  if (state !== "on-record") return { state, values: [] };
+  return { state, values: lensMetricReadings(id, slug, resolvers.countOf).map((metric) => metric.text) };
+}

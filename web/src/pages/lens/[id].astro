@@ -13,11 +13,12 @@
  * page ranks, scores, or rates a site, and there is no shape in `lensView.ts` that could.
  */
 import type { GetStaticPaths } from "astro";
+import PlaceComparison from "~/components/lens/PlaceComparison.astro";
 import Base from "~/layouts/Base.astro";
 import { LENS_ORDER, LENSES, type LensId } from "@watermark/core/lenses";
 import { buildLensView, lensFootNote, type LensResolvers, lensNetworkCounts } from "@watermark/core/lensView";
 import { facetOfferedAt, lensStatus } from "@watermark/core/readiness";
-import { LIMA_SLUG, siteBase } from "@watermark/core/routes";
+
 import { TAIL_META } from "@watermark/core/scorecard";
 import { withBase } from "@watermark/core/site";
 import { SITES, siteFeedCount, siteRollup } from "@watermark/core/sites";
@@ -38,14 +39,12 @@ const resolvers: LensResolvers = {
 const view = buildLensView(id, SITES, resolvers);
 const counts = lensNetworkCounts(SITES, resolvers);
 const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
-// The facets are ROUTES under `/network/<site>`, shown against the reference build. This used to
-// say that build was "the one site where every one of them is open", which was never quite true and
-// is now demonstrably false: the Land lens gathers `/environment/enclave`, and Lima is not a federal
-// installation, so that leaf builds nowhere selectable. Filtered on the same gate the landings use
-// (#1908), which also stops this list emitting a link to a page that doesn't exist.
-const referenceBase = siteBase(LIMA_SLUG);
-const facets = lens.facets.filter((f) => facetOfferedAt(LIMA_SLUG, f.route));
-const withheld = lens.facets.length - facets.length;
+// Use a real, accessible example for each facet, including specialist records
+// that may only be published by a single community.
+const facets = lens.facets.flatMap((facet) => {
+  const example = SITES.find((site) => site.selectable && facetOfferedAt(site.slug, facet.route));
+  return example ? [{ ...facet, example }] : [];
+});
 ---
 
 <Base
@@ -57,7 +56,7 @@ const withheld = lens.facets.length - facets.length;
   <div class="ln" style={`--mark:${lens.accent.mark}`}>
     <div class="ln-head">
       <div class="ln-eyebrow">
-        <a href={withBase("/lens/")}>All topics</a> · {lens.number} of {LENS_ORDER.length}
+        <a data-compare-link href={withBase("/lens/")}>All topics</a> · {lens.number} of {LENS_ORDER.length}
       </div>
       <h1>{lens.name}</h1>
       <p class="ln-q">{lens.question}</p>
@@ -88,33 +87,20 @@ const withheld = lens.facets.length - facets.length;
       </div>
     </div>
 
-    {/* What this lens gathers on a site — existing leaf routes, never new destinations (#1911). */}
-    <section class="ln-sec">
-      <h2 class="ln-h2">What you can read on this topic</h2>
-      <p class="ln-sub">
-        {facets.length === 1 ? "This page is" : `These ${facets.length} pages are`} for Lima, our most
-        complete example. Other places have the same pages where we have the records for them.
-        {
-          withheld > 0 && (
-            <Fragment>
-              {" "}
-              {withheld} more {withheld === 1 ? "page opens" : "pages open"} only where a place's records
-              call for {withheld === 1 ? "it" : "them"}, and Lima's don't.
-            </Fragment>
-          )
-        }
-      </p>
-      <ul class="ln-facets">
-        {
-          facets.map((f) => (
+    <PlaceComparison topic={id} />
+    {facets.length > 0 && (
+      <details class="ln-sec">
+        <summary class="ln-h2">Examples from the record</summary>
+        <ul class="ln-facets">
+          {facets.map(f => (
             <li>
-              <a href={withBase(`${referenceBase}${f.route}`)}>{f.label}</a>
+              <a href={withBase(`${f.example.href}${f.route}`)}>{f.label} · {f.example.place}</a>
               <span class="ln-facet-b">{f.blurb}</span>
             </li>
-          ))
-        }
-      </ul>
-    </section>
+          ))}
+        </ul>
+      </details>
+    )}
 
     {/* Cross-site scorecard — the shared grammar, rendered exactly as /research/hypotheses does. */}
     <section class="ln-sec">
@@ -200,7 +186,7 @@ const withheld = lens.facets.length - facets.length;
       <span class="ln-more-l">Other topics</span>
       {
         others.map((o) => (
-          <a class="ln-more-a" href={withBase(`/lens/${o.id}`)} style={`--mark:${o.accent.mark}`}>
+          <a class="ln-more-a" data-compare-link href={withBase(`/lens/${o.id}`)} style={`--mark:${o.accent.mark}`}>
             <span class="ln-more-n">{o.number}</span>
             {o.name}
           </a>
@@ -301,6 +287,7 @@ const withheld = lens.facets.length - facets.length;
     color: var(--bosc-faint);
     font-family: var(--bosc-mono);
   }
+  summary { cursor: pointer; }
   .ln-sec {
     margin-top: 2rem;
   }
@@ -309,13 +296,6 @@ const withheld = lens.facets.length - facets.length;
     font-weight: 800;
     letter-spacing: -0.02em;
     margin: 0.25rem 0 0;
-  }
-  .ln-sub {
-    font-size: var(--fs-meta-rel);
-    line-height: 1.55;
-    color: var(--bosc-muted);
-    margin: 0.5rem 0 0;
-    max-width: 52rem;
   }
   .ln-facets {
     list-style: none;
