@@ -25,7 +25,9 @@ import { features } from "@watermark/core/features";
  */
 import Base from "~/layouts/Base.astro";
 import NetworkMap from "~/components/NetworkMap.astro";
-import { networkMapModel } from "~/lib/networkMap";
+import { basinForSlug, DIVIDES } from "@watermark/core/placement";
+import { STAGES, SYMBOLS } from "~/lib/mapFacilities";
+import { mapFacilities, networkMapModel } from "~/lib/networkMap";
 import { withBase } from "@watermark/core/site";
 import {
   buildNetworkIndex,
@@ -34,15 +36,34 @@ import {
   networkFacets,
   rowData,
 } from "@watermark/core/networkIndex";
-import { FACILITY_STATUS_META, facilityStatusOrNull, siteRollup } from "@watermark/core/sites";
+import { FACILITY_STATUS_META, facilityStatusOrNull, SITES, siteRollup } from "@watermark/core/sites";
 import { PHASE_PILL, TIER_PILL } from "@watermark/core/directory";
 import { localAssessmentIndex, STUDY_STATUS_META, studyChapter } from "@watermark/core/study";
 
-const rows = buildNetworkIndex(siteRollup, facilityStatusOrNull);
+const facilities = new Map(SITES.map((s) => [s.slug, mapFacilities(s.slug)] as const));
+const rows = buildNetworkIndex(siteRollup, (slug) => {
+  const statuses = facilities.get(slug)?.flatMap((g) => g.rows.map((row) => row.status));
+  return statuses?.length ? statuses : facilityStatusOrNull(slug);
+});
 // The same component the homepage mounts (#2038) — one map of one network, not two that drift.
 // Full-size and with its filter chips, unlike the home's compact locator band.
 const mapModel = networkMapModel(680);
-const facets = networkFacets(rows);
+const divideOf = (slug: string) => basinForSlug(slug)?.divide;
+const facets = [
+  ...networkFacets(rows),
+  {
+    key: "divide",
+    label: "Drains to",
+    attr: "data-divide",
+    note: "Where the basin drains.",
+    options: DIVIDES.map((d) => ({
+      value: d.key,
+      label: d.label,
+      dot: undefined,
+      count: rows.filter((r) => divideOf(r.basinSlug) === d.key).length,
+    })).filter((o) => o.count),
+  },
+];
 const counts = networkCounts(rows);
 const num = (n: number): string => n.toLocaleString("en-US");
 
@@ -58,7 +79,7 @@ const rowBySlug = new Map(rows.map((r) => [r.slug, r]));
 const openSites = rows.filter((r) => r.open).sort((a, b) => a.order.tier - b.order.tier);
 
 // --- The no-JS controls -------------------------------------------------------------------------
-// Every generated rule only ever HIDES a row. That is what lets the six axes AND together without
+// Every generated rule only ever HIDES a row. That is what lets the axes AND together without
 // combinatorics: each axis contributes at most one `display:none` rule, and nothing ever sets a
 // row back to visible, so a row survives only if it matched on every axis. Single-select within an
 // axis (radio, not checkbox) is what buys that — expressing "OR within an axis" in CSS would need
@@ -69,7 +90,7 @@ const filterCss = facets
   .flatMap((f) =>
     f.options.map(
       (o) =>
-        `.nx:has(#${inputId(f.key, o.value)}:checked) .nx-row:not([${f.attr}="${o.value}"]){display:none}`,
+        `.nx:has(#${inputId(f.key, o.value)}:checked) .nx-row:not([${f.attr}~="${o.value}"]){display:none}`,
     ),
   )
   .join("\n");
@@ -107,8 +128,8 @@ const description =
       </p>
     </section>
 
-    <section class="nx-map" aria-label="The network, mapped">
-      <NetworkMap model={mapModel} filters idPrefix="nxmap" label="Every Watermark site, mapped" />
+    <section id="network-map" class="nx-map" aria-label="The network, mapped">
+      <NetworkMap model={mapModel} facilities={facilities} idPrefix="nxmap" label="Every Watermark site, mapped" />
     </section>
 
     <!-- what's open — the reader's actual question, answered before the table -->
@@ -198,17 +219,48 @@ const description =
     }
 
     <!-- the index proper -->
-    <section class="nx-index" aria-label="Every registered site">
+    <section id="network-index" class="nx-index" aria-label="Every registered site">
       <div class="nx-sechead">
         <span class="nx-kicker">The index</span>
         <span class="nx-sechead-sub">— all {counts.total}, filterable and sortable.</span>
       </div>
 
       <form class="nx-controls">
+        <div class="nx-shared" hidden data-sync>
+          <fieldset class="nx-facet" data-filter="view">
+            <legend class="nx-facet-legend">Map and index</legend>
+            <div class="nx-facet-opts">
+              {["Sites","Facilities"].map(view => (
+                <Fragment>
+                  <input type="radio" class="nx-radio" id={inputId("view",view)} name="nx-view" value={view.toLowerCase()} checked={view==="Sites"} />
+                  <label class="nx-chip" for={inputId("view",view)}>{view}</label>
+                </Fragment>
+              ))}
+            </div>
+          </fieldset>
+          <output aria-live="polite"></output>
+          <a class="nx-reset" href="#network-map">View map</a>
+          <button class="nx-reset" type="button" data-copy-filters>Copy link</button>
+        </div>
+        <div class="nx-layers">
+          {[
+            {key:"kind",label:"Facility type",options:Object.entries(SYMBOLS).map(([value,s])=>[value,s.label])},
+            {key:"stage",label:"Lifecycle",options:Object.entries(STAGES)}
+          ].map(axis=>(
+            <fieldset class="nx-facet" data-filter={axis.key}>
+              <legend class="nx-facet-legend">{axis.label}</legend>
+              <div class="nx-facet-opts">
+                {axis.options.map(([value,label])=>(
+                  <label class="nx-chip"><input type="checkbox" value={value} checked />{label}</label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
         <div class="nx-facets">
           {
             facets.map((f) => (
-              <fieldset class="nx-facet">
+              <fieldset class="nx-facet" data-filter={f.key}>
                 <legend class="nx-facet-legend">
                   {f.label}
                   <span class="nx-facet-note">{f.note}</span>
@@ -217,7 +269,7 @@ const description =
                   <input
                     type="radio"
                     name={`nx-f-${f.key}`}
-                    id={inputId(f.key, "all")}
+                    value="" id={inputId(f.key, "all")}
                     class="nx-radio"
                     checked
                   />
@@ -229,7 +281,7 @@ const description =
                       <input
                         type="radio"
                         name={`nx-f-${f.key}`}
-                        id={inputId(f.key, o.value)}
+                        value={o.value} data-option-label={o.label} id={inputId(f.key, o.value)}
                         class="nx-radio"
                       />
                       <label class="nx-chip" for={inputId(f.key, o.value)}>
@@ -244,7 +296,7 @@ const description =
           }
         </div>
         <div class="nx-sortbar">
-          <fieldset class="nx-facet nx-facet--sort">
+          <fieldset class="nx-facet nx-facet--sort" data-filter="sort">
             <legend class="nx-facet-legend">Sort</legend>
             <div class="nx-facet-opts">
               {
@@ -253,7 +305,7 @@ const description =
                     <input
                       type="radio"
                       name="nx-sort"
-                      id={`nx-sort-${s.key}`}
+                      value={s.key} id={`nx-sort-${s.key}`}
                       class="nx-radio"
                       checked={i === 0}
                     />
@@ -269,8 +321,8 @@ const description =
           <button type="reset" class="nx-reset">Clear filters</button>
         </div>
         <p class="nx-controls-note">
-          Filters combine: a site shows only if it matches every selection. Some combinations have
-          no site yet — <b>Clear filters</b> resets the view.
+          A site must match every filter. In Facilities view, the same facility must match the selected type and status.
+          <b>Clear filters</b> restores all sites.
         </p>
       </form>
 
@@ -294,6 +346,7 @@ const description =
                 id={r.slug}
                 href={withBase(r.href)}
                 style={orderStyle(r)}
+                data-divide={divideOf(r.basinSlug)}
                 {...rowData(r)}
               >
                 <span class="nx-td-code">{r.badge}</span>
@@ -328,7 +381,14 @@ const description =
                   )}
                 </span>
                 <span class="nx-td-pill">
-                  {r.facility ? (
+                  {facilities.get(r.slug)?.length ? facilities.get(r.slug)?.flatMap(({kind,stage,rows})=>rows.map(row=>(
+                    <span class="nx-facility" data-kind={kind} data-stage={stage} data-status={row.status}
+                      data-description={`${row.name} · ${SYMBOLS[kind].label} · ${FACILITY_STATUS_META[row.status].label}`} title={row.name}>
+                      <b style={`color:${SYMBOLS[kind].color}`}>{SYMBOLS[kind].label}</b>
+                      {facilities.get(r.slug)?.some(g=>g.rows.length > 1) && <span>{row.name}</span>}
+                      <span>{FACILITY_STATUS_META[row.status].label}</span>
+                    </span>
+                  ))) : r.facility ? (
                     <span
                       class="nx-pill"
                       style={`color:${FACILITY_STATUS_META[r.facility].color};background:${FACILITY_STATUS_META[r.facility].bg}`}
@@ -569,9 +629,17 @@ const description =
   }
 
   /* controls */
+  .nx-map, .nx-index { scroll-margin-top: 4rem; }
   .nx-index {
     padding: 1.9rem 0 0;
   }
+  .nx-shared:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .nx-shared output { margin-right: auto; font: 600 var(--fs-caption-rel) var(--bosc-mono); }
+  .nx-layers, .nx-row[hidden] { display: none; }
+  .nx-facilities .nx-layers { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(20rem,100%),1fr)); gap: 1rem; margin-bottom: 1rem; }
+  .nx-layers input { accent-color: var(--bosc-forest); }
+  .nx-facility:not([hidden]) { display: grid; overflow-wrap: anywhere; font-size: var(--fs-caption-rel); line-height: 1.35; }
+  .nx-facility + .nx-facility { margin-top: .4rem; }
   .nx-controls {
     border-top: 1px solid var(--bosc-rule);
     border-bottom: 1px solid var(--bosc-rule);

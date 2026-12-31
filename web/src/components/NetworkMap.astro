@@ -9,9 +9,8 @@ import RiverLabels from "./RiverLabels.astro";
 import type { NetworkMapModel } from "@watermark/charts/networkMap";
 import { withBase } from "@watermark/core/site";
 import FacilitySymbol from "./FacilitySymbol.astro";
-import { FACILITY_STATUS_META } from "@watermark/core/sites";
 import { STAGES, SYMBOLS } from "~/lib/mapFacilities";
-import { mapFacilities, networkMapFacets } from "~/lib/networkMap";
+import { type mapFacilities, networkMapFacets } from "~/lib/networkMap";
 
 interface Props {
   model: NetworkMapModel;
@@ -29,7 +28,7 @@ interface Props {
    * marker, enter the site) and links to `/network`, which is where narrowing a list of sites
    * already belongs and where the table beside it filters the same way.
    */
-  filters?: boolean;
+  facilities?: ReadonlyMap<string, ReturnType<typeof mapFacilities>>;
   /** DOM id prefix — distinct per instance, so two maps on one page can't share radio groups. */
   idPrefix?: string;
 }
@@ -38,10 +37,11 @@ const {
   model,
   compact = false,
   label = "The Watermark network, mapped",
-  filters = false,
+  facilities,
   idPrefix = "nmap",
 } = Astro.props;
 
+const filters = facilities !== undefined;
 const facets = filters ? networkMapFacets(model) : [];
 // Headline figures the host page hangs under the canvas (#2044). A slot rather than a prop: the
 // numbers are the page's editorial choice, not the map's, and the homepage's four are not the set
@@ -66,7 +66,7 @@ const filterCss = facets
   .flatMap((f) =>
     f.options.map(
       (o) =>
-        `#${idPrefix}:has(#${chipId(f.key, o.value)}:checked)${f.key === "phase" ? ":not(.is-facilities)" : ""} .nmap-marker:not([${f.attr}="${o.value}"]){opacity:.16}` +
+        `#${idPrefix}:has(#${chipId(f.key, o.value)}:checked) .nmap-marker:not([${f.attr}="${o.value}"]){opacity:.16}` +
         (f.key === "basin"
           ? `#${idPrefix}:has(#${chipId(f.key, o.value)}:checked) [data-focus-basin="${o.value}"]{display:block}`
           : ""),
@@ -75,7 +75,6 @@ const filterCss = facets
   .join("\n");
 
 const { markers, unplaced, clusters } = model;
-const facilities = new Map(filters ? markers.map((m) => [m.slug, mapFacilities(m.slug)] as const) : []);
 const kinds = Object.keys(SYMBOLS) as (keyof typeof SYMBOLS)[];
 const stages = Object.keys(STAGES) as (keyof typeof STAGES)[];
 const placeOf = new Map(markers.map((m) => [m.slug, m.place]));
@@ -125,12 +124,12 @@ const openCount = markers.filter((m) => m.open).length;
         <style is:inline set:html={filterCss} />
         <form class="nmap-filters">
           <div class="nmap-filter-head">
-            <fieldset class="nmap-facet nmap-view" hidden>
+            <fieldset class="nmap-facet nmap-view" data-filter="view" hidden>
               <legend class="nmap-facet-legend">Map view</legend>
               <div class="nmap-facet-opts">
                 {["Sites", "Facilities"].map(view => (
                   <Fragment>
-                    <input type="radio" class="nmap-radio" name={chipId("view","mode")} value={view}
+                    <input type="radio" class="nmap-radio" name={chipId("view","mode")} value={view.toLowerCase()}
                       id={chipId("view",view)} checked={view === "Sites"} />
                     <label class="nmap-chip" for={chipId("view",view)}>{view}</label>
                   </Fragment>
@@ -138,10 +137,12 @@ const openCount = markers.filter((m) => m.open).length;
               </div>
             </fieldset>
             <output class="nmap-result" aria-live="polite" hidden></output>
+            <a class="nmap-reset" href="#network-index" hidden data-sync>View index</a>
+            <button type="button" class="nmap-reset" hidden data-sync data-copy-filters>Copy link</button>
             <button type="reset" class="nmap-reset">Reset all</button>
           </div>
           <div class="nmap-types">
-            <fieldset class="nmap-facet" data-layer="kind">
+            <fieldset class="nmap-facet" data-filter="kind">
               <legend class="nmap-facet-legend">Facility type</legend>
               {kinds.map(kind => (
                 <label>
@@ -151,7 +152,7 @@ const openCount = markers.filter((m) => m.open).length;
                 </label>
               ))}
             </fieldset>
-            <fieldset class="nmap-facet" data-layer="stage">
+            <fieldset class="nmap-facet" data-filter="stage">
               <legend class="nmap-facet-legend">Lifecycle</legend>
               {stages.map(stage => (
                 <label>
@@ -163,8 +164,9 @@ const openCount = markers.filter((m) => m.open).length;
             </fieldset>
           </div>
           <div class="nmap-geography">
+            <a class="nmap-applied" href="#network-index" hidden></a>
             {facets.map((f) => (
-              <fieldset class="nmap-facet" data-axis={f.key}>
+              <fieldset class="nmap-facet" data-axis={f.key} data-filter={f.key}>
                 <legend class="nmap-facet-legend">{f.label}</legend>
                 <div class="nmap-facet-opts">
                   <input type="radio" name={`${idPrefix}-${f.key}`} id={chipId(f.key, "all")} value="" class="nmap-radio" checked />
@@ -184,7 +186,7 @@ const openCount = markers.filter((m) => m.open).length;
             ))}
             <fieldset class="nmap-facet">
               <legend class="nmap-facet-legend">Map labels</legend>
-              <div class="nmap-facet-opts nmap-labels">
+              <div class="nmap-facet-opts nmap-labels" data-filter="labels">
                 {["Towns", "Rivers", "None"].map((mode) => (
                   <Fragment>
                     <input type="radio" name={`${idPrefix}-labels`} id={chipId("labels", mode)} value={mode} checked={mode === "Towns"} class="nmap-radio" />
@@ -328,8 +330,7 @@ const openCount = markers.filter((m) => m.open).length;
                     <g class="nmap-layer" transform={`translate(${m.x} ${m.y})`} aria-hidden="true">
                       <circle class="nmap-empty" r="4" />
                       {facilities.get(m.slug)?.map(({kind, stage, rows}) => (
-                        <g data-kind={kind} data-stage={stage}
-                          data-records={JSON.stringify(rows.map(row => `${row.name} · ${SYMBOLS[kind].label} · ${FACILITY_STATUS_META[row.status].label}`))}>
+                        <g data-kind={kind} data-stage={stage}>
                           <FacilitySymbol kind={kind} stage={stage} />
                           {rows.length > 1 && (
                             <g transform={`translate(7 ${m.badgeBox && m.badgeBox.y1 < m.y ? 6 : -6})`}>
@@ -521,18 +522,19 @@ const openCount = markers.filter((m) => m.open).length;
   }
   .nmap-types { display: none; grid-area: types; padding: .5rem 1rem 1rem; gap: 1rem; }
   .nmap.is-facilities .nmap-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-  .nmap-layer, .nmap.is-facilities :is(.nmap-site, .nmap-chip-n, [data-axis="phase"], .nmap-key-item:has(.nmap-key-sw)) { display: none; }
+  .nmap-layer, .nmap.is-facilities :is(.nmap-site, .nmap-chip-n, .nmap-key-item:has(.nmap-key-sw)) { display: none; }
   .nmap.is-facilities .nmap-layer { display: block; }
   .nmap-types label { display: flex; align-items: center; gap: .55rem; min-height: 2rem; font-size: var(--fs-meta-rel); cursor: pointer; }
   .nmap-types input { accent-color: var(--bosc-forest); }
   .nmap-types svg { flex: none; width: 1.2rem; height: 1.2rem; }
   .nmap-empty { fill: var(--bone-raised); stroke: var(--bosc-muted); stroke-width: 1.5; }
   .nmap-total { fill: white; font: bold 9px var(--bosc-mono); }
-  .nmap.is-facilities .nmap-marker.is-muted { opacity: .25; }
+  .nmap-marker.is-muted { opacity: .16; }
   .nmap.is-facilities .nmap-marker:is(:hover,:focus-visible) .nmap-hit { stroke: var(--bosc-forest-dark); stroke-width: 2; }
   .nmap-view { flex: 0 1 16rem; }
   .nmap-view .nmap-chip { justify-content: center; }
   .nmap-view .nmap-facet-legend { position: absolute; clip-path: inset(50%); width: 1px; }
+  .nmap-applied { font-size: var(--fs-meta-rel); line-height: 1.5; color: var(--bosc-forest-dark); }
   .nmap-filter-head {
     grid-area: head;
     padding: .8rem 1rem;
@@ -931,7 +933,8 @@ const openCount = markers.filter((m) => m.open).length;
     [data-axis="divide"] .nmap-chip--all { grid-column: auto; }
   }
   @media (max-width: 680px) {
-    .nmap-filter-head { gap: .45rem; }
+    .nmap-applied { font-size: var(--fs-meta-rel); line-height: 1.5; color: var(--bosc-forest-dark); }
+  .nmap-filter-head { gap: .45rem; }
     .nmap-view { flex: 1 0 100%; }
     .nmap-geography { padding: .8rem; }
     .nmap-chip { min-height: 2.25rem; }
