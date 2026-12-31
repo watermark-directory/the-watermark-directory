@@ -22,12 +22,14 @@ describe("facility map groups", () => {
     expect(new Set(symbols.map((s) => s.path)).size).toBe(symbols.length);
     const groups = groupFacilities([
       { name: "Factory", kind: "battery_manufacturer", status: "live" },
+      { name: "WWTP", kind: "treatment_works", status: "operating" },
       { name: "Mill", kind: "paper_mill", status: "construction" },
       { name: "Base", kind: "federal_installation", status: "operating" },
       { name: "Proposal", kind: "data_center", status: "investigation" },
       { name: "Former proposal", kind: "data_center", status: "rejected" },
     ]);
     expect(groups.map((g) => g.stage)).toEqual([
+      "operating",
       "operating",
       "construction",
       "operating",

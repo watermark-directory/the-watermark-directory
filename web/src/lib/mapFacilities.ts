@@ -11,6 +11,11 @@ export const SYMBOLS = {
     color: "#85334a",
     path: "M-2-6H2V-2H6V2H2V6H-2V2H-6V-2H-2Z",
   },
+  treatment_works: {
+    label: "Wastewater treatment plant",
+    color: "#006f86",
+    path: "M0-7C-2-4-5-1-5 2A5 5 0 0 0 5 2C5-1 2-4 0-7Z",
+  },
   paper_mill: { label: "Paper mill", color: "#00665e", path: "M-6 0L-3-5H3L6 0 3 5H-3Z" },
 } satisfies Record<FacilityKind, { label: string; color: string; path: string }>;
 
