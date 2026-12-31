@@ -507,10 +507,11 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     expect(siteRollup("lima").tier).toBe("reference");
   });
 
-  it("keeps missing bundles distinct from measured backdrop sites", () => {
+  it("keeps missing bundles distinct from sites with discharge records", () => {
     expect(siteRollup("no-such-site")).toEqual({ documents: null, records: null, tier: null });
     for (const slug of ["newark", "zanesville", "bucyrus", "logan"]) {
-      expect(siteRollup(slug).tier, slug).toBe("backdrop");
+      expect(siteRollup(slug).tier, slug).toBe("case");
+      expect(siteRollup(slug).records, slug).toBeGreaterThanOrEqual(2);
       expect(facilityStatusOrNull(slug), slug).toBeNull();
     }
   });
