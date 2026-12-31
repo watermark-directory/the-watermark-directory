@@ -117,7 +117,7 @@ export function sections(): Section[] {
       label: "Contacts",
       tab: "Contacts",
       href: `${base}/contacts`,
-      blurb: "The people and bodies to reach on this site — each one drawn from the record that names it.",
+      blurb: "Public officials and community groups — each one drawn from the record that names it.",
       toc: [],
     },
     {
@@ -534,7 +534,7 @@ export function siteTabs(): NavItem[] {
   // record is a chapter's own content, never a lock.
   const slug = activeSite();
   const studies = studyFacilities(slug);
-  const storyLocked = sectionStatus(slug, "story") === "locked";
+  const storyLocked = !story || sectionStatus(slug, "story") === "locked";
 
   // Five landings and nothing else — see the docstring on why no facet leaf appears here.
   const lensChildren: NavChild[] = LENS_ORDER.map((id) => {
@@ -557,25 +557,25 @@ export function siteTabs(): NavItem[] {
       match: ["leads", "contacts", "story"],
       mega: {
         tiles: [
-          { label: "Site home", href: base, blurb: "The site at a glance — the front door", icon: "home" },
+          { label: "Site home", href: base, blurb: "Local findings and facility studies", icon: "home" },
           {
             label: "Open leads",
             href: `${base}/leads`,
-            blurb: "Every gap we're chasing, in the open",
+            blurb: "Questions that need a source",
             icon: "leads",
           },
           {
             label: "Contacts",
             href: `${base}/contacts`,
-            blurb: "The people and bodies to reach on this site",
+            blurb: "Public officials and community groups",
             icon: "contacts",
           },
         ],
         spine: {
           title: "The story",
           href: storyRoot,
-          count: `${chapters.length} chapters · ~18 min`,
-          blurb: "One project, read document by document — it crosses the environment and the economy.",
+          count: `${chapters.length} chapters`,
+          blurb: "Follow the project through its public records.",
           // With no surfaced story the locked spine points at the site home (a valid target),
           // never a `${base}/contents` that 404s (#1256): `storyRoot` is the site base in that case.
           tocHref: story ? walkContentsHref(story) : storyRoot,
@@ -784,7 +784,7 @@ export function navItemLinks(item: NavItem): { label: string; href: string }[] {
   if (item.kind === "mega") {
     return [
       ...item.mega.tiles.map((t) => ({ label: t.label, href: t.href })),
-      { label: item.mega.spine.title, href: item.mega.spine.href },
+      ...(item.mega.spine.locked ? [] : [{ label: item.mega.spine.title, href: item.mega.spine.href }]),
     ];
   }
   return item.children
@@ -874,7 +874,7 @@ export interface NavSurface {
  *  that later picked up a footer link and a home tile would sit on three surfaces with the ceiling
  *  test reporting two. */
 export function navItemDestinations(item: NavItem): { label: string; href: string }[] {
-  if (item.kind !== "mega") return navItemLinks(item);
+  if (item.kind !== "mega" || item.mega.spine.locked) return navItemLinks(item);
   return [
     ...item.mega.tiles.map((t) => ({ label: t.label, href: t.href })),
     { label: item.mega.spine.title, href: item.mega.spine.href },

@@ -87,15 +87,11 @@ const { items, active, title, primary } = Astro.props;
                   </a>
                 ))}
               </div>
-              <div class="nav-mega-cols">
+              {!m.spine.locked && <div class="nav-mega-cols">
                 <div class="nav-mega-spine">
-                  <a class:list={["nav-mega-spine-head", { "is-locked": m.spine.locked }]} href={withBase(m.spine.href)}>
+                  <a class="nav-mega-spine-head" href={withBase(m.spine.href)}>
                     <span class="nav-mega-spine-title">{m.spine.title}</span>
-                    {m.spine.locked ? (
-                      <Icon name="locked" size={12} class="nav-mega-lock" />
-                    ) : (
-                      <span class="nav-mega-spine-count">{m.spine.count}</span>
-                    )}
+                    <span class="nav-mega-spine-count">{m.spine.count}</span>
                   </a>
                   <p class="nav-mega-spine-blurb">{m.spine.blurb}</p>
                   {m.spine.items.map((it) => (
@@ -103,13 +99,12 @@ const { items, active, title, primary } = Astro.props;
                       <span class="nav-mega-num">{it.num}</span>
                       <span class="nav-mega-link-main">
                         <span class="nav-mega-link-label">{it.label}</span>
-                        {it.blurb && <span class="nav-mega-link-blurb">{it.blurb}</span>}
                       </span>
                     </a>
                   ))}
-                  <a class="nav-mega-toc" href={withBase(m.spine.tocHref)}>Open the table of contents →</a>
+                  <a class="nav-mega-toc" href={withBase(m.spine.tocHref)}>Chapter guide →</a>
                 </div>
-              </div>
+              </div>}
             </div>
           )}
         </div>

@@ -1,6 +1,7 @@
 ---
 import { features } from "@watermark/core/features";
 import { currentSiteForPath, siteState } from "@watermark/core/sites";
+import OverviewFrame from "../components/OverviewFrame.astro";
 import TopicFrame from "../components/lens/TopicFrame.astro";
 import RecordFrame from "../components/RecordFrame.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
@@ -133,6 +134,8 @@ const trail = trailFor(Astro.url.pathname, {
           <RecordFrame site={site}><slot /></RecordFrame>
         ) : site && (section === "environment" || section === "economy") ? (
           <TopicFrame slug={site.slug}><slot /></TopicFrame>
+        ) : site?.selectable && ["home", "story", "leads", "contacts"].includes(section) ? (
+          <OverviewFrame><slot /></OverviewFrame>
         ) : <slot />}
       </main>
     </div>

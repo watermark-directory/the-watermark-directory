@@ -69,7 +69,7 @@ const ch = story.chapters.find((c) => c.slug === chapter) ?? {
   title: fm.title,
 };
 const step = ch.step;
-const total = story.chapters.length;
+
 const prev = walkChapterByStep(story, step - 1);
 const next = walkChapterByStep(story, step + 1);
 const prevHref = prev?.live ? chapterHref(story, prev.slug) : undefined;
@@ -115,7 +115,7 @@ const articleLd = Astro.site
   <div class="walk-chapter-page">
     <PathWayfinding step={step} story={story} />
 
-    <div class="walk-chapter-eyebrow">{fm.eyebrow ?? `Chapter ${step} of ${total} · the story`}</div>
+    {fm.eyebrow && <div class="walk-chapter-eyebrow">{fm.eyebrow}</div>}
     <h1 class="walk-chapter-h1">{ch.title}</h1>
 
     <Content components={STORY_COMPONENTS} />

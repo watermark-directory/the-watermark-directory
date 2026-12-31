@@ -25,13 +25,13 @@ const total = chapters.length;
 const leave = leaveHref ?? walkContentsHref(story);
 ---
 
-<nav class="walk-bar" aria-label={`Walk — step ${step} of ${total}`}>
-  <span class="walk-bar-label">On the story</span>
+<nav class="walk-bar" aria-label={`Story — chapter ${step} of ${total}`}>
+  <span class="walk-bar-label">The story</span>
   <div class="walk-dots">
     {
       chapters.map((c) => {
         const state = c.step === step ? "is-current" : c.step < step ? "is-done" : "is-future";
-        const title = `Step ${c.step}: ${c.title}`;
+        const title = `Chapter ${c.step}: ${c.title}`;
         const current = c.step === step ? "step" : undefined;
         return c.live ? (
           <a class:list={["walk-dot", state]} href={chapterHref(story, c.slug)} title={title} aria-label={title} aria-current={current}></a>
@@ -41,6 +41,6 @@ const leave = leaveHref ?? walkContentsHref(story);
       })
     }
   </div>
-  <span class="walk-step">step {step} / {total}</span>
-  <a class="walk-leave" href={leave}>✕ leave</a>
+  <span class="walk-step">Chapter {step} of {total}</span>
+  <a class="walk-leave" href={leave}>All chapters →</a>
 </nav>

@@ -45,12 +45,13 @@ const dateline = `${site.place}, ${siteState(slug)}`;
 // The board is feed-driven (#796): a site renders its own `leads`; a site with none falls back to
 // the readiness needs board (<SiteNeeds>, #781). Recently-closed is the reference build's curated
 // presentation rail (no per-site closed-leads feed yet), so it's reference-only.
-const hasLeads = hasFeed("leads");
-const leads = hasLeads ? loadFeed<Lead[]>("leads") : [];
+const leads = hasFeed("leads") ? loadFeed<Lead[]>("leads") : [];
+const hasLeads = leads.length > 0;
+const filters = LEAD_FILTERS.filter((f) => f.key === "all" || leadCount(leads, f.key) > 0);
 const closedCount = isReferenceSite(slug) ? RECENTLY_CLOSED.length : 0;
 const needsCount = lockedSections(slug).length;
 
-const stats = leadStats(leads, closedCount);
+const stats = leadStats(leads, closedCount).filter((s) => s.n > 0);
 const submitHref = withSite("/submit");
 const recordHref = withSite("/record/");
 // Past this many characters of detail + note a lead is clamped behind "Show full lead".
@@ -65,81 +66,16 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
   rail={false}
   description={`Every gap we're chasing on the ${site.place} site, in the open — each lead unverified until a source corroborates it.`}
 >
-  {!hasLeads ? (
-    <div class="leads">
-      <header class="leads-head">
-        <a class="leads-back" href={withSite()}>← Back to the site</a>
-        <div class="leads-head-row">
-          <div class="leads-head-main">
-            <div class="leads-kicker">Open investigation · {dateline}</div>
-            <h1>Open leads</h1>
-            <p class="leads-lead">
-              This is an early build of the {site.place} record — there's no curated leads board
-              yet. What it needs most are the <strong>sources behind the sections still locked</strong>
-              below. We don't fill them with another site's record; bring a document and it opens
-              that section.
-            </p>
-          </div>
-          {features.submissions && (<a class="leads-submit" href={submitHref}>
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Submit a lead
-          </a>)}
-        </div>
-      </header>
-
-      <div class="leads-layout">
-        <div class="leads-main">
-          <div class="leads-count">
-            <span class="leads-count-l">{needsCount} {needsCount === 1 ? "section needs" : "sections need"} sources</span>
-            <span class="leads-count-rule" aria-hidden="true"></span>
-          </div>
-          <SiteNeeds slug={slug} />
-          <p class="leads-listfoot">
-            As each section is sourced it opens into <a href={recordHref}>the record →</a>
-          </p>
-        </div>
-
-        <aside class="leads-rail" aria-label="How leads work">
-          {features.submissions && (<div class="leads-cta">
-            <div class="leads-cta-kicker">Build the record</div>
-            <div class="leads-cta-h">Know something we don't?</div>
-            <p class="leads-cta-p">
-              A document, a name, a correction. We log every submission as a lead — not a verdict — and review
-              before the record changes.
-            </p>
-            <a class="leads-cta-btn" href={submitHref}>Submit a lead →</a>
-          </div>)}
-
-          <div class="leads-lifecycle">
-            <div class="leads-rail-kicker">How a lead closes</div>
-            <ol class="leads-lc-list">
-              {LEAD_LIFECYCLE.map((p) => (
-                <li class="leads-lc-step">
-                  <span class="leads-lc-num">{p.num}</span>
-                  <span class="leads-lc-main">
-                    <span class="leads-lc-title">{p.title}</span>
-                    <span class="leads-lc-desc">{p.desc}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </aside>
-      </div>
-    </div>
-  ) : (
   <div class="leads">
     <header class="leads-head">
-      <a class="leads-back" href={withSite()}>← Back to the site</a>
       <div class="leads-head-row">
         <div class="leads-head-main">
           <div class="leads-kicker">Open investigation · {dateline}</div>
           <h1>Open leads</h1>
           <p class="leads-lead">
-            Every gap we're chasing on this site, in the open. Each lead is <strong>unverified inference</strong>
-            until a source corroborates it — and every one traces to the
-            <a href={withBase("/docs/dossier")}>corpus-completeness audit</a> or a working hypothesis.
-            Pick one up, answer it, or bring the document that closes it.
+            {hasLeads ? <>These questions come from the <a href={withBase("/docs/dossier")}>record audit</a> and ongoing research in {site.place}. Each lead stays <strong>unverified</strong> until a source confirms it.</> : needsCount
+              ? `The ${site.place} record needs sources for the sections below. A document can help fill a gap.`
+              : `There are no open leads listed for ${site.place} right now.`}
           </p>
         </div>
         {features.submissions && (<a class="leads-submit" href={submitHref}>
@@ -149,7 +85,7 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
       </div>
     </header>
 
-    <div class="leads-stats">
+    {hasLeads && <div class="leads-stats">
       {
         stats.map((s) => (
           <div class="leads-stat">
@@ -158,30 +94,28 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
           </div>
         ))
       }
-    </div>
+    </div>}
 
     <div class="leads-layout">
       <div class="leads-main">
+        {!hasLeads && needsCount > 0 && <SiteNeeds slug={slug} />}
         {/* No-JS filter state — radios precede the toolbar + list so `:checked ~` reaches them. */}
-        {LEAD_FILTERS.map((f, i) => (
-          <input type="radio" name="lead-filter" id={`lf-${f.key}`} class="leads-filter-radio" checked={i === 0} />
-        ))}
+        {filters.length > 2 && <>
+          {filters.map((f, i) => (
+            <input type="radio" name="lead-filter" id={`lf-${f.key}`} class="leads-filter-radio" checked={i === 0} />
+          ))}
 
-        <div class="leads-toolbar" role="tablist" aria-label="Filter leads by kind">
-          {
-            LEAD_FILTERS.map((f) => (
-              <label class:list={["leads-filter", `lf-${f.key}`]} for={`lf-${f.key}`}>
-                {f.label}
-                <span class="leads-filter-n">{leadCount(leads, f.key)}</span>
-              </label>
-            ))
-          }
-        </div>
-
-        <div class="leads-count">
-          <span class="leads-count-l">{leads.length} open leads · unverified</span>
-          <span class="leads-count-rule" aria-hidden="true"></span>
-        </div>
+          <div class="leads-toolbar" role="group" aria-label="Filter leads by kind">
+            {
+              filters.map((f) => (
+                <label class:list={["leads-filter", `lf-${f.key}`]} for={`lf-${f.key}`}>
+                  {f.label}
+                  <span class="leads-filter-n">{leadCount(leads, f.key)}</span>
+                </label>
+              ))
+            }
+          </div>
+        </>}
 
         <div class="lead-list">
           {
@@ -239,21 +173,11 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
         </div>
 
         <p class="leads-listfoot">
-          Showing all {leads.length} open leads. Closed leads move into <a href={recordHref}>the record →</a>
+          Browse <a href={recordHref}>the record →</a>
         </p>
       </div>
 
       <aside class="leads-rail" aria-label="How leads work">
-        {features.submissions && (<div class="leads-cta">
-          <div class="leads-cta-kicker">Build the record</div>
-          <div class="leads-cta-h">Know something we don't?</div>
-          <p class="leads-cta-p">
-            A document, a name, a correction. We log every submission as a lead — not a verdict — and review
-            before the record changes.
-          </p>
-          <a class="leads-cta-btn" href={submitHref}>Submit a lead →</a>
-        </div>)}
-
         <div class="leads-lifecycle">
           <div class="leads-rail-kicker">How a lead closes</div>
           <ol class="leads-lc-list">
@@ -271,7 +195,7 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
           </ol>
         </div>
 
-        {isReferenceSite(slug) ? (
+        {hasLeads && isReferenceSite(slug) ? (
           <div class="leads-closed">
             <div class="leads-closed-head">
               <span class="leads-rail-kicker leads-rail-kicker--forest">Recently closed</span>
@@ -295,5 +219,4 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
       </aside>
     </div>
   </div>
-  )}
 </Base>
