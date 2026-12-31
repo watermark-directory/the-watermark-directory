@@ -8,7 +8,7 @@ import { withBase } from "@watermark/core/base";
 const PROFILE_URL = "/api/account/profile";
 const NOTIF_URL = "/api/account/notifications";
 // Use the Astro build-time base so redirects work regardless of deploy base path.
-const LOGIN_PATH = withBase("/account/login");
+const LOGIN_PATH = `${withBase("/account/login")}?next=${encodeURIComponent(location.pathname + location.hash)}`;
 
 function getToken(): string | null {
   const token = sessionStorage.getItem("watermark_id_token");
@@ -70,7 +70,15 @@ async function loadProfile(token: string): Promise<void> {
   const nameInput = document.getElementById("profile-display-name") as HTMLInputElement | null;
   if (nameInput && data.display_name) nameInput.value = data.display_name;
   setText("profile-email", data.email);
-  setText("profile-role", data.role);
+  const roles: Record<string, string> = {
+    standard: "Member",
+    "early-access": "Early access",
+    "site-admin": "Site administrator",
+    admin: "Administrator",
+  };
+  setText("profile-role", roles[data.role] ?? data.role);
+  const admin = document.getElementById("account-admin");
+  if (admin) admin.hidden = data.role !== "admin" && data.role !== "site-admin";
   const loading = document.getElementById("profile-loading");
   const form = document.getElementById("profile-form-wrap");
   if (loading) loading.hidden = true;
@@ -109,10 +117,35 @@ async function loadNotifications(token: string): Promise<void> {
   const freqEl = document.getElementById(`notif-freq-${data.frequency}`) as HTMLInputElement | null;
   if (freqEl) freqEl.checked = true;
 
+  const filter = document.querySelector<HTMLInputElement>("#site-filter");
+  const sites = Array.from(document.querySelectorAll<HTMLInputElement>("#notif-sites input"));
+  const updateCount = () =>
+    setText("site-count", `${sites.filter((site) => site.checked).length} of ${sites.length} selected`);
+  function filterSites() {
+    const query = filter?.value.trim().toLowerCase() || "";
+    let matches = 0;
+    for (const site of sites) {
+      const label = site.closest("label");
+      if (!label) continue;
+      // Keep checked sites in FormData even when the filter hides their labels.
+      label.hidden = !label.textContent?.toLowerCase().includes(query);
+      if (!label.hidden) matches++;
+    }
+    const empty = document.getElementById("no-sites");
+    if (empty) empty.hidden = matches > 0;
+  }
+  filter?.addEventListener("input", filterSites);
+  filter?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") e.preventDefault();
+  });
+  document.getElementById("notif-sites")?.addEventListener("change", updateCount);
+  filterSites();
+  updateCount();
+
   const emailNote = document.getElementById("notif-email-note");
   if (emailNote) {
     emailNote.textContent = data.email_verified
-      ? "Your email is verified — you can receive notifications."
+      ? "Email verified"
       : "Verify your email address to receive notifications.";
   }
 
@@ -122,82 +155,75 @@ async function loadNotifications(token: string): Promise<void> {
   if (form) form.hidden = false;
 }
 
-async function init(): Promise<void> {
+function init(): void {
   const token = getToken();
   if (!token) {
     window.location.href = LOGIN_PATH;
     return;
   }
 
-  await Promise.all([loadProfile(token), loadNotifications(token)]);
-
-  // Profile form save
-  const profileForm = document.getElementById("profile-form") as HTMLFormElement | null;
-  if (profileForm) {
-    profileForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const tok = getToken();
-      if (!tok) {
-        window.location.href = LOGIN_PATH;
+  // Bind before either independent request can reveal a live form.
+  for (const section of ["profile", "notif"]) {
+    const form = document.querySelector<HTMLFormElement>(`#${section}-form`);
+    if (!form) continue;
+    const status = `${section}-status`;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    let revision = 0;
+    form.addEventListener("input", (event) => {
+      if (!(event.target as HTMLInputElement).name) return;
+      revision++;
+      setStatus(status, "Unsaved changes", "info");
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const current = getToken();
+      if (!current) {
+        location.href = LOGIN_PATH;
         return;
       }
-      const data = new FormData(profileForm);
-      const payload: Record<string, string | null> = {
-        display_name: (data.get("display_name") as string)?.trim() || null,
-      };
-      setStatus("profile-status", "Saving...", "info");
-      const res = await fetch(PROFILE_URL, {
-        method: "PATCH",
-        headers: bearer(tok),
-        body: JSON.stringify(payload),
-      }).catch(() => null);
-      if (!res) return setStatus("profile-status", "Network error — please try again.", "err");
-      if (res.status === 401) {
-        window.location.href = LOGIN_PATH;
-        return;
-      }
-      if (res.ok) {
-        setStatus("profile-status", "Saved.", "ok");
-      } else {
-        const out = (await res.json().catch(() => ({}))) as { error?: string };
-        setStatus("profile-status", out.error ? `Error: ${out.error}` : "Failed to save.", "err");
+      const data = new FormData(form);
+      const profile = section === "profile";
+      const payload = profile
+        ? { display_name: String(data.get("display_name") || "").trim() || null }
+        : {
+            sites: data.getAll("sites"),
+            categories: data.getAll("categories"),
+            frequency: data.get("frequency"),
+          };
+      const saving = revision;
+      button.disabled = true;
+      setStatus(status, "Saving…", "info");
+      try {
+        const res = await fetch(profile ? PROFILE_URL : NOTIF_URL, {
+          method: "PATCH",
+          headers: bearer(current),
+          body: JSON.stringify(payload),
+        });
+        if (res.status === 401) {
+          location.href = LOGIN_PATH;
+          return;
+        }
+        if (!res.ok) {
+          const out = (await res.json().catch(() => null)) as { error?: string } | null;
+          setStatus(status, out?.error || "Could not save. Please try again.", "err");
+        } else if (saving === revision) {
+          setStatus(status, profile ? "Profile saved." : "Preferences saved.", "ok");
+        }
+      } catch {
+        setStatus(status, "Network error. Please try again.", "err");
+      } finally {
+        button.disabled = false;
       }
     });
   }
 
-  // Notifications form save
-  const notifForm = document.getElementById("notif-form") as HTMLFormElement | null;
-  if (notifForm) {
-    notifForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const tok = getToken();
-      if (!tok) {
-        window.location.href = LOGIN_PATH;
-        return;
-      }
-      const data = new FormData(notifForm);
-      const sites = data.getAll("sites") as string[];
-      const categories = data.getAll("categories") as string[];
-      const frequency = (data.get("frequency") as string) || "immediate";
-      setStatus("notif-status", "Saving...", "info");
-      const res = await fetch(NOTIF_URL, {
-        method: "PATCH",
-        headers: bearer(tok),
-        body: JSON.stringify({ sites, categories, frequency }),
-      }).catch(() => null);
-      if (!res) return setStatus("notif-status", "Network error — please try again.", "err");
-      if (res.status === 401) {
-        window.location.href = LOGIN_PATH;
-        return;
-      }
-      if (res.ok) {
-        setStatus("notif-status", "Saved.", "ok");
-      } else {
-        const out = (await res.json().catch(() => ({}))) as { error?: string };
-        setStatus("notif-status", out.error ? `Error: ${out.error}` : "Failed to save.", "err");
-      }
-    });
-  }
+  void loadProfile(token).catch(() =>
+    setLoadError("profile-loading", "Could not read your profile. Reload to retry."),
+  );
+  void loadNotifications(token).catch(() =>
+    setLoadError("notif-loading", "Could not read preferences. Reload to retry."),
+  );
 }
 
-void init();
+init();

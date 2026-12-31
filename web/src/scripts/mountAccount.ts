@@ -7,7 +7,7 @@ export function mountAccount(root: HTMLElement): void {
   createRoot(root).render(
     createElement(AuthShell, {
       loginHref: withBase("/account/login"),
-      logoutHref: withBase("/account/logout"),
+      accountHref: withBase("/account"),
     }),
   );
 }

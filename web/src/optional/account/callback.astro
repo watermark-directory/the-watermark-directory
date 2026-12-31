@@ -1,39 +1,34 @@
 ---
-import Base from "~/layouts/Base.astro";
+import AccountFrame from "~/layouts/AccountFrame.astro";
 import { withBase } from "@watermark/core/site";
 
 const cognitoDomain = import.meta.env.PUBLIC_COGNITO_DOMAIN;
 const clientId = import.meta.env.PUBLIC_COGNITO_CLIENT_ID;
 const enabled = Boolean(cognitoDomain && clientId);
-const callbackPath = withBase("/account/callback");
 ---
 
-<Base title="Signing in…" section="home" rail={false}>
-  <div class="account-page">
-    <div class="account-flow" id="callback-flow">
-      <p class="account-flow-msg" id="callback-msg">
-        {enabled ? "Completing sign-in…" : "Sign-in is not enabled on this deployment."}
-      </p>
-    </div>
+<AccountFrame title="Sign in" flow>
+  <p role="status" id="callback-msg">{enabled ? "Completing sign-in…" : "Accounts are unavailable here."}</p>
+  <div class="account-actions" id="callback-actions" hidden={enabled}>
+    <a class="btn" href={withBase("/account/login")}>Try again</a>
+    <a href={withBase("/")}>Return home</a>
   </div>
-</Base>
+</AccountFrame>
 
 {
   enabled && (
-    <script
-      define:vars={{ callbackPath }}
-      is:inline
-    >
+    <script is:inline>
       (async function () {
         var msg = document.getElementById("callback-msg");
         function fail(text) {
           if (msg) msg.textContent = text;
+          document.getElementById("callback-actions").hidden = false;
         }
 
         var params = new URLSearchParams(location.search);
         var code = params.get("code");
         var stateRaw = params.get("state");
-        if (!code) return fail("Sign-in failed: no authorization code returned.");
+        if (!code) return fail("Sign-in was interrupted. Try again to continue.");
 
         if (!stateRaw || stateRaw !== sessionStorage.getItem("watermark_oauth_state")) {
           return fail("Sign-in expired. Please sign in again.");
@@ -43,9 +38,7 @@ const callbackPath = withBase("/account/callback");
         sessionStorage.removeItem("watermark_login_next");
 
         var verifier = sessionStorage.getItem("watermark_pkce_cv");
-        if (!verifier) return fail("Sign-in failed: PKCE verifier missing. Please try signing in again.");
-
-        var redirectUri = location.origin + callbackPath;
+        if (!verifier) return fail("This sign-in session has expired. Please try again.");
 
         var res;
         try {
@@ -55,10 +48,10 @@ const callbackPath = withBase("/account/callback");
             body: JSON.stringify({ code: code, code_verifier: verifier }),
           });
         } catch (e) {
-          return fail("Sign-in failed: network error.");
+          return fail("Check your connection and try signing in again.");
         }
 
-        if (!res.ok) return fail("Sign-in failed: token exchange error (" + res.status + ").");
+        if (!res.ok) return fail("We could not complete sign-in. Please try again.");
 
         var tokens = await res.json();
         sessionStorage.setItem("watermark_id_token", tokens.id_token);
@@ -84,26 +77,10 @@ const callbackPath = withBase("/account/callback");
           }
         } catch (e) {}
         location.replace(destination.href);
-      })();
+      })().catch(() => {
+        document.getElementById("callback-msg").textContent = "We could not finish. Check your connection and allow browser storage, then try again.";
+        document.getElementById("callback-actions").hidden = false;
+      });
     </script>
   )
 }
-
-<style>
-  .account-page {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40vh;
-    padding: var(--sp-8);
-  }
-
-  .account-flow {
-    text-align: center;
-  }
-
-  .account-flow-msg {
-    font-size: var(--fs-sm);
-    color: var(--bosc-muted);
-  }
-</style>

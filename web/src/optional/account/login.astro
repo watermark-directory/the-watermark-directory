@@ -1,5 +1,5 @@
 ---
-import Base from "~/layouts/Base.astro";
+import AccountFrame from "~/layouts/AccountFrame.astro";
 import { withBase } from "@watermark/core/site";
 
 const cognitoDomain = import.meta.env.PUBLIC_COGNITO_DOMAIN;
@@ -9,22 +9,13 @@ const enabled = Boolean(cognitoDomain && clientId);
 const callbackPath = withBase("/account/callback");
 ---
 
-<Base title="Sign in" section="home" rail={false}>
-  <div class="account-page">
-    {
-      enabled ? (
-        <div class="account-flow" id="login-flow">
-          <p class="account-flow-msg">Signing you in…</p>
-        </div>
-      ) : (
-        <div class="account-flow account-flow--disabled">
-          <p class="account-flow-msg">Sign-in is not yet enabled on this deployment.</p>
-          <a href={withBase("/")} class="btn">Return home</a>
-        </div>
-      )
-    }
+<AccountFrame title="Sign in" flow>
+  <p role="status" id="login-msg">{enabled ? "Opening the sign-in page…" : "Accounts are unavailable here."}</p>
+  <div class="account-actions" id="login-actions" hidden={enabled}>
+    <a class="btn" href={withBase("/account/login")}>Try again</a>
+    <a href={withBase("/")}>Return home</a>
   </div>
-</Base>
+</AccountFrame>
 
 {
   enabled && (
@@ -69,27 +60,10 @@ const callbackPath = withBase("/account/callback");
         authUrl.searchParams.set("state", state);
 
         location.href = authUrl.toString();
-      })();
+      })().catch(() => {
+        document.getElementById("login-msg").textContent = "We could not finish. Check your connection and allow browser storage, then try again.";
+        document.getElementById("login-actions").hidden = false;
+      });
     </script>
   )
 }
-
-<style>
-  .account-page {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40vh;
-    padding: var(--sp-8);
-  }
-
-  .account-flow {
-    text-align: center;
-  }
-
-  .account-flow-msg {
-    font-size: var(--fs-sm);
-    color: var(--bosc-muted);
-    margin-bottom: var(--sp-4);
-  }
-</style>

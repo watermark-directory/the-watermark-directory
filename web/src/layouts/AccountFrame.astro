@@ -1,0 +1,27 @@
+---
+import Base from "./Base.astro";
+import { withBase } from "@watermark/core/site";
+import "../styles/account.css";
+
+interface Props {
+  title: string;
+  intro?: string;
+  flow?: boolean;
+}
+
+const { title, intro, flow = false } = Astro.props;
+---
+<Base title={title} rail={false} noindex>
+  <article class:list={["account-page", { "account-flow": flow }]}>
+    <header>
+      <div>
+        <div class="account-label">Watermark · {flow ? "Account" : "Network"}</div>
+        <h1>{title}</h1>
+        {intro && <p>{intro}</p>}
+      </div>
+      <slot name="actions" />
+    </header>
+    <noscript>Enable JavaScript to use this page. <a href={withBase("/")}>Return home</a></noscript>
+    <slot />
+  </article>
+</Base>

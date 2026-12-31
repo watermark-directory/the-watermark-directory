@@ -418,27 +418,10 @@ a { color: var(--bosc-link); }
   letter-spacing: 0;
 }
 
-.account-chip-role {
-  font-size: var(--fs-nano);
-  font-family: var(--font-mono);
-  color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+@media (max-width: 960px) {
+  .account-chip-label { display: none; }
+  .account-chip { padding: 5px; }
 }
-
-.account-chip-signout {
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: var(--fs-nano);
-  font-family: var(--font-mono);
-  cursor: pointer;
-  padding: 0 2px;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.account-chip-signout:hover { color: var(--bosc-bg); }
 
 /* ---- Site build-phase pill (site tier, beside the chip) — sage on the ink bar ---- */
 /* DesignSync · PhaseDot — the neutral status ramp (the design system's PhaseDot): only `live`
