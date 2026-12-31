@@ -1265,7 +1265,9 @@ _VAN_WERT = SiteProfile(
                 "May 4 council hearing (#1401). Neither source gives this campus a rating. "
                 "[verified] AEP-2025-OH019 (PJM TEAC, Dec 1 2026, slide 29) requests 500 MW "
                 "initially and 1,300 MW total south of Maddox Creek. The proposed Norse station "
-                "off Stripe Road supports a QTS link [inference]. AEP names no customer. "
+                "off Stripe Road and the 500 MW by 2028 in both AEP's original request "
+                "(Aug 5 2025, slide 7) and Thor's Aug 19 release support a QTS link [inference]. "
+                "AEP names no customer. "
                 "Neither grid figure establishes IT demand."
             ),
             # No disclosed gensets or air permit → the N+1 backup cross-check and the air-dispatch
@@ -2229,7 +2231,9 @@ _URBANA = SiteProfile(
                 "the disclosed load when a PJM interconnection application or an air permit surfaces it. "
                 "RETAINED after a search for a naming instrument (#1353, 2026-07-10; PJM half corrected "
                 "2026-12-26): PJM need Dayton-2025-006 asks for 150 MW by 10/2026 and 300 MW by 6/2030 "
-                "near AES Ohio's Urbana Substation and is probably this campus [inference], but it names "
+                "near AES Ohio's Urbana Substation. NV5's 150 MW proposal (Nov 3 2026 council "
+                "packet, p. 140) leaves the power basis unspecified. The PJM request probably "
+                "relates to this campus [inference], but it names "
                 "no customer and is a total grid request, so it is not adopted here (lead URB-PJM-NEED). "
                 "The only Champaign generation "
                 "queue item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA ECHO ICIS-AIR shows no "
@@ -3245,7 +3249,8 @@ _TROY_PIQUA = SiteProfile(
                 "Agreement (as of 2026-01-23) reserves 500,000 GPD (Tier I) rising to 2.0 MGD (Tier "
                 "II), and its parties acknowledge that 'a significant amount of Water ... will be "
                 "consumed and evaporated' (Section 6(f), p. 6). Section 2(d), p. 2 anticipates "
-                "primarily non-contact cooling water in the sewer [verified]. The City's project "
+                "primarily non-contact cooling water in the sewer [verified]. The shared sewer "
+                "application (Ohio EPA 4462050, sections 1-4) does not isolate J5's flow. The City's project "
                 "page and Meta's fact sheet, both later, describe a closed loop; the fact sheet says "
                 "its dry coolers need 'no operational water for cooling'. B1 (#1681) ran the A3 "
                 "cooling-cycling reconciliation harness (watermark cooling-reconcile, epic #1676): "
@@ -5381,17 +5386,8 @@ _BOWLING_GREEN = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    # grid / facility — the disclosed Meta campus (#1435). SITE-PLAN-grounded (#1327 Urbana precedent):
-    # operator/type/floor-area/investment are disclosed [verified]; the IT load is carried as the
-    # disclosed ~180 MW peak [reference] (a design ceiling, NOT an air-permit disclosure of the DC's
-    # own load — that stays [open]); the campus is designed self-powered BEHIND THE METER by the
-    # Apollo plant (350 MW net gas + 119.5 MW / 239 MWh BESS, OPSB 25-0973-EL-BLN — #1437), so
-    # the ~2x 350-vs-180 MW oversizing is a Phase-2 signal.
-    # Liames PTIO P0140430 lists engines but withholds ratings. The Apollo power plant
-    # has separate equipment. Leave generator-based sizing open. Because the load is served behind the
-    # meter ([reference] the Ohio HB 15 self-generation pathway), the economics-demand-pressure feed
-    # is a GRID-SERVED COUNTERFACTUAL — the actual grid draw is ~0; the grid-posture modeling is the
-    # grid sub-issue (#1440). See data/extracted/bowling-green/data-centers.md.
+    # The retail grid project and Apollo generation have separate filings.
+    # Neither gives the IT load, generation share or actual grid purchases.
     facilities=(
         SiteFacility(
             name="Bowling Green Data Center (Project Accordion)",
@@ -5434,7 +5430,7 @@ _BOWLING_GREEN = SiteProfile(
             operator="Meta Platforms; land/nominee entity Liames, LLC",
             operator_citation=(
                 "[verified] Meta, 'Hello, Bowling Green' (2025-04-09); land/nominee entity Liames, LLC "
-                "is the customer of record on OPSB 25-0973-EL-BLN."
+                "is the customer of record on Dowling-Optimus, OPSB 25-0040-EL-BNR, PDF p. 3."
             ),
             end_use=DcEndUse.HYPERSCALE,
             end_use_citation=(
@@ -5445,21 +5441,15 @@ _BOWLING_GREEN = SiteProfile(
             it_load_high_mw=180.0,  # the disclosed ~180 MW peak (the 715k sq ft x 250 W/sq ft screen reproduces 178.75 MW, corroborating it)
             it_load_source=ItLoadGrounding.REFERENCE,
             it_load_citation=(
-                "[reference] the disclosed 'up to ~180 MW at peak' for the initial phase — reported via "
-                "the Apollo OPSB filings (25-0973-EL-BLN) in press (BG Independent, Data Center "
-                "Dynamics), NOT an air-permit or PJM-interconnection disclosure of the data center's own "
-                "load, so the official/interconnection MW stays [open]. Carried as the it_load central "
-                "per #1435; it is a design CEILING (peak), so downstream figures (peak x PUE x load "
-                "factor) run conservative-high. The low bound is a floor-area SCREENING floor — the "
-                "disclosed 715,000 sq ft initial building x 75 W/sq ft whole-building IT density (53.6 "
-                "MW); the same screen at 250 W/sq ft yields 178.75 MW, closely corroborating the "
-                "disclosed ~180 MW peak from just under it (a corroboration, not a second source). The campus is "
-                "designed SELF-POWERED behind the meter by the Apollo plant (350 MW NET gas — 491 MW gross, "
-                "derated — plus 119.5 MW / 239 MWh of BESS, Will-Power OH LLC, OPSB 25-0973-EL-BLN, approved "
-                "2026-02-03, Ohio EPA PTI P0139272 issued 2026-06-02 — #1437). "
-                "Meta's letter to the trustees makes no Phase 2 announcement. The Apollo air "
-                "permit does NOT close this [open]: it permits the PLANT's emissions and names no customer "
-                "load. Replace with the disclosed load when an air permit or interconnection filing names it."
+                "[reference] The initial 180 MW peak estimate comes from press reporting "
+                "(BG Independent and Data Center Dynamics). Epoch AI projects 163 MW of IT power "
+                "for the first two buildings in April 2027 and 422 MW for four in January 2028 "
+                "(Meta Bowling Green, Buildout). [verified] FirstEnergy names Liames and two data "
+                "centers in OPSB 25-0040-EL-BNR (PDF pp. 2-4, 18), with about 220 MVA proposed. "
+                "PJM's 2024 ATSI local plan, slides 52-53 (ATSI-2023-044, s3361.1), gives "
+                "220 MW anticipated grid load. Neither is IT demand. [inference] The lower bound "
+                "uses 715,000 sq ft at 75 W/sq ft. The model retains the reported peak as a "
+                "conservative IT scenario. Actual IT load and grid purchases remain [open]."
             ),
             # The public copy of P0140430 omits generator ratings, so the N+1 backup
             # cross-check and the air-dispatch fleet model are absent; the Apollo gensets belong to a
@@ -5504,7 +5494,8 @@ _BOWLING_GREEN = SiteProfile(
             cooling_model_source="reference",
             cooling_model_citation=(
                 "[reference] Meta's Middleton Township letter (Meta-Middleton-Township-Letter-010726.pdf, "
-                "p. 1) describes closed-loop, "
+                "p. 1) describes closed-loop cooling. Epoch AI projects 68 unidentified dry coolers "
+                "in Q2 2027 (Meta Bowling Green, Cooling). Meta describes a system that is "
                 "liquid-cooled with dry coolers — 'no operational water', with domestic/cleaning/fire "
                 "use only. In tension with the NWWSD wholesaling BG water to Meta (contract ceiling 1.5 "
                 "MGD, Aug 2024; conflicting ~50k vs ~600k GPD figures; a Meta-funded 2 MG tank + 16-in "
@@ -5543,10 +5534,10 @@ _BOWLING_GREEN = SiteProfile(
         "press-sourced: Toledo Edison's own filed P.U.C.O. No. 8, Original Sheet 3, DEFINITION OF "
         "TERRITORY, effective 2026-03-01, names Wood County among the ten counties of 'Company's "
         "Territory' (data/documents/grid/bowling-green/TE-2026-Electric-Service.pdf). A county is "
-        "not a parcel, so the parcel-level certified-territory read stays [open]. The campus is "
-        "designed self-powered BEHIND THE METER by the Apollo plant (OPSB 25-0973-EL-BLN), whose "
-        "Condition 15 BARS any interconnection with the PJM Transmission System — so its modelled "
-        "grid draw is ~0 and what Toledo Edison actually sells it is [open]. "
+        "not a parcel. [verified] The Dowling-Optimus notice (OPSB 25-0040-EL-BNR, "
+        "PDF pp. 2-4) identifies Toledo Edison, ATSI and Liames and proposes four "
+        "metered retail delivery points. Apollo's certificate (25-0973-EL-BLN, Condition 15) "
+        "restricts the generator. Campus grid purchases remain [open]. "
         "READ THE PER-UTILITY LOAD SHARE BELOW AS A MAGNITUDE COMPARISON ONLY (the campus dwarfs "
         "the muni's retail at ~3.6x on energy — the point being that the muni could never serve "
         "it), NOT as the campus's serving-utility ratio; a per-facility serving-utility "

@@ -1,0 +1,118 @@
+meta:
+  generated_at: '2026-12-31'
+  topic: Utility service, sewer flow and IT scope across four Ohio campuses
+  method: One-based PDF pages, displayed HTML fields and visually checked scans. Digests cover downloaded
+    bytes.
+sources:
+- url: https://www.firstenergycorp.com/content/dam/corporate/transmission/Ohio/dowling-optimus-cn.pdf
+  locator: PDF pp. 2–6, 18–19
+  sha256: b1aca1fdcb1818ebbe05e9ee3a070cc303685d41e5a6a068ecc9ac53c65bdab8
+- url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/postings/2024/atsi-local-plan-submission-of-the-supplemental-projects-for-2024-rtep.pdf
+  locator: slides 52–53
+  sha256: ab0b98ed4b6f32bf958cc7c363b279f6019597db4acd8efd6a197ff69225d09e
+- url: https://epoch.ai/data/ai-data-centers/directory/meta-bowling-green
+  locator: Cooling and Buildout
+  sha256: d020d28633cdc747653cab2cea407ebbc62927bcb397f1ed6a63c7430ff85530
+- url: https://piquadata.center/documents/2025-11-03-city-staff-presentation.pdf
+  locator: slides 3–4, 8, 12, 18
+  sha256: 26899a811da11ea561f30621ac926c6f2f1b915a7a7615a3ff3d9808bf154047
+- url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PD00008.fs.pdf
+  locator: Tables 13 and 16, pp. 28, 33
+  sha256: 171e2c41c96f112d7000e98c80ec37cf5a353481a282a6aa111834aceb4d595f
+- url: https://www.urbanaohio.com/uploads/1/2/4/6/124631710/2026-11-03_regular_meeting_packet.pdf
+  locator: pp. 119, 122, 138, 140–141
+  sha256: e66a1fac0ad56d145276d80af28feeb5866978371a6a9b5936322543695182d7
+- url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250805/20250805-item-07---aep-supplemental-projects.pdf
+  locator: slide 7
+  sha256: c9f63eb8f80fafd6f5482f8eeffbcda32dc47b4e4237b597d6e1ac3e3b837a75
+- url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-item-03---aep-supplemental-projects---presentation.pdf
+  locator: slide 29
+  sha256: 4e393e2548d5bc114f925d4a6fa65ecb7b7af8aab8cfe373311ec604e8aeda18
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3757367
+  locator: PDF 11
+  sha256: 6e4e19632969fc8df3be830da728c4020e31d99812dd52e7d3f251a3d23d9cab
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3800156
+  locator: PDF 11
+  sha256: 8d2b263d51f5a7e8ecf639ca830e8a651913ab9613815c7cd29ac4b722bdf1d7
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4249488
+  locator: PDF 10
+  sha256: 6f5bdd293e5e44a4a60faf140a1ccbf97b01c47503b497c6793161f617651fc6
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3882110
+  locator: PDF 11–12
+  sha256: dc284964440a77f2dd90cd27d2169aa96d52ff3c3b2fd626f48a367fd1597bb3
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462046
+  locator: PDF 2
+  sha256: b8e8dbed17deb1519f3383e9fc31c2c7a3be82e0555ea221b0f5d0f13d960bd1
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4146853
+  locator: PDF 1
+  sha256: 18853c2df9948628fa22655071a7e9f7ffa081c83c3f85e93bb0b2eef8fafcfb
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3926279
+  locator: PDF 4
+  sha256: 59c21d55130bb13d062dfcecf36e9b15f127e918946bacab3737645d2d57c5ef
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3873986
+  locator: PDF 6
+  sha256: 8bcbdad664e96bae780ecfbb316522fd6094fa8ca2a42adc8675cb739592a553
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4485914
+  locator: PDF 5
+  sha256: e7e8bc476cd1bc829d58435b4dbed2eda45214bdbd7674fc9d5384ae2ef0bcf0
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4485911
+  locator: PDF 1
+  sha256: c4d944062193ae14073a163b44d2c84090e63880ce88eb5713c352e827fdf5b0
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4185762
+  locator: PDF 1
+  sha256: e02c444357aff1a8bf7f9f8b083314fe908bc8ab1eaadeae8b746a741e053aba
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462050
+  locator: HTML sections 3 and 4
+  sha256: 7a8b3dda31b13149b4efab17bd65be53443933b453b13eb6254c5b3ae680bc3c
+- url: https://www.globenewswire.com/news-release/2025/08/19/3135865/0/en/Thor-Equities-Group-Expands-Portfolio-with-Key-Acquisition-in-North-America-s-Leading-Data-Center-Corridor.html
+  locator: Thor announcement, opening and 2028 delivery statement
+  method: Browser text only
+drinking_water:
+  connector: watermark.oepa.portal.sweep_portal
+  program: DRINKING WATER
+  limitations: All four county searches hit the 2,000 row cap. Screened plan titles and selected applications
+    for local suppliers. No absence conclusions.
+  counties:
+    CHAMPAIGN:
+      rows: 2000
+      truncated: true
+    MIAMI:
+      rows: 2000
+      truncated: true
+    VAN WERT:
+      rows: 2000
+      truncated: true
+    WOOD:
+      rows: 2000
+      truncated: true
+sewer_mgd:
+  piqua:
+    '2025':
+      start_average: 0.75
+      start_peak: 1
+      design_average: 2.56
+      design_peak: 3.41
+    '2026':
+      start_average: 0.41
+      start_peak: 0.55
+      design_average: 3.11
+      design_peak: 4.14
+    baseline: 3.48
+    proposed: 6.89
+    plant_design: 8.7
+conditional_it:
+  assumption: Full stated real power as whole-facility draw under closed_loop_dry. No change to profile
+    grades or estimates.
+  cases:
+    bowling-green:
+      input_mw: 220
+      low_mw: 146.7
+      high_mw: 191.3
+    urbana:
+      input_mw: 150
+      low_mw: 100.0
+      high_mw: 130.4
+    van-wert:
+      input_mw: 500
+      low_mw: 333.3
+      high_mw: 434.8

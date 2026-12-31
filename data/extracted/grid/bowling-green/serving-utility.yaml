@@ -91,13 +91,19 @@ loads:
       tag: '[verified/reference]'
       value: The Toledo Edison Company (FirstEnergy) — PJM, ATSI zone
       basis: >-
-        [verified] Wood County is inside Toledo Edison's tariffed territory (above), and
-        the site is adjacent the FirstEnergy Mercer Rd substation. [reference] Meta's own
-        announcement names Toledo Edison and commits the company to funding "network
-        upgrades, substations, transmission lines". No interconnection agreement, service
-        contract or PUCO filing naming this customer has been located — see
-        open_leads/META-SERVICE-AGREEMENT.
-    but_the_energy_does_not_come_from_there:
+        [verified] The Dowling–Optimus notice names ATSI and Toledo Edison and identifies
+        Liames as the customer for two data centers. Four metered 138 kV delivery points
+        serve a proposed addition of approximately 220 MVA. The local plan lists 220 MW
+        anticipated, a separate measure. Billing terms and actual purchases remain [open].
+      sources:
+        - 'https://www.firstenergycorp.com/content/dam/corporate/transmission/Ohio/dowling-optimus-cn.pdf#page=3'
+        - 'https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/postings/2024/atsi-local-plan-submission-of-the-supplemental-projects-for-2024-rtep.pdf#page=52'
+      project: 25-0040-EL-BNR
+      pjm_need: ATSI-2023-044
+      supplemental_id: s3361.1
+      proposed_mva_approx: 220
+      anticipated_mw: 220
+    apollo_generation:
       tag: '[verified]'
       statement: >-
         The campus is designed to be served BEHIND THE METER by the Apollo Power
@@ -109,12 +115,9 @@ loads:
         Board approval before any export.
       source: data/extracted/grid/bowling-green/apollo-power-generation-facility.yaml (#1437)
       consequence: >-
-        The campus's modelled GRID draw is ~0 and its serving-utility relationship is
-        therefore a standby/backup relationship of unknown size, not a supply one. What
-        Toledo Edison actually sells this customer is [open] and could be anything from a
-        full-requirements backup contract to nothing at all. THIS IS THE SINGLE MOST
-        LOAD-BEARING UNKNOWN AT THIS SITE and it is the reason the demand-pressure feed is
-        labelled a counterfactual (see economics_demand_pressure_coordination below).
+        Apollo's certificate restricts the generator. The campus has a separate
+        retail connection proposal. Neither the share supplied by Apollo nor the
+        magnitude of the customer's grid purchases is established.
     what_would_govern_if_it_were_grid-served:
       tag: '[verified]'
       statement: >-
@@ -245,12 +248,9 @@ the_muni_could_not_serve_the_campus:
 economics_demand_pressure_coordination:
   tag: '[inference]'
   finding: >-
-    The `economics-demand-pressure` feed's Bowling Green figures are a GRID-SERVED
-    COUNTERFACTUAL and must be read as one. They answer "what would this load do to a
-    utility that served it," not "what this load does to the utility that serves it,"
-    because on the record as it stands no utility serves it: Apollo does, behind the
-    fence, under a certificate that forbids the transmission interconnection through
-    which grid service would arrive.
+    The demand-pressure feed is a comparison with a hypothetical grid supply.
+    Neither generation capacity nor planned retail connections establish a metered
+    share of the municipal utility's sales.
   the_denominator_problem_named_in_the_profile: >-
     The committed grid profile computes share_of_utility_pct = 362.86% against the CITY's
     518.2 GWh, and its own citation already flags this as a magnitude comparison rather
@@ -291,12 +291,9 @@ open_leads:
       findings.
   - id: META-SERVICE-AGREEMENT
     statement: >-
-      Whether Toledo Edison and Meta/Liames have any service agreement at all, and of what
-      kind — full-requirements backup, standby, or none. Nothing has surfaced. Note the
-      shape of the negative: Apollo's Condition 15 forbids the transmission
-      interconnection, so an agreement would most likely appear as a distribution-level
-      standby arrangement or under Electric Service Regulations §II.G, neither of which is
-      necessarily a public filing. Absence here is weak evidence of anything.
+      What terms apply to the four proposed retail delivery points for Liames?
+      The construction notice identifies the parties but leaves actual purchases,
+      billing demand and the split between routine and standby supply open.
   - id: PER-FACILITY-DENOMINATOR
     statement: >-
       Model follow-up (not a Bowling Green fact): `GridLoadShare` computes

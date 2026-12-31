@@ -197,6 +197,10 @@ to the Maumee (Lake Erie basin), distinct from the Great Miami / Scioto data-cen
   (`data/extracted/van-wert/mega-site-instruments.yaml`)
 - **Investment:** ~$10 billion total capital investment (QTS). `[verified]` Source: q.com; all
   outlets. (An early Feb 2025 report cited "$2B" before the scope grew.)
+- **Timing.** [verified] [AEP's August 5, 2025 request](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250805/20250805-item-07---aep-supplemental-projects.pdf#page=7)
+  specified 500 MW by December 31, 2028. [Thor's August 19 release](https://www.globenewswire.com/news-release/2025/08/19/3135865/0/en/Thor-Equities-Group-Expands-Portfolio-with-Key-Acquisition-in-North-America-s-Leading-Data-Center-Corridor.html)
+  expected 500 MW by 2028. The year and size agree [inference]. AEP identifies
+  no customer and the 2026 revision retains the first step.
 - **Grid request.** [verified] [AEP-2025-OH019, slide 29](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-item-03---aep-supplemental-projects---presentation.pdf#page=29)
   describes 500 MW initially and 1,300 MW total south of Maddox Creek. [AEP](https://aeptransmission.com/Ohio/MaddoxCreek-Norse/)
   locates Norse off Stripe Road north of US 30. [inference] This fits the Mega Site.

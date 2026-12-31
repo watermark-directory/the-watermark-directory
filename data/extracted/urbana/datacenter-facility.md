@@ -26,7 +26,7 @@ Champaign Recorder / Ohio SoS). So the *end-use* is `[reference]` (public disclo
 | Serving utility | **AES Ohio (Dayton Power & Light)** — confirms the profile's `[verified]` serving utility (EIA-861 #4922 / DP&L, PJM **DAY** zone) |
 | Jobs | 30–80 permanent operations; 1,000+ construction |
 | Incentives | **None granted** — a CRA *area* exists (Ord. 4631-25), but no CRA agreement, no abatement, and no enforceable noise limit. See §8 |
-| Power (MW) | **NOT disclosed** — a floor-area screening bracket only; the interconnection/air-permit load stays `[open]` (see §4) |
+| Power (MW) | IT share [open] — NV5 gives 150 MW without a load basis; the interconnection/air-permit load stays `[open]` (see §4) |
 | Named tenant/operator | none yet `[open]` |
 
 ## 2. Disclosure timeline `[reference]`
@@ -57,8 +57,10 @@ grantors are `[reference]` corroborated `[inference]` by the acreage/price math.
 
 ## 4. Power / grid — MW load `[open]`
 
-- **The campus's own MW load is NOT publicly disclosed.** The disclosure states the end user pays
-  all grid/transmission upgrades, but names no capacity figure and no named tenant/operator. `[open]`
+- [verified] [NV5's proposal](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/2026-11-03_regular_meeting_packet.pdf#page=140) describes a
+  150 MW project. The withdrawn settlement's checklist (p. 138) specifies meter
+  sizes and floor areas as submission items. Neither supplies an IT rating.
+  See the [conditional comparison](../../research/campus-public-2026-12-31/findings.md#urbana).
 - Serving utility **AES Ohio (DP&L)** confirms the profile's `[verified]` serving utility (EIA-861
   #4922, PJM DAY zone). `[reference]`
 - The MW load, the **PJM interconnection queue position**, and any **air permit** for emergency
@@ -114,13 +116,8 @@ takes it to `[verified]`.
 air-permit-grounded): it records the disclosed non-power attributes (`facility_type`,
 `gross_floor_area_sqft`, `disclosed_investment_usd`, `disclosure_citation`, `cooling_model`) and an
 `[inference]` IT-load bracket (`it_load_citation`), with **`genset_count` / `genset_mw` /
-`air_permit_citation` left `None`** (no disclosed generation, no air permit). This activates the `facility`
-readiness domain from `absent` → **`seeded`** — a facility on the record only by site-plan SCREENING
-(`[inference]`) seeds the domain rather than lifting it to `live` under the #1630 documentary-depth
-rule (`watermark.site.readiness._facility_state`, keyed on `SiteFacility.is_instrument_grounded`); the
-committed `manifest.json` carries `readiness.domains.facility = "seeded"`. `facilityStatus("urbana")`
-goes from `investigation` → `confirmed`. (An ingested air permit / PJM interconnection filing, or a
-document-disclosed cooling mechanism, would take the domain to `live`.)
+`air_permit_citation` left `None`** (no disclosed generation, no air permit). The [wetland authorization](data-centers.md)
+grounds facility readiness independently of the IT estimate and cooling claim.
 
 ## 7. Open leads / extraction targets
 
