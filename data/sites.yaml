@@ -911,3 +911,21 @@ sites:
     map_lat: 39.1402
     map_lon: -84.5058
     map_zoom: 12
+
+  # Jeffersonville (#2620). Census 2024 village 3938920, Headwaters Sugar Creek
+  # (WBD 050600030201). The district discharges to a different reach in Paint Creek.
+  - slug: jeffersonville
+    place: "Jeffersonville · Fayette"
+    basin_label: "Sugar Creek · Paint Creek"
+    basin_major: "scioto"
+    receiving_water: null
+    state: "OH"
+    county: "Fayette County, OH"
+    codename: null
+    mono: "JEF"
+    status: "tracking"
+    selectable: false
+    issue: "2620"
+    map_lat: 39.6534
+    map_lon: -83.5516
+    map_zoom: 12

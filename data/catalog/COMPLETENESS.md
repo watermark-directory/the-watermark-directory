@@ -147,6 +147,7 @@ Snapshot reconciled: **2026-12-30T22:56:38.713870+00:00**. Regenerate with `wate
 | fremont | 80 | 53 | 27 |
 | greenville | 81 | 55 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
+| jeffersonville | 76 | 44 | 32 |
 | johnstown | 77 | 46 | 31 |
 | lancaster | 80 | 54 | 26 |
 | lebanon | 78 | 52 | 26 |

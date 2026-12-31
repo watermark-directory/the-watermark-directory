@@ -242,6 +242,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "johnstown",
       "lebanon",
       "cincinnati",
+      "jeffersonville",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
   });
@@ -312,8 +313,8 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 48 sites across 14 basins", () => {
-    expect(SITES.length).toBe(48);
+  it("the full network the selector depicts — 49 sites across 14 basins", () => {
+    expect(SITES.length).toBe(49);
     expect(groupSites("basin").length).toBe(14);
   });
 });
