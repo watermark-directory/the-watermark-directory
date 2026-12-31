@@ -16,6 +16,8 @@
  * reason in the visual channel — two tooltips over one marker name neither well.
  */
 
+import { bindNetworkFilters } from "./network-filters";
+
 const MARK = ".nmap-marker, .nmap-cluster";
 const TWEEN_MS = 250;
 const reduced = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,29 +42,7 @@ function enhance(fig: HTMLElement): void {
   const basinInput = (target: SVGUseElement) =>
     form?.querySelector<HTMLInputElement>(`#${CSS.escape(target.dataset.filterId!)}`);
   const result = form?.querySelector<HTMLOutputElement>(".nmap-result");
-  if (form && result) {
-    const markers = [...svg.querySelectorAll<SVGElement>(".nmap-marker")];
-    const axes = [...form.querySelectorAll<HTMLFieldSetElement>("[data-axis]")];
-    const countMatches = (): void => {
-      for (const basin of basins) {
-        basin.setAttribute("aria-pressed", String(!!basinInput(basin)?.checked));
-      }
-      const filters = axes.map((axis) => ({
-        key: axis.dataset.axis!,
-        value: axis.querySelector<HTMLInputElement>("input:checked")?.value,
-      }));
-      const count = markers.filter((m) =>
-        filters.every(({ key, value }) => !value || m.dataset[key] === value),
-      ).length;
-      result.textContent = count ? `${count} of ${markers.length} sites highlighted` : "No matching sites";
-    };
-    form.addEventListener("change", countMatches);
-    // The reset event fires before the browser restores the defaults.
-    form.addEventListener("reset", () => requestAnimationFrame(countMatches));
-    countMatches();
-    result.hidden = false;
-  }
-
+  const previews = new Map<SVGElement, string[]>();
   const vb = svg.viewBox.baseVal;
   const home: Box = [vb.x, vb.y, vb.width, vb.height];
   let view: Box = [...home];
@@ -91,7 +71,7 @@ function enhance(fig: HTMLElement): void {
     card.replaceChildren(
       el("nmap-card-place", d.cardTitle ?? ""),
       el("nmap-card-meta", d.basinLabel ?? ""),
-      el("nmap-card-meta", d.phaseLabel ?? ""),
+      ...(previews.get(a) ?? [d.phaseLabel ?? ""]).map((line) => el("nmap-card-meta", line)),
     );
     if (d.open !== undefined) card.append(el("nmap-card-go", "Open to read →"));
     card.hidden = false;
@@ -101,7 +81,9 @@ function enhance(fig: HTMLElement): void {
 
   /** Put the card beside a mark, or at the middle of a basin, which has no single point. */
   function placeAt(a: SVGElement): void {
-    const glyph = a.querySelector<SVGGraphicsElement>(".nmap-dot, .nmap-cluster-sq") ?? a;
+    const glyph =
+      a.querySelector<SVGGraphicsElement>(previews.has(a) ? ".nmap-layer" : ".nmap-dot, .nmap-cluster-sq") ??
+      a;
     const r = glyph.getBoundingClientRect();
     const middle = r.top + r.height / 2;
     if (a.classList.contains("nmap-basin-target")) positionCard(r.left + r.width / 2, middle, middle + 10);
@@ -144,6 +126,79 @@ function enhance(fig: HTMLElement): void {
     card.hidden = true;
     shown = null;
     tapped = null;
+  }
+
+  if (form && result) {
+    const markers = [...svg.querySelectorAll<SVGElement>(".nmap-marker")].map((mark) => ({
+      mark,
+      label: mark.getAttribute("aria-label") ?? "",
+      empty: mark.querySelector<SVGElement>(".nmap-empty")!,
+      groups: [...mark.querySelectorAll<SVGElement>("[data-kind]")],
+    }));
+    bindNetworkFilters(form, (filters, matchingSites) => {
+      hide();
+      for (const basin of basins) {
+        basin.setAttribute("aria-pressed", String(!!basinInput(basin)?.checked));
+      }
+      const facilities = filters.view === "facilities";
+      fig.classList.toggle("is-facilities", facilities);
+      let sites = 0;
+      let rows = 0;
+      previews.clear();
+      for (const { mark, label, empty, groups } of markers) {
+        const slug = mark.dataset.slug!;
+        const included = matchingSites.has(slug);
+        mark.classList.toggle("is-muted", !included);
+        if (included) sites++;
+        if (!facilities) {
+          mark.setAttribute("aria-label", label);
+          continue;
+        }
+        // The directory already evaluated every facility. Use those same records for
+        // the preview, glyphs and counts, including secondary facilities.
+        const linesForSite = matchingSites.get(slug) ?? [];
+        const records = linesForSite.map((line) => line.description);
+        rows += records.length;
+        const matches = groups.filter((group) => {
+          const count = linesForSite.filter(
+            (line) => line.kind === group.dataset.kind && line.stage === group.dataset.stage,
+          ).length;
+          group.style.display = count ? "" : "none";
+          const badge = group.querySelector<SVGTextElement>(".nmap-total");
+          if (badge) {
+            badge.parentElement!.style.display = count > 1 ? "" : "none";
+            badge.textContent = String(count);
+          }
+          return count > 0;
+        });
+        matches.forEach((g, index) => {
+          g.setAttribute("transform", `translate(${(index - (matches.length - 1) / 2) * 16} 0)`);
+        });
+        empty.style.display = records.length ? "none" : "";
+        const lines = records.length
+          ? records
+          : [!included && groups.length ? "No matching facilities" : mark.dataset.disclosure!];
+        previews.set(mark, lines);
+        mark.setAttribute(
+          "aria-label",
+          [
+            mark.dataset.cardTitle,
+            mark.dataset.basinLabel,
+            ...lines,
+            mark.dataset.open !== undefined ? "Open to read" : "",
+          ]
+            .filter(Boolean)
+            .join(", "),
+        );
+      }
+      result.textContent = facilities
+        ? `${rows} ${rows === 1 ? "facility" : "facilities"} across ${sites} ${sites === 1 ? "site" : "sites"}`
+        : sites
+          ? `${sites} of ${markers.length} sites highlighted`
+          : "No matching sites";
+    });
+    result.hidden = false;
+    form.querySelector<HTMLElement>(".nmap-view")!.hidden = false;
   }
 
   for (const basin of basins) {

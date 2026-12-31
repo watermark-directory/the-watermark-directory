@@ -33,6 +33,23 @@ const FACILITY = (slug: string): FacilityStatus | null => FACILITIES[slug] ?? nu
 const rows = buildNetworkIndex(ROLLUP, FACILITY);
 
 describe("buildNetworkIndex", () => {
+  it("counts each site once per facility status, including secondary records", () => {
+    const mixed = buildNetworkIndex(
+      ROLLUP,
+      () => ["confirmed", "decommissioned", "decommissioned"],
+      SITES.slice(0, 1),
+    );
+    expect(rowData(mixed[0])["data-facility"]).toBe("confirmed decommissioned");
+    expect(
+      networkFacets(mixed)
+        .find((f) => f.key === "facility")
+        ?.options.map((o) => [o.value, o.count]),
+    ).toEqual([
+      ["confirmed", 1],
+      ["decommissioned", 1],
+    ]);
+  });
+
   it("emits exactly one row per registered site, in registry order", () => {
     expect(rows).toHaveLength(SITES.length);
     expect(rows.map((r) => r.slug)).toEqual(SITES.map((s) => s.slug));
