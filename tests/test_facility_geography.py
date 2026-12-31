@@ -71,3 +71,26 @@ def test_no_boundary_inheritance_between_facilities() -> None:
     assert mill and mill[0].map_boundary
     assert mill[0].map_boundary.identifiers == ("C170036000401",)
     assert not mill[0].project_points  # the permit's point is the outfall
+
+
+def test_campus_filing_points_resolve_to_the_recorded_holdings() -> None:
+    from shapely.geometry import Point, shape
+
+    from watermark.yamlio import safe_load
+
+    data = Settings().data_dir
+    manifest = safe_load((data / "research/campus-filings-2026-12-31/manifest.yaml").read_text())
+    for slug in ("bowling-green", "troy-piqua", "urbana"):
+        rows = build_facility_feed(Settings(site=slug))
+        assert rows and rows[0].map_boundary
+        (point,) = rows[0].project_points
+        record = manifest["sites"][slug]["point"]
+        assert (point.longitude, point.latitude) == (record["longitude"], record["latitude"])
+        assert str(record["document"]) in point.citation
+        assert record["parcel"] in rows[0].map_boundary.identifiers
+        geo = json.loads((data / f"reference/{slug}/parcel-assemblage.geojson").read_text())
+        assert any(
+            f["properties"]["parcel_id"] == record["parcel"]
+            and shape(f["geometry"]).contains(Point(point.longitude, point.latitude))
+            for f in geo["features"]
+        ), slug

@@ -519,3 +519,22 @@ Ohio's Urbana Substation asking for **150 MW by 10/2026 and 300 MW by 6/2030** `
 The deck is held in `data/documents/grid/urbana/`. The evidence and its limits are in
 [`facility-power-instrument-search.md`](facility-power-instrument-search.md) §1a. New lead:
 `URB-PJM-NEED`.
+
+## December 31, 2026 · What Ohio EPA approved under 251995W
+
+[verified] [Ohio EPA's December 22, 2025 deficiency letter, p. 2](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3948090)
+asked for labels for the structures in the western portion of the plan.
+[CEC Figure 2, dated December 29](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3962107)
+labels an electrical substation southwest of a detention basin, a commercial
+or industrial building to the east, and offices near US 68. Its title block
+names JDS Equities II LLC. The [application](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3962086)
+and [January 8, 2026 authorization, pp. 1–2](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3963850)
+name Urbana Owner I LLC. The project point (40.0887, -83.7611) refers to the
+development as a whole. Do not use it to locate the substation.
+
+[verified] The authorization allows 0.07 acre of Category 1 wetland fill
+through January 8, 2028. The [January 16 receipt](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3973368)
+records $11,050 for 0.2 acre of mitigation credits. [Ohio EPA confirmed compliance](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3975695)
+on January 20 for that purchase. The separate city site-plan dispute remains
+outside this authorization. [open] The map gives no substation rating,
+cooling schedule or tenant for the industrial building.

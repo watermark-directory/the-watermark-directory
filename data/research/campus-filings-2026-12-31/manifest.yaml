@@ -1,0 +1,147 @@
+meta:
+  generated_at: '2026-12-31'
+  topic: Facility scope in Ohio EPA filings for four proposed campuses
+  method: >-
+    County and program sweeps using watermark.oepa.portal, followed by public
+    eDocument reads. Digests identify the response files. Page references are
+    one-based PDF pages. Coordinates are project locations, not equipment points.
+    Evidence includes the existing City of Piqua agreement extraction below.
+sites:
+  bowling-green:
+    point: {latitude: 41.466186, longitude: -83.637711, document: 3386824, page: 1, parcel: '611190000003500'}
+    permit: P0140430
+    facility_id: '0387002059'
+    emergency_generators: [P001, P002, P003, P004, P005, P010, P011]
+    fire_pumps: [P007, P008, P009]
+    equipment_document: 4189722
+  troy-piqua:
+    point: {latitude: 40.113282, longitude: -84.251579, document: 4003729, page: 1, parcel: N44-101834}
+    permit: 262358W
+    project_description_document: 4002783
+    proposed: {approx_acres: 577, data_center_buildings: 4, network_buildings: 1, administration_buildings: 1, generator_pads: 6, utility_substations: 1, data_center_substations: 3}
+    city_agreement: extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml
+    city_source: https://piquaoh.gov/DocumentCenter/View/3717
+    mitigation_receipt: 4050698
+    mitigation_confirmation: 4051351
+  urbana:
+    point: {latitude: 40.0887, longitude: -83.7611, document: 3963850, page: 1, parcel: K48-25-11-01-30-001-00}
+    permit: 251995W
+    wetland_fill_authorized_acres: 0.07
+    fill_deadline: '2028-01-08'
+    mitigation_credits: 0.2
+    mitigation_receipt: 3973368
+    mitigation_confirmation: 3975695
+  van-wert:
+    point: {latitude: 40.893356, longitude: -84.5528, document: 4209395, page: 1}
+    permit: 2GC08872*AG
+    coverage_document: 4209398
+    coverage_expires: '2028-04-22'
+    proposed_disturbance_acres: 792
+    estimated_completion: '2030-08-03'
+searches:
+  - county: CHAMPAIGN
+    program: 401 WETLANDS
+    rows: 97
+    truncated: false
+  - county: VAN WERT
+    program: 401 WETLANDS
+    rows: 4
+    truncated: false
+  - county: CHAMPAIGN
+    program: SURFACE WATER PERMIT TO INSTALL
+    rows: 406
+    truncated: false
+  - county: MIAMI
+    program: SURFACE WATER PERMIT TO INSTALL
+    rows: 759
+    truncated: false
+  - county: VAN WERT
+    program: SURFACE WATER PERMIT TO INSTALL
+    rows: 301
+    truncated: false
+  - county: WOOD
+    program: SURFACE WATER PERMIT TO INSTALL
+    rows: 1942
+    truncated: false
+documents:
+  - id: 3386824
+    title: Project Accordion NOI, section II
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3386824
+    sha256: 31109edb64654feb36ae7fa5d54546d1342737988c9f7dc757468faef96a0631
+  - id: 4189722
+    title: Liames PTIO, emergency generators and fire pumps
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189722
+    sha256: 6c221a0f2541e3b398ca9992f4fbf790255eca1ceed6f5fbb6286df8baaea4b8
+  - id: 4087088
+    title: Liames modification application, public copy
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4087088
+    sha256: 71b410a4e893197f2269f4ecf396acbf1c2365f28d849865fe18498ea023c757
+  - id: 4002783
+    title: J5 application, section 2
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4002783
+    sha256: 52ee726de0153a457ca86388f75b35ed2daca8458a8156f669d3bf987116aa2f
+  - id: 4003729
+    title: J5 general permit authorization
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4003729
+    sha256: e80ae8eecb3487ae130d8fa3f4a6c30118a79bd30cf537c5ca55cd25b66186e7
+  - id: 4050698
+    title: J5 mitigation payment confirmation
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4050698
+    sha256: 1aa214f64d4c0dbbca9f173866b07b38927815464be499aa5ff95af2651b0daf
+  - id: 4051351
+    title: J5 agency closeout for credit purchase
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4051351
+    sha256: a1e7fda9003853ebcfa2c6779103c65c4a41faef5110bc633c698a2e1ce5590d
+  - id: 3962086
+    title: Urbana Brand I application, section 2
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3962086
+    sha256: 6946e236941616dc630fd288e80a0643c76a009078031836f137f491a3bbb0da
+  - id: 3938247
+    title: Urbana Brand parcel delineation report and cover letter
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3938247
+    sha256: d8a90025c407d3804eb1eb96d02008dee50f2bc0ed485923271b50c3a0f111b4
+  - id: 3948090
+    title: Urbana incomplete notice
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3948090
+    sha256: 75ce515ba3a3963765a737f8daa2df6efa0bbc63ef9f4e4f2ce80672e242fca3
+  - id: 3962107
+    title: CEC Figure 2, Brand I wetland impacts
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3962107
+    sha256: 768dcf082338ed7cdd6e2605eccc94e23a35b666fdc49e7bbaa4d1f5769579dd
+  - id: 3963850
+    title: Urbana Owner I authorization
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3963850
+    sha256: c146cc1c4a701754127bea7eaa69c31f4cbb3ef90028c7b19cc8fec2f8dcd0aa
+  - id: 3973368
+    title: Urbana credit payment
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3973368
+    sha256: 57a43a3ddd83f76ed0415131e8b907c1c6776cbe8cdec7e2358f6864c7baceba
+  - id: 3975695
+    title: Urbana mitigation confirmation
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3975695
+    sha256: 87962d730627b2679f4063b190f3b48084fbc883970f48c7485c1a637d7d3873
+  - id: 4209395
+    title: QTS construction NOI
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209395
+    sha256: 5909f1fbd57ec8459ee79cc94c0e2a0ec227715c8a5f939480a34e3b709ecded
+  - id: 4209398
+    title: QTS general permit coverage
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209398
+    sha256: 9ed716dcbbe4f3d3bbf4432afe6411ad8e496610445cf8b2870b9fd17464c0a8
+  - id: 4067339
+    title: Van Wert Washington Place subdivision sewer permit
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4067339
+    sha256: 4ccdd3be8ed1181fc923b3e3e4ba8112dbc010e9a3fbc6340e185d3c9b9517a5
+  - id: 3973794
+    title: J5 January application, section 2
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3973794
+    sha256: 20755e87749fc9ec66ee2aafa336324a7bf4279f1b42583e4391e5e20c5a7eef
+  - id: 3161796
+    title: Project Accordion earlier NOI, section II
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3161796
+    sha256: 0a8a202984e5088027bca602be6a28034567f1c6d28010356ec5df7d0eb82b88
+  - id: 4462050
+    title: City of Piqua sewer application
+    format: HTML
+    url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462050
+    sha256: 7a8b3dda31b13149b4efab17bd65be53443933b453b13eb6254c5b3ae680bc3c

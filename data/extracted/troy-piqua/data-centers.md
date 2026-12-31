@@ -573,3 +573,25 @@ The utility plans do not resolve the campus cooling design or electric load.
 
 Permit SHA-256 `b8e8dbed17deb1519f3383e9fc31c2c7a3be82e0555ea221b0f5d0f13d960bd1`.
 Plan SHA-256 `d1c0ce01b0f345ebaaf4efe94004cced76eb72f70b54f91143fce74e8d04ddb8`.
+
+## December 31, 2026 · Four buildings in the wetland application
+
+[verified] J5's [February 11 filing, §2C](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4002783)
+describes approximately 577 acres, four data center buildings, a network
+building, an administrative building, six generator pads, one utility
+substation and three data center substations. The [January filing](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3973794)
+already included the four buildings. This is a difference in scope from
+the city's two-building estimate. It does not establish a later expansion.
+
+[verified] [Ohio EPA authorization 262358W](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4003729)
+identifies J5, a data center and the same project point (40.113282, -84.251579).
+The authorized impacts cover 0.09 acre of non-forested and 0.01 acre of forested
+wetlands. A [March 19 receipt](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4050698)
+records one $139,920 payment for 0.2 acre of wetland credits and 334 linear feet
+of stream credits. [Ohio EPA acknowledged the purchase](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4051351)
+on March 20. The notice closes the mitigation purchase requirement only.
+
+[open] The 700,000 sq ft screen still covers two buildings. Neither their
+floor area nor their power density can be assigned to the remaining pair.
+Pad count cannot establish engine count or MW. The filing does not settle
+the cooling question in the [signed water agreement](city-commission/2026-01-23-water-wastewater-agreement.parties.yaml).

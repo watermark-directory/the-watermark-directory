@@ -1369,9 +1369,9 @@ def test_van_wert_exports_at_case_tier_on_committed_campus_geometry(
     OHC000006, the applicant's NOI and Ohio EPA's approval — and ``facility`` STILL reads
     ``seeded``. That is the assertion worth having: an instrument naming the operator, the site
     and the receiving water is not an instrument grounding the *load* or the *cooling*, which is
-    what ``SiteFacility.is_instrument_grounded`` actually grades. The NOI is construction-phase,
-    expires 2028-04-22, and documents no cooling system, process discharge or electrical load; it
-    even certifies that the air PTI is ``YET_TO_APPLY``. So a change that lifts this domain merely
+    what ``SiteFacility.is_instrument_grounded`` actually grades. Construction coverage expires
+    2028-04-22. The notice does not identify the program behind the PTI field and documents
+    no cooling system, process discharge or electrical load. A change that lifts this domain merely
     because a permit whose number matches "NPDES" landed in the corpus fails here.
     """
     bundle = site_bundle("van-wert")
