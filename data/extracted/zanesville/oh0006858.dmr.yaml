@@ -1,0 +1,128 @@
+meta:
+  subject: CLEVELAND-CLIFFS STEEL CORPORATION - ZANESVILLE WORKS (NPDES OH0006858) — reported effluent
+    record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0006858 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0006858
+  name: CLEVELAND-CLIFFS STEEL CORPORATION - ZANESVILLE WORKS
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 12
+  actual_flow_mean_mgd: 0.323
+  actual_flow_mean_cfs: 0.5
+  actual_flow_min_mgd: 0.22
+  actual_flow_max_mgd: 0.49
+  flow_pct_of_design: null
+  overflow_outfalls: 0
+  active_overflow_outfalls: 0
+  reported_exceedances: 0
+seasonality:
+  n_months: 12
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 0.29
+  cool_mean_mgd: 0.355
+  warm_ratio: 0.817
+  peak_month: 1
+  peak_month_name: Jan
+  peak_mean_mgd: 0.49
+  cv: 0.254
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-01-31'
+  value_mgd: 0.49
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: 0.5
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: 0.46
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: 0.49
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: 0.34
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: 0.5
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: 0.35
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: 0.51
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 0.33
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 0.63
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 0.31
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 0.44
+  stat_base: DAILY MX
+- period_end: '2025-07-31'
+  value_mgd: 0.36
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: 0.76
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 0.26
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 0.39
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: 0.26
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: 0.37
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 0.22
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 0.33
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: 0.26
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: 0.56
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 0.23
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 0.36
+  stat_base: DAILY MX
+exceedances: []

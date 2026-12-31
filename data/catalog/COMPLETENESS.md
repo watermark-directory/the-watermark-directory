@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T14:01:22.290830+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T14:16:10.536778+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **427** catalogued datasets — **342** reviewed.
-- **411** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **303** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **468** catalogued datasets — **342** reviewed.
+- **452** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **64** current · **8** overdue · **93** on a schedule but undated · **303** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -20,38 +20,44 @@ Snapshot reconciled: **2026-12-31T14:01:22.290830+00:00**. Regenerate with `wate
 | bundle | bundle | 1 | 1 | 0 | 0 |
 | derived | derived | 1 | 1 | 0 | 0 |
 | extracted | aedg | 2 | 2 | 0 | 0 |
-| extracted | akron | 1 | 1 | 0 | 0 |
+| extracted | akron | 3 | 3 | 0 | 0 |
 | extracted | american-township | 2 | 1 | 1 | 0 |
-| extracted | ashville | 1 | 1 | 0 | 0 |
-| extracted | athens | 1 | 1 | 0 | 0 |
+| extracted | ashville | 3 | 3 | 0 | 0 |
+| extracted | athens | 3 | 3 | 0 | 0 |
 | extracted | bowling-green | 2 | 2 | 0 | 0 |
-| extracted | canton | 1 | 1 | 0 | 0 |
+| extracted | bryan | 1 | 1 | 0 | 0 |
+| extracted | bucyrus | 2 | 2 | 0 | 0 |
+| extracted | canton | 3 | 3 | 0 | 0 |
 | extracted | chillicothe | 2 | 2 | 0 | 0 |
-| extracted | cleveland | 1 | 1 | 0 | 0 |
+| extracted | cincinnati | 2 | 2 | 0 | 0 |
+| extracted | cleveland | 3 | 3 | 0 | 0 |
 | extracted | commissioners | 3 | 3 | 0 | 0 |
-| extracted | coshocton | 1 | 1 | 0 | 0 |
+| extracted | coshocton | 2 | 2 | 0 | 0 |
 | extracted | defiance | 2 | 2 | 0 | 0 |
 | extracted | extracted | 2 | 2 | 0 | 0 |
 | extracted | findlay | 6 | 4 | 2 | 0 |
-| extracted | fort-recovery | 1 | 1 | 0 | 0 |
+| extracted | fort-recovery | 3 | 3 | 0 | 0 |
 | extracted | fort-wayne | 5 | 5 | 0 | 0 |
-| extracted | fremont | 1 | 1 | 0 | 0 |
-| extracted | greenville | 1 | 1 | 0 | 0 |
+| extracted | fremont | 3 | 3 | 0 | 0 |
+| extracted | greenville | 2 | 2 | 0 | 0 |
 | extracted | grid | 10 | 10 | 0 | 0 |
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
-| extracted | johnstown | 1 | 1 | 0 | 0 |
+| extracted | johnstown | 3 | 3 | 0 | 0 |
 | extracted | kdow | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
-| extracted | lancaster | 1 | 1 | 0 | 0 |
+| extracted | lancaster | 3 | 3 | 0 | 0 |
 | extracted | legal | 26 | 25 | 1 | 0 |
 | extracted | lima | 5 | 5 | 0 | 0 |
 | extracted | limaohio | 1 | 1 | 0 | 0 |
-| extracted | lordstown | 1 | 1 | 0 | 0 |
+| extracted | logan | 2 | 2 | 0 | 0 |
+| extracted | lordstown | 3 | 3 | 0 | 0 |
 | extracted | mansfield | 1 | 1 | 0 | 0 |
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
+| extracted | new-albany | 1 | 1 | 0 | 0 |
+| extracted | newark | 2 | 2 | 0 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
 | extracted | oepa | 44 | 44 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
@@ -63,24 +69,25 @@ Snapshot reconciled: **2026-12-31T14:01:22.290830+00:00**. Regenerate with `wate
 | extracted | recorder | 3 | 3 | 0 | 0 |
 | extracted | regulatory | 2 | 2 | 0 | 0 |
 | extracted | sandusky | 3 | 3 | 0 | 0 |
-| extracted | shalersville | 1 | 1 | 0 | 0 |
+| extracted | shalersville | 3 | 3 | 0 | 0 |
 | extracted | shawnee-township | 1 | 0 | 1 | 0 |
 | extracted | sidney | 5 | 4 | 1 | 0 |
 | extracted | sos | 1 | 1 | 0 | 0 |
 | extracted | springfield | 2 | 2 | 0 | 0 |
-| extracted | tiffin | 2 | 2 | 0 | 0 |
+| extracted | tiffin | 3 | 3 | 0 | 0 |
 | extracted | toledo | 3 | 3 | 0 | 0 |
 | extracted | troy-piqua | 4 | 4 | 0 | 0 |
 | extracted | urbana | 2 | 2 | 0 | 0 |
 | extracted | van-wert | 4 | 4 | 0 | 0 |
-| extracted | violet-township | 1 | 1 | 0 | 0 |
+| extracted | violet-township | 3 | 3 | 0 | 0 |
 | extracted | wapakoneta | 6 | 6 | 0 | 0 |
 | extracted | watershed | 1 | 1 | 0 | 0 |
 | extracted | west-union | 4 | 4 | 0 | 0 |
 | extracted | wilmington | 3 | 3 | 0 | 0 |
 | extracted | wpafb | 2 | 2 | 0 | 0 |
-| extracted | xenia | 1 | 1 | 0 | 0 |
+| extracted | xenia | 3 | 3 | 0 | 0 |
 | extracted | youngstown | 2 | 2 | 0 | 0 |
+| extracted | zanesville | 2 | 2 | 0 | 0 |
 | reference | air | 13 | 13 | 0 | 0 |
 | reference | allen-boe | 4 | 4 | 0 | 0 |
 | reference | allen-gis | 1 | 1 | 0 | 0 |
@@ -138,55 +145,55 @@ Snapshot reconciled: **2026-12-31T14:01:22.290830+00:00**. Regenerate with `wate
 
 | site | relevant | present | missing |
 | --- | --- | --- | --- |
-| akron | 80 | 54 | 26 |
-| ashville | 80 | 54 | 26 |
-| athens | 80 | 54 | 26 |
+| akron | 82 | 56 | 26 |
+| ashville | 82 | 56 | 26 |
+| athens | 82 | 56 | 26 |
 | bowling-green | 84 | 63 | 21 |
-| bryan | 81 | 54 | 27 |
-| bucyrus | 78 | 51 | 27 |
-| canton | 80 | 54 | 26 |
+| bryan | 82 | 55 | 27 |
+| bucyrus | 80 | 53 | 27 |
+| canton | 82 | 56 | 26 |
 | chillicothe | 82 | 56 | 26 |
-| cincinnati | 78 | 51 | 27 |
-| cleveland | 80 | 54 | 26 |
+| cincinnati | 80 | 53 | 27 |
+| cleveland | 82 | 56 | 26 |
 | columbus | 79 | 53 | 26 |
-| coshocton | 81 | 55 | 26 |
+| coshocton | 82 | 56 | 26 |
 | defiance | 84 | 58 | 26 |
 | findlay | 92 | 71 | 21 |
-| fort-recovery | 80 | 54 | 26 |
+| fort-recovery | 82 | 56 | 26 |
 | fort-wayne | 70 | 50 | 20 |
-| fremont | 80 | 54 | 26 |
-| greenville | 81 | 55 | 26 |
+| fremont | 82 | 56 | 26 |
+| greenville | 82 | 56 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
 | jeffersonville | 79 | 52 | 27 |
-| johnstown | 79 | 53 | 26 |
-| lancaster | 80 | 54 | 26 |
+| johnstown | 81 | 55 | 26 |
+| lancaster | 82 | 56 | 26 |
 | lebanon | 78 | 52 | 26 |
 | lima | 144 | 136 | 8 |
-| logan | 78 | 51 | 27 |
-| lordstown | 80 | 54 | 26 |
+| logan | 80 | 53 | 27 |
+| lordstown | 82 | 56 | 26 |
 | mansfield | 80 | 54 | 26 |
-| new-albany | 79 | 53 | 26 |
-| newark | 78 | 51 | 27 |
+| new-albany | 80 | 54 | 26 |
+| newark | 80 | 53 | 27 |
 | ottawa | 83 | 60 | 23 |
 | piketon | 85 | 59 | 26 |
 | portsmouth | 89 | 76 | 13 |
 | sandusky | 85 | 64 | 21 |
-| shalersville | 80 | 54 | 26 |
+| shalersville | 82 | 56 | 26 |
 | sidney | 88 | 69 | 19 |
 | springfield | 86 | 65 | 21 |
-| tiffin | 81 | 55 | 26 |
+| tiffin | 82 | 56 | 26 |
 | toledo | 85 | 59 | 26 |
 | troy-piqua | 86 | 64 | 22 |
 | urbana | 83 | 62 | 21 |
 | van-wert | 88 | 68 | 20 |
-| violet-township | 79 | 53 | 26 |
+| violet-township | 81 | 55 | 26 |
 | wapakoneta | 88 | 62 | 26 |
 | west-union | 85 | 61 | 24 |
 | wilmington | 87 | 66 | 21 |
 | wpafb | 84 | 61 | 23 |
-| xenia | 80 | 55 | 25 |
+| xenia | 82 | 57 | 25 |
 | youngstown | 82 | 57 | 25 |
-| zanesville | 78 | 51 | 27 |
+| zanesville | 80 | 53 | 27 |
 
 ## Integrity gaps
 

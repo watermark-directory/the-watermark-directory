@@ -1,0 +1,30 @@
+id: dmr-oh0008656-logan
+title: LOGAN WTP (OH0008656) discharge monitoring, 2025
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0008656 --start 2025-01-01 --end 2025-12-31 --out data/extracted/logan/oh0008656.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0008656
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0008656&start_date=01%2F01%2F2025&end_date=12%2F31%2F2025
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:logan
+storage:
+- relpath: extracted/logan/oh0008656.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2026-12-31'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- logan
+notes: '[verified] data/reference/echo/hocking-wwtp.all-npdes.yaml, OH0008656, HUC12 050302040605. Outfall
+  002 has 12 reported monthly averages for parameter 50050 in 2025. Watershed context only. The discharge
+  does not establish an industrial customer or a site water supply.'

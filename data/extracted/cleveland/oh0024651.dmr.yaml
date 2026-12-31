@@ -1,0 +1,128 @@
+meta:
+  subject: NEORSD SOUTHERLY WASTEWATER TREATMENT CENTER (NPDES OH0024651) — reported effluent record (EPA
+    ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0024651 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0024651
+  name: NEORSD SOUTHERLY WASTEWATER TREATMENT CENTER
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 12
+  actual_flow_mean_mgd: 117.778
+  actual_flow_mean_cfs: 182.23
+  actual_flow_min_mgd: 78.109
+  actual_flow_max_mgd: 154.44
+  flow_pct_of_design: null
+  overflow_outfalls: 0
+  active_overflow_outfalls: 0
+  reported_exceedances: 0
+seasonality:
+  n_months: 12
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 110.0357
+  cool_mean_mgd: 125.521
+  warm_ratio: 0.877
+  peak_month: 2
+  peak_month_name: Feb
+  peak_mean_mgd: 154.44
+  cv: 0.205
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-07-31'
+  value_mgd: 106.76
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: 211.33
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 93.047
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 192.21
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: 78.109
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: 119.75
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 95.888
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 224.73
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: 94.506
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: 172.9
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 116.1
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 329.38
+  stat_base: DAILY MX
+- period_end: '2025-01-31'
+  value_mgd: 117.78
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: 342.9
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: 154.44
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: 286.55
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: 123.28
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: 288.7
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: 147.02
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: 367.14
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 151.1
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 390.38
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 135.31
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 389.06
+  stat_base: DAILY MX
+exceedances: []

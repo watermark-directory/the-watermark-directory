@@ -576,50 +576,26 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
     assert implied == manifest["readiness"]
 
 
-# --- Backdrop-tier network sites (#1220 / #1224) --------------------------------------------
-# The epic's promotion-candidate proof: the backdrop-staged sites bundle at `backdrop` tier off
-# their committed floor data alone (no fabricated corpus). We
-# assert the derived readiness end-to-end through the real export rather than committing ~370
-# unrendered fixture files for these non-selectable sites (their bundles regenerate on promotion).
-#
-# Above-floor domains a backdrop-staged site is EXPECTED to have risen on, keyed by slug —
-# anything not listed must read `absent`. Readiness is a standing property, so a site sitting at
-# Backdrop tier is not a promise that its corpus stays empty; it is a promise that nothing above
-# the floor was *scaffolded*. Naming the exceptions keeps the guard sharp either way: a domain
-# that lights up without an entry here still fails, and an entry whose evidence is later removed
-# fails too. Each one owes a cited instrument.
-_BACKDROP_ABOVE_FLOOR: dict[str, dict[str, str]] = {
-    # (west-union left this table at #2047 — the ACRWD ingest lifted its `record` domain to
-    # `live` and the site to Case tier. See test_west_union_exports_at_case_tier below.)
-    #
-    # (toledo left this table at #1266 — the City of Oregon's executed Capacity PSA and the
-    # Vantage / City term sheets joined the Bay View NPDES permit and lifted `record` to `live`.
-    # See test_toledo_exports_at_case_tier below.)
-}
-
-
+# These sites reached Case through permit monitoring records. A discharge does not
+# establish a campus, and the same permit must never count twice at one site.
 @pytest.mark.parametrize("slug", ["canton", "athens", "cleveland", "fremont"])
-def test_backdrop_staged_site_exports_at_backdrop_tier(
+def test_discharge_records_activate_case_without_a_facility(
     slug: str, site_bundle: Callable[[str], Path]
 ) -> None:
-    manifest = _manifest(site_bundle(slug))
+    bundle_dir = site_bundle(slug)
+    manifest = _manifest(bundle_dir)
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "backdrop", f"{slug} should be a Backdrop site, got {readiness}"
+    assert readiness["tier"] == "case"
     domains = readiness["domains"]
-    # The floor is live; nothing above it is scaffolded (the epic's additive rule). A domain that
-    # rose on a real, cited source is not scaffolding — it is declared above, with its instrument.
-    assert domains["backdrop"] == "live"
-    risen = _BACKDROP_ABOVE_FLOOR.get(slug, {})
-    for above_floor in ("facility", "places", "record"):
-        expected = risen.get(above_floor, "absent")
-        assert domains[above_floor] == expected, (
-            f"{slug} {above_floor}: expected {expected!r}, got {domains[above_floor]!r} — "
-            "a domain must not scaffold, and one that rose on evidence belongs in "
-            "_BACKDROP_ABOVE_FLOOR with its instrument named"
-        )
-    # Seeding is not lifting: no above-floor domain may read `live` at Backdrop tier.
-    assert "live" not in set(risen.values())
+    assert domains["backdrop"] == domains["record"] == "live"
+    assert domains["facility"] == domains["places"] == "absent"
+    records = _rows(bundle_dir, _feeds_by_name(bundle_dir)["records"])
+    reports = [r for r in records if r["rel"].endswith(".dmr.yaml")]
+    assert len({r["fields"]["npdes_id"] for r in reports}) == len(reports) == 2
+    for r in reports:
+        assert r["rel"].startswith(f"{slug}/")
+        assert r["fields"]["discharge_summary"]["n_flow_months"] > 0
 
 
 def test_toledo_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:

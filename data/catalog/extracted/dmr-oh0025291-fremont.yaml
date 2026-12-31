@@ -1,0 +1,30 @@
+id: dmr-oh0025291-fremont
+title: FREMONT WATER RECLAMATION CENTER (OH0025291) discharge monitoring, 2025
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0025291 --start 2025-01-01 --end 2025-12-31 --out data/extracted/fremont/oh0025291.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0025291
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0025291&start_date=01%2F01%2F2025&end_date=12%2F31%2F2025
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:fremont
+storage:
+- relpath: extracted/fremont/oh0025291.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2026-12-31'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- fremont
+notes: '[verified] data/reference/echo/sandusky-wwtp.all-npdes.yaml, OH0025291, HUC12 041000111302. Outfall
+  001 has 12 reported monthly averages for parameter 50050 in 2025. Watershed context only. The discharge
+  does not establish an industrial customer or a site water supply.'

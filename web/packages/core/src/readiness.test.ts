@@ -210,14 +210,14 @@ describe("lensStatus (#1913)", () => {
     expect(statuses("findlay")).toEqual(statuses("lima"));
   });
 
-  it("opens the backdrop lenses while Fremont has no facility, places or record", () => {
-    expect(siteTier("fremont")).toBe("backdrop");
+  it("opens Disclosure on Fremont discharge reports while facility and land stay locked", () => {
+    expect(siteTier("fremont")).toBe("case");
     expect(statuses("fremont")).toEqual({
       land: "locked",
       power: "locked",
       environment: "available",
       economy: "available",
-      disclosure: "locked",
+      disclosure: "available",
     });
   });
 

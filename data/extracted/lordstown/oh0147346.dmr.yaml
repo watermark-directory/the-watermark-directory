@@ -1,0 +1,292 @@
+meta:
+  subject: LORDSTOWN CONSTRUCTION RECOVERY (NPDES OH0147346) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0147346 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0147346
+  name: LORDSTOWN CONSTRUCTION RECOVERY
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: N
+  snc_status: Compliance/Permit Schedule - Violations
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '011'
+  n_flow_months: 8
+  actual_flow_mean_mgd: 0.02
+  actual_flow_mean_cfs: 0.03
+  actual_flow_min_mgd: 0.0
+  actual_flow_max_mgd: 0.114
+  flow_pct_of_design: null
+  overflow_outfalls: 0
+  active_overflow_outfalls: 0
+  reported_exceedances: 11
+seasonality:
+  n_months: 8
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 0.0067
+  cool_mean_mgd: 0.0328
+  warm_ratio: 0.203
+  peak_month: 3
+  peak_month_name: Mar
+  peak_mean_mgd: 0.114
+  cv: 1.814
+  source: derived
+  citation: warm/cool ratio + CV over outfall 011's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-01-31'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: 0.00047
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: 0.00047
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: 0.114
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: 0.114
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: 0.00856
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: 0.00856
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 0.00563
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 0.00563
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 0.008235
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 0.0114
+  stat_base: DAILY MX
+- period_end: '2025-07-31'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 0.00143
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 0.00143
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 0.0114
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 0.019
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 0.00815
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 0.00815
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2025-02-28'
+  outfall: '004'
+  parameter_code: 00980
+  parameter: Iron, total recoverable
+  stat_base: MO AVG
+  value: 9810.0
+  unit: null
+  limit: 5000.0
+  limit_type: Concentration2
+  exceedance_pct: 96.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-02-28'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 34.5
+  unit: null
+  limit: 30.0
+  limit_type: Concentration2
+  exceedance_pct: 15.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2025-02-28'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: DAILY MX
+  value: 49.4
+  unit: null
+  limit: 45.0
+  limit_type: Concentration3
+  exceedance_pct: 10.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-04-30'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 44.9
+  unit: null
+  limit: 30.0
+  limit_type: Concentration2
+  exceedance_pct: 50.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2025-04-30'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: DAILY MX
+  value: 59.5
+  unit: null
+  limit: 45.0
+  limit_type: Concentration3
+  exceedance_pct: 32.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-05-31'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 63.2
+  unit: null
+  limit: 30.0
+  limit_type: Concentration2
+  exceedance_pct: 111.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2025-05-31'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: DAILY MX
+  value: 68.0
+  unit: null
+  limit: 45.0
+  limit_type: Concentration3
+  exceedance_pct: 51.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-06-30'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 86.2
+  unit: null
+  limit: 30.0
+  limit_type: Concentration2
+  exceedance_pct: 187.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2025-06-30'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: DAILY MX
+  value: 121.0
+  unit: null
+  limit: 45.0
+  limit_type: Concentration3
+  exceedance_pct: 169.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-10-31'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 208.0
+  unit: null
+  limit: 30.0
+  limit_type: Concentration2
+  exceedance_pct: 593.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2025-10-31'
+  outfall: '005'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: DAILY MX
+  value: 265.0
+  unit: null
+  limit: 45.0
+  limit_type: Concentration3
+  exceedance_pct: 489.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

@@ -44,10 +44,13 @@ through the leads and dossiers that cite it, so a site's record domain never ris
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from typing import Any, cast
+from urllib.parse import urlencode
 
 from watermark.logging import get_logger
+from watermark.models import DmrExtraction
 from watermark.pipeline.corpus import read_artifact_yaml, relpath_in_scope
 from watermark.site.feeds import Citation, Confidence, RecordGroup, RecordItem, RenderClass
 from watermark.sites import CorpusScopeArg
@@ -610,6 +613,32 @@ def normalize_source_rel(source_path: Any) -> str | None:
     return rel.strip("/") or None
 
 
+def _dmr_fields(data: dict[str, Any]) -> dict[str, Any] | None:
+    """Expose the observations beside the permit identity and cite the exact public query."""
+    meta = data.get("meta")
+    if (
+        not isinstance(meta, dict)
+        or meta.get("source") != "EPA ECHO eff_rest_services.get_effluent_chart"
+    ):
+        return None
+    report = DmrExtraction.model_validate(data)
+    start, end = report.permit.window.split("..")
+    query = urlencode(
+        {
+            "output": "JSON",
+            "p_id": report.permit.npdes_id,
+            "start_date": date.fromisoformat(start).strftime("%m/%d/%Y"),
+            "end_date": date.fromisoformat(end).strftime("%m/%d/%Y"),
+        }
+    )
+    return {
+        "source_url": f"https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?{query}",
+        "discharge_summary": data["discharge_summary"],
+        "flow_monthly": data["flow_monthly"],
+        "exceedances": data["exceedances"],
+    }
+
+
 def export_records(
     extracted_dir: Path,
     *,
@@ -637,6 +666,13 @@ def export_records(
         raw_warnings = payload.get("warnings") or []
         warnings = [str(w) for w in raw_warnings] if isinstance(raw_warnings, list) else []
         fields = {k: v for k, v in payload.items() if k not in ("confidence", "warnings")}
+        dmr = _dmr_fields(rec.data) if rec.group == "permits-npdes" else None
+        if dmr:
+            fields.update(dmr)
+            warnings.append(
+                "Flows cover reported months at the selected outfall. Missing values remain "
+                "unknown. Flagged rows can refer to the same event across multiple outfalls."
+            )
         page, pages = _cited_pages(rec.data)
 
         # Join to the real source document, but only when it's actually catalogued.
@@ -657,7 +693,7 @@ def export_records(
                 approximate_paths=sorted(set(_approx_paths(fields))),
                 citation=Citation(
                     source=rec.rel,
-                    source_kind="document",
+                    source_kind="connector" if dmr else "document",
                     page=page,
                     pages=pages,
                     confidence=confidence,

@@ -1,0 +1,128 @@
+meta:
+  subject: PICKERINGTON WASTEWATER TREATMENT PLANT (NPDES OH0031119) — reported effluent record (EPA ECHO
+    DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0031119 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0031119
+  name: PICKERINGTON WASTEWATER TREATMENT PLANT
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 12
+  actual_flow_mean_mgd: 2.65
+  actual_flow_mean_cfs: 4.1
+  actual_flow_min_mgd: 2.405
+  actual_flow_max_mgd: 3.148
+  flow_pct_of_design: null
+  overflow_outfalls: 0
+  active_overflow_outfalls: 0
+  reported_exceedances: 0
+seasonality:
+  n_months: 12
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 2.6824
+  cool_mean_mgd: 2.618
+  warm_ratio: 1.025
+  peak_month: 5
+  peak_month_name: May
+  peak_mean_mgd: 3.1476
+  cv: 0.085
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-07-31'
+  value_mgd: 2.6974
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: 4.6897
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 2.4376
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 2.7733
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: 2.5413
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: 2.6754
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 2.613
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 3.4347
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: 2.4053
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: 3.002
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 2.5096
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 3.5998
+  stat_base: DAILY MX
+- period_end: '2025-01-31'
+  value_mgd: 2.5002
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: 2.8411
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: 2.7003
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: 5.4969
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: 2.518
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: 3.333
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: 3.0744
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: 6.0937
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 3.1476
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 5.5035
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 2.6576
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 3.6599
+  stat_base: DAILY MX
+exceedances: []
