@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyshp>=3,<4", "pyproj>=3.6", "shapely>=2", "httpx"]
 # ///
-"""Regenerate two county address-to-parcel joins with uv run scripts/industrial_parcels.py."""
+"""Regenerate county address-to-parcel joins with uv run scripts/industrial_parcels.py."""
 
 import json
 from pathlib import Path
@@ -122,7 +122,95 @@ def jeffersonville(client):
     )
 
 
+def athens(client):
+    url = "https://gisco.athensoh.org/hosting/rest/services/ParcelMapService/FeatureServer/"
+    sources = [url + "0", url + "4"]
+    (address,) = (
+        client.get(
+            sources[0] + "/query",
+            params={
+                "where": "lsn='38 E PARK DR'",
+                "outFields": "lsn,poi_name",
+                "outSR": 4326,
+                "f": "geojson",
+            },
+        )
+        .raise_for_status()
+        .json()["features"]
+    )
+    if address["properties"]["poi_name"] != "COA WASTEWATER TREATMENT PLANT":
+        raise ValueError("Review the Athens plant address")
+    point = shape(address["geometry"])
+    (lot,) = (
+        client.get(
+            sources[1] + "/query",
+            params={
+                "geometry": f"{point.x},{point.y}",
+                "geometryType": "esriGeometryPoint",
+                "inSR": 4326,
+                "spatialRel": "esriSpatialRelIntersects",
+                "outFields": "parid,own1,address",
+                "outSR": 4326,
+                "f": "geojson",
+            },
+        )
+        .raise_for_status()
+        .json()["features"]
+    )
+    props = lot["properties"]
+    if props["parid"] != "A027380001800" or props["own1"] != "CITY OF ATHENS":
+        raise ValueError("Review the Athens parcel")
+    write(
+        "athens",
+        sources,
+        address["properties"]["lsn"],
+        point,
+        shape(lot["geometry"]),
+        {"parcel_id": props["parid"], "owner": props["own1"], "situs_address": props["address"]},
+    )
+
+
+def logan(client):
+    root = "https://hocking.oh.gov/PublicMaps/GIS%20SHAPEFILES/"
+    sources = [
+        root + name + "/HOCKING%20COUNTY%20" + name + ".zip" for name in ("ADDRESSES", "PARCELS")
+    ]
+    with TemporaryDirectory() as tmp:
+        paths = []
+        for index, url in enumerate(sources):
+            path = Path(tmp) / f"{index}.zip"
+            path.write_bytes(client.get(url).raise_for_status().content)
+            paths.append(str(path))
+        with shapefile.Reader(paths[0]) as addresses:
+            (point,) = (
+                shape(row.shape)
+                for row in addresses.iterShapeRecords()
+                if row.record.HOUSENUM == 875
+                and row.record.ST_NAME == "NORWOOD"
+                and row.record.POI_NAME == "LOGAN WASTE WATER TREATMENT PLANT"
+            )
+        with shapefile.Reader(paths[1]) as parcels:
+            (lot,) = (
+                row
+                for row in parcels.iterShapeRecords(bbox=point.bounds)
+                if shape(row.shape).contains(point)
+            )
+            if lot.record.PARCEL_NUM != "040002556000":
+                raise ValueError("Review the Hocking County parcel")
+            project = Transformer.from_crs(3735, 4326, always_xy=True).transform
+            write(
+                "logan",
+                sources,
+                "875 NORWOOD AVE",
+                transform(project, point),
+                transform(project, shape(lot.shape)),
+                {"parcel_id": lot.record.PARCEL_NUM},
+            )
+
+
 if __name__ == "__main__":
     with httpx.Client(timeout=90, follow_redirects=True) as client:
         defiance(client)
         jeffersonville(client)
+        athens(client)
+        logan(client)

@@ -86,6 +86,12 @@ a facility of that kind
 data-center sweep (`watermark sweep data-centers`) is one way to find a decision. It is not the
 only one, and a clean sweep is not a reason to refuse a place that has another ground.
 
+For [municipal wastewater treatment works](treatment-works.md), use the plant's own
+discharge authorization, federal ID, named permittee and matching public parcel.
+Keep a separate facility parcel path when the site already maps another project.
+An authorization establishes the plant's identity. Customer service and current
+operations need independent evidence.
+
 For a documented industrial facility, use the kind that matches the source.
 Defiance's mill lists its own direct permits. Jeffersonville's battery manufacturer
 sends wastewater to a separately permitted treatment plant. Put that connection in

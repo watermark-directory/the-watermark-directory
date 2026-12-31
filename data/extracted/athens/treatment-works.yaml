@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0PD00000.pdf
+  page: 1
+  sha256: 6d74eab143f33cc1ffa8ef0a6fd1d820d492e0c61d553be89df9c425d9b8a0a1
+permit:
+  facility_name: City of Athens Wastewater Treatment Plant
+  permittee: City of Athens
+  facility_address: 38 East Park Drive
+  permit_no: 0PD00000*LD
+  application_no: OH0023931
+  effective_date: May 1, 2024
+  expiration_date: April 30, 2029
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

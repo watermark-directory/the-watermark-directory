@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "source": "OGRIP Ohio Statewide Parcels Public View",
+    "source_url": "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0",
+    "where": "County='Williams' AND LocalParcelID IN ('063-210-02-034.000')",
+    "crs": "EPSG:4326",
+    "regenerate": "uv run python scripts/treatment_parcels.py bryan",
+    "scope": "Historic public tax lots. See docs/treatment-works.md for permit evidence and address limitations."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -84.5263727003641,
+              41.463161141964
+            ],
+            [
+              -84.5263772429849,
+              41.4616398910301
+            ],
+            [
+              -84.5263774952669,
+              41.4615557508687
+            ],
+            [
+              -84.5297688807915,
+              41.4620989611697
+            ],
+            [
+              -84.5296924702451,
+              41.462170903422
+            ],
+            [
+              -84.5295031296326,
+              41.4623491745148
+            ],
+            [
+              -84.5265608254793,
+              41.4632667482966
+            ],
+            [
+              -84.5263727003641,
+              41.463161141964
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "063-210-02-034.000",
+        "situs_address": "1521 EVANSPORT RD",
+        "land_use": "640: Exm-Municipality",
+        "current_to": "2023-07-29"
+      }
+    }
+  ]
+}

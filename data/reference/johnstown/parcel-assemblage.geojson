@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "source_url": "https://gis.lickingcounty.gov/server/rest/services/Auditor/Parcels/MapServer/0",
+    "where": "Parcel='053-177548-00.000'",
+    "source_features": 1,
+    "crs": "EPSG:4326",
+    "regenerate": "uv run python scripts/county_treatment_parcels.py",
+    "scope": "Union of records for one tax parcel. No plant area inferred."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.69144733230661,
+              40.14358572372616
+            ],
+            [
+              -82.69253685026311,
+              40.14285650448356
+            ],
+            [
+              -82.69256961971531,
+              40.14267335239651
+            ],
+            [
+              -82.69265777270101,
+              40.14214231955973
+            ],
+            [
+              -82.69182254851017,
+              40.1421236904778
+            ],
+            [
+              -82.69167803285656,
+              40.14211782187595
+            ],
+            [
+              -82.69123006564635,
+              40.142457920448344
+            ],
+            [
+              -82.69067391499634,
+              40.142880122771686
+            ],
+            [
+              -82.6906137162786,
+              40.14291818330347
+            ],
+            [
+              -82.69068454812907,
+              40.14297491665439
+            ],
+            [
+              -82.69144733230661,
+              40.14358572372616
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "053-177548-00.000",
+        "owner": "VILLAGE OF JOHNSTOWN",
+        "situs_address": "470 JERSEY ST"
+      }
+    }
+  ]
+}

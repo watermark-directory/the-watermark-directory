@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PF00002.pdf
+  page: 1
+  sha256: a5645096204c7a3ffdc763fce3598363216daf19cf2f9369d5fa78ee6e8196d3
+permit:
+  facility_name: Southerly Wastewater Treatment Center
+  permittee: Northeast Ohio Regional Sewer District
+  facility_address: 6000 Canal Road
+  permit_no: 3PF00002*QD
+  application_no: OH0024651
+  effective_date: July 1, 2025
+  expiration_date: June 30, 2030
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

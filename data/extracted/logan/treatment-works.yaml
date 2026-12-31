@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0PD00009.pdf
+  page: 1
+  sha256: 19a1a077a9a8b14a8b3cc9dd2d3f5914a8cd63bcb7eec10a7bcf9250a6b079ab
+permit:
+  facility_name: City of Logan Wastewater Treatment Plant
+  permittee: City of Logan
+  facility_address: 875 S Norwood Ave
+  permit_no: 0PD00009*OD
+  application_no: OH0023388
+  effective_date: June 1, 2023
+  expiration_date: May 31, 2028
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

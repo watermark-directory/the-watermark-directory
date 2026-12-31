@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00021.pdf
+  page: 1
+  sha256: 090354501de7719e4b44818892976d1c10128b18c717f9a31ed1bbb59c633f26
+permit:
+  facility_name: City of Bucyrus WWTP
+  permittee: City of Bucyrus
+  facility_address: 1500 West Southern Avenue
+  permit_no: 2PD00021*OD
+  application_no: OH0052922
+  effective_date: October 1, 2026
+  expiration_date: September 30, 2031
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

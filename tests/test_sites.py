@@ -1307,7 +1307,7 @@ def test_facility_property_returns_the_primary_campus() -> None:
     assert len(wilmington.facilities) >= 2, "Wilmington is the migrated multi-campus site"
     assert wilmington.facility is wilmington.facilities[0]
     assert wilmington.facility is not None and wilmington.facility.name == "Cosler Farm campus"
-    assert SITES["toledo"].facilities == () and SITES["toledo"].facility is None
+    assert SITES["lordstown"].facilities == () and SITES["lordstown"].facility is None
 
 
 def test_facility_key_is_minted_from_name_and_unique_within_a_site() -> None:
@@ -1576,8 +1576,8 @@ def test_facility_feed_and_summary_project_the_model() -> None:
     )
 
     # Facility-gated: a facility-less site emits neither.
-    assert build_facility_feed(Settings(site="toledo")) is None
-    assert build_facility_summary(Settings(site="toledo")) is None
+    assert build_facility_feed(Settings(site="lordstown")) is None
+    assert build_facility_summary(Settings(site="lordstown")) is None
 
 
 def test_facility_feed_carries_the_backup_fleet_across_the_seam() -> None:

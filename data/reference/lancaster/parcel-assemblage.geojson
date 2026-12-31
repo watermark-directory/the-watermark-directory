@@ -1,0 +1,80 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "source_url": "https://services2.arcgis.com/L7YSCDUQyC7Biss6/ArcGIS/rest/services/ParcelBoundaries/FeatureServer/0",
+    "where": "PARID='0535811000'",
+    "source_features": 1,
+    "crs": "EPSG:4326",
+    "regenerate": "uv run python scripts/county_treatment_parcels.py",
+    "scope": "Union of records for one tax parcel. No plant area inferred."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.5840710488364,
+              39.7085747163043
+            ],
+            [
+              -82.5856535187915,
+              39.7064316822842
+            ],
+            [
+              -82.5860943897084,
+              39.7067542043161
+            ],
+            [
+              -82.5863912417555,
+              39.7069311702214
+            ],
+            [
+              -82.5866387158854,
+              39.7070175209541
+            ],
+            [
+              -82.585896719451,
+              39.7087323535348
+            ],
+            [
+              -82.5858875422233,
+              39.7087535647726
+            ],
+            [
+              -82.5856887500844,
+              39.7092129777194
+            ],
+            [
+              -82.5852048108097,
+              39.7090594903131
+            ],
+            [
+              -82.5850957596427,
+              39.7090246492487
+            ],
+            [
+              -82.5840392967011,
+              39.7086870170366
+            ],
+            [
+              -82.5840390983779,
+              39.7086869541296
+            ],
+            [
+              -82.5840710488364,
+              39.7085747163043
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "0535811000",
+        "owner": "CITY OF LANCASTER",
+        "situs_address": "800 LAWRENCE ST"
+      }
+    }
+  ]
+}

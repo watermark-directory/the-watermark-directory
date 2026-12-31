@@ -223,6 +223,7 @@ class FacilityKind(StrEnum):
     DATA_CENTER = "data_center"  # the network's default subject (every campus)
     FEDERAL_INSTALLATION = "federal_installation"  # a federal enclave (WPAFB)
     STEAM_ELECTRIC_STATION = "steam_electric_station"
+    TREATMENT_WORKS = "treatment_works"
     BATTERY_MANUFACTURER = "battery_manufacturer"
     PAPER_MILL = "paper_mill"  # a paper mill grounded by its own discharge permit (Defiance)
 
@@ -516,6 +517,16 @@ class _IndustrialFacility(BaseModel):
         return self
 
 
+class TreatmentWorks(_IndustrialFacility):
+    """Municipal wastewater works documented by their own direct discharge permit."""
+
+    @model_validator(mode="after")
+    def require_direct_permit(self) -> TreatmentWorks:
+        if not self.npdes_permits or self.indirect_discharge:
+            raise ValueError("Treatment works require their own direct NPDES permit")
+        return self
+
+
 class BatteryManufacturer(_IndustrialFacility):
     """Battery production documented by an industrial inspection or permit."""
 
@@ -658,6 +669,7 @@ class SiteFacility(BaseModel):
     # The ``paper_mill`` block (#2418). Set exactly when ``kind`` is ``paper_mill``.
     mill: PaperMill | None = None
     battery: BatteryManufacturer | None = None
+    works: TreatmentWorks | None = None
     station: SteamElectricStation | None = None
     operator: str | None = None
     operator_citation: str | None = None
@@ -840,6 +852,7 @@ class SiteFacility(BaseModel):
         blocks: tuple[tuple[FacilityKind, str, object], ...] = (
             (FacilityKind.FEDERAL_INSTALLATION, "installation", self.installation),
             (FacilityKind.STEAM_ELECTRIC_STATION, "station", self.station),
+            (FacilityKind.TREATMENT_WORKS, "works", self.works),
             (FacilityKind.PAPER_MILL, "mill", self.mill),
             (FacilityKind.BATTERY_MANUFACTURER, "battery", self.battery),
         )
@@ -1151,7 +1164,7 @@ class SiteFacility(BaseModel):
     @property
     def industrial_record(self) -> _IndustrialFacility | None:
         """The industrial instrument for this row, irrespective of its primary status."""
-        return self.mill or self.station or self.battery
+        return self.mill or self.station or self.battery or self.works
 
     @property
     def is_data_center(self) -> bool:

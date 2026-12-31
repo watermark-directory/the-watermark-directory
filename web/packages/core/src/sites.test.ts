@@ -452,7 +452,7 @@ describe("facility-status rail — the facility clock (#401, five stages since #
 
   it("reports no stage reached for a project that has not ended", () => {
     expect(facilityReached("lima")).toBeNull(); // under construction
-    expect(facilityReached("toledo")).toBeNull(); // no disclosed facility
+    expect(facilityReached("lordstown")).toBeNull(); // no disclosed facility
   });
 
   it("places each known facility on the right step of the rail", () => {
@@ -467,15 +467,15 @@ describe("facility-status rail — the facility clock (#401, five stages since #
   });
 
   it("defaults an undisclosed facility to step 0 (investigation)", () => {
-    expect(facilityStatus("toledo")).toBe("investigation");
-    expect(facilityStageIndex(facilityStatus("toledo"))).toBe(0);
+    expect(facilityStatus("lordstown")).toBe("investigation");
+    expect(facilityStageIndex(facilityStatus("lordstown"))).toBe(0);
   });
 
   it("reports the same undisclosed facility as UNMEASURED through the nullable peer (#1888)", () => {
     // The floor is right on a site's own page (an undisclosed facility genuinely is inferential)
     // and wrong on a filter axis over the whole registry, where it would print a facet count no
     // export supports. Same slug, two callers, two correct answers.
-    expect(facilityStatusOrNull("toledo")).toBeNull();
+    expect(facilityStatusOrNull("lordstown")).toBeNull();
     expect(facilityStatusOrNull("lima")).toBe("construction");
     expect(facilityStatusOrNull("fort-wayne")).toBe("live");
     expect(facilityStatusOrNull("no-such-site")).toBeNull();
@@ -509,7 +509,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
 
   it("keeps missing bundles distinct from sites with discharge records", () => {
     expect(siteRollup("no-such-site")).toEqual({ documents: null, records: null, tier: null });
-    for (const slug of ["newark", "zanesville", "bucyrus", "logan"]) {
+    for (const slug of ["newark", "lordstown", "shalersville"]) {
       expect(siteRollup(slug).tier, slug).toBe("case");
       expect(siteRollup(slug).records, slug).toBeGreaterThanOrEqual(2);
       expect(facilityStatusOrNull(slug), slug).toBeNull();
@@ -522,32 +522,50 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     // Every registered site is counted exactly once — either at a tier, or as unbuilt.
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
-    // Defiance and Jeffersonville add county address-point parcel joins to the prior eight.
-    // Previously: Lima, Findlay (#1466), Sidney (its draft air permit, 2026-12-20), Sandusky (its final
-    // air PTI P0137086, #1377), Springfield (its final air FEPTIO P0137676, #1414), Portsmouth (its
-    // final air PTI P0140356 and the Tilted Gate parcel holding, #2256), and — since
-    // #1971 dropped the retired `story` domain from the tier vector — fort-wayne and wpafb. Neither of those two gained a source; both already
-    // carried all four record-bearing domains live, and the only thing holding them at `case` was
-    // a domain that measured whether someone had authored a walk. (#1457 was literally an issue to
-    // flip fort-wayne to `reference` by committing a leads YAML.) The READINESS tier is domain
-    // activation, so sites reaching it is the model working, not a backdoor — `is_reference_site`,
-    // the network-global-host ROLE, is a different axis and stays Lima's alone (asserted below).
-    expect(net.byTier.reference).toBe(10);
+    // Reference measures four evidence domains. Lima alone hosts the network.
+    expect(net.byTier.reference).toBe(37);
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
         .sort(),
     ).toEqual([
+      "akron",
+      "ashville",
+      "athens",
+      "bryan",
+      "bucyrus",
+      "canton",
+      "chillicothe",
+      "cincinnati",
+      "cleveland",
+      "columbus",
+      "coshocton",
       "defiance",
       "findlay",
+      "fort-recovery",
       "fort-wayne",
+      "fremont",
+      "greenville",
+      "hamilton-middletown",
       "jeffersonville",
+      "johnstown",
+      "lancaster",
+      "lebanon",
       "lima",
+      "logan",
+      "mansfield",
       "portsmouth",
       "sandusky",
       "sidney",
       "springfield",
+      "tiffin",
+      "toledo",
+      "violet-township",
+      "wapakoneta",
       "wpafb",
+      "xenia",
+      "youngstown",
+      "zanesville",
     ]);
     // The sums are the per-site rollups, so the ledger and the scorecard can never disagree.
     const built = SITES.map((s) => siteRollup(s.slug)).filter((r) => r.tier !== null);
