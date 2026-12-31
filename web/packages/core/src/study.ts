@@ -1016,9 +1016,7 @@ const SCREEN_CHAPTER_IDS = [
 function projectFlags(facility: FacilityItem | null, grounded: boolean): string[] {
   if (grounded) return [];
   // A facility whose load is entirely `[open]` has no bracket to describe (#1983): saying
-  // "a screening bracket" would assert a figure the record does not carry. West Union /
-  // Buck Canyon is the first — the campus is disclosed, but the only MW on the record is
-  // filed for an unnamed customer, so `SiteFacility.it_load_mw` is None.
+  // "a screening bracket" would assert a figure the record does not carry.
   if (facility && facility.it_load_mw == null) {
     return [
       "the facility is disclosed but its IT load is not instrument-grounded — no instrument on the record states it",

@@ -1216,9 +1216,7 @@ def _probes(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> list[
         if _facility_load_available(ctx, facility):
             return []
         # A facility whose load is entirely `[open]` has no bracket to describe (#1983): saying
-        # "a screening bracket" would assert a figure the record does not carry. West Union /
-        # Buck Canyon is the first — the campus is disclosed, but the only MW on the record is
-        # filed for an unnamed customer, so `SiteFacility.it_load_mw` is None.
+        # "a screening bracket" would assert a figure the record does not carry.
         if facility is not None and facility.get("it_load_mw") is None:
             return [
                 "the facility is disclosed but its IT load is not instrument-grounded — no "

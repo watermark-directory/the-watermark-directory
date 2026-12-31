@@ -242,13 +242,12 @@ def air_permit_corroborator(
         return AirPermitCorroborator(
             state=AirPermitState.NOT_ON_RECORD,
             stance=CorroboratorStance.SILENT,
-            citation=f"no air permit wired for {fac.name} (SiteFacility.air_permit_relpath is None)",
+            citation=fac.air_permit_citation or f"No linked air permit extraction for {fac.name}",
             tag="[open]",
             confidence="low",
             finding=(
-                f"No air permit on file for {fac.name}: whether its cooling towers are permitted PM "
-                f"(drift) sources cannot be checked against the {claim} claim — a records-request "
-                "item (facility air PTI/PTIO), never read as 'no cooling tower'."
+                f"The cooling check has no linked air permit equipment inventory for {fac.name}. "
+                f"The {claim} claim remains untested against permitted drift sources."
             ),
         )
 

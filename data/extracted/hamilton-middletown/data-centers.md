@@ -252,3 +252,11 @@ Held here, not under a numbered project heading, until a deed or a filing pins i
 - Butler County moratorium: <https://www.wvxu.org/environment/2026-06-17/butler-county-approves-data-center-moratorium>
 - AWS annexation withdrawn: <https://www.wvxu.org/local-news/2026-09-15/trenton-withdraws-annex-land-data-center-township>
   · <https://www.wcpo.com/news/local-news/in-your-community/butler-county/public-hearing-canceled-after-trenton-withdraws-annexation-petition-for-proposed-amazon-data-center>
+
+### Project Mila full-build estimate, December 31, 2026
+
+[reference] The [city-hosted Prologis forum](https://trentonoh.gov/DocumentCenter/View/2403/Prologis-and-Staff-Public-Forum-Agenda-?bidId=#page=5)
+describes four 220,000 sq ft buildings, totaling 880,000 sq ft, and direct evaporative
+assistance about 3% of the year. [inference] At 75–250 W per gross square foot, this gives
+66–220 MW IT with a 143 MW midpoint. Use the proposal's own internally consistent area.
+[open] Final permitted size, actual IT load and the difference from the CRA figure.

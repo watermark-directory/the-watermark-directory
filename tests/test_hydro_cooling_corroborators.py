@@ -97,7 +97,8 @@ def test_no_air_permit_on_file_is_not_on_record_and_silent() -> None:
     assert sig.stance is cc.CorroboratorStance.SILENT
     assert sig.tag == "[open]"  # a seam, never read as "no cooling tower"
     assert sig.tower_count is None
-    assert "never read as 'no cooling tower'" in sig.finding
+    assert "no linked air permit equipment inventory" in sig.finding
+    assert "remains untested" in sig.finding
 
 
 def test_air_permit_without_a_cooling_tower_block_is_a_cited_absence(tmp_path: Path) -> None:

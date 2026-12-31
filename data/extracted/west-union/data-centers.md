@@ -826,3 +826,13 @@ completion, energization and installed cooling equipment [open]. The
 overhead again when estimating facility draw.
 
 Report SHA-256 `b813e529b1b47b8a0b00a2e1d89f33743c70fc782ba28b74d1d1f16284587516`.
+
+## Full-design power split, December 31, 2026
+
+[verified] The [agency notice](https://ohioepa.commentinput.com/?id=DTRAKtiQM)
+identifies Amazon and eighteen buildings. The [signed application](../oepa/west-union/edoc-4289717.epa.yaml)
+gives 1,300 MW available and deliverable to the campus. [inference] Hold that total fixed
+and divide by 1.45, 1.29 and 1.13 from the [hybrid PUE assumptions](../../reference/compute/rack-density.yaml).
+The resulting 896.6, 1,007.8 and 1,150.4 MW are IT scenarios at full capacity. Higher
+overhead leaves less power for servers. Grid and demand comparisons use the original
+1,300 MW once. [open] Operating load, actual PUE and customer identity in the PJM filing.

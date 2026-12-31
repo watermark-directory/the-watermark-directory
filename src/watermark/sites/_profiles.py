@@ -9,7 +9,7 @@ omitted here and supplied by the :class:`SiteProfile` model defaults — only th
 
 from __future__ import annotations
 
-from watermark.facility.screening import ceiling_screen, floor_area_screen
+from watermark.facility.screening import ceiling_screen, design_screen, floor_area_screen
 from watermark.sites._gis_schemas import (
     ADAMS_PARCEL_SCHEMA,
     ALLEN_IN_PARCEL_SCHEMA,
@@ -2911,6 +2911,7 @@ _WPAFB = SiteProfile(
 # Kentucky) zone — a third PJM zone for the network (after AEP and DAY). DISAMBIGUATION: the City of
 # Hamilton is the seat of **Butler County (FIPS 39017)** — NOT Hamilton County, OH (which is
 # Cincinnati). Both cities sit west of the 84 degW meridian, so this is a **UTM 16N** site (like WPAFB).
+_MILA_LOAD = floor_area_screen(880_000)
 _HAMILTON_MIDDLETOWN = SiteProfile(
     slug="hamilton-middletown",
     basin="great-miami",  # [verified] lower Great Miami River → Ohio River (HUC-8 05080002)
@@ -3010,6 +3011,21 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
             operator_citation=(
                 "[reference] WCPO, Prologis sues Trenton over voter-approved data center "
                 "restrictions, 2026. Work continues while the permitted scale is disputed."
+            ),
+            gross_floor_area_sqft=880_000,
+            disclosure_citation=(
+                "[reference] Prologis, March 2, 2026 public forum, About Project Mila "
+                "(trentonoh.gov/DocumentCenter/View/2403). Four proposed buildings of "
+                "220,000 square feet each. Final permitted scale remains open."
+            ),
+            it_load_mw=_MILA_LOAD.central,
+            it_load_low_mw=_MILA_LOAD.low,
+            it_load_high_mw=_MILA_LOAD.high,
+            it_load_source=ItLoadGrounding.SCREENING,
+            it_load_citation=(
+                "[inference] Prologis four-building proposal in Trenton public forum document "
+                "2403. Full proposed scale only, subject to litigation. "
+                f"{_MILA_LOAD.citation}"
             ),
             cooling_model=CoolingModelType.HYBRID_ADIABATIC,
             cooling_model_source="reference",
@@ -4304,8 +4320,15 @@ _NEW_ALBANY = SiteProfile(
                 "scenario at 88%, range from 80% of the smaller fleet to 96% of the larger. "
                 "Installed mix and redundancy unknown. See new-albany/data-centers.md."
             ),
-            cooling_model=CoolingModelType.UNKNOWN,
-            cooling_model_source="assumption",
+            cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] QTS reports non-evaporative closed loops for every new greenfield "
+                "building since 2019 (Do Data Centers Use a Lot of Water?, 2026). [inference] "
+                "Apply this standard to the two new NAL1 buildings listed by New Albany at "
+                "1235 and 1225 Beech Road. Site equipment, exceptions and fill remain open. "
+                "See data/extracted/new-albany/data-centers.md."
+            ),
         ),
     ),
     serving_utility_citation=(
@@ -4425,6 +4448,7 @@ _COLUMBUS = SiteProfile(
 # 138/345-kV AEP substations; Frontier Power co-op serves the surrounding rural territory, not the
 # park load. No committed Muskingum POTW inventory yet → the basin screen degrades to empty (the
 # documented behavior in hydrology/basin.py), never borrowing another basin's dischargers.
+_CMH02_LOAD = ceiling_screen(340, pue_ceiling=1.5)
 _COSHOCTON = SiteProfile(
     slug="coshocton",
     basin="muskingum",  # [verified] Tuscarawas + Walhonding → Muskingum River → Ohio River (subregion 0504)
@@ -4499,6 +4523,17 @@ _COSHOCTON = SiteProfile(
             operator_citation=(
                 "[reference] Aligned lists CMH-02 at Conesville, Coshocton County, "
                 "aligneddc.com/northeast-ohio-data-centers/."
+            ),
+            it_load_mw=_CMH02_LOAD.central,
+            it_load_low_mw=_CMH02_LOAD.low,
+            it_load_high_mw=_CMH02_LOAD.high,
+            it_load_source=ItLoadGrounding.REFERENCE,
+            it_load_citation=(
+                "[inference] Coshocton County Port Authority director Tiffany Swigert gives "
+                "340 MW at full buildout in Appalachian Ohio a target for data centers "
+                "(Athens County Independent). The basis is unspecified. Use as a ceiling "
+                "including the possibility it already represents IT. See coshocton/data-centers.md. "
+                f"{_CMH02_LOAD.citation}"
             ),
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
@@ -4871,6 +4906,7 @@ _SANDUSKY = SiteProfile(
 # research target, `--research` + corpus follow-up). NB: the ADAMS COUNTY NPDES rows in the Maumee
 # reference data are Adams County **Indiana** (St. Marys headwaters) — a different place; this site
 # has no existing data feeding it.
+_BUCK_LOAD = design_screen(1300, 1.13, 1.45)
 _WEST_UNION = SiteProfile(
     slug="west-union",
     # Redacted EPA copies are siblings of the agency's slug folder.
@@ -4963,7 +4999,7 @@ _WEST_UNION = SiteProfile(
     supply_gage_secondary="TODO",  # [open] no second active gage on Ohio Brush Creek
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    # grid / facility — a DISCLOSED campus with a deliberately [open] load (#1983).
+    # A filed total supports a full-capacity screen. Operating demand remains open.
     facilities=(
         SiteFacility(
             name="Buck Canyon",
@@ -5028,9 +5064,15 @@ _WEST_UNION = SiteProfile(
                     "Corps application ENG 4345, block 19 (PDF p. 49) and report (p. 7)."
                 ),
             ),
-            it_load_mw=None,
-            it_load_citation=None,
-            it_load_source=None,
+            it_load_mw=_BUCK_LOAD.central,
+            it_load_low_mw=_BUCK_LOAD.low,
+            it_load_high_mw=_BUCK_LOAD.high,
+            it_load_source=ItLoadGrounding.SCREENING,
+            it_load_citation=(
+                "[inference] Buck Canyon, Ohio EPA 4289717, pp. 7 and 49, block 19. "
+                "The signed application states whole-campus power. IT power is not disclosed. "
+                f"{_BUCK_LOAD.citation}"
+            ),
             # No air permit exists — so no genset count, no rating, no N+1 derivation. Amazon
             # states the generators are Tier 4 and run "less than 10 hours per generator per
             # year" but discloses neither a count nor a per-engine rating.
@@ -5049,9 +5091,9 @@ _WEST_UNION = SiteProfile(
                 "[verified] as Amazon's proposal from its Section 401/404 application of 2026-09-08 "
                 "(data/extracted/oepa/west-union/edoc-4289717.epa.yaml). [verified] Ramboll's "
                 "2026 annual report for Amazon (Ohio EPA eDoc 4463820, p. 1, Table 1) records "
-                "fill at wetlands H and I in November. This documents site work only. GROSS FLOOR AREA "
-                "IS [open] — it is not disclosed anywhere, so no floor-area screening bracket is available here "
-                "(unlike Urbana #1327 / Troy-Piqua #1482 / Bowling Green #1435)."
+                "fill at wetlands H and I in November. This documents site work only. "
+                "The interim traffic study uses a trip-generation area. The power screen "
+                "uses the signed electrical design instead."
             ),
             # Cooling: a DISCLOSED archetype, which is rare on this network — Amazon states the
             # mechanism directly rather than leaving it to a bracket.
@@ -6759,11 +6801,13 @@ _CANTON = SiteProfile(
                 "[inference] Affinius Capital four-building area, affiniuscapital.com/projects/mdg/. "
                 f"{_CANTON_LOAD.citation}. No IT figure is disclosed."
             ),
-            cooling_model=CoolingModelType.UNKNOWN,
+            cooling_model=CoolingModelType.HYBRID_ADIABATIC,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] mdgcanton.com discusses outside air and recirculation in general. "
-                "The specific heat rejection system remains open."
+                "[reference] Corscale describes outside air for most of the year (mdgcanton.com). "
+                "Canton Repository, September 24, 2026, reports evaporative cooling and a "
+                "400,000 gallon peak day. [inference] Seasonal assistance fits both accounts. "
+                "Actual equipment, annual use and duty cycle remain open. See canton/data-centers.md."
             ),
         ),
     ),
@@ -7112,6 +7156,7 @@ _CHILLICOTHE = SiteProfile(
 # Johnstown (#2593). Census 2024 Gazetteer place 3939340 lies in HUC-8 05040006
 # (USGS WBD point query). Ohio EPA permit 4PC00001*MD covers the municipal WWTP
 # expansion on Raccoon Creek. No industrial customer is inferred from that permit.
+_COLOGIX_LOAD = ceiling_screen(50 + 21, pue_ceiling=1.5)
 _JOHNSTOWN = SiteProfile(
     slug="johnstown",
     county_name="Licking County, OH",
@@ -7174,6 +7219,17 @@ _JOHNSTOWN = SiteProfile(
             operator_citation=(
                 "[reference] Cologix Johnstown project update, November 13, 2026. Two buildings "
                 "under construction on Duncan Plains Road. See data/extracted/johnstown/data-centers.md."
+            ),
+            it_load_mw=_COLOGIX_LOAD.central,
+            it_load_low_mw=_COLOGIX_LOAD.low,
+            it_load_high_mw=_COLOGIX_LOAD.high,
+            it_load_source=ItLoadGrounding.REFERENCE,
+            it_load_citation=(
+                "[inference] Cologix lists 50 MW at COL7 and 21 MW at COL8 "
+                "(cologix.com/data-centers/columbus/col7/ and /col8/). Assumes both "
+                "site ratings are additive at buildout. The operator does not separate "
+                "overhead. The 105.21 MW draft backup fleet covers COL7 only. "
+                f"{_COLOGIX_LOAD.citation}"
             ),
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",

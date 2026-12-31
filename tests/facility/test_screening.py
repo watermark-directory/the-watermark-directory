@@ -15,6 +15,7 @@ from watermark.facility.screening import (
     INVESTMENT_USD_PER_MW_IT,
     PUE_CEILING,
     ceiling_screen,
+    design_screen,
     floor_area_screen,
     investment_screen,
 )
@@ -107,3 +108,19 @@ def test_bowling_green_screen_floor_only() -> None:
     assert fac.it_load_low_mw == floor_area_screen(fac.gross_floor_area_sqft).low
     # The central/high are the disclosed design ceiling, NOT the screening midpoint.
     assert fac.it_load_mw == fac.it_load_high_mw == pytest.approx(180.0)
+
+
+def test_fixed_design_screen_preserves_total_and_reverses_pue_bounds() -> None:
+    from watermark.config import Settings
+    from watermark.facility.power import derive_power_basis
+
+    b = design_screen(1300, 1.13, 1.45)
+    assert (b.low, b.central, b.high) == (896.6, 1007.8, 1150.4)
+    basis = derive_power_basis(settings=Settings(site="west-union"))
+    assert basis is not None
+    draw = basis.facility_draw
+    assert draw.low == draw.value == draw.high == 1300
+    assert basis.it_load.value == b.central
+    assert basis.backup_power is None
+    with pytest.raises(ValueError):
+        design_screen(1300, 1.45, 1.13)

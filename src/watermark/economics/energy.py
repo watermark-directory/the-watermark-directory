@@ -136,7 +136,7 @@ def derive_demand_pressure(
     households = consumption_shown * 1_000_000.0 / _AVG_HOUSEHOLD_KWH_YR  # GWh -> kWh per household
     kappa_central = (_KAPPA_LOW + _KAPPA_HIGH) / 2.0
 
-    return FacilityDemandPressure(
+    result = FacilityDemandPressure(
         area=costs.area,
         facility_draw_mw=ProvenancedValue.derived(
             round(draw_mw, 1),
@@ -208,9 +208,25 @@ def derive_demand_pressure(
             "a forecast of retail bills.",
             "The campus buys at wholesale/industrial rates, not the residential price "
             "shown — residential price is the consumer-impact reference, not the campus bill.",
-            _facility_draw_caveat(campus.it_load_grounding),
+            (
+                "Full design scenario at the filed capacity including overhead. Only the IT split "
+                "varies with assumed PUE. Actual utilization and price effects remain unknown."
+                if campus.design_capacity and campus.it_load_source == "screening"
+                else _facility_draw_caveat(campus.it_load_grounding)
+            ),
         ],
     )
+
+    if campus.design_capacity and campus.it_load_source == "screening":
+        return result.model_copy(
+            update={
+                "method": (
+                    "Fixed full-campus design power times assumed load factor and annual hours. "
+                    "Compare against state retail sales and apply the transmission sensitivity."
+                )
+            }
+        )
+    return result
 
 
 def derive_energy_burden(

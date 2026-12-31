@@ -259,9 +259,11 @@ def test_cohort_is_registry_derived_gaps_plus_troy_piqua_and_intel_control() -> 
     # real record is reconciled explicitly and lands route_blind. It is a LIVE row — the
     # constructed control is the separate is_control row above.
     new_albany = [r for r in live if r.site == "new-albany"]
-    assert len(new_albany) == 1
-    assert new_albany[0].outcome is cr.ReconcileOutcome.ROUTE_BLIND
-    assert not new_albany[0].is_control
+    assert len(new_albany) == 2
+    intel, qts = sorted(new_albany, key=lambda r: r.facility)
+    assert intel.outcome is cr.ReconcileOutcome.ROUTE_BLIND
+    assert qts.facility == "QTS New Albany I" and qts.outcome is cr.ReconcileOutcome.GAP
+    assert qts.claimed_archetype == "closed_loop_dry"
 
 
 def test_open_load_facility_cannot_be_predicted() -> None:
@@ -1205,7 +1207,11 @@ def test_cohort_every_record_carries_resolved_corroborators() -> None:
     # still route_blind, because a corroborator never changes it (the A4 discipline, #1680).
     live = [r for r in records if not r.is_control and r.site != "new-albany"]
     assert all(r.corroborators.net_stance is cr.CorroboratorStance.SILENT for r in live)
-    intel = next(r for r in records if r.site == "new-albany" and not r.is_control)
+    intel = next(
+        r
+        for r in records
+        if r.site == "new-albany" and not r.is_control and r.facility.startswith("Intel")
+    )
     assert intel.corroborators is not None
     assert intel.corroborators.net_stance is cr.CorroboratorStance.CORROBORATES
     assert intel.outcome is cr.ReconcileOutcome.ROUTE_BLIND
@@ -1244,7 +1250,9 @@ def test_committed_artifact_matches_the_resolver() -> None:
     # B6 (#1686): the documented New Albany row rides alongside the constructed control, and the
     # meta carries the archetype-derived reference band with its not-Intel-derived refusal.
     live_new_albany = [
-        c for c in doc["candidates"] if c["site"] == "new-albany" and not c["is_control"]
+        c
+        for c in doc["candidates"]
+        if c["site"] == "new-albany" and not c["is_control"] and c["facility"].startswith("Intel")
     ]
     assert len(live_new_albany) == 1
     assert live_new_albany[0]["outcome"] == "route_blind"

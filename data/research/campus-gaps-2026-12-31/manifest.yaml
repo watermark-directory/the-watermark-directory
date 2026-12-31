@@ -1,0 +1,181 @@
+date: '2026-12-31'
+baseline: a54015f18
+public_records_requests: 0
+reference_sites: 49
+data_centers: 20
+review:
+- site: canton
+  key: midwest-digital-gateway
+  before:
+    name: Midwest Digital Gateway
+    it_load_mw: 161.8
+    it_load_grounding: screening
+    cooling_model: unknown
+  after:
+    name: Midwest Digital Gateway
+    it_load_mw: 161.8
+    it_load_grounding: screening
+    cooling_model: hybrid_adiabatic
+  register: data/extracted/canton/data-centers.md
+  links:
+  - https://affiniuscapital.com/projects/mdg/
+  - https://www.mdgcanton.com/
+  - https://www.aol.com/articles/2-9-billion-data-center-095648000.html
+  - https://www.aol.com/articles/canton-spare-enough-water-4-095837000.html
+- site: coshocton
+  key: aligned-cmh-02
+  before:
+    name: Aligned CMH-02 (Conesville)
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: closed_loop_dry
+  after:
+    name: Aligned CMH-02 (Conesville)
+    it_load_mw: 340.0
+    it_load_grounding: reference
+    cooling_model: closed_loop_dry
+  register: data/extracted/coshocton/data-centers.md
+  links:
+  - https://athensindependent.com/data-centers-across-appalachian-ohio/
+  - https://askthegrid.com/assets/facilities/aligned-cmh-02-conesville-data-center-campus
+- site: findlay
+  key: findlay-megawatt-hub-mwhub-01
+  before:
+    name: Findlay Megawatt Hub (MWHub 01)
+    it_load_mw: 150.0
+    it_load_grounding: disclosure
+    cooling_model: unknown
+  after:
+    name: Findlay Megawatt Hub (MWHub 01)
+    it_load_mw: 150.0
+    it_load_grounding: disclosure
+    cooling_model: unknown
+  register: data/extracted/findlay/data-centers.md
+  links:
+  - https://ir.mara.com/news-events/press-releases/detail/1375/
+  - https://onsitepartners.com/news/onsite-partners-acquires-one-power-company-to-expand-distributed-generation-portfolio/
+  - https://onsitepartners.com/news/onsite-partners-aep-and-basalt-infrastructure-partners-collaborate-to-bring-power-solutions-to-data-centers/
+  - https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/Data_Centers/OHD_DataCenter_PP-FINAL-PresentationFull-Slides-Correct.pdf
+  - https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm
+  - https://ir.mara.com/news-events/press-releases/detail/1375/
+  - https://onsitepartners.com/news/onsite-partners-acquires-one-power-company-to-expand-distributed-generation-portfolio/
+  - https://onsitepartners.com/news/onsite-partners-aep-and-basalt-infrastructure-partners-collaborate-to-bring-power-solutions-to-data-centers/
+  - https://www.theohioregister.com/findlay-hiding-looming-data-center-project/
+  - https://baxtel.com/data-centers/mara-holdings
+  - https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/Data_Centers/OHD_DataCenter_PP-FINAL-PresentationFull-Slides-Correct.pdf
+- site: hamilton-middletown
+  key: project-mila
+  before:
+    name: Project Mila (Trenton)
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: hybrid_adiabatic
+  after:
+    name: Project Mila (Trenton)
+    it_load_mw: 143.0
+    it_load_grounding: screening
+    cooling_model: hybrid_adiabatic
+  register: data/extracted/hamilton-middletown/data-centers.md
+  links:
+  - https://trentonoh.gov/DocumentCenter/View/2403/Prologis-and-Staff-Public-Forum-Agenda-?bidId=#page=5
+- site: johnstown
+  key: cologix-johnstown
+  before:
+    name: Cologix Johnstown (COL7 and COL8)
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: closed_loop_dry
+  after:
+    name: Cologix Johnstown (COL7 and COL8)
+    it_load_mw: 71.0
+    it_load_grounding: reference
+    cooling_model: closed_loop_dry
+  register: data/extracted/johnstown/data-centers.md
+  links:
+  - https://cologix.com/data-centers/columbus/col7/
+  - https://cologix.com/data-centers/columbus/col8/
+- site: new-albany
+  key: qts-new-albany-i
+  before:
+    name: QTS New Albany I
+    it_load_mw: 224.4
+    it_load_grounding: permit
+    cooling_model: unknown
+  after:
+    name: QTS New Albany I
+    it_load_mw: 224.4
+    it_load_grounding: permit
+    cooling_model: closed_loop_dry
+  register: data/extracted/new-albany/data-centers.md
+  links:
+  - https://newalbanyohio.org/community-development/project-updates/
+  - https://newalbanyohio.org/wp-content/uploads/2025/06/CD-2025-05.pdf
+  - https://q.com/data-centers/new-albany-1/
+  - https://q.com/resources/do-data-centers-use-a-lot-of-water/
+  - https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/
+- site: portsmouth
+  key: tilted-gate-llc-project-dazzler-green-township
+  before:
+    name: Tilted Gate LLC / Project Dazzler (Green Township)
+    it_load_mw: 227.5
+    it_load_grounding: permit
+    cooling_model: unknown
+  after:
+    name: Tilted Gate LLC / Project Dazzler (Green Township)
+    it_load_mw: 227.5
+    it_load_grounding: permit
+    cooling_model: unknown
+  register: data/extracted/portsmouth/data-centers.md
+  links: []
+- site: troy-piqua
+  key: project-klondike
+  before:
+    name: Project Klondike
+    it_load_mw: 113.8
+    it_load_grounding: screening
+    cooling_model: unknown
+  after:
+    name: Project Klondike
+    it_load_mw: 113.8
+    it_load_grounding: screening
+    cooling_model: unknown
+  register: data/extracted/troy-piqua/data-centers.md
+  links:
+  - https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4002783
+  - https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3973794
+  - https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4003729
+  - https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4050698
+  - https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4051351
+- site: west-union
+  key: buck-canyon
+  before:
+    name: Buck Canyon
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: hybrid_adiabatic
+  after:
+    name: Buck Canyon
+    it_load_mw: 1007.8
+    it_load_grounding: screening
+    cooling_model: hybrid_adiabatic
+  register: data/extracted/west-union/data-centers.md
+  links:
+  - https://ohioepa.commentinput.com/?id=DTRAKtiQM
+- site: wilmington
+  key: ardent-tac-corridor
+  before:
+    name: Ardent/TAC corridor
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: unknown
+  after:
+    name: Ardent/TAC corridor
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: unknown
+  register: data/extracted/wilmington/data-centers.md
+  links:
+  - https://www.chooseclintoncountyoh.org/news/data-center-faqs
+  - https://drive.google.com/file/d/1Q0UBQ0jhwqqHmEd9ZHpHBu1S7HNxCPvB/view
+  - https://docs.google.com/document/d/17an9mwbFO8mDP-YYXKlt1eTTtSsFyERj/edit
+  - https://drive.google.com/file/d/1FkP4hxbh7URnZ22XEEGoqiDV8USbp5NW/view

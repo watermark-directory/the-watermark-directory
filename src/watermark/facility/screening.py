@@ -1,12 +1,13 @@
 """Centralized data-center IT-load screening brackets (#1641 D2).
 
-When a campus's IT load is undisclosed, three screening methods turn a *disclosed* size
+When a campus's IT load is undisclosed, four screening methods turn a *disclosed* size
 into an ``[inference]`` MW bracket:
 
 * **floor-area** — gross building floor area x a whole-building IT power-density band
   (75-250 W/sq ft).
 * **investment** — disclosed capital investment / a hyperscale critical-IT
   construction-cost band (~$8.5-20M per MW-IT).
+* **design capacity** — total campus power divided by the cooling-specific PUE band.
 * **announced-ceiling** — an announced "up to" MW ceiling, its low dividing out the
   cooling-dominated PUE ceiling to recover an implied IT load (Van Wert; #1629).
 
@@ -18,8 +19,8 @@ on its own disclosed field, and ``tests/facility/test_screening.py`` re-derives 
 site's bracket from that field, so a typo fails the gate.
 
 For floor-area/investment, ``central`` is the **MW-midpoint** of the bracket, so it can
-never fall outside its own ``low``/``high``. The announced-ceiling screen is the one
-documented exception: it carries ``central = high = the announced ceiling`` (an "up to"
+never fall outside its own ``low``/``high``. For a fixed design total use the central PUE.
+For an announced ceiling, use ``central = high = the announced ceiling`` (an "up to"
 figure held conservative-high, #1402), not the midpoint.
 """
 
@@ -108,3 +109,18 @@ def ceiling_screen(
         f"{low:g} MW implied IT .. {high:g} MW ceiling"
     )
     return ScreeningBracket(low, high, high, cite)
+
+
+def design_screen(total_mw: float, pue_low: float, pue_high: float) -> ScreeningBracket:
+    """Split one fixed full-build power budget into IT and overhead at three PUE values."""
+    if not (total_mw > 0 and 1 <= pue_low <= pue_high):
+        raise ValueError("A positive total and ordered PUE values of at least one are required")
+    central = (pue_low + pue_high) / 2
+    return ScreeningBracket(
+        round(total_mw / pue_high, 1),
+        round(total_mw / central, 1),
+        round(total_mw / pue_low, 1),
+        f"At full buildout divide {total_mw:g} MW by assumed PUE {pue_low:g}-{pue_high:g} "
+        f"(central {central:g}, data/reference/compute/rack-density.yaml). Higher PUE leaves "
+        "less power for IT. This scenario assumes full use of the available capacity.",
+    )

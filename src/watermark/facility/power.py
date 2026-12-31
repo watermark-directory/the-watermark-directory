@@ -45,6 +45,7 @@ from typing import Any, Literal, cast
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
+from watermark.facility.screening import design_screen
 from watermark.hydrology.model import ProvenancedValue
 from watermark.sites import CoolingModelType, active_profile
 from watermark.yamlio import safe_load
@@ -303,7 +304,18 @@ def derive_power_basis(*, settings: Settings | None = None) -> PowerBasis | None
     pue_lo, pue_hi = _load_pue_band(settings, fac.cooling_model)  # cooling-model-aware (#1641 D5)
     pue_central = (pue_lo + pue_hi) / 2.0
     cooling_share_hi = (pue_hi - 1.0) / pue_hi  # cooling as a share of facility power
-    draw_central = fac.it_load_mw * pue_central
+    # A screen inverted from a filed total has perfectly coupled IT and PUE.
+    # Crossing the extremes again would invent uncertainty in that fixed input.
+    design = fac.design_capacity if fac.it_load_source == "screening" else None
+    if design:
+        screen = design_screen(design.mw, pue_lo, pue_hi)
+        if (fac.it_load_low_mw, fac.it_load_mw, fac.it_load_high_mw) != (
+            screen.low,
+            screen.central,
+            screen.high,
+        ):
+            raise ValueError("Design-based IT screen differs from the cooling-specific PUE range")
+    draw_central = design.mw if design else fac.it_load_mw * pue_central
 
     # IT-load provenance is ``derived`` — an ``[inference]``, never ``[verified: document]``
     # (#1697). An air permit discloses the *backup* capacity (gensets x rating), not the IT
@@ -347,6 +359,9 @@ def derive_power_basis(*, settings: Settings | None = None) -> PowerBasis | None
         )
         method = "air-permit genset count x rating -> N+1 backup -> IT load"
 
+    if design:
+        method = "fixed design power divided by the assumed PUE band for an IT screen"
+
     return PowerBasis(
         # Steam (bottoming) cycle condenser water is sized to the facility DRAW — the electricity
         # on-site generation must supply is IT + mechanical, not IT alone (#1641 D5).
@@ -373,6 +388,14 @@ def derive_power_basis(*, settings: Settings | None = None) -> PowerBasis | None
             citation=f"(PUE-1)/PUE at PUE={pue_hi:g} — cooling share of facility power",
         ),
         facility_draw=ProvenancedValue.derived(
+            draw_central,
+            "MW",
+            citation=f"Full design scenario at fixed campus capacity including overhead. {design.citation}",
+            low=draw_central,
+            high=draw_central,
+        )
+        if design
+        else ProvenancedValue.derived(
             round(draw_central, 1),
             "MW",
             # The band combines BOTH uncertainties (#1641 D3): the IT-load band (low..high)
