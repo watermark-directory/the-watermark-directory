@@ -182,7 +182,9 @@ whatever a previous local `watermark export` had left on the machine. That direc
 CI and present on a working checkout, so the fall-through read as green there and red here.
 
 There is no fallback fixture: a plain `pnpm run build` with no override runs the Python export.
-That sweep covers every selectable site (nine today), run concurrently and once per build —
+That sweep covers every registered Python profile. Run `watermark sites sync` after adding
+a profile so the build includes its tracking page data. Only selectable sites get full routes
+and search vectors. Exports run concurrently and once per build —
 `WATERMARK_EXPORT_JOBS` sets how many at a time (default `min(cores, 6)`; `1` is serial). Each
 export passes `--no-mirror`, so a build never rewrites the checkout's shared `.yidam/` mirror;
 `watermark export` for the site you are working on is what refreshes it.

@@ -6,9 +6,6 @@ import rehypeDocLinks from "@watermark/core/rehype-doc-links";
 import rehypeReaderText from "@watermark/core/rehype-reader-text";
 import rehypeStudyLinks from "@watermark/core/rehype-study-links";
 import { SITE_BASE } from "@watermark/core/routes";
-import { adamsSite } from "@watermark/core/adamsRecords";
-import { fortRecoverySite } from "@watermark/core/fortRecoveryRecords";
-import { exportedSiteSlugs } from "@watermark/core/sites";
 import { featureRoutes } from "./plugins/features";
 import { featureIslands } from "./plugins/feature-islands";
 import { watermarkBundle } from "./plugins/watermark-bundle";
@@ -30,23 +27,6 @@ const site = process.env.SITE_URL || undefined;
 // watershed sites are clean siblings; the migrated markdown's doc/reference cross-links resolve
 // there. SITE_BASE is the single source of truth (src/lib/routes.ts).
 const limaBase = `${base}${SITE_BASE}`;
-
-// The sites receiving a full set of routes — DERIVED from the identity registry's
-// `selectable` flag (data/sites.yaml -> sites-registry.json), never a hand-kept list.
-//
-// `selectable` already means exactly this: "a site whose full build is deployed". It is the same
-// flag `selectableSitePaths` uses to plan `getStaticPaths` for every `network/[site]/…` route, so
-// deriving here makes the two structurally incapable of disagreeing. A hardcoded list could — and
-// did: troy-piqua was promoted to `selectable` (#1876) without being added, and because the
-// generated `web/sites/` bundles are an explicit `WATERMARK_BUNDLE_DIR` opt-in (set only by
-// `mise run //web:check`) and NOT a fallback, the Pages build planned troy-piqua's routes and then
-// died in `loadManifest` with "No content bundle found". Promotion is now the only edit needed.
-//
-// The filter itself now lives in `exportedSiteSlugs()` (#2149), because a third caller appeared:
-// `/published-documents.json` is a network-global asset that has to read every exported site's
-// bundle, and a filter spelled out at each call site is one that can differ at one of them.
-// Research downloads need feeds without promoting queued sites to the switcher.
-const exportSites = [...new Set([...exportedSiteSlugs(), adamsSite, fortRecoverySite])];
 
 export default defineConfig({
   // The gate runs Astro check and build concurrently. Their atomic content-store
@@ -83,12 +63,6 @@ export default defineConfig({
         },
       },
     },
-    plugins: [
-      featureIslands(),
-      watermarkBundle({
-        sites: exportSites,
-        cmd: ["uv", "run", "watermark"],
-      }),
-    ],
+    plugins: [featureIslands(), watermarkBundle()],
   },
 });

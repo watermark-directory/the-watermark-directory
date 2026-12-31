@@ -360,6 +360,11 @@ def test_python_sites_registered_in_frontend() -> None:
     assert set(SITES) <= registry_slugs, set(SITES) - registry_slugs
 
 
+def test_frontend_bundle_profiles_match_offline_export() -> None:
+    """Production needs the same profiles as export --all, including tracking sites."""
+    assert {entry["slug"] for entry in registry_entries() if entry["has_profile"]} == set(SITES)
+
+
 def test_profile_basin_agrees_with_yaml_major_basin() -> None:
     """#1863: the major grouping basin is one datum, published twice — hold them together.
 
