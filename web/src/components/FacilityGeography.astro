@@ -1,0 +1,120 @@
+---
+import ReaderText from "~/components/ReaderText.astro";
+import { LAND, type facilityGeography } from "~/lib/facilityGeography";
+import { SYMBOLS } from "~/lib/mapFacilities";
+import type { FacilityItem } from "@watermark/core/feeds";
+import { FACILITY_STATUS_META } from "@watermark/core/sites";
+import { facilityKind } from "@watermark/core/facility";
+import { withBase } from "@watermark/core/site";
+
+interface Props {
+  prefix: string;
+  locations: {
+    id: string;
+    slug: string;
+    row: FacilityItem;
+    place: string;
+    href: string;
+    geo: ReturnType<typeof facilityGeography>;
+  }[];
+}
+const { prefix, locations } = Astro.props;
+function identifierLabel(count: number, rezoning: boolean) {
+  const noun = rezoning ? "tract" : "parcel";
+  return `${count} ${noun}${count === 1 ? "" : "s"} · ${rezoning ? "Tract" : "Parcel"} IDs`;
+}
+const source = (s: string) => s.replace(/^\[(reference|verified)\] /, "");
+---
+<section class="location" id={`${prefix}-location`} hidden aria-label="Facility geography">
+  <header>
+    <label for={`${prefix}-choose`}>Facility geography</label>
+    <select id={`${prefix}-choose`} data-location-picker>
+      {locations.map(({id,place,row}) => <option value={id}>{place} · {row.name}</option>)}
+    </select>
+    <a href="#network-map">Back to map ↑</a>
+  </header>
+  <div aria-live="polite">
+    {locations.map(({id,slug,row,place,href,geo}) => (
+      <article hidden data-location-card={id}>
+        {geo && (
+          <svg viewBox="0 0 480 310" role="img" aria-label={`${row.name} · ${geo.boundary ? LAND[geo.boundary.basis] : "Project location"} · ${geo.points.length} published points. North is up.`}>
+            <g fill="var(--data-5)" stroke="var(--data-1)" stroke-width="1.35" fill-rule="evenodd">
+              <use href={`#${prefix}-land-${id}`} />
+            </g>
+            {geo.points.map((p,i)=>(
+              <g transform={`translate(${p.x} ${p.y})`}>
+                <path d={p.left ? "M0 0l-13 -13" : "M0 0l13 13"} stroke="#862c12" stroke-width="1.4"/>
+                <circle r="3.5" fill="#bc4317" stroke="white" stroke-width="1.5"/>
+                <g transform={p.left ? "translate(-18 -18)" : "translate(18 18)"}>
+                  <circle r="10" fill="#862c12" />
+                  <text y="4" text-anchor="middle" fill="white">{i+1}</text>
+                </g>
+              </g>
+            ))}
+            <g fill="#223e34">
+              <text x="458" y="22" text-anchor="middle">N</text>
+              <path d="M458 26l-6 17 6-4 6 4Z"/>
+              <path d={`M16 292v5h${geo.bar}v-5`} fill="none" stroke="#223e34" stroke-width="2"/>
+              <text x="16" y="286">{geo.metres >= 1000 ? `${geo.metres/1000} km` : `${geo.metres} m`}</text>
+            </g>
+          </svg>
+        )}
+        <div class="sources">
+          <small>{SYMBOLS[facilityKind(row)].label} · {FACILITY_STATUS_META[row.status].label}</small>
+          <h3>{row.name}</h3>
+          {geo?.boundary && (
+            <div>
+              <b>{LAND[geo.boundary.basis]}</b>
+              <p><ReaderText text={source(geo.boundary.citation)} slug={slug} /></p>
+              {geo.boundary.basis === "federal" ?
+                <p>Planning boundary for federally managed land. Legal limits may differ.</p> :
+                <details>
+                  <summary>{identifierLabel(geo.boundary.identifiers.length, geo.boundary.basis === "rezoning")}</summary>
+                  <p>{geo.boundary.identifiers.join(" · ")}</p>
+                </details>}
+            </div>
+          )}
+          {geo?.points.map((p,i)=>(
+            <div>
+              <b class="point">{i+1} · {p.latitude}, {p.longitude}</b>
+              <p><ReaderText text={source(p.citation)} slug={slug} /></p>
+            </div>
+          ))}
+          <p class="note">
+            {!geo ? "Town only. The record supplies no verified project point or boundary for this facility." :
+              geo.points.length > 1 ? "The filings give different locations. Each point is shown as published." :
+              geo.points.length ? "The point locates the project as described in the filing." : "No project point is verified."}
+            {geo?.boundary && " The outline covers land. It does not establish the developed footprint."}
+          </p>
+          <a href={withBase(href)}>View {place} →</a>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .location {
+    grid-area: location;
+    scroll-margin-top: 5rem;
+    min-width: 0;
+    padding: 1rem;
+    border-top: 1px solid var(--bosc-ink);
+    background: var(--bone-raised);
+  }
+  header { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  label, h3 { font-weight: 650; letter-spacing: -.02em; }
+  select { font: inherit; color: inherit; background: var(--bone-raised); border: 1px solid var(--bosc-rule); padding: .55rem; min-width: 0; max-width: 100%; flex: 1 1 20rem; }
+  a { font-size: var(--fs-meta-rel); color: var(--bosc-forest-dark); font-weight: 600; }
+  article:not([hidden]) { margin-top: 1rem; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap: 1.25rem; align-items: center; }
+  svg { width: 100%; border: 1px solid var(--bosc-rule); background-color: #f5f4ed; background-image: linear-gradient(#2353440d 1px,transparent 1px),linear-gradient(90deg,#2353440d 1px,transparent 1px); background-size: 28px 28px; }
+  text { font: bold 13px var(--bosc-mono); }
+  .sources { display: grid; gap: .65rem; font-size: var(--fs-meta-rel); line-height: 1.45; }
+  h3,p { margin: 0; }
+  h3 { font-size: var(--fs-h3-rel); line-height: 1.15; }
+  small,summary,.point { font: 600 var(--fs-caption-rel) var(--bosc-mono); }
+  small,summary { color: var(--bosc-forest-dark); }
+  summary { margin-top: .35rem; cursor: pointer; }
+  .point { color: #862c12; }
+  .note { color: var(--bosc-muted); }
+</style>

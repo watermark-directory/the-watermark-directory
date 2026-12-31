@@ -1846,8 +1846,24 @@ export interface BuildingPlan {
   equipment: { label: string; detail: string; rings: [number, number][][] }[];
 }
 
-/** One disclosed facility — the `facility` feed row (`bosc.site.feeds.FacilityItem`, #1628/#1664). */
+/** A project point as reported by a cited instrument. */
+export interface FacilityPoint {
+  latitude: number;
+  longitude: number;
+  citation: string;
+}
+
+export interface FacilityBoundary {
+  basis: "holding" | "tax_map" | "rezoning" | "federal";
+  identifiers: string[];
+  citation: string;
+}
+
+/** One disclosed facility — the `facility` feed row (`watermark.site.feeds.FacilityItem`). */
 export interface FacilityItem {
+  /** Instrument coordinates and feature selectors are independent of town viewports. */
+  project_points?: FacilityPoint[];
+  map_boundary?: FacilityBoundary | null;
   key: string;
   name: string;
   is_primary: boolean;

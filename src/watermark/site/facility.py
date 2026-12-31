@@ -79,6 +79,8 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
         items.append(
             FacilityItem(
                 key=fac.key,
+                project_points=fac.project_points,
+                map_boundary=fac.map_boundary,
                 name=fac.name,
                 is_primary=(i == 0),
                 status=fac.status,

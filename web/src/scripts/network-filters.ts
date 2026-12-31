@@ -7,7 +7,7 @@ import {
   readFilters,
 } from "~/lib/networkFilters";
 
-type RecordLine = { kind: string; stage: string; description: string };
+type RecordLine = { location: string; kind: string; stage: string; description: string };
 /** Bind the two forms to a single selection. Only user changes add history entries. */
 export function bindNetworkFilters(
   form: HTMLFormElement,
@@ -27,6 +27,12 @@ export function bindNetworkFilters(
     return { key, inputs, group };
   });
 
+  const picker = root.querySelector<HTMLSelectElement>("[data-location-picker]");
+  const options = picker ? [...picker.options] : [];
+  if (picker) {
+    axes.set("location", { values: options.map((option) => option.value), initial: "", multiple: false });
+    picker.addEventListener("change", () => apply({ ...current, location: picker.value }, true));
+  }
   const summary = form.querySelector<HTMLAnchorElement>(".nmap-applied")!;
   const directoryOnly = groups.filter(({ key }) => ["access", "tier", "state", "facility"].includes(key));
   const output = directory.querySelector<HTMLOutputElement>("output")!;
@@ -54,10 +60,30 @@ export function bindNetworkFilters(
         const { kind, stage, status } = line.dataset;
         line.hidden = !matchesFacility(filters, kind!, stage!, status!);
         if (!line.hidden)
-          records.push({ kind: kind!, stage: stage!, description: line.dataset.description! });
+          records.push({
+            location: line.dataset.location!,
+            kind: kind!,
+            stage: stage!,
+            description: line.dataset.description!,
+          });
       }
       row.hidden = !matchesSite(row.dataset, filters) || (facilities && !records.length);
       if (!row.hidden) matches.set(slug, records);
+    }
+    if (picker) {
+      const ids = new Set([...matches.values()].flatMap((lines) => lines.map((line) => line.location)));
+      if (!facilities || !ids.has(filters.location)) delete filters.location;
+      const available = options.filter((option) => ids.has(option.value));
+      picker.replaceChildren(...available);
+      picker.value = filters.location ?? available[0]?.value ?? "";
+      picker.closest("section")!.hidden = !facilities || !available.length;
+      form.querySelector<HTMLElement>(".nmap-inspect")!.hidden = !facilities || !available.length;
+      for (const card of root.querySelectorAll<HTMLElement>("[data-location-card]")) {
+        card.hidden = card.dataset.locationCard !== picker.value;
+      }
+      for (const land of root.querySelectorAll<SVGElement>("[data-land]")) {
+        land.classList.toggle("is-matched", ids.has(land.dataset.land!));
+      }
     }
     output.textContent = matches.size
       ? `${matches.size} of ${rows.size} sites shown`
