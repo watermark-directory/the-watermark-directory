@@ -46,6 +46,7 @@ from watermark.sites._model import (
     CoolingModelType,
     DcEndUse,
     DischargeReach,
+    FacilityBoundary,
     FacilityKind,
     FacilityLifecycle,
     FederalInstallation,
@@ -56,6 +57,7 @@ from watermark.sites._model import (
     ItLoadGrounding,
     PaperMill,
     PermitEquipment,
+    ProjectPoint,
     SanitaryTieIn,
     SiteFacility,
     SiteProfile,
@@ -65,7 +67,14 @@ from watermark.sites._model import (
 
 
 def _treatment_works(
-    name: str, permittee: str, state: str, federal: str, record: str, *, parcels: str | None = None
+    name: str,
+    permittee: str,
+    state: str,
+    federal: str,
+    record: str,
+    *,
+    tax_ids: tuple[str, ...],
+    parcels: str | None = None,
 ) -> SiteFacility:
     """The permit documents the works and its legal permittee, independent of other projects."""
     citation = (
@@ -80,6 +89,12 @@ def _treatment_works(
         status=FacilityLifecycle.CONFIRMED,
         operator=permittee,
         parcels_relpath=parcels,
+        map_boundary=FacilityBoundary(
+            basis="tax_map",
+            identifiers=tax_ids,
+            citation=f"[reference] Municipal tax lots matched to Ohio EPA {state} ({federal}). "
+            "Parcel sources and address limitations in docs/treatment-works.md.",
+        ),
         operator_citation=citation,
         cooling_model=CoolingModelType.OFF,
         cooling_model_source="assumption",
@@ -280,6 +295,22 @@ _LIMA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project BOSC",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "Campus parcel 36-0100-03-002.000",
+                    "Campus parcel 36-1200-02-001.001",
+                    "Campus parcel 36-1200-03-001.000",
+                    "Campus parcel 36-1200-03-001.001",
+                    "Campus parcel 36-1200-03-001.002",
+                    "Campus parcel 36-1200-03-001.003",
+                    "Campus parcel 36-1200-03-001.004",
+                    "Campus parcel 36-1200-03-001.005",
+                    "Campus parcel 36-1200-03-001.006",
+                    "Campus parcel 36-1200-03-002.000",
+                ),
+                citation="[reference] Allen County GIS · Bistrozzi parcels, Watermark campus layer",
+            ),
             status=FacilityLifecycle.CONSTRUCTION,  # air-permit-grounded; the disclosed build (#234)
             operator="Google (developer of record)",
             operator_citation=(
@@ -613,6 +644,20 @@ _FINDLAY = SiteProfile(
     facilities=(
         SiteFacility(
             name="Findlay Megawatt Hub (MWHub 01)",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "020000004530",
+                    "020000004900",
+                    "020001001794",
+                    "020001002940",
+                    "020001005171",
+                    "020001011628",
+                    "020001011800",
+                    "020001011802",
+                ),
+                citation="[reference] Ohio statewide parcels · Hancock County, May 2023. One Energy and OEE holdings only.",
+            ),
             status=FacilityLifecycle.LIVE,  # "Status: Operating" — 30 MW energized (One Power S-1)
             operator="MARA Holdings, Inc. (NASDAQ: MARA); host One Power Co",
             operator_citation=(
@@ -877,6 +922,30 @@ _FORT_WAYNE = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project Zodiac",
+            project_points=(
+                ProjectPoint(
+                    latitude=41.030378,
+                    longitude=-85.048069,
+                    citation="[verified] Indiana DEM · WQC001454, Phase 3, §401 public notice §3",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "021327100001000077",
+                    "021327451001000077",
+                    "021327451001003039",
+                    "021327451001004039",
+                    "021327476001001039",
+                    "021327476002000039",
+                    "021327476003000039",
+                    "021327476004000039",
+                    "021327476005000039",
+                    "021327476006000039",
+                    "021327476007000039",
+                ),
+                citation="[reference] Allen County, Indiana iMap · Hatchworks LLC parcels",
+            ),
             status=FacilityLifecycle.LIVE,  # operating data center on an issued IDEM Title V permit
             operator="Hatchworks LLC (Project Zodiac) — 'a stationary data center'",
             operator_citation=(
@@ -1119,6 +1188,24 @@ _VAN_WERT = SiteProfile(
     facilities=(
         SiteFacility(
             name="Van Wert Mega Site",
+            project_points=(
+                ProjectPoint(
+                    latitude=40.893356,
+                    longitude=-84.5528,
+                    citation="[verified] Ohio EPA · Stormwater notice of intent 2GC08872, document 4209395",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "12-034459.0000",
+                    "17-034718.0000",
+                    "17-034718.0100",
+                    "17-034718.0200",
+                    "33-047500.0000",
+                ),
+                citation="[reference] Van Wert County Auditor · QTS Van Wert LLC parcels",
+            ),
             # Land assembled / annexed / zoned / deeded, and now authorized to disturb ground — but
             # NOT yet `construction`. The network's trigger for that stage is a grading or building
             # permit (the Sidney precedent, whose IDENTICAL OHC000006 stormwater coverage issued
@@ -1386,6 +1473,7 @@ _TOLEDO = SiteProfile(
             "2PF00000*OD",
             "OH0027740",
             "oepa/toledo/2PF00000.npdes.yaml",
+            tax_ids=("1800013", "1877906", "1877917", "1877925", "1877935"),
         ),
     ),
     serving_utility_territory_check="PUCO certified territory (cited)",
@@ -1526,6 +1614,14 @@ _DEFIANCE = SiteProfile(
         SiteFacility(
             name="First Quality Tissue Midwest",
             key="first-quality-tissue-midwest",
+            map_boundary=FacilityBoundary(
+                basis="tax_map",
+                identifiers=("C170036000401",),
+                citation=(
+                    "[reference] Defiance County GIS. The tax lot contains the county address point "
+                    "for 12050 Ashwood Road."
+                ),
+            ),
             kind=FacilityKind.PAPER_MILL,
             # [verified] the fact sheet, printed p. 6: "First Quality Tissue is constructing a
             # paper mill in Defiance, OH." The fact sheet does not date the sentence; its public
@@ -1718,6 +1814,7 @@ _BRYAN = SiteProfile(
             "2PD00018*RD",
             "OH0020532",
             "oepa/bryan/2PD00018.npdes.yaml",
+            tax_ids=("063-210-02-034.000",),
         ),
     ),
     serving_utility_citation=(  # [reference] municipal home-rule electric (NOT PUCO rate-regulated)
@@ -1920,6 +2017,7 @@ _OTTAWA = SiteProfile(
             "2PD00028*PD",
             "OH0026921",
             "oepa/ottawa/2PD00028.npdes.yaml",
+            tax_ids=("321061100000", "321061400000", "321071400000"),
             parcels="reference/ottawa/treatment-parcels.geojson",
         ),
     ),
@@ -2081,6 +2179,16 @@ _URBANA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Urbana Technology Hub",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "K48-25-11-01-30-001-00",
+                    "K48-25-11-01-30-005-00",
+                    "K48-25-11-01-30-006-00",
+                    "K48-25-11-01-32-005-00",
+                ),
+                citation="[reference] Champaign County Auditor · Urbana Owner I, Urbana Owner II and Highland55 Investments",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # disclosed Feb 2026; MW load still [open] (#1327/#1353)
             operator="Thor Equities Group (developer of record)",
             operator_citation=(
@@ -2284,6 +2392,19 @@ _SPRINGFIELD = SiteProfile(
     facilities=(
         SiteFacility(
             name='5C Data Centers "CMH01"',
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "3000700010102008",
+                    "3000700010200001",
+                    "3000700010300002",
+                    "3000700010400001",
+                    "3000700010400002",
+                    "3000700010400013",
+                    "3300700004000071",
+                ),
+                citation="[reference] Clark County Auditor · CMH01 Holdings LP parcels",
+            ),
             status=FacilityLifecycle.CONSTRUCTION,  # "under construction" (5C FAQ / JobsOhio)
             operator="5C Data Centers USA, Inc. (anchor tenant Vultr)",
             operator_citation=(
@@ -2495,6 +2616,7 @@ _XENIA = SiteProfile(
             "1PD00015*OD",
             "OH0028193",
             "oepa/xenia/1PD00015.npdes.yaml",
+            tax_ids=("M36000100150003000",),
         ),
     ),
     serving_utility_citation="EIA-861 2024 Service_Territory: Dayton Power & Light Co (AES Ohio, #4922) is the IOU serving Greene County, OH — the Xenia LSE (Duke #3542 fringes the SW county; Village of Yellow Springs muni is separate). [verified]",
@@ -2639,6 +2761,11 @@ _WPAFB = SiteProfile(
     facilities=(
         SiteFacility(
             name="Wright-Patterson Air Force Base",
+            map_boundary=FacilityBoundary(
+                basis="federal",
+                identifiers=("Wright-Patterson Air Force Base",),
+                citation="[reference] US Department of Defense · MIRTA installation register, planning boundary",
+            ),
             key="wright-patterson-afb",
             kind=FacilityKind.FEDERAL_INSTALLATION,
             status=FacilityLifecycle.LIVE,  # [verified] MIRTA SITEOPERATIONALSTATUS "Act"
@@ -2846,6 +2973,7 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
             "1PE00003*RD",
             "OH0026522",
             "oepa/hamilton-middletown/1PE00003.npdes.yaml",
+            tax_ids=("C1710018000053",),
         ),
     ),
     serving_utility_citation="EIA-861 2024 Service_Territory: Butler County, OH is split — Duke Energy Ohio Inc (#3542, PJM DEOK) serves Middletown + most of the county; the City of Hamilton municipal (#7977) serves Hamilton. Pinned to Duke #3542 as the dominant IOU (the Middletown Works mainstem load); the Hamilton-muni share is [inference]. [verified]",
@@ -2985,6 +3113,11 @@ _TROY_PIQUA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project Klondike",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("N44-101770", "N44-101834", "N44-101846"),
+                citation="[reference] Miami County Auditor · J5 LLC parcels",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # approved 4-0 2025-11-03; MW load still [open] (#1482)
             operator="J5 LLC dba Shaytura LLC (developer of record)",
             operator_citation=(
@@ -3306,6 +3439,23 @@ _SIDNEY = SiteProfile(
             # primary_name would broadcast the collision the register exists to prevent. It is
             # kept, with its caveat, in facility_type / disclosure_citation and the register.
             name="AWS Sidney Data Center Campus",
+            project_points=(
+                ProjectPoint(
+                    latitude=40.26920527,
+                    longitude=-84.19566214,
+                    citation="[verified] Ohio EPA · Stormwater notice of intent 1GC10596, document 3931140",
+                ),
+                ProjectPoint(
+                    latitude=40.266278,
+                    longitude=-84.194246,
+                    citation="[verified] Ohio EPA · §401 application DSW401251911W, document 3935117",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("26-03-201-002",),
+                citation="[reference] Shelby County Auditor · Amazon Data Services, consolidated lot 7658",
+            ),
             # Pinned rather than minted from `name` (`_fill_key`). This key is a ROUTE segment
             # (`/study/f/<facility-key>/…`) and a cross-feed join, so it must not move when the
             # display name is edited — which it just did. CMH-232 is Amazon Data Services' own
@@ -3656,6 +3806,7 @@ _GREENVILLE = SiteProfile(
             "1PD00005*OD",
             "OH0025429",
             "oepa/greenville/1PD00005.npdes.yaml",
+            tax_ids=("F27221236040312600",),
         ),
     ),
     serving_utility_citation=(
@@ -3846,6 +3997,11 @@ _WILMINGTON = SiteProfile(
     facilities=(
         SiteFacility(
             name="Cosler Farm campus",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("285-13-02-01-0000-00",),
+                citation="[reference] Clinton County Auditor · Cosler Farm campus tract, deed 2025-00005287. Excludes road strips.",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # proposed/disclosed; zoning ordinances in remand (Sharp v. City)
             operator="Amazon Data Services, Inc. (AWS)",
             operator_citation=(
@@ -3949,6 +4105,16 @@ _WILMINGTON = SiteProfile(
         ),
         SiteFacility(
             name="Ardent/TAC corridor",
+            map_boundary=FacilityBoundary(
+                basis="rezoning",
+                identifiers=(
+                    "285-13-02-02-0000-00",
+                    "285-13-04-01-0000-00",
+                    "285-13-11-02-0000-00",
+                    "285-13-03-01-0000-00",
+                ),
+                citation="[reference] Clinton County Auditor · Wilmington ordinances O-26-04 through O-26-07. Petitioned tracts only. Ownership and zoning approval are separate questions.",
+            ),
             # Stays CONFIRMED after the 2026-11-03 referendums: voters rejected the four rezoning
             # ordinances, but the owners re-filed all four tracts within weeks and no one has
             # withdrawn. It becomes REJECTED if the new applications are refused.
@@ -4073,6 +4239,14 @@ _NEW_ALBANY = SiteProfile(
         SiteFacility(
             name="QTS New Albany I",
             key="qts-new-albany-i",
+            map_boundary=FacilityBoundary(
+                basis="tax_map",
+                identifiers=("094-106404-00.009", "094-106404-00.010"),
+                citation=(
+                    "[reference] Licking County Auditor. QTS tax lots at 1225 Beech Road SW, the "
+                    "address in Ohio EPA P0134868."
+                ),
+            ),
             status=FacilityLifecycle.CONFIRMED,
             operator="QTS New Albany I, LLC",
             operator_citation="[verified] Ohio EPA P0134868, facility 0145000602, 1225 Beech Road SW, p. 1.",
@@ -4184,6 +4358,7 @@ _COLUMBUS = SiteProfile(
             "4PF00000*QD",
             "OH0024732",
             "oepa/columbus/4PF00000.npdes.yaml",
+            tax_ids=("010-095230",),
         ),
     ),
     serving_utility_citation=(
@@ -4272,6 +4447,7 @@ _COSHOCTON = SiteProfile(
             "0PD00004*MD",
             "OH0024775",
             "oepa/coshocton/0PD00004.npdes.yaml",
+            tax_ids=("0351530000900",),
         ),
     ),
     serving_utility_citation=(
@@ -4361,6 +4537,7 @@ _PIKETON = SiteProfile(
             "0PB00031*KD",
             "OH0027031",
             "oepa/piketon/0PB00031.npdes.yaml",
+            tax_ids=("210050020000", "210000196000"),
         ),
     ),
     serving_utility_citation=(
@@ -4505,6 +4682,11 @@ _SANDUSKY = SiteProfile(
     facilities=(
         SiteFacility(
             name="Aligned NEO-01 (Perkins Township)",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("3201325000",),
+                citation="[reference] Erie County Auditor · Aligned Data Centers NEO PropCo parcel",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # [verified] development agreement 2023-11-14; groundbreaking May 2024 [reference]; energized capacity [open]
             operator="Aligned Data Centers (NEO) Propco, LLC",
             operator_citation=(
@@ -4691,6 +4873,23 @@ _WEST_UNION = SiteProfile(
     facilities=(
         SiteFacility(
             name="Buck Canyon",
+            project_points=(
+                ProjectPoint(
+                    latitude=38.646748,
+                    longitude=-83.659828,
+                    citation="[verified] US Army Corps · LRH-2025-00457-OHR, §106 determination, February 3, 2026 (approximate)",
+                ),
+                ProjectPoint(
+                    latitude=38.651394,
+                    longitude=-83.665142,
+                    citation="[verified] Ohio EPA · Buck Canyon stormwater notice of intent, document 4147394",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="tax_map",
+                identifiers=("1830000079000",),
+                citation="[reference] Adams County tax map · Buck Canyon tract, development agreement Exhibit A. Excludes the water-main route.",
+            ),
             # The instruments call the project "Buck Canyon" (USACE "Buck Canyon Site Project";
             # Ohio EPA facility name "Buck Canyon LLC"). Amazon has NOT published a project name
             # for it, so the site's own regulatory identity is used rather than inventing one.
@@ -4956,6 +5155,7 @@ _MANSFIELD = SiteProfile(
             "2PE00001*PD",
             "OH0026328",
             "oepa/mansfield/2PE00001.npdes.yaml",
+            tax_ids=("028-90-500-84-000",),
             parcels="reference/mansfield/treatment-parcels.geojson",
         ),
     ),
@@ -5143,6 +5343,24 @@ _BOWLING_GREEN = SiteProfile(
     facilities=(
         SiteFacility(
             name="Bowling Green Data Center (Project Accordion)",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "611190000003500",
+                    "611190000029510",
+                    "611300000001000",
+                    "611300000002000",
+                    "611190000037000",
+                    "611190000033000",
+                    "611190000036001",
+                    "611190000034000",
+                    "611190000008000",
+                    "611190000035000",
+                    "611190000009000",
+                    "611190000025000",
+                ),
+                citation="[reference] Wood County Auditor · LIAMES LLC parcels only",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # Meta announced 2025-04-09; Apollo OPSB approved 2026-02-03
             operator="Meta Platforms; land/nominee entity Liames, LLC",
             operator_citation=(
@@ -5403,6 +5621,50 @@ _PORTSMOUTH = SiteProfile(
     facilities=(
         SiteFacility(
             name="Tilted Gate LLC / Project Dazzler (Green Township)",
+            project_points=(
+                ProjectPoint(
+                    latitude=38.606686,
+                    longitude=-82.839197,
+                    citation="[verified] US Army Corps · LRH-2025-00939-OHR public notice, document 4081910 (approximate)",
+                ),
+                ProjectPoint(
+                    latitude=38.606958,
+                    longitude=-82.838389,
+                    citation="[verified] US Army Corps · Project Dazzler jurisdictional determination, study area, document 4081903",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "06-0001.000",
+                    "06-0001.002",
+                    "06-0274.001",
+                    "06-1041.000",
+                    "06-1042.000",
+                    "06-1045.000",
+                    "06-1047.000",
+                    "06-1048.000",
+                    "06-1051.000",
+                    "06-1052.000",
+                    "06-1420.000",
+                    "06-1446.000",
+                    "06-1480.000",
+                    "06-1656.000",
+                    "06-1664.000",
+                    "06-1668.000",
+                    "06-2224.000",
+                    "06-2295.000",
+                    "06-2296.000",
+                    "06-2322.000",
+                    "06-2325.000",
+                    "06-2751.000",
+                    "06-2754.000",
+                    "06-2795.000",
+                    "06-2809.000",
+                    "06-2846.000",
+                ),
+                citation="[reference] Scioto County Auditor · Tilted Gate LLC parcels on the tax roll",
+            ),
             status=FacilityLifecycle.CONSTRUCTION,  # [verified] CGP 0GC04936*AG issued 2026-06-10 and "large-scale earthwork construction activity at the site" (P0140356 Responses 24-26); generators installed [open]
             operator="Tilted Gate LLC",
             operator_citation=(
@@ -5590,6 +5852,7 @@ _WAPAKONETA = SiteProfile(
             "2PD00019*SD",
             "OH0027952",
             "oepa/wapakoneta/2PD00019.npdes.yaml",
+            tax_ids=("B0707601500",),
         ),
     ),
     # Like Bowling Green, a TWO-GRID site, and this knob carries only the city's: the muni's retail
@@ -5666,6 +5929,7 @@ _CLEVELAND = SiteProfile(
             "3PF00002*QD",
             "OH0024651",
             "cleveland/treatment-works.yaml",
+            tax_ids=("52214001",),
         ),
     ),
     # The territory check covers only the registered point. See data/reference/eia/cleveland/.
@@ -5742,6 +6006,7 @@ _AKRON = SiteProfile(
             "3PF00000*SD",
             "OH0023833",
             "akron/treatment-works.yaml",
+            tax_ids=("7000003",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -5813,6 +6078,15 @@ _LORDSTOWN = SiteProfile(
         SiteFacility(
             name="Trumbull Energy Center",
             key="trumbull-energy-center",
+            map_boundary=FacilityBoundary(
+                basis="tax_map",
+                identifiers=("45-141130", "45-025651"),
+                citation=(
+                    "[reference] Trumbull County tax map and Lordstown Council minutes, December "
+                    "15, 2025, pp. 10-11. Parent holdings only. The subdivision and Tod Avenue "
+                    "parcel match remain open."
+                ),
+            ),
             status=FacilityLifecycle.CONFIRMED,
             kind=FacilityKind.STEAM_ELECTRIC_STATION,
             operator="Clean Energy Future - Trumbull LLC",
@@ -5906,6 +6180,7 @@ _YOUNGSTOWN = SiteProfile(
             "3PE00006*PD",
             "OH0028223",
             "youngstown/treatment-works.yaml",
+            tax_ids=("53-031-0-175.00-0",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -5978,6 +6253,7 @@ _LANCASTER = SiteProfile(
             "4PD00001*OD",
             "OH0026026",
             "lancaster/treatment-works.yaml",
+            tax_ids=("0535811000",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -6050,6 +6326,7 @@ _ATHENS = SiteProfile(
             "0PD00000*LD",
             "OH0023931",
             "athens/treatment-works.yaml",
+            tax_ids=("A027380001800",),
         ),
     ),
     # The territory check covers only the registered point. See data/reference/eia/athens/.
@@ -6124,6 +6401,7 @@ _FREMONT = SiteProfile(
             "2PD00007*WD",
             "OH0025291",
             "fremont/treatment-works.yaml",
+            tax_ids=("346000002410",),
         ),
     ),
     # The territory check covers only the registered point. See data/reference/eia/fremont/.
@@ -6204,6 +6482,7 @@ _TIFFIN = SiteProfile(
             "2PD00025*UD",
             "OH0052949",
             "tiffin/treatment-works.yaml",
+            tax_ids=("Q53025370100000",),
         ),
     ),
     serving_utility_citation=(
@@ -6283,6 +6562,7 @@ _ASHVILLE = SiteProfile(
             "4PC00103*BD",
             "OH0142581",
             "ashville/treatment-works.yaml",
+            tax_ids=("D13-0-010-00-072-00",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -6354,6 +6634,7 @@ _CANTON = SiteProfile(
             "3PE00000*RD",
             "OH0024350",
             "canton/treatment-works.yaml",
+            tax_ids=("1380089", "1380085", "1380086", "10007278"),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -6429,6 +6710,7 @@ _SHALERSVILLE = SiteProfile(
             "3PH00037*LD",
             "OH0038601",
             "shalersville/treatment-works.yaml",
+            tax_ids=("33-095-00-00-017-000",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -6516,6 +6798,7 @@ _FORT_RECOVERY = SiteProfile(
             "2PA00030*ND",
             "OH0025160",
             "fort-recovery/treatment-works.yaml",
+            tax_ids=("1020276002",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -6594,6 +6877,7 @@ _VIOLET_TOWNSHIP = SiteProfile(
             "4PG00027*ID",
             "OH0054844",
             "violet-township/treatment-works.yaml",
+            tax_ids=("0360820500",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -6674,6 +6958,7 @@ _CHILLICOTHE = SiteProfile(
             "0PD00003*PD",
             "OH0024406",
             "chillicothe/treatment-works.yaml",
+            tax_ids=("305652026600",),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -6749,6 +7034,7 @@ _JOHNSTOWN = SiteProfile(
             "4PC00001*MD",
             "OH0020508",
             "oepa/new-albany/4PC00001.npdes.yaml",
+            tax_ids=("053-177548-00.000",),
         ),
     ),
     serving_utility_territory_check=(
@@ -6826,6 +7112,7 @@ _LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies re
             "1PC00003*JD",
             "OH0021059",
             "lebanon/treatment-works.yaml",
+            tax_ids=("1207200012", "1207400009"),
             parcels="reference/lebanon/treatment-parcels.geojson",
         ),
     ),
@@ -6890,6 +7177,7 @@ _CINCINNATI = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies
             "1PM00001*QD",
             "OH0025461",
             "cincinnati/treatment-works.yaml",
+            tax_ids=("1480010000190",),
         ),
     ),
     serving_utility_citation=(
@@ -6956,6 +7244,14 @@ _JEFFERSONVILLE = SiteProfile(
     facilities=(
         SiteFacility(
             key="lh-battery",
+            map_boundary=FacilityBoundary(
+                basis="tax_map",
+                identifiers=("06001600001700",),
+                citation=(
+                    "[reference] Fayette County GIS. The 1 Innovation Way NW address point falls on "
+                    "the Honda tax lot listed at 10601 State Route 729."
+                ),
+            ),
             name="L-H Battery Company",
             kind=FacilityKind.BATTERY_MANUFACTURER,
             # Production was underway while construction continued (inspection p. 1).
@@ -7093,6 +7389,14 @@ _BUCYRUS = _ohio_city_backdrop(
         "2PD00021*OD",
         "OH0052922",
         "bucyrus/treatment-works.yaml",
+        tax_ids=(
+            "080050014000",
+            "080050015000",
+            "080050016000",
+            "080050017000",
+            "080050050000",
+            "080016197002",
+        ),
     ),
 )
 
@@ -7113,6 +7417,7 @@ _LOGAN = _ohio_city_backdrop(
         "0PD00009*OD",
         "OH0023388",
         "logan/treatment-works.yaml",
+        tax_ids=("040002556000",),
     ),
 )
 
@@ -7133,6 +7438,7 @@ _NEWARK = _ohio_city_backdrop(
         "4PE00001*PD",
         "OH0026671",
         "newark/treatment-works.yaml",
+        tax_ids=("055-158602-00.000",),
     ),
 )
 
@@ -7153,6 +7459,7 @@ _ZANESVILLE = _ohio_city_backdrop(
         "0PE00000*UD",
         "OH0028240",
         "zanesville/treatment-works.yaml",
+        tax_ids=("81-21-01-05-000",),
     ),
 )
 

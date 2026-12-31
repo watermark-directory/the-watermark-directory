@@ -614,6 +614,37 @@ class FiledCampusCapacity(BaseModel):
     citation: str = Field(min_length=1, pattern=r"\S")
 
 
+class ProjectPoint(BaseModel):
+    """A project location printed by an instrument, never a derived parcel centre."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    citation: str = Field(min_length=1)
+
+
+class FacilityBoundary(BaseModel):
+    """Reviewed feature identifiers in this site's campus or federal land layer.
+
+    A shared assemblage can include unrelated parcels. Selection is always explicit,
+    even for a primary facility, and includes all parts of a multipart feature.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+
+    basis: Literal["holding", "tax_map", "rezoning", "federal"]
+    identifiers: tuple[str, ...] = Field(min_length=1)
+    citation: str = Field(min_length=1)
+
+    @field_validator("identifiers")
+    @classmethod
+    def _distinct_ids(cls, ids: tuple[str, ...]) -> tuple[str, ...]:
+        if not all(ids) or len(set(ids)) != len(ids):
+            raise ValueError("Boundary identifiers must be distinct and nonempty")
+        return ids
+
+
 class SiteFacility(BaseModel):
     """A site's disclosed data-center facility power basis.
 
@@ -686,6 +717,8 @@ class SiteFacility(BaseModel):
     operator_citation: str | None = None
     end_use: DcEndUse | None = None
     end_use_citation: str | None = None
+    project_points: tuple[ProjectPoint, ...] = ()
+    map_boundary: FacilityBoundary | None = None
     # Facility-level geometry link (#1628): the campus's own parcels/footprint artifacts, relative
     # to ``settings.data_dir``. ``None`` = inherit the site-level ``SiteProfile.parcels_relpath`` /
     # ``footprint_relpath`` (the single-facility default), resolved via ``geometry_relpaths``.

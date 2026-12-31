@@ -23,6 +23,7 @@ depends_on:
 - eia-consumer-energy
 - eia-demand-pressure
 - eia-grid-profile
+- enclave-federal-land
 - gleif
 - greenops-footprint
 - hydrology
@@ -38,7 +39,9 @@ depends_on:
 - oepa-cooling-reconciliation
 - ohio-waterwells-allen
 - padus-protected-areas
+- parcel-assemblage
 - rsei-inventory
+- treatment-parcels
 - usaspending
 refresh:
   cadence: on-demand
@@ -427,6 +430,9 @@ notes: >-
   air-dispersion-field feed uses the site's air-residential inventory to associate discrete
   AERMOD receptor results with buildings and compare layouts, schedules and outage windows.
   Sites without a residential inventory omit the building comparison.
+  Since contract 2.34.1, the facility feed carries cited project coordinates and reviewed
+  land identifiers. These select features from geo/campus or geo/enclave. Where the municipal
+  plant has a separate parcel file, geo/treatment keeps it apart from the site assemblage.
   `watermark export` pre-flights this chain and warns when an upstream is downstream-stale;
   regenerate with `watermark catalog run bundle-records --site <slug>`.
   This dataset has a SECOND generated form: `web/sites/<slug>/`, the lean offline bundle the web

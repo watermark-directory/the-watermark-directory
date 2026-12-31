@@ -42,6 +42,7 @@ function enhance(fig: HTMLElement): void {
   const basinInput = (target: SVGUseElement) =>
     form?.querySelector<HTMLInputElement>(`#${CSS.escape(target.dataset.filterId!)}`);
   const result = form?.querySelector<HTMLOutputElement>(".nmap-result");
+  const picker = fig.querySelector<HTMLSelectElement>("[data-location-picker]");
   const previews = new Map<SVGElement, string[]>();
   const vb = svg.viewBox.baseVal;
   const home: Box = [vb.x, vb.y, vb.width, vb.height];
@@ -73,7 +74,8 @@ function enhance(fig: HTMLElement): void {
       el("nmap-card-meta", d.basinLabel ?? ""),
       ...(previews.get(a) ?? [d.phaseLabel ?? ""]).map((line) => el("nmap-card-meta", line)),
     );
-    if (d.open !== undefined) card.append(el("nmap-card-go", "Open to read →"));
+    if (d.location) card.append(el("nmap-card-go", "Inspect geography →"));
+    else if (d.open !== undefined) card.append(el("nmap-card-go", "Open to read →"));
     card.hidden = false;
     shown = a;
     placeAt(a);
@@ -148,6 +150,8 @@ function enhance(fig: HTMLElement): void {
       for (const { mark, label, empty, groups } of markers) {
         const slug = mark.dataset.slug!;
         const included = matchingSites.has(slug);
+        if (facilities && included && picker) mark.dataset.location = matchingSites.get(slug)![0].location;
+        else delete mark.dataset.location;
         mark.classList.toggle("is-muted", !included);
         if (included) sites++;
         if (!facilities) {
@@ -185,7 +189,11 @@ function enhance(fig: HTMLElement): void {
             mark.dataset.cardTitle,
             mark.dataset.basinLabel,
             ...lines,
-            mark.dataset.open !== undefined ? "Open to read" : "",
+            mark.dataset.location
+              ? "Inspect geography"
+              : mark.dataset.open !== undefined
+                ? "Open to read"
+                : "",
           ]
             .filter(Boolean)
             .join(", "),
@@ -345,6 +353,12 @@ function enhance(fig: HTMLElement): void {
       e.preventDefault();
       show(a);
       tapped = a;
+    } else if (picker && a.dataset.location) {
+      e.preventDefault();
+      picker.value = a.dataset.location;
+      picker.dispatchEvent(new Event("change", { bubbles: true }));
+      picker.focus({ preventScroll: true });
+      picker.closest("section")!.scrollIntoView({ block: "start" });
     }
   });
 
