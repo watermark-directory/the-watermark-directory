@@ -1,0 +1,166 @@
+---
+import Base from "~/layouts/Base.astro";
+import { LENS_ORDER, LENSES } from "@watermark/core/lenses";
+import { lensSiteState, LENS_METRICS } from "@watermark/core/lensView";
+import { lensStatus } from "@watermark/core/readiness";
+import { SITES, siteFeedCount, siteRollup } from "@watermark/core/sites";
+import { BASINS, DIVIDES } from "@watermark/core/placement";
+import { withBase } from "@watermark/core/site";
+import { mapFacilities } from "~/lib/networkMap";
+import { STAGES, SYMBOLS } from "~/lib/mapFacilities";
+import { evidenceState, regionalCoverage, type RegionPlace } from "~/lib/regionCoverage";
+
+const columns = [
+  ...LENS_ORDER.map((id) => ({ id, label: LENSES[id].name, metric: null })),
+  ...LENS_ORDER.flatMap((id) => LENS_METRICS[id].map((metric) => ({ id, label: metric.label, metric }))),
+];
+const places = SITES.map(
+  (site): RegionPlace => ({
+    href: withBase(site.href),
+    slug: site.slug,
+    basin: site.basinMajor,
+    name: site.place,
+    facilities:
+      mapFacilities(site.slug)?.map(({ kind, stage, rows }) => ({ kind, stage, count: rows.length })) ?? null,
+    topics: columns.map(({ id, metric }) => {
+      const state = lensSiteState(site.slug, {
+        tierOf: (slug) => siteRollup(slug).tier,
+        statusOf: (slug) => lensStatus(slug, id),
+        countOf: siteFeedCount,
+      });
+      return metric ? evidenceState(state, metric, (feed) => siteFeedCount(site.slug, feed)) : state;
+    }),
+  }),
+).sort((a, b) => a.name.localeCompare(b.name));
+const regions = BASINS.map((basin) => ({
+  ...basin,
+  ...regionalCoverage(
+    places.filter((place) => place.basin === basin.slug),
+    columns.length,
+  ),
+})).filter((region) => region.matches.length);
+const states = {
+  empty: "None on file",
+  "on-record": "On record",
+  unrecorded: "Limited record",
+  unmeasured: "Not measured",
+};
+---
+<Base title="Compare watersheds" section="lens" rail={false} description="Compare public records by watershed, facility type and project stage across the Watermark network.">
+  <div class="regions" data-regions={JSON.stringify(places)}>
+    <a href={withBase("/lens/")} data-back>← Compare communities</a>
+    <h1>Compare watersheds</h1>
+    <p>Bars show the share of places with records for each topic. Choose a topic to see individual measures, or open a watershed to check each community.</p>
+    <div class="tools" hidden>
+      <div class="filters">
+        <label>Show records<select name="topic"><option value="">All topics</option>
+          {LENS_ORDER.map(id=><option value={id} data-href={withBase(`/lens/${id}/`)}>{LENSES[id].name}</option>)}
+        </select></label>
+        <label>Facility type<select name="kind"><option value="">All facility types</option>
+          {Object.entries(SYMBOLS).map(([value,symbol])=><option value={value}>{symbol.label}</option>)}
+        </select></label>
+        <label>Project stage<select name="stage"><option value="">All stages</option>
+          {Object.entries(STAGES).map(([value,label])=><option value={value}>{label}</option>)}
+        </select></label>
+        <button data-reset>Reset filters</button>
+      </div>
+      <p>Facility filters narrow the list of places. Each place counts once, using its whole local record.</p>
+      {LENS_ORDER.map(id=><dl hidden data-gloss={id}>
+        {LENS_METRICS[id].map(metric=><div><dt>{metric.label}</dt><dd>{metric.gloss}</dd></div>)}
+      </dl>)}
+      <output></output>
+      <div class="selection">
+        <span role="status"></span>
+        <div data-chosen></div>
+        <a data-open href={withBase("/lens/")}>Compare selected places →</a>
+      </div>
+    </div>
+    {DIVIDES.map(divide=>(
+      <section>
+        <h2>{divide.label}</h2>
+        {regions.filter(region=>region.divide===divide.key).map(region=>(
+          <details data-basin={region.slug}>
+            <summary>
+              <span class="title"><strong>{region.label}</strong><small>{region.matches.length} {region.matches.length===1?"place":"places"} · {region.facilities} {region.facilities===1?"facility":"facilities"}</small></span>
+              {columns.map(({id,label,metric},i)=>(
+                <span class="coverage" data-column={metric?id:""} hidden={!!metric}>
+                  <span>{label}</span>
+                  <b>{region.counts[i]} of {region.matches.length}</b>
+                  <meter min="0" max={region.matches.length} value={region.counts[i]} aria-label={label}></meter>
+                </span>
+              ))}
+            </summary>
+            <div class="records">
+              <a data-map href={withBase(`/network/?basin=${region.slug}`)}>Explore {region.label} on the map →</a>
+              {region.matches.map(place=>(
+                <div class="place" data-place={place.slug}>
+                  <div>
+                    <input hidden type="checkbox" value={place.slug} aria-label={`Compare ${place.name}`} />
+                    <a href={place.href}>{place.name}</a>
+                  </div>
+                  {place.topics.map((state,i)=><span data-column={columns[i].metric?columns[i].id:""} hidden={!!columns[i].metric} class:list={{available:state==="on-record"}}><em>{columns[i].label}</em>{states[state]}</span>)}
+                </div>
+              ))}
+            </div>
+          </details>
+        ))}
+      </section>
+    ))}
+    <p>“Limited record” means we have too little information to open this topic. “Not measured” means its records haven’t been assembled yet. These figures describe the directory’s coverage. They can’t establish water use, pollution or project impact.</p>
+  </div>
+</Base>
+
+<script>
+  import "~/lib/regionControls";
+</script>
+
+<style>
+  .regions { max-width:76rem; margin:auto; }
+  h1 { font-size:clamp(2rem,5vw,4rem); line-height:1.05; letter-spacing:-.055em; margin:1.2rem 0; }
+  h2 { font:400 clamp(1.6rem,3vw,2.3rem)/1.1 Georgia,serif; letter-spacing:-.035em; margin:2rem 0 .8rem; }
+  p { max-width:76ch; line-height:1.55; margin:1rem 0; }
+  button,a { color:var(--bosc-forest); font:600 .95rem var(--bosc-sans); text-underline-offset:.2rem; }
+  button { cursor:pointer; background:none; text-decoration:underline; border:none; padding:.5rem 0; }
+  .tools { background:var(--bone-raised); border-block:1px solid var(--bosc-ink); padding:1rem; }
+  .filters,.selection,[data-chosen] { display:flex; gap:.75rem 1.25rem; flex-wrap:wrap; align-items:center; }
+  .filters { align-items:end; }
+  label,output { font:600 .75rem var(--bosc-mono); letter-spacing:.05em; text-transform:uppercase; }
+  label { flex:1 1 17rem; min-width:0; }
+  select { display:block; width:100%; padding:.6rem; margin-top:.4rem; background:var(--bosc-bg); color:inherit; border:1px solid var(--bosc-muted); font:1rem var(--bosc-sans); }
+  dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr)); gap:1rem; margin:1rem 0; font-size:.9rem; }
+  dt { font-weight:600; }
+  dd { margin:.2rem 0; }
+  .tools p,.selection { font-size:.91rem; }
+  .selection { margin-top:1rem; padding-top:.8rem; border-top:1px solid var(--bosc-rule); }
+  [data-chosen] :global(button) { cursor:pointer; background:var(--bosc-bg); border:1px solid var(--bosc-rule); padding:.4rem; color:inherit; }
+  section { border-bottom:1px solid var(--bosc-ink); }
+  details { border-top:1px solid var(--bosc-rule); }
+  summary,.place { display:grid; grid-template-columns:1.8fr repeat(var(--cols,5),minmax(0,1fr)); gap:1rem; align-items:center; padding:1rem .5rem; }
+  summary { cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover,details[open] { background:var(--bone-raised); }
+  .title strong { font-size:1.1rem; }
+  .title strong::before { content:"+ "; color:var(--bosc-forest); }
+  details[open] strong::before { content:"− "; }
+  small { display:block; margin-top:.35rem; }
+  .coverage { display:grid; gap:.3rem; font-size:.84rem; }
+  b { font:500 .95rem var(--bosc-mono); }
+  meter { width:100%; height:.8rem; accent-color:var(--bosc-forest); }
+  meter::-webkit-meter-bar { background:var(--bosc-rule); border:0; }
+  meter::-webkit-meter-optimum-value { background:var(--bosc-forest); }
+  .records>a { display:inline-block; margin:.5rem; }
+  .place { font-size:.85rem; border-top:1px solid var(--bosc-rule); color:var(--bosc-muted); }
+  .available { color:var(--bosc-forest); font-weight:600; }
+  input { width:1.1rem; height:1.1rem; accent-color:var(--bosc-forest); vertical-align:middle; }
+  em { display:none; }
+  [hidden] { display:none; }
+  @media(max-width:960px) {
+    summary,.place { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+    .title,.place div { grid-column:1/-1; }
+    em { display:block; font-style:normal; color:var(--bosc-ink); }
+  }
+  @media(max-width:480px) {
+    summary,.place { grid-template-columns:repeat(2,minmax(0,1fr)); padding-inline:0; }
+    .tools { margin-inline:-1rem; }
+  }
+</style>

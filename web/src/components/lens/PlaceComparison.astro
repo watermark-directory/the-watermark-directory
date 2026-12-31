@@ -5,6 +5,8 @@ import { lensStatus } from "@watermark/core/readiness";
 import { SITES, siteFeedCount, siteRollup } from "@watermark/core/sites";
 import { withBase } from "@watermark/core/site";
 
+import { placeKeys } from "~/lib/comparePlaces";
+
 interface Props {
   topic?: LensId;
 }
@@ -28,13 +30,13 @@ const places = [...SITES]
     }),
   }));
 ---
-<section class="pair" hidden data-comparison data-places={JSON.stringify(places)} aria-label="Compare two places">
+<section class="pair" hidden data-comparison data-places={JSON.stringify(places)} aria-label="Compare up to four places">
   <div class="pair-top">
     <h2>Side by side</h2>
     <button type="button">Clear selection</button>
   </div>
   <div class="pair-fields">
-    {["First place", "Second place"].map(label => (
+    {["First place", "Second place", "Third place", "Fourth place"].map(label => (
       <label>{label}
         <select>
           <option value="">Choose a place</option>
@@ -45,27 +47,29 @@ const places = [...SITES]
   </div>
   <p role="status"></p>
   <div class="pair-body" hidden>
+    <div class="scroll" role="region" aria-label="Public records by place" tabindex="0">
     <table>
       <caption>Public records by place</caption>
-      <thead><tr><th scope="col">Measure</th>{[0,1].map(()=><th scope="col"><a></a></th>)}</tr></thead>
-      <tbody><tr><th scope="row">Watershed point</th><td></td><td></td></tr></tbody>
+      <thead><tr><th scope="col">Measure</th>{placeKeys.map(()=><th scope="col"><a></a></th>)}</tr></thead>
+      <tbody><tr><th scope="row">Watershed point</th>{placeKeys.map(()=><td></td>)}</tr></tbody>
       {topics.map(id => (
         <tbody data-topic={id}>
           <tr class="pair-topic">
             <th scope="row">{topic ? LENSES[id].name : <a data-compare-link href={withBase(`/lens/${id}/`)}>{LENSES[id].name} →</a>}</th>
-            {[0,1].map(()=><td><a></a></td>)}
+            {placeKeys.map(()=><td><a></a></td>)}
           </tr>
           {LENS_METRICS[id].map(m=>(
-            <tr><th scope="row">{m.label}<small>{m.gloss}</small></th><td></td><td></td></tr>
+            <tr><th scope="row">{m.label}<small>{m.gloss}</small></th>{placeKeys.map(()=><td></td>)}</tr>
           ))}
         </tbody>
       ))}
     </table>
+    </div>
     <p>Numbers count entries on file. Zero means the count was measured and came to zero. A dash means there is no figure to show. “On file” marks a source that is recorded by presence alone.</p>
   </div>
 </section>
 <script>
-  import { comparisonPair } from "~/lib/comparePlaces";
+  import { comparisonSlots, setPlaces } from "~/lib/comparePlaces";
   type Reading = { state: string; values: string[]; href: string; direct: boolean };
   type Place = { slug: string; name: string; basin: string; href: string; readings: Reading[] };
   for (const root of document.querySelectorAll<HTMLElement>("[data-comparison]")) {
@@ -77,28 +81,28 @@ const places = [...SITES]
     const table = root.querySelector("table")!;
     const clear = root.querySelector("button")!;
     function show() {
-      const pair = comparisonPair(new URLSearchParams(location.search), allowed);
+      const slots = comparisonSlots(new URLSearchParams(location.search), allowed);
       selects.forEach((select,i)=>{
-        select.value = pair[i];
-        for(const opt of select.options) opt.disabled = !!opt.value && opt.value === pair[1-i];
+        select.value = slots[i];
+        for(const opt of select.options) opt.disabled = !!opt.value && opt.value !== slots[i] && slots.includes(opt.value);
       });
-      const chosen = pair.map(slug=>places.get(slug));
-      const [left,right] = chosen;
-      clear.disabled = !left && !right;
-      body.hidden = !left || !right;
-      root.querySelector("p")!.textContent = left && right
-        ? `Comparing records for ${left.name} and ${right.name}. Share this comparison using the page address.`
-        : left || right ? "Choose another place to compare records." : "Choose two places to compare the records available for each.";
+      const chosen = slots.filter(Boolean).map(slug=>places.get(slug)!);
+      clear.disabled = !chosen.length;
+      body.hidden = chosen.length < 2;
+      root.querySelector("p")!.textContent = chosen.length >= 2
+        ? `Comparing ${chosen.map(place=>place.name).join(", ")}. Share this comparison using the page address.`
+        : chosen.length ? "Choose another place to compare records." : "Choose two to four places to compare the records available for each.";
       for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-compare-link]")) {
         const url = new URL(link.href);
-        for (const [i,key] of ["left","right"].entries()) {
-          if(pair[i]) url.searchParams.set(key,pair[i]);
-          else url.searchParams.delete(key);
-        }
+        setPlaces(url.searchParams, slots);
         link.href = url.href;
       }
-      if (!left || !right) return;
-      [left,right].forEach((place,i)=>{
+      if (body.hidden) return;
+      table.style.minWidth = chosen.length > 2 ? `${(chosen.length + 1) * 9}rem` : "";
+      for (const row of table.rows) {
+        for (const cell of row.cells) cell.hidden = cell.cellIndex > chosen.length;
+      }
+      chosen.forEach((place,i)=>{
         const col = i+1;
         const header = table.tHead!.rows[0].cells[col].querySelector("a")!;
         header.href=place.href;
@@ -115,11 +119,7 @@ const places = [...SITES]
     }
     const update = () => {
       const url = new URL(location.href);
-      selects.forEach((select,i)=>{
-        const key = i ? "right" : "left";
-        if(select.value) url.searchParams.set(key,select.value);
-        else url.searchParams.delete(key);
-      });
+      setPlaces(url.searchParams,selects.map(select=>select.value));
       history.pushState(null,"",url);
       show();
     };
@@ -141,6 +141,8 @@ const places = [...SITES]
   select { display:block; width:100%; margin-top:.45rem; border:1px solid var(--bosc-muted); padding:.7rem; color:var(--bosc-ink); background:var(--bosc-bg); font:1rem var(--bosc-sans); }
   p,small { color:var(--bosc-muted); font-size:.9rem; line-height:1.45; margin:.7rem 0 0; }
   small { display:block; font-weight:400; margin-top:.3rem; }
+  .scroll { overflow-x:auto; }
+  th:first-child { position:sticky; left:0; background:var(--bone-raised); }
   table { table-layout:fixed; width:100%; border-collapse:collapse; margin-top:1rem; }
   caption { text-align:left; padding-block:.75rem; }
   th,td { padding:.8rem .5rem; text-align:left; vertical-align:top; border-top:1px solid var(--bosc-rule); overflow-wrap:anywhere; }
