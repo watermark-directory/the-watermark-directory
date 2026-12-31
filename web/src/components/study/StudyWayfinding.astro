@@ -1,54 +1,50 @@
 ---
-/**
- * The study's wayfinding line — "Part II · The environment — Chapter 4 of 13", with the
- * back-to-cover link. The study reads as ONE document across chapter pages: continuous
- * numbering + this line + the prev/next rail carry the document feel.
- */
 import { withStudy } from "~/lib/withStudy";
-import type { StudyPart } from "@watermark/core/study";
+import { STUDY_PARTS, STUDY_CHAPTERS, chapterNumber, type StudyPart } from "@watermark/core/study";
 
 interface Props {
   subject: string;
   part: StudyPart;
   num: number;
-  total: number;
 }
-const { subject, part, num, total } = Astro.props as Props;
+const { subject, part, num } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
-
-<nav class="studyway" aria-label="Study wayfinding">
-  <a class="studyway-cover" href={withStudy()}>{subject}</a>
-  <span class="studyway-sep" aria-hidden="true">/</span>
-  <span class="studyway-part">Part {part.num} · {part.title}</span>
-  <span class="studyway-sep" aria-hidden="true">—</span>
-  <span class="studyway-num">Chapter {num} of {total}</span>
+<nav aria-label="Study wayfinding">
+  <div class="way">
+    <a href={withStudy()}>← {subject}</a>
+    <span>Chapter {pad(num)} of {STUDY_CHAPTERS.length}</span>
+  </div>
+  <div class="track" aria-hidden="true"><div style={{ width: `${100 * num / STUDY_CHAPTERS.length}%` }} /></div>
+  <details>
+    <summary><span>Part {part.num} · {part.title}</span><b>All chapters</b></summary>
+    <div class="parts">
+      {STUDY_PARTS.map(p => <div>
+        <strong>{p.num} · {p.title}</strong>
+        {STUDY_CHAPTERS.filter(c => c.part === p.id).map(c =>
+          <a href={withStudy(c.id)} aria-current={chapterNumber(c.id) === num ? "page" : undefined}>
+            <span>{pad(chapterNumber(c.id))}</span>{c.title}
+          </a>)}
+      </div>)}
+    </div>
+  </details>
 </nav>
-
 <style>
-  .studyway {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 8px;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-    letter-spacing: 0.3px;
-    color: var(--bosc-muted);
-    margin-bottom: 1.1rem;
-  }
-  .studyway-cover {
-    color: var(--bosc-forest);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .studyway-cover:hover {
-    text-decoration: underline;
-  }
-  .studyway-sep {
-    color: var(--bosc-faint);
-  }
-  .studyway-part {
-    text-transform: uppercase;
-    font-weight: 700;
-  }
+  nav { border-top:2px solid var(--bosc-ink); padding-top:.85rem; margin-bottom:1.1rem; }
+  .way, summary { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem 1rem; flex-wrap:wrap; }
+  .way a, b { color:var(--bosc-forest); font-size:.95rem; font-weight:650; text-underline-offset:.2rem; }
+  .way span, summary span, strong { font:650 .76rem/1.5 var(--bosc-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--bosc-forest); }
+  .track { margin:.9rem 0; background:var(--bosc-rule); }
+  .track div { height:4px; background:var(--bosc-forest); }
+  summary { cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary:hover b { text-decoration:underline; }
+  b::after { content:" ＋"; }
+  details[open] b::after { content:" −"; }
+  .parts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1rem 2rem; padding:1.2rem 0; border-bottom:1px solid var(--bosc-rule); }
+  strong { display:block; padding:.35rem; }
+  .parts a { display:flex; gap:.75rem; padding:.55rem; border-top:1px solid var(--bosc-rule); text-decoration:none; font-size:.94rem; color:var(--bosc-ink); }
+  .parts a:hover { text-decoration:underline; }
+  .parts a[aria-current] { background:var(--bosc-forest); color:white; }
+  .parts a span { font-family:var(--bosc-mono); }
 </style>

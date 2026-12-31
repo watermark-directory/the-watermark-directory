@@ -58,7 +58,6 @@ const modules = studyModules(slug, chapterId);
 const baseline = model.status === "na" ? null : studyBaseline(slug, chapterId);
 const part = STUDY_PARTS.find((p) => p.id === def.part)!;
 const num = chapterNumber(chapterId);
-const total = STUDY_CHAPTERS.length;
 const prev = STUDY_CHAPTERS[num - 2];
 const next = STUDY_CHAPTERS[num];
 const Section = chapterSection(chapterId);
@@ -84,8 +83,6 @@ const place = siteForSlug(slug)?.place ?? slug;
 // any panel, so it stays.
 const gapRecords = new Set(model.gaps.map((g) => g.missingRecord));
 const headerReasons = model.status === "na" ? [] : model.statusReasons.filter((r) => !gapRecords.has(r));
-const reasonInGapPanel = model.status !== "na" && headerReasons.length < model.statusReasons.length;
-
 // The chapter's evidence annex (#1885) — the records, documents, and reference datasets its
 // figures were read from, resolved against THIS site's own feeds. The live note's raw source
 // rides along so the annex also lists what the prose cites by hand; a held note contributes
@@ -101,7 +98,7 @@ const story = activeWalk();
 const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.live) ?? null;
 ---
 
-<Base
+<Base rail={false}
   title={`${def.title} — ${subject.name}`}
   trailLabels={{ [subject.key]: subject.name }}
   section="study"
@@ -111,19 +108,17 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
   nextHref={next ? chapterPath(next.id) : undefined}
 >
   <article class="studych">
-    <StudyWayfinding subject={subject.name} part={part} num={num} total={total} />
+    <StudyWayfinding subject={subject.name} part={part} num={num} />
 
     <header class="studych-head">
       <h1 class="studych-h1">{def.title}</h1>
       <p class="studych-dek">{def.dek}</p>
       <StudyStatusChip status={model.status} reasons={headerReasons} />
-      {
-        reasonInGapPanel && (
-          <p class="studych-gaplink">
-            <a href="#missing-record">The record this chapter is missing ↓</a>
-          </p>
-        )
-      }
+      <div class="studych-jumps">
+        {NoteContent && <a href="#reading">Local analysis ↓</a>}
+        {model.gaps.length > 0 && <a href="#missing-record">Missing records ↓</a>}
+        {evidence.groups.length + evidence.datasets.length + evidence.sources.length > 0 && <a href="#chrec-h">Sources ↓</a>}
+      </div>
     </header>
 
     <Section def={def} model={model} slug={slug} />
@@ -134,9 +129,9 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
 
     {
       NoteContent && (
-        <StudyNoteFrame label={`Reading this chapter · ${place}`} updated={note?.data.updated}>
+        <div id="reading"><StudyNoteFrame label={`Reading this chapter · ${place}`} updated={note?.data.updated}>
           <NoteContent components={STUDY_COMPONENTS} />
-        </StudyNoteFrame>
+        </StudyNoteFrame></div>
       )
     }
 
@@ -186,44 +181,20 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
 </Base>
 
 <style>
-  .studych {
-    max-width: 860px;
-  }
-  .studych-head {
-    margin-bottom: 1.6rem;
-  }
-  .studych-h1 {
-    font-size: 1.9rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    line-height: 1.1;
-    margin: 0;
-  }
-  .studych-dek {
-    font-size: var(--fs-body-rel);
-    line-height: 1.6;
-    color: #3a4036;
-    max-width: 640px;
-    margin: 0.7rem 0 0.4rem;
-  }
-  .studych-gaplink {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-    margin: 0.5rem 0 0;
-  }
-  .studych-gaplink a {
-    color: var(--bosc-muted);
-  }
-  .studych-gaplink a:hover {
-    color: var(--bosc-forest);
-  }
+  .studych { max-width:60rem; margin-inline:auto; }
+  .studych-head { padding-bottom:1.35rem; margin-bottom:1.5rem; border-bottom:1px solid var(--bosc-rule); }
+  .studych-h1 { font:400 clamp(2.3rem,4.7vw,3.9rem)/1.05 Georgia,serif; letter-spacing:-.045em; margin:0; max-width:30ch; text-wrap:balance; overflow-wrap:anywhere; }
+  .studych-dek { font:italic 1.22rem/1.45 Georgia,serif; color:#305f6c; max-width:60ch; margin:.9rem 0; }
+  .studych-jumps { display:flex; flex-wrap:wrap; gap:.65rem 1.3rem; }
+  .studych-jumps a { margin-top:.85rem; font-size:.92rem; color:var(--bosc-forest); font-weight:650; text-underline-offset:.2rem; }
+  #reading, .studych :global(#chrec-h),
   #missing-record {
     scroll-margin-top: 5rem;
   }
   .studych-nav {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     border-top: 1px solid var(--bosc-rule);
@@ -254,11 +225,14 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
   .studych-nav-toc:hover {
     text-decoration: underline;
   }
+  .studych-nav .studych-nav-next { display:block; background:var(--bosc-forest); padding:.85rem 1rem; color:white; }
+  .studych-nav .studych-nav-next:hover { background:var(--bosc-ink); }
   /* Narrow columns: prev / next each take a full line, "All chapters" sits between. */
   @media (max-width: 560px) {
     .studych-nav {
       flex-direction: column;
-      gap: 10px;
+      align-items: stretch;
+      gap: 1rem;
     }
     .studych-nav-link {
       max-width: none;
