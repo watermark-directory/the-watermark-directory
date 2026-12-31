@@ -4,7 +4,7 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T13:47:03.336368+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T14:01:22.290830+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
@@ -140,21 +140,21 @@ Snapshot reconciled: **2026-12-31T13:47:03.336368+00:00**. Regenerate with `wate
 | --- | --- | --- | --- |
 | akron | 80 | 54 | 26 |
 | ashville | 80 | 54 | 26 |
-| athens | 80 | 53 | 27 |
+| athens | 80 | 54 | 26 |
 | bowling-green | 84 | 63 | 21 |
 | bryan | 81 | 54 | 27 |
 | bucyrus | 78 | 51 | 27 |
 | canton | 80 | 54 | 26 |
 | chillicothe | 82 | 56 | 26 |
 | cincinnati | 78 | 51 | 27 |
-| cleveland | 80 | 53 | 27 |
+| cleveland | 80 | 54 | 26 |
 | columbus | 79 | 53 | 26 |
 | coshocton | 81 | 55 | 26 |
 | defiance | 84 | 58 | 26 |
 | findlay | 92 | 71 | 21 |
 | fort-recovery | 80 | 54 | 26 |
 | fort-wayne | 70 | 50 | 20 |
-| fremont | 80 | 53 | 27 |
+| fremont | 80 | 54 | 26 |
 | greenville | 81 | 55 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
 | jeffersonville | 79 | 52 | 27 |

@@ -5505,7 +5505,7 @@ _CLEVELAND = SiteProfile(
     nasa_power_lon=-81.6944,  # the watershed point, NOT a facility location
     rsei_fips="39035",  # [verified] Cuyahoga County, OH
     econ_fips="39035",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=3755,
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5542,10 +5542,19 @@ _CLEVELAND = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
-    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    # The territory check covers only the registered point. See data/reference/eia/cleveland/.
+    serving_utility_territory_check=(
+        "PUCO certified territory 603 at the Cleveland map point only (2026-12-31). "
+        "Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at (41.4993, -81.6944), "
+        "2026-12-31, boundary 603, company 4, The Illuminating Company. EIA-861 2024 Cleveland "
+        "Electric Illum Co (#3755). Cleveland Public Power also serves the city. Individual "
+        "customer service remains open."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    lmp_citation="[open] PJM pricing point pending customer service records",
     county_name="Cuyahoga County, OH",  # [verified] FIPS 39035
 )
 
@@ -5826,7 +5835,7 @@ _ATHENS = SiteProfile(
     nasa_power_lon=-82.1013,  # the watershed point, NOT a facility location
     rsei_fips="39009",  # [verified] Athens County, OH
     econ_fips="39009",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=14006,
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5863,10 +5872,18 @@ _ATHENS = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
-    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    # The territory check covers only the registered point. See data/reference/eia/athens/.
+    serving_utility_territory_check=(
+        "PUCO certified territory 52 at the Athens map point only (2026-12-31). "
+        "Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at (39.3292, -82.1013), "
+        "2026-12-31, boundary 52, company 23, AEP Ohio. EIA-861 2024 Ohio Power Co (#14006). "
+        "Individual customer service remains open."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    lmp_citation="[open] PJM pricing point pending customer service records",
     county_name="Athens County, OH",  # [verified] FIPS 39009
 )
 
@@ -5884,7 +5901,7 @@ _FREMONT = SiteProfile(
     nasa_power_lon=-83.1219,  # the watershed point, NOT a facility location
     rsei_fips="39143",  # [verified] Sandusky County, OH
     econ_fips="39143",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=14006,
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5921,10 +5938,18 @@ _FREMONT = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
-    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    # The territory check covers only the registered point. See data/reference/eia/fremont/.
+    serving_utility_territory_check=(
+        "PUCO certified territory 446 at the Fremont map point only (2026-12-31). "
+        "Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at (41.3503, -83.1219), "
+        "2026-12-31, boundary 446, company 23, AEP Ohio. EIA-861 2024 Ohio Power Co (#14006). "
+        "Toledo Edison also serves Fremont. This check does not cover Clyde or any customer."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    lmp_citation="[open] PJM pricing point pending customer service records",
     county_name="Sandusky County, OH",  # [verified] FIPS 39143
 )
 

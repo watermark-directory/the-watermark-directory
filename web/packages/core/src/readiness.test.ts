@@ -210,16 +210,8 @@ describe("lensStatus (#1913)", () => {
     expect(statuses("findlay")).toEqual(statuses("lima"));
   });
 
-  it("opens only what a stub-tier peer's record earns, and nothing else", () => {
-    // Fremont: registered, committed bundle, still Stub tier. Its floor is only `seeded` — the
-    // county feeds landed but the grid feed cannot, because two utilities serve the city and the
-    // profile names neither (#2375) — and it has no record, facility or places.
-    //
-    // Coshocton held this slot until its floor landed and lifted it to Backdrop. What the test is
-    // for is unchanged: a lens opens on its OWN domain's evidence and on nothing else. A seeded
-    // backdrop opens Economy and Environment; the absent record keeps Disclosure shut; Land and
-    // Power stay shut with nothing behind them. Nothing is scaffolded or borrowed from Lima.
-    expect(siteTier("fremont")).toBe("stub");
+  it("opens the backdrop lenses while Fremont has no facility, places or record", () => {
+    expect(siteTier("fremont")).toBe("backdrop");
     expect(statuses("fremont")).toEqual({
       land: "locked",
       power: "locked",

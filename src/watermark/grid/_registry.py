@@ -73,8 +73,17 @@ SERVING_UTILITIES: dict[int, UtilityIdentity] = {
             "PJM is the FERC-jurisdictional wholesale-market RTO for Toledo Edison (ATSI zone)"
         ),
     ),
+    3755: UtilityIdentity(
+        short="FirstEnergy (The Illuminating Company)",
+        operating_company="The Cleveland Electric Illuminating Company",
+        files_form1=True,
+        holding_company="FirstEnergy Corp",
+        holding_citation="FirstEnergy Ohio ESP V application, Attachment 1, p. 18 (CEI subsidiary)",
+        ba_citation="EIA-861 2024 Sales_Ult_Cust, utility 3755, OH, BA code PJM",
+        rto_citation="PJM Load Analysis Subcommittee, FirstEnergy large load request, 2024-10-25, slide 5 (ATSI)",
+    ),
     13998: UtilityIdentity(
-        # FirstEnergy's other Ohio IOU (Mansfield, Sandusky, Shalersville, Youngstown) — same
+        # FirstEnergy's Ohio Edison territory (Mansfield, Sandusky, Shalersville, Youngstown) — same
         # holding company and ATSI zone as Toledo Edison (#18997), a separate operating company.
         short="FirstEnergy (Ohio Edison)",
         operating_company="Ohio Edison Company",
