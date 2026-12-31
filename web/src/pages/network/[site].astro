@@ -14,6 +14,7 @@ import LocalFacilities from "~/components/LocalFacilities.astro";
 import { localFacilities } from "~/lib/localFacilities";
 import { resolveStudyFacility } from "@watermark/core/study";
 import Icon from "~/components/Icon.astro";
+import SiteMasthead from "~/components/SiteMasthead.astro";
 import SiteLocked from "~/components/SiteLocked.astro";
 import StoryTeaser from "~/components/story/StoryTeaser.astro";
 import FigureStat from "~/components/FigureStat.astro";
@@ -144,33 +145,12 @@ const doors = [
       />
     ) : (
   <article class="netsite">
-    <header class="netsite-hero">
-      <div class="netsite-eyebrow">
-        {site.county && <>{site.county} · </>}{site.basin}
-      </div>
-      <h1 class="netsite-h1">
-        {site.place}
-      </h1>
-      <p class="netsite-lead">
-        {started
-          ? `We’re gathering local records. Here’s what we have so far.`
-          : "We haven’t started assembling the record here yet."}
-      </p>
-      <div class="netsite-chips">
-        <span class="netsite-status">
-          <span class="netsite-dot" aria-hidden="true"></span>
-          Not open yet
-        </span>
-        {features.submissions && (<a class="netsite-issue" href={tipHref}>Send a tip about {site.place} →</a>)}
-        {
-          issueUrl && (
-            <a class="netsite-issue" href={issueUrl} rel="noopener noreferrer">
-              Follow our work on GitHub →
-            </a>
-          )
-        }
-      </div>
-    </header>
+    <SiteMasthead site={site} preview>
+      {started ? "We’re gathering local records. Explore the evidence collected so far and see what’s still missing." : "We haven’t started assembling the record here yet."}
+      {study && <a slot="links" href="#netsite-study-h">Study preview ↓</a>}
+      {features.submissions && <a slot="links" href={tipHref}>Send a tip →</a>}
+      {issueUrl && <a slot="links" href={issueUrl} rel="noopener noreferrer">Follow on GitHub ↗</a>}
+    </SiteMasthead>
 
     {facilities.length>0 && <LocalFacilities slug={site.slug} facilities={facilities} />}
 

@@ -1,14 +1,7 @@
 ---
 import { withStudy } from "~/lib/withStudy";
 import { features } from "@watermark/core/features";
-/**
- * The site home (design "Site Home" → the Live state). Lima is the live reference build, so the
- * front door renders the design's Live composition: hero + a real open-leads pointer, the key
- * findings per facility (`HomeFindings`, #2522), the two doors (record / the story), the "The
- * story · six chapters" grid, the corpus strip, and the provenance footer. The orientation prose folded into the story home (WALK_BASE).
- * `phase` is a prop on the design; here it's fixed to Live (the other phases need per-site leads /
- * contributor feeds Lima doesn't have — building them would mean fabricating). Real feeds throughout.
- */
+import SiteMasthead from "~/components/SiteMasthead.astro";
 import Base from "~/layouts/Base.astro";
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import FigureStat from "~/components/FigureStat.astro";
@@ -20,16 +13,8 @@ import { isReferenceSite } from "@watermark/core/readiness";
 import { hasFeed, loadFeed, loadManifest } from "@watermark/core/bundle";
 import type { DocumentCollectionItem } from "@watermark/core/feeds";
 import { NARRATIVE } from "@watermark/core/narrative";
-import { siteHomePromotions } from "@watermark/core/nav";
-import {
-  activeSite,
-  comingSoonWalks,
-  selectableSitePaths,
-  siteForSlug,
-  siteState,
-} from "@watermark/core/sites";
+import { activeSite, comingSoonWalks, selectableSitePaths, siteForSlug } from "@watermark/core/sites";
 import type { FigureStatData } from "@watermark/core/viz";
-import { studyInventory, studyStatusSummary } from "@watermark/core/study";
 import { activeWalk, chapterHref } from "@watermark/core/walk";
 import { buildWaterBudget } from "@watermark/core/waterBudget";
 import { withBase, withSite, withStory } from "@watermark/core/site";
@@ -41,7 +26,6 @@ export const getStaticPaths = selectableSitePaths;
 // "Lima, Ohio" — so a second selectable site renders its own place/state (#741).
 const { slug } = Astro.props as { slug: string };
 const site = siteForSlug(slug) ?? activeSite();
-const dateline = `${site.place}, ${siteState(slug)}`;
 
 const manifest = loadManifest();
 const byName = new Map(manifest.feeds.map((f) => [f.name, f]));
@@ -50,9 +34,6 @@ const num = (n: number): string => n.toLocaleString("en-US");
 
 const docCollections = hasFeed("documents") ? loadFeed<DocumentCollectionItem[]>("documents") : [];
 const nDocuments = docCollections.reduce((a, c) => a + c.entries.length, 0);
-// The readable guided walk surfaces only when THIS site surfaces a story. Lima's Project BOSC is
-// `comingSoon` (#1526), so `story` is undefined — the readable door + chapter grid drop, and the
-// coming-soon story (title/dek retained) drives a visible teaser in their place instead.
 const story = activeWalk();
 const nChapters = story?.chapters.length ?? 0;
 const comingSoonStory = comingSoonWalks(slug)[0];
@@ -63,14 +44,6 @@ const nLeads = count("leads");
 // multiple is NOT a substitute for it: that is a worst-case bound, and Lima never withdraws from
 // the river at low flow (#2511).
 const waterShare = isReferenceSite(slug) ? (buildWaterBudget()?.campusSharePct ?? null) : null;
-
-// The impact study — the site's PRIMARY artifact (the promotion pass): the home leads with
-// it, and its door carries the verdict rollup, never a fabricated completeness claim. The door
-// itself is `siteHomePromotions()`, a declared navigation surface (#1893): the study is carried by
-// exactly two — this band and the header tab — and it left the footer to stay under that ceiling.
-const study = studyStatusSummary(slug);
-const inventory = studyInventory(slug);
-const doors = siteHomePromotions();
 
 // Dataset JSON-LD — gated on Astro.site (production builds only).
 const astroSite = Astro.site;
@@ -117,98 +90,34 @@ const stats: FigureStatData[] = [
   {datasetLd && <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(datasetLd)} />}
   {isReferenceSite(slug) ? (
   <div class="home home--live">
-    <div class="home-hero">
-      <div class="home-kicker">Public record · {dateline}</div>
-      <h1>A 335-acre data center, on land bought by a shell company.</h1>
-      {/* Every claim here restates a study chapter and carries that chapter's tag (#2511). */}
-      {waterShare !== null && (
-        <p class="home-lead">
-          Its cooling would take about a fifth
-          (<span class="td-key">{waterShare}%</span>) of what Lima's water plant would then
-          produce <EvidenceTag kind="inference" />. That is
-          <a href={withStudy("water-supply")}>our model, and the study shows the working</a>.
-        </p>
-      )}
-      <p class="home-lead">
-        The developer of record is
-        <Cite document="aedg/data-center-updates/google-to-build-data-center-in-lima-ohio-with-500-million-capital-investment.html">Google</Cite> <EvidenceTag kind="verified" />.
+    <SiteMasthead site={site}>
+      <Cite document="aedg/data-center-updates/google-to-build-data-center-in-lima-ohio-with-500-million-capital-investment.html">Google</Cite> <EvidenceTag kind="verified" />
+      is developing a data center on a <Cite document="legal/prr-mandamus/prr-production-2026-06-12-aswcd/Parent Records Request.pdf">335-acre parcel</Cite>. <EvidenceTag kind="verified" />
+      {waterShare !== null && <>
+        We estimate that cooling the campus would take <a href={withStudy("water-supply")}>{waterShare}% of the water the city plant would then produce</a>. <EvidenceTag kind="inference" />
+      </>}
+      {story && <a slot="links" href={withStory("")}>Read the story →</a>}
+      <a slot="links" href={withSite("/record/")}>Browse {num(nDocuments)} files →</a>
+      <a slot="links" href={withSite("/leads")}>{nLeads} open leads →</a>
+      {features.ask && <a slot="links" href={withBase("/ask")}>Ask a question →</a>}
+    </SiteMasthead>
+    <details class="filings">
+      <summary>Land purchases and permits</summary>
+      <p>
         The deeds name a Delaware shell,
         <Cite record="recorder/202508130008300.deed.yaml">Bistrozzi LLC</Cite> <EvidenceTag kind="verified" />,
         and the sale-price forms released for two of the farms
         <Cite record="aedg/seller-land-packets.land.yaml">have blank price lines</Cite> <EvidenceTag kind="verified" />.
-        The county stormwater application declares
-        <Cite document="legal/prr-mandamus/prr-production-2026-06-12-aswcd/Parent Records Request.pdf">a 335-acre parcel</Cite> <EvidenceTag kind="verified" />,
-        and the state air permit authorizes
+        The state air permit authorizes
         <Cite record="permits/4132514.epa.yaml">114 backup generators</Cite> <EvidenceTag kind="verified" />.
       </p>
-      <div class="home-hero-meta">
-        <a class="home-leads-pill" href={withSite("/leads")}>
-          <span class="home-leads-dot" aria-hidden="true"></span>
-          {nLeads} open leads · help close them
-        </a>
-      </div>
-    </div>
-
-    {/* What the record found, per facility and for the place (#2522). Shared with every other
-        site home; Lima keeps its own hero and layout around it. */}
+    </details>
     <HomeFindings slug={slug} place={site.place} />
-
-    {/* Start here (the newcomer-first pass). The home used to open with three equal doors (the
-        study, the record, the story) and asked a first-time reader to choose before they knew
-        anything. Now it gives one ordered path: the guided story first (when the site surfaces a
-        readable one: it teaches how to read a record), then the impact study, the site's primary
-        artifact. With no readable story the study leads alone, and a coming-soon walk keeps its
-        teaser after it. The study band's href + title still come from `siteHomePromotions()`,
-        one of the five surfaces the nav-diet ceiling is counted over (#1893). */}
-    {(story || comingSoonStory || doors.length === 1) && <section class="home-start" aria-labelledby="home-start-h">
-      <h2 class="home-start-h" id="home-start-h">
-        {story && doors.length === 1 ? "New here? Start with the story, then read the study." : "Start here"}
-      </h2>
-      {story && (
-        <a class="home-door home-door--walk" href={withStory("")}>
-          <div class="home-door-top">
-            <span class="home-door-eyebrow">Step 1 · learn how to read the records</span>
-            <span class="home-door-count">{nChapters} chapters · ~18 min</span>
-          </div>
-          <span class="home-door-title">Take the story</span>
-          <span class="home-door-desc">
-            One project, read one document at a time: a deed, a permit, a cost estimate. No
-            jargon, no prior knowledge.
-          </span>
-          <span class="home-door-go">▶ Start the story →</span>
-        </a>
-      )}
-      {doors.length === 1 && <a class="home-study" href={withBase(doors[0].href)}>
-        <div class="home-study-main">
-          <span class="home-study-eyebrow">
-            {story ? "Step 2 · " : ""}For residents &amp; local officials
-          </span>
-          <span class="home-study-title">{doors[0].label}</span>
-          <span class="home-study-desc">
-            The study of water, land, power, and money that a town would want before it grants a tax
-            break or a rezoning. We built it from public records. Where a record is missing, we say so.
-          </span>
-        </div>
-        <div class="home-study-side">
-          <span class="home-study-count">
-            {study.data} of {study.total} chapters on the record · {inventory.summary}
-          </span>
-          <span class="home-study-go">Open the study →</span>
-        </div>
-      </a>}
-      {!story && comingSoonStory && (
-        <div id="story">
-          <StoryTeaser title={comingSoonStory.title} dek={comingSoonStory.dek} href={withStory("")} variant="full" />
-        </div>
-      )}
-    </section>}
-
-    {/* The researcher's way in: quieter, one row, after the newcomer path rather than beside it. */}
-    <nav class="home-research" aria-label="For researchers">
-      <span class="home-research-k">Already know what you're after?</span>
-      <a href={withSite("/record/")}>Browse the record <span class="home-research-n">{num(nDocuments)} files</span> →</a>
-      {features.ask && (<a href={withBase("/ask")}>Ask a question about the records →</a>)}
-    </nav>
+    {!story && comingSoonStory && (
+      <div id="story">
+        <StoryTeaser title={comingSoonStory.title} dek={comingSoonStory.dek} href={withStory("")} variant="full" />
+      </div>
+    )}
 
     {/* The story · six chapters (design "Site Home" Live) — the narrative spine, one project
         read one document at a time. Present only when the site surfaces a story (#1256). */}
@@ -234,7 +143,7 @@ const stats: FigureStatData[] = [
     )}
 
     <div class="home-stats" id="corpus">
-      <div class="home-stats-label">The corpus at a glance</div>
+      <div class="home-stats-label">The record in numbers</div>
       <div class="home-stats-grid">
         {stats.map((s) => <FigureStat stat={s} size="sm" />)}
       </div>
@@ -251,81 +160,13 @@ const stats: FigureStatData[] = [
     </div>
   </div>
   ) : (
-    <PartialSiteHome slug={slug} site={site} dateline={dateline} />
+    <PartialSiteHome slug={slug} site={site} />
   )}
 </Base>
 
 <style>
-  /* The primary-artifact band (the promotion pass): full-width above the entry fork, a forest
-     structural rail on bone — the one place the home spends the signal, because the study IS
-     the site's primary artifact. Square corners, hairline, no elevation. */
-  .home-study {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px 28px;
-    border: 1px solid var(--bosc-rule);
-    border-left: 4px solid var(--bosc-forest);
-    background: var(--bosc-bg);
-    padding: 20px 26px;
-    margin: 26px 0 18px;
-    text-decoration: none;
-    color: inherit;
-  }
-  .home-study:hover .home-study-title {
-    color: var(--bosc-forest);
-    text-decoration: underline;
-  }
-  .home-study-main {
-    flex: 1 1 420px;
-    min-width: 0;
-  }
-  .home-study-eyebrow {
-    display: block;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: var(--bosc-muted);
-    margin-bottom: 6px;
-  }
-  .home-study-title {
-    display: block;
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -0.35px;
-    line-height: 1.1;
-  }
-  .home-study-desc {
-    display: block;
-    font-size: var(--fs-sm-rel);
-    line-height: 1.55;
-    color: #3a4036;
-    max-width: 560px;
-    margin-top: 6px;
-  }
-  .home-study-side {
-    flex: 0 1 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .home-study-count {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-    color: var(--bosc-muted);
-  }
-  .home-study-go {
-    font-size: var(--fs-sm-rel);
-    font-weight: 700;
-    color: var(--bosc-bg);
-    background: var(--bosc-ink);
-    padding: 10px 16px;
-  }
-  .home-study:hover .home-study-go {
-    background: var(--bosc-forest);
-  }
+  .home { margin-inline:auto; }
+  .filings { border-bottom:1px solid var(--bosc-rule); padding:.9rem 0; font-size:.95rem; }
+  .filings summary { cursor:pointer; font-weight:650; color:var(--bosc-forest); }
+  .filings p { max-width:68ch; line-height:1.6; }
 </style>
