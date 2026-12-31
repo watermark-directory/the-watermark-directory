@@ -1888,6 +1888,7 @@ export interface FacilityItem {
   end_use?: FacilityEndUse | null;
   end_use_citation?: string | null;
   facility_type?: string | null;
+  design_capacity?: { mw: number; applicant: string; record_relpath: string; citation: string } | null;
   it_load_mw?: number | null;
   it_load_low_mw?: number | null;
   it_load_high_mw?: number | null;

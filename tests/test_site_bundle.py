@@ -20,12 +20,13 @@ from jsonschema.validators import Draft202012Validator
 from watermark.config import Settings
 from watermark.pipeline.corpus import relpath_in_scope
 from watermark.sites import SITES, GensetRatingBasis, effective_corpus_scope, get_profile
+from watermark.yamlio import safe_load
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.34.1"
+_CV = "2.34.2"
 
 
 @pytest.fixture(scope="session")
@@ -630,7 +631,7 @@ def test_toledo_exports_at_reference_on_bay_view(site_bundle: Callable[[str], Pa
     }, f"committed toledo records feed drifted, got {sorted(rels)}"
 
 
-def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:
+def test_west_union_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -> None:
     """West Union left Backdrop at #2047, and what lifted it is a WATER DISTRICT'S MINUTE BOOK.
 
     Adams County is essentially unzoned — no rezoning, no conditional-use hearing, no council
@@ -643,21 +644,39 @@ def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
     County parcel ``1830000079000``, found by point-in-polygon against the coordinate the Corps
     published, and carrying the deeded acreage (1016.2174) the federal record rounds to "1,016".
 
-    ``facility`` stays ``seeded``, and that is the whole reason this site is Case and not
-    Reference: the load is deliberately ``[open]``, because AES Ohio's PJM TEAC Need
-    ``Dayton-2026-001`` names no customer, so ``it_load_mw`` stays ``None`` rather than publish an
-    unattributable campus draw. Geometry does not change that.
+    Amazon's signed design grounds the facility independently of IT load. The
+    unnamed PJM request remains unattributed.
     """
     bundle = site_bundle("west-union")
     manifest = _manifest(bundle)
+    campus = _rows(bundle, _feeds_by_name(bundle)["facility"])[0]
+    design = campus["design_capacity"]
+    record = REPO_ROOT / "data/extracted" / design["record_relpath"]
+    action = safe_load(record.read_text(encoding="utf-8"))["action"]
+    assert action["project_name"] == campus["name"]
+    assert action["applicant"] == design["applicant"]
+    assert action["electrical_capacity"]["mw"] == design["mw"] == 1300
+    assert campus.get("it_load_grounding") is None
+    assert not get_profile("west-union").has_facility_power_basis
+    assert "block 19" in design["citation"]
+    project = next(
+        row["model"]
+        for row in _rows(bundle, _feeds_by_name(bundle)["impact-study"])
+        if row["chapter"] == "project" and row["facility_key"] == campus["key"]
+    )
+    stats = {stat["label"]: stat for stat in project["stats"]}
+    assert stats["Campus design capacity"]["value"] == "1300"
+    assert stats["Campus design capacity"]["evidence"] == "verified"
+    assert "IT load" not in stats
+    assert campus.get("it_load_mw") is None
     assert manifest["facility"]["status"] == "construction"
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case", f"west-union should now be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference", f"west-union should reach Reference, got {readiness}"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
     assert domains["record"] == "live", f"record should be live off the ACRWD ingest, got {domains}"
-    assert domains["facility"] == "seeded", "the load is [open]; facility must not lift"
+    assert domains["facility"] == "live", "signed campus design"
     assert domains["places"] == "live", "committed campus geometry (#2049) — parcel 1830000079000"
 
     # Pin the records feed to its extracted-tree paths, so a dropped or renamed extraction fails

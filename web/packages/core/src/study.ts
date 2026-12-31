@@ -1314,11 +1314,12 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
     probe: (slug, facility) => {
       if (facility === null)
         return ["no disclosed campus load to size against the grid — the backdrop stands on its own"];
-      return facilityLoadAvailable(slug)
-        ? []
-        : [
-            "the campus load is a screening bracket — the demand-pressure read is withheld until an instrument grounds it",
-          ];
+      if (facilityLoadAvailable(slug)) return [];
+      if (facility.it_load_mw == null)
+        return ["IT demand is undisclosed, so the campus share of utility load remains open"];
+      return [
+        "the campus load is a screening bracket — the demand-pressure read is withheld until an instrument grounds it",
+      ];
     },
   },
   {
@@ -1669,8 +1670,7 @@ const NO_DRAW_GAP: StudyGapFinding = {
 const LOAD_INSTRUMENT_GAP: StudyGapFinding = {
   wouldScreen:
     "the campus's share of the serving utility's, balancing authority's, and state's annual load, from a grounded load figure.",
-  missingRecord:
-    "an instrument that grounds the IT load — an air permit or an interconnection filing; the load on the record is a screening bracket.",
+  missingRecord: "an air permit or interconnection filing that establishes the IT load.",
   producer: "the state air-permit file or the RTO interconnection queue",
 };
 
@@ -1743,6 +1743,16 @@ export function loadGrounded(facility: FacilityItem): boolean {
  */
 export function projectStats(facility: FacilityItem, grounded: boolean): FigureStatData[] {
   const stats: FigureStatData[] = [];
+  if (facility.design_capacity) {
+    stats.push({
+      label: "Campus design capacity",
+      value: String(facility.design_capacity.mw),
+      unit: "MW",
+      evidence: "verified",
+      sub: "Whole campus including overhead. IT demand and actual draw remain separate.",
+      source: facility.design_capacity.citation,
+    });
+  }
   if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
     const low = facility.it_load_low_mw;
     const high = facility.it_load_high_mw;

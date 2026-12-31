@@ -50,6 +50,7 @@ from watermark.sites._model import (
     FacilityKind,
     FacilityLifecycle,
     FederalInstallation,
+    FiledCampusCapacity,
     GensetRatingBasis,
     HallLayout,
     IndirectDischarge,
@@ -4922,36 +4923,17 @@ _WEST_UNION = SiteProfile(
                 "landlord/colocation model. Amazon's own Adams County brochure describes serving "
                 "'millions of customers' off its own platform. No instrument states the end use."
             ),
-            # ⚠️ THE LOAD IS DELIBERATELY [open] — do not fill this in from the 1,300 MW.
-            #
-            # UPDATED 2026-12-28: Amazon's signed Corps form (ENG 4345, block 19; signed 2026-09-02)
-            # says the campus is "designed to fully utilize the 1,300 Megawatts (MW) of electrical
-            # capacity available and deliverable to the campus" [verified] —
-            # data/extracted/oepa/west-union/edoc-4289717.epa.yaml. So an instrument now names both
-            # the operator and the figure. It is SITE capacity, though, and `it_load_mw` is IT load
-            # that gets multiplied by PUE, so keying 1,300 here would overstate the draw. Whether to
-            # derive an IT load from it is an open modeling decision. The rest of this comment is the
-            # reasoning as it stood before that filing.
-            #
-            # Until then the only megawatt figure was AES Ohio's PJM TEAC filing of 2026-02-03,
-            # Need `Dayton-2026-001`: "AES Ohio has a customer request for service in the vicinity
-            # of its Stuart Substation in Adams County, OH", ramping 100 MW (11/2028) → 400 →
-            # 700 → 1,100 → **1,300 MW (03/2032)**. That filing names **no customer** — AES Ohio
-            # declined to identify the operator — so attributing it to AWS is an [inference],
-            # strong but unfiled. It is exactly the kind of number this repo refuses to key into
-            # a profile: `it_load_mw` feeds arithmetic (facility_draw = IT x PUE, then the
-            # demand-pressure share of state retail), and that math would publish, as structured
-            # data, a load Amazon has never disclosed and no instrument attributes to it.
-            #
-            # So the load stays entirely [open] (the model's explicit affordance — see
-            # SiteProfile.has_facility_power_basis): `derive_power_basis` returns None, the grid
-            # stack emits the county/AEP-zone backdrop with load_share=None, and the
-            # demand-pressure command skips cleanly rather than sizing a fabricated campus.
-            # The full ramp table, with its [inference] framing, lives in the register.
-            #
-            # Fill this in — as ItLoadGrounding.PERMIT or DISCLOSURE — when an instrument names
-            # BOTH the operator and the load: an Ohio EPA air permit-to-install for the gensets,
-            # a PJM `Dayton-2026-001` Solution-stage presentation, or an AES Ohio load contract.
+            # Block 19 describes the entire campus. Applying PUE again would overstate
+            # its design draw. PJM Dayton-2026-001 still names no customer.
+            design_capacity=FiledCampusCapacity(
+                mw=1300,
+                applicant="Amazon Data Services, Inc.",
+                record_relpath="oepa/west-union/edoc-4289717.epa.yaml",
+                citation=(
+                    "Amazon Data Services, Buck Canyon, signed September 2, 2026. "
+                    "Corps application ENG 4345, block 19 (PDF p. 49) and report (p. 7)."
+                ),
+            ),
             it_load_mw=None,
             it_load_citation=None,
             it_load_source=None,

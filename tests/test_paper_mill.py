@@ -148,6 +148,12 @@ def test_the_registry_holds_exactly_these_non_data_center_facilities() -> None:
 # Every campus dimension, each with a value a data center could legitimately carry. Set one at a
 # time on a mill, each must be refused by name.
 _CAMPUS_ONLY: dict[str, object] = {
+    "design_capacity": {
+        "mw": 10,
+        "applicant": "Example",
+        "record_relpath": "test/example.yaml",
+        "citation": "Form 1",
+    },
     "it_load_mw": 100.0,
     "it_load_low_mw": 80.0,
     "it_load_high_mw": 120.0,
@@ -355,6 +361,7 @@ def test_defiances_facility_domain_is_live_on_the_permit() -> None:
 # --- the bundle ---------------------------------------------------------------------------
 
 _CAMPUS_COLUMNS = (
+    "design_capacity",
     "it_load_mw",
     "it_load_low_mw",
     "it_load_high_mw",

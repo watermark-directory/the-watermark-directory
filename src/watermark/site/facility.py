@@ -95,6 +95,7 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 end_use=fac.end_use,
                 end_use_citation=fac.end_use_citation,
                 facility_type=fac.facility_type,
+                design_capacity=fac.design_capacity,
                 it_load_mw=fac.it_load_mw,
                 it_load_low_mw=fac.it_load_low_mw,
                 it_load_high_mw=fac.it_load_high_mw,

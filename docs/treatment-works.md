@@ -148,7 +148,15 @@ cooling method leaves the floor-area load estimate at screening grade.
 ## Remaining Case sites at the December 31, 2026 review
 
 The rebuilt manifests have live backdrop and record domains at all 49 sites.
-Five mapped campuses still have only screening or operator evidence for load or cooling.
+Four mapped campuses still need a primary filing that identifies the
+operator and design capacity, supports an IT estimate or documents cooling.
+
+West Union reaches Reference on [Amazon’s signed application](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4289717).
+Block 19 (PDF p. 49) and the report (p. 7) give the
+[whole-campus design capacity](../data/extracted/oepa/west-union/edoc-4289717.epa.yaml)
+of 1,300 MW. This figure includes overhead. The filing establishes neither a
+service contract nor operating demand. IT load and the identity of the customer
+in PJM request Dayton-2026-001 remain open.
 
 The [Ohio EPA eDocument search](https://h14221.hylandcloudgov.com/publicportal/edochome.aspx)
 used the AIR PERMIT program and county filters. The index returned 737 entries
@@ -164,7 +172,6 @@ under a different entity or outside the public index could change the result.
 | [Troy-Piqua](../data/extracted/troy-piqua/data-centers.md) | A filed design or amendment reconciling J5's evaporation language with the [city’s closed-loop description](https://piquaoh.gov/1673/Data-Center-Project) and Meta's later dry-cooler description. |
 | [Urbana](../data/extracted/urbana/facility-power-instrument-search.md) | The [November 3 packet](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/2026-11-03_regular_meeting_packet.pdf#page=119) excludes generators and cooling equipment from the floor-area limit (§4.3). Section 7.4 ties improvements to actual use. A site plan with equipment specifications or a named power filing would establish the missing figures. |
 | [Van Wert](../data/extracted/van-wert/data-centers.md) | The December 14 council minutes exclude ground wells in proposed terms. A filed cooling design or load agreement is still needed. |
-| [West Union](../data/extracted/west-union/data-centers.md) | The signed filing identifies 1,300 MW of campus capacity. A filed cooling design or separate IT figure is still needed. |
 
 ### What the December 31 searches ruled out
 
@@ -180,8 +187,11 @@ A zero cannot rule out a document filed under another name.
   and [Region 2, DSW-6998](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4249486).
   The [Region 2 application, PDF p. 10](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4249488)
   gives sewer design flows. These cannot identify the cooling system. The
-  most useful remaining record is the mechanical plan submitted for the
-  data halls, specifically the equipment schedule and heat rejection notes.
+  [later drainage report](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3386825)
+  describes two data halls and three ancillary buildings (§1.2). The
+  [earlier report](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3161797)
+  addresses grading for future pads. Neither project description sizes the
+  electrical load or specifies heat rejection. Seek the mechanical schedule.
 - **Troy-Piqua.** The Miami County searches for J5 and Shaytura returned
   zero. All 63 Meta matches referred to metals. Washington Road returned
   six records including the December plans naming J5 along the route. The
@@ -210,3 +220,27 @@ A zero cannot rule out a document filed under another name.
   wetted pads and Ohio River supply. Seek the Buck Canyon Phase A mechanical
   schedule or the engineering submittal to the water district to confirm
   that design. The wetland authorization supplies neither.
+
+### Where to look for the four missing designs
+
+These are records leads. The offices describe their review processes, but
+none has confirmed that it holds the requested drawings. Ask for the public
+portions of existing schedules and approval letters, including revision dates.
+
+- **Bowling Green** — [Wood County Building Inspection](https://woodcountyohio.gov/589/Commercial-Info)
+  accepts sealed commercial drawings. Search under Liames LLC, Project
+  Accordion and 12356 Middleton Pike for the data hall mechanical equipment
+  list. Exclude the separate Will-Power generation project.
+- **Troy-Piqua** — use the [city records process](https://www.piquaoh.gov/364/Submit-a-Public-Records-Request)
+  for J5 LLC / Project Klondike. Seek any superseding water balance,
+  industrial discharge application or amendment to the January 23, 2026
+  [water agreement](https://piquadata.center/documents/). Separate the
+  temporary construction service under R-80-26 from permanent service.
+- **Urbana** — ask [Zoning and Compliance](https://www.urbanaohio.com/zoning--compliance.html)
+  for the mechanical and utility exhibits to the February 13, 2026
+  application and subsequent revisions by Urbana Owner LLC. Keep phase
+  one distinct from the settlement ceiling across three phases.
+- **Van Wert** — the [city permit flowchart, slide 2](https://vanwert.org/wp-content/uploads/2024/06/Flow-Chart-2-Revised-5-13-24.pptx)
+  directs commercial plans to the state. Check [Ohio Industrial Compliance](https://com.ohio.gov/divisions-and-programs/industrial-compliance/building-plan-approval-and-application)
+  for the QTS Mega Site plan approval and the heat rejection schedule.
+  A glycol circuit alone leaves open how heat leaves the building.

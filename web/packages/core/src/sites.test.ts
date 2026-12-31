@@ -523,7 +523,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
     // Reference measures four evidence domains. Lima alone hosts the network.
-    expect(net.byTier.reference).toBe(44);
+    expect(net.byTier.reference).toBe(45);
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
@@ -568,6 +568,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
       "toledo",
       "violet-township",
       "wapakoneta",
+      "west-union",
       "wilmington",
       "wpafb",
       "xenia",
