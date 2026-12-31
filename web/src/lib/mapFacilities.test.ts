@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupFacilities, SYMBOLS } from "./mapFacilities";
+import { facilityDescription, groupFacilities, SYMBOLS } from "./mapFacilities";
 
 describe("facility map groups", () => {
   it("keeps type and stage paired and retains every record behind a badge", () => {
@@ -14,6 +14,11 @@ describe("facility map groups", () => {
       ["steam_electric_station", "ended", ["North", "South"]],
       ["data_center", "ended", ["Legacy"]],
     ]);
+    expect(groups[1].rows.map(facilityDescription)).toEqual([
+      "North · Power station · Decommissioned",
+      "South · Power station · Decommissioned",
+    ]);
+    expect(facilityDescription(groups[2].rows[0])).toBe("Legacy · Data center · Withdrawn");
     expect(groupFacilities([])).toEqual([]);
   });
 

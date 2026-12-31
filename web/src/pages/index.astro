@@ -48,7 +48,7 @@ import { features } from "@watermark/core/features";
  */
 import Base from "../layouts/Base.astro";
 import NetworkMap from "../components/NetworkMap.astro";
-import { networkMapModel } from "../lib/networkMap";
+import { mapFacilities, networkMapModel } from "../lib/networkMap";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { featuredSites, HYPOTHESIS_ORDER, hypothesisConfig } from "@watermark/core/directory";
 import type { HypothesisItem } from "@watermark/core/feeds";
@@ -178,6 +178,8 @@ const doors = [
 // a target fold into one numbered square, which the enhancer zooms into.
 const mapModel = networkMapModel(420, { clusterRadius: 26 });
 
+const facilities = new Map(mapModel.markers.map(({ slug }) => [slug, mapFacilities(slug)] as const));
+
 const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   idx: String(i + 1).padStart(2, "0"),
   code: s.codename ?? s.mono,
@@ -216,11 +218,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
 
       <!-- the map IS the ledger (#2044): the locator, with the four headline figures under it -->
       <div class="dirh-locator">
-        <div class="dirh-locator-head">
-          <span>Where the network is</span>
-          <a href={withBase("/network")}>All {totalSites} →</a>
-        </div>
-        <NetworkMap model={mapModel} compact label="The Watermark network, mapped">
+        <NetworkMap model={mapModel} compact facilities={facilities} label="The Watermark network, mapped">
           <div class="dirh-stats" slot="stats">
             {
               stats.map((st) => (
@@ -413,28 +411,6 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     align-self: flex-start;
     min-width: 0;
   }
-  .dirh-locator-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.6rem;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-nano-rel);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--bosc-muted);
-    padding: 0.7rem 1rem;
-    border-bottom: 1px solid var(--bosc-ink);
-  }
-  .dirh-locator-head a {
-    color: var(--bosc-ink);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .dirh-locator-head a:hover {
-    color: var(--bosc-forest);
-  }
-
   /* the four headline figures, under the map */
   .dirh-stats {
     display: grid;
