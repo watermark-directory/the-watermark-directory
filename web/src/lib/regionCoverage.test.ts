@@ -49,3 +49,9 @@ it("distinguishes empty records from unavailable evidence and respects locked to
     }),
   ).toBe("unrecorded");
 });
+
+it("honors advanced explorer selections without mixing stages across projects", () => {
+  expect(regionalCoverage(places, 2, "mill,station", "ended").facilities).toBe(1);
+  expect(regionalCoverage(places, 2, "mill", "operating,ended").facilities).toBe(2);
+  expect(regionalCoverage(places, 2, "none").matches).toEqual([]);
+});

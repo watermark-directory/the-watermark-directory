@@ -176,10 +176,11 @@ function enhance(fig: HTMLElement): void {
     const markers = [...svg.querySelectorAll<SVGElement>(".nmap-marker")].map((mark) => ({
       mark,
       label: mark.getAttribute("aria-label") ?? "",
+      href: mark.getAttribute("href")!,
       empty: mark.querySelector<SVGElement>(".nmap-empty")!,
       groups: [...mark.querySelectorAll<SVGElement>("[data-kind]")],
     }));
-    bindNetworkFilters(form, (filters, matchingSites) => {
+    bindNetworkFilters(form, (filters, matchingSites, geography) => {
       hide();
       for (const basin of basins) {
         basin.setAttribute("aria-pressed", String(!!basinInput(basin)?.checked));
@@ -189,11 +190,13 @@ function enhance(fig: HTMLElement): void {
       let sites = 0;
       let rows = 0;
       previews.clear();
-      for (const { mark, label, empty, groups } of markers) {
+      for (const { mark, label, href, empty, groups } of markers) {
         const slug = mark.dataset.slug!;
         const included = matchingSites.has(slug);
-        if (facilities && included && picker) mark.dataset.location = matchingSites.get(slug)![0].location;
+        const target = matchingSites.get(slug)?.find((line) => geography.has(line.location));
+        if (target) mark.dataset.location = target.location;
         else delete mark.dataset.location;
+        mark.setAttribute("href", target ? geography.get(target.location)! : href);
         mark.classList.toggle("is-muted", !included);
         if (included) sites++;
         if (!facilities) {

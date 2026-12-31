@@ -610,11 +610,16 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
       border-top: 0;
       padding-top: 0.25rem;
     }
-    .dirh-table {
-      overflow-x: auto;
+    .dirh-thead, .dirh-td-idx { display: none; }
+    .dirh-drow {
+      grid-template-columns: auto minmax(0,1fr);
+      gap: .35rem .8rem;
+      padding: .9rem .4rem;
     }
-    .dirh-trow {
-      min-width: 36rem;
+    .dirh-td-basin, .dirh-td-phase {
+      grid-column: 2;
+      white-space: normal;
+      justify-content: start;
     }
   }
 </style>

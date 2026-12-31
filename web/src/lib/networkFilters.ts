@@ -57,3 +57,34 @@ export function matchesFacility(filters: NetworkFilters, kind: string, stage: st
 export function requiresFacility(filters: NetworkFilters): boolean {
   return filters.view === "facilities" || Boolean(filters.kind || filters.stage);
 }
+
+// Only these explorer dimensions have equivalents in the watershed comparison.
+// A basin opens its row there, leaving the other watersheds available for comparison.
+export function setRegionContext(target: URLSearchParams, source: URLSearchParams) {
+  for (const key of ["kind", "stage", "basin"]) {
+    const value = source.get(key);
+    if (value) target.set(key, value);
+    else target.delete(key);
+  }
+}
+
+/** A quick selector can represent an advanced multi-selection as one extra option. */
+export function regionalSelection(raw: string | null, choices: Map<string, string>) {
+  if (raw === "none") return { value: raw, label: "None selected" };
+  const requested = new Set(raw?.split(","));
+  const keys = [...choices.keys()].filter((key) => requested.has(key));
+  if (!keys.length || keys.length === choices.size) return { value: "", label: "" };
+  return { value: keys.join(","), label: keys.map((key) => choices.get(key)).join(" + ") };
+}
+
+export function facilityLink(
+  current: URL,
+  axes: Map<string, FilterAxis>,
+  filters: NetworkFilters,
+  id: string,
+  anchor: string,
+) {
+  const url = filterUrl(current, axes, { ...filters, view: "facilities", location: id });
+  url.hash = anchor;
+  return url.href;
+}

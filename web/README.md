@@ -240,11 +240,9 @@ TOC rail, and the search index).
   `_redirects` never reaches a route a Function serves). The topbar **project switcher**
   (a no-JS `<details>` on the brand mark) hops between sites, rendering each site's real
   `status`/`selectable` from the registry and the *current* site from the route
-  (`siteForPath`). Four sites are selectable today — Lima, Urbana, Fort Wayne and
-  Troy-Piqua ([#1872](https://github.com/watermark-directory/the-watermark-directory/issues/1872));
-  the rest route to a coming-soon page (`/network/<slug>`). Only Lima is a *built* site at its
-  own root, though — a selectable peer renders under `/network/<slug>`, with its locked domains
-  gated by its manifest's readiness block, not by a hand-kept list. The panel is **one
+  (`siteForPath`). The registry’s `selectable` flag
+  determines whether the reader can open a local investigation or sees a preview. Each
+  published site's available sections follow its manifest's readiness block. The panel is **one
   implementation over one grouping** (basin) since
   [#1893](https://github.com/watermark-directory/the-watermark-directory/issues/1893) — two
   panels behind a `localStorage` flag, each rendering the registry twice for a State/Basin
@@ -305,15 +303,30 @@ TOC rail, and the search index).
   crumb *is* the "up" affordance, so a leaf that used to open with its own `← Parent` back-link
   no longer does.
 
-The four header tabs (the reconciled IA, design dictate 02 / [#307](https://github.com/watermark-directory/the-watermark-directory/issues/307)):
+### Watershed Atlas validation
 
-- **The BOSC site** (`/bosc/site/`) — documents, records, timeline, exhibits, people & places, legal
-- **Watershed** (`/bosc/watershed/`) — hydrology, watershed map, imagery, RSEI/toxics
-- **Wiki** (`/wiki/`) — the network-global nouns: entities, concepts, hypotheses (see the taxonomy above)
-- **Docs** (`/bosc/docs/`) — the long-form essays + methodology
+The network header links to Directory, Compare sites, Research and About. The
+[network journey tests](src/lib/networkJourney.test.ts) check the exported facility
+totals and identifiers used by the directory and explorer. Run `mise run //web:check`
+from the repository root to rebuild the bundles and check the production pages.
 
-Home is the logo lockup (`/bosc`); the guided walk (`/bosc/start`) and **Ask** (`/ask`) are
-topbar affordances, not tabs. The active tab is a white underline.
+For a browser smoke test, check a narrow phone and a desktop viewport. Use the current
+export for expected counts since the registry changes over time.
+
+1. Search for a facility from `/`. Switch between Places, Facilities and Watersheds at
+   `/network/`. Verify the query persists. Open a facility link in a fresh tab and
+   check its geography, selected facility and result count.
+2. Follow a Maumee facility type from `/research/investigations/`. The explorer count
+   should match the story. Add another type under More filters and sorting. Open
+   Compare records across watersheds. The Maumee row should be expanded, with the
+   same facility totals for those types. The overall totals cover all watersheds.
+3. At `/lens/regions/`, select places across watersheds and choose a topic. Follow
+   Compare selected places, reload and return through Compare this topic across
+   watersheds. Verify the place selections, topic and facility filters. Check that
+   the place and measure labels stay readable on a phone.
+4. Choose filters with no matches, reset them and use browser Back. Check that
+   controls, totals and links agree. The explorer keeps free text and local filters
+   on its own page. The comparison shares facility types and project stages.
 
 ## Search
 

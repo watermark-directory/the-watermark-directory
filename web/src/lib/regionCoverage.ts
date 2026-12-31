@@ -1,3 +1,4 @@
+import { matchesFacility } from "./networkFilters";
 import type { LensSiteState, LensMetric } from "@watermark/core/lensView";
 
 export function evidenceState(
@@ -24,11 +25,10 @@ export interface RegionPlace {
 export function regionalCoverage(places: RegionPlace[], topicCount: number, kind = "", stage = "") {
   let facilities = 0;
   const counts = Array<number>(topicCount).fill(0);
+  const filters = { kind, stage };
   const matches = places.filter((place) => {
     const matching =
-      place.facilities?.filter(
-        (group) => (!kind || group.kind === kind) && (!stage || group.stage === stage),
-      ) ?? [];
+      place.facilities?.filter((group) => matchesFacility(filters, group.kind, group.stage, "")) ?? [];
     if ((kind || stage) && !matching.length) return false;
     for (const group of matching) facilities += group.count;
     place.topics.forEach((state, i) => {

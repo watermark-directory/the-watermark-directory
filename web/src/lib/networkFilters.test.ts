@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import {
   filterUrl,
+  facilityLink,
+  regionalSelection,
+  setRegionContext,
   readFilters,
   matchesFacility,
   matchesSite,
@@ -80,5 +83,52 @@ describe("map and directory selection", () => {
     expect(matchesFacility({ ...filters, kind: "none" }, "data_center", "ended", "decommissioned")).toBe(
       false,
     );
+  });
+});
+
+describe("cross-page network journeys", () => {
+  it("keeps only the regional context and preserves the target topic and places", () => {
+    const target = new URLSearchParams("topic=disclosure&left=a&right=b&stage=ended");
+    setRegionContext(
+      target,
+      new URLSearchParams("kind=paper_mill,data_center&basin=maumee&q=mill&view=table&left=c"),
+    );
+    expect(Object.fromEntries(target)).toEqual({
+      topic: "disclosure",
+      left: "a",
+      right: "b",
+      kind: "paper_mill,data_center",
+      basin: "maumee",
+    });
+    setRegionContext(target, new URLSearchParams());
+    expect(target.toString()).toBe("topic=disclosure&left=a&right=b");
+  });
+  it("uses the rendered labels for advanced selections and discards unknown values", () => {
+    const options = new Map([
+      ["a", "A"],
+      ["b", "B"],
+      ["c", "C"],
+    ]);
+    expect(regionalSelection("b,other,a,a", options)).toEqual({ value: "a,b", label: "A + B" });
+    expect(regionalSelection("a,b,c", options).value).toBe("");
+    expect(regionalSelection("unknown", options).value).toBe("");
+    expect(regionalSelection("none", options).value).toBe("none");
+  });
+  it("opens the same filtered geography in a new tab even before the current history entry updates", () => {
+    const fullAxes = new Map(axes);
+    fullAxes.set("location", { values: ["a:one", "a:two"], initial: "", multiple: false });
+    const page = new URL(
+      "https://example.org/base/network/?q=previous&layout=table&location=a:one#network-results",
+    );
+    const href = facilityLink(page, fullAxes, { q: "A & B", kind: "paper_mill" }, "a:two", "map-location");
+    const link = new URL(href);
+    expect(link.pathname).toBe("/base/network/");
+    expect(link.hash).toBe("#map-location");
+    expect(readFilters(link.searchParams, fullAxes)).toEqual({
+      view: "facilities",
+      kind: "paper_mill",
+      q: "A & B",
+      location: "a:two",
+    });
   });
 });
