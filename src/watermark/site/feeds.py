@@ -47,7 +47,7 @@ from watermark.sites import (
     IndirectDischarge,
     ItLoadGrounding,
 )  # the facility vocab (#1628 / #1664 / #1771)
-from watermark.sites._model import PermitEquipment
+from watermark.sites._model import FacilityBoundary, PermitEquipment, ProjectPoint
 
 # --- bundle contract version ---------------------------------------------------
 # Bumped per the back-compat policy in data/site/bundle/README.md: PATCH for additive
@@ -988,7 +988,8 @@ from watermark.sites._model import PermitEquipment
 # 2.32.0: catalog[].last_checked records successful per-site connector runs (#2420).
 # 2.33.0: battery manufacturers, industrial wastewater identity and primary facility kind.
 # 2.34.0: treatment_works in facility.kind and the primary kind in the manifest.
-CONTRACT_VERSION = "2.34.0"
+# 2.34.1: optional cited project points and boundary selectors on each facility.
+CONTRACT_VERSION = "2.34.1"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1162,6 +1163,8 @@ class FacilityItem(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    project_points: tuple[ProjectPoint, ...] = ()
+    map_boundary: FacilityBoundary | None = None
     key: str  # the facility's stable slug (unique within a site)
     name: str  # display identity, e.g. "Project BOSC"
     is_primary: bool  # the first/modeled campus (drives the water/power/air math)

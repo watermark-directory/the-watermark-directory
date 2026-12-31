@@ -315,7 +315,11 @@ def campus_from_parcels(settings: Settings | None = None) -> GeoFeatureCollectio
     committed parcels file. Tolerant of the ``bosc:provenance`` foreign member (non-Feature entries).
     """
     settings = settings or get_settings()
-    path = settings.data_dir / active_profile(settings).parcels_relpath
+    return parcel_layer(settings.data_dir / active_profile(settings).parcels_relpath, "campus")
+
+
+def parcel_layer(path: Path, feed: str) -> GeoFeatureCollection | None:
+    """Read one parcel source without combining unrelated holdings at a site."""
     if not path.is_file():
         return None
     fc = json.loads(path.read_text(encoding="utf-8"))
@@ -328,12 +332,16 @@ def campus_from_parcels(settings: Settings | None = None) -> GeoFeatureCollectio
         # Map to the campus popup shape; pass source fields through (owner/situs/transfer_date, or
         # Lima's grantee/acreage). `grantee` is the owner of record; `label` is a human handle.
         props: dict[str, Any] = {
-            "layer": "campus",
+            "layer": feed,
             "label": src.get("situs_address") or src.get("label") or src.get("parcel_id"),
             "color": _LAYER_COLORS["campus"],
             "role": _geometry_role(geometry),
             "grantee": src.get("grantee") or src.get("owner"),
-            **{k: v for k, v in src.items() if k not in {"label", "grantee", "color", "role"}},
+            **{
+                k: v
+                for k, v in src.items()
+                if k not in {"layer", "label", "grantee", "color", "role"}
+            },
         }
         features.append(
             GeoFeature(geometry=geometry, properties=GeoProperties.model_validate(props))
@@ -341,8 +349,8 @@ def campus_from_parcels(settings: Settings | None = None) -> GeoFeatureCollectio
     if not features:
         return None
     return GeoFeatureCollection(
-        feed="campus",
-        meta={"crs": "WGS84 (EPSG:4326)", "layers": ["campus"]},
+        feed=feed,
+        meta={"crs": "WGS84 (EPSG:4326)", "layers": [feed]},
         features=features,
     )
 

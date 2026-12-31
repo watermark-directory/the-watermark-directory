@@ -1,0 +1,18 @@
+[
+  {
+    "transcription": "usace/west-union/filename-map.yaml",
+    "source": "Email Chain 11.pdf",
+    "sha256": "0d8315376cfac88a7687e0c58de178fbf30ed8ec20b9e044aa9b41d56b8cf5fd",
+    "instrument": "LRH-2025-00457-OHR",
+    "latitude": 38.646748,
+    "longitude": -83.659828
+  },
+  {
+    "transcription": "oepa/west-union/filename-map.yaml",
+    "source": "edoc-4147394.pdf",
+    "sha256": "c0e356f5c0276a7d4f4f7a04cc2ad5584a089ca17774dc566bf6b1ad553bc0c1",
+    "instrument": "4147394",
+    "latitude": 38.651394,
+    "longitude": -83.665142
+  }
+]

@@ -11,6 +11,11 @@ export const SYMBOLS = {
     color: "#85334a",
     path: "M-2-6H2V-2H6V2H2V6H-2V2H-6V-2H-2Z",
   },
+  treatment_works: {
+    label: "Wastewater treatment plant",
+    color: "#116580",
+    path: "M0-7Q-6 0-6 2A6 5 0 0 0 6 2Q6 0 0-7Z",
+  },
   paper_mill: { label: "Paper mill", color: "#00665e", path: "M-6 0L-3-5H3L6 0 3 5H-3Z" },
 } satisfies Record<FacilityKind, { label: string; color: string; path: string }>;
 
@@ -31,13 +36,13 @@ type Row = Pick<FacilityItem, "kind" | "name" | "status">;
 
 // Combine only rows that can share both a symbol and its lifecycle treatment.
 // Keep exact statuses for previews, even when two statuses share a filter.
-export function groupFacilities(rows: readonly Row[]) {
-  const groups = new Map<string, { kind: FacilityKind; stage: keyof typeof STAGES; rows: Row[] }>();
+export function groupFacilities<T extends Row>(rows: readonly T[]) {
+  const groups = new Map<string, { kind: FacilityKind; stage: keyof typeof STAGES; rows: T[] }>();
   for (const row of rows) {
     const kind = facilityKind(row);
     const stage = stageOf(row.status);
     const key = `${kind}:${stage}`;
-    const group = groups.get(key) ?? { kind, stage, rows: [] as Row[] };
+    const group = groups.get(key) ?? { kind, stage, rows: [] as T[] };
     group.rows.push(row);
     groups.set(key, group);
   }
