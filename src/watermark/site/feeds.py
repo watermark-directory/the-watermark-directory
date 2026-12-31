@@ -47,7 +47,7 @@ from watermark.sites import (
     IndirectDischarge,
     ItLoadGrounding,
 )  # the facility vocab (#1628 / #1664 / #1771)
-from watermark.sites._model import PermitEquipment
+from watermark.sites._model import FiledCampusCapacity, PermitEquipment
 
 # --- bundle contract version ---------------------------------------------------
 # Bumped per the back-compat policy in data/site/bundle/README.md: PATCH for additive
@@ -988,7 +988,8 @@ from watermark.sites._model import PermitEquipment
 # 2.32.0: catalog[].last_checked records successful per-site connector runs (#2420).
 # 2.33.0: battery manufacturers, industrial wastewater identity and primary facility kind.
 # 2.34.0: treatment_works in facility.kind and the primary kind in the manifest.
-CONTRACT_VERSION = "2.34.0"
+# 2.34.1: optional facility.design_capacity for a filed whole-campus design.
+CONTRACT_VERSION = "2.34.1"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1192,6 +1193,7 @@ class FacilityItem(BaseModel):
     end_use: DcEndUse | None = None  # None ⇒ end use is [open] (never asserted — Lima's question)
     end_use_citation: str | None = None
     facility_type: str | None = None  # the freetext site-plan type, retained alongside end_use
+    design_capacity: FiledCampusCapacity | None = None
     it_load_mw: float | None = None  # central IT load; None ⇒ load entirely [open]
     it_load_low_mw: float | None = None
     it_load_high_mw: float | None = None

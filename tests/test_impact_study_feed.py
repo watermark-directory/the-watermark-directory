@@ -36,7 +36,7 @@ from watermark.site.impact_study import (
 )
 from watermark.site.readiness import State
 
-_CV = "2.34.0"
+_CV = "2.34.1"
 
 _CHAPTER_IDS = [
     "method",
@@ -234,7 +234,17 @@ def test_power_withholds_the_screening_bracket_until_grounded() -> None:
     m = by["power"].model
     assert m.status == "partial"
     assert "withheld until an instrument grounds it" in m.status_reasons[0]
-    assert any("an instrument that grounds the IT load" in g.missing_record for g in m.gaps)
+    assert any("establishes the IT load" in g.missing_record for g in m.gaps)
+    # A filed campus total does not create even a screening estimate of IT demand.
+    unsized = {
+        **_facility(),
+        "it_load_mw": None,
+        "it_load_grounding": None,
+        "design_capacity": {"mw": 1300, "citation": "Application, block 19"},
+    }
+    filed = _build({**payloads, "facility": [unsized]}, counts, facility_domain="live")
+    assert "IT demand is undisclosed" in filed["power"].model.status_reasons[0]
+    assert filed["power"].model.gaps == m.gaps
     # A documented cooling design alone still leaves the load gap open.
     cooling_only = {
         **_facility(),

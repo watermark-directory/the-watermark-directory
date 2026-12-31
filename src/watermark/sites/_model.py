@@ -603,6 +603,17 @@ class PermitEquipment(BaseModel):
         return self
 
 
+class FiledCampusCapacity(BaseModel):
+    """Whole-campus electrical design in an operator's filing. Never an IT input."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    mw: float = Field(gt=0, allow_inf_nan=False)
+    applicant: str = Field(pattern=r"\S")
+    record_relpath: str = Field(pattern=r"^(?:[a-zA-Z0-9_-]+/)+[a-zA-Z0-9_.-]+\.yaml$")
+    citation: str = Field(min_length=1, pattern=r"\S")
+
+
 class SiteFacility(BaseModel):
     """A site's disclosed data-center facility power basis.
 
@@ -680,6 +691,9 @@ class SiteFacility(BaseModel):
     # ``footprint_relpath`` (the single-facility default), resolved via ``geometry_relpaths``.
     footprint_relpath: str | None = None
     parcels_relpath: str | None = None
+
+    # The filed total includes overhead and cannot serve as an input to IT x PUE.
+    design_capacity: FiledCampusCapacity | None = None
 
     # --- IT-load power basis --------------------------------------------------
     # The central IT load and its low/high range. It is an [inference] in EVERY mode, never
@@ -864,9 +878,12 @@ class SiteFacility(BaseModel):
                     f"carries its `{field_name}` block and no other kind carries one"
                 )
         if self.kind is FacilityKind.DATA_CENTER:
+            if self.design_capacity and not self.operator:
+                raise ValueError("a filed campus design requires a named operator")
             return self
         # The data-center dimensions, by the name a profile would set them under.
         dc_only: tuple[tuple[str, object], ...] = (
+            ("design_capacity", self.design_capacity),
             ("it_load_mw", self.it_load_mw),
             ("it_load_low_mw", self.it_load_low_mw),
             ("it_load_high_mw", self.it_load_high_mw),
@@ -1206,7 +1223,8 @@ class SiteFacility(BaseModel):
         """True when the facility carries instrument-grade documentary evidence — the #1630 signal
         that grades facility readiness ``live`` rather than ``seeded``.
 
-        Instrument-grounded = an IT load grounded in a primary instrument (a wired air permit or a
+        A named operator's filed campus design qualifies independently of IT load.
+        Other routes include an IT load grounded in a primary instrument (a wired air permit or a
         filed disclosure — ``it_load_grounding`` in {permit, disclosure}) **or** a cooling mechanism
         disclosed by a [verified] document/connector. A site-plan / FAQ / floor-area SCREENING
         ([inference]) or a [reference] announced ceiling is on the record but not instrument-
@@ -1225,6 +1243,8 @@ class SiteFacility(BaseModel):
         block = self.installation or self.industrial_record
         if block is not None:
             return block.record_source in ("document", "connector")
+        if self.design_capacity is not None:
+            return True
         return self.it_load_grounding in (
             ItLoadGrounding.PERMIT,
             ItLoadGrounding.DISCLOSURE,

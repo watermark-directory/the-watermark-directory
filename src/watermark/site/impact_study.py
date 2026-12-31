@@ -555,10 +555,7 @@ _LOAD_INSTRUMENT_GAP = StudyGap(
         "the campus's share of the serving utility's, balancing authority's, and state's "
         "annual load, from a grounded load figure."
     ),
-    missing_record=(
-        "an instrument that grounds the IT load — an air permit or an interconnection filing; "
-        "the load on the record is a screening bracket."
-    ),
+    missing_record="an air permit or interconnection filing that establishes the IT load.",
     producer="the state air-permit file or the RTO interconnection queue",
 )
 
@@ -1274,6 +1271,8 @@ def _probes(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> list[
             ]
         if _facility_load_available(ctx, facility):
             return []
+        if facility.get("it_load_mw") is None:
+            return ["IT demand is undisclosed, so the campus share of utility load remains open"]
         return [
             "the campus load is a screening bracket — the demand-pressure read is withheld "
             "until an instrument grounds it"
@@ -1432,6 +1431,17 @@ def _compose_project(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition
     if facility is None:
         return _EMPTY
     stats: list[StudyStat] = []
+    if capacity := facility.get("design_capacity"):
+        stats.append(
+            StudyStat(
+                label="Campus design capacity",
+                value=_js_num(capacity["mw"]),
+                unit="MW",
+                evidence="verified",
+                sub="Whole campus including overhead. IT demand and actual draw remain separate.",
+                source=capacity["citation"],
+            )
+        )
     it_load = facility.get("it_load_mw")
     low = facility.get("it_load_low_mw")
     high = facility.get("it_load_high_mw")
