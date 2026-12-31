@@ -631,7 +631,10 @@ Residential)** to **LI (Light Industrial)**, and each names its owner:
 - Same change, RR to LI. William Peelle and Mary Moyer act for the owners in all four.
 - The stated use is "development and light industrial uses". **No agenda names Ardent, TAC or a data
   center.** That link rests on press `[reported]`.
-- `[open]` What the Planning Commission decided on 2026-12-01. No minutes are published.
+- [reference] [Ohio Record's meeting summary](https://ohiorecord.org/wilmington/meetings/2026-12-01-planning-commission-meeting-december-1-2026-0c5c472d-ec32-4384-99b8-aeab37296f8e)
+  describes two favorable recommendations with a limitation on data centers. Its owner labels
+  differ from the agency agenda. [open] Exact limitation text and final council action.
+  Neither recommendation establishes data-center floor area, power or cooling.
 - ⚠️ Slips in the sources, matched here by owner, road and acreage: the December agenda prints one
   parcel number for both McGuinn Road tracts; the January agenda's header says 2026; the 2026-12-03
   draft minutes give the LT tract as 120.271 ac; the City's council agendas give the 1957 SR 730

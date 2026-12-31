@@ -206,7 +206,7 @@ _NO_STRESS = {
     "wpafb": "a federal enclave: cooling archetype `off`",
     "van-wert": "a sealed dry loop: makeup ~0",
     "findlay": "method undisclosed and no stated makeup: only the bracket envelope",
-    "west-union": "method disclosed, IT load still open: the basis cannot be derived",
+    "west-union": "filed campus capacity only, IT split is a screen",
     "wilmington": "method disclosed, load a screening bracket: the stress would be one too",
 }
 

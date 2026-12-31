@@ -102,7 +102,7 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
       });
       const expected = ["Cooling", "County employment", "County-benchmark utility"];
       if (["wilmington", "piketon"].includes(slug)) expected.push("Legislative instruments");
-      if (["piketon", "canton"].includes(slug)) expected.push("IT load");
+      if (slug !== "wilmington") expected.push("IT load");
       expect(labels.sort(), slug).toEqual(expected.sort());
       if (slug === "piketon") {
         expect(studyChapterModel("project", slug, key).stats[0]).toMatchObject({

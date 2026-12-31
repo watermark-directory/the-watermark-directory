@@ -73,6 +73,27 @@ candidates:
     is disclosed instead by the City/district industrial-pretreatment (IU) permit and sewer-use agreement,
     which is what the records ask actually seeks. See data/reference/oepa/cooling-reconciliation.yaml.
     Replace with a documented cooling design when an NPDES/water instrument lands.'
+- site: canton
+  facility: Midwest Digital Gateway
+  cooling_claim: hybrid_adiabatic
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so Midwest Digital Gateway can never hold blowdown coverage under it. This absence is permanent, not
+    pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose this
+    facility''s cooling discharge. That path is not the only one — a facility that blows down to a POTW
+    sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s industrial-pretreatment
+    / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
+    — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
+    C2 records request).'
+  citation: '[reference] Corscale describes outside air for most of the year (mdgcanton.com). Canton Repository,
+    September 24, 2026, reports evaporative cooling and a 400,000 gallon peak day. [inference] Seasonal
+    assistance fits both accounts. Actual equipment, annual use and duty cycle remain open. See canton/data-centers.md.'
 - site: coshocton
   facility: Aligned CMH-02 (Conesville)
   cooling_claim: closed_loop_dry
@@ -135,6 +156,28 @@ candidates:
   citation: '[reference] Cologix Johnstown project update, November 13, 2026, describes recirculation
     with dry coolers. Cologix lists site capacities of 50 MW at COL7 and 21 MW at COL8 without identifying
     the IT share. See cologix.com/data-centers/columbus/.'
+- site: new-albany
+  facility: QTS New Albany I
+  cooling_claim: closed_loop_dry
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so QTS New Albany I can never hold blowdown coverage under it. This absence is permanent, not pending:
+    on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose this facility''s
+    cooling discharge. That path is not the only one — a facility that blows down to a POTW sanitary sewer
+    holds no NPDES permit at all, and its flow is disclosed instead by the City''s industrial-pretreatment
+    / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
+    — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
+    C2 records request).'
+  citation: '[reference] QTS reports non-evaporative closed loops for every new greenfield building since
+    2019 (Do Data Centers Use a Lot of Water?, 2026). [inference] Apply this standard to the two new NAL1
+    buildings listed by New Albany at 1235 and 1225 Beech Road. Site equipment, exceptions and fill remain
+    open. See data/extracted/new-albany/data-centers.md.'
 - site: piketon
   facility: PORTS-Pike Technology Campus
   cooling_claim: closed_loop_dry

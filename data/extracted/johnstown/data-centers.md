@@ -160,3 +160,12 @@ and downstream 901 monitoring. Keep OH0120936 water-plant discharges separate.
 
 [verified] See the [New Albany register](../new-albany/data-centers.md#clover-valley-road)
 for two different Clover Valley addresses in the same school district.
+
+## Combined capacity screen, December 31, 2026
+
+[reference] The separate [COL7](https://cologix.com/data-centers/columbus/col7/)
+and [COL8](https://cologix.com/data-centers/columbus/col8/) specifications list 50 and
+21 MW respectively. [inference] If additive, these allow a 71 MW ceiling. If both are
+gross, dividing by the dry cooling PUE upper bound of 1.50 yields 47.3 MW IT at full
+capacity. The reference screen carries the ceiling as its high case. [open] Shared
+capacity, overhead and occupancy. COL8 omits the size of its configurable shell.

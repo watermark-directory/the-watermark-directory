@@ -28,7 +28,7 @@ def test_stations_match_their_own_discharge_records() -> None:
     campus, *stations = profile.facilities
     assert profile.campus is campus
     assert campus.key == "buck-canyon"
-    assert not profile.has_facility_power_basis
+    assert profile.has_facility_power_basis
     extracted = Path(__file__).resolve().parents[1] / "data/extracted"
     for facility, permit in zip(stations, ("OH0004316", "OH0060046"), strict=True):
         assert facility.kind is FacilityKind.STEAM_ELECTRIC_STATION

@@ -2570,11 +2570,7 @@ def reconcile_cohort(*, settings: Settings | None = None) -> list[Reconciliation
         # here is derived from the load (predicted makeup/evaporation/blowdown), so there is
         # nothing to measure a claim against. It is dropped from the RECONCILIATION, not from A2's
         # coverage cohort — the two ask different questions, and its OHD000001 row stands on the
-        # disclosed archetype alone. West Union / Buck Canyon (#1983) is the first such facility:
-        # Amazon discloses the cooling MECHANISM (hybrid/adiabatic, 97% air) but no load, and the
-        # only MW on the record is AES Ohio's PJM filing for an unnamed customer. Reconciling it
-        # would mean inventing the load — exactly what `_predicted_basis` refuses below, and the
-        # reason that refusal stays a hard error rather than becoming a soft fallback.
+        # disclosed archetype alone.
         if fac.cooling_model is not CoolingModelType.OFF and fac.it_load_mw is None:
             log.info(
                 "cooling_reconcile.candidate_skipped_open_load",

@@ -53,3 +53,13 @@ obvious candidate supply; that it will be reused is an `[inference]` with no sou
   — developer FAQ `[reference]`.
 - `data/extracted/oepa/coshocton/0PD00004.npdes.yaml` — City of Coshocton WWTP permit
   `[verified]`.
+
+## Reported buildout, December 31, 2026
+
+[reference] Port Authority director Tiffany Swigert identified a final capacity of
+340 MW in the [Athens County Independent](https://athensindependent.com/data-centers-across-appalachian-ohio/).
+[Ask the Grid](https://askthegrid.com/assets/facilities/aligned-cmh-02-conesville-data-center-campus)
+also lists 384 MW from an analyst report without a defined basis. Use the attributed
+local figure once. [inference] Treating 340 MW as total power at PUE 1.50 implies
+226.7 MW IT. Treating it as IT sets the high case at 340 MW. [open] Electrical basis,
+phase boundaries, actual loading and the reason the figures differ.

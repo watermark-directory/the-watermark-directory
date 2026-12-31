@@ -1,0 +1,47 @@
+meta:
+  subject: NOAA Atlas-14 design-storm depths — Maumee Bay (Oregon)
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)
+  point:
+    latitude: 41.6530317
+    longitude: -83.4319744
+  units: inches (point precipitation depth)
+ddf:
+  latitude: 41.6530317
+  longitude: -83.4319744
+  durations:
+  - 60-min
+  - 6-hr
+  - 12-hr
+  - 24-hr
+  return_periods:
+  - 2
+  - 10
+  - 25
+  - 50
+  - 100
+  depths_in:
+    60-min:
+      '2': 1.23
+      '10': 1.8
+      '25': 2.14
+      '50': 2.4
+      '100': 2.68
+    6-hr:
+      '2': 1.67
+      '10': 2.49
+      '25': 3.03
+      '50': 3.49
+      '100': 3.98
+    12-hr:
+      '2': 1.95
+      '10': 2.88
+      '25': 3.5
+      '50': 4.02
+      '100': 4.6
+    24-hr:
+      '2': 2.39
+      '10': 3.5
+      '25': 4.22
+      '50': 4.81
+      '100': 5.44
+  source: NOAA Atlas-14 PDS, English depths (HDSC point query)

@@ -1979,7 +1979,7 @@ def test_public_campus_disclosures_stay_separate_from_treatment_works() -> None:
         ("piketon", "closed_loop_dry"),
         ("johnstown", "closed_loop_dry"),
         ("coshocton", "closed_loop_dry"),
-        ("canton", "unknown"),
+        ("canton", "hybrid_adiabatic"),
         ("hamilton-middletown", "hybrid_adiabatic"),
     ):
         rows = build_facility_feed(Settings(site=slug))
@@ -1994,8 +1994,11 @@ def test_public_campus_disclosures_stay_separate_from_treatment_works() -> None:
         elif slug == "canton":
             assert campus.it_load_grounding == "screening"
             assert campus.it_load_mw == 161.8
+        elif slug == "hamilton-middletown":
+            assert campus.it_load_mw == 143 and campus.it_load_grounding == "screening"
         else:
-            assert campus.it_load_mw is None
+            assert campus.it_load_grounding == "reference"
+            assert campus.it_load_mw == {"coshocton": 340, "johnstown": 71}[slug]
 
     aligned = SITES["sandusky"].facilities[0]
     assert aligned.cooling_model == "closed_loop_dry"

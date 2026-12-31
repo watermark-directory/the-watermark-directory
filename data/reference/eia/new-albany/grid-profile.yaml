@@ -84,11 +84,11 @@ ba_profile:
     high: null
 load_share:
   campus_load_mw:
-    value: 291.7
+    value: 297.3
     unit: MW
     source: derived
     citation: 'PowerBasis.facility_draw central (#87): 224.4 MW IT (central) x PUE
-      1.3 — total facility draw; band = 183.6-244.8 MW IT x PUE 1.1-1.5 (efficient
+      1.325 — total facility draw; band = 183.6-244.8 MW IT x PUE 1.15-1.5 (efficient
       .. cooling-dominated)'
     confidence: medium
     asof: null
@@ -105,10 +105,10 @@ load_share:
     low: null
     high: null
   annual_consumption_gwh:
-    value: 2299.8
+    value: 2343.9
     unit: GWh/yr
     source: derived
-    citation: 291.7 MW x 8760 h x 0.9 load factor
+    citation: 297.3 MW x 8760 h x 0.9 load factor
     confidence: medium
     asof: null
     low: null
@@ -142,29 +142,29 @@ load_share:
     low: null
     high: null
   share_of_utility_pct:
-    value: 4.73
+    value: 4.82
     unit: percent
     source: derived
-    citation: campus 2300 GWh / AEP Ohio (Ohio Power Company) 48,653 GWh (EIA-861
+    citation: campus 2344 GWh / AEP Ohio (Ohio Power Company) 48,653 GWh (EIA-861
       2024 per-utility)
     confidence: medium
     asof: null
     low: null
     high: null
   share_of_ba_pct:
-    value: 0.282
+    value: 0.288
     unit: percent
     source: derived
-    citation: campus 2300 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)
+    citation: campus 2344 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)
     confidence: medium
     asof: null
     low: null
     high: null
   share_of_state_pct:
-    value: 1.42
+    value: 1.45
     unit: percent
     source: derived
-    citation: campus 2300 GWh / Ohio 161934 GWh (EIA 2025 retail)
+    citation: campus 2344 GWh / Ohio 161934 GWh (EIA 2025 retail)
     confidence: medium
     asof: null
     low: null

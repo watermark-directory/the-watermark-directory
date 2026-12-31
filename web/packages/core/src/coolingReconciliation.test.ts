@@ -78,8 +78,9 @@ describe("cooling-reconciliation — the site's own claim-vs-record account", ()
     // water and discharges to a sewer. Everything a renderer needs to say so must be present.
     const feed = buildCoolingReconciliation("new-albany");
     expect(feed).not.toBeNull();
-    expect(feed?.candidates).toHaveLength(1);
-    const row = feed!.candidates[0];
+    expect(feed?.candidates).toHaveLength(2);
+    expect(feed?.candidates.find((r) => r.facility === "QTS New Albany I")?.outcome).toBe("gap");
+    const row = feed!.candidates.find((r) => r.facility.startsWith("Intel"))!;
     expect(row.is_control).toBe(false);
     expect(row.outcome).toBe("route_blind");
     expect(row.claimed_archetype).toBe("evaporative_tower"); // the claim is WET, and openly so

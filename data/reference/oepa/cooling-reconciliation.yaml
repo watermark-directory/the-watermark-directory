@@ -11,7 +11,7 @@ meta:
     discrepancy: 0
     corroborated: 1
     reservation_conflict: 2
-    gap: 5
+    gap: 11
     route_blind: 3
   discipline: 'The harness RECOMMENDS; it never mutates cooling_model — re-archetyping is a reviewed B1-B6
     edit with the instrument cited. A back-solved cycles-of-concentration is an [inference] bracket, never
@@ -268,13 +268,11 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for Bowling Green Data Center (Project Accordion) (SiteFacility.air_permit_relpath
-        is None)
+      citation: No linked air permit extraction for Bowling Green Data Center (Project Accordion)
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for Bowling Green Data Center (Project Accordion): whether its cooling
-        towers are permitted PM (drift) sources cannot be checked against the closed_loop_dry claim —
-        a records-request item (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for Bowling Green Data Center
+        (Project Accordion). The closed_loop_dry claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -303,6 +301,494 @@ candidates:
     the operator. The reserved figure is an upper-bound ceiling, NOT a headline consumptive. Neither corroborator
     is on record for Bowling Green Data Center (Project Accordion) (air permit + Tier II) — both are C2
     records-request items, not read as confirming the claim.'
+- site: canton
+  facility: Midwest Digital Gateway
+  is_control: false
+  claimed_archetype: hybrid_adiabatic
+  claim_source: reference
+  claim_citation: '[reference] Corscale describes outside air for most of the year (mdgcanton.com). Canton
+    Repository, September 24, 2026, reports evaporative cooling and a 400,000 gallon peak day. [inference]
+    Seasonal assistance fits both accounts. Actual equipment, annual use and duty cycle remain open. See
+    canton/data-centers.md.'
+  account:
+    archetype: hybrid_adiabatic
+    it_load:
+      value: 161.8
+      unit: MW
+      source: derived
+      citation: '[inference] Affinius Capital four-building area, affiniuscapital.com/projects/mdg/. floor-area
+        screening (watermark.facility.screening): 995,788 sq ft x a whole-building IT power-density band
+        of 75-250 W/sq ft (stated screening assumption) -> 74.7 MW low .. 248.9 MW high, MW-midpoint central.
+        No IT figure is disclosed.'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 0.96
+      unit: MGD
+      source: derived
+      citation: 'annual average: warm-season makeup x 5/12 assist months (MAY-SEP); assist window = ET0
+        > precip months from the committed NASA POWER normals + FAO-56 ET0 (see hydrology climatology
+        artifact)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 0.768
+      unit: MGD
+      source: derived
+      citation: central consumptive = 0.96 MGD intake x 0.8 consumptive fraction ((CoC-1)/CoC at CoC=5,
+        during assist months only)
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.192
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 0.96 - evaporation 0.768 MGD for the hybrid_adiabatic archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: canton
+    facility: Midwest Digital Gateway
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving canton; Ohio EPA / regional air agency (DAPC);
+      SERC / LEPC
+    rationale: hybrid_adiabatic claim (source=reference) with no facility-own discharge permit and no
+      documented makeup — resolve whether blowdown goes to sewer under a City agreement not visible in
+      ECHO/NPDES, or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: No linked air permit extraction for Midwest Digital Gateway
+      tag: '[open]'
+      confidence: low
+      finding: The cooling check has no linked air permit equipment inventory for Midwest Digital Gateway.
+        The hybrid_adiabatic claim remains untested against permitted drift sources.
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for Midwest Digital Gateway:
+        heavy biocide / scale-inhibitor treatment scales with evaporative cycling and would corroborate
+        over-cycling against the hybrid_adiabatic claim — a records-request item (LEPC/SERC filing), not
+        yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for Midwest Digital Gateway (air permit + Tier II) — both
+      are C2 records-request items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for Midwest Digital Gateway: the hybrid_adiabatic claim (source=reference)
+    cannot yet be tested against records — an [open] gap, not ''confirmed dry'' (→ C2 records request
+    #1688). Predicted makeup 0.96 MGD. Neither corroborator is on record for Midwest Digital Gateway (air
+    permit + Tier II) — both are C2 records-request items, not read as confirming the claim.'
+- site: coshocton
+  facility: Aligned CMH-02 (Conesville)
+  is_control: false
+  claimed_archetype: closed_loop_dry
+  claim_source: reference
+  claim_citation: '[reference] Aligned, Coshocton County community FAQ, June 2026, p. 2. Air-cooled heat
+    rejection and a sealed loop with deionized water. Initial fill and maintenance volumes remain open.
+    See data/extracted/coshocton/data-centers.md.'
+  account:
+    archetype: closed_loop_dry
+    it_load:
+      value: 340.0
+      unit: MW
+      source: derived
+      citation: '[inference] Coshocton County Port Authority director Tiffany Swigert gives 340 MW at
+        full buildout in Appalachian Ohio a target for data centers (Athens County Independent). The basis
+        is unspecified. Use as a ceiling including the possibility it already represents IT. See coshocton/data-centers.md.
+        announced-ceiling screening (watermark.facility.screening): the announced ''up to 340 MW'' ceiling
+        carried central/high (conservative-high, #1402); its low divides out the cooling-dominated PUE
+        ceiling 1.5 -> 226.7 MW implied IT .. 340 MW ceiling'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'sealed closed loop, dry/air heat rejection: ~0 consumptive at screening grade (initial
+        fill + minor leakage makeup only)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'central consumptive = 0 MGD intake x 0 consumptive fraction (sealed closed loop, dry/air
+        heat rejection: ~0 consumptive at screening grade (initial fill + minor leakage makeup only))'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 0 - evaporation 0 MGD for the closed_loop_dry archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: coshocton
+    facility: Aligned CMH-02 (Conesville)
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving coshocton; Ohio EPA / regional air agency (DAPC);
+      SERC / LEPC
+    rationale: closed_loop_dry claim (source=reference) with no facility-own discharge permit and no documented
+      makeup — resolve whether blowdown goes to sewer under a City agreement not visible in ECHO/NPDES,
+      or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: No linked air permit extraction for Aligned CMH-02 (Conesville)
+      tag: '[open]'
+      confidence: low
+      finding: The cooling check has no linked air permit equipment inventory for Aligned CMH-02 (Conesville).
+        The closed_loop_dry claim remains untested against permitted drift sources.
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for Aligned CMH-02 (Conesville):
+        heavy biocide / scale-inhibitor treatment scales with evaporative cycling and would corroborate
+        over-cycling against the closed_loop_dry claim — a records-request item (LEPC/SERC filing), not
+        yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for Aligned CMH-02 (Conesville) (air permit + Tier II)
+      — both are C2 records-request items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for Aligned CMH-02 (Conesville): the closed_loop_dry claim
+    (source=reference) cannot yet be tested against records — an [open] gap, not ''confirmed dry'' (→
+    C2 records request #1688). Predicted makeup 0 MGD. Neither corroborator is on record for Aligned CMH-02
+    (Conesville) (air permit + Tier II) — both are C2 records-request items, not read as confirming the
+    claim.'
+- site: hamilton-middletown
+  facility: Project Mila (Trenton)
+  is_control: false
+  claimed_archetype: hybrid_adiabatic
+  claim_source: reference
+  claim_citation: '[reference] Prologis community forum, March 2, 2026, reported by WOSU March 25. Outside
+    air with direct evaporative cooling using water about 3% of the year. See data/extracted/hamilton-middletown/data-centers.md.
+    IT capacity remains open.'
+  account:
+    archetype: hybrid_adiabatic
+    it_load:
+      value: 143.0
+      unit: MW
+      source: derived
+      citation: '[inference] Prologis four-building proposal in Trenton public forum document 2403. Full
+        proposed scale only, subject to litigation. floor-area screening (watermark.facility.screening):
+        880,000 sq ft x a whole-building IT power-density band of 75-250 W/sq ft (stated screening assumption)
+        -> 66 MW low .. 220 MW high, MW-midpoint central'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 0.85
+      unit: MGD
+      source: derived
+      citation: 'annual average: warm-season makeup x 5/12 assist months (JUN-OCT); assist window = ET0
+        > precip months from the committed NASA POWER normals + FAO-56 ET0 (see hydrology climatology
+        artifact)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 0.68
+      unit: MGD
+      source: derived
+      citation: central consumptive = 0.85 MGD intake x 0.8 consumptive fraction ((CoC-1)/CoC at CoC=5,
+        during assist months only)
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.17
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 0.85 - evaporation 0.68 MGD for the hybrid_adiabatic archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: hamilton-middletown
+    facility: Project Mila (Trenton)
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving hamilton-middletown; Ohio EPA / regional air
+      agency (DAPC); SERC / LEPC
+    rationale: hybrid_adiabatic claim (source=reference) with no facility-own discharge permit and no
+      documented makeup — resolve whether blowdown goes to sewer under a City agreement not visible in
+      ECHO/NPDES, or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: No linked air permit extraction for Project Mila (Trenton)
+      tag: '[open]'
+      confidence: low
+      finding: The cooling check has no linked air permit equipment inventory for Project Mila (Trenton).
+        The hybrid_adiabatic claim remains untested against permitted drift sources.
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for Project Mila (Trenton):
+        heavy biocide / scale-inhibitor treatment scales with evaporative cycling and would corroborate
+        over-cycling against the hybrid_adiabatic claim — a records-request item (LEPC/SERC filing), not
+        yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for Project Mila (Trenton) (air permit + Tier II) — both
+      are C2 records-request items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for Project Mila (Trenton): the hybrid_adiabatic claim (source=reference)
+    cannot yet be tested against records — an [open] gap, not ''confirmed dry'' (→ C2 records request
+    #1688). Predicted makeup 0.85 MGD. Neither corroborator is on record for Project Mila (Trenton) (air
+    permit + Tier II) — both are C2 records-request items, not read as confirming the claim.'
+- site: johnstown
+  facility: Cologix Johnstown (COL7 and COL8)
+  is_control: false
+  claimed_archetype: closed_loop_dry
+  claim_source: reference
+  claim_citation: '[reference] Cologix Johnstown project update, November 13, 2026, describes recirculation
+    with dry coolers. Cologix lists site capacities of 50 MW at COL7 and 21 MW at COL8 without identifying
+    the IT share. See cologix.com/data-centers/columbus/.'
+  account:
+    archetype: closed_loop_dry
+    it_load:
+      value: 71.0
+      unit: MW
+      source: derived
+      citation: '[inference] Cologix lists 50 MW at COL7 and 21 MW at COL8 (cologix.com/data-centers/columbus/col7/
+        and /col8/). Assumes both site ratings are additive at buildout. The operator does not separate
+        overhead. The 105.21 MW draft backup fleet covers COL7 only. announced-ceiling screening (watermark.facility.screening):
+        the announced ''up to 71 MW'' ceiling carried central/high (conservative-high, #1402); its low
+        divides out the cooling-dominated PUE ceiling 1.5 -> 47.3 MW implied IT .. 71 MW ceiling'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'sealed closed loop, dry/air heat rejection: ~0 consumptive at screening grade (initial
+        fill + minor leakage makeup only)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'central consumptive = 0 MGD intake x 0 consumptive fraction (sealed closed loop, dry/air
+        heat rejection: ~0 consumptive at screening grade (initial fill + minor leakage makeup only))'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 0 - evaporation 0 MGD for the closed_loop_dry archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: johnstown
+    facility: Cologix Johnstown (COL7 and COL8)
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving johnstown; Ohio EPA / regional air agency (DAPC);
+      SERC / LEPC
+    rationale: closed_loop_dry claim (source=reference) with no facility-own discharge permit and no documented
+      makeup — resolve whether blowdown goes to sewer under a City agreement not visible in ECHO/NPDES,
+      or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: No linked air permit extraction for Cologix Johnstown (COL7 and COL8)
+      tag: '[open]'
+      confidence: low
+      finding: The cooling check has no linked air permit equipment inventory for Cologix Johnstown (COL7
+        and COL8). The closed_loop_dry claim remains untested against permitted drift sources.
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for Cologix Johnstown (COL7
+        and COL8): heavy biocide / scale-inhibitor treatment scales with evaporative cycling and would
+        corroborate over-cycling against the closed_loop_dry claim — a records-request item (LEPC/SERC
+        filing), not yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for Cologix Johnstown (COL7 and COL8) (air permit + Tier
+      II) — both are C2 records-request items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for Cologix Johnstown (COL7 and COL8): the closed_loop_dry
+    claim (source=reference) cannot yet be tested against records — an [open] gap, not ''confirmed dry''
+    (→ C2 records request #1688). Predicted makeup 0 MGD. Neither corroborator is on record for Cologix
+    Johnstown (COL7 and COL8) (air permit + Tier II) — both are C2 records-request items, not read as
+    confirming the claim.'
 - site: new-albany
   facility: Intel "Ohio One" (Jersey Township)
   is_control: false
@@ -478,6 +964,127 @@ candidates:
     evaporative architecture (125 permitted cooling towers); Tier II is silent. Corroborators are SECONDARY
     and do not change the outcome — an openly disclosed evaporative design still leaves the water account
     unreachable, which is precisely the point the control was supposed to test.'
+- site: new-albany
+  facility: QTS New Albany I
+  is_control: false
+  claimed_archetype: closed_loop_dry
+  claim_source: reference
+  claim_citation: '[reference] QTS reports non-evaporative closed loops for every new greenfield building
+    since 2019 (Do Data Centers Use a Lot of Water?, 2026). [inference] Apply this standard to the two
+    new NAL1 buildings listed by New Albany at 1235 and 1225 Beech Road. Site equipment, exceptions and
+    fill remain open. See data/extracted/new-albany/data-centers.md.'
+  account:
+    archetype: closed_loop_dry
+    it_load:
+      value: 224.4
+      unit: MW
+      source: derived
+      citation: '[verified] Ohio EPA P0134868 (eDoc 2696198), pp. 7-8, 25, P001-P102. Permitted alternatives
+        of 2.25 or 2.50 MWe per unit. [inference] Upper-rating scenario at 88%, range from 80% of the
+        smaller fleet to 96% of the larger. Installed mix and redundancy unknown. See new-albany/data-centers.md.'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'sealed closed loop, dry/air heat rejection: ~0 consumptive at screening grade (initial
+        fill + minor leakage makeup only)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: 'central consumptive = 0 MGD intake x 0 consumptive fraction (sealed closed loop, dry/air
+        heat rejection: ~0 consumptive at screening grade (initial fill + minor leakage makeup only))'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 0.0
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 0 - evaporation 0 MGD for the closed_loop_dry archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: new-albany
+    facility: QTS New Albany I
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving new-albany; Ohio EPA / regional air agency
+      (DAPC); SERC / LEPC
+    rationale: closed_loop_dry claim (source=reference) with no facility-own discharge permit and no documented
+      makeup — resolve whether blowdown goes to sewer under a City agreement not visible in ECHO/NPDES,
+      or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: '[verified] Ohio EPA P0134868 (eDoc 2696198), pp. 7-8, 25, P001-P102. Permitted alternatives
+        of 2.25 or 2.50 MWe per unit. [inference] Upper-rating scenario at 88%, range from 80% of the
+        smaller fleet to 96% of the larger. Installed mix and redundancy unknown. See new-albany/data-centers.md.'
+      tag: '[open]'
+      confidence: low
+      finding: The cooling check has no linked air permit equipment inventory for QTS New Albany I. The
+        closed_loop_dry claim remains untested against permitted drift sources.
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for QTS New Albany I: heavy
+        biocide / scale-inhibitor treatment scales with evaporative cycling and would corroborate over-cycling
+        against the closed_loop_dry claim — a records-request item (LEPC/SERC filing), not yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for QTS New Albany I (air permit + Tier II) — both are
+      C2 records-request items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for QTS New Albany I: the closed_loop_dry claim (source=reference)
+    cannot yet be tested against records — an [open] gap, not ''confirmed dry'' (→ C2 records request
+    #1688). Predicted makeup 0 MGD. Neither corroborator is on record for QTS New Albany I (air permit
+    + Tier II) — both are C2 records-request items, not read as confirming the claim.'
 - site: piketon
   facility: PORTS-Pike Technology Campus
   is_control: false
@@ -572,13 +1179,11 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for PORTS-Pike Technology Campus (SiteFacility.air_permit_relpath
-        is None)
+      citation: No linked air permit extraction for PORTS-Pike Technology Campus
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for PORTS-Pike Technology Campus: whether its cooling towers are
-        permitted PM (drift) sources cannot be checked against the closed_loop_dry claim — a records-request
-        item (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for PORTS-Pike Technology
+        Campus. The closed_loop_dry claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -700,13 +1305,18 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for Aligned NEO-01 (Perkins Township) (SiteFacility.air_permit_relpath
-        is None)
+      citation: 'Ohio EPA Air PTI P0137086 (Facility 0322022037), FINAL, issued 2024-12-27, committed
+        data/extracted/oepa/sandusky/P0137086.pti.yaml: 186 emergency ULSD generators — 182 hall units
+        x 3000 ekW (Groups 1-4, rating stated in the issued permit) + 4 house units at 14.14 mmBtu/hr;
+        facility-wide synthetic-minor caps NOx 215.0 / CO 207.9 tpy (rolling 12 mo, fuel-use formula).
+        Permitted build-out across four buildings (NEO01 = 42 units; NEO02-NEO04 = 140, per Ohio EPA''s
+        write-up in the draft); a PTI authorizes installation, not what is built. IT load is DERIVED [inference]
+        at the network''s N+1 ratios; a 2N fleet would roughly halve it, and the redundancy configuration
+        is not on the record.'
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for Aligned NEO-01 (Perkins Township): whether its cooling towers
-        are permitted PM (drift) sources cannot be checked against the closed_loop_dry claim — a records-request
-        item (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for Aligned NEO-01 (Perkins
+        Township). The closed_loop_dry claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -866,13 +1476,27 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for AWS Sidney Data Center Campus (SiteFacility.air_permit_relpath
-        is None)
+      citation: '[verified: draft] Ohio EPA DRAFT air Permit-to-Install P0141118 (eDocument 4330768, action
+        date 2026-11-09; facility ID 0375015024, application A0082227, ''CMH232 Campus''), committed data/extracted/oepa/sidney/4330768.epa.yaml.
+        A DRAFT: public hearing 2026-12-15, comment period closed 2026-12-18, and NO final permit had
+        issued when this was written — a final can differ from its draft, and at Lima the issued permit
+        redacted the per-engine rating its draft stated. The draft lists 190 emergency generators fired
+        on ULSD or HVO: 132 MTU units at 2.75 MW (P001-P112, P165-P184) and 52 Caterpillar units at 2.75
+        MW (P113-P164) — the 184 carried as genset_count — plus six smaller units not in that product
+        (P185 0.40 MW, P186 0.25 MW, P187-P190 1.60 MW each). It states no fleet total and NO operating
+        or IT load: 506 MW (184 x 2.75) and the 405-485 MW IT band (central 445) are [inference], the
+        latter by the network''s N+1 convention (IT ~0.88 x backup, Lima''s 275/313). That band sits above
+        the ~150-353 MW investment screen it replaced ($3B over a ~$8.5-20M per MW-IT [reference] cost
+        norm; watermark.facility.screening); the two are not reconciled. Also on the draft and unresolved:
+        the facility-wide NOx cap is stated twice, as 164.0 and as 165.0 tons per rolling 12 months; the
+        printed address is 2852 W Millcreek Rd, which matches no situs elsewhere in this record; and the
+        applicant''s legal person is not established by the extraction ([open]). The air program files
+        this campus as ''CMH232 Campus'' (no hyphen); the 401 program files it ''CMH-232''. Re-read against
+        the FINAL when it issues and regrade genset_rating_basis from what the final states. See data/extracted/sidney/regulatory-watch.yaml.'
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for AWS Sidney Data Center Campus: whether its cooling towers are
-        permitted PM (drift) sources cannot be checked against the hybrid_adiabatic claim — a records-request
-        item (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for AWS Sidney Data Center
+        Campus. The hybrid_adiabatic claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -1058,12 +1682,22 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for 5C Data Centers "CMH01" (SiteFacility.air_permit_relpath is None)
+      citation: 'Ohio EPA FINAL Air Permit-to-Install and Operate (FEPTIO) P0137676 (Facility 0812105048,
+        application A0078823), issued and effective 2025-07-09, expiring 2030-07-09, to CMH01 Holdings
+        LP, 601 Benjamin Dr; processed by RAPCA. Committed data/extracted/oepa/springfield/P0137676.ptio.yaml:
+        48 emergency ULSD generators B004-B051 at 2,000 kW each (the Response to Comments calls the engines
+        ''2.64 MW'' — unreconciled; the equipment table''s kW rating is carried) + 3 existing 2 MW Kohler
+        units under Permit-by-Rule; synthetic minor to avoid Title V and NOx RACT — NOx 99.1 tpy, 4,320
+        operating hours and 854,064 gal ULSD per rolling 12 months for B004-B051. IT load is DERIVED [inference]
+        at the network''s N+1 ratios over the 96 MW permitted fleet (the 6 MW of PBR Kohler units excluded;
+        with them, 102 MW and ~82-98 MW); a 2N fleet would roughly halve it, and the redundancy configuration
+        is not on the record. The City FAQ''s ''up to 150 MW max load'' (the prior HIGH) and a 50 MW first
+        tranche [reference] bracket this band; ~900 MW stays [open]. A PTIO authorizes installation, not
+        what is built, and lapses 2027-01-09 unless construction has begun or been contracted ([open]).'
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for 5C Data Centers "CMH01": whether its cooling towers are permitted
-        PM (drift) sources cannot be checked against the closed_loop_dry claim — a records-request item
-        (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for 5C Data Centers "CMH01".
+        The closed_loop_dry claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -1243,12 +1877,11 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for Project Klondike (SiteFacility.air_permit_relpath is None)
+      citation: No linked air permit extraction for Project Klondike
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for Project Klondike: whether its cooling towers are permitted PM
-        (drift) sources cannot be checked against the closed_loop_dry claim — a records-request item (facility
-        air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for Project Klondike. The
+        closed_loop_dry claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -1458,12 +2091,11 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for Urbana Technology Hub (SiteFacility.air_permit_relpath is None)
+      citation: No linked air permit extraction for Urbana Technology Hub
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for Urbana Technology Hub: whether its cooling towers are permitted
-        PM (drift) sources cannot be checked against the closed_loop_dry claim — a records-request item
-        (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for Urbana Technology Hub.
+        The closed_loop_dry claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -1656,12 +2288,11 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for Van Wert Mega Site (SiteFacility.air_permit_relpath is None)
+      citation: No linked air permit extraction for Van Wert Mega Site
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for Van Wert Mega Site: whether its cooling towers are permitted
-        PM (drift) sources cannot be checked against the closed_loop_dry claim — a records-request item
-        (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for Van Wert Mega Site.
+        The closed_loop_dry claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent
@@ -1686,6 +2317,134 @@ candidates:
     (a City-approved one-time withdrawal of undisclosed volume) — the specific open quantity (→ C2 records
     request #1688). Keep the pin [reference]. Neither corroborator is on record for Van Wert Mega Site
     (air permit + Tier II) — both are C2 records-request items, not read as confirming the claim.'
+- site: west-union
+  facility: Buck Canyon
+  is_control: false
+  claimed_archetype: hybrid_adiabatic
+  claim_source: reference
+  claim_citation: '[reference] hybrid/adiabatic — dry cooling with seasonal evaporative assist, disclosed
+    by Amazon in its Adams County brochure (amazon.adamscountyoh.gov, June 2026): ''we will rely on outside
+    natural air cooling for about 97% of the year and only use water-based cooling during the hottest
+    periods, which is less than 3% of annual operations'', reducing electricity demand 25-35% at summer
+    peak. Cooling water comes from the OHIO RIVER — ~19.7 million gallons per year (~54,000 GPD average)
+    — with domestic water capped at 40,000 GPD from the Adams County Regional Water District. ⚠️ This
+    is an operator disclosure, not a permit: no Ohio River intake authorization (USACE §10 / ODNR registration
+    / ORSANCO) has been located, and the receiving POTW for the campus''s sanitary discharge is [open].
+    ⚠️ The withdrawal is on the OHIO RIVER MAINSTEM and the site''s jurisdictional streams are Elk Run
+    and Carter Hollow — NOT Ohio Brush Creek, which this profile''s basin and gage 03237500 screen. A
+    dilution screen on that gage answers the wrong question for this facility (see the register).'
+  account:
+    archetype: hybrid_adiabatic
+    it_load:
+      value: 1007.8
+      unit: MW
+      source: derived
+      citation: '[inference] Buck Canyon, Ohio EPA 4289717, pp. 7 and 49, block 19. The signed application
+        states whole-campus power. IT power is not disclosed. At full buildout divide 1300 MW by assumed
+        PUE 1.13-1.45 (central 1.29, data/reference/compute/rack-density.yaml). Higher PUE leaves less
+        power for IT. This scenario assumes full use of the available capacity.'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_makeup:
+      value: 5.99
+      unit: MGD
+      source: derived
+      citation: 'annual average: warm-season makeup x 5/12 assist months (JUN-OCT); assist window = ET0
+        > precip months from the committed NASA POWER normals + FAO-56 ET0 (see hydrology climatology
+        artifact)'
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_consumptive:
+      value: 4.792000000000001
+      unit: MGD
+      source: derived
+      citation: central consumptive = 5.99 MGD intake x 0.8 consumptive fraction ((CoC-1)/CoC at CoC=5,
+        during assist months only)
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    predicted_blowdown:
+      value: 1.198
+      unit: MGD
+      source: derived
+      citation: predicted blowdown = makeup 5.99 - evaporation 4.792 MGD for the hybrid_adiabatic archetype
+      confidence: medium
+      asof: null
+      low: null
+      high: null
+    prediction_refused: null
+    documented_makeup: null
+    documented_blowdown: null
+    reserved_makeup: null
+    reserved_blowdown: null
+    disclosed_makeup: null
+    disclosed_ceiling: null
+    nonprocess_makeup: null
+    supplier_withdrawal: null
+    route: null
+    disclosed_cycles: null
+    backsolved_cycles: null
+    seasonality_warm_ratio: null
+  outcome: gap
+  recommended_archetype: null
+  recommended_source: null
+  kept_archetype: null
+  lead:
+    kind: records-request
+    site: west-union
+    facility: Buck Canyon
+    subject: cooling-water account — makeup + blowdown records
+    records_sought:
+    - industrial pretreatment / indirect-discharge (IU) permit
+    - sewer-use agreement + any cooling-tower blowdown authorization
+    - metered water-service use (makeup withdrawal)
+    - cooling-tower blowdown / low-volume-wastewater DMR
+    - facility air permit (PTI/PTIO) — cooling-tower emission-unit list + PM drift limits
+    - Tier II / EPCRA-312 chemical inventory — cooling-water treatment (biocide, scale / corrosion inhibitor)
+    holder: City / municipal water-sewer authority serving west-union; Ohio EPA / regional air agency
+      (DAPC); SERC / LEPC
+    rationale: hybrid_adiabatic claim (source=reference) with no facility-own discharge permit and no
+      documented makeup — resolve whether blowdown goes to sewer under a City agreement not visible in
+      ECHO/NPDES, or the loop is genuinely dry.
+    epic_ref: '#1688 (C2)'
+    tag: '[open]'
+  corroborators:
+    air_permit:
+      state: not_on_record
+      stance: silent
+      tower_count: null
+      pm10_tpy: null
+      pm25_tpy: null
+      citation: No linked air permit extraction for Buck Canyon
+      tag: '[open]'
+      confidence: low
+      finding: The cooling check has no linked air permit equipment inventory for Buck Canyon. The hybrid_adiabatic
+        claim remains untested against permitted drift sources.
+    tier2_chemistry:
+      state: not_on_record
+      stance: silent
+      chemicals: []
+      citation: Tier II / EPCRA-312 cooling-water treatment inventory not on record (SERC/LEPC-held, not
+        published to ECHO)
+      tag: '[open]'
+      confidence: low
+      finding: 'No Tier II / EPCRA-312 cooling-chemistry inventory on file for Buck Canyon: heavy biocide
+        / scale-inhibitor treatment scales with evaporative cycling and would corroborate over-cycling
+        against the hybrid_adiabatic claim — a records-request item (LEPC/SERC filing), not yet obtainable.'
+    net_stance: silent
+    summary: Neither corroborator is on record for Buck Canyon (air permit + Tier II) — both are C2 records-request
+      items, not read as confirming the claim.
+  tag: '[open]'
+  confidence: low
+  finding: 'No documented makeup or blowdown for Buck Canyon: the hybrid_adiabatic claim (source=reference)
+    cannot yet be tested against records — an [open] gap, not ''confirmed dry'' (→ C2 records request
+    #1688). Predicted makeup 5.99 MGD. Neither corroborator is on record for Buck Canyon (air permit +
+    Tier II) — both are C2 records-request items, not read as confirming the claim.'
 - site: wilmington
   facility: Cosler Farm campus
   is_control: false
@@ -1814,12 +2573,11 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: no air permit wired for Cosler Farm campus (SiteFacility.air_permit_relpath is None)
+      citation: No linked air permit extraction for Cosler Farm campus
       tag: '[open]'
       confidence: low
-      finding: 'No air permit on file for Cosler Farm campus: whether its cooling towers are permitted
-        PM (drift) sources cannot be checked against the hybrid_adiabatic claim — a records-request item
-        (facility air PTI/PTIO), never read as ''no cooling tower''.'
+      finding: The cooling check has no linked air permit equipment inventory for Cosler Farm campus.
+        The hybrid_adiabatic claim remains untested against permitted drift sources.
     tier2_chemistry:
       state: not_on_record
       stance: silent

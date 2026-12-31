@@ -69,7 +69,10 @@ def test_the_intel_control_never_ships_even_on_its_own_site() -> None:
     feed = load_cooling_reconciliation(_settings("new-albany"))
     assert feed is not None
     assert all(not r.is_control for r in feed.candidates)
-    assert [r.outcome.value for r in feed.candidates] == ["route_blind"]
+    assert {r.facility: r.outcome.value for r in feed.candidates} == {
+        'Intel "Ohio One" (Jersey Township)': "route_blind",
+        "QTS New Albany I": "gap",
+    }
     control_rows = [r for r in _artifact()["candidates"] if r["is_control"]]
     assert len(control_rows) == 1  # the exclusion is exercised, not vacuous
     assert control_rows[0]["site"] == "new-albany"
