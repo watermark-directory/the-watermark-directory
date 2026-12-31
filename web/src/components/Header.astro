@@ -210,7 +210,9 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
         id="bosc-search"
         placeholder="Search…"
         autocomplete="off"
-        aria-label="Search the corpus"
+        aria-label="Search the record"
+        aria-controls="bosc-search-results"
+        aria-keyshortcuts="Meta+k Control+k"
         spellcheck="false"
         data-index={searchIndexUrl}
         data-base={base}
@@ -219,7 +221,7 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
         data-site-label={here?.place ?? ""}
       />
       <kbd class="search-kbd" aria-hidden="true">⌘K</kbd>
-      <div id="bosc-search-results" class="search-results" hidden></div>
+      <div id="bosc-search-results" class="search-results" role="region" aria-label="Search suggestions" hidden></div>
     </div>
     <label for="bosc-nav-toggle" class="nav-burger" aria-label="Toggle navigation"><Icon name="menu" size={22} /></label>
   </div>

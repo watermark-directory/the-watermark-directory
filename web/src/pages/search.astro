@@ -22,36 +22,52 @@ const shards = searchShardRefs().map((s) => ({ ...s, url: withBase(s.path) }));
 <Base
   title="Search the record"
   section="search"
-  description="Search every record, document, entity, and essay in the corpus — grouped by section, with provenance on each result."
+  description="Search titles and record details across the network or choose a site. Filter results by section."
 >
-  <article class="prose search-page">
-    <div class="submit-eyebrow">Search</div>
-    <h1>Search the record</h1>
-    <p class="section-lead">
-      One box over the whole corpus — every source document, the records drawn from them, the
-      entities, the concepts, the timeline, and the essays. Results group by section and show each
-      row's kind and evidence before you click. The same index powers the topbar search.
-    </p>
+  <article class="search-page">
+    <header>
+      <div class="search-label">Watermark · Search</div>
+      <h1>Search the record</h1>
+      <p>Find documents, people, places and essays by title or record details.</p>
+    </header>
 
     <form id="search-page-form" class="search-page-form" method="get" action={withBase("/search")} role="search">
-      <input
-        id="search-page-input"
-        class="search-page-input"
-        type="search"
-        name="q"
-        placeholder="Search the record…"
-        autocomplete="off"
-        spellcheck="false"
-        aria-label="Search the corpus"
-        data-index={indexUrl}
-        data-base={base}
-        data-shards={JSON.stringify(shards)}
-      />
-      <button type="submit" class="btn">Search</button>
+      <label class="search-query">
+        <span class="search-label">Keywords</span>
+        <input id="search-page-input" type="search" name="q" placeholder="Name, topic or record ID"
+          autocomplete="off" spellcheck="false" data-index={indexUrl} data-base={base}
+          data-shards={JSON.stringify(shards)} />
+      </label>
+      <label class="search-location">
+        <span class="search-label">Search area</span>
+        <select id="search-page-scope" name="site">
+          <option value="">All indexed sites ({shards.length})</option>
+          {shards.toSorted((a,b) => a.label.localeCompare(b.label)).map(site =>
+            <option value={site.slug}>{site.label}</option>
+          )}
+        </select>
+      </label>
+      <button type="submit">Search →</button>
+      <small>Every search includes shared network pages, the Wiki and essays.</small>
     </form>
-
-    <div id="search-page-scope" class="search-page-scope"></div>
-
+    <div class="search-tools">
+      <p id="search-page-status" role="status"></p>
+      <label id="search-filter" hidden>Section <select id="search-section"></select></label>
+    </div>
+    <div id="search-start">
+      <div class="search-examples">
+        <span class="search-label">Try a search</span>
+        {["Water withdrawal", "Transmission", "Wetlands", "Tax exemption"].map(term =>
+          <a href={withBase("/search") + "?q=" + encodeURIComponent(term)} data-query={term}>{term}</a>
+        )}
+      </div>
+      <h2>Browse the network</h2>
+      <div class="search-browse">
+        <a href={withBase("/network/")}><strong>Site directory →</strong>Explore the places in the investigation.</a>
+        <a href={withBase("/wiki/")}><strong>Wiki →</strong>Trace organizations, people and relationships.</a>
+        <a href={withBase("/docs/")}><strong>Essays →</strong>Read the research behind the records.</a>
+      </div>
+    </div>
     <noscript>
       <div class="callout callout-warning">
         <p class="callout-title">JavaScript is required to search</p>

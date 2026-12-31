@@ -9,7 +9,7 @@ afterEach(() => {
 async function openSearch(search: string) {
   const shards = ["east", "west"].map((slug) => ({ slug, label: slug, url: `/${slug}` }));
   const input = { value: "", dataset: { shards: JSON.stringify(shards) }, addEventListener: vi.fn() };
-  const results = { innerHTML: "" };
+  const results = { innerHTML: "", addEventListener: vi.fn() };
   const elements = new Map<string, unknown>([
     ["search-page-input", input],
     ["search-page-results", results],
@@ -20,7 +20,7 @@ async function openSearch(search: string) {
   vi.stubGlobal("window", { location, history: { replaceState } });
   const fetch = vi.fn(async (url: string) => {
     const doc = { title: "Water & soil", text: "", section: "Records", kind: "Record", url };
-    return Response.json(url === "/search-index.json" ? [] : [doc]);
+    return Response.json(url === "/search-index.json" ? [{ ...doc, section: "Wiki", url: "/wiki/" }] : [doc]);
   });
   vi.stubGlobal("fetch", fetch);
   await import("./search-page");
@@ -46,4 +46,14 @@ it.each([
 it.each(["", "?q=", "?q=x"])("does not fetch indexes for a missing or short query (%s)", async (search) => {
   const { fetch } = await openSearch(search);
   expect(fetch).not.toHaveBeenCalled();
+});
+
+it("restores a shared section filter and drops it for a new query", async () => {
+  const { input, results, replaceState } = await openSearch("?q=Water&section=Wiki");
+  await vi.waitFor(() => expect(results.innerHTML).toContain('href="/wiki/"'));
+  expect(results.innerHTML).not.toContain('href="/east"');
+  input.value = "soil";
+  input.addEventListener.mock.calls[0][1]();
+  await vi.waitFor(() => expect(results.innerHTML).toContain('href="/east"'));
+  expect(replaceState.mock.lastCall?.[2].searchParams.has("section")).toBe(false);
 });
