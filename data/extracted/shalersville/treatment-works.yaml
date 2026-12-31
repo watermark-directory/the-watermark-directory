@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PH00037.pdf
+  page: 1
+  sha256: 684ccc24f1dcba35f8f1bfc284f4f7b319ed006af318d126bb463cd2acbf704e
+permit:
+  facility_name: Red Fox WWTP
+  permittee: Portage County Board of Commissioners, Water Resources Department
+  facility_address: 9263 Price Road
+  permit_no: 3PH00037*LD
+  application_no: OH0038601
+  effective_date: January 1, 2023
+  expiration_date: December 31, 2027
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

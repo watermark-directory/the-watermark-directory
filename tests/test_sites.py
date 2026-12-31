@@ -719,8 +719,11 @@ def test_ottawa_hsg_is_ssurgo_verified_dual_over_a_mostly_urban_campus() -> None
     # The committed geometry + footprint the SSURGO run and the places domain both read.
     assert s.parcels_relpath == "reference/ottawa/parcel-assemblage.geojson"
     assert s.footprint_relpath == "extracted/ottawa/bosc-site-footprint.yaml"
-    # Ottawa's anchor place is a FORMER WORKS, not a campus siting — no facility is disclosed.
-    assert s.facilities == () and s.facility is None and s.campus is None
+    # The municipal works have a separate map from the Pratt Street brownfield.
+    assert s.campus is None
+    assert s.facility is not None and s.facility.works is not None
+    assert s.facility.works.npdes_permits == ("OH0026921",)
+    assert s.facility.parcels_relpath == "reference/ottawa/treatment-parcels.geojson"
 
 
 def test_ottawa_zoning_is_a_searched_negative_not_a_pending_discovery() -> None:
@@ -1300,6 +1303,7 @@ def _fac(name: str, **kw: object) -> SiteFacility:
     return SiteFacility(name=name, **kw)
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_facility_property_returns_the_primary_campus() -> None:
     """`facility` is the first of `facilities` (the modeled campus) — every legacy `.facility`
     reader keeps working through it; a facility-less site resolves to None."""
@@ -1307,7 +1311,7 @@ def test_facility_property_returns_the_primary_campus() -> None:
     assert len(wilmington.facilities) >= 2, "Wilmington is the migrated multi-campus site"
     assert wilmington.facility is wilmington.facilities[0]
     assert wilmington.facility is not None and wilmington.facility.name == "Cosler Farm campus"
-    assert SITES["lordstown"].facilities == () and SITES["lordstown"].facility is None
+    assert SITES["piketon"].facilities == () and SITES["piketon"].facility is None
 
 
 def test_facility_key_is_minted_from_name_and_unique_within_a_site() -> None:
@@ -1554,6 +1558,7 @@ def test_facility_geometry_inherits_the_site_default() -> None:
     assert parcels == lima.parcels_relpath and footprint == lima.footprint_relpath
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_facility_feed_and_summary_project_the_model() -> None:
     """The `facility` feed + manifest summary are a faithful projection of `SiteProfile.facilities`
     (facility-gated: absent for a facility-less site)."""
@@ -1576,8 +1581,8 @@ def test_facility_feed_and_summary_project_the_model() -> None:
     )
 
     # Facility-gated: a facility-less site emits neither.
-    assert build_facility_feed(Settings(site="lordstown")) is None
-    assert build_facility_summary(Settings(site="lordstown")) is None
+    assert build_facility_feed(Settings(site="piketon")) is None
+    assert build_facility_summary(Settings(site="piketon")) is None
 
 
 def test_facility_feed_carries_the_backup_fleet_across_the_seam() -> None:

@@ -14,6 +14,8 @@ from shapely.geometry import shape
 
 URL = "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0"
 PARCELS = {
+    "piketon": ("Pike", ["210000196000", "210050020000"]),
+    "shalersville": ("Portage", ["33-095-00-00-017-000"]),
     "canton": ("Stark", ["1380089", "10007278", "1380085", "1380086"]),
     "youngstown": ("Mahoning", ["53-031-0-175.00-0"]),
     "mansfield": ("Richland", ["028-90-500-84-000"]),
@@ -54,7 +56,7 @@ def fetch(site: str, client: httpx.Client) -> None:
             URL + "/query",
             params={
                 "where": where,
-                "outFields": "LocalParcelID,SitusAddressAll,StateLUC,CurrentTo",
+                "outFields": "LocalParcelID,SitusAddressAll,StateLUC,CurrentTo,MailAddressAll",
                 "outSR": 4326,
                 "f": "geojson",
             },
@@ -71,8 +73,17 @@ def fetch(site: str, client: httpx.Client) -> None:
         land_use = props["StateLUC"]
         geometry = row["geometry"]
         poly = shape(geometry)
+        # The replacement lot carries a custom exemption. Verify the mailing
+        # name as well as the class for both lots in the state assessment.
+        public = land_use.startswith(("640:", "620:"))
+        if site == "piketon":
+            category, name = {
+                "210000196000": ("620:", "PIKETON VILLAGE CORP."),
+                "210050020000": ("699:", "VILLAGE OF PIKETON | VILLAGE OF PIKETON"),
+            }[pid]
+            public = land_use.startswith(category) and props["MailAddressAll"].strip() == name
         if (
-            not land_use.startswith(("640:", "620:"))
+            not public
             or poly.is_empty
             or not poly.is_valid
             or poly.geom_type not in ("Polygon", "MultiPolygon")

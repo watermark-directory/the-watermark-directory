@@ -1912,7 +1912,16 @@ _OTTAWA = SiteProfile(
     # Disambiguation: Putnam County, WEST VIRGINIA has a live multibillion-dollar Google campus
     # (~1,700 ac at Buffalo, announced March 2026) and owns the obvious search terms — it is not
     # this county. One check stays [open]: the paywalled Toledo Blade article of 2025-12-13.
-    facilities=(),  # [verified] no disclosed facility — see data/extracted/ottawa/data-centers.md
+    facilities=(
+        _treatment_works(
+            "Ottawa Wastewater Treatment Plant",
+            "Village of Ottawa",
+            "2PD00028*PD",
+            "OH0026921",
+            "oepa/ottawa/2PD00028.npdes.yaml",
+            parcels="reference/ottawa/treatment-parcels.geojson",
+        ),
+    ),
     serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (Ohio Power Co #14006) + PUCO certified-territory: AEP Ohio "
@@ -4041,7 +4050,7 @@ _NEW_ALBANY = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/new-albany/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/new-albany/parcel-assemblage.geojson",
     footprint_relpath="extracted/new-albany/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/new-albany/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/new-albany/atlas14-corridor-ddf.yaml",
@@ -4050,6 +4059,9 @@ _NEW_ALBANY = SiteProfile(
     consumer_energy_relpath="reference/eia/new-albany/consumer-energy.yaml",
     demand_pressure_relpath="reference/eia/new-albany/demand-pressure.yaml",
     grid_relpath="reference/eia/new-albany/grid-profile.yaml",
+    # NOAA 2023 station selection anchored on the two QTS lots (air/new-albany/met-stations.yaml).
+    air_surface_station="724280-14821",
+    air_upperair_station="USM00072426",
     toxic_corridor_bbox=(
         0.0,
         0.0,
@@ -4064,7 +4076,29 @@ _NEW_ALBANY = SiteProfile(
     supply_gage_secondary="03229500",  # [verified] Big Walnut Creek at Rees (the larger downstream reach)
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum
     passby_secondary_cfs=0.0,  # [open]
-    facilities=(),  # [open] data-center dimension = Intel "Ohio One" + Google/Meta/AWS/Microsoft/QTS (#485); pending a pinned facility
+    facilities=(
+        SiteFacility(
+            name="QTS New Albany I",
+            key="qts-new-albany-i",
+            status=FacilityLifecycle.CONFIRMED,
+            operator="QTS New Albany I, LLC",
+            operator_citation="[verified] Ohio EPA P0134868, facility 0145000602, 1225 Beech Road SW, p. 1.",
+            genset_count=102,
+            genset_mw=2.5,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            it_load_mw=224.4,
+            it_load_low_mw=183.6,
+            it_load_high_mw=244.8,
+            air_permit_citation=(
+                "[verified] Ohio EPA P0134868 (eDoc 2696198), pp. 7-8, 25, P001-P102. "
+                "Permitted alternatives of 2.25 or 2.50 MWe per unit. [inference] Upper-rating "
+                "scenario at 88%, range from 80% of the smaller fleet to 96% of the larger. "
+                "Installed mix and redundancy unknown. See new-albany/data-centers.md."
+            ),
+            cooling_model=CoolingModelType.UNKNOWN,
+            cooling_model_source="assumption",
+        ),
+    ),
     serving_utility_citation=(
         "EIA-861 service territory (Ohio Power Co #14006) + PJM AEP zone; AEP Ohio serves New "
         "Albany / the New Albany International Business Park. [verified] No municipal electric utility."
@@ -4310,7 +4344,7 @@ _PIKETON = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/piketon/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/piketon/parcel-assemblage.geojson",
     footprint_relpath="extracted/piketon/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/piketon/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/piketon/atlas14-corridor-ddf.yaml",
@@ -4326,7 +4360,16 @@ _PIKETON = SiteProfile(
     supply_gage_secondary="03234500",  # [verified] Scioto River at Higby (upstream long-record)
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum
     passby_secondary_cfs=0.0,  # [open]
-    facilities=(),  # [open] data-center dimension = SB Energy PORTS Technology Campus; pending a pinned facility
+    # The PORTS proposal remains separate from the village authorization.
+    facilities=(
+        _treatment_works(
+            "Piketon Wastewater Treatment Works",
+            "Village of Piketon",
+            "0PB00031*KD",
+            "OH0027031",
+            "oepa/piketon/0PB00031.npdes.yaml",
+        ),
+    ),
     serving_utility_citation=(
         "AEP Ohio (Ohio Power Co #14006, PJM AEP zone). The PORTS load is AEP's: PJM TEAC need "
         "AEP-2026-OH004 (2026-04-07) plans an 800 MW customer near Piketon on AEP's new Monza "
@@ -5120,9 +5163,9 @@ _BOWLING_GREEN = SiteProfile(
     # disclosed ~180 MW peak [reference] (a design ceiling, NOT an air-permit disclosure of the DC's
     # own load — that stays [open]); the campus is designed self-powered BEHIND THE METER by the
     # Apollo plant (350 MW net gas + 119.5 MW / 239 MWh BESS, OPSB 25-0973-EL-BLN — #1437), so
-    # the ~2x 350-vs-180 MW oversizing is a Phase-2 signal. No on-site emergency gensets are disclosed
-    # for the DC itself (the Apollo gensets are a SEPARATE OPSB-permitted power facility), so
-    # genset_count/genset_mw/air_permit_citation stay None. Because the load is served behind the
+    # the ~2x 350-vs-180 MW oversizing is a Phase-2 signal.
+    # Liames PTIO P0140430 lists engines but withholds ratings. The Apollo power plant
+    # has separate equipment. Leave generator-based sizing open. Because the load is served behind the
     # meter ([reference] the Ohio HB 15 self-generation pathway), the economics-demand-pressure feed
     # is a GRID-SERVED COUNTERFACTUAL — the actual grid draw is ~0; the grid-posture modeling is the
     # grid sub-issue (#1440). See data/extracted/bowling-green/data-centers.md.
@@ -5160,7 +5203,7 @@ _BOWLING_GREEN = SiteProfile(
                 "permit does NOT close this [open]: it permits the PLANT's emissions and names no customer "
                 "load. Replace with the disclosed load when an air permit or interconnection filing names it."
             ),
-            # No disclosed gensets or air permit for the DC itself (site-plan-grounded) → the N+1 backup
+            # The public copy of P0140430 omits generator ratings, so the N+1 backup
             # cross-check and the air-dispatch fleet model are absent; the Apollo gensets belong to a
             # separate OPSB-permitted power facility (#1437), not the DC's own emergency fleet.
             facility_type=(
@@ -5779,7 +5822,7 @@ _LORDSTOWN = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/lordstown/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/lordstown/parcel-assemblage.geojson",
     footprint_relpath="extracted/lordstown/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/lordstown/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/lordstown/atlas14-corridor-ddf.yaml",
@@ -5795,7 +5838,29 @@ _LORDSTOWN = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        SiteFacility(
+            name="Trumbull Energy Center",
+            key="trumbull-energy-center",
+            status=FacilityLifecycle.CONFIRMED,
+            kind=FacilityKind.STEAM_ELECTRIC_STATION,
+            operator="Clean Energy Future - Trumbull LLC",
+            operator_citation="[verified] Ohio EPA 3IN00398*BD, p. 1, permittee at 7733 Tod Avenue SW.",
+            facility_type="combined-cycle power plant",
+            disclosure_citation="[verified] Ohio EPA 3IN00398*BD, PDF pp. 1, 28.",
+            station=SteamElectricStation(
+                classification="combined-cycle steam electric generating station",
+                classification_citation="[verified] Ohio EPA 3IN00398*BD, PDF p. 28, gas and steam turbines.",
+                record_relpath="lordstown/data-centers.md",
+                record_citation="[verified] Ohio EPA 3IN00398*BD, PDF pp. 1, 28.",
+                npdes_permits=("OH0148474",),
+                npdes_citation="[verified] Ohio EPA 3IN00398*BD, p. 1, application number.",
+            ),
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation="Station water use falls outside the campus cooling model.",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] The Census place centroid falls in Ohio Edison Co (FirstEnergy)'s certified electric "
@@ -6370,7 +6435,7 @@ _SHALERSVILLE = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/shalersville/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/shalersville/parcel-assemblage.geojson",
     footprint_relpath="extracted/shalersville/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/shalersville/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/shalersville/atlas14-corridor-ddf.yaml",
@@ -6386,7 +6451,15 @@ _SHALERSVILLE = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "Red Fox WWTP",
+            "Portage County Board of Commissioners, Water Resources Department",
+            "3PH00037*LD",
+            "OH0038601",
+            "shalersville/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] The Census place centroid falls in Ohio Edison Co's certified electric territory "
@@ -7083,6 +7156,13 @@ _NEWARK = _ohio_city_backdrop(
     corridor="Licking River (Newark)",
     stations=["03146500"],
     territory=372,
+    works=_treatment_works(
+        "City of Newark Wastewater Treatment Plant",
+        "City of Newark",
+        "4PE00001*PD",
+        "OH0026671",
+        "newark/treatment-works.yaml",
+    ),
 )
 
 # #1285 · Ohio EPA 0PE00000 · Census place 3988084 · USGS WBD HUC-8 05040004

@@ -36,6 +36,10 @@ It does not measure developed acreage. No flow, water demand or IT load follows 
 | Logan | City of Logan | [0PD00009*OD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0PD00009.pdf#page=1) | OH0023388 | [City of Logan Wastewater Treatment Plant](../data/extracted/logan/treatment-works.yaml) | [1](../data/reference/logan/parcel-assemblage.geojson) |
 | Mansfield | City of Mansfield | 2PE00001*PD | OH0026328 | [Mansfield Wastewater Treatment Plant](../data/extracted/oepa/mansfield/2PE00001.npdes.yaml) | [1](../data/reference/mansfield/treatment-parcels.geojson) |
 | Tiffin | City of Tiffin | [2PD00025*UD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00025.pdf#page=1) | OH0052949 | [Tiffin Water Pollution Control Center](../data/extracted/tiffin/treatment-works.yaml) | [1](../data/reference/tiffin/parcel-assemblage.geojson) |
+| Newark | City of Newark | [4PE00001*PD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PE00001.pdf#page=1) | OH0026671 | [City of Newark Wastewater Treatment Plant](../data/extracted/newark/treatment-works.yaml) | [1](../data/reference/newark/parcel-assemblage.geojson) |
+| Ottawa | Village of Ottawa | 2PD00028*PD | OH0026921 | [Ottawa Wastewater Treatment Plant](../data/extracted/oepa/ottawa/2PD00028.npdes.yaml) | [3](../data/reference/ottawa/treatment-parcels.geojson) |
+| Piketon | Village of Piketon | 0PB00031*KD | OH0027031 | [Piketon Wastewater Treatment Works](../data/extracted/oepa/piketon/0PB00031.npdes.yaml) | [2](../data/reference/piketon/parcel-assemblage.geojson) |
+| Shalersville | Portage County Board of Commissioners, Water Resources Department | [3PH00037*LD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PH00037.pdf#page=1) | OH0038601 | [Red Fox WWTP](../data/extracted/shalersville/treatment-works.yaml) | [1](../data/reference/shalersville/parcel-assemblage.geojson) |
 | Toledo | City of Toledo | 2PF00000*OD | OH0027740 | [City of Toledo Bay View Water Reclamation Facility](../data/extracted/oepa/toledo/2PF00000.npdes.yaml) | [5](../data/reference/toledo/parcel-assemblage.geojson) |
 | Violet Township · Fairfield | Fairfield County Board of Commissioners | [4PG00027*ID](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PG00027.pdf#page=1) | OH0054844 | [Sycamore Creek Water Reclamation Facility](../data/extracted/violet-township/treatment-works.yaml) | [1](../data/reference/violet-township/parcel-assemblage.geojson) |
 | Wapakoneta | City of Wapakoneta | 2PD00019*SD | OH0027952 | [City of Wapakoneta WRF](../data/extracted/oepa/wapakoneta/2PD00019.npdes.yaml) | [1](../data/reference/wapakoneta/parcel-assemblage.geojson) |
@@ -83,37 +87,78 @@ It does not measure developed acreage. No flow, water demand or IT load follows 
    The same method links the Defiance mill and Jeffersonville battery plant to their
    county lots. In Fayette County the plant address is 1 Innovation Way NW. The parcel
    lists Honda at 10601 State Route 729. Ohio EPA identifies L-H Battery as the operator.
-4. Reproduce the two county auditor queries with the commands below. Each GeoJSON lists
+4. Reproduce the county auditor queries with the commands below. Each GeoJSON lists
    the underlying service.
 
 ```sh
 uv run watermark --site lebanon parcels --parcel 1207200012,1207400009 --geojson data/reference/lebanon/treatment-parcels.geojson
+uv run watermark --site ottawa parcels --parcel 321061100000,321061400000,321071400000 --geojson data/reference/ottawa/treatment-parcels.geojson
 uv run watermark --site toledo parcels --parcel 1877906,1800013,1877925,1877935,1877917 --geojson data/reference/toledo/parcel-assemblage.geojson
 ```
+
+### Ottawa and Piketon map checks
+
+Ottawa's [village directory](https://www.ottawaohio.us/m/directory/department?did=22)
+and permit identify 1371 North Defiance. The [Ohio EPA map](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00028.fs.pdf#page=17)
+marks the river outfalls. The [aerial view](https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-84.061%2C41.029%2C-84.050%2C41.035&bboxSR=4326&imageSR=4326&size=880%2C480&format=jpg&f=image)
+shows basins on the west side of the road. [inference] Overlaying the following
+approximate basin centers on [Putnam County lots](https://putnamcountygis.com/arcgis/rest/services/Parcels/Parcels/MapServer/0)
+identifies three contiguous village holdings. The existing Pratt Street map stays separate.
+
+| Latitude | Longitude | County PIN | Tax situs |
+| --- | --- | --- | --- |
+| 41.03270 | -84.05430 | 321061100000 | SR 15 |
+| 41.03145 | -84.055625 | 321061400000 | N Defiance St (rear) |
+| 41.032075 | -84.0532625 | 321071400000 | SR 15 |
+
+Piketon's [Ohio EPA assessment](https://piketonohio.gov/wp-content/uploads/2023/08/Piketon-7889-FNSI-EA.pdf)
+(PDF pp. 2, 4, 6, 8, figure 2) identifies the existing works at 626 Piketon
+Road and a vacant village lot of roughly seven acres northeast for replacement.
+The permit describes Old Jasper Road about 2,800 feet east of the Scioto.
+[inference] The statewide roll and the map support 210000196000 (existing
+site, about 2,500 feet east of the discharge point) and 210050020000
+(6.65 acres of vacant village land northeast). The tax roll omits house
+numbers. The map covers both locations. It establishes neither completion
+of the replacement nor service to the PORTS proposal.
+
+### Additional county matches
+
+Shalersville parcel 33-095-00-00-017-000 carries the county exemption and
+9263 Price in the statewide roll. The Red Fox authorization names the same
+street number and township. This address match stands independently of the
+[Bolingbrook plant on Wentworth Road](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PH00035.pdf#page=1)
+and makes no claim about service to a proposed campus.
+
+For Newark, [permit page 25](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PE00001.pdf#page=25)
+places the manhole bypass and high-rate treatment discharge (002 and 034)
+at one point, 40.0527 N, 82.3647 W. It falls within City of Newark parcel
+055-158602-00.000. The [county](https://gis.lickingcounty.gov/server/rest/services/Auditor/Parcels/MapServer/0)
+lists Main Street and the permit gives Ecology Road. The point establishes
+a parcel containing permitted infrastructure. The map leaves the full plant
+extent open. Rebuild with `uv run python scripts/project_parcels.py`.
+
+The [New Albany](../data/extracted/new-albany/data-centers.md) air permit and
+[Lordstown](../data/extracted/lordstown/data-centers.md) power station permit
+establish separate industrial facilities. Neither depends on a municipal customer match.
 
 ## Remaining Case sites at the December 31, 2026 review
 
 The rebuilt manifests have live backdrop and record domains at all 49 sites.
 Six mapped campuses still have only screening or operator evidence for load or cooling.
 
+The [Ohio EPA eDocument search](https://h14221.hylandcloudgov.com/publicportal/edochome.aspx)
+used the AIR PERMIT program and county filters. The index returned 737 entries
+for Miami, 336 for Champaign, 348 for Van Wert, 226 for Adams and 309 for
+Clinton. No entry under the known campus names linked a rated fleet to these
+projects. The Wood County query reached the 2,000-result limit. It included
+Liames, whose permit is linked below. These are index checks. An application
+under a different entity or outside the public index could change the result.
+
 | Site | Evidence still needed |
 | --- | --- |
-| [Bowling Green](../data/extracted/bowling-green/data-centers.md) | A permit or load filing for the Meta campus. Apollo's generating station has its own permit. |
-| [Troy-Piqua](../data/extracted/troy-piqua/data-centers.md) | A filed design or amendment reconciling J5's evaporation language with Meta's later dry-cooler description. |
-| [Urbana](../data/extracted/urbana/facility-power-instrument-search.md) | An instrument naming the campus load, generator fleet or installed cooling equipment. The floor-area calculation remains a screening estimate. |
+| [Bowling Green](../data/extracted/bowling-green/data-centers.md) | Liames P0140430 identifies backup engines. Obtain public electrical ratings or a filed cooling design. Apollo's generating station has its own permit. |
+| [Troy-Piqua](../data/extracted/troy-piqua/data-centers.md) | A filed design or amendment reconciling J5's evaporation language with the [city’s closed-loop description](https://piquaoh.gov/1673/Data-Center-Project) and Meta's later dry-cooler description. |
+| [Urbana](../data/extracted/urbana/facility-power-instrument-search.md) | The [November 3 packet](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/2026-11-03_regular_meeting_packet.pdf#page=119) excludes generators and cooling equipment from the floor-area limit (§4.3). Section 7.4 ties improvements to actual use. A site plan with equipment specifications or a named power filing would establish the missing figures. |
 | [Van Wert](../data/extracted/van-wert/data-centers.md) | An operating design or load filing. The construction stormwater notice describes site work. |
 | [West Union](../data/extracted/west-union/data-centers.md) | A filed cooling design or customer-specific power instrument. The AWS brochure and an unnamed utility customer cannot establish the load. |
 | [Wilmington](../data/extracted/wilmington/data-centers.md) | A generator permit or cooling instrument for Cosler Farm. The pipe approvals supply no demand figure. |
-
-The other six need a defensible connection between the facility and the mapped place.
-The parcel searches below describe the limits of the queries performed. They do not
-establish that a county lacks records.
-
-| Site | Finding and next record |
-| --- | --- |
-| [Lordstown](../data/extracted/lordstown/data-centers.md) | [Ohio EPA 3IN00398](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3IN00398.pdf#page=1) places Trumbull Energy Center at 7733 Tod Avenue SW. No exact numbered match appeared in the statewide lots around the EPA point. Obtain the county split or current situs record. |
-| [New Albany](../data/extracted/new-albany/data-centers.md) | Confirm a local permitted facility and its lots. The Johnstown permit is filed here for historical reasons. The Columbus system's regional discharge does not identify a local customer. |
-| [Newark](../data/reference/newark/README.md) | The [city report](https://www.newarkohio.gov/wp-content/uploads/2022/11/2022-Annual-Report-Water_Wastewater_Storm.pdf) describes East Main at Ecology Row. The county search returned multiple public lots nearby. A plant plan or address point would distinguish the works from other city property. |
-| [Ottawa](../data/extracted/oepa/ottawa/2PD00028.npdes.yaml) | The permit says 1371 North Defiance. Village lot 321061400000 is listed as rear land with no house number. The existing site geometry represents the former industrial works on Pratt Street. Obtain the treatment plant's address point or survey. |
-| [Piketon](../data/extracted/oepa/piketon/0PB00031.npdes.yaml) | The permit describes Old Jasper Road by distance from the river. The county parcel service returned query failures. Obtain the tax map or parcel schedule before mapping it. |
-| [Shalersville](../data/extracted/shalersville/data-centers.md) | The Portage County [Mantua permit](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PB00031.pdf#page=1) says 4500 Orchard Street in Mantua. Verify a local service connection and parcel or obtain a filing for the township project. |

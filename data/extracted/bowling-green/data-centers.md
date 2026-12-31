@@ -401,7 +401,7 @@ The load-bearing points, so this file is not where they get re-derived:
   to fuel **all on site generators** with renewable diesel." `[reference]` `genset_count` /
   `genset_mw` stay `None` on `_BOWLING_GREEN` — the letter gives no count and no rating — but
   their emptiness is now a missing **figure**, not a possibly-absent **thing**. The data
-  center's own air permit is `[open]`.
+  center's own air permit is now documented under Liames backup power filings below.
 - **Two routes are blocked and their negatives mean nothing.** The **Wood County Recorder**
   (Fidlar AVA) is an Angular single-page application with no server-rendered search and no
   discoverable API — so every grantor, every recorder instrument number and the 2023-09-05
@@ -511,3 +511,17 @@ ingested.
 Source for this section:
 
 - BG Independent Media: <https://bgindependentmedia.org/?p=124672>
+
+## Liames backup power filings
+
+[verified] Ohio EPA facility 0387002059 has its own air permits.
+[P0137221](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3473937)
+(March 18, 2025, PDF pp. 6, 17) covers six emergency generators and two
+fire pumps. [P0140430](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189722)
+(July 14, 2026, PDF pp. 5, 18) groups seven emergency generators, P001–P005
+and P010–P011. Do not add the two lists together or infer retirement from
+an omitted unit. The [public application](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4087088)
+(pp. 1–2, 6–7) locates the project at Middleton Pike and North Dixie Avenue
+and requests confidentiality for capacity information. [open] Electrical
+ratings and the fleet configuration needed for a load estimate. Neither
+Apollo nor the Woodstream Drive project supplies those figures for Liames.

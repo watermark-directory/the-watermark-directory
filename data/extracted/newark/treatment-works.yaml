@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PE00001.pdf
+  page: 1
+  sha256: 97d9e7c7d6a7ca535f07c0c94d2b7dd172aafb01cf3e09ef8b12900e969e7d69
+permit:
+  facility_name: City of Newark Wastewater Treatment Plant
+  permittee: City of Newark
+  facility_address: Ecology Road
+  permit_no: 4PE00001*PD
+  application_no: OH0026671
+  effective_date: December 1, 2026
+  expiration_date: June 30, 2031
+scope: '[verified] Modified authorization sheet. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

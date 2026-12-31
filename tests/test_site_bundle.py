@@ -291,15 +291,14 @@ def test_grid_backdrop_feed_carries_the_cited_service_chain(bundle: Path) -> Non
     assert share["state_retail_gwh"]["value"] > 0
 
 
-def test_grid_backdrop_is_present_for_a_facility_less_peer(
+def test_grid_backdrop_is_present_without_campus_load(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """The grid backdrop describes the *place*, not the campus — so a facility-less peer carries
-    it with `load_share` null (#1642). This is why it can sit on the backdrop floor at all: a
-    thin site gets the real electric-service chain rather than a lock."""
-    out = site_bundle("lordstown")  # no disclosed facility
+    """Municipal works have a local grid backdrop and no campus load share."""
+    out = site_bundle("piketon")
+    assert _manifest(out)["facility"]["primary_kind"] == "treatment_works"
     by_name = _feeds_by_name(out)
-    assert "grid" in by_name, "a facility-less peer still carries its grid backdrop"
+    assert "grid" in by_name, "the municipal site still carries its grid backdrop"
     grid = _rows(out, by_name["grid"])[0]
     assert grid["serving_utility"]["utility"]["value"], "the peer's serving utility is identified"
     assert grid["load_share"] is None, "no disclosed campus ⇒ no fabricated load share"
@@ -579,17 +578,17 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
 # These sites reached Case through permit monitoring records. A discharge does not
 # establish a campus, and the same permit must never count twice at one site.
 @pytest.mark.parametrize("slug", ["newark", "lordstown", "shalersville"])
-def test_discharge_records_activate_case_without_a_facility(
+def test_discharge_records_survive_facility_and_parcel_joins(
     slug: str, site_bundle: Callable[[str], Path]
 ) -> None:
     bundle_dir = site_bundle(slug)
     manifest = _manifest(bundle_dir)
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == domains["record"] == "live"
-    assert domains["facility"] == domains["places"] == "absent"
+    assert domains["facility"] == domains["places"] == "live"
     records = _rows(bundle_dir, _feeds_by_name(bundle_dir)["records"])
     reports = [r for r in records if r["rel"].endswith(".dmr.yaml")]
     assert len({r["fields"]["npdes_id"] for r in reports}) == len(reports) == 2
@@ -1421,35 +1420,19 @@ def test_van_wert_exports_at_case_tier_on_committed_campus_geometry(
 def test_ottawa_places_activates_on_a_brownfield_not_a_campus_siting(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """Ottawa's ``places`` went ``absent`` -> ``live`` when #1420 committed the campus geometry —
-    and this one is unlike every other geometry in the network, which is exactly why it is pinned.
-
-    The land is the FORMER Sylvania/GTE/Philips Display Components CRT works at 700-804 N Pratt
-    St: a closed plant under a $4.57M brownfield remediation, not a proposed or built data-center
-    campus. Ottawa's profile carries ``facilities=()``. So this asserts the readiness model does
-    what #1220 says it does — ``places`` activates on *committed geometry a map can be drawn
-    from*, with no facility anywhere in sight — and that committing land does NOT drag ``facility``
-    up with it. ``facility`` must stay ``absent``: a site with no disclosed facility has none,
-    and a brownfield is not a siting.
-
-    The tier does NOT move here (Ottawa was already ``case`` on its live ``record`` — the 2PD00028
-    instrument set and the standing water watch), which is the difference from the Sidney and
-    Van Wert pins above where ``places`` was the domain that carried the tier.
-    """
+    """The municipal authorization leaves the former CRT works as the place anchor."""
     bundle = site_bundle("ottawa")
     manifest = _manifest(bundle)
     assert manifest["contract_version"] == _CV  # geo/campus composes from parcels_relpath
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
     assert domains["places"] == "live"  # committed campus geometry (#1420)
     assert domains["record"] == "live"  # the 2PD00028 instruments + the water watch (#1422)
-    # Committing land grounds no load — and here there is no facility to ground at all.
-    assert domains["facility"] == "absent"
-    # ``seeded``, and honestly so: Ottawa's study IS record-backed (its four records ground the
-    # corpus-keyed chapters) but answers only 7 of 15 chapters — under the live bar. The domain
-    # reports the depth of the record rather than rounding it up.
+    assert domains["facility"] == "live"
+    assert manifest["facility"]["primary_name"] == "Ottawa Wastewater Treatment Plant"
+    assert manifest["facility"]["primary_kind"] == "treatment_works"
     assert domains["inquiry"] == "seeded"
 
     # Two contiguous parcels, two UNRELATED owners — a broken-up works, not one holding.

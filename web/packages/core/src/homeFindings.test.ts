@@ -198,7 +198,7 @@ describe("home findings — the shapes a place can take", () => {
   });
 
   it("keeps the place baseline separate from the municipal treatment plant", () => {
-    expect(facilityFindings("lordstown")).toEqual([]);
+    expect(facilityFindings("lordstown")[0].kind).toBe("Steam electric generating station");
     expect(facilityFindings("wapakoneta")[0].kind).toBe("Municipal wastewater treatment plant");
     const here = placeFindings("wapakoneta", TODAY);
     expect(here.events).toHaveLength(PLACE_LIST_LIMIT);

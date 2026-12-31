@@ -4,7 +4,7 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T14:55:22.988326+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T15:17:29.755302+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
@@ -172,15 +172,15 @@ Snapshot reconciled: **2026-12-31T14:55:22.988326+00:00**. Regenerate with `wate
 | lebanon | 82 | 56 | 26 |
 | lima | 146 | 136 | 10 |
 | logan | 82 | 55 | 27 |
-| lordstown | 84 | 56 | 28 |
+| lordstown | 84 | 57 | 27 |
 | mansfield | 82 | 55 | 27 |
-| new-albany | 82 | 54 | 28 |
-| newark | 82 | 53 | 29 |
-| ottawa | 85 | 60 | 25 |
-| piketon | 87 | 59 | 28 |
+| new-albany | 82 | 56 | 26 |
+| newark | 82 | 55 | 27 |
+| ottawa | 85 | 61 | 24 |
+| piketon | 87 | 60 | 27 |
 | portsmouth | 91 | 76 | 15 |
 | sandusky | 87 | 64 | 23 |
-| shalersville | 84 | 56 | 28 |
+| shalersville | 84 | 58 | 26 |
 | sidney | 90 | 69 | 21 |
 | springfield | 88 | 65 | 23 |
 | tiffin | 84 | 58 | 26 |

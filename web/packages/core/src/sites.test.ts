@@ -452,7 +452,7 @@ describe("facility-status rail — the facility clock (#401, five stages since #
 
   it("reports no stage reached for a project that has not ended", () => {
     expect(facilityReached("lima")).toBeNull(); // under construction
-    expect(facilityReached("lordstown")).toBeNull(); // no disclosed facility
+    expect(facilityReached("no-such-site")).toBeNull(); // no disclosed facility
   });
 
   it("places each known facility on the right step of the rail", () => {
@@ -467,15 +467,15 @@ describe("facility-status rail — the facility clock (#401, five stages since #
   });
 
   it("defaults an undisclosed facility to step 0 (investigation)", () => {
-    expect(facilityStatus("lordstown")).toBe("investigation");
-    expect(facilityStageIndex(facilityStatus("lordstown"))).toBe(0);
+    expect(facilityStatus("no-such-site")).toBe("investigation");
+    expect(facilityStageIndex(facilityStatus("no-such-site"))).toBe(0);
   });
 
   it("reports the same undisclosed facility as UNMEASURED through the nullable peer (#1888)", () => {
     // The floor is right on a site's own page (an undisclosed facility genuinely is inferential)
     // and wrong on a filter axis over the whole registry, where it would print a facet count no
     // export supports. Same slug, two callers, two correct answers.
-    expect(facilityStatusOrNull("lordstown")).toBeNull();
+    expect(facilityStatusOrNull("no-such-site")).toBeNull();
     expect(facilityStatusOrNull("lima")).toBe("construction");
     expect(facilityStatusOrNull("fort-wayne")).toBe("live");
     expect(facilityStatusOrNull("no-such-site")).toBeNull();
@@ -510,9 +510,9 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
   it("keeps missing bundles distinct from sites with discharge records", () => {
     expect(siteRollup("no-such-site")).toEqual({ documents: null, records: null, tier: null });
     for (const slug of ["newark", "lordstown", "shalersville"]) {
-      expect(siteRollup(slug).tier, slug).toBe("case");
+      expect(siteRollup(slug).tier, slug).toBe("reference");
       expect(siteRollup(slug).records, slug).toBeGreaterThanOrEqual(2);
-      expect(facilityStatusOrNull(slug), slug).toBeNull();
+      expect(facilityStatusOrNull(slug), slug).toBe("confirmed");
     }
   });
 
@@ -523,7 +523,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
     // Reference measures four evidence domains. Lima alone hosts the network.
-    expect(net.byTier.reference).toBe(37);
+    expect(net.byTier.reference).toBe(43);
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
@@ -553,9 +553,15 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
       "lebanon",
       "lima",
       "logan",
+      "lordstown",
       "mansfield",
+      "new-albany",
+      "newark",
+      "ottawa",
+      "piketon",
       "portsmouth",
       "sandusky",
+      "shalersville",
       "sidney",
       "springfield",
       "tiffin",
