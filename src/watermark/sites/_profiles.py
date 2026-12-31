@@ -6336,6 +6336,10 @@ _VIOLET_TOWNSHIP = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no application, company or parcel found; a zoning text names a use, not a facility
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_territory_check=(
+        "PUCO certified territory 487 at the Violet Township Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
     serving_utility_citation=(
         "[reference] The Census county-subdivision centroid falls in South Central Power Company's certified electric territory "
         "(PUCO Electric_Certified_Territory MapServer layer 2, company id 26, southcentralpower.com; queried "
@@ -6404,6 +6408,10 @@ _CHILLICOTHE = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; a permit renewal names a use and a flow, not a facility
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_territory_check=(
+        "PUCO certified territory 52 at the Chillicothe Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
     serving_utility_citation=(
         "[reference] The Census place centroid falls in Ohio Power Co (AEP Ohio)'s certified electric territory "
         "(PUCO Electric_Certified_Territory MapServer layer 2, company id 23, aepohio.com; queried "
@@ -6466,6 +6474,10 @@ _JOHNSTOWN = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),
+    serving_utility_territory_check=(
+        "PUCO certified territory 54 at the Johnstown Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
     serving_utility_citation=(
         "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at the city centroid "
         "(2026-12-30), boundary 54, company 23, aepohio.com. Ohio Power Co, EIA-861 "
@@ -6611,7 +6623,7 @@ _JEFFERSONVILLE = SiteProfile(
     nasa_power_lon=-83.5516,
     rsei_fips="39047",
     econ_fips="39047",
-    eia861_utility_number=0,
+    eia861_utility_number=4922,
     eia_state="OH",
     parcels_url="TODO",
     zoning_url="TODO",
@@ -6681,9 +6693,17 @@ _JEFFERSONVILLE = SiteProfile(
             ),
         ),
     ),
-    serving_utility_citation="[open] Confirm the serving utility from service territory and customer records.",
+    serving_utility_territory_check=(
+        "PUCO certified territory 88 at the Jeffersonville Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at the village "
+        "point (39.6534, -83.5516), 2026-12-31: boundary 88, company 9, AES Ohio "
+        "(Dayton Power & Light, EIA-861 #4922). Service to the battery plant remains [open]."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] Pricing point pending utility confirmation",
+    lmp_citation="[open] Pricing point for the battery plant remains unverified",
     county_name="Fayette County, OH",
 )
 

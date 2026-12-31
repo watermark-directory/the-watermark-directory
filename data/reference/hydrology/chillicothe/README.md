@@ -11,8 +11,6 @@ hand-edit.
 
 ## Known gaps & caveats
 
-- Only the climatology has been pulled, at registration (#2557). `watermark onboard chillicothe`
-  has not been run, so the NOAA Atlas-14 storm depths and the rest of the floor are missing.
 - The point is the city centroid, in HUC-8 05060002 Lower Scioto. The former paper mill's outfall
   is on Paint Creek, in HUC-8 05060003.
 - Review every value against its source before promotion.
@@ -20,3 +18,8 @@ hand-edit.
 ## Regenerate
 
 `watermark --site chillicothe nasa-power --write`
+
+## Design storms
+
+[NOAA Atlas 14 depths](atlas14-corridor-ddf.yaml) use the same point as the
+[USGS boundaries](../../chillicothe/README.md). Regenerate with `uv run watermark onboard chillicothe`.

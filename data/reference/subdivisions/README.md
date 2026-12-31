@@ -146,6 +146,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard canton` (2
 | --- | --- | --- |
 | `reference/subdivisions/canton/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-chillicothe` — Chillicothe and Ross County public meeting registry
+
+Source: Empty registry created by `watermark onboard chillicothe`. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:chillicothe · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/chillicothe/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-cincinnati` — Cincinnati and Hamilton County public meeting registry
 
 Source: Empty registry created by `watermark onboard cincinnati` for #2597. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:cincinnati · Refresh: on-demand
@@ -193,6 +201,22 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard fremont` (
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/fremont/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-jeffersonville` — Jeffersonville and Fayette County public meeting registry
+
+Source: Empty registry created by `watermark onboard jeffersonville`. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:jeffersonville · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/jeffersonville/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-johnstown` — Johnstown and Licking County public meeting registry
+
+Source: Empty registry created by `watermark onboard johnstown`. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:johnstown · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/johnstown/subdivisions.yaml` | application/x-yaml | no |
 
 ### `subdivisions-lancaster` — Fairfield County Political-Subdivision Meeting-Records Registry (Lancaster)
 
@@ -305,6 +329,14 @@ Source: Hand-curated registry, scaffolded empty by `watermark onboard tiffin` (2
 | file | type | lfs |
 | --- | --- | --- |
 | `reference/subdivisions/tiffin/subdivisions.yaml` | application/x-yaml | no |
+
+### `subdivisions-violet-township` — Violet Township and Fairfield County public meeting registry
+
+Source: Empty registry created by `watermark onboard violet-township`. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:violet-township · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/violet-township/subdivisions.yaml` | application/x-yaml | no |
 
 ### `subdivisions-wapakoneta` — Auglaize County Political-Subdivision Meeting-Records Registry (Wapakoneta)
 

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-31T00:40:40.338837+00:00'
+reconciled_at: '2026-12-31T13:26:25.912992+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -450,9 +450,9 @@ entries:
     site_scope: lima-legacy
   allen-boe-source-pdf:
     exists: true
-    sha256: 910ad6ff5d76b85d61044abdae221124c497b8b162c9b2b52228035062985c7d
+    sha256: null
     size_bytes: 5720421
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 17
     missing: []
     asof: null
@@ -1791,10 +1791,10 @@ entries:
     site_scope: basin:wabash
   economics-baseline:
     exists: true
-    sha256: f22a6e6cfa38f426f7e6baba696336fb14c0976ef9aa968d8f5297c9b853cb2c
-    size_bytes: 1325023
+    sha256: 20d16293d6e66f8b0106342221379ed83787e67f41ee71dd80bb3671e5f1f55f
+    size_bytes: 1453788
     lfs_materialized: true
-    file_count: 41
+    file_count: 45
     missing: []
     asof: null
     stale: false
@@ -1850,6 +1850,15 @@ entries:
         exists: true
         sha256: 0d78cf9aae4199327089fb70f2923489fc9699fcb262f5f7b3345ea1112bfbf9
         size_bytes: 34828
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      chillicothe:
+        exists: true
+        sha256: 64c905c27ecf8f4f0ecd02dcf41e255a61e4d79cb7efafd561cc71fbeca6e87f
+        size_bytes: 33628
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1949,6 +1958,24 @@ entries:
         exists: true
         sha256: 8368803937f93346d0eb48218c23cd81f87df6d27923c32abdddeef299dfc3a9
         size_bytes: 33311
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      jeffersonville:
+        exists: true
+        sha256: d0e340cd8eec520fd9805e9af5f8209329e4112425bb7221d4a84feb2f36e776
+        size_bytes: 27832
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      johnstown:
+        exists: true
+        sha256: 10cc3120ed793244eb502ecf916e10cae62b20d7799d80c8956509bb85b83b8a
+        size_bytes: 33656
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2116,6 +2143,15 @@ entries:
         asof: null
         stale: false
         standing: undated
+      violet-township:
+        exists: true
+        sha256: b4809cc7272b41b7841b72867a21519bfd7beb12580a933576ff9421ddb16955
+        size_bytes: 33649
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
       wapakoneta:
         exists: true
         sha256: ff2f195a14cfeb5c5b7f19ebf6dab7c38dfcc8e099e36daaf22b588a0abd06c1
@@ -2183,10 +2219,10 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 45291e927d8a089a1ec0bec1c09fae892fb77a6dfd365ff7b69750cfde4f3875
-    size_bytes: 166622
+    sha256: 2ece5b85c16bc92d4718746b802ebc071b7359c531eb8f21250542e28a8b7d55
+    size_bytes: 188154
     lfs_materialized: true
-    file_count: 41
+    file_count: 45
     missing: []
     asof: null
     stale: false
@@ -2242,6 +2278,15 @@ entries:
         exists: true
         sha256: 3f34dec06b8a87ce76278f2e8fcaf03612ceea199cc3bb1ea01af538fdbd752b
         size_bytes: 5381
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      chillicothe:
+        exists: true
+        sha256: 66016ee786474e8f2d0ba63e7e6d2107a4e4d18fe3bb287eb39be27fb01c982c
+        size_bytes: 5383
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2341,6 +2386,24 @@ entries:
         exists: true
         sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
         size_bytes: 1232
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      jeffersonville:
+        exists: true
+        sha256: 66016ee786474e8f2d0ba63e7e6d2107a4e4d18fe3bb287eb39be27fb01c982c
+        size_bytes: 5383
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      johnstown:
+        exists: true
+        sha256: 66016ee786474e8f2d0ba63e7e6d2107a4e4d18fe3bb287eb39be27fb01c982c
+        size_bytes: 5383
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2503,6 +2566,15 @@ entries:
         exists: true
         sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
         size_bytes: 1232
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      violet-township:
+        exists: true
+        sha256: 66016ee786474e8f2d0ba63e7e6d2107a4e4d18fe3bb287eb39be27fb01c982c
+        size_bytes: 5383
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2684,10 +2756,10 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: 0a119cac68c2c1ff0358ff33a7a7f5950f803e9668bcff6767fd502f41c0e4d5
-    size_bytes: 177564
+    sha256: 9c29e7ccedb642342208485ded0b228d9ebe1d6b49aa0a18df5c7ca5c9c3f376
+    size_bytes: 192670
     lfs_materialized: true
-    file_count: 38
+    file_count: 42
     missing: []
     asof: null
     stale: false
@@ -2734,6 +2806,15 @@ entries:
         exists: true
         sha256: 4fbf5e3f1122ccce8da5fd74ab88db5d5a0f64af4a5220ee45e6b162907b9b76
         size_bytes: 3814
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      chillicothe:
+        exists: true
+        sha256: 1841ab34dbb7d90f5ee0cbdefd48215eba2554e9682a384043d64ce5359a8565
+        size_bytes: 3809
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2815,6 +2896,24 @@ entries:
         exists: true
         sha256: 2bf5d22a4738256d137189d867a955375744e6fd7fefd9b46f523c4b16847d21
         size_bytes: 3873
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      jeffersonville:
+        exists: true
+        sha256: 837b007ca22e389c06eff225147896f457bb84aab370014ae560bf4a0552594f
+        size_bytes: 3730
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      johnstown:
+        exists: true
+        sha256: 5a8bd04ea67d8b6b0e2cb937cb9639b072edae744f87e793db5ac1a2750e708e
+        size_bytes: 3593
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -2977,6 +3076,15 @@ entries:
         exists: true
         sha256: 1ca4c52bf411d1da82395a235805b0ac013c0efdb7104ab41efe96dd851cf4ca
         size_bytes: 5794
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      violet-township:
+        exists: true
+        sha256: b154ec91e9ee4d53c1b947146930e1c948b3bebeea4d6229ea102b8b60964a6e
+        size_bytes: 3974
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3366,10 +3474,10 @@ entries:
     site_scope: basin:maumee
   hydrology-atlas14-corridor-ddf:
     exists: true
-    sha256: af3b4fe076b9590b9941117088c859338b7632199527fcaf3d2e4ebc605b10a6
-    size_bytes: 35139
+    sha256: 83215bb26bea4a3f17f62894f900c7ffe7b47f85786d2c0992e0138dfb273a50
+    size_bytes: 38584
     lfs_materialized: true
-    file_count: 41
+    file_count: 45
     missing: []
     asof: null
     stale: false
@@ -3425,6 +3533,15 @@ entries:
         exists: true
         sha256: 75741ae0ae788e3c242b965ada2b06eb60f5a8f66e759d4338c3379f28c1bd80
         size_bytes: 857
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      chillicothe:
+        exists: true
+        sha256: fe3513736a8f9eb45dbf34e3c5a45e76ad85950c79eee9ced9bde51b44422409
+        size_bytes: 865
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3524,6 +3641,24 @@ entries:
         exists: true
         sha256: a150b2fcbec2352ca6747cf6788422886521d2b0fdb2b53b5965ca502c25edfb
         size_bytes: 865
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      jeffersonville:
+        exists: true
+        sha256: 31090dc35adee55fd9ab37c7b0460ce6625cf0e9e9083f564c8facd76e76b5bf
+        size_bytes: 858
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      johnstown:
+        exists: true
+        sha256: 315dcf9c93c8235670bb64b4a523621419480ef49c8c5983b798f6e964cc667e
+        size_bytes: 855
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3685,6 +3820,15 @@ entries:
       van-wert:
         exists: true
         sha256: f5b2599a479d331176fdd7a0f22b650c1b9f0a2587de45c392c9c81a9d6e7122
+        size_bytes: 867
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      violet-township:
+        exists: true
+        sha256: e6aed1b28af3a7dfd14787bc57d4797390a51547e3564af409f7fa0f482b316a
         size_bytes: 867
         lfs_materialized: true
         file_count: 1
@@ -4313,9 +4457,9 @@ entries:
         standing: uncheckable
   hydrology-ohio-principal-streams:
     exists: true
-    sha256: 6cdbc7b5096a17dfd9d003c9e8f0baa77aabb5baafe048a9fb8713eeafb91a8e
+    sha256: null
     size_bytes: 7337655
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 1
     missing: []
     asof: null
@@ -4538,6 +4682,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: lima-legacy
+  hydrology-wbd-chillicothe:
+    exists: true
+    sha256: 44fd2923c4956665a5f4c3e6b4dc648136d68456dad097d22bf97081983a0823
+    size_bytes: 439080
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:chillicothe
   hydrology-wbd-cincinnati:
     exists: true
     sha256: 06e0f7a6d5b16addf6739901e312e3b0d384261dbbac19f3b81b91d09d1c3002
@@ -4549,6 +4704,28 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:cincinnati
+  hydrology-wbd-jeffersonville:
+    exists: true
+    sha256: d76788ac0d41ab72d05edfcc320b7171d086a5e70cd0a4cbaf16f9b1059a4d96
+    size_bytes: 607458
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:jeffersonville
+  hydrology-wbd-johnstown:
+    exists: true
+    sha256: e55b1fd11fc9bbf5b58ef49eb6dc03bda275c9356efdb1c2d6f588faae1894ff
+    size_bytes: 463480
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:johnstown
   hydrology-wbd-lebanon:
     exists: true
     sha256: 15df49b819314863db31a096ee8c1998d5cb3eb19c749db54ae410eb09d09f1f
@@ -4560,6 +4737,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:lebanon
+  hydrology-wbd-violet-township:
+    exists: true
+    sha256: 46cd12325e7c2b8147b583c4cab7b62edc4b14954ff9e622d74d5ffd7f6d70ec
+    size_bytes: 547831
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:violet-township
   idem:
     exists: true
     sha256: c81f37f53fd6454a0ce32fd581da4892c4bd268acf8073148cde1af114080e8a
@@ -5078,9 +5266,9 @@ entries:
     site_scope: state:OH
   odd-tca-minutes:
     exists: true
-    sha256: b0a63ca19ddcb264175bbbd47438a7e77012316a0fe4c1700a0e45a2b6f1725d
+    sha256: null
     size_bytes: 1188175
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 6
     missing: []
     asof: null
@@ -5089,9 +5277,9 @@ entries:
     site_scope: state:OH
   odot-driveohio-cv-av:
     exists: true
-    sha256: d7088c0406bca54be57d6a3f4e9dbc867936645d78f4a7c928977d08a8d5059e
+    sha256: null
     size_bytes: 519135
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 1
     missing: []
     asof: null
@@ -5265,9 +5453,9 @@ entries:
     site_scope: state:OH
   oepa-ohd000001-gp:
     exists: true
-    sha256: ad8b415ac2a8965109916fb65963983d3941d5a6fd8b3537f633d82ed82cbd44
+    sha256: null
     size_bytes: 677894
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 3
     missing: []
     asof: null
@@ -6709,10 +6897,10 @@ entries:
     site_scope: basin-shared
   rsei-inventory:
     exists: true
-    sha256: ce9613193d7413746ac7c15334564f5576fb1cd05804b36849f75a3a00c68190
-    size_bytes: 7602511
+    sha256: 9d38ab8679dff42926de919316d985d73758345283f9d191e5ce5f13e25ddbb4
+    size_bytes: 7891275
     lfs_materialized: true
-    file_count: 42
+    file_count: 46
     missing: []
     asof: null
     stale: false
@@ -6768,6 +6956,15 @@ entries:
         exists: true
         sha256: ce69cf706cd44e70815ff4aff53946af4c5acd1a8a0ec1308876c82d9910262e
         size_bytes: 373122
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: current
+      chillicothe:
+        exists: true
+        sha256: 764e8c0820e73d9f203447f1faf212159af306b60b29063c74881bf87d354c49
+        size_bytes: 32443
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -6867,6 +7064,24 @@ entries:
         exists: true
         sha256: 0ff79cfec5d0d2350867f93b2d581cf1884b5326fbc052d724a818c491aa3d4c
         size_bytes: 301463
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: current
+      jeffersonville:
+        exists: true
+        sha256: 4bcd83980eb0ac899429289dd0f282087b5e24a2e965ad966c079142a131ddf4
+        size_bytes: 34497
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: current
+      johnstown:
+        exists: true
+        sha256: 7de6b8ca4174cb7233f16d0a9675d2d46c778be3586dda1cb08a97bc5f8b6314
+        size_bytes: 156833
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -7029,6 +7244,15 @@ entries:
         exists: true
         sha256: ec4eb115a85e91fa4576bf84fb4619171f4d4b22964215d7e303e2af563214bd
         size_bytes: 48849
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: current
+      violet-township:
+        exists: true
+        sha256: 65a14ed5452d6405f710e0b46331e6d179ad5f74110e566ff3e4b8ac36aef57b
+        size_bytes: 64991
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -7329,6 +7553,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:canton
+  subdivisions-chillicothe:
+    exists: true
+    sha256: b523eb54652a4ca82094fb850fba124e6ba315d741312d88a0fc2eb8b322686b
+    size_bytes: 434
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:chillicothe
   subdivisions-cincinnati:
     exists: true
     sha256: cdb9437f3b05ce76ba43b132ac31f714853c2286a60319afc08ba6c335b263fc
@@ -7395,6 +7630,28 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:fremont
+  subdivisions-jeffersonville:
+    exists: true
+    sha256: 097343149e380a09561a492d165dbd889171e791d1ec2e7cd82cd03ac871090d
+    size_bytes: 455
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:jeffersonville
+  subdivisions-johnstown:
+    exists: true
+    sha256: b8c29e858cf81c425254dceb583ac0ea76383f3ae69fb9d384e07f1eb125575e
+    size_bytes: 430
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:johnstown
   subdivisions-lancaster:
     exists: true
     sha256: 0dc8118e2c4ca6265fdb50f13d49525e1e54d0e33c4bec26ef2319bb2f092a14
@@ -7474,9 +7731,9 @@ entries:
     site_scope: site:shalersville
   subdivisions-sidney:
     exists: true
-    sha256: edfeff3d83f15689ea4fff5cb7769860b531af5817f3ee46196aad54e77b6220
+    sha256: null
     size_bytes: 315488
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 4
     missing: []
     asof: null
@@ -7505,6 +7762,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:tiffin
+  subdivisions-violet-township:
+    exists: true
+    sha256: b63dcd5035f9eb869072c289d0d413e840dcd669d3d11683e3c982b12cce50f0
+    size_bytes: 464
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:violet-township
   subdivisions-wapakoneta:
     exists: true
     sha256: f3aa63f43d8c0bd583375af416a53235aba278072f56488edfe189ceefc1f939
@@ -7551,9 +7819,9 @@ entries:
     site_scope: site:youngstown
   thermal:
     exists: true
-    sha256: 914f2576686459704ce56c416e57f6ebe1f1770fc24f4660fcdc4508da790c88
+    sha256: null
     size_bytes: 26861427
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 1
     missing: []
     asof: null
@@ -7682,9 +7950,9 @@ entries:
         standing: uncheckable
   usgs-published-low-flow:
     exists: true
-    sha256: 833a49530a8eefca62bb5a7b7724686306d7e913fd2e3491232a02a64e135c80
+    sha256: null
     size_bytes: 16615586
-    lfs_materialized: true
+    lfs_materialized: false
     file_count: 5
     missing: []
     asof: null
