@@ -65,25 +65,18 @@ describe("sites registry — the Watermark network (#304)", () => {
     expect(ftw?.codename).toBe("GCP");
   });
 
-  it("promotes Troy-Piqua to selectable on Urbana parity, not on Lima-shape-matching (#1872)", () => {
+  it("makes Troy-Piqua selectable at Reference", () => {
     const trp = SITES.find((s) => s.slug === "troy-piqua");
     expect(trp?.selectable).toBe(true);
     expect(trp?.status).toBe("live");
-    // The promotion rests on domain activation, not on a full taxonomy: troy-piqua carries the
-    // SAME readiness shape as Urbana, which was promoted on it. `facility` is a deliberate resting
-    // state (no PTI exists) — if a regen ever drops one of the `live` domains, the parity claim is
-    // gone and this fails rather than leaving a hollow site in the switcher.
     const trpReadiness = loadManifest("troy-piqua").readiness;
     expect(trpReadiness).toEqual(loadManifest("urbana").readiness);
-    expect(trpReadiness?.tier).toBe("case");
+    expect(trpReadiness?.tier).toBe("reference");
     expect(trpReadiness?.domains).toEqual({
       backdrop: "live",
-      facility: "seeded",
+      facility: "live",
       places: "live",
       record: "live",
-      // `story: "seeded"` until #1971, on a leads board and no walk. `inquiry` reads the study
-      // instead, and troy-piqua's answers — so the parity with Urbana now holds on what the two
-      // records support rather than on which of them happened to commit a leads YAML.
       inquiry: "live",
     });
   });
@@ -136,49 +129,33 @@ describe("sites registry — the Watermark network (#304)", () => {
     });
   });
 
-  it("promotes Van Wert to selectable on Sidney / Troy-Piqua parity — a documented `seeded` facility (#1267)", () => {
+  it("makes Van Wert selectable at Reference", () => {
     const vwt = SITES.find((s) => s.slug === "van-wert");
     expect(vwt?.selectable).toBe(true);
     expect(vwt?.status).toBe("live");
-    // The third promotion on the `case`-tier line, and the readiness block is byte-identical to
-    // both precedents. What Van Wert adds to the line is the clearest instance of the rule that
-    // `facility: seeded` is a GRADE, not a gap: the campus's own construction-stormwater NOI
-    // certifies — under penalty of law, 2026-07-21 — that its air permit-to-install is
-    // YET_TO_APPLY, and AEP Ohio told Council it had no MW figure for this campus. Both of
-    // #1630's grounding paths are therefore closed by instruments rather than by an unsuccessful
-    // search, so reaching for `live` here would mean re-grading a documented negative.
     const vwtReadiness = loadManifest("van-wert").readiness;
     expect(vwtReadiness).toEqual(loadManifest("troy-piqua").readiness);
-    expect(vwtReadiness?.tier).toBe("case");
+    expect(vwtReadiness?.tier).toBe("reference");
     expect(vwtReadiness?.domains).toEqual({
       backdrop: "live",
-      facility: "seeded",
+      facility: "live",
       places: "live",
       record: "live",
       inquiry: "live",
     });
   });
 
-  it("promotes Bowling Green to selectable on Sidney / Troy-Piqua / Van Wert parity (#1433)", () => {
+  it("makes Bowling Green selectable at Reference", () => {
     const bgn = SITES.find((s) => s.slug === "bowling-green");
     expect(bgn?.selectable).toBe(true);
     expect(bgn?.status).toBe("live");
-    // The fourth promotion on the `case`-tier line, and the readiness block is byte-identical to
-    // all three precedents. Two things are particular to this one. It is the network's first
-    // PORTAGE-basin site — it discharges to Poe Ditch → North Branch Portage → Lake Erie while
-    // DRINKING the Maumee at Waterville, so the two sides of its water balance sit in different
-    // basins and the basin screen needed a Portage POTW inventory that did not exist (#1433).
-    // And `facility: seeded` is again a GRADE rather than a gap: the campus's ~180 MW is the
-    // operator's own disclosed peak, carried `[reference]`, and #1630 keys `live` on an
-    // instrument-grounded load — there is no air permit for the data center itself, because the
-    // gas plant beside it (OPSB 25-0973-EL-BLN) is a separate OPSB-permitted facility.
     const bgnReadiness = loadManifest("bowling-green").readiness;
     expect(bgnReadiness).toEqual(loadManifest("van-wert").readiness);
     expect(bgnReadiness).toEqual(loadManifest("troy-piqua").readiness);
-    expect(bgnReadiness?.tier).toBe("case");
+    expect(bgnReadiness?.tier).toBe("reference");
     expect(bgnReadiness?.domains).toEqual({
       backdrop: "live",
-      facility: "seeded",
+      facility: "live",
       places: "live",
       record: "live",
       inquiry: "live",
@@ -500,7 +477,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
 
   it("rolls up a worked peer's own figures — the row that used to read '—/—' beside a facility pill", () => {
     const bg = siteRollup("bowling-green");
-    expect(bg.tier).toBe("case");
+    expect(bg.tier).toBe("reference");
     expect(bg.documents).toBeGreaterThan(0);
     expect(bg.records).toBeGreaterThan(0);
     // Lima is no longer the only site with numbers: every committed bundle reports its own.
@@ -523,7 +500,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
     // Reference measures four evidence domains. Lima alone hosts the network.
-    expect(net.byTier.reference).toBe(45);
+    expect(net.byTier.reference).toBe(49);
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
@@ -532,6 +509,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
       "akron",
       "ashville",
       "athens",
+      "bowling-green",
       "bryan",
       "bucyrus",
       "canton",
@@ -566,6 +544,9 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
       "springfield",
       "tiffin",
       "toledo",
+      "troy-piqua",
+      "urbana",
+      "van-wert",
       "violet-township",
       "wapakoneta",
       "west-union",

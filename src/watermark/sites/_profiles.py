@@ -43,6 +43,7 @@ from watermark.sites._gis_schemas import (
 )
 from watermark.sites._model import (
     BatteryManufacturer,
+    CampusInfrastructure,
     CoolingModelType,
     DcEndUse,
     DischargeReach,
@@ -1188,6 +1189,16 @@ _VAN_WERT = SiteProfile(
     facilities=(
         SiteFacility(
             name="Van Wert Mega Site",
+            infrastructure=CampusInfrastructure(
+                instrument="permit",
+                party="QTS Realty Trust Inc.",
+                metric="Planned land disturbance",
+                quantity=792,
+                unit="acres",
+                citation="Ohio EPA 2GC08872*AG, coverage 4209398 and notice 4209395, p. 1",
+                source_url="https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209398",
+                scope="Proposed disturbance in the notice covered by the construction stormwater permit. Actual grading and operating demand remain open.",
+            ),
             project_points=(
                 ProjectPoint(
                     latitude=40.893356,
@@ -2174,6 +2185,16 @@ _URBANA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Urbana Technology Hub",
+            infrastructure=CampusInfrastructure(
+                instrument="permit",
+                party="Urbana Owner I LLC",
+                metric="Authorized wetland fill",
+                quantity=0.07,
+                unit="acres",
+                citation="Ohio EPA 251995W, pp. 1-2 (January 8, 2026)",
+                source_url="https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3963850",
+                scope="Mixed development including an electrical substation. This authorization covers wetland fill only. The separate mitigation purchase was 0.2 acre.",
+            ),
             project_points=(
                 ProjectPoint(
                     latitude=40.0887,
@@ -3118,6 +3139,16 @@ _TROY_PIQUA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project Klondike",
+            infrastructure=CampusInfrastructure(
+                instrument="executed_utility_agreement",
+                party="J5 LLC",
+                metric="Reserved water capacity",
+                quantity=2000000,
+                unit="gal/day",
+                citation="City of Piqua and J5, January 23, 2026 water agreement, section 3(a) and Exhibit B",
+                source_url="https://piquaoh.gov/DocumentCenter/View/3717",
+                scope="Tier II includes Tier I. The annual ceiling is 500 million gallons. The reservation does not measure use or specify cooling.",
+            ),
             project_points=(
                 ProjectPoint(
                     latitude=40.113282,
@@ -5363,6 +5394,16 @@ _BOWLING_GREEN = SiteProfile(
     facilities=(
         SiteFacility(
             name="Bowling Green Data Center (Project Accordion)",
+            infrastructure=CampusInfrastructure(
+                instrument="permit",
+                party="Liames LLC",
+                metric="Permitted emergency generators",
+                quantity=7,
+                unit="generators",
+                citation="Ohio EPA P0140430, pp. 18 and 26 (July 14, 2026)",
+                source_url="https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189722",
+                scope="P001-P005 and P010-P011. Excludes three fire pumps and the separate Apollo plant. Electrical ratings remain undisclosed.",
+            ),
             project_points=(
                 ProjectPoint(
                     latitude=41.466186,

@@ -1743,6 +1743,17 @@ export function loadGrounded(facility: FacilityItem): boolean {
  */
 export function projectStats(facility: FacilityItem, grounded: boolean): FigureStatData[] {
   const stats: FigureStatData[] = [];
+  const record = facility.infrastructure;
+  if (record) {
+    stats.push({
+      label: record.metric,
+      value: String(record.quantity),
+      unit: record.unit,
+      evidence: "verified",
+      sub: record.scope,
+      source: record.citation,
+    });
+  }
   if (facility.design_capacity) {
     stats.push({
       label: "Campus design capacity",

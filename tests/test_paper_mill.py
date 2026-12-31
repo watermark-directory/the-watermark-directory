@@ -148,6 +148,16 @@ def test_the_registry_holds_exactly_these_non_data_center_facilities() -> None:
 # Every campus dimension, each with a value a data center could legitimately carry. Set one at a
 # time on a mill, each must be refused by name.
 _CAMPUS_ONLY: dict[str, object] = {
+    "infrastructure": {
+        "instrument": "permit",
+        "party": "Applicant",
+        "citation": "Approval, p. 1",
+        "source_url": "https://example.org/approval",
+        "metric": "Authorized wetland fill",
+        "quantity": 0.07,
+        "unit": "acres",
+        "scope": "Mixed development",
+    },
     "design_capacity": {
         "mw": 10,
         "applicant": "Example",
@@ -361,6 +371,7 @@ def test_defiances_facility_domain_is_live_on_the_permit() -> None:
 # --- the bundle ---------------------------------------------------------------------------
 
 _CAMPUS_COLUMNS = (
+    "infrastructure",
     "design_capacity",
     "it_load_mw",
     "it_load_low_mw",

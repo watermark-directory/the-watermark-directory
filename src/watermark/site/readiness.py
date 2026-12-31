@@ -49,12 +49,10 @@ reading as an answered study.
 
 **It no longer gates the tier** (see :func:`site_tier`).
 
-Facility is graded on **documentary depth** (#1630), not on one economics feed: a facility whose
-operator files a whole-campus design capacity, whose IT load is grounded in a primary instrument
-(an air permit or a filed disclosure) or whose cooling is
-document-disclosed is ``live``; a facility on the record only by name / announcement / site-plan
-SCREENING ([inference]) is ``seeded``. The old rule keyed ``live`` on the ``economics-demand-pressure``
-feed, collapsing permit-grounded (Lima) and screening-only (Urbana) evidence onto one label.
+The facility domain measures documentary depth. Qualifying records include a grounded
+IT load, filed whole-campus capacity, documented cooling and quantified infrastructure
+in a permit or executed utility agreement. A screening estimate or announcement alone
+only seeds the domain. Power and cooling retain their own evidence grades.
 
 The trigger *is* the evidence: nothing above the floor scaffolds. A partial site **locks**
 the domains it lacks and asks for the source, per the repo's spine — never fabricate a value
@@ -214,12 +212,7 @@ def _facility_state(profile: SiteProfile) -> State:
     fac = profile.facility
     if fac is None:
         return "absent"
-    # Documentary depth grades live vs seeded (#1630): an instrument-grounded facility — an air
-    # permit, filed campus capacity, IT disclosure or documented cooling mechanism —
-    # reads `live`; a facility on the record only by name / announcement / site-plan SCREENING
-    # ([inference]) reads `seeded`. Keyed on the profile's OWN facility evidence, not on the
-    # presence of the demand-pressure feed (which the pre-#1630 rule collapsed permit and screening
-    # onto — Urbana's floor-area [inference] and Lima's permit-grounded load both read `live`).
+    # Only the primary facility's own instruments count. Load availability is separate.
     return "live" if fac.is_instrument_grounded else "seeded"
 
 

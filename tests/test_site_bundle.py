@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.34.2"
+_CV = "2.34.3"
 
 
 @pytest.fixture(scope="session")
@@ -919,7 +919,7 @@ def test_urbana_record_domain_publishes_its_worked_corpus(urbana_bundle: Path) -
     assert readiness["domains"]["record"] == "live", (
         f"urbana record should be live off its two extractions, got {readiness}"
     )
-    assert readiness["tier"] == "case"
+    assert readiness["tier"] == "reference"
 
     records = _rows(urbana_bundle, _feeds_by_name(urbana_bundle)["records"])
     by_rel = {r["rel"]: r for r in records}
@@ -1040,28 +1040,16 @@ def test_wpafb_exports_at_reference_tier(wpafb_bundle: Path) -> None:
     assert len(records) == 5
 
 
-def test_troy_piqua_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:
-    """Troy/Piqua's floor (economics-baseline, consumer-energy, rsei) is committed (#1481). The
-    disclosed "Project Klondike" ``SiteFacility`` is SCREENING-only (a floor-area [inference]
-    bracket, MW [open]) → ``facility`` grades ``seeded`` on documentary depth (#1630), NOT live.
-    ``places`` and ``record`` carry the tier: the committed J5 campus assemblage (#1483) and the
-    Piqua WWTP NPDES permit + fact sheet (1PD00008) + DMR are
-    all in-scope now that #1484 relocated the two OEPA extractions under ``oepa/troy-piqua/`` —
-    which reaches this site because ``*/troy-piqua`` is derived from the slug (#1405; the profile
-    enumerated ``oepa/troy-piqua`` until then, now dropped as redundant) — three extractions
-    clearing ``RECORD_LIVE_THRESHOLD`` (previously the two permit extractions orphaned in the flat
-    ``oepa/`` tree, leaving only the sub-threshold DMR). Its own test rather than the shared
-    parametrize group above, since that group asserts ``record``/``facility`` stay fully
-    unscaffolded."""
+def test_troy_piqua_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -> None:
+    """J5's executed water agreement grounds the facility while IT demand remains a screen."""
     out = site_bundle("troy-piqua")
     manifest = _manifest(out)
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case", f"troy-piqua should be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
-    # Screening-only facility → seeded, not live (#1630); places + record carry the case tier.
-    assert domains["facility"] == "seeded"
+    assert domains["facility"] == "live"
     assert domains["places"] == "live"  # committed J5 "Project Klondike" campus assemblage (#1483)
     assert domains["record"] == "live"
     # ``inquiry`` is live on the study (#1971). Note what stopped mattering: the curated leads board
@@ -1213,44 +1201,18 @@ def test_wilmington_exports_at_reference_on_filed_cooling_design(
     assert len(rezoned) == 4 and not any("ARDENT" in p["owner"].upper() for p in rezoned)
 
 
-def test_bowling_green_exports_at_case_tier_on_committed_assembly_geometry(
+def test_bowling_green_exports_at_reference_tier_on_committed_assembly_geometry(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """Bowling Green rose ``backdrop`` -> ``case`` when #1436 committed the land assembly.
-
-    Two domains moved between the last committed bundle and this one, from two different issues,
-    which is readiness behaving as the standing property it is: ``places`` absent -> live on this
-    geometry, and ``record`` absent -> live from #1439's water-permit ingest, which had already
-    landed on main while the committed bundle still showed the old value.
-
-    The file behind ``geo/campus`` is FOUR kinds of claim, not one campus, and the ``role``
-    property is what keeps them apart — this pins that the distinction survives the export.
-    Twelve parcels are the recorded LIAMES, LLC holding; the other three are a rezoning still in
-    its owner's name, the parcel of record for a *different* facility's air permit, and a
-    competitor's colo 4.83 miles away in another jurisdiction. A reader who sums the acreage of
-    this feed gets a number that describes no thing.
-
-    ``inquiry`` (``story`` until #1971) stays live here, on a better signal. The old domain counted
-    a ``project-accordion`` walk whose four chapters were every one of them ``live: false`` — held
-    content, registered but unpublished. The new one counts what the site's own records ground: its
-    ``assembly`` and ``governance`` chapters both read ``data``, off the twelve-parcel Liames
-    register and seven local-legislation instruments. The walk was absorbed into that study (#1970).
-
-    What did NOT move is the point that survives. ``facility`` stays ``seeded``: the #1630
-    downgrade holds, because the campus IT load is still the disclosed ~180 MW peak carried as
-    ``[reference]``, and neither committing land nor ingesting a governance record grounds a load.
-    That single ``seeded`` is the whole reason the tier is ``case`` and not ``reference`` with four
-    of five domains live — a future change that floats it off geometry, off a records feed, or off
-    a registered story fails here.
-    """
+    """The Liames permit quantifies emergency equipment separately from announced MW."""
     bundle = site_bundle("bowling-green")
     manifest = _manifest(bundle)
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case", f"bowling-green should now be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
-    assert domains["facility"] == "seeded"  # ~180 MW peak is [reference], not an instrument (#1630)
+    assert domains["facility"] == "live"
     assert domains["places"] == "live"  # committed land-assembly geometry (#1436)
     assert domains["record"] == "live"  # the 2PD00009 water instruments (#1439) + the #1438 ingest
     # Still live, on a different and better signal (#1971): its ``assembly`` and ``governance``
@@ -1340,48 +1302,18 @@ def test_bowling_green_exports_at_case_tier_on_committed_assembly_geometry(
     assert "LIAMES" not in {p["owner"] for p in others.values()}
 
 
-def test_van_wert_exports_at_case_tier_on_committed_campus_geometry(
+def test_van_wert_exports_at_reference_tier_on_committed_campus_geometry(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """Van Wert rose ``backdrop`` -> ``case`` when #1403 committed the campus geometry.
-
-    Same shape as Sidney's pin above and the same reason: the floor was pulled and everything
-    above it was a lead. ``places`` moved on evidence — ``data/reference/van-wert/
-    parcel-assemblage.geojson`` is the Van Wert County auditor CAMA record of the five parcels
-    deeded to QTS Van Wert LLC in June 2026, which the exporter composes into the ``geo/campus``
-    feed that ``PLACES_GEOMETRY_FEED`` gates on.
-
-    ``record`` then rose to ``live`` in #1405 — not on new evidence, on plumbing. The 2PD00006*VD
-    permit and its fact sheet had been ingested and extracted since #837, but the extractions sat
-    flat at ``data/extracted/oepa/`` while the site's scope reached only ``van-wert/``, so they
-    rendered inside Lima's Allen-County record and Van Wert owned nothing. #1406 added the
-    2PD00006*WD modification package and its draft public notice, so the domain now stands on
-    four ``RecordItem``s rather than two — still the honest count (two permit cycles, each with
-    its own notice-side document), not a fabricated breadth.
-
-    The other two stay put, and pinning them is the point: ``facility`` remains ``seeded``
-    because the #1630 downgrade holds (QTS declines to state capacity, so the IT load is an
-    announced-ceiling ``[reference]`` bracket — committing land does not ground a load); ``story``
-    is absent. A future change that floats either off geometry alone fails here.
-
-    #1402 sharpened that same point on a second axis. The campus's OWN first state permit is now
-    committed — Ohio EPA construction-stormwater coverage ``2GC08872*AG`` under general permit
-    OHC000006, the applicant's NOI and Ohio EPA's approval — and ``facility`` STILL reads
-    ``seeded``. That is the assertion worth having: an instrument naming the operator, the site
-    and the receiving water is not an instrument grounding the *load* or the *cooling*, which is
-    what ``SiteFacility.is_instrument_grounded`` actually grades. Construction coverage expires
-    2028-04-22. The notice does not identify the program behind the PTI field and documents
-    no cooling system, process discharge or electrical load. A change that lifts this domain merely
-    because a permit whose number matches "NPDES" landed in the corpus fails here.
-    """
+    """QTS construction coverage grounds the filed disturbance area only."""
     bundle = site_bundle("van-wert")
     manifest = _manifest(bundle)
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case", f"van-wert should now be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
-    assert domains["facility"] == "seeded"  # announced-ceiling bracket, not a disclosure (#1630)
+    assert domains["facility"] == "live"
     assert domains["places"] == "live"  # committed campus geometry (#1403)
     assert domains["record"] == "live"  # the 2PD00006 permit + fact sheet, in scope since #1405
     # THE regression pin for epic #1968. Van Wert read ``story: absent`` while carrying three merged
@@ -1679,3 +1611,54 @@ def test_export_contacts_is_empty_for_an_absent_store(tmp_path: Path) -> None:
     from watermark.site.contacts import export_contacts
 
     assert export_contacts(tmp_path / "nope.yaml") == []
+
+
+@pytest.mark.parametrize("slug", ["bowling-green", "troy-piqua", "urbana", "van-wert"])
+def test_infrastructure_qualifies_independently_of_it_and_cooling(
+    slug: str, site_bundle: Callable[[str], Path]
+) -> None:
+    data = REPO_ROOT / "data"
+    review = safe_load((data / "research/campus-filings-2026-12-31/manifest.yaml").read_text())
+    site = review["sites"][slug]
+    bundle = site_bundle(slug)
+    feeds = _feeds_by_name(bundle)
+    campus = _rows(bundle, feeds["facility"])[0]
+    record = campus["infrastructure"]
+    if slug == "troy-piqua":
+        agreement = safe_load((data / site["city_agreement"]).read_text())
+        assert agreement["status"].startswith("EXECUTED")
+        assert record["instrument"] == "executed_utility_agreement"
+        assert record["source_url"] == site["city_source"]
+        tier = next(t for t in agreement["capacity_allocations"]["water"] if t["tier"] == "II")
+        quantity = tier["gallons_per_day"]
+    else:
+        assert record["instrument"] == "permit"
+        assert site["permit"] in record["citation"]
+        if slug == "bowling-green":
+            quantity = len(site["emergency_generators"])
+            doc = site["equipment_document"]
+        elif slug == "urbana":
+            quantity = site["wetland_fill_authorized_acres"]
+            doc = site["point"]["document"]
+        else:
+            quantity = site["proposed_disturbance_acres"]
+            doc = site["coverage_document"]
+            assert str(site["point"]["document"]) in record["citation"]
+        assert record["source_url"] == next(d["url"] for d in review["documents"] if d["id"] == doc)
+    assert record["quantity"] == quantity
+    assert _manifest(bundle)["readiness"]["tier"] == "reference"
+    assert campus["it_load_grounding"] in ("screening", "reference")
+    assert campus["cooling_model_source"] == "reference"
+    assert campus.get("genset_count") is None
+    chapters = {
+        r["chapter"]: r["model"]
+        for r in _rows(bundle, feeds["impact-study"])
+        if r["facility_key"] == campus["key"]
+    }
+    stats = {s["label"]: s for s in chapters["project"]["stats"]}
+    assert stats[record["metric"]]["evidence"] == "verified"
+    assert float(stats[record["metric"]]["value"]) == quantity
+    assert stats["IT load"]["evidence"] == "inference"
+    assert stats["Cooling"]["evidence"] != "verified"
+    assert chapters["power"]["status"] == "partial"
+    assert chapters["power"]["gaps"]
