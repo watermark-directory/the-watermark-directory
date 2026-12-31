@@ -269,7 +269,7 @@ leads:
     Norse station off Stripe Road north of US 30. [inference] The location fits the Mega
     Site. [open] Seek a service exhibit naming the customer and separately stating IT load.
     QTS declines to publish capacity. Keep the Haviland 138 kV project separate.
-  source: data/research/campus-demand-2026-12-31/findings.md · PJM TEAC 2026-12-01 AEP slide 29
+  source: data/extracted/van-wert/data-centers.md · data/research/campus-demand-2026-12-31/findings.md · PJM TEAC 2026-12-01 AEP slide 29
   issue: 1408
   note: >-
     ⚠️ PJM's interconnection queue is GENERATION-only — large load never appears in it, so do not
