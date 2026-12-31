@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * Open leads (design "Site Leads") — every gap we're chasing on a site, in the open. Sits in the
  * "The site" dropdown. The board reads the site's own `leads` bundle feed (#796), where every lead
@@ -79,10 +80,10 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
               that section.
             </p>
           </div>
-          <a class="leads-submit" href={submitHref}>
+          {features.submissions && (<a class="leads-submit" href={submitHref}>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             Submit a lead
-          </a>
+          </a>)}
         </div>
       </header>
 
@@ -99,7 +100,7 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
         </div>
 
         <aside class="leads-rail" aria-label="How leads work">
-          <div class="leads-cta">
+          {features.submissions && (<div class="leads-cta">
             <div class="leads-cta-kicker">Build the record</div>
             <div class="leads-cta-h">Know something we don't?</div>
             <p class="leads-cta-p">
@@ -107,7 +108,7 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
               before the record changes.
             </p>
             <a class="leads-cta-btn" href={submitHref}>Submit a lead →</a>
-          </div>
+          </div>)}
 
           <div class="leads-lifecycle">
             <div class="leads-rail-kicker">How a lead closes</div>
@@ -141,10 +142,10 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
             Pick one up, answer it, or bring the document that closes it.
           </p>
         </div>
-        <a class="leads-submit" href={submitHref}>
+        {features.submissions && (<a class="leads-submit" href={submitHref}>
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
           Submit a lead
-        </a>
+        </a>)}
       </div>
     </header>
 
@@ -228,7 +229,7 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
                     </div>
                   </div>
                   <div class="lead-action">
-                    <a class="lead-act-btn" href={submitHref}>{k.action} →</a>
+                    {features.submissions && (<a class="lead-act-btn" href={submitHref}>{k.action} →</a>)}
                     <a class="lead-id" href={`#${l.id}`}>Link to this lead</a>
                   </div>
                 </article>
@@ -243,7 +244,7 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
       </div>
 
       <aside class="leads-rail" aria-label="How leads work">
-        <div class="leads-cta">
+        {features.submissions && (<div class="leads-cta">
           <div class="leads-cta-kicker">Build the record</div>
           <div class="leads-cta-h">Know something we don't?</div>
           <p class="leads-cta-p">
@@ -251,7 +252,7 @@ const LEAD_SOURCE_CLAMP_CHARS = 90;
             before the record changes.
           </p>
           <a class="leads-cta-btn" href={submitHref}>Submit a lead →</a>
-        </div>
+        </div>)}
 
         <div class="leads-lifecycle">
           <div class="leads-rail-kicker">How a lead closes</div>

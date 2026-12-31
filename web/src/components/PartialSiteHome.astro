@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The site home for a PARTIAL network peer (#781) — a thinner-than-Lima selectable site (Fort
  * Wayne: the Project Zodiac campus + rsei/econ/network, but no timeline / people / exhibits).
@@ -222,14 +223,14 @@ const inventory = studyInventory(slug);
   }
 
   {/* The third way in — a question, drawn only from what's on the record. */}
-  <a class="psite-ask" href={withBase("/ask")}>
+  {features.ask && (<a class="psite-ask" href={withBase("/ask")}>
     <span class="psite-ask-mark" aria-hidden="true">✦</span>
     <span class="psite-ask-text">
       <strong>Or just ask a question.</strong> Answers come only from the records we've gathered,
       with a source for each one. If the records don't say, the answer tells you.
     </span>
     <span class="psite-ask-go">Ask the corpus →</span>
-  </a>
+  </a>)}
 
   <div class="psite-foot">
     <span class="footer-pill"><span class="dot" aria-hidden="true"></span>provenance-first</span>

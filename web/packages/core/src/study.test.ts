@@ -291,7 +291,7 @@ describe("study verdicts — defiance (a paper mill and no campus: the study sti
     const { status, reasons } = chapterAvailability(studyChapter("project"), "defiance");
     expect(status).toBe("na");
     expect(reasons).toEqual([
-      "The facility on this site's record, First Quality Tissue Midwest, is a paper mill, not a data center. This chapter is computed for a data-center campus. What the facility's own instruments state is on the facility record.",
+      "First Quality Tissue Midwest is a paper mill. This chapter uses a data-center model that does not apply to this facility. See the facility record for documented activity.",
     ]);
     for (const id of ["water-supply", "heat", "air", "fiscal"]) {
       expect(chapterAvailability(studyChapter(id), "defiance").reasons).toEqual(reasons);
@@ -452,6 +452,7 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
     expect(preview?.otherFacility).toEqual({
       name: "First Quality Tissue Midwest",
       label: "a paper mill",
+      wastewater: "The facility holds discharge permit OH0151754.",
     });
     expect(studyPreview("wpafb")?.otherFacility ?? null).toBeNull();
   });

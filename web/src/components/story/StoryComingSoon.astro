@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * Walk · StoryComingSoon — the coming-soon interstitial served at the story routes (#1526/#1529)
  * for a `comingSoon` story. The routes keep emitting their URLs (so links resolve, not 404) but
@@ -52,7 +53,7 @@ const recordHref = selectable ? siteHref(slug, "/record/") : siteHref(slug, "");
   </p>
   <div class="walk-cta">
     <a class="btn" href={recordHref}>{selectable ? "Browse the record →" : "See the site's build status →"}</a>
-    <a class="walk-cta-secondary" href={withBase("/ask")}>or ask the record a question</a>
+    {features.ask && (<a class="walk-cta-secondary" href={withBase("/ask")}>or ask the record a question</a>)}
   </div>
 </div>
 

@@ -147,9 +147,10 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
   });
 
   it("a Watch names a facility only where one is on the record and is not sized", () => {
-    // No bundle carries an ended project today, and one carries a facility that is not a data
-    // center: Defiance's paper mill (#2418). Every other real Watch reads the standard line,
-    // through the reader's prose pass as well as raw.
+    const expected = new Map([
+      ["defiance", "a paper mill"],
+      ["jeffersonville", "a battery manufacturer"],
+    ]);
     const named: string[] = [];
     for (const slug of bundled) {
       for (const def of STUDY_CHAPTERS) {
@@ -160,10 +161,10 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
         );
         if (reason === undefined) continue;
         named.push(slug);
-        expect(reason, `${slug}/${def.id}`).toMatch(/is a paper mill, not a data center\./);
+        expect(reason, `${slug}/${def.id}`).toContain(`is ${expected.get(slug)}.`);
       }
     }
-    expect([...new Set(named)]).toEqual(bundled.includes("defiance") ? ["defiance"] : []);
+    expect(new Set(named)).toEqual(new Set(bundled.filter((slug) => expected.has(slug))));
     const ended = "The project was rejected: Council vote, 2026-01-12. There is no load to compute.";
     const watch = {
       id: "air",

@@ -14,6 +14,10 @@ import { defineConfig } from "vitest/config";
 // Every test is plain-Node (no `astro:content`, no DOM), so no astro `getViteConfig` /
 // browser environment is needed; workspace packages resolve through node_modules, so the
 // old `@fn` path alias is retired (#1552).
+// The nav and search contract tests exercise the complete set of destinations.
+for (const flag of ["ASK", "SUBMISSIONS", "DOCS", "MCP"]) {
+  process.env[`PUBLIC_${flag}_ENABLED`] = "true";
+}
 const testTimeout = 15000; // pglite/WASM boot (the functions store tests) can exceed the 5s default
 
 export default defineConfig({

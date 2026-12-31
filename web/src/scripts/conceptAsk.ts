@@ -1,3 +1,4 @@
+import { features } from "@watermark/core/features";
 // Hydrates the "ask this concept" widget (#1575, epic #1560 D2). Reads the concept's corpus
 // neighborhood embedded by ConceptAsk.astro, builds a client-side BM25 retriever over it, and
 // renders cited corpus nodes as the reader types — instant, offline, no server, no generation.
@@ -78,7 +79,7 @@ function init(root: HTMLElement): void {
   const renderQuery = (query: string): void => {
     const hits = retrieve(query, RESULT_COUNT);
     if (hits.length === 0) {
-      results.innerHTML = `<li class="ask-empty">Nothing in this concept's corpus neighborhood matches. Try the site-wide <a href="/ask">Ask</a>.</li>`;
+      results.innerHTML = `<li class="ask-empty">Nothing in this concept's corpus neighborhood matches.${features.ask ? ' Try the site-wide <a href="/ask">Ask</a>.' : ""}</li>`;
       if (status) status.textContent = "No matches in this neighborhood";
       return;
     }

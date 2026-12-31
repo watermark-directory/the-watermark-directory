@@ -1,0 +1,32 @@
+id: subdivisions-lebanon
+title: Warren County Political-Subdivision Meeting-Records Registry (Lebanon)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: onboard lebanon --offline
+  connector_ref: watermark.onboard
+  source: >-
+    Empty registry generated from the Lebanon site profile in a fresh data directory.
+    Onboarding preserves existing registries. No Warren County roster or publication
+    findings are included.
+license: Public records (local government open data)
+access_tier: public
+site_scope: site:lebanon
+storage:
+- relpath: reference/subdivisions/lebanon/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- warren-county
+- lebanon
+- meeting-records
+notes: >-
+  This command reproduces only the empty scaffold (#2596). A populated registry needs
+  its own reproducible source and build. Discovery is read-only.

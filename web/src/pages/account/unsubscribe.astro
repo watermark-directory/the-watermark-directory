@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import Base from "~/layouts/Base.astro";
 import { withBase } from "@watermark/core/site";
 
@@ -12,7 +13,7 @@ import { withBase } from "@watermark/core/site";
       <p class="account-flow-msg" id="unsub-msg">Processing your request&hellip;</p>
       <div id="unsub-actions" hidden>
         <a href={withBase("/")} class="btn">Return home</a>
-        <a href={withBase("/account")} class="btn btn--ghost">Manage preferences</a>
+        {features.auth && (<a href={withBase("/account")} class="btn btn--ghost">Manage preferences</a>)}
       </div>
     </div>
   </div>

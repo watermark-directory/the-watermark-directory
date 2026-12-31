@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import { readerText } from "@watermark/core/readerText";
 import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
@@ -176,7 +177,7 @@ const kappaBand =
               The backdrop above is this site's real, per-site data. But no data-center facility is
               disclosed here, so there is no campus load to size against it — and this page will
               not invent one to fill the column. The share appears when a facility does.
-              Know of one? <a href={withSite("/submit")}>Submit the record →</a>
+              {features.submissions && (<>Know of one? <a href={withSite("/submit")}>Submit the record →</a></>)}
             </p>
           </div>
         ) : (
@@ -201,7 +202,7 @@ const kappaBand =
             The demand → consumer-price sensitivity needs an <strong>instrument-grounded</strong>
             campus load — an air permit or a filed disclosure. This site has none yet (a screening
             estimate is a bracket, not a load), so the sensitivity is withheld rather than computed
-            off an inference. <a href={withSite("/submit")}>Have the disclosure? Submit it →</a>
+            off an inference. {features.submissions && (<a href={withSite("/submit")}>Have the disclosure? Submit it →</a>)}
           </p>
         ) : (
           <>

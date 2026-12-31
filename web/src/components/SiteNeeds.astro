@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The per-site "needs" board (#781) — the locked sections from the readiness model (#787),
  * rendered as an open ask for sources.
@@ -41,7 +42,7 @@ if (coolingMethodUndisclosed(slug)) {
   needs.length > 0 ? (
     <div class="needs-cards">
       {needs.map((c) => (
-        <a class="needs-card" href={withSite("/submit")}>
+        <a class="needs-card" href={features.submissions ? withSite("/submit") : undefined}>
           <div class="needs-card-top">
             <span class="needs-card-label">{c.label}</span>
             <span class="needs-card-lock" aria-hidden="true">
@@ -52,7 +53,7 @@ if (coolingMethodUndisclosed(slug)) {
             </span>
           </div>
           <span class="needs-card-desc">{c.holds}</span>
-          <span class="needs-card-go">Have a source? Submit it →</span>
+          {features.submissions && <span class="needs-card-go">Have a source? Submit it →</span>}
         </a>
       ))}
     </div>
@@ -65,7 +66,7 @@ if (coolingMethodUndisclosed(slug)) {
     display: flex; flex-direction: column; border: 1px solid var(--bosc-rule); background: #efece2;
     padding: 16px 18px; text-decoration: none; color: inherit;
   }
-  .needs-card:hover { border-color: var(--bosc-forest); }
+  .needs-card[href]:hover { border-color: var(--bosc-forest); }
   .needs-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .needs-card-label { font-size: var(--fs-body-rel); font-weight: 700; color: var(--bosc-ink); }
   .needs-card-lock { color: var(--bosc-faint); display: inline-flex; }

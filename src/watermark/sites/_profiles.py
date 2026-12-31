@@ -37,10 +37,12 @@ from watermark.sites._gis_schemas import (
     SIDNEY_ZONING_SCHEMA,
     SPRINGFIELD_ZONING_SCHEMA,
     VAN_WERT_PARCEL_SCHEMA,
+    WARREN_PARCEL_SCHEMA,
     WILMINGTON_ZONING_SCHEMA,
     WOOD_PARCEL_SCHEMA,
 )
 from watermark.sites._model import (
+    BatteryManufacturer,
     CoolingModelType,
     DcEndUse,
     DischargeReach,
@@ -49,6 +51,7 @@ from watermark.sites._model import (
     FederalInstallation,
     GensetRatingBasis,
     HallLayout,
+    IndirectDischarge,
     ItLoadGrounding,
     PaperMill,
     PermitEquipment,
@@ -6485,26 +6488,33 @@ _LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies re
     rsei_fips="39165",
     econ_fips="39165",
     eia861_utility_number=10830,
+    # EIA-861 Sales_Ult_Cust_2024, utility 10830 (OH), bundled sales, BA Code.
+    ba_code="PJM",
+    rto_name="PJM Interconnection",
     eia_state="OH",
-    parcels_url="TODO",
+    parcels_url=WARREN_PARCEL_SCHEMA.meta.source_url,
     zoning_url="TODO",
     floodzone_url="TODO",
     gnis_default_state="OH",
     hydro_utm_epsg=32616,
     lsc_default_ga="136",
-    gis_parcel=None,
+    gis_parcel=WARREN_PARCEL_SCHEMA,
     gis_zoning=None,
     gis_flood=None,
     design_lat=39.4242,
     design_lon=-84.2180,
     corridor_name="Turtle Creek (Lebanon)",
-    dominant_hsg="TODO",
-    hsg_citation="TODO",
+    dominant_hsg="C",
+    hsg_citation=(
+        "[reference] USDA NRCS SSURGO via SDA, 2026-12-30, 6x6 grid over Warren County "
+        "parcel 1202100015. Of 24 interior points, 17 rated (15 C, 1 B, 1 C/D) and "
+        "7 unrated. See data/reference/lebanon/README.md (#2596)."
+    ),
     pre_cover="TODO",
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/lebanon/bosc-parcels.geojson",
+    parcels_relpath="reference/lebanon/parcel-assemblage.geojson",
     footprint_relpath="extracted/lebanon/bosc-site-footprint.yaml",
     climatology_relpath="reference/hydrology/lebanon/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/lebanon/atlas14-corridor-ddf.yaml",
@@ -6523,7 +6533,7 @@ _LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies re
     facilities=(),
     serving_utility_citation=(
         "[reference] EIA-861 Utility_Data_2024, City of Lebanon - (OH), municipal "
-        "utility 10830. Campus service remains [open] pending utility agreements."
+        "utility 10830. Sales_Ult_Cust_2024 lists PJM. Campus service remains [open]."
     ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing point pending service records",
@@ -6590,6 +6600,94 @@ _CINCINNATI = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies
 )
 
 
+# Jeffersonville (#2620). Census 2024 place 3938920 in Paint Creek (05060003),
+# Scioto subregion 0506. Ohio EPA 4DP00034 links L-H Battery to the district,
+# whose discharge enters Rattlesnake Creek away from the village point.
+_JEFFERSONVILLE = SiteProfile(
+    slug="jeffersonville",
+    basin="scioto",
+    nwis_sites=["TODO"],
+    nasa_power_lat=39.6534,
+    nasa_power_lon=-83.5516,
+    rsei_fips="39047",
+    econ_fips="39047",
+    eia861_utility_number=0,
+    eia_state="OH",
+    parcels_url="TODO",
+    zoning_url="TODO",
+    floodzone_url="TODO",
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,
+    lsc_default_ga="136",
+    gis_parcel=None,
+    gis_zoning=None,
+    gis_flood=None,
+    design_lat=39.6534,
+    design_lon=-83.5516,
+    corridor_name="Sugar Creek (Jeffersonville)",
+    dominant_hsg="TODO",
+    hsg_citation="TODO",
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/jeffersonville/bosc-parcels.geojson",
+    footprint_relpath="extracted/jeffersonville/bosc-site-footprint.yaml",
+    climatology_relpath="reference/hydrology/jeffersonville/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/jeffersonville/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/jeffersonville/baseline.yaml",
+    rsei_relpath="reference/rsei/jeffersonville/inventory.yaml",
+    consumer_energy_relpath="reference/eia/jeffersonville/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/jeffersonville/demand-pressure.yaml",
+    grid_relpath="reference/eia/jeffersonville/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    facilities=(
+        SiteFacility(
+            key="lh-battery",
+            name="L-H Battery Company",
+            kind=FacilityKind.BATTERY_MANUFACTURER,
+            # Production was underway while construction continued (inspection p. 1).
+            status=FacilityLifecycle.LIVE,
+            operator="L-H Battery Company",
+            operator_citation=(
+                "[verified] Ohio EPA inspected L-H Battery Company on August 26, 2026. "
+                "The plant was producing cells for energy storage while construction continued. "
+                "PDF pp. 1 and 6, data/extracted/oepa/jeffersonville/edoc-4345789.inspection.yaml"
+            ),
+            cooling_model=CoolingModelType.OFF,
+            cooling_model_source="assumption",
+            cooling_model_citation="[assumption] IT load cannot estimate water demand for battery manufacturing.",
+            battery=BatteryManufacturer(
+                classification="battery manufacturer",
+                classification_citation="[verified] Ohio EPA industrial user checklist, item 10, PDF p. 6.",
+                record_relpath="oepa/jeffersonville/edoc-4345789.inspection.yaml",
+                record_citation="[verified] Ohio EPA industrial user inspection dated November 13, 2026, PDF pp. 1-2 and 6.",
+                indirect_discharge=IndirectDischarge(
+                    permit="4DP00034*AP",
+                    receiving_plant="Rattlesnake Sewer District No. 1 Wastewater Treatment Plant",
+                    receiving_plant_permit="4PH00007",
+                    citation=(
+                        "[verified] Ohio EPA identifies the industrial user on page 1 and "
+                        "the receiving plant in finding 3 on page 2. "
+                        "data/extracted/oepa/jeffersonville/edoc-4345789.inspection.yaml"
+                    ),
+                ),
+            ),
+        ),
+    ),
+    serving_utility_citation="[open] Confirm the serving utility from service territory and customer records.",
+    lmp_usd_mwh=0.0,
+    lmp_citation="[open] Pricing point pending utility confirmation",
+    county_name="Fayette County, OH",
+)
+
+
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
     _FINDLAY.slug: _FINDLAY,
@@ -6635,6 +6733,7 @@ SITES: dict[str, SiteProfile] = {
     _JOHNSTOWN.slug: _JOHNSTOWN,
     _LEBANON.slug: _LEBANON,
     _CINCINNATI.slug: _CINCINNATI,
+    _JEFFERSONVILLE.slug: _JEFFERSONVILLE,
 }
 
 # The per-site output relpaths `watermark onboard` writes. Each must be unique to its site so

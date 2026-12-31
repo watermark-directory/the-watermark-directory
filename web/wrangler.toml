@@ -87,6 +87,11 @@ APP_BASE_URL = "https://the.watermark.directory"                    # live site 
 binding = "RATE_LIMIT"
 id = "3149546b7a874aa99c3e94d31412815d"
 
+# Daily token totals use ask:budget:<day>, separate from submission IP counters.
+[[kv_namespaces]]
+binding = "ASK_BUDGET"
+id = "3149546b7a874aa99c3e94d31412815d"
+
 # --- Submissions: file attachments (#243) -----------------------------------------
 # R2 bucket for pre-uploaded submission attachments (/api/attach → /api/submit).
 # Missing → /api/attach returns 503; /api/submit silently drops any attachment_keys.
@@ -115,8 +120,8 @@ preview_bucket_name = "watermark-submission-attachments-dev"
 
 # --- Ask the corpus (/api/ask, Epic #207) -----------------------------------------
 # Non-secret knobs for the ask endpoint. The model + caps also default in code, so this
-# is documentation + override. ASK_ENABLED (kill switch) and secrets are written by
-# `pulumi up` — not set here or in the dashboard. See docs/ask-api.md.
+# is documentation + override. ASK_ENABLED mirrors deploy/features.yaml.
+# Secrets are provisioned separately. See docs/ask-api.md.
 # ASK_MODEL = "claude-opus-4-8"
 # ASK_MAX_TOKENS = "1024"          # hard answer-length cap (cost guard)
 # ASK_TOP_K = "6"                  # retrieval depth over the ask-index
@@ -139,21 +144,13 @@ preview_bucket_name = "watermark-submission-attachments-dev"
 # [ai]
 # binding = "AI"
 
-# The ask endpoint is FAIL-CLOSED (#587): with ASK_ENABLED="true" but no budget KV bound it
-# returns 503 rather than allow unbounded paid model spend behind Turnstile alone. Bind a KV
-# (below) before go-live, OR set ASK_ALLOW_UNCAPPED = "true" to deliberately run uncapped.
-# The per-IP rate limit reads ASK_RATE_LIMIT; the daily budget reads ASK_BUDGET and falls back
-# to ASK_RATE_LIMIT, so binding the one namespace below enforces both.
-#   npx wrangler kv namespace create ASK_RATE_LIMIT
+# Ask fails closed without a daily budget (#587). ASK_BUDGET above uses the existing
+# namespace with distinct daily keys. For optional per-IP throttling, bind a separate
+# namespace as ASK_RATE_LIMIT in both environments.
 # [[kv_namespaces]]
 # binding = "ASK_RATE_LIMIT"
 # id = "<namespace-id>"
-# Optional: a distinct budget counter (enables the daily cap without per-IP limiting):
-# [[kv_namespaces]]
-# binding = "ASK_BUDGET"
-# id = "<namespace-id>"
 
-# --- MCP Streamable HTTP transport (/api/mcp, Epic #910) --------------------------
 # Session storage for the MCP endpoint (#911). Ships dark (MCP_ENABLED kill switch in
 # deploy/features.yaml defaults false). Create the KV namespace and fill in the id;
 # flip mcp: true in features.yaml + pulumi up to go live:
@@ -289,6 +286,11 @@ APP_BASE_URL = "https://the.watermark.directory"
 
 [[env.production.kv_namespaces]]
 binding = "RATE_LIMIT"
+id = "3149546b7a874aa99c3e94d31412815d"
+
+# Daily token totals use ask:budget:<day>, separate from submission IP counters.
+[[env.production.kv_namespaces]]
+binding = "ASK_BUDGET"
 id = "3149546b7a874aa99c3e94d31412815d"
 
 [[env.production.r2_buckets]]

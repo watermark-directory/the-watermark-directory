@@ -42,6 +42,7 @@ interface Env {
   APP_BASE_URL?: string;
   /** Written by `pulumi up` from deploy/features.yaml `preLaunch`. */
   PRE_LAUNCH_ENABLED?: string;
+  AUTH_ENABLED?: string;
   /** Shared secret for __ea HMAC verification. Absent = bypass branch unreachable. */
   EARLY_ACCESS_SECRET?: string;
   /** Cloudflare Pages asset-serving binding — always available in Pages Functions. */
@@ -133,6 +134,11 @@ const preLaunchGate: PagesFunction = async ({ request, env, next }) => {
 
   // Pass through: API routes and anything with a file extension (assets, fonts, etc.)
   if (pathname.startsWith("/api/") || /\.[a-zA-Z0-9]+$/.test(pathname)) {
+    return next();
+  }
+
+  // A visitor must be able to complete sign-in before they have an early-access cookie.
+  if (env.AUTH_ENABLED === "true" && /^\/account\/(login|callback)\/?$/.test(pathname)) {
     return next();
   }
 

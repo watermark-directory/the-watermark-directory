@@ -767,6 +767,22 @@
       "map_lat": 39.1402,
       "map_lon": -84.5058,
       "map_zoom": 12
+    },
+    {
+      "slug": "jeffersonville",
+      "place": "Jeffersonville \u00b7 Fayette",
+      "basin": "Sugar Creek \u00b7 Paint Creek",
+      "basin_major": "scioto",
+      "state": "OH",
+      "county": "Fayette County, OH",
+      "codename": null,
+      "mono": "JEF",
+      "status": "tracking",
+      "selectable": false,
+      "issue": "2620",
+      "map_lat": 39.6534,
+      "map_lon": -83.5516,
+      "map_zoom": 12
     }
   ]
 }

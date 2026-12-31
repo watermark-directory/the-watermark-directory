@@ -1,4 +1,4 @@
-"""Project the active site's disclosed data-center facilities into the `facility` bundle feed.
+"""Project the active site's documented facilities into the `facility` bundle feed.
 
 Generated from ``SiteProfile.facilities`` (the multi-facility model, #1628 / epic #1626 F2) — a
 machine-readable projection, not a new extraction: each figure's provenance rides on the validated
@@ -53,6 +53,8 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
         return None
     items: list[FacilityItem] = []
     for i, fac in enumerate(profile.facilities):
+        industrial = fac.industrial_record
+        record = fac.installation or industrial
         parcels, footprint = _committed_geometry(
             profile, fac, is_primary=(i == 0), settings=settings
         )
@@ -83,6 +85,9 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 status_reached=fac.status_reached,
                 status_citation=fac.status_citation,
                 kind=fac.kind,
+                npdes_permits=record.npdes_permits if record else (),
+                npdes_citation=record.npdes_citation if record else None,
+                indirect_discharge=industrial.indirect_discharge if industrial else None,
                 operator=fac.operator,
                 operator_citation=fac.operator_citation,
                 end_use=fac.end_use,
@@ -144,6 +149,7 @@ def build_facility_summary(settings: Settings | None = None) -> FacilitySummary 
         status_reached=primary.status_reached,
         count=len(profile.facilities),
         primary_name=primary.name,
+        primary_kind=primary.kind,
         primary_operator=primary.operator,
         primary_end_use=primary.end_use,
     )

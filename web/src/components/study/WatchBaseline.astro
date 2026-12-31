@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The Watch state's lower half (the missing-impact-study epic). A project-dependent chapter at
  * a site with no disclosed project used to be two sentences and a nav — a dead end. It stays a
@@ -37,7 +38,7 @@ const answered = studyToc(slug)
 ---
 
 <p class="watch-action">
-  <a href={withSite("/submit")}>Know of a project proposed here? Submit the record →</a>
+  {features.submissions && (<a href={withSite("/submit")}>Know of a project proposed here? Submit the record →</a>)}
 </p>
 
 {baseline && <StudyBaselineSection baseline={baseline} slug={slug} chapterId={def.id} />}

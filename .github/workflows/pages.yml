@@ -21,7 +21,7 @@
 #   - cloudflare-pages environment secrets: CLOUDFLARE_API_TOKEN_NEXT (Pages Write) and
 #     CLOUDFLARE_ACCOUNT_ID. Run credentials_only before a release to check read access.
 #   - Repo var PUBLIC_TURNSTILE_SITE_KEY (public; from `pulumi stack output
-#     turnstileSiteKey`) — flips the /submit form from disabled-placeholder to live.
+#     turnstileSiteKey`) — required for the Ask and Submit pages.
 #   - Optional repo vars PUBLIC_STRIPE_LINK_{FOLLOWER,CONTRIBUTOR,SUSTAINER,ONETIME}
 #     (public Stripe Payment Link URLs, #969) — setting the three monthly-tier vars flips
 #     the Donate section of /about/contributing live; ONETIME gates the one-time strip.
@@ -103,8 +103,7 @@ jobs:
       BASE_PATH: ${{ vars.PAGES_BASE_PATH || '' }}
       # The Turnstile site key is read at *build* time (import.meta.env in submit.astro),
       # so it must be present here, not just as a Function secret. It's public (a repo
-      # variable, from `pulumi stack output turnstileSiteKey`); until it's set the form
-      # renders its disabled placeholder. Setting it flips the form live.
+      # variable, from `pulumi stack output turnstileSiteKey`); without it Astro omits both forms.
       PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
       # Stripe Payment Link URLs for the Donate section of /about/contributing (#969). Read
       # at *build* time (import.meta.env in @watermark/core's donate.ts), so they must be present here.
@@ -181,14 +180,25 @@ jobs:
           key: embedding-vectors-${{ runner.os }}-newest
           restore-keys: embedding-vectors-${{ runner.os }}-
       # Direct upload builds Astro here, before Pages has access to runtime bindings.
-      - name: Read public sign-in settings from Wrangler
+      - name: Check feature switches and read public sign-in settings
         working-directory: web
         run: |
           uv run --no-sync python - <<'PY'
           import os, re, tomllib
           from pathlib import Path
 
-          config = tomllib.loads(Path("wrangler.toml").read_text())["vars"]
+          from watermark.yamlio import safe_load
+
+          wrangler = tomllib.loads(Path("wrangler.toml").read_text())
+          features = safe_load(Path("../deploy/features.yaml").read_text())
+          for scope in (wrangler, wrangler["env"]["production"]):
+              for key, enabled in features.items():
+                  name = ("PRE_LAUNCH" if key == "preLaunch" else key.upper()) + "_ENABLED"
+                  if scope["vars"].get(name) != str(enabled).lower():
+                      raise SystemExit(f"Wrangler {name} must match deploy/features.yaml")
+              if features["ask"] and not any(k["binding"] in ("ASK_RATE_LIMIT", "ASK_BUDGET") for k in scope["kv_namespaces"]):
+                  raise SystemExit("Ask requires a budget binding")
+          config = wrangler["env"]["production"]["vars"]
           if config["AUTH_ENABLED"] == "true":
               if os.environ["SITE_URL"].rstrip("/") != config["APP_BASE_URL"] or os.environ["BASE_PATH"] not in ("", "/"):
                   raise SystemExit("The site origin must match the Cognito callback origin at the domain root")
@@ -272,16 +282,17 @@ jobs:
           name: site-dist
           path: web/dist
 
-      # Stop before anything ships if the hand-off lost a discovery file (#2517). The list is
-      # whatever web/public/.well-known/ commits, so a file added there is covered here and in
-      # the post-deploy check below. An empty or missing directory leaves the glob unexpanded,
-      # which fails too.
-      - name: The discovery files survived the hand-off
+      # The discovery files advertised by this build must survive artifact upload.
+      - name: Check enabled discovery files
         run: |
           set -euo pipefail
-          for src in web/public/.well-known/*; do
-            built="web/dist/.well-known/$(basename "$src")"
-            cmp "$src" "$built" || { echo "::error::${built} is missing or differs from ${src}" >&2; exit 1; }
+          for src in web/discovery/.well-known/* web/discovery/openapi.yaml; do
+            path="${src#web/discovery/}"
+            if grep -Fq "/$path" web/dist/llms.txt; then
+              cmp "$src" "web/dist/$path"
+            else
+              test ! -e "web/dist/$path"
+            fi
           done
 
       # Provision Wrangler via mise — the repo's declared mechanism (web/mise.toml [tools]
@@ -374,9 +385,10 @@ jobs:
           SITE_URL: ${{ vars.PAGES_SITE_URL || 'https://the.watermark.directory' }}
         run: |
           set -euo pipefail
+          shopt -s nullglob
           body="$(mktemp)"
           for url in ${DEPLOYMENT_URL:+"$DEPLOYMENT_URL"} "$SITE_URL"; do
-            for src in web/public/.well-known/*; do
+            for src in web/dist/.well-known/*; do
               target="${url%/}/.well-known/$(basename "$src")"
               ok=""
               for attempt in 1 2 3; do

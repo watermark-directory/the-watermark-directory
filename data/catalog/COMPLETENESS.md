@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-30T21:43:55.994785+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **408** catalogued datasets — **341** reviewed.
-- **400** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **284** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **411** catalogued datasets — **342** reviewed.
+- **403** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **287** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -53,7 +53,7 @@ Snapshot reconciled: **2026-12-30T21:43:55.994785+00:00**. Regenerate with `wate
 | extracted | maumee-tmdl | 1 | 1 | 0 | 0 |
 | extracted | meetings | 1 | 0 | 1 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
-| extracted | oepa | 43 | 43 | 0 | 0 |
+| extracted | oepa | 44 | 44 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
@@ -98,6 +98,7 @@ Snapshot reconciled: **2026-12-30T21:43:55.994785+00:00**. Regenerate with `wate
 | reference | gleif | 1 | 1 | 0 | 0 |
 | reference | greenops | 5 | 5 | 0 | 0 |
 | reference | hydrology | 14 | 14 | 0 | 0 |
+| reference | lebanon | 1 | 1 | 0 | 0 |
 | reference | lima-gis | 1 | 1 | 0 | 0 |
 | reference | lsc | 1 | 1 | 0 | 0 |
 | reference | network | 1 | 1 | 0 | 0 |
@@ -115,7 +116,7 @@ Snapshot reconciled: **2026-12-30T21:43:55.994785+00:00**. Regenerate with `wate
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
 | reference | springfield-gis | 1 | 1 | 0 | 0 |
-| reference | subdivisions | 24 | 24 | 0 | 0 |
+| reference | subdivisions | 25 | 25 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -147,9 +148,10 @@ Snapshot reconciled: **2026-12-30T21:43:55.994785+00:00**. Regenerate with `wate
 | fremont | 80 | 53 | 27 |
 | greenville | 81 | 55 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
+| jeffersonville | 77 | 45 | 32 |
 | johnstown | 77 | 46 | 31 |
 | lancaster | 80 | 54 | 26 |
-| lebanon | 76 | 44 | 32 |
+| lebanon | 78 | 52 | 26 |
 | lima | 144 | 136 | 8 |
 | lordstown | 80 | 54 | 26 |
 | mansfield | 80 | 54 | 26 |

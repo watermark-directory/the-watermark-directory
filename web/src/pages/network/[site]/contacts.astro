@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * Site-level contacts — the directory of people and bodies to reach on this watershed point: the
  * officials the record names, and (as they become documented) the organizers and community groups
@@ -79,10 +80,10 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
               that names it; nothing here is invented, and the routing shown is public.
             </p>
           </div>
-          <a class="contacts-submit" href={submitHref}>
+          {features.submissions && (<a class="contacts-submit" href={submitHref}>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             Add a contact
-          </a>
+          </a>)}
         </div>
       </header>
 
@@ -159,10 +160,10 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
         })}
       </div>
 
-      <p class="contacts-listfoot">
+      {features.submissions && (<p class="contacts-listfoot">
         Know an organizer or group we should list? <a href={submitHref}>Send us the contact →</a>
         We log it as a lead and confirm the source before it appears.
-      </p>
+      </p>)}
 
       {interactive && <BulletinBoard client:only="react" site={slug} turnstileSiteKey={tsKey} />}
     </div>

@@ -1,6 +1,6 @@
-# Feature kill switches — committed here; apply with `pulumi up`.
-# Flipping a toggle requires a git commit + pulumi up, not a dashboard click.
-# That's intentional: changes are git-auditable and apply to exactly one environment.
+# Canonical feature switches for Astro and Pulumi. Mirror the runtime switches in
+# web/wrangler.toml ([vars] and [env.production.vars]). Pages checks both before
+# building. Apply provisioning changes with pulumi up and redeploy the static site.
 #
 # rum controls both RUM_ENABLED (edge beacon endpoint) and PUBLIC_RUM_ENABLED
 # (Astro build-time script injection) — both gates must be on for events to flow.

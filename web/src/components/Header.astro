@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import NavGroup from "./NavGroup.astro";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
@@ -63,15 +64,13 @@ const chipCodename = current?.codename ?? null;
 const herePhase = current ? SITE_STATUS_META[current.status] : null;
 
 // Auth chip — only rendered when the PUBLIC_ build vars are set (kill switch mirrors submit/ask).
-const cognitoDomain = import.meta.env.PUBLIC_COGNITO_DOMAIN ?? "";
-const cognitoClientId = import.meta.env.PUBLIC_COGNITO_CLIENT_ID ?? "";
-const authEnabled = Boolean(cognitoDomain && cognitoClientId);
+const authEnabled = features.auth;
 
 // The platform globals also surfaced in the mobile sheet's "Platform" group. Submit
 // rides here on phones (on desktop it's the right-cluster pill); Ask + Search follow.
 const platformGlobals: { label: string; href: string; section: SectionId }[] = [
-  { label: SUBMIT_LINK.label, href: SUBMIT_LINK.href, section: SUBMIT_LINK.section },
-  { label: "Ask the corpus", href: "/ask", section: "ask" },
+  ...(features.submissions ? [SUBMIT_LINK] : []),
+  ...(features.ask ? [{ label: "Ask the corpus", href: "/ask", section: "ask" as const }] : []),
   { label: "Search", href: "/search", section: "search" },
 ];
 ---
@@ -182,7 +181,7 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
         </div>
       </details>
       <span class="topbar-div" aria-hidden="true"></span>
-      <a
+      {features.submissions && (<a
         class:list={["topbar-submit", { active: active === SUBMIT_LINK.section }]}
         href={withBase(SUBMIT_LINK.href)}
         aria-label={SUBMIT_LINK.label}
@@ -194,8 +193,8 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
         <span class="topbar-submit-label">Submit</span>
-      </a>
-      <a
+      </a>)}
+      {features.ask && (<a
         class:list={["topbar-ask", { active: active === "ask" }]}
         href={withBase("/ask")}
         aria-label="Ask the corpus"
@@ -203,7 +202,7 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
         aria-current={active === "ask" ? "page" : undefined}
       >
         <Icon name="ask" size={15} /> <span class="topbar-ask-label">Ask</span>
-      </a>
+      </a>)}
     </nav>
     {authEnabled && <span id="account-chip-root" style="display: contents"></span>}
     <div class="search">

@@ -71,9 +71,9 @@ the `ASK_PLUGIN_TOKEN` secret is set — with none bound, no header value author
 Turnstile stays required for every request. The Bearer token replaces **only** the
 human-verification step: the per-IP rate limit and account-wide daily budget below still
 apply. This is the surface described by the discovery files
-[`web/public/.well-known/ai-plugin.json`](../web/public/.well-known/ai-plugin.json) +
-[`web/public/openapi.yaml`](../web/public/openapi.yaml), the ChatGPT-side sibling of
-[`web/public/.well-known/mcp.json`](../web/public/.well-known/mcp.json).
+[`web/discovery/.well-known/ai-plugin.json`](../web/discovery/.well-known/ai-plugin.json) +
+[`web/discovery/openapi.yaml`](../web/discovery/openapi.yaml), the ChatGPT-side sibling of
+[`web/discovery/.well-known/mcp.json`](../web/discovery/.well-known/mcp.json).
 
 ### Response — JSON (non-streaming)
 
@@ -199,9 +199,9 @@ A public, **paid** LLM endpoint. Controls (reusing submit's `_lib/`):
 - **Index:** `/ask-index.json` is emitted by the Astro static endpoint
   `src/pages/ask-index.json.ts` over `packages/core/src/askIndex.ts`. The Function fetches it as a
   static asset and caches it per isolate.
-- **Page:** `web/src/pages/ask.astro` + `src/scripts/ask.ts` — framework-free, in the
-  zero-React style of submit. Renders the live form only when `PUBLIC_TURNSTILE_SITE_KEY`
-  is set at build time, else a not-yet-live placeholder pointing at browsing the corpus.
+- **Page:** `web/src/optional/ask.astro` + `src/scripts/ask.ts` — framework-free, in the
+  zero-React style of submit. Astro registers the page only when `ask` is enabled in
+  `deploy/features.yaml` and the build has `PUBLIC_TURNSTILE_SITE_KEY`.
 - **Build/deploy:** unchanged — `watermark export` → `pnpm run build` → Wrangler uploads
   `web/dist` + `web/functions/` to **Cloudflare Pages** (`pages.yml`). This is
   production; the GitHub Pages deploy was never flipped and Cloudflare supersedes it.
@@ -232,7 +232,7 @@ in the Cloudflare dashboard, never in `wrangler.toml`.
 ## Bootstrap (one-time)
 
 Nothing is live until these steps are done: until then the endpoint returns `503`
-(`ASK_ENABLED` unset) and the form shows a disabled placeholder. The Cloudflare secrets
+(`ASK_ENABLED` unset) and Astro omits the page when disabled. The Cloudflare secrets
 can only be set once the Pages project exists (see `docs/submissions-api.md` Phase 1).
 
 1. **Provision the Anthropic key** ([#124](https://github.com/watermark-directory/the-watermark-directory/issues/124)).
@@ -241,19 +241,12 @@ can only be set once the Pages project exists (see `docs/submissions-api.md` Pha
 2. **Turnstile** — reuse the submit endpoint's `TURNSTILE_SECRET_KEY` secret +
    `PUBLIC_TURNSTILE_SITE_KEY` build var (they're shared). If submit is already live,
    nothing to do here.
-3. **Bind the rate-limit + budget KV — REQUIRED before flipping `ASK_ENABLED` on.** The daily
-   budget is **fail-closed (#587)**: an enabled endpoint with no budget KV bound (`ASK_BUDGET`,
-   or its `ASK_RATE_LIMIT` fallback) returns `503` rather than spend unbounded. The per-IP rate
-   limit stays opt-in (off without `ASK_RATE_LIMIT`). To run the **paid** endpoint deliberately
-   uncapped (e.g. a private dry-run) set `ASK_ALLOW_UNCAPPED="true"` — otherwise bind the KV:
-
-   ```sh
-   npx wrangler kv namespace create ASK_RATE_LIMIT   # prints the namespace id
-   ```
-
-   Uncomment the `[[kv_namespaces]]` block with that id, then redeploy. Override the
-   defaults with the `ASK_RATE_LIMIT_*` / `ASK_DAILY_TOKEN_BUDGET` vars if needed.
-4. **Flip it on (last step).** Set `ASK_ENABLED=true` (plain var). With
+3. **Check the budget binding.** Both Wrangler environments bind `ASK_BUDGET` to
+   the existing KV namespace. Daily token totals use the `ask:budget:` prefix.
+   The deployment checks for a budget binding before enabling Ask. Per-IP rate
+   limiting remains optional and requires a separate `ASK_RATE_LIMIT` binding.
+4. **Flip it on (last step).** Set `ask: true` in `deploy/features.yaml` and
+   `ASK_ENABLED="true"` in both Wrangler environments. With
    `PUBLIC_TURNSTILE_SITE_KEY` set at build time, the next build renders the live form.
 
 ### Verify
@@ -274,8 +267,9 @@ Turnstile keys.
 
 ### Turning it off
 
-Set `ASK_ENABLED` to anything but `true` (the endpoint returns `503`; the form shows the
-placeholder on the next build), or unset `ANTHROPIC_API_KEY`.
+Set `ask: false` in `deploy/features.yaml` and `ASK_ENABLED="false"` in both Wrangler
+environments, then redeploy. The API returns `503` and the build omits the Ask page,
+links and plugin manifest. Keep the shared Turnstile key for other forms.
 
 ## Local testing
 
@@ -297,7 +291,7 @@ Two ways to exercise this endpoint locally without spending tokens, both detaile
 | Retrieval index (`/ask-index.json`, BM25, citation-keyed) | **built** (#209) |
 | `/api/ask` Function (retrieve → ground → Anthropic → cite; JSON + SSE) | **built** — dormant until bootstrapped (`ASK_ENABLED`) |
 | Abuse + cost controls (Turnstile, per-IP rate limit, token/budget cap) | **built** (#211 — rate limit/budget opt-in via the `ASK_RATE_LIMIT` KV binding) |
-| `/ask` page + citation-resolution UI | **built** — disabled placeholder until `PUBLIC_TURNSTILE_SITE_KEY` is set |
+| `/ask` page + citation-resolution UI | **built** — requires the Ask switch and `PUBLIC_TURNSTILE_SITE_KEY` |
 | Faithfulness eval (fixture tier in CI; live tier gated) | **built** (#215) |
 | `ANTHROPIC_API_KEY` provisioning | depends on [#124](https://github.com/watermark-directory/the-watermark-directory/issues/124) |
 | Go-live (`ASK_ENABLED=true` + secrets) | manual bootstrap, above — the last step |

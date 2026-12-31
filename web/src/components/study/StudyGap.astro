@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * A study gap rendered as a FINDING (the missing-impact-study epic) — the fixed three-line
  * grammar: the requirement, the absence, the ask. This is the absence register, and it is
@@ -28,7 +29,7 @@ const { gap, inventory = true } = Astro.props as Props;
   </p>
   {gap.producer && <p class="studygap-producer">Who could produce it: {gap.producer}.</p>}
   <div class="studygap-actions">
-    <a class="studygap-submit" href={withSite("/submit")}>Have this record? Submit it →</a>
+    {features.submissions && (<a class="studygap-submit" href={withSite("/submit")}>Have this record? Submit it →</a>)}
     {
       // Curated joins only (the Python projector's STUDY_GAP_LEADS, shipped on the feed
       // row — #1804): the ask is ALREADY on the leads board — link its anchor so the study

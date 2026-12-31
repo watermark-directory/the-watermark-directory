@@ -55,6 +55,9 @@ def test_watershed_chain_is_finest_first(hydro_settings: Settings) -> None:
     chain = wbd.watershed_chain(lon, lat, settings=hydro_settings)
     assert [hu.level for hu in chain] == [12, 10]
     assert chain[0].name == "Pike Run"
+    for hu in chain:
+        meta = wbd.boundary_geojson(hu, queried_point=(lon, lat))["meta"]
+        assert "Selected as the HU containing the queried point." in meta["caveats"]
 
 
 def test_unsupported_level_raises(hydro_settings: Settings) -> None:

@@ -732,6 +732,8 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
 #   collections: []
 withhold:
   documents:
+    # L-H inspection contains a named employee's direct email. Hold pending contact redaction.
+    - "oepa/jeffersonville/edoc-4345789.pdf"
     # Pending redistribution clearance. Vault records mark these files non-redistributable.
     - "wapakoneta/reference/OWEA_2019-Wapakoneta.pdf"
     - "wapakoneta/reference/dayton-development-coalition.pdf"
