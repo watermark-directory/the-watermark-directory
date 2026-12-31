@@ -981,7 +981,6 @@ html:root :is(.trail-link, .nav-mega-spine-head) { display: inline-block; }
 .content > :is(p, ul, ol),
 .section-lead,
 .callout > :is(p, ul, ol),
-.ask-crossref,
 .lead-detail,
 .hublede-item,
 .mth-prose,
@@ -1398,7 +1397,7 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
    `.evidence-*` pills the script emits. */
 .concept-ask { border-top: 1px solid var(--bosc-rule); margin-top: 1.5rem; padding-top: var(--sp-3); }
 .concept-ask h2 { margin: 0 0 0.3rem; font-size: var(--fs-body); }
-.ask-field { margin: var(--sp-2) 0 var(--sp-1); }
+.ask-field { margin: 1rem 0; padding: .8rem; background:var(--bosc-forest); }
 .concept-ask input[type="search"] {
   width: 100%;
   box-sizing: border-box;
@@ -1409,7 +1408,7 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
   color: var(--bosc-ink);
   font: inherit;
 }
-.concept-ask input[type="search"]:focus-visible { outline: 2px solid var(--forest); outline-offset: 1px; }
+.concept-ask input[type="search"]:focus-visible { outline: 2px solid white; outline-offset: 1px; }
 .ask-status {
   font-family: var(--font-mono);
   font-size: var(--fs-nano);
@@ -1429,7 +1428,7 @@ a.card:hover { border-color: var(--bosc-forest); background: var(--bosc-surface)
   letter-spacing: 0.04em;
   color: var(--bosc-muted);
 }
-.ask-hit-title { font-size: var(--fs-body); }
+.ask-hit-title { font-size: 1.08rem; font-weight:650; }
 .ask-hit-snippet { margin: 0.15rem 0 0; font-size: var(--fs-meta); color: var(--bosc-muted); }
 .ask-empty { padding: var(--sp-2) 0; font-size: var(--fs-meta); color: var(--bosc-muted); }
 
@@ -2025,70 +2024,71 @@ details.deck-controls input { margin: 0; flex: none; }
 .seg-row input:checked + label { background: var(--bosc-forest); color: var(--bosc-bg); font-weight: 600; }
 .seg-row input:focus-visible + label { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
 .submit-note { margin: 0.4rem 0 0; font-size: var(--fs-meta); line-height: 1.55; color: var(--bosc-muted); }
-/* Ask → search (#1890): the two retrieval systems fail on different queries, so each names the
-   other rather than leaving a reader at a dead end on its own terms. */
-.ask-crossref {
-  margin: 0 0 1.4rem;
-  padding-left: var(--sp-3);
-  border-left: 2px solid var(--bosc-rule);
-  font-size: var(--fs-meta);
-  line-height: 1.55;
-  color: var(--bosc-muted);
+/* Ask the corpus */
+.ask-page { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); overflow-wrap:anywhere; }
+.ask-page header { padding:1.65rem 0; }
+.ask-label,#ask-length { font:650 .76rem/1.5 var(--bosc-mono); text-transform:uppercase; letter-spacing:.06em; }
+.ask-page header .ask-label { color:var(--bosc-forest); }
+.ask-page h1,.ask-page h2,.ask-sources-title {
+  font:400 clamp(2.65rem,5.5vw,4.5rem)/1.08 Georgia,serif;
+  letter-spacing:-.05em; margin:.4rem 0 .75rem;
 }
-
-/* ---- Ask the corpus (/ask, Epic #207) ---- */
-.ask-card { gap: var(--sp-3); padding: var(--sp-5) var(--sp-5) var(--sp-5); background: var(--bosc-bg); border: 1px solid var(--bosc-rule); border-radius: 14px; box-shadow: 0 2px 7px rgba(20, 24, 40, 0.06); }
-.ask-card textarea { min-height: 3.5rem; }
-.ask-examples { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.ask-example {
-  font: inherit;
-  font-size: var(--fs-meta);
-  color: var(--bosc-forest);
-  background: var(--td-tint);
-  border: 1px solid var(--td-tint-line);
-  border-radius: 999px;
-  padding: var(--sp-1) var(--sp-3);
-  cursor: pointer;
-  text-align: left;
+.ask-page h2,.ask-sources-title {
+  font-size:2rem; letter-spacing:-.035em; margin:1.7rem 0 0;
+  padding-bottom:.65rem; border-bottom:2px solid var(--bosc-forest);
 }
-.ask-example:hover { background: var(--bosc-bg); border-color: var(--bosc-forest); }
-.ask-example:focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
-
-/* The grounded answer + its inline citation markers. */
-.ask-answer { margin: 1.2rem 0 0; padding: var(--sp-4) var(--sp-5); background: var(--bosc-bg); border: 1px solid var(--bosc-rule); border-left: 3px solid var(--bosc-forest); border-radius: 10px; }
-.ask-answer > :first-child { margin-top: 0; }
-.ask-answer > :last-child { margin-bottom: 0; }
-.ask-empty { color: var(--bosc-muted); margin: 0; }
-.ask-cite { font-size: 0.7em; line-height: 0; }
-.ask-cite a { text-decoration: none; font-weight: 700; color: var(--bosc-forest); padding: 0 0.1em; }
-.ask-cite a:hover { text-decoration: underline; }
-.ask-cite--unresolved { color: var(--bosc-inference); font-weight: 700; cursor: help; padding: 0 0.1em; }
-
-/* Streaming controls under the answer: Stop / Copy / Retry (#331). */
-.ask-controls { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: 0.6rem; }
-.ask-ctl {
-  font: inherit;
-  font-size: var(--fs-meta);
-  font-weight: 600;
-  color: var(--bosc-forest);
-  background: var(--td-tint);
-  border: 1px solid var(--td-tint-line);
-  border-radius: 999px;
-  padding: var(--sp-1) var(--sp-3);
-  cursor: pointer;
+.ask-page header p { margin:0; max-width:62ch; font-size:1.12rem; }
+.ask-page a { text-underline-offset:.2em; color:var(--bosc-forest); font-weight:650; }
+.ask-card { background:var(--bosc-forest); color:white; padding:1.45rem; }
+.ask-prompt,.ask-actions { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.ask-card textarea {
+  display:block; width:100%; margin:.55rem 0 1rem; padding:.85rem; resize:vertical;
+  font:inherit; font-size:1.1rem; line-height:1.45; border:none; color:var(--bosc-ink); background:var(--bosc-surface);
 }
-.ask-ctl:hover { background: var(--bosc-bg); border-color: var(--bosc-forest); }
-.ask-ctl:focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
-.ask-ctl--stop { color: var(--bosc-danger); border-color: rgba(198, 40, 40, 0.3); }
-.ask-ctl--stop:hover { background: var(--bosc-bg); border-color: var(--bosc-danger); }
-
-/* Sources-used list under the answer. */
-.ask-sources-title { margin: 1rem 0 0.4rem; font-size: var(--fs-caption); letter-spacing: 0.04em; text-transform: uppercase; color: var(--bosc-muted); font-weight: 700; }
-.ask-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
-.ask-source { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; font-size: var(--fs-sm); }
-.ask-source-marker { font-weight: 700; color: var(--bosc-forest); flex: none; }
-.ask-source-link { font-weight: 600; }
-.ask-source-loc { font-size: var(--fs-caption); color: var(--bosc-muted); }
+.ask-card :focus-visible { outline:2px solid white; outline-offset:3px; }
+.ask-actions .cf-turnstile { flex:1; max-width:32rem; }
+.ask-page button { cursor:pointer; font:inherit; color:var(--bosc-forest); background:none; font-weight:650; }
+.ask-actions button,.ask-page .ask-ctl { padding:.7rem 1.3rem; border:1px solid currentColor; }
+.ask-actions button { color:white; min-width:8rem; }
+.ask-actions button:hover { background:var(--bosc-ink); }
+.ask-actions button:disabled { cursor:wait; opacity:.75; }
+.ask-examples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); column-gap:1.5rem; }
+.ask-page .ask-example { display:flex; gap:.7rem; text-align:left; justify-content:space-between; border:none; padding:1rem 0; line-height:1.45; }
+.ask-example:hover { text-decoration:underline; text-underline-offset:.2em; }
+.ask-guide { display:flex; flex-wrap:wrap; gap:1rem 2rem; margin:1rem 0; padding-top:1rem; border-top:1px solid var(--bosc-rule); color:var(--bosc-muted); font-size:.95rem; }
+.ask-guide p { flex:2 1 30rem; margin:0; }
+.ask-guide p:last-child { flex:1 1 16rem; }
+.ask-guide a { display:block; width:fit-content; margin-top:.3rem; }
+#ask-status { margin:0; font-weight:600; }
+#ask-status:not(:empty) { margin-top:1rem; }
+#ask-status[data-kind="err"],.ask-page #ask-stop { color:var(--bosc-danger); }
+.ask-controls:not([hidden]) { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:.75rem; }
+.ask-page .ask-ctl:hover { background:var(--bosc-surface); }
+#ask-submitted { font-weight:650; line-height:1.5; }
+.ask-answer { font-size:1.08rem; line-height:1.65; max-width:68ch; }
+.ask-cite { font:650 .8rem/0 var(--bosc-mono); }
+.ask-cite a { padding:.1rem .2rem; background:var(--td-tint); }
+.ask-cite--unresolved { color:var(--bosc-inference); cursor:help; }
+.ask-sources { list-style:none; margin:0; padding:0; }
+.ask-source { display:grid; grid-template-columns:auto 1fr; gap:.4rem 1rem; align-items:baseline; padding:1rem 0; border-bottom:1px solid var(--bosc-rule); }
+.ask-source-marker { grid-column:1; grid-row:1; font:650 1rem var(--bosc-mono); color:var(--bosc-forest); }
+.ask-source-link { grid-column:2; grid-row:1; font-size:1.08rem; }
+.ask-source .evidence,.ask-source-loc { grid-column:2; justify-self:start; }
+.ask-source-loc { font: .85rem/1.5 var(--bosc-mono); color:var(--bosc-muted); white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .ask-page header { padding:1.1rem 0; }
+  .ask-actions { flex-direction:column; align-items:stretch; gap:.75rem; }
+  .ask-card { margin-inline:-1.5rem; padding:1rem; }
+  .ask-card textarea { font-size:1rem; }
+  .ask-page .ask-example + .ask-example { border-top:1px solid var(--bosc-rule); }
+  .ask-examples { grid-template-columns:1fr; }
+  .ask-source { column-gap:.65rem; }
+  .ask-source-loc { grid-column:1/-1; font-size:.8rem; }
+  .ask-guide { margin-top:1.5rem; }
+}
+@media(max-width:365px) {
+  .ask-card { margin-inline:-2.5rem; padding-inline:.625rem; }
+}
 
 /* About: the "what this is" method panel + principles (design "Home, Submit & About"). */
 .about-meta { margin-top: 1.4rem; padding-top: var(--sp-4); border-top: 1px solid var(--bosc-rule); font-family: var(--bosc-mono); font-size: var(--fs-caption); color: var(--td-faint); }

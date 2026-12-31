@@ -156,5 +156,5 @@ export function renderSources(citations: AskCitation[], base = "/"): string {
       );
     })
     .join("");
-  return `<p class="ask-sources-title">Sources used</p><ul class="ask-sources">${items}</ul>`;
+  return `<h2 class="ask-sources-title">Sources used</h2><ul class="ask-sources">${items}</ul>`;
 }

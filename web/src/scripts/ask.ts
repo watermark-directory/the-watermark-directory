@@ -33,12 +33,17 @@ const input = document.getElementById("ask-question") as HTMLTextAreaElement | n
 const statusEl = document.getElementById("ask-status");
 const answerEl = document.getElementById("ask-answer");
 const sourcesEl = document.getElementById("ask-sources");
+const response = document.getElementById("ask-response");
+const responseHeading = document.getElementById("ask-response-heading");
+const submitted = document.getElementById("ask-submitted");
+const examples = document.getElementById("ask-examples");
+const lengthEl = document.getElementById("ask-length");
 const controlsEl = document.getElementById("ask-controls");
 const stopBtn = document.getElementById("ask-stop") as HTMLButtonElement | null;
 const copyBtn = document.getElementById("ask-copy") as HTMLButtonElement | null;
 const retryBtn = document.getElementById("ask-retry") as HTMLButtonElement | null;
 
-if (form && input && statusEl && answerEl && sourcesEl) {
+if (form && input && statusEl && answerEl && sourcesEl && response && submitted && responseHeading) {
   const endpoint = form.dataset.endpoint || "/api/ask";
   const base = form.dataset.base || "/";
 
@@ -64,11 +69,21 @@ if (form && input && statusEl && answerEl && sourcesEl) {
   let stopped = false; // the user pressed Stop — finalize the partial as deliberate
   let lastAnswer = ""; // raw text of the last completed/partial answer, for Copy
 
-  // Example-question chips seed the input and submit immediately.
+  // Keep the previously submitted question with its answer while drafting a new one.
+  const updateDraft = () => {
+    if (lengthEl) lengthEl.textContent = `${input.value.length} / 1,000`;
+    if (retryBtn)
+      retryBtn.hidden =
+        !submitted.textContent || input.value.trim() !== submitted.textContent || Boolean(abort);
+  };
+  input.addEventListener("input", updateDraft);
+
+  // Examples, like Search handoffs, are editable before using a verification token.
   for (const chip of document.querySelectorAll<HTMLButtonElement>(".ask-example")) {
     chip.addEventListener("click", () => {
       input.value = chip.dataset.q || chip.textContent || "";
-      form.requestSubmit();
+      updateDraft();
+      input.focus();
     });
   }
 
@@ -83,14 +98,16 @@ if (form && input && statusEl && answerEl && sourcesEl) {
     input.focus();
   }
 
+  updateDraft();
+
   const showEmpty = (): void => {
     // Announce the outcome in the live status region too — the answer area isn't a live
     // region, so a screen reader that heard "Searching…" needs this to learn it resolved.
+    responseHeading.textContent = "No answer found";
     setStatus("No answer found in the record.", "info");
     sourcesEl.innerHTML = "";
     answerEl.innerHTML =
-      '<p class="ask-empty">The record doesn\'t answer that. ' +
-      "Try rephrasing, or browse the corpus and timeline directly.</p>";
+      '<p class="ask-empty">Try naming a party, document or date to narrow your question.</p>';
     answerEl.hidden = false;
     lastAnswer = "";
     setControls({ retry: true }); // nothing to copy, but the question can be re-asked
@@ -104,6 +121,7 @@ if (form && input && statusEl && answerEl && sourcesEl) {
       return;
     }
     // Announce completion (same a11y reason as showEmpty) and nudge toward verification.
+    responseHeading.textContent = "Answer";
     setStatus("Answer ready — verify each citation.", "ok");
     answerEl.innerHTML = renderAnswer(a, citations, base);
     sourcesEl.innerHTML = renderSources(citations, base);
@@ -122,8 +140,7 @@ if (form && input && statusEl && answerEl && sourcesEl) {
     let candidates: AskCitation[] = []; // resolve [n] markers live until `done` filters them
     let started = false; // first delta seen — switch from the count hint to the answer
     let terminal = false; // a `done` or `error` event was handled
-    answerEl.hidden = false;
-    setControls({ stop: true }); // a request is in flight — offer to stop it
+
     try {
       for (;;) {
         const { done, value } = await reader.read();
@@ -146,7 +163,9 @@ if (form && input && statusEl && answerEl && sourcesEl) {
             } catch {}
             if (!started) {
               started = true;
-              setStatus("", ""); // clear the progress note only once an answer is arriving
+              answerEl.hidden = false;
+              responseHeading.textContent = "Draft answer";
+              setStatus("Writing an answer…", "info");
             }
             // Live citation links: candidates carry the same per-marker metadata the final
             // citations do, so markers the answer actually uses link identically at `done`.
@@ -167,45 +186,33 @@ if (form && input && statusEl && answerEl && sourcesEl) {
             setStatus(`Couldn't answer: ${msg}`, "err");
             // Keep whatever streamed; let the reader re-ask.
             lastAnswer = full.trim();
+            if (lastAnswer) responseHeading.textContent = "Partial answer";
             setControls({ copy: Boolean(lastAnswer), retry: true });
           }
         }
       }
-    } catch (e) {
-      // The user pressed Stop (we aborted the fetch) — keep the partial as a finished,
-      // if incomplete, answer. Any other read error falls through to the drop handling.
-      if (stopped) {
-        const a = full.trim();
-        if (a) {
-          answerEl.innerHTML = renderAnswer(a, candidates, base);
-          sourcesEl.innerHTML = "";
-          answerEl.hidden = false;
-          lastAnswer = a;
-          setStatus("Stopped — partial answer; it may be incomplete.", "info");
-          setControls({ copy: true, retry: true });
-        } else {
-          setStatus("Stopped before any answer arrived.", "info");
-          setControls({ retry: true });
-        }
-        return;
-      }
-      throw e;
+    } catch {
+      // Both a deliberate abort and a failed read can end without a terminal frame.
     }
-    // The stream closed without a terminal event (e.g. the connection dropped). Don't leave
-    // a half-rendered answer with raw [n] markers: format what arrived and flag it incomplete.
     if (!terminal) {
-      const a = full.trim();
-      if (a) {
-        answerEl.innerHTML = renderAnswer(a, candidates, base);
-        sourcesEl.innerHTML = "";
+      lastAnswer = full.trim();
+      if (lastAnswer) {
+        responseHeading.textContent = "Partial answer";
+        answerEl.innerHTML = renderAnswer(lastAnswer, candidates, base);
         answerEl.hidden = false;
-        lastAnswer = a;
-        setStatus("The connection ended before the answer finished — it may be incomplete.", "err");
-        setControls({ copy: true, retry: true });
+        setStatus(
+          stopped ? "Stopped. The answer is incomplete." : "The connection ended before the answer finished.",
+          stopped ? "info" : "err",
+        );
       } else {
-        setStatus("The connection ended before any answer arrived. Please try again.", "err");
-        setControls({ retry: true });
+        setStatus(
+          stopped
+            ? "Stopped before any answer arrived."
+            : "The connection ended before any answer arrived. Please try again.",
+          stopped ? "info" : "err",
+        );
       }
+      setControls({ copy: Boolean(lastAnswer), retry: true });
     }
   };
 
@@ -253,19 +260,21 @@ if (form && input && statusEl && answerEl && sourcesEl) {
     abort?.abort();
   });
 
-  // Copy: lift the raw answer text to the clipboard, with a brief confirmation.
-  copyBtn?.addEventListener("click", () => {
-    if (!lastAnswer || !navigator.clipboard) return;
-    void navigator.clipboard.writeText(lastAnswer).then(
-      () => {
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = "Copied";
-        window.setTimeout(() => {
-          copyBtn.textContent = prev;
-        }, 1500);
-      },
-      () => {},
-    );
+  let copyTimer = 0;
+  copyBtn?.addEventListener("click", async () => {
+    if (!lastAnswer) return;
+    const text = lastAnswer;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (lastAnswer !== text) return;
+      copyBtn.textContent = "Copied";
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => {
+        copyBtn.textContent = "Copy answer";
+      }, 1500);
+    } catch {
+      setStatus("Copy unavailable. Select the answer text to copy it.", "err");
+    }
   });
 
   // Retry: re-run the same question through the full submit flow (re-checks the challenge).
@@ -275,6 +284,7 @@ if (form && input && statusEl && answerEl && sourcesEl) {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (abort) return;
     const question = input.value.trim();
     if (question.length < 3) {
       setStatus("Type a question about the record.", "err");
@@ -288,15 +298,22 @@ if (form && input && statusEl && answerEl && sourcesEl) {
 
     const submitBtn = form.querySelector<HTMLButtonElement>("button[type=submit]");
     if (submitBtn) submitBtn.disabled = true;
+    input.readOnly = true;
+    submitted.textContent = question;
+    if (examples) examples.hidden = true;
+    response.hidden = false;
+    responseHeading.textContent = "Your question";
+    if (copyBtn) copyBtn.textContent = "Copy answer";
     stopped = false;
     lastAnswer = "";
     answerEl.hidden = true;
     answerEl.innerHTML = "";
     sourcesEl.innerHTML = "";
-    setControls({}); // hide all controls until a request is in flight
+    setControls({ stop: true });
     setStatus("Searching the record…", "info");
 
     void ask(question, token).finally(() => {
+      input.readOnly = false;
       if (submitBtn) submitBtn.disabled = false;
       abort = null;
       turnstile()?.reset(); // a Turnstile token is single-use; reset for the next ask
