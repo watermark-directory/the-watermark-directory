@@ -399,3 +399,15 @@ lists 094-106404-00.009 (QTS New Albany I LLC) and 094-106404-00.010
 two tax lots. It does not assign units to buildings or include 1235 Beech.
 
 Permit SHA-256 `268ab9123f5351533c1312acb13add85c4f7fb4ea4e544e0f8ae12c3f4922db0`.
+
+### QTS cooling evidence, December 31, 2026
+
+[verified] The [City construction list](https://newalbanyohio.org/community-development/project-updates/)
+places two new NAL1 data centers at 1235 and 1225 Beech Road. The
+[May 2025 report](https://newalbanyohio.org/wp-content/uploads/2025/06/CD-2025-05.pdf)
+and [QTS campus directory](https://q.com/data-centers/new-albany-1/) agree on these addresses.
+[reference] QTS says its [greenfield standard](https://q.com/resources/do-data-centers-use-a-lot-of-water/)
+covers every new greenfield building since 2019. Its [design explanation](https://q.com/resources/how-qts-data-centers-use-closed-loop-cooling-to-eliminate-ongoing-water-use/)
+describes a sealed loop without ongoing evaporative loss. [inference] Model these new builds
+under that standard, subject to confirmation. [open] Building-specific equipment, any exceptions
+and fill quantities. Keep Intel's permitted towers and the NAL2 project separate.

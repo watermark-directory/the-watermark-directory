@@ -53,25 +53,197 @@ candidates:
     by the City''s industrial-pretreatment / IU permit and sewer-use agreement (the C2 ask, #1688). No
     facility-own discharge permit is wired — either genuinely dry, or blowdown goes to sewer under a City
     sewer-use agreement not in ECHO (→ C2 records request).'
-  citation: '[reference] company claim (NOT instrument-confirmed): Meta describes closed-loop, liquid-cooled
-    with dry coolers — ''no operational water'', with domestic/cleaning/fire use only. In tension with
-    the NWWSD wholesaling BG water to Meta (contract ceiling 1.5 MGD, Aug 2024; conflicting ~50k vs ~600k
-    GPD figures; a Meta-funded 2 MG tank + 16-in main) — that reconciliation is tracked at the water sub-issue
-    #1439, not decided here. B5 (#1685) RAN that tension through the A3 cooling harness and the pin SURVIVES,
-    but as a reservation_conflict rather than an untested claim: the district-linked ~600,000 gpd design
-    commitment is a demand signal independent of Meta''s own account of its cooling, and is disproportionate
-    to ''no operational water''. It cannot re-archetype the pin — a negotiated ceiling is not a withdrawal
-    or discharge instrument — and the harness confirmed there is no instrument to be had: the campus buys
-    finished water (so the Ohio DNR withdrawal registry, which records withdrawals from waters of the
-    state, carries no Meta/Liames/Accordion/NWWSD registration in Wood County at all), and a full ECHO
-    sweep of the county finds every campus-linked record under the CONSTRUCTION stormwater general permit
-    with no process outfall and no DMR. With OHD000001 withdrawn 2026-07-21, an INDIVIDUAL NPDES permit
-    is the only remaining instrument on the DIRECT-DISCHARGE path — but that is not the only path, and
-    here it may well be the wrong one: this campus''s discharge route is not established, and a facility
-    blowing down to a sanitary sewer files no DMR at all and is disclosed instead by the City/district
-    industrial-pretreatment (IU) permit and sewer-use agreement, which is what the records ask actually
-    seeks. See data/reference/oepa/cooling-reconciliation.yaml. Replace with a documented cooling design
-    when an NPDES/water instrument lands.'
+  citation: '[reference] Meta''s Middleton Township letter (Meta-Middleton-Township-Letter-010726.pdf,
+    p. 1) describes closed-loop cooling. Epoch AI projects 68 unidentified dry coolers in Q2 2027 (Meta
+    Bowling Green, Cooling). Meta describes a system that is liquid-cooled with dry coolers — ''no operational
+    water'', with domestic/cleaning/fire use only. In tension with the NWWSD wholesaling BG water to Meta
+    (contract ceiling 1.5 MGD, Aug 2024; conflicting ~50k vs ~600k GPD figures; a Meta-funded 2 MG tank
+    + 16-in main) — that reconciliation is tracked at the water sub-issue #1439, not decided here. B5
+    (#1685) RAN that tension through the A3 cooling harness and the pin SURVIVES, but as a reservation_conflict
+    rather than an untested claim: the district-linked ~600,000 gpd design commitment is a demand signal
+    independent of Meta''s own account of its cooling, and is disproportionate to ''no operational water''.
+    It cannot re-archetype the pin — a negotiated ceiling is not a withdrawal or discharge instrument
+    — and the harness confirmed there is no instrument to be had: the campus buys finished water (so the
+    Ohio DNR withdrawal registry, which records withdrawals from waters of the state, carries no Meta/Liames/Accordion/NWWSD
+    registration in Wood County at all), and a full ECHO sweep of the county finds every campus-linked
+    record under the CONSTRUCTION stormwater general permit with no process outfall and no DMR. With OHD000001
+    withdrawn 2026-07-21, an INDIVIDUAL NPDES permit is the only remaining instrument on the DIRECT-DISCHARGE
+    path — but that is not the only path, and here it may well be the wrong one: this campus''s discharge
+    route is not established, and a facility blowing down to a sanitary sewer files no DMR at all and
+    is disclosed instead by the City/district industrial-pretreatment (IU) permit and sewer-use agreement,
+    which is what the records ask actually seeks. See data/reference/oepa/cooling-reconciliation.yaml.
+    Replace with a documented cooling design when an NPDES/water instrument lands.'
+- site: canton
+  facility: Midwest Digital Gateway
+  cooling_claim: hybrid_adiabatic
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so Midwest Digital Gateway can never hold blowdown coverage under it. This absence is permanent, not
+    pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose this
+    facility''s cooling discharge. That path is not the only one — a facility that blows down to a POTW
+    sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s industrial-pretreatment
+    / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
+    — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
+    C2 records request).'
+  citation: '[reference] Corscale describes outside air for most of the year (mdgcanton.com). Canton Repository,
+    September 24, 2026, reports evaporative cooling and a 400,000 gallon peak day. [inference] Seasonal
+    assistance fits both accounts. Actual equipment, annual use and duty cycle remain open. See canton/data-centers.md.'
+- site: coshocton
+  facility: Aligned CMH-02 (Conesville)
+  cooling_claim: closed_loop_dry
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so Aligned CMH-02 (Conesville) can never hold blowdown coverage under it. This absence is permanent,
+    not pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose
+    this facility''s cooling discharge. That path is not the only one — a facility that blows down to
+    a POTW sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s
+    industrial-pretreatment / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge
+    permit is wired — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement
+    not in ECHO (→ C2 records request).'
+  citation: '[reference] Aligned, Coshocton County community FAQ, June 2026, p. 2. Air-cooled heat rejection
+    and a sealed loop with deionized water. Initial fill and maintenance volumes remain open. See data/extracted/coshocton/data-centers.md.'
+- site: hamilton-middletown
+  facility: Project Mila (Trenton)
+  cooling_claim: hybrid_adiabatic
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so Project Mila (Trenton) can never hold blowdown coverage under it. This absence is permanent, not
+    pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose this
+    facility''s cooling discharge. That path is not the only one — a facility that blows down to a POTW
+    sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s industrial-pretreatment
+    / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
+    — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
+    C2 records request).'
+  citation: '[reference] Prologis community forum, March 2, 2026, reported by WOSU March 25. Outside air
+    with direct evaporative cooling using water about 3% of the year. See data/extracted/hamilton-middletown/data-centers.md.
+    IT capacity remains open.'
+- site: johnstown
+  facility: Cologix Johnstown (COL7 and COL8)
+  cooling_claim: closed_loop_dry
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so Cologix Johnstown (COL7 and COL8) can never hold blowdown coverage under it. This absence is permanent,
+    not pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose
+    this facility''s cooling discharge. That path is not the only one — a facility that blows down to
+    a POTW sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s
+    industrial-pretreatment / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge
+    permit is wired — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement
+    not in ECHO (→ C2 records request).'
+  citation: '[reference] Cologix Johnstown project update, November 13, 2026, describes recirculation
+    with dry coolers. Cologix lists site capacities of 50 MW at COL7 and 21 MW at COL8 without identifying
+    the IT share. See cologix.com/data-centers/columbus/.'
+- site: new-albany
+  facility: QTS New Albany I
+  cooling_claim: closed_loop_dry
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so QTS New Albany I can never hold blowdown coverage under it. This absence is permanent, not pending:
+    on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose this facility''s
+    cooling discharge. That path is not the only one — a facility that blows down to a POTW sanitary sewer
+    holds no NPDES permit at all, and its flow is disclosed instead by the City''s industrial-pretreatment
+    / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
+    — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
+    C2 records request).'
+  citation: '[reference] QTS reports non-evaporative closed loops for every new greenfield building since
+    2019 (Do Data Centers Use a Lot of Water?, 2026). [inference] Apply this standard to the two new NAL1
+    buildings listed by New Albany at 1235 and 1225 Beech Road. Site equipment, exceptions and fill remain
+    open. See data/extracted/new-albany/data-centers.md.'
+- site: piketon
+  facility: PORTS-Pike Technology Campus
+  cooling_claim: closed_loop_dry
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so PORTS-Pike Technology Campus can never hold blowdown coverage under it. This absence is permanent,
+    not pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose
+    this facility''s cooling discharge. That path is not the only one — a facility that blows down to
+    a POTW sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s
+    industrial-pretreatment / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge
+    permit is wired — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement
+    not in ECHO (→ C2 records request).'
+  citation: '[reference] OpenAI, openai.com/index/openai-joins-ports-pike-project, August 17, 2026. Air-cooled
+    recirculating loops for the data center. Initial fill, makeup and the separate generation facilities
+    are outside this claim.'
+- site: sandusky
+  facility: Aligned NEO-01 (Perkins Township)
+  cooling_claim: closed_loop_dry
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so Aligned NEO-01 (Perkins Township) can never hold blowdown coverage under it. This absence is permanent,
+    not pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose
+    this facility''s cooling discharge. That path is not the only one — a facility that blows down to
+    a POTW sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s
+    industrial-pretreatment / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge
+    permit is wired — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement
+    not in ECHO (→ C2 records request).'
+  citation: '[reference] Aligned lists closed-loop chilled water for its Ohio campuses (aligneddc.com/northeast-ohio-data-centers/).
+    For NEO-01 in Perkins Township, Aligned specifies air-cooled chillers in Spectrum News, December 3,
+    2026. This describes the announced design. Equipment across all four permitted buildings and actual
+    makeup remain open.'
+- site: sidney
+  facility: AWS Sidney Data Center Campus
+  cooling_claim: hybrid_adiabatic
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so AWS Sidney Data Center Campus can never hold blowdown coverage under it. This absence is permanent,
+    not pending: on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose
+    this facility''s cooling discharge. That path is not the only one — a facility that blows down to
+    a POTW sanitary sewer holds no NPDES permit at all, and its flow is disclosed instead by the City''s
+    industrial-pretreatment / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge
+    permit is wired — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement
+    not in ECHO (→ C2 records request).'
+  citation: '[reference] Amazon''s Sidney webinar (2026-09-03, 28:57-29:18) describes outside air with
+    evaporative assistance during the hottest 3% of the year. The City (sidneyoh.com/526) summarizes about
+    5 million gallons annually at seven buildings. Use the executed agreement for projected cooling withdrawals
+    and sewer returns. Neither the seasonal share nor the ratio of contracted volumes measures tower cycles
+    or actual consumption. See data/extracted/sidney/data-centers.md.'
 - site: springfield
   facility: 5C Data Centers "CMH01"
   cooling_claim: closed_loop_dry
@@ -124,8 +296,10 @@ candidates:
     / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
     — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
     C2 records request).'
-  citation: '[reference] Closed-loop cooling disclosed at the Feb-2026 City of Urbana meeting — developer
-    stated water use ''comparable to a standard office building'' (Urbana Daily Citizen 2026-02-18). Undercuts
+  citation: '[reference] The Urbana project describes air heat rejection without towers, evaporation or
+    geothermal cooling (urbanaohiodatacenter.com/sustainability, Dec 31 2026). The final equipment schedule
+    remains [open]. Closed-loop cooling disclosed at the Feb-2026 City of Urbana meeting — developer stated
+    water use ''comparable to a standard office building'' (Urbana Daily Citizen 2026-02-18). Undercuts
     the buried-valley water-abstraction thesis. Not a document extraction; refine to [verified] on an
     ingested mechanical/plumbing permit. B4 (#1684) reviewed it against the record and the pin is KEPT
     unchanged, because neither instrument the reconciliation harness reads can reach this campus: the
@@ -154,7 +328,8 @@ candidates:
     / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
     — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
     C2 records request).'
-  citation: '[reference] operator/developer claim (NOT instrument-confirmed): closed-loop cooling (Danfoss-patented
+  citation: '[reference] QTS describes a one-time water charge of the data hall loop. Heat rejection equipment
+    and fill volume remain open (Van Wert FAQ). The developer describes closed-loop cooling (Danfoss-patented
     equipment); QTS states the campus ''does not consume water for cooling once operational'', characterizing
     ongoing use as ''about what 4 households use per month'' (q.com/data-centers/van-wert; vanwert.org/water-treatment).
     Same closed-loop pattern that undercut the Urbana water thesis (#1327). Carries an [open] discrepancy
@@ -212,7 +387,7 @@ candidates:
 - site: wilmington
   facility: Cosler Farm campus
   cooling_claim: hybrid_adiabatic
-  cooling_source: reference
+  cooling_source: document
   ohd000001_status: not_available
   facility_own_discharge: unknown
   facility_npdes_id: null
@@ -227,11 +402,7 @@ candidates:
     / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
     — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
     C2 records request).'
-  citation: '[reference] DIRECT EVAPORATIVE cooling disclosed in the joint Port Authority / City Data
-    Center FAQs, with a projected ~6M gal/yr cooling-water CONSUMPTION and water-cooled operation only
-    ~11 days/yr (dry/free-cooling otherwise) — mapped to the HYBRID_ADIABATIC archetype (dry with seasonal
-    evaporative assist). The disclosed ~6M gal/yr at the screening IT load implies a very low water-use
-    effectiveness (near-dry operation), which UNDERCUTS a large-abstraction premise — the water-thesis
-    finding. Not a document extraction; the reserved withdrawal MGD, the Caesar Creek Lake source contract,
-    and the WUE/back-solve reconciliation are the water plan (#1472). Wastewater returns to the City WWTP
-    -> NPDES OH0028134 -> Lytle Creek -> Todd Fork -> Little Miami.'
+  citation: '[verified] Bohler, LLC, March 2, 2026 response to City of Wilmington Planning, pp. 3-4, data/extracted/wilmington/data-centers.md.
+    The proposed air handlers use direct evaporative cooling with optional in-row liquid heat exchangers.
+    The applicant projects water use on 11 days per year and about 6 million gallons annually. Installed
+    equipment, actual use and IT demand remain open.'

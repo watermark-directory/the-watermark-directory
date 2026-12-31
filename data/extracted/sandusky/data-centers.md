@@ -222,8 +222,10 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
   PDF p. 3, 262664W PDF p. 3). That is a
   **conditional**. It does not say any of those will happen, and it is not evidence of a well or an
   intake. No well log, intake permit or ODNR withdrawal registration has been looked for `[open]`.
-- **Cooling:** "air plus a closed-loop water-glycol system" is the company's statement to the press
-  `[reference]`. No instrument read here describes the cooling system. Do not read the small
+- **Cooling design.** [reference] [Aligned](https://aligneddc.com/northeast-ohio-data-centers/)
+  lists closed-loop chilled water. The operator identifies air-cooled chillers specifically for
+  NEO-01 in [Spectrum News](https://spectrumnews1.com/oh/cleveland/news/2026/12/03/lake-erie--data-centers--water--great-lakes--health).
+  Future buildings may differ. No instrument read here describes the cooling system. Do not read the small
   sanitary design flow as proof of a dry cooling design: it measures what goes down the sewer, not
   what is drawn or evaporated `[open]`.
 

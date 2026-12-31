@@ -268,6 +268,14 @@ Source: Empty registry created by `watermark onboard newark` for #1284. Enumerat
 | --- | --- | --- |
 | `reference/subdivisions/newark/subdivisions.yaml` | application/x-yaml | no |
 
+### `subdivisions-oregon` — Oregon and Lucas County public meeting registry
+
+Source: Empty registry created by `watermark onboard oregon`. Enumeration requires a roster of local public bodies. · License: Public records (local government open data) · Access: public · Site scope: site:oregon · Refresh: on-demand
+
+| file | type | lfs |
+| --- | --- | --- |
+| `reference/subdivisions/oregon/subdivisions.yaml` | application/x-yaml | no |
+
 ### `subdivisions-piketon` — Pike County Political-Subdivision Meeting-Records Registry (Piketon)
 
 Source: Hand-curated registry, scaffolded empty by `watermark onboard piketon` (2026-12-17). No Pike County roster is committed yet, so no body is enumerated and no discovery sweep has run. When one lands, publishing blocks come from a read-only discovery pass (`watermark --site piketon subdivisions discover`) folded in by hand — discovery never rewrites this file, so it is not a regenerator. · License: Public records (local government open data) · Access: public · Site scope: site:piketon · Refresh: on-demand

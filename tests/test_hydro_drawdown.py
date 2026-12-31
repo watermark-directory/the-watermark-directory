@@ -206,7 +206,7 @@ _NO_STRESS = {
     "wpafb": "a federal enclave: cooling archetype `off`",
     "van-wert": "a sealed dry loop: makeup ~0",
     "findlay": "method undisclosed and no stated makeup: only the bracket envelope",
-    "west-union": "method disclosed, IT load still open: the basis cannot be derived",
+    "west-union": "filed campus capacity only, IT split is a screen",
     "wilmington": "method disclosed, load a screening bracket: the stress would be one too",
 }
 
@@ -240,11 +240,10 @@ def test_a_county_census_alone_ships_no_drawdown_screen(
     assert sweep is not None and "sensitivity override" in sweep.pumping_mgd.citation
 
 
-def test_a_stated_makeup_is_screened_though_the_method_is_undisclosed(
+def test_a_stated_makeup_takes_priority_over_the_hybrid_model(
     hydro_settings: Settings, hydro_settings_for: Callable[[str], Settings]
 ) -> None:
-    # Sidney's cooling method is `unknown`, the same archetype as Findlay's. What separates them
-    # is that Sidney's makeup is on the record, so the method test must not reach it.
+    # The contract projection takes precedence over the generic seasonal model.
     params, _ = _params(hydro_settings)
     scen = dd.site_cooling_makeup_scenario(params, settings=hydro_settings_for("sidney"))
     assert scen is not None and scen.pumping_mgd.value == 0.0126

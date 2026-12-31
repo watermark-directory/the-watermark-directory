@@ -400,11 +400,18 @@ def test_a_filed_load_disclosure_grounds_a_second_campus_load() -> None:
     assert project.stats[0].source == "filed disclosure"
 
 
-def test_a_second_campus_states_the_intake_its_own_record_carries() -> None:
-    """Sidney's real row beside another campus: 0.0126 MGD is contracted, the method is not known."""
+@pytest.mark.parametrize("method_open", [True, False])
+def test_a_second_campus_states_the_intake_its_own_record_carries(method_open: bool) -> None:
+    """The contract projection holds with or without the separate cooling disclosure."""
     items = build_facility_feed(Settings(site="sidney"))
     assert items is not None
     row = items[0].model_dump(mode="json") | {"is_primary": False}
+    if method_open:
+        row.update(
+            cooling_model="unknown",
+            cooling_model_source="assumption",
+            cooling_model_citation="Open",
+        )
     payloads, counts = _two_campuses(**row)
     rows = build_impact_study(payloads, site="testsite", feed_counts=counts, facility_domain="live")
     water = {r.chapter: r.model for r in rows[15:]}["water-supply"]
@@ -413,6 +420,9 @@ def test_a_second_campus_states_the_intake_its_own_record_carries() -> None:
     (stat,) = water.stats
     assert (stat.value, stat.unit, stat.evidence) == ("0.013", "MGD", "verified")
     assert stat.source == row["makeup_citation"]
+    if not method_open:
+        assert not water.gaps
+        return
     (gap,) = water.gaps
     assert "ties no" not in gap.missing_record and "neither" not in gap.missing_record
     assert "not the cooling method" in gap.missing_record

@@ -338,19 +338,13 @@ leads:
   kind: question
   status: review
   tag: inference
-  title: Cycles of concentration back-solve to ≈4.0 — that brackets the cooling model, it does not close it
+  title: How often will Amazon run evaporative cooling at Sidney?
   detail: >
-    The only description of this campus's cooling design anywhere on the public record is one
-    sentence in the City's 2026-04-27 staff presentation: "All wastewater, including cooling tower
-    discharges, are required to be discharged to the sanitary sewer." `[verified]`. Back-solving the
-    service agreement's own projections — makeup 4,600,000 gal/yr divided by blowdown 1,160,000
-    gal/yr = 3.97 — gives cycles of concentration of about 4.0, the signature of a closed-loop
-    evaporative tower. `[inference]`. This is the first documentary handle on a cooling model that
-    `_SIDNEY.facility` still correctly carries as UNKNOWN, and it must stay UNKNOWN: a projection
-    inside a service agreement is not a design disclosure, and a reservation is a ceiling rather
-    than a metered use. What would actually close it is the air PTI, the SIU permit, or a mechanical
-    permit or equipment schedule naming the towers.
-  source: data/extracted/sidney/incentive-instruments.yaml (derived, cycles of concentration) · data/extracted/sidney/data-centers.md "The cooling mechanism finally appears in a record"
+    [reference] Amazon describes a design using outside air alone about 97% of the year
+    and evaporation during hot weather. [verified] Section 1.1 of the service agreement
+    projects 4.6 million gallons of annual cooling withdrawal and 1.16 million returned.
+    [open] The projections do not establish actual hours, tower equipment or metered use.
+  source: data/extracted/sidney/incentive-instruments.yaml · data/extracted/sidney/data-centers.md · https://sidneyoh.com/526/Sidney-Data-Center-FAQ
   issue: 1380
 - id: RATE-CLASS-BAR
   kind: signal

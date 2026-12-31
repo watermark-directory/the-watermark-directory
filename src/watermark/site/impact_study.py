@@ -1216,9 +1216,7 @@ def _probes(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> list[
         if _facility_load_available(ctx, facility):
             return []
         # A facility whose load is entirely `[open]` has no bracket to describe (#1983): saying
-        # "a screening bracket" would assert a figure the record does not carry. West Union /
-        # Buck Canyon is the first — the campus is disclosed, but the only MW on the record is
-        # filed for an unnamed customer, so `SiteFacility.it_load_mw` is None.
+        # "a screening bracket" would assert a figure the record does not carry.
         if facility is not None and facility.get("it_load_mw") is None:
             return [
                 "the facility is disclosed but its IT load is not instrument-grounded — no "
@@ -1456,7 +1454,23 @@ def _compose_project(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition
     it_load = facility.get("it_load_mw")
     low = facility.get("it_load_low_mw")
     high = facility.get("it_load_high_mw")
-    if low is not None or it_load is not None:
+    if (
+        it_load is not None
+        and low == it_load == high
+        and facility.get("it_load_grounding") == "disclosure"
+    ):
+        stats.append(
+            StudyStat(
+                label="IT load",
+                value=_js_num(it_load),
+                unit="MW",
+                evidence="verified",
+                basis="grounded",
+                sub="Approximate design capacity. Actual demand remains open.",
+                source=facility.get("it_load_citation"),
+            )
+        )
+    elif low is not None or it_load is not None:
         grounded = _facility_load_available(ctx, facility)
         value = (
             f"{_js_num(_js_round(low))}{_EN_DASH}{_js_num(_js_round(high))}"

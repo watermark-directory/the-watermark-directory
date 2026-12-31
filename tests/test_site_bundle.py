@@ -569,8 +569,11 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
     feed_counts = {f["name"]: f["count"] for f in manifest["feeds"]}
     # `inquiry` (#1971) reads the study's own verdicts, so the recompute needs the shipped
     # `impact-study` feed as well as the counts.
+    # The site study comes first. Later sets describe other campuses independently.
+    rows = _impact_study_rows(bundle_dir)
+    site_key = rows[0]["facility_key"] if rows else None
     study_statuses = {
-        row["chapter"]: row["model"]["status"] for row in _impact_study_rows(bundle_dir)
+        row["chapter"]: row["model"]["status"] for row in rows if row["facility_key"] == site_key
     }
     implied = compute_readiness(get_profile(slug), feed_counts, study_statuses)
     assert implied == manifest["readiness"]
@@ -656,8 +659,8 @@ def test_west_union_exports_at_reference_tier(site_bundle: Callable[[str], Path]
     assert action["project_name"] == campus["name"]
     assert action["applicant"] == design["applicant"]
     assert action["electrical_capacity"]["mw"] == design["mw"] == 1300
-    assert campus.get("it_load_grounding") is None
-    assert not get_profile("west-union").has_facility_power_basis
+    assert campus["it_load_grounding"] == "screening"
+    assert get_profile("west-union").has_facility_power_basis
     assert "block 19" in design["citation"]
     project = next(
         row["model"]
@@ -667,8 +670,8 @@ def test_west_union_exports_at_reference_tier(site_bundle: Callable[[str], Path]
     stats = {stat["label"]: stat for stat in project["stats"]}
     assert stats["Campus design capacity"]["value"] == "1300"
     assert stats["Campus design capacity"]["evidence"] == "verified"
-    assert "IT load" not in stats
-    assert campus.get("it_load_mw") is None
+    assert stats["IT load"]["evidence"] == "inference"
+    assert campus["it_load_mw"] == 1007.8
     assert manifest["facility"]["status"] == "construction"
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]

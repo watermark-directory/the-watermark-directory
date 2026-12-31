@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-31T18:31:39.217264+00:00'
+reconciled_at: '2026-12-31T19:25:08.180964+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -768,10 +768,10 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 802762f586e952354ccdb67dc23c36d65936387b40fc9bcdff2ffbd9b5524306
-    size_bytes: 1046184
+    sha256: ed70cda9231d365b1df16d2c2ca8b043cba4b0616bebf9543bec46e9fb26a2b8
+    size_bytes: 1053427
     lfs_materialized: true
-    file_count: 40
+    file_count: 41
     missing: []
     asof: null
     stale: false
@@ -816,8 +816,8 @@ entries:
         standing: uncheckable
       canton:
         exists: true
-        sha256: 1f26cb0f9e9cb55418a866902cd790fdcecfa6824c7d6a327980f3934d5271f3
-        size_bytes: 5227
+        sha256: aa4549c6e959e4d8db023b7dab1af0b6929c908fa9a7e7cbd3a00b24e1a822ee
+        size_bytes: 6165
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -852,8 +852,8 @@ entries:
         standing: uncheckable
       coshocton:
         exists: true
-        sha256: 127bb2355b657441a1cad737e0b7124ba98d8e36a355dd5c9229630e2cebd6d0
-        size_bytes: 2686
+        sha256: 1d8dcfb421cf5fa80e0914247100aa28d7894f68e3ae77424bf410f70b097458
+        size_bytes: 3596
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -915,8 +915,8 @@ entries:
         standing: uncheckable
       hamilton-middletown:
         exists: true
-        sha256: c9b95733df2972f0c6958c517e2deea738799f23f0adfb52b1ea53b502829edb
-        size_bytes: 18569
+        sha256: c4251499308ffb3f29c0a10616fd679f488385de7a1e6540abc2b06a0355a579
+        size_bytes: 19128
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -924,8 +924,8 @@ entries:
         standing: uncheckable
       johnstown:
         exists: true
-        sha256: 345cf86f6d92f4108449f7a7d81d02610bd9846d20702ac8274b13ce6a80a236
-        size_bytes: 10558
+        sha256: e7c9957a3d726bf70b74440b5b65b613f61be17e43a3f80ba834d050ebaa2945
+        size_bytes: 11354
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -960,8 +960,17 @@ entries:
         standing: uncheckable
       new-albany:
         exists: true
-        sha256: b28472273377740989c0274cbdf1f8e34a25d24cb6d3f91bfad1481057a30ac1
-        size_bytes: 28644
+        sha256: f5c83eb18cd85d2d70c39a401443903b89882b6e9e2d291cb8bde3d72597fadd
+        size_bytes: 29600
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      oregon:
+        exists: true
+        sha256: e6c8e35e5c03582b9113146b09b5a692ac47b2b437d33e839a31cb5e26bb79eb
+        size_bytes: 1747
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -996,8 +1005,8 @@ entries:
         standing: uncheckable
       sandusky:
         exists: true
-        sha256: e90b49a1bac28a3f30c289810569afeaf8b376fe9327049d613af3d51259b6b4
-        size_bytes: 39150
+        sha256: 27df42671dfa04e6eef84c0586c1a79aa375565fa3130810f27767d5db7b89da
+        size_bytes: 39393
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1014,8 +1023,8 @@ entries:
         standing: uncheckable
       sidney:
         exists: true
-        sha256: d8a5c0ae8df84536459880c811ef2c3f636cab0fa4f902ffd36a3cc61d8d4f30
-        size_bytes: 70122
+        sha256: 3bc53006db72a98fb0583bce595005a70d3738317b59d4c6729db13705338995
+        size_bytes: 70163
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1095,8 +1104,8 @@ entries:
         standing: uncheckable
       west-union:
         exists: true
-        sha256: 9db13020210e6a8d2b9ecce7a13e8f02ad54ebd8ca83b24c052ffda0d2b76330
-        size_bytes: 58387
+        sha256: fa75c1f2ce16618db86a5b5dbfb537c5bb0ef5a9c978bba911f1789ce4347cac
+        size_bytes: 59086
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1104,8 +1113,8 @@ entries:
         standing: uncheckable
       wilmington:
         exists: true
-        sha256: 1d344ee37e4b3039b1e18c0de22ee930318b83deba0411b4a0cd0c41b7b10db9
-        size_bytes: 49349
+        sha256: a7969789d3e1fdd5078469fb2bd1b00ebf0a8d4294608bd5930b52a35e85e3b2
+        size_bytes: 49703
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1173,8 +1182,8 @@ entries:
     site_scope: site:athens
   data-centers-canton:
     exists: true
-    sha256: 1f26cb0f9e9cb55418a866902cd790fdcecfa6824c7d6a327980f3934d5271f3
-    size_bytes: 5227
+    sha256: aa4549c6e959e4d8db023b7dab1af0b6929c908fa9a7e7cbd3a00b24e1a822ee
+    size_bytes: 6165
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1206,8 +1215,8 @@ entries:
     site_scope: site:cleveland
   data-centers-coshocton:
     exists: true
-    sha256: 127bb2355b657441a1cad737e0b7124ba98d8e36a355dd5c9229630e2cebd6d0
-    size_bytes: 2686
+    sha256: 1d8dcfb421cf5fa80e0914247100aa28d7894f68e3ae77424bf410f70b097458
+    size_bytes: 3596
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1272,8 +1281,8 @@ entries:
     site_scope: site:greenville
   data-centers-hamilton-middletown:
     exists: true
-    sha256: 51e15a8fb6f5710b1d5b07275318d89c5653973dbbe2d02a285f32a6d379a933
-    size_bytes: 28500
+    sha256: 89839d3e6e0bd88285ace8eb9b19c8f2501a5c2d6bc6a4a57bec9380f7babae2
+    size_bytes: 29059
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -1283,8 +1292,8 @@ entries:
     site_scope: site:hamilton-middletown
   data-centers-johnstown:
     exists: true
-    sha256: 345cf86f6d92f4108449f7a7d81d02610bd9846d20702ac8274b13ce6a80a236
-    size_bytes: 10558
+    sha256: e7c9957a3d726bf70b74440b5b65b613f61be17e43a3f80ba834d050ebaa2945
+    size_bytes: 11354
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1325,6 +1334,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:lordstown
+  data-centers-oregon:
+    exists: true
+    sha256: e6c8e35e5c03582b9113146b09b5a692ac47b2b437d33e839a31cb5e26bb79eb
+    size_bytes: 1747
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:oregon
   data-centers-ottawa:
     exists: true
     sha256: 6df23f08a8327e3f3fd965902d2066e26d26fe8be8754c7bdbb1f1719d97a092
@@ -1360,8 +1380,8 @@ entries:
     site_scope: site:portsmouth
   data-centers-sandusky:
     exists: true
-    sha256: e90b49a1bac28a3f30c289810569afeaf8b376fe9327049d613af3d51259b6b4
-    size_bytes: 39150
+    sha256: 27df42671dfa04e6eef84c0586c1a79aa375565fa3130810f27767d5db7b89da
+    size_bytes: 39393
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1382,8 +1402,8 @@ entries:
     site_scope: site:shalersville
   data-centers-sidney:
     exists: true
-    sha256: d8a5c0ae8df84536459880c811ef2c3f636cab0fa4f902ffd36a3cc61d8d4f30
-    size_bytes: 70122
+    sha256: 3bc53006db72a98fb0583bce595005a70d3738317b59d4c6729db13705338995
+    size_bytes: 70163
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1470,8 +1490,8 @@ entries:
     site_scope: site:wapakoneta
   data-centers-west-union:
     exists: true
-    sha256: d41ce4e103e4f18dc0fe8e7752e7916ee4f049a739f6a7f3d046f36d0621165a
-    size_bytes: 66837
+    sha256: af675dfe67181b1c95798d238c03761ad4dee503372a83b037b3fd9a8e98e071
+    size_bytes: 67536
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -1481,8 +1501,8 @@ entries:
     site_scope: site:west-union
   data-centers-wilmington:
     exists: true
-    sha256: 1d344ee37e4b3039b1e18c0de22ee930318b83deba0411b4a0cd0c41b7b10db9
-    size_bytes: 49349
+    sha256: a7969789d3e1fdd5078469fb2bd1b00ebf0a8d4294608bd5930b52a35e85e3b2
+    size_bytes: 49703
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -2284,10 +2304,10 @@ entries:
     site_scope: basin:wabash
   economics-baseline:
     exists: true
-    sha256: 817937529754a10da62610353ce30c11db35ecd1f2125b9cbe22b7538e8ff7e3
-    size_bytes: 1574147
+    sha256: 39aaeb4ab238897526942a6587582a2d8d4bb7bc7c2f292575ac3aec8a8466cf
+    size_bytes: 1609095
     lfs_materialized: true
-    file_count: 49
+    file_count: 50
     missing: []
     asof: null
     stale: false
@@ -2555,6 +2575,15 @@ entries:
         asof: null
         stale: false
         standing: undated
+      oregon:
+        exists: true
+        sha256: ddcaa1ae5ccec969e16b284910e8d67c47f939cf3304ec601a36695325004196
+        size_bytes: 34948
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
       ottawa:
         exists: true
         sha256: 28ab350a73ab44c5eefa661ab974da231c20c275cb4d171846f17f3a3e6a08db
@@ -2748,10 +2777,10 @@ entries:
     site_scope: basin-shared
   eia-consumer-energy:
     exists: true
-    sha256: 48f31fc58c21341f2f7f58ced51e9e3ccdc3c407f23bf1f8179b4e9f28187bf5
-    size_bytes: 209686
+    sha256: 121023ed9694869e2eb8e92bd33de9b18bfc9b22b5594b58755a6f2db76b09da
+    size_bytes: 211044
     lfs_materialized: true
-    file_count: 49
+    file_count: 50
     missing: []
     asof: null
     stale: false
@@ -3019,6 +3048,15 @@ entries:
         asof: null
         stale: false
         standing: undated
+      oregon:
+        exists: true
+        sha256: 774ce588c53e0f4bc8630d07ac81a3f7049ae3c6e3fe6dc02121c202209e51c8
+        size_bytes: 1358
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
       ottawa:
         exists: true
         sha256: 27e447a04909a5c9c4652a1432cc273efb858ebddc130173d1a490de9fb0a081
@@ -3201,10 +3239,10 @@ entries:
         standing: undated
   eia-demand-pressure:
     exists: true
-    sha256: 60f6d3d2a1a6619be0384678f9c0cfd0f3759fb386aa620edd7d6d20652b30f2
-    size_bytes: 38520
+    sha256: 1ce40a99b89eda2dea64f3191d0d12cc6f18eb494e2467301ff8097dc021a5db
+    size_bytes: 44834
     lfs_materialized: true
-    file_count: 12
+    file_count: 14
     missing: []
     asof: null
     stale: false
@@ -3247,6 +3285,15 @@ entries:
         asof: null
         stale: false
         standing: undated
+      new-albany:
+        exists: true
+        sha256: 1e23dce17674ffbf8c3e83d9c1d64a1e93fc36016aa7cc0b0e42a29d9e7fea95
+        size_bytes: 3179
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
       portsmouth:
         exists: true
         sha256: 366e9df15d218b4c642e9b9eb71b16f42feb58ccc6d8747e05cc2f7fc204070f
@@ -3258,8 +3305,8 @@ entries:
         standing: undated
       sandusky:
         exists: true
-        sha256: 0fa762714753765e3e14b3676fc67345721d096992597b655e9520f940b54f90
-        size_bytes: 3165
+        sha256: 7bf51240e45d77af348e0a47fefb695ad378621166c98796d3bf66089816c198
+        size_bytes: 3168
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3267,7 +3314,7 @@ entries:
         standing: undated
       sidney:
         exists: true
-        sha256: 3c27e9366cd77c10731ee8d7e781b64301ff9a006fe34b7bb4e72d96e421b11e
+        sha256: 94646a155329ba2780254a3b5f36069d1fd2e61b84ab3deff832fe498fb3d21c
         size_bytes: 3169
         lfs_materialized: true
         file_count: 1
@@ -3310,6 +3357,15 @@ entries:
         asof: null
         stale: false
         standing: undated
+      west-union:
+        exists: true
+        sha256: b7f6318637cdc714156719a15af4dfc643079f7614f1420cfb993e7c23e5a28b
+        size_bytes: 3132
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
       wilmington:
         exists: true
         sha256: 599e709db9629bb4b006df214559c4c951c3c674c37c8c1e52a0f0921c2ea878
@@ -3321,10 +3377,10 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: cc1d094aae6ccb43bfd8afd2d2ab895425ce2684586a01365dc61dc7b23ff0c8
-    size_bytes: 220469
+    sha256: f7e5df67d1dc82327b3f256ad96c6b857ca7345f8a828980d2beaa4cc550c84c
+    size_bytes: 226467
     lfs_materialized: true
-    file_count: 49
+    file_count: 50
     missing: []
     asof: null
     stale: false
@@ -3576,8 +3632,8 @@ entries:
         standing: undated
       new-albany:
         exists: true
-        sha256: 9927a7da607f40c741c4eeb286bcc7e524750ae7ee91d707ad6094336259820d
-        size_bytes: 5954
+        sha256: 53195583aac1fc9bc0cccf10240742ad26681268d53ab88da3184172752855b6
+        size_bytes: 5957
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3587,6 +3643,15 @@ entries:
         exists: true
         sha256: 8ec6f0aaa3a721f303c4c1b5bec78221a37a2b69b40fd5874de10e9a024cfeb5
         size_bytes: 3542
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: undated
+      oregon:
+        exists: true
+        sha256: 42dcd7dc30818e0be3f7da2f956a6c3f6b5028531ddb599fbcd07bd1e76eb203
+        size_bytes: 3588
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3621,8 +3686,8 @@ entries:
         standing: undated
       sandusky:
         exists: true
-        sha256: 4ee85d102284188daabc0b760675475b151cf734f02d9a7bccd4c07364e0701c
-        size_bytes: 6187
+        sha256: 5ab1c669ff77d34cb52518dbe25b049deee6237e53bd8db4a0c20c224c4b753b
+        size_bytes: 6189
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3639,8 +3704,8 @@ entries:
         standing: undated
       sidney:
         exists: true
-        sha256: 2525f4b2958a89b4ccf52e4fc84354e5f00df5d363f58f391f66bf9c0d84ed54
-        size_bytes: 6069
+        sha256: 0b9eb9ce7ad54e725cb858a9e066f4a15b52eecc0f09dcc6b16531bdd622ed82
+        size_bytes: 6072
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3720,8 +3785,8 @@ entries:
         standing: undated
       west-union:
         exists: true
-        sha256: 1372a99a448c8f666e75c379f200f99e5966dd7b0ea53247fe4029fac6526855
-        size_bytes: 4328
+        sha256: 8a4141d95268c8769f4093bf30fdc9bc27618ee28072c2ed703780b0529e47b0
+        size_bytes: 6730
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4102,10 +4167,10 @@ entries:
     site_scope: basin:maumee
   hydrology-atlas14-corridor-ddf:
     exists: true
-    sha256: 1feafc4db3baa8bdd7e5d957133ede6a7e4001b5fd8bf96a8ca6853d015f7ed3
-    size_bytes: 41991
+    sha256: 2c15e54f1d6fbd24432e607444100b5f13ce1a80553a2086b94e1f288ab4826b
+    size_bytes: 42848
     lfs_materialized: true
-    file_count: 49
+    file_count: 50
     missing: []
     asof: null
     stale: false
@@ -4368,6 +4433,15 @@ entries:
         exists: true
         sha256: 0beeb5683fbedbb959860f5e3d2b11cf694676154527826e93ceffde7db8c3b6
         size_bytes: 853
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      oregon:
+        exists: true
+        sha256: 53474b0b5b12e12e88d0fea8bbe955f1be69cf5be3d71e7c7c2a85bf8397ef8a
+        size_bytes: 857
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4704,10 +4778,10 @@ entries:
     site_scope: lima-legacy
   hydrology-nasa-power-climatology:
     exists: true
-    sha256: beb00cd2024ac90129b9bd8d6673805e2020ef5147ba3b57e77ad4c352574a5d
-    size_bytes: 129800
+    sha256: ac28201e7e497921e4ba56260fbafeda9d07d5c2fb3692df29991305dbc5da8c
+    size_bytes: 132450
     lfs_materialized: true
-    file_count: 49
+    file_count: 50
     missing: []
     asof: null
     stale: false
@@ -4970,6 +5044,15 @@ entries:
         exists: true
         sha256: ab5c7d969a91dc2bf3a937130a6c356aa2e94ad7527c5bc04921bb118d69e9b4
         size_bytes: 2641
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      oregon:
+        exists: true
+        sha256: c2385dd81a6c24c2f8e9e51c3beff5adac67b341c3a50d3a5eedbb7622633045
+        size_bytes: 2650
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -6076,8 +6159,8 @@ entries:
     site_scope: site:columbus
   oepa-cooling-reconciliation:
     exists: true
-    sha256: 2f9d2cafb9993194355eee423daa6352314712b9cfc367d3bb4d29890b05880c
-    size_bytes: 100123
+    sha256: e25d5869a2b2fe823f590907ac49946905d48d092a14f224c730086eecb1937e
+    size_bytes: 155318
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -6186,8 +6269,8 @@ entries:
     site_scope: site:new-albany
   oepa-ohd000001-coverage:
     exists: true
-    sha256: 2a70dd340cc5d6363b72f09e9bf11800f649b010fb5f0868db1ca168e0ecbeb2
-    size_bytes: 18502
+    sha256: 15b474ce5e19af2e6fb6969ad53b8c94c4d53aa008832e7b980919f85e4766bb
+    size_bytes: 29683
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -7929,10 +8012,10 @@ entries:
     site_scope: basin-shared
   rsei-inventory:
     exists: true
-    sha256: 8c9ceff6e8d1b1f66082d41f51fc9d878afca094cf687e895d661e25b3414a4e
-    size_bytes: 8177580
+    sha256: 1fe20776fd94a634f29e8eb35a59cd0fa0554c19b289dcbdcfd0350358535e50
+    size_bytes: 8535485
     lfs_materialized: true
-    file_count: 50
+    file_count: 51
     missing: []
     asof: null
     stale: false
@@ -8200,6 +8283,15 @@ entries:
         asof: null
         stale: false
         standing: current
+      oregon:
+        exists: true
+        sha256: 47141fcaa848cb0e1402f3a0f5343dd56e4b10f94b56bd944e0353e147c71a54
+        size_bytes: 357905
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: current
       ottawa:
         exists: true
         sha256: d7121bb82b2ecc0d6de861a60ac60c19c13fa025303b2798a973fdfb9c323ded
@@ -8448,8 +8540,8 @@ entries:
     site_scope: site:sidney
   sidney-incentive-instruments:
     exists: true
-    sha256: 2323ca1a1b88e8d18674b34140e4f27c4da64fe70aa47f226f0cea764bf11d3a
-    size_bytes: 176682
+    sha256: 9c916277bd75238838fdfad44c221d752bf099b4d64b1aafdf20cd0a6ba095fe
+    size_bytes: 176799
     lfs_materialized: true
     file_count: 17
     missing: []
@@ -8786,6 +8878,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:newark
+  subdivisions-oregon:
+    exists: true
+    sha256: f7620496dec4c4513517948507b65bb5731f8332514e1f174c0bb03470214194
+    size_bytes: 393
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:oregon
   subdivisions-piketon:
     exists: true
     sha256: 99836f9d5c481d1dd8241b84770be7d14d31e8caa48dedea1e663dd721ce1f73

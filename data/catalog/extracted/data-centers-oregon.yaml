@@ -1,0 +1,27 @@
+id: data-centers-oregon
+title: Oregon, Lucas County, Ohio — Data-Center Activity Register
+scope: extracted
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    City of Oregon public project archive, Capacity purchase agreement, Vantage
+    term sheets and election reporting cited in the register.
+license: Curated from cited public sources
+access_tier: public
+site_scope: site:oregon
+storage:
+- relpath: extracted/oregon/data-centers.md
+  media_type: text/markdown
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-31'
+provenance: reference
+tags:
+- data-center
+- oregon
+- sweep
+notes: >-
+  The original instruments remain in the Toledo collection. Keep the reported
+  withdrawal separate from the disposition of the land contract.

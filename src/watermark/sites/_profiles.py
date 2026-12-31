@@ -9,7 +9,7 @@ omitted here and supplied by the :class:`SiteProfile` model defaults — only th
 
 from __future__ import annotations
 
-from watermark.facility.screening import ceiling_screen, floor_area_screen
+from watermark.facility.screening import ceiling_screen, design_screen, floor_area_screen
 from watermark.sites._gis_schemas import (
     ADAMS_PARCEL_SCHEMA,
     ALLEN_IN_PARCEL_SCHEMA,
@@ -1464,7 +1464,7 @@ _TOLEDO = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
+    # The Oregon proposal did not proceed. Keep Bay View separate.
     facilities=(
         _treatment_works(
             "City of Toledo Bay View Water Reclamation Facility",
@@ -2911,6 +2911,7 @@ _WPAFB = SiteProfile(
 # Kentucky) zone — a third PJM zone for the network (after AEP and DAY). DISAMBIGUATION: the City of
 # Hamilton is the seat of **Butler County (FIPS 39017)** — NOT Hamilton County, OH (which is
 # Cincinnati). Both cities sit west of the 84 degW meridian, so this is a **UTM 16N** site (like WPAFB).
+_MILA_LOAD = floor_area_screen(880_000)
 _HAMILTON_MIDDLETOWN = SiteProfile(
     slug="hamilton-middletown",
     basin="great-miami",  # [verified] lower Great Miami River → Ohio River (HUC-8 05080002)
@@ -3001,6 +3002,38 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
             "OH0026522",
             "oepa/hamilton-middletown/1PE00003.npdes.yaml",
             tax_ids=("C1710018000053",),
+        ),
+        SiteFacility(
+            name="Project Mila (Trenton)",
+            key="project-mila",
+            status=FacilityLifecycle.CONSTRUCTION,
+            operator="Prologis (developer)",
+            operator_citation=(
+                "[reference] WCPO, Prologis sues Trenton over voter-approved data center "
+                "restrictions, 2026. Work continues while the permitted scale is disputed."
+            ),
+            gross_floor_area_sqft=880_000,
+            disclosure_citation=(
+                "[reference] Prologis, March 2, 2026 public forum, About Project Mila "
+                "(trentonoh.gov/DocumentCenter/View/2403). Four proposed buildings of "
+                "220,000 square feet each. Final permitted scale remains open."
+            ),
+            it_load_mw=_MILA_LOAD.central,
+            it_load_low_mw=_MILA_LOAD.low,
+            it_load_high_mw=_MILA_LOAD.high,
+            it_load_source=ItLoadGrounding.SCREENING,
+            it_load_citation=(
+                "[inference] Prologis four-building proposal in Trenton public forum document "
+                "2403. Full proposed scale only, subject to litigation. "
+                f"{_MILA_LOAD.citation}"
+            ),
+            cooling_model=CoolingModelType.HYBRID_ADIABATIC,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] Prologis community forum, March 2, 2026, reported by WOSU March 25. "
+                "Outside air with direct evaporative cooling using water about 3% of the year. "
+                "See data/extracted/hamilton-middletown/data-centers.md. IT capacity remains open."
+            ),
         ),
     ),
     serving_utility_citation="EIA-861 2024 Service_Territory: Butler County, OH is split — Duke Energy Ohio Inc (#3542, PJM DEOK) serves Middletown + most of the county; the City of Hamilton municipal (#7977) serves Hamilton. Pinned to Duke #3542 as the dominant IOU (the Middletown Works mainstem load); the Hamilton-muni share is [inference]. [verified]",
@@ -3474,20 +3507,8 @@ _SIDNEY = SiteProfile(
     # 1916-2020). Closes the [open] that carried 0.0 with a derived 3.55 cfs noted alongside —
     # the derivation corroborates the cited value within 3.5%.
     passby_secondary_cfs=3.43,
-    # facility CONFIRMED (#1378) — the $3B Amazon hyperscale campus at
-    # 2388 W. Millcreek Road (NW corner Vandemark & Millcreek), Sidney. A SITE-PLAN-grounded
-    # facility (contrast air-permit-grounded Lima / Fort Wayne): the disclosed non-power
-    # attributes (operator/developer, $3B investment, location, construction status, ops target)
-    # are populated, but NEITHER a gross floor area NOR the MW load is disclosed — no OEPA air
-    # PTI or PJM interconnection instrument is public yet. So unlike Urbana (#1327) / Troy-Piqua /
-    # Bowling Green there is no floor area to screen from, and the IT load is an INVESTMENT-scaled
-    # screening bracket ([inference], see it_load_citation) — never a disclosure, the MW stays
-    # [open]. cooling_model stays UNKNOWN (the register discloses water figures, not a cooling
-    # design). genset_count/genset_mw/air_permit_citation stay None (no disclosed on-site
-    # generation / air permit found). See data/extracted/sidney/data-centers.md (2026-07-02) and
-    # the standing regulatory watch data/extracted/sidney/regulatory-watch.yaml (#1383,
-    # re-checked 2026-07-31) — five state permits have since issued across this project and NONE
-    # of them states a load, so the site-plan grounding stands and the MW stays [open].
+    # The draft fleet sizes a backup-based IT estimate. The city agreement supplies
+    # water projections independently of Amazon's seasonal cooling description.
     facilities=(
         SiteFacility(
             # Ohio EPA's own name for it. The local codename "Project Galaxy" is deliberately
@@ -3685,35 +3706,15 @@ _SIDNEY = SiteProfile(
                 "SEWER, not to surface water — there is no NPDES discharge to meter here, so this "
                 "figure is a contracted projection and not a DMR reading."
             ),
-            # Cooling archetype (#1054): UNKNOWN — the register discloses WATER FIGURES, not a cooling
-            # DESIGN, so the method is not on record (a disclosed facility with an undisclosed method
-            # gets a bracketed range, never the water-intensive evaporative default). Not asserted.
-            # The makeup:blowdown ratio back-solves to ~3.97 cycles of concentration — the signature
-            # of a closed-loop evaporative tower — but a ratio BRACKETS a design and does not close
-            # it (#1679/A3), so `cycles_of_concentration` is left unset and the archetype stands.
-            cooling_model=CoolingModelType.UNKNOWN,
+            cooling_model=CoolingModelType.HYBRID_ADIABATIC,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] cooling method not disclosed in the record — kept UNKNOWN (bracketed "
-                "range). The Res 26-26 water/sewer agreement (adopted 2026-04-27; sidneyoh.com/526) "
-                "discloses a 1.0 MGD peak-withdrawal ceiling (694 gpm) and a projected 4.6M gal/yr "
-                "(~12,603 GPD avg) cooling-water WITHDRAWAL, of which 1.16M gal/yr (~3,178 GPD) "
-                "returns to the sanitary sewer; the withdrawal is <1.3% of the 1.0 MGD ceiling, "
-                "consistent with a largely closed-loop/dry design rather than an evaporative "
-                "tower — but AWS has not stated the cooling design, so this is NOT selected as "
-                "closed_loop_dry. Facility wastewater returns to the Sidney sanitary sewer -> "
-                "1PD00009*SD / OH0027421 -> Great Miami River at RM 128.68; the City states flatly "
-                "that 'Cooling systems are not permitted to discharge to the storm sewer system' and "
-                "the campus's own stormwater NOI answers 'Individual NPDES: NO', so there is no "
-                "surface-water cooling discharge to permit here — which is also why Ohio EPA's "
-                "abandonment of the draft data-center general permit OHD000001 (Community Notice "
-                "2026-07-21) changes nothing for this site. Net consumptive draw ~= 0.0146 cfs avg "
-                "(3.44M gal/yr = withdrawal less the return) vs the CITED regulatory Great Miami "
-                "7Q10 of 24.0 cfs — 0.061%, [inference] from the cited water figures (see "
-                "data/extracted/sidney/data-centers.md, 'Water / hydrology hook'); the passby is "
-                "now the fact-sheet value, not a derivation (#1383). ⚠️ This read 0.0195 cfs / "
-                "0.08% until #1995, from treating the 4.6M gal/yr withdrawal as the consumption; "
-                "`incentive-instruments.yaml` had already corrected the register on that point."
+                "[reference] Amazon's Sidney webinar (2026-09-03, 28:57-29:18) describes outside "
+                "air with evaporative assistance during the hottest 3% of the year. The City "
+                "(sidneyoh.com/526) summarizes about 5 million gallons annually at seven buildings. "
+                "Use the executed agreement for projected cooling withdrawals and sewer returns. "
+                "Neither the seasonal share nor the ratio of contracted volumes measures tower "
+                "cycles or actual consumption. See data/extracted/sidney/data-centers.md."
             ),
         ),
     ),
@@ -4319,8 +4320,15 @@ _NEW_ALBANY = SiteProfile(
                 "scenario at 88%, range from 80% of the smaller fleet to 96% of the larger. "
                 "Installed mix and redundancy unknown. See new-albany/data-centers.md."
             ),
-            cooling_model=CoolingModelType.UNKNOWN,
-            cooling_model_source="assumption",
+            cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] QTS reports non-evaporative closed loops for every new greenfield "
+                "building since 2019 (Do Data Centers Use a Lot of Water?, 2026). [inference] "
+                "Apply this standard to the two new NAL1 buildings listed by New Albany at "
+                "1235 and 1225 Beech Road. Site equipment, exceptions and fill remain open. "
+                "See data/extracted/new-albany/data-centers.md."
+            ),
         ),
     ),
     serving_utility_citation=(
@@ -4440,6 +4448,7 @@ _COLUMBUS = SiteProfile(
 # 138/345-kV AEP substations; Frontier Power co-op serves the surrounding rural territory, not the
 # park load. No committed Muskingum POTW inventory yet → the basin screen degrades to empty (the
 # documented behavior in hydrology/basin.py), never borrowing another basin's dischargers.
+_CMH02_LOAD = ceiling_screen(340, pue_ceiling=1.5)
 _COSHOCTON = SiteProfile(
     slug="coshocton",
     basin="muskingum",  # [verified] Tuscarawas + Walhonding → Muskingum River → Ohio River (subregion 0504)
@@ -4505,6 +4514,34 @@ _COSHOCTON = SiteProfile(
             "OH0024775",
             "oepa/coshocton/0PD00004.npdes.yaml",
             tax_ids=("0351530000900",),
+        ),
+        SiteFacility(
+            name="Aligned CMH-02 (Conesville)",
+            key="aligned-cmh-02",
+            status=FacilityLifecycle.CONFIRMED,
+            operator="Aligned Data Centers",
+            operator_citation=(
+                "[reference] Aligned lists CMH-02 at Conesville, Coshocton County, "
+                "aligneddc.com/northeast-ohio-data-centers/."
+            ),
+            it_load_mw=_CMH02_LOAD.central,
+            it_load_low_mw=_CMH02_LOAD.low,
+            it_load_high_mw=_CMH02_LOAD.high,
+            it_load_source=ItLoadGrounding.REFERENCE,
+            it_load_citation=(
+                "[inference] Coshocton County Port Authority director Tiffany Swigert gives "
+                "340 MW at full buildout in Appalachian Ohio a target for data centers "
+                "(Athens County Independent). The basis is unspecified. Use as a ceiling "
+                "including the possibility it already represents IT. See coshocton/data-centers.md. "
+                f"{_CMH02_LOAD.citation}"
+            ),
+            cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] Aligned, Coshocton County community FAQ, June 2026, p. 2. "
+                "Air-cooled heat rejection and a sealed loop with deionized water. Initial "
+                "fill and maintenance volumes remain open. See data/extracted/coshocton/data-centers.md."
+            ),
         ),
     ),
     serving_utility_citation=(
@@ -4595,6 +4632,33 @@ _PIKETON = SiteProfile(
             "OH0027031",
             "oepa/piketon/0PB00031.npdes.yaml",
             tax_ids=("210050020000", "210000196000"),
+        ),
+        SiteFacility(
+            name="PORTS-Pike Technology Campus",
+            key="ports-pike",
+            status=FacilityLifecycle.CONFIRMED,
+            operator="SB Energy (developer)",
+            operator_citation=(
+                "[verified] SB Energy S-1/A, November 19, 2026, accession 0001628280-26-075026, "
+                "PORTS-Pike Technology Campus. See data/extracted/piketon/data-centers.md."
+            ),
+            it_load_mw=8000.0,
+            it_load_low_mw=8000.0,
+            it_load_high_mw=8000.0,
+            it_load_source=ItLoadGrounding.DISCLOSURE,
+            it_load_citation=(
+                "[verified] SB Energy S-1/A, accession 0001628280-26-075026, definitions of "
+                "PORTS-Pike Technology Campus and GW-IT. Approximately 8 GW of critical IT "
+                "capacity across 17 planned buildings, excluding ancillary loads. Repeated "
+                "endpoints express one disclosed design value. Actual demand remains open."
+            ),
+            cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] OpenAI, openai.com/index/openai-joins-ports-pike-project, "
+                "August 17, 2026. Air-cooled recirculating loops for the data center. "
+                "Initial fill, makeup and the separate generation facilities are outside this claim."
+            ),
         ),
     ),
     serving_utility_citation=(
@@ -4724,8 +4788,7 @@ _SANDUSKY = SiteProfile(
     # only (14.14 mmBtu/hr) and are not counted. That wired permit makes `is_instrument_grounded`
     # True, so the facility domain reads `live`. The permit is DIESEL BACKUP: it neither confirms
     # nor rules out the withdrawn ~282 MW gas-engine claim, which stays unattributed. Still [open]:
-    # the cooling mechanism (the "air plus closed-loop water-glycol" line is the company's own
-    # press statement, [reference]), the end use (no tenant is named), and the redundancy
+    # installed cooling equipment (the announced design is [reference]), the end use (no tenant is named), and the redundancy
     # configuration behind the IT load. `air_permit_relpath` is deliberately NOT wired. The reader
     # (`watermark.air.permit`) now takes this permit's fuel-use formula and its lb/gal NOx factors
     # as stated — Tables 1-2 (NOx) and, since the 2026-12-23 re-extraction, Tables 3-4 (CO) —
@@ -4789,6 +4852,15 @@ _SANDUSKY = SiteProfile(
                 "[inference] at the network's N+1 ratios; a 2N fleet would roughly halve it, and "
                 "the redundancy configuration is not on the record."
             ),
+            cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] Aligned lists closed-loop chilled water for its Ohio campuses "
+                "(aligneddc.com/northeast-ohio-data-centers/). For NEO-01 in Perkins Township, "
+                "Aligned specifies air-cooled chillers in Spectrum News, December 3, 2026. "
+                "This describes the announced design. Equipment across all four permitted "
+                "buildings and actual makeup remain open."
+            ),
             disclosure_citation=(
                 "[verified] 2509 Hayes Ave, Perkins Twp, Erie Co. OH, zoned I-2 Heavy Industrial and "
                 "served water by Erie County (Perkins Twp trustees, 2025-03-25, written answers). "
@@ -4834,6 +4906,7 @@ _SANDUSKY = SiteProfile(
 # research target, `--research` + corpus follow-up). NB: the ADAMS COUNTY NPDES rows in the Maumee
 # reference data are Adams County **Indiana** (St. Marys headwaters) — a different place; this site
 # has no existing data feeding it.
+_BUCK_LOAD = design_screen(1300, 1.13, 1.45)
 _WEST_UNION = SiteProfile(
     slug="west-union",
     # Redacted EPA copies are siblings of the agency's slug folder.
@@ -4926,7 +4999,7 @@ _WEST_UNION = SiteProfile(
     supply_gage_secondary="TODO",  # [open] no second active gage on Ohio Brush Creek
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
-    # grid / facility — a DISCLOSED campus with a deliberately [open] load (#1983).
+    # A filed total supports a full-capacity screen. Operating demand remains open.
     facilities=(
         SiteFacility(
             name="Buck Canyon",
@@ -4991,9 +5064,15 @@ _WEST_UNION = SiteProfile(
                     "Corps application ENG 4345, block 19 (PDF p. 49) and report (p. 7)."
                 ),
             ),
-            it_load_mw=None,
-            it_load_citation=None,
-            it_load_source=None,
+            it_load_mw=_BUCK_LOAD.central,
+            it_load_low_mw=_BUCK_LOAD.low,
+            it_load_high_mw=_BUCK_LOAD.high,
+            it_load_source=ItLoadGrounding.SCREENING,
+            it_load_citation=(
+                "[inference] Buck Canyon, Ohio EPA 4289717, pp. 7 and 49, block 19. "
+                "The signed application states whole-campus power. IT power is not disclosed. "
+                f"{_BUCK_LOAD.citation}"
+            ),
             # No air permit exists — so no genset count, no rating, no N+1 derivation. Amazon
             # states the generators are Tier 4 and run "less than 10 hours per generator per
             # year" but discloses neither a count nor a per-engine rating.
@@ -5012,9 +5091,9 @@ _WEST_UNION = SiteProfile(
                 "[verified] as Amazon's proposal from its Section 401/404 application of 2026-09-08 "
                 "(data/extracted/oepa/west-union/edoc-4289717.epa.yaml). [verified] Ramboll's "
                 "2026 annual report for Amazon (Ohio EPA eDoc 4463820, p. 1, Table 1) records "
-                "fill at wetlands H and I in November. This documents site work only. GROSS FLOOR AREA "
-                "IS [open] — it is not disclosed anywhere, so no floor-area screening bracket is available here "
-                "(unlike Urbana #1327 / Troy-Piqua #1482 / Bowling Green #1435)."
+                "fill at wetlands H and I in November. This documents site work only. "
+                "The interim traffic study uses a trip-generation area. The power screen "
+                "uses the signed electrical design instead."
             ),
             # Cooling: a DISCLOSED archetype, which is rare on this network — Amazon states the
             # mechanism directly rather than leaving it to a bracket.
@@ -6647,6 +6726,8 @@ _ASHVILLE = SiteProfile(
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
 # an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `canton/` its own eponymous corpus scope, so the register never falls into Lima's scope.
+_CANTON_AREA = 995_788
+_CANTON_LOAD = floor_area_screen(_CANTON_AREA)
 _CANTON = SiteProfile(
     slug="canton",
     basin="muskingum",  # [verified] centroid in HUC-8 05040001 Tuscarawas (USGS WBD point query, 2026-11-02)
@@ -6699,6 +6780,35 @@ _CANTON = SiteProfile(
             "OH0024350",
             "canton/treatment-works.yaml",
             tax_ids=("1380089", "1380085", "1380086", "10007278"),
+        ),
+        SiteFacility(
+            name="Midwest Digital Gateway",
+            key="midwest-digital-gateway",
+            status=FacilityLifecycle.CONFIRMED,
+            operator="Corscale (development services)",
+            operator_citation="[reference] Affinius Capital, affiniuscapital.com/projects/mdg/.",
+            gross_floor_area_sqft=_CANTON_AREA,
+            disclosure_citation=(
+                "[reference] Affinius Capital reports four buildings totaling 995,788 gross "
+                "square feet and 312 MW of total AEP utility power under a service agreement. "
+                "See affiniuscapital.com/projects/mdg/. The agreement itself remains open."
+            ),
+            it_load_mw=_CANTON_LOAD.central,
+            it_load_low_mw=_CANTON_LOAD.low,
+            it_load_high_mw=_CANTON_LOAD.high,
+            it_load_source=ItLoadGrounding.SCREENING,
+            it_load_citation=(
+                "[inference] Affinius Capital four-building area, affiniuscapital.com/projects/mdg/. "
+                f"{_CANTON_LOAD.citation}. No IT figure is disclosed."
+            ),
+            cooling_model=CoolingModelType.HYBRID_ADIABATIC,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] Corscale describes outside air for most of the year (mdgcanton.com). "
+                "Canton Repository, September 24, 2026, reports evaporative cooling and a "
+                "400,000 gallon peak day. [inference] Seasonal assistance fits both accounts. "
+                "Actual equipment, annual use and duty cycle remain open. See canton/data-centers.md."
+            ),
         ),
     ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -7046,6 +7156,7 @@ _CHILLICOTHE = SiteProfile(
 # Johnstown (#2593). Census 2024 Gazetteer place 3939340 lies in HUC-8 05040006
 # (USGS WBD point query). Ohio EPA permit 4PC00001*MD covers the municipal WWTP
 # expansion on Raccoon Creek. No industrial customer is inferred from that permit.
+_COLOGIX_LOAD = ceiling_screen(50 + 21, pue_ceiling=1.5)
 _JOHNSTOWN = SiteProfile(
     slug="johnstown",
     county_name="Licking County, OH",
@@ -7100,6 +7211,34 @@ _JOHNSTOWN = SiteProfile(
             "oepa/new-albany/4PC00001.npdes.yaml",
             tax_ids=("053-177548-00.000",),
         ),
+        SiteFacility(
+            name="Cologix Johnstown (COL7 and COL8)",
+            key="cologix-johnstown",
+            status=FacilityLifecycle.CONSTRUCTION,
+            operator="Cologix",
+            operator_citation=(
+                "[reference] Cologix Johnstown project update, November 13, 2026. Two buildings "
+                "under construction on Duncan Plains Road. See data/extracted/johnstown/data-centers.md."
+            ),
+            it_load_mw=_COLOGIX_LOAD.central,
+            it_load_low_mw=_COLOGIX_LOAD.low,
+            it_load_high_mw=_COLOGIX_LOAD.high,
+            it_load_source=ItLoadGrounding.REFERENCE,
+            it_load_citation=(
+                "[inference] Cologix lists 50 MW at COL7 and 21 MW at COL8 "
+                "(cologix.com/data-centers/columbus/col7/ and /col8/). Assumes both "
+                "site ratings are additive at buildout. The operator does not separate "
+                "overhead. The 105.21 MW draft backup fleet covers COL7 only. "
+                f"{_COLOGIX_LOAD.citation}"
+            ),
+            cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] Cologix Johnstown project update, November 13, 2026, describes "
+                "recirculation with dry coolers. Cologix lists site capacities of 50 MW at COL7 "
+                "and 21 MW at COL8 without identifying the IT share. See cologix.com/data-centers/columbus/."
+            ),
+        ),
     ),
     serving_utility_territory_check=(
         "PUCO certified territory 54 at the Johnstown Census point only "
@@ -7112,6 +7251,70 @@ _JOHNSTOWN = SiteProfile(
     ),
     lmp_usd_mwh=0.0,
     lmp_citation="[open] PJM pricing point pending service records",
+)
+
+
+# City of Oregon, GNIS 1086529. Ohio EPA 2PD00035 identifies Maumee Bay.
+_OREGON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies required county_name.
+    slug="oregon",
+    basin="maumee",
+    nwis_sites=["TODO"],
+    nasa_power_lat=41.6530317,
+    nasa_power_lon=-83.4319744,
+    rsei_fips="39095",
+    econ_fips="39095",
+    eia861_utility_number=18997,
+    # EIA-861 Sales_Ult_Cust_2024, utility 18997 (OH), bundled sales, BA Code.
+    ba_code="PJM",
+    rto_name="PJM Interconnection",
+    eia_state="OH",
+    parcels_url=LUCAS_AREIS_PARCEL_SCHEMA.meta.source_url,
+    zoning_url=LUCAS_ZONING_SCHEMA.meta.source_url,
+    floodzone_url=NATIONAL_NFHL_FLOOD_SCHEMA.meta.source_url,
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,
+    lsc_default_ga="136",
+    gis_parcel=LUCAS_AREIS_PARCEL_SCHEMA.model_copy(update={"reference_dir": "oregon-gis"}),
+    gis_zoning=LUCAS_ZONING_SCHEMA.model_copy(update={"reference_dir": "oregon-gis"}),
+    gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "oregon-gis"}),
+    design_lat=41.6530317,
+    design_lon=-83.4319744,
+    corridor_name="Maumee Bay (Oregon)",
+    dominant_hsg="D",
+    hsg_citation=(
+        "[inference] NRCS Soil Survey of Lucas County, poorly drained lake-plain clays. "
+        "Regional assumption pending a site-specific soil survey."
+    ),
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/oregon/parcel-assemblage.geojson",
+    footprint_relpath="extracted/oregon/bosc-site-footprint.yaml",
+    climatology_relpath="reference/hydrology/oregon/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/oregon/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/oregon/baseline.yaml",
+    rsei_relpath="reference/rsei/oregon/inventory.yaml",
+    consumer_energy_relpath="reference/eia/oregon/consumer-energy.yaml",
+    demand_pressure_relpath=None,
+    grid_relpath="reference/eia/oregon/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    serving_utility_citation=(
+        "[reference] EIA-861 service territory, Lucas County, The Toledo Edison Co 18997. "
+        "Area reference only. No project service agreement inferred."
+    ),
+    lmp_usd_mwh=45.84,
+    lmp_citation="PJM Data Miner 2 ATSI zone 2025 day-ahead annual mean, 8760 hours (#387).",
+    lmp_pnode_id=116013753,
+    lmp_pnode_name="ATSI",
+    # Reported withdrawal. No executed development agreement or operating load established.
+    facilities=(),
 )
 
 
@@ -7533,6 +7736,7 @@ SITES: dict[str, SiteProfile] = {
     _FORT_WAYNE.slug: _FORT_WAYNE,
     _VAN_WERT.slug: _VAN_WERT,
     _TOLEDO.slug: _TOLEDO,
+    _OREGON.slug: _OREGON,
     _DEFIANCE.slug: _DEFIANCE,
     _BRYAN.slug: _BRYAN,
     _OTTAWA.slug: _OTTAWA,

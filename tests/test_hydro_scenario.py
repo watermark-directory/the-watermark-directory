@@ -248,7 +248,7 @@ def test_stated_makeup_beats_the_derived_basis(hydro_settings: Settings) -> None
 
     Sidney inverts the network's usual shape — no MW and no floor area disclosed, but an
     executed municipal service agreement that states the gallons — so its water chapter is
-    driven by the instrument rather than by the investment-scaled IT-load screen, which would
+    driven by the instrument rather than by the draft generator fleet estimate, which would
     stack an inference on an inference. The tag is the assertion: `document`, carrying the
     agreement's own citation, is what makes the committed artifact traceable to Res. 26-26
     instead of reading as a knob someone typed on the command line.
@@ -274,13 +274,26 @@ def test_a_stated_account_does_not_close_the_cooling_method(hydro_settings: Sett
     though the scenario now has a grounded intake.
     """
     from watermark.hydrology.cooling import derive_cooling_basis
+    from watermark.sites import CoolingModelType
 
     s = _sidney(hydro_settings)
-    basis = derive_cooling_basis(s)
-    assert basis.is_bracketed and not basis.method_disclosed
-    assert basis.headline_makeup() is None
-    # And the derived bracket still rides along as the cross-check rather than being discarded.
-    assert scenario.buildout_scenario(settings=s).basis is not None
+    profile = SITES["sidney"]
+    facility = profile.facilities[0]
+    assert facility.cooling_model is CoolingModelType.HYBRID_ADIABATIC
+    assert derive_cooling_basis(s).method_disclosed
+    # Remove the webinar disclosure to exercise the volume-only case.
+    unknown = facility.model_copy(
+        update={
+            "cooling_model": CoolingModelType.UNKNOWN,
+            "cooling_model_source": "assumption",
+            "cooling_model_citation": "Contract volumes only",
+        }
+    )
+    with patch.dict(SITES, {"sidney": profile.model_copy(update={"facilities": (unknown,)})}):
+        basis = derive_cooling_basis(s)
+        assert basis.is_bracketed and not basis.method_disclosed
+        assert basis.headline_makeup() is None
+        assert scenario.buildout_scenario(settings=s).basis is not None
 
 
 def test_an_explicit_override_still_wins_and_is_an_assumption(hydro_settings: Settings) -> None:

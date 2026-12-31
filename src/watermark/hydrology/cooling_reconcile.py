@@ -2570,11 +2570,7 @@ def reconcile_cohort(*, settings: Settings | None = None) -> list[Reconciliation
         # here is derived from the load (predicted makeup/evaporation/blowdown), so there is
         # nothing to measure a claim against. It is dropped from the RECONCILIATION, not from A2's
         # coverage cohort — the two ask different questions, and its OHD000001 row stands on the
-        # disclosed archetype alone. West Union / Buck Canyon (#1983) is the first such facility:
-        # Amazon discloses the cooling MECHANISM (hybrid/adiabatic, 97% air) but no load, and the
-        # only MW on the record is AES Ohio's PJM filing for an unnamed customer. Reconciling it
-        # would mean inventing the load — exactly what `_predicted_basis` refuses below, and the
-        # reason that refusal stays a hard error rather than becoming a soft fallback.
+        # disclosed archetype alone.
         if fac.cooling_model is not CoolingModelType.OFF and fac.it_load_mw is None:
             log.info(
                 "cooling_reconcile.candidate_skipped_open_load",
@@ -2584,6 +2580,32 @@ def reconcile_cohort(*, settings: Settings | None = None) -> list[Reconciliation
             )
             continue
         site_settings = _site_settings(candidate.site, settings)
+        # Sidney's agreement describes a municipal route and projected volumes.
+        # Keep those projections separate from the measured inputs to classification.
+        sidney = candidate.site == "sidney" and fac.key == "cmh-232"
+        route = None
+        projection = None
+        if sidney:
+            route = WaterRoute(
+                supply=SupplyRoute.MUNICIPAL,
+                discharge=DischargeRoute.SANITARY_SEWER,
+                citation=(
+                    "[verified] Sidney and AWS Water and Wastewater Service Agreement §1.1 "
+                    "(Resolution 26-26, data/extracted/sidney/incentive-instruments.yaml). "
+                    "City supply and sanitary return. The projected 1.16 million gallons "
+                    "returned annually do not measure blowdown."
+                ),
+                tag="[verified]",
+                confidence="high",
+            )
+            if fac.makeup_mgd is not None and fac.makeup_citation:
+                projection = ProvenancedValue(
+                    value=fac.makeup_mgd,
+                    unit="MGD",
+                    source="document",
+                    citation=fac.makeup_citation,
+                    confidence="high",
+                )
         makeup, blowdown_pv, warm_ratio = _documented_water(candidate, settings)
         records.append(
             reconcile_facility(
@@ -2592,6 +2614,9 @@ def reconcile_cohort(*, settings: Settings | None = None) -> list[Reconciliation
                 claim_source=candidate.cooling_source,
                 claim_citation=candidate.cooling_citation,
                 settings=site_settings,
+                route=route,
+                water_holder="City of Sidney" if sidney else None,
+                disclosed_makeup=projection,
                 documented_makeup=makeup,
                 documented_blowdown=blowdown_pv,
                 seasonality_warm_ratio=warm_ratio,

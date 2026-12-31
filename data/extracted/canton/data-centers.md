@@ -30,7 +30,16 @@ project figure below is `[reference]` until a deed, ordinance or abatement is pu
 - **Site:** about **162 acres** (163.5 in one source) southeast of Millerton St & Central Ave SE,
   annexed into the City from Canton Twp in 2025 `[reference]` (Canton Repository via Yahoo;
   Construction Review Online).
-- **Scale:** **312 MW**, about **$2.9 billion** `[reference]`.
+- **Scale.** [reference] [Affinius Capital](https://affiniuscapital.com/projects/mdg/)
+  identifies 312 MW as total AEP utility power under a service agreement for four buildings
+  totaling 995,788 gross square feet. [inference] The network screen at 75–250 W per gross
+  square foot gives 74.7–248.9 MW IT. [open] The executed agreement, actual IT demand and
+  final equipment. The reported investment is about $2.9 billion [reference].
+- **Cooling.** [reference] The [developer](https://www.mdgcanton.com/) describes ambient air
+  carrying the load for most of the year. The [Canton Repository, September 24](https://www.aol.com/articles/2-9-billion-data-center-095648000.html)
+  reports evaporative cooling. Its [water comparison, item 4](https://www.aol.com/articles/canton-spare-enough-water-4-095837000.html)
+  attributes a 400,000 gallon peak day to this project. [inference] Model seasonal evaporative
+  assistance. The peak gives neither annual consumption nor a cooling-only withdrawal.
 - **Abatement:** a 75% property-tax abatement is sought `[reference]`. Its instrument (CRA/EZ
   agreement, council action) is `[open]`.
 - **Land:** press reports a **$72.9 million** sale to **MDG-Canton Purchaser LLC** (also printed

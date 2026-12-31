@@ -1016,9 +1016,7 @@ const SCREEN_CHAPTER_IDS = [
 function projectFlags(facility: FacilityItem | null, grounded: boolean): string[] {
   if (grounded) return [];
   // A facility whose load is entirely `[open]` has no bracket to describe (#1983): saying
-  // "a screening bracket" would assert a figure the record does not carry. West Union /
-  // Buck Canyon is the first — the campus is disclosed, but the only MW on the record is
-  // filed for an unnamed customer, so `SiteFacility.it_load_mw` is None.
+  // "a screening bracket" would assert a figure the record does not carry.
   if (facility && facility.it_load_mw == null) {
     return [
       "the facility is disclosed but its IT load is not instrument-grounded — no instrument on the record states it",
@@ -1764,7 +1762,22 @@ export function projectStats(facility: FacilityItem, grounded: boolean): FigureS
       source: facility.design_capacity.citation,
     });
   }
-  if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
+  if (
+    facility.it_load_mw != null &&
+    facility.it_load_low_mw === facility.it_load_mw &&
+    facility.it_load_high_mw === facility.it_load_mw &&
+    facility.it_load_grounding === "disclosure"
+  ) {
+    stats.push({
+      label: "IT load",
+      value: String(facility.it_load_mw),
+      unit: "MW",
+      evidence: "verified",
+      basis: "grounded",
+      sub: "Approximate design capacity. Actual demand remains open.",
+      source: facility.it_load_citation ?? undefined,
+    });
+  } else if (facility.it_load_low_mw != null || facility.it_load_mw != null) {
     const low = facility.it_load_low_mw;
     const high = facility.it_load_high_mw;
     stats.push({

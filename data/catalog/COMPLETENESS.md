@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T18:31:39.217264+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T19:25:08.180964+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **473** catalogued datasets — **342** reviewed.
-- **457** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
-- Against the clock: **67** current · **8** overdue · **93** on a schedule but undated · **305** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **475** catalogued datasets — **342** reviewed.
+- **459** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **67** current · **8** overdue · **93** on a schedule but undated · **307** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -62,6 +62,7 @@ Snapshot reconciled: **2026-12-31T18:31:39.217264+00:00**. Regenerate with `wate
 | extracted | newark | 2 | 2 | 0 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
 | extracted | oepa | 44 | 44 | 0 | 0 |
+| extracted | oregon | 1 | 1 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
@@ -131,7 +132,7 @@ Snapshot reconciled: **2026-12-31T18:31:39.217264+00:00**. Regenerate with `wate
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
 | reference | springfield-gis | 1 | 1 | 0 | 0 |
-| reference | subdivisions | 33 | 33 | 0 | 0 |
+| reference | subdivisions | 34 | 34 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
@@ -174,8 +175,9 @@ Snapshot reconciled: **2026-12-31T18:31:39.217264+00:00**. Regenerate with `wate
 | logan | 82 | 55 | 27 |
 | lordstown | 84 | 57 | 27 |
 | mansfield | 82 | 55 | 27 |
-| new-albany | 82 | 56 | 26 |
+| new-albany | 82 | 57 | 25 |
 | newark | 82 | 55 | 27 |
+| oregon | 82 | 54 | 28 |
 | ottawa | 85 | 61 | 24 |
 | piketon | 87 | 60 | 27 |
 | portsmouth | 91 | 76 | 15 |
@@ -190,7 +192,7 @@ Snapshot reconciled: **2026-12-31T18:31:39.217264+00:00**. Regenerate with `wate
 | van-wert | 90 | 68 | 22 |
 | violet-township | 83 | 57 | 26 |
 | wapakoneta | 90 | 63 | 27 |
-| west-union | 87 | 61 | 26 |
+| west-union | 87 | 62 | 25 |
 | wilmington | 89 | 66 | 23 |
 | wpafb | 86 | 61 | 25 |
 | xenia | 84 | 58 | 26 |

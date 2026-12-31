@@ -144,7 +144,7 @@ Regenerate: `watermark eia`
 
 ### `eia-demand-pressure` — Facility Demand → Consumer Price-Pressure Sensitivity (EIA + facility load)
 
-Source: Derived — facility draw (air permit, #87) sized against EIA state retail sales + residential price (#91) · License: U.S. Government work (public domain) · Access: keyed · Site scope: slug-scoped · Refresh: annual
+Source: Derived — facility draw (permit, disclosure or screening scenario) sized against EIA state retail sales + residential price (#91) · License: U.S. Government work (public domain) · Access: keyed · Site scope: slug-scoped · Refresh: annual
 
 Regenerate: `watermark eia`
 

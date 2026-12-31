@@ -14,7 +14,9 @@ the plant can be read from the size of the proposed expansion.
 [November 13 update](https://cologix.com/news/cologix-shares-johnstown-data-center-project-update-reinforces-commitment-to-local-community/)
 reports two buildings under construction with completion expected by the end of 2027
 and in early 2028. It describes recirculating cooling
-and dry coolers. [open] Obtain the actual water allocation, initial fill, makeup and
+and dry coolers. [reference] [COL7](https://cologix.com/data-centers/columbus/col7/)
+lists 50 MW of site capacity and air-cooled chillers. [COL8](https://cologix.com/data-centers/columbus/col8/)
+lists 21 MW of site capacity. Neither figure specifies IT demand. [open] Obtain the actual water allocation, initial fill, makeup and
 discharge terms. The update does not assign the completion dates by building number.
 
 [verified] Ohio EPA's [draft P0141465](https://scs-public.s3-us-gov-west-1.amazonaws.com/env_production/oid372/did200149/pid_216500/project-documents/P0141465D.pdf#page=3)
@@ -158,3 +160,12 @@ and downstream 901 monitoring. Keep OH0120936 water-plant discharges separate.
 
 [verified] See the [New Albany register](../new-albany/data-centers.md#clover-valley-road)
 for two different Clover Valley addresses in the same school district.
+
+## Combined capacity screen, December 31, 2026
+
+[reference] The separate [COL7](https://cologix.com/data-centers/columbus/col7/)
+and [COL8](https://cologix.com/data-centers/columbus/col8/) specifications list 50 and
+21 MW respectively. [inference] If additive, these allow a 71 MW ceiling. If both are
+gross, dividing by the dry cooling PUE upper bound of 1.50 yields 47.3 MW IT at full
+capacity. The reference screen carries the ceiling as its high case. [open] Shared
+capacity, overhead and occupancy. COL8 omits the size of its configurable shell.
