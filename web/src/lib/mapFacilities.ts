@@ -31,13 +31,13 @@ type Row = Pick<FacilityItem, "kind" | "name" | "status">;
 
 // Combine only rows that can share both a symbol and its lifecycle treatment.
 // Keep exact statuses for previews, even when two statuses share a filter.
-export function groupFacilities(rows: readonly Row[]) {
-  const groups = new Map<string, { kind: FacilityKind; stage: keyof typeof STAGES; rows: Row[] }>();
+export function groupFacilities<T extends Row>(rows: readonly T[]) {
+  const groups = new Map<string, { kind: FacilityKind; stage: keyof typeof STAGES; rows: T[] }>();
   for (const row of rows) {
     const kind = facilityKind(row);
     const stage = stageOf(row.status);
     const key = `${kind}:${stage}`;
-    const group = groups.get(key) ?? { kind, stage, rows: [] as Row[] };
+    const group = groups.get(key) ?? { kind, stage, rows: [] as T[] };
     group.rows.push(row);
     groups.set(key, group);
   }

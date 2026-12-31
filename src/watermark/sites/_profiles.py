@@ -46,6 +46,7 @@ from watermark.sites._model import (
     CoolingModelType,
     DcEndUse,
     DischargeReach,
+    FacilityBoundary,
     FacilityKind,
     FacilityLifecycle,
     FederalInstallation,
@@ -55,6 +56,7 @@ from watermark.sites._model import (
     ItLoadGrounding,
     PaperMill,
     PermitEquipment,
+    ProjectPoint,
     SanitaryTieIn,
     SiteFacility,
     SiteProfile,
@@ -246,6 +248,22 @@ _LIMA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project BOSC",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "Campus parcel 36-0100-03-002.000",
+                    "Campus parcel 36-1200-02-001.001",
+                    "Campus parcel 36-1200-03-001.000",
+                    "Campus parcel 36-1200-03-001.001",
+                    "Campus parcel 36-1200-03-001.002",
+                    "Campus parcel 36-1200-03-001.003",
+                    "Campus parcel 36-1200-03-001.004",
+                    "Campus parcel 36-1200-03-001.005",
+                    "Campus parcel 36-1200-03-001.006",
+                    "Campus parcel 36-1200-03-002.000",
+                ),
+                citation="[reference] Allen County GIS · Bistrozzi parcels, Watermark campus layer",
+            ),
             status=FacilityLifecycle.CONSTRUCTION,  # air-permit-grounded; the disclosed build (#234)
             operator="Google (developer of record)",
             operator_citation=(
@@ -579,6 +597,20 @@ _FINDLAY = SiteProfile(
     facilities=(
         SiteFacility(
             name="Findlay Megawatt Hub (MWHub 01)",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "020000004530",
+                    "020000004900",
+                    "020001001794",
+                    "020001002940",
+                    "020001005171",
+                    "020001011628",
+                    "020001011800",
+                    "020001011802",
+                ),
+                citation="[reference] Ohio statewide parcels · Hancock County, May 2023. One Energy and OEE holdings only.",
+            ),
             status=FacilityLifecycle.LIVE,  # "Status: Operating" — 30 MW energized (One Power S-1)
             operator="MARA Holdings, Inc. (NASDAQ: MARA); host One Power Co",
             operator_citation=(
@@ -843,6 +875,30 @@ _FORT_WAYNE = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project Zodiac",
+            project_points=(
+                ProjectPoint(
+                    latitude=41.030378,
+                    longitude=-85.048069,
+                    citation="[verified] Indiana DEM · WQC001454, Phase 3, §401 public notice §3",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "021327100001000077",
+                    "021327451001000077",
+                    "021327451001003039",
+                    "021327451001004039",
+                    "021327476001001039",
+                    "021327476002000039",
+                    "021327476003000039",
+                    "021327476004000039",
+                    "021327476005000039",
+                    "021327476006000039",
+                    "021327476007000039",
+                ),
+                citation="[reference] Allen County, Indiana iMap · Hatchworks LLC parcels",
+            ),
             status=FacilityLifecycle.LIVE,  # operating data center on an issued IDEM Title V permit
             operator="Hatchworks LLC (Project Zodiac) — 'a stationary data center'",
             operator_citation=(
@@ -1085,6 +1141,24 @@ _VAN_WERT = SiteProfile(
     facilities=(
         SiteFacility(
             name="Van Wert Mega Site",
+            project_points=(
+                ProjectPoint(
+                    latitude=40.893356,
+                    longitude=-84.5528,
+                    citation="[verified] Ohio EPA · Stormwater notice of intent 2GC08872, document 4209395",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "12-034459.0000",
+                    "17-034718.0000",
+                    "17-034718.0100",
+                    "17-034718.0200",
+                    "33-047500.0000",
+                ),
+                citation="[reference] Van Wert County Auditor · QTS Van Wert LLC parcels",
+            ),
             # Land assembled / annexed / zoned / deeded, and now authorized to disturb ground — but
             # NOT yet `construction`. The network's trigger for that stage is a grading or building
             # permit (the Sidney precedent, whose IDENTICAL OHC000006 stormwater coverage issued
@@ -2022,6 +2096,16 @@ _URBANA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Urbana Technology Hub",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "K48-25-11-01-30-001-00",
+                    "K48-25-11-01-30-005-00",
+                    "K48-25-11-01-30-006-00",
+                    "K48-25-11-01-32-005-00",
+                ),
+                citation="[reference] Champaign County Auditor · Urbana Owner I, Urbana Owner II and Highland55 Investments",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # disclosed Feb 2026; MW load still [open] (#1327/#1353)
             operator="Thor Equities Group (developer of record)",
             operator_citation=(
@@ -2225,6 +2309,19 @@ _SPRINGFIELD = SiteProfile(
     facilities=(
         SiteFacility(
             name='5C Data Centers "CMH01"',
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "3000700010102008",
+                    "3000700010200001",
+                    "3000700010300002",
+                    "3000700010400001",
+                    "3000700010400002",
+                    "3000700010400013",
+                    "3300700004000071",
+                ),
+                citation="[reference] Clark County Auditor · CMH01 Holdings LP parcels",
+            ),
             status=FacilityLifecycle.CONSTRUCTION,  # "under construction" (5C FAQ / JobsOhio)
             operator="5C Data Centers USA, Inc. (anchor tenant Vultr)",
             operator_citation=(
@@ -2572,6 +2669,11 @@ _WPAFB = SiteProfile(
     facilities=(
         SiteFacility(
             name="Wright-Patterson Air Force Base",
+            map_boundary=FacilityBoundary(
+                basis="federal",
+                identifiers=("Wright-Patterson Air Force Base",),
+                citation="[reference] US Department of Defense · MIRTA installation register, planning boundary",
+            ),
             key="wright-patterson-afb",
             kind=FacilityKind.FEDERAL_INSTALLATION,
             status=FacilityLifecycle.LIVE,  # [verified] MIRTA SITEOPERATIONALSTATUS "Act"
@@ -2910,6 +3012,11 @@ _TROY_PIQUA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project Klondike",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("N44-101770", "N44-101834", "N44-101846"),
+                citation="[reference] Miami County Auditor · J5 LLC parcels",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # approved 4-0 2025-11-03; MW load still [open] (#1482)
             operator="J5 LLC dba Shaytura LLC (developer of record)",
             operator_citation=(
@@ -3231,6 +3338,23 @@ _SIDNEY = SiteProfile(
             # primary_name would broadcast the collision the register exists to prevent. It is
             # kept, with its caveat, in facility_type / disclosure_citation and the register.
             name="AWS Sidney Data Center Campus",
+            project_points=(
+                ProjectPoint(
+                    latitude=40.26920527,
+                    longitude=-84.19566214,
+                    citation="[verified] Ohio EPA · Stormwater notice of intent 1GC10596, document 3931140",
+                ),
+                ProjectPoint(
+                    latitude=40.266278,
+                    longitude=-84.194246,
+                    citation="[verified] Ohio EPA · §401 application DSW401251911W, document 3935117",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("26-03-201-002",),
+                citation="[reference] Shelby County Auditor · Amazon Data Services, consolidated lot 7658",
+            ),
             # Pinned rather than minted from `name` (`_fill_key`). This key is a ROUTE segment
             # (`/study/f/<facility-key>/…`) and a cross-feed join, so it must not move when the
             # display name is edited — which it just did. CMH-232 is Amazon Data Services' own
@@ -3765,6 +3889,11 @@ _WILMINGTON = SiteProfile(
     facilities=(
         SiteFacility(
             name="Cosler Farm campus",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("285-13-02-01-0000-00",),
+                citation="[reference] Clinton County Auditor · Cosler Farm campus tract, deed 2025-00005287. Excludes road strips.",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # proposed/disclosed; zoning ordinances in remand (Sharp v. City)
             operator="Amazon Data Services, Inc. (AWS)",
             operator_citation=(
@@ -3876,6 +4005,16 @@ _WILMINGTON = SiteProfile(
         ),
         SiteFacility(
             name="Ardent/TAC corridor",
+            map_boundary=FacilityBoundary(
+                basis="rezoning",
+                identifiers=(
+                    "285-13-02-02-0000-00",
+                    "285-13-04-01-0000-00",
+                    "285-13-11-02-0000-00",
+                    "285-13-03-01-0000-00",
+                ),
+                citation="[reference] Clinton County Auditor · Wilmington ordinances O-26-04 through O-26-07. Petitioned tracts only. Ownership and zoning approval are separate questions.",
+            ),
             # Stays CONFIRMED after the 2026-11-03 referendums: voters rejected the four rezoning
             # ordinances, but the owners re-filed all four tracts within weeks and no one has
             # withdrawn. It becomes REJECTED if the new applications are refused.
@@ -4382,6 +4521,11 @@ _SANDUSKY = SiteProfile(
     facilities=(
         SiteFacility(
             name="Aligned NEO-01 (Perkins Township)",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=("3201325000",),
+                citation="[reference] Erie County Auditor · Aligned Data Centers NEO PropCo parcel",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # [verified] development agreement 2023-11-14; groundbreaking May 2024 [reference]; energized capacity [open]
             operator="Aligned Data Centers (NEO) Propco, LLC",
             operator_citation=(
@@ -4568,6 +4712,23 @@ _WEST_UNION = SiteProfile(
     facilities=(
         SiteFacility(
             name="Buck Canyon",
+            project_points=(
+                ProjectPoint(
+                    latitude=38.646748,
+                    longitude=-83.659828,
+                    citation="[verified] US Army Corps · LRH-2025-00457-OHR, §106 determination, February 3, 2026 (approximate)",
+                ),
+                ProjectPoint(
+                    latitude=38.651394,
+                    longitude=-83.665142,
+                    citation="[verified] Ohio EPA · Buck Canyon stormwater notice of intent, document 4147394",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="tax_map",
+                identifiers=("1830000079000",),
+                citation="[reference] Adams County tax map · Buck Canyon tract, development agreement Exhibit A. Excludes the water-main route.",
+            ),
             # The instruments call the project "Buck Canyon" (USACE "Buck Canyon Site Project";
             # Ohio EPA facility name "Buck Canyon LLC"). Amazon has NOT published a project name
             # for it, so the site's own regulatory identity is used rather than inventing one.
@@ -5033,6 +5194,24 @@ _BOWLING_GREEN = SiteProfile(
     facilities=(
         SiteFacility(
             name="Bowling Green Data Center (Project Accordion)",
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "611190000003500",
+                    "611190000029510",
+                    "611300000001000",
+                    "611300000002000",
+                    "611190000037000",
+                    "611190000033000",
+                    "611190000036001",
+                    "611190000034000",
+                    "611190000008000",
+                    "611190000035000",
+                    "611190000009000",
+                    "611190000025000",
+                ),
+                citation="[reference] Wood County Auditor · LIAMES LLC parcels only",
+            ),
             status=FacilityLifecycle.CONFIRMED,  # Meta announced 2025-04-09; Apollo OPSB approved 2026-02-03
             operator="Meta Platforms; land/nominee entity Liames, LLC",
             operator_citation=(
@@ -5293,6 +5472,50 @@ _PORTSMOUTH = SiteProfile(
     facilities=(
         SiteFacility(
             name="Tilted Gate LLC / Project Dazzler (Green Township)",
+            project_points=(
+                ProjectPoint(
+                    latitude=38.606686,
+                    longitude=-82.839197,
+                    citation="[verified] US Army Corps · LRH-2025-00939-OHR public notice, document 4081910 (approximate)",
+                ),
+                ProjectPoint(
+                    latitude=38.606958,
+                    longitude=-82.838389,
+                    citation="[verified] US Army Corps · Project Dazzler jurisdictional determination, study area, document 4081903",
+                ),
+            ),
+            map_boundary=FacilityBoundary(
+                basis="holding",
+                identifiers=(
+                    "06-0001.000",
+                    "06-0001.002",
+                    "06-0274.001",
+                    "06-1041.000",
+                    "06-1042.000",
+                    "06-1045.000",
+                    "06-1047.000",
+                    "06-1048.000",
+                    "06-1051.000",
+                    "06-1052.000",
+                    "06-1420.000",
+                    "06-1446.000",
+                    "06-1480.000",
+                    "06-1656.000",
+                    "06-1664.000",
+                    "06-1668.000",
+                    "06-2224.000",
+                    "06-2295.000",
+                    "06-2296.000",
+                    "06-2322.000",
+                    "06-2325.000",
+                    "06-2751.000",
+                    "06-2754.000",
+                    "06-2795.000",
+                    "06-2809.000",
+                    "06-2846.000",
+                ),
+                citation="[reference] Scioto County Auditor · Tilted Gate LLC parcels on the tax roll",
+            ),
             status=FacilityLifecycle.CONSTRUCTION,  # [verified] CGP 0GC04936*AG issued 2026-06-10 and "large-scale earthwork construction activity at the site" (P0140356 Responses 24-26); generators installed [open]
             operator="Tilted Gate LLC",
             operator_citation=(

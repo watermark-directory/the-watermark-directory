@@ -4,10 +4,12 @@ import RiverLabels from "./RiverLabels.astro";
 /**
  * Server-rendered locator for the directory and network. Every point remains a link
  * without JS. Filters dim the other sites with CSS, while the optional enhancer
- * adds a count, previews and cluster zoom. Positions identify towns, never facilities.
+ * adds a count, previews and cluster zoom. Town markers and instrument geography are separate layers.
  */
 import type { NetworkMapModel } from "@watermark/charts/networkMap";
 import { withBase } from "@watermark/core/site";
+import FacilityGeography from "./FacilityGeography.astro";
+import { facilityGeography } from "~/lib/facilityGeography";
 import FacilitySymbol from "./FacilitySymbol.astro";
 import { STAGES, SYMBOLS } from "~/lib/mapFacilities";
 import { type mapFacilities, networkMapFacets } from "~/lib/networkMap";
@@ -99,6 +101,17 @@ const PHASE_LABEL: Record<string, string> = {
 const radius = compact ? 4 : 5;
 const ring = radius + 3;
 const { width, height } = model;
+const locations = markers.flatMap((m) =>
+  (facilities?.get(m.slug) ?? []).flatMap((group) =>
+    group.rows.map((row) => ({
+      id: `${m.slug}:${row.key}`,
+      place: m.badge,
+      href: m.href,
+      row,
+      geo: facilityGeography(m.slug, row, width),
+    })),
+  ),
+);
 // The Upper Wabash continues into Indiana, and Little Scioto–Tygarts into
 // Kentucky. Allow panning past the overview when the map is enlarged.
 const edges = basins.flatMap((b) => b.points);
@@ -137,6 +150,7 @@ const openCount = markers.filter((m) => m.open).length;
               </div>
             </fieldset>
             <output class="nmap-result" aria-live="polite" hidden></output>
+            {locations.length > 0 && <a class="nmap-reset nmap-inspect" href={`#${uid}-location`} hidden>Inspect geography</a>}
             <a class="nmap-reset" href="#network-index" hidden data-sync>View index</a>
             <button type="button" class="nmap-reset" hidden data-sync data-copy-filters>Copy link</button>
             <button type="reset" class="nmap-reset">Reset all</button>
@@ -287,6 +301,19 @@ const openCount = markers.filter((m) => m.open).length;
           </g>
 
           {/* Reuse the outlines above the geography, below the town links. */}
+          {locations.map(({id,geo})=>geo && (
+            <g data-land={id} aria-hidden="true" pointer-events="none">
+              <defs>
+                <g id={`${uid}-land-${id}`}>
+                  {geo.paths.map(d=><path d={d} />)}
+                </g>
+              </defs>
+              <g transform={geo.overview}>
+                <use href={`#${uid}-land-${id}`} fill="#308164" fill-opacity=".55" fill-rule="evenodd" stroke="#124938" stroke-width="6" />
+                {geo.points.map(p=><circle cx={p.x} cy={p.y} r="6" fill="#ae370d" />)}
+              </g>
+            </g>
+          ))}
           {basins.map((b) => (
             <use
               class="nmap-basin-target"
@@ -401,16 +428,18 @@ const openCount = markers.filter((m) => m.open).length;
     </MapZoom>
   </div>
 
+  {locations.length > 0 && <FacilityGeography prefix={uid} locations={locations} />}
+
   {hasStats && <div class="nmap-stats"><slot name="stats" /></div>}
 
   <figcaption class="nmap-cap">
     <p class="nmap-cap-line">
       <b>{markers.length} of {markers.length + unplaced.length} sites mapped</b> · {openCount} open to read.
-      Points locate towns. They do not indicate facility or parcel locations.
+      Site symbols locate towns. They do not indicate facility or parcel locations.
       {basins.length > 0 && <span class="nmap-basin-hint"> Select a basin on the map to zoom in and filter sites.</span>}
       {clusters.length > 0 && " Select a numbered group to zoom in."}
     </p>
-    {filters && <p class="nmap-cap-line nmap-layer">Numbers count facilities of the same type and lifecycle group. Gray circles mark towns without facility data. Faded circles have no matching facilities. Hover, focus or tap a town for details.</p>}
+    {filters && <p class="nmap-cap-line nmap-layer">Numbers count facilities of the same type and lifecycle group. Faded circles have no matching facilities. Green outlines show documented land. Select a town to inspect the geography and sources for its facilities.</p>}
     <p class="nmap-cap-line">Simplified geography · State and county lines from the 2017 U.S. Census via U.S. Atlas · Rivers from USGS and Natural Earth.</p>
     {basins.length > 0 && <p class="nmap-cap-line">Basin outlines group USGS watershed units. Town centers can lie outside their receiving basin. Wabash shows the Upper Wabash.</p>}
   </figcaption>
@@ -483,8 +512,8 @@ const openCount = markers.filter((m) => m.open).length;
     margin: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(22rem, 34%);
-    grid-template-areas: "head head" "canvas filters" "key filters" "types filters" "off off" "cap cap";
-    grid-template-rows: auto auto 1fr auto auto auto;
+    grid-template-areas: "head head" "canvas filters" "key filters" "types filters" "location location" "off off" "cap cap";
+    grid-template-rows: auto auto 1fr auto auto auto auto;
     align-items: start;
     border: 1px solid var(--bosc-ink);
     background: var(--bone-raised);
@@ -522,6 +551,8 @@ const openCount = markers.filter((m) => m.open).length;
   }
   .nmap-types { display: none; grid-area: types; padding: .5rem 1rem 1rem; gap: 1rem; }
   .nmap.is-facilities .nmap-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  [data-land] { display: none; }
+  .nmap.is-facilities [data-land].is-matched { display: inline; }
   .nmap-layer, .nmap.is-facilities :is(.nmap-site, .nmap-chip-n, .nmap-key-item:has(.nmap-key-sw)) { display: none; }
   .nmap.is-facilities .nmap-layer { display: block; }
   .nmap-types label { display: flex; align-items: center; gap: .55rem; min-height: 2rem; font-size: var(--fs-meta-rel); cursor: pointer; }
@@ -926,7 +957,7 @@ const openCount = markers.filter((m) => m.open).length;
   @media (max-width: 960px) {
     .nmap:not(.is-compact) {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "head" "canvas" "key" "types" "filters" "off" "cap";
+      grid-template-areas: "head" "canvas" "key" "types" "filters" "location" "off" "cap";
     }
     .nmap-geography { border-left: none; border-top: 1px solid var(--bosc-ink); padding: 1rem; gap: 1rem; }
     .nmap-facet-opts { grid-template-columns: repeat(auto-fit, minmax(min(45%, 9rem), 1fr)); }

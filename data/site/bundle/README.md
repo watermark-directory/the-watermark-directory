@@ -122,7 +122,8 @@ DB) is deferred to a follow-up (needs the vector index, #1564).
 | `facts` | collection | the normalized `(subject, predicate, value, unit, status, evidence)` projection over the bundle's provenanced numeric facts (#1587) — a `catalog-index`-style post-pass that re-keys each `ProvenancedValue` in the economics/greenops/hydrology/air feeds (+ the derived facility `PowerBasis`) into one queryable table; `status` is the evidence tag off the value's `source_kind`, `evidence.page` stays null where the source carries none. Powers the `get_facts` MCP tool |
 | `catalog-index` | object | the hydrated catalog (epic #1090) — addressable "grabbable" atoms (`handle` = `<kind>:<site>:<local_id>`, a live pointer into its source feed) that user-authored Stories cite; `catalog_version` stamps the set for handle-drift revalidation |
 | `corpus-index` | collection | the browsable node map of the site's yidam corpus mirror (#1573) — one row per node with its display `kind`, in/out degree, line count, and freshness (`updated`, the newest commit of the committed source it derives from; null when aggregated/code-derived). A post-pass over the just-built mirror; always emitted (never empty). Backs the `/wiki/corpus` page |
-| `geo/campus` | geojson | recorded campus footprint (Bistrozzi parcels) |
+| `facility` | collection | One row per disclosed facility. The pair `(site, key)` identifies the facility. Since 2.33.1, `project_points` carries the coordinates each cited instrument reports and `map_boundary` selects the land features for this facility. |
+| `geo/campus` | geojson | Parcel features for the site. These can include adjoining land or multiple projects. A facility boundary selects only the identifiers on that facility’s record. |
 | `geo/enclave` | geojson | the federal-enclave boundary as a map layer (#1664) — the DoD MIRTA polygon, deliberately kept out of `geo/campus` because a parcel carries an owner / situs / transfer date and this carries a reporting component and an operational status. The second geometry signal the `places` domain activates on, so a site that will never have a county CAMA parcel is not structurally locked out of the domain |
 | `geo/jsmc` | geojson | federally-held JSMC / Lima Army Tank Plant land |
 | `geo/femaflood` | geojson | FEMA regulatory floodway + 1%-annual-chance floodplain |
@@ -141,6 +142,27 @@ gis-findings (#61): `geo/watershed` from the committed USGS WBD boundaries
 (`data/reference/hydrology/wbd/`, regenerable via `watermark wbd`), and `geo/imagery` from the
 imagery tracking AOIs (a watched POI's bbox) plus the dated Wayback releases in `meta` —
 both source the Maumee-watershed map and imagery time-slider (#72).
+
+### Facility geography
+
+The network overview uses town coordinates for navigation. To map a project,
+keep each cited `project_points` entry separate, including when filings differ.
+An empty list leaves the project point unknown. A parcel centroid, an outfall
+or a plan registration landmark cannot supply a missing point.
+
+Preserve the precision of each filing when comparing points with parcel edges.
+For example, Van Wert's 2GC08872 reports longitude -84.5528. The point falls
+about 0.1 m outside parcel 17-034718.0100, while the last reported longitude
+digit represents about 8 m there. Keep both geometries as published.
+
+Resolve `map_boundary.identifiers` against the same site's `geo/campus`
+features by `parcel_id` (or the exact `label` for older features without an ID).
+For a `federal` boundary use `feature_name` in `geo/enclave`. Include every
+polygon part for a matched identifier and preserve holes. Omit the outline
+if any selected identifier is missing. The `basis` distinguishes a recorded
+holding, a tax-map parcel, petitioned rezoning tracts and federal land.
+These boundaries describe land and do not establish a developed footprint.
+A facility with neither field remains at town level.
 
 ## Provenance (structured citation & approximate values)
 

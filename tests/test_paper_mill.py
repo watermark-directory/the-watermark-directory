@@ -172,6 +172,8 @@ def test_the_campus_only_list_covers_every_sizing_field_on_the_model() -> None:
         "operator_citation",
         "footprint_relpath",
         "parcels_relpath",
+        "project_points",
+        "map_boundary",
         "cooling_model",
         "cooling_model_citation",
         "cooling_model_source",

@@ -382,7 +382,7 @@ const description =
                 </span>
                 <span class="nx-td-pill">
                   {facilities.get(r.slug)?.length ? facilities.get(r.slug)?.flatMap(({kind,stage,rows})=>rows.map(row=>(
-                    <span class="nx-facility" data-kind={kind} data-stage={stage} data-status={row.status}
+                    <span class="nx-facility" data-location={`${r.slug}:${row.key}`} data-kind={kind} data-stage={stage} data-status={row.status}
                       data-description={`${row.name} · ${SYMBOLS[kind].label} · ${FACILITY_STATUS_META[row.status].label}`} title={row.name}>
                       <b style={`color:${SYMBOLS[kind].color}`}>{SYMBOLS[kind].label}</b>
                       {facilities.get(r.slug)?.some(g=>g.rows.length > 1) && <span>{row.name}</span>}
