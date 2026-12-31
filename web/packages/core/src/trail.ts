@@ -295,6 +295,7 @@ const ROOT: TrailNode = {
       },
     },
     ask: { label: "Ask the corpus" },
+    basins: { label: "Basin guide" },
     basin: { label: "The Maumee basin" },
     // `[...slug]` — a narrative doc's slug can itself be nested (`legal/mandamus-analysis`), and
     // the intermediate directory has no landing, so the whole remainder is one crumb.

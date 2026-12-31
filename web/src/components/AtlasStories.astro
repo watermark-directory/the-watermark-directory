@@ -21,7 +21,10 @@ const stories = river
     ];
 ---
 <section>
-  <h2>{river ? "Follow the Maumee downstream" : "From the public record"}</h2>
+  <header>
+    <h2>{river ? "Follow the Maumee downstream" : "From the public record"}</h2>
+    {!river && <a href={withBase("/research/investigations/")}>All investigations →</a>}
+  </header>
   <div>
     {stories.map(({slug, text}) => {
       const site = siteForSlug(slug);
@@ -36,7 +39,9 @@ const stories = river
 </section>
 <style>
   section { padding: 1.6rem 0; border-bottom: 1px solid var(--bosc-rule); }
-  h2 { margin: 0 0 1rem; font: 600 .75rem var(--bosc-mono); color: var(--bosc-forest); letter-spacing: .1em; text-transform: uppercase; }
+  header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.6rem; margin-bottom:1rem; }
+  header a { font:600 .9rem var(--bosc-sans); color:var(--bosc-forest); padding:0; border:none; }
+  h2 { margin: 0; font: 600 .75rem var(--bosc-mono); color: var(--bosc-forest); letter-spacing: .1em; text-transform: uppercase; }
   div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1.4rem; }
   a { border-top: 1px solid var(--bosc-rule); padding-top: .7rem; display: flex; justify-content: space-between; gap: .8rem; font: 1.4rem/1.15 Georgia, serif; color: var(--bosc-ink); text-decoration: none; }
   a:hover { color: var(--bosc-forest); text-decoration: underline; }

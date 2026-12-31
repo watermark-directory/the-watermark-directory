@@ -1,100 +1,17 @@
 ---
-import { features } from "@watermark/core/features";
 import AtlasStories from "~/components/AtlasStories.astro";
 import AtlasFeature from "~/components/AtlasFeature.astro";
 import FacilityIndex from "~/components/FacilityIndex.astro";
 import Base from "../layouts/Base.astro";
 import NetworkMap from "../components/NetworkMap.astro";
 import { mapFacilities, networkMapModel } from "../lib/networkMap";
-import { hasFeed, loadFeed } from "@watermark/core/bundle";
-import { featuredSites, HYPOTHESIS_ORDER, hypothesisConfig } from "@watermark/core/directory";
-import type { HypothesisItem } from "@watermark/core/feeds";
-import { LENS_ORDER, LENSES } from "@watermark/core/lenses";
-import { lensNetworkCounts, type LensResolvers } from "@watermark/core/lensView";
-import { lensStatus } from "@watermark/core/readiness";
 import { withBase } from "@watermark/core/site";
-import {
-  groupSites,
-  SITE_STATUS_META,
-  SITES,
-  siteFeedCount,
-  siteRollup,
-  type SiteStatus,
-} from "@watermark/core/sites";
+import { groupSites, SITES } from "@watermark/core/sites";
 
 const totalSites = SITES.length;
 const basins = groupSites("basin").length;
 // The sites a reader can actually enter today — `selectable`, which is what the map rings.
 const openCount = SITES.filter((s) => s.selectable).length;
-
-// Build-phase ink for the featured table's phase dot. The two distribution BARS this used to also
-// drive came off with the ledger (#2044) — `/network` carries phase as a filter facet and a pill
-// column, and the map's key encodes it — but a row still names its phase, so the ramp stays.
-const PHASE_COLOR: Record<SiteStatus, string> = {
-  live: "var(--bosc-forest)",
-  building: "var(--bosc-ink)",
-  queued: "var(--bosc-muted)",
-  tracking: "var(--bosc-faint)",
-};
-
-// The three open questions, in brief — config + status only (the scorecard does the scoring).
-// Headed by the hypothesis's own `question` once the feed carries one (#1917); until then the
-// `claim` stands in, which is the same sentence in the indicative. Read off the feed rather than
-// version-gated, so the copy sharpens the moment the contract does and not a release later.
-const hypItems = hasFeed("hypotheses") ? loadFeed<HypothesisItem[]>("hypotheses") : [];
-const hypByKey = new Map(hypItems.map((h) => [h.id, h]));
-const hyps = HYPOTHESIS_ORDER.map((key) => {
-  const cfg = hypothesisConfig(key, hypByKey.get(key));
-  const asked = (hypByKey.get(key) as { question?: string } | undefined)?.question;
-  return { ...cfg, asked: asked ?? cfg.claim };
-});
-
-// The five lenses, with how much of the network each one actually reaches (#1914's measurement,
-// read here for the card line). Every figure is a count of sites whose OWN export carries the
-// lens — never a score, and a lens nothing has been measured for shows a dash rather than a zero.
-const lensResolvers = (id: (typeof LENS_ORDER)[number]): LensResolvers => ({
-  tierOf: (slug) => siteRollup(slug).tier,
-  statusOf: (slug) => lensStatus(slug, id),
-  countOf: siteFeedCount,
-});
-const lenses = LENS_ORDER.map((id) => {
-  const n = lensNetworkCounts(SITES, lensResolvers(id));
-  return {
-    ...LENSES[id],
-    onRecord: n["on-record"],
-    // A dash, not "0 sites": the number is only meaningful against sites that have been exported
-    // at all, and every site unexported would mean nothing was measured, not that nothing is there.
-    count: n["on-record"] + n.unrecorded === 0 ? "—" : `${n["on-record"]} of ${SITES.length} sites`,
-  };
-});
-
-// The "start here" doors.
-const doors = [
-  {
-    nn: "01",
-    title: "Find a place",
-    meta: "NETWORK EXPLORER",
-    desc: "Browse communities, facilities and the watersheds that connect them.",
-    href: "/network/",
-    cta: "Explore the network",
-  },
-  {
-    nn: "02",
-    title: "How we work",
-    meta: "EVERY FACT SOURCED",
-    desc: "Where every fact comes from, how we mark what we haven't confirmed, and how to check our work.",
-    href: "/about",
-    cta: "See how it works",
-  },
-  {
-    nn: "03",
-    title: "Contribute a lead",
-    meta: features.auth ? "SIGN-IN REQUIRED" : "NO ACCOUNT NEEDED",
-    desc: "Know something, or spotted a mistake? Send us a document, a name, or a correction.",
-    href: "/submit",
-    cta: "Send a tip",
-  },
-].filter((card) => features.submissions || card.href !== "/submit");
 
 // Fold crowded non-open sites into groups on the compact map only.
 const mapModel = networkMapModel(420, { clusterRadius: 26 });
@@ -110,18 +27,6 @@ const stats = [
   { n: basins, label: "Watersheds", href: "/network/?view=watersheds" },
   { n: openCount, label: "Open sites", href: "/network/?access=open" },
 ];
-
-// Rank by documentary depth, independent of publication availability.
-const featured = featuredSites(siteRollup, 8).map((s, i) => ({
-  idx: String(i + 1).padStart(2, "0"),
-  code: s.codename ?? s.mono,
-  place: s.place,
-  basin: s.basin,
-  href: s.href,
-  phaseLabel: SITE_STATUS_META[s.status].label,
-  phaseColor: PHASE_COLOR[s.status],
-  rowBg: i % 2 ? "#ece8dc" : "transparent",
-}));
 ---
 
 <Base
@@ -141,7 +46,10 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
           <button aria-label="Search the network">→</button>
         </form>
         <noscript><style is:inline>.atlas-search { display: none; }</style></noscript>
-        <a class="dirh-btn" href={withBase("/network/")}>Explore the network →</a>
+        <div class="entry-links">
+          <a class="dirh-btn" href={withBase("/network/")}>Explore the network →</a>
+          <a href={withBase("/lens/")}>Compare sites →</a>
+        </div>
       </div>
       <div class="dirh-locator">
         <NetworkMap model={mapModel} compact facilities={facilities} label="The Watermark network, mapped" />
@@ -155,103 +63,6 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
       <FacilityIndex facilities={facilities} />
     </div>
     <AtlasStories />
-    <section class="dirh-sec">
-      <div class="dirh-sec-head">
-        <h2 class="dirh-sec-title">Five ways to look at a place</h2>
-        <span class="dirh-sec-sub">— what a big project takes, what it costs, and who decided.</span>
-        <a class="dirh-sec-link" href={withBase("/lens/")}>All five topics →</a>
-      </div>
-      <div class="dirh-lenses">
-        {
-          lenses.map((l) => (
-            <a class="dirh-lens" href={withBase(`/lens/${l.id}`)} style={`--mark:${l.accent.mark}`}>
-              <span class="dirh-lens-n">{l.number}</span>
-              <span class="dirh-lens-name">{l.name}</span>
-              <span class="dirh-lens-q">{l.question}</span>
-              <span class="dirh-lens-count">{l.count}</span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- the open questions (the hypotheses, demoted positionally — not downgraded) -->
-    <section class="dirh-sec">
-      <div class="dirh-sec-head">
-        <h2 class="dirh-sec-title">The open questions</h2>
-        <span class="dirh-sec-sub">— one research project: why very large data centers come to places like these.</span>
-        <a class="dirh-sec-link" href={withBase("/research/investigations/")}>All investigations →</a>
-      </div>
-      <div class="dirh-hyps">
-        {
-          hyps.map((h) => {
-            const live = h.statusKind === "live";
-            return (
-              <a class="dirh-hyp" href={withBase(`/research/hypotheses?h=${h.key}`)}>
-                <span class="dirh-hyp-top">
-                  <span class="dirh-hyp-n" style={`color:${h.accent};border-color:${h.accent}`}>{h.n}</span>
-                  <span class:list={["dirh-hyp-status", { "is-live": live }]}>{h.status}</span>
-                </span>
-                <span class="dirh-hyp-name">{h.name}</span>
-                <span class="dirh-hyp-claim">{h.asked}</span>
-              </a>
-            );
-          })
-        }
-      </div>
-      <p class="dirh-hyps-note">
-        A topic describes what's there. These questions are different: each one has an answer we're
-        still testing, site by site, and none is settled yet.
-      </p>
-    </section>
-
-    <!-- start here -->
-    <section class="dirh-sec">
-      <div class="dirh-kicker">Start here</div>
-      <div class="dirh-doors">
-        {
-          doors.map((d) => (
-            <a class="dirh-door" href={withBase(d.href)}>
-              <span class="dirh-door-n">{d.nn}</span>
-              <span class="dirh-door-title">{d.title}</span>
-              <span class="dirh-door-meta">{d.meta}</span>
-              <span class="dirh-door-desc">{d.desc}</span>
-              <span class="dirh-door-cta">{d.cta} →</span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
-
-    <!-- across the network -->
-    <section class="dirh-sec">
-      <div class="dirh-sec-head">
-        <div class="dirh-kicker">Across the network</div>
-        <span class="dirh-sec-sub">— the {featured.length} places where we've gathered the most so far.</span>
-        {/* The canonical index, not the scorecard (#1888): "see all" asks *which sites are there*,
-            and /research/hypotheses answers a different question — which boom-origin thesis each
-            site bears on. That view keeps its own two entries above. */}
-        <a class="dirh-sec-link" href={withBase("/network")}>See all {totalSites} →</a>
-      </div>
-      <div class="dirh-table">
-        <div class="dirh-trow dirh-thead">
-          <span>#</span><span>Code</span><span>Place</span><span>Basin</span><span class="is-right">Phase</span>
-        </div>
-        {
-          featured.map((f) => (
-            <a class="dirh-trow dirh-drow" href={withBase(f.href)} style={`background:${f.rowBg}`}>
-              <span class="dirh-td-idx">{f.idx}</span>
-              <span class="dirh-td-code">{f.code}</span>
-              <span class="dirh-td-place">{f.place}</span>
-              <span class="dirh-td-basin">{f.basin}</span>
-              <span class="dirh-td-phase" style={`color:${f.phaseColor}`}>
-                <span class="dirh-leg-dot" style={`background:${f.phaseColor}`} />{f.phaseLabel}
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </section>
   </div>
 </Base>
 
@@ -260,8 +71,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     max-width: 76rem;
     margin: 0 auto;
   }
-  .dirh-eyebrow,
-  .dirh-kicker {
+  .dirh-eyebrow {
     font-family: var(--bosc-mono);
     font-size: var(--fs-micro-rel);
     letter-spacing: 0.13em;
@@ -269,9 +79,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     color: var(--bosc-muted);
     font-weight: 500;
   }
-  .dirh-kicker {
-    color: var(--bosc-faint);
-  }
+
 
   .dirh-hero, .dirh-columns {
     display: grid;
@@ -284,6 +92,8 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   .dirh-lead { font-size: 1.12rem; line-height: 1.5; max-width: 38ch; }
   .dirh-eyebrow { color: var(--bosc-forest); }
   .dirh-eyebrow::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; margin: 0 .75rem .22rem 0; }
+  .entry-links { display:flex; align-items:center; flex-wrap:wrap; gap:1rem 1.4rem; }
+  .entry-links a:not(.dirh-btn) { color:var(--bosc-forest); font-weight:600; text-underline-offset:.2em; }
   form { display: flex; margin: 1.5rem 0 1rem; border: 1px solid var(--bosc-ink); }
   input { min-width: 0; flex: 1; font: inherit; border: none; padding: .8rem; background: var(--bone-raised); color: var(--bosc-ink); }
   button, .dirh-btn { display: inline-block; background: var(--bosc-forest); color: var(--bone-raised); border: none; font-weight: 600; padding: .8rem 1.2rem; text-decoration: none; cursor: pointer; }
@@ -306,320 +116,4 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     .dirh-stats b { font-size: 1.6rem; }
   }
 
-  /* sections */
-  .dirh-sec {
-    padding: 1.7rem 0;
-    border-bottom: 1px solid var(--bosc-rule);
-  }
-  .dirh-sec:last-child {
-    border-bottom: 0;
-  }
-  .dirh-sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 0.7rem;
-    margin-bottom: 1.2rem;
-    flex-wrap: wrap;
-  }
-  .dirh-sec-title {
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 0;
-  }
-  .dirh-sec-sub {
-    font-size: var(--fs-sm-rel);
-    color: var(--bosc-faint);
-  }
-  .dirh-sec-link {
-    margin-left: auto;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--bosc-ink);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .dirh-sec-link:hover {
-    color: var(--bosc-forest);
-  }
-
-  /* the five lenses — the front door. One accent each, taken from the forest DATA ramp
-     (`--data-1` … `--data-5`): it encodes position in the causal chain and nothing else. No
-     evidence fill, because a lens declares no evidentiary weight of its own (#1913). */
-  .dirh-lenses {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .dirh-lens {
-    display: flex;
-    flex-direction: column;
-    border-left: 1px solid var(--bosc-rule);
-    border-top: 3px solid var(--mark);
-    padding: 0.9rem 1.2rem 0.25rem;
-    text-decoration: none;
-    color: var(--bosc-ink);
-  }
-  .dirh-lens:first-child {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .dirh-lens:hover .dirh-lens-name,
-  .dirh-lens:focus-visible .dirh-lens-name {
-    text-decoration: underline;
-  }
-  .dirh-lens-n {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    font-weight: 600;
-    color: var(--bosc-faint);
-  }
-  .dirh-lens-name {
-    display: block;
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-top: 0.35rem;
-  }
-  .dirh-lens-q {
-    display: block;
-    font-size: var(--fs-meta-rel);
-    color: var(--bosc-muted);
-    line-height: 1.45;
-    margin-top: 0.3rem;
-  }
-  .dirh-lens-count {
-    display: block;
-    margin-top: auto;
-    padding-top: 0.8rem;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    color: var(--bosc-faint);
-  }
-
-  /* the open questions (the hypotheses) */
-  .dirh-hyps {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .dirh-hyp {
-    border-left: 1px solid var(--bosc-rule);
-    padding: 0.25rem 1.4rem;
-    text-decoration: none;
-    color: var(--bosc-ink);
-  }
-  .dirh-hyp:first-child {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .dirh-hyp-top {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .dirh-hyp-n {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-    font-weight: 600;
-    border: 1px solid currentColor;
-    padding: 1px 7px;
-  }
-  .dirh-hyp-status {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-nano-rel);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--bosc-faint);
-  }
-  .dirh-hyp-status.is-live {
-    color: var(--bosc-forest);
-  }
-  .dirh-hyp-name {
-    display: block;
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-top: 0.8rem;
-  }
-  .dirh-hyp-claim {
-    display: block;
-    font-size: var(--fs-meta-rel);
-    color: var(--bosc-muted);
-    line-height: 1.45;
-    margin-top: 0.3rem;
-  }
-  .dirh-hyps-note {
-    margin: 1.1rem 0 0;
-    max-width: 46rem;
-    font-size: var(--fs-meta-rel);
-    line-height: 1.55;
-    color: var(--bosc-faint);
-  }
-
-  /* doors */
-  .dirh-doors {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  }
-  .dirh-door {
-    border-left: 1px solid var(--bosc-rule);
-    padding: 0.1rem 1.4rem;
-    text-decoration: none;
-    color: var(--bosc-ink);
-    display: flex;
-    flex-direction: column;
-  }
-  .dirh-door:first-child {
-    border-left: 0;
-    padding-left: 0;
-  }
-  .dirh-door-n {
-    font-family: var(--bosc-mono);
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--bosc-faint);
-  }
-  .dirh-door-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-top: 0.5rem;
-  }
-  .dirh-door-meta {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-nano-rel);
-    letter-spacing: 0.04em;
-    color: var(--bosc-faint);
-    margin-top: 0.35rem;
-  }
-  .dirh-door-desc {
-    font-size: var(--fs-meta-rel);
-    color: var(--bosc-muted);
-    line-height: 1.5;
-    margin-top: 0.6rem;
-    flex: 1 1 auto;
-  }
-  .dirh-door-cta {
-    font-size: var(--fs-meta-rel);
-    font-weight: 700;
-    margin-top: 0.9rem;
-  }
-
-  /* table */
-  .dirh-table {
-    border-top: 1px solid var(--bosc-ink);
-    border-bottom: 1px solid var(--bosc-ink);
-  }
-  .dirh-trow {
-    display: grid;
-    grid-template-columns: 42px 70px minmax(8rem, 1fr) minmax(0, 1.4fr) 130px;
-    align-items: center;
-    column-gap: 1rem;
-    padding: 0.55rem 0.4rem;
-  }
-  .dirh-thead {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-nano-rel);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--bosc-faint);
-    border-bottom: 1px solid var(--bosc-rule);
-  }
-  .dirh-thead .is-right {
-    text-align: right;
-  }
-  .dirh-drow {
-    text-decoration: none;
-    color: var(--bosc-ink);
-    border-bottom: 1px solid var(--bosc-rule);
-  }
-  .dirh-drow:last-child {
-    border-bottom: 0;
-  }
-  /* The row's background is inline (the zebra stripe), so hover signals on the place instead. */
-  .dirh-drow:hover .dirh-td-place,
-  .dirh-drow:focus-visible .dirh-td-place {
-    text-decoration: underline;
-  }
-  .dirh-td-idx,
-  .dirh-td-code {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-  }
-  .dirh-td-idx {
-    color: var(--bosc-faint);
-  }
-  .dirh-td-code {
-    font-weight: 600;
-  }
-  .dirh-td-place {
-    font-size: var(--fs-sm-rel);
-    font-weight: 600;
-  }
-  .dirh-td-basin {
-    font-size: var(--fs-meta-rel);
-    color: var(--bosc-muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .dirh-td-phase {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.45rem;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  /* Five across is one column too many before the phone breakpoint — the lens band alone gets an
-     intermediate stop so its question lines don't reflow to four words a row on a laptop. */
-  @media (max-width: 1080px) {
-    .dirh-lenses {
-      grid-template-columns: repeat(2, 1fr);
-    }
-    .dirh-lens:nth-child(odd) {
-      border-left: 0;
-      padding-left: 0;
-    }
-  }
-
-  @media (max-width: 820px) {
-    .dirh-lenses,
-    .dirh-hyps,
-    .dirh-doors {
-      grid-template-columns: 1fr;
-    }
-    .dirh-lens,
-    .dirh-hyp,
-    .dirh-door {
-      border-left: 0;
-      padding-left: 0;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--bosc-rule);
-    }
-    /* …except the lens band, whose top border is its accent — the one mark it carries. */
-    .dirh-lens {
-      border-top: 3px solid var(--mark);
-    }
-    .dirh-hyp:first-child,
-    .dirh-door:first-child {
-      border-top: 0;
-      padding-top: 0.25rem;
-    }
-    .dirh-thead, .dirh-td-idx { display: none; }
-    .dirh-drow {
-      grid-template-columns: auto minmax(0,1fr);
-      gap: .35rem .8rem;
-      padding: .9rem .4rem;
-    }
-    .dirh-td-basin, .dirh-td-phase {
-      grid-column: 2;
-      white-space: normal;
-      justify-content: start;
-    }
-  }
 </style>

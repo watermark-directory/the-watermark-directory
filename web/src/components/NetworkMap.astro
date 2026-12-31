@@ -438,7 +438,7 @@ const openCount = markers.filter((m) => m.open).length;
   <figcaption class="nmap-cap">
     {compact ? (
       <p class="nmap-cap-line">Symbols mark towns.{clusters.length > 0 && " Numbered squares zoom in."}
-        <span class="nmap-layer">Small badges count facilities.</span></p>
+        Facility badges show counts.</p>
     ) : <Fragment>
     <p class="nmap-cap-line">
       <b>{markers.length} of {markers.length + unplaced.length} sites mapped</b> · {openCount} open to read.
@@ -545,12 +545,12 @@ const openCount = markers.filter((m) => m.open).length;
   .is-compact .nmap-filter-head { gap: .5rem; padding: .55rem .8rem; }
   .is-compact .nmap-view { flex: 1 1 10rem; max-width: 14rem; }
   .nmap-full { font-size: var(--fs-meta-rel); font-weight: 600; margin-left: auto; }
-  .nmap .nmap-legend, .is-compact.is-facilities .nmap-site-key { display: none; }
-  .is-compact.is-facilities .nmap-legend { display: flex; }
+  /* Both keys size the same grid row even when their items wrap differently. */
+  .is-compact:not(.is-facilities) .nmap-legend,
+  .is-compact.is-facilities .nmap-site-key { visibility: hidden; }
   .is-compact .nmap-key { padding: .6rem .8rem; gap: .35rem .8rem; }
   .nmap-legend a { color: var(--bosc-ink); text-decoration: none; }
   .nmap-legend a:hover { text-decoration: underline; }
-  .is-compact.is-facilities .nmap-cap .nmap-layer { display: inline; margin-left: .25rem; }
   .is-compact .nmap-cap { padding: .5rem .8rem; }
   .nmap-sheet { grid-area: canvas; min-width: 0; }
   .nmap-canvas {
@@ -581,7 +581,7 @@ const openCount = markers.filter((m) => m.open).length;
   .nmap.is-facilities .nmap-types { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
   [data-land] { display: none; }
   .nmap.is-facilities [data-land].is-matched { display: inline; }
-  .nmap-layer, .nmap.is-facilities :is(.nmap-site, .nmap-chip-n, .nmap-key-item:has(.nmap-key-sw)) { display: none; }
+  .nmap-layer, .nmap.is-facilities :is(.nmap-site, .nmap-chip-n), .nmap:not(.is-compact).is-facilities .nmap-key-item:has(.nmap-key-sw) { display: none; }
   .nmap.is-facilities .nmap-layer { display: block; }
   .nmap-types label { display: flex; align-items: center; gap: .55rem; min-height: 2rem; font-size: var(--fs-meta-rel); cursor: pointer; }
   .nmap-types input { accent-color: var(--bosc-forest); }
