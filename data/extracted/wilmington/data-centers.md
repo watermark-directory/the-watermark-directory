@@ -84,11 +84,11 @@ Confirm every entry is physically in **Clinton County, OH** (FIPS 39027). Traps 
   still `[open]` after #1470**. A third count is on the record — the phase-1 description given to
   the 2026-01-06 commission was **three** data-center buildings plus a substation, an
   administrative building, a water-treatment building and stormwater ponds (`[reported]` — WYSO /
-  Ideastream 2026-01-08). The site-plan exhibits are **not published**: the City's site carries
+  Ideastream 2026-01-08). The original review did not locate the exhibits (see the later Bohler response below). At that time, the City's site carried
   Planning Commission agendas but no exhibits and no 2026 Planning Commission minutes, and the
   county GIS site-plan layers (`Clinton_County_Site_Plans`, `Wilmington_Staff_Reports`) stop at
-  **2024** (searched 2026-08-01). The pull is an **R.C. 149.43 request** to City Planning &
-  Zoning for the submittals of the 2026-01-06 and 2026-03-25 hearings — not a web fetch.
+  **2024** (searched 2026-08-01). For any remaining versions, the next step is an **R.C. 149.43 request** to City Planning &
+  Zoning for the submittals of the 2026-01-06 and 2026-03-25 hearings.
 - `[reported]` **252 Tier-4 diesel generators** on the site plan — the air-permit trigger
   (§1.5).
 - `[reported]` **Direct evaporative cooling**, projected **~6M gal/yr** cooling-water
@@ -539,8 +539,7 @@ Stormwater General Permit **OHC000006**. Ten documents, filed under
   It gives pipe sizes only; **no flow, demand or cooling figure**. Nothing here answers §1.3's
   `[open]` reserved MGD.
 - ⚠️ Neither is an operating permit. Neither discloses IT load, cooling or generators, and **neither
-  grounds the SiteFacility**: facility readiness stays `seeded` (§1's load is still the floor-area
-  `[inference]` screen).
+  grounds the cooling design**. See the engineering response below.
 - ⚠️ Both NOIs answer "PTI: YET_TO_APPLY". On this Division of Surface Water form that is a
   surface-water permit-to-install (the force mains are sewers). It is **not** the status of an air
   permit.
@@ -660,3 +659,32 @@ Provenance and sha256 for each file are in the `filename-map.yaml` beside it.
   `packet-2026-03-05/` (minutes of 2026-02-19), `packet-2026-09-03/` (O-26-41) and
   `packet-2026-12-03/` (agenda with the hearing notice).
 - `data/documents/wilmington/planning-commission/`: agendas for 2026-12-01 and 2027-01-05.
+
+## Cosler Farm planning response reviewed December 31, 2026
+
+[verified] The [Clinton County Port Authority project page](https://www.chooseclintoncountyoh.org/news/data-center-faqs)
+links the [March 2 response to City of Wilmington Planning](https://drive.google.com/file/d/1Q0UBQ0jhwqqHmEd9ZHpHBu1S7HNxCPvB/view).
+Bohler, LLC responded to the February 2 information request and the OHM
+and Fishbeck reviews (PDF p. 1). The response identifies Amazon in its
+discussion of utility easements (p. 2). This is the Amazon submission.
+It does not describe the Ardent/TAC rezoning tracts.
+
+- Page 3 specifies air-handling units with direct evaporative cooling on
+  the air side. In-row heat exchangers are optional for liquid-cooled racks.
+  The generator response confirms Tier 4 controls. The count of 252 appears
+  in the question and supplies no electrical rating. The [January 6 noise
+  assessment](https://docs.google.com/document/d/17an9mwbFO8mDP-YYXKlt1eTTtSsFyERj/edit)
+  identifies CMH165 and models acoustics under full load. Its executive
+  summary describes daytime backup testing without assigning electrical ratings.
+- Page 4 projects about six million gallons per year and roughly eleven
+  days of water-assisted cooling. The remaining hours use outside air.
+  [inference] This operating schedule supports the seasonal evaporative
+  assist model. Annual projections and the proposed maximum-day reservation
+  in [Exhibit G](incentive-instruments.yaml) describe different measures.
+- The [published concept sheet](https://drive.google.com/file/d/1FkP4hxbh7URnZ22XEEGoqiDV8USbp5NW/view)
+  shows nine building blocks west of US 68, a substation and a water tower.
+  [open] The final phase count, installed equipment, actual water use and
+  IT load. The floor-area estimate retains its screening grade.
+
+SHA-256 of the response is `39e3edb058a462745cab40305cd8447f6c73cfce6bca4ac44e1c30207d80dd16`.
+The concept sheet is `a09d17900e944f93b5c0c830a8579875d9c0edfa32393fc5b37ba5ff81a7a901`.

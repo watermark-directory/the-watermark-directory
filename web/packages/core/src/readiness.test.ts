@@ -161,6 +161,8 @@ describe("facility-domain gating", () => {
     // Lima's facility is permit-grounded (instrument depth) → live → its load read renders.
     expect(facilityState("lima")).toBe("live");
     expect(facilityLoadAvailable("lima")).toBe(true);
+    expect(facilityState("wilmington")).toBe("live");
+    expect(facilityLoadAvailable("wilmington")).toBe(false);
     // Urbana's facility is disclosed but SCREENING-only → seeded: the domain is PRESENT, but the
     // load read is withheld — the #1630 distinction the old `live`-collapse erased.
     expect(facilityState("urbana")).toBe("seeded");

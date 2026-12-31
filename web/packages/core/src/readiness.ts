@@ -36,7 +36,7 @@
  */
 import { hasFeed, loadFeed, loadManifest } from "./bundle";
 import type { DomainState, Readiness, SiteTier } from "./bundle";
-import type { ScenarioResult } from "./feeds";
+import type { FacilityItem, ScenarioResult } from "./feeds";
 import { LENSES, type LensFacet, type LensId } from "./lenses";
 import { scopedLegal } from "./legal";
 import { scopedReference } from "./reference";
@@ -193,18 +193,14 @@ export function facilityState(slug: string): DomainState {
   return siteDomainStates(slug).facility;
 }
 
-/**
- * Whether the site's facility-load read (the campus load / demand-pressure content on the economy
- * hub) may render as grounded output — the facility domain is `live`, i.e. its IT load is
- * **instrument-grounded** (an air permit or a filed disclosure), not a screening [inference] or a
- * [reference] announcement (#1630). A `seeded` (screening-only) or `absent` facility fails this, so
- * the load door is withheld rather than presenting a screening bracket as a settled load. This is
- * the facility axis's peer of the domain gates above — the facility domain, not one economics feed,
- * drives it.
- */
+/** A filed cooling design can ground a campus while its load remains a screen. */
 export function facilityLoadAvailable(slug: string): boolean {
+  if (facilityState(slug) !== "live") return false;
   const kind = loadManifest(slug).facility?.primary_kind;
-  return facilityState(slug) === "live" && kind !== "treatment_works" && kind !== "steam_electric_station";
+  if (kind === "treatment_works" || kind === "steam_electric_station") return false;
+  if (kind !== "data_center") return true;
+  const primary = loadFeed<FacilityItem[]>("facility", slug).find((row) => row.is_primary);
+  return primary?.it_load_grounding === "permit" || primary?.it_load_grounding === "disclosure";
 }
 
 /**

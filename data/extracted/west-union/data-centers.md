@@ -435,7 +435,7 @@ populated `SiteFacility` — `readiness.facility` moves **`absent` → `seeded`*
 
 - `name="Buck Canyon"` — the project's own regulatory identity (USACE "Buck Canyon Site
   Project"; Ohio EPA facility name "Buck Canyon LLC"). Amazon has published no project name.
-- `status=CONFIRMED` — not `construction`. The network's trigger for that stage is a grading or
+- The initial review recorded `status=CONFIRMED`. See the December 22 construction report below. The network's trigger for that stage is a grading or
   building permit (the Sidney precedent: an identical `OHC000006` construction coverage did *not*
   move it; the City grading permit did). **Here no such permit will ever exist** — the county and
   township are unzoned — so the stage must move on an observed groundbreaking instead.
@@ -806,3 +806,23 @@ credit agreement, and the only copy read is unsigned (p. 758). A request to Ohio
 
 **What did not change.** The stage is still `confirmed`. Block 24 of the Corps form answers "No" to
 whether any work was complete as of 2026-09-02.
+
+## December 22 construction report for Buck Canyon
+
+[verified] Ramboll filed the [2026 annual report for Amazon Data Services](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4463820)
+under Ohio EPA isolated wetland permit 252171W. PDF page 1, Table 1
+records fill at H on November 10–11 (0.61 acre) and I on November 18–19
+(0.09 acre). It lists no 2026 fill at F and forecasts March 2, 2027.
+The two completed rows sum to 0.70 acre [inference]. The printed total is
+0.71 acre. The reason for the difference remains [open]. Page 2 calls
+November 12 the transfer date. The [agency letter](../oepa/west-union/edoc-4390366.epa.yaml)
+is dated November 12 and gives November 6 as the effective date.
+
+The completed fill establishes that site work started. It leaves building
+completion, energization and installed cooling equipment [open]. The
+[signed application](../oepa/west-union/edoc-4289717.epa.yaml) identifies
+1,300 MW as available electrical capacity for the whole campus (PDF pp. 7,
+49). That figure includes overhead. Entering it as IT demand would add
+overhead again when estimating facility draw.
+
+Report SHA-256 `b813e529b1b47b8a0b00a2e1d89f33743c70fc782ba28b74d1d1f16284587516`.

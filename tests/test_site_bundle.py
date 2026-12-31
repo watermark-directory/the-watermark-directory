@@ -650,6 +650,7 @@ def test_west_union_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> 
     """
     bundle = site_bundle("west-union")
     manifest = _manifest(bundle)
+    assert manifest["facility"]["status"] == "construction"
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
     assert readiness["tier"] == "case", f"west-union should now be a Case site, got {readiness}"
@@ -1144,7 +1145,7 @@ def test_sidney_exports_at_reference_tier(site_bundle: Callable[[str], Path]) ->
     assert campus[0]["properties"]["owner"] == "AMAZON DATA SERVICES INC"
 
 
-def test_wilmington_exports_at_case_tier_on_committed_corridor_geometry(
+def test_wilmington_exports_at_reference_on_filed_cooling_design(
     site_bundle: Callable[[str], Path],
 ) -> None:
     """Wilmington's ``places`` domain went absent -> live when #1470 committed the corridor
@@ -1162,17 +1163,19 @@ def test_wilmington_exports_at_case_tier_on_committed_corridor_geometry(
     property is what keeps a reader from collapsing them into one 1,023-ac campus; this test pins
     that it survives the export.
 
-    What did NOT move is equally the point: ``facility`` remains ``seeded`` because the #1630
-    downgrade holds — the campus IT load is a floor-area SCREENING bracket (#1468), and committing
-    land does not ground a load, least of all land whose zoning is in remand; ``story`` is absent.
-    A future change that floats either off geometry alone fails here."""
+    Bohler's response grounds the cooling design. Neither parcel ownership nor
+    cooling equipment establishes a campus load."""
     manifest = _manifest(site_bundle("wilmington"))
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case", f"wilmington should now be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
-    assert domains["backdrop"] == "live"
-    assert domains["facility"] == "seeded"  # disclosed but screening-only → seeded (#1630)
+    assert domains["backdrop"] == domains["facility"] == "live"
+    site = site_bundle("wilmington")
+    primary, secondary = _rows(site, _feeds_by_name(site)["facility"])
+    assert primary["cooling_model_source"] == "document"
+    assert primary["it_load_grounding"] == "screening"
+    assert secondary["it_load_mw"] is None
     assert domains["places"] == "live"  # committed corridor geometry (#1470)
     assert domains["record"] == "live"  # oepa/wilmington permits, in scope since #1405
     assert domains["inquiry"] == "live"  # the study answers; no walk was ever needed (#1971)

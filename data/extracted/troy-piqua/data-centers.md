@@ -560,3 +560,16 @@ slides 3-8, both held in `data/documents/grid/wilmington/`. The first schedule w
 slide 7, held in `data/documents/grid/urbana/`. Line positions: the federal
 [transmission-line layer](https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/US_Electric_Power_Transmission_Lines/FeatureServer/0),
 read 2026-12-26.
+
+## December 22 utility extension along the J5 property
+
+[verified] [Ohio EPA DSWPTI-261217](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462046)
+(PDF pp. 1–2) authorizes installation of Piqua's Drake Road and Washington
+Road utility project, DSW-8482. The [engineering plans](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462047)
+label J5 LLC and identify parcel N44-101834 at 2675 W Farrington Road
+(PDF pp. 30–31). Page 10 calls for a cap for future connection. A property
+label along the route cannot establish a completed customer connection.
+The utility plans do not resolve the campus cooling design or electric load.
+
+Permit SHA-256 `b8e8dbed17deb1519f3383e9fc31c2c7a3be82e0555ea221b0f5d0f13d960bd1`.
+Plan SHA-256 `d1c0ce01b0f345ebaaf4efe94004cced76eb72f70b54f91143fce74e8d04ddb8`.
