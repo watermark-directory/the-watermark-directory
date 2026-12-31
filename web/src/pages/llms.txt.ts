@@ -1,3 +1,4 @@
+import { features } from "@watermark/core/features";
 import type { APIRoute } from "astro";
 
 // llms.txt — emerging standard (https://llmstxt.org/) for describing how LLMs
@@ -14,18 +15,26 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Programmatic access",
     "",
-    `- MCP server manifest: ${base}/.well-known/mcp.json`,
-    `- ChatGPT plugin manifest: ${base}/.well-known/ai-plugin.json (OpenAPI: ${base}/openapi.yaml)`,
-    `- Corpus search (Q&A interface): ${base}/ask`,
+    ...(features.mcp ? [`- MCP server manifest: ${base}/.well-known/mcp.json`] : []),
+    ...(features.ask
+      ? [
+          `- ChatGPT plugin manifest: ${base}/.well-known/ai-plugin.json (OpenAPI: ${base}/openapi.yaml)`,
+          `- Corpus search (Q&A interface): ${base}/ask`,
+        ]
+      : []),
     `- Network hub: ${base}/network`,
     "",
-    "The MCP server exposes: search_corpus, search_passages, get_timeline,",
-    "get_entities, get_hypotheses, get_documents, get_document, get_facts,",
-    "aggregate_facts. Every result carries a structured `citation`",
-    "(document_id, source, page/pages, source_url, evidence, label) —",
-    "cite from the result, never from memory. Public tier: 60 req/hour per IP,",
-    "100k output tokens/day. Authenticated tier available at",
-    `${base}/network/connect`,
+    ...(features.mcp
+      ? [
+          "The MCP server exposes: search_corpus, search_passages, get_timeline,",
+          "get_entities, get_hypotheses, get_documents, get_document, get_facts,",
+          "aggregate_facts. Every result carries a structured `citation`",
+          "(document_id, source, page/pages, source_url, evidence, label) —",
+          "cite from the result, never from memory. Public tier: 60 req/hour per IP,",
+          "100k output tokens/day. Authenticated tier available at",
+          `${base}/network/connect`,
+        ]
+      : []),
     "",
     "## Content areas",
     "",

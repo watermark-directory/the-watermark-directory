@@ -1,13 +1,11 @@
 ---
+import { features } from "@watermark/core/features";
 import Base from "../layouts/Base.astro";
 import { withBase, withSite, withStory } from "@watermark/core/site";
 
-// The portal goes live only when the Turnstile site key is present at build time (set in
-// the host/CI env once the endpoint is bootstrapped — docs/ask-api.md). Until then,
-// render a disabled placeholder that points at browsing the corpus directly, so the page
-// is honest in every environment (local, CI, and the not-yet-live deploy).
+// The optional route is only registered for enabled builds.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-const enabled = Boolean(siteKey);
+const enabled = features.ask && Boolean(siteKey);
 const base = import.meta.env.BASE_URL || "/";
 
 // Pages Functions are root-relative and NOT base-prefixed (unlike static assets).

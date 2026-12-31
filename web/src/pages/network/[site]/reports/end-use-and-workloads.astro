@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import { openSectionPaths } from "@watermark/core/readiness";
 // Only where the section is open (#1894): a locked peer built this route to render the identical
 // generic "Reports" lock, seven times over. Its index still builds and still carries that lock.
@@ -122,7 +123,7 @@ const limaLabel = (s: string): string => (s === "ruled-out" ? "ruled out" : "[op
         The end-use taxonomy is read from the Lima Select-Committee record — a Google-specific
         read. This site has no such record yet, so the question of <strong>what the facility is
         for, and who can use it</strong> stays <code>[open]</code> rather than borrowing Lima's
-        four-type analysis. Have a disclosure? <a href={withSite("/submit")}>Submit it →</a>
+        four-type analysis. {features.submissions && (<>Have a disclosure? <a href={withSite("/submit")}>Submit it →</a></>)}
       </p>
     </div>
     )}

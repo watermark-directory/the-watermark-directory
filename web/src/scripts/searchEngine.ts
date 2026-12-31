@@ -1,3 +1,4 @@
+import { features } from "@watermark/core/features";
 // Shared client search engine (#308): the matcher + the record-row render grammar,
 // used by BOTH the topbar dropdown (search.ts) and the full-page results (search-page.ts)
 // so the two never drift. Dependency-free; operates on the build-time index shards.
@@ -218,6 +219,7 @@ export function renderGroups(
 export const THIN_RESULTS = 3;
 
 export function renderAskHandoff(query: string, base: string, hitCount: number): string {
+  if (!features.ask) return "";
   const href = `${base}/ask?q=${encodeURIComponent(query)}`;
   const lede =
     hitCount === 0

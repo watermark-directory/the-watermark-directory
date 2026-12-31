@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import { currentSiteForPath, siteState } from "@watermark/core/sites";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import Header from "../components/Header.astro";
@@ -105,7 +106,7 @@ const trail = trailFor(Astro.url.pathname, {
     <link rel="icon" type="image/png" sizes="16x16" href={withBase("/favicon-16.png")} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase("/apple-touch-icon.png")} />
     <meta name="theme-color" content="#16201a" />
-    <link rel="mcp" href="/.well-known/mcp.json" type="application/json" />
+    {features.mcp && <link rel="mcp" href="/.well-known/mcp.json" type="application/json" />}
     {prevHref && <link rel="prev" href={prevHref} />}
     {nextHref && <link rel="next" href={nextHref} />}
     <title>{pageTitle === SITE_NAME ? pageTitle : `${pageTitle} · ${SITE_NAME}`}</title>
@@ -138,7 +139,7 @@ const trail = trailFor(Astro.url.pathname, {
         </p>
         <div class="footer-actions">
           <span class="footer-pill"><span class="dot" aria-hidden="true"></span>provenance-first</span>
-          <a class="btn btn--icon" href={withBase("/submit")}><Icon name="correction" size={15} /> Submit a tip or correction</a>
+          {features.submissions && (<a class="btn btn--icon" href={withBase("/submit")}><Icon name="correction" size={15} /> Submit a tip or correction</a>)}
         </div>
       </div>
       <div class="footer-nav">

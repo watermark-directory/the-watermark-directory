@@ -1,3 +1,4 @@
+import { features } from "./features";
 /**
  * The site's information architecture. Two related models:
  *
@@ -85,7 +86,7 @@ function siteRoots(): { base: string; storyRoot: string; story: Walk | undefined
 /** The content-area model for the active site (TOC rail / search index / docs grouping). */
 export function sections(): Section[] {
   const { base, storyRoot } = siteRoots();
-  return [
+  const all: Section[] = [
     {
       id: "home",
       label: "Home",
@@ -297,6 +298,7 @@ export function sections(): Section[] {
       toc: [],
     },
   ];
+  return all.filter((s) => (s.id !== "ask" || features.ask) && (s.id !== "submit" || features.submissions));
 }
 
 export function getSection(id: SectionId): Section {
@@ -400,7 +402,7 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
     { label: "The Maumee basin", href: "/basin", blurb: "Basin view — every site against the drainage" },
     { divider: true as const },
     { label: "Methodology", href: "/methodology", blurb: "How the record is built & labeled" },
-    { label: CONNECT_LINK.label, href: CONNECT_LINK.href },
+    ...(features.mcp ? [CONNECT_LINK] : []),
   ];
   return [
     { kind: "link", label: "Directory", section: "directory", href: "/" },
@@ -754,7 +756,7 @@ export function contextualLeaves(): ContextualLeaf[] {
         "record, which a menu entry cannot be.",
       represented: "/submit",
     },
-  ];
+  ].filter((leaf) => leaf.represented !== "/submit" || features.submissions);
 }
 
 /** Whether `item` is the active header tab for the page's `active` section. A dropdown /
@@ -824,7 +826,7 @@ export function footerGroups(): FooterGroup[] {
     {
       heading: "Site",
       links: [
-        { label: CONNECT_LINK.label, href: CONNECT_LINK.href },
+        ...(features.mcp ? [CONNECT_LINK] : []),
         { label: "Methodology", href: "/methodology" },
         { label: "About", href: "/about" },
         { label: "Mission", href: "/about/mission" },
@@ -899,8 +901,8 @@ export function navSurfaces(hypotheses: HypothesisItem[] = []): NavSurface[] {
       label: "Header — platform cluster",
       links: [
         ...platformLinks().map((p) => ({ label: p.label, href: p.href })),
-        { label: SUBMIT_LINK.label, href: SUBMIT_LINK.href },
-        { label: "Ask the corpus", href: "/ask" },
+        ...(features.submissions ? [SUBMIT_LINK] : []),
+        ...(features.ask ? [{ label: "Ask the corpus", href: "/ask" }] : []),
         { label: "Search", href: "/search" },
       ],
     },

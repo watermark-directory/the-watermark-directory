@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * The Record Teardown's `① source` card — the real-source viewer (#218, #284).
  * Preview priority:
@@ -40,7 +41,7 @@ const facsimile = fields.slice(0, cap);
 const bodyClass = size === "lg" ? "td-srcbody--lg" : size === "sm" ? "td-srcbody--sm" : "";
 // Embed the live document only when there's no crop (crop is the preferred preview) and
 // the source is on the public allowlist (so the public build never shows a broken embed).
-const embed = !crop && !!sourceDoc?.published;
+const embed = features.docs && !crop && !!sourceDoc?.published;
 // The header marker shows the real render_class when a source resolves, else the curated badge.
 const badge = sourceDoc ? sourceDoc.render_class.toUpperCase() : (source.badge ?? "SCAN");
 const docHref = sourceDoc ? withSite(docPermalinkForRel(sourceDoc.rel)) : null;

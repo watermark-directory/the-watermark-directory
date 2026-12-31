@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 // Sustainability page — Watermark's own compute footprint, published to the same
 // standard as the sites we track: every figure labeled, every derivation disclosed.
 // Design: Sustainability.dc.html (c897e79f-df78-4b0d-be58-7b43bae699c0)
@@ -613,7 +614,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
     </div>
 
     <!-- ── CTA ───────────────────────────────────────────────────────── -->
-    <div class="sust-cta">
+    {features.submissions && (<div class="sust-cta">
       <div class="sust-cta-body">
         <div class="sust-cta-eyebrow">These are estimates, not meter reads</div>
         <div class="sust-cta-heading">Have real numbers, or found an error?</div>
@@ -622,7 +623,7 @@ const sourcesLine = `sources · ${report.sources.join(" · ")}`;
         </p>
       </div>
       <a href="/submit" class="sust-cta-btn">Submit a correction →</a>
-    </div>
+    </div>)}
 
     <p class="sust-foot">
       maintained by the record team · <a href="/about/catalog">data catalog</a> · <a href="/about"

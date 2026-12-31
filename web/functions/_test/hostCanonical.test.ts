@@ -102,3 +102,19 @@ describe("onRequest", () => {
     expect(res.headers.get("X-Robots-Tag")).toBeNull();
   });
 });
+
+describe("pre-launch sign-in", () => {
+  it.each([
+    "/account/login",
+    "/account/callback/?code=test",
+    "/account",
+    "/submit",
+    "/ask",
+  ])("only allows the two sign-in steps before early access is granted (%s)", async (path) => {
+    const env = { PRE_LAUNCH_ENABLED: "true", AUTH_ENABLED: "true" };
+    const response = await onRequest(ctx(CANONICAL + path, {}, env));
+    expect(response.status).toBe(path.startsWith("/account/") ? 200 : 302);
+    const disabled = await onRequest(ctx(CANONICAL + path, {}, { ...env, AUTH_ENABLED: "false" }));
+    expect(disabled.status).toBe(302);
+  });
+});

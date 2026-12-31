@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 /**
  * /network/connect — how to connect the Watermark Directory MCP server to a research client (#917).
  * Network-global route (parallel to /wiki, /ask, /submit) — lives at the root, not under a site.
@@ -117,10 +118,10 @@ const toolRows = MCP_TOOLS.map((t) => ({
         </tr>
       </tbody>
     </table>
-    <p>
+    {features.submissions && (<p>
       To request a keyed account, <a href="/submit">submit a tip or correction</a> and mention your research
       use case. Keyed access is granted to journalists, researchers, and public-interest investigators.
-    </p>
+    </p>)}
 
     <h2 id="evidence">Evidentiary vocabulary</h2>
     <p>

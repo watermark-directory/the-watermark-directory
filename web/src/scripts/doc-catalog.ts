@@ -1,3 +1,4 @@
+import { features } from "@watermark/core/features";
 // Documents catalog filtering (#725, rebuilt for #1887).
 //
 // The old version filtered the rows of one giant SSR'd table, because there WAS only one table —
@@ -114,10 +115,14 @@ if (tools && table) {
 
     const file = document.createElement("td");
     file.className = "file";
-    const link = document.createElement("a");
-    link.textContent = row.n;
-    link.href = row.x ? apiUrl(rel) : pagePath(rel);
-    file.appendChild(link);
+    if (row.x && !features.docs) {
+      file.textContent = row.n;
+    } else {
+      const link = document.createElement("a");
+      link.textContent = row.n;
+      link.href = row.x ? apiUrl(rel) : pagePath(rel);
+      file.appendChild(link);
+    }
     if (row.x) {
       const mark = document.createElement("span");
       mark.className = "dchip dchip--lfs doccat-excluded";

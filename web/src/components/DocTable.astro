@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 // One page of catalogued documents (#1887). Shared by the collection and container landings so
 // the two can't drift apart on what a row says.
 //
@@ -82,7 +83,7 @@ const rows = entries.map((entry) => ({
             <td class="file">
               {excluded ? (
                 <>
-                  <a href={docApiUrl(entry.rel)}>{entry.name}</a>
+                  {features.docs ? <a href={docApiUrl(entry.rel)}>{entry.name}</a> : entry.name}
                   <span class="dchip dchip--lfs doccat-excluded">{NON_ROUTABLE_LABEL[excluded]}</span>
                 </>
               ) : (

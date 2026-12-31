@@ -4,7 +4,7 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-30T22:54:55.786766+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-30T22:56:38.713870+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
@@ -150,7 +150,7 @@ Snapshot reconciled: **2026-12-30T22:54:55.786766+00:00**. Regenerate with `wate
 | jeffersonville | 76 | 44 | 32 |
 | johnstown | 77 | 46 | 31 |
 | lancaster | 80 | 54 | 26 |
-| lebanon | 78 | 51 | 27 |
+| lebanon | 78 | 52 | 26 |
 | lima | 144 | 136 | 8 |
 | lordstown | 80 | 54 | 26 |
 | mansfield | 80 | 54 | 26 |
