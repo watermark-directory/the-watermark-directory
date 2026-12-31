@@ -130,6 +130,48 @@ function enhance(fig: HTMLElement): void {
     tapped = null;
   }
 
+  const fullMap = form?.querySelector<HTMLAnchorElement>(".nmap-full");
+  if (form && fullMap) {
+    // The homepage switches layers locally. Only the directory owns URL filters.
+    const view = form.querySelector<HTMLFieldSetElement>(".nmap-view")!;
+    const base = fullMap.href;
+    const links = [...svg.querySelectorAll<SVGAElement>(".nmap-marker")].map((mark) => ({
+      mark,
+      href: mark.getAttribute("href")!,
+      label: mark.getAttribute("aria-label")!,
+      groups: [...mark.querySelectorAll<SVGGElement>("[data-summary]")],
+    }));
+    const switchLayer = () => {
+      const active = !!view.querySelector('input[value="facilities"]:checked');
+      fig.classList.toggle("is-facilities", active);
+      fullMap.href = active ? `${base}?view=facilities` : base;
+      for (const { mark, href, label, groups } of links) {
+        const record = groups[0]?.dataset.record;
+        if (active && record) {
+          const lines = groups.flatMap((g) => g.dataset.summary!.split("\n"));
+          previews.set(mark, lines);
+          mark.dataset.location = record;
+          mark.setAttribute(
+            "href",
+            `${base}?view=facilities&location=${encodeURIComponent(record)}#nxmap-location`,
+          );
+          mark.setAttribute(
+            "aria-label",
+            [mark.dataset.cardTitle, mark.dataset.basinLabel, ...lines, "Inspect geography"].join(", "),
+          );
+        } else {
+          previews.delete(mark);
+          delete mark.dataset.location;
+          mark.setAttribute("href", href);
+          mark.setAttribute("aria-label", label);
+        }
+      }
+    };
+    view.hidden = false;
+    view.addEventListener("change", switchLayer);
+    switchLayer();
+  }
+
   if (form && result) {
     const markers = [...svg.querySelectorAll<SVGElement>(".nmap-marker")].map((mark) => ({
       mark,

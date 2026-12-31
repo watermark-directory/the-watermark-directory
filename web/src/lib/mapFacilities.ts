@@ -1,6 +1,8 @@
 import { facilityKind, isEndedFacilityStatus } from "@watermark/core/facility";
 import type { FacilityItem, FacilityKind, FacilityStatus } from "@watermark/core/feeds";
 
+import { FACILITY_STATUS_META } from "@watermark/core/sites";
+
 // Paths share a 16-unit box centered on the town anchor.
 export const SYMBOLS = {
   data_center: { label: "Data center", color: "#185494", path: "M-5-5H5V5H-5Z" },
@@ -33,6 +35,11 @@ function stageOf(status: FacilityStatus): keyof typeof STAGES {
 }
 
 type Row = Pick<FacilityItem, "kind" | "name" | "status">;
+
+/** The same description appears in both maps and the directory. Keep the exact lifecycle. */
+export function facilityDescription(row: Row): string {
+  return `${row.name} · ${SYMBOLS[facilityKind(row)].label} · ${FACILITY_STATUS_META[row.status].label}`;
+}
 
 // Combine only rows that can share both a symbol and its lifecycle treatment.
 // Keep exact statuses for previews, even when two statuses share a filter.

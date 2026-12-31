@@ -26,7 +26,7 @@ import { features } from "@watermark/core/features";
 import Base from "~/layouts/Base.astro";
 import NetworkMap from "~/components/NetworkMap.astro";
 import { basinForSlug, DIVIDES } from "@watermark/core/placement";
-import { STAGES, SYMBOLS } from "~/lib/mapFacilities";
+import { facilityDescription, STAGES, SYMBOLS } from "~/lib/mapFacilities";
 import { mapFacilities, networkMapModel } from "~/lib/networkMap";
 import { withBase } from "@watermark/core/site";
 import {
@@ -383,7 +383,7 @@ const description =
                 <span class="nx-td-pill">
                   {facilities.get(r.slug)?.length ? facilities.get(r.slug)?.flatMap(({kind,stage,rows})=>rows.map(row=>(
                     <span class="nx-facility" data-location={`${r.slug}:${row.key}`} data-kind={kind} data-stage={stage} data-status={row.status}
-                      data-description={`${row.name} · ${SYMBOLS[kind].label} · ${FACILITY_STATUS_META[row.status].label}`} title={row.name}>
+                      data-description={facilityDescription(row)} title={row.name}>
                       <b style={`color:${SYMBOLS[kind].color}`}>{SYMBOLS[kind].label}</b>
                       {facilities.get(r.slug)?.some(g=>g.rows.length > 1) && <span>{row.name}</span>}
                       <span>{FACILITY_STATUS_META[row.status].label}</span>
