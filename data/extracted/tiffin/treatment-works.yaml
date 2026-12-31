@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00025.pdf
+  page: 1
+  sha256: 75ff598a6540d32a46a0f6c16c61e6645c504fe3457a079f30a4d8e752944dca
+permit:
+  facility_name: Tiffin Water Pollution Control Center
+  permittee: City of Tiffin
+  facility_address: 961 N Water Street
+  permit_no: 2PD00025*UD
+  application_no: OH0052949
+  effective_date: October 1, 2026
+  expiration_date: September 30, 2031
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

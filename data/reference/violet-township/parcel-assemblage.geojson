@@ -1,0 +1,65 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "source": "OGRIP Ohio Statewide Parcels Public View",
+    "source_url": "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0",
+    "where": "County='Fairfield' AND LocalParcelID IN ('0360820500')",
+    "crs": "EPSG:4326",
+    "regenerate": "uv run python scripts/treatment_parcels.py violet-township",
+    "scope": "Historic public tax lots. See docs/treatment-works.md for permit evidence and address limitations."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.7128954201418,
+              39.8917945024957
+            ],
+            [
+              -82.7132760784051,
+              39.8918163090781
+            ],
+            [
+              -82.7139317619794,
+              39.8918560124502
+            ],
+            [
+              -82.7139348937423,
+              39.8925697325751
+            ],
+            [
+              -82.7138962591033,
+              39.8929638920787
+            ],
+            [
+              -82.7135426287603,
+              39.8932456548789
+            ],
+            [
+              -82.713184464339,
+              39.8932194517535
+            ],
+            [
+              -82.7127701677715,
+              39.8929299275508
+            ],
+            [
+              -82.7128954201418,
+              39.8917945024957
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "0360820500",
+        "situs_address": "6700 STEMEN RD PICKERINGTON 43147",
+        "land_use": "620: Exm-County",
+        "current_to": "2023-07-19"
+      }
+    }
+  ]
+}

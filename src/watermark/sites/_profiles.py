@@ -59,7 +59,40 @@ from watermark.sites._model import (
     SiteFacility,
     SiteProfile,
     SteamElectricStation,
+    TreatmentWorks,
 )
+
+
+def _treatment_works(
+    name: str, permittee: str, state: str, federal: str, record: str, *, parcels: str | None = None
+) -> SiteFacility:
+    """The permit documents the works and its legal permittee, independent of other projects."""
+    citation = (
+        f"[verified] Ohio EPA {state} ({federal}), authorization sheet, "
+        f"data/extracted/{record}. Permittee of record. Current operations, service area "
+        "and individual customers remain open."
+    )
+    return SiteFacility(
+        name=name,
+        key=f"npdes-{federal.lower()}",
+        kind=FacilityKind.TREATMENT_WORKS,
+        status=FacilityLifecycle.CONFIRMED,
+        operator=permittee,
+        parcels_relpath=parcels,
+        operator_citation=citation,
+        cooling_model=CoolingModelType.OFF,
+        cooling_model_source="assumption",
+        cooling_model_citation="[assumption] IT load cannot size wastewater treatment.",
+        works=TreatmentWorks(
+            classification="Municipal wastewater treatment works",
+            classification_citation=citation,
+            record_relpath=record,
+            record_citation=citation,
+            npdes_permits=(federal,),
+            npdes_citation=citation,
+        ),
+    )
+
 
 # The live reference build. Every value reproduces the pre-#325 hardcoded default exactly —
 # see tests/test_sites.py for the zero-drift golden snapshot.
@@ -1319,7 +1352,7 @@ _TOLEDO = SiteProfile(
         500: 7.12,
         1000: 7.92,
     },
-    parcels_relpath="reference/toledo/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/toledo/parcel-assemblage.geojson",
     footprint_relpath="extracted/toledo/bosc-site-footprint.yaml",  # [open] pending an identified site
     # per-site onboard reach outputs (slug-scoped — never clobber Lima/Findlay/Fort Wayne/Van Wert)
     climatology_relpath="reference/hydrology/toledo/nasa-power-climatology.yaml",
@@ -1345,7 +1378,15 @@ _TOLEDO = SiteProfile(
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
-    facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    facilities=(
+        _treatment_works(
+            "City of Toledo Bay View Water Reclamation Facility",
+            "City of Toledo",
+            "2PF00000*OD",
+            "OH0027740",
+            "oepa/toledo/2PF00000.npdes.yaml",
+        ),
+    ),
     serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
         "EIA-861 service-territory file (The Toledo Edison Co #18997, a FirstEnergy operating "
@@ -1422,7 +1463,7 @@ _DEFIANCE = SiteProfile(
         500: 6.90,
         1000: 7.60,
     },
-    parcels_relpath="reference/defiance/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/defiance/parcel-assemblage.geojson",
     footprint_relpath="extracted/defiance/bosc-site-footprint.yaml",  # [open] pending an identified site
     # per-site onboard reach outputs (slug-scoped — never clobber the other sites)
     climatology_relpath="reference/hydrology/defiance/nasa-power-climatology.yaml",
@@ -1632,7 +1673,7 @@ _BRYAN = SiteProfile(
         500: 7.04,
         1000: 7.78,
     },
-    parcels_relpath="reference/bryan/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/bryan/parcel-assemblage.geojson",
     footprint_relpath="extracted/bryan/bosc-site-footprint.yaml",  # [open] pending an identified site
     # per-site onboard reach outputs (slug-scoped — never clobber the other sites)
     climatology_relpath="reference/hydrology/bryan/nasa-power-climatology.yaml",
@@ -1669,7 +1710,15 @@ _BRYAN = SiteProfile(
     passby_primary_cfs=0.0,  # [open] in-stream passby minimums — pending the model
     passby_secondary_cfs=0.0,
     # grid / facility (no identified data-center facility → grid backdrop only, no campus share)
-    facilities=(),  # [open] the data-center dimension onboarding doesn't capture (no disclosed facility)
+    facilities=(
+        _treatment_works(
+            "City of Bryan Wastewater Treatment Plant",
+            "City of Bryan",
+            "2PD00018*RD",
+            "OH0020532",
+            "oepa/bryan/2PD00018.npdes.yaml",
+        ),
+    ),
     serving_utility_citation=(  # [reference] municipal home-rule electric (NOT PUCO rate-regulated)
         "EIA-861S Short Form (City of Bryan - OH, #2439; Municipal, BA=PJM, ~160 GWh sold 2024) — "
         "Bryan Municipal Utilities, a municipally-owned electric system and American Municipal "
@@ -2395,7 +2444,7 @@ _XENIA = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/xenia/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/xenia/parcel-assemblage.geojson",
     footprint_relpath="extracted/xenia/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/xenia/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/xenia/atlas14-corridor-ddf.yaml",
@@ -2429,7 +2478,15 @@ _XENIA = SiteProfile(
     supply_gage_secondary="03241500",  # [verified] Massies Creek at Wilberforce (the local tributary)
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum (scenic-river protection likely raises it)
     passby_secondary_cfs=0.0,  # [open]
-    facilities=(),  # [open] the WPAFB-corridor defense/data-center dimension is the research target (#444)
+    facilities=(
+        _treatment_works(
+            "City of Xenia - Ford Road WWTP",
+            "City of Xenia",
+            "1PD00015*OD",
+            "OH0028193",
+            "oepa/xenia/1PD00015.npdes.yaml",
+        ),
+    ),
     serving_utility_citation="EIA-861 2024 Service_Territory: Dayton Power & Light Co (AES Ohio, #4922) is the IOU serving Greene County, OH — the Xenia LSE (Duke #3542 fringes the SW county; Village of Yellow Springs muni is separate). [verified]",
     lmp_usd_mwh=46.42,  # connector-sourced DAY-zone 2025 day-ahead annual mean [verified]
     lmp_citation=(
@@ -2730,7 +2787,7 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/hamilton-middletown/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/hamilton-middletown/parcel-assemblage.geojson",
     footprint_relpath="extracted/hamilton-middletown/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/hamilton-middletown/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/hamilton-middletown/atlas14-corridor-ddf.yaml",
@@ -2772,7 +2829,15 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
     supply_gage_secondary="03272100",  # [verified] Great Miami River at Middletown (the Works reach)
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum
     passby_secondary_cfs=0.0,  # [open]
-    facilities=(),  # [open] the I-75-corridor data-center dimension is the research target (#443)
+    facilities=(
+        _treatment_works(
+            "City of Middletown Wastewater Treatment Works",
+            "City of Middletown",
+            "1PE00003*RD",
+            "OH0026522",
+            "oepa/hamilton-middletown/1PE00003.npdes.yaml",
+        ),
+    ),
     serving_utility_citation="EIA-861 2024 Service_Territory: Butler County, OH is split — Duke Energy Ohio Inc (#3542, PJM DEOK) serves Middletown + most of the county; the City of Hamilton municipal (#7977) serves Hamilton. Pinned to Duke #3542 as the dominant IOU (the Middletown Works mainstem load); the Hamilton-muni share is [inference]. [verified]",
     lmp_usd_mwh=45.10,  # connector-sourced DEOK-zone 2025 day-ahead annual mean [verified]
     lmp_citation=(
@@ -3534,7 +3599,7 @@ _GREENVILLE = SiteProfile(
         500: 6.82,
         1000: 7.43,
     },
-    parcels_relpath="reference/greenville/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/greenville/parcel-assemblage.geojson",
     footprint_relpath="extracted/greenville/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/greenville/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/greenville/atlas14-corridor-ddf.yaml",
@@ -3574,9 +3639,15 @@ _GREENVILLE = SiteProfile(
     # Stillwater at Pleasant Hill (03265000): 7Q10 = 15.69 cfs, 44 yr 1980-2024.
     passby_primary_cfs=11.34,
     passby_secondary_cfs=15.69,
-    facilities=(),  # [verified] zero Greenville/Darke-County data-center records in RSEI, ECHO NPDES,
-    # and the onboarding self-research pass (#482/#515); the site angle is greenfield ag-land
-    # conversion — no disclosed facility as of 2026-07-02.
+    facilities=(
+        _treatment_works(
+            "Greenville Wastewater Treatment Plant",
+            "City of Greenville",
+            "1PD00005*OD",
+            "OH0025429",
+            "oepa/greenville/1PD00005.npdes.yaml",
+        ),
+    ),
     serving_utility_citation=(
         # #514 reconciliation: the issue's premise was that heavily-rural Darke County is likely
         # served by a co-op (Darke REC / Pioneer), so #4922 (an IOU) might be wrong. Resolved to
@@ -4058,7 +4129,7 @@ _COLUMBUS = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/columbus/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/columbus/parcel-assemblage.geojson",
     footprint_relpath="extracted/columbus/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/columbus/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/columbus/atlas14-corridor-ddf.yaml",
@@ -4079,7 +4150,15 @@ _COLUMBUS = SiteProfile(
     supply_gage_secondary="03226800",  # [verified] Olentangy River near Worthington
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum
     passby_secondary_cfs=0.0,  # [open]
-    facilities=(),  # [open] data-center dimension = the Columbus-metro cluster + AEP tariff exposure (#486); pending a pinned facility
+    facilities=(
+        _treatment_works(
+            "Jackson Pike Wastewater Treatment Plant",
+            "City of Columbus",
+            "4PF00000*QD",
+            "OH0024732",
+            "oepa/columbus/4PF00000.npdes.yaml",
+        ),
+    ),
     serving_utility_citation=(
         "EIA-861 service territory (Ohio Power Co #14006, AEP HQ Columbus) + PJM AEP zone. [verified]"
     ),
@@ -4143,7 +4222,7 @@ _COSHOCTON = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},  # [open] pending the NOAA Atlas-14 pull (onboard corridor-DDF step)
-    parcels_relpath="reference/coshocton/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/coshocton/parcel-assemblage.geojson",
     footprint_relpath="extracted/coshocton/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/coshocton/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/coshocton/atlas14-corridor-ddf.yaml",
@@ -4159,7 +4238,15 @@ _COSHOCTON = SiteProfile(
     supply_gage_secondary="03138500",  # [verified] Walhonding below Mohawk Dam at Nellie (confluence input)
     passby_primary_cfs=0.0,  # [open] pending the in-stream passby minimum
     passby_secondary_cfs=0.0,  # [open]
-    facilities=(),  # [open] data-center dimension = Aligned Conesville AI campus (#495); pending a pinned facility
+    facilities=(
+        _treatment_works(
+            "Coshocton Wastewater Treatment Plant",
+            "City of Coshocton",
+            "0PD00004*MD",
+            "OH0024775",
+            "oepa/coshocton/0PD00004.npdes.yaml",
+        ),
+    ),
     serving_utility_citation=(
         "AEP Ohio (Ohio Power Co #14006, PJM AEP zone) — the Conesville Industrial Park is fed by "
         "on-site 138/345-kV AEP substations per the park utility page; Frontier Power Company co-op "
@@ -4848,7 +4935,16 @@ _MANSFIELD = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,  # TODO
     passby_secondary_cfs=0.0,  # TODO
-    facilities=(),  # [open] pending the facility instrument hunt (#1428)
+    facilities=(
+        _treatment_works(
+            "Mansfield Wastewater Treatment Plant",
+            "City of Mansfield",
+            "2PE00001*PD",
+            "OH0026328",
+            "oepa/mansfield/2PE00001.npdes.yaml",
+            parcels="reference/mansfield/treatment-parcels.geojson",
+        ),
+    ),
     serving_utility_citation="EIA-861 2024 Service_Territory: Ohio Edison Co (#13998, FirstEnergy — "
     "PJM ATSI zone) is the IOU serving Richland County, OH / Mansfield; Ohio Power Co/AEP (#14006) "
     "also serves rural Richland-Co territory. 'City of Shelby' (#17043) is a separate Richland-County "
@@ -5417,8 +5513,8 @@ _PORTSMOUTH = SiteProfile(
 # through (#1488). Prompted by the City's own Facebook statement that Colocation Technology Services
 # (CTS) approached WAEDC about a ~50 MW data center in the industrial park — a proposal with NO filed
 # instrument (no conditional-use request, no annexation, no agreement). This is identity + the
-# verifiable knobs only; every other field is an unfilled scaffold TODO, `facilities=()` until an
-# instrument exists. The profile also gives `wapakoneta/` its own eponymous corpus scope, so the
+# verifiable knobs only; every other field is an unfilled scaffold TODO, campus evidence pending a
+# filing. The profile also gives `wapakoneta/` its own eponymous corpus scope, so the
 # register under data/extracted/wapakoneta/ never falls into Lima's whole-tree-minus-peers scope.
 _WAPAKONETA = SiteProfile(
     slug="wapakoneta",
@@ -5457,7 +5553,7 @@ _WAPAKONETA = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/wapakoneta/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/wapakoneta/parcel-assemblage.geojson",
     footprint_relpath="extracted/wapakoneta/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/wapakoneta/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/wapakoneta/atlas14-corridor-ddf.yaml",
@@ -5473,7 +5569,15 @@ _WAPAKONETA = SiteProfile(
     supply_gage_secondary="TODO",  # a stream supply gage may never apply here
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no instrument: CTS has filed nothing (City statement; data-centers.md)
+    facilities=(
+        _treatment_works(
+            "City of Wapakoneta WRF",
+            "City of Wapakoneta",
+            "2PD00019*SD",
+            "OH0027952",
+            "oepa/wapakoneta/2PD00019.npdes.yaml",
+        ),
+    ),
     # Like Bowling Green, a TWO-GRID site, and this knob carries only the city's: the muni's retail
     # customers are what the consumer-energy/load-share backdrop keys on. Honest [open] citations,
     # not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
@@ -5495,7 +5599,7 @@ _WAPAKONETA = SiteProfile(
 # moratorium (Ord. No. 556-2026, passed 2026-07-15) and the rejected Lakeland Equity Group
 # proposal at 3560 E. 55th St; see data/extracted/cleveland/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `cleveland/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _CLEVELAND = SiteProfile(
     slug="cleveland",
@@ -5525,7 +5629,7 @@ _CLEVELAND = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/cleveland/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/cleveland/parcel-assemblage.geojson",
     footprint_relpath="extracted/cleveland/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/cleveland/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/cleveland/atlas14-corridor-ddf.yaml",
@@ -5541,7 +5645,15 @@ _CLEVELAND = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "Southerly Wastewater Treatment Center",
+            "Northeast Ohio Regional Sewer District",
+            "3PF00002*QD",
+            "OH0024651",
+            "cleveland/treatment-works.yaml",
+        ),
+    ),
     # The territory check covers only the registered point. See data/reference/eia/cleveland/.
     serving_utility_territory_check=(
         "PUCO certified territory 603 at the Cleveland map point only (2026-12-31). "
@@ -5563,7 +5675,7 @@ _CLEVELAND = SiteProfile(
 # as a conditional use, a zoning ordinance, not a moratorium) and the Ark Data Centers
 # expansion; see data/extracted/akron/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `akron/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _AKRON = SiteProfile(
     slug="akron",
@@ -5593,7 +5705,7 @@ _AKRON = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/akron/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/akron/parcel-assemblage.geojson",
     footprint_relpath="extracted/akron/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/akron/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/akron/atlas14-corridor-ddf.yaml",
@@ -5609,7 +5721,15 @@ _AKRON = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "Akron Water Reclamation Facility",
+            "City of Akron",
+            "3PF00000*SD",
+            "OH0023833",
+            "akron/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] Ohio Edison Co (EIA-861 #13998, FirstEnergy, PJM ATSI zone): FirstEnergy's own "
@@ -5629,7 +5749,7 @@ _AKRON = SiteProfile(
 # Developer application the village's moratorium (Ords. 1-2026, 29-2026) held unreviewed,
 # upheld in 2026-Ohio-4073; see data/extracted/lordstown/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `lordstown/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _LORDSTOWN = SiteProfile(
     slug="lordstown",
@@ -5694,7 +5814,7 @@ _LORDSTOWN = SiteProfile(
 # pursuit of a data center, which names no project, and two unsized tracker leads; see
 # data/extracted/youngstown/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `youngstown/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _YOUNGSTOWN = SiteProfile(
     slug="youngstown",
@@ -5727,7 +5847,7 @@ _YOUNGSTOWN = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/youngstown/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/youngstown/parcel-assemblage.geojson",
     footprint_relpath="extracted/youngstown/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/youngstown/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/youngstown/atlas14-corridor-ddf.yaml",
@@ -5743,7 +5863,15 @@ _YOUNGSTOWN = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "Youngstown Wastewater Treatment Plant",
+            "City of Youngstown",
+            "3PE00006*PD",
+            "OH0028223",
+            "youngstown/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] The Census place centroid falls in Ohio Edison Co (FirstEnergy)'s certified electric "
@@ -5761,7 +5889,7 @@ _YOUNGSTOWN = SiteProfile(
 # Lancaster / Fairfield County, the upper-Hocking node. Registered for the Wilson Road assembly
 # (Greenfield Twp to City of Lancaster); see data/extracted/lancaster/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `lancaster/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _LANCASTER = SiteProfile(
     slug="lancaster",
@@ -5791,7 +5919,7 @@ _LANCASTER = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/lancaster/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/lancaster/parcel-assemblage.geojson",
     footprint_relpath="extracted/lancaster/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/lancaster/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/lancaster/atlas14-corridor-ddf.yaml",
@@ -5807,7 +5935,15 @@ _LANCASTER = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "Lancaster Water Pollution Control Facility",
+            "City of Lancaster",
+            "4PD00001*OD",
+            "OH0026026",
+            "lancaster/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] Ohio Power Co (AEP Ohio, EIA-861 #14006, PJM AEP zone): City of Lancaster "
@@ -5825,7 +5961,7 @@ _LANCASTER = SiteProfile(
 # Athens / Athens County, the lower-Hocking node. Registered for the Saadia Holding LLC US-33
 # prospect and the local moratoria; see data/extracted/athens/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `athens/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _ATHENS = SiteProfile(
     slug="athens",
@@ -5855,7 +5991,7 @@ _ATHENS = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/athens/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/athens/parcel-assemblage.geojson",
     footprint_relpath="extracted/athens/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/athens/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/athens/atlas14-corridor-ddf.yaml",
@@ -5871,7 +6007,15 @@ _ATHENS = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "City of Athens Wastewater Treatment Plant",
+            "City of Athens",
+            "0PD00000*LD",
+            "OH0023931",
+            "athens/treatment-works.yaml",
+        ),
+    ),
     # The territory check covers only the registered point. See data/reference/eia/athens/.
     serving_utility_territory_check=(
         "PUCO certified territory 52 at the Athens map point only (2026-12-31). "
@@ -5891,7 +6035,7 @@ _ATHENS = SiteProfile(
 # Fremont / Sandusky County, the lower-Sandusky node. Its register holds only a pending-
 # confirmation lead, no numbered project; see data/extracted/fremont/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `fremont/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _FREMONT = SiteProfile(
     slug="fremont",
@@ -5921,7 +6065,7 @@ _FREMONT = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/fremont/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/fremont/parcel-assemblage.geojson",
     footprint_relpath="extracted/fremont/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/fremont/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/fremont/atlas14-corridor-ddf.yaml",
@@ -5937,7 +6081,15 @@ _FREMONT = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "Fremont Water Reclamation Center",
+            "City of Fremont",
+            "2PD00007*WD",
+            "OH0025291",
+            "fremont/treatment-works.yaml",
+        ),
+    ),
     # The territory check covers only the registered point. See data/reference/eia/fremont/.
     serving_utility_territory_check=(
         "PUCO certified territory 446 at the Fremont map point only (2026-12-31). "
@@ -5959,7 +6111,7 @@ _FREMONT = SiteProfile(
 # center is proposed here — the register's one instrument is the City's own twelve-month
 # moratorium (Res. 2026-42); see data/extracted/tiffin/data-centers.md.
 # Registration + backdrop onboard (2026-12-18): identity + the verifiable knobs; every other
-# field is an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile
+# field is an unfilled scaffold TODO, campus evidence pending a filing. The profile
 # gives `tiffin/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 # NB "Tiffin" is also a RIVER in the Maumee basin (Bryan's subbasin, HUC-8 04100006) — unrelated
 # to this city, which drains to the Sandusky.
@@ -5993,7 +6145,7 @@ _TIFFIN = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/tiffin/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/tiffin/parcel-assemblage.geojson",
     footprint_relpath="extracted/tiffin/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/tiffin/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/tiffin/atlas14-corridor-ddf.yaml",
@@ -6009,7 +6161,15 @@ _TIFFIN = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no facility: the City's administration told Council none is proposed in Tiffin or Seneca County (minutes, 2026-04-06)
+    facilities=(
+        _treatment_works(
+            "Tiffin Water Pollution Control Center",
+            "City of Tiffin",
+            "2PD00025*UD",
+            "OH0052949",
+            "tiffin/treatment-works.yaml",
+        ),
+    ),
     serving_utility_citation=(
         "City of Tiffin, 'Utilities' (tiffinohio.gov/residents/utilities, read 2026-12-18) lists "
         "AEP as the electric utility [verified]; Ohio Power Co (EIA #14006) is the AEP operating "
@@ -6031,7 +6191,7 @@ _TIFFIN = SiteProfile(
 # Energy Center" and the referendum the Ohio Supreme Court ordered onto the ballot
 # (2026-Ohio-3035); see data/extracted/ashville/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `ashville/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _ASHVILLE = SiteProfile(
     slug="ashville",
@@ -6064,7 +6224,7 @@ _ASHVILLE = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/ashville/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/ashville/parcel-assemblage.geojson",
     footprint_relpath="extracted/ashville/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/ashville/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/ashville/atlas14-corridor-ddf.yaml",
@@ -6080,7 +6240,15 @@ _ASHVILLE = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "Ashville Water Resource Recovery Facility",
+            "Village of Ashville",
+            "4PC00103*BD",
+            "OH0142581",
+            "ashville/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] The Census place centroid falls in South Central Power Company's certified electric territory "
@@ -6097,7 +6265,7 @@ _ASHVILLE = SiteProfile(
 # Canton / Stark County (#2210). Registered for Midwest Digital Gateway and the two Panattoni
 # proposals (East Side former Ford site; Perry Twp); see data/extracted/canton/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `canton/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _CANTON = SiteProfile(
     slug="canton",
@@ -6127,7 +6295,7 @@ _CANTON = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/canton/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/canton/parcel-assemblage.geojson",
     footprint_relpath="extracted/canton/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/canton/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/canton/atlas14-corridor-ddf.yaml",
@@ -6143,7 +6311,15 @@ _CANTON = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
+    facilities=(
+        _treatment_works(
+            "City of Canton Water Reclamation Facility",
+            "City of Canton Water Reclamation Facility",
+            "3PE00000*RD",
+            "OH0024350",
+            "canton/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] The Census place centroid falls in Ohio Power Co (AEP Ohio)'s certified electric territory "
@@ -6161,7 +6337,7 @@ _CANTON = SiteProfile(
 # Turnpike Commerce Center and the township's zoning response; see
 # data/extracted/shalersville/data-centers.md.
 # Registration only (2026-11-02 sweep): identity + the verifiable knobs; every other field is
-# an unfilled scaffold TODO, `facilities=()` until an instrument is pinned. The profile gives
+# an unfilled scaffold TODO, campus evidence pending a filing. The profile gives
 # `shalersville/` its own eponymous corpus scope, so the register never falls into Lima's scope.
 _SHALERSVILLE = SiteProfile(
     slug="shalersville",
@@ -6229,7 +6405,7 @@ _SHALERSVILLE = SiteProfile(
 # outside the village; no application, permit, deed or agreement has been found. See
 # data/extracted/fort-recovery/data-centers.md. The network's first WABASH point: the village sits
 # on the Wabash headwaters at the Ohio-Indiana line, draining Wabash -> Ohio R. -> Mississippi.
-# `facilities=()` until an instrument is pinned: press and a mayor's statement add no facility. The
+# Campus evidence pending a filing: press and a mayor's statement add no facility. The
 # profile gives `fort-recovery/` its own eponymous corpus scope, so the register never falls into
 # Lima's scope.
 _FORT_RECOVERY = SiteProfile(
@@ -6273,7 +6449,7 @@ _FORT_RECOVERY = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/fort-recovery/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/fort-recovery/parcel-assemblage.geojson",
     footprint_relpath="extracted/fort-recovery/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/fort-recovery/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/fort-recovery/atlas14-corridor-ddf.yaml",
@@ -6289,7 +6465,15 @@ _FORT_RECOVERY = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; the register's entries are not instruments
+    facilities=(
+        _treatment_works(
+            "Village of Fort Recovery wastewater treatment works",
+            "Village of Fort Recovery",
+            "2PA00030*ND",
+            "OH0025160",
+            "fort-recovery/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_citation=(
         "[reference] The Census place centroid falls in AES Ohio's certified electric territory "
@@ -6343,7 +6527,7 @@ _VIOLET_TOWNSHIP = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/violet-township/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/violet-township/parcel-assemblage.geojson",
     footprint_relpath="extracted/violet-township/bosc-site-footprint.yaml",  # [open] pending an identified site
     climatology_relpath="reference/hydrology/violet-township/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/violet-township/atlas14-corridor-ddf.yaml",
@@ -6359,7 +6543,15 @@ _VIOLET_TOWNSHIP = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no application, company or parcel found; a zoning text names a use, not a facility
+    facilities=(
+        _treatment_works(
+            "Sycamore Creek Water Reclamation Facility",
+            "Fairfield County Board of Commissioners",
+            "4PG00027*ID",
+            "OH0054844",
+            "violet-township/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_territory_check=(
         "PUCO certified territory 487 at the Violet Township Census point only "
@@ -6383,7 +6575,7 @@ _VIOLET_TOWNSHIP = SiteProfile(
 # hall is announced in the press only; see data/extracted/chillicothe/data-centers.md. The
 # centroid is in HUC-8 05060002 Lower Scioto and the mill's outfall in 05060003 Paint: both
 # scioto, upstream of piketon and portsmouth.
-# `facilities=()` until an instrument is pinned: the renewal names a use and a flow, not a
+# Campus evidence pending a filing: the renewal names a use and a flow, not a
 # facility, and the megawatt figure is a spoken one. Registration only: identity + the verifiable
 # knobs; every other field is an unfilled scaffold TODO. The profile gives `chillicothe/` its own
 # eponymous corpus scope, so the register never falls into Lima's scope.
@@ -6415,7 +6607,7 @@ _CHILLICOTHE = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/chillicothe/bosc-parcels.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/chillicothe/parcel-assemblage.geojson",
     footprint_relpath="extracted/chillicothe/bosc-site-footprint.yaml",  # [open] pending the deed and parcel record
     climatology_relpath="reference/hydrology/chillicothe/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/chillicothe/atlas14-corridor-ddf.yaml",
@@ -6431,7 +6623,15 @@ _CHILLICOTHE = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),  # [open] no pinned SiteFacility; a permit renewal names a use and a flow, not a facility
+    facilities=(
+        _treatment_works(
+            "Chillicothe WWTP - Easterly",
+            "City of Chillicothe",
+            "0PD00003*PD",
+            "OH0024406",
+            "chillicothe/treatment-works.yaml",
+        ),
+    ),
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
     serving_utility_territory_check=(
         "PUCO certified territory 52 at the Chillicothe Census point only "
@@ -6482,7 +6682,7 @@ _JOHNSTOWN = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/johnstown/bosc-parcels.geojson",
+    parcels_relpath="reference/johnstown/parcel-assemblage.geojson",
     footprint_relpath="extracted/johnstown/bosc-site-footprint.yaml",
     climatology_relpath="reference/hydrology/johnstown/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/johnstown/atlas14-corridor-ddf.yaml",
@@ -6498,7 +6698,15 @@ _JOHNSTOWN = SiteProfile(
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),
+    facilities=(
+        _treatment_works(
+            "City of Johnstown WWTP",
+            "City of Johnstown",
+            "4PC00001*MD",
+            "OH0020508",
+            "oepa/new-albany/4PC00001.npdes.yaml",
+        ),
+    ),
     serving_utility_territory_check=(
         "PUCO certified territory 54 at the Johnstown Census point only "
         "(2026-12-31). Individual customer service remains open"
@@ -6567,7 +6775,16 @@ _LEBANON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies re
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),
+    facilities=(
+        _treatment_works(
+            "City of Lebanon Regional WWTP",
+            "City of Lebanon",
+            "1PC00003*JD",
+            "OH0021059",
+            "lebanon/treatment-works.yaml",
+            parcels="reference/lebanon/treatment-parcels.geojson",
+        ),
+    ),
     serving_utility_citation=(
         "[reference] EIA-861 Utility_Data_2024, City of Lebanon - (OH), municipal "
         "utility 10830. Sales_Ult_Cust_2024 lists PJM. Campus service remains [open]."
@@ -6606,7 +6823,7 @@ _CINCINNATI = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/cincinnati/bosc-parcels.geojson",
+    parcels_relpath="reference/cincinnati/parcel-assemblage.geojson",
     footprint_relpath="extracted/cincinnati/bosc-site-footprint.yaml",
     climatology_relpath="reference/hydrology/cincinnati/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/cincinnati/atlas14-corridor-ddf.yaml",
@@ -6622,7 +6839,15 @@ _CINCINNATI = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies
     supply_gage_secondary="TODO",
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
-    facilities=(),
+    facilities=(
+        _treatment_works(
+            "Mill Creek Wastewater Treatment Plant",
+            "Hamilton County Board of County Commissioners",
+            "1PM00001*QD",
+            "OH0025461",
+            "cincinnati/treatment-works.yaml",
+        ),
+    ),
     serving_utility_citation=(
         "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at the city centroid "
         "(2026-12-30), boundary 94, company 5, duke-energy.com. Duke Energy Ohio, EIA-861 "
@@ -6668,7 +6893,7 @@ _JEFFERSONVILLE = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/jeffersonville/bosc-parcels.geojson",
+    parcels_relpath="reference/jeffersonville/parcel-assemblage.geojson",
     footprint_relpath="extracted/jeffersonville/bosc-site-footprint.yaml",
     climatology_relpath="reference/hydrology/jeffersonville/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/jeffersonville/atlas14-corridor-ddf.yaml",
@@ -6746,6 +6971,7 @@ def _ohio_city_backdrop(
     corridor: str,
     stations: list[str],
     territory: int,
+    works: SiteFacility | None = None,
 ) -> SiteProfile:
     return SiteProfile(
         slug=slug,
@@ -6784,7 +7010,9 @@ def _ohio_city_backdrop(
         post_cover="TODO",
         developed_pervious_cover="TODO",
         noaa_fallback_24h_depth_in={},
-        parcels_relpath=f"reference/{slug}/bosc-parcels.geojson",
+        parcels_relpath=f"reference/{slug}/parcel-assemblage.geojson"
+        if works
+        else f"reference/{slug}/bosc-parcels.geojson",
         footprint_relpath=f"extracted/{slug}/bosc-site-footprint.yaml",
         climatology_relpath=f"reference/hydrology/{slug}/nasa-power-climatology.yaml",
         corridor_ddf_relpath=f"reference/hydrology/{slug}/atlas14-corridor-ddf.yaml",
@@ -6800,7 +7028,7 @@ def _ohio_city_backdrop(
         supply_gage_secondary="TODO",
         passby_primary_cfs=0.0,
         passby_secondary_cfs=0.0,
-        facilities=(),
+        facilities=(works,) if works else (),
     )
 
 
@@ -6815,6 +7043,13 @@ _BUCYRUS = _ohio_city_backdrop(
     corridor="Sandusky River (Bucyrus)",
     stations=["04196000"],
     territory=404,
+    works=_treatment_works(
+        "City of Bucyrus WWTP",
+        "City of Bucyrus",
+        "2PD00021*OD",
+        "OH0052922",
+        "bucyrus/treatment-works.yaml",
+    ),
 )
 
 # #1295 · Ohio EPA 0PD00009 · Census place 3944632 · USGS WBD HUC-8 05030204
@@ -6828,6 +7063,13 @@ _LOGAN = _ohio_city_backdrop(
     corridor="Hocking River (Logan)",
     stations=["03157500"],
     territory=372,
+    works=_treatment_works(
+        "City of Logan Wastewater Treatment Plant",
+        "City of Logan",
+        "0PD00009*OD",
+        "OH0023388",
+        "logan/treatment-works.yaml",
+    ),
 )
 
 # #1284 · Ohio EPA 4PE00001 · Census place 3954040 · USGS WBD HUC-8 05040006
@@ -6854,6 +7096,13 @@ _ZANESVILLE = _ohio_city_backdrop(
     corridor="Muskingum River (Zanesville)",
     stations=["03144500", "03150000"],
     territory=372,
+    works=_treatment_works(
+        "Zanesville wastewater treatment works",
+        "City of Zanesville",
+        "0PE00000*UD",
+        "OH0028240",
+        "zanesville/treatment-works.yaml",
+    ),
 )
 
 SITES: dict[str, SiteProfile] = {

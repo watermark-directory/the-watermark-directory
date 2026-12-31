@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PD00001.pdf
+  page: 1
+  sha256: 48aa64745f5d1c41c9c206561edeb0ab4922301345f0636af62aa6ee66eb157f
+permit:
+  facility_name: Lancaster Water Pollution Control Facility
+  permittee: City of Lancaster
+  facility_address: 800 Lawrence St
+  permit_no: 4PD00001*OD
+  application_no: OH0026026
+  effective_date: December 1, 2023
+  expiration_date: November 30, 2028
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0PE00000.pdf
+  page: 2
+  sha256: c4fc240dbe86bc3051182c840df2e649ddff953fba9ad59489796e73ebd2bd29
+permit:
+  facility_name: Zanesville wastewater treatment works
+  permittee: City of Zanesville
+  facility_address: 1730 Moxahala Avenue
+  permit_no: 0PE00000*UD
+  application_no: OH0028240
+  effective_date: December 1, 2025
+  expiration_date: March 31, 2028
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

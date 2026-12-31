@@ -1395,6 +1395,47 @@ class ManualReadExtraction(BaseModel):
         return self
 
 
+class OhioAuthorizationSource(BaseModel):
+    """A public Ohio EPA PDF pinned by URL, original bytes and one-based PDF page."""
+
+    model_config = ConfigDict(extra="forbid")
+    url: str = Field(
+        pattern=r"^https://dam\.assets\.ohio\.gov/image/upload/epa\.ohio\.gov/Portals/35/permits/doc/[0-9]P[A-Z][0-9]{5}\.pdf$"
+    )
+    sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    page: int = Field(gt=0)
+
+
+class TreatmentPermitIdentity(BaseModel):
+    """Fields printed on the authorization sheet, including the revision suffix."""
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True, str_min_length=1)
+    facility_name: str
+    facility_address: str
+    permittee: str
+    permit_no: str = Field(pattern=r"^[0-9]P[A-Z][0-9]{5}\*[A-Z]{2}$")
+    application_no: str = Field(pattern=r"^OH[0-9]{7}$")
+    effective_date: str | None
+    expiration_date: str
+
+
+class TreatmentAuthorization(BaseModel):
+    """Only the authorization sheet. No effluent limits or local document are implied."""
+
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["ohio-treatment-authorization"]
+    source: OhioAuthorizationSource
+    scope: str = Field(min_length=1)
+    permit: TreatmentPermitIdentity
+
+    @model_validator(mode="after")
+    def validate_identity(self) -> TreatmentAuthorization:
+        number = self.permit.permit_no.split("*")[0]
+        if not self.source.url.endswith(f"/{number}.pdf"):
+            raise ValueError("Ohio permit number must match the public source")
+        return self
+
+
 class NpdesTranscription(TranscribedExtraction):
     permit: NpdesPermit
 

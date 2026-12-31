@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-31T14:16:10.536778+00:00'
+reconciled_at: '2026-12-31T14:55:22.988326+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1712,6 +1712,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:bryan
+  dmr-oh0021059-lebanon:
+    exists: true
+    sha256: 08c672f3ab77a595b965f08e9af765b20d90231d946be8e7f7e9c67c5c7f6d16
+    size_bytes: 3437
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lebanon
   dmr-oh0023388-logan:
     exists: true
     sha256: 3199330ec34df46f0fee0c12b943d3b65dc5f9f4aa42c3893333a6ed45a66b06
@@ -1921,6 +1932,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:shalersville
+  dmr-oh0036196-jeffersonville:
+    exists: true
+    sha256: 164640c090e43551f98381bf384323d83a6f4bd905674c72a9cb6e3fd1db4e5b
+    size_bytes: 4954
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:jeffersonville
   dmr-oh0052922-bucyrus:
     exists: true
     sha256: c2fc8950bd870ebb434d3ce873e9585801716a2133b2aebe37560c122be52763
@@ -1998,6 +2020,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:johnstown
+  dmr-oh0122823-lebanon:
+    exists: true
+    sha256: 0197b275abc33b3c584fc691bda6ea4f17763c5746a2626c251a2b8ee20c36df
+    size_bytes: 3405
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lebanon
   dmr-oh0142581-ashville:
     exists: true
     sha256: 5435112d28048809fc72d358c5aad358c4310302f4a0a863c98efa5fe3ae592c
@@ -7298,20 +7331,128 @@ entries:
     site_scope: site:urbana
   parcel-assemblage:
     exists: true
-    sha256: 41b6a568204bc59edd373b536726eb17d78f83a133364089097bdec7d7fdce4d
-    size_bytes: 680642
+    sha256: 8ab3062923e60d5f1a9880cfcbf5c2b8a9c17818f4d7349730aa12c319be8bd1
+    size_bytes: 1171291
     lfs_materialized: true
-    file_count: 15
+    file_count: 42
     missing: []
     asof: null
     stale: false
     standing: uncheckable
     site_scope: slug-scoped
     sites:
+      akron:
+        exists: true
+        sha256: ea3814e71b127534bb85933b86cfdbe09b56f22d858c97104d78d7f402c1eb66
+        size_bytes: 27288
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      ashville:
+        exists: true
+        sha256: 555c14a926344638ccb5cd3f0c415f878a19e1b4d566fd6e2e2b030452d94df4
+        size_bytes: 4066
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      athens:
+        exists: true
+        sha256: 56ab10c6ee68b2fddd7c5f31c6fef9ee535f8f7a50f7e7f0198893bfd16d8890
+        size_bytes: 3478
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
       bowling-green:
         exists: true
         sha256: a86f7e648152a14e8d4a353ccf38bb710d9212b903cdb5849e8c07e9d56caeef
         size_bytes: 52486
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      bryan:
+        exists: true
+        sha256: 7f8df234761e3b139c1f1c97835e92cc476cf66f8bc33e2378e48b5347a41853
+        size_bytes: 1652
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      bucyrus:
+        exists: true
+        sha256: 27790220e0d9665e70664804cc2f73bb39e7d61838a29fc6ae65a8f055a35e2f
+        size_bytes: 19867
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      canton:
+        exists: true
+        sha256: 46f15ca0209b95525ec2d9c8ea12ae03498f8c8cfec12534a6a41762b5583eb5
+        size_bytes: 9627
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      chillicothe:
+        exists: true
+        sha256: e828acc0e1e92ff19747a06d1e9c1f144fd7f3693e758508bc49f7b2dda1a8fd
+        size_bytes: 41169
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      cincinnati:
+        exists: true
+        sha256: fb21d54362fec468ece620b05e62b9ec549b2af7b1d34fd3d10610e072a67e0f
+        size_bytes: 4889
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      cleveland:
+        exists: true
+        sha256: 13b89ef7cafaa237c5851f208353b6d4145a0bc4d3703dd98b69ff3903ce5915
+        size_bytes: 8075
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      columbus:
+        exists: true
+        sha256: 8ee0864ce974fa7d4040ee89991540e54dd47d8807e3a11f268a1e696b48a13d
+        size_bytes: 70439
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      coshocton:
+        exists: true
+        sha256: 5e16d9c79611f800616cde96ddc9e44048132679c93da335d56f22fe75d576e1
+        size_bytes: 2934
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      defiance:
+        exists: true
+        sha256: 431190ba44ea4e16baee09f6f2ab851777c2d770f25029919d5c793797ca3d4f
+        size_bytes: 3841
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -7326,6 +7467,15 @@ entries:
         asof: null
         stale: false
         standing: uncheckable
+      fort-recovery:
+        exists: true
+        sha256: ad7638b758488b6463f015117c9dc3df9f3dd72510a6b90bbf98d3a0860027be
+        size_bytes: 4424
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
       fort-wayne:
         exists: true
         sha256: bb267c62bf54da26a0ac944fc31d5da4ec02ad4edec0efe09ef1b3a9c97b775f
@@ -7335,10 +7485,73 @@ entries:
         asof: null
         stale: false
         standing: uncheckable
+      fremont:
+        exists: true
+        sha256: af6040d58026326706c30e1037deb818a90f82a283bc91b307b87adc6a3cbf7e
+        size_bytes: 8739
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      greenville:
+        exists: true
+        sha256: e94678df52038274b9bfed18b7de9e93e1ad4726abd84ab24e15f54d05962d5d
+        size_bytes: 3410
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      hamilton-middletown:
+        exists: true
+        sha256: 7d5f402fe9490c7c746f1363031b015da7e7c64e231d6043262d299437ac40cf
+        size_bytes: 3072
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      jeffersonville:
+        exists: true
+        sha256: d6128c247652c968e7726f2dfede653ea6269d378ae6a57f9783bb02731f225a
+        size_bytes: 10117
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      johnstown:
+        exists: true
+        sha256: e985a54696b26b3a3f0a2ac6ef3026138e380638c7a2df99f2090778a29dcd03
+        size_bytes: 1773
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      lancaster:
+        exists: true
+        sha256: 2df905b93aeeb31825181de135cca0dcac55fa4bcc2130df0da081d1c667a638
+        size_bytes: 1941
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
       lebanon:
         exists: true
         sha256: 0e7b5e2a5ce8ada85163fac38f32abc34bcadba4d975b30c2938db45c1cecf8d
         size_bytes: 5484
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      logan:
+        exists: true
+        sha256: 34d8a09b46b866b286747e702053d9259e3bcead817baf6e3b73acf9e4be7124
+        size_bytes: 1433
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -7398,6 +7611,24 @@ entries:
         asof: null
         stale: false
         standing: uncheckable
+      tiffin:
+        exists: true
+        sha256: ab01629ec30f9eac66cc1edf6dfa739f95afc482841ac145e31367912e8cfb62
+        size_bytes: 83220
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      toledo:
+        exists: true
+        sha256: 7837df299c5e0e3a9af05d35a796e148451fbd683da0fccb98e020125d9f1cc0
+        size_bytes: 150210
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
       troy-piqua:
         exists: true
         sha256: e6704bfeb3a9724157c88daa35b77f7e7200a359ad2e506b4a24511a13ace556
@@ -7425,6 +7656,24 @@ entries:
         asof: null
         stale: false
         standing: uncheckable
+      violet-township:
+        exists: true
+        sha256: ba68375f89482d6ef1c2f9e75b73c2c5001214da3249285f56eda7d774de86fe
+        size_bytes: 1752
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      wapakoneta:
+        exists: true
+        sha256: 28aa8dd5a179984245995e8b22b0f76383bbd695a6a95a1d1b23b862d63d87be
+        size_bytes: 3792
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
       west-union:
         exists: true
         sha256: e5f0546ca92537b633ebba76a7baf1a653e174589b1575aa0fad4fc556c7b90b
@@ -7438,6 +7687,33 @@ entries:
         exists: true
         sha256: b0548e5d052dc3d7c7c94d9f4da83ab888561d445603529e8aec55bee4bc6b68
         size_bytes: 34398
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      xenia:
+        exists: true
+        sha256: 11046dfda4d03a1895ede2bac4d4eac1e903c170843d7335c2c7e79013665168
+        size_bytes: 4426
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      youngstown:
+        exists: true
+        sha256: 7c7e1cbe0c597705bbca0c892f621e1358ca38e233b8da815a548f4611e7ceb5
+        size_bytes: 13164
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      zanesville:
+        exists: true
+        sha256: 4cebf67bc7c0eef43347ccf5fc9d3861d72542dacb2f2341e1cad0e8122ea810
+        size_bytes: 1851
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -8654,6 +8930,201 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:toledo
+  treatment-parcels:
+    exists: true
+    sha256: fe8ff3a474d2ad288c16d73c15e93fba428a368294e0871742184ae6bb75c9e0
+    size_bytes: 21350
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: slug-scoped
+    sites:
+      lebanon:
+        exists: true
+        sha256: 6bd5c1a0431df223aea39af71a22c004bb4d500cadf0fe71fd97a15d21ae63f0
+        size_bytes: 18565
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      mansfield:
+        exists: true
+        sha256: ef2c968b737c914a6f1687d6b1eb2033362b87920e173ce07d6f00f7842175aa
+        size_bytes: 2785
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+  treatment-works:
+    exists: true
+    sha256: 82e625d3853d6528e035ce12461c5c4afdd749c9ed0144f63e6dcd0c449f5bde
+    size_bytes: 11048
+    lfs_materialized: true
+    file_count: 17
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: slug-scoped
+    sites:
+      akron:
+        exists: true
+        sha256: 8ae81fe37404ad6c2acb7cc48e447e6e9458c936b96d2e57dd9af3d45d3aaf7f
+        size_bytes: 638
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      ashville:
+        exists: true
+        sha256: a0b5bf69abd274d71fb4cda330422fc2b7ae7cec2943f979564a001cd648cccd
+        size_bytes: 644
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      athens:
+        exists: true
+        sha256: ba702d3dff233d671f75e749a7b2bc9490c55a00f96ca2868a66e75f453b30c0
+        size_bytes: 637
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      bucyrus:
+        exists: true
+        sha256: 333847bc458bb12d607cbc99a1306eb812fc606dfa3000f4e074515c339d47c7
+        size_bytes: 632
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      canton:
+        exists: true
+        sha256: c052b45a97a1d5eb5dee852aadeb435f1ca23fbd1d1a65328072e081ef3925ce
+        size_bytes: 669
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      chillicothe:
+        exists: true
+        sha256: ede1a6eee861fc7ec1b0b15a18c3c0defd81f2e6b093622685386f963c76eb9c
+        size_bytes: 639
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      cincinnati:
+        exists: true
+        sha256: 7b804e2b5b7d833625d6a4c1f5109d34758ff4245aba246ab54c1a21efd84f26
+        size_bytes: 669
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      cleveland:
+        exists: true
+        sha256: 83ac0c16bfe8de1c32327ea048042de4a316a2030e1543cf9ab7c8eb8b7d99e9
+        size_bytes: 654
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      fort-recovery:
+        exists: true
+        sha256: d8303d0322fc8ae6a150e58e5168efcb59fbb840e56f94b5f6f961a97e428084
+        size_bytes: 660
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      fremont:
+        exists: true
+        sha256: daa0c898ba69e8c3fd172871f5ce868023c1b7be58b087d9341afe435fefb942
+        size_bytes: 633
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      lancaster:
+        exists: true
+        sha256: f0869cb704d0774e7df522fa6015ba70c2985ba963b2d4e95a06d26179d482b8
+        size_bytes: 646
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      lebanon:
+        exists: true
+        sha256: ee01f4854ad3b8ee9f32594bbd791eabce605784dbcc76ce64c504b613d31bc0
+        size_bytes: 646
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      logan:
+        exists: true
+        sha256: cd3b65a2fe58293e225379c3f5d13eb30f28a149424d010fce4b3aeb040c66e2
+        size_bytes: 633
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      tiffin:
+        exists: true
+        sha256: 980605a4ad335683f943db95fc5b2f366d6369d4c0b65d39f307dfb80783fb1e
+        size_bytes: 641
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      violet-township:
+        exists: true
+        sha256: 0b94328a5af01840d62f7388453265486c2ab528650e3c87962ff04c5e0a5893
+        size_bytes: 667
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      youngstown:
+        exists: true
+        sha256: fac9a1634397891e8779347c75703be5fa371119f7861bc459a7d8d1f4fe2697
+        size_bytes: 696
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      zanesville:
+        exists: true
+        sha256: 9ad96e093bfd6411483ac5321aa7d2de4eb02e701f2df90a5646ed9968b85e49
+        size_bytes: 644
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
   troy-piqua-city-commission-instruments:
     exists: true
     sha256: b8447fdb166858f6237975a4ce6237a95d7e812ad2e50a6c388da17d5a5e0519

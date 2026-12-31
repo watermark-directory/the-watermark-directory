@@ -279,6 +279,14 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     for item in items:
         if item.source_doc_rel is not None:
             continue
+        if item.rel.endswith("/treatment-works.yaml"):
+            source = _committed()[item.rel]["source"]
+            assert item.group == "permits-npdes"
+            assert item.citation.source_kind == "document"
+            assert item.citation.page == source["page"]
+            assert item.fields["source_url"] == f"{source['url']}#page={source['page']}"
+            assert item.fields["source_sha256"] == source["sha256"]
+            continue
         if item.rel.endswith(".dmr.yaml"):
             # These are ECHO responses. Follow the permit and the exact reporting period
             # directly instead of requiring a fictitious PDF or increasing the ceiling.

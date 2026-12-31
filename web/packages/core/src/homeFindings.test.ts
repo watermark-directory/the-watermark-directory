@@ -197,8 +197,9 @@ describe("home findings — the shapes a place can take", () => {
     expect(note).toContain(status);
   });
 
-  it("gives a place with no facility the place block alone", () => {
-    expect(facilityFindings("wapakoneta")).toEqual([]);
+  it("keeps the place baseline separate from the municipal treatment plant", () => {
+    expect(facilityFindings("lordstown")).toEqual([]);
+    expect(facilityFindings("wapakoneta")[0].kind).toBe("Municipal wastewater treatment plant");
     const here = placeFindings("wapakoneta", TODAY);
     expect(here.events).toHaveLength(PLACE_LIST_LIMIT);
     // A baseline that is itself a gap is a figure that says so.

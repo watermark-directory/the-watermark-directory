@@ -307,9 +307,9 @@ def _stub_facility(**overrides: object) -> SiteFacility:
 
 def test_no_facility_resolves_off(hydro_settings: Settings) -> None:
     assert resolve_cooling_model(None) == CoolingModelType.OFF
-    # xenia is deliberately facility-less (Findlay now carries a disclosed SiteFacility, #1459).
-    xenia = hydro_settings.model_copy(update={"site": "xenia"})
-    assert derive_cooling_basis(xenia).cooling_model == CoolingModelType.OFF
+    # lordstown is deliberately facility-less (Findlay now carries a disclosed SiteFacility, #1459).
+    lordstown = hydro_settings.model_copy(update={"site": "lordstown"})
+    assert derive_cooling_basis(lordstown).cooling_model == CoolingModelType.OFF
 
 
 def test_undisclosed_method_defaults_unknown_never_evaporative() -> None:
@@ -337,7 +337,7 @@ def test_lima_profile_is_explicit_evaporative() -> None:
     # cooling design is not on the record — a bracketed range, never the evaporative default).
     fnd = SITES["findlay"].facility
     assert fnd is not None and fnd.cooling_model == CoolingModelType.UNKNOWN
-    assert SITES["xenia"].facility is None  # a facility-less site ⇒ off
+    assert SITES["lordstown"].facility is None  # a facility-less site ⇒ off
 
 
 def test_registry_covers_every_enum_member() -> None:
@@ -345,11 +345,11 @@ def test_registry_covers_every_enum_member() -> None:
 
 
 def test_explicit_model_without_facility_is_refused(hydro_settings: Settings) -> None:
-    # A facility-less site (xenia) must never derive a non-off basis from the Lima
+    # A facility-less site (lordstown) must never derive a non-off basis from the Lima
     # module fallbacks — that would leak Lima's air-permit provenance into its figures.
-    xenia = hydro_settings.model_copy(update={"site": "xenia"})
+    lordstown = hydro_settings.model_copy(update={"site": "lordstown"})
     with pytest.raises(ValueError, match=r"has no resolvable IT load"):
-        derive_cooling_basis(xenia, cooling_model="evaporative_tower")
+        derive_cooling_basis(lordstown, cooling_model="evaporative_tower")
 
 
 def test_override_without_citation_is_rejected() -> None:

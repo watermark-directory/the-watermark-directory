@@ -45,6 +45,7 @@ from watermark.models import (
     PretreatmentExtraction,
     ProgressReportExtraction,
     SosExtraction,
+    TreatmentAuthorization,
     WetlandExtraction,
 )
 from watermark.sites import (
@@ -209,6 +210,7 @@ class Corpus:
     rejected: list[CorpusReject] = field(default_factory=list)
     # Files no arm of `_classify` claimed. Expected and numerous (~78); kept only for counting.
     declined: list[str] = field(default_factory=list)
+    treatment_authorizations: list[tuple[str, TreatmentAuthorization]] = field(default_factory=list)
     dmr_records: list[tuple[str, DmrExtraction]] = field(default_factory=list)
     filings: list[tuple[str, SosExtraction]] = field(default_factory=list)
     actions: list[tuple[str, EpaExtraction]] = field(default_factory=list)
@@ -245,6 +247,7 @@ class Corpus:
         return (
             len(self.deeds)
             + len(self.permits)
+            + len(self.treatment_authorizations)
             + len(self.dmr_records)
             + len(self.filings)
             + len(self.actions)
@@ -281,6 +284,7 @@ class Corpus:
                 self.deeds,
                 self.permits,
                 self.general_permits,
+                self.treatment_authorizations,
                 self.dmr_records,
                 self.filings,
                 self.actions,
@@ -459,6 +463,8 @@ def _classify(data: Any) -> str:
         if _has_render_envelope(data):
             return "deed"
         return DECLINED
+    if data.get("kind") == "ohio-treatment-authorization":
+        return "treatment_authorization"
     if "permit" in data:
         # Both a document extraction (NpdesExtraction, read from a scanned PDF) and an
         # ECHO DMR effluent-record pull (`watermark dmr`, a derived API summary) key a
@@ -705,6 +711,10 @@ def load_corpus(
                 corpus.permits.append((rel, validate_npdes(kind, data)))
             elif kind == "general_permit":
                 corpus.general_permits.append((rel, GeneralPermitExtraction.model_validate(data)))
+            elif kind == "treatment_authorization":
+                corpus.treatment_authorizations.append(
+                    (rel, TreatmentAuthorization.model_validate(data))
+                )
             elif kind == "npdes_dmr":
                 corpus.dmr_records.append((rel, DmrExtraction.model_validate(data)))
             elif kind == "sos":
@@ -768,6 +778,7 @@ def load_corpus(
         "corpus.loaded",
         deeds=len(corpus.deeds),
         permits=len(corpus.permits),
+        treatment_authorizations=len(corpus.treatment_authorizations),
         dmr_records=len(corpus.dmr_records),
         filings=len(corpus.filings),
         actions=len(corpus.actions),

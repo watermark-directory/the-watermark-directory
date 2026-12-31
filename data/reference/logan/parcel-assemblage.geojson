@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "sources": [
+      "https://hocking.oh.gov/PublicMaps/GIS%20SHAPEFILES/ADDRESSES/HOCKING%20COUNTY%20ADDRESSES.zip",
+      "https://hocking.oh.gov/PublicMaps/GIS%20SHAPEFILES/PARCELS/HOCKING%20COUNTY%20PARCELS.zip"
+    ],
+    "crs": "EPSG:4326",
+    "regenerate": "uv run scripts/industrial_parcels.py",
+    "address": "875 NORWOOD AVE",
+    "address_point": [
+      -82.3938521207857,
+      39.532857674538135
+    ],
+    "scope": "Tax parcel containing the county address point. Plant extent and disturbed area remain open."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.3935438040709,
+              39.53331091829949
+            ],
+            [
+              -82.39363453250708,
+              39.53231027641144
+            ],
+            [
+              -82.3949809106331,
+              39.53288234757223
+            ],
+            [
+              -82.39464348673637,
+              39.533371186235875
+            ],
+            [
+              -82.39365280532637,
+              39.53331689783911
+            ],
+            [
+              -82.3935438040709,
+              39.53331091829949
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "040002556000",
+        "label": "875 NORWOOD AVE"
+      }
+    }
+  ]
+}

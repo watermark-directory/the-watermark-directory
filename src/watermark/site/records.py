@@ -50,7 +50,7 @@ from typing import Any, cast
 from urllib.parse import urlencode
 
 from watermark.logging import get_logger
-from watermark.models import DmrExtraction
+from watermark.models import DmrExtraction, TreatmentAuthorization
 from watermark.pipeline.corpus import read_artifact_yaml, relpath_in_scope
 from watermark.site.feeds import Citation, Confidence, RecordGroup, RecordItem, RenderClass
 from watermark.sites import CorpusScopeArg
@@ -674,6 +674,13 @@ def export_records(
                 "unknown. Flagged rows can refer to the same event across multiple outfalls."
             )
         page, pages = _cited_pages(rec.data)
+        if rec.data.get("kind") == "ohio-treatment-authorization":
+            authorization = TreatmentAuthorization.model_validate(rec.data)
+            page = authorization.source.page
+            pages = None
+            fields["source_url"] = f"{authorization.source.url}#page={page}"
+            fields["source_sha256"] = authorization.source.sha256
+            warnings = [*warnings, authorization.scope]
 
         # Join to the real source document, but only when it's actually catalogued.
         src_rel = normalize_source_rel(_source_ref(rec.data))

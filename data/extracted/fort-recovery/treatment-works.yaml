@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PA00030.pdf
+  page: 1
+  sha256: 747466a7001dc5ab101149970787b77d75b9e3a2ba1615a530995273a28e5382
+permit:
+  facility_name: Village of Fort Recovery wastewater treatment works
+  permittee: Village of Fort Recovery
+  facility_address: 610 First Street
+  permit_no: 2PA00030*ND
+  application_no: OH0025160
+  effective_date: April 1, 2025
+  expiration_date: February 29, 2028
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

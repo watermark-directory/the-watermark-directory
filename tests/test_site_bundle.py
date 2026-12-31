@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.33.0"
+_CV = "2.34.0"
 
 
 @pytest.fixture(scope="session")
@@ -297,7 +297,7 @@ def test_grid_backdrop_is_present_for_a_facility_less_peer(
     """The grid backdrop describes the *place*, not the campus — so a facility-less peer carries
     it with `load_share` null (#1642). This is why it can sit on the backdrop floor at all: a
     thin site gets the real electric-service chain rather than a lock."""
-    out = site_bundle("toledo")  # no disclosed facility
+    out = site_bundle("lordstown")  # no disclosed facility
     by_name = _feeds_by_name(out)
     assert "grid" in by_name, "a facility-less peer still carries its grid backdrop"
     grid = _rows(out, by_name["grid"])[0]
@@ -578,7 +578,7 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
 
 # These sites reached Case through permit monitoring records. A discharge does not
 # establish a campus, and the same permit must never count twice at one site.
-@pytest.mark.parametrize("slug", ["canton", "athens", "cleveland", "fremont"])
+@pytest.mark.parametrize("slug", ["newark", "lordstown", "shalersville"])
 def test_discharge_records_activate_case_without_a_facility(
     slug: str, site_bundle: Callable[[str], Path]
 ) -> None:
@@ -598,7 +598,7 @@ def test_discharge_records_activate_case_without_a_facility(
         assert r["fields"]["discharge_summary"]["n_flow_months"] > 0
 
 
-def test_toledo_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:
+def test_toledo_exports_at_reference_on_bay_view(site_bundle: Callable[[str], Path]) -> None:
     """Toledo left Backdrop at #1266 on instruments from the CITY OF OREGON, not the Toledo point.
 
     Oregon is a separate municipality in Lucas County, east of the Maumee mouth. Its executed
@@ -608,19 +608,19 @@ def test_toledo_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None
     as Middleton Township's does for Bowling Green. With the Bay View NPDES permit that seeded
     ``record`` alone, that clears ``RECORD_LIVE_THRESHOLD``.
 
-    ``facility`` and ``places`` stay ``absent``: no disclosed permit for the campus, and no
-    committed footprint geometry. A purchase agreement is not a facility.
+    Bay View now supplies the facility and its own parcels. The Oregon agreements
+    remain separate from the treatment works.
     """
     bundle = site_bundle("toledo")
     readiness = _manifest(bundle)["readiness"]
-    assert readiness["tier"] == "case", f"toledo should now be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
     assert domains["record"] == "live", (
         f"record should be live off the Oregon ingest, got {domains}"
     )
-    assert domains["facility"] == "absent", "no campus permit is held; facility must not lift"
-    assert domains["places"] == "absent", "no committed footprint geometry"
+    assert domains["facility"] == domains["places"] == "live"
+    assert _manifest(bundle)["facility"]["primary_kind"] == "treatment_works"
 
     rels = {r["rel"] for r in _rows(bundle, _feeds_by_name(bundle)["records"])}
     assert rels == {

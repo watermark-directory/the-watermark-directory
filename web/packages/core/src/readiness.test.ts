@@ -171,10 +171,12 @@ describe("facility-domain gating", () => {
   });
 
   it("is closed for a facility-less site (no campus load to read)", () => {
-    // xenia carries no SiteFacility → facility absent → the load read is off, not fabricated.
-    expect(facilityState("xenia")).toBe("absent");
-    expect(domainPresent("xenia", "facility")).toBe(false);
+    expect(facilityState("xenia")).toBe("live");
     expect(facilityLoadAvailable("xenia")).toBe(false);
+    // lordstown carries no SiteFacility → facility absent → the load read is off, not fabricated.
+    expect(facilityState("lordstown")).toBe("absent");
+    expect(domainPresent("lordstown", "facility")).toBe(false);
+    expect(facilityLoadAvailable("lordstown")).toBe(false);
   });
 });
 
@@ -210,40 +212,22 @@ describe("lensStatus (#1913)", () => {
     expect(statuses("findlay")).toEqual(statuses("lima"));
   });
 
-  it("opens Disclosure on Fremont discharge reports while facility and land stay locked", () => {
-    expect(siteTier("fremont")).toBe("case");
-    expect(statuses("fremont")).toEqual({
+  it("opens the place and record lenses without sizing a wastewater plant", () => {
+    for (const slug of ["mansfield", "fremont"]) {
+      expect(siteTier(slug)).toBe("reference");
+      expect(statuses(slug)).toEqual(statuses("lima"));
+      expect(facilityLoadAvailable(slug)).toBe(false);
+    }
+  });
+
+  it("keeps land and power locked when only discharge reports are present", () => {
+    expect(statuses("lordstown")).toEqual({
       land: "locked",
       power: "locked",
       environment: "available",
       economy: "available",
       disclosure: "available",
     });
-  });
-
-  it("opens the lenses a partial peer has the domains for, and only those", () => {
-    // Mansfield is the clean mid-tier read: places live (a committed footprint) and the backdrop
-    // floor pulled, but no disclosed facility. So Land opens off `places`, the two floor lenses
-    // open off the backdrop, and Power locks on `facility`.
-    //
-    // Disclosure USED to lock here too, which made this the suite's one two-locks-on-two-domains
-    // case. It no longer does: the City of Mansfield WWTP's NPDES permit `2PE00001` landed in the
-    // corpus and lifted `record` absent → seeded, and Disclosure gates on exactly that domain. The
-    // expectation moves rather than the site being swapped out, because after that ingest NO
-    // registered site is left with `places` active and `record` absent — the shape is gone from
-    // the network, not just from this peer. Readiness is a standing property: it rose because a
-    // source landed, which is the system working. `facility` is still absent, so the "and only
-    // those" half of this test survives on Power.
-    expect(statuses("mansfield")).toEqual({
-      land: "available",
-      power: "locked",
-      environment: "available",
-      economy: "available",
-      disclosure: "available",
-    });
-    // Power's lock here is the FACILITY half, not the section half: the economy section is open.
-    expect(sectionStatus("mansfield", "economy")).toBe("available");
-    expect(domainPresent("mansfield", "facility")).toBe(false);
   });
 
   it("opens Power on a screening-only facility — the lens gates on presence, not depth", () => {

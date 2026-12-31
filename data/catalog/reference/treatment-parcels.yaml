@@ -1,0 +1,24 @@
+id: treatment-parcels
+title: Municipal treatment parcels separate from an existing site footprint
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: Warren County Auditor and Ohio statewide parcel service
+license: Public records
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/{site}/treatment-parcels.geojson
+  media_type: application/geo+json
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-31'
+provenance: connector
+tags:
+- parcels
+- gis
+- wastewater
+notes: Use these lots for the treatment works only. The separate site anchors remain the Airport West
+  rezoning in Mansfield and the Kingsview Drive campus in Lebanon.

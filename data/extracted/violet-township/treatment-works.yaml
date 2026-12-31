@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PG00027.pdf
+  page: 1
+  sha256: 02c259bd193b1658fcdd580f8eb12f5d8ef92a18fa41cd3df1b93c9d64ed65c5
+permit:
+  facility_name: Sycamore Creek Water Reclamation Facility
+  permittee: Fairfield County Board of Commissioners
+  facility_address: 6700 Stemen Road
+  permit_no: 4PG00027*ID
+  application_no: OH0054844
+  effective_date: November 1, 2024
+  expiration_date: October 31, 2029
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

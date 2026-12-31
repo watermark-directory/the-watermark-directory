@@ -1,0 +1,76 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "source_url": "https://services5.arcgis.com/N1ybEAKiuuUIL8Mz/arcgis/rest/services/Parcel/FeatureServer/0",
+    "where": "ParcelNumb='81-21-01-05-000'",
+    "source_features": 1,
+    "crs": "EPSG:4326",
+    "regenerate": "uv run python scripts/county_treatment_parcels.py",
+    "scope": "Union of records for one tax parcel. No plant area inferred."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.003883607219,
+              39.9128379876111
+            ],
+            [
+              -82.0038799104166,
+              39.9122307568155
+            ],
+            [
+              -82.0050274571582,
+              39.912289475345
+            ],
+            [
+              -82.0050289782224,
+              39.912538811551
+            ],
+            [
+              -82.0050126901625,
+              39.912709557842
+            ],
+            [
+              -82.0050048569075,
+              39.9128806568471
+            ],
+            [
+              -82.0050054907962,
+              39.9130518627377
+            ],
+            [
+              -82.0050145901646,
+              39.9132229251212
+            ],
+            [
+              -82.0050381505544,
+              39.9140417150372
+            ],
+            [
+              -82.0038657113584,
+              39.9140460677931
+            ],
+            [
+              -82.0038683659882,
+              39.913936132879
+            ],
+            [
+              -82.003883607219,
+              39.9128379876111
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "81-21-01-05-000",
+        "owner": "CITY OF ZANESVILLE",
+        "situs_address": "1730 MOXAHALA AVE"
+      }
+    }
+  ]
+}

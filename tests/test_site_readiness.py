@@ -80,9 +80,12 @@ def test_facility_states() -> None:
     assert springfield.facility.it_load_grounding is ItLoadGrounding.PERMIT
     assert domain_states(springfield, _counts())["facility"] == "live"
     # No facility disclosed → absent (grid backdrop only, no fabricated campus load share).
-    xenia = SITES["xenia"]
-    assert xenia.facility is None
-    assert domain_states(xenia, _counts(**{"economics-demand-pressure": 1}))["facility"] == "absent"
+    lordstown = SITES["lordstown"]
+    assert lordstown.facility is None
+    assert (
+        domain_states(lordstown, _counts(**{"economics-demand-pressure": 1}))["facility"]
+        == "absent"
+    )
 
 
 def test_facility_grading_distinguishes_permit_from_screening() -> None:
@@ -309,10 +312,10 @@ def test_tier_backdrop_leads_only() -> None:
     # The floor-plus-a-leads-board-only shape: no facility, no structured corpus, no committed
     # parcels. record/places/facility absent, so the tier is `backdrop`. A leads board buys NOTHING
     # now (#1971): it fed the retired `story` domain, and a site could once ride it to a higher
-    # tier. (Springfield was this shape pre-#1412; Xenia carries it now.)
-    xenia = SITES["xenia"]
-    assert xenia.facility is None
-    states = domain_states(xenia, _counts(leads=2))
+    # tier. (Springfield was this shape pre-#1412; Lordstown carries it now.)
+    lordstown = SITES["lordstown"]
+    assert lordstown.facility is None
+    states = domain_states(lordstown, _counts(leads=2))
     assert states["record"] == "absent"
     assert states["places"] == "absent"
     assert states["facility"] == "absent"
@@ -321,9 +324,9 @@ def test_tier_backdrop_leads_only() -> None:
 
 
 def test_tier_backdrop_staged() -> None:
-    # Floor on disk, nothing above → backdrop. Uses xenia (facility=None) —
+    # Floor on disk, nothing above → backdrop. Uses lordstown (facility=None) —
     # Findlay now carries a disclosed SiteFacility (#1459), so it is a Case site, not a backdrop one.
-    prof = SITES["xenia"]
+    prof = SITES["lordstown"]
     states = domain_states(prof, _counts())
     assert states["backdrop"] == "live"
     assert all(states[d] == "absent" for d in DOMAINS if d != "backdrop")
@@ -340,7 +343,7 @@ def test_tier_stub() -> None:
 
 # --- compute_readiness block + invariants ---------------------------------------------------
 def test_compute_readiness_block_shape() -> None:
-    block = compute_readiness(SITES["xenia"], _counts(leads=2))
+    block = compute_readiness(SITES["lordstown"], _counts(leads=2))
     assert set(block) == {"domains", "tier"}
     assert set(block["domains"]) == set(DOMAINS)  # type: ignore[arg-type]
     assert block["tier"] == "backdrop"
