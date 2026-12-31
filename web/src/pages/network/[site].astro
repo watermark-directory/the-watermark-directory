@@ -20,7 +20,13 @@ import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
 import Base from "~/layouts/Base.astro";
 import { siteHref, walkUrl, withBase } from "@watermark/core/base";
 import { LIMA_SLUG } from "@watermark/core/routes";
-import { type NetworkSite, comingSoonSites, comingSoonWalks, siteRollup } from "@watermark/core/sites";
+import {
+  type NetworkSite,
+  bundleSiteSlugs,
+  comingSoonSites,
+  comingSoonWalks,
+  siteRollup,
+} from "@watermark/core/sites";
 import { studyBaseline, studyPreview } from "@watermark/core/study";
 
 export function getStaticPaths() {
@@ -41,11 +47,12 @@ const issueUrl = site.issue
 // arbitrary peer rather than the active site.
 const heldStory = comingSoonWalks(site.slug)[0];
 
-// The impact study's verdicts, where this build carries the site's bundle (the committed
-// fixtures; production once the site is exported). The chapter PAGES stay behind promotion — this
-// is the cover's strip and contents with no doors in it. `null` (no bundle, a sealed site) keeps
-// the section off the page; the impact-study card below still says what it will be.
+// Preview the study without opening the full chapter routes. Only locked places and
+// places without a profile should legitimately lack a preview in a production build.
 const study = site.locked ? null : studyPreview(site.slug);
+if (import.meta.env.PROD && !site.locked && !study && bundleSiteSlugs().includes(site.slug)) {
+  throw new Error(`Missing tracking-page study for ${site.slug}. Check the site bundle export.`);
+}
 const studyChapters = study?.toc.flatMap((p) => p.chapters) ?? [];
 const studyRows = studyChapters.filter((ch) => ch.status !== "na");
 const studyWatching = studyChapters.filter((ch) => ch.status === "na");
