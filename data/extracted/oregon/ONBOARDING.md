@@ -50,5 +50,12 @@ The utility and balancing authority denominators use the existing Toledo Edison 
 PJM records. No facility load enters the comparison.
 
 See the [Oregon register](data-centers.md) for the reported withdrawal and the
-instruments archived under Toledo. The city centroid is the map point. A parcel
-match and facility-specific evidence remain open.
+instruments archived under Toledo. The city centroid is the map point. The proposed
+development still lacks a confirmed facility and parcel match.
+
+## Municipal treatment works
+
+The [permit and parcel review](../../research/oregon-maumee-bay-2026-12-31/findings.md)
+identifies one municipal wastewater plant on two coincident tax records.
+This supplies facility and map evidence for Oregon. The plant's permit leaves
+individual customers open.

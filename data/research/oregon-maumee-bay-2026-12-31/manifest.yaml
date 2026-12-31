@@ -1,0 +1,17 @@
+site: oregon
+reviewed: '2026-12-31'
+public_records_requests: 0
+sources:
+  - url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00035.pdf
+    page: 1
+    sha256: 93eef53eb58f27b7cf5c576c71e76d8f58a0ebc3c65d274f1c0129406f20c427
+    extract: data/extracted/oregon/treatment-works.yaml
+  - url: https://oregonohio.org/departments/wastewater-plant/
+    address: 4657 Dupont Road
+  - url: https://oregonohio.org/wp-content/uploads/2021/07/storm-water-managmentplan.pdf
+    page: 31
+    address: 1570 Dupont Road
+  - url: https://lcaudgis.co.lucas.oh.us/gisaudserver/rest/services/AREIS_Web_Map_MIL1/MapServer/38
+    parcel_ids: ['4400434', '4400436']
+    distinct_boundaries: 1
+    output: data/reference/oregon/parcel-assemblage.geojson

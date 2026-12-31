@@ -130,6 +130,7 @@ def test_the_registry_holds_exactly_these_non_data_center_facilities() -> None:
         "lordstown": FacilityKind.STEAM_ELECTRIC_STATION,
         "mansfield": FacilityKind.TREATMENT_WORKS,
         "newark": FacilityKind.TREATMENT_WORKS,
+        "oregon": FacilityKind.TREATMENT_WORKS,
         "ottawa": FacilityKind.TREATMENT_WORKS,
         "piketon": FacilityKind.TREATMENT_WORKS,
         "shalersville": FacilityKind.TREATMENT_WORKS,

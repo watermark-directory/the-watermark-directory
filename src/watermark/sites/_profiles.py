@@ -7313,8 +7313,18 @@ _OREGON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies req
     lmp_citation="PJM Data Miner 2 ATSI zone 2025 day-ahead annual mean, 8760 hours (#387).",
     lmp_pnode_id=116013753,
     lmp_pnode_name="ATSI",
-    # Reported withdrawal. No executed development agreement or operating load established.
-    facilities=(),
+    # The city's works are independent of the withdrawn Vantage proposal.
+    # AREIS lists two IDs for the same polygon at the former municipal address.
+    facilities=(
+        _treatment_works(
+            "Oregon Wastewater Treatment Plant",
+            "City of Oregon",
+            "2PD00035*QD",
+            "OH0052914",
+            "oregon/treatment-works.yaml",
+            tax_ids=("4400434", "4400436"),
+        ),
+    ),
 )
 
 

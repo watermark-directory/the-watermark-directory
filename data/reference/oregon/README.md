@@ -4,6 +4,15 @@ Per-site onboarding tree for the Oregon watershed point (basin: maumee), scaffol
 
 ## Source
 
+[Lucas County Auditor AREIS layer 38](https://lcaudgis.co.lucas.oh.us/gisaudserver/rest/services/AREIS_Web_Map_MIL1/MapServer/38)
+supplies the municipal tax map, owner and situs. Both IDs cover one polygon.
+The [address comparison](../../../docs/treatment-works.md#oregon-address-and-tax-records)
+explains the match to the discharge permit. Regenerate from the repository root.
+
+```sh
+uv run watermark --site oregon parcels --parcel 4400434,4400436 --geojson data/reference/oregon/parcel-assemblage.geojson
+```
+
 `watermark onboard oregon` over the Oregon `SiteProfile` — per-site authored reference inputs + per-jurisdiction connectors (site geometry, parcels/zoning).
 
 ## Known gaps & caveats
