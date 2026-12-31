@@ -107,7 +107,9 @@ load_share:
     source: derived
     citation: 'PowerBasis.facility_draw central (#87): 113.8 MW IT (central) x PUE
       1.3 — total facility draw; band = 52.5-175 MW IT x PUE 1.1-1.5 (efficient ..
-      cooling-dominated)'
+      cooling-dominated); scope: two buildings in the city''s 700,000 sq ft estimate.
+      J5''s February filing describes four data center buildings without a floor area
+      for each (Ohio EPA 4002783, §2C)'
     confidence: medium
     asof: null
     low: null
@@ -193,4 +195,6 @@ note: 'Grid foundation layer (#94). The state, Dayton Power & Light Co, and PJM 
   sales. Denominator vintages differ (utility EIA-861 2024 / BA EIA-930 2024 / state
   EIA 2025 (1-year spread)): the EIA state seriesid route publishes ahead of the EIA-861
   bulk file and the EIA-930 annual sum, so the three shares are not struck against
-  one common year.'
+  one common year. What the campus load covers: two buildings in the city''s 700,000
+  sq ft estimate. J5''s February filing describes four data center buildings without
+  a floor area for each (Ohio EPA 4002783, §2C).'

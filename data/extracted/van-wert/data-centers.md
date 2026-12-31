@@ -581,9 +581,8 @@ to the Maumee (Lake Erie basin), distinct from the Great Miami / Scioto data-cen
   at the far end**; first building operational Q1 2029 is unaffected and remains `[reference]`.
   Council, answering from the floor 2026-04-27: "It will take 5-6 years to complete"; "the end user
   will create at least 250 jobs." `[reference]` (`4.27.26.pdf` p. 4)
-- **Ohio EPA air PTI (emergency generators):** still **not applied for**, and that is now
-  `[verified]` rather than an unsuccessful search (#1402). The campus's own NOI answers the permit
-  status field **`PTI: YET_TO_APPLY`**, certified under penalty of law 2026-07-21.
+- **Ohio EPA air PTI (emergency generators):** [open]. The July 21 construction
+  notice says **`PTI: YET_TO_APPLY`** without identifying the permit program.
   (`edoc-4209395.pdf` p. 0) A full eDoc sweep on entity "QTS" the same day returned **35 documents
   and no Van Wert air permit of any kind** — QTS's entire Ohio air-permit fleet is Licking County
   (New Albany, facility IDs 0145000602/0145000603). QTS says generators are emergency backup only,
@@ -742,8 +741,7 @@ standard as of 2026-07-02. `[open]` — re-sweep on the next pass.
    by the City, 404 on the file), and the **BOC journal entries** for 2026-02-12, 2026-03-10 and
    2026-07-28 — the Board publishes agendas only, so every county action remains unreachable.
 3. **OEPA air PTI** — emergency generator bank PTI(s) for the Mega Site (NWDO, Van Wert County).
-   **Now known not to exist yet** (#1402): the campus's own NOI certifies `PTI: YET_TO_APPLY` as of
-   2026-07-21, and an eDoc sweep on "QTS" returns no Van Wert air document. So this is no longer a
+   [open] The eDoc sweep on "QTS" returned no Van Wert air document. So this is no longer a
    pull but a **watch** — and the highest-value one on this list, because it is the instrument that
    would ground the campus load and lift the facility domain from `seeded` to `live`. Re-run the
    eDoc entity search on cadence.
@@ -918,8 +916,7 @@ Nothing new is ingested.
     `[inference]`. It doesn't upgrade the press date.
   - ⚠️ The **four-building / ~650,000 sq ft-each Phase 1** figure appears in no other source this
     register holds. Keep it `[reference]` and don't feed it into any load or water estimate.
-- `[open]`, unchanged: the air PTI. Nothing found suggests QTS has applied since the NOI's certified
-  `YET_TO_APPLY` (2026-07-21). The eDoc portal was not re-swept this pass, so that is not a new
+- `[open]`, unchanged: the air PTI. No new application was identified. The eDoc portal was not re-swept this pass, so that is not a new
   negative.
 
 Source for this section:
@@ -933,8 +930,7 @@ that grounds the campus's load or cooling, so that the facility readiness domain
 `seeded` to `live`? **No.** Facility stays `seeded`, and the site's tier stays **case**. The full
 pass, with every query, count and positive control, is `regulatory-watch.yaml` `pass_2026_12_21`.
 
-- `[verified negative]` **Air PTI: still none, 153 days after the applicant certified
-  `YET_TO_APPLY`.** eDoc on entity "QTS" statewide returns 36 documents. The one added since
+- `[verified negative]` **Air PTI search returned no campus record.** eDoc on entity "QTS" statewide returns 36 documents. The one added since
   2026-10-27 is Licking County (QTS NAL 1, 2026-12-03). County = VAN WERT × Program = AIR PERMIT
   returns 348 documents, newest 2026-12-04, with zero campus rows under any name. The positive
   control is a new permit for National Lime & Stone, P0141578, which went from correspondence
@@ -996,3 +992,15 @@ rejection method, purchased water volume and IT demand [open].
 2PD00006*WD. The city reports a delayed construction start because
 the contractor was finishing another job. The form identifies no QTS
 connection or cooling requirement.
+
+## December 31, 2026 · Permit scope correction
+
+[verified] The [construction notice, p. 1](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209395)
+does not specify which permit program the PTI checkbox concerns. Earlier
+readings that treated it as proof of air application status exceed the form.
+The [coverage letter](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209398)
+expires April 22, 2028, before the applicant's estimated August 3, 2030
+completion. Check for continuing coverage before describing the full schedule
+as authorized. The [April 1 sewer approval](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4067339)
+indexed under Van Wert WWTP concerns Washington Place Subdivision at 1270
+Madison Boulevard. It cannot supply a QTS flow figure.

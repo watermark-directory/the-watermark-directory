@@ -525,3 +525,14 @@ an omitted unit. The [public application](https://h14221.hylandcloudgov.com/publ
 and requests confidentiality for capacity information. [open] Electrical
 ratings and the fleet configuration needed for a load estimate. Neither
 Apollo nor the Woodstream Drive project supplies those figures for Liames.
+
+## December 31, 2026 · Project point and equipment groups
+
+[verified] Barge Design's [Project Accordion notice, §II](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3386824)
+at 12499 Middleton Pike reports 41.466186, -83.637711, also present on the
+[earlier notice](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3161796).
+[inference] This point falls inside Liames parcel 611190000003500.
+[Ohio EPA P0140430, pp. 18 and 26](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189722)
+lists seven emergency generators in one group and three fire pumps (P007,
+P008, P009) in another. Only the first group counts as generators.
+[open] No electrical capacity follows from the count.

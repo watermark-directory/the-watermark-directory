@@ -1262,16 +1262,11 @@ _VAN_WERT = SiteProfile(
                 "filing, or the AEP Ohio load contract (PUCO tariff 24-508-EL-ATA) surfaces it; the "
                 "AEP Ohio Transco Van Wert-Haviland 138 kV LON (OPSB 25-0697-EL-BLN, $45M, in-service "
                 "Dec 2026) is a [reference] transmission signal whose stated need is generic (#1401). "
-                "TWO COMMITTED INSTRUMENTS NOW DATE THE ABSENCE rather than merely failing to find a "
-                "source. (1) The air PTI does not exist yet ON THE APPLICANT'S OWN CERTIFICATION: the "
-                "campus's construction-stormwater NOI, signed under penalty of law 2026-07-21, "
-                "answers the Ohio EPA permit-status field 'PTI: YET_TO_APPLY' (data/extracted/oepa/"
-                "van-wert/2GC08872.noi.npdes.yaml). That converts 'no PTI found' from an unsuccessful "
-                "search into a dated, instrument-grade negative — it does NOT promise a filing, and "
-                "it does not establish that one is required. (2) AEP Ohio addressed Council on the "
-                "record with '>30,000 MW' of early interest against 5,342 MW under signed agreements "
-                "and stated NO megawatt figure for this campus (#1401). Neither instrument discloses "
-                "a load, which is exactly why this stays a [reference] bracket."
+                "The construction stormwater notice (Ohio EPA 4209395, p. 1) marks PTI as "
+                "yet to apply without identifying an air permit. Its 792 acres measure proposed "
+                "disturbance. Approval 2GC08872*AG (4209398, p. 1) covers construction runoff. "
+                "AEP Ohio reported 5,342 MW under signed agreements across its portfolio at the "
+                "May 4 council hearing (#1401). Neither source gives this campus a rating."
             ),
             # No disclosed gensets or air permit → the N+1 backup cross-check and the air-dispatch
             # fleet model are absent; QTS states the generators are emergency backup only (tested
@@ -2179,6 +2174,13 @@ _URBANA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Urbana Technology Hub",
+            project_points=(
+                ProjectPoint(
+                    latitude=40.0887,
+                    longitude=-83.7611,
+                    citation="[verified] Ohio EPA · Brand I development, wetland authorization 251995W, p. 1, document 3963850",
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=(
@@ -2232,6 +2234,9 @@ _URBANA = SiteProfile(
             gross_floor_area_sqft=460_000,  # [reference] disclosed site plan — 460k sqft, single-story, ~40 ft
             disclosed_investment_usd=1_000_000_000,  # [reference] ~$1B disclosed investment
             disclosure_citation=(
+                "[verified] Ohio EPA authorization 251995W (3963850, pp. 1-2) covers wetland "
+                "fill for mixed development. CEC Figure 2 (3962107) labels the substation and "
+                "detention basin. The industrial building's tenant and MW remain open. "
                 "[reference] Disclosed at the Feb-2026 City of Urbana meeting + the Feb-2026 site-plan "
                 "application; Urbana Daily Citizen 'Data center plans revealed at city meeting' "
                 "(2026-02-18); DataCenterDynamics 'Thor Equities ... 460,000 sq ft data center campus "
@@ -3113,6 +3118,13 @@ _TROY_PIQUA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project Klondike",
+            project_points=(
+                ProjectPoint(
+                    latitude=40.113282,
+                    longitude=-84.251579,
+                    citation="[verified] Ohio EPA · Project Klondike, wetland authorization 262358W, p. 1, document 4003729",
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=("N44-101770", "N44-101834", "N44-101846"),
@@ -3130,6 +3142,10 @@ _TROY_PIQUA = SiteProfile(
                 "instrument or corporate filing shows who owns J5 LLC, so that stays [open]."
             ),
             # end_use left [open] — Meta is named, but no source states the workload archetype.
+            load_scope=(
+                "two buildings in the city's 700,000 sq ft estimate. J5's February filing describes "
+                "four data center buildings without a floor area for each (Ohio EPA 4002783, §2C)"
+            ),
             it_load_mw=_TROY_PIQUA_LOAD.central,  # [inference] SCREENING central (MW-midpoint); see it_load_citation
             it_load_low_mw=_TROY_PIQUA_LOAD.low,  # 700k sqft x 75 W/sqft whole-building IT density (low)
             it_load_high_mw=_TROY_PIQUA_LOAD.high,  # 700k sqft x 250 W/sqft whole-building IT density (high)
@@ -3166,6 +3182,10 @@ _TROY_PIQUA = SiteProfile(
             gross_floor_area_sqft=700_000,  # [verified] two ~350,000 sq ft buildings
             disclosed_investment_usd=1_000_000_000,  # [verified] "$1 billion plus" fixed-asset investment
             disclosure_citation=(
+                "[verified] J5's February 11 filing describes four data center buildings, six "
+                "generator pads, one utility substation and three data center substations on "
+                "about 577 acres (Ohio EPA 4002783, §2C). Pads do not give an engine count. "
+                "The city's smaller building count is the scope of the floor-area screen. "
                 "[verified] Disclosed on the City of Piqua's official project page "
                 "(piquaoh.gov/1673/Data-Center-Project); approved by the Piqua City Commission 4-0 on "
                 "2025-11-03 (emergency resolution, three readings waived); Data Center Dynamics 'Data "
@@ -5343,6 +5363,13 @@ _BOWLING_GREEN = SiteProfile(
     facilities=(
         SiteFacility(
             name="Bowling Green Data Center (Project Accordion)",
+            project_points=(
+                ProjectPoint(
+                    latitude=41.466186,
+                    longitude=-83.637711,
+                    citation="[verified] Ohio EPA · Project Accordion, stormwater notice 2GR02414, §II, document 3386824",
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=(
@@ -5402,6 +5429,9 @@ _BOWLING_GREEN = SiteProfile(
             gross_floor_area_sqft=715_000,  # [verified] Meta — 715,000 sq ft initial phase (+ ~1,700 parking spaces)
             disclosed_investment_usd=800_000_000,  # [verified] Meta ">$800M" (earlier Liames pro-forma ~$750M is [reference])
             disclosure_citation=(
+                "[verified] Liames air permit P0140430 (Ohio EPA 4189722, pp. 18, 26) lists "
+                "seven emergency generators and three fire pumps in separate groups. Electrical "
+                "ratings remain open. Apollo generation is outside this count. "
                 "[verified] Meta, 'Hello, Bowling Green' (2025-04-09) — the 'Bowling Green Data Center', "
                 "Meta's 24th US / 28th global, 2nd in Ohio: 715,000 sq ft initial phase + ~1,700 parking "
                 "spaces, >$800M, ~100 permanent jobs (avg ~mid-$80k) / >1,000 peak construction; "
