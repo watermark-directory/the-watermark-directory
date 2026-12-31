@@ -44,21 +44,16 @@ const ssrSource = sourceProgramTotal(ssrSubs);
 <ReportShell
   title="OPC scenario explorer"
   description="The six Tetra Tech cost estimates for the public roadwork, made manipulable: move the contingency-and-inflation rate and pick intersections to re-derive the modeled program cost from the high-confidence construction subtotals — over the committed record, never editing it."
-  eyebrow="Cost · the public roadwork, priced"
-  h1="The roadwork estimate, as a knob you can turn"
+  eyebrow="Public works · Cost estimates"
+  h1="What could the roadwork cost?"
 >
   <Fragment slot="lead">
-      <p class="section-lead">
-        The public's share of the project arrives as roads — four roundabouts and two
-        corridor rebuilds the developer books as a private contribution. The price is set by six Tetra Tech
-        <em>Opinion of Probable Project Cost</em> estimates extracted from the PAAC
-        production. Each total is the high-confidence <strong>construction subtotal</strong>
-        carried up by a <strong>contingency + inflation</strong> rate (the source applies 25%).
-        Turn the rate, pick intersections, and watch the modeled program cost re-derive —
-        over the committed estimate, which it reads but never edits. Full record:
-        <a href={withSite("/record/records/opc/")}>the cost estimates (OPC) →</a>;
-        the narrative: <a href={withStory("/cost")}>follow the money →</a>.
-      </p>
+    <p class="section-lead">
+      Choose which road projects to include and adjust the allowance for contingency and inflation.
+      The model starts with Tetra Tech’s construction subtotals and the original <strong>{ssrPct}%</strong> allowance.
+      Check the <a href={withSite("/record/records/opc/")}>source estimates</a> or
+      <a href={withStory("/cost")}>follow the money in the story</a>.
+    </p>
   </Fragment>
 
     {
@@ -67,8 +62,7 @@ const ssrSource = sourceProgramTotal(ssrSubs);
       ) : (
         <article class="prose">
           <p>
-            The OPC summary estimate isn't present in this content bundle. Run <code>watermark export</code>{" "}
-            with the AEDG extractions to populate the records feed.
+            The local record does not yet include a summary estimate for these projects.
           </p>
         </article>
       )

@@ -28,7 +28,7 @@ import {
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { EconomicBaseline } from "@watermark/core/feeds";
 import { fmtUsdM } from "@watermark/core/money";
-import { withBase, withSite } from "@watermark/core/site";
+import { withSite } from "@watermark/core/site";
 
 // Per-site, and now instrument-gated rather than slug-gated (#1642 E4, sharpened by #1665 ME-F).
 // The whole ledger prices ONE abatement agreement — its terms, its local effective mills, its
@@ -68,23 +68,20 @@ const countyJobsAsof = eb?.latest.total_employment?.asof ?? null;
 <ReportShell
   title="The economic ledger"
   description="The public extended a 15-year abatement, roadwork, and a sales-tax exemption to a ~$500M build for ~50 jobs. Four withheld numbers move the public give by tens of millions. Turn the knobs, price the opacity, and watch the band collapse as each record is produced."
-  eyebrow="Extension narrative · the cost of opacity"
-  h1="The ledger, as a band you can move"
+  eyebrow="Public finance · Economic ledger"
+  h1="What shapes the public subsidy?"
   annexChapters={["balance"]}
 >
   <Fragment slot="lead">
-      <p class="section-lead">
-        The whole assessment hinges on <strong>four withheld or non-binding inputs</strong>:
-        the building share of the $500M, the real job count, whether the campus takes the
-        sales-tax exemption, and the School District Compensation the county won't disclose.
-        None is invented here; each is turned across its industry-reference band
-        <em>(industry reference, not this campus)</em>. The simulator prices the opacity —
-        and shows, record by record, exactly how much disclosure would narrow it.
-      </p>
+    <p class="section-lead">
+      Four inputs affect the estimate. They are the share of investment in buildings, the job count,
+      use of the sales-tax exemption and compensation for the school district.
+      Adjust the industry benchmarks to see how much each assumption matters. The actual terms remain uncertain.
+    </p>
 
-      <p class="section-lead unc-ssr-lead">
-        Net 15-year public give:
-        <strong>{net ? `${fmtUsdM(net.band.low)} – ${fmtUsdM(net.band.high)}` : "tens of millions"}</strong>
+    {net && <p class="section-lead unc-ssr-lead">
+        Across the preset scenarios, the estimated 15-year net public subsidy ranges from
+        <strong> {fmtUsdM(net.band.low)} to {fmtUsdM(net.band.high)}</strong>
         {jobs !== null && (
           <Fragment> for ~{jobs} jobs{countyJobs !== null && (
             <Fragment> — about <strong>{((jobs / countyJobs) * 100).toFixed(1)}%</strong> of the
@@ -92,8 +89,8 @@ const countyJobsAsof = eb?.latest.total_employment?.asof ?? null;
             {countyJobsAsof && <Fragment> ({countyJobsAsof})</Fragment>}</Fragment>
           )}</Fragment>
         )}.
-        Full essay: <a href={withBase("/docs/the-economic-ledger")}>the economic ledger →</a>
-      </p>
+        The <a href={withSite("/reports/public-balance-sheet")}>balance sheet</a> tests a wider range of assumptions.
+    </p>}
   </Fragment>
 
     {profiles && constants && priors && countyJobs !== null ? (

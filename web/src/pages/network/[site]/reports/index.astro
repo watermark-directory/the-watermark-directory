@@ -1,5 +1,5 @@
 ---
-import { selectableSitePaths } from "@watermark/core/sites";
+import { siteForSlug, selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
 import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
@@ -13,38 +13,24 @@ import type { FacilityItem } from "@watermark/core/feeds";
 import { fmtUsdM } from "@watermark/core/money";
 import { NARRATIVE } from "@watermark/core/narrative";
 import { sectionStatus } from "@watermark/core/readiness";
-import { hasInteractive, reportUrl } from "@watermark/core/reports";
-import { withBase, withStory, withSite } from "@watermark/core/site";
+import { reportGuide } from "~/lib/reportGuide";
+import { withBase, withSite } from "@watermark/core/site";
 
 // The reports are the network-global `docs/` narrative — Lima's, today. A thinner peer locks the
 // section (and is invited to contribute) rather than borrow another site's analysis (#781).
 const { slug } = Astro.props as { slug: string };
 const locked = sectionStatus(slug, "reports") === "locked";
 
-// Published reports: the long-form analytical essays already in the corpus, in a
-// curated reading order. Pulled from the narrative collection by slug so titles and
-// blurbs stay in sync with the source docs.
-const ORDER = [
-  "end-use-and-workloads",
-  "defense-nexus",
-  "toxics-and-the-corridor",
-  "the-load-and-the-grid",
-  "the-economic-ledger",
+const site = siteForSlug(slug)!;
+const [featured, ...reports] = reportGuide;
+const essays = [
   "dossier",
   "hydrology",
   "economics",
   "legal/mandamus-analysis",
   "legal/proponent-analysis",
   "bigger-picture",
-];
-const bySlug = new Map(NARRATIVE.map((d) => [d.slug, d]));
-const published = ORDER.map((s) => bySlug.get(s)).filter((d): d is NonNullable<typeof d> => Boolean(d));
-
-// Reports with an interactive companion page (registry SSOT, lib/reports) link to the active
-// site's companion (which links onward to the full cited text); the plain-essay branch points at
-// the network-global `/docs/<slug>` build (#1304). Both already carry the deploy base.
-const reportHref = (docSlug: string): string =>
-  hasInteractive(docSlug) ? reportUrl(docSlug, slug) : withBase(`/docs/${docSlug}`);
+].flatMap((key) => NARRATIVE.filter((doc) => doc.slug === key));
 
 // The lede (#1891): the section's own capstone already computes the thing a reader wants above
 // the fold — how much of the public's exposure rides on records that were never produced — and
@@ -75,129 +61,84 @@ const sheet =
         netSubsidyOutcomeFromFeed(),
       )
     : null;
-
-// Forthcoming: the extension narratives tracked in epic #233 — deeper dives that the
-// corpus is being assembled to support. Carried here as drafting, not findings. The
-// four originally scoped (end-use, defense, toxics, grid) are now all published above;
-// any further #233 threads land back here as drafting cards before they ship.
-const forthcoming: { title: string; blurb: string }[] = [];
 ---
-
-<Base
-  title="Reports"
-  section="reports"
-  description="Long-form analysis over the corpus — the dossier, the water and economics reads, the legal analyses, and the extension narratives in progress."
->
-  {locked ? (
-    <article class="prose">
-      <h1>Reports</h1>
-      <SectionLocked section="reports" />
-    </article>
-  ) : (
-    <>
-  <article class="prose">
-    <h1>Reports</h1>
-    <p class="section-lead">
-      Long-form analysis built <em>over</em> the corpus — each report stands on cited
-      records, with inference labeled and nothing dressed as a verdict. The
-      <a href={withStory()}>story</a> teaches you to read the record; these
-      go deeper on one thread at a time.
-    </p>
-  </article>
-
-  <HubLede
-    label="What the reports converge on"
-    absent={sheet
-      ? null
-      : "The bands can't be composed for this site yet — the capstone needs a disclosed campus load and a water screen run against this site's own cited low flow, and one or both are still missing. Rather than price another county's exposure, the sheet stays empty until they land. The reports below still read."}
-    cite="Composed from the same models the narratives use — the economics-scenarios ledger, the facility feed's disclosed load, and this site's hydrology screen. No new data; every band is the report's own."
-    href={withSite("/reports/public-balance-sheet")}
-    cta="Open the balance sheet"
-  >
-    <p class="hublede-say">
-      Every report below ends <code>[open]</code> for the same reason — a figure the record
-      withholds. Set side by side,
-      {sheet?.econExposure ? (
-        <Fragment>
-          {" "}the public's monetized 15-year exposure runs{" "}
-          <span class="num">
-            {fmtUsdM(sheet.econExposure.low)} – {fmtUsdM(sheet.econExposure.high)}
-          </span>, and it rides on
-        </Fragment>
-      ) : (
-        <Fragment> the {sheet?.rows.length} bands rest on</Fragment>
-      )}
-      <strong> <span class="num">{sheet?.resolvingRecords.length}</span> records the county has
-      not produced</strong>. Producing them collapses the bands.
-    </p>
-  </HubLede>
-
-  <h2 class="walk-explore-h">The capstone</h2>
-  <div class="doors">
-    <a class="door door--capstone" href={withSite("/reports/public-balance-sheet")}>
-      <span class="door-label">
-        The public balance sheet <span class="door-badge">interactive</span>
-      </span>
-      <span class="door-blurb">
-        Every narrative's band on one register-encoded sheet — the economic give, the load,
-        the river — and the cost of opacity in aggregate: the public's exposure rides on
-        records the county won't produce, and disclosing them collapses the band.
-      </span>
-    </a>
-  </div>
-
-  <h2 class="walk-explore-h">Published</h2>
-  <div class="doors">
-    {
-      published.map((d) => (
-        <a class="door" href={reportHref(d.slug)}>
-          <span class="door-label">
-            {d.title}
-            {hasInteractive(d.slug) && <span class="door-badge">interactive</span>}
-          </span>
-          <span class="door-blurb">{d.blurb}</span>
-        </a>
-      ))
-    }
-  </div>
-
-  <h2 class="walk-explore-h">Interactive tools</h2>
-  <div class="doors">
-    <a class="door" href={withSite("/reports/opc-scenario")}>
-      <span class="door-label">
-        OPC scenario explorer <span class="door-badge">interactive</span>
-      </span>
-      <span class="door-blurb">
-        The six Tetra Tech roadwork estimates, made manipulable — move the contingency rate and
-        pick intersections to re-derive the modeled program cost from the high-confidence
-        construction subtotals, over the committed record.
-      </span>
-    </a>
-  </div>
-
-  {
-    forthcoming.length > 0 && (
+<Base title="Reports" section="reports" description={`Reports and supporting records for ${site.place}.`}>
+  <div class="report-index">
+    <header>
+      <div>
+        <div class="kicker">Local analysis · {site.place}</div>
+        <h1>Reports</h1>
+        {!locked && <p>Explore the assumptions behind the impact study. Each report connects a local question to the evidence and shows where the record falls short.</p>}
+      </div>
+      <aside>
+        {!locked && <a href="#interactive">Interactive reports <span>{reportGuide.length} ↓</span></a>}
+        {!locked && <a href="#essays">Further reading <span>{essays.length} ↓</span></a>}
+        {locked && <a href={withSite()}>Site overview <span>→</span></a>}
+        <a href={withSite("/record/")}>Browse the record <span>→</span></a>
+      </aside>
+    </header>
+    {locked ? (
+      <SectionLocked section="reports" label="The report collection" holds="the local evidence needed to publish these analyses" />
+    ) : (
       <>
-        <h2 class="walk-explore-h">In progress — extension narratives</h2>
-        <article class="prose">
-          <p>
-            Deeper dives the corpus is being assembled to support.
-            Listed here as <strong>drafting</strong> — open threads, not findings.
-          </p>
-        </article>
-        <div class="doors">
-          {forthcoming.map((r) => (
-            <div class="door door--draft">
-              <span class="door-label">
-                {r.title} <span class="mf-tag mf-tag--open">[drafting]</span>
-              </span>
-              <span class="door-blurb">{r.blurb}</span>
-            </div>
+        <section id="interactive" aria-label="Interactive reports">
+          <h2>Interactive reports</h2>
+          <HubLede
+            label={featured.label}
+            absent={sheet ? null : "Estimating public exposure requires a documented electrical load and a local low-flow model. The record is still incomplete."}
+            cite="Sources · Local economic scenarios, facility load estimates and hydrology models."
+            href={withSite(`/reports/${featured.slug}`)}
+            cta="Open balance sheet"
+          >
+            <p class="hublede-say">
+              {sheet?.econExposure && <Fragment>Across the full range of model inputs, the estimated 15-year net public subsidy runs from
+                <strong> {fmtUsdM(sheet.econExposure.low)} to {fmtUsdM(sheet.econExposure.high)}</strong>. </Fragment>}
+              The balance sheet identifies <strong>{sheet?.resolvingRecords.length} undisclosed records</strong> that could narrow the estimates across these reports.
+            </p>
+          </HubLede>
+          <div class="hub-grid">
+            {reports.map(report => (
+              <a href={withSite(`/reports/${report.slug}`)}>
+                <strong>{report.label}<span aria-hidden="true">→</span></strong>
+                {report.summary}
+              </a>
+            ))}
+          </div>
+        </section>
+        <section id="essays">
+          <h2>Further reading</h2>
+          {essays.map(doc => (
+            <a class="essay" href={withBase(`/docs/${doc.slug}`)}>
+              <strong>{doc.title}<span aria-hidden="true">→</span></strong>
+              {doc.blurb}
+            </a>
           ))}
-        </div>
+        </section>
       </>
-    )
-  }
-    </>
-  )}
+    )}
+  </div>
 </Base>
+<style>
+  .report-index { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); }
+  header { display:flex; align-items:center; flex-wrap:wrap; gap:1.4rem; padding:1.8rem 0; }
+  header > div { flex:1 1 32rem; }
+  .kicker,.report-index :global(.hublede-label) { font:650 .76rem/1.5 var(--bosc-mono); color:var(--bosc-forest); text-transform:uppercase; letter-spacing:.07em; }
+  h1,h2 { font:400 clamp(2.75rem,5.5vw,4.5rem)/1.05 Georgia,serif; letter-spacing:-.05em; margin:.4rem 0 .75rem; }
+  header p { margin:0; font-size:1.07rem; line-height:1.55; max-width:58ch; }
+  aside { flex:1 1 15rem; padding:0 1rem; background:var(--bosc-forest); }
+  aside a,strong { display:flex; justify-content:space-between; gap:1rem; font-weight:650; }
+  aside a { color:white; padding:.85rem 0; font-size:.96rem; border-bottom:1px solid #ffffff55; }
+  aside a:last-child { border:0; }
+  a { text-decoration:none; }
+  aside a:hover, section a:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+  section { scroll-margin-top:5rem; }
+  .report-index :global(.hublede) { background:none; border:solid var(--bosc-rule); border-width:1px 0; padding:1.2rem 0; margin:0; }
+  .report-index :global(.hublede-say) { font:400 1.4rem/1.4 Georgia,serif; max-width:66ch; }
+  .hublede-say strong { display:inline; color:var(--bosc-forest); }
+  h2 { font-size:2rem; letter-spacing:-.035em; margin:1.7rem 0 1.1rem; }
+  #interactive h2 { margin-top:0; }
+  .hub-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:0 2rem; margin:0; }
+  section a { display:block; padding:1rem 0; color:var(--bosc-muted); font-size:.96rem; line-height:1.5; border-top:1px solid var(--bosc-rule); }
+  section a strong { color:var(--bosc-forest); font-size:1.13rem; margin-bottom:.25rem; }
+  @media(max-width:640px) { aside a { padding:.6rem 0; } header { padding:1.25rem 0; } }
+</style>

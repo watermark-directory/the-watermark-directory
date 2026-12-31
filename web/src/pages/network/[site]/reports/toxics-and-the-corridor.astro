@@ -20,7 +20,6 @@ import LowFlowTerm from "~/components/LowFlowTerm.astro";
 import BulletChart from "~/components/charts/BulletChart.astro";
 import ReportShell from "~/layouts/ReportShell.astro";
 import { buildDilution } from "@watermark/core/dilution";
-import { withBase } from "@watermark/core/site";
 
 const d = buildDilution();
 const dc = d.discharge;
@@ -35,22 +34,16 @@ const effluentMultiple = dc.naturalCfs > 0 ? Math.round(effluentCfs / dc.natural
 <ReportShell
   title="Toxics and the corridor"
   description={`At design low flow the Ottawa leaving Lima is ${dc.effluentPct}% treated effluent — and at the driest week the river is effluent. Drag the season, watch the dilution collapse, and read the RSEI dischargers for exactly what they are: a modeled screen, not the river.`}
-  eyebrow="Extension narrative · the corridor it joins"
-  h1="The river is already effluent — drag the season"
+  eyebrow="Water · Discharge and dilution"
+  h1="How river flow changes dilution"
 >
   <Fragment slot="lead">
-      <p class="section-lead">
-        Ohio writes discharge permits at a stream's <LowFlowTerm />. At that flow the Ottawa leaving Lima is
-        <strong>{dc.effluentPct}% treated effluent</strong> — {effluentCfs} cfs of {dc.campusFm2Cfs > 0
-          ? "WWTP + campus discharge"
-          : "WWTP discharge (no campus discharge counted: none is on record)"} against {dc.naturalCfs} cfs of natural low flow. Drag the river
-        lower and the dilution collapses to nothing at the driest single day in ten years
-        (<strong>1Q10 = 0</strong>). The campus joins this reach twice; three large RSEI dischargers already sit
-        on it. The screen below is <em>modeled</em>, not measured — it shows who and how
-        much, never that the river's capacity is exceeded. That record is
-        <code>[open]</code>. Full essay:
-        <a href={withBase("/docs/toxics-and-the-corridor")}>toxics and the corridor →</a>
-      </p>
+    <p class="section-lead">
+      At <LowFlowTerm />, the model estimates that <strong>{dc.effluentPct}%</strong> of downstream flow is treated effluent.
+      It compares {effluentCfs} cfs of {dc.campusFm2Cfs > 0 ? "wastewater plant and campus discharge" : "wastewater plant discharge"} with {dc.naturalCfs} cfs of natural flow.
+      {dc.campusFm2Cfs === 0 && "No campus discharge is included. "}
+      Change the flow to explore dilution. The EPA screening model cannot establish whether the river exceeds its capacity.
+    </p>
   </Fragment>
 
     <BulletChart

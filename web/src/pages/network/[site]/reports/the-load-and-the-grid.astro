@@ -37,7 +37,7 @@ import { buildDilution } from "@watermark/core/dilution";
 import { round } from "@watermark/core/format";
 import type { TeardownRedaction } from "@watermark/core/teardown";
 import type { Prior } from "@watermark/core/uncertainty";
-import { withBase, withSite } from "@watermark/core/site";
+import { withSite } from "@watermark/core/site";
 
 // Reconcile the two MW figures (#1632): source the IT-load prior from the facility feed — the
 // same `it_load_mw` /basin sums — instead of a hardcoded band. Falls back to the Lima GRID_PRIORS
@@ -101,11 +101,11 @@ const draftPending = backup?.ratingBasis === "draft_pending";
 // rather than restated as Lima's. A site with no disclosed fleet leads with the absence.
 const backupText = backup ? fmtBackupMw(backup) : null;
 const h1 = redaction
-  ? "The number everyone cites is the backup — and it's redacted"
+  ? "Estimating demand with a redacted generator rating"
   : draftPending
-    ? "The draft permit states the backup, not the load"
+    ? "From draft generator ratings to estimated demand"
     : backup
-      ? "The number everyone cites is the backup, not the load"
+      ? "From backup capacity to operating demand"
       : "The load this site will carry is not on the record";
 const description =
   draftPending && backupText
@@ -118,39 +118,22 @@ const description =
 <ReportShell
   title="The load and the grid"
   description={description}
-  eyebrow="Extension narrative · the grid it will carry"
+  eyebrow="Power · Electricity demand"
   h1={h1}
   annexChapters={["power"]}
 >
   <Fragment slot="lead">
-      <p class="section-lead">
-        {backup && draftPending ? (
-          <Fragment>
-            A <em>draft</em> air permit lists {backup.nEngines} emergency gensets at a stated
-            per-engine rating: <strong>{backupText}</strong> of <em>backup generation</em> by
-            count × rating, <strong>not the operating load</strong> — and{" "}
-            <strong>no final permit has issued</strong>, so the fleet itself can still change.
-            The working draw can only be inferred:
-          </Fragment>
-        ) : backup ? (
-          <Fragment>
-            Every summary repeats <strong>{backupText}</strong>. It is <em>backup generation</em> —
-            {" "}{backup.nEngines} emergency gensets — <strong>not the operating load</strong>, and
-            the per-engine rating that multiplies to it is{" "}
-            <strong>{redaction ? "redacted in the issued permit" : "not stated on the record either"}</strong>.
-            So the working draw can only be inferred:
-          </Fragment>
-        ) : (
-          <Fragment>
-            No backup-generation record is on this site's file, so even the usual starting point —
-            a permitted genset bank — is <code>[open]</code>. The working draw can only be inferred:
-          </Fragment>
-        )}
-        <strong>{Math.round(draw.low)}–{Math.round(draw.high)} MW</strong> (central
-        ~{Math.round(draw.central)}), and that inference chain <em>is</em> the uncertainty.
-        Drag it open below. Full essay:
-        <a href={withBase("/docs/the-load-and-the-grid")}>the load and the grid →</a>
-      </p>
+    <p class="section-lead">
+      {backup ? (
+        <Fragment>
+          The {draftPending ? "draft " : ""}air permit lists {backup.nEngines} emergency generators.
+          Their estimated combined backup capacity is <strong>{backupText}</strong>.
+          {draftPending ? " The draft ratings could change." : redaction ? " The issued permit redacts the rating per generator." : " The rating per generator is missing from the record."}
+        </Fragment>
+      ) : "The record has no backup generation figures for this site."}
+      Operating demand is a separate estimate of <strong>{Math.round(draw.low)}–{Math.round(draw.high)} MW</strong>,
+      with a central estimate of {Math.round(draw.central)} MW. Explore how the assumptions affect that range.
+    </p>
   </Fragment>
 
     {redaction && <RedactionReveal redaction={redaction} />}

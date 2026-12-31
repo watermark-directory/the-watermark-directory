@@ -1,20 +1,9 @@
 ---
-/**
- * The shared shell for an interactive report page (#584). The seven `reports/*`
- * companion pages all opened with the identical chrome — the `Base` wrapper, the
- * `walk-chapter-page` frame, a "← Reports" back-link, an eyebrow, and the h1 — before
- * their page-specific lead and body. That skeleton lives here now; each page supplies
- * its `eyebrow` / `h1` / description as props, its lead via the `lead` slot, and the
- * body (island, fallback table, callouts) as the default slot.
- *
- * The standard "read the full report" closing block is also factored here: a page that
- * sets `fullReportHref` gets the shared "This is the short, interactive version…" frame
- * and the "Read the full report →" button, supplying only its report-specific list of
- * claims via the `full-report` slot.
- */
+import { reportGuide } from "~/lib/reportGuide";
+import { hasInteractive } from "@watermark/core/reports";
 import Base from "./Base.astro";
 import StudyAnnexBanner from "../components/study/StudyAnnexBanner.astro";
-import { withBase } from "@watermark/core/site";
+import { withBase, withSite } from "@watermark/core/site";
 
 interface Props {
   title: string;
@@ -30,33 +19,81 @@ interface Props {
 }
 const { title, description, eyebrow, h1, fullReportHref, annexChapters } = Astro.props;
 
-// This shell used to hold the section gate itself: on a thinner peer all seven companions rendered
-// the lock, with their Lima-authored title / eyebrow / h1 / description swapped for generic
-// "Reports" copy so the analysis didn't leak through the chrome and the <head> meta. The gate moved
-// UP to the route (#1894, `openSectionPaths("reports")`) — a locked peer no longer builds these
-// pages at all, so a shell branch for the locked case is unreachable by construction. The lock
-// itself is unchanged and still shown, once, on the `/reports/` index that the site bar links.
+const key = Astro.url.pathname.split("/").filter(Boolean).at(-1)!;
+const current = reportGuide.findIndex((report) => report.slug === key);
+const next = reportGuide[current + 1];
+const essay = fullReportHref ?? (hasInteractive(key) ? `/docs/${key}` : null);
 ---
-
 <Base title={title} section="reports" description={description}>
-  <div class="walk-chapter-page">
-    <article class="prose">
-      <div class="walk-chapter-eyebrow">{eyebrow}</div>
-      <h1 class="walk-chapter-h1">{h1}</h1>
-      {annexChapters && annexChapters.length > 0 && <StudyAnnexBanner chapters={annexChapters} />}
+  <div class="report">
+    <nav aria-label="Local reports">
+      <a href={withSite("/reports/")}>← Reports</a>
+      <details>
+        <summary>Browse reports</summary>
+        <div>
+          {reportGuide.map(report => (
+            <a href={withSite(`/reports/${report.slug}`)} aria-current={report.slug === key ? "page" : undefined}>{report.label}</a>
+          ))}
+        </div>
+      </details>
+    </nav>
+    <header>
+      <div class="kicker">{eyebrow}</div>
+      <h1>{h1}</h1>
       <slot name="lead" />
-    </article>
-    <slot />
+      <div class="actions">
+        <a href="#analysis">Explore the data ↓</a>
+        {essay && <a href={withBase(essay)}>Read full report →</a>}
+      </div>
+      {annexChapters?.length && <StudyAnnexBanner chapters={annexChapters} />}
+    </header>
+    <div id="analysis" tabindex="-1">
+      <slot />
+    </div>
     {fullReportHref && (
-      <article class="prose">
-        <p>
-          This is the short, interactive version. The full report walks every claim to its
-          source — <slot name="full-report" />.
-        </p>
-        <p>
-          <a class="btn btn--icon" href={withBase(fullReportHref)}>Read the full report →</a>
-        </p>
-      </article>
+      <section class="sources">
+        <h2>Inside the full report</h2>
+        <p>The full report traces <slot name="full-report" />.</p>
+        <a href={withBase(fullReportHref)}>Read full report →</a>
+      </section>
     )}
+    <footer>
+      <a href={withSite("/reports/")}>All reports</a>
+      {next && <a href={withSite(`/reports/${next.slug}`)}>Next · {next.label} →</a>}
+    </footer>
   </div>
 </Base>
+<style>
+  .report { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); }
+  nav { display:flow-root; margin:.9rem 0 1.6rem; }
+  a,summary { color:var(--bosc-forest); font-size:.96rem; font-weight:650; text-underline-offset:.2em; }
+  nav > a { float:left; margin-right:1rem; }
+  summary { cursor:pointer; width:fit-content; margin-left:auto; }
+  details div { display:grid; margin-top:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1px; background:var(--bosc-rule); border:1px solid var(--bosc-rule); }
+  details a { background:var(--bosc-bg); padding:.7rem .8rem; text-decoration:none; }
+  details a:hover { text-decoration:underline; }
+  details a[aria-current] { color:white; background:var(--bosc-forest); }
+  .kicker { font:650 .76rem/1.5 var(--bosc-mono); letter-spacing:.07em; text-transform:uppercase; color:var(--bosc-forest); }
+  h1 { font:400 clamp(2.35rem,5vw,4rem)/1.06 Georgia,serif; letter-spacing:-.045em; margin:.5rem 0 1rem; max-width:29ch; text-wrap:balance; }
+  header :global(.section-lead),.sources p { font-size:1.06rem; line-height:1.58; margin:.7rem 0; max-width:70ch; color:var(--bosc-ink); }
+  .actions,footer { display:flex; flex-wrap:wrap; align-items:center; gap:.85rem 1.4rem; margin:1.1rem 0; }
+  .actions a:first-child { padding:.7rem 1rem; background:var(--bosc-forest); color:white; text-decoration:none; }
+  .actions a:first-child:hover { text-decoration:underline; }
+  .report header :global(.annexbar) { border-width:1px 0; background:none; padding:.75rem 0; }
+  #analysis { scroll-margin-top:5rem; margin-top:1.4rem; }
+  .report :global(.walk-explore-h),.sources h2 { font:400 1.9rem/1.2 Georgia,serif; letter-spacing:-.03em; text-transform:none; margin:1.75rem 0 1rem; }
+  footer { border-top:2px solid var(--bosc-ink); padding-top:1rem; justify-content:space-between; margin-top:2rem; }
+  .report :global(.unc-balance) { background:none; border:0; padding:0; }
+  .report :global(.unc-balance h2) { font:400 1.9rem/1.2 Georgia,serif; letter-spacing:-.03em; margin:1.6rem 0 .7rem; }
+  .report :global(.unc-bs-row) { border:0; border-top:1px solid var(--bosc-rule); border-radius:0; padding:.9rem 0; }
+  .report :global(.unc-bs-name) { font-size:1.1rem; color:var(--bosc-forest); }
+  .report :global(.unc-bs-rowhead) { flex-wrap:wrap; }
+  .report :global(.unc-bs-label),.report :global(.unc-bs-resolve),.report :global(.unc-note) { font-size:.94rem; line-height:1.5; }
+  .report :global(.report-table summary) { cursor:pointer; color:var(--bosc-forest); font-weight:650; }
+  @media(max-width:640px) {
+    .report { overflow-wrap:anywhere; }
+    .actions { gap:.8rem; }
+    .actions a { font-size:.9rem; }
+    #analysis :global(.prose table) { display:block; overflow-x:auto; }
+  }
+</style>
