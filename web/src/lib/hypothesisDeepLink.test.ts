@@ -99,6 +99,7 @@ describe("the Research dropdown emits the canonical param (#1912)", () => {
     const research = networkTabs(hypotheses).find((t) => t.section === "research");
     const hrefs =
       research?.kind === "dropdown" ? research.children.map((c) => ("href" in c ? c.href : "")) : [];
+    expect(hrefs).toContain("/research/investigations/");
     expect(hrefs).toContain("/research/hypotheses?h=water");
     expect(hrefs).toContain("/research/hypotheses?h=defense");
     expect(hrefs.join(" ")).not.toContain("?lens=");

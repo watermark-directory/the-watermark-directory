@@ -1,0 +1,127 @@
+---
+import Base from "~/layouts/Base.astro";
+import AtlasFeature from "~/components/AtlasFeature.astro";
+import AtlasStories from "~/components/AtlasStories.astro";
+import { getHypotheses } from "@watermark/core/bundle";
+import { HYPOTHESIS_ORDER, hypothesisConfig } from "@watermark/core/directory";
+import { withBase } from "@watermark/core/site";
+import { SITES } from "@watermark/core/sites";
+import { mapFacilities } from "~/lib/networkMap";
+import { SYMBOLS } from "~/lib/mapFacilities";
+
+const hypotheses = new Map(getHypotheses().map((item) => [item.id, item]));
+const questions = HYPOTHESIS_ORDER.map((key) => hypothesisConfig(key, hypotheses.get(key)));
+const basin = SITES.filter((site) => site.basinMajor === "maumee");
+const groups = basin.flatMap((site) => mapFacilities(site.slug) ?? []);
+const kinds = [...new Set(groups.map((group) => group.kind))];
+const essays = [
+  {
+    title: "The bigger picture",
+    href: "/docs/bigger-picture",
+    text: "How local decisions fit into the national data center buildout.",
+  },
+  {
+    title: "Research course",
+    href: "/docs/course",
+    text: "The questions guiding the investigation and where the work goes next.",
+  },
+  {
+    title: "How to check our work",
+    href: "/methodology",
+    text: "How we label evidence, trace a figure to its source and identify gaps.",
+  },
+];
+---
+<Base title="Investigations" section="research" rail={false}
+  description="Follow the Maumee, inspect Ohio power station filings and explore open questions about the data center buildout.">
+  <div class="investigations">
+    <header>
+      <div class="eyebrow">Watershed Atlas · Research</div>
+      <h1>Investigations</h1>
+      <p>Follow a river across county lines, check what a land filing establishes, or examine the evidence behind an open question.</p>
+    </header>
+
+    <div class="spread">
+      <AtlasFeature />
+      <section aria-label="Maumee records">
+        <div class="eyebrow">Regional records</div>
+        <h2>Along the Maumee</h2>
+        <p>Choose a facility type to see local records and project status. Counts include proposals.</p>
+        {kinds.map(kind => (
+          <a class="kind" href={withBase(`/network/?view=facilities&basin=maumee&kind=${kind}`)}>
+            <span class="swatch" style={{backgroundColor: SYMBOLS[kind].color}} aria-hidden="true"></span>
+            {SYMBOLS[kind].label}
+            <span>{groups.filter(group=>group.kind===kind).reduce((sum,group)=>sum+group.rows.length,0)} →</span>
+          </a>
+        ))}
+        {groups.length===0 && <p>No facility records are available for this basin yet.</p>}
+        <a class="compare" href={withBase("/lens/?left=defiance&right=toledo")}>Compare Defiance and Toledo →</a>
+      </section>
+    </div>
+    <AtlasStories river />
+
+    <section class="case">
+      <div class="eyebrow">Document finding · Adams County</div>
+      <h2>What changed hands at Stuart and Killen?</h2>
+      <p>Hecate Energy recorded separate purchase options at the two former power stations. The release covers the Killen option. A later filing transferred a mortgage. That filing alone cannot establish a land sale.</p>
+      <div class="links">
+        <a href={withBase("/research/adams-county/")}>Check the recorded instruments →</a>
+        <a href={withBase("/network/?view=facilities&kind=steam_electric_station&stage=ended")}>Explore former power stations →</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">Open questions</div>
+      <h2>Why do data centers come to these places?</h2>
+      <p>Each hypothesis offers a possible explanation. Open a question to see the evidence by community and where an assessment is still missing.</p>
+      {questions.map(q=>(
+        <a class="question" href={withBase(`/research/hypotheses?h=${q.key}`)}>
+          <span class="eyebrow">{q.n} · {q.status}</span>
+          <strong>{q.question}</strong>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </section>
+
+    <section>
+      <div class="eyebrow">Essays and methods</div>
+      <div class="reading">
+        {essays.map(essay=>(
+          <a href={withBase(essay.href)}><strong>{essay.title} →</strong><span>{essay.text}</span></a>
+        ))}
+      </div>
+      <div class="links">
+        <a href={withBase("/research/")}>Research records and tools →</a>
+        <a href={withBase("/about/catalog/")}>Data catalog →</a>
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .investigations { max-width: 72rem; margin: auto; }
+  header, .spread, .investigations > section { padding: 1.8rem 0; border-bottom: 1px solid var(--bosc-ink); }
+  header { padding-top: .5rem; }
+  .eyebrow { font: 600 .75rem var(--bosc-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--bosc-forest); }
+  h1 { margin: .5rem 0; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.1; letter-spacing: -.05em; overflow-wrap: anywhere; }
+  h2 { margin: 1rem 0 .6rem; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1.1 Georgia, serif; letter-spacing: -.04em; }
+  p { max-width: 66ch; margin: .5rem 0 1.2rem; line-height: 1.55; }
+  header p { font-size: 1.12rem; margin-bottom: 0; }
+  .spread, .reading { display: grid; gap: 3rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  a { color: var(--bosc-forest); font-weight: 600; text-underline-offset: .22rem; }
+  .kind, .question, .reading a { display: grid; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--bosc-rule); color: var(--bosc-ink); text-decoration: none; align-items: center; }
+  .kind { grid-template-columns: 1.2rem 1fr auto; }
+  .swatch { height: .3rem; }
+  .kind span { font: 500 1rem var(--bosc-mono); }
+  .compare { display: inline-block; margin-top: 1rem; }
+  .question { grid-template-columns: 15rem 1fr auto; }
+  .reading { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin-top: 1rem; }
+  .reading a { align-content: start; gap: .4rem; }
+  .reading span { font-weight: 400; line-height: 1.5; color: var(--bosc-muted); }
+  .links { display:flex; gap: 1rem 2rem; flex-wrap:wrap; }
+  :is(.question,.kind,.reading a):hover { text-decoration: underline; color:var(--bosc-forest); }
+  @media(max-width: 760px) {
+    .spread, .reading { grid-template-columns: 1fr; gap: 1rem; }
+    .question { grid-template-columns: 1fr auto; gap: .5rem; }
+    .question .eyebrow { grid-column: 1 / -1; }
+  }
+</style>

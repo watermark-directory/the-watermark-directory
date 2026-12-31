@@ -388,6 +388,12 @@ export type NavItem =
  *  Hypotheses come from the live feed so the dropdown labels stay in sync without hardcoding. */
 export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
   const researchChildren: NavChild[] = [
+    {
+      label: "All investigations",
+      href: "/research/investigations/",
+      blurb: "Regional reporting, document findings and open questions",
+    },
+    { divider: true },
     // `?h=` is the canonical deep-link param (#1912). The page still honors the pre-#1912
     // `?lens=` spelling for links already shared, but nothing emits it any more. The blurb is the
     // hypothesis's own question (#1917), falling back to its claim on a pre-1.52 bundle.
@@ -818,7 +824,7 @@ export function footerGroups(): FooterGroup[] {
       heading: "Resources",
       links: [
         { label: "Directory", href: "/" },
-        { label: "Research", href: "/research/hypotheses" },
+        { label: "Investigations", href: "/research/investigations/" },
         { label: docs.label, href: docs.href },
         { label: wiki.label, href: wiki.href },
       ],
