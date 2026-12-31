@@ -7,6 +7,10 @@ The point is the [2024 Census place centroid](https://www2.census.gov/geo/docs/m
 
 The [municipal wastewater permit](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PC00001.pdf)
 identifies Raccoon Creek as the receiving stream. The centroid does not locate the outfall.
-Atlas-14 rainfall depths and other onboarding data remain outstanding.
 
 Regenerate with `uv run watermark --site johnstown nasa-power --write`.
+
+## Design storms
+
+[NOAA Atlas 14 depths](atlas14-corridor-ddf.yaml) use the same point as the
+[USGS boundaries](../../johnstown/README.md). Regenerate with `uv run watermark onboard johnstown`.

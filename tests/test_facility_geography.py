@@ -56,4 +56,6 @@ def test_no_boundary_inheritance_between_facilities() -> None:
     assert campus.basis == "holding" and corridor.basis == "rezoning"
     assert set(campus.identifiers).isdisjoint(corridor.identifiers)
     mill = build_facility_feed(Settings(site="defiance"))
-    assert mill and not mill[0].project_points  # the permit's point is the outfall
+    assert mill and mill[0].map_boundary
+    assert mill[0].map_boundary.identifiers == ("C170036000401",)
+    assert not mill[0].project_points  # the permit's point is the outfall

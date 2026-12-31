@@ -203,7 +203,8 @@ export function facilityState(slug: string): DomainState {
  * drives it.
  */
 export function facilityLoadAvailable(slug: string): boolean {
-  return facilityState(slug) === "live";
+  const kind = loadManifest(slug).facility?.primary_kind;
+  return facilityState(slug) === "live" && kind !== "treatment_works" && kind !== "steam_electric_station";
 }
 
 /**

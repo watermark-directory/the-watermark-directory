@@ -1,0 +1,32 @@
+id: dmr-oh0036196-jeffersonville
+title: 'RATTLESNAKE SD #1 WWTP (OH0036196) discharge monitoring, 2025'
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0036196 --start 2025-01-01 --end 2025-12-31 --out data/extracted/jeffersonville/oh0036196.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0036196
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0036196&start_date=01%2F01%2F2025&end_date=12%2F31%2F2025
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:jeffersonville
+storage:
+- relpath: extracted/jeffersonville/oh0036196.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2026-12-31'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- jeffersonville
+notes: '[verified] data/reference/echo/scioto-wwtp.all-npdes.yaml, OH0036196, HUC12 050600030304. Outfall
+  002 has 8 reported monthly averages for parameter 50050 in 2025. The district reports combined effluent.
+  Ohio EPA permit 4PH00007 identifies OH0036196 (https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PH00007.pdf
+  p. 1). The 2026 inspection edoc-4345789 identifies the district as the receiving plant. The 2025 measurements
+  cannot isolate battery production.'

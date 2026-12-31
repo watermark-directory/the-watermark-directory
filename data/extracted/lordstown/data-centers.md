@@ -205,3 +205,23 @@ All `[verified]`. The chronology is the opinion's (2026-Ohio-4073, ¶¶ 11–17,
 - <https://epoch.ai/data/ai-data-centers/directory/openai-stargate-lordstown> `[reference]`
 - <https://www.tribtoday.com/news/local-news/2026/06/howland-oks-data-center-moratorium/>
   `[reference]`
+
+## Trumbull Energy Center and local land holdings
+
+[verified] [Ohio EPA 3IN00398*BD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3IN00398.pdf#page=1)
+(OH0148474, April 10, 2026), PDF page 1, authorizes Clean Energy Future -
+Trumbull LLC to discharge from Trumbull Energy Center, 7733 Tod Avenue SW,
+to Mud Creek at river mile 7.0. The fact sheet on PDF page 28 describes
+combined-cycle generation with combustion and steam turbines. The projected
+start date leaves commercial operation [open]. The authorization establishes
+neither a data center nor a customer for the power.
+
+[verified] [Village Council minutes, December 15, 2025, pp. 10–11](https://www.lordstown.com/wp-content/uploads/December-15-2025-1.pdf#page=10)
+name Clean Energy Future-Trumbull LLC and parcels 45-141130 and 45-025651
+in the rezoning discussion concerning 14.8146 acres. The
+[Trumbull County tax layer](https://webgis.co.trumbull.oh.us/gisserver/rest/services/Maps/TaxParcels/MapServer/0)
+abbreviates the owner to CLEAN ENERGY FUTURE LLC on both. The map shows
+these parent holdings on Henn Parkway and State Route 45. [open] The precise
+subdivision, the plant footprint and a numbered Tod Avenue parcel match.
+
+Permit SHA-256 `dfc1635ef011c62a9f7acf8990f7683bb4662284583be07c6918b2cfc1602f7b`.

@@ -27,7 +27,7 @@ from watermark.site.facts import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_CV = "2.33.1"
+_CV = "2.34.1"
 
 
 def _pv(value: Any, unit: str, source: str, **extra: Any) -> dict[str, Any]:

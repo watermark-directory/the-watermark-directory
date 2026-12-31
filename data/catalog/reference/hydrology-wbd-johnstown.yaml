@@ -1,0 +1,31 @@
+id: hydrology-wbd-johnstown
+title: Johnstown watershed and subwatershed at the Census point (HU10 and HU12)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: wbd --point=-82.6869,40.1491 --levels 12,10 --write --out data/reference/johnstown/hydrology/wbd
+  connector_ref: watermark.hydrology.connectors.wbd
+  source: USGS National Map Watershed Boundary Dataset, layers 5 and 6
+  external_url: https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:johnstown
+storage:
+- relpath: reference/johnstown/hydrology/wbd/0504000603-raccoon-creek.geojson
+  media_type: application/geo+json
+  lfs: false
+- relpath: reference/johnstown/hydrology/wbd/050400060301-headwaters-raccoon-creek.geojson
+  media_type: application/geo+json
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.hydrology.connectors.wbd.HucBoundary
+tags:
+- wbd
+- watershed-boundary
+- johnstown
+notes: >-
+  Boundaries contain the Johnstown Census point. Facility drainage and discharge
+  locations require separate evidence.

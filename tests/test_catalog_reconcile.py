@@ -200,7 +200,7 @@ def test_slug_scoped_entry_is_observed_per_site(tmp_path: Path) -> None:
 def test_a_site_with_no_copy_gets_no_record(tmp_path: Path) -> None:
     """Absence is recorded by omission — the renderer reads it as ``exists: false``.
 
-    ``parcel-assemblage`` is the worked case: lima, new-albany and piketon hold no such file and
+    ``parcel-assemblage`` is the worked case: lima, new-albany and piketon held no such file and
     published ``exists: true`` over 531,148 bytes belonging to eleven other sites.
     """
     settings = _settings(tmp_path)

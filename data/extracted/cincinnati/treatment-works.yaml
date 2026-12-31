@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PM00001.pdf
+  page: 1
+  sha256: d82c4cb82f65e7528fe2b797d89bdd79577a847b9cc67a2bfa0f81774e90fc63
+permit:
+  facility_name: Mill Creek Wastewater Treatment Plant
+  permittee: Hamilton County Board of County Commissioners
+  facility_address: 1600 Gest Street
+  permit_no: 1PM00001*QD
+  application_no: OH0025461
+  effective_date: January 1, 2027
+  expiration_date: December 31, 2031
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

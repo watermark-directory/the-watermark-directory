@@ -65,6 +65,7 @@ const PROJECT_KINDS: ReadonlySet<string> = new Set(STUDY_PROJECT_KINDS);
 /** How a refused kind is named in a sentence a reader sees. */
 const KIND_LABELS: Partial<Record<FacilityKind, string>> = {
   battery_manufacturer: "a battery manufacturer",
+  treatment_works: "a municipal wastewater treatment plant",
   paper_mill: "a paper mill",
   steam_electric_station: "a steam electric generating station",
 };

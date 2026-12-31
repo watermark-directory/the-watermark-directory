@@ -33,6 +33,7 @@ import { spawn } from "node:child_process";
 import * as os from "node:os";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
+import { bundleSiteSlugs, exportedSiteSlugs } from "@watermark/core/sites";
 import type { Plugin, ViteDevServer, HmrContext } from "vite";
 
 export interface WatermarkCommand {
@@ -50,7 +51,13 @@ export interface WatermarkBundleOptions {
   buildArgs?: (cmd: string[], slug: string) => string[];
 }
 
-const DEFAULT_SITES = ["lima", "urbana", "fort-wayne"];
+// Tracking pages use the study and record counts, but publish no search shard.
+export function exportArgs(_cmd: string[], slug: string): string[] {
+  const args = ["--site", slug, "export", "--no-mirror"];
+  if (!exportedSiteSlugs().includes(slug)) args.push("--no-embeddings");
+  return args;
+}
+
 const DEFAULT_CMD = ["uv", "run", "watermark"];
 
 const DATA_WATCH_DIRS = [
@@ -134,15 +141,14 @@ export async function mapLimit<T, R>(
 }
 
 export function watermarkBundle(opts: WatermarkBundleOptions = {}): Plugin {
-  const sites = opts.sites ?? DEFAULT_SITES;
+  const sites = opts.sites ?? bundleSiteSlugs();
   const cmd = opts.cmd ?? DEFAULT_CMD;
   const cwd = opts.cwd ?? repoRoot(_pluginDir);
   // `--no-mirror`: every export would otherwise regenerate the checkout's ONE shared `.yidam/`
   // mirror, so a sweep left it holding whichever site finished last — and concurrent sites race
   // on it. The bundle the build reads does not depend on it; `watermark export` /
   // `watermark corpus-mirror` for the site you are working on is what refreshes the mirror.
-  const buildArgs =
-    opts.buildArgs ?? ((_c: string[], slug: string) => ["--site", slug, "export", "--no-mirror"]);
+  const buildArgs = opts.buildArgs ?? exportArgs;
 
   let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 

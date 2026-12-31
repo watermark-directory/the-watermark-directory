@@ -1,7 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { exportJobs, mapLimit } from "../plugins/watermark-bundle";
+import { bundleSiteSlugs, exportedSiteSlugs } from "@watermark/core/sites";
+import { exportArgs, exportJobs, mapLimit } from "../plugins/watermark-bundle";
 
 describe("watermark-bundle export sweep", () => {
+  it("exports tracking previews without publishing full routes or building vectors", () => {
+    const bundles = bundleSiteSlugs();
+    for (const slug of ["jeffersonville", "defiance", "newark", "zanesville", "bucyrus", "logan"]) {
+      expect(bundles).toContain(slug);
+      expect(exportedSiteSlugs()).not.toContain(slug);
+      expect(exportArgs([], slug)).toContain("--no-embeddings");
+    }
+    for (const slug of exportedSiteSlugs()) {
+      expect(bundles).toContain(slug);
+      expect(exportArgs([], slug)).not.toContain("--no-embeddings");
+    }
+  });
+
   it("caps the default concurrency below the core count", () => {
     expect(exportJobs({}, 12)).toBe(6);
     expect(exportJobs({}, 2)).toBe(2);

@@ -120,7 +120,12 @@ export function fitLocation(
 }
 
 export function facilityGeography(slug: string, row: FacilityItem, width: number) {
-  const feed = row.map_boundary?.basis === "federal" ? "geo/enclave" : "geo/campus";
+  const feed =
+    row.map_boundary?.basis === "federal"
+      ? "geo/enclave"
+      : row.kind === "treatment_works" && hasFeed("geo/treatment", slug)
+        ? "geo/treatment"
+        : "geo/campus";
   const geo = row.map_boundary && hasFeed(feed, slug) ? loadFeed<FeatureCollection>(feed, slug) : null;
   return fitLocation(row, geo, width);
 }

@@ -1,0 +1,28 @@
+id: subdivisions-logan
+title: Logan and Hocking County public meeting registry
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Empty registry created by `watermark onboard logan` for #1295.
+    Enumeration requires a roster of local public bodies.
+license: Public records (local government open data)
+access_tier: public
+site_scope: site:logan
+storage:
+- relpath: reference/subdivisions/logan/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- hocking-county
+- logan
+notes: >-
+  No bodies or meetings have been collected. Verify the roster before running
+  `watermark --site logan subdivisions discover` and reviewing publication links.

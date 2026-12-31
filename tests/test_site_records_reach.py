@@ -15,8 +15,10 @@ import functools
 import json
 import re
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 from typing import Any, get_args
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 import yaml
@@ -277,6 +279,34 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     for item in items:
         if item.source_doc_rel is not None:
             continue
+        if item.rel.endswith("/treatment-works.yaml"):
+            source = _committed()[item.rel]["source"]
+            assert item.group == "permits-npdes"
+            assert item.citation.source_kind == "document"
+            assert item.citation.page == source["page"]
+            assert item.fields["source_url"] == f"{source['url']}#page={source['page']}"
+            assert item.fields["source_sha256"] == source["sha256"]
+            continue
+        if item.rel.endswith(".dmr.yaml"):
+            # These are ECHO responses. Follow the permit and the exact reporting period
+            # directly instead of requiring a fictitious PDF or increasing the ceiling.
+            assert item.group == "permits-npdes"
+            assert item.citation.source_kind == "connector"
+            assert item.citation.page is None
+            url = urlsplit(item.fields["source_url"])
+            assert url.scheme == "https" and url.netloc == "echodata.epa.gov"
+            assert url.path == "/echo/eff_rest_services.get_effluent_chart"
+            start, end = item.fields["window"].split("..")
+            assert parse_qs(url.query) == {
+                "output": ["JSON"],
+                "p_id": [item.fields["npdes_id"]],
+                "start_date": [date.fromisoformat(start).strftime("%m/%d/%Y")],
+                "end_date": [date.fromisoformat(end).strftime("%m/%d/%Y")],
+            }
+            raw = _committed()[item.rel]
+            for key in ("discharge_summary", "flow_monthly", "exceedances"):
+                assert item.fields[key] == raw[key]
+            continue
         meta = item.fields.get("meta")
         if not isinstance(meta, dict) or meta.get("kind") != "npdes-renewal-fact-sheet":
             unjoined.append(item.rel)
@@ -290,7 +320,7 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
             assert re.fullmatch(r"[0-9a-f]{64}", citation["sha256"])
             assert citation[page] > 0
     assert len(stems) <= 1, stems
-    # The ceiling is the connector-only and DMR records that have no single source document, plus
+    # The ceiling is the remaining connector-only records that have no single source document, plus
     # `grid/van-wert/van-wert-haviland-138kv.project.yaml`, whose 612-page OPSB Letter of
     # Notification is deliberately uncommitted — a page cite is never invented — and
     # `grid/piketon/opsb-26-0746-el-bgn.docket.yaml`, a DIS docket INDEX (103 filings when first read) whose bytes
@@ -299,10 +329,9 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
     # reason: its 134-page Letter of Notification is vaulted, not catalogued as a single downloadable source.
     # `portsmouth/land-assembly.yaml` (#2256) is a compiled register over the Recorder's index and the
     # CAMA roll, like Bowling Green's and Urbana's: it cites many instruments and joins to none.
-    # `west-union/wwtp-oh0028088.dmr.yaml` (#1984) is an ECHO DMR pull, the same shape as its peers.
     # `grid/piketon/opsb-26-0426-el-btx.docket.yaml` (#1282) is the same shape as its 26-0746
     # sibling: a DIS docket index, of the Baku-Gavin case and two station cases, with no filing held.
-    assert len(unjoined) <= 19, unjoined
+    assert len(unjoined) <= 13, unjoined
     assert "grid/van-wert/van-wert-haviland-138kv.project.yaml" in unjoined
     assert "grid/piketon/opsb-26-0746-el-bgn.docket.yaml" in unjoined
     assert "grid/piketon/opsb-26-0426-el-btx.docket.yaml" in unjoined

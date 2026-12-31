@@ -457,6 +457,14 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
     expect(studyPreview("wpafb")?.otherFacility ?? null).toBeNull();
   });
 
+  it("shows Jeffersonville's battery facility and both wastewater permits on the tracking page", () => {
+    const facility = studyPreview("jeffersonville")?.otherFacility;
+    expect(facility?.name).toBe("L-H Battery Company");
+    expect(facility?.label).toBe("a battery manufacturer");
+    expect(facility?.wastewater).toContain("indirect discharge permit 4DP00034*AP");
+    expect(facility?.wastewater).toContain("treatment plant holds discharge permit 4PH00007");
+  });
+
   it("agrees with the shipped feed chapter by chapter, for every non-selectable bundle", () => {
     for (const slug of ["defiance", "toledo", "west-union", "fremont", "youngstown"]) {
       const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
@@ -477,8 +485,10 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
     }
   });
 
-  it("is null for a registered site with no bundle — nothing shipped, nothing shown", () => {
-    expect(studyPreview("newark")).toBeNull();
+  it("offers tracking studies only when a study feed has shipped", () => {
+    for (const slug of ["newark", "zanesville", "bucyrus", "logan"]) {
+      expect(studyPreview(slug)?.toc.length, slug).toBeGreaterThan(0);
+    }
     expect(studyPreview("no-such-site")).toBeNull();
   });
 });

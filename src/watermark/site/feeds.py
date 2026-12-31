@@ -987,8 +987,9 @@ from watermark.sites._model import FacilityBoundary, PermitEquipment, ProjectPoi
 # 2.31.1: optional source points, ambient screens and hall scenarios with discrete residential runs on air-dispersion-field.
 # 2.32.0: catalog[].last_checked records successful per-site connector runs (#2420).
 # 2.33.0: battery manufacturers, industrial wastewater identity and primary facility kind.
-# 2.33.1: optional cited project points and boundary selectors on each facility.
-CONTRACT_VERSION = "2.33.1"
+# 2.34.0: treatment_works in facility.kind and the primary kind in the manifest.
+# 2.34.1: optional cited project points and boundary selectors on each facility.
+CONTRACT_VERSION = "2.34.1"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

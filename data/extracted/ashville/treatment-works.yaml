@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PC00103.pdf
+  page: 1
+  sha256: 9e316c7f698b1e88b7dd7d56803101482f197041589d84564a78b3ff8a39bf14
+permit:
+  facility_name: Ashville Water Resource Recovery Facility
+  permittee: Village of Ashville
+  facility_address: 3219 State Route 752
+  permit_no: 4PC00103*BD
+  application_no: OH0142581
+  effective_date: July 1, 2021
+  expiration_date: June 30, 2026
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

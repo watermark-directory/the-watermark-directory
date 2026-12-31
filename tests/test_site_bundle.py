@@ -25,7 +25,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.33.1"
+_CV = "2.34.1"
 
 
 @pytest.fixture(scope="session")
@@ -291,15 +291,14 @@ def test_grid_backdrop_feed_carries_the_cited_service_chain(bundle: Path) -> Non
     assert share["state_retail_gwh"]["value"] > 0
 
 
-def test_grid_backdrop_is_present_for_a_facility_less_peer(
+def test_grid_backdrop_is_present_without_campus_load(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """The grid backdrop describes the *place*, not the campus — so a facility-less peer carries
-    it with `load_share` null (#1642). This is why it can sit on the backdrop floor at all: a
-    thin site gets the real electric-service chain rather than a lock."""
-    out = site_bundle("toledo")  # no disclosed facility
+    """Municipal works have a local grid backdrop and no campus load share."""
+    out = site_bundle("piketon")
+    assert _manifest(out)["facility"]["primary_kind"] == "treatment_works"
     by_name = _feeds_by_name(out)
-    assert "grid" in by_name, "a facility-less peer still carries its grid backdrop"
+    assert "grid" in by_name, "the municipal site still carries its grid backdrop"
     grid = _rows(out, by_name["grid"])[0]
     assert grid["serving_utility"]["utility"]["value"], "the peer's serving utility is identified"
     assert grid["load_share"] is None, "no disclosed campus ⇒ no fabricated load share"
@@ -576,53 +575,29 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
     assert implied == manifest["readiness"]
 
 
-# --- Backdrop-tier network sites (#1220 / #1224) --------------------------------------------
-# The epic's promotion-candidate proof: the backdrop-staged sites bundle at `backdrop` tier off
-# their committed floor data alone (no fabricated corpus), and the true stubs stay `stub`. We
-# assert the derived readiness end-to-end through the real export rather than committing ~370
-# unrendered fixture files for these non-selectable sites (their bundles regenerate on promotion).
-#
-# Above-floor domains a backdrop-staged site is EXPECTED to have risen on, keyed by slug —
-# anything not listed must read `absent`. Readiness is a standing property, so a site sitting at
-# Backdrop tier is not a promise that its corpus stays empty; it is a promise that nothing above
-# the floor was *scaffolded*. Naming the exceptions keeps the guard sharp either way: a domain
-# that lights up without an entry here still fails, and an entry whose evidence is later removed
-# fails too. Each one owes a cited instrument.
-_BACKDROP_ABOVE_FLOOR: dict[str, dict[str, str]] = {
-    # (west-union left this table at #2047 — the ACRWD ingest lifted its `record` domain to
-    # `live` and the site to Case tier. See test_west_union_exports_at_case_tier below.)
-    #
-    # (toledo left this table at #1266 — the City of Oregon's executed Capacity PSA and the
-    # Vantage / City term sheets joined the Bay View NPDES permit and lifted `record` to `live`.
-    # See test_toledo_exports_at_case_tier below.)
-}
-
-
-@pytest.mark.parametrize("slug", ["canton"])
-def test_backdrop_staged_site_exports_at_backdrop_tier(
+# These sites reached Case through permit monitoring records. A discharge does not
+# establish a campus, and the same permit must never count twice at one site.
+@pytest.mark.parametrize("slug", ["newark", "lordstown", "shalersville"])
+def test_discharge_records_survive_facility_and_parcel_joins(
     slug: str, site_bundle: Callable[[str], Path]
 ) -> None:
-    manifest = _manifest(site_bundle(slug))
+    bundle_dir = site_bundle(slug)
+    manifest = _manifest(bundle_dir)
     assert manifest["contract_version"] == _CV
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "backdrop", f"{slug} should be a Backdrop site, got {readiness}"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
-    # The floor is live; nothing above it is scaffolded (the epic's additive rule). A domain that
-    # rose on a real, cited source is not scaffolding — it is declared above, with its instrument.
-    assert domains["backdrop"] == "live"
-    risen = _BACKDROP_ABOVE_FLOOR.get(slug, {})
-    for above_floor in ("facility", "places", "record"):
-        expected = risen.get(above_floor, "absent")
-        assert domains[above_floor] == expected, (
-            f"{slug} {above_floor}: expected {expected!r}, got {domains[above_floor]!r} — "
-            "a domain must not scaffold, and one that rose on evidence belongs in "
-            "_BACKDROP_ABOVE_FLOOR with its instrument named"
-        )
-    # Seeding is not lifting: no above-floor domain may read `live` at Backdrop tier.
-    assert "live" not in set(risen.values())
+    assert domains["backdrop"] == domains["record"] == "live"
+    assert domains["facility"] == domains["places"] == "live"
+    records = _rows(bundle_dir, _feeds_by_name(bundle_dir)["records"])
+    reports = [r for r in records if r["rel"].endswith(".dmr.yaml")]
+    assert len({r["fields"]["npdes_id"] for r in reports}) == len(reports) == 2
+    for r in reports:
+        assert r["rel"].startswith(f"{slug}/")
+        assert r["fields"]["discharge_summary"]["n_flow_months"] > 0
 
 
-def test_toledo_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None:
+def test_toledo_exports_at_reference_on_bay_view(site_bundle: Callable[[str], Path]) -> None:
     """Toledo left Backdrop at #1266 on instruments from the CITY OF OREGON, not the Toledo point.
 
     Oregon is a separate municipality in Lucas County, east of the Maumee mouth. Its executed
@@ -632,19 +607,19 @@ def test_toledo_exports_at_case_tier(site_bundle: Callable[[str], Path]) -> None
     as Middleton Township's does for Bowling Green. With the Bay View NPDES permit that seeded
     ``record`` alone, that clears ``RECORD_LIVE_THRESHOLD``.
 
-    ``facility`` and ``places`` stay ``absent``: no disclosed permit for the campus, and no
-    committed footprint geometry. A purchase agreement is not a facility.
+    Bay View now supplies the facility and its own parcels. The Oregon agreements
+    remain separate from the treatment works.
     """
     bundle = site_bundle("toledo")
     readiness = _manifest(bundle)["readiness"]
-    assert readiness["tier"] == "case", f"toledo should now be a Case site, got {readiness}"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
     assert domains["record"] == "live", (
         f"record should be live off the Oregon ingest, got {domains}"
     )
-    assert domains["facility"] == "absent", "no campus permit is held; facility must not lift"
-    assert domains["places"] == "absent", "no committed footprint geometry"
+    assert domains["facility"] == domains["places"] == "live"
+    assert _manifest(bundle)["facility"]["primary_kind"] == "treatment_works"
 
     rels = {r["rel"] for r in _rows(bundle, _feeds_by_name(bundle)["records"])}
     assert rels == {
@@ -1445,35 +1420,19 @@ def test_van_wert_exports_at_case_tier_on_committed_campus_geometry(
 def test_ottawa_places_activates_on_a_brownfield_not_a_campus_siting(
     site_bundle: Callable[[str], Path],
 ) -> None:
-    """Ottawa's ``places`` went ``absent`` -> ``live`` when #1420 committed the campus geometry —
-    and this one is unlike every other geometry in the network, which is exactly why it is pinned.
-
-    The land is the FORMER Sylvania/GTE/Philips Display Components CRT works at 700-804 N Pratt
-    St: a closed plant under a $4.57M brownfield remediation, not a proposed or built data-center
-    campus. Ottawa's profile carries ``facilities=()``. So this asserts the readiness model does
-    what #1220 says it does — ``places`` activates on *committed geometry a map can be drawn
-    from*, with no facility anywhere in sight — and that committing land does NOT drag ``facility``
-    up with it. ``facility`` must stay ``absent``: a site with no disclosed facility has none,
-    and a brownfield is not a siting.
-
-    The tier does NOT move here (Ottawa was already ``case`` on its live ``record`` — the 2PD00028
-    instrument set and the standing water watch), which is the difference from the Sidney and
-    Van Wert pins above where ``places`` was the domain that carried the tier.
-    """
+    """The municipal authorization leaves the former CRT works as the place anchor."""
     bundle = site_bundle("ottawa")
     manifest = _manifest(bundle)
     assert manifest["contract_version"] == _CV  # geo/campus composes from parcels_relpath
     readiness = manifest["readiness"]
-    assert readiness["tier"] == "case"
+    assert readiness["tier"] == "reference"
     domains = readiness["domains"]
     assert domains["backdrop"] == "live"
     assert domains["places"] == "live"  # committed campus geometry (#1420)
     assert domains["record"] == "live"  # the 2PD00028 instruments + the water watch (#1422)
-    # Committing land grounds no load — and here there is no facility to ground at all.
-    assert domains["facility"] == "absent"
-    # ``seeded``, and honestly so: Ottawa's study IS record-backed (its four records ground the
-    # corpus-keyed chapters) but answers only 7 of 15 chapters — under the live bar. The domain
-    # reports the depth of the record rather than rounding it up.
+    assert domains["facility"] == "live"
+    assert manifest["facility"]["primary_name"] == "Ottawa Wastewater Treatment Plant"
+    assert manifest["facility"]["primary_kind"] == "treatment_works"
     assert domains["inquiry"] == "seeded"
 
     # Two contiguous parcels, two UNRELATED owners — a broken-up works, not one holding.
@@ -1485,17 +1444,6 @@ def test_ottawa_places_activates_on_a_brownfield_not_a_campus_siting(
         "VERHOFF PROPERTIES LLC",
     }
     assert sum(f["properties"]["acres"] for f in campus) == pytest.approx(38.234)
-
-
-# sandusky left this list at its 2026-12-17 backdrop onboard (backdrop live, tier backdrop);
-# coshocton at its 2026-12-22 one (#2375). fremont, cleveland and athens pulled their county
-# floor in the same pass but have no grid feed (no cited serving utility), so backdrop is
-# only ``seeded`` and they stay stub until a citation lands.
-@pytest.mark.parametrize("slug", ["fremont", "cleveland", "athens"])
-def test_stub_site_exports_at_stub_tier(slug: str, site_bundle: Callable[[str], Path]) -> None:
-    readiness = _manifest(site_bundle(slug))["readiness"]
-    assert readiness["tier"] == "stub", f"{slug} is profile-only, expected stub, got {readiness}"
-    assert readiness["domains"]["backdrop"] != "live"
 
 
 @pytest.fixture(scope="session")

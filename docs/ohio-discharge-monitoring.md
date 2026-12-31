@@ -1,0 +1,75 @@
+# Discharge monitoring at 23 Ohio watershed points
+
+The [EPA ECHO discharge monitoring service](https://echo.epa.gov/tools/web-services) reports what permit holders submitted. Each row links to one extraction for one NPDES permit for calendar year 2025. The [basin inventories](../data/reference/echo/README.md) identify facilities and drainage areas. Each catalog entry links to the exact EPA query.
+
+Of the 41 permits, 36 have monthly averages for all 12 months at the selected outfall. Timken in Bucyrus has 10, Coshocton WWTP has 11 and Lordstown Construction Recovery has 8. Trumbull Energy Center and Owens Corning each have one. Their reported months cannot establish annual averages.
+
+## How to read the measurements
+
+[verified] The connector selects the outfall with the most non-null monthly averages for flow parameter 50050. The mean is the arithmetic average of those reported monthly values, in million gallons per day (MGD). Missing months are excluded. A single month describes only that month. Several outfalls can report flow, so treating one outfall as the plant total can misstate discharge.
+
+The last column counts effluent entries flagged by ECHO across all outfalls. Several rows can refer to the same event. A zero means the pull found no flagged rows. Permit status is the status at retrieval on December 31, 2026.
+
+## Reported flows
+
+| Site | Facility | NPDES ID | Outfall | Months | Mean MGD | Flagged rows |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Akron | AKRON WATER RECLAMATION FACILITY | [OH0023833](../data/extracted/akron/oh0023833.dmr.yaml) | 001 | 12 | 58.489 | 0 |
+| Akron | SAINT-GOBAIN PERFORMANCE PLASTICS AKRON | [OH0001775](../data/extracted/akron/oh0001775.dmr.yaml) | 002 | 12 | 0.099 | 1 |
+| Ashville · Pickaway | ASHVILLE VILLAGE WRRF | [OH0142581](../data/extracted/ashville/oh0142581.dmr.yaml) | 001 | 12 | 0.678 | 13 |
+| Ashville · Pickaway | NOVELIS ALR ROLLED PRODUCTS INC | [OH0003891](../data/extracted/ashville/oh0003891.dmr.yaml) | 002 | 12 | 0.019 | 3 |
+| Athens | ATHENS WWTP | [OH0023931](../data/extracted/athens/oh0023931.dmr.yaml) | 001 | 12 | 2.296 | 0 |
+| Athens | CITY OF ATHENS WATER TREATMENT PLANT | [OH0030139](../data/extracted/athens/oh0030139.dmr.yaml) | 001 | 12 | 0.072 | 0 |
+| Bryan | BRYAN WWTP | [OH0020532](../data/extracted/bryan/oh0020532.dmr.yaml) | 002 | 12 | 1.441 | 1 |
+| Bucyrus | CITY OF BUCYRUS WWTP | [OH0052922](../data/extracted/bucyrus/oh0052922.dmr.yaml) | 001 | 12 | 2.714 | 8 |
+| Bucyrus | THE TIMKEN BUCYRUS BEARING PLANT | [OH0000132](../data/extracted/bucyrus/oh0000132.dmr.yaml) | 001 | 10 | 0.251 | 0 |
+| Canton · Stark | CITY OF CANTON WATER RECLAMATION FACILITY | [OH0024350](../data/extracted/canton/oh0024350.dmr.yaml) | 001 | 12 | 25.693 | 0 |
+| Canton · Stark | TIMKENSTEEL CORP. - CANTON WWTP | [OH0004219](../data/extracted/canton/oh0004219.dmr.yaml) | 015 | 12 | 1.451 | 2 |
+| Cincinnati · Hamilton | MILL CREEK WWTP | [OH0025461](../data/extracted/cincinnati/oh0025461.dmr.yaml) | 002 | 12 | 106.974 | 0 |
+| Cincinnati · Hamilton | PROCTER & GAMBLE CO. CINCINNATI PLANT | [OH0009741](../data/extracted/cincinnati/oh0009741.dmr.yaml) | 008 | 12 | 0.087 | 1 |
+| Cleveland | NEORSD SOUTHERLY WASTEWATER TREATMENT CENTER | [OH0024651](../data/extracted/cleveland/oh0024651.dmr.yaml) | 001 | 12 | 117.778 | 0 |
+| Cleveland | CLEVELAND-CLIFFS CLEVELAND WORKS LLC | [OH0000957](../data/extracted/cleveland/oh0000957.dmr.yaml) | 001 | 12 | 0.152 | 2 |
+| Coshocton | COSHOCTON WWTP | [OH0024775](../data/extracted/coshocton/oh0024775.dmr.yaml) | 001 | 11 | 1.316 | 2 |
+| Fort Recovery · Mercer | VILLAGE OF FORT RECOVERY | [OH0025160](../data/extracted/fort-recovery/oh0025160.dmr.yaml) | 001 | 12 | 0.131 | 3 |
+| Fort Recovery · Mercer | FORT RECOVERY INDUSTRIES INC | [OH0010138](../data/extracted/fort-recovery/oh0010138.dmr.yaml) | 002 | 12 | 0.282 | 0 |
+| Fremont · Clyde | FREMONT WATER RECLAMATION CENTER | [OH0025291](../data/extracted/fremont/oh0025291.dmr.yaml) | 001 | 12 | 7.459 | 0 |
+| Fremont · Clyde | KRAFT HEINZ CO | [OH0000574](../data/extracted/fremont/oh0000574.dmr.yaml) | 001 | 12 | 0.553 | 1 |
+| Greenville · Darke Co | GREENVILLE WWTP | [OH0025429](../data/extracted/greenville/oh0025429.dmr.yaml) | 001 | 12 | 1.784 | 0 |
+| Johnstown · Licking | CITY OF JOHNSTOWN WWTP | [OH0020508](../data/extracted/johnstown/oh0020508.dmr.yaml) | 001 | 12 | 0.672 | 1 |
+| Johnstown · Licking | JOHNSTOWN WATER TREATMENT PLANT | [OH0120936](../data/extracted/johnstown/oh0120936.dmr.yaml) | 001 | 12 | 0.024 | 0 |
+| Lancaster | LANCASTER WPCF | [OH0026026](../data/extracted/lancaster/oh0026026.dmr.yaml) | 001 | 12 | 5.823 | 6 |
+| Lancaster | RUSTIC RIDGE MHP | [OH0106046](../data/extracted/lancaster/oh0106046.dmr.yaml) | 001 | 12 | 0.019 | 3 |
+| Logan | LOGAN WWTP | [OH0023388](../data/extracted/logan/oh0023388.dmr.yaml) | 001 | 12 | 1.198 | 0 |
+| Logan | LOGAN WTP | [OH0008656](../data/extracted/logan/oh0008656.dmr.yaml) | 002 | 12 | 0.238 | 2 |
+| Lordstown · Warren | TRUMBULL ENERGY CENTER | [OH0148474](../data/extracted/lordstown/oh0148474.dmr.yaml) | 001 | 1 | 0.036 | 0 |
+| Lordstown · Warren | LORDSTOWN CONSTRUCTION RECOVERY | [OH0147346](../data/extracted/lordstown/oh0147346.dmr.yaml) | 011 | 8 | 0.020 | 11 |
+| New Albany · Licking | SOUTHERLY WASTEWATER TREATMENT PLANT | [OH0024741](../data/extracted/new-albany/oh0024741.dmr.yaml) | 001 | 12 | 106.413 | 2 |
+| Newark | CITY OF NEWARK WASTEWATER TREATMENT PLANT | [OH0026671](../data/extracted/newark/oh0026671.dmr.yaml) | 001 | 12 | 8.441 | 7 |
+| Newark | OWENS CORNING INSULATING SYSTEMS LLC | [OH0101753](../data/extracted/newark/oh0101753.dmr.yaml) | 004 | 1 | 0.052 | 0 |
+| Shalersville · Portage | SHALERVILLE WTP | [OH0112232](../data/extracted/shalersville/oh0112232.dmr.yaml) | 001 | 12 | 0.095 | 0 |
+| Shalersville · Portage | MANTUA MHP | [OH0036064](../data/extracted/shalersville/oh0036064.dmr.yaml) | 001 | 12 | 0.006 | 1 |
+| Tiffin | TIFFIN WATER POLLUTION CONTROL CENTER | [OH0052949](../data/extracted/tiffin/oh0052949.dmr.yaml) | 001 | 12 | 3.589 | 2 |
+| Violet Township · Fairfield | PICKERINGTON WASTEWATER TREATMENT PLANT | [OH0031119](../data/extracted/violet-township/oh0031119.dmr.yaml) | 001 | 12 | 2.650 | 0 |
+| Violet Township · Fairfield | SYCAMORE CREEK WATER RECLAMATION FACILITY | [OH0054844](../data/extracted/violet-township/oh0054844.dmr.yaml) | 001 | 12 | 0.178 | 1 |
+| Xenia | CITY OF XENIA - GLADY RUN WWTP | [OH0028207](../data/extracted/xenia/oh0028207.dmr.yaml) | 001 | 12 | 2.171 | 1 |
+| Xenia | CITY OF XENIA-FORD ROAD WWTP | [OH0028193](../data/extracted/xenia/oh0028193.dmr.yaml) | 001 | 12 | 2.779 | 0 |
+| Zanesville | ZANESVILLE WWTP | [OH0028240](../data/extracted/zanesville/oh0028240.dmr.yaml) | 001 | 12 | 7.348 | 4 |
+| Zanesville | CLEVELAND-CLIFFS STEEL CORPORATION - ZANESVILLE WORKS | [OH0006858](../data/extracted/zanesville/oh0006858.dmr.yaml) | 001 | 12 | 0.323 | 0 |
+
+## Geographic scope
+
+[reference] The records describe discharges within the study watersheds or their connected treatment systems. They do not establish water withdrawals, parcel service, spare capacity or a specific customer’s load. The inventory assigns HUCs to facilities. A facility coordinate can differ from its outfall.
+
+- **Cincinnati · Hamilton.** Both permits are in the Mill Creek watershed. The Mill Creek WWTP record covers 2025. The status field describes the permit at retrieval.
+- **Cleveland.** These records follow the Lower Cuyahoga study reach. The city marker does not locate either outfall.
+- **Lancaster.** The two systems share HUC12 050302040404. The park and the municipal plant have separate permits.
+- **Lordstown · Warren.** Both permits lie in the upper Mahoning basin. The energy center has only one monthly average. Neither permit identifies a data center.
+- **New Albany · Licking.** [New Albany](https://newalbanyohio.org/public-service/water-sewers/) sends sanitary wastewater to Columbus. [Columbus](https://www.columbus.gov/Services/Columbus-Water-Power/About-Columbus-Water-Power/Sustainability-at-Columbus-Water-Power/Blueprint-Columbus/Understanding-Our-Sewer-System) identifies Southerly as serving eastern Franklin County. Its effluent is regional. The data do not isolate New Albany or any customer. The existing Johnstown permit concerns a separate watershed on the other side of the divide.
+- **Newark.** The municipal and industrial permits are separate. Owens Corning has only one monthly average at the selected outfall.
+- **Shalersville · Portage.** Shalerville WTP and Mantua MHP share HUC12 041100020203. Names follow ECHO. A shared watershed does not imply a shared sewer.
+- **Violet Township · Fairfield.** These two treatment plants share the Sycamore Creek subwatershed with the township point. Customer connections remain open.
+- **Xenia.** The city runs two separately permitted treatment works. Their outfalls are in different subwatersheds.
+
+## Reproduction
+
+Each extraction carries the connector command in `meta.regenerate`. Its catalog entry under `data/catalog/extracted/dmr-*.yaml` supplies the output path and query. Replay into a scratch file for comparison before replacing any reviewed version. ECHO may revise prior submissions.

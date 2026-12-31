@@ -1,16 +1,30 @@
-# Fremont · Clyde (fremont) — energy / grid outputs
+# Fremont electricity and energy prices
 
-Per-site onboarding tree for the Fremont · Clyde watershed point (basin: sandusky), scaffolded by `watermark onboard fremont` (#326). Values come from the portable onboard connectors keyed to this site's `SiteProfile` in `watermark.sites` — nothing here is fabricated; regenerate, don't hand-edit.
+The [grid profile](grid-profile.yaml) uses AEP Ohio at the registered
+point (41.3503, -83.1219). The [PUCO territory query](https://maps.puco.ohio.gov/arcgis/rest/services/electric/Electric_Certified_Territory/MapServer/2/query?geometry=-83.1219,41.3503&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=EL_CompanyID,EL_BoundaryID&returnGeometry=false&f=json)
+returned boundary 446, company 23, on December 31, 2026. The
+[layer legend](https://maps.puco.ohio.gov/arcgis/rest/services/electric/Electric_Certified_Territory/MapServer/2)
+identifies the company. Customer connections and tariffs remain open.
 
-## Source
+[Fremont’s aggregation program](https://www.fremontohio.org/aggregation/)
+also covers Toledo Edison customers. The Fremont point cannot establish service
+in Clyde or for a proposed project.
 
-`watermark onboard fremont` over the Fremont · Clyde `SiteProfile` — EIA-861 (utility retail) · EIA-930 (RTO demand/mix) · EIA v2 API (consumer energy prices).
+## Data sources
 
-## Known gaps & caveats
+In the [2024 EIA-861 archive](https://www.eia.gov/electricity/data/eia861/zip/f8612024.zip),
+`Service_Territory_2024.xlsx` row 6727 lists Ohio Power Co (14006) in
+Sandusky County. The county row alone cannot resolve service at the point.
+`Sales_Ult_Cust_2024.xlsx` rows 940–941 provide utility-wide Ohio retail data
+and identify PJM as balancing authority. The grid connector combines bundled
+and delivery sales and uses cached [EIA-930](https://www.eia.gov/electricity/gridmonitor/)
+demand for PJM. These figures do not measure a particular facility’s load.
 
-- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
-- County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`).
+The [consumer series](consumer-energy.yaml) cover Ohio through 2025.
 
 ## Regenerate
 
-`watermark onboard fremont` refreshes every connector output; directly: `watermark --site fremont eia` (consumer energy) and `watermark --site fremont grid` (grid profile).
+```sh
+uv run watermark --site fremont eia --write
+uv run watermark --site fremont grid --write
+```

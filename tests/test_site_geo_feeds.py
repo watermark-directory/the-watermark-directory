@@ -8,8 +8,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+from shapely.geometry import Point, shape
+
 from watermark.config import Settings
 from watermark.site import gismap
+from watermark.sites import SITES
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -72,3 +76,31 @@ def test_export_imagery_geo_has_aoi_and_wayback_ladder() -> None:
     assert wayback["releases"], "the dated Wayback ladder must be present for the slider"
     assert all("date" in r and "release" in r for r in wayback["releases"])
     assert "{release}" in wayback["tile_url_template"]
+
+
+@pytest.mark.parametrize(
+    ("slug", "watershed", "subwatershed"),
+    [
+        ("bucyrus", "0410001104", "041000110403"),
+        ("logan", "0503020406", "050302040605"),
+        ("newark", "0504000602", "050400060205"),
+        ("zanesville", "0504000403", "050400040305"),
+        ("violet-township", "0506000117", "050600011704"),
+        ("johnstown", "0504000603", "050400060301"),
+        ("chillicothe", "0506000205", "050600020503"),
+        ("jeffersonville", "0506000302", "050600030201"),
+    ],
+)
+def test_watershed_boundaries_cover_community_point(
+    slug: str, watershed: str, subwatershed: str
+) -> None:
+    profile = SITES[slug]
+    point = Point(profile.nasa_power_lon, profile.nasa_power_lat)
+    fc = gismap.export_watershed_geo(Settings(site=slug, data_dir=REPO_ROOT / "data"))
+    assert fc is not None
+    assert [(f.properties.model_extra or {})["huc"] for f in fc.features] == [
+        watershed,
+        subwatershed,
+    ]
+    for feature in fc.features:
+        assert shape(feature.model_dump(mode="json")["geometry"]).covers(point)

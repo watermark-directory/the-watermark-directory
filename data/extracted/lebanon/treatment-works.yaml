@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PC00003.pdf
+  page: 1
+  sha256: 6d4be3439cbd2d6631d9d8612adf8f55656c56d5bfc167e1b861db1d494957aa
+permit:
+  facility_name: City of Lebanon Regional WWTP
+  permittee: City of Lebanon
+  facility_address: 1525 Mason-Morrow-Millgrove Road
+  permit_no: 1PC00003*JD
+  application_no: OH0021059
+  effective_date: January 1, 2025
+  expiration_date: January 31, 2026
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

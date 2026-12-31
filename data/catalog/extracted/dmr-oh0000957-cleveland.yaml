@@ -1,0 +1,30 @@
+id: dmr-oh0000957-cleveland
+title: CLEVELAND-CLIFFS CLEVELAND WORKS LLC (OH0000957) discharge monitoring, 2025
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0000957 --start 2025-01-01 --end 2025-12-31 --out data/extracted/cleveland/oh0000957.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0000957
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0000957&start_date=01%2F01%2F2025&end_date=12%2F31%2F2025
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:cleveland
+storage:
+- relpath: extracted/cleveland/oh0000957.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2026-12-31'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- cleveland
+notes: '[verified] data/reference/echo/cuyahoga-wwtp.all-npdes.yaml, OH0000957, HUC12 041100020605. Outfall
+  001 has 12 reported monthly averages for parameter 50050 in 2025. These records follow the Lower Cuyahoga
+  study reach. The city marker does not locate either outfall.'

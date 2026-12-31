@@ -41,6 +41,7 @@ def _build_registry_json() -> str:
                 "codename": entry.codename,
                 "mono": entry.mono,
                 "status": entry.status,
+                "has_profile": entry.slug in SITES,
                 "selectable": entry.selectable,
                 "issue": entry.issue,
                 "map_lat": entry.map_lat,

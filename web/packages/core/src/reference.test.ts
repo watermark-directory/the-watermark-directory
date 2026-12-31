@@ -259,11 +259,11 @@ describe("published catalog observation", () => {
   });
 
   it("a site holding no copy publishes exists:false, not a sibling's checksum", () => {
-    const row = catalogRow("piketon", "parcel-assemblage");
-    if (!row) return; // piketon's bundle carries only its own scope
-    expect(row.observed?.exists).toBe(false);
-    expect(row.observed?.file_count).toBe(0);
-    expect(row.observed?.sha256 ?? null).toBeNull();
+    const row = catalogRow("lima", "parcel-assemblage");
+    expect(row).toBeDefined();
+    expect(row?.observed?.exists).toBe(false);
+    expect(row?.observed?.file_count).toBe(0);
+    expect(row?.observed?.sha256 ?? null).toBeNull();
   });
 
   it("only the reference build carries the network membership figure", () => {

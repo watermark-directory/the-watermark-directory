@@ -1,0 +1,23 @@
+id: treatment-works
+title: Ohio municipal treatment works discharge authorization sheets
+scope: extracted
+status: needs-review
+producer:
+  kind: extracted
+  source: Ohio EPA Division of Surface Water public NPDES permits, authorization sheets
+license: Public record (Ohio R.C. 149.43)
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: extracted/{site}/treatment-works.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: static
+provenance: document
+tags:
+- oepa
+- npdes
+- wastewater
+notes: Each record cites a public PDF, SHA-256 and one-based page number. These identity extracts leave
+  permit limits, revisions and customer connections open.

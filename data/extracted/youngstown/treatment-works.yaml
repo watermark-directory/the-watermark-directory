@@ -1,0 +1,16 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PE00006.pdf
+  page: 1
+  sha256: 0dac6c33506f21ca76288ce99768b373768cc2bae67e083b269fa59ec6afa063
+permit:
+  facility_name: Youngstown Wastewater Treatment Plant
+  permittee: City of Youngstown
+  facility_address: 725 Poland Ave.
+  permit_no: 3PE00006*PD
+  application_no: OH0028223
+  effective_date: null
+  expiration_date: October 31, 2028
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open. [open] Modification effective date unreadable in
+  the text layer.'

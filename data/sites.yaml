@@ -521,39 +521,38 @@ sites:
     map_lon: -84.1907
     map_zoom: 13
 
-  # ── Tracking only (GitHub issue, no Python profile yet) ─────────────────────────────────
-  # Scioto basin (the data-center epicenter)
+  # Tracking points with municipal wastewater permits on the Licking and Muskingum rivers.
 
   - slug: newark
     place: "Newark"
     basin_label: "Licking River"
     basin_major: "muskingum"
-    receiving_water: null
+    receiving_water: "Licking River"
     state: "OH"
-    county: null
+    county: "Licking County, OH"
     codename: null
     mono: "NWK"
     status: "tracking"
     selectable: false
     issue: "1284"
-    map_lat: 40.0581
-    map_lon: -82.4013
+    map_lat: 40.0715
+    map_lon: -82.4242
     map_zoom: 12
 
   - slug: zanesville
     place: "Zanesville"
     basin_label: "Muskingum mainstem"
     basin_major: "muskingum"
-    receiving_water: null
+    receiving_water: "Muskingum River"
     state: "OH"
-    county: null
+    county: "Muskingum County, OH"
     codename: null
     mono: "ZAN"
     status: "tracking"
     selectable: false
     issue: "1285"
-    map_lat: 39.9403
-    map_lon: -82.0132
+    map_lat: 39.956
+    map_lon: -82.0135
     map_zoom: 12
 
   # Sandusky basin
@@ -594,16 +593,16 @@ sites:
     place: "Bucyrus"
     basin_label: "Sandusky headwaters"
     basin_major: "sandusky"
-    receiving_water: null
+    receiving_water: "Sandusky River"
     state: "OH"
-    county: null
+    county: "Crawford County, OH"
     codename: null
     mono: "BUC"
     status: "tracking"
     selectable: false
     issue: "1288"
-    map_lat: 40.8081
-    map_lon: -82.9755
+    map_lat: 40.8051
+    map_lon: -82.9716
     map_zoom: 12
 
   # Cuyahoga basin (the burning-river industrial legacy)
@@ -712,16 +711,16 @@ sites:
     place: "Logan"
     basin_label: "Hocking Hills"
     basin_major: "hocking"
-    receiving_water: null
+    receiving_water: "Hocking River"
     state: "OH"
-    county: null
+    county: "Hocking County, OH"
     codename: null
     mono: "LOG"
     status: "tracking"
     selectable: false
     issue: "1295"
-    map_lat: 39.5395
-    map_lon: -82.4074
+    map_lat: 39.5384
+    map_lon: -82.4064
     map_zoom: 12
 
   # ── Opened by the 2026-11-02 network data-center sweep (#2209-#2211) ──────────────────────

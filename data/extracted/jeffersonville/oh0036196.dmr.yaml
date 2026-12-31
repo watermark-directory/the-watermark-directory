@@ -1,0 +1,187 @@
+meta:
+  subject: 'RATTLESNAKE SD #1 WWTP (NPDES OH0036196) — reported effluent record (EPA ECHO DMR)'
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0036196 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0036196
+  name: 'RATTLESNAKE SD #1 WWTP'
+  permit_type: NPDES Individual Permit
+  permit_status: Expired
+  major_minor: N
+  snc_status: Compliance/Permit Schedule - Violations
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '002'
+  n_flow_months: 8
+  actual_flow_mean_mgd: 0.325
+  actual_flow_mean_cfs: 0.5
+  actual_flow_min_mgd: 0.25
+  actual_flow_max_mgd: 0.38
+  flow_pct_of_design: null
+  overflow_outfalls: 0
+  active_overflow_outfalls: 0
+  reported_exceedances: 4
+seasonality:
+  n_months: 8
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 0.3283
+  cool_mean_mgd: 0.315
+  warm_ratio: 1.042
+  peak_month: 10
+  peak_month_name: Oct
+  peak_mean_mgd: 0.38
+  cv: 0.135
+  source: derived
+  citation: warm/cool ratio + CV over outfall 002's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-01-31'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: null
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: null
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 0.32
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 0.72
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 0.37
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 0.55
+  stat_base: DAILY MX
+- period_end: '2025-07-31'
+  value_mgd: 0.37
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: 0.54
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 0.25
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 0.35
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: 0.28
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: 0.59
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 0.38
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 0.59
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: 0.33
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: 0.68
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 0.3
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 0.5
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2025-11-30'
+  outfall: '002'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 4.6
+  unit: null
+  limit: 4.5
+  limit_type: Concentration3
+  exceedance_pct: 2.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-12-31'
+  outfall: '002'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: MO AVG
+  value: 6.59
+  unit: null
+  limit: 3.0
+  limit_type: Concentration2
+  exceedance_pct: 120.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-12-31'
+  outfall: '002'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 10.4
+  unit: null
+  limit: 4.5
+  limit_type: Concentration3
+  exceedance_pct: 131.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-08-31'
+  outfall: '002'
+  parameter_code: '70300'
+  parameter: Solids, total dissolved- 180 deg. C
+  stat_base: MO AVG
+  value: 1750.0
+  unit: null
+  limit: 1659.0
+  limit_type: Concentration2
+  exceedance_pct: 5.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

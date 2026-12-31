@@ -63,6 +63,10 @@ describe("facility geography", () => {
         }
       }
     }
+    expect(counts.get("npdes-oh0026921")).toBe(3);
+    expect(counts.get("npdes-oh0021059")).toBe(2);
+    expect(counts.get("npdes-oh0026328")).toBe(1);
+    expect(counts.get("npdes-oh0052949")).toBeGreaterThanOrEqual(4);
     expect(counts.get("buck-canyon")).toBe(1);
     expect(counts.has("killen-station")).toBe(false);
     expect(counts.get("cosler-farm-campus")).toBe(1);

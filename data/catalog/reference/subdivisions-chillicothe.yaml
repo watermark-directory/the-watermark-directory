@@ -1,0 +1,28 @@
+id: subdivisions-chillicothe
+title: Chillicothe and Ross County public meeting registry
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: >-
+    Empty registry created by `watermark onboard chillicothe`.
+    Enumeration requires a roster of local public bodies.
+license: Public records (local government open data)
+access_tier: public
+site_scope: site:chillicothe
+storage:
+- relpath: reference/subdivisions/chillicothe/subdivisions.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.civic.models.Registry
+tags:
+- subdivisions
+- civic
+- ross-county
+- chillicothe
+notes: >-
+  No bodies or meetings have been collected. Verify the roster before running
+  `watermark --site chillicothe subdivisions discover` and reviewing publication links.

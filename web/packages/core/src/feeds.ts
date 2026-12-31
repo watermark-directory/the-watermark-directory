@@ -1794,6 +1794,7 @@ export type FacilityKind =
   | "data_center"
   | "federal_installation"
   | "steam_electric_station"
+  | "treatment_works"
   | "battery_manufacturer"
   | "paper_mill";
 

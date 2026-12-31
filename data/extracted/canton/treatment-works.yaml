@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PE00000.pdf
+  page: 1
+  sha256: c4e44db02612500f375f928a573d9ce3012a446b23826f5699afa565c8b028bd
+permit:
+  facility_name: City of Canton Water Reclamation Facility
+  permittee: City of Canton Water Reclamation Facility
+  facility_address: 3530 Central Avenue S.E.
+  permit_no: 3PE00000*RD
+  application_no: OH0024350
+  effective_date: June 1, 2023
+  expiration_date: May 31, 2028
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

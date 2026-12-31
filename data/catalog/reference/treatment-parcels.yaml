@@ -1,0 +1,26 @@
+id: treatment-parcels
+title: Municipal treatment parcels separate from an existing site footprint
+scope: reference
+status: needs-review
+producer:
+  kind: manual
+  source: Putnam County GIS, Warren County Auditor and Ohio statewide parcel service
+license: Public records
+access_tier: public
+site_scope: slug-scoped
+storage:
+- relpath: reference/{site}/treatment-parcels.geojson
+  media_type: application/geo+json
+  lfs: false
+refresh:
+  cadence: on-demand
+  last_refreshed: '2026-12-31'
+provenance: connector
+tags:
+- parcels
+- gis
+- wastewater
+notes: Use these lots for the treatment works only. The separate site anchors remain the Airport West
+  rezoning in Mansfield and the Kingsview Drive campus in Lebanon and the former industrial property in
+  Ottawa. For Ottawa use watermark --site ottawa parcels --parcel 321061100000,321061400000,321071400000
+  --geojson data/reference/ottawa/treatment-parcels.geojson. See docs/treatment-works.md.

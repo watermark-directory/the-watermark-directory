@@ -305,11 +305,11 @@ def _stub_facility(**overrides: object) -> SiteFacility:
     return SiteFacility(**base)  # type: ignore[arg-type]
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_no_facility_resolves_off(hydro_settings: Settings) -> None:
     assert resolve_cooling_model(None) == CoolingModelType.OFF
-    # xenia is deliberately facility-less (Findlay now carries a disclosed SiteFacility, #1459).
-    xenia = hydro_settings.model_copy(update={"site": "xenia"})
-    assert derive_cooling_basis(xenia).cooling_model == CoolingModelType.OFF
+    piketon = hydro_settings.model_copy(update={"site": "piketon"})
+    assert derive_cooling_basis(piketon).cooling_model == CoolingModelType.OFF
 
 
 def test_undisclosed_method_defaults_unknown_never_evaporative() -> None:
@@ -325,6 +325,7 @@ def test_explicit_override_wins() -> None:
     )
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_lima_profile_is_explicit_evaporative() -> None:
     lima = SITES["lima"].facility
     assert lima is not None
@@ -337,19 +338,20 @@ def test_lima_profile_is_explicit_evaporative() -> None:
     # cooling design is not on the record — a bracketed range, never the evaporative default).
     fnd = SITES["findlay"].facility
     assert fnd is not None and fnd.cooling_model == CoolingModelType.UNKNOWN
-    assert SITES["xenia"].facility is None  # a facility-less site ⇒ off
+    assert SITES["piketon"].facility is None  # a facility-less site ⇒ off
 
 
 def test_registry_covers_every_enum_member() -> None:
     assert set(COOLING_MODELS) == set(CoolingModelType)
 
 
+@pytest.mark.usefixtures("without_facility")
 def test_explicit_model_without_facility_is_refused(hydro_settings: Settings) -> None:
-    # A facility-less site (xenia) must never derive a non-off basis from the Lima
+    # A facility-less site (piketon) must never derive a non-off basis from the Lima
     # module fallbacks — that would leak Lima's air-permit provenance into its figures.
-    xenia = hydro_settings.model_copy(update={"site": "xenia"})
+    piketon = hydro_settings.model_copy(update={"site": "piketon"})
     with pytest.raises(ValueError, match=r"has no resolvable IT load"):
-        derive_cooling_basis(xenia, cooling_model="evaporative_tower")
+        derive_cooling_basis(piketon, cooling_model="evaporative_tower")
 
 
 def test_override_without_citation_is_rejected() -> None:

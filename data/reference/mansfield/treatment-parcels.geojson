@@ -1,0 +1,109 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "source": "OGRIP Ohio Statewide Parcels Public View",
+    "source_url": "https://services2.arcgis.com/MlJ0G8iWUyC7jAmu/arcgis/rest/services/OhioStatewidePacels_full_view/FeatureServer/0",
+    "where": "County='Richland' AND LocalParcelID IN ('028-90-500-84-000')",
+    "crs": "EPSG:4326",
+    "regenerate": "uv run python scripts/treatment_parcels.py mansfield",
+    "scope": "Historic public tax lots. See docs/treatment-works.md for permit evidence and address limitations."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -82.4840351999196,
+              40.7475488450554
+            ],
+            [
+              -82.4840309681458,
+              40.7480159481092
+            ],
+            [
+              -82.4840579722785,
+              40.748371435417
+            ],
+            [
+              -82.4824389254879,
+              40.7483759759275
+            ],
+            [
+              -82.4812477722545,
+              40.7483792734695
+            ],
+            [
+              -82.4801533825551,
+              40.748382320488
+            ],
+            [
+              -82.4798160291112,
+              40.7483832575597
+            ],
+            [
+              -82.4792304150411,
+              40.7479768299528
+            ],
+            [
+              -82.4787676875371,
+              40.7475006486208
+            ],
+            [
+              -82.4784421162695,
+              40.747017985622
+            ],
+            [
+              -82.4779115535773,
+              40.7464201912095
+            ],
+            [
+              -82.4774897155261,
+              40.7459037449526
+            ],
+            [
+              -82.476815140686,
+              40.7450778728569
+            ],
+            [
+              -82.4762495835361,
+              40.7446277372574
+            ],
+            [
+              -82.4751019373724,
+              40.7439941702307
+            ],
+            [
+              -82.476228120484,
+              40.7427893040803
+            ],
+            [
+              -82.4801544208484,
+              40.7449120886393
+            ],
+            [
+              -82.4830380376242,
+              40.7464709651789
+            ],
+            [
+              -82.4827034885595,
+              40.7468289550901
+            ],
+            [
+              -82.4840351999196,
+              40.7475488450554
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "028-90-500-84-000",
+        "situs_address": "385 S ILLINOIS AVE MANSFIELD 44905",
+        "land_use": "640: Exm-Municipality",
+        "current_to": "2023-08-02"
+      }
+    }
+  ]
+}

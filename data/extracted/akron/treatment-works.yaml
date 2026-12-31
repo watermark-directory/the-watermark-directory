@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PF00000.pdf
+  page: 3
+  sha256: fb896ebbf9a877abdc0731ad42cfb51de37fc379b4d9bdc067eb951e4c7d5586
+permit:
+  facility_name: Akron Water Reclamation Facility
+  permittee: City of Akron
+  facility_address: 2460 Akron Peninsula Road
+  permit_no: 3PF00000*SD
+  application_no: OH0023833
+  effective_date: August 1, 2026
+  expiration_date: August 31, 2028
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

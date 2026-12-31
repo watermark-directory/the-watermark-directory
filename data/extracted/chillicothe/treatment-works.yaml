@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/0PD00003.pdf
+  page: 1
+  sha256: 9764e7ddb3a4448411038f4026f5d7b82852444665c726c8fb4c68ac19f6b0e1
+permit:
+  facility_name: Chillicothe WWTP - Easterly
+  permittee: City of Chillicothe
+  facility_address: 405 Environmental Way
+  permit_no: 0PD00003*PD
+  application_no: OH0024406
+  effective_date: December 1, 2025
+  expiration_date: November 30, 2030
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

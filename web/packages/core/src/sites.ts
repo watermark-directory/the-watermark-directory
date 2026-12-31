@@ -308,24 +308,17 @@ export function selectableSitePaths(): Array<{ params: { site: string }; props: 
   return selectablePathsFrom(SITES);
 }
 
-/**
- * The slugs the build exports a content bundle for — `astro.config.ts`'s `watermarkBundle` list,
- * and the set any **network-global** page must iterate to see the whole network (#2149).
- *
- * Identical to {@link selectableSitePaths}' filter by construction, which is the point: those are
- * the sites whose pages are built, so those are the sites whose bundles must exist. Two callers
- * derived that filter independently until a global asset needed it as well, and a filter written
- * twice is a filter that can differ once.
- */
+/** Every Python profile needs a bundle, including sites with only a tracking page. */
+export function bundleSiteSlugs(): string[] {
+  return sitesRegistry.sites.filter((entry) => entry.has_profile).map((entry) => entry.slug);
+}
+
+/** Full sites for the published-document gate (#2149). Preview bundles grant no access. */
 export function exportedSiteSlugs(): readonly string[] {
   return selectableFrom(SITES).map((s) => s.slug);
 }
 
-/**
- * The one `selectable` predicate. Both the route paths and the exported-bundle slugs derive from
- * it, so a change to what "the build ships this site" means cannot reach route emission without
- * also reaching bundle exports and the #2149 document gate.
- */
+/** Shared predicate for full routes and the published-document gate. */
 export function selectableFrom(sites: readonly NetworkSite[]): NetworkSite[] {
   return sites.filter((s) => s.selectable);
 }

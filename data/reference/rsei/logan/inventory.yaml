@@ -1,0 +1,845 @@
+meta:
+  subject: RSEI toxic-release inventory — Hocking County, OH
+  source: EPA RSEI Public Data Set v2.3.12 (EPA gaftp Public Release Data)
+  version: v2312
+  county_fips: '39073'
+  facility_count: 6
+  scored_facility_count: 5
+  join: elements -> release -> submission -> facility (+ chemical, media)
+  caveats:
+  - Pounds are summed from reported `release` rows; Score/Cancer/NonCancer/Hazard from EPA's modeled `elements`
+    rows. Nothing is estimated by BOSC.
+  - Score is EPA's modeled, population-weighted Risk-Screening Score (unitless, comparative only — NOT
+    a risk or a concentration). Hazard = pounds x toxicity weight (no exposure/population term).
+  - 'A facility with reported pounds but no modeled total (`scored: false`) released only non-modeled
+    media/chemicals in the modeled years — faithful to the data, not a gap.'
+  - 'Scores are rounded to 0.1, so a facility with a positive modeled total below 0.05 displays a Score
+    of 0.0 while carrying `scored: true` — it is modeled, and counted in `scored_facility_count`.'
+  - RSEI tracks TRI reporters; small/unpermitted sources and non-TRI chemicals are out of scope by construction.
+county_fips: '39073'
+county_name: Hocking County, OH
+facilities:
+- facility_id: 43138GNRLLROUTE
+  facility_number: '30120'
+  name: LOGAN GLASS TECHNOLOGIES LLC
+  parent_name: SUPERIOR FIBERS LLC
+  federal_facility: false
+  latitude: 39.5532
+  longitude: -82.3929
+  street: 12680 STATE RT 93 N
+  city: LOGAN
+  state: OH
+  fips: '39073'
+  naics: '327212'
+  water_releases: true
+  scored: true
+  score: 7028.4
+  cancer_score: 0.1
+  noncancer_score: 7028.4
+  hazard: 3779955784.0
+  pounds: 333483.1
+  pounds_by_media:
+    offsite: 281458.0
+    air: 51164.0
+    water: 861.0
+  first_year: 1988
+  last_year: 2022
+  years:
+  - year: 1988
+    score: 369.4
+    cancer_score: 0.0
+    noncancer_score: 369.4
+    hazard: 329605000.0
+    pounds: 47575.0
+  - year: 1989
+    score: 215.2
+    cancer_score: 0.0
+    noncancer_score: 215.2
+    hazard: 150890500.0
+    pounds: 12575.0
+  - year: 1990
+    score: 103.7
+    cancer_score: 0.0
+    noncancer_score: 103.7
+    hazard: 94860000.0
+    pounds: 7905.0
+  - year: 1991
+    score: 337.5
+    cancer_score: 0.0
+    noncancer_score: 337.5
+    hazard: 313599000.0
+    pounds: 26138.0
+  - year: 1992
+    score: 204.0
+    cancer_score: 0.0
+    noncancer_score: 204.0
+    hazard: 264411000.0
+    pounds: 22039.0
+  - year: 1993
+    score: 174.5
+    cancer_score: 0.0
+    noncancer_score: 174.5
+    hazard: 342506500.0
+    pounds: 28562.0
+  - year: 1994
+    score: 168.6
+    cancer_score: 0.0
+    noncancer_score: 168.6
+    hazard: 353303000.0
+    pounds: 29472.0
+  - year: 1995
+    score: 464.1
+    cancer_score: 0.0
+    noncancer_score: 464.1
+    hazard: 301520000.0
+    pounds: 25152.0
+  - year: 1996
+    score: 529.4
+    cancer_score: 0.0
+    noncancer_score: 529.4
+    hazard: 221520000.0
+    pounds: 18498.0
+  - year: 1997
+    score: 442.9
+    cancer_score: 0.0
+    noncancer_score: 442.9
+    hazard: 146095000.0
+    pounds: 12192.0
+  - year: 1998
+    score: 444.3
+    cancer_score: 0.0
+    noncancer_score: 444.3
+    hazard: 24777500.0
+    pounds: 2083.0
+  - year: 1999
+    score: 444.9
+    cancer_score: 0.0
+    noncancer_score: 444.9
+    hazard: 100010000.0
+    pounds: 8350.0
+  - year: 2000
+    score: 439.7
+    cancer_score: 0.0
+    noncancer_score: 439.7
+    hazard: 98542500.0
+    pounds: 8219.0
+  - year: 2001
+    score: 440.9
+    cancer_score: 0.0
+    noncancer_score: 440.9
+    hazard: 131277500.0
+    pounds: 10039.0
+  - year: 2002
+    score: 423.3
+    cancer_score: 0.1
+    noncancer_score: 423.3
+    hazard: 88861268.0
+    pounds: 7290.0
+  - year: 2003
+    score: 397.5
+    cancer_score: 0.0
+    noncancer_score: 397.5
+    hazard: 176825888.0
+    pounds: 14598.1
+  - year: 2004
+    score: 205.4
+    cancer_score: 0.0
+    noncancer_score: 205.4
+    hazard: 112060148.0
+    pounds: 9186.2
+  - year: 2005
+    score: 191.6
+    cancer_score: 0.0
+    noncancer_score: 191.6
+    hazard: 63497320.0
+    pounds: 5182.3
+  - year: 2006
+    score: 208.9
+    cancer_score: 0.0
+    noncancer_score: 208.9
+    hazard: 96200850.0
+    pounds: 7905.0
+  - year: 2007
+    score: 166.7
+    cancer_score: 0.0
+    noncancer_score: 166.7
+    hazard: 53346200.0
+    pounds: 4382.9
+  - year: 2008
+    score: 152.9
+    cancer_score: 0.0
+    noncancer_score: 152.9
+    hazard: 65056900.0
+    pounds: 5367.8
+  - year: 2009
+    score: 119.1
+    cancer_score: 0.0
+    noncancer_score: 119.1
+    hazard: 72256900.0
+    pounds: 5967.8
+  - year: 2010
+    score: 121.0
+    cancer_score: 0.0
+    noncancer_score: 121.0
+    hazard: 96266100.0
+    pounds: 7968.2
+  - year: 2011
+    score: 158.3
+    cancer_score: 0.0
+    noncancer_score: 158.3
+    hazard: 13438500.0
+    pounds: 1067.0
+  - year: 2012
+    score: 23.5
+    cancer_score: 0.0
+    noncancer_score: 23.5
+    hazard: 7010210.0
+    pounds: 542.8
+  - year: 2013
+    score: 11.4
+    cancer_score: 0.0
+    noncancer_score: 11.4
+    hazard: 4711500.0
+    pounds: 395.0
+  - year: 2014
+    score: 9.5
+    cancer_score: 0.0
+    noncancer_score: 9.5
+    hazard: 4409000.0
+    pounds: 369.0
+  - year: 2015
+    score: 10.1
+    cancer_score: 0.0
+    noncancer_score: 10.1
+    hazard: 12934000.0
+    pounds: 1081.0
+  - year: 2016
+    score: 7.8
+    cancer_score: 0.0
+    noncancer_score: 7.8
+    hazard: 7810000.0
+    pounds: 654.0
+  - year: 2017
+    score: 6.9
+    cancer_score: 0.0
+    noncancer_score: 6.9
+    hazard: 5866500.0
+    pounds: 496.0
+  - year: 2018
+    score: 6.8
+    cancer_score: 0.0
+    noncancer_score: 6.8
+    hazard: 8664500.0
+    pounds: 726.0
+  - year: 2019
+    score: 7.2
+    cancer_score: 0.0
+    noncancer_score: 7.2
+    hazard: 5160500.0
+    pounds: 434.0
+  - year: 2020
+    score: 6.9
+    cancer_score: 0.0
+    noncancer_score: 6.9
+    hazard: 4671000.0
+    pounds: 394.0
+  - year: 2021
+    score: 7.9
+    cancer_score: 0.0
+    noncancer_score: 7.9
+    hazard: 5489500.0
+    pounds: 463.0
+  - year: 2022
+    score: 6.7
+    cancer_score: 0.0
+    noncancer_score: 6.7
+    hazard: 2501500.0
+    pounds: 214.0
+  top_chemicals:
+  - chemical: Antimony compounds
+    cas: N010
+    toxicity_category: Non-carcinogen
+    score: 6858.7
+    pounds: 311396.9
+  - chemical: Lead compounds
+    cas: N420
+    toxicity_category: Non-carcinogen
+    score: 163.1
+    pounds: 2080.3
+  - chemical: Mercury compounds
+    cas: N458
+    toxicity_category: Non-carcinogen
+    score: 6.6
+    pounds: 95.9
+  - chemical: Aluminum oxide (fibrous forms) (Alumina)
+    cas: 1344-28-1
+    score: 0.0
+    pounds: 19910.0
+  top_water_chemicals:
+  - chemical: Antimony compounds
+    cas: N010
+    water_pounds: 611.0
+    reporting_years: 34
+  - chemical: Aluminum oxide (fibrous forms) (Alumina)
+    cas: 1344-28-1
+    water_pounds: 250.0
+    reporting_years: 1
+  - chemical: Lead compounds
+    cas: N420
+    water_pounds: 0.0
+    reporting_years: 2
+- facility_id: 43138THLGN201EB
+  facility_number: '3950'
+  name: LOGAN CLAY PRODUCTS LLC
+  federal_facility: false
+  latitude: 39.5368
+  longitude: -82.4043
+  street: 201 S WALNUT ST
+  city: LOGAN
+  state: OH
+  fips: '39073'
+  naics: '327120'
+  water_releases: false
+  scored: true
+  score: 6617.6
+  cancer_score: 0.0
+  noncancer_score: 6617.6
+  hazard: 36108541.0
+  pounds: 214030.5
+  pounds_by_media:
+    air: 214030.5
+  first_year: 1988
+  last_year: 2022
+  years:
+  - year: 1988
+    score: 337.9
+    cancer_score: 0.0
+    noncancer_score: 337.9
+    hazard: 1750875.0
+    pounds: 750.0
+  - year: 1989
+    score: 335.2
+    cancer_score: 0.0
+    noncancer_score: 335.2
+    hazard: 1750875.0
+    pounds: 750.0
+  - year: 1990
+    score: 332.5
+    cancer_score: 0.0
+    noncancer_score: 332.5
+    hazard: 1750875.0
+    pounds: 750.0
+  - year: 1992
+    score: 327.2
+    cancer_score: 0.0
+    noncancer_score: 327.2
+    hazard: 1750875.0
+    pounds: 750.0
+  - year: 1993
+    score: 324.4
+    cancer_score: 0.0
+    noncancer_score: 324.4
+    hazard: 1750000.0
+    pounds: 500.0
+  - year: 2000
+    score: 316.3
+    cancer_score: 0.0
+    noncancer_score: 316.3
+    hazard: 1814757.0
+    pounds: 18752.0
+  - year: 2001
+    score: 315.0
+    cancer_score: 0.0
+    noncancer_score: 315.0
+    hazard: 1793501.5
+    pounds: 12679.0
+  - year: 2002
+    score: 318.3
+    cancer_score: 0.0
+    noncancer_score: 318.3
+    hazard: 1800400.0
+    pounds: 14650.0
+  - year: 2003
+    score: 317.9
+    cancer_score: 0.0
+    noncancer_score: 317.9
+    hazard: 1784300.0
+    pounds: 10050.0
+  - year: 2004
+    score: 322.2
+    cancer_score: 0.0
+    noncancer_score: 322.2
+    hazard: 1796900.0
+    pounds: 13650.0
+  - year: 2005
+    score: 325.4
+    cancer_score: 0.0
+    noncancer_score: 325.4
+    hazard: 1802850.0
+    pounds: 15350.0
+  - year: 2006
+    score: 326.2
+    cancer_score: 0.0
+    noncancer_score: 326.2
+    hazard: 1794450.0
+    pounds: 12950.0
+  - year: 2007
+    score: 330.2
+    cancer_score: 0.0
+    noncancer_score: 330.2
+    hazard: 1805300.0
+    pounds: 16050.0
+  - year: 2008
+    score: 326.0
+    cancer_score: 0.0
+    noncancer_score: 326.0
+    hazard: 1767850.0
+    pounds: 5350.0
+  - year: 2009
+    score: 328.4
+    cancer_score: 0.0
+    noncancer_score: 328.4
+    hazard: 1769250.0
+    pounds: 5750.0
+  - year: 2010
+    score: 330.4
+    cancer_score: 0.0
+    noncancer_score: 330.4
+    hazard: 1768200.0
+    pounds: 5450.0
+  - year: 2011
+    score: 329.2
+    cancer_score: 0.0
+    noncancer_score: 329.2
+    hazard: 1767850.0
+    pounds: 5350.0
+  - year: 2012
+    score: 328.3
+    cancer_score: 0.0
+    noncancer_score: 328.3
+    hazard: 1769250.0
+    pounds: 5750.0
+  - year: 2013
+    score: 25.6
+    cancer_score: 0.0
+    noncancer_score: 25.6
+    hazard: 139650.0
+    pounds: 5917.0
+  - year: 2014
+    score: 68.8
+    cancer_score: 0.0
+    noncancer_score: 68.8
+    hazard: 374850.0
+    pounds: 7150.0
+  - year: 2015
+    score: 90.0
+    cancer_score: 0.0
+    noncancer_score: 90.0
+    hazard: 491750.0
+    pounds: 8566.0
+  - year: 2016
+    score: 88.8
+    cancer_score: 0.0
+    noncancer_score: 88.8
+    hazard: 486850.0
+    pounds: 7166.0
+  - year: 2017
+    score: 88.5
+    cancer_score: 0.0
+    noncancer_score: 88.5
+    hazard: 486850.0
+    pounds: 7166.0
+  - year: 2018
+    score: 67.2
+    cancer_score: 0.0
+    noncancer_score: 67.2
+    hazard: 371350.0
+    pounds: 7149.5
+  - year: 2019
+    score: 88.5
+    cancer_score: 0.0
+    noncancer_score: 88.5
+    hazard: 490700.0
+    pounds: 8266.0
+  - year: 2020
+    score: 87.5
+    cancer_score: 0.0
+    noncancer_score: 87.5
+    hazard: 486580.5
+    pounds: 7089.0
+  - year: 2021
+    score: 86.4
+    cancer_score: 0.0
+    noncancer_score: 86.4
+    hazard: 481883.5
+    pounds: 5747.0
+  - year: 2022
+    score: 55.3
+    cancer_score: 0.0
+    noncancer_score: 55.3
+    hazard: 309718.5
+    pounds: 4533.0
+  top_chemicals:
+  - chemical: Barium compounds (except for barium sulfate (CAS No. 7727-43-7))
+    cas: N040
+    toxicity_category: Non-carcinogen
+    score: 6494.5
+    pounds: 5054.5
+  - chemical: Styrene
+    cas: 100-42-5
+    toxicity_category: Non-carcinogen
+    score: 123.1
+    pounds: 207726.0
+  - chemical: Acetone
+    cas: 67-64-1
+    score: 0.0
+    pounds: 1250.0
+  top_water_chemicals: []
+- facility_id: 43138GDYRT1689E
+  facility_number: '19372'
+  name: GOODYEAR TIRE & RUBBER CO
+  parent_name: GOODYEAR TIRE & RUBBER CO
+  federal_facility: false
+  latitude: 39.5306
+  longitude: -82.38127
+  street: 1689 E FRONT ST
+  city: LOGAN
+  state: OH
+  fips: '39073'
+  naics: '313210'
+  water_releases: false
+  scored: true
+  score: 1819.7
+  cancer_score: 22.9
+  noncancer_score: 1800.5
+  hazard: 4455444739.6
+  pounds: 1284575.0
+  pounds_by_media:
+    offsite: 1005173.0
+    air: 279402.0
+  first_year: 1988
+  last_year: 1999
+  years:
+  - year: 1988
+    score: 16.3
+    cancer_score: 14.8
+    noncancer_score: 3.9
+    hazard: 39369319.5
+    pounds: 124995.0
+  - year: 1989
+    score: 26.5
+    cancer_score: 8.1
+    noncancer_score: 19.7
+    hazard: 43856650.0
+    pounds: 120055.0
+  - year: 1990
+    score: 2.0
+    cancer_score: 0.0
+    noncancer_score: 2.0
+    hazard: 34287006.5
+    pounds: 60200.0
+  - year: 1991
+    score: 28.5
+    cancer_score: 0.0
+    noncancer_score: 28.5
+    hazard: 56132691.5
+    pounds: 207556.0
+  - year: 1992
+    score: 18.0
+    cancer_score: 0.0
+    noncancer_score: 18.0
+    hazard: 28717956.4
+    pounds: 142266.0
+  - year: 1993
+    score: 18.0
+    cancer_score: 0.0
+    noncancer_score: 18.0
+    hazard: 33456615.8
+    pounds: 38859.0
+  - year: 1994
+    score: 10.8
+    cancer_score: 0.0
+    noncancer_score: 10.8
+    hazard: 15039000.0
+    pounds: 2999.0
+  - year: 1995
+    score: 344.5
+    cancer_score: 0.0
+    noncancer_score: 344.5
+    hazard: 323723800.0
+    pounds: 90185.0
+  - year: 1996
+    score: 361.1
+    cancer_score: 0.0
+    noncancer_score: 361.1
+    hazard: 507344600.0
+    pounds: 140279.0
+  - year: 1997
+    score: 351.0
+    cancer_score: 0.0
+    noncancer_score: 351.0
+    hazard: 434098300.0
+    pounds: 120704.0
+  - year: 1998
+    score: 354.2
+    cancer_score: 0.0
+    noncancer_score: 354.2
+    hazard: 1119851400.0
+    pounds: 136590.0
+  - year: 1999
+    score: 288.7
+    cancer_score: 0.0
+    noncancer_score: 288.7
+    hazard: 1819567400.0
+    pounds: 99887.0
+  top_chemicals:
+  - chemical: Diisocyanates
+    cas: N120
+    toxicity_category: Non-carcinogen
+    score: 1699.6
+    pounds: 6301.0
+  - chemical: Methylenebis(phenylisocyanate) (MDI)
+    cas: 101-68-8
+    toxicity_category: Non-carcinogen
+    score: 90.4
+    pounds: 42399.0
+  - chemical: Dichloromethane (Methylene chloride)
+    cas: 75-09-2
+    toxicity_category: Carcinogen
+    score: 22.9
+    pounds: 18708.0
+  - chemical: Methyl ethyl ketone
+    cas: 78-93-3
+    toxicity_category: Non-carcinogen
+    score: 6.0
+    pounds: 586931.0
+  - chemical: Diethanolamine
+    cas: 111-42-2
+    toxicity_category: Non-carcinogen
+    score: 0.9
+    pounds: 3065.0
+  - chemical: Zinc compounds
+    cas: N982
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 300025.0
+  - chemical: Barium compounds (except for barium sulfate (CAS No. 7727-43-7))
+    cas: N040
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 281319.0
+  - chemical: Acetone
+    cas: 67-64-1
+    score: 0.0
+    pounds: 45667.0
+  top_water_chemicals: []
+- facility_id: 43138KYNSB1WEST
+  facility_number: '467'
+  name: MENNEL MILLING LOGAN
+  parent_name: THE MENNEL MILLING CO
+  federal_facility: false
+  latitude: 39.53802
+  longitude: -82.40921
+  street: 1 W FRONT ST
+  city: LOGAN
+  state: OH
+  fips: '39073'
+  naics: '311211'
+  water_releases: false
+  scored: true
+  score: 68.6
+  cancer_score: 0.0
+  noncancer_score: 68.6
+  hazard: 345000.0
+  pounds: 15.0
+  pounds_by_media:
+    air: 15.0
+  first_year: 1994
+  last_year: 1996
+  years:
+  - year: 1994
+    score: 23.1
+    cancer_score: 0.0
+    noncancer_score: 23.1
+    hazard: 115000.0
+    pounds: 5.0
+  - year: 1995
+    score: 22.9
+    cancer_score: 0.0
+    noncancer_score: 22.9
+    hazard: 115000.0
+    pounds: 5.0
+  - year: 1996
+    score: 22.6
+    cancer_score: 0.0
+    noncancer_score: 22.6
+    hazard: 115000.0
+    pounds: 5.0
+  top_chemicals:
+  - chemical: Chlorine
+    cas: 7782-50-5
+    toxicity_category: Non-carcinogen
+    score: 68.6
+    pounds: 15.0
+  top_water_chemicals: []
+- facility_id: 43138GDYRT2217E
+  facility_number: '52786'
+  name: GOODYEAR TIRE & RUBBER CO PLANT II
+  parent_name: GOODYEAR TIRE & RUBBER CO
+  federal_facility: false
+  latitude: 39.52424
+  longitude: -82.37131
+  street: 2217 E FRONT ST
+  city: LOGAN
+  state: OH
+  fips: '39073'
+  naics: '326199'
+  water_releases: false
+  scored: true
+  score: 56.8
+  cancer_score: 50.5
+  noncancer_score: 14.4
+  hazard: 35447290.6
+  pounds: 188884.0
+  pounds_by_media:
+    air: 108409.0
+    offsite: 80475.0
+  first_year: 1988
+  last_year: 1989
+  years:
+  - year: 1988
+    score: 30.9
+    cancer_score: 29.9
+    noncancer_score: 5.8
+    hazard: 22311370.6
+    pounds: 135929.0
+  - year: 1989
+    score: 26.0
+    cancer_score: 20.7
+    noncancer_score: 8.6
+    hazard: 13135920.0
+    pounds: 52955.0
+  top_chemicals:
+  - chemical: Dichloromethane (Methylene chloride)
+    cas: 75-09-2
+    toxicity_category: Carcinogen
+    score: 50.5
+    pounds: 62178.0
+  - chemical: Methylenebis(phenylisocyanate) (MDI)
+    cas: 101-68-8
+    toxicity_category: Non-carcinogen
+    score: 5.7
+    pounds: 5710.0
+  - chemical: Methyl ethyl ketone
+    cas: 78-93-3
+    toxicity_category: Non-carcinogen
+    score: 0.5
+    pounds: 90687.0
+  - chemical: Chloroethane
+    cas: 75-00-3
+    toxicity_category: Non-carcinogen
+    score: 0.1
+    pounds: 11239.0
+  - chemical: Acetone
+    cas: 67-64-1
+    score: 0.0
+    pounds: 19070.0
+  top_water_chemicals: []
+- facility_id: 43138SLKCK33828
+  facility_number: '29860'
+  name: SELKIRK METALBESTOS
+  parent_name: SELKIRK LLC
+  federal_facility: false
+  latitude: 39.55521
+  longitude: -82.39004
+  street: 33828 SUTTON RD
+  city: LOGAN
+  state: OH
+  fips: '39073'
+  naics: '332996'
+  water_releases: false
+  scored: false
+  score: 0.0
+  cancer_score: 0.0
+  noncancer_score: 0.0
+  hazard: 3069542377500.0
+  pounds: 552932.0
+  pounds_by_media:
+    offsite: 552932.0
+  first_year: 1996
+  last_year: 2003
+  years:
+  - year: 1996
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 547484970000.0
+    pounds: 104029.0
+  - year: 1997
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 437401655000.0
+    pounds: 84290.0
+  - year: 1999
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 678232393000.0
+    pounds: 118177.0
+  - year: 2000
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 678232393000.0
+    pounds: 118177.0
+  - year: 2001
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 197346989000.0
+    pounds: 42515.0
+  - year: 2002
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 481512227500.0
+    pounds: 81155.0
+  - year: 2003
+    score: 0.0
+    cancer_score: 0.0
+    noncancer_score: 0.0
+    hazard: 49331750000.0
+    pounds: 4589.0
+  top_chemicals:
+  - chemical: Chromium
+    cas: 7440-47-3
+    toxicity_category: Carcinogen
+    score: 0.0
+    pounds: 211676.0
+  - chemical: Nickel
+    cas: 7440-02-0
+    toxicity_category: Mixed
+    score: 0.0
+    pounds: 179337.0
+  - chemical: Copper
+    cas: 7440-50-8
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 66225.0
+  - chemical: Manganese
+    cas: 7439-96-5
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 64115.0
+  - chemical: Cobalt
+    cas: 7440-48-4
+    toxicity_category: Carcinogen
+    score: 0.0
+    pounds: 22354.0
+  - chemical: Phosphorus (yellow or white)
+    cas: 12185-10-3
+    toxicity_category: Non-carcinogen
+    score: 0.0
+    pounds: 9225.0
+  top_water_chemicals: []

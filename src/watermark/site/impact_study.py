@@ -174,6 +174,7 @@ _STUDY_PROJECT_KINDS = frozenset(
 # How a refused kind is named in the sentence a reader sees.
 _KIND_LABELS = {
     FacilityKind.BATTERY_MANUFACTURER.value: "a battery manufacturer",
+    FacilityKind.TREATMENT_WORKS.value: "a municipal wastewater treatment plant",
     FacilityKind.PAPER_MILL.value: "a paper mill",
     FacilityKind.STEAM_ELECTRIC_STATION.value: "a steam electric generating station",
 }

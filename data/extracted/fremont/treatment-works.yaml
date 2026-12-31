@@ -1,0 +1,15 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00007.pdf
+  page: 1
+  sha256: 2003c4b59791e53ce5e82670e6f101a40162316a2ded531f19cac95e27733bf1
+permit:
+  facility_name: Fremont Water Reclamation Center
+  permittee: City of Fremont
+  facility_address: 1019 Sand Road
+  permit_no: 2PD00007*WD
+  application_no: OH0025291
+  effective_date: October 1, 2024
+  expiration_date: September 30, 2029
+scope: '[verified] Authorization sheet only. Dates describe this instrument. Renewal, subsequent changes,
+  sewer customers and current operations remain open.'

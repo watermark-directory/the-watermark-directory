@@ -11,10 +11,13 @@ hand-edit.
 
 ## Known gaps & caveats
 
-- Only the climatology has been pulled, at registration (#2503). `watermark onboard violet-township`
-  has not been run, so the NOAA Atlas-14 storm depths and the rest of the floor are missing.
 - Review every value against its source before promotion.
 
 ## Regenerate
 
 `watermark --site violet-township nasa-power --write`
+
+## Design storms
+
+[NOAA Atlas 14 depths](atlas14-corridor-ddf.yaml) use the same point as the
+[USGS boundaries](../../violet-township/README.md). Regenerate with `uv run watermark onboard violet-township`.

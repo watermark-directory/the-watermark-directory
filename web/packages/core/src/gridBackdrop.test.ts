@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import * as bundle from "./bundle";
 import { buildBackupRecord, buildDemandPressure, buildGridBackdrop, buildGridBaseline } from "./gridBackdrop";
 
 // The grid backdrop reads the committed per-site bundles (`web/sites/<slug>/`), so these run
@@ -72,9 +73,13 @@ describe("gridBackdrop — the backdrop describes the place, not the campus (#16
   });
 
   it("a site with no grid feed returns null — the caller locks, never borrows", () => {
-    // Fremont: two utilities serve the city (Toledo Edison + AEP Ohio), so its profile names
-    // none and no grid feed is pulled (#2375). Coshocton held this slot until its floor landed.
-    expect(buildGridBackdrop("fremont")).toBeNull();
+    const hasFeed = vi.spyOn(bundle, "hasFeed").mockReturnValue(false);
+    try {
+      expect(buildGridBackdrop("fremont")).toBeNull();
+      expect(buildGridBaseline("fremont")).toBeNull();
+    } finally {
+      hasFeed.mockRestore();
+    }
   });
 });
 
@@ -154,7 +159,7 @@ describe("gridBackdrop — the backup record is feed-sourced, not a second copy 
 
   it("a facility with no disclosed gensets is null — it never inherits Lima's fleet", () => {
     // Urbana's facility is site-plan-grounded (floor area, no air permit); WPAFB is a federal
-    // enclave, which is forbidden genset fields at the type level; Fremont has no feed at all.
+    // enclave, which is forbidden genset fields at the type level; Fremont has a grid profile but no facility.
     expect(buildBackupRecord("urbana")).toBeNull();
     expect(buildBackupRecord("wpafb")).toBeNull();
     expect(buildBackupRecord("fremont")).toBeNull();

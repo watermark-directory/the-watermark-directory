@@ -150,7 +150,13 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     const expected = new Map([
       ["defiance", "a paper mill"],
       ["jeffersonville", "a battery manufacturer"],
+      ["lordstown", "a steam electric generating station"],
     ]);
+    for (const slug of bundled) {
+      if (manifestOrNull(slug)?.facility?.primary_kind === "treatment_works") {
+        expected.set(slug, "a municipal wastewater treatment plant");
+      }
+    }
     const named: string[] = [];
     for (const slug of bundled) {
       for (const def of STUDY_CHAPTERS) {

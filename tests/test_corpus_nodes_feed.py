@@ -20,7 +20,7 @@ from watermark.site.corpus_nodes import build_corpus_nodes
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_CV = "2.33.1"
+_CV = "2.34.1"
 
 
 def _mirror() -> Mirror:

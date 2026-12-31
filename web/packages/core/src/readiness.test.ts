@@ -170,11 +170,11 @@ describe("facility-domain gating", () => {
     expect(facilityLoadAvailable("lima")).not.toBe(facilityLoadAvailable("urbana"));
   });
 
-  it("is closed for a facility-less site (no campus load to read)", () => {
-    // xenia carries no SiteFacility → facility absent → the load read is off, not fabricated.
-    expect(facilityState("xenia")).toBe("absent");
-    expect(domainPresent("xenia", "facility")).toBe(false);
-    expect(facilityLoadAvailable("xenia")).toBe(false);
+  it("does not infer campus loads from public works or generating stations", () => {
+    for (const slug of ["xenia", "lordstown", "piketon", "ottawa", "newark", "shalersville"]) {
+      expect(facilityState(slug)).toBe("live");
+      expect(facilityLoadAvailable(slug)).toBe(false);
+    }
   });
 });
 
@@ -210,48 +210,30 @@ describe("lensStatus (#1913)", () => {
     expect(statuses("findlay")).toEqual(statuses("lima"));
   });
 
-  it("opens only what a stub-tier peer's record earns, and nothing else", () => {
-    // Fremont: registered, committed bundle, still Stub tier. Its floor is only `seeded` — the
-    // county feeds landed but the grid feed cannot, because two utilities serve the city and the
-    // profile names neither (#2375) — and it has no record, facility or places.
-    //
-    // Coshocton held this slot until its floor landed and lifted it to Backdrop. What the test is
-    // for is unchanged: a lens opens on its OWN domain's evidence and on nothing else. A seeded
-    // backdrop opens Economy and Environment; the absent record keeps Disclosure shut; Land and
-    // Power stay shut with nothing behind them. Nothing is scaffolded or borrowed from Lima.
-    expect(siteTier("fremont")).toBe("stub");
-    expect(statuses("fremont")).toEqual({
-      land: "locked",
-      power: "locked",
-      environment: "available",
-      economy: "available",
-      disclosure: "locked",
-    });
+  it("opens the place and record lenses without sizing a wastewater plant", () => {
+    for (const slug of ["mansfield", "fremont"]) {
+      expect(siteTier(slug)).toBe("reference");
+      expect(statuses(slug)).toEqual(statuses("lima"));
+      expect(facilityLoadAvailable(slug)).toBe(false);
+    }
   });
 
-  it("opens the lenses a partial peer has the domains for, and only those", () => {
-    // Mansfield is the clean mid-tier read: places live (a committed footprint) and the backdrop
-    // floor pulled, but no disclosed facility. So Land opens off `places`, the two floor lenses
-    // open off the backdrop, and Power locks on `facility`.
-    //
-    // Disclosure USED to lock here too, which made this the suite's one two-locks-on-two-domains
-    // case. It no longer does: the City of Mansfield WWTP's NPDES permit `2PE00001` landed in the
-    // corpus and lifted `record` absent → seeded, and Disclosure gates on exactly that domain. The
-    // expectation moves rather than the site being swapped out, because after that ingest NO
-    // registered site is left with `places` active and `record` absent — the shape is gone from
-    // the network, not just from this peer. Readiness is a standing property: it rose because a
-    // source landed, which is the system working. `facility` is still absent, so the "and only
-    // those" half of this test survives on Power.
-    expect(statuses("mansfield")).toEqual({
-      land: "available",
+  it("keeps land and power locked when only discharge reports are present", async () => {
+    const root = makePeerBundle("peer", [], {
+      tier: "case",
+      domains: { ...LIVE, facility: "absent", record: "live" },
+    });
+    const r = await loadReadiness(root);
+    expect(r.facilityState("peer")).toBe("absent");
+    expect(r.domainPresent("peer", "facility")).toBe(false);
+    expect(r.facilityLoadAvailable("peer")).toBe(false);
+    expect(Object.fromEntries(LENS_ORDER.map((id) => [id, r.lensStatus("peer", id)]))).toEqual({
+      land: "locked",
       power: "locked",
       environment: "available",
       economy: "available",
       disclosure: "available",
     });
-    // Power's lock here is the FACILITY half, not the section half: the economy section is open.
-    expect(sectionStatus("mansfield", "economy")).toBe("available");
-    expect(domainPresent("mansfield", "facility")).toBe(false);
   });
 
   it("opens Power on a screening-only facility — the lens gates on presence, not depth", () => {

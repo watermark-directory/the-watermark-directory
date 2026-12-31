@@ -1362,6 +1362,14 @@ def _collect_feeds(settings: Settings) -> tuple[list[_Feed], Corpus]:
         campus = gismap_mod.campus_from_parcels(settings)
         if campus is not None:
             feeds.append(_geo_feed(campus))
+    # Some municipal plants have their own reviewed parcels apart from the site layer.
+    for facility in active_profile(settings).facilities:
+        if facility.works and facility.parcels_relpath:
+            treatment = gismap_mod.parcel_layer(
+                settings.data_dir / facility.parcels_relpath, "treatment"
+            )
+            if treatment is not None:
+                feeds.append(_geo_feed(treatment))
     # The federal-enclave boundary (#1664) — emitted for ANY site that commits one, Lima included:
     # unlike the campus branch above it reads no shared Lima artifact, only the site's own
     # `federal_land_relpath`, so there is nothing to leak. It is the non-CAMA land path the

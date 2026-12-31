@@ -61,10 +61,11 @@ describe("gridLoad — the load baseline is feed-sourced, not a second copy (#16
     expect(Math.round(equivalentHomes(annualGwh(348), baseline.householdKwhYr) / 1000)).toBe(261);
   });
 
-  it("a site with no grid feed yields no baseline — it never inherits Lima's utility", () => {
-    // Fremont's county floor landed (#2375) but not its grid feed: two utilities serve the city
-    // and the profile names neither, so there is no baseline to borrow.
-    expect(buildGridBaseline("fremont")).toBeNull();
+  it("uses the utility at the Fremont point without inferring household demand", () => {
+    const fremont = buildGridBaseline("fremont");
+    expect(fremont?.utilityLabel).toContain("AEP Ohio");
+    expect(fremont?.utilityRetailGwh).toBeGreaterThan(0);
+    expect(fremont?.householdKwhYr).toBeNull();
   });
 });
 
