@@ -193,7 +193,7 @@ export function facilityState(slug: string): DomainState {
   return siteDomainStates(slug).facility;
 }
 
-/** A filed cooling design can ground a campus while its load remains a screen. */
+/** Infrastructure and cooling records can establish a campus while its IT load stays unverified. */
 export function facilityLoadAvailable(slug: string): boolean {
   if (facilityState(slug) !== "live") return false;
   const kind = loadManifest(slug).facility?.primary_kind;

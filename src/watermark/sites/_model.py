@@ -603,6 +603,39 @@ class PermitEquipment(BaseModel):
         return self
 
 
+class CampusInfrastructure(BaseModel):
+    """A quantified permit scope or executed service reservation, never a demand input."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+
+    instrument: Literal["permit", "executed_utility_agreement"]
+    party: str = Field(min_length=1)
+    citation: str = Field(min_length=1)
+    source_url: str = Field(pattern=r"^https://[^\s/]+/\S+$")
+    metric: Literal[
+        "Permitted emergency generators",
+        "Reserved water capacity",
+        "Authorized wetland fill",
+        "Planned land disturbance",
+    ]
+    quantity: float = Field(gt=0, allow_inf_nan=False)
+    unit: Literal["generators", "gal/day", "acres"]
+    scope: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_instrument(self) -> CampusInfrastructure:
+        reservation = self.metric == "Reserved water capacity"
+        if reservation != (self.instrument == "executed_utility_agreement"):
+            raise ValueError("a water reservation requires an executed utility agreement")
+        generators = self.metric == "Permitted emergency generators"
+        if generators and not self.quantity.is_integer():
+            raise ValueError("generator counts must be whole numbers")
+        expected = "gal/day" if reservation else "generators" if generators else "acres"
+        if self.unit != expected:
+            raise ValueError(f"{self.metric} requires {expected}")
+        return self
+
+
 class FiledCampusCapacity(BaseModel):
     """Whole-campus electrical design in an operator's filing. Never an IT input."""
 
@@ -725,6 +758,7 @@ class SiteFacility(BaseModel):
     footprint_relpath: str | None = None
     parcels_relpath: str | None = None
 
+    infrastructure: CampusInfrastructure | None = None
     # The filed total includes overhead and cannot serve as an input to IT x PUE.
     design_capacity: FiledCampusCapacity | None = None
 
@@ -911,11 +945,14 @@ class SiteFacility(BaseModel):
                     f"carries its `{field_name}` block and no other kind carries one"
                 )
         if self.kind is FacilityKind.DATA_CENTER:
+            if self.infrastructure and not self.operator:
+                raise ValueError("campus infrastructure requires a named operator or developer")
             if self.design_capacity and not self.operator:
                 raise ValueError("a filed campus design requires a named operator")
             return self
         # The data-center dimensions, by the name a profile would set them under.
         dc_only: tuple[tuple[str, object], ...] = (
+            ("infrastructure", self.infrastructure),
             ("design_capacity", self.design_capacity),
             ("it_load_mw", self.it_load_mw),
             ("it_load_low_mw", self.it_load_low_mw),
@@ -1256,7 +1293,8 @@ class SiteFacility(BaseModel):
         """True when the facility carries instrument-grade documentary evidence — the #1630 signal
         that grades facility readiness ``live`` rather than ``seeded``.
 
-        A named operator's filed campus design qualifies independently of IT load.
+        A filed campus design, a quantified permit scope or an executed utility reservation
+        qualifies independently of IT load. Only it_load_grounding grades the IT estimate.
         Other routes include an IT load grounded in a primary instrument (a wired air permit or a
         filed disclosure — ``it_load_grounding`` in {permit, disclosure}) **or** a cooling mechanism
         disclosed by a [verified] document/connector. A site-plan / FAQ / floor-area SCREENING
@@ -1276,7 +1314,7 @@ class SiteFacility(BaseModel):
         block = self.installation or self.industrial_record
         if block is not None:
             return block.record_source in ("document", "connector")
-        if self.design_capacity is not None:
+        if self.design_capacity is not None or self.infrastructure is not None:
             return True
         return self.it_load_grounding in (
             ItLoadGrounding.PERMIT,

@@ -1431,6 +1431,17 @@ def _compose_project(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition
     if facility is None:
         return _EMPTY
     stats: list[StudyStat] = []
+    if record := facility.get("infrastructure"):
+        stats.append(
+            StudyStat(
+                label=record["metric"],
+                value=_js_num(record["quantity"]),
+                unit=record["unit"],
+                evidence="verified",
+                sub=record["scope"],
+                source=record["citation"],
+            )
+        )
     if capacity := facility.get("design_capacity"):
         stats.append(
             StudyStat(

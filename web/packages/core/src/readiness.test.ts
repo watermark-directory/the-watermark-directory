@@ -116,11 +116,7 @@ describe("domain activation (manifest readiness block)", () => {
     // record-bearing domains were already live, and the only thing holding it was the retired
     // `story` domain, which #1457 proposed clearing by committing a leads YAML.
     expect(siteTier("fort-wayne")).toBe("reference");
-    // Urbana is a Case site after the Highland55 land-assembly sourcing (#1328): the floor plus a
-    // committed parcel footprint (`places` live) was already enough, and the tier is unmoved by
-    // `record` going seeded (#1642) and then live on its published extractions (#1724) — one
-    // above-floor domain is the bar, and Urbana has had one throughout.
-    expect(siteTier("urbana")).toBe("case");
+    expect(siteTier("urbana")).toBe("reference");
   });
 
   it("exposes the five domain states from the manifest", () => {
@@ -139,9 +135,7 @@ describe("domain activation (manifest readiness block)", () => {
     // than on a stale claim. The manifest is a reader of the feed at every step.
     expect(urbana.record).toBe("live");
     expect(urbana.places).toBe("live"); // committed parcel footprint (parcel-assemblage.geojson)
-    // The Urbana Technology Hub facility is SCREENING-only (floor-area [inference] load, MW [open]) →
-    // `seeded`, distinguished from a permit-grounded facility, not floated to `live` (#1630).
-    expect(urbana.facility).toBe("seeded");
+    expect(urbana.facility).toBe("live");
   });
 
   it("opens Urbana's own leads board (feed-driven, #796) without borrowing Lima's", () => {
@@ -161,13 +155,15 @@ describe("facility-domain gating", () => {
     // Lima's facility is permit-grounded (instrument depth) → live → its load read renders.
     expect(facilityState("lima")).toBe("live");
     expect(facilityLoadAvailable("lima")).toBe(true);
+    for (const slug of ["bowling-green", "troy-piqua", "urbana", "van-wert"]) {
+      expect(facilityState(slug)).toBe("live");
+      expect(facilityLoadAvailable(slug)).toBe(false);
+    }
     expect(facilityState("west-union")).toBe("live");
     expect(facilityLoadAvailable("west-union")).toBe(false);
     expect(facilityState("wilmington")).toBe("live");
     expect(facilityLoadAvailable("wilmington")).toBe(false);
-    // Urbana's facility is disclosed but SCREENING-only → seeded: the domain is PRESENT, but the
-    // load read is withheld — the #1630 distinction the old `live`-collapse erased.
-    expect(facilityState("urbana")).toBe("seeded");
+    expect(facilityState("urbana")).toBe("live");
     expect(domainPresent("urbana", "facility")).toBe(true); // present…
     expect(facilityLoadAvailable("urbana")).toBe(false); //   …but not grounded → gate closed
     // A live → seeded regression visibly flips the gate (the acceptance's observability check).
@@ -240,12 +236,8 @@ describe("lensStatus (#1913)", () => {
     });
   });
 
-  it("opens Power on a screening-only facility — the lens gates on presence, not depth", () => {
-    // Urbana's facility is `seeded` (a floor-area [inference] load, MW still [open]). That is
-    // enough for "whose grid carries it" to be a question worth asking; whether the LOAD READ may
-    // render as grounded output stays the narrower `facilityLoadAvailable` gate (#1630), which the
-    // lens deliberately does not duplicate.
-    expect(facilityState("urbana")).toBe("seeded");
+  it("opens Power while withholding ungrounded IT demand", () => {
+    expect(facilityState("urbana")).toBe("live");
     expect(lensAvailable("urbana", "power")).toBe(true);
     expect(facilityLoadAvailable("urbana")).toBe(false);
   });

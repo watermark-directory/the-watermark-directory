@@ -157,6 +157,17 @@
         "default": null,
         "title": "Facility Type"
       },
+      "infrastructure": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/CampusInfrastructure"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
       "design_capacity": {
         "anyOf": [
           {
@@ -663,6 +674,76 @@
         "outlines"
       ],
       "title": "BuildingPlan",
+      "type": "object"
+    },
+    "CampusInfrastructure": {
+      "additionalProperties": false,
+      "description": "A quantified permit scope or executed service reservation, never a demand input.",
+      "properties": {
+        "instrument": {
+          "enum": [
+            "permit",
+            "executed_utility_agreement"
+          ],
+          "title": "Instrument",
+          "type": "string"
+        },
+        "party": {
+          "minLength": 1,
+          "title": "Party",
+          "type": "string"
+        },
+        "citation": {
+          "minLength": 1,
+          "title": "Citation",
+          "type": "string"
+        },
+        "source_url": {
+          "pattern": "^https://[^\\s/]+/\\S+$",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "Permitted emergency generators",
+            "Reserved water capacity",
+            "Authorized wetland fill",
+            "Planned land disturbance"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "quantity": {
+          "exclusiveMinimum": 0,
+          "title": "Quantity",
+          "type": "number"
+        },
+        "unit": {
+          "enum": [
+            "generators",
+            "gal/day",
+            "acres"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "scope": {
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        }
+      },
+      "required": [
+        "instrument",
+        "party",
+        "citation",
+        "source_url",
+        "metric",
+        "quantity",
+        "unit",
+        "scope"
+      ],
+      "title": "CampusInfrastructure",
       "type": "object"
     },
     "ContextPlan": {

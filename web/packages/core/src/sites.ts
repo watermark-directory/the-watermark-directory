@@ -160,11 +160,7 @@ export interface NetworkSite {
 // NDA-era name for the Bowling Green campus, and it is in a public record: the Middleton Township
 // trustees went into executive session on 2023-07-19 "for the purpose of hearing a presentation by
 // Project Accordion personnel" (data/documents/bowling-green/middleton-township/07192023.pdf).
-// Bowling Green is `comingSoon` for Findlay's reason and one of its own (#1441): the site is not
-// `selectable`, and its `facility` domain reads `seeded` rather than `live` because the campus's
-// ~180 MW is a disclosed [reference] figure with no instrument behind it (#1630). The record it
-// would walk is real — the CRA resolution, the seller-name rezonings, the contested 2026 roll call
-// — so the story is advertised rather than hidden.
+// The generator permit now grounds Bowling Green's facility. Its IT load remains an estimate.
 const WALKS: Partial<Record<string, readonly WalkRef[]>> = {
   // ONE walk survives (#1971, epic #1968). Fort Wayne's Project Zodiac, Findlay's Flagpole and
   // Bowling Green's Project Accordion were ABSORBED into their sites' impact studies (#1970) —

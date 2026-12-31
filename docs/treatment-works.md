@@ -145,11 +145,24 @@ establish separate industrial facilities. Neither depends on a municipal custome
 the Cosler Farm engineering response filed with city planning. The documented
 cooling method leaves the floor-area load estimate at screening grade.
 
-## Remaining Case sites at the December 31, 2026 review
+## Campus evidence at the December 31, 2026 review
 
-The rebuilt manifests have live backdrop and record domains at all 49 sites.
-Four mapped campuses still need a primary filing that identifies the
-operator and design capacity, supports an IT estimate or documents cooling.
+All 49 sites reach Reference. The four entries below qualify through a
+site-specific permit or executed utility agreement that quantifies the
+infrastructure or authorized work. The [filing review](../data/research/campus-filings-2026-12-31/findings.md)
+links the project names and coordinates to the underlying records.
+
+| Campus | Facility evidence | Limit |
+| --- | --- | --- |
+| Bowling Green | [Liames P0140430](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189722) lists seven emergency generators. | Excludes three fire pumps and Apollo. Electrical ratings remain open. |
+| Troy-Piqua | [Executed J5 agreement, Exhibit B](../data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml) reserves up to 2 million gallons a day at Tier II. | The 500 million gallon annual ceiling also applies. Neither limit measures cooling water. |
+| Urbana | [251995W](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3963850) authorizes 0.07 acre of wetland fill for a mixed development with an electrical substation. | The approval gives no substation rating or authority to operate a data center. |
+| Van Wert | [QTS coverage](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209398) applies to the [notice](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4209395) reporting 792 acres of planned disturbance. | This is a construction scope. Actual grading and operating demand remain open. |
+
+A permit number, a proposed agreement or an announced figure alone does
+not qualify. The four studies retain their existing power screens and
+cooling assumptions. The project chapter shows the documented quantity
+separately from estimated IT load.
 
 West Union reaches Reference on [Amazon’s signed application](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4289717).
 Block 19 (PDF p. 49) and the report (p. 7) give the
@@ -166,7 +179,7 @@ projects. The Wood County query reached the 2,000-result limit. It included
 Liames, whose permit is linked below. These are index checks. An application
 under a different entity or outside the public index could change the result.
 
-| Site | Evidence still needed |
+| Site | Remaining power and cooling questions |
 | --- | --- |
 | [Bowling Green](../data/extracted/bowling-green/data-centers.md) | Liames P0140430 identifies backup engines. Obtain public electrical ratings or a filed cooling design. Apollo's generating station has its own permit. |
 | [Troy-Piqua](../data/extracted/troy-piqua/data-centers.md) | A filed design or amendment reconciling J5's evaporation language with the [city’s closed-loop description](https://piquaoh.gov/1673/Data-Center-Project) and Meta's later dry-cooler description. |

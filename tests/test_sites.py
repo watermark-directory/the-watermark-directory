@@ -1344,10 +1344,7 @@ def test_facility_load_may_be_entirely_open() -> None:
 
 
 def test_it_load_grounding_grades_documentary_depth() -> None:
-    """The #1630 grounding grade drives facility readiness. ``permit`` is DERIVED from a wired air
-    permit; a non-permit disclosed load reports its declared grade; an [open] load has none.
-    ``is_instrument_grounded`` (the readiness ``live`` signal) is true only for permit / disclosure
-    grounding (or a document-disclosed cooling mechanism)."""
+    """A facility can have permit evidence while its IT estimate remains a screen."""
     from watermark.sites import ItLoadGrounding
 
     lima = SITES["lima"].facility  # air-permit-grounded (OEPA PTI)
@@ -1361,11 +1358,11 @@ def test_it_load_grounding_grades_documentary_depth() -> None:
     urbana = SITES["urbana"].facility  # floor-area SCREENING [inference]
     assert urbana is not None
     assert urbana.it_load_grounding is ItLoadGrounding.SCREENING
-    assert not urbana.is_instrument_grounded
+    assert urbana.is_instrument_grounded
     van_wert = SITES["van-wert"].facility  # announced-ceiling [reference]
     assert van_wert is not None
     assert van_wert.it_load_grounding is ItLoadGrounding.REFERENCE
-    assert not van_wert.is_instrument_grounded
+    assert van_wert.is_instrument_grounded
     # An [open] load has no grade at all (a rezoning-only campus).
     ardent = SITES["wilmington"].facilities[1]
     assert ardent.it_load_mw is None and ardent.it_load_grounding is None

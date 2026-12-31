@@ -2,9 +2,8 @@
 
 The readiness model is *additive*: a site is the domains that actually have a story there,
 each ``absent | seeded | live`` from ``(SiteProfile, feed counts)`` alone, with a single tier
-derived from that vector. These tests pin the five canonical shapes named in the epic —
-Lima (``reference``), Fort Wayne + Urbana (``case``), a backdrop-staged site (``backdrop``),
-and a stub (``stub``) — plus the per-domain predicate boundaries.
+derived from that vector. These tests cover all four tiers and the per-domain
+predicate boundaries, including campuses with a verified project scope and estimated IT load.
 """
 
 from __future__ import annotations
@@ -60,22 +59,14 @@ def test_facility_states() -> None:
     assert findlay.facility is not None
     assert findlay.facility.it_load_grounding is ItLoadGrounding.DISCLOSURE
     assert domain_states(findlay, _counts())["facility"] == "live"
-    # Screening-only [inference] → seeded (Urbana's floor-area bracket, MW [open], #1327). No longer
-    # floated to `live` by its demand-pressure feed — distinguished from Lima / Fort Wayne (#1630).
-    urbana = SITES["urbana"]
-    assert urbana.facility is not None
-    assert urbana.facility.it_load_grounding is ItLoadGrounding.SCREENING
-    assert (
-        domain_states(urbana, _counts(**{"economics-demand-pressure": 1}))["facility"] == "seeded"
-    )
-    # Announced-ceiling [reference] → seeded (Van Wert's announced "up to" ceiling). Springfield
-    # held this example until its final air FEPTIO P0137676 surfaced (#1414) — now permit → live.
-    van_wert = SITES["van-wert"]
-    assert van_wert.facility is not None
-    assert van_wert.facility.it_load_grounding is ItLoadGrounding.REFERENCE
-    assert (
-        domain_states(van_wert, _counts(**{"economics-demand-pressure": 1}))["facility"] == "seeded"
-    )
+    # The load grade remains independent of an issued infrastructure permit.
+    for slug, grade in (
+        ("urbana", ItLoadGrounding.SCREENING),
+        ("van-wert", ItLoadGrounding.REFERENCE),
+    ):
+        site = SITES[slug]
+        assert site.facility and site.facility.it_load_grounding is grade
+        assert domain_states(site, _counts())["facility"] == "live"
     springfield = SITES["springfield"]
     assert springfield.facility is not None
     assert springfield.facility.it_load_grounding is ItLoadGrounding.PERMIT
@@ -89,12 +80,12 @@ def test_facility_states() -> None:
 
 
 def test_facility_grading_distinguishes_permit_from_screening() -> None:
-    """The #1630 acceptance: a permit-grounded and a screening-only facility produce DISTINGUISHABLE
-    readiness (they collapsed to one ``live`` label before). Same floor, same (irrelevant) feeds —
-    only the facility grade differs, driven by the profile's own documentary depth."""
+    """Without its permit, the same campus and demand-pressure feed only seed the domain."""
     counts = _counts(**{"economics-demand-pressure": 1})
-    permit = SITES["lima"]  # air-permit-grounded (OEPA PTI)
-    screening = SITES["urbana"]  # floor-area [inference] screening, MW [open]
+    permit = SITES["urbana"]
+    assert permit.facility
+    bare = permit.facility.model_copy(update={"infrastructure": None})
+    screening = permit.model_copy(update={"facilities": (bare,)})
     assert permit.facility is not None and permit.facility.is_instrument_grounded
     assert screening.facility is not None and not screening.facility.is_instrument_grounded
     assert domain_states(permit, counts)["facility"] == "live"
@@ -285,13 +276,7 @@ def test_tier_case_via_record_only() -> None:
     assert site_tier(states) == "case"
 
 
-def test_tier_case_urbana() -> None:
-    # Urbana's real shape (#1327 / #1328): the floor, plus a committed parcel footprint (places
-    # live, geo/campus) and its scoped Highland55 / OEPA document corpus (record live). The
-    # disclosed Urbana Technology Hub facility is SCREENING-only ([inference] floor-area load, MW
-    # [open]) → facility `seeded`, not live (#1630) — its demand-pressure feed no longer floats it.
-    # Places + record live over the floor still ⇒ `case`. `inquiry` is not passed here and so reads
-    # `absent` (#1971) — the tier must not care either way, which is the point.
+def test_urbana_infrastructure_grounds_the_facility_without_inquiry() -> None:
     urbana = SITES["urbana"]
     states = domain_states(
         urbana,
@@ -301,11 +286,9 @@ def test_tier_case_urbana() -> None:
     )
     assert states["record"] == "live"
     assert states["places"] == "live"
-    assert (
-        states["facility"] == "seeded"
-    )  # screening-only, distinguished from permit-grounded (#1630)
+    assert states["facility"] == "live"
     assert states["inquiry"] == "absent"
-    assert site_tier(states) == "case"
+    assert site_tier(states) == "reference"
 
 
 @pytest.mark.usefixtures("without_facility")
@@ -364,3 +347,28 @@ def test_domain_states_total_and_pure(slug: str) -> None:
     states = domain_states(SITES[slug], _counts())
     assert set(states) == set(DOMAINS)
     assert all(v in ("absent", "seeded", "live") for v in states.values())
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("quantity", 0),
+        ("quantity", 1.5),
+        ("quantity", float("inf")),
+        ("unit", "acres"),
+        ("instrument", "draft"),
+        ("instrument", "executed_utility_agreement"),
+        ("party", " "),
+        ("citation", ""),
+        ("source_url", "unfiled"),
+    ],
+)
+def test_infrastructure_requires_a_quantified_instrument(field: str, value: object) -> None:
+    from pydantic import ValidationError
+
+    from watermark.sites._model import CampusInfrastructure
+
+    fac = SITES["bowling-green"].facility
+    assert fac and fac.infrastructure
+    with pytest.raises(ValidationError):
+        CampusInfrastructure.model_validate({**fac.infrastructure.model_dump(), field: value})
