@@ -1,5 +1,8 @@
 """Facility locations must resolve against that site's own records."""
 
+import json
+from pathlib import Path
+
 import pytest
 from pydantic import ValidationError
 
@@ -25,10 +28,6 @@ def test_points_match_their_instruments() -> None:
             "extracted/oepa/sidney/DSW401251911W.epa.yaml",
         ],
         "van-wert": ["extracted/oepa/van-wert/2GC08872.noi.npdes.yaml"],
-        "west-union": [
-            "documents/usace/west-union/filename-map.yaml",
-            "documents/oepa/west-union/filename-map.yaml",
-        ],
         "portsmouth": [
             "extracted/permits/dazzler-permits/4081910.epa.yaml",
             "extracted/permits/dazzler-permits/4081903.epa.yaml",
@@ -42,6 +41,19 @@ def test_points_match_their_instruments() -> None:
             record = (settings.data_dir / path).read_text()
             assert str(point.latitude) in record and str(point.longitude) in record
             assert point.citation.startswith("[verified]")
+
+
+def test_buck_canyon_points_preserve_instrument_attribution() -> None:
+    """Replay the two separately catalogued transcriptions without reading source documents."""
+    fixture = Path(__file__).parent / "fixtures/gis/buck-canyon-points.json"
+    rows = build_facility_feed(Settings(site="west-union"))
+    assert rows
+    points = rows[0].project_points
+    for record in json.loads(fixture.read_text()):
+        (point,) = [p for p in points if record["instrument"] in p.citation]
+        assert point.citation.startswith("[verified]")
+        assert (point.latitude, point.longitude) == (record["latitude"], record["longitude"])
+    assert len(points) == 2
 
 
 def test_no_boundary_inheritance_between_facilities() -> None:

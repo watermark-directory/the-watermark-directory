@@ -105,6 +105,7 @@ const locations = markers.flatMap((m) =>
   (facilities?.get(m.slug) ?? []).flatMap((group) =>
     group.rows.map((row) => ({
       id: `${m.slug}:${row.key}`,
+      slug: m.slug,
       place: m.badge,
       href: m.href,
       row,
@@ -309,7 +310,7 @@ const openCount = markers.filter((m) => m.open).length;
                 </g>
               </defs>
               <g transform={geo.overview}>
-                <use href={`#${uid}-land-${id}`} fill="#308164" fill-opacity=".55" fill-rule="evenodd" stroke="#124938" stroke-width="6" />
+                <use href={`#${uid}-land-${id}`} fill="var(--data-2)" fill-opacity=".55" fill-rule="evenodd" stroke="var(--data-1)" stroke-width="6" />
                 {geo.points.map(p=><circle cx={p.x} cy={p.y} r="6" fill="#ae370d" />)}
               </g>
             </g>
@@ -439,7 +440,7 @@ const openCount = markers.filter((m) => m.open).length;
       {basins.length > 0 && <span class="nmap-basin-hint"> Select a basin on the map to zoom in and filter sites.</span>}
       {clusters.length > 0 && " Select a numbered group to zoom in."}
     </p>
-    {filters && <p class="nmap-cap-line nmap-layer">Numbers count facilities of the same type and lifecycle group. Faded circles have no matching facilities. Green outlines show documented land. Select a town to inspect the geography and sources for its facilities.</p>}
+    {filters && <p class="nmap-cap-line nmap-layer">Numbers count facilities of the same type and lifecycle group. Faded circles have no matching facilities. Shaded outlines show documented land. Select a town to inspect the geography and sources for its facilities.</p>}
     <p class="nmap-cap-line">Simplified geography · State and county lines from the 2017 U.S. Census via U.S. Atlas · Rivers from USGS and Natural Earth.</p>
     {basins.length > 0 && <p class="nmap-cap-line">Basin outlines group USGS watershed units. Town centers can lie outside their receiving basin. Wabash shows the Upper Wabash.</p>}
   </figcaption>
