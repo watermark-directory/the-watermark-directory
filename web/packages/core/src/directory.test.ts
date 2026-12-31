@@ -226,6 +226,14 @@ describe("directory hypotheses — one network, read three ways (#308)", () => {
     expect([row("bowling-green")?.cells[4].text, row("bowling-green")?.cells[5].text]).toEqual(["8", "5"]);
   });
 
+  it("summarizes multiple facilities without assigning one stage to the whole town", () => {
+    const rows = buildHypothesisView("water", ROLLUP, DATA, (slug) =>
+      slug === "west-union" ? { count: 3 } : null,
+    ).groups.flatMap((group) => group.rows);
+    expect(rows.find((row) => row.slug === "west-union")?.cells.at(-1)?.text).toBe("3 facilities");
+    expect(rows.find((row) => row.slug !== "west-union")?.cells.at(-1)?.text).toBe("—");
+  });
+
   it("distinguishes a measured zero from an unmeasured dash — the two are different claims", () => {
     const v = buildHypothesisView("water", ROLLUP, DATA, FAC_STATUS);
     const rows = v.groups.flatMap((g) => g.rows);

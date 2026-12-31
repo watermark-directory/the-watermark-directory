@@ -22,7 +22,7 @@ import {
 } from "@watermark/core/directory";
 import type { HypothesisAssessmentItem } from "@watermark/core/feeds";
 import { withBase } from "@watermark/core/site";
-import { facilityStatus, siteRollup } from "@watermark/core/sites";
+import { facilitySummary, siteRollup } from "@watermark/core/sites";
 import { hypothesisHref } from "@watermark/core/wiki";
 
 // The boom-origin hypotheses + their (site x hypothesis) evidence cells (#308) — now read from
@@ -36,7 +36,7 @@ const assessments = indexAssessments(cells);
 
 const hyps = HYPOTHESIS_ORDER.map((key) => ({
   cfg: hypothesisConfig(key, hypByKey.get(key)),
-  view: buildHypothesisView(key, siteRollup, assessments, facilityStatus),
+  view: buildHypothesisView(key, siteRollup, assessments, facilitySummary),
   count: hypothesisCount(key, assessments),
 }));
 

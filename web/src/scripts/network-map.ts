@@ -193,7 +193,9 @@ function enhance(fig: HTMLElement): void {
       for (const { mark, label, href, empty, groups } of markers) {
         const slug = mark.dataset.slug!;
         const included = matchingSites.has(slug);
-        const target = matchingSites.get(slug)?.find((line) => geography.has(line.location));
+        // Reopening the town must keep the chosen project, including a secondary facility.
+        const local = matchingSites.get(slug)?.filter((line) => geography.has(line.location));
+        const target = local?.find((line) => line.location === picker?.value) ?? local?.[0];
         if (target) mark.dataset.location = target.location;
         else delete mark.dataset.location;
         mark.setAttribute("href", target ? geography.get(target.location)! : href);

@@ -18,7 +18,7 @@
  *
  * Pure (no bundle read) so it unit-tests offline: the page loads the `hypotheses` +
  * `hypothesis-assessments` feeds and passes the folded assessment data in, and threads the
- * bundle-backed `siteRollup` / `facilityStatus` lookups as resolvers.
+ * bundle-backed `siteRollup` / `facilitySummary` lookups as resolvers.
  *
  * The scorecard's row/cell/group **grammar** lives in `./scorecard` (#1914) — this module and the
  * lens pages render the same network two ways and must look like the same table. What stays here
@@ -27,7 +27,7 @@
  * keeping it out of the shared primitive is what stops a lens surface from reaching for it.
  */
 import type { SiteTier } from "./bundle";
-import type { FacilityStatus, HypothesisAssessmentItem, HypothesisItem } from "./feeds";
+import type { HypothesisAssessmentItem, HypothesisItem } from "./feeds";
 import { basinsOfDivide, DIVIDES } from "./placement";
 import {
   type AxisGroup,
@@ -48,7 +48,14 @@ import {
   textCell,
   TIER_PILL,
 } from "./scorecard";
-import { FACILITY_STATUS_META, groupSites, type NetworkSite, SITES, type SiteRollup } from "./sites";
+import {
+  FACILITY_STATUS_META,
+  groupSites,
+  type FacilitySummary,
+  type NetworkSite,
+  SITES,
+  type SiteRollup,
+} from "./sites";
 
 // The shared scorecard grammar, re-exported from the module its consumers already import — the
 // hypotheses page and the network index reach for these by way of `directory`, and the lift is an
@@ -364,22 +371,27 @@ export interface HypothesisView extends ScorecardView {
   key: HypothesisId;
 }
 
-const facPill = (status: FacilityStatus): Cell => pillCell(FACILITY_STATUS_META[status]);
+function facilityCell(summary: FacilitySummary): Cell {
+  if (!summary) return textCell("—", true);
+  return typeof summary === "string"
+    ? pillCell(FACILITY_STATUS_META[summary])
+    : textCell(`${summary.count} facilities`);
+}
 
 /**
  * Build a hypothesis's full view model: the scorecard column spec, the grouped rows (or chip
  * groups), and the framing-panel axis chips.
  *
  * Two bundle-backed lookups are threaded in as resolvers so this builder stays pure (no bundle
- * read) and a unit test can stub both: `facilityStatusOf` resolves the facility lifecycle stage
+ * read) and a unit test can stub both: `facilitySummaryOf` resolves the facility lifecycle stage
  * (#1628), and `rollupOf` resolves the site's own documents/records/tier (#1861 — it replaces the
- * Lima-only hardcoded counts this used to take). The page passes `facilityStatus` / `siteRollup`.
+ * Lima-only hardcoded counts this used to take). The page passes `facilitySummary` / `siteRollup`.
  */
 export function buildHypothesisView(
   id: HypothesisId,
   rollupOf: (slug: string) => SiteRollup,
   data: AssessmentIndex,
-  facilityStatusOf: (slug: string) => FacilityStatus,
+  facilitySummaryOf: (slug: string) => FacilitySummary,
 ): HypothesisView {
   const cfg = HYPOTHESIS_VIEW[id];
   const cols = columnHeads(cfg.cols);
@@ -411,7 +423,7 @@ export function buildHypothesisView(
               roll.tier ? pillCell(TIER_PILL[roll.tier]) : textCell("—", true),
               numCell(figure(roll.documents)),
               numCell(figure(roll.records)),
-              facPill(facilityStatusOf(s.slug)),
+              facilityCell(facilitySummaryOf(s.slug)),
             ],
           };
         });
@@ -464,14 +476,14 @@ export function buildHypothesisView(
           textCell(dat.def.linkage, true),
           textCell(cap, true),
           pillCell(SIGNAL_META[dat.def.signal]),
-          facPill(facilityStatusOf(s.slug)),
+          facilityCell(facilitySummaryOf(s.slug)),
         ]
       : [
           siteCell(s),
           textCell(dat.surv.operator + survTag),
           textCell(dat.surv.capital),
           pillCell(SIGNAL_META[dat.surv.signal]),
-          facPill(facilityStatusOf(s.slug)),
+          facilityCell(facilitySummaryOf(s.slug)),
         ];
     return { slug: s.slug, href: s.href, live: s.status === "live", cells };
   };

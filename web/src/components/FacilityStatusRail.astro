@@ -15,29 +15,16 @@
  * reached: the steps not taken are what the ending means.
  */
 import { isEndedFacilityStatus } from "@watermark/core/facility";
-import {
-  FACILITY_STAGES,
-  FACILITY_STATUS_META,
-  facilityReached,
-  facilityStageIndex,
-  facilityStatus,
-} from "@watermark/core/sites";
+import { FACILITY_STAGES, FACILITY_STATUS_META, facilityStageIndex } from "@watermark/core/sites";
+import type { FacilityItem } from "@watermark/core/feeds";
 
 interface Props {
-  /** Registry slug — the facility status is resolved from it. */
-  slug: string;
-  /** Place name, for the rail's accessible label (e.g. "Lima"). */
-  place?: string;
-  /** A tighter variant for dense headers. */
-  compact?: boolean;
+  facility: FacilityItem;
 }
-const { slug, place, compact = false } = Astro.props;
-
-const status = facilityStatus(slug);
+const { facility } = Astro.props;
+const status = facility.status;
 const ended = isEndedFacilityStatus(status);
-// An ended project sits at the last step it reached; -1 when the bundle does not say, and then
-// no step is filled.
-const current = facilityStageIndex(ended ? facilityReached(slug) : status);
+const current = facilityStageIndex(ended ? (facility.status_reached ?? null) : status);
 // Each step's state, computed here and not in the template: the Astro compiler reads a bare
 // `<` comparison inside markup as the start of a tag.
 const stepState = (i: number): string => {
@@ -47,7 +34,7 @@ const stepState = (i: number): string => {
 };
 const steps = FACILITY_STAGES.map((stage, i) => ({ short: stage.short, state: stepState(i) }));
 const meta = FACILITY_STATUS_META[status];
-const subject = place ? `${place}'s facility` : "This facility";
+const subject = facility.name;
 const total = FACILITY_STAGES.length;
 const a11y = ended
   ? current >= 0
@@ -57,12 +44,12 @@ const a11y = ended
 ---
 
 <div
-  class:list={["fsr", { "is-compact": compact, "is-ended": ended }]}
+  class:list={["fsr", { "is-ended": ended }]}
   style={`--fsr-accent:${meta.color};--fsr-accent-bg:${meta.bg};--fsr-cols:${total + (ended ? 1 : 0)}`}
   role="img"
   aria-label={a11y}
 >
-  <span class="fsr-kicker" aria-hidden="true">Facility</span>
+  <span class="fsr-kicker" aria-hidden="true">Project history</span>
   <ol class="fsr-track">
     {
       steps.map((step, i) => (

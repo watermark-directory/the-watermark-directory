@@ -413,6 +413,13 @@ export function facilityStatusOrNull(slug: string): FacilityStatus | null {
   return status && FACILITY_STATUSES.has(status) ? status : null;
 }
 
+/** Place-level labels may show a lifecycle only when the record describes one facility. */
+export type FacilitySummary = FacilityStatus | { count: number } | null;
+export function facilitySummary(slug: string): FacilitySummary {
+  const count = siteFeedCount(slug, "facility") ?? 0;
+  return count > 1 ? { count } : facilityStatusOrNull(slug);
+}
+
 /**
  * How far an ENDED project got (#2418): the furthest progress stage it reached before it was
  * withdrawn, rejected or decommissioned. `null` for a project that has not ended, and for an
