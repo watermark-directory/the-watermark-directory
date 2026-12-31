@@ -210,11 +210,11 @@ A zero cannot rule out a document filed under another name.
   six records including the December plans naming J5 along the route. The
   [application for that sewer](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462050)
   describes service to existing homes as well as new industry. Assigning
-  all design flow to one campus would overstate the evidence. The [FERC public filing link](https://elibrary.ferc.gov/eLibrary/filedownload?fileid=19270837-0BE0-CED9-9F7D-A2852DA00000)
-  for accession 20261217-5158 did not yield readable agreement text during
-  this review. Check the public schedules for an explicitly named load and
-  its basis. Even a firm service reservation would require separating total
-  service from computing demand.
+  all design flow to one campus would overstate the evidence. [verified]
+  [Public Attachment B](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261217-5158)
+  identifies the Concord and Brown connections (pp. 32–33). The
+  [four-site review](../data/research/campus-demand-2026-12-31/findings.md)
+  matches the feeds to PJM and identifies the redacted load schedules.
 - **Urbana.** The four Champaign County Thor matches were for Thornburg.
   Urbana Owner, Highland55 and Technology Hub returned zero. The [appeal
   exhibit, PDF p. 25](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/bza_meeting_packet_april_2026.pdf#page=25)

@@ -1,0 +1,97 @@
+meta:
+  generated_at: '2026-12-31'
+  topic: IT demand and heat rejection in four Ohio campus records
+  method: PDF page numbers are one-based. Public redactions were checked visually. SHA-256 covers response
+    bytes. HTML can change.
+sites:
+  troy-piqua:
+    ferc: ER27-852
+    accession: 20261217-5158
+    pjm: Dayton-2025-007
+    attribution: inference
+    grid_request_mw: 1400
+    contract_mw: null
+  urbana:
+    proposal_mw: 150
+    basis: unspecified
+    settlement: withdrawn
+  van-wert:
+    pjm: AEP-2025-OH019
+    attribution: inference
+    initial_request_mw: 500
+    total_request_mw: 1300
+  bowling-green:
+    liames: 0387002059
+    excluded: 0387022022
+air_search:
+  connector: watermark.oepa.portal.sweep_portal
+  program: AIR PERMIT
+  county: ''
+  match: entity prefix, all document types. Other applicant names remain possible.
+  results:
+    FORM8TION:
+      rows: 0
+      truncated: false
+      counties: []
+    J5:
+      rows: 0
+      truncated: false
+      counties: []
+    LIAMES:
+      rows: 18
+      truncated: false
+      counties:
+      - WOOD
+    QTS:
+      rows: 9
+      truncated: false
+      counties:
+      - LICKING
+    SHAYTURA:
+      rows: 0
+      truncated: false
+      counties: []
+    URBANA OWNER:
+      rows: 0
+      truncated: false
+      counties: []
+sources:
+- url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-item-03---aep-supplemental-projects---presentation.pdf
+  locator: 29, 33–34, 36
+  sha256: 4e393e2548d5bc114f925d4a6fa65ecb7b7af8aab8cfe373311ec604e8aeda18
+- url: https://www.middletontownship.com/wp-content/uploads/2026/01/Meta-Middleton-Township-Letter-010726.pdf
+  locator: 1–3
+  sha256: 9955dd80d63488d3c66a70de629a7b6a01c19405ecddb2e181b000b327e6d856
+- url: https://www.urbanaohio.com/uploads/1/2/4/6/124631710/2026-11-03_regular_meeting_packet.pdf
+  locator: 139–141
+  sha256: e66a1fac0ad56d145276d80af28feeb5866978371a6a9b5936322543695182d7
+- url: https://www.urbanaohiodatacenter.com/sustainability
+  locator: web page
+  sha256: 09064850cfffa519403e901f126de974f02bc4f81352e4ac2f7e798993e77c21
+- url: https://q.com/data-centers/van-wert/
+  locator: web page
+  sha256: 78c1d2ad963357178bd0af200ecc6985db6e086570f3fcb7d46a8d295ed8bcd8
+- url: https://datacenters.atmeta.com/investing-in-piqua/
+  locator: web page
+  sha256: f40cc7c80dc80706f051b4387cf0f348be410e45f207b783407d07618b1bea73
+- url: https://aeptransmission.com/Ohio/MaddoxCreek-Norse/
+  locator: project description
+  sha256: 206c2f0b4ecdda6c36ff9efabe0f84440f887763a7d8d52ad9554551a28a890a
+- url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260508/20260508-item-05---dayton-supplemental-projects.pdf
+  locator: 3–8
+  sha256: 50da0adc5d838dc22fd6f837b1d51baa627b15d970dccf081a8fc6c4f2e79c81
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4178421
+  locator: '1'
+  sha256: 7ba6641790809a2bfa37a54575d0b0f3ba44d1cc2f087413531018472b04f5b3
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4189722
+  locator: 18, 25–26
+  sha256: 6c221a0f2541e3b398ca9992f4fbf790255eca1ceed6f5fbb6286df8baaea4b8
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4450707
+  locator: 4–5
+  sha256: 492ecc54ce2b89c8a1699058fdbe00c71c473aa4d484417c32b6ef0c7f024a29
+- url: https://elibrary.ferc.gov/eLibrary/filedownload?fileid=19270837-0BE0-CED9-9F7D-A2852DA00000
+  locator: 1, 4, 14
+  sha256: bf37af982acd09b9c2755a0bc2752e9f1708616c017c4b74e0fec3c61c3f4179
+- url: https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261217-5158
+  locator: Public Attachment B, 1, 31–33, 36, 46–47
+  sha256: 1e8589ffa3577a37eb7261b4715180c52bb70f63004b97e5a826162d6d0277ae

@@ -259,8 +259,9 @@ Urbana uses — **not** bounded by a disclosed cooling design the way Urbana's i
 site's `cooling_model` stays `unknown` (the closed-loop-FAQ-vs-2.0-MGD-agreement conflict is
 #1486's to resolve, not this one's). The ~180 MW candidate-tracker figure (§1, "Power draw") sits
 just above (~3%) the top of this bracket — a `[reported]` cross-check only, never a disclosure.
-This flips the `facility` readiness domain `absent` → `seeded`/`live` (once the
-`economics-demand-pressure` feed is generated) and is recomputed at every `watermark export`.
+[verified] The [signed service agreement](city-commission/2026-01-23-water-wastewater-agreement.parties.yaml)
+establishes the water reservation that qualifies this facility for Reference.
+The two-building estimate remains separate from the four-building plan.
 
 ## Standing watch & leads board
 
@@ -278,7 +279,7 @@ asserted above its tag. Next-check triggers:
 | `CONSTRUCTION-SWPPP` | construction-stormwater NOI | re-sweep OEPA eSuite before earthwork |
 | `AIR-PTI` | generator air PTI (confirmed-negative 2026-07-11) | re-run the eSuite/DAPC search |
 | `AES-FRANCHISE-ACCEPTANCE` | franchise void without AES Ohio's written acceptance by 2026-10-17 | ask the City Clerk |
-| `CAMPUS-LOAD` | a PJM filing that appears to be this campus asks for 1,400 MW by 05/2033 | open the public letter in FERC ER27-852 (20261217-5158) |
+| `CAMPUS-LOAD` | a PJM filing that appears to be this campus asks for 1,400 MW by 05/2033 | seek a public load breakdown by building after the redactions in ER27-852 |
 | `CHARTER-138-EFFECT` | 25 MW charter cap vs. a campus already under contract | the certified result and the City's statement |
 | `SAVE-PIQUA-SUIT` | opposition litigation (no suit as of 2026-07-11) | re-query Miami County Case Search |
 | `BALLOT-2027` | statewide ban amendment (failed 2026) | the 2027 signature cycle |
@@ -538,9 +539,12 @@ Why it is probably this campus:
   `[verified]`, index read 2026-12-26. FERC rejected the first by order of 2026-12-16
   (20261216-3045), and AES filed the second the next day.
 
-⚠️ **The agreements themselves are unread.** FERC's file pages answer 401 from here, so whether they
-cite `Dayton-2025-007`, the Concord substation or a load is `[open]`. The public transmittal letter in
-20261217-5158 is the document to open. The full versions are filed as non-public.
+[verified] The [December 17 letter](https://elibrary.ferc.gov/eLibrary/filedownload?fileid=19270837-0BE0-CED9-9F7D-A2852DA00000)
+(pp. 1, 4) identifies J5 and the new customer feeds. In [public Attachment B](https://elibrary.ferc.gov/eLibrary/filelist?accession_number=20261217-5158),
+Exhibit C (PDF pp. 32–33) connects West Milton–Eldean to Concord and Miami–Shelby to
+Brown. The three 138 kV and six 345 kV feeds match the May slides [inference].
+The maximum contract capacity and schedule values are redacted (PDF pp. 31,
+36, 46–47). See the [comparison](../../research/campus-demand-2026-12-31/findings.md#troy-piqua).
 
 The May deck's plan has four phases with a new "Concord" substation near the customer and a new
 "Brown" substation to the east. It totals **$591.5M**, is projected in service 2032-06-30, and has the
@@ -549,9 +553,8 @@ status "Conceptual". Two items, $8.4M and $14.8M of customer feeds, are marked "
 
 ⚠️ **1,400 MW is a request, not an approval, a contract or a use.** The 52.5 to 175 MW bracket in §3
 is unchanged. It screens the computing load of the two disclosed buildings from their floor area
-`[inference]`, while PJM's figure is a total grid request. Spread over those two buildings, 1,400 MW
-would be 2,000 watts per square foot, so it probably assumes a much larger campus `[inference]`. No
-instrument held describes one.
+`[inference]`, while PJM's figure is a total grid request. J5's wetland filing describes four buildings.
+The floor area and IT demand of the additional two remain [open].
 
 Sources: [2026-02-03 deck, item 06](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260203/20260203-item-06---dayton-supplemental-projects.pdf),
 slide 3, and [2026-05-08 deck, item 05](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260508/20260508-item-05---dayton-supplemental-projects.pdf),

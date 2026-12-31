@@ -131,8 +131,10 @@ leads:
   kind: question
   status: low
   tag: open
-  title: OEPA air permit-to-install for backup generators — confirmed-negative, re-check
+  title: Has J5 filed an air permit for on-site generation?
   detail: >
+    [verified] Ohio EPA AIR PERMIT searches on December 31, 2026 returned no entity names
+    beginning with J5 or Shaytura. Other applicant names remain possible.
     A direct search of Ohio EPA eSuite/DAPC (SWDO, Miami County) under "J5 LLC" / "Shaytura LLC" and
     the Farrington Road address found no air PTI filing for backup generators. Confirmed-negative as of
     2026-07-11 — a clean dated no, not a gap. `[open]` on any future filing: a PTI could still land
@@ -164,22 +166,18 @@ leads:
   kind: question
   status: review
   tag: open
-  title: A grid filing that appears to be this campus asks for 1,400 MW — a FERC agreement could confirm it
+  title: How much of the Piqua grid request would power computing equipment?
   detail: >
-    No City document states how much power the campus will use. The construction-power agreement caps
-    temporary power at 10 MW, and the AES Ohio franchise gives no figure. `[verified]`. A PJM filing
-    may. AES Ohio reports a data-center customer near its Eldean Substation in Piqua (need
-    Dayton-2025-007) asking for 45 MW in December 2027, 600 MW in December 2029 and 1,400 MW in May
-    2033. An earlier schedule that reached 600 MW in December 2030 is struck out. `[verified]`. The
-    filing does not name the customer. It is probably this campus: PJM's map puts the customer's star
-    on or beside the J5 parcels, to within about a mile, and AES Ohio's agreements at the federal energy
-    regulator (FERC) for new service in Piqua are with J5. `[inference]`. FERC rejected the first
-    (ER26-3752) on 2026-12-16 and AES filed a replacement (ER27-852) the next day. `[verified]`, from
-    FERC's index; the documents would not open from here. The figure is a request, not an approval or a use, and is far more than the
-    two disclosed buildings would suggest. The site's estimate stays 52.5 to 175 MW, a screen of those
-    two buildings' computing load. `[inference]`.
-  source: 'data/documents/grid/wilmington/20260203-item-06---dayton-supplemental-projects.pdf (slide 3) · data/documents/grid/wilmington/20260508-item-05---dayton-supplemental-projects.pdf (slides 3-8) · data/extracted/troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml · data/extracted/troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml · FERC eLibrary, dockets ER26-3752 and ER27-852'
-  note: next check — open the public transmittal letter in FERC eLibrary, accession 20261217-5158, and look for need Dayton-2025-007, the Concord substation or a load
+    [verified] AES Ohio's public J5 construction agreement identifies Concord and Brown,
+    three 138 kV customer circuits and six 345 kV circuits. The maximum capacity and
+    the schedule values are redacted. [inference] The stations, routes and feeds match
+    Dayton-2025-007, which requests 1,400 MW by May 2033. [open] The contracted load and
+    IT share remain unknown. The 52.5 to 175 MW estimate covers two buildings out of
+    four described in J5's wetland filing.
+  source: >-
+    FERC ER27-852, 20261217-5158 public Attachment B pp. 31-33, 36, 46-47 ·
+    data/extracted/troy-piqua/data-centers.md
+  note: Seek an updated public service schedule and a separate IT load breakdown by building.
 # Governance & opposition watch (#1487) ------------------------------------------------------
 - id: SAVE-PIQUA-SUIT
   kind: signal
