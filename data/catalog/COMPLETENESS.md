@@ -150,7 +150,7 @@ Snapshot reconciled: **2026-12-30T23:25:48.104030+00:00**. Regenerate with `wate
 | jeffersonville | 77 | 45 | 32 |
 | johnstown | 77 | 46 | 31 |
 | lancaster | 80 | 54 | 26 |
-| lebanon | 78 | 51 | 27 |
+| lebanon | 78 | 52 | 26 |
 | lima | 144 | 136 | 8 |
 | lordstown | 80 | 54 | 26 |
 | mansfield | 80 | 54 | 26 |

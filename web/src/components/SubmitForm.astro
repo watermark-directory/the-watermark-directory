@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 import SubmitRefBanner from "./SubmitRefBanner.astro";
 
 // The submission form body, shared by both submit routes:
@@ -10,17 +11,10 @@ import SubmitRefBanner from "./SubmitRefBanner.astro";
 // differs. The ref-context banner is filled client-side from the query string, so it
 // works identically on either route.
 
-// The form goes live only when the Turnstile site key is present at build time (set
-// in the host/CI env once the endpoint is bootstrapped — docs/submissions-api.md).
-// Until then, render a disabled placeholder with the manual GitHub-issue fallback so
-// the page is honest in every environment (local, CI, and the not-yet-live deploy).
+// Both routes use the same build gate. Check it here too if another page embeds the form.
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-const enabled = Boolean(siteKey);
-// Auth gate: when both Cognito public vars are present at build time, the form requires
-// a signed-in user. The client-side inline script toggles visibility from sessionStorage.
-const authRequired = Boolean(
-  import.meta.env.PUBLIC_COGNITO_DOMAIN && import.meta.env.PUBLIC_COGNITO_CLIENT_ID,
-);
+const enabled = features.submissions && Boolean(siteKey);
+const authRequired = features.auth;
 const loginHref = "/account/login";
 const accountNote = authRequired ? "Sign-in required" : "No account needed";
 

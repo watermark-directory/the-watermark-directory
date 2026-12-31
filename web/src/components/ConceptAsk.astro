@@ -1,4 +1,5 @@
 ---
+import { features } from "@watermark/core/features";
 // "Ask this concept" — corpus-scoped retrieval embedded on a wiki concept page (#1575, epic #1560
 // workstream D2). The page computes the concept's corpus neighborhood (`neighborhoodFor`,
 // `@watermark/core`) from the `corpus-nodes` feed and passes it here; the client script
@@ -21,17 +22,17 @@ const payload = JSON.stringify(nodes).replace(/</g, "\\u003c");
 {
   nodes.length > 0 && (
     <section class="concept-ask" aria-labelledby="ask-concept-heading">
-      <h2 id="ask-concept-heading">Ask this concept</h2>
+      <h2 id="ask-concept-heading">{features.ask ? "Ask this concept" : "Search this concept"}</h2>
       <p class="card-meta">
         Search the corpus around <strong>{conceptTitle}</strong> — the records, entities, and open
-        questions in its neighborhood. Results are cited corpus nodes, not a written answer; for a
-        drafted answer over the whole record, use the site-wide <a href="/ask">Ask</a>.
+        questions in its neighborhood. Results are cited corpus nodes, not a written answer.
+        {features.ask && <>For a drafted answer over the whole record, use the site-wide <a href="/ask">Ask</a>.</>}
       </p>
       <div class="ask-field">
         <input
           type="search"
-          placeholder={`Ask about ${conceptTitle}…`}
-          aria-label={`Ask about ${conceptTitle}`}
+          placeholder={`${features.ask ? "Ask about" : "Search"} ${conceptTitle}…`}
+          aria-label={`${features.ask ? "Ask about" : "Search"} ${conceptTitle}`}
           autocomplete="off"
           spellcheck={false}
         />

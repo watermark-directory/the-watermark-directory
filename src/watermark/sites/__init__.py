@@ -111,6 +111,9 @@ from watermark.sites._gis_schemas import (
     VAN_WERT_PARCEL_SCHEMA as VAN_WERT_PARCEL_SCHEMA,
 )
 from watermark.sites._gis_schemas import (
+    WARREN_PARCEL_SCHEMA as WARREN_PARCEL_SCHEMA,
+)
+from watermark.sites._gis_schemas import (
     WILMINGTON_ZONING_SCHEMA as WILMINGTON_ZONING_SCHEMA,
 )
 from watermark.sites._gis_schemas import (

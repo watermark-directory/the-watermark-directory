@@ -1,19 +1,22 @@
 /// <reference types="astro/client" />
 
 interface ImportMetaEnv {
+  readonly PUBLIC_ASK_ENABLED?: string;
+  readonly PUBLIC_SUBMISSIONS_ENABLED?: string;
+  readonly PUBLIC_AUTH_ENABLED?: string;
+  readonly PUBLIC_MCP_ENABLED?: string;
+  readonly PUBLIC_DOCS_ENABLED?: string;
+  readonly PUBLIC_PRE_LAUNCH_ENABLED?: string;
   /**
    * Cloudflare Turnstile site key (public). Set in the host/CI build env once the
    * submissions endpoint is bootstrapped (docs/submissions-api.md). When unset, the
-   * submit form (the shared SubmitForm, served at both /submit and /network/lima/submit) renders
-   * as a disabled placeholder — so the form's enabled state tracks whether the endpoint
-   * is actually live.
+   * Ask and Submit routes are omitted, even when their individual switches are on.
    */
   readonly PUBLIC_TURNSTILE_SITE_KEY?: string;
   /**
    * Cognito Hosted UI domain (public — not a secret). Set in the CI build env when
    * AUTH_ENABLED="true". e.g. "auth.watermarkdirectory.org" or the Cognito-provided
-   * "{prefix}.auth.{region}.amazoncognito.com". Unset → account pages degrade to a
-   * disabled placeholder (same pattern as Turnstile above).
+   * "{prefix}.auth.{region}.amazoncognito.com". Unset → sign-in routes are omitted.
    */
   readonly PUBLIC_COGNITO_DOMAIN?: string;
   /**

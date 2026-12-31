@@ -1,3 +1,4 @@
+import { features } from "./features";
 /**
  * Positional wayfinding — the route → breadcrumb-trail resolver (#1889, epic #1884 phase 5).
  *
@@ -283,6 +284,7 @@ const ROOT: TrailNode = {
     "about-me": { label: "My research" },
     account: {
       label: "Account",
+      unlinked: !features.auth,
       slash: true,
       children: {
         admin: { label: "User management" },

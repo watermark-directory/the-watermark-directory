@@ -551,3 +551,25 @@ def test_portsmouth_tilted_gate_holding_offline() -> None:
         for f in feats
         if f["geometry"]["type"] == "Polygon"
     )
+
+
+def test_lebanon_parcel_and_ssurgo(tmp_path: Path) -> None:
+    from watermark.hydrology.connectors import ssurgo
+
+    settings = Settings(
+        site="lebanon",
+        data_dir=tmp_path,
+        hydro_offline=True,
+        hydro_fixtures_dir=FIXTURES / "hydrology",
+    )
+    profile = sites.active_profile(settings)
+    fc = allen_gis.query_parcels_geojson("SDWLL_NBR IN ('1202100015')", settings=settings)
+    path = allen_gis.write_parcels_geojson(fc, tmp_path / "parcels.geojson", settings=settings)
+    assert path.read_bytes() == (REPO_ROOT / "data" / profile.parcels_relpath).read_bytes()
+    (parcel,) = fc["features"]
+    assert parcel["properties"]["parcel_id"] == "1202100015"
+    assert parcel["properties"]["situs_address"] == "401 KINGSVIEW DRIVE LEBANON 45036"
+
+    survey = ssurgo.dominant_hsg(path, settings=settings)
+    assert survey.dominant_hsg == profile.dominant_hsg == "C"
+    assert {item.hsg: item.points for item in survey.distribution} == {"C": 15, "B": 1, "C/D": 1}

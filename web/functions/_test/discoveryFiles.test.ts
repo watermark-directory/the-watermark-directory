@@ -1,7 +1,7 @@
 // Validation guard for the discovery files (#1578, #2517):
-//   web/public/.well-known/mcp.json        — the MCP server manifest
-//   web/public/.well-known/ai-plugin.json  — the ChatGPT plugin manifest
-//   web/public/openapi.yaml                — the OpenAPI 3 spec it points at
+//   web/discovery/.well-known/mcp.json        — the MCP server manifest
+//   web/discovery/.well-known/ai-plugin.json  — the ChatGPT plugin manifest
+//   web/discovery/openapi.yaml                — the OpenAPI 3 spec it points at
 //
 // Asserts both parse, carry the required fields, are internally consistent (the manifest's
 // api.url resolves to the served spec; logo_url points at a real public asset), and that the
@@ -16,7 +16,7 @@ import { describe, expect, it } from "vitest";
 import { parse as parseYaml } from "yaml";
 
 const publicDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../public");
-const readPublic = (rel: string): string => readFileSync(path.join(publicDir, rel), "utf8");
+const readPublic = (rel: string): string => readFileSync(path.join(publicDir, "../discovery", rel), "utf8");
 
 // The live origin comes from wrangler.toml, never a literal here: the literal said the bare
 // `watermark.directory`, which has no DNS record, and so did every file it was checking (#2517).
@@ -33,11 +33,11 @@ describe("the advertised origin", () => {
   });
 
   it.each([
-    "public/.well-known/mcp.json",
-    "public/.well-known/ai-plugin.json",
-    "public/openapi.yaml",
+    "discovery/.well-known/mcp.json",
+    "discovery/.well-known/ai-plugin.json",
+    "discovery/openapi.yaml",
     "src/pages/llms.txt.ts",
-    "src/pages/network/connect.astro",
+    "src/optional/network/connect.astro",
   ])("is the only watermark.directory host %s links to", (rel) => {
     const origins = readWeb(rel).match(/https?:\/\/(?:[a-z0-9-]+\.)*watermark\.directory/g) ?? [];
     expect(origins.length).toBeGreaterThan(0);
@@ -79,8 +79,8 @@ describe("ai-plugin.json manifest", () => {
   it("points api.url at the served OpenAPI spec on this origin", () => {
     expect(manifest.api.type).toBe("openapi");
     expect(manifest.api.url).toBe(`${ORIGIN}/openapi.yaml`);
-    // The referenced spec is actually shipped in public/.
-    expect(existsSync(path.join(publicDir, "openapi.yaml"))).toBe(true);
+    // The referenced spec is actually available for publication.
+    expect(existsSync(path.join(publicDir, "../discovery/openapi.yaml"))).toBe(true);
   });
 
   it("carries a logo_url that resolves to a committed public asset", () => {
