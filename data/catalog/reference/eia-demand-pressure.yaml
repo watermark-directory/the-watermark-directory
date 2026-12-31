@@ -6,7 +6,7 @@ producer:
   kind: derived
   command: eia
   connector_ref: watermark.economics.energy
-  source: "Derived — facility draw (air permit, #87) sized against EIA state retail sales + residential price (#91)"
+  source: "Derived — facility draw (permit, disclosure or screening scenario) sized against EIA state retail sales + residential price (#91)"
   external_url: https://www.eia.gov/opendata/
 depends_on:
 - eia-consumer-energy
@@ -38,3 +38,5 @@ notes: The headline consumer-impact numbers for a site with a documented facilit
   economics-demand-pressure bundle feed. The EIA-sourced values (state retail sales, residential
   price) carry the series' own data year as `asof` (#1644), so a sensitivity derived from a
   years-old cached series is machine-flaggable rather than indistinguishable from a fresh one.
+  A fixed design capacity already includes overhead. The West Union scenario holds
+  that total constant while the assumed PUE changes the inferred IT share.

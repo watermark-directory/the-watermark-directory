@@ -928,3 +928,20 @@ sites:
     map_lat: 39.6534
     map_lon: -83.5516
     map_zoom: 12
+
+  # GNIS 1086529 city centroid. Ohio EPA 2PD00035 names the municipal receiving water.
+  - slug: oregon
+    place: "Oregon"
+    basin_label: "Maumee Bay"
+    basin_major: "maumee"
+    receiving_water: "Maumee Bay"
+    state: "OH"
+    county: "Lucas County, OH"
+    codename: null
+    mono: "ORE"
+    status: "tracking"
+    selectable: false
+    issue: "2280"
+    map_lat: 41.6530317
+    map_lon: -83.4319744
+    map_zoom: 12

@@ -35,3 +35,5 @@ notes: Ohio residential electricity/natural-gas price and total retail electrici
   chart price/sales trends (#1111). The residential electricity + natural-gas prices also feed the derived
   household energy-burden metric (`derive_energy_burden`) — % of median household income spent on home
   energy — surfaced as the `energy-burden` bundle feed (#1110).
+  Oregon uses the existing Ohio series with its original observation dates. The
+  statewide price is a comparison and does not establish a local tariff.

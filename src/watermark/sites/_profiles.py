@@ -7254,6 +7254,70 @@ _JOHNSTOWN = SiteProfile(
 )
 
 
+# City of Oregon, GNIS 1086529. Ohio EPA 2PD00035 identifies Maumee Bay.
+_OREGON = SiteProfile(  # type: ignore[call-arg]  # _fill_from_yaml supplies required county_name.
+    slug="oregon",
+    basin="maumee",
+    nwis_sites=["TODO"],
+    nasa_power_lat=41.6530317,
+    nasa_power_lon=-83.4319744,
+    rsei_fips="39095",
+    econ_fips="39095",
+    eia861_utility_number=18997,
+    # EIA-861 Sales_Ult_Cust_2024, utility 18997 (OH), bundled sales, BA Code.
+    ba_code="PJM",
+    rto_name="PJM Interconnection",
+    eia_state="OH",
+    parcels_url=LUCAS_AREIS_PARCEL_SCHEMA.meta.source_url,
+    zoning_url=LUCAS_ZONING_SCHEMA.meta.source_url,
+    floodzone_url=NATIONAL_NFHL_FLOOD_SCHEMA.meta.source_url,
+    gnis_default_state="OH",
+    hydro_utm_epsg=32617,
+    lsc_default_ga="136",
+    gis_parcel=LUCAS_AREIS_PARCEL_SCHEMA.model_copy(update={"reference_dir": "oregon-gis"}),
+    gis_zoning=LUCAS_ZONING_SCHEMA.model_copy(update={"reference_dir": "oregon-gis"}),
+    gis_flood=NATIONAL_NFHL_FLOOD_SCHEMA.model_copy(update={"reference_dir": "oregon-gis"}),
+    design_lat=41.6530317,
+    design_lon=-83.4319744,
+    corridor_name="Maumee Bay (Oregon)",
+    dominant_hsg="D",
+    hsg_citation=(
+        "[inference] NRCS Soil Survey of Lucas County, poorly drained lake-plain clays. "
+        "Regional assumption pending a site-specific soil survey."
+    ),
+    pre_cover="TODO",
+    post_cover="TODO",
+    developed_pervious_cover="TODO",
+    noaa_fallback_24h_depth_in={},
+    parcels_relpath="reference/oregon/parcel-assemblage.geojson",
+    footprint_relpath="extracted/oregon/bosc-site-footprint.yaml",
+    climatology_relpath="reference/hydrology/oregon/nasa-power-climatology.yaml",
+    corridor_ddf_relpath="reference/hydrology/oregon/atlas14-corridor-ddf.yaml",
+    baseline_relpath="reference/economics/oregon/baseline.yaml",
+    rsei_relpath="reference/rsei/oregon/inventory.yaml",
+    consumer_energy_relpath="reference/eia/oregon/consumer-energy.yaml",
+    demand_pressure_relpath="reference/eia/oregon/demand-pressure.yaml",
+    grid_relpath="reference/eia/oregon/grid-profile.yaml",
+    toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+    plant_receiving={},
+    abstraction_gage="TODO",
+    supply_gage_primary="TODO",
+    supply_gage_secondary="TODO",
+    passby_primary_cfs=0.0,
+    passby_secondary_cfs=0.0,
+    serving_utility_citation=(
+        "[reference] EIA-861 service territory, Lucas County, The Toledo Edison Co 18997. "
+        "Area reference only. No project service agreement inferred."
+    ),
+    lmp_usd_mwh=45.84,
+    lmp_citation="PJM Data Miner 2 ATSI zone 2025 day-ahead annual mean, 8760 hours (#387).",
+    lmp_pnode_id=116013753,
+    lmp_pnode_name="ATSI",
+    # Reported withdrawal. No executed development agreement or operating load established.
+    facilities=(),
+)
+
+
 # Lebanon (#2596). Census 2024 place 3942364, USGS WBD 050902020803.
 # Ohio EPA 1PC00003*JD names Turtle Creek and the Little Miami for the regional
 # plant. The state exemption does not establish CIN5 or CIN7 utility connections.
@@ -7672,6 +7736,7 @@ SITES: dict[str, SiteProfile] = {
     _FORT_WAYNE.slug: _FORT_WAYNE,
     _VAN_WERT.slug: _VAN_WERT,
     _TOLEDO.slug: _TOLEDO,
+    _OREGON.slug: _OREGON,
     _DEFIANCE.slug: _DEFIANCE,
     _BRYAN.slug: _BRYAN,
     _OTTAWA.slug: _OTTAWA,

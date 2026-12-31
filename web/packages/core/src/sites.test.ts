@@ -220,6 +220,7 @@ describe("sites registry — the Watermark network (#304)", () => {
       "lebanon",
       "cincinnati",
       "jeffersonville",
+      "oregon",
     ]);
     for (const s of soon) expect(s.issue).toBeTruthy();
   });
@@ -290,8 +291,8 @@ describe("site build phases — the four-phase clock (#308 dictate B)", () => {
       expect(s.codename).toBeNull();
     }
   });
-  it("the full network the selector depicts — 49 sites across 14 basins", () => {
-    expect(SITES.length).toBe(49);
+  it("the full network the selector depicts — 50 sites across 14 basins", () => {
+    expect(SITES.length).toBe(50);
     expect(groupSites("basin").length).toBe(14);
   });
 });
@@ -501,6 +502,8 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
     // Reference measures four evidence domains. Lima alone hosts the network.
     expect(net.byTier.reference).toBe(49);
+    expect(siteRollup("oregon").tier).toBe("case");
+    expect(facilityStatus("oregon")).toBe("investigation");
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
