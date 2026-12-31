@@ -1,0 +1,18 @@
+---
+import type { FacilityKind } from "@watermark/core/feeds";
+import { SYMBOLS, type STAGES } from "~/lib/mapFacilities";
+
+interface Props {
+  kind: FacilityKind;
+  stage: keyof typeof STAGES;
+}
+const { kind, stage } = Astro.props;
+const { color, path } = SYMBOLS[kind];
+---
+<g stroke={color} stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+  <path d={path} fill={stage === "operating" ? color : "var(--bone-raised)"}
+    stroke-dasharray={stage === "investigation" ? "2 2" : undefined}
+    opacity={stage === "ended" ? .65 : 1} />
+  {stage === "construction" && <path d={path} fill={color} style="clip-path:inset(50% 0 0) fill-box" />}
+  {stage === "ended" && <path d="M-7 7L7-7" />}
+</g>

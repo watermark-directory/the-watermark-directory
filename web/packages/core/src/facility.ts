@@ -70,7 +70,7 @@ const KIND_LABELS: Partial<Record<FacilityKind, string>> = {
 };
 
 /** A row's kind. A row written before `kind` existed is a data center. */
-export function facilityKind(row: FacilityItem): FacilityKind {
+export function facilityKind(row: Pick<FacilityItem, "kind">): FacilityKind {
   return row.kind ?? "data_center";
 }
 
