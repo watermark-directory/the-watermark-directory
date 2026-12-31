@@ -343,10 +343,12 @@ def test_lima_profile_is_explicit_evaporative() -> None:
     fw = SITES["fort-wayne"].facility
     assert fw is not None and fw.cooling_model == CoolingModelType.EVAPORATIVE_TOWER
     assert fw.cooling_model_source == "document"  # the 2026 IDEM permit lists the towers (#1450)
-    # Findlay's disclosed One Power / MARA facility (#1459) carries UNKNOWN cooling (MARA's Findlay
-    # cooling design is not on the record — a bracketed range, never the evaporative default).
+    # MARA's Ohio testimony supports a dry scenario, without a site equipment record.
     fnd = SITES["findlay"].facility
-    assert fnd is not None and fnd.cooling_model == CoolingModelType.UNKNOWN
+    assert fnd is not None and fnd.cooling_model == CoolingModelType.DRY_AIR
+    assert fnd.cooling_model_source == "reference"
+    piqua = SITES["troy-piqua"].facility
+    assert piqua is not None and piqua.cooling_model == CoolingModelType.UNKNOWN
     assert SITES["piketon"].facility is None  # a facility-less site ⇒ off
 
 

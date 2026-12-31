@@ -691,3 +691,21 @@ It does not describe the Ardent/TAC rezoning tracts.
 
 SHA-256 of the response is `39e3edb058a462745cab40305cd8447f6c73cfce6bca4ac44e1c30207d80dd16`.
 The concept sheet is `a09d17900e944f93b5c0c830a8579875d9c0edfa32393fc5b37ba5ff81a7a901`.
+
+## December 31, 2026 · Ardent attribution and the July order
+
+[reference] [Real Change Wilmington](https://www.realchangewilmington.com/post/4-rezoning-referendums-on-november-3rd-ballot)
+reports two accounts. An organizer attributes a $6 billion project figure to
+July 9 testimony by Josh Roth. A representative of the parcels says Ardent
+Companies ended its agreement in summer and no developer remained at the time.
+Neither establishes a budget for the refiled tracts. The representative's
+name for the company also differs from the Ardent Technologies label in §2.
+[open] The underlying agreement, developer identity, IT demand and cooling.
+Exclude this amount from investment screening and keep AWS equipment separate.
+
+[verified] The [July 14 agreed order](https://www.supremecourt.ohio.gov/pdf_viewer/pdf_viewer.aspx?pdf=1009241.pdf&source=DL_Clerk&subdirectory=2026-1165%5CDocketItems#page=19)
+is reproduced in Ohio case 2026-1165, PDF pp. 19–20. This resolves the
+missing-order question above. Federal Doc. 43 names O-24-70, O-25-36
+and O-25-48. It addresses site-plan procedure. It contains no ruling on
+the reported notice defect and no investment or equipment testimony.
+See the [docket entries](../legal/wilmington/sharp-v-wilmington.yaml).

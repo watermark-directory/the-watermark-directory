@@ -599,3 +599,13 @@ on March 20. The notice closes the mitigation purchase requirement only.
 floor area nor their power density can be assigned to the remaining pair.
 Pad count cannot establish engine count or MW. The filing does not settle
 the cooling question in the [signed water agreement](city-commission/2026-01-23-water-wastewater-agreement.parties.yaml).
+
+## December 31, 2026 · Project Klondike cooling
+
+[reference] In a [November 2 letter](https://miamivalleytoday.com/meta-ehs-lead-talks-about-data-centers/),
+Meta's Christopher Hibbert explicitly includes Piqua among planned closed loops
+using dry coolers. This corroborates [Meta's stated design](https://datacenters.atmeta.com/investing-in-piqua/).
+It supplies neither a heat balance nor a revision to the
+[January agreement](city-commission/2026-01-23-water-wastewater-agreement.parties.yaml)
+§§2(d), 6(f). [open] A schedule showing whether the outdoor coolers include
+evaporative assist, or an amended discharge calculation, could resolve the conflict.

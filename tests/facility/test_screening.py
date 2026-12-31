@@ -134,4 +134,4 @@ def test_findlay_gross_capacity_does_not_get_a_second_overhead_allowance() -> No
     assert basis is not None
     draw = basis.facility_draw
     assert draw.low == draw.value == draw.high == 150
-    assert (basis.it_load.low, basis.it_load.value, basis.it_load.high) == (100, 115.4, 136.4)
+    assert (basis.it_load.low, basis.it_load.value, basis.it_load.high) == (100, 113.2, 130.4)

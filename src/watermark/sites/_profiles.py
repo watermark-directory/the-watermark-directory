@@ -466,7 +466,7 @@ _LIMA = SiteProfile(
 # dimension onboard does not capture, and `watermark onboard findlay --check` tracks the gaps.
 # Provenance tags inline: [verified] cited primary source; [inference] grounded reasoning;
 # [reference] authoritative dataset; [open] genuinely unsourced (a known lift / pending a site).
-_FINDLAY_LOAD = design_screen(150, 1.10, 1.50)
+_FINDLAY_LOAD = design_screen(150, 1.15, 1.50)
 _FINDLAY = SiteProfile(
     slug="findlay",
     basin="maumee",  # [verified] Blanchard R. → Auglaize → Maumee → Lake Erie; HUC-8 04100008
@@ -685,7 +685,7 @@ _FINDLAY = SiteProfile(
             it_load_citation=(
                 "[inference] MARA Findlay, 150 MW gross (One Power S-1 and MARA locations). "
                 "The earlier 30 MW transformer bay describes a different stage. Excludes the "
-                "separate 300 MW interconnection. Cooling is unknown. "
+                "separate 300 MW interconnection. Assumes dry heat rejection for mining. "
                 f"{_FINDLAY_LOAD.citation}"
             ),
             # No disclosed gensets / air permit found at web level (an [open] check — OEPA eSuite, One
@@ -708,15 +708,17 @@ _FINDLAY = SiteProfile(
                 "energized 2023 with 'the first fully digital substation in the United States.' See "
                 "data/extracted/findlay/data-centers.md."
             ),
-            # Cooling archetype (#1054): UNKNOWN — MARA's Findlay cooling design is not on the public
-            # record, so it gets a bracketed range, never the water-intensive evaporative default. Not
-            # asserted. (Bitcoin-mining loads span air-cooled / immersion / hydro-cooled designs.)
-            cooling_model=CoolingModelType.UNKNOWN,
+            # Screen the water boundary shared by air and dry immersion systems.
+            # The internal circuit and measured use remain open.
+            cooling_model=CoolingModelType.DRY_AIR,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] MARA's Findlay listing identifies a grid-connected site. Its "
-                "aerial shows container rows. MARA describes multiple cooling technologies "
-                "across its fleet without naming the Findlay equipment. Water use remains open."
+                "[reference] MARA describes air and immersion cooling without freshwater at "
+                "its Ohio mines (Ohio Joint Data Center Committee, June 4, 2026, closing "
+                "session, 01:33). Its environmental response §3.6.1 reports no water for "
+                "mining cooling and §7.1 names Findlay. [inference] Apply dry heat rejection "
+                "to the Findlay mining scenario only. Equipment, metered use and any future "
+                "AI conversion remain open. See data/extracted/findlay/data-centers.md."
             ),
         ),
     ),
@@ -4169,16 +4171,16 @@ _WILMINGTON = SiteProfile(
                 citation="[reference] Clinton County Auditor · Wilmington ordinances O-26-04 through O-26-07. Petitioned tracts only. Ownership and zoning approval are separate questions.",
             ),
             # Stays CONFIRMED after the 2026-11-03 referendums: voters rejected the four rezoning
-            # ordinances, but the owners re-filed all four tracts within weeks and no one has
-            # withdrawn. It becomes REJECTED if the new applications are refused.
+            # ordinances. The owners re-filed all four tracts. This tracks the land-use
+            # proceeding only. A parcel representative reports Ardent exited in summer 2026.
             status=FacilityLifecycle.CONFIRMED,
             # No operator / end_use / IT-load / cooling on the record — the campus is known by its
             # rezoning ONLY, so every disclosed figure stays [open]. facility_type + its paired
             # disclosure_citation record that the corridor exists and where its zoning stands.
             facility_type=(
                 "A second data-center corridor of about 545 acres (Ardent/TAC). Voters rejected its "
-                "rezoning on 2026-11-03 [inference], and the owners have filed again. Investment and power load "
-                "are undisclosed."
+                "rezoning on 2026-11-03 [inference], and the owners have filed again. The new "
+                "applications identify no developer, investment or power load."
             ),
             disclosure_citation=(
                 "[verified] Council rezoned four tracts to Light Industrial, 5-2 each, on 2026-02-19 "
@@ -4188,7 +4190,9 @@ _WILMINGTON = SiteProfile(
                 "tracts have been filed again for the same change (Planning Commission agendas, "
                 "2026-12-01 and 2027-01-05), and Council has set hearings on two of them for "
                 "2027-01-07. [reference] Only press reports name Ardent/TAC and a data center; the "
-                "new applications name neither. Investment, MW, cooling, air and interconnection "
+                "new applications name neither. A parcel representative told Real Change Wilmington "
+                "that Ardent ended its agreement in summer 2026. A reported $6 billion figure "
+                "cannot be tied to the new filings. MW, cooling, air and interconnection "
                 "are [open]. See data/extracted/wilmington/data-centers.md."
             ),
         ),

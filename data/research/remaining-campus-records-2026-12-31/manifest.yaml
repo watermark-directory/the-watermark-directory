@@ -1,0 +1,62 @@
+date: '2026-12-31'
+baseline: 02bd25117
+public_records_requests: 0
+reference_sites: 50
+data_centers: 20
+open_it:
+- ardent-tac-corridor
+open_cooling:
+- project-klondike
+- ardent-tac-corridor
+review:
+- site: findlay
+  key: findlay-megawatt-hub-mwhub-01
+  before:
+    name: Findlay Megawatt Hub (MWHub 01)
+    it_load_mw: 115.4
+    it_load_grounding: screening
+    cooling_model: unknown
+    cooling_model_source: reference
+  after:
+    name: Findlay Megawatt Hub (MWHub 01)
+    it_load_mw: 113.2
+    it_load_grounding: screening
+    cooling_model: dry_air
+    cooling_model_source: reference
+- site: troy-piqua
+  key: project-klondike
+  before:
+    name: Project Klondike
+    it_load_mw: 113.8
+    it_load_grounding: screening
+    cooling_model: unknown
+    cooling_model_source: reference
+  after:
+    name: Project Klondike
+    it_load_mw: 113.8
+    it_load_grounding: screening
+    cooling_model: unknown
+    cooling_model_source: reference
+- site: wilmington
+  key: ardent-tac-corridor
+  before:
+    name: Ardent/TAC corridor
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: unknown
+    cooling_model_source: assumption
+  after:
+    name: Ardent/TAC corridor
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: unknown
+    cooling_model_source: assumption
+public_sources:
+- https://financialfilings.com/filings/mara-holdings-inc/environmental-social-information/2026/76080955/
+- https://www.mara.com/locations
+- https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm
+- https://miamivalleytoday.com/meta-ehs-lead-talks-about-data-centers/
+- https://datacenters.atmeta.com/investing-in-piqua/
+- https://www.realchangewilmington.com/post/4-rezoning-referendums-on-november-3rd-ballot
+- https://wilmingtonohio.gov/meetings/planning-commission-meeting-january-5-2027/
+- https://www.supremecourt.ohio.gov/pdf_viewer/pdf_viewer.aspx?pdf=1009241.pdf&source=DL_Clerk&subdirectory=2026-1165%5CDocketItems#page=19
