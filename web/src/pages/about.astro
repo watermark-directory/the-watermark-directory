@@ -1,0 +1,64 @@
+---
+import Base from "~/layouts/Base.astro";
+import { aboutGroups } from "@watermark/core/nav";
+import { withBase } from "@watermark/core/site";
+import { features } from "@watermark/core/features";
+---
+<Base title="About Watermark" section="about" rail={false}
+  description="Who keeps Watermark, how to check a finding and how to help improve the public record.">
+  <article class="about">
+    <header>
+      <div>
+        <h1>About Watermark</h1>
+        <p>Watermark is an independent directory of public records about industrial projects and the communities around them.</p>
+        <p>We follow the land, water and power behind a project, from a proposal through construction, operation or closure.</p>
+      </div>
+      <aside>
+        <h2>Start with a question</h2>
+        <p>What changed hands at two former power stations in Adams County? See what a purchase option, a release and a mortgage assignment can tell us about ownership.</p>
+        <a href={withBase("/research/adams-county/")}>Check the original filings →</a>
+      </aside>
+    </header>
+    {aboutGroups.map(group=>(
+      <section>
+        <h2>{group.title}</h2>
+        <div class="links">
+          {group.links.map(link=>(
+            <a href={withBase(link.href)}>{link.label} →<span>{link.blurb}</span></a>
+          ))}
+        </div>
+      </section>
+    ))}
+    <footer>
+      <h2>Found a gap?</h2>
+      <p>Tell us which place and facility the record concerns. Include a page number or a public source link so the team can check it.</p>
+      <a href={withBase(features.submissions ? "/submit" : "/about/contributing")}>{features.submissions ? "Send a tip or correction" : "How to contribute"} →</a>
+      <p class="note">This research does not provide legal advice. A shared agent or organizer alone cannot establish who owns a company.</p>
+    </footer>
+  </article>
+</Base>
+<style>
+  .about { max-width: 68rem; margin:auto; }
+  header, section { display:grid; gap:1.6rem 4vw; padding:2rem 0; border-bottom:1px solid var(--bosc-ink); }
+  header { grid-template-columns: 1.6fr 1fr; align-items:center; padding-top: .6rem; }
+  h1 { margin:0; font-size:clamp(2.35rem,5vw,4.3rem); letter-spacing:-.055em; line-height:1.06; }
+  h2 { margin:0; font:400 clamp(1.6rem,3vw,2rem)/1.12 Georgia,serif; letter-spacing:-.04em; }
+  p,span { max-width:65ch; line-height:1.55; }
+  header div p:first-of-type { font:400 clamp(1.3rem,2vw,1.65rem)/1.35 Georgia,serif; margin:1rem 0; }
+  aside { background:var(--bone-raised); border-top:3px solid var(--bosc-forest); padding:1.35rem; }
+  aside h2 { font:600 .77rem var(--bosc-mono); letter-spacing:.07em; text-transform:uppercase; color:var(--bosc-forest); }
+  section { grid-template-columns: 1fr 3fr; }
+  a { font-weight:600; color:var(--bosc-forest); text-underline-offset:.23em; }
+  .links { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+  .links a { text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  span { display:block; margin-top:.45rem; font-size:.96rem; font-weight:400; color:var(--bosc-ink); }
+  footer { padding-top:1.7rem; }
+  .note { font-size:.9rem; color:var(--bosc-muted); }
+  @media(max-width:920px) { section { grid-template-columns:1fr; } }
+  @media(max-width:720px) {
+    header,.links { grid-template-columns:1fr; }
+    section,.links { gap:1rem; }
+    header,section { padding:1.3rem 0; }
+  }
+</style>

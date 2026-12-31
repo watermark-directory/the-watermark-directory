@@ -382,6 +382,62 @@ export type NavItem =
       match?: SectionId[];
     };
 
+/** Full About directory, shared by the landing page and network search. */
+export const aboutGroups = [
+  {
+    title: "The project",
+    links: [
+      { label: "Our mission", href: "/about/mission", blurb: "Why public decisions need a lasting record." },
+      {
+        label: "The research team",
+        href: "/about-me",
+        blurb: "Who assembles the evidence and how to reach us.",
+      },
+      {
+        label: "How it’s kept",
+        href: "/about/keeping",
+        blurb: "Where we store the material and what you can reuse.",
+      },
+    ],
+  },
+  {
+    title: "The evidence",
+    links: [
+      {
+        label: "Methodology",
+        href: "/methodology",
+        blurb: "How to check a figure and read its evidence label.",
+      },
+      {
+        label: "Data catalog",
+        href: "/about/catalog",
+        blurb: "The source, license and latest update for each dataset.",
+      },
+      {
+        label: "Investigations",
+        href: "/research/investigations/",
+        blurb: "Read the reporting and see which questions remain open.",
+      },
+    ],
+  },
+  {
+    title: "Accountability",
+    links: [
+      { label: "Privacy", href: "/privacy", blurb: "What information the site collects when you visit." },
+      {
+        label: "Sustainability",
+        href: "/about/sustainability",
+        blurb: "The energy and water involved in running Watermark.",
+      },
+      {
+        label: "Contributing",
+        href: "/about/contributing",
+        blurb: "Share a document, improve the code or help with research.",
+      },
+    ],
+  },
+];
+
 /** Network-tier left tabs — shown at the directory and on cross-cutting globals.
  *  Submit is NOT here — it's a right-cluster affordance (see SUBMIT_LINK / the Header).
  */
@@ -417,43 +473,13 @@ export function networkTabs(): NavItem[] {
       label: "About",
       section: "about",
       children: [
-        { label: "About this site", href: "/about", blurb: "What Watermark is, and why" },
-        { label: "Mission", href: "/about/mission", blurb: "Why this project exists" },
-        { label: "My research", href: "/about-me", blurb: "The method, the record's gaps, and who keeps it" },
-        { divider: true as const },
-        // The two framing essays (research course + the bigger picture) are the author's
-        // investigation overview, re-homed out of the site-scoped `home` section into this
-        // network-global About area (#1308); their docs live at the `/docs/` build (#1304).
         {
-          label: "Research course",
-          href: "/docs/course",
-          blurb: "What we're investigating — the open threads",
+          label: "About Watermark",
+          href: "/about",
+          blurb: "Our mission and the people behind the directory",
         },
-        {
-          label: "The bigger picture",
-          href: "/docs/bigger-picture",
-          blurb: "Project BOSC, placed against the national data-center build-out",
-        },
-        { divider: true as const },
-        { label: "Data catalog", href: "/about/catalog", blurb: "Every dataset: source, license, freshness" },
-        // Our own compute footprint (#1076), published to the standard this project holds its
-        // subjects to. It was linked from nothing but its own footer (#1908) — a page that measures
-        // the measurer and cannot be found is an accountability claim nobody can check.
-        {
-          label: "Sustainability",
-          href: "/about/sustainability",
-          blurb: "What running Watermark costs — energy, water, carbon",
-        },
-        { divider: true as const },
-        // Who keeps the record, where it is stored and what a reader may reuse (#2422): the
-        // three answers a reader is entitled to, including the parts not finished.
-        {
-          label: "How it's kept",
-          href: "/about/keeping",
-          blurb: "Who keeps it, where, and what you may reuse",
-        },
-        { label: "Contributing", href: "/about/contributing" },
-        { label: "Privacy", href: "/privacy", blurb: "What we do and don't collect" },
+        { label: "Data catalog", href: "/about/catalog", blurb: "Sources, licenses and updates" },
+        { label: "Contributing", href: "/about/contributing", blurb: "Help build the record" },
       ],
     },
   ];

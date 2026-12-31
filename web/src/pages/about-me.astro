@@ -3,70 +3,27 @@ import { features } from "@watermark/core/features";
 import Base from "../layouts/Base.astro";
 import { withBase } from "@watermark/core/site";
 ---
+<Base title="The research team" section="about" rail={false}
+  description="Who maintains Watermark, how the team reads public records and how to suggest a correction.">
+  <article class="prose team">
+    <a href={withBase("/about")}>← About Watermark</a>
+    <h1>The research team</h1>
+    <p class="section-lead">An independent team maintains Watermark. We have no affiliation with developers, counties or other parties to the projects we cover.</p>
 
-<Base
-  title="My research"
-  section="about"
-  description="How I assemble the record — the method, its gaps, and who keeps it."
->
-  <article class="prose">
-    <p>
-      <a href={withBase("/about")}>← About the project</a>
-    </p>
-    <h1>My research</h1>
-    <p class="section-lead">
-      Watermark is assembled by the record team, working entirely from
-      public records and published sources. This is that
-      research: the method it's held to, what it's still missing, and how to
-      correct it.
-    </p>
+    <h2>How we check a finding</h2>
+    <p>We work from public records and published sources, including filings from developers. When a document is scanned, we check the page image because a text search can miss a name or misread a number.</p>
+    <p>We record the relevant details, link them to the source and distinguish what the document says from what we infer. An open question means some part of the evidence is missing or unresolved. The <a href={withBase("/methodology")}>methodology</a> explains the labels.</p>
 
-    <p>
-      The method <em>is</em> the bio: every figure on this site is read from a primary
-      source, validated against a typed schema, tagged for confidence, and linked back so
-      you never have to take our word for it. If something here is wrong, that's a record to
-      correct, not a verdict to defend.
-    </p>
+    <h2>What we might have missed</h2>
+    <p>Coverage varies across places and facilities. A missing permit in the directory doesn’t tell us whether an agency issued one. Check the <a href={withBase("/about/catalog")}>data catalog</a> for sources and update dates.</p>
 
-    <div class="about-method">
-      <div class="about-method-label">The method</div>
-      <div class="about-method-flow">
-        <span class="about-chip">source</span><span class="about-arrow" aria-hidden="true">→</span>
-        <span class="about-chip">structured read</span><span class="about-arrow" aria-hidden="true">→</span>
-        <span class="about-chip">meaning</span><span class="about-arrow" aria-hidden="true">→</span>
-        <span class="about-chip">verify</span>
-      </div>
-    </div>
-
-    <p>
-      How the record is built and labeled — the evidence tags, the schema, and the
-      chain of custody — is written up in full in the
-      <a href={withBase("/methodology")}>methodology</a>.
-    </p>
-
-    <h2>What the record is still missing</h2>
-    <p>
-      The research is honest about its gaps. Every dataset behind this site — its
-      source, license, freshness, and what it doesn't yet cover — is tracked in the
-      <a href={withBase("/about/catalog")}>data catalog</a>, the standing successor to
-      the hand-maintained corpus-completeness audit. What's withheld or unresolved is
-      marked <code>[open]</code>, never dressed as fact.
-    </p>
-
-    <ul class="about-principles">
-      <li>
-        <strong>Independent.</strong> No affiliation with the developer, the county, or
-        any party to the project — this is public-records research, not advocacy.
-      </li>
-      {features.submissions && (<li>
-        <strong>Reachable.</strong> Found an error, or have a document the record is
-        missing? <a href={withBase("/submit")}>Submit a tip or correction →</a>
-      </li>)}
-      <li>
-        <strong>Accountable to the source.</strong> The standard is the same one we hold
-        the record to: cite it, or don't claim it. Read the
-        <a href={withBase("/methodology")}>methodology</a>.
-      </li>
-    </ul>
+    <h2>Reach the team</h2>
+    {features.submissions && <p><a href={withBase("/submit")}>Send a document or correction →</a></p>}
+    <p>You can also <a href="https://github.com/watermark-directory/the-watermark-directory/issues">open a public issue</a>. Include the page you’re checking and a link to the source. Leave private information out of public posts.</p>
   </article>
 </Base>
+<style>
+  .team { max-width:43rem; margin:1rem auto; }
+  .team h1 { font-size:clamp(2.2rem,5vw,3.7rem); line-height:1.06; letter-spacing:-.05em; }
+  .team h2 { font:400 1.8rem/1.2 Georgia,serif; letter-spacing:-.03em; }
+</style>

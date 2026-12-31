@@ -11,7 +11,7 @@ import { hasFeed, loadFeed, runWithSite } from "./bundle";
 import { isRoutableDoc } from "./docRouting";
 import { isDocumentId } from "./documentId";
 import { slugify, type DocumentCollectionItem, type EntityNode } from "./feeds";
-import { CONNECT_LINK, sections } from "./nav";
+import { aboutGroups, networkTabs, CONNECT_LINK, sections } from "./nav";
 import { facetAvailable } from "./readiness";
 import { networkEntities } from "./networkEntities";
 import { LIMA_SLUG, siteBase } from "./routes";
@@ -69,6 +69,18 @@ describe("the network-global shard", () => {
     // The inverse of the per-site assertion below. A row with a `site` in this shard would be one
     // site's record served from the file every other site also loads: #1886's bug, relocated.
     expect(docs.filter((d) => d.site !== undefined)).toEqual([]);
+  });
+
+  it("keeps the full About directory searchable behind a short menu", () => {
+    const tab = networkTabs().find((item) => item.section === "about");
+    expect(tab?.kind === "dropdown" && tab.children.map((child) => "href" in child && child.href)).toEqual([
+      "/about",
+      "/about/catalog",
+      "/about/contributing",
+    ]);
+    const urls = new Set(docs.map((d) => d.url));
+    for (const link of aboutGroups.flatMap((group) => group.links))
+      expect(urls.has(link.href), link.href).toBe(true);
   });
 
   it("indexes the network-global sections, and no site's", () => {
