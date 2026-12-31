@@ -82,12 +82,6 @@ const VERDICT: Record<string, string> = {
 
 <Base title="Groundwater" section="environment">
   <article class="prose">
-    <nav class="topic-switch" aria-label="Hydrology topics">
-      <a href={withSite("/environment/hydrology")}>← Surface water balance</a>
-      <span class="topic-current">Groundwater</span>
-      {hasFeed("thermal", slug) && <a href={withSite("/environment/thermal")}>Thermal · §316(a)</a>}
-    </nav>
-
     <h1>Groundwater</h1>
     <StudyAnnexBanner chapters={["groundwater"]} />
     <p class="section-lead">
@@ -294,21 +288,6 @@ const VERDICT: Record<string, string> = {
 </Base>
 
 <style>
-  .topic-switch {
-    display: flex;
-    gap: 14px;
-    align-items: baseline;
-    font-family: var(--font-mono);
-    font-size: var(--fs-caption-rel);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 6px;
-  }
-  .topic-current {
-    color: var(--bosc-ink);
-    font-weight: 700;
-    border-bottom: 2px solid var(--forest, #1f6f4a);
-  }
 
   .dewatering-table {
     font-size: var(--fs-sm-rel);

@@ -1,7 +1,6 @@
 ---
 import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
-import BackLink from "~/components/BackLink.astro";
 import LineChart from "~/components/charts/LineChart.astro";
 import Base from "~/layouts/Base.astro";
 import StudyAnnexBanner from "~/components/study/StudyAnnexBanner.astro";
@@ -23,7 +22,7 @@ import type {
   ProvenancedValue,
 } from "@watermark/core/feeds";
 import { fmtCount as num, fmtPct as pctStr, fmtUsd as usd } from "@watermark/core/format";
-import { withBase, withSite } from "@watermark/core/site";
+import { withBase } from "@watermark/core/site";
 
 const eb = hasFeed("economics-baseline") ? loadFeed<EconomicBaseline>("economics-baseline") : null;
 // State-level EIA consumer energy costs (issue #1125) — guarded independently of the county
@@ -126,7 +125,6 @@ const energyCharts = [
 
 <Base title="Economics — localized baseline" section="economy">
   <article class="prose">
-    <BackLink href={withSite("/lens/economy")} label="The economy" />
     <h1>Economics — localized baseline</h1>
     <StudyAnnexBanner chapters={["labor"]} />
     {

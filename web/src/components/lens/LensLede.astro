@@ -15,10 +15,10 @@
  */
 import FigureStat from "~/components/FigureStat.astro";
 import HubLede from "~/components/HubLede.astro";
-import { LENSES, type LensId } from "@watermark/core/lenses";
+import type { LensId } from "@watermark/core/lenses";
 import { lensMetricReadings, type LensResolvers, lensNetworkCounts } from "@watermark/core/lensView";
 import { lensStatus } from "@watermark/core/readiness";
-import { withBase } from "@watermark/core/site";
+
 import { SITES, siteFeedCount, siteForSlug, siteRollup } from "@watermark/core/sites";
 import type { FigureStatData } from "@watermark/core/viz";
 
@@ -27,7 +27,7 @@ interface Props {
   id: LensId;
 }
 const { slug, id } = Astro.props as Props;
-const lens = LENSES[id];
+
 const site = siteForSlug(slug);
 
 const readings = lensMetricReadings(id, slug, siteFeedCount);
@@ -48,7 +48,7 @@ const figures: FigureStatData[] = readings
     label: r.label,
     value: r.text,
     evidence: "verified" as const,
-    sub: "on file for this place",
+    sub: r.gloss,
   }));
 // Presence metrics both ways: what is on file, and what is not. Showing only the hits would make
 // an empty lens look like a short one.
@@ -56,19 +56,13 @@ const presence = readings.filter((r) => r.kind === "presence");
 ---
 
 <HubLede
-  label="What we have on file here"
-  absent={carried.length === 0
-    ? `We don't have records on this topic for ${site?.place ?? "this place"} yet, and we won't fill the gap with another place's. The pages below open what we do have.`
-    : null}
-  cite={`Counted from ${site?.place ?? "this place"}'s own records when the site was built — ${readings.map((r) => `${r.label.toLowerCase()}: ${r.gloss}`).join("; ")}.`}
-  href={withBase(`/lens/${id}`)}
-  cta={`Compare every place on ${lens.name.toLowerCase()}`}
+  label="Local coverage"
+  absent={carried.length === 0 ? `No records for these measures are on file for ${site?.place} yet.` : null}
+  cite={presence.map(r => `${r.label}: ${r.gloss}`).join(" · ")}
 >
   <p class="hublede-say">
-    We track <span class="num">{readings.length}</span>
-    {readings.length === 1 ? " kind" : " kinds"} of record on this topic. For
-    {site?.place ?? "this place"}, we have <span class="num">{carried.length}</span>. Across the
-    network, <span class="num">{counts["on-record"]}</span> of {SITES.length} places have records on it.
+    {site?.place} has records for <strong>{carried.length} of {readings.length}</strong> measures.
+    Across the network, {counts["on-record"]} of {SITES.length} sites have records on this topic.
   </p>
   {
     figures.length > 0 && (
