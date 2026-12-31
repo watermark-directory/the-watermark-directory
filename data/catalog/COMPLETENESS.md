@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T19:20:36.504630+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T19:25:08.180964+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **474** catalogued datasets — **342** reviewed.
-- **458** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
-- Against the clock: **67** current · **8** overdue · **93** on a schedule but undated · **306** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **475** catalogued datasets — **342** reviewed.
+- **459** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **67** current · **8** overdue · **93** on a schedule but undated · **307** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -62,6 +62,7 @@ Snapshot reconciled: **2026-12-31T19:20:36.504630+00:00**. Regenerate with `wate
 | extracted | newark | 2 | 2 | 0 | 0 |
 | extracted | odd | 1 | 1 | 0 | 0 |
 | extracted | oepa | 44 | 44 | 0 | 0 |
+| extracted | oregon | 1 | 1 | 0 | 0 |
 | extracted | ottawa | 2 | 2 | 0 | 0 |
 | extracted | permits | 2 | 2 | 0 | 0 |
 | extracted | perry-township | 1 | 0 | 1 | 0 |
@@ -176,7 +177,7 @@ Snapshot reconciled: **2026-12-31T19:20:36.504630+00:00**. Regenerate with `wate
 | mansfield | 82 | 55 | 27 |
 | new-albany | 82 | 57 | 25 |
 | newark | 82 | 55 | 27 |
-| oregon | 81 | 53 | 28 |
+| oregon | 82 | 54 | 28 |
 | ottawa | 85 | 61 | 24 |
 | piketon | 87 | 60 | 27 |
 | portsmouth | 91 | 76 | 15 |

@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-31T19:20:36.504630+00:00'
+reconciled_at: '2026-12-31T19:25:08.180964+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1334,6 +1334,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: site:lordstown
+  data-centers-oregon:
+    exists: true
+    sha256: e6c8e35e5c03582b9113146b09b5a692ac47b2b437d33e839a31cb5e26bb79eb
+    size_bytes: 1747
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: uncheckable
+    site_scope: site:oregon
   data-centers-ottawa:
     exists: true
     sha256: 6df23f08a8327e3f3fd965902d2066e26d26fe8be8754c7bdbb1f1719d97a092
