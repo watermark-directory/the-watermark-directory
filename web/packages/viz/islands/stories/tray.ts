@@ -14,10 +14,11 @@ export interface TrayItem {
 }
 
 const TRAY_KEY = "watermark_story_tray";
+const SAMPLE_KEY = "watermark_story_sample_tray";
 
-export function readTray(): TrayItem[] {
+export function readTray(sample = false): TrayItem[] {
   try {
-    const raw = sessionStorage.getItem(TRAY_KEY);
+    const raw = sessionStorage.getItem(sample ? SAMPLE_KEY : TRAY_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as TrayItem[]) : [];
@@ -26,9 +27,9 @@ export function readTray(): TrayItem[] {
   }
 }
 
-function writeTray(items: TrayItem[]): void {
+function writeTray(items: TrayItem[], sample: boolean): void {
   try {
-    sessionStorage.setItem(TRAY_KEY, JSON.stringify(items));
+    sessionStorage.setItem(sample ? SAMPLE_KEY : TRAY_KEY, JSON.stringify(items));
   } catch {
     // storage full / disabled (private mode) — the tray degrades to in-memory for this turn;
     // toggleTray still returns the computed next tray so the grab-pin flow keeps working.
@@ -36,11 +37,11 @@ function writeTray(items: TrayItem[]): void {
 }
 
 /** Toggle an atom in the tray by handle; returns the new tray. */
-export function toggleTray(item: TrayItem): TrayItem[] {
-  const items = readTray();
+export function toggleTray(item: TrayItem, sample = false): TrayItem[] {
+  const items = readTray(sample);
   const idx = items.findIndex((i) => i.handle === item.handle);
   const next = idx >= 0 ? items.filter((i) => i.handle !== item.handle) : [...items, item];
-  writeTray(next);
+  writeTray(next, sample);
   return next;
 }
 

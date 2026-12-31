@@ -1,7 +1,7 @@
 /**
  * The build-time feature gate for the user-authored Stories UI (#1096/#1097). The pages render the
  * live islands only when both Cognito auth *and* the Stories kill switch are enabled at build time —
- * otherwise an honest placeholder (the same discipline as the submit / ask pages). The server-side
+ * development serves local samples while production omits disabled routes. The server-side
  * peer is `STORIES_ENABLED` on the `/api/stories` Functions; this only governs whether the UI is
  * shown, never whether a write is accepted (that stays server-authoritative).
  */
@@ -24,8 +24,8 @@ export function storiesUiEnabled(env: Record<string, unknown> = import.meta.env)
  * them, because there is nothing to link to yet; the honest shape of a dark feature is a route that
  * does not exist, and appears the day the flag flips.
  *
- * `DEV` keeps them in `astro dev`, where `PUBLIC_STORIES_ENABLED` is never set and the placeholder's
- * `?preview` affordances are how the islands get looked at without auth or a store. Same rule as
+ * `DEV` keeps them in `astro dev`, where the disabled tools use bundled
+ * samples without auth or a store. Same rule as
  * `pages/showcase/[gallery].astro`: the development surface builds in development, and the deployed
  * artifact holds what it can actually serve.
  */

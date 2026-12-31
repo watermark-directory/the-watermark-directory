@@ -1,36 +1,13 @@
 ---
-/**
- * The grab-affordance demo route (#1096) — hosts the `StoryGrab` island: how a reader grabs an atom
- * (a record, a timeline event, a figure) into a Walk-in-progress while reading ordinary site
- * content, and the persistent non-modal tray it drops into. This is the integration reference for
- * wiring grab pins onto real content pages; it renders sample content so the affordance and its
- * states are legible in one place. It needs no live data — but it demonstrates an affordance that
- * does not exist while Stories is dark, so it emits with the other three tools (`storyToolPaths`),
- * not on its own terms (#1894).
- */
-import Base from "~/layouts/Base.astro";
+import StoriesFrame from "~/layouts/StoriesFrame.astro";
 import StoryGrab from "@watermark/viz/islands/stories/StoryGrab.tsx";
-import { withSite } from "@watermark/core/site";
-import { activeSite, siteForSlug } from "@watermark/core/sites";
+import { siteHref } from "@watermark/core/site";
 import { storyToolPaths } from "@watermark/core/storiesFlag";
 
 export const getStaticPaths = storyToolPaths;
-
 const { slug } = Astro.props as { slug: string };
-const site = siteForSlug(slug) ?? activeSite();
-const composeHref = withSite("/stories/compose");
+const composeHref = siteHref(slug, "/stories/compose");
 ---
-
-<Base title={`Grab an atom — ${site.place}`} section="stories" rail={false} noindex>
-  <div class="story-grab-page">
-    <StoryGrab client:only="react" composeHref={composeHref} />
-  </div>
-</Base>
-
-<style>
-  .story-grab-page {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 36px 32px 40px;
-  }
-</style>
+<StoriesFrame slug={slug} page="grab-demo" title="Collect sources">
+  <StoryGrab client:only="react" composeHref={composeHref + "?preview=tray"} />
+</StoriesFrame>

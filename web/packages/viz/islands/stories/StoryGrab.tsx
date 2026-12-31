@@ -89,64 +89,27 @@ const grab = (a: { handle: string; kind: TrayItem["kind"]; title: string }): Tra
 
 const GRABBABLE: Record<string, TrayItem> = {
   deed: grab(DEED),
-  // e1 has no separate fixture atom (the shared catalog models one timeline event); it's a demo-only
-  // row, so it carries an inline snapshot rather than a resolved catalog handle.
-  e1: { handle: "timeline:lima:deed-recorded", kind: "timeline", title: "Seven-parcel deed recorded" },
   e2: grab(CLEARING),
   figure: grab(FIGURE),
 };
 
 export default function StoryGrab({ composeHref = "#" }: { composeHref?: string }) {
-  const [tray, setTray] = useState<TrayItem[]>(() => (typeof window === "undefined" ? [] : readTray()));
+  const [tray, setTray] = useState<TrayItem[]>(() => (typeof window === "undefined" ? [] : readTray(true)));
   const grabbed = (handle: string) => tray.some((t) => t.handle === handle);
-  const toggle = (item: TrayItem) => setTray(toggleTray(item));
+  const toggle = (item: TrayItem) => setTray(toggleTray(item, true));
 
   return (
     <div style={{ maxWidth: 900, margin: "0 auto", paddingBottom: 100 }}>
-      <div
-        style={{
-          fontFamily: mono,
-          fontSize: 11,
-          fontWeight: 800,
-          letterSpacing: "1px",
-          textTransform: "uppercase",
-          color: "var(--forest)",
-          marginBottom: 6,
-        }}
-      >
-        Record · deed
-      </div>
-      <h1
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontWeight: 800,
-          fontSize: 30,
-          letterSpacing: "-0.6px",
-          margin: "0 0 4px",
-          color: "var(--ink)",
-        }}
-      >
-        Limited Warranty Deed
-      </h1>
-      <p
-        style={{
-          fontSize: 14.5,
-          color: "var(--ink-muted)",
-          lineHeight: 1.5,
-          maxWidth: 620,
-          margin: "0 0 26px",
-        }}
-      >
-        Ordinary site content, unchanged — the grab affordance rides on top of it. Grabbing never navigates
-        away; it drops the atom into the Story tray at the bottom of the screen.
-      </p>
+      <header>
+        <div className="story-meta">Practice with sample records</div>
+        <h1>Collect sources</h1>
+        <p>Use the pins to add records, dates and figures. Open the sample editor to see them together.</p>
+      </header>
 
       {/* ① a record, grabbable */}
       <section style={{ position: "relative", marginBottom: 34 }}>
         <StoryAtom handle={DEED.handle} snapshotKind={DEED.kind} snapshotTitle={DEED.title} atom={DEED} />
-        <div
-          style={{ position: "absolute", top: 14, right: 16, display: "flex", alignItems: "center", gap: 8 }}
-        >
+        <div className="story-pin">
           {!grabbed(DEED.handle) && (
             <span
               style={{
@@ -189,8 +152,8 @@ export default function StoryGrab({ composeHref = "#" }: { composeHref?: string 
           evidence="verified"
           title="Seven-parcel deed recorded"
           detail="Brenneman Trusts → Bistrozzi LLC, 340.2 ac."
-          grabbed={grabbed(GRABBABLE.e1.handle)}
-          onToggle={() => toggle(GRABBABLE.e1)}
+          ungrabbable
+          note="Use the deed above to cite this transfer."
         />
         <EventRow
           date="2025-03-11"
@@ -218,7 +181,7 @@ export default function StoryGrab({ composeHref = "#" }: { composeHref?: string 
           snapshotTitle={FIGURE.title}
           atom={FIGURE}
         />
-        <div style={{ position: "absolute", top: 14, right: 16 }}>
+        <div className="story-pin">
           <GrabPin
             grabbed={grabbed(FIGURE.handle)}
             onToggle={() => toggle(GRABBABLE.figure)}
@@ -226,7 +189,7 @@ export default function StoryGrab({ composeHref = "#" }: { composeHref?: string 
           />
         </div>
         <div style={{ fontSize: 11.5, color: "var(--ink-faint)", marginTop: 8 }}>
-          A figure grabs as a whole widget — never a single scalar off of it.
+          A citation includes the whole figure so readers can check its context.
         </div>
       </section>
 
@@ -335,32 +298,8 @@ function Legend() {
 export function StoryTray({ tray, composeHref = "#" }: { tray: TrayItem[]; composeHref?: string }) {
   const has = tray.length > 0;
   return (
-    <div
-      style={{
-        position: "fixed",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        background: "var(--ink)",
-        color: "var(--bone-surface)",
-        padding: "13px 32px",
-        display: "flex",
-        alignItems: "center",
-        gap: 16,
-        zIndex: 40,
-      }}
-    >
-      <span
-        style={{
-          width: 8,
-          height: 8,
-          background: has ? "var(--forest-on-ink)" : "var(--ink-ghost)",
-          flex: "0 0 auto",
-        }}
-      />
-      <div style={{ fontSize: 13.5, fontWeight: 600 }}>
-        Story in progress · <span style={{ fontFamily: mono }}>{tray.length}</span> grabbed
-      </div>
+    <div className="story-tray">
+      <span role="status">{tray.length} selected</span>
       <div style={{ display: "flex", gap: 6, flex: "1 1 auto", overflow: "hidden" }}>
         {tray.map((t) => (
           <span
@@ -391,7 +330,7 @@ export function StoryTray({ tray, composeHref = "#" }: { tray: TrayItem[]; compo
             textDecoration: "none",
           }}
         >
-          Open in editor →
+          Open editor →
         </a>
       ) : (
         // Empty tray: a non-link (no href, out of tab order, not announced as actionable) rather than
@@ -409,7 +348,7 @@ export function StoryTray({ tray, composeHref = "#" }: { tray: TrayItem[]; compo
             cursor: "default",
           }}
         >
-          Open in editor →
+          Open editor →
         </span>
       )}
     </div>

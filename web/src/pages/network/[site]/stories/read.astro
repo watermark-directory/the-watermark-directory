@@ -1,56 +1,15 @@
 ---
-/**
- * The Walk reader route (#1097) — hosts the `StoryReader` client island, which renders a lowered
- * `StoryDocument` (owner-agnostic: a reader-authored or a site-authored Walk lower to the same SDM
- * and render identically). The site is pure-static, so this is a single route shell + a client
- * island that reads its target at runtime:
- *   - `?id=<uuid>` — the owner's own Walk (fetched from `/api/stories/:id`);
- *   - `?preview=reader|editorial` — a bundled fixture Walk, so the design renders full-fidelity with
- *     no auth/store (public share links land in #1098).
- *
- * Sits beside the editorial `stories/[codename]/…` routes — a distinct static filename, so it never
- * contends with a story codename.
- */
-import Base from "~/layouts/Base.astro";
-import StoriesDisabled from "~/components/StoriesDisabled.astro";
+import StoriesFrame from "~/layouts/StoriesFrame.astro";
 import StoryReader from "@watermark/viz/islands/stories/StoryReader.tsx";
-import { withSite } from "@watermark/core/site";
-import { activeSite, siteForSlug } from "@watermark/core/sites";
+import { siteHref } from "@watermark/core/site";
 import { storiesUiEnabled, storyToolPaths } from "@watermark/core/storiesFlag";
 
 export const getStaticPaths = storyToolPaths;
-
 const { slug } = Astro.props as { slug: string };
-const site = siteForSlug(slug) ?? activeSite();
-const enabled = storiesUiEnabled();
-const atomsUrl = withSite("/stories-atoms.json");
+// Only development emits these routes when Stories is off. Use local samples there.
+const sampleOnly = !storiesUiEnabled();
+const atomsUrl = siteHref(slug, "/stories-atoms.json");
 ---
-
-<Base
-  title={`Walk — ${site.place}`}
-  section="stories"
-  rail={false}
-  noindex
-  description={`A reader-authored curated walkthrough of the ${site.place} record.`}
->
-  <div class="story-page">
-    {
-      enabled ? (
-        <StoryReader client:only="react" atomsUrl={atomsUrl} />
-      ) : (
-        <StoriesDisabled message="Reader-authored stories are coming soon.">
-          Preview the renderer: <a href="?preview=reader">a reader story</a> ·{" "}
-          <a href="?preview=editorial">an editorial story</a>
-        </StoriesDisabled>
-      )
-    }
-  </div>
-</Base>
-
-<style>
-  .story-page {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 36px 32px 120px;
-  }
-</style>
+<StoriesFrame slug={slug} page="read" title="Read a story">
+  <StoryReader client:only="react" siteSlug={slug} sampleOnly={sampleOnly} atomsUrl={atomsUrl} />
+</StoriesFrame>
