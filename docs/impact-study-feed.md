@@ -332,8 +332,9 @@ document does not exist, because the site may hold one nobody has attributed.
 - **An ended project, a mill or an installation beside a campus gets no study**, and `study.ts`
   refuses to compose one for its key.
 
-Its page is `/study/f/<facility-key>/`, one page with a chapter per anchor. Running the models
-per facility is the rest of #1837, and waits for a second campus that discloses a load.
+Every facility study uses `/network/<slug>/study/f/<facility-key>/`. The facility with
+full models has a page per chapter. A second campus uses chapter anchors on its cover.
+Running the models per facility waits for a second campus that discloses a load (#1837).
 
 ## 9. What deliberately did not change
 

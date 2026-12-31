@@ -1,4 +1,5 @@
 ---
+import { withStudy } from "~/lib/withStudy";
 import { simulationPath } from "@watermark/core/airWindows";
 import type { PlacementCase } from "@watermark/core/feeds";
 import { hasAxes, templateName } from "@watermark/core/airPlacement";
@@ -67,7 +68,7 @@ const grading = plan && citeRecord(plan.record, slug);
 const anchor = plan?.registration?.record && citeRecord(plan.registration.record, slug);
 const groups = facility?.equipment?.hall_layout;
 const hallSize = groups && facility?.equipment?.generator_groups[groups.generator_groups[0]];
-const project = siteHref(slug, "/study/project/");
+const project = withStudy("project");
 const hourly = fields[0]?.schedules?.[0];
 const schedules = ["continuous", ...(fields[0]?.schedules ?? []).map((s) => s.schedule)];
 const scheduleTitle = (id: string) => {

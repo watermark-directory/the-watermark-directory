@@ -57,6 +57,7 @@ const STORY_KEYS = [...new Set(FILES.map((f) => `${f.site}/${f.codename}`))];
 // as-yet-unmigrated chapter.
 const ALLOWED_LIB = new Set([
   "site",
+  "withStudy", // Link a finding to its facility chapter without embedding a route in the story.
   "features", // Chapters may link to optional routes only while their feature is enabled.
   "walk",
   "teardowns",

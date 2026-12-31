@@ -1,3 +1,4 @@
+import { SITES } from "./sites";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -29,6 +30,7 @@ import {
   studyChapterModel,
   studyGapLeads,
   studyInventory,
+  studyFacilities,
   studyHref,
   studyPreview,
   studyStatusSummary,
@@ -72,11 +74,27 @@ describe("study registry — invariants", () => {
     }
   });
 
+  it("keeps each study and all its chapters under that facility", () => {
+    for (const { slug } of SITES.filter((s) => s.selectable)) {
+      const facilities = studyFacilities(slug);
+      expect(facilities.length).toBeGreaterThan(0);
+      for (const [index, facility] of facilities.entries()) {
+        const root = `/network/${slug}/study/f/${facility.key}/`;
+        expect(studyHref(slug, undefined, facility.key)).toBe(root);
+        for (const chapter of studyToc(slug, facility.key).flatMap((p) => p.chapters)) {
+          expect(chapter.href).toBe(root + (index === 0 ? "" : "#") + chapter.def.id);
+        }
+      }
+    }
+  });
+
   it("numbers chapters continuously and builds site-rooted hrefs", () => {
     expect(chapterNumber(STUDY_CHAPTERS[0].id)).toBe(1);
     expect(chapterNumber(STUDY_CHAPTERS[STUDY_CHAPTERS.length - 1].id)).toBe(STUDY_CHAPTERS.length);
-    expect(studyHref("lima")).toBe("/network/lima/study/");
-    expect(studyHref("fort-wayne", "water-supply")).toBe("/network/fort-wayne/study/water-supply");
+    expect(studyHref("lima")).toBe("/network/lima/study/f/project-bosc/");
+    expect(studyHref("fort-wayne", "water-supply")).toBe(
+      "/network/fort-wayne/study/f/project-zodiac/water-supply",
+    );
   });
 });
 

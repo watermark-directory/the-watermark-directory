@@ -11,7 +11,7 @@ function rewrite(filePath: string, href: string, opts?: StudyLinkOptions): strin
 }
 
 const FISCAL = "/repo/web/src/content/study/sidney/fiscal.mdx";
-const GOVERNANCE = "/network/sidney/study/governance/";
+const GOVERNANCE = "/network/sidney/study/f/cmh-232/governance/";
 
 describe("rehype-study-links (#2516)", () => {
   it("resolves a sibling chapter to its route on the note's own site", () => {

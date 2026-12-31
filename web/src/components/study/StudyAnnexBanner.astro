@@ -5,8 +5,8 @@
  * its URL and its full detail, and this one slim line points back at the chapter(s) whose
  * findings it substantiates. The demotion is framing, never a move or a redirect.
  */
+import { withStudy } from "~/lib/withStudy";
 import { chapterNumber, STUDY_PARTS, studyChapter } from "@watermark/core/study";
-import { withSite } from "@watermark/core/site";
 
 interface Props {
   /** The study chapter id(s) this page is the data annex for. */
@@ -27,7 +27,7 @@ const targets = chapters.map((id) => {
     {targets.map((t, i) => (
       <>
         {i > 0 && " and "}
-        <a href={withSite(`/study/${t.def.id}`)}>
+        <a href={withStudy(t.def.id)}>
           §{t.partNum}·{t.num} {t.def.title} →
         </a>
       </>

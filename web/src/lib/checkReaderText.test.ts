@@ -66,7 +66,7 @@ describe("check-reader-text", () => {
 
   it("fails a lead id in prose", () => {
     const out = runGuard({
-      "network/lima/study/missing/index.html": "<p>Tracked as <span>H1-DRAW</span></p>",
+      "network/lima/study/f/project-bosc/missing/index.html": "<p>Tracked as <span>H1-DRAW</span></p>",
     });
     expect(out).toContain("lead id H1-DRAW");
   });

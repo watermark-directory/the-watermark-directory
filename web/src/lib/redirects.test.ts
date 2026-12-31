@@ -123,16 +123,20 @@ describe("public/_redirects", () => {
     ]) {
       expect(RULES).toContainEqual([
         `/network/findlay/walk/flagpole/${chapter}`,
-        `/network/findlay/study/${target}`,
+        `/network/findlay/study/f/findlay-megawatt-hub-mwhub-01/${target}`,
         "301",
       ]);
     }
     expect(RULES).toContainEqual([
       "/network/findlay/walk/flagpole/contents",
-      "/network/findlay/study",
+      "/network/findlay/study/f/findlay-megawatt-hub-mwhub-01",
       "301",
     ]);
-    expect(RULES).toContainEqual(["/network/findlay/walk/flagpole", "/network/findlay/study", "301"]);
+    expect(RULES).toContainEqual([
+      "/network/findlay/walk/flagpole",
+      "/network/findlay/study/f/findlay-megawatt-hub-mwhub-01",
+      "301",
+    ]);
   });
 
   it("sends Lima's retired URL id and the old `/site/` segment to the short URLs, in one hop", () => {
@@ -155,6 +159,17 @@ describe("public/_redirects", () => {
     expect(at("/network/american-sugar-creek-allen-co/site/*")).toBeLessThan(
       at("/network/american-sugar-creek-allen-co/*"),
     );
+  });
+
+  it("moves old covers and chapters without capturing facility studies", () => {
+    const old = "/network/wilmington/study";
+    const target = old + "/f/cosler-farm-campus";
+    for (const suffix of ["", "/", "/:chapter", "/:chapter/"]) {
+      expect(RULES).toContainEqual([old + suffix, target + suffix, "301"]);
+    }
+    for (const path of [target + "/", target + "/water-supply", old + "/f/ardent-tac-corridor/"]) {
+      expect(RULES.some(([from]) => shadows(from, path))).toBe(false);
+    }
   });
 
   it("stays well inside Cloudflare's 100 dynamic-rule cap", () => {

@@ -9,6 +9,7 @@
  * it serves the URL and `getStaticPaths` skips it here — so the two never collide. The
  * `existsSync` guard self-clears as each literal page is deleted; remove it once they're all gone.
  */
+import { withStudy } from "~/lib/withStudy";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { getEntry, render } from "astro:content";
@@ -27,7 +28,6 @@ import {
 } from "@watermark/core/walk";
 import { getCollection } from "astro:content";
 import { chapterNumber, STUDY_PARTS, studyChapter } from "@watermark/core/study";
-import { withSite } from "@watermark/core/site";
 
 export async function getStaticPaths() {
   const entries = await getCollection("walk");
@@ -123,7 +123,7 @@ const articleLd = Astro.site
     {studyTarget && studyPart && (
       <p class="walk-studylink">
         The finding this chapter teaches toward →{" "}
-        <a href={withSite(`/study/${studyTarget.id}`)}>{studyLabel}</a>
+        <a href={withStudy(studyTarget.id)}>{studyLabel}</a>
       </p>
     )}
 

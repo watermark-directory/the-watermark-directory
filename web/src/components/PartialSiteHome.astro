@@ -28,6 +28,7 @@ import {
   isAvailable,
   lockedSections,
 } from "@watermark/core/readiness";
+import { siteHomePromotions } from "@watermark/core/nav";
 import { studyInventory, studyStatusSummary } from "@watermark/core/study";
 import { withBase, withSite, withStory } from "@watermark/core/site";
 import { type NetworkSite, comingSoonWalks, surfacedWalks } from "@watermark/core/sites";
@@ -113,6 +114,7 @@ const needsCount = lockedSections(slug).length;
 
 // The impact study — THE reframe for a thin peer (the promotion pass): its missing sections
 // stop being deficits and become the study's named findings. The rollup is real per-site.
+const doors = siteHomePromotions();
 const study = studyStatusSummary(slug);
 const inventory = studyInventory(slug);
 ---
@@ -147,10 +149,10 @@ const inventory = studyInventory(slug);
   {/* The primary artifact — the impact study, ahead of the section cards (the promotion pass).
       For a thin peer this is THE reframe: what the site lacks stops being a deficit list and
       becomes the study's named findings — gaps as content, watch states as watch states. */}
-  <a class="psite-study" href={withSite("/study/")}>
+  {doors.length === 1 && <a class="psite-study" href={withBase(doors[0].href)}>
     <span class="psite-study-eyebrow">The impact study</span>
     <span class="psite-study-title">
-      The study this town would want before deciding — built from its own public records.
+      {doors[0].label}
     </span>
     <span class="psite-study-count">
       {study.data} of {study.total} chapters on the record · {study.partial} partial ·{" "}
@@ -162,7 +164,7 @@ const inventory = studyInventory(slug);
       Where a record is missing, the study says so and names the document that would fill the gap.
     </span>
     <span class="psite-study-go">Open the study →</span>
-  </a>
+  </a>}
 
   {/* What we DO have — the real, navigable slices. */}
   <section class="psite-block" aria-label="On the record so far">
