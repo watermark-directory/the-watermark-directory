@@ -130,7 +130,7 @@ _CLOSED_CYCLE = {
     CoolingModelType.HYBRID_ADIABATIC,
 }
 # Dry/no-discharge archetypes: heat is rejected to the air, so there is ~no in-stream thermal load.
-_DRY = {CoolingModelType.CLOSED_LOOP_DRY, CoolingModelType.OFF}
+_DRY = {CoolingModelType.DRY_AIR, CoolingModelType.CLOSED_LOOP_DRY, CoolingModelType.OFF}
 
 # How many Great Lakes RIS thermal anchors to carry as biological context (most sensitive first).
 _RIS_ANCHORS = 8

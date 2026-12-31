@@ -75,13 +75,28 @@ def test_same_cooling_tower_pm_listing_contradicts_a_dry_claim() -> None:
     assert "not itself the [verified] instrument" in sig.finding
 
 
-def test_towers_filed_at_the_top_level_are_read_and_an_unknown_claim_is_not_judged() -> None:
-    # Portsmouth's P0140356 files its 32 towers beside ``action``, not under it, and the
-    # profile pins the cooling archetype UNKNOWN. Reading only Lima's shape would report a
-    # [verified] absence of towers the permit lists; judging an unknown pin as a dry claim
-    # would report a contradiction of a claim nobody made.
+def test_portsmouth_authorized_towers_are_outside_the_planned_pair() -> None:
     fac = SITES["portsmouth"].campus
-    assert fac is not None and fac.cooling_model is CoolingModelType.UNKNOWN
+    assert fac is not None and fac.cooling_model is CoolingModelType.DRY_AIR
+    sig = cc.air_permit_corroborator(fac, settings=Settings(site="portsmouth"))
+    assert sig.state is cc.AirPermitState.PM_SOURCE_LISTED
+    assert sig.tower_count == 32
+    assert sig.stance is cc.CorroboratorStance.SILENT
+    assert "DC3/DC4" in sig.citation and "DC1/DC2" in sig.citation
+    # Without the phase evidence a listed tower still challenges a dry claim.
+    full = fac.model_copy(update={"other_phase_tower_citation": None})
+    assert (
+        cc.air_permit_corroborator(full, settings=Settings(site="portsmouth")).stance
+        is cc.CorroboratorStance.CONTRADICTS
+    )
+
+
+def test_towers_filed_at_the_top_level_are_read_and_an_unknown_claim_is_not_judged() -> None:
+    campus = SITES["portsmouth"].campus
+    assert campus
+    fac = campus.model_copy(
+        update={"cooling_model": CoolingModelType.UNKNOWN, "other_phase_tower_citation": None}
+    )
     sig = cc.air_permit_corroborator(fac, settings=Settings(site="portsmouth"))
     assert sig.state is cc.AirPermitState.PM_SOURCE_LISTED
     assert sig.tower_count == 32

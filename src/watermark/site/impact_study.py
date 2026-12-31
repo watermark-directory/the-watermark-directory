@@ -1487,15 +1487,11 @@ def _compose_project(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition
                 sub=(
                     "bracket grounded by an instrument on the record"
                     if grounded
+                    else "IT range inferred from gross capacity and assumed overhead"
+                    if capacity
                     else "screening bracket — no instrument grounds it yet"
                 ),
-                # Both labels answer "what grounds this bracket", so both key on `grounded` —
-                # the facility domain's own instrument test. Keying `source` on the air permit
-                # ALONE collapsed the four `ItLoadGrounding` grades to a binary and reported a
-                # filed disclosure as a screening estimate: Findlay's load is a take-or-pay
-                # capacity in an SEC Form S-1, and reading "screening estimate" beside "grounded
-                # by an instrument on the record" contradicted the stat's own subtitle. Never
-                # collapse a screening bracket with a permit/disclosure figure (epic #1626).
+                # A filed gross capacity can support a modeled IT range without disclosing IT.
                 source=(
                     "air permit (committed)"
                     if facility.get("air_permit_citation")
@@ -1521,7 +1517,9 @@ def _compose_project(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition
                 else ("verified" if cooling_source in ("document", "connector") else "inference")
             ),
             sub=(
-                "an operator claim — a claim is not an instrument"
+                "Planned phase only. Future cooling remains open."
+                if cooling_model == "dry_air" and (facility.get("equipment") or {}).get("towers")
+                else "an operator claim — a claim is not an instrument"
                 if cooling_source == "reference"
                 else None
             ),

@@ -327,6 +327,7 @@ export type CoolingModel =
   | "off"
   | "evaporative_tower"
   | "once_through"
+  | "dry_air"
   | "closed_loop_dry"
   | "hybrid_adiabatic"
   | "unknown";

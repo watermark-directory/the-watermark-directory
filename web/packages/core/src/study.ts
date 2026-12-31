@@ -134,6 +134,7 @@ export const COOLING_MODEL_LABELS: Record<CoolingModel, string> = {
   off: "no cooling-water load",
   evaporative_tower: "evaporative cooling tower (“open loop”)",
   once_through: "once-through surface water (“open once-through”)",
+  dry_air: "dry air cooling",
   closed_loop_dry: "closed-loop dry / air-cooled (“closed loop”)",
   hybrid_adiabatic: "hybrid dry + seasonal adiabatic assist",
   unknown: "undisclosed cooling method",
@@ -1791,11 +1792,9 @@ export function projectStats(facility: FacilityItem, grounded: boolean): FigureS
       basis: "modeled",
       sub: grounded
         ? "bracket grounded by an instrument on the record"
-        : "screening bracket — no instrument grounds it yet",
-      // Keyed on `grounded`, the same predicate as `sub` above — see the Python peer in
-      // `watermark.site.impact_study._compose_project`. Keying this on the air permit ALONE
-      // collapsed the four `ItLoadGrounding` grades to a binary and reported a filed disclosure
-      // as a screening estimate (Findlay's SEC Form S-1 take-or-pay load, #1265).
+        : facility.design_capacity
+          ? "IT range inferred from gross capacity and assumed overhead"
+          : "screening bracket — no instrument grounds it yet",
       source: facility.air_permit_citation
         ? "air permit (committed)"
         : grounded
@@ -1813,9 +1812,11 @@ export function projectStats(facility: FacilityItem, grounded: boolean): FigureS
           ? "verified"
           : "inference",
     sub:
-      facility.cooling_model_source === "reference"
-        ? "an operator claim — a claim is not an instrument"
-        : undefined,
+      facility.cooling_model === "dry_air" && facility.equipment?.towers
+        ? "Planned phase only. Future cooling remains open."
+        : facility.cooling_model_source === "reference"
+          ? "an operator claim — a claim is not an instrument"
+          : undefined,
   });
   return stats;
 }

@@ -284,6 +284,24 @@ def air_permit_corroborator(
 
     count = towers.get("count") if towers is not None else None
     tower_count = int(count) if isinstance(count, (int, float)) else None
+    if (
+        fac.other_phase_tower_citation
+        and fac.equipment
+        and fac.equipment.towers == tower_count
+        and tower_count
+    ):
+        return AirPermitCorroborator(
+            state=AirPermitState.PM_SOURCE_LISTED,
+            stance=CorroboratorStance.SILENT,
+            tower_count=tower_count,
+            citation=f"{fac.air_permit_relpath}: {fac.other_phase_tower_citation}",
+            tag="[verified]",
+            confidence="high",
+            finding=(
+                f"The permit authorizes {tower_count} cooling towers for a different phase. "
+                f"{fac.other_phase_tower_citation} Installation remains open."
+            ),
+        )
     if fac.cooling_model is CoolingModelType.UNKNOWN:
         # No archetype is claimed, so there is nothing for the listing to corroborate or
         # contradict. The listing itself is still a [verified] fact about the permit; a PTI

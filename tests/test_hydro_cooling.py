@@ -175,6 +175,15 @@ def test_closed_loop_dry_is_near_zero_without_faked_params() -> None:
     assert "energy penalty" in b.method
 
 
+def test_portsmouth_dry_air_models_only_cooling_water() -> None:
+    b = derive_cooling_basis(Settings(site="portsmouth"))
+    assert b.cooling_model is CoolingModelType.DRY_AIR
+    assert b.it_load.value == 227.5
+    assert b.makeup_demand.value == b.consumptive_low.value == b.consumptive_high.value == 0
+    assert b.wue is None and b.cycles_of_concentration is None
+    assert "domestic" in b.method
+
+
 def test_once_through_low_consumptive_fraction() -> None:
     b = derive_cooling_basis(cooling_model="once_through")
     assert b.cooling_model == CoolingModelType.ONCE_THROUGH

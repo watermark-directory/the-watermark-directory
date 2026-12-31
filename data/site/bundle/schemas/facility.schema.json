@@ -809,6 +809,7 @@
         "off",
         "evaporative_tower",
         "once_through",
+        "dry_air",
         "closed_loop_dry",
         "hybrid_adiabatic",
         "unknown"
@@ -893,7 +894,7 @@
     },
     "FiledCampusCapacity": {
       "additionalProperties": false,
-      "description": "Whole-campus electrical design in an operator's filing. Never an IT input.",
+      "description": "Whole-campus power in a filing. Any IT share requires a separate screening calculation.",
       "properties": {
         "mw": {
           "exclusiveMinimum": 0,
@@ -906,7 +907,7 @@
           "type": "string"
         },
         "record_relpath": {
-          "pattern": "^(?:[a-zA-Z0-9_-]+/)+[a-zA-Z0-9_.-]+\\.yaml$",
+          "pattern": "^(?:[a-zA-Z0-9_-]+/)+(?:[a-zA-Z0-9_.-]+\\.yaml|data-centers\\.md)$",
           "title": "Record Relpath",
           "type": "string"
         },
@@ -1076,7 +1077,7 @@
       "type": "object"
     },
     "ItLoadGrounding": {
-      "description": "The evidentiary grounding of a facility's disclosed IT load — the grade #1630 keys facility\nreadiness (``watermark.site.readiness``) on, so a permit-grounded and a screening-only facility\nproduce distinguishable readiness instead of collapsing to one ``live`` label.\n\n``permit``/``disclosure`` are **instrument-grounded** ([verified]): an air permit disclosing the\nbackup (Lima/Fort Wayne → N+1 IT) or a filed primary-instrument load disclosure (Findlay's SEC\nForm S-1: \"30 MW operating / 150 MW take-or-pay\"). ``screening`` is an [inference] bracket\n(floor-area / investment; Urbana, Sidney, Troy-Piqua, Wilmington); ``reference`` is a\n[reference] announced \"up to\" ceiling / press peak (Van Wert, Bowling Green, Springfield). The\nlast two are on the record but **not instrument-documented** — they SEED the facility domain\nrather than lifting it to ``live``. A screening bracket is [inference] by construction (epic\n#1626); never collapse it with a [verified] disclosure.",
+      "description": "The evidentiary grounding of a facility's disclosed IT load — the grade #1630 keys facility\nreadiness (``watermark.site.readiness``) on, so a permit-grounded and a screening-only facility\nproduce distinguishable readiness instead of collapsing to one ``live`` label.\n\n``permit``/``disclosure`` are **instrument-grounded** ([verified]): an air permit disclosing the\nbackup (Lima/Fort Wayne → N+1 IT) or a filed primary-instrument IT load disclosure. ``screening`` is an [inference] bracket\n(floor-area / investment; Urbana, Sidney, Troy-Piqua, Wilmington); ``reference`` is a\n[reference] announced \"up to\" ceiling / press peak (Van Wert, Bowling Green, Springfield). The\nlast two are on the record but **not instrument-documented** — they SEED the facility domain\nrather than lifting it to ``live``. A screening bracket is [inference] by construction (epic\n#1626); never collapse it with a [verified] disclosure.",
       "enum": [
         "permit",
         "disclosure",

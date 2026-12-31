@@ -706,6 +706,23 @@ def _derive_closed_loop_dry(
     )
 
 
+def _derive_dry_air(
+    facility: SiteFacility | None, params: CoolingParams, settings: Settings
+) -> CoolingBasis:
+    """Dry heat rejection with no operating cooling water. Internal coolant is unspecified."""
+    it_mw, _, _, cite = _require_it_load(facility, params)
+    reason = "Dry air cooling in the modeled phase. Excludes domestic and construction water."
+    return CoolingBasis(
+        cooling_model=CoolingModelType.DRY_AIR,
+        it_load=_it_load_pv(it_mw, cite),
+        consumptive_fraction=ProvenancedValue.derived(0.0, "fraction", citation=reason),
+        makeup_demand=ProvenancedValue.derived(0.0, "MGD", citation=reason),
+        consumptive_low=ProvenancedValue.derived(0.0, "MGD", citation=reason),
+        consumptive_high=ProvenancedValue.derived(0.0, "MGD", citation=reason),
+        method=reason,
+    )
+
+
 def _assist_months(settings: Settings) -> tuple[list[str], str]:
     """The evaporative-assist window: months where ET0 > precip, from committed climatology.
 
@@ -897,6 +914,15 @@ register(
         alias="open once-through",
         mechanism="surface-water pass-through: large withdrawal, ~1-2% forced-evaporation loss",
         derive=_derive_once_through,
+    )
+)
+register(
+    CoolingModelSpec(
+        id=CoolingModelType.DRY_AIR,
+        display_name="dry air cooling",
+        alias=None,
+        mechanism="heat rejection to air without operating cooling water",
+        derive=_derive_dry_air,
     )
 )
 register(

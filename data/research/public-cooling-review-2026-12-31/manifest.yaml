@@ -1,0 +1,73 @@
+date: '2026-12-31'
+baseline: 654d177a2
+public_records_requests: 0
+reference_sites: 50
+data_centers: 20
+review:
+- site: findlay
+  key: findlay-megawatt-hub-mwhub-01
+  before:
+    name: Findlay Megawatt Hub (MWHub 01)
+    it_load_mw: 150.0
+    it_load_grounding: disclosure
+    cooling_model: unknown
+    cooling_model_source: reference
+  after:
+    name: Findlay Megawatt Hub (MWHub 01)
+    it_load_mw: 115.4
+    it_load_grounding: screening
+    cooling_model: unknown
+    cooling_model_source: reference
+- site: portsmouth
+  key: tilted-gate-llc-project-dazzler-green-township
+  before:
+    name: Tilted Gate LLC / Project Dazzler (Green Township)
+    it_load_mw: 227.5
+    it_load_grounding: permit
+    cooling_model: unknown
+    cooling_model_source: assumption
+  after:
+    name: Tilted Gate LLC / Project Dazzler (Green Township)
+    it_load_mw: 227.5
+    it_load_grounding: permit
+    cooling_model: dry_air
+    cooling_model_source: reference
+- site: troy-piqua
+  key: project-klondike
+  before:
+    name: Project Klondike
+    it_load_mw: 113.8
+    it_load_grounding: screening
+    cooling_model: unknown
+    cooling_model_source: reference
+  after:
+    name: Project Klondike
+    it_load_mw: 113.8
+    it_load_grounding: screening
+    cooling_model: unknown
+    cooling_model_source: reference
+- site: wilmington
+  key: ardent-tac-corridor
+  before:
+    name: Ardent/TAC corridor
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: unknown
+    cooling_model_source: assumption
+  after:
+    name: Ardent/TAC corridor
+    it_load_mw: null
+    it_load_grounding: null
+    cooling_model: unknown
+    cooling_model_source: assumption
+public_sources:
+- https://www.projectdazzler.com/
+- https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm
+- https://www.mara.com/locations
+- https://www.mara.com/posts/the-digital-gold-rush-how-much-water-does-bitcoin-mining-actually-use
+- https://datacenters.atmeta.com/investing-in-piqua/
+- https://piquaoh.gov/1673/Data-Center-Project
+- https://storage.googleapis.com/proudcity/wilmingtonoh/2025/12/planning-commission-agenda-2026-12-01-1-45689da4.pdf
+- https://wilmingtonohio.gov/meetings/planning-commission-meeting-january-5-2027/
+- https://www.chooseclintoncountyoh.org/news/data-center-faqs
+dazzler_faq_html_sha256: 887f3433e250d89f1a064362dcaef2ae022ff2d11dafde88e31a62545880d464

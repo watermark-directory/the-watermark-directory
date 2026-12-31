@@ -1352,9 +1352,9 @@ def test_it_load_grounding_grades_documentary_depth() -> None:
     assert lima.it_load_grounding is ItLoadGrounding.PERMIT and lima.is_instrument_grounded
     findlay = SITES["findlay"].facility  # filed SEC S-1 disclosure
     assert findlay is not None
-    assert (
-        findlay.it_load_grounding is ItLoadGrounding.DISCLOSURE and findlay.is_instrument_grounded
-    )
+    assert findlay.it_load_grounding is ItLoadGrounding.SCREENING and findlay.is_instrument_grounded
+    assert findlay.design_capacity and findlay.design_capacity.mw == 150
+    assert findlay.it_load_mw == 115.4
     urbana = SITES["urbana"].facility  # floor-area SCREENING [inference]
     assert urbana is not None
     assert urbana.it_load_grounding is ItLoadGrounding.SCREENING

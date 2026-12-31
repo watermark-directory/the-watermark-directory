@@ -85,6 +85,9 @@ def _load_pue_band(
     path = settings.reference_dir / "compute" / "rack-density.yaml"
     data = cast("dict[str, Any]", safe_load(path.read_text(encoding="utf-8")))
     by_model = cast("dict[str, Any]", data.get("pue_band_by_cooling_model") or {})
+    # The dry fan penalty is independent of the internal fluid circuit.
+    if cooling_model is CoolingModelType.DRY_AIR:
+        cooling_model = CoolingModelType.CLOSED_LOOP_DRY
     band = by_model.get(cooling_model.value) if cooling_model is not None else None
     if band is None:
         band = data["pue_band"]
