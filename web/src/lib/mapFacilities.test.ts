@@ -23,6 +23,7 @@ describe("facility map groups", () => {
     const groups = groupFacilities([
       { name: "Treatment plant", kind: "treatment_works", status: "confirmed" },
       { name: "Factory", kind: "battery_manufacturer", status: "live" },
+      { name: "WWTP", kind: "treatment_works", status: "operating" },
       { name: "Mill", kind: "paper_mill", status: "construction" },
       { name: "Base", kind: "federal_installation", status: "operating" },
       { name: "Proposal", kind: "data_center", status: "investigation" },
@@ -30,6 +31,7 @@ describe("facility map groups", () => {
     ]);
     expect(groups.map((g) => g.stage)).toEqual([
       "confirmed",
+      "operating",
       "operating",
       "construction",
       "operating",

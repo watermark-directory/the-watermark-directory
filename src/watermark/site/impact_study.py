@@ -1140,9 +1140,14 @@ def _contracted_demand(ctx: _Ctx) -> bool:
     return False
 
 
-def _facility_load_available(ctx: _Ctx) -> bool:
-    """`readiness.ts` `facilityLoadAvailable` — the facility domain is instrument-grounded."""
-    return ctx.facility_domain == "live"
+def _facility_load_available(ctx: _Ctx, facility: dict[str, Any] | None) -> bool:
+    """Keep a document-backed cooling method from upgrading a screening load."""
+    if ctx.facility_domain != "live":
+        return False
+    # Older feeds predate the per-load grade. Preserve their domain fallback.
+    if not facility or _row_kind(facility) != FacilityKind.DATA_CENTER.value:
+        return True
+    return "it_load_grounding" not in facility or facility["it_load_grounding"] in _GROUNDED_LOADS
 
 
 def _dispersion_not_run(ctx: _Ctx) -> list[str]:
@@ -1211,7 +1216,7 @@ def dispersion_flags(rows: list[dict[str, Any]], *, has_inventory: bool) -> list
 
 def _probes(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> list[str]:
     if d.probe == "project":
-        if ctx.facility_domain == "live":
+        if _facility_load_available(ctx, facility):
             return []
         # A facility whose load is entirely `[open]` has no bracket to describe (#1983): saying
         # "a screening bracket" would assert a figure the record does not carry. West Union /
@@ -1267,7 +1272,7 @@ def _probes(d: _ChapterDef, ctx: _Ctx, facility: dict[str, Any] | None) -> list[
             return [
                 "no disclosed campus load to size against the grid — the backdrop stands on its own"
             ]
-        if _facility_load_available(ctx):
+        if _facility_load_available(ctx, facility):
             return []
         return [
             "the campus load is a screening bracket — the demand-pressure read is withheld "
@@ -1431,7 +1436,7 @@ def _compose_project(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition
     low = facility.get("it_load_low_mw")
     high = facility.get("it_load_high_mw")
     if low is not None or it_load is not None:
-        grounded = ctx.facility_domain == "live"
+        grounded = _facility_load_available(ctx, facility)
         value = (
             f"{_js_num(_js_round(low))}{_EN_DASH}{_js_num(_js_round(high))}"
             if low is not None and high is not None
@@ -1781,11 +1786,11 @@ def _compose_power(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
         )
     gaps = (
         (_LOAD_INSTRUMENT_GAP,)
-        if facility is not None and not _facility_load_available(ctx)
+        if facility is not None and not _facility_load_available(ctx, facility)
         else ()
     )
     caveats: list[str] = []
-    if _facility_load_available(ctx):
+    if _facility_load_available(ctx, facility):
         pressure = _obj(ctx, "economics-demand-pressure")
         if pressure is not None and pressure.get("caveats"):
             caveats.extend(pressure["caveats"])

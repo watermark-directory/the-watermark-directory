@@ -141,10 +141,14 @@ The [New Albany](../data/extracted/new-albany/data-centers.md) air permit and
 [Lordstown](../data/extracted/lordstown/data-centers.md) power station permit
 establish separate industrial facilities. Neither depends on a municipal customer match.
 
+[Wilmington](../data/extracted/wilmington/data-centers.md) qualifies through
+the Cosler Farm engineering response filed with city planning. The documented
+cooling method leaves the floor-area load estimate at screening grade.
+
 ## Remaining Case sites at the December 31, 2026 review
 
 The rebuilt manifests have live backdrop and record domains at all 49 sites.
-Six mapped campuses still have only screening or operator evidence for load or cooling.
+Five mapped campuses still have only screening or operator evidence for load or cooling.
 
 The [Ohio EPA eDocument search](https://h14221.hylandcloudgov.com/publicportal/edochome.aspx)
 used the AIR PERMIT program and county filters. The index returned 737 entries
@@ -159,6 +163,50 @@ under a different entity or outside the public index could change the result.
 | [Bowling Green](../data/extracted/bowling-green/data-centers.md) | Liames P0140430 identifies backup engines. Obtain public electrical ratings or a filed cooling design. Apollo's generating station has its own permit. |
 | [Troy-Piqua](../data/extracted/troy-piqua/data-centers.md) | A filed design or amendment reconciling J5's evaporation language with the [city’s closed-loop description](https://piquaoh.gov/1673/Data-Center-Project) and Meta's later dry-cooler description. |
 | [Urbana](../data/extracted/urbana/facility-power-instrument-search.md) | The [November 3 packet](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/2026-11-03_regular_meeting_packet.pdf#page=119) excludes generators and cooling equipment from the floor-area limit (§4.3). Section 7.4 ties improvements to actual use. A site plan with equipment specifications or a named power filing would establish the missing figures. |
-| [Van Wert](../data/extracted/van-wert/data-centers.md) | An operating design or load filing. The construction stormwater notice describes site work. |
-| [West Union](../data/extracted/west-union/data-centers.md) | A filed cooling design or customer-specific power instrument. The AWS brochure and an unnamed utility customer cannot establish the load. |
-| [Wilmington](../data/extracted/wilmington/data-centers.md) | A generator permit or cooling instrument for Cosler Farm. The pipe approvals supply no demand figure. |
+| [Van Wert](../data/extracted/van-wert/data-centers.md) | The December 14 council minutes exclude ground wells in proposed terms. A filed cooling design or load agreement is still needed. |
+| [West Union](../data/extracted/west-union/data-centers.md) | The signed filing identifies 1,300 MW of campus capacity. A filed cooling design or separate IT figure is still needed. |
+
+### What the December 31 searches ruled out
+
+These checks used the Ohio EPA portal across programs, with county filters and
+wildcards on both sides of each entity name. Counts describe index rows.
+A zero cannot rule out a document filed under another name.
+
+- **Bowling Green.** Wood County returned 18 rows for Liames and 153 for
+  Accordion, including road projects. [Ohio EPA's September 2024 letter](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3205502)
+  ties Liames to Project Accordion under 249940W. Three wastewater approvals name
+  12356 Middleton Pike. They cover [Project Accordion, DSW-3733](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3757339),
+  [Logistics, DSW-5138](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3800127)
+  and [Region 2, DSW-6998](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4249486).
+  The [Region 2 application, PDF p. 10](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4249488)
+  gives sewer design flows. These cannot identify the cooling system. The
+  most useful remaining record is the mechanical plan submitted for the
+  data halls, specifically the equipment schedule and heat rejection notes.
+- **Troy-Piqua.** The Miami County searches for J5 and Shaytura returned
+  zero. All 63 Meta matches referred to metals. Washington Road returned
+  six records including the December plans naming J5 along the route. The
+  [application for that sewer](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4462050)
+  describes service to existing homes as well as new industry. Assigning
+  all design flow to one campus would overstate the evidence. The [FERC public filing link](https://elibrary.ferc.gov/eLibrary/filedownload?fileid=19270837-0BE0-CED9-9F7D-A2852DA00000)
+  for accession 20261217-5158 did not yield readable agreement text during
+  this review. Check the public schedules for an explicitly named load and
+  its basis. Even a firm service reservation would require separating total
+  service from computing demand.
+- **Urbana.** The four Champaign County Thor matches were for Thornburg.
+  Urbana Owner, Highland55 and Technology Hub returned zero. The [appeal
+  exhibit, PDF p. 25](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/bza_meeting_packet_april_2026.pdf#page=25)
+  identifies the February 13 site-plan application. Obtain its equipment
+  schedule or a superseding submission, including the design for each phase.
+- **Van Wert.** The three QTS rows refer to construction coverage. Quality
+  Technology returned zero. The [municipal compliance report](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4325481)
+  reports a contractor delay. It does not identify a QTS customer connection.
+  A building permit attachment showing how the campus rejects heat would
+  address the gap left by the proposed no-wells commitment.
+- **West Union.** Adams County searches for Amazon, 68 Yards and Galaxy
+  returned zero despite the [documented permit transfer](../data/extracted/oepa/west-union/edoc-4390366.epa.yaml).
+  Buck Canyon returned 162 entries including the December 22 report
+  documenting site work. CMH243 returned zero.
+  The [county project page](https://amazon.adamscountyoh.gov/) describes
+  wetted pads and Ohio River supply. Seek the Buck Canyon Phase A mechanical
+  schedule or the engineering submittal to the water district to confirm
+  that design. The wetland authorization supplies neither.

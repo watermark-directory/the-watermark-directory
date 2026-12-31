@@ -235,6 +235,15 @@ def test_power_withholds_the_screening_bracket_until_grounded() -> None:
     assert m.status == "partial"
     assert "withheld until an instrument grounds it" in m.status_reasons[0]
     assert any("an instrument that grounds the IT load" in g.missing_record for g in m.gaps)
+    # A documented cooling design alone still leaves the load gap open.
+    cooling_only = {
+        **_facility(),
+        "it_load_grounding": "screening",
+        "cooling_model_source": "document",
+    }
+    by_design = _build({**payloads, "facility": [cooling_only]}, counts, facility_domain="live")
+    assert by_design["power"].model.status == "partial"
+    assert by_design["power"].model.gaps == m.gaps
     # A live (instrument-grounded) facility clears the probe.
     by_live = _build(payloads, counts, facility_domain="live")
     assert by_live["power"].model.status == "data"

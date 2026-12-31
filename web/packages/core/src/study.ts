@@ -12,7 +12,7 @@
  *
  *  - **The study never locks.** An absent feed is *content* (the absence register), so status
  *    derivation composes the same primitives readiness reads (`hasFeed` row counts,
- *    `coolingMethodUndisclosed`, `facilityState`) into a per-chapter *verdict*
+ *    `coolingMethodUndisclosed`, `facilityLoadAvailable`) into a per-chapter *verdict*
  *    (`data | partial | gap | na`) — never into a `SectionLocked`. A facility-less site still
  *    has a study: its baseline chapters are real reported content and its project-dependent
  *    chapters read `na` (watch state), not `gap` — "no project ⇒ nothing to say" is exactly
@@ -68,7 +68,7 @@ import type {
 } from "./feeds";
 import { fmtMult, fmtRanged, round, statDecimals } from "./format";
 import { buildDemandPressure, buildGridBackdrop } from "./gridBackdrop";
-import { coolingMethodUndisclosed, facilityLoadAvailable, facilityState } from "./readiness";
+import { coolingMethodUndisclosed, facilityLoadAvailable } from "./readiness";
 import { readerText } from "./readerText";
 import { siteBase } from "./routes";
 import { buildThermal } from "./thermal";
@@ -1092,7 +1092,7 @@ export const STUDY_CHAPTERS: readonly StudyChapterDef[] = [
       "plans",
     ],
     datasets: ["gleif"],
-    probe: (slug) => projectFlags(resolveStudyFacility(slug), facilityState(slug) === "live"),
+    probe: (slug) => projectFlags(resolveStudyFacility(slug), facilityLoadAvailable(slug)),
   },
   {
     id: "assembly",
@@ -1804,7 +1804,7 @@ function composeProject(facility: FacilityItem, grounded: boolean): Composition 
  */
 const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) => Composition> = {
   project(slug, facility) {
-    return facility ? composeProject(facility, facilityState(slug) === "live") : EMPTY_COMPOSITION;
+    return facility ? composeProject(facility, facilityLoadAvailable(slug)) : EMPTY_COMPOSITION;
   },
 
   "water-supply"(slug, facility) {

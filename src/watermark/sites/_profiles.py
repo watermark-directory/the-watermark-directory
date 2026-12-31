@@ -4091,23 +4091,15 @@ _WILMINGTON = SiteProfile(
                 "passed 5-2 on 2026-02-19 and rejected by voters on 2026-11-03 [inference]) is now structured as this site's SECOND facility (below), its "
                 "investment / MW / instruments all [open]. See data/extracted/wilmington/data-centers.md."
             ),
-            # Cooling archetype (#1054): HYBRID_ADIABATIC — the FAQs disclose DIRECT EVAPORATIVE cooling
-            # operated only ~11 days/yr (dry/free-cooling the rest of the year), the defining seasonal-
-            # evaporative-assist signature. The deep water back-solve / WUE reconciliation is the water
-            # plan's job (#1472); the reserved withdrawal MGD is [open]. Recorded metadata here — the
-            # cooling model does not run in export for a non-reference site.
+            # The filed design establishes the cooling method independently of the IT screen.
             cooling_model=CoolingModelType.HYBRID_ADIABATIC,
-            cooling_model_source="reference",
+            cooling_model_source="document",
             cooling_model_citation=(
-                "[reference] DIRECT EVAPORATIVE cooling disclosed in the joint Port Authority / City "
-                "Data Center FAQs, with a projected ~6M gal/yr cooling-water CONSUMPTION and water-cooled "
-                "operation only ~11 days/yr (dry/free-cooling otherwise) — mapped to the HYBRID_ADIABATIC "
-                "archetype (dry with seasonal evaporative assist). The disclosed ~6M gal/yr at the "
-                "screening IT load implies a very low water-use effectiveness (near-dry operation), which "
-                "UNDERCUTS a large-abstraction premise — the water-thesis finding. Not a document "
-                "extraction; the reserved withdrawal MGD, the Caesar Creek Lake source contract, and the "
-                "WUE/back-solve reconciliation are the water plan (#1472). Wastewater returns to the City "
-                "WWTP -> NPDES OH0028134 -> Lytle Creek -> Todd Fork -> Little Miami."
+                "[verified] Bohler, LLC, March 2, 2026 response to City of Wilmington Planning, "
+                "pp. 3-4, data/extracted/wilmington/data-centers.md. The proposed air handlers "
+                "use direct evaporative cooling with optional in-row liquid heat exchangers. "
+                "The applicant projects water use on 11 days per year and about 6 million "
+                "gallons annually. Installed equipment, actual use and IT demand remain open."
             ),
         ),
         SiteFacility(
@@ -4900,13 +4892,8 @@ _WEST_UNION = SiteProfile(
             # The instruments call the project "Buck Canyon" (USACE "Buck Canyon Site Project";
             # Ohio EPA facility name "Buck Canyon LLC"). Amazon has NOT published a project name
             # for it, so the site's own regulatory identity is used rather than inventing one.
-            status=FacilityLifecycle.CONFIRMED,
-            # `confirmed`, not `construction`: the network's trigger for that stage is a grading
-            # or building permit (the Sidney precedent — an IDENTICAL OHC000006 construction
-            # coverage did NOT move it; the City grading permit did). Adams County has no county
-            # zoning and the township none in force, so no local grading/building permit will
-            # ever exist here — the stage must move on an observed groundbreaking instead, and
-            # the county's own page still says earthwork is only "expected to begin in 2026".
+            # Earthwork reported as completed, beyond the prior permit authorization.
+            status=FacilityLifecycle.CONSTRUCTION,
             operator="Amazon Web Services (AWS)",
             operator_citation=(
                 "[verified] Amazon Web Services, named by ADAMS COUNTY ITSELF on its own "
@@ -4984,7 +4971,9 @@ _WEST_UNION = SiteProfile(
                 "stormwater basins, and utility infrastructure'), north and east of Ginger Ridge "
                 "Road, west of U.S. Route 52, Sprigg Township. The eighteen-building campus is "
                 "[verified] as Amazon's proposal from its Section 401/404 application of 2026-09-08 "
-                "(data/extracted/oepa/west-union/edoc-4289717.epa.yaml). GROSS FLOOR AREA "
+                "(data/extracted/oepa/west-union/edoc-4289717.epa.yaml). [verified] Ramboll's "
+                "2026 annual report for Amazon (Ohio EPA eDoc 4463820, p. 1, Table 1) records "
+                "fill at wetlands H and I in November. This documents site work only. GROSS FLOOR AREA "
                 "IS [open] — it is not disclosed anywhere, so no floor-area screening bracket is available here "
                 "(unlike Urbana #1327 / Troy-Piqua #1482 / Bowling Green #1435)."
             ),

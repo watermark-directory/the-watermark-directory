@@ -982,3 +982,17 @@ Sources for this section:
 - Ohio EPA eDocument portal, queries as recorded in `regulatory-watch.yaml` `pass_2026_12_21`
 - <https://vanwert.org/agenda/> (2026-12-14 agenda, read 2026-12-21)
 - <https://www.aeptransmission.com/ohio/VanWert-Haviland/> (read 2026-12-21)
+
+## December 31, 2026 follow-up on QTS water sources
+
+[verified] The [December 14 council minutes approved December 28](https://vanwert.org/meeting-minutes/)
+record Stevens presenting proposed terms, including a commitment to avoid
+ground wells for cooling. At the meeting the CRA and PILOT agreements
+remained under legal review. Excluding a water source leaves the heat
+rejection method, purchased water volume and IT demand [open].
+
+[verified] [Ohio EPA eDoc 4325481](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4325481)
+(PDF p. 1) is the October 15 compliance update for Van Wert WWTP,
+2PD00006*WD. The city reports a delayed construction start because
+the contractor was finishing another job. The form identifies no QTS
+connection or cooling requirement.
