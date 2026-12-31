@@ -266,10 +266,12 @@ leads:
   detail: >
     [verified] AEP-2025-OH019 describes a customer south of Maddox Creek requesting 500 MW
     by December 31, 2028 and another 800 MW by the third quarter of 2031. AEP proposes a
-    Norse station off Stripe Road north of US 30. [inference] The location fits the Mega
+    Norse station off Stripe Road north of US 30. AEP's August 5, 2025 presentation
+    (slide 7) and Thor's August 19 announcement both put 500 MW in 2028.
+    [inference] The location and timing fit the Mega
     Site. [open] Seek a service exhibit naming the customer and separately stating IT load.
     QTS declines to publish capacity. Keep the Haviland 138 kV project separate.
-  source: data/extracted/van-wert/data-centers.md · data/research/campus-demand-2026-12-31/findings.md · PJM TEAC 2026-12-01 AEP slide 29
+  source: data/extracted/van-wert/data-centers.md · data/research/campus-public-2026-12-31/findings.md · PJM TEAC 2026-12-01 AEP slide 29
   issue: 1408
   note: >-
     ⚠️ PJM's interconnection queue is GENERATION-only — large load never appears in it, so do not

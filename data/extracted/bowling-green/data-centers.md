@@ -73,15 +73,15 @@ Meta (Middleton Twp) and Oppidan (city proper) — are **distinct projects**; do
 - **Investment:** **>$800M**. `[verified]` (Meta) · an earlier Liames pro-forma put it at **$240M
   land + $510M buildings (~$750M)**. `[reference]` (pro-forma / DCD "$750M campus" framing).
 - **Jobs:** **~100 permanent** (avg ~mid-$80k) / **>1,000 peak construction**. `[verified]` (Meta).
-- **Power draw (MW):** **up to ~180 MW at peak**. `[reference]` — OPSB filings reported via press
-  (BG Independent, DCD); not an air-permit or interconnection instrument disclosure of the data
-  center's own load, so the official/interconnection MW stays `[open]`. Grid interconnect =
-  **Toledo Edison / ATSI** — Wood County is named in that company's own **filed tariff**
-  (§3a); but the campus is designed **self-powered behind the meter** by the
-  **Apollo** plant (**350 MW gas + ~120 MW BESS**, see §3). The **350-vs-180 MW oversizing** (~2x)
-  may indicate expansion [inference]. Meta’s [letter](https://www.middletontownship.com/wp-content/uploads/2026/01/Meta-Middleton-Township-Letter-010726.pdf) makes no Phase 2 announcement. What Toledo Edison
-  actually **sells** this customer — full-requirements backup, standby, or nothing — is `[open]`
-  and is the largest single unknown on the power side.
+- **Grid connection.** [verified] [OPSB 25-0040-EL-BNR](https://www.firstenergycorp.com/content/dam/corporate/transmission/Ohio/dowling-optimus-cn.pdf#page=3)
+  names Liames and two data centers. ATSI and Toledo Edison proposed four metered
+  delivery points with about 220 MVA in total (PDF pp. 2–4). [PJM slides 52–53](https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/postings/2024/atsi-local-plan-submission-of-the-supplemental-projects-for-2024-rtep.pdf#page=52)
+  put the anticipated load at 220 MW (ATSI-2023-044, s3361.1). Actual purchases
+  and service terms remain [open]. Apollo's restrictions apply to the generating plant.
+- **IT demand.** [reference] The existing ~180 MW peak estimate is press-based.
+  [Epoch AI](https://epoch.ai/data/ai-data-centers/directory/meta-bowling-green) projects 163 MW IT for the first two buildings
+  and 422 MW after two more. The [scope comparison](../../research/campus-public-2026-12-31/findings.md#bowling-green)
+  keeps those projections separate from the 350 MW Apollo plant and grid service.
 - **Cooling / water:** the company describes **closed-loop, liquid-cooled with dry coolers —
   "no operational water"**, with domestic / cleaning / fire use only. `[reference]` — a **company
   claim**, not yet confirmed by an instrument (NPDES / the negotiated water agreement). This is in

@@ -330,25 +330,17 @@ leads:
     kind: question
     status: unanswered
     tag: open
-    title: A behind-the-meter campus says it is paying for transmission lines
+    title: How much electricity will Liames purchase through the Dowling connection?
     detail: >-
-      Meta's letter to the trustees states that "through our partnership with First Energy, Meta
-      will pay for millions of dollars in new energy infrastructure investments — network
-      upgrades, utility substations, and transmission lines — that will directly benefit our data
-      center and add resiliency to the electrical grid surrounding Township". Read that against
-      what the instruments say. Apollo's certificate Condition 15 bars any physical or electrical
-      interconnection with the PJM transmission system and Condition 16 requires a PJM new-service
-      request plus supplemental Board approval before any export. Toledo Edison's filed tariff
-      names Wood County among its territory and contains no data-center schedule, so what governs
-      a large load there today is Rate GT, whose contract demand is 60% of expected peak on a
-      two-year term — against the 85% for twelve years proposed in the pending FirstEnergy Data
-      Center Tariff, PUCO 26-0697-EL-ATA. What Toledo Edison actually sells this customer — full
-      requirements, standby, backup, or nothing — is the largest single unknown on the power side,
-      and this sentence is the first company-side evidence that the answer is not "nothing".
+      [verified] FirstEnergy names Liames and two data centers in the Dowling–Optimus
+      construction notice. Four retail delivery points carry a proposed load of about
+      220 MVA. The PJM local plan lists 220 MW anticipated under s3361.1. The notice
+      allocates an estimated $23,166,000 among ATSI, Toledo Edison and the customer.
+      [open] The individual shares, billing terms and actual imports. Apollo's interconnection
+      restrictions apply to generation and cannot establish the customer's grid purchases.
     source: >-
-      data/documents/bowling-green/middleton-township/Meta-Middleton-Township-Letter-010726.pdf ·
-      data/extracted/grid/bowling-green/serving-utility.yaml ·
-      data/extracted/grid/bowling-green/firstenergy-dct-tariff-posture.yaml
+      OPSB 25-0040-EL-BNR, PDF pp. 2–6 · PJM ATSI local plan slides 52–53 ·
+      data/extracted/grid/bowling-green/serving-utility.yaml
     issue: 1440
 
   - id: WCPC-TALLIES

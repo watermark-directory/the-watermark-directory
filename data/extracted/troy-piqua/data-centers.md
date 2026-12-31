@@ -139,10 +139,11 @@ Two further disambiguation guards apply to the governance record (§ *Opposition
   OH0027049; renewal eff. 2022-09-01 – 2027-08-31) is design **8.7 MGD** with an actual mean flow of
   **~3.224 MGD** (37.1% of design, 2023 DMR). `[verified]` Source: `1PD00008.fs.npdes.yaml`;
   `wwtp-oh0027049.dmr.yaml`. The reserved ~1.0 MGD data-center wastewater is ~11.5% of design and
-  sits within the ~63% unused headroom **on paper** — but whether it absorbs into existing headroom
-  or implies a permit modification has **not** been checked against the fact sheet's WLA basis (the
-  low-flow denominator). `[inference]`, unresolved: the committed fact-sheet extraction currently
-  captures only the header pages, so the WLA table itself is a pull target. Lead `WWTP-WLA` (#1486).
+  sits within the unused hydraulic capacity on that historical average [inference].
+  [Ohio EPA Table 13, p. 28 and Table 16, p. 33](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/1PD00008.fs.pdf#page=28)
+  use 8.7 MGD for outfall 001 [verified]. Both [sewer applications](../../research/campus-public-2026-12-31/findings.md#troy-piqua)
+  show a proposed 6.89 MGD plant average. The revised design average plus the baseline
+  is 6.59 MGD. The difference, J5 share and pollutant loads remain [open].
 - **Water source:** Piqua municipal water — City-owned surface-water plant ($55M, online 2018),
   ~7.0 MGD rated / ~6.7 MGD permitted, PWSID OH5501211; sources are the Great Miami River (~58%,
   intake at RM 118.5), Ernst gravel pit (~30%), Piqua Hydraulic canal (~12%). `[verified]`
@@ -275,7 +276,7 @@ asserted above its tag. Next-check triggers:
 | --- | --- | --- |
 | `WATER-AGREEMENT` | signed "consumed and evaporated" clause vs. the public no-water account | any amendment; metered use once service starts |
 | `OHD000001` | City determined no pretreatment permit is needed | the City's pretreatment annual report; an eSuite search for J5 LLC / Shaytura LLC |
-| `WWTP-WLA` | reserved 1.0 MGD wastewater vs. 1PD00008 headroom | extract the fact-sheet WLA table |
+| `WWTP-WLA` | reserved 1.0 MGD wastewater vs. 1PD00008 headroom | reconcile the two plant projections and isolate J5 discharge |
 | `CONSTRUCTION-SWPPP` | construction-stormwater NOI | re-sweep OEPA eSuite before earthwork |
 | `AIR-PTI` | generator air PTI (confirmed-negative 2026-07-11) | re-run the eSuite/DAPC search |
 | `AES-FRANCHISE-ACCEPTANCE` | franchise void without AES Ohio's written acceptance by 2026-10-17 | ask the City Clerk |
