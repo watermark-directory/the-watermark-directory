@@ -8,6 +8,11 @@
  */
 import { getCollection, render } from "astro:content";
 import Base from "~/layouts/Base.astro";
+import { essayGroups, readingMinutes, readingOrder } from "~/lib/essays";
+import { withBase } from "@watermark/core/site";
+import { hasInteractive, reportUrl } from "@watermark/core/reports";
+import { SITES } from "@watermark/core/sites";
+import { isReferenceSite, sectionStatus } from "@watermark/core/readiness";
 import { bySlug } from "@watermark/core/narrative";
 
 export async function getStaticPaths() {
@@ -19,9 +24,30 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const doc = bySlug.get(entry.id)!;
+const group = essayGroups.find((group) => group.id === doc.section)!;
+const index = readingOrder.indexOf(doc);
+const previous = readingOrder[index - 1];
+const next = readingOrder[index + 1];
+const host = hasInteractive(doc.slug)
+  ? SITES.find(
+      (site) =>
+        site.selectable && isReferenceSite(site.slug) && sectionStatus(site.slug, "reports") === "available",
+    )
+  : undefined;
 const { Content, headings } = await render(entry);
 // The rail is this essay's own headings (Astro slugs each one as an `id`).
-const toc = headings.filter((h) => h.depth === 2).map((h) => ({ anchor: h.slug, label: h.text }));
+const sections = headings.filter((h) => h.depth === 2);
+const numbering = /^(\d+|[IVXLCDM]+)\.\s+/;
+const authorNumbered = sections.some((h) => numbering.test(h.text));
+const toc = sections.map((h, i) => {
+  // Preserve explicit numbering, including section zero and Roman numerals.
+  const prefix = h.text.match(numbering);
+  return {
+    anchor: h.slug,
+    num: prefix?.[1] ?? (authorNumbered ? "–" : String(i + 1).padStart(2, "0")),
+    label: prefix ? h.text.slice(prefix[0].length) : h.text,
+  };
+});
 
 const articleLd = Astro.site
   ? {
@@ -36,9 +62,101 @@ const articleLd = Astro.site
   : null;
 ---
 
-<Base title={doc.title} section="docs" description={doc.blurb} toc={toc} ogType="article">
+<Base title={doc.title} section="docs" description={doc.blurb} toc={toc} tocTitle="In this essay" ogType="article">
   {articleLd && <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(articleLd)} />}
-  <article class="prose">
-    <Content />
-  </article>
+  <div class="reader" id="essay-top">
+    <nav class="reader-nav" aria-label="Essay navigation">
+      <a href={withBase("/docs/")}>← Essays</a>
+      <details>
+        <summary>Browse essays</summary>
+        <div>
+          {essayGroups.map(section => (
+            <div>
+              <strong>{section.title}</strong>
+              {section.essays.map(item => (
+                <a href={withBase(`/docs/${item.slug}`)} aria-current={doc === item ? "page" : undefined}>{item.title}</a>
+              ))}
+            </div>
+          ))}
+        </div>
+      </details>
+    </nav>
+    <div class="byline">
+      <a href={withBase(`/docs/#${group.id}`)}>{group.title}</a>
+      <span>{readingMinutes(entry.body)} min read</span>
+    </div>
+    <div class="tools">
+      {toc.length > 0 && <details class="outline">
+        <summary>In this essay · {toc.length} sections</summary>
+        <ol>
+          {toc.map(item => <li><a href={`#${item.anchor}`}><span>{item.num}</span>{item.label}</a></li>)}
+        </ol>
+      </details>}
+      {host && <a class="companion" href={reportUrl(doc.slug,host.slug)}>Interactive report · {host.place} →</a>}
+    </div>
+    <article class="prose essay-body">
+      <Content />
+    </article>
+    <a class="return" href="#essay-top">Back to top ↑</a>
+    <nav class="continue" aria-label="Continue reading">
+      {previous && <a href={withBase(`/docs/${previous.slug}`)}><span>← Previous essay</span>{previous.title}</a>}
+      {next ? <a href={withBase(`/docs/${next.slug}`)}><span>Next essay →</span>{next.title}</a>
+        : <a href={withBase("/docs/")}><span>All essays →</span>Browse the collection</a>}
+    </nav>
+  </div>
 </Base>
+
+<style>
+  .reader { max-width:54rem; margin-inline:auto; border-top:2px solid var(--bosc-ink); scroll-margin-top:5rem; }
+  .reader-nav { display:flow-root; margin:.9rem 0 1.65rem; }
+  .reader-nav > a { float:left; margin-right:.8rem; }
+  a,summary { color:var(--bosc-forest); font-weight:650; text-underline-offset:.2em; }
+  summary { cursor:pointer; width:fit-content; }
+  .reader-nav summary { margin-left:auto; }
+  .reader-nav,.tools,.return { font-size:.95rem; }
+  .reader-nav details > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1.25rem; padding:1rem 0; margin-top:.9rem; border-block:1px solid var(--bosc-rule); }
+  .reader-nav details a { display:block; padding:.5rem .65rem; text-decoration:none; line-height:1.4; }
+  .reader-nav details a:hover { text-decoration:underline; }
+  .reader-nav details a[aria-current],.companion { background:var(--bosc-forest); color:white; }
+  .byline,.reader-nav strong,.continue span { font:650 .76rem/1.5 var(--bosc-mono); text-transform:uppercase; letter-spacing:.07em; }
+  .reader-nav strong { display:block; padding:.2rem .65rem; }
+  .byline,.tools { display:flex; align-items:baseline; gap:.65rem 1rem; flex-wrap:wrap; }
+  .byline { color:var(--bosc-muted); }
+  .tools { margin-top:.85rem; }
+  .outline { display:none; }
+  .outline[open] { flex-basis:100%; }
+  ol { list-style:none; padding:0; margin: .5rem 0; }
+  li a { display:flex; padding:.35rem 0; }
+  li span { flex:0 0 2.25rem; font-family:var(--bosc-mono); }
+  .companion { text-decoration:none; padding:.5rem .8rem; }
+  .companion:hover { text-decoration:underline; }
+  .return { display:inline-block; margin:2rem 0 1rem; }
+  .continue { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:1.4rem; padding-top:1.25rem; border-top:2px solid var(--bosc-ink); }
+  .continue a { font:400 1.4rem/1.25 Georgia,serif; text-decoration:none; }
+  .continue a:hover { text-decoration:underline; }
+  .continue span { display:block; margin-bottom:.5rem; }
+  @media(max-width:1000px) { .outline { display:block; } }
+</style>
+<style is:global>
+  .layout:has(.reader) .section-toc { background:none; padding-top:2rem; }
+  .layout:has(.reader) .section-toc-title { font:650 .76rem/1.5 var(--bosc-mono); letter-spacing:.07em; color:var(--bosc-forest); }
+  .layout:has(.reader) .section-toc a { border-radius:0; align-items:baseline; padding:.5rem; line-height:1.4; }
+  .layout:has(.reader) .section-toc a.active { background:var(--bosc-forest); color:white; }
+  .layout:has(.reader) .section-toc a.active .toc-num { color:inherit; }
+  .reader .essay-body { max-width:100%; font-size:1.08rem; line-height:1.68; overflow-wrap:anywhere; }
+  .essay-body h1,.essay-body h2 { font:400 clamp(2.25rem,4.7vw,3.95rem)/1.07 Georgia,serif; text-wrap:balance; letter-spacing:-.045em; margin:.8rem 0 1.35rem; }
+  .essay-body h2 { font-size:clamp(1.65rem,3vw,2.15rem); line-height:1.17; letter-spacing:-.03em; margin-top:2.7rem; padding-bottom:.6rem; }
+  .essay-body h3 { line-height:1.3; }
+  .essay-body :is(h1,h2,h3,h4) { scroll-margin-top:5rem; }
+  .essay-body > :is(p,blockquote,ul,ol) { max-width:68ch; }
+  .essay-body > h1 + blockquote { background:var(--bosc-surface); padding:.1rem 1.2rem; font-size:1rem; line-height:1.55; color:var(--bosc-ink); }
+  .essay-body :is(ul,ol) { padding-left:1.4rem; }
+  .essay-body li + li { margin-top:.5rem; }
+  .essay-body table { display:block; overflow-x:auto; font-size:.92rem; line-height:1.48; font-variant-numeric:tabular-nums; overflow-wrap:normal; }
+  .essay-body th { background:var(--bosc-forest); color:white; }
+  .essay-body th :is(a,code) { background:transparent; color:inherit; }
+  .essay-body td,.essay-body th { padding:.65rem; min-width:6rem; }
+  .essay-body tr:nth-child(even) { background:var(--bosc-surface); }
+  @media(max-width:1000px) { .layout:has(.reader) .section-toc { display:none; } }
+  @media(max-width:640px) { .reader .essay-body { font-size:1rem; line-height:1.6; } }
+</style>
