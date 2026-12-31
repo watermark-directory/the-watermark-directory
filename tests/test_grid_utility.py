@@ -151,6 +151,25 @@ def test_ba_off_map_pinned_site_uses_pin() -> None:
     assert ba.confirmed is True and ba.ba_code == "PJM"
 
 
+@pytest.mark.parametrize(
+    ("slug", "number", "utility"),
+    [
+        ("athens", 14006, "AEP Ohio (Ohio Power Company)"),
+        ("fremont", 14006, "AEP Ohio (Ohio Power Company)"),
+        ("cleveland", 3755, "Cleveland Electric Illum Co"),
+    ],
+)
+def test_grid_uses_utility_at_registered_point(slug: str, number: int, utility: str) -> None:
+    """The county can contain several utilities. Check the actual EIA series shipped."""
+    profile = SITES[slug]
+    assert profile.eia861_utility_number == number
+    assert profile.serving_utility_territory_check
+    gp = load_grid_profile(Settings(site=slug, data_dir=REPO_ROOT / "data"))
+    assert gp is not None
+    assert gp.utility_profile.utility == utility
+    assert gp.load_share is None
+
+
 def test_cincinnati_grid_distinguishes_utility_from_parent() -> None:
     from watermark.grid._registry import utility_identity
     from watermark.grid.utility import _balancing_authority

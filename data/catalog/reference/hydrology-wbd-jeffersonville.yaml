@@ -1,0 +1,31 @@
+id: hydrology-wbd-jeffersonville
+title: Jeffersonville watershed and subwatershed at the Census point (HU10 and HU12)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: wbd --point=-83.5516,39.6534 --levels 12,10 --write --out data/reference/jeffersonville/hydrology/wbd
+  connector_ref: watermark.hydrology.connectors.wbd
+  source: USGS National Map Watershed Boundary Dataset, layers 5 and 6
+  external_url: https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:jeffersonville
+storage:
+- relpath: reference/jeffersonville/hydrology/wbd/0506000302-sugar-creek.geojson
+  media_type: application/geo+json
+  lfs: false
+- relpath: reference/jeffersonville/hydrology/wbd/050600030201-headwaters-sugar-creek.geojson
+  media_type: application/geo+json
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.hydrology.connectors.wbd.HucBoundary
+tags:
+- wbd
+- watershed-boundary
+- jeffersonville
+notes: >-
+  Boundaries contain the Jeffersonville Census point. Facility drainage and discharge
+  locations require separate evidence.

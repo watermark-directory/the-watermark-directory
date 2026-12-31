@@ -15,3 +15,8 @@ the village marker.
 
 Regenerate the NASA POWER normals with
 `uv run watermark --site jeffersonville nasa-power --write`.
+
+## Design storms
+
+[NOAA Atlas 14 depths](atlas14-corridor-ddf.yaml) use the same point as the
+[USGS boundaries](../../jeffersonville/README.md). Regenerate with `uv run watermark onboard jeffersonville`.

@@ -5505,7 +5505,7 @@ _CLEVELAND = SiteProfile(
     nasa_power_lon=-81.6944,  # the watershed point, NOT a facility location
     rsei_fips="39035",  # [verified] Cuyahoga County, OH
     econ_fips="39035",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=3755,
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5542,10 +5542,19 @@ _CLEVELAND = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
-    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    # The territory check covers only the registered point. See data/reference/eia/cleveland/.
+    serving_utility_territory_check=(
+        "PUCO certified territory 603 at the Cleveland map point only (2026-12-31). "
+        "Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at (41.4993, -81.6944), "
+        "2026-12-31, boundary 603, company 4, The Illuminating Company. EIA-861 2024 Cleveland "
+        "Electric Illum Co (#3755). Cleveland Public Power also serves the city. Individual "
+        "customer service remains open."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    lmp_citation="[open] PJM pricing point pending customer service records",
     county_name="Cuyahoga County, OH",  # [verified] FIPS 39035
 )
 
@@ -5826,7 +5835,7 @@ _ATHENS = SiteProfile(
     nasa_power_lon=-82.1013,  # the watershed point, NOT a facility location
     rsei_fips="39009",  # [verified] Athens County, OH
     econ_fips="39009",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=14006,
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5863,10 +5872,18 @@ _ATHENS = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
-    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    # The territory check covers only the registered point. See data/reference/eia/athens/.
+    serving_utility_territory_check=(
+        "PUCO certified territory 52 at the Athens map point only (2026-12-31). "
+        "Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at (39.3292, -82.1013), "
+        "2026-12-31, boundary 52, company 23, AEP Ohio. EIA-861 2024 Ohio Power Co (#14006). "
+        "Individual customer service remains open."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    lmp_citation="[open] PJM pricing point pending customer service records",
     county_name="Athens County, OH",  # [verified] FIPS 39009
 )
 
@@ -5884,7 +5901,7 @@ _FREMONT = SiteProfile(
     nasa_power_lon=-83.1219,  # the watershed point, NOT a facility location
     rsei_fips="39143",  # [verified] Sandusky County, OH
     econ_fips="39143",
-    eia861_utility_number=0,  # [open] pending the serving-utility EIA-861 id
+    eia861_utility_number=14006,
     eia_state="OH",
     parcels_url="TODO",  # [open] pending the county parcel REST endpoint
     zoning_url="TODO",
@@ -5921,10 +5938,18 @@ _FREMONT = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; the register's entries are not yet instruments
-    # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
-    serving_utility_citation="[open] serving-utility EIA-861 record pending — not yet confirmed",
+    # The territory check covers only the registered point. See data/reference/eia/fremont/.
+    serving_utility_territory_check=(
+        "PUCO certified territory 446 at the Fremont map point only (2026-12-31). "
+        "Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at (41.3503, -83.1219), "
+        "2026-12-31, boundary 446, company 23, AEP Ohio. EIA-861 2024 Ohio Power Co (#14006). "
+        "Toledo Edison also serves Fremont. This check does not cover Clyde or any customer."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] PJM pricing zone pending the serving-utility confirmation",
+    lmp_citation="[open] PJM pricing point pending customer service records",
     county_name="Sandusky County, OH",  # [verified] FIPS 39143
 )
 
@@ -6336,6 +6361,10 @@ _VIOLET_TOWNSHIP = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no application, company or parcel found; a zoning text names a use, not a facility
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_territory_check=(
+        "PUCO certified territory 487 at the Violet Township Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
     serving_utility_citation=(
         "[reference] The Census county-subdivision centroid falls in South Central Power Company's certified electric territory "
         "(PUCO Electric_Certified_Territory MapServer layer 2, company id 26, southcentralpower.com; queried "
@@ -6404,6 +6433,10 @@ _CHILLICOTHE = SiteProfile(
     passby_secondary_cfs=0.0,
     facilities=(),  # [open] no pinned SiteFacility; a permit renewal names a use and a flow, not a facility
     # Honest [open] citations, not raw "TODO" (B3/#1639), so the grid-knob check locks rather than renders.
+    serving_utility_territory_check=(
+        "PUCO certified territory 52 at the Chillicothe Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
     serving_utility_citation=(
         "[reference] The Census place centroid falls in Ohio Power Co (AEP Ohio)'s certified electric territory "
         "(PUCO Electric_Certified_Territory MapServer layer 2, company id 23, aepohio.com; queried "
@@ -6466,6 +6499,10 @@ _JOHNSTOWN = SiteProfile(
     passby_primary_cfs=0.0,
     passby_secondary_cfs=0.0,
     facilities=(),
+    serving_utility_territory_check=(
+        "PUCO certified territory 54 at the Johnstown Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
     serving_utility_citation=(
         "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at the city centroid "
         "(2026-12-30), boundary 54, company 23, aepohio.com. Ohio Power Co, EIA-861 "
@@ -6611,7 +6648,7 @@ _JEFFERSONVILLE = SiteProfile(
     nasa_power_lon=-83.5516,
     rsei_fips="39047",
     econ_fips="39047",
-    eia861_utility_number=0,
+    eia861_utility_number=4922,
     eia_state="OH",
     parcels_url="TODO",
     zoning_url="TODO",
@@ -6681,12 +6718,143 @@ _JEFFERSONVILLE = SiteProfile(
             ),
         ),
     ),
-    serving_utility_citation="[open] Confirm the serving utility from service territory and customer records.",
+    serving_utility_territory_check=(
+        "PUCO certified territory 88 at the Jeffersonville Census point only "
+        "(2026-12-31). Individual customer service remains open"
+    ),
+    serving_utility_citation=(
+        "[reference] PUCO Electric_Certified_Territory MapServer layer 2 at the village "
+        "point (39.6534, -83.5516), 2026-12-31: boundary 88, company 9, AES Ohio "
+        "(Dayton Power & Light, EIA-861 #4922). Service to the battery plant remains [open]."
+    ),
     lmp_usd_mwh=0.0,
-    lmp_citation="[open] Pricing point pending utility confirmation",
+    lmp_citation="[open] Pricing point for the battery plant remains unverified",
     county_name="Fayette County, OH",
 )
 
+
+# These four municipal points have verified streamflow stations and electric territories.
+# Their permits, Census IDs and gage limitations are recorded in data/reference/<slug>/.
+def _ohio_city_backdrop(
+    *,
+    slug: str,
+    basin: str,
+    county: str,
+    fips: str,
+    lat: float,
+    lon: float,
+    corridor: str,
+    stations: list[str],
+    territory: int,
+) -> SiteProfile:
+    return SiteProfile(
+        slug=slug,
+        basin=basin,
+        nwis_sites=stations,
+        nasa_power_lat=lat,
+        nasa_power_lon=lon,
+        design_lat=lat,
+        design_lon=lon,
+        county_name=county,
+        rsei_fips=fips,
+        econ_fips=fips,
+        hydro_utm_epsg=32617,
+        corridor_name=corridor,
+        eia861_utility_number=14006,
+        serving_utility_territory_check=(
+            f"PUCO certified territory {territory} at the {slug.title()} Census point only "
+            "(2026-12-31). Individual customer service remains open"
+        ),
+        serving_utility_citation=(
+            f"[reference] PUCO Electric_Certified_Territory MapServer layer 2 at "
+            f"({lat}, {lon}), 2026-12-31, boundary {territory}, company 23, AEP Ohio. "
+            "Ohio Power Co, EIA-861 utility 14006."
+        ),
+        lmp_usd_mwh=0.0,
+        lmp_citation="[open] PJM pricing point pending service records",
+        parcels_url="TODO",
+        zoning_url="TODO",
+        floodzone_url="TODO",
+        gis_parcel=None,
+        gis_zoning=None,
+        gis_flood=None,
+        dominant_hsg="TODO",
+        hsg_citation="TODO",
+        pre_cover="TODO",
+        post_cover="TODO",
+        developed_pervious_cover="TODO",
+        noaa_fallback_24h_depth_in={},
+        parcels_relpath=f"reference/{slug}/bosc-parcels.geojson",
+        footprint_relpath=f"extracted/{slug}/bosc-site-footprint.yaml",
+        climatology_relpath=f"reference/hydrology/{slug}/nasa-power-climatology.yaml",
+        corridor_ddf_relpath=f"reference/hydrology/{slug}/atlas14-corridor-ddf.yaml",
+        baseline_relpath=f"reference/economics/{slug}/baseline.yaml",
+        rsei_relpath=f"reference/rsei/{slug}/inventory.yaml",
+        consumer_energy_relpath=f"reference/eia/{slug}/consumer-energy.yaml",
+        grid_relpath=f"reference/eia/{slug}/grid-profile.yaml",
+        toxic_corridor_bbox=(0.0, 0.0, 0.0, 0.0),
+        plant_receiving={},
+        # Streamflow context alone cannot identify an intake or a refill agreement.
+        abstraction_gage="TODO",
+        supply_gage_primary="TODO",
+        supply_gage_secondary="TODO",
+        passby_primary_cfs=0.0,
+        passby_secondary_cfs=0.0,
+        facilities=(),
+    )
+
+
+# #1288 · Ohio EPA 2PD00021 · Census place 3910030 · USGS WBD HUC-8 04100011
+_BUCYRUS = _ohio_city_backdrop(
+    slug="bucyrus",
+    county="Crawford County, OH",
+    basin="sandusky",
+    fips="39033",
+    lat=40.8051,
+    lon=-82.9716,
+    corridor="Sandusky River (Bucyrus)",
+    stations=["04196000"],
+    territory=404,
+)
+
+# #1295 · Ohio EPA 0PD00009 · Census place 3944632 · USGS WBD HUC-8 05030204
+_LOGAN = _ohio_city_backdrop(
+    slug="logan",
+    county="Hocking County, OH",
+    basin="hocking",
+    fips="39073",
+    lat=39.5384,
+    lon=-82.4064,
+    corridor="Hocking River (Logan)",
+    stations=["03157500"],
+    territory=372,
+)
+
+# #1284 · Ohio EPA 4PE00001 · Census place 3954040 · USGS WBD HUC-8 05040006
+_NEWARK = _ohio_city_backdrop(
+    slug="newark",
+    county="Licking County, OH",
+    basin="muskingum",
+    fips="39089",
+    lat=40.0715,
+    lon=-82.4242,
+    corridor="Licking River (Newark)",
+    stations=["03146500"],
+    territory=372,
+)
+
+# #1285 · Ohio EPA 0PE00000 · Census place 3988084 · USGS WBD HUC-8 05040004
+_ZANESVILLE = _ohio_city_backdrop(
+    slug="zanesville",
+    county="Muskingum County, OH",
+    basin="muskingum",
+    fips="39119",
+    lat=39.956,
+    lon=-82.0135,
+    corridor="Muskingum River (Zanesville)",
+    stations=["03144500", "03150000"],
+    territory=372,
+)
 
 SITES: dict[str, SiteProfile] = {
     _LIMA.slug: _LIMA,
@@ -6730,6 +6898,10 @@ SITES: dict[str, SiteProfile] = {
     _FORT_RECOVERY.slug: _FORT_RECOVERY,
     _VIOLET_TOWNSHIP.slug: _VIOLET_TOWNSHIP,
     _CHILLICOTHE.slug: _CHILLICOTHE,
+    _BUCYRUS.slug: _BUCYRUS,
+    _LOGAN.slug: _LOGAN,
+    _NEWARK.slug: _NEWARK,
+    _ZANESVILLE.slug: _ZANESVILLE,
     _JOHNSTOWN.slug: _JOHNSTOWN,
     _LEBANON.slug: _LEBANON,
     _CINCINNATI.slug: _CINCINNATI,

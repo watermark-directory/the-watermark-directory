@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T14:01:22.290830+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **411** catalogued datasets — **342** reviewed.
-- **403** present · **8** stale · **0** LFS pointer (not materialized in this checkout).
-- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **287** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **427** catalogued datasets — **342** reviewed.
+- **411** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **23** current · **8** overdue · **93** on a schedule but undated · **303** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -85,6 +85,8 @@ Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `wate
 | reference | allen-boe | 4 | 4 | 0 | 0 |
 | reference | allen-gis | 1 | 1 | 0 | 0 |
 | reference | bowling-green | 1 | 1 | 0 | 0 |
+| reference | bucyrus | 1 | 1 | 0 | 0 |
+| reference | chillicothe | 1 | 1 | 0 | 0 |
 | reference | cincinnati | 1 | 1 | 0 | 0 |
 | reference | compute | 1 | 1 | 0 | 0 |
 | reference | datacenter-industry | 1 | 1 | 0 | 0 |
@@ -98,10 +100,14 @@ Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `wate
 | reference | gleif | 1 | 1 | 0 | 0 |
 | reference | greenops | 5 | 5 | 0 | 0 |
 | reference | hydrology | 14 | 14 | 0 | 0 |
+| reference | jeffersonville | 1 | 1 | 0 | 0 |
+| reference | johnstown | 1 | 1 | 0 | 0 |
 | reference | lebanon | 1 | 1 | 0 | 0 |
 | reference | lima-gis | 1 | 1 | 0 | 0 |
+| reference | logan | 1 | 1 | 0 | 0 |
 | reference | lsc | 1 | 1 | 0 | 0 |
 | reference | network | 1 | 1 | 0 | 0 |
+| reference | newark | 1 | 1 | 0 | 0 |
 | reference | odd | 3 | 3 | 0 | 0 |
 | reference | odd-local-incentives | 2 | 2 | 0 | 0 |
 | reference | odot | 1 | 1 | 0 | 0 |
@@ -116,15 +122,17 @@ Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `wate
 | reference | rsei | 2 | 2 | 0 | 0 |
 | reference | sidney | 2 | 2 | 0 | 0 |
 | reference | springfield-gis | 1 | 1 | 0 | 0 |
-| reference | subdivisions | 25 | 25 | 0 | 0 |
+| reference | subdivisions | 33 | 33 | 0 | 0 |
 | reference | thermal | 2 | 2 | 0 | 0 |
 | reference | troy-piqua | 1 | 1 | 0 | 0 |
 | reference | troy-piqua-gis | 1 | 1 | 0 | 0 |
 | reference | usaspending | 1 | 1 | 0 | 0 |
 | reference | usgs | 1 | 1 | 0 | 0 |
 | reference | van-wert | 1 | 1 | 0 | 0 |
+| reference | violet-township | 1 | 1 | 0 | 0 |
 | reference | wilmington | 1 | 1 | 0 | 0 |
 | reference | wqs | 3 | 3 | 0 | 0 |
+| reference | zanesville | 1 | 1 | 0 | 0 |
 
 ## Per-site coverage
 
@@ -132,30 +140,33 @@ Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `wate
 | --- | --- | --- | --- |
 | akron | 80 | 54 | 26 |
 | ashville | 80 | 54 | 26 |
-| athens | 80 | 53 | 27 |
+| athens | 80 | 54 | 26 |
 | bowling-green | 84 | 63 | 21 |
 | bryan | 81 | 54 | 27 |
+| bucyrus | 78 | 51 | 27 |
 | canton | 80 | 54 | 26 |
-| chillicothe | 80 | 49 | 31 |
+| chillicothe | 82 | 56 | 26 |
 | cincinnati | 78 | 51 | 27 |
-| cleveland | 80 | 53 | 27 |
+| cleveland | 80 | 54 | 26 |
 | columbus | 79 | 53 | 26 |
 | coshocton | 81 | 55 | 26 |
 | defiance | 84 | 58 | 26 |
 | findlay | 92 | 71 | 21 |
 | fort-recovery | 80 | 54 | 26 |
 | fort-wayne | 70 | 50 | 20 |
-| fremont | 80 | 53 | 27 |
+| fremont | 80 | 54 | 26 |
 | greenville | 81 | 55 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
-| jeffersonville | 77 | 45 | 32 |
-| johnstown | 77 | 46 | 31 |
+| jeffersonville | 79 | 52 | 27 |
+| johnstown | 79 | 53 | 26 |
 | lancaster | 80 | 54 | 26 |
 | lebanon | 78 | 52 | 26 |
 | lima | 144 | 136 | 8 |
+| logan | 78 | 51 | 27 |
 | lordstown | 80 | 54 | 26 |
 | mansfield | 80 | 54 | 26 |
 | new-albany | 79 | 53 | 26 |
+| newark | 78 | 51 | 27 |
 | ottawa | 83 | 60 | 23 |
 | piketon | 85 | 59 | 26 |
 | portsmouth | 89 | 76 | 13 |
@@ -168,13 +179,14 @@ Snapshot reconciled: **2026-12-31T00:40:40.338837+00:00**. Regenerate with `wate
 | troy-piqua | 86 | 64 | 22 |
 | urbana | 83 | 62 | 21 |
 | van-wert | 88 | 68 | 20 |
-| violet-township | 77 | 46 | 31 |
+| violet-township | 79 | 53 | 26 |
 | wapakoneta | 88 | 62 | 26 |
 | west-union | 85 | 61 | 24 |
 | wilmington | 87 | 66 | 21 |
 | wpafb | 84 | 61 | 23 |
 | xenia | 80 | 55 | 25 |
 | youngstown | 82 | 57 | 25 |
+| zanesville | 78 | 51 | 27 |
 
 ## Integrity gaps
 

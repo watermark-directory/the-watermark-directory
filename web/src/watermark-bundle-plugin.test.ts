@@ -3,9 +3,9 @@ import { bundleSiteSlugs, exportedSiteSlugs } from "@watermark/core/sites";
 import { exportArgs, exportJobs, mapLimit } from "../plugins/watermark-bundle";
 
 describe("watermark-bundle export sweep", () => {
-  it("exports facility previews without publishing full routes or building vectors", () => {
+  it("exports tracking previews without publishing full routes or building vectors", () => {
     const bundles = bundleSiteSlugs();
-    for (const slug of ["jeffersonville", "defiance"]) {
+    for (const slug of ["jeffersonville", "defiance", "newark", "zanesville", "bucyrus", "logan"]) {
       expect(bundles).toContain(slug);
       expect(exportedSiteSlugs()).not.toContain(slug);
       expect(exportArgs([], slug)).toContain("--no-embeddings");
@@ -14,7 +14,6 @@ describe("watermark-bundle export sweep", () => {
       expect(bundles).toContain(slug);
       expect(exportArgs([], slug)).not.toContain("--no-embeddings");
     }
-    expect(bundles).not.toContain("newark"); // Identity only, no Python profile.
   });
 
   it("caps the default concurrency below the core count", () => {

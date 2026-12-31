@@ -578,7 +578,7 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
 
 # --- Backdrop-tier network sites (#1220 / #1224) --------------------------------------------
 # The epic's promotion-candidate proof: the backdrop-staged sites bundle at `backdrop` tier off
-# their committed floor data alone (no fabricated corpus), and the true stubs stay `stub`. We
+# their committed floor data alone (no fabricated corpus). We
 # assert the derived readiness end-to-end through the real export rather than committing ~370
 # unrendered fixture files for these non-selectable sites (their bundles regenerate on promotion).
 #
@@ -598,7 +598,7 @@ _BACKDROP_ABOVE_FLOOR: dict[str, dict[str, str]] = {
 }
 
 
-@pytest.mark.parametrize("slug", ["canton"])
+@pytest.mark.parametrize("slug", ["canton", "athens", "cleveland", "fremont"])
 def test_backdrop_staged_site_exports_at_backdrop_tier(
     slug: str, site_bundle: Callable[[str], Path]
 ) -> None:
@@ -1485,17 +1485,6 @@ def test_ottawa_places_activates_on_a_brownfield_not_a_campus_siting(
         "VERHOFF PROPERTIES LLC",
     }
     assert sum(f["properties"]["acres"] for f in campus) == pytest.approx(38.234)
-
-
-# sandusky left this list at its 2026-12-17 backdrop onboard (backdrop live, tier backdrop);
-# coshocton at its 2026-12-22 one (#2375). fremont, cleveland and athens pulled their county
-# floor in the same pass but have no grid feed (no cited serving utility), so backdrop is
-# only ``seeded`` and they stay stub until a citation lands.
-@pytest.mark.parametrize("slug", ["fremont", "cleveland", "athens"])
-def test_stub_site_exports_at_stub_tier(slug: str, site_bundle: Callable[[str], Path]) -> None:
-    readiness = _manifest(site_bundle(slug))["readiness"]
-    assert readiness["tier"] == "stub", f"{slug} is profile-only, expected stub, got {readiness}"
-    assert readiness["domains"]["backdrop"] != "live"
 
 
 @pytest.fixture(scope="session")

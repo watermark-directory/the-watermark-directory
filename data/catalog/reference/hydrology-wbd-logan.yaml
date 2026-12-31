@@ -1,0 +1,31 @@
+id: hydrology-wbd-logan
+title: Logan watershed and subwatershed at the Census point (HU10 and HU12)
+scope: reference
+status: needs-review
+producer:
+  kind: connector
+  command: wbd --point=-82.4064,39.5384 --levels 12,10 --write --out data/reference/logan/hydrology/wbd
+  connector_ref: watermark.hydrology.connectors.wbd
+  source: USGS National Map Watershed Boundary Dataset, layers 5 and 6
+  external_url: https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:logan
+storage:
+- relpath: reference/logan/hydrology/wbd/0503020406-scott-creek-hocking-river.geojson
+  media_type: application/geo+json
+  lfs: false
+- relpath: reference/logan/hydrology/wbd/050302040605-harper-run-hocking-river.geojson
+  media_type: application/geo+json
+  lfs: false
+refresh:
+  cadence: on-demand
+provenance: connector
+schema_ref: watermark.hydrology.connectors.wbd.HucBoundary
+tags:
+- wbd
+- watershed-boundary
+- logan
+notes: >-
+  Boundaries contain the Logan Census point. The municipal discharge is
+  documented separately in Ohio EPA permit 0PD00009.

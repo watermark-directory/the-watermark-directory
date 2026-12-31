@@ -1,16 +1,33 @@
-# Cleveland (cleveland) — energy / grid outputs
+# Cleveland electricity and energy prices
 
-Per-site onboarding tree for the Cleveland watershed point (basin: cuyahoga), scaffolded by `watermark onboard cleveland` (#326). Values come from the portable onboard connectors keyed to this site's `SiteProfile` in `watermark.sites` — nothing here is fabricated; regenerate, don't hand-edit.
+The [grid profile](grid-profile.yaml) uses The Illuminating Company at the registered
+point (41.4993, -81.6944). The [PUCO territory query](https://maps.puco.ohio.gov/arcgis/rest/services/electric/Electric_Certified_Territory/MapServer/2/query?geometry=-81.6944,41.4993&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=EL_CompanyID,EL_BoundaryID&returnGeometry=false&f=json)
+returned boundary 603, company 4, on December 31, 2026. The
+[layer legend](https://maps.puco.ohio.gov/arcgis/rest/services/electric/Electric_Certified_Territory/MapServer/2)
+identifies the company. Customer connections and tariffs remain open.
 
-## Source
+[Cleveland Public Power](https://www.clevelandohio.gov/city-hall/departments/public-utilities/cleveland-public-power)
+also serves the city. EIA lists that municipal system separately as 3762.
+The [FirstEnergy filing](https://www.firstenergycorp.com/content/dam/customer/OpCoHome/files/ohio-esp-v/ESP-V-Application.PDF#page=18)
+identifies The Cleveland Electric Illuminating Company as a subsidiary.
+[PJM’s ATSI overview](https://www.pjm.com/-/media/DotCom/committees-groups/subcommittees/las/2024/20241025/20241025-item-03g---first-energy-large-load-request.pdf#page=5)
+places it in the ATSI zone.
 
-`watermark onboard cleveland` over the Cleveland `SiteProfile` — EIA-861 (utility retail) · EIA-930 (RTO demand/mix) · EIA v2 API (consumer energy prices).
+## Data sources
 
-## Known gaps & caveats
+In the [2024 EIA-861 archive](https://www.eia.gov/electricity/data/eia861/zip/f8612024.zip),
+`Service_Territory_2024.xlsx` row 1670 lists Cleveland Electric Illum Co (3755) in
+Cuyahoga County. The county row alone cannot resolve service at the point.
+`Sales_Ult_Cust_2024.xlsx` rows 223–224 provide utility-wide Ohio retail data
+and identify PJM as balancing authority. The grid connector combines bundled
+and delivery sales and uses cached [EIA-930](https://www.eia.gov/electricity/gridmonitor/)
+demand for PJM. These figures do not measure a particular facility’s load.
 
-- Onboarding seed — **review every value against a cited source before promotion** (`data/sites.yaml` `status`/`selectable`, then `watermark sites sync`; parity-gated).
-- County/City parcel & zoning GIS is jurisdiction-specific and is **not** populated by the portable reach connectors — it needs a per-jurisdiction connector (see `docs/onboarding.md`).
+The [consumer series](consumer-energy.yaml) cover Ohio through 2025.
 
 ## Regenerate
 
-`watermark onboard cleveland` refreshes every connector output; directly: `watermark --site cleveland eia` (consumer energy) and `watermark --site cleveland grid` (grid profile).
+```sh
+uv run watermark --site cleveland eia --write
+uv run watermark --site cleveland grid --write
+```
