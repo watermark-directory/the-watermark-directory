@@ -40,27 +40,96 @@ function enhance(fig: HTMLElement): void {
   const basinInput = (target: SVGUseElement) =>
     form?.querySelector<HTMLInputElement>(`#${CSS.escape(target.dataset.filterId!)}`);
   const result = form?.querySelector<HTMLOutputElement>(".nmap-result");
+  const previews = new Map<SVGElement, string[]>();
   if (form && result) {
-    const markers = [...svg.querySelectorAll<SVGElement>(".nmap-marker")];
+    const view = form.querySelector<HTMLElement>(".nmap-view")!;
+    const markers = [...svg.querySelectorAll<SVGElement>(".nmap-marker")].map((mark) => ({
+      mark,
+      label: mark.getAttribute("aria-label") ?? "",
+      empty: mark.querySelector<SVGElement>(".nmap-empty")!,
+      groups: [...mark.querySelectorAll<SVGElement>("[data-records]")].map((element) => ({
+        element,
+        kind: element.dataset.kind!,
+        stage: element.dataset.stage!,
+        records: JSON.parse(element.dataset.records!) as string[],
+      })),
+    }));
     const axes = [...form.querySelectorAll<HTMLFieldSetElement>("[data-axis]")];
+    const selected = (layer: string) =>
+      new Set(
+        [...form.querySelectorAll<HTMLInputElement>(`[data-layer="${layer}"] input:checked`)].map(
+          (input) => input.value,
+        ),
+      );
     const countMatches = (): void => {
       for (const basin of basins) {
         basin.setAttribute("aria-pressed", String(!!basinInput(basin)?.checked));
       }
-      const filters = axes.map((axis) => ({
-        key: axis.dataset.axis!,
-        value: axis.querySelector<HTMLInputElement>("input:checked")?.value,
-      }));
-      const count = markers.filter((m) =>
-        filters.every(({ key, value }) => !value || m.dataset[key] === value),
-      ).length;
-      result.textContent = count ? `${count} of ${markers.length} sites highlighted` : "No matching sites";
+      const facilities = !!view.querySelector('[value="Facilities"]:checked');
+      fig.classList.toggle("is-facilities", facilities);
+      const filters = axes
+        .map((axis) => ({
+          key: axis.dataset.axis!,
+          value: axis.querySelector<HTMLInputElement>("input:checked")?.value,
+        }))
+        .filter(({ key }) => !facilities || key !== "phase");
+      const kinds = selected("kind");
+      const stages = selected("stage");
+      let sites = 0;
+      let rows = 0;
+      previews.clear();
+      for (const { mark, label, empty, groups } of markers) {
+        const inArea = filters.every(({ key, value }) => !value || mark.dataset[key] === value);
+        if (!facilities) {
+          mark.setAttribute("aria-label", label);
+          if (inArea) sites++;
+          continue;
+        }
+        const matches = groups.filter((g) => kinds.has(g.kind) && stages.has(g.stage));
+        const records = matches.flatMap((g) => g.records);
+        if (inArea && records.length) {
+          sites++;
+          rows += records.length;
+        }
+        for (const g of groups) {
+          const index = matches.indexOf(g);
+          g.element.style.display = index < 0 ? "none" : "";
+          g.element.setAttribute("transform", `translate(${(index - (matches.length - 1) / 2) * 16} 0)`);
+        }
+        empty.style.display = records.length ? "none" : "";
+        mark.classList.toggle("is-muted", !records.length && groups.length > 0);
+        const lines = records.length
+          ? records
+          : [groups.length ? "No matching facilities" : mark.dataset.disclosure!];
+        previews.set(mark, lines);
+        mark.setAttribute(
+          "aria-label",
+          [
+            mark.dataset.cardTitle,
+            mark.dataset.basinLabel,
+            ...lines,
+            mark.dataset.open !== undefined ? "Open to read" : "",
+          ]
+            .filter(Boolean)
+            .join(", "),
+        );
+      }
+      result.textContent = facilities
+        ? `${rows} ${rows === 1 ? "facility" : "facilities"} across ${sites} ${sites === 1 ? "site" : "sites"}`
+        : sites
+          ? `${sites} of ${markers.length} sites highlighted`
+          : "No matching sites";
     };
     form.addEventListener("change", countMatches);
-    // The reset event fires before the browser restores the defaults.
-    form.addEventListener("reset", () => requestAnimationFrame(countMatches));
+    form.addEventListener("reset", () =>
+      requestAnimationFrame(() => {
+        hide();
+        countMatches();
+      }),
+    );
     countMatches();
     result.hidden = false;
+    view.hidden = false;
   }
 
   const vb = svg.viewBox.baseVal;
@@ -91,7 +160,7 @@ function enhance(fig: HTMLElement): void {
     card.replaceChildren(
       el("nmap-card-place", d.cardTitle ?? ""),
       el("nmap-card-meta", d.basinLabel ?? ""),
-      el("nmap-card-meta", d.phaseLabel ?? ""),
+      ...(previews.get(a) ?? [d.phaseLabel ?? ""]).map((line) => el("nmap-card-meta", line)),
     );
     if (d.open !== undefined) card.append(el("nmap-card-go", "Open to read →"));
     card.hidden = false;
@@ -101,7 +170,9 @@ function enhance(fig: HTMLElement): void {
 
   /** Put the card beside a mark, or at the middle of a basin, which has no single point. */
   function placeAt(a: SVGElement): void {
-    const glyph = a.querySelector<SVGGraphicsElement>(".nmap-dot, .nmap-cluster-sq") ?? a;
+    const glyph =
+      a.querySelector<SVGGraphicsElement>(previews.has(a) ? ".nmap-layer" : ".nmap-dot, .nmap-cluster-sq") ??
+      a;
     const r = glyph.getBoundingClientRect();
     const middle = r.top + r.height / 2;
     if (a.classList.contains("nmap-basin-target")) positionCard(r.left + r.width / 2, middle, middle + 10);

@@ -16,8 +16,11 @@ import {
   type MappableSite,
   type NetworkMapModel,
 } from "@watermark/charts/networkMap";
+import { hasFeed, loadFeed, manifestOrNull } from "@watermark/core/bundle";
+import type { FacilityItem } from "@watermark/core/feeds";
 import { basinForSlug, BASINS, DIVIDES } from "@watermark/core/placement";
 import { SITE_STATUS_META, SITES, sitePoint } from "@watermark/core/sites";
+import { groupFacilities } from "./mapFacilities";
 
 /**
  * Every registered site, in registry order, in the shape the map reads.
@@ -131,4 +134,10 @@ export function networkMapFacets(model: NetworkMapModel): MapFacet[] {
         })),
     },
   ];
+}
+
+/** Only the directory requests these. Null means no bundle, [] means no disclosed rows. */
+export function mapFacilities(slug: string) {
+  if (!manifestOrNull(slug)) return null;
+  return groupFacilities(hasFeed("facility", slug) ? loadFeed<FacilityItem[]>("facility", slug) : []);
 }
