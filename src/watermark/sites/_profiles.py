@@ -1422,7 +1422,7 @@ _DEFIANCE = SiteProfile(
         500: 6.90,
         1000: 7.60,
     },
-    parcels_relpath="reference/defiance/parcel-assemblage.geojson",  # [open] commit the site's own geometry
+    parcels_relpath="reference/defiance/parcel-assemblage.geojson",
     footprint_relpath="extracted/defiance/bosc-site-footprint.yaml",  # [open] pending an identified site
     # per-site onboard reach outputs (slug-scoped — never clobber the other sites)
     climatology_relpath="reference/hydrology/defiance/nasa-power-climatology.yaml",
@@ -6668,7 +6668,7 @@ _JEFFERSONVILLE = SiteProfile(
     post_cover="TODO",
     developed_pervious_cover="TODO",
     noaa_fallback_24h_depth_in={},
-    parcels_relpath="reference/jeffersonville/bosc-parcels.geojson",
+    parcels_relpath="reference/jeffersonville/parcel-assemblage.geojson",
     footprint_relpath="extracted/jeffersonville/bosc-site-footprint.yaml",
     climatology_relpath="reference/hydrology/jeffersonville/nasa-power-climatology.yaml",
     corridor_ddf_relpath="reference/hydrology/jeffersonville/atlas14-corridor-ddf.yaml",

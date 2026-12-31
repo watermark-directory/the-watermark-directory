@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2026-12-31T14:16:10.536778+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2026-12-31T14:32:41.528886+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **468** catalogued datasets — **342** reviewed.
-- **452** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
-- Against the clock: **64** current · **8** overdue · **93** on a schedule but undated · **303** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **471** catalogued datasets — **342** reviewed.
+- **455** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **67** current · **8** overdue · **93** on a schedule but undated · **303** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -44,10 +44,12 @@ Snapshot reconciled: **2026-12-31T14:16:10.536778+00:00**. Regenerate with `wate
 | extracted | hamilton-middletown | 1 | 1 | 0 | 0 |
 | extracted | history | 1 | 1 | 0 | 0 |
 | extracted | idem | 1 | 1 | 0 | 0 |
+| extracted | jeffersonville | 1 | 1 | 0 | 0 |
 | extracted | johnstown | 3 | 3 | 0 | 0 |
 | extracted | kdow | 1 | 1 | 0 | 0 |
 | extracted | lacrpc | 2 | 2 | 0 | 0 |
 | extracted | lancaster | 3 | 3 | 0 | 0 |
+| extracted | lebanon | 2 | 2 | 0 | 0 |
 | extracted | legal | 26 | 25 | 1 | 0 |
 | extracted | lima | 5 | 5 | 0 | 0 |
 | extracted | limaohio | 1 | 1 | 0 | 0 |
@@ -157,17 +159,17 @@ Snapshot reconciled: **2026-12-31T14:16:10.536778+00:00**. Regenerate with `wate
 | cleveland | 82 | 56 | 26 |
 | columbus | 79 | 53 | 26 |
 | coshocton | 82 | 56 | 26 |
-| defiance | 84 | 58 | 26 |
+| defiance | 84 | 59 | 25 |
 | findlay | 92 | 71 | 21 |
 | fort-recovery | 82 | 56 | 26 |
 | fort-wayne | 70 | 50 | 20 |
 | fremont | 82 | 56 | 26 |
 | greenville | 82 | 56 | 26 |
 | hamilton-middletown | 81 | 56 | 25 |
-| jeffersonville | 79 | 52 | 27 |
+| jeffersonville | 80 | 54 | 26 |
 | johnstown | 81 | 55 | 26 |
 | lancaster | 82 | 56 | 26 |
-| lebanon | 78 | 52 | 26 |
+| lebanon | 80 | 54 | 26 |
 | lima | 144 | 136 | 8 |
 | logan | 80 | 53 | 27 |
 | lordstown | 82 | 56 | 26 |

@@ -522,7 +522,8 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     // Every registered site is counted exactly once — either at a tier, or as unbuilt.
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
-    // Eight now: Lima, Findlay (#1466), Sidney (its draft air permit, 2026-12-20), Sandusky (its final
+    // Defiance and Jeffersonville add county address-point parcel joins to the prior eight.
+    // Previously: Lima, Findlay (#1466), Sidney (its draft air permit, 2026-12-20), Sandusky (its final
     // air PTI P0137086, #1377), Springfield (its final air FEPTIO P0137676, #1414), Portsmouth (its
     // final air PTI P0140356 and the Tilted Gate parcel holding, #2256), and — since
     // #1971 dropped the retired `story` domain from the tier vector — fort-wayne and wpafb. Neither of those two gained a source; both already
@@ -531,12 +532,23 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     // flip fort-wayne to `reference` by committing a leads YAML.) The READINESS tier is domain
     // activation, so sites reaching it is the model working, not a backdoor — `is_reference_site`,
     // the network-global-host ROLE, is a different axis and stays Lima's alone (asserted below).
-    expect(net.byTier.reference).toBe(8);
+    expect(net.byTier.reference).toBe(10);
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
         .sort(),
-    ).toEqual(["findlay", "fort-wayne", "lima", "portsmouth", "sandusky", "sidney", "springfield", "wpafb"]);
+    ).toEqual([
+      "defiance",
+      "findlay",
+      "fort-wayne",
+      "jeffersonville",
+      "lima",
+      "portsmouth",
+      "sandusky",
+      "sidney",
+      "springfield",
+      "wpafb",
+    ]);
     // The sums are the per-site rollups, so the ledger and the scorecard can never disagree.
     const built = SITES.map((s) => siteRollup(s.slug)).filter((r) => r.tier !== null);
     expect(net.documents).toBe(built.reduce((n, r) => n + (r.documents ?? 0), 0));

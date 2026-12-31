@@ -230,3 +230,9 @@ notes: >-
   Distinct from the Periplus frozen import
   (reference/periplus/bosc-parcels.geojson, catalogued under the periplus entry), which covers the
   Lima corridor parcels only.
+  Defiance and Jeffersonville use uv run scripts/industrial_parcels.py. The county address
+  point for each Ohio EPA facility resolves to one tax parcel. Defiance County Engineer
+  parcel C170036000401 contains 12050 Ashwood Road (edoc-3919577). Fayette County parcel
+  06001600001700 contains 1 Innovation Way NW (edoc-4345789). The 2025 tax roll lists Honda
+  at 10601 ST RT 729. Neither polygon establishes the entire plant boundary or disturbed area.
+  The GeoJSON provenance records both county URLs and each point in WGS84.

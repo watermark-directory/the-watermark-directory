@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-31T14:16:10.536778+00:00'
+reconciled_at: '2026-12-31T14:32:41.528886+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1712,6 +1712,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:bryan
+  dmr-oh0021059-lebanon:
+    exists: true
+    sha256: 08c672f3ab77a595b965f08e9af765b20d90231d946be8e7f7e9c67c5c7f6d16
+    size_bytes: 3437
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lebanon
   dmr-oh0023388-logan:
     exists: true
     sha256: 3199330ec34df46f0fee0c12b943d3b65dc5f9f4aa42c3893333a6ed45a66b06
@@ -1921,6 +1932,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:shalersville
+  dmr-oh0036196-jeffersonville:
+    exists: true
+    sha256: 164640c090e43551f98381bf384323d83a6f4bd905674c72a9cb6e3fd1db4e5b
+    size_bytes: 4954
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:jeffersonville
   dmr-oh0052922-bucyrus:
     exists: true
     sha256: c2fc8950bd870ebb434d3ce873e9585801716a2133b2aebe37560c122be52763
@@ -1998,6 +2020,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:johnstown
+  dmr-oh0122823-lebanon:
+    exists: true
+    sha256: 0197b275abc33b3c584fc691bda6ea4f17763c5746a2626c251a2b8ee20c36df
+    size_bytes: 3405
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lebanon
   dmr-oh0142581-ashville:
     exists: true
     sha256: 5435112d28048809fc72d358c5aad358c4310302f4a0a863c98efa5fe3ae592c
@@ -7298,10 +7331,10 @@ entries:
     site_scope: site:urbana
   parcel-assemblage:
     exists: true
-    sha256: 41b6a568204bc59edd373b536726eb17d78f83a133364089097bdec7d7fdce4d
-    size_bytes: 680642
+    sha256: 8f480e06c7982e6ff948f6f44688ecf8da8d020ba1e877b0361a4a2c7eef00e7
+    size_bytes: 694600
     lfs_materialized: true
-    file_count: 15
+    file_count: 17
     missing: []
     asof: null
     stale: false
@@ -7312,6 +7345,15 @@ entries:
         exists: true
         sha256: a86f7e648152a14e8d4a353ccf38bb710d9212b903cdb5849e8c07e9d56caeef
         size_bytes: 52486
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      defiance:
+        exists: true
+        sha256: 431190ba44ea4e16baee09f6f2ab851777c2d770f25029919d5c793797ca3d4f
+        size_bytes: 3841
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -7330,6 +7372,15 @@ entries:
         exists: true
         sha256: bb267c62bf54da26a0ac944fc31d5da4ec02ad4edec0efe09ef1b3a9c97b775f
         size_bytes: 136410
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      jeffersonville:
+        exists: true
+        sha256: d6128c247652c968e7726f2dfede653ea6269d378ae6a57f9783bb02731f225a
+        size_bytes: 10117
         lfs_materialized: true
         file_count: 1
         asof: null
