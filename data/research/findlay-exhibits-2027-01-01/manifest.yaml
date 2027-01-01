@@ -1,0 +1,90 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay public exhibits and supplier cross-checks
+  requests_sent: 0
+  method: Public indexes and free archived PDFs. Text screening using pdftotext -layout, selected pages rendered with pdftoppm.
+site: findlay
+prior_review: data/research/findlay-container-supply-2027-01-01/manifest.yaml
+case: N.D. Ohio 3:26-cv-00446
+dockets:
+  recap: https://www.courtlistener.com/docket/72315113/hancock-leasing-company-llc-v-solvenz-server-farms-iv-llc/
+  latest_displayed: 78 on 2026-12-16
+  archive_metadata: https://archive.org/metadata/gov.uscourts.ohnd.325151
+  attachment_index: https://dockets.justia.com/docket/ohio/ohndce/3%3A2026cv00446/325151
+  titles_only:
+  - 21-1
+  - 21-2
+  - 22-1
+  - 39-1
+  - 39-2
+  - 39-3
+  - 39-4
+  - 39-5
+  - 44-1
+  - 44-2
+  sealed_turnkey_entries:
+  - 56
+  - 57
+archive_documents:
+- entry: 1-1
+  url: https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.1.1.pdf
+  pages: 13
+  rendered_pages:
+  - 4
+  - 7
+  - 8
+  sha256: 0213cc53b24ae72a17b3b19a030ae4abbea35c3ac4f7898840c1fe7520fbbe84
+- entry: 1-2
+  url: https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.1.2.pdf
+  pages: 3
+  rendered_pages: []
+  sha256: 203d0bc2295186927143e0829fb029f900ad7a968394d4145550b64a438eda36
+- entry: '22'
+  url: https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.22.0.pdf
+  pages: 17
+  rendered_pages:
+  - 3
+  sha256: dacac5502c8e0dedb14195f21c8164fb81db797642f02474b47f348c3af94c28
+- entry: '4'
+  url: https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.4.0.pdf
+  pages: 4
+  rendered_pages: []
+  sha256: 4073489dbd492ea3f10a465721b0810dabad2ab416d3d1126764d68821a837f9
+- entry: '5'
+  url: https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.5.0.pdf
+  pages: 1
+  rendered_pages:
+  - 1
+  sha256: 45bef88317632c932ae57490157b083e39383af7a0f32b8f054b9bf262f247e0
+county:
+  url: https://courtsvc.co.hancock.oh.us/eservices/
+  mode: Company Name, exact match off, all cases, statuses and party types
+  same_case: 2025 CV 00549
+  matches:
+  - SOLVENZ
+  - HYPERTEC
+  - HANCOCK LEASING
+  other_corporation:
+  - 1991 F 00129
+  - 2005 CV 00443
+  - 2013 CV 00192
+  no_results:
+  - ONE MWHUB
+  - RK MISSION CRITICAL
+  - FAITH TECHNOLOGIES
+  - EXCELLERATE
+vendor_checks:
+- https://submer.com/blog/press/solvenz-unveils-plans-for-cutting-edge-datacenters/
+- https://www.linkedin.com/posts/kevork-kazanjian-m-eng-atd-45333717_adag-group-is-proud-to-be-working-on-this-activity-7174150644067356674-3tuE
+- https://solvenz.com/data-centers/
+- https://www.importgenius.com/suppliers/hypertec-construction-inc
+selected_queries:
+- '"Solvenz Server Farms" import bill of lading mining equipment delivery shipping Findlay site:importgenius.com OR site:panjiva.com OR site:importyeti.com
+  OR site:importinfo.com'
+- '"Hancock Leasing Company" "containers" miners shipment "Findlay" site:importgenius.com OR site:importinfo.com OR site:importyeti.com'
+- '"Solvenz" "Hypertec" "mining" "RK Mission Critical" OR "Faith Technologies" OR "Excellerate" OR "Giga Energy" mining systems container'
+- '"Hypertec" "ONE MWHUB" "ARInvoice_300071" OR "PO 5045" filetype:pdf'
+- '"Hancock Leasing" "Solvenz" "3:26-cv-00446" Ohio 44 exhibit filetype:pdf OR site:pacermonitor.com OR site:docketalarm.com OR site:law360.com'
+- '"Solvenz" mining site campus location "Hypertec" partners site:hypertec.com OR site:solvenz.com OR site:submer.com'
+- '"Findlay" Ohio "Submer" bitcoin mine MARA immersion site:submer.com OR site:hypertec.com OR site:solvenz.com OR site:mara.com'
+decision: Container vendor unresolved. No site attribution of the proposed immersion deployment.
