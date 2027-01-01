@@ -1,0 +1,78 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay mine cooling equipment and OnSite plan attribution
+  requests_sent: 0
+  method: Public raster review, township PDF text screening and page checks, county inspection lookup
+site: findlay
+prior_review: data/research/findlay-miner-records-2027-01-01/manifest.yaml
+imagery:
+  pair:
+    url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63776%2C41.091125%2C-83.63740%2C41.091295&bboxSR=4326&imageSR=3857&size=790%2C500&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: fab93defa225670aa249e5531f95945e51436d4867a79da9811ba2ead335c5dd
+  row:
+    url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.6384%2C41.0897%2C-83.6359%2C41.0946&bboxSR=4326&imageSR=3857&size=560%2C1440&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: d3328c38a3e1ada92b1065d999f49fe8a6075dcb967b71095f8c2b98ac642df8
+  north:
+    url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63783%2C41.0916%2C-83.63735%2C41.0928&bboxSR=4326&imageSR=3857&size=360%2C1195&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: cb600b0fe0398bad5575f3042600798a3349b8dd917de6c3d50b31af30fd2980
+  south:
+    url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63783%2C41.0904%2C-83.63735%2C41.0916&bboxSR=4326&imageSR=3857&size=360%2C1195&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: d9fed8931e9fd05a7df09a73a2ebe2450051d2d378c894431a80752896f4c48e
+  detail:
+    url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/236990?f=pjson
+    sha256: b5039e3a57f5d2a83aabe3096d406639f01f022b991589c42178ec7d1d1f510e
+  raster:
+    url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/236990/info?f=pjson
+    sha256: d170732a367979c6c0139d002d0ee8f35f989415d0fce4638c71de4ef996ea76
+  es9:
+    url: https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/9/query?f=json&where=1%3D1&geometry=-83.6373%2C41.0917&geometryType=esriGeometryPoint&inSR=4326&outFields=%2A&returnGeometry=false&spatialRel=esriSpatialRelIntersects
+    sha256: e57b0d399ac7a5e1f6bea9243ff97a8cc3e7c6721dbbc55daf17d35bd2223f97
+township:
+  index: minutes-index.yaml
+  sources:
+  - https://allentwphancockoh.gov/trustees/
+  - https://allentwphancockoh.gov/zoning-commission/
+  - https://allentwphancockoh.gov/board-of-zoning-appeals/
+  page_one_review:
+  - https://allentwphancockoh.gov/wp-content/uploads/2026/09/07-28-2026.pdf
+  - https://allentwphancockoh.gov/wp-content/uploads/2026/11/10-06-2026.pdf
+  - https://allentwphancockoh.gov/wp-content/uploads/2026/12/11-03-2026.pdf
+fire_pages:
+- https://allentwphancockoh.gov/fire/
+- https://sfmengage.com.ohio.gov/fpb/
+inspection_lookup:
+  url: https://www.citizenserve.com/woodco
+  report: Reports > Inspection Lookup Report
+  fields:
+  - 'Street #'
+  - Street Name
+  - rows
+  results:
+  - - 12385
+    - TWP RD 215
+    - 52
+  - - 12411
+    - TWP RD 215
+    - 0
+  - - 12620
+    - TWP RD 99
+    - 0
+  - - 12666
+    - TWP RD 99
+    - 1
+  - - 12715
+    - TWP RD 215
+    - 1
+  control: EL23-000615
+  rows_at_12385:
+    EL23-000615: 2
+    B16-001105: 24
+    S17-000077: 5
+    F17-000092: 3
+    H17-000877: 5
+    S17-000106: 2
+    H17-000195: 3
+    H17-000484: 2
+    E17-001169: 1
+    E17-000181: 5
+decision: Retain existing model. Installed equipment and water use remain open.
