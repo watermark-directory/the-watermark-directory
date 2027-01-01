@@ -1,0 +1,26 @@
+id: lima-grid-watches
+title: Lima transmission watches for PJM OH016 and the Lyka siting case
+scope: extracted
+status: reviewed
+producer:
+  kind: manual
+  source: >-
+    PJM TEAC M-3 Tracking Sheet, October through December 2026, and AEP's Lyka map and schedule
+    under data/documents/grid/lyka-oh016/. Ohio Power Siting Board Cases, PUCO accelerated case
+    lists and AEP Ohio regulatory filing index checked 2027-01-01.
+license: Curated from public records
+access_tier: public
+site_scope: site:lima
+storage:
+- relpath: extracted/lima/watch/pjm-oh016.watch.yaml
+  media_type: application/x-yaml
+  lfs: false
+- relpath: extracted/lima/watch/lyka-opsb.watch.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: weekly
+  last_refreshed: '2027-01-01'
+provenance: document
+tags: [regulatory-watch, pjm, opsb, transmission, lima]
+notes: Independent dated triggers feed the weekly staleness report. BOSC attribution remains [inference].

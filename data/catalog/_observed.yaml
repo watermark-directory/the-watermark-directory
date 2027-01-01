@@ -1,4 +1,4 @@
-reconciled_at: '2027-01-01T20:51:23.040819+00:00'
+reconciled_at: '2027-01-01T21:08:09.730335+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -768,8 +768,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 56c7d7f6479fef9271e2ffdbb51d644f6697ba9443ea280b84382f22c27db5d0
-    size_bytes: 1091073
+    sha256: 3324f677ad0865c5aeb94e15d4d7ae88290de6e09643bf6dd7939bae9da66ad9
+    size_bytes: 1091421
     lfs_materialized: true
     file_count: 41
     missing: []
@@ -942,8 +942,8 @@ entries:
         standing: uncheckable
       lima:
         exists: true
-        sha256: 7bf8d8eb0836c222d460dbdda1eeb414f6fd87dbb4c22ba8d8fac598420fb3dc
-        size_bytes: 40955
+        sha256: 38af573d2b4124310093dbffaa0fcda3660064f2001a14292010cf87c2673bc7
+        size_bytes: 41303
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1314,8 +1314,8 @@ entries:
     site_scope: site:lancaster
   data-centers-lima:
     exists: true
-    sha256: 096be5d1f8df8df344bf60bf7dcff48ffb459f6679f8fb99fafa8ca712e900cc
-    size_bytes: 53978
+    sha256: 07a83ce228b5c588ca3fc3b08194ecfb0db88eca45259890bb12c644e44eeece
+    size_bytes: 54571
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -4992,8 +4992,8 @@ entries:
     site_scope: basin-shared
   grid:
     exists: true
-    sha256: d9b9a70ec41d176762c88225784e182b2ccc7ef3d7e39ce064f8e6bfb2c61f98
-    size_bytes: 36382
+    sha256: 1a326a86e8949fe64eb51eae644310e762165dd1dc27087f06101efe2b86a9e9
+    size_bytes: 39591
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -6490,8 +6490,8 @@ entries:
     site_scope: lima-legacy
   legal:
     exists: true
-    sha256: eb06d80f3e6796df5eafac45a732ab8508ae2e4a2e44b9783a769328a9ee5e56
-    size_bytes: 63362
+    sha256: c8cc247b590fd2dc0d52b84e029adf7c3ad82eb95396d774cba6cf2938b24ffc
+    size_bytes: 63776
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -6818,6 +6818,17 @@ entries:
     stale: false
     standing: uncheckable
     site_scope: lima-legacy
+  lima-grid-watches:
+    exists: true
+    sha256: 40d958641259de854a1db7cb669d9979723a836acd115044bf6b14784b3aa824
+    size_bytes: 4641
+    lfs_materialized: true
+    file_count: 2
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
   lima-incentive-instruments:
     exists: true
     sha256: d40a8deb91429192d4c64a57cc32db0510e18569dcaf0a8e9dc67a0c54bf9a4b

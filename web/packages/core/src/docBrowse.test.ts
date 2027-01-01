@@ -152,7 +152,8 @@ describe("summarizeCollections — against the committed Lima corpus", () => {
     // 3,431 -> 3,430: Tilted Gate LLC's SOS registration is read as Portsmouth's record (its campus
     // holder), so the PDF left Lima's catalog with its extraction.
     // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
-    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3601);
+    // Ten Lyka sources, including two distinct PJM posting paths with identical bytes.
+    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3611);
   });
 
   it("finds the one production that is half the catalog", () => {

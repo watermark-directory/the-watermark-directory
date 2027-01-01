@@ -1,0 +1,32 @@
+meta:
+  site: lima
+  kind: regulatory-watch
+  subject: Lyka 345 kV transmission line and substation, Allen County
+  checked_on: '2027-01-01'
+  extraction: data/extracted/grid/aep-lyka-transmission-2026.project.yaml
+  lead: AEP-LYKA-OPSB
+next_check:
+  dated_triggers:
+    - date: '2027-01-08'
+      what: Recheck standard and accelerated cases and AEP filings for the early 2027 target.
+    - date: '2027-03-31'
+      what: Reconcile filing and decision targets against the latest AEP schedule and docket.
+  cadence: Review weekly through filing. Replace the triggers with docket deadlines once a case is verified.
+routes:
+  - url: https://opsb.ohio.gov/cases
+    checked: Standard case filter for Lyka returned zero results.
+  - url: https://dis.puc.state.oh.us/CasesByIndustryPurposeStatus.aspx?indcode=EL&purpcode=BLN&status=OPEN
+    checked: No Lyka, BOSC, Bistrozzi or Sugar Creek title in 559 open electric letters of notification.
+  - url: https://dis.puc.state.oh.us/CasesByIndustryPurposeStatus.aspx?indcode=EL&purpcode=BNR&status=OPEN
+    checked: No such title in 483 open electric construction notifications.
+  - url: https://www.aeptransmission.com/ohio/filings.php
+    checked: No Lyka, BOSC or Bistrozzi match in the Ohio filing index.
+  - url: https://www.aeptransmission.com/Ohio/Lyka/
+    checked: AEP reports a proposed route and indicates OPSB approval is required.
+status: '[open] Title searches can miss a filing under another name or status. No case number established.'
+procedure:
+  - Use the OPSB Cases page in a browser. Follow the current accelerated links to PUCO EL-BLN and EL-BNR and open the status lists. Check standard EL-BTX cases separately.
+  - Search Lyka, Bosc, Bistrozzi, Sugar Creek, East Lima and Maddox Creek. Check AEP Ohio Transco and Ohio Power entries for Allen County, North Cole and North West streets.
+  - Verify any candidate against the route map and exhibits. Exclude OHPO 2026ALL68059 and unrelated East Lima rebuilds. Log blocked access separately.
+  - Record the docket number, filing date, application, map, approval status, customer, load and any OH016 reference with page citations. A proposal is not an approval.
+  - Keep the 500/900 MW attribution [inference] pending a direct link. Confirm the legal customer and contracted demand separately.

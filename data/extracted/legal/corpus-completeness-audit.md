@@ -328,10 +328,14 @@ so those details alone cannot identify the customer.
 | Still owed | Why | Where to get it |
 |---|---|---|
 | **Customer load** | Linking AEP-2025-OH016 to BOSC remains `[inference]`. Contracted capacity remains `[open]`. | A customer-specific service agreement or explicit cross-reference from AEP. |
-| **Final transmission-line route** | AEP's own map shows 45 numbered candidate "study segments"; the company selects one route only after public input + feasibility review — none is fixed yet. | The OPSB application/certificate, once filed. |
+| **Siting approval** | [AEP’s map](../../documents/grid/lyka-oh016/Lyka_MapPoster.pdf) shows a proposed alignment across US 30. No matching case was identified on January 1, 2027. | [Check standard and accelerated filings](../lima/watch/lyka-opsb.watch.yaml) for the application and decision. |
 | **Legal customer** | The station names do not identify Google or Bistrozzi LLC as the contracting party. | A filing or agreement naming the customer. |
 
-A standing lead (`data/site/leads.yaml` id `AEP-LYKA-OPSB`) tracks the filing for when it lands.
+[PJM’s M-3 tracking sheets](../lima/watch/pjm-oh016.watch.yaml) repeat the request in L782
+but leave the project name, solution and upgrade ID blank. November and December share
+a digest. Slide 49 records the rejection of six 138 kV circuits for OH016. Neither
+detail identifies the customer. AEP’s [April announcement](../../documents/grid/lyka-oh016/aep-ohio-release-11868.html)
+assigns only the station-to-site connection cost to the unnamed customer.
 
 ---
 

@@ -86,6 +86,9 @@ and the campus register it corrects is
   name the proposed Lyka–Bosc lines on pp. 34–35 `[verified]`. Page 26 gives
   500 MW initially and 900 MW ultimately for an unnamed customer. Attribution
   to BOSC remains `[inference]` because the proposal combines five needs.
+  The [supporting records](../../documents/grid/lyka-oh016/filename-map.yaml) include
+  three M-3 postings, AEP’s proposed route, timeline and connection-cost statement.
+  The [Lima watches](../lima/watch/) track the PJM row and Ohio filing separately.
   The legal customer and contracted capacity remain `[open]`.
 - The Findlay set records an **absence per source** rather than a finding. The
   +300 MW is asserted once, by the developer, in a registration statement that

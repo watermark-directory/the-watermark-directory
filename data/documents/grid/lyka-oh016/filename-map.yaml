@@ -1,0 +1,125 @@
+meta:
+  subject: Lyka and OH016 supporting records
+  collection: grid/
+  generated_at: '2027-01-01'
+  policy: Unaltered public files. Null content dates are not established by the document itself.
+documents:
+- filename: 20261006-informational-only---m-3-process-needs-status.xlsx
+  canonical: 20261006-informational-only---m-3-process-needs-status.xlsx
+  title: PJM TEAC M-3 Process Needs Status, 20261006 posting
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261006/20261006-informational-only---m-3-process-needs-status.xlsx
+  sha256: 2ac9357236c382aad49e01f697e79b1e7e704fd86d261bf5b015d1cff32c5d54
+  bytes: 3609913
+  fetched_at: '2027-01-01T20:58:36Z'
+  content_verified: null
+  status: downloaded
+  note: Tracking Sheet row 782, AEP-2025-OH016. Posting date comes from the meeting URL. The November
+    and December downloads have identical bytes.
+  content_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+- filename: 20261103-informational-only---m-3-process-needs-status.xlsx
+  canonical: 20261103-informational-only---m-3-process-needs-status.xlsx
+  title: PJM TEAC M-3 Process Needs Status, 20261103 posting
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261103/20261103-informational-only---m-3-process-needs-status.xlsx
+  sha256: 97d55286f9f5b4823a95196bce934514b74334f977a29949bf3a1834a08a904a
+  bytes: 3610082
+  fetched_at: '2027-01-01T20:58:37Z'
+  content_verified: null
+  status: downloaded
+  note: Tracking Sheet row 782, AEP-2025-OH016. Posting date comes from the meeting URL. The November
+    and December downloads have identical bytes.
+  content_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+- filename: 20261201-informational-only---m-3-process-needs-status.xlsx
+  canonical: 20261201-informational-only---m-3-process-needs-status.xlsx
+  title: PJM TEAC M-3 Process Needs Status, 20261201 posting
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-informational-only---m-3-process-needs-status.xlsx
+  sha256: 97d55286f9f5b4823a95196bce934514b74334f977a29949bf3a1834a08a904a
+  bytes: 3610082
+  fetched_at: '2027-01-01T20:58:39Z'
+  content_verified: null
+  status: downloaded
+  note: Tracking Sheet row 782, AEP-2025-OH016. Posting date comes from the meeting URL. The November
+    and December downloads have identical bytes.
+  content_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+- filename: 20250909-minutes.pdf
+  canonical: 20250909-minutes.pdf
+  title: PJM TEAC minutes for 2025-08-05
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250909/20250909-minutes.pdf
+  sha256: e513e1a344c5eeafe356a96163e4844720653f7b3e0712f48f4d94db9beb9831
+  bytes: 300859
+  fetched_at: '2027-01-01T20:52:35Z'
+  content_verified: '2025-08-05'
+  status: downloaded
+  note: Page 1, item 7. The cover identifies the meeting, the filename identifies the later posting.
+  content_type: application/pdf
+  pages: 10
+- filename: 20270105-minutes.pdf
+  canonical: 20270105-minutes.pdf
+  title: PJM TEAC minutes for 2026-12-01
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2027/20270105/20270105-minutes.pdf
+  sha256: 792c5866f33c83c93a29377cee63f750371f8fcb5516e8f61ebdbe73923d7ceb
+  bytes: 322942
+  fetched_at: '2027-01-01T20:52:35Z'
+  content_verified: '2026-12-01'
+  status: downloaded
+  note: Page 1, item 3. The cover identifies the meeting, the filename identifies the later posting.
+  content_type: application/pdf
+  pages: 17
+- filename: 20261006-informational-only---aep-local-plan-submission-of-the-supplemental-projects-for-2026.pdf
+  canonical: 20261006-informational-only---aep-local-plan-submission-of-the-supplemental-projects-for-2026.pdf
+  title: AEP 2026 local plan submission
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261006/20261006-informational-only---aep-local-plan-submission-of-the-supplemental-projects-for-2026.pdf
+  sha256: 9fee42d5661bb15ec86593f0146841e651ee1ccc0df955974d24b7de32a155b4
+  bytes: 19801483
+  fetched_at: '2027-01-01T20:53:13Z'
+  content_verified: null
+  status: downloaded
+  note: 2026 on cover. No OH016, Lyka or Bosc match in searchable text.
+  content_type: application/pdf
+  pages: 117
+- filename: 20270105-item-06---aep-supplemental-projects---presentation.pdf
+  canonical: 20270105-item-06---aep-supplemental-projects---presentation.pdf
+  title: AEP Supplemental Projects, January 2027
+  source_url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2027/20270105/20270105-item-06---aep-supplemental-projects---presentation.pdf
+  sha256: d27ae7c85134e6d8fa4769477b7268b6c16b4a337a91da60184ed1c510d5f924
+  bytes: 564659
+  fetched_at: '2027-01-01T20:52:12Z'
+  content_verified: '2027-01-05'
+  status: downloaded
+  note: Cover date of posted slides only. No OH016, Lyka or Bosc match in searchable text.
+  content_type: application/pdf
+  pages: 21
+- filename: Lyka_MapPoster.pdf
+  canonical: Lyka_MapPoster.pdf
+  title: AEP Transmission, Lyka proposed route
+  source_url: https://www.aeptransmission.com/Ohio/Lyka/docs/Lyka_MapPoster.pdf
+  sha256: b209c2d394f94a02e306d552f15269fafd9e68c5fb5b7e96d67c57c7906f573c
+  bytes: 198940
+  fetched_at: '2027-01-01T20:57:50Z'
+  content_verified: null
+  status: downloaded
+  note: Browser PDF export. Both pages show a proposed route. September 28, 2026 is PDF metadata only.
+  content_type: application/pdf
+  pages: 2
+- filename: timeline_V5.svg
+  canonical: timeline_V5.svg
+  title: AEP Transmission, Lyka project schedule
+  source_url: https://www.aeptransmission.com/Ohio/Lyka/images/timeline_V5.svg
+  sha256: 728e01782303886105a7a7444743a57212f9ee9ad9d224e958b52c542506338c
+  bytes: 110984
+  fetched_at: '2027-01-01T20:59:25Z'
+  content_verified: null
+  status: downloaded
+  note: Original graphic from the project page. Early 2027 filing target. No approval implied.
+  content_type: image/svg+xml
+- filename: aep-ohio-release-11868.html
+  canonical: aep-ohio-release-11868.html
+  title: AEP Ohio open house announcement
+  source_url: https://www.aepohio.com/company/news/view?releaseID=11868
+  sha256: 739c1ca68c4bfc7c356e7f66376943931a051d4e4ea95975c1d3f6a87fc7de81
+  bytes: 179676
+  fetched_at: '2027-01-01T20:54:56Z'
+  content_verified: '2026-04-21'
+  status: downloaded
+  note: April 21 dateline. Customer to pay for the connection from Lyka to its site. Local alias for query
+    URL.
+  content_type: text/html

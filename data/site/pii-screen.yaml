@@ -4157,6 +4157,76 @@ documents:
     pages: 14
     screened_at: '2026-12-27'
     tool_version: '1'
+  grid/lyka-oh016/20250909-minutes.pdf:
+    sha256: e513e1a344c5eeafe356a96163e4844720653f7b3e0712f48f4d94db9beb9831
+    result: clean
+    method: pdf-text
+    pages: 10
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/20261006-informational-only---aep-local-plan-submission-of-the-supplemental-projects-for-2026.pdf:
+    sha256: 9fee42d5661bb15ec86593f0146841e651ee1ccc0df955974d24b7de32a155b4
+    result: clean
+    method: pdf-text
+    pages: 117
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/20261006-informational-only---m-3-process-needs-status.xlsx:
+    sha256: 2ac9357236c382aad49e01f697e79b1e7e704fd86d261bf5b015d1cff32c5d54
+    result: clean
+    method: native-xlsx
+    pages: 1
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/20261103-informational-only---m-3-process-needs-status.xlsx:
+    sha256: 97d55286f9f5b4823a95196bce934514b74334f977a29949bf3a1834a08a904a
+    result: clean
+    method: native-xlsx
+    pages: 1
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/20261201-informational-only---m-3-process-needs-status.xlsx:
+    sha256: 97d55286f9f5b4823a95196bce934514b74334f977a29949bf3a1834a08a904a
+    result: clean
+    method: native-xlsx
+    pages: 1
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/20270105-item-06---aep-supplemental-projects---presentation.pdf:
+    sha256: d27ae7c85134e6d8fa4769477b7268b6c16b4a337a91da60184ed1c510d5f924
+    result: clean
+    method: pdf-text
+    pages: 21
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/20270105-minutes.pdf:
+    sha256: 792c5866f33c83c93a29377cee63f750371f8fcb5516e8f61ebdbe73923d7ceb
+    result: clean
+    method: pdf-text
+    pages: 17
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/Lyka_MapPoster.pdf:
+    sha256: b209c2d394f94a02e306d552f15269fafd9e68c5fb5b7e96d67c57c7906f573c
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/aep-ohio-release-11868.html:
+    sha256: 739c1ca68c4bfc7c356e7f66376943931a051d4e4ea95975c1d3f6a87fc7de81
+    result: clean
+    method: native-html
+    pages: 1
+    screened_at: '2027-01-01'
+    tool_version: '2'
+  grid/lyka-oh016/timeline_V5.svg:
+    sha256: 728e01782303886105a7a7444743a57212f9ee9ad9d224e958b52c542506338c
+    result: unreadable
+    method: no-reader.svg
+    pages: 0
+    screened_at: '2027-01-01'
+    tool_version: '2'
   grid/pjm-202c-2026/doe-order-202-26-32.pdf:
     sha256: 06de9a956025fe6519e26ac6f2922432423ce830d3f5f04a149b91cf92644546
     result: baseline
