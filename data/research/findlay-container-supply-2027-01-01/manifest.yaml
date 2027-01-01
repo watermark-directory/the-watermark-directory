@@ -1,0 +1,94 @@
+meta:
+  topic: Findlay container supplier attribution
+  generated_at: '2027-01-01'
+  requests_sent: 0
+  method: Public court image, docket index, issuer disclosures, imagery, vendor and free Ohio UCC searches
+site: findlay
+prior_review: data/research/findlay-container-match-2027-01-01/manifest.yaml
+complaint:
+  url: https://courtsvc.co.hancock.oh.us/eservices/
+  sha256: 09c27cd62468b3f85e3c82169caad2fe3b99fca763297a1a7fb5b2e64123f43d
+  case: Hancock County Common Pleas 2025 CV 00549
+  locator: Docket Information > E_COMPLAINT FILED 12/19/2025 07:24 PM > Image
+  pages: 11
+  rendered_pages:
+  - 1
+  - 2
+  - 4
+  - 5
+  - 6
+  - 7
+  scope: Complaint allegations only. Contracts excluded by footnote 1.
+federal:
+  url: https://dockets.justia.com/docket/ohio/ohndce/3%3A2026cv00446/325151
+  case: N.D. Ohio 3:26-cv-00446
+  entries:
+  - 1
+  - 38
+  - 39
+  - 44
+  - 56
+  - 57
+  - 60
+  - 61
+  scope: Docket entries only
+  counsel: https://www.paulweiss.com/insights/client-news/hancock-leasing-company-wins-dismissal-of-counterclaim-in-breach-of-contract-dispute
+  secondary_answer_report: https://blocktribune.com/solvenz-server-farms-fires-back-in-court-files-counterclaim-for-bitcoin-mining-profits-against-hancock-leasing/
+issuer:
+  mara_10k:
+    url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-25-000003/mara-20241231.htm
+    sha256: 34ae8fd98c59b55ea977c6656e006307c2016b5d60842c23f4931aaeccc98f79
+  subsidiaries:
+    url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-25-000003/exhibit211q4_2024.htm
+    sha256: 31887e3388b3148ac62df4c0224e584211c6b6b12bbfafa11399bb2c476e6493
+  host: https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm
+  prior_host_disclosure: https://www.sec.gov/Archives/edgar/data/2011562/000119312524137185/d633199ds4.htm
+imagery:
+  export:
+    url: https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-83.6379%2C41.0904%2C-83.6372%2C41.0929&bboxSR=4326&imageSR=3857&size=262%2C1233&format=jpg&f=image
+    sha256: 52696048958a5ef05b5a03f130a676d5447e3b4c7a4fb5bd321b19a28f074de5
+  index:
+    url: https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/9/query?f=json&where=1%3D1&geometry=-83.6379%2C41.0904%2C-83.6372%2C41.0929&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&returnGeometry=false&spatialRel=esriSpatialRelIntersects
+    sha256: e57b0d399ac7a5e1f6bea9243ff97a8cc3e7c6721dbbc55daf17d35bd2223f97
+  object_id: 972141
+  source_date: '2024-10-18'
+  compare: data/research/findlay-aerial-2027-01-01/manifest.yaml
+ohio_ucc:
+  portal: https://ucc.ohiosos.gov/
+  filters: Organization, active filings plus lapse within a year, no city or state restriction
+  debtor_no_results:
+  - ONE MWHUB
+  - ONE MWHUB 01 LLC
+  - OE MINING LLC
+  - ONE POWER COMPANY
+  - MARATHON DIGITAL HOLDINGS INC
+  - MARA HOLDINGS INC
+  - HANCOCK LEASING COMPANY LLC
+  - SOLVENZ SERVER FARMS IV LLC
+  - HYPERTEC CONSTRUCTION INC
+  - MARATHON DIGITAL LEASING LLC
+  secured_party_no_results:
+  - RK MISSION CRITICAL LLC
+  - FAITH TECHNOLOGIES INCORPORATED
+  - EXCELLERATE
+  - HYPERTEC CONSTRUCTION INC
+  - SOLVENZ SERVER FARMS IV LLC
+  debtor_match:
+    queries:
+    - ONE ENERGY ENTERPRISES LLC
+    - ONE ENERGY ENTERPRISES INC
+    statement: OH00207117531
+    profile: https://ucc.ohiosos.gov/company-profile/search/1312507
+    termination: SR1084730
+    terminated: '2023-05-17'
+selected_web_searches:
+- site:rkindustries.com OR site:rkmissioncritical.com "Findlay" bitcoin mining Ohio OR "One Energy"
+- site:faithtechinc.com OR site:excelleratemfg.com OR site:faithtechnologies.com "Findlay" Ohio Bitcoin OR "One Energy" OR mining
+- site:oneenergy.com OR site:onepower.com "RK Mission" OR "Faith Technologies" OR "Excellerate" OR "Disruptor" mining Findlay
+- site:ir.mara.com OR site:mara.com "RK Mission Critical" OR "Faith Technologies" OR "Excellerate" mining container
+- '"Hancock Leasing" "Solvenz" Findlay asset purchase agreement bitcoin mining containers Ohio equipment'
+- '"Solvenz Server Farms IV" Findlay Ohio containers power lease "One" RK'
+- '"Solvenz" bitcoin "containers" "RK Mission Critical" mining "Excellerate" Ohio Findlay'
+- '"disruptor" "RK Mission Critical" "Findlay" mining Ohio "Marathon Digital"'
+- '"Excellerate" "mine box" Ohio findlay "Marathon Digital" bitcoin mining crypto containers Ohio "Faith Technologies"'
+decision: Unresolved supplier. No change to cooling or IT inputs.
