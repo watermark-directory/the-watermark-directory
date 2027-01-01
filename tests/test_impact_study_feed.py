@@ -968,6 +968,11 @@ def test_fiscal_caveat_is_gated_on_the_same_standing_as_the_verdict(
     assert never_says not in caveats
 
 
+def test_small_investment_disclosure_preserves_the_committed_amount() -> None:
+    caveats = " ".join(_fiscal([], disclosed_investment_usd=60_000_000).caveats)
+    assert "$60,000,000" in caveats
+
+
 @pytest.mark.parametrize(
     ("site", "status", "reason"),
     [
