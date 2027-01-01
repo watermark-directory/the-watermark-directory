@@ -59,6 +59,8 @@ import {
 } from "./feeds";
 import { features } from "./features";
 import { type Contact, KIND_META as CONTACT_KIND } from "./contacts";
+import { type Lead, KIND_META as LEAD_KIND, STATUS_META as LEAD_STATUS } from "./leads";
+import { readerPlain } from "./readerParts";
 import { blob } from "./format";
 import { scopedLegal } from "./legal";
 import { DOMAINS } from "./methodology";
@@ -544,6 +546,24 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
           section: RECORD,
           text: blob(p.kind, ...p.aliases, ...p.tags, p.body),
           kind: "Place",
+        });
+      }
+    }
+
+    if (hasFeed("leads")) {
+      for (const lead of loadFeed<Lead[]>("leads")) {
+        push({
+          title: readerPlain(lead.title, slug),
+          url: at(`/leads/${lead.id}/`),
+          section: "Open leads",
+          text: blob(
+            lead.id,
+            LEAD_KIND[lead.kind].label,
+            LEAD_STATUS[lead.status].label,
+            lead.tag,
+            readerPlain(lead.detail, slug),
+          ),
+          kind: "Unverified lead",
         });
       }
     }

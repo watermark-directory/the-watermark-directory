@@ -188,7 +188,7 @@ const SITE_CHILDREN: Record<string, TrailNode> = {
       thermal: { label: "Thermal / §316(a)" },
     },
   },
-  leads: { label: "Open leads" },
+  leads: { label: "Open leads", children: { [PARAM]: { label: humanize, fromTitle: true } } },
   // The five per-site lens landings (#1915). `/environment/` and `/economy/` 301 into two of them;
   // the leaf routes under those prefixes did NOT move, so their nodes above are untouched.
   //

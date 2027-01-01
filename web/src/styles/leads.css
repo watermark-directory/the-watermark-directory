@@ -1,0 +1,77 @@
+.leads {
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  padding-bottom: 3rem;
+}
+.leads :is(.leads-head,.leads-toolbar,.leads-filter,.lead-links) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.leads .leads-head {
+  justify-content: space-between;
+  align-items: end;
+  padding-bottom: 1.6rem;
+}
+.leads .leads-lead, .leads p { margin: 0; }
+.leads .leads-submit { text-decoration: none; display: inline-block; }
+.leads :is(a:not(.leads-submit),summary,.leads-stat-n) { color: var(--bosc-forest); }
+.leads .leads-stats { border-top: 2px solid var(--bosc-forest); align-items: center; }
+.leads-stats a { font-size: .9rem; margin-left: auto; }
+.leads .leads-toolbar { margin: 1rem 0; min-width: 0; }
+.leads-toolbar legend { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.leads .leads-filter { cursor: pointer; gap: .4rem; font-weight: 600; }
+.leads .leads-filter:hover { border-color: var(--bosc-forest); }
+.leads-filter input { margin: 0; accent-color: var(--bosc-forest); }
+.leads-filter:has(:checked) { background: var(--bosc-forest); color: white; }
+.lead-board:has(input[value="signal"]:checked) .lead:not([data-kind="signal"]),
+.lead-board:has(input[value="question"]:checked) .lead:not([data-kind="question"]),
+.lead-board:has(input[value="redaction"]:checked) .lead:not([data-kind="redaction"]),
+.lead-board:has(input[value="claim"]:checked) .lead:not([data-kind="claim"]) { display: none; }
+
+.leads :is(.lead,.lead-columns,.lead-method) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,3fr);
+  align-items: start;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--bosc-rule);
+  scroll-margin-top: 5rem;
+}
+.leads .lead:target { background: var(--bosc-surface); border-color: var(--bosc-forest); padding-inline: 1rem; }
+.leads .lead-meta { display: grid; gap: .3rem; font-size: .92rem; }
+.leads .lead-tag { font: .8rem/1.5 var(--bosc-mono); }
+.leads .lead-title { margin: 0 0 .65rem; }
+.leads .lead-title a { color: var(--bosc-ink); text-decoration: none; }
+.leads .lead-title a:hover { text-decoration: underline; text-underline-offset: .14em; }
+.leads .lead-title span { color: var(--bosc-forest); }
+.leads summary { cursor: pointer; font-weight: 600; font-size: .92rem; width: fit-content; }
+.leads details[open] summary { margin-bottom: 1rem; }
+.leads .lead-evidence { line-height: 1.65; }
+.leads .lead-evidence p { white-space: pre-line; }
+.leads .lead-note { border-left: 2px solid var(--bosc-forest); padding-left: 1rem; margin-top: 1rem; }
+.leads .lead-citation { font-size: .95rem; margin-top: 1rem; }
+.leads .lead-links:not(:empty) { margin-top: 1.15rem; font-size: .95rem; font-weight: 600; }
+.leads .lead-method { grid-template-columns: repeat(auto-fit,minmax(min(21rem,100%),1fr)); margin-bottom: 1rem; border-top: 2px solid var(--bosc-forest); }
+.leads .lead-method h2, .leads .lead-columns h2 { font: 400 1.65rem/1.2 Georgia,serif; letter-spacing: -.025em; margin: 0; }
+.leads .lead-method :is(ol,ul) { padding-left: 1.2rem; margin-bottom: 0; }
+.leads .lead-method li { margin-top: .65rem; }
+.leads .lead-method small { display: block; color: var(--bosc-muted); }
+.overview .lead-page .leads-head h1 { font-size: clamp(2rem,4vw,3rem); margin-bottom: 0; text-wrap: pretty; }
+.leads .lead-columns { grid-template-columns: minmax(0,2fr) minmax(0,5fr); border-top: 2px solid var(--bosc-forest); border-bottom: 1px solid var(--bosc-rule); }
+.leads .lead-columns aside { background: var(--bosc-forest); color: white; padding: 1.3rem; }
+.leads .lead-columns aside :is(.leads-kicker,h2) { color: inherit; margin-bottom: .65rem; }
+.leads .lead-columns aside p { margin-bottom: .75rem; }
+.leads nav a:first-child { margin-right: auto; }
+.leads :focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 3px; }
+.leads .needs-card { border-radius: 0; box-shadow: none; }
+@media (max-width: 720px) {
+  .leads :is(.lead,.lead-columns) { grid-template-columns: minmax(0,1fr); gap: .85rem; }
+  .leads .lead-meta { display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: baseline; }
+  .overview .leads .leads-stats { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .leads-stats a { margin-left: 0; grid-column: 1 / -1; }
+  .leads .leads-toolbar { gap: .4rem; }
+  .overview .leads .leads-filter { padding: .6rem .45rem; gap: .3rem; }
+  .leads .lead-columns aside { padding: 1rem; }
+}

@@ -1,23 +1,6 @@
 ---
-import { features } from "@watermark/core/features";
-/**
- * Open leads (design "Site Leads") — every gap we're chasing on a site, in the open. Sits in the
- * "The site" dropdown. The board reads the site's own `leads` bundle feed (#796), where every lead
- * traces to a real committed source (the corpus-completeness audit / a working hypothesis); the
- * comp's fabricated contributor avatars + "updated 2h ago" timestamps are deliberately dropped.
- *
- * A site with no `leads` feed (a thinner peer with no curated leads yet) falls back to the
- * readiness-derived needs board (<SiteNeeds>, #781) — its honest "what we're seeking", never
- * another site's leads.
- *
- * No-JS: filtering is radio inputs + `:checked` sibling CSS (the same pattern as the site
- * switcher); pagination is omitted. Reads with JS off.
- */
-import Base from "~/layouts/Base.astro";
-import Icon from "~/components/Icon.astro";
-import ReaderText from "~/components/ReaderText.astro";
-import SiteNeeds from "~/components/SiteNeeds.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { features } from "@watermark/core/features";
 import {
   KIND_META,
   LEAD_FILTERS,
@@ -29,194 +12,105 @@ import {
   leadStats,
 } from "@watermark/core/leads";
 import { readerPlain } from "@watermark/core/readerParts";
-import { TRACKER_URL } from "@watermark/core/readerText";
 import { isReferenceSite, lockedSections } from "@watermark/core/readiness";
 import { withBase, withSite } from "@watermark/core/site";
 import { activeSite, selectableSitePaths, siteForSlug, siteState } from "@watermark/core/sites";
+import LeadEvidence from "~/components/LeadEvidence.astro";
+import SiteNeeds from "~/components/SiteNeeds.astro";
+import Base from "~/layouts/Base.astro";
+import "~/styles/leads.css";
 
-// One `network/[site]/…` route per selectable site (#724/#734); Lima alone today.
 export const getStaticPaths = selectableSitePaths;
-
-// The active site (route prop) drives the dateline + title — not a hardcoded "Lima" (#741).
 const { slug } = Astro.props as { slug: string };
 const site = siteForSlug(slug) ?? activeSite();
-const dateline = `${site.place}, ${siteState(slug)}`;
-
-// The board is feed-driven (#796): a site renders its own `leads`; a site with none falls back to
-// the readiness needs board (<SiteNeeds>, #781). Recently-closed is the reference build's curated
-// presentation rail (no per-site closed-leads feed yet), so it's reference-only.
 const leads = hasFeed("leads") ? loadFeed<Lead[]>("leads") : [];
-const hasLeads = leads.length > 0;
-const filters = LEAD_FILTERS.filter((f) => f.key === "all" || leadCount(leads, f.key) > 0);
-const closedCount = isReferenceSite(slug) ? RECENTLY_CLOSED.length : 0;
-const needsCount = lockedSections(slug).length;
-
-const stats = leadStats(leads, closedCount).filter((s) => s.n > 0);
-const submitHref = withSite("/submit");
-const recordHref = withSite("/record/");
-// Past this many characters of detail + note a lead is clamped behind "Show full lead".
-const LEAD_CLAMP_CHARS = 320;
-/** Roughly one line of the mono source strip at the card's width. */
-const LEAD_SOURCE_CLAMP_CHARS = 90;
+const filters = LEAD_FILTERS.filter((f) => leadCount(leads, f.key) > 0);
+const closed = isReferenceSite(slug) && leads.length ? RECENTLY_CLOSED : [];
+const stats = leadStats(leads, closed.length).filter((s) => s.n > 0);
+const needs = !leads.length && lockedSections(slug).length > 0;
 ---
-
-<Base
-  title={`Open leads — ${site.place}`}
-  section="leads"
-  rail={false}
-  description={`Every gap we're chasing on the ${site.place} site, in the open — each lead unverified until a source corroborates it.`}
->
+<Base title={`Open leads — ${site.place}`} section="leads" rail={false}
+  description={`Unanswered questions and missing sources in the ${site.place} record.`}>
   <div class="leads">
     <header class="leads-head">
-      <div class="leads-head-row">
-        <div class="leads-head-main">
-          <div class="leads-kicker">Open investigation · {dateline}</div>
-          <h1>Open leads</h1>
-          <p class="leads-lead">
-            {hasLeads ? <>These questions come from the <a href={withBase("/docs/dossier")}>record audit</a> and ongoing research in {site.place}. Each lead stays <strong>unverified</strong> until a source confirms it.</> : needsCount
-              ? `The ${site.place} record needs sources for the sections below. A document can help fill a gap.`
-              : `There are no open leads listed for ${site.place} right now.`}
-          </p>
-        </div>
-        {features.submissions && (<a class="leads-submit" href={submitHref}>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          Submit a lead
-        </a>)}
-      </div>
-    </header>
-
-    {hasLeads && <div class="leads-stats">
-      {
-        stats.map((s) => (
-          <div class="leads-stat">
-            <div class:list={["leads-stat-n", `is-${s.mod}`]}>{s.n}</div>
-            <div class="leads-stat-l">{s.label}</div>
-          </div>
-        ))
-      }
-    </div>}
-
-    <div class="leads-layout">
-      <div class="leads-main">
-        {!hasLeads && needsCount > 0 && <SiteNeeds slug={slug} />}
-        {/* No-JS filter state — radios precede the toolbar + list so `:checked ~` reaches them. */}
-        {filters.length > 2 && <>
-          {filters.map((f, i) => (
-            <input type="radio" name="lead-filter" id={`lf-${f.key}`} class="leads-filter-radio" checked={i === 0} />
-          ))}
-
-          <div class="leads-toolbar" role="group" aria-label="Filter leads by kind">
-            {
-              filters.map((f) => (
-                <label class:list={["leads-filter", `lf-${f.key}`]} for={`lf-${f.key}`}>
-                  {f.label}
-                  <span class="leads-filter-n">{leadCount(leads, f.key)}</span>
-                </label>
-              ))
-            }
-          </div>
-        </>}
-
-        <div class="lead-list">
-          {
-            leads.map((l) => {
-              const k = KIND_META[l.kind];
-              const s = STATUS_META[l.status];
-              // Anchored by lead id so the study's gap panels can deep-link `/leads#<id>`
-              // (the missing-impact-study epic) — the SAME ask, one board.
-              // A long lead shows its first lines; a no-JS checkbox (the filter's own pattern) opens
-              // the rest, and a deep link to `#<id>` opens it too. The text is clamped, never
-              // removed, so search and screen readers still get all of it.
-              // A long source list counts too: it's one line until opened, so it needs the toggle.
-              const long =
-                l.detail.length + (l.note?.length ?? 0) > LEAD_CLAMP_CHARS || l.source.length > LEAD_SOURCE_CLAMP_CHARS;
-              return (
-                <article id={l.id} class:list={["lead", `lead--${k.mod}`, `lead-${l.kind}`]}>
-                  <div class="lead-body">
-                    {long && (
-                      <input type="checkbox" id={`lm-${l.id}`} class="lead-more-toggle" aria-label={`Show the full text of “${readerPlain(l.title, slug)}”`} />
-                    )}
-                    <div class="lead-meta">
-                      <span class="lead-kind">{k.label}</span>
-                      <span class:list={["lead-chip", `is-${s.mod}`]}>
-                        <span class="lead-chip-dot" aria-hidden="true"></span>
-                        {s.label}
-                      </span>
-                      <span class:list={["lead-tag", `is-${l.tag}`]}>[{l.tag}]</span>
-                      <span class="lead-source"><ReaderText text={l.source} slug={slug} /></span>
-                    </div>
-                    <h2 class="lead-title"><ReaderText text={l.title} slug={slug} /></h2>
-                    <p class="lead-detail"><ReaderText text={l.detail} slug={slug} /></p>
-                    <div class="lead-foot">
-                      {l.note && <span class="lead-note"><ReaderText text={l.note} slug={slug} /></span>}
-                      {long && (
-                        <label class="lead-more" for={`lm-${l.id}`} aria-hidden="true">
-                          <span class="lead-more-open">Show full lead</span>
-                          <span class="lead-more-close">Show less</span>
-                        </label>
-                      )}
-                      {l.issue && (
-                        <a class="lead-gh" href={`${TRACKER_URL}${l.issue}`} rel="noopener noreferrer">
-                          <Icon name="repo" size={11} /> Tracking issue
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                  <div class="lead-action">
-                    {features.submissions && (<a class="lead-act-btn" href={submitHref}>{k.action} →</a>)}
-                    <a class="lead-id" href={`#${l.id}`}>Link to this lead</a>
-                  </div>
-                </article>
-              );
-            })
-          }
-        </div>
-
-        <p class="leads-listfoot">
-          Browse <a href={recordHref}>the record →</a>
+      <div>
+        <div class="leads-kicker">Open investigation · {site.place}, {siteState(slug)}</div>
+        <h1>Open leads</h1>
+        <p class="leads-lead">
+          {leads.length ? <>These questions come from the <a href={withBase("/docs/dossier")}>record audit</a> and ongoing research in {site.place}. Each lead stays <strong>unverified</strong> until a source confirms it.</> : needs
+            ? `The ${site.place} record needs sources for the sections below.`
+            : `There are no open leads listed for ${site.place} right now.`}
         </p>
       </div>
-
-      <aside class="leads-rail" aria-label="How leads work">
-        <div class="leads-lifecycle">
-          <div class="leads-rail-kicker">How a lead closes</div>
-          <ol class="leads-lc-list">
-            {
-              LEAD_LIFECYCLE.map((p) => (
-                <li class="leads-lc-step">
-                  <span class="leads-lc-num">{p.num}</span>
-                  <span class="leads-lc-main">
-                    <span class="leads-lc-title">{p.title}</span>
-                    <span class="leads-lc-desc">{p.desc}</span>
-                  </span>
-                </li>
-              ))
-            }
-          </ol>
-        </div>
-
-        {hasLeads && isReferenceSite(slug) ? (
-          <div class="leads-closed">
-            <div class="leads-closed-head">
-              <span class="leads-rail-kicker leads-rail-kicker--forest">Recently closed</span>
-              <span class="leads-closed-tag"><span class="leads-closed-dot" aria-hidden="true"></span>sourced</span>
-            </div>
-            <ul class="leads-closed-list">
-              {RECENTLY_CLOSED.map((c) => (
-                <li class="leads-closed-item">
-                  <span class="leads-closed-check" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13 L10 18 L19 7"></path></svg>
-                  </span>
-                  <span class="leads-closed-main">
-                    <span class="leads-closed-title">{c.title}</span>
-                    <span class="leads-closed-meta">{c.meta}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-      </aside>
-    </div>
+      {features.submissions && <a class="leads-submit" href={withSite("/submit")}>Submit a lead →</a>}
+    </header>
+    {needs && <SiteNeeds slug={slug} />}
+    {leads.length > 0 && <>
+      <div class="leads-stats">
+        {stats.map(s => <div class="leads-stat">
+          <span class="leads-stat-n">{s.n}</span>
+          <span class="leads-stat-l">{s.n === 1 && s.label === "open leads" ? "open lead" : s.label}</span>
+        </div>)}
+        <a href="#method">How a lead closes ↓</a>
+      </div>
+      <div class="lead-board">
+        {filters.length > 2 && <fieldset class="leads-toolbar">
+          <legend>Filter leads by type</legend>
+          {filters.map(f => <label class="leads-filter">
+            <input type="radio" name="lead-filter" value={f.key} checked={f.key === "all"} />
+            {f.label} <span class="leads-filter-n">{leadCount(leads, f.key)}</span>
+          </label>)}
+        </fieldset>}
+        {leads.map(lead => {
+          const title = readerPlain(lead.title, slug);
+          return (
+            <article id={lead.id} class="lead" data-kind={lead.kind}>
+              <div class="lead-meta">
+                <div class="leads-kicker">{KIND_META[lead.kind].label}</div>
+                <span>{STATUS_META[lead.status].label}</span>
+                <span class="lead-tag">[{lead.tag}]</span>
+              </div>
+              <div>
+                <h2 class="lead-title"><a href={withSite(`/leads/${lead.id}/`)}>{title} <span aria-hidden="true">→</span></a></h2>
+                <details>
+                  <summary aria-label={`Evidence and sources for ${title}`}>Evidence and sources</summary>
+                  <LeadEvidence lead={lead} slug={slug} />
+                </details>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </>}
+    <aside id="method" class="lead-method">
+      <section>
+        <h2>How a lead closes</h2>
+        <ol>
+          {LEAD_LIFECYCLE.map(step => <li><strong>{step.title}</strong> {step.desc}</li>)}
+        </ol>
+      </section>
+      {closed.length > 0 && <section>
+        <h2>Recently closed</h2>
+        <ul>{closed.map(item => <li>{item.title}<small>{item.meta}</small></li>)}</ul>
+      </section>}
+    </aside>
+    <a href={withSite("/record/")}>Browse the record →</a>
   </div>
 </Base>
+
+<script>
+  // Study and citation links still point at board fragments. Reveal the cited row even
+  // when the browser restores a filter from a previous visit.
+  function revealLead() {
+    const row = document.getElementById(location.hash.slice(1));
+    if (!row?.matches(".lead-board .lead")) return;
+    const all = document.querySelector<HTMLInputElement>('.leads-filter input[value="all"]');
+    if (all && !row.getClientRects().length) all.checked = true;
+    const evidence = row.querySelector("details");
+    if (evidence) evidence.open = true;
+    row.scrollIntoView();
+  }
+  if (document.readyState === "complete") revealLead();
+  else window.addEventListener("pageshow", revealLead, { once: true });
+  window.addEventListener("hashchange", revealLead);
+</script>

@@ -86,18 +86,18 @@ export const RECENTLY_CLOSED: ClosedLead[] = [
 
 /** How a lead closes — the real lead lifecycle (mirrors the submissions seam, not a verdict). */
 export const LEAD_LIFECYCLE: { num: string; title: string; desc: string }[] = [
+  { num: "1", title: "Identify the gap.", desc: "We record the question and cite where it arose." },
   {
-    num: "1",
-    title: "Logged as open",
-    desc: "It joins this queue immediately, labeled as unverified inference.",
+    num: "2",
+    title: "Gather evidence.",
+    desc: "Readers and researchers contribute documents or other sources.",
   },
-  { num: "2", title: "Picked up", desc: "Contributors gather sources; the record team reviews them." },
+  { num: "3", title: "Check the source.", desc: "The record team reviews what the evidence supports." },
   {
-    num: "3",
-    title: "Corroborated",
-    desc: "If a source checks out, the lead enters the record with its citation.",
+    num: "4",
+    title: "Update the record.",
+    desc: "When the evidence resolves the question, we cite it and close the lead.",
   },
-  { num: "✓", title: "The bar moves", desc: "A closed lead nudges the site up the completeness curve." },
 ];
 
 /** Board summary stats — derived from the site's own leads (the `leads` bundle feed, #796), not
