@@ -8,6 +8,7 @@
 // (`scripts/searchEngine.ts`) depends on are asserted; exact counts are not.
 import { describe, expect, it } from "vitest";
 import { hasFeed, loadFeed, runWithSite } from "./bundle";
+import type { Lead } from "./leads";
 import type { Contact } from "./contacts";
 import { isRoutableDoc } from "./docRouting";
 import { isDocumentId } from "./documentId";
@@ -148,6 +149,14 @@ describe("the network-global shard", () => {
 });
 
 describe("each site's own shard", () => {
+  it("indexes unverified leads only at the site that documents them", () => {
+    for (const slug of SELECTABLE) {
+      const rows = buildSiteSearchIndex(slug).filter((row) => row.kind === "Unverified lead");
+      const leads = hasFeed("leads", slug) ? loadFeed<Lead[]>("leads", slug) : [];
+      expect(rows.map((row) => row.url)).toEqual(leads.map((lead) => `${siteBase(slug)}/leads/${lead.id}/`));
+    }
+  });
+
   it("indexes only the contact profiles documented at that site", () => {
     for (const slug of SELECTABLE) {
       const rows = buildSiteSearchIndex(slug).filter((row) => row.kind === "Contact");

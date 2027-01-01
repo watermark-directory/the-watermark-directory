@@ -1,0 +1,55 @@
+---
+import type { GetStaticPaths } from "astro";
+import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { type Lead, KIND_META, STATUS_META } from "@watermark/core/leads";
+import { readerPlain } from "@watermark/core/readerParts";
+import { withSite } from "@watermark/core/site";
+import { siteForSlug, withSitePaths } from "@watermark/core/sites";
+import LeadEvidence from "~/components/LeadEvidence.astro";
+import Base from "~/layouts/Base.astro";
+import "~/styles/leads.css";
+
+export const getStaticPaths: GetStaticPaths = () =>
+  withSitePaths(() => {
+    const leads = hasFeed("leads") ? loadFeed<Lead[]>("leads") : [];
+    return leads.map((lead, i) => ({
+      params: { id: lead.id },
+      props: { lead, previous: leads[i - 1]?.id, next: leads[i + 1]?.id },
+    }));
+  });
+
+interface Props {
+  lead: Lead;
+  slug: string;
+  previous?: string;
+  next?: string;
+}
+const { lead, slug, previous, next } = Astro.props;
+const site = siteForSlug(slug);
+if (!site) throw new Error(`Unknown site: ${slug}`);
+const title = readerPlain(lead.title, slug);
+---
+<Base title={title} section="leads" rail={false} description={`Unverified lead in ${site.place} · ${title}`}>
+  <article class="leads lead-page">
+    <header class="leads-head">
+      <div>
+        <div class="leads-kicker">{KIND_META[lead.kind].label} · {site.place}</div>
+        <h1>{title}</h1>
+      </div>
+    </header>
+    <div class="lead-columns">
+      <aside>
+        <div class="leads-kicker">Evidence status</div>
+        <h2>{STATUS_META[lead.status].label}</h2>
+        <p>{lead.tag === "inference" ? "This interpretation still needs independent confirmation." : "The source documents a gap in the record. The question remains unanswered."}</p>
+        <span class="lead-tag">[{lead.tag}]</span>
+      </aside>
+      <LeadEvidence lead={lead} slug={slug} />
+    </div>
+    <nav class="lead-links" aria-label="Open leads">
+      <a href={withSite(`/leads#${lead.id}`)}>← All open leads</a>
+      {previous && <a rel="prev" href={withSite(`/leads/${previous}/`)}>Previous lead</a>}
+      {next && <a rel="next" href={withSite(`/leads/${next}/`)}>Next lead →</a>}
+    </nav>
+  </article>
+</Base>

@@ -1,0 +1,35 @@
+---
+import type { Lead } from "@watermark/core/leads";
+import { features } from "@watermark/core/features";
+import { readerPlain } from "@watermark/core/readerParts";
+import { TRACKER_URL } from "@watermark/core/readerText";
+import { withSite } from "@watermark/core/site";
+import ReaderText from "./ReaderText.astro";
+
+interface Props {
+  lead: Lead;
+  slug: string;
+}
+const { lead, slug } = Astro.props;
+const ref = new URLSearchParams({
+  kind: "source",
+  ref_kind: "page",
+  ref_id: withSite(`/leads/${lead.id}/`),
+  ref_label: readerPlain(lead.title, slug),
+});
+---
+<div class="lead-evidence">
+  <p><ReaderText text={lead.detail} slug={slug} /></p>
+  {lead.note && <div class="lead-note">
+    <strong>Research note</strong>
+    <p><ReaderText text={lead.note} slug={slug} /></p>
+  </div>}
+  <div class="lead-citation">
+    <strong>Source</strong>
+    <p><ReaderText text={lead.source} slug={slug} /></p>
+  </div>
+  <div class="lead-links">
+    {features.submissions && <a class="leads-submit" href={withSite(`/submit?${ref}`)}>Share a source →</a>}
+    {lead.issue && <a href={`${TRACKER_URL}${lead.issue}`} rel="noopener noreferrer">Tracking issue ↗</a>}
+  </div>
+</div>
