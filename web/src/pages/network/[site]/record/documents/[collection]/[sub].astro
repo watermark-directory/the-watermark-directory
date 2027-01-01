@@ -1,4 +1,5 @@
 ---
+import "~/styles/documents.css";
 // One level below a collection (#1887) — `…/record/documents/<collection>/<sub>/`.
 //
 // `<sub>` is one of two things, and they share a route file because Astro resolves routes by
@@ -105,17 +106,14 @@ const trailLabels: Record<string, string> = {
   section="site"
   trailLabels={trailLabels}
 >
-  <article class="prose">
+  <article class="prose catalog-intro">
+    <div class="catalog-kicker">{collectionTitle} · {containerSlug ? "Production" : "Collection"}</div>
     <h1 class:list={["docpage-title", isContainer && "docpage-title--mono"]}>{heading}</h1>
     {
       isContainer ? (
         <p class="section-lead">
           {entries.length.toLocaleString("en-US")} documents · {formatBytes(bytes)} ·{" "}
-          <span class="doccat-extracted-count">{extractionSummary(extracted, entries.length)}</span> ·
-          as received under{" "}
-          <code>
-            data/documents/{collectionSlug}/{containerSlug}/
-          </code>
+          <span class="doccat-extracted-count">{extractionSummary(extracted, entries.length)}</span>
         </p>
       ) : (
         <p class="section-lead">
@@ -128,10 +126,7 @@ const trailLabels: Record<string, string> = {
     {
       isContainer && folders.length > 0 && (
         <p class="doccoll-desc">
-          The production arrived in {folders.length.toLocaleString("en-US")} folders, nested up to{" "}
-          {Math.max(...folders.map((f) => f.depth))} deep. That structure is part of the record, so
-          it is kept and shown — in the folder column, in the filter, and on each document's page —
-          but it is not a hierarchy to click through.
+          Filter by any of the {folders.length.toLocaleString("en-US")} original folders to narrow this production.
         </p>
       )
     }

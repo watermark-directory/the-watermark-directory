@@ -13,7 +13,7 @@
 // names would be an inference presented as a filter.
 import { folderFacets } from "@watermark/core/docBrowse";
 import { countExtracted, extractionStatusesIn, siteExtractions } from "@watermark/core/docExtraction";
-import { docAccess } from "@watermark/core/docView";
+import { ACCESS_CHIP, docAccess } from "@watermark/core/docView";
 import type { DocumentEntry } from "@watermark/core/feeds";
 import { withSite } from "@watermark/core/site";
 
@@ -42,8 +42,6 @@ const EXTRACTION_LABEL = {
   extracted: `Extracted (${extracted.toLocaleString("en-US")})`,
   catalogued: `Catalogued only (${(entries.length - extracted).toLocaleString("en-US")})`,
 } as const;
-
-const ACCESS_LABEL = { published: "published", "dev-only": "dev-only", absent: "LFS pointer" } as const;
 ---
 
 <div
@@ -62,20 +60,24 @@ const ACCESS_LABEL = { published: "published", "dev-only": "dev-only", absent: "
     aria-label="Search documents by file name"
     autocomplete="off"
   />
-  <label class="doccat-filter">
-    <span>Type</span>
-    <select data-filter="type">
-      <option value="">All types</option>
-      {types.map((t) => <option value={t}>{t}</option>)}
-    </select>
-  </label>
-  <label class="doccat-filter">
-    <span>Access</span>
-    <select data-filter="access">
-      <option value="">All</option>
-      {accesses.map((a) => <option value={a}>{ACCESS_LABEL[a]}</option>)}
-    </select>
-  </label>
+  {types.length > 1 && (
+    <label class="doccat-filter">
+      <span>Type</span>
+      <select data-filter="type">
+        <option value="">All types</option>
+        {types.map((t) => <option value={t}>{t}</option>)}
+      </select>
+    </label>
+  )}
+  {accesses.length > 1 && (
+    <label class="doccat-filter">
+      <span>Access</span>
+      <select data-filter="access">
+        <option value="">All</option>
+        {accesses.map((a) => <option value={a}>{ACCESS_CHIP[a].label}</option>)}
+      </select>
+    </label>
+  )}
   {
     extractionStatuses.length > 1 && (
       <label class="doccat-filter">
@@ -106,6 +108,7 @@ const ACCESS_LABEL = { published: "published", "dev-only": "dev-only", absent: "
       </label>
     )
   }
+  <button type="button" class="doccat-clear" hidden>Clear filters</button>
   <span class="doccat-count" aria-live="polite"></span>
 </div>
-<p class="doccat-empty" hidden>No documents match these filters.</p>
+<p class="doccat-empty" hidden>No files match. Try a shorter name or clear the filters.</p>

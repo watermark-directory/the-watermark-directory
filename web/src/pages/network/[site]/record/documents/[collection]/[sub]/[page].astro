@@ -1,4 +1,5 @@
 ---
+import "~/styles/documents.css";
 // Pages 2..N of a container listing (#1887) — `…/record/documents/<collection>/<container>/page-N/`.
 //
 // The deepest route in the document layer, at five segments below the site root. The paths it
@@ -74,13 +75,12 @@ const extracted = countExtracted(entries, siteExtractions());
   section="site"
   trailLabels={{ [collectionSlug]: collectionTitle, [containerSlug]: containerSlug }}
 >
-  <article class="prose">
+  <article class="prose catalog-intro">
+    <div class="catalog-kicker">{collectionTitle} · {containerSlug ? "Production" : "Collection"}</div>
     <h1 class="docpage-title docpage-title--mono">{containerSlug}</h1>
     <p class="section-lead">
       Page {page} of {pages} · {entries.length.toLocaleString("en-US")} documents ·{" "}
-      <span class="doccat-extracted-count">{extractionSummary(extracted, entries.length)}</span> · as
-      received under
-      <code>data/documents/{collectionSlug}/{containerSlug}/</code>
+      <span class="doccat-extracted-count">{extractionSummary(extracted, entries.length)}</span>
     </p>
   </article>
 

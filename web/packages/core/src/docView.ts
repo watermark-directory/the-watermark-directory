@@ -42,6 +42,13 @@ export function docPagePath(rel: string): string {
 /** How a reader can reach a document's bytes, given the gate + local availability. */
 export type DocAccess = "published" | "dev-only" | "absent";
 
+/** Keep access wording consistent in the catalog, filtered rows and viewer. */
+export const ACCESS_CHIP = {
+  published: { cls: "dchip--present", label: "Public" },
+  "dev-only": { cls: "dchip--devonly", label: "Not public" },
+  absent: { cls: "dchip--lfs", label: "Unavailable" },
+} as const satisfies Record<DocAccess, { cls: string; label: string }>;
+
 /**
  * Classify access: `published` (public + viewable everywhere), `dev-only` (bytes exist
  * but aren't on the public allowlist — viewable in dev/preview, gated in prod), or

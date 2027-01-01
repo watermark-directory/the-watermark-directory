@@ -19,13 +19,9 @@ import {
   READS_ANCHOR,
   matchesDoc,
 } from "@watermark/core/docCatalog";
+import { ACCESS_CHIP, docApiUrl } from "@watermark/core/docView";
 import { documentId } from "@watermark/core/documentId";
 
-const ACCESS_CHIP: Record<string, { cls: string; label: string }> = {
-  published: { cls: "dchip--present", label: "● published" },
-  "dev-only": { cls: "dchip--devonly", label: "dev-only" },
-  absent: { cls: "dchip--lfs", label: "LFS pointer" },
-};
 const EXCLUDED_LABEL: Record<string, string> = {
   "os-artifact": "OS artifact",
   "inline-image": "inline image",
@@ -40,6 +36,7 @@ if (tools && table) {
   const ssrRows = Array.from(tbody.rows);
   const search = tools.querySelector<HTMLInputElement>(".doccat-search");
   const selects = Array.from(tools.querySelectorAll<HTMLSelectElement>("select[data-filter]"));
+  const clear = tools.querySelector<HTMLButtonElement>(".doccat-clear");
   const count = tools.querySelector<HTMLElement>(".doccat-count");
   const empty = document.querySelector<HTMLElement>(".doccat-empty");
   const pager = document.querySelector<HTMLElement>(".docpager");
@@ -99,9 +96,6 @@ if (tools && table) {
   const relOf = (row: CatalogRow): string =>
     [row.c, row.k, row.f, row.n].filter((part) => part !== "").join("/");
 
-  /** The `/api/doc/<rel>` byte URL — path-segment-encoded, matching `docApiUrl`. */
-  const apiUrl = (rel: string): string => `/api/doc/${rel.split("/").map(encodeURIComponent).join("/")}`;
-
   /** The document's permalink — the handle is derived, so no lookup table rides along. */
   const pagePath = (rel: string): string => `${table.dataset.docBase ?? ""}${documentId(rel)}/`;
 
@@ -111,7 +105,14 @@ if (tools && table) {
   const renderRow = (row: CatalogRow): HTMLTableRowElement => {
     const rel = relOf(row);
     const tr = document.createElement("tr");
-    const chip = ACCESS_CHIP[row.a] ?? ACCESS_CHIP.absent;
+    Object.assign(tr.dataset, {
+      name: row.n.toLowerCase(),
+      size: String(row.s),
+      type: row.t,
+      access: row.a,
+      extraction: row.e ? "extracted" : "catalogued",
+    });
+    const chip = row.a === "published" || row.a === "dev-only" ? ACCESS_CHIP[row.a] : ACCESS_CHIP.absent;
 
     const file = document.createElement("td");
     file.className = "file";
@@ -120,7 +121,7 @@ if (tools && table) {
     } else {
       const link = document.createElement("a");
       link.textContent = row.n;
-      link.href = row.x ? apiUrl(rel) : pagePath(rel);
+      link.href = row.x ? docApiUrl(rel) : pagePath(rel);
       file.appendChild(link);
     }
     if (row.x) {
@@ -202,13 +203,20 @@ if (tools && table) {
     if (empty) empty.hidden = true;
   };
 
+  let revision = 0;
   const apply = async (): Promise<void> => {
-    if (!isActive()) {
+    const request = ++revision;
+    const active = isActive();
+    if (clear) clear.hidden = !active;
+    if (!active) {
+      for (const cell of headers) cell.setAttribute("aria-sort", "none");
       reset();
       return;
     }
     const { query, filters, folder } = currentFilters();
+    if (count && !listing) count.textContent = "Searching files…";
     const rows = await loadListing();
+    if (request !== revision) return;
     if (rows.length === 0 && listing === null) {
       // Couldn't load the index — degrade to filtering what's on screen and say so.
       let shown = 0;
@@ -225,6 +233,7 @@ if (tools && table) {
         row.hidden = !visible;
         if (visible) shown += 1;
       }
+      sortRows();
       if (count) count.textContent = `${shown} of ${ssrRows.length} on this page`;
       if (empty) empty.hidden = shown !== 0;
       return;
@@ -233,30 +242,48 @@ if (tools && table) {
     const matches = rows.filter((row) => matchesCatalogRow(row, query, filters, folder));
 
     tbody.replaceChildren(...matches.map(renderRow));
+    sortRows();
     // Filtering spans the whole listing, so the page's pager no longer describes what's shown.
     if (pager) pager.hidden = true;
     if (count) count.textContent = `${matches.length} of ${rows.length}`;
     if (empty) empty.hidden = matches.length !== 0;
   };
 
-  const sortBy = (header: HTMLTableCellElement): void => {
-    const key = header.dataset.sort;
-    if (!key) return;
+  function sortRows() {
+    const header = headers.find((cell) => cell.getAttribute("aria-sort") !== "none");
+    const key = header?.dataset.sort;
+    if (!header || !key) return;
+    const sign = header.getAttribute("aria-sort") === "ascending" ? 1 : -1;
     const numeric = header.hasAttribute("data-numeric");
-    const dir = header.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
-    for (const cell of headers) cell.setAttribute("aria-sort", "none");
-    header.setAttribute("aria-sort", dir);
-    const sign = dir === "ascending" ? 1 : -1;
-    const rows = Array.from(tbody.rows);
-    rows.sort((a, b) => sign * compareDocs(a.dataset, b.dataset, key, numeric));
-    tbody.replaceChildren(...rows);
-  };
+    // Folder trails are long. Read the visible column once per row instead of duplicating it in HTML.
+    const rows = Array.from(tbody.rows, (row) => ({
+      row,
+      data: key === "folder" ? { folder: row.cells[header.cellIndex].textContent ?? "" } : row.dataset,
+    }));
+    rows.sort((a, b) => sign * compareDocs(a.data, b.data, key, numeric));
+    tbody.replaceChildren(...rows.map(({ row }) => row));
+  }
 
+  clear?.addEventListener("click", () => {
+    if (search) search.value = "";
+    for (const select of selects) select.value = "";
+    void apply();
+    search?.focus();
+  });
   search?.addEventListener("input", () => void apply());
   for (const select of selects) select.addEventListener("change", () => void apply());
   for (const header of headers) {
     if (!header.dataset.sort) continue;
-    header.classList.add("doccat-sortable");
-    header.addEventListener("click", () => sortBy(header));
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = header.textContent;
+    button.addEventListener("click", () => {
+      const dir = header.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+      for (const cell of headers) cell.setAttribute("aria-sort", "none");
+      header.setAttribute("aria-sort", dir);
+      sortRows();
+    });
+    header.replaceChildren(button);
   }
+  if (isActive()) void apply();
 }

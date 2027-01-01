@@ -1,4 +1,5 @@
 ---
+import "~/styles/documents.css";
 // A collection's landing (#1887) — `…/record/documents/<collection>/`.
 //
 // Two shapes, chosen by `collectionLayout`. Most collections are small enough to show every file
@@ -61,23 +62,24 @@ const extracted = countExtracted(collection.entries, siteExtractions());
   section="site"
   trailLabels={{ [collection.slug]: collection.title }}
 >
-  <article class="prose">
+  <article class="prose catalog-intro">
+    <div class="catalog-kicker">Document collection</div>
     <h1>{collection.title}</h1>
     <p class="section-lead">
-      {summary.count.toLocaleString("en-US")} documents · {formatBytes(summary.bytes)} · <span
+      {summary.count.toLocaleString("en-US")} {summary.count === 1 ? "document" : "documents"} · {formatBytes(summary.bytes)} · <span
         class="doccat-extracted-count">{extractionSummary(extracted, summary.count)}</span
-      > · catalogued from <code>data/documents/{collection.slug}/</code>
+      >
     </p>
     {collection.description && <p class="doccoll-desc" set:html={renderInline(collection.description)} />}
   </article>
 
   {
     layout === "containers" && (
-      <ul class="doccoll-grid doccoll-grid--containers">
+      <ul aria-label="Productions" class="doccoll-grid doccoll-grid--containers">
         {summary.containers.map((container) => (
           <li class="doccoll">
             <a class="doccoll-link" href={withSite(`${base}/${container.slug}/`)}>
-              <h2 class="doccoll-title doccoll-title--mono">{container.slug}</h2>
+              <h2 class="doccoll-title doccoll-title--mono">{container.slug} <span aria-hidden="true">→</span></h2>
             </a>
             <p class="doccoll-counts">
               <span class="doccoll-n">{container.count.toLocaleString("en-US")}</span>
@@ -86,8 +88,7 @@ const extracted = countExtracted(collection.entries, siteExtractions());
             </p>
             {container.folders > 0 && (
               <p class="doccoll-desc">
-                {container.folders.toLocaleString("en-US")} folders as received, nested up to{" "}
-                {container.maxDepth} deep — shown on each document as provenance, not walked as URLs.
+                {container.folders.toLocaleString("en-US")} original folders · {container.maxDepth} {container.maxDepth === 1 ? "level" : "levels"} deep.
               </p>
             )}
           </li>
