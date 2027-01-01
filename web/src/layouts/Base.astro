@@ -157,7 +157,7 @@ const trail = trailFor(Astro.url.pathname, {
           <span class="footer-manifesto">static · no trackers · every page reads with JS off</span>
         </div>
         <nav aria-label="Footer site navigation" class="footer-cols">
-          {footerGroups().map((group) => (
+          {footerGroups(site?.selectable ? "site" : "network").map((group) => (
             <div class="footer-col">
               <span class="footer-col-heading">{group.heading}</span>
               {group.links.map((link) => <a href={withBase(link.href)}>{link.label}</a>)}

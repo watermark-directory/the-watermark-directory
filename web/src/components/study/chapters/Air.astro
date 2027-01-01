@@ -60,6 +60,14 @@ const imageryAnnex = facetOfferedAt(slug, "/environment/imagery");
 const stackClause = stackAssumed
   ? ", built on stated stack assumptions because the permit withholds the stack geometry as confidential business information"
   : "";
+const columns = [
+  "Pollutant",
+  "Averaging period",
+  "Peak modeled (µg/m³)",
+  "NAAQS (µg/m³)",
+  "Screen",
+  "Evidence",
+];
 ---
 
 {
@@ -93,32 +101,27 @@ const stackClause = stackAssumed
         </p>
       )}
 
-      <table class="air-table">
+      <table class="air-table study-comparison">
         <thead>
           <tr>
-            <th>Pollutant</th>
-            <th>Averaging period</th>
-            <th>Peak modeled (µg/m³)</th>
-            <th>NAAQS (µg/m³)</th>
-            <th>Screen</th>
-            <th>Evidence</th>
+            {columns.map(label => <th scope="col">{label}</th>)}
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr>
-              <td>{r.pollutant}</td>
-              <td>
+              <td data-label={columns[0]}>{r.pollutant}</td>
+              <td data-label={columns[1]}>
                 {r.period}
                 {r.statistic && <span class="air-stat">{r.statistic}</span>}
               </td>
-              <td>
+              <td data-label={columns[2]}>
                 {fmt(r.peak)}
                 {r.atDomainEdge && <span class="air-stat">at the edge of the modeled grid</span>}
               </td>
-              <td>{fmt(r.naaqs)}</td>
-              <td class:list={["air-flag", r.verdict === "over" && "air-flag--over"]}>{VERDICT_LABEL[r.verdict]}</td>
-              <td>
+              <td data-label={columns[3]}>{fmt(r.naaqs)}</td>
+              <td data-label={columns[4]} class:list={["air-flag", r.verdict === "over" && "air-flag--over"]}>{VERDICT_LABEL[r.verdict]}</td>
+              <td data-label={columns[5]}>
                 {r.peak == null ? (
                   <EvidenceTag kind="open" label={r.verdict === "stale" ? "run stale" : "not modeled"} />
                 ) : (
@@ -204,7 +207,6 @@ const stackClause = stackAssumed
     font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
-    text-transform: uppercase;
     color: var(--bosc-muted);
     text-align: left;
     border-bottom: 1px solid var(--bosc-ink);

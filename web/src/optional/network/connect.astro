@@ -4,6 +4,8 @@ import { features } from "@watermark/core/features";
  * /network/connect — how to connect the Watermark Directory MCP server to a research client (#917).
  * Network-global route (parallel to /wiki, /ask, /submit) — lives at the root, not under a site.
  */
+import ResearchHeader from "~/components/ResearchHeader.astro";
+import { withBase } from "@watermark/core/site";
 import Base from "~/layouts/Base.astro";
 import { MCP_TOOLS } from "@watermark/core/mcpTools";
 
@@ -22,8 +24,6 @@ const claudeDesktopConfig = JSON.stringify(
   2,
 );
 
-// Precompute display data so the template stays simple (Astro/esbuild handles
-// complex JSX expressions poorly inside <table>).
 const toolRows = MCP_TOOLS.map((t) => ({
   name: t.name,
   description: t.description,
@@ -34,131 +34,130 @@ const toolRows = MCP_TOOLS.map((t) => ({
 
 <Base
   title="Connect — Watermark Directory"
-  section="connect"
-  description="Connect the Watermark Directory MCP server to Claude Desktop or any MCP-compatible client. Investigative-grade corpus of the Maumee watershed."
+  section="connect" rail={false}
+  description="Connect the Watermark Directory MCP server to Claude Desktop or any MCP-compatible client. Explore available tools, access limits and evidence tags."
 >
-  <article class="prose connect-page">
-    <div class="submit-eyebrow">MCP</div>
-    <h1>Connect to the corpus</h1>
-    <p class="section-lead">
-      The Watermark Directory exposes a <a href="https://modelcontextprotocol.io">Model Context Protocol</a>
-      endpoint at <code>{MCP_ENDPOINT}</code>. Connect Claude Desktop or any MCP-compatible client to search
-      and interrogate the investigative record directly.
-    </p>
+  <div class="rs-page">
+    <ResearchHeader title="Connect to the corpus" eyebrow="Watershed Atlas · Model Context Protocol" sections={[
+      { id: "setup", label: "Claude Desktop setup" },
+      { id: "tools", label: `Available tools (${toolRows.length})` },
+      { id: "limits", label: "Rate limits and budget" },
+      { id: "evidence", label: "Evidence tags" },
+      { id: "discovery", label: "Auto-discovery" },
+    ]}>
+      Search the public record from Claude Desktop or another
+      <a href="https://modelcontextprotocol.io">Model Context Protocol</a> client.
+      Use the public endpoint <code>{MCP_ENDPOINT}</code> without an API key.
+    </ResearchHeader>
+    <article class="prose connect-page">
+      <h2 id="setup">Claude Desktop setup</h2>
+      <p>
+        Add the following block to your <code>claude_desktop_config.json</code> (find it at
+        <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> on macOS):
+      </p>
+      <pre><code>{claudeDesktopConfig}</code></pre>
+      <p>
+        Restart Claude Desktop after saving. The <strong>watermark-directory</strong> server will appear in the
+        MCP server list. No API key is required for the public tier.
+      </p>
 
-    <h2>Claude Desktop setup</h2>
-    <p>
-      Add the following block to your <code>claude_desktop_config.json</code> (find it at
-      <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> on macOS):
-    </p>
-    <pre><code>{claudeDesktopConfig}</code></pre>
-    <p>
-      Restart Claude Desktop after saving. The <strong>watermark-directory</strong> server will appear in the
-      MCP server list. No API key is required for the public tier.
-    </p>
+      <h2 id="tools">Available tools</h2>
+      <p>Choose a tool to see its required parameters and an example.
+        <a href={withBase("/research/#tools")}>Try a query in the playground →</a>
+      </p>
+      {toolRows.map(row => (
+        <details>
+          <summary><code>{row.name}</code></summary>
+          <p>{row.description}</p>
+          <p><strong>Required parameters</strong> · <code>{row.required}</code></p>
+          <pre><code>{row.example}</code></pre>
+        </details>
+      ))}
 
-    <h2>Available tools</h2>
-    <p>
-      The public tier exposes {MCP_TOOLS.length} tools. All return evidentiary-tagged results — see
-      <a href="#evidence">evidentiary vocabulary</a> below.
-    </p>
-    <table class="tool-table">
-      <thead>
-        <tr>
-          <th>Tool</th>
-          <th>Description</th>
-          <th>Required params</th>
-          <th>Example call</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          toolRows.map((row) => (
-            <tr>
-              <td>
-                <code>{row.name}</code>
-              </td>
-              <td>{row.description}</td>
-              <td>
-                <code>{row.required}</code>
-              </td>
-              <td>
-                <pre>
-                  <code>{row.example}</code>
-                </pre>
-              </td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+      <h2 id="limits">Rate limits and budget</h2>
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Rate limit</th>
+            <th>Daily output budget</th>
+            <th>Auth</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Public</strong></td>
+            <td>60 requests / hour per IP</td>
+            <td>100k tokens / day (shared)</td>
+            <td>None — open access</td>
+          </tr>
+          <tr>
+            <td><strong>Keyed</strong></td>
+            <td>Higher limits</td>
+            <td>500k tokens / day (per key)</td>
+            <td><code>Authorization: Bearer &lt;token&gt;</code></td>
+          </tr>
+        </tbody>
+      </table>
+      {features.submissions && (<p>
+        To request a keyed account, <a href={withBase("/submit")}>submit a tip or correction</a> and mention your research
+        use case. Keyed access is granted to journalists, researchers, and public-interest investigators.
+      </p>)}
 
-    <h2>Rate limits and budget</h2>
-    <table class="tier-table">
-      <thead>
-        <tr>
-          <th>Tier</th>
-          <th>Rate limit</th>
-          <th>Daily output budget</th>
-          <th>Auth</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Public</strong></td>
-          <td>60 requests / hour per IP</td>
-          <td>100k tokens / day (shared)</td>
-          <td>None — open access</td>
-        </tr>
-        <tr>
-          <td><strong>Keyed</strong></td>
-          <td>Higher limits</td>
-          <td>500k tokens / day (per key)</td>
-          <td><code>Authorization: Bearer &lt;token&gt;</code></td>
-        </tr>
-      </tbody>
-    </table>
-    {features.submissions && (<p>
-      To request a keyed account, <a href="/submit">submit a tip or correction</a> and mention your research
-      use case. Keyed access is granted to journalists, researchers, and public-interest investigators.
-    </p>)}
+      <h2 id="evidence">Evidentiary vocabulary</h2>
+      <p>
+        Every result from the corpus carries an evidence tag. These tags encode how strongly the claim is
+        grounded in the documentary record:
+      </p>
+      <dl>
+        <dt><code>[verified]</code></dt>
+        <dd>
+          Directly confirmed in a primary source document — a permit, a recorded deed, meeting minutes, a
+          regulatory filing. The document is in the corpus and the claim is traceable to a specific page.
+        </dd>
+        <dt><code>[inference]</code></dt>
+        <dd>
+          Logically derived from verified facts but not explicitly stated in a source. A reasonable conclusion
+          the record supports, not a claim a document makes directly.
+        </dd>
+        <dt><code>[reference]</code></dt>
+        <dd>
+          Sourced from a secondary or historical reference (published books, surveys, news) rather than a
+          primary instrument. Accurate but one step removed from the primary record.
+        </dd>
+        <dt><code>[open]</code></dt>
+        <dd>
+          A question or gap the record has not yet resolved — an area where the corpus is incomplete or where
+          the evidence is insufficient to draw a conclusion.
+        </dd>
+      </dl>
+      <p>
+        When a model queries this corpus, it should surface these tags in its reasoning and not assert
+        <code>[inference]</code> claims with the same confidence as <code>[verified]</code> ones.
+      </p>
 
-    <h2 id="evidence">Evidentiary vocabulary</h2>
-    <p>
-      Every result from the corpus carries an evidence tag. These tags encode how strongly the claim is
-      grounded in the documentary record:
-    </p>
-    <dl>
-      <dt><code>[verified]</code></dt>
-      <dd>
-        Directly confirmed in a primary source document — a permit, a recorded deed, meeting minutes, a
-        regulatory filing. The document is in the corpus and the claim is traceable to a specific page.
-      </dd>
-      <dt><code>[inference]</code></dt>
-      <dd>
-        Logically derived from verified facts but not explicitly stated in a source. A reasonable conclusion
-        the record supports, not a claim a document makes directly.
-      </dd>
-      <dt><code>[reference]</code></dt>
-      <dd>
-        Sourced from a secondary or historical reference (published books, surveys, news) rather than a
-        primary instrument. Accurate but one step removed from the primary record.
-      </dd>
-      <dt><code>[open]</code></dt>
-      <dd>
-        A question or gap the record has not yet resolved — an area where the corpus is incomplete or where
-        the evidence is insufficient to draw a conclusion.
-      </dd>
-    </dl>
-    <p>
-      When a model queries this corpus, it should surface these tags in its reasoning and not assert
-      <code>[inference]</code> claims with the same confidence as <code>[verified]</code> ones.
-    </p>
-
-    <h2>Auto-discovery</h2>
-    <p>
-      The endpoint publishes a <a href="/.well-known/mcp.json">/.well-known/mcp.json</a> discovery document.
-      MCP clients that support auto-discovery can find the server without manual configuration.
-    </p>
-  </article>
+      <h2 id="discovery">Auto-discovery</h2>
+      <p>
+        The endpoint publishes a <a href="/.well-known/mcp.json">/.well-known/mcp.json</a> discovery document.
+        MCP clients that support auto-discovery can find the server without manual configuration.
+      </p>
+    </article>
+  </div>
 </Base>
+
+<style>
+  .connect-page { max-width: none; }
+  .connect-page h2 {
+    font: 400 clamp(1.75rem,3vw,2.25rem)/1.16 Georgia,serif;
+    letter-spacing: -.035em;
+    border-top: 2px solid var(--bosc-forest);
+    border-bottom: 0;
+    padding: 1.3rem 0 0;
+    margin: 2rem 0 1rem;
+  }
+  .connect-page h2:first-child { margin-top: 0; }
+  .connect-page details { border-top: 1px solid var(--bosc-rule); }
+  .connect-page summary { padding: .85rem 0; }
+  .connect-page summary code { background: transparent; font-size: 1rem; }
+  .connect-page pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>

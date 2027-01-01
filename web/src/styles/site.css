@@ -450,7 +450,7 @@ a { color: var(--bosc-link); }
 .phase-pill.is-building { --phase-fg: var(--bosc-bg); }
 .phase-pill.is-queued { --phase-fg: rgba(245, 242, 234, 0.62); }
 .phase-pill.is-tracking { --phase-fg: rgba(245, 242, 234, 0.4); }
-@media (max-width: 900px) { .phase-pill { display: none; } }
+@media (max-width: 1060px) { .phase-pill { display: none; } }
 
 /* Dictate B — the left/site section tabs are a build gauge: dim them when the current site isn't
    live (queued/building/tracking). The live build (and the neutral network hub) keep full strength. */
@@ -1532,17 +1532,18 @@ details.deck-controls input { margin: 0; flex: none; }
    CSS variables can't be used inside @media, so these are documented constants,
    not tokens. New components should reuse a rung rather than invent a width:
 
+     1350px  chrome trims          site codename hides
      1279px  chrome folds          topbar platform links (Docs · Wiki) → "More ▾";
                                    tabs swap to their `shortLabel` (Study, Record);
                                    Ask drops its label; search narrows
-     1100px  chrome trims          wordmark → "w." mark, chip codename + Submit label hide
-     1000px  rail collapses        two-column shell (.layout) → single column
-      900px  chrome trims          site phase pill hides; search narrows again,
+     1180px  chrome trims          wordmark → "w." mark, Submit label hides
+     1060px  chrome trims          site phase pill hides; search narrows again,
                                    tab padding tightens
+     1000px  rail collapses        two-column shell (.layout) → single column
+      860px  chrome trims          compact desktop controls before the menu folds
       800px  nav collapses         topbar tabs → burger menu
       640px  grids stack           fixed 2-col grids (.rb-grid, .ph-attrs) → 1col
-      560px  compact chrome        brand tagline / search keycap hide
-      720px  (teardown only)       .td-* split layouts → single column
+      560px  compact chrome        narrower reading gutters and search field
 
    Audit (#174): every live fixed two-column grid already has a collapse rule;
    auto-fit grids (.home-stats, .fs-grid, .hub-grid, .cards, .legend) reflow
@@ -1561,15 +1562,28 @@ details.deck-controls input { margin: 0; flex: none; }
   .topbar-ask-label { display: none; }
   .search { width: 9rem; }
 }
+/* Reserve room for the account control before abbreviating the place name. */
+@media (max-width: 1350px) {
+  .chip-codename { display: none; }
+}
+@media (min-width: 801px) and (max-width: 860px) {
+  .brand-sep, .topbar-div { display: none; }
+  .topbar :is(.topbar-submit, .topbar-ask) { padding-inline: .5rem; }
+  .topbar { padding-inline: .75rem; }
+}
 /* Chrome trims — the bar keeps its tabs down to the burger (800px) only by shedding what repeats
    elsewhere: the wordmark → the "w." mark (still the home link), the codename (the switcher panel
    names it), Submit's label (the + pill keeps "Submit" as its aria-label and title). */
-@media (max-width: 1100px) {
-  .brand-word, .chip-codename, .topbar-submit-label { display: none; }
+@media (max-width: 1180px) {
+  .brand-word, .topbar-submit-label { display: none; }
   .topbar .brand-mark { display: inline-block; }
 }
-@media (max-width: 900px) {
+@media (max-width: 1060px) {
   .search { width: 7rem; }
+  .search-kbd, .chip-grid { display: none; }
+  #bosc-search { padding-right: .35rem; }
+  .topbar-right { gap: var(--sp-2); }
+  .site-chip { gap: var(--sp-1); }
   .section-tab { padding: 0 var(--sp-2); }
 }
 @media (max-width: 1000px) {
@@ -1620,9 +1634,9 @@ details.deck-controls input { margin: 0; flex: none; }
   .platform-links, .nav-more, .topbar-div, .topbar-ask, .topbar-submit, .brand-sep { display: none; }
   .brand-word { display: none; }
   .topbar .brand-mark { display: inline-block; }
-  .sheet-platform { display: flex; gap: var(--sp-2); padding: 0 var(--sp-1); }
+  .sheet-platform { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: 0 var(--sp-1); }
   .sheet-plink {
-    flex: 1 1 0;
+    flex: 1 1 3.5rem;
     text-align: center;
     font-size: var(--fs-meta);
     font-weight: 600;
@@ -1720,9 +1734,14 @@ details.deck-controls input { margin: 0; flex: none; }
 @media (max-width: 640px) { .footer-nav { grid-template-columns: 1fr; gap: var(--sp-5) 0; } }
 @media (max-width: 560px) {
   .brand-tagline { display: none; }
-  .search { width: 8rem; }
-  .search-kbd { display: none; }
+  .content { padding-inline: var(--sp-6); }
+  .search { width: clamp(6.5rem, 30vw, 8rem); }
   .footer-main, .footer-nav { padding-left: var(--sp-5); padding-right: var(--sp-5); }
+}
+
+@media (max-width: 360px) {
+  .topbar { padding-inline: var(--sp-3); }
+  .topbar-right { gap: .4rem; }
 }
 
 /* ===========================================================================
@@ -1938,7 +1957,7 @@ details.deck-controls input { margin: 0; flex: none; }
   .ask-guide { margin-top:1.5rem; }
 }
 @media(max-width:365px) {
-  .ask-card { margin-inline:-2.5rem; padding-inline:.625rem; }
+  .ask-card { padding-inline:.625rem; }
 }
 
 /* About: the "what this is" method panel + principles (design "Home, Submit & About"). */
@@ -2363,7 +2382,7 @@ details.deck-controls input { margin: 0; flex: none; }
 /* ---- Layout A · split-screen read ---- */
 .td-body { padding: var(--sp-5); }
 .td-split { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--td-card-line); border-radius: 10px; overflow: hidden; }
-.td-pane { padding: var(--sp-4); }
+.td-pane { min-width: 0; overflow-wrap: anywhere; padding: var(--sp-4); }
 .td-pane--source { background: var(--td-panel); border-right: 1px solid var(--td-card-line); }
 .td-pane--read { background: var(--bosc-bg); }
 .td-row { display: flex; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--td-line); }
@@ -2453,9 +2472,20 @@ a.td-chip:hover { background: var(--td-tint); }
 .td-beat-arrow { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--bosc-forest); color: var(--bosc-bg); display: flex; align-items: center; justify-content: center; font-size: var(--fs-lg); }
 .td-beat-text { flex: 1 1 auto; font-size: var(--fs-body); color: var(--td-mono-ink); line-height: 1.45; }
 
+@media (max-width: 480px) {
+  .td-head, .td-body, .td-pane { padding: var(--sp-3); }
+  .td-head { flex-wrap: wrap; }
+  .td-head-main { flex-basis: calc(100% - 1.25rem); }
+  .td-kind { margin-left: 1rem; }
+  .td-row { flex-direction: column; gap: .2rem; }
+  .td-row-value { text-align: left; }
+}
+
 /* ---- Teardown responsive: stack source ↔ extraction on small screens ---- */
 @media (max-width: 720px) {
-  .td-split { grid-template-columns: 1fr; }
+  .td-split { grid-template-columns: minmax(0, 1fr); }
+  .td-srcfile { white-space: normal; overflow-wrap: anywhere; }
+  .td-head-main { overflow-wrap: anywhere; }
   .td-pane--source { border-right: none; border-bottom: 1px solid var(--td-card-line); }
   .td-rc { grid-template-columns: 1fr; }
   .td-annot-grid { grid-template-columns: 1fr; }

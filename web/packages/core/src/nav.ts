@@ -797,31 +797,43 @@ export interface FooterGroup {
   links: { label: string; href: string }[];
 }
 
+/** Shared by the network menu on phones and the network footer. */
+export const EXPLORER_GROUP: FooterGroup = {
+  heading: "Network explorer",
+  links: [
+    { label: "Places", href: "/network/" },
+    { label: "Facilities", href: "/network/?view=facilities" },
+    { label: "Watersheds", href: "/network/?view=watersheds" },
+  ],
+};
+
 /** Structured footer nav groups — the three-column nav band. Raw paths; apply `withBase` in the template. */
-export function footerGroups(): FooterGroup[] {
+export function footerGroups(scope: "network" | "site"): FooterGroup[] {
   const { base, storyRoot, story } = siteRoots();
   const plat = platformLinks();
   const docs = plat.find((p) => p.section === "docs")!;
   const wiki = plat.find((p) => p.section === "wiki")!;
   return [
-    {
-      heading: "The investigation",
-      links: [
-        { label: "Overview", href: base },
-        // NOT the impact study (#1893). It reached readers from four places at once — the home's
-        // full-width promotion, its own tab, that tab's chapter dropdown, and here — and a thing
-        // linked from everywhere is emphasized nowhere. Its two surfaces are the ones that say
-        // "primary artifact": the home band and the tab. See `navSurfaces`.
-        { label: "Open leads", href: `${base}/leads` },
-        { label: "The environment", href: `${base}/lens/environment` },
-        { label: "The economy", href: `${base}/lens/economy` },
-        // Only a site that surfaces a *readable* story gets a story link — a site without one (or
-        // whose walk is hidden/#1256 or coming-soon/#1526) shows none rather than leaking into
-        // Lima's story.
-        ...(story ? [{ label: "The story", href: storyRoot }] : []),
-        { label: "The record", href: `${base}/record/` },
-      ],
-    },
+    scope === "network"
+      ? EXPLORER_GROUP
+      : {
+          heading: "The investigation",
+          links: [
+            { label: "Overview", href: base },
+            // NOT the impact study (#1893). It reached readers from four places at once — the home's
+            // full-width promotion, its own tab, that tab's chapter dropdown, and here — and a thing
+            // linked from everywhere is emphasized nowhere. Its two surfaces are the ones that say
+            // "primary artifact": the home band and the tab. See `navSurfaces`.
+            { label: "Open leads", href: `${base}/leads` },
+            { label: "The environment", href: `${base}/lens/environment` },
+            { label: "The economy", href: `${base}/lens/economy` },
+            // Only a site that surfaces a *readable* story gets a story link — a site without one (or
+            // whose walk is hidden/#1256 or coming-soon/#1526) shows none rather than leaking into
+            // Lima's story.
+            ...(story ? [{ label: "The story", href: storyRoot }] : []),
+            { label: "The record", href: `${base}/record/` },
+          ],
+        },
     {
       heading: "Resources",
       links: [
@@ -917,6 +929,10 @@ export function navSurfaces(): NavSurface[] {
         { label: "Search", href: "/search" },
       ],
     },
-    { id: "footer", label: "Footer", links: footerGroups().flatMap((g) => g.links) },
+    {
+      id: "footer",
+      label: "Footer",
+      links: [...footerGroups("site"), EXPLORER_GROUP].flatMap((g) => g.links),
+    },
   ];
 }

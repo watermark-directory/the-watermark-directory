@@ -230,6 +230,17 @@ describe("one navigation tree for desktop and mobile (#2575)", () => {
   const duplicate = '<a class="sheet-link" href="/a">A</a>';
   const error = "missing or duplicated section navigation";
 
+  it("keeps site links in the matching site menu and footer", () => {
+    const link = '<a href="/network/first/record/">Record</a>';
+    const footer = `<nav aria-label="Footer site navigation">${link}</nav>`;
+    const index = '<a class="nx-row" id="first" href="/network/first">First</a>';
+    const pages = { network: index, "network/first": menu(link) + footer };
+    const leak = "out-of-context navigation";
+    expect(runGuard({ ...pages, about: menu(tab) + link })).not.toContain(leak);
+    expect(runGuard({ ...pages, about: menu(link) })).toContain(leak);
+    expect(runGuard({ ...pages, "network/other": menu(tab) + footer })).toContain(leak);
+  });
+
   it("accepts shared tabs and disabled markers with phone-only links", () => {
     expect(
       runGuard({ a: menu(tab), b: menu(`<span aria-disabled="true">A</span>${duplicate}`) }),
