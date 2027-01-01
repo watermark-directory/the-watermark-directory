@@ -384,3 +384,23 @@ the technology claim to **most sites** and says the methods can reduce
 or eliminate freshwater withdrawals. Page 3 invites visits to see cooling
 systems at the three Ohio sites without assigning a method to any one.
 Use this narrower wording when interpreting the oral transcript above.
+
+## January 1, 2027 · Visible equipment and vendor records
+
+[reference] The [MARA tour photograph shared by Jayson Browder](https://www.linkedin.com/posts/jaysonbrowder_bitcoin-activity-7359360626806116354-d-M6)
+shows a long metal enclosure with repeated banks of horizontal louvers on
+its side. Browder identifies Findlay in the surrounding post. MARA describes
+an Ohio tour and mentions Findlay. [inference] The caption supports a Findlay
+attribution, though the picture lacks a readable site or model plate.
+[reference] [MARA's labeled Findlay aerial](https://www.mara.com/locations)
+shows rows of outdoor containers. Neither view establishes which units were
+operating when the Central Ohio capacity increased.
+
+[inference] The louvers fit a ventilated enclosure. They cannot distinguish
+air flowing through mining hardware from ventilation of a liquid-cooled
+container. Compare [Giga Box Air](https://www.gigaenergy.com/giga-box-air) with the
+[ANTSPACE HK3 water-cooled manual, §6.3, printed p. 20](https://miningstore.com/downloads/bitmain/antspace/bitmain-antspace-hk3-v6-plate-heat-exchanger-product-manual.pdf#page=27).
+Both designs use louvers. Neither vendor is established as a Findlay supplier.
+[open] The heat path from the miners to the outdoors, equipment make and
+model, and any water used for heat rejection remain unresolved. Keep the dry
+scenario at reference strength. See the [photo and supplier review](../../research/findlay-photo-review-2027-01-01/findings.md).
