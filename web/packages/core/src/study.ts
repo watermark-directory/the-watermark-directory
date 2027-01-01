@@ -2028,7 +2028,9 @@ const COMPOSERS: Record<string, (slug: string, facility: FacilityItem | null) =>
   fiscal(slug, facility) {
     const caveats: string[] = [];
     if (facility?.disclosed_investment_usd != null) {
-      const disclosed = `Disclosed investment: $${(facility.disclosed_investment_usd / 1e9).toFixed(1)}B`;
+      const investment = facility.disclosed_investment_usd;
+      const amount = investment < 1e8 ? usd(Math.round(investment)) : `$${(investment / 1e9).toFixed(1)}B`;
+      const disclosed = `Disclosed investment: ${amount}`;
       // Same gate as the derive: the caveat one line below the verdict must not claim the
       // agreement the verdict just said is missing.
       const standing = fiscalStanding(slug);
