@@ -7,7 +7,8 @@ producer:
   source: U.S. Department of Energy (CESER) FPA §202(c) emergency orders 202-26-33 / 202-26-32
     and PJM Interconnection's underlying application — captured under data/documents/grid/pjm-202c-2026/;
     AEP Ohio's Lyka Transmission Project fact sheet + map — captured under data/documents/grid/aep-lyka-2026/
-    and AEP Supplemental Projects (PJM TEAC, 2026-12-01, pp. 26, 34–35, 37, 39) under data/documents/grid/portsmouth/
+    and AEP Supplemental Projects (PJM TEAC, 2025-08-05 pp. 5–7 and 2026-12-01 pp. 26, 29, 34–35, 37, 39)
+    under data/documents/grid/portsmouth/
 license: Public record (federal agency order / regulatory filing); AEP Ohio public project materials
 access_tier: public
 site_scope: basin-shared
@@ -41,5 +42,5 @@ notes: >-
   facility's own genset runtime is tracked [open] (pre-operational) — no runtime fabricated.
   Also carries AEP Ohio's "Lyka Transmission Project" (345kV substation + ~4mi line, Sugar
   Creek Township; issue #1476) — project scope/schedule [verified] from AEP's own fact
-  sheet. AEP names proposed Lyka–Bosc lines [verified]. Linking the unnamed OH016
-  request to BOSC remains [inference]. The contracting party remains [open].
+  sheet. AEP names proposed Lyka–Bosc lines [verified]. The August 2025 corridor heading matches
+  the proposed Lyka supply. Assigning OH016 to BOSC remains [inference]. The contracting party remains [open].

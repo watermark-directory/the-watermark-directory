@@ -80,7 +80,9 @@ and the campus register it corrects is
   P0138965 facility's own genset runtime as `[open]` — that facility is
   pre-operational and no facility-level runtime record exists. No runtime hours are
   fabricated (omission over invention).
-- AEP’s [December 1 PJM slides](../../documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf)
+- [August 5, 2025 slide 5](../../documents/grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf#page=5)
+  places OH016 on the Maddox Creek–East Lima corridor that AEP later selected
+  for the proposed Lyka extension. AEP’s [December 1, 2026 PJM slides](../../documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf)
   name the proposed Lyka–Bosc lines on pp. 34–35 `[verified]`. Page 26 gives
   500 MW initially and 900 MW ultimately for an unnamed customer. Attribution
   to BOSC remains `[inference]` because the proposal combines five needs.

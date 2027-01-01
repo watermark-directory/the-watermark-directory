@@ -685,11 +685,12 @@ leads:
   detail: >-
     AEP's April fact sheet anticipated an early 2027 Ohio Power Siting Board filing.
     The July 11, 2026 search found no case. OHPO 2026ALL68059 is a separate preservation review.
-    [verified] AEP's December 1 PJM slides 34–35 name two proposed Lyka–Bosc lines.
+    [verified] AEP's August 2025 slide 5 identifies OH016 with the Maddox Creek–East Lima
+    corridor. December 2026 slides 34–35 propose a tap there for Lyka and name two Lyka–Bosc lines.
     [inference] The 500 MW initial and 900 MW ultimate demand on slide 26 may belong to BOSC,
     but five needs share the solution. Seek a record linking AEP-2025-OH016 to the legal
     customer and confirming contracted capacity.
-  source: AEP Lyka fact sheet p.1 and PJM TEAC 2026-12-01 pp.26, 34–35 · data/extracted/grid/aep-lyka-transmission-2026.project.yaml
+  source: AEP Lyka fact sheet p.1 and PJM TEAC 2025-08-05 p.5, 2026-12-01 pp.26, 34–35 · data/extracted/grid/aep-lyka-transmission-2026.project.yaml
   note: 'time-sensitive — monitor opsb.ohio.gov for the case filing, expected Early 2027; the line route is not final until then (issue #1476)'
 - id: WWTP-PARAM-ASSIM
   kind: question
