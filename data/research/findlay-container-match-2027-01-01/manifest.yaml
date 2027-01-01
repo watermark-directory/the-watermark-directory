@@ -1,0 +1,240 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay container housing geometry and cooling alternatives
+  requests_sent: 0
+  method: Compare public photos, specifications and image profiles. No vendor contacted or images republished.
+site: findlay
+prior_review: data/research/findlay-aerial-2027-01-01/manifest.yaml
+site_views:
+  mara:
+    url: https://cdn.prod.website-files.com/6a843303315393d1987ef1aa/6b206a4a0cdfec90b6f7d631_6b2069c3c338f578d6b77e05_mara-findlay-ohio-site-aerial.avif
+    sha256: 21fed46aeb5c1c38b2c0cb6770b7ae16f81227c7697903e58d14831a5b69f8b1
+  directory: https://www.mara.com/locations
+  tour: https://www.linkedin.com/posts/jaysonbrowder_bitcoin-activity-7359360626806116354-d-M6
+  tour_locator: Left of the group, upper wall behind the visitors
+  ohio_raster: HAN_2025 / 236990
+  size_px:
+  - 790
+  - 500
+  pairs_north_to_south:
+  - url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63776%2C41.091125%2C-83.63740%2C41.091295&bboxSR=4326&imageSR=3857&size=790%2C500&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: fab93defa225670aa249e5531f95945e51436d4867a79da9811ba2ead335c5dd
+    west_y_intervals_px:
+    - - 128
+      - 158
+    - - 172
+      - 202
+    - - 216
+      - 246
+    - - 259
+      - 290
+    - - 303
+      - 334
+    - - 347
+      - 378
+    east_y_intervals_px:
+    - - 125
+      - 158
+    - - 168
+      - 202
+    - - 212
+      - 245
+    - - 256
+      - 289
+    - - 300
+      - 333
+    - - 344
+      - 377
+  - url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63776%2C41.090955%2C-83.63740%2C41.091125&bboxSR=4326&imageSR=3857&size=790%2C500&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: 6eebc2f2f3ecd4f3331f4ab42b861ac0a63209671988748ec7de77e30adf329b
+    west_y_intervals_px:
+    - - 124
+      - 154
+    - - 168
+      - 198
+    - - 212
+      - 242
+    - - 256
+      - 286
+    - - 300
+      - 329
+    - - 344
+      - 374
+    east_y_intervals_px:
+    - - 123
+      - 153
+    - - 167
+      - 197
+    - - 210
+      - 241
+    - - 254
+      - 285
+    - - 298
+      - 329
+    - - 342
+      - 373
+  - url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63776%2C41.090715%2C-83.63740%2C41.090885&bboxSR=4326&imageSR=3857&size=790%2C500&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: cd3aa12d42e5efa2bc42f9462cd75fdf03e699193811cca385ed9d79a8a54617
+    west_y_intervals_px:
+    - - 131
+      - 160
+    - - 175
+      - 204
+    - - 218
+      - 248
+    - - 262
+      - 292
+    - - 306
+      - 336
+    - - 350
+      - 380
+    east_y_intervals_px:
+    - - 130
+      - 161
+    - - 174
+      - 205
+    - - 218
+      - 248
+    - - 262
+      - 292
+    - - 306
+      - 336
+    - - 350
+      - 380
+  - url: https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63776%2C41.090555%2C-83.63740%2C41.090725&bboxSR=4326&imageSR=3857&size=790%2C500&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image
+    sha256: b8d4cbe0b1df84b7cab5783b5336236634c6f385186241d0b135a4f53b7f8ff7
+    west_y_intervals_px:
+    - - 138
+      - 168
+    - - 182
+      - 212
+    - - 226
+      - 256
+    - - 270
+      - 300
+    - - 314
+      - 344
+    - - 358
+      - 388
+    east_y_intervals_px:
+    - - 137
+      - 168
+    - - 181
+      - 212
+    - - 225
+      - 255
+    - - 269
+      - 299
+    - - 313
+      - 343
+    - - 357
+      - 387
+measurement:
+  units: dimensionless apparent housing width divided by pitch
+  scan: Pillow L > threshold at x 115 and 676, y 95 to 437 inclusive. First six runs 22 to 36 pixels inclusive. Zero-based half-open intervals
+    at threshold 95.
+  formula: sqrt((b-a)*(d-c)/((c-a)*(d-b))) for adjacent intervals [a,b) and [c,d)
+  sensitivity:
+  - threshold: 80
+    adjacent_pairs: 40
+    minimum: 0.682
+    median: 0.705
+    maximum: 0.773
+  - threshold: 95
+    adjacent_pairs: 40
+    minimum: 0.659
+    median: 0.682
+    maximum: 0.77
+  - threshold: 110
+    adjacent_pairs: 40
+    minimum: 0.636
+    median: 0.669
+    maximum: 0.724
+rk:
+  post: https://www.linkedin.com/posts/rk-mission-critical_the-disruptors-variable-speed-fans-stand-activity-7072226205717991424-o20I
+  locator: DISRUPTOR at 0:08, 614 by 345 video frame, upper row outer frame edges
+  x_intervals_px:
+  - - 17
+    - 69
+  - - 97
+    - 150
+  - - 178
+    - 230
+  - - 259
+    - 312
+  - - 340
+    - 392
+  - - 420
+    - 472
+  - - 501
+    - 552
+  ratios:
+    adjacent_pairs: 6
+    minimum: 0.64
+    median: 0.651
+    maximum: 0.652
+  median_with_edges_shifted_2px:
+  - 0.601
+  - 0.701
+excellerate:
+  page:
+    url: https://www.faithtechinc.com/project/cryptocurrency-mining-e-house/
+    sha256: 60cf807b30422e9c997e4bf760ad3321622d1ac43b18162ea6ff14f2ced1f825
+  gallery:
+  - url: https://www.faithtechinc.com/wp-content/uploads/2024/08/Crypto-Outside-Fans.jpg
+    sha256: 197d23b09ee8aab5c83bfe09bf979fc21bfcdeabc453cb4f3194652277da9add
+  - url: https://www.faithtechinc.com/wp-content/uploads/2024/08/Crypto-Outside-filters.jpg
+    sha256: b9ef4031de2f9eedd34373f6a0c9df599dbe006c701f2106306d491e6e2c2e5a
+  - url: https://www.faithtechinc.com/wp-content/uploads/2024/08/Crypto-Outside-hoods.jpg
+    sha256: 14fb046cfc26766df4e5aa8124ef1f6bce17199d6beddc6df0810abdeaa25de2
+  locator: Outside Fans, 800 by 600 image, x at the split between the two fan rows
+  x_intervals_px:
+  - - 37
+    - 69
+  - - 73
+    - 117
+  - - 122
+    - 174
+  - - 181
+    - 249
+  - - 263
+    - 356
+  - - 380
+    - 516
+  - - 558
+    - 788
+  ratios:
+    adjacent_pairs: 6
+    minimum: 0.804
+    median: 0.871
+    maximum: 0.905
+  median_with_edges_shifted_2px:
+  - 0.805
+  - 0.923
+comparisons:
+  pages:
+  - url: https://www.gigaenergy.com/giga-box-air
+    sha256: 2bd2ba0782c3ce8f3f81224d93416a0404bd61c58551819f0c4dab31f24f5048
+  - url: https://wattum.io/products/1-3mw-wattum-container-wc324-40
+    sha256: e73cb8dc158d87c38cba5c7c02409f9cc3e846da7a5e1f7b1e5b6dcc810de314
+  - url: https://ezblockchain.net/smartbox/
+    sha256: 9108443d3bedf57c9fc0f7fec0d34e4e25c5c1e6851015f2b40782b67b6070ba
+  illustrations:
+  - url: https://img.gigaenergy.com/i/67e218fe05ad9e1f3b2cf2ab/6895a3d05559647e2057b2f2_4.avif?w=1280
+    sha256: 9f47abba5acf64427bd1bd93436e47e06eb23cfc25df9fad6e197b34f306ce68
+  - url: https://img.gigaenergy.com/i/67e218fe05ad9e1f3b2cf2ab/6895a3ddd47aa4c04f3402fd_11.avif?w=1280
+    sha256: 117a642375d532744c2378012d2213155375aa24f78b8bb452647afece4b3838
+  - url: https://wattum.io/cdn/shop/files/14mw-wattum-container-40-2.jpg?format=webp&v=1680180216&width=800
+    sha256: e097110f8bf5a7cba094ca68853439d6e7013f04504db828dbc153b5c389037f
+  - url: https://ezblockchain.net/wp-content/themes/blockchain-development/assets/img/smartbox/hero-new.jpg
+    sha256: 5504a9c827821145b2cabfbc1fbb09959b12f2690378466f9e3a91c2a86e1e54
+  - url: https://images.squarespace-cdn.com/content/v1/6240b83b1f9dce0a99a90c2d/c8f4ae39-dc1c-429a-9a87-c3f865ce2b2b/SCATE-Ventures-immersion-cooling-containers.jpg
+    sha256: 90a68969c19c87a349f2bd3e5dd28ea3674228cc6fc59ef47fd80d79da7fce22
+  scate: https://www.scateventures.com/the-disruptor-2000-immersion-cooling
+  rensa: https://www.rensafiltration.com/company/resources/crypto-mining-case-study-cholla-energy
+  cholla:
+  - url: https://images.ctfassets.net/0es9n6ad4bco/5kFR4iQBW4m47ifwcncHOz/e70e54b485e9feccfc73ddea6fe1aeba/Rensa_Case_Study_-_Cholla_Energy__Smith_Filter_x_Permatron__Page_1.jpg?w=1080&q=75&fm=webp
+    sha256: 34bb90b0a9f1c71e8054f95b425b1700b27d1603ec0c5efed1b8f49b54a0a623
+  - url: https://images.ctfassets.net/0es9n6ad4bco/7AK61oIr6DooyCurXbiNkz/b82cbae20d447f2be5e8536898ad1087/Rensa_Case_Study_-_Cholla_Energy__Smith_Filter_x_Permatron__Page_2.jpg?w=1080&q=75&fm=webp
+    sha256: d619683612dc85e319f07506d043a60d03caa2b51d3d35f6f3aa8d0119708a22
+decision: No supplier attribution, installed fan count, water balance or capacity change.
