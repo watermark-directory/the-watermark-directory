@@ -379,16 +379,15 @@ from the repo-root `docs/` **as-is** ([#69](https://github.com/watermark-directo
 **Single-source decision:** `docs/` stays at the repo root and is **not** moved or
 edited — it's also general repo documentation.
 The frontend reads it with a `glob` loader over `../docs` (`src/content.config.ts`),
-publishing only the curated set in `@watermark/core`'s [`narrative.ts`](packages/core/src/narrative.ts), rendered at `/bosc/docs/<slug>`.
+publishing only the curated set in [`narrative.ts`](packages/core/src/narrative.ts).
+Essays live at `/essays/<slug>/`. Working notes and background pieces live at
+`/research/<slug>/`. Cloudflare Pages uses [`public/_redirects`](public/_redirects)
+to redirect the old `/docs/` index and article URLs permanently.
 
-Because the source links target the *legacy* `web/docs/` layout, a build-time
-rehype plugin (`@watermark/core`'s [`rehype-doc-links.ts`](packages/core/src/rehype-doc-links.ts)) rewrites them without touching the
-source: intra-narrative links → `/bosc/docs/<slug>`, known legacy pages → their new-IA
-route (`narrative.ts` `LINK_MAP`), and any other in-repo file (the corpus,
-not-yet-migrated pages) → its GitHub source — so cross-links resolve in both tiers. Since
-the re-root, the plugin **base-prefixes Lima routes with `/bosc`** (`limaBase` in
-`astro.config.ts`), with a `GLOBAL_ROUTE` guard so network-global targets (`/wiki`, `/about`,
-`/ask`) are *not* prefixed; `LINK_MAP` values stay un-prefixed so they don't double.
+The build-time [link rewriter](packages/core/src/rehype-doc-links.ts) resolves
+links between these sources through `narrativePath`. It uses `LINK_MAP` for legacy
+generated pages and links other repository files to their GitHub sources.
+Only site-specific destinations receive the site prefix.
 
 > Note: editing `astro.config.ts`-imported modules (the rehype plugin / its data) requires
 > clearing **`node_modules/.astro`** (Astro caches markdown rehype output there — a stale

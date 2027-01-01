@@ -7,7 +7,7 @@ import { siteBase } from "@watermark/core/routes";
 // One shard per site that publishes rows of its own, holding that site's OWN record — records,
 // timeline, documents (every routable file, by its #1887 handle), meetings, places, people,
 // exhibits, legal, and reference. The network-global half (root sections, the site directory, the
-// `/docs/` prose, the wiki nouns) ships once at `/search-index.json`; the client loads the two
+// essays and research, the wiki nouns) ships once at `/search-index.json`; the client loads the two
 // together and says which scope it is searching.
 //
 // Before this existed there was one index, assembled with no site argument, so every read fell

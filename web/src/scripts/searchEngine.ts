@@ -4,7 +4,7 @@ import { features } from "@watermark/core/features";
 // so the two never drift. Dependency-free; operates on the build-time index shards.
 //
 // Two shards, not one (#1890). `/search-index.json` is the network-global half — root sections,
-// the site directory, the `/docs/` prose, the wiki nouns. `/network/<id>/search-index.json` is one
+// the site directory, the essays and research, the wiki nouns. `/network/<id>/search-index.json` is one
 // site's own record. A page loads the network shard plus whichever site shards its scope names,
 // so the box on a Fort Wayne page searches Fort Wayne rather than, as it did before, Lima.
 export interface SearchDoc {

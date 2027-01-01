@@ -12,6 +12,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { NARRATIVE, narrativePath } from "@watermark/core/narrative";
+
 const REDIRECTS = readFileSync("public/_redirects", "utf8");
 
 /** `[from, to, status]` for every rule line (comments and blanks dropped). */
@@ -63,6 +65,7 @@ function staticRoutes(): string[] {
  * file walk genuinely cannot see.
  */
 const DYNAMIC_ROUTES = [
+  ...NARRATIVE.map(narrativePath),
   // One search shard per selectable site (#1890). `/network/:site/docs` and
   // `/network/:site/watershed` are real rules one segment away from this one.
   "/network/lima/search-index.json",
@@ -70,6 +73,22 @@ const DYNAMIC_ROUTES = [
 ];
 
 describe("public/_redirects", () => {
+  it("permanently redirects each legacy URL to its current section", () => {
+    const paths = [
+      ["/docs", "/essays/"],
+      ...NARRATIVE.map((doc) => [`/docs/${doc.slug}`, narrativePath(doc)]),
+    ];
+    for (const [source, target] of paths) {
+      for (const suffix of ["", "/"]) {
+        expect(RULES.find(([from]) => shadows(from, source + suffix))).toEqual([
+          source + suffix,
+          target,
+          "301",
+        ]);
+      }
+    }
+  });
+
   it("does not shadow /network — the site index is a real page, not a redirect", () => {
     // The specific regression this guards: `/network` was a 301 to `/` from when the hub moved to
     // the root (pre-#402). #1888 made `/network` the canonical listing of every registered site.

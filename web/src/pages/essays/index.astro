@@ -1,0 +1,60 @@
+---
+import { narrativePath } from "@watermark/core/narrative";
+import { getCollection } from "astro:content";
+import HubLede from "~/components/HubLede.astro";
+import Base from "~/layouts/Base.astro";
+import { essays, readingMinutes } from "~/lib/essays";
+import { withBase } from "@watermark/core/site";
+import { hasInteractive } from "@watermark/core/reports";
+
+const minutes = new Map(
+  (await getCollection("narrative")).map((entry) => [entry.id, readingMinutes(entry.body)]),
+);
+const [featured, ...remaining] = essays.items;
+const description = "What could Project BOSC mean for the river, the power grid and local taxpayers?";
+---
+<Base title="Essays" section="docs" rail={false} description={description}>
+  <div class="essays">
+    <header>
+      <div class="kicker">Project BOSC · {essays.items.length} essays</div>
+      <h1>Essays</h1>
+      <p>{description}</p>
+    </header>
+    <section id={essays.id} aria-label="Essays">
+      <HubLede label={`Start here · ${minutes.get(featured.slug)} min read`} href={withBase(narrativePath(featured))} cta={featured.title}>
+        <p class="feature">{featured.blurb}</p>
+      </HubLede>
+      <div class="hub-grid">
+        {remaining.map(doc => (
+          <a class="entry" href={withBase(narrativePath(doc))}>
+            <div class="meta">{minutes.get(doc.slug)} min read{hasInteractive(doc.slug) && " · Interactive companion"}</div>
+            <strong>{doc.title} <span aria-hidden="true">→</span></strong>
+            <p>{doc.blurb}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+<style>
+  .essays { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); }
+  header { padding:1.8rem 0; }
+  .kicker,.meta { font:650 .76rem/1.5 var(--bosc-mono); color:var(--bosc-forest); text-transform:uppercase; letter-spacing:.065em; }
+  h1 { font:400 clamp(2.9rem,5.5vw,4.5rem)/1.05 Georgia,serif; letter-spacing:-.05em; margin:.4rem 0 .8rem; }
+  p { margin:0; line-height:1.55; }
+  header p { font-size:1.12rem; max-width:46ch; }
+  a { text-decoration:none; }
+  .entry:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+  section { scroll-margin-top:5rem; }
+  section { margin-bottom:1.5rem; }
+  .essays :global(.hublede) { border:none; border-top:2px solid var(--bosc-forest); background:var(--bosc-surface); padding:1.25rem; margin:0 0 1.2rem; }
+  .feature { font:400 clamp(1.45rem,2.7vw,2rem)/1.2 Georgia,serif; letter-spacing:-.025em; max-width:48ch; text-wrap:balance; margin:.65rem 0; }
+  .hub-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:0 2rem; margin:0; }
+  .entry { padding:1rem 0 1.25rem; border-top:1px solid var(--bosc-rule); color:var(--bosc-muted); font-size:.96rem; }
+  .entry:hover { border-color:var(--bosc-forest); }
+  .meta { font-size:.7rem; color:var(--bosc-muted); }
+  strong { display:block; color:var(--bosc-forest); font-size:1.17rem; line-height:1.32; margin:.4rem 0; }
+  @media(max-width:640px) {
+    header { padding:1.2rem 0 1.6rem; }
+  }
+</style>

@@ -6,7 +6,7 @@
  * original links intact). Runs on files under those roots.
  *
  * A link is resolved relative to its file's repo location, then rewritten:
- *   1. a migrated narrative doc            → its `/docs/<slug>` route
+ *   1. a migrated narrative doc            → its essay or research route
  *   2. a published reference README        → its `/record/reference/<slug>` route
  *   3. a known legacy generated page (LINK_MAP) → its new-IA route
  *   4. any other in-repo file (data/, …)   → the GitHub source (so corpus and
@@ -18,7 +18,7 @@ import { visit } from "unist-util-visit";
 import type { Element, Root } from "hast";
 import type { VFile } from "vfile";
 import { legalSlugForRepoPath, PUBLISHED_LEGAL } from "./legal";
-import { LINK_MAP, MIGRATED, slugForRepoPath } from "./narrative";
+import { bySlug, LINK_MAP, MIGRATED, narrativePath, slugForRepoPath } from "./narrative";
 import { PUBLISHED_REFERENCE, refSlugForRepoPath } from "./reference";
 
 export interface DocLinkOptions {
@@ -34,7 +34,7 @@ const REPO_DIR = /^(data|docs|src|spikes|\.claude|\.github)\//;
 // are NOT prefixed with the Lima base (#307 follow-up: about/about-me/wiki/ask/privacy are global).
 // `docs` joined them at the network-global-host move (#1304): the long-form prose is one root build.
 // `methodology` is the method-essay build at the pages root — global like the rest.
-const GLOBAL_ROUTE = /^\/(about|about-me|wiki|ask|privacy|docs|methodology)(\/|#|$)/;
+const GLOBAL_ROUTE = /^\/(about|about-me|wiki|ask|privacy|essays|research|methodology)(\/|#|$)/;
 
 /** True for a network-global route (never site-base-prefixed) — the ONE definition of that
  *  set, shared with any surface deciding between a global and a site-local href. */
@@ -76,9 +76,7 @@ export default function rehypeDocLinks(options: DocLinkOptions = {}) {
 
       let target: string | null = null;
       if (MIGRATED.has(resolved)) {
-        // 1. a migrated narrative doc → its network-global /docs/<slug> route (#1304): the docs
-        //    build moved to a single root, so it is NOT prefixed with the Lima site base.
-        target = `/docs/${slugForRepoPath(resolved)}`;
+        target = narrativePath(bySlug.get(slugForRepoPath(resolved))!);
       } else if (PUBLISHED_REFERENCE.has(resolved)) {
         // 2. a published reference README → its /record/reference/<slug> route
         target = `${base}/record/reference/${refSlugForRepoPath(resolved)}`;

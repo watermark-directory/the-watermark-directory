@@ -210,14 +210,13 @@ export function sections(): Section[] {
     {
       // The long-form prose collection (`lib/narrative.ts`) is network-global-host content — the
       // investigation's method and analysis, not per-watershed-site data (#1304) — so it lives at a
-      // single root `/docs/` build, with its own section id (untangled from `reports`, which is the
+      // single root `/essays/` build, with its own section id (untangled from `reports`, which is the
       // per-site long-form landing). Global href, like the other network-global sections below.
       id: "docs",
       label: "Essays",
       tab: "Essays",
-      href: "/docs/",
-      blurb:
-        "The investigation's long-form prose — the dossier, the water and economics reads, the legal analyses, and the framing essays.",
+      href: "/essays/",
+      blurb: "Essays on Project BOSC, its potential uses and its impact on the community.",
       toc: [],
     },
     {
@@ -464,6 +463,11 @@ export function networkTabs(): NavItem[] {
           href: "/research/investigations/",
           blurb: "Reporting, findings and open questions",
         },
+        {
+          label: "Notes and background",
+          href: "/research/#notes",
+          blurb: "Working notes and background on Project BOSC",
+        },
         { label: "Basin guide", href: "/basins/", blurb: "Find communities along each river system" },
         { label: "Methodology", href: "/methodology", blurb: "How we check the evidence" },
       ],
@@ -672,10 +676,10 @@ export function comingSoonSiteTabs(site: NetworkSite): NavItem[] {
  *  Connect has moved to the Research dropdown (#1017). */
 export function platformLinks(): { label: string; section: SectionId; href: string }[] {
   return [
-    // Docs are network-global-host (#1304): a single root `/docs/` build, not per-site.
+    // Docs are network-global-host (#1304): a single root `/essays/` build, not per-site.
     // "Essays", not "Docs" (the vocabulary pass): beside a record that holds Documents, "Docs"
     // read as the source files. The home's corpus strip already counts these as Essays.
-    { label: "Essays", section: "docs", href: "/docs/" },
+    { label: "Essays", section: "docs", href: "/essays/" },
     { label: "Wiki", section: "wiki", href: "/wiki/" },
   ];
 }

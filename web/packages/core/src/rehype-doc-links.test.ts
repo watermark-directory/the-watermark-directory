@@ -2,7 +2,7 @@ import { posix } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Element, Root } from "hast";
 import rehypeDocLinks, { type DocLinkOptions } from "./rehype-doc-links";
-import { LINK_MAP, MIGRATED, slugForRepoPath } from "./narrative";
+import { LINK_MAP, NARRATIVE, narrativePath } from "./narrative";
 import { PUBLISHED_REFERENCE, refSlugForRepoPath } from "./reference";
 import { PUBLISHED_LEGAL, legalSlugForRepoPath } from "./legal";
 
@@ -78,10 +78,10 @@ function siblingRewrite(target: string, opts?: DocLinkOptions): string {
 }
 
 describe("rehype-doc-links — data-driven branches (representative real entries)", () => {
-  it("rewrites a migrated narrative doc to its /docs/<slug> route", () => {
-    const target = [...MIGRATED][0];
-    expect(target).toBeTypeOf("string");
-    expect(siblingRewrite(target)).toBe(`/docs/${slugForRepoPath(target)}`);
+  it.each(NARRATIVE)("rewrites $repo to its global route, with or without a site base", (doc) => {
+    const target = `docs/${doc.repo}`;
+    expect(siblingRewrite(target)).toBe(narrativePath(doc));
+    expect(siblingRewrite(target, { base: "/network/lima" })).toBe(narrativePath(doc));
   });
 
   it("rewrites a published reference README to its /record/reference/<slug> route", () => {
@@ -94,12 +94,5 @@ describe("rehype-doc-links — data-driven branches (representative real entries
     const target = [...PUBLISHED_LEGAL][0];
     expect(target).toBeTypeOf("string");
     expect(siblingRewrite(target)).toBe(`/record/legal/${legalSlugForRepoPath(target)}`);
-  });
-
-  it("keeps the migrated-doc route network-global (no site base) even when a base is set (#1304)", () => {
-    // The docs build moved to a single root `/docs/`, so a migrated-doc link is NOT prefixed with
-    // the Lima site base — it resolves to the same global route regardless of the plugin's `base`.
-    const target = [...MIGRATED][0];
-    expect(siblingRewrite(target, { base: "/network/lima" })).toBe(`/docs/${slugForRepoPath(target)}`);
   });
 });

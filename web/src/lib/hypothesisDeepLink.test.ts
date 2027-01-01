@@ -98,7 +98,12 @@ describe("network menus route to landing pages", () => {
   }
   it("keeps individual topics and hypotheses inside the relevant pages", () => {
     expect(links("lens")).toEqual(["/lens/", "/lens/regions/"]);
-    expect(links("research")).toEqual(["/research/investigations/", "/basins/", "/methodology"]);
+    expect(links("research")).toEqual([
+      "/research/investigations/",
+      "/research/#notes",
+      "/basins/",
+      "/methodology",
+    ]);
     const page = readFileSync(join(process.cwd(), "src/pages/research/investigations.astro"), "utf-8");
     expect(page).toContain("/research/hypotheses?h=");
   });

@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { buildNetworkSearchIndex } from "@watermark/core/search";
 
 // Static endpoint: emits `/search-index.json` at build time — the NETWORK-GLOBAL shard (#1890).
-// Sections at the root, the site directory, the `/docs/` prose, and the wiki nouns: everything
+// Sections at the root, the site directory, the essays and research, and the wiki nouns: everything
 // that exists once for the whole network. Each site's own record ships separately at
 // `/network/<id>/search-index.json`, and the client loads the two together (see searchEngine.ts).
 //

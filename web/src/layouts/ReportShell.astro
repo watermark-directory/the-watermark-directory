@@ -11,7 +11,7 @@ interface Props {
   eyebrow: string;
   h1: string;
   /** When set, render the shared closing block linking to the full essay — a network-global
-   *  `/docs/<slug>` path (#1304), deploy-based but NOT site-prefixed. */
+   *  `/essays/<slug>` path (#1304), deploy-based but NOT site-prefixed. */
   fullReportHref?: string;
   /** Study chapter id(s) this report is the data annex for (the missing-impact-study epic) —
    *  renders the annex banner under the h1, only when the report itself renders. */
@@ -22,7 +22,7 @@ const { title, description, eyebrow, h1, fullReportHref, annexChapters } = Astro
 const key = Astro.url.pathname.split("/").filter(Boolean).at(-1)!;
 const current = reportGuide.findIndex((report) => report.slug === key);
 const next = reportGuide[current + 1];
-const essay = fullReportHref ?? (hasInteractive(key) ? `/docs/${key}` : null);
+const essay = fullReportHref ?? (hasInteractive(key) ? `/essays/${key}/` : null);
 ---
 <Base title={title} section="reports" description={description}>
   <div class="report">

@@ -383,7 +383,7 @@ export const AIR_TEARDOWN: TeardownRecord = {
     {
       kind: "doc",
       label: "the bigger picture",
-      href: withBase("/docs/bigger-picture"),
+      href: withBase("/research/bigger-picture/"),
     },
   ],
   redaction: {
@@ -437,7 +437,7 @@ export const NPDES_TEARDOWN: TeardownRecord = {
     verify: "Open the fact sheet · permit 2PH00006",
     verifyHref: withSite("/record/records/"),
     method: "How the low-flow screen works",
-    methodHref: withBase("/docs/hydrology"),
+    methodHref: withBase("/research/hydrology/"),
   },
   connect: [
     { kind: "concept", label: "[[7q10]]", href: withBase("/wiki/concepts/") },
@@ -487,7 +487,7 @@ export const RDA_TEARDOWN: TeardownRecord = {
     verify: "Open RDA · §5.5, §9.13, §9.17",
     verifyHref: withSite("/record/legal/"),
     method: "Read the clause analysis",
-    methodHref: withBase("/docs/economics"),
+    methodHref: withBase("/research/economics/"),
   },
   connect: [
     { kind: "entity", label: "Bistrozzi LLC", href: withBase("/wiki/entities/") },
@@ -500,7 +500,7 @@ export const RDA_TEARDOWN: TeardownRecord = {
     {
       kind: "doc",
       label: "ECONOMICS.md",
-      href: withBase("/docs/economics"),
+      href: withBase("/research/economics/"),
     },
   ],
   legalSlug: "withholding-map",

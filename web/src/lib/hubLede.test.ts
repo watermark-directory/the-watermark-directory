@@ -40,7 +40,7 @@ const GRID_MARKERS = ['class="hub-grid"', 'class="doors"'];
  *  The environment and economy entries are the LENS LANDING that inherited them (#1915): both
  *  section hubs retired into `/lens/<id>`, carrying their ledes with them as components. */
 const NAMED_HUBS = [
-  "src/pages/docs/index.astro",
+  "src/pages/essays/index.astro",
   "src/pages/wiki/index.astro",
   "src/pages/network/[site]/record/index.astro",
   "src/pages/network/[site]/lens/[lens].astro",

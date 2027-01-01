@@ -15,16 +15,16 @@ const questions = HYPOTHESIS_ORDER.map((key) => hypothesisConfig(key, hypotheses
 const basin = SITES.filter((site) => site.basinMajor === "maumee");
 const groups = basin.flatMap((site) => mapFacilities(site.slug) ?? []);
 const kinds = [...new Set(groups.map((group) => group.kind))];
-const essays = [
+const resources = [
   {
-    title: "The bigger picture",
-    href: "/docs/bigger-picture",
-    text: "How local decisions fit into the national data center buildout.",
+    title: "Working notes",
+    href: "/research/#notes",
+    text: "The questions guiding the investigation and our analysis of legal records.",
   },
   {
-    title: "Research course",
-    href: "/docs/course",
-    text: "The questions guiding the investigation and where the work goes next.",
+    title: "Background",
+    href: "/research/#background",
+    text: "The research dossier, water flows, economic context and national trends.",
   },
   {
     title: "How to check our work",
@@ -40,7 +40,7 @@ const essays = [
       {id:"maumee",label:"Along the Maumee"},
       {id:"adams",label:"Adams County"},
       {id:"questions",label:"Open questions"},
-      {id:"reading",label:"Essays and methods"},
+      {id:"reading",label:"Background and methods"},
     ]}>
       Follow a river across county lines, check what a land filing establishes, or examine the evidence behind an open question.
     </ResearchHeader>
@@ -87,10 +87,10 @@ const essays = [
     </section>
 
     <section id="reading">
-      <div class="eyebrow">Essays and methods</div>
+      <div class="eyebrow">Background and methods</div>
       <div class="reading">
-        {essays.map(essay=>(
-          <a href={withBase(essay.href)}><strong>{essay.title} →</strong><span>{essay.text}</span></a>
+        {resources.map(resource=>(
+          <a href={withBase(resource.href)}><strong>{resource.title} →</strong><span>{resource.text}</span></a>
         ))}
       </div>
       <div class="links">

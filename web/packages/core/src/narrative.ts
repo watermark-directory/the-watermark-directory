@@ -12,117 +12,113 @@
  * slugs/titles/sections, and the legacy→IA link map — consumed by the route, the
  * search index, AND the rehype plugin (via astro.config).
  */
-import type { SectionId } from "./nav";
 
 export interface NarrativeDoc {
   /** Path under `docs/` (the migrated file). */
   repo: string;
-  /** Route slug under the network-global `/docs/` (lowercased repo path, no extension). */
+  /** Slug relative to the essay or research index (lowercased repo path, no extension). */
   slug: string;
   title: string;
-  section: SectionId;
+  kind: "essay" | "note" | "background";
   blurb: string;
 }
 
+export function narrativeSection(doc: NarrativeDoc) {
+  return doc.kind === "essay" ? "docs" : "research";
+}
+
+export function narrativePath(doc: NarrativeDoc) {
+  return `/${doc.kind === "essay" ? "essays" : "research"}/${doc.slug}/`;
+}
+
 export const NARRATIVE: NarrativeDoc[] = [
-  // Methodology retired from the per-site docs set (#1132): it's now the network-global
-  // `/methodology` hub (epic #1126), not a site-scoped narrative. The old route
-  // `/network/[site]/docs/methodology` redirects there via a catch page
-  // (pages/network/[site]/docs/methodology.astro).
-  // The two framing essays are the author's investigation overview, not per-site landing
-  // copy — re-homed out of the (site-scoped) `home` section into the network-global About
-  // area (#1308, part of the IA reorg #1309). `home` stays the Overview/landing section; only
-  // these docs move, so they group under "About" in the docs index/search and back-link to
-  // `/about` instead of the site root.
   {
     repo: "COURSE.md",
     slug: "course",
     title: "Research course",
-    section: "about",
-    blurb: "What Watermark is investigating, and the open threads — a living draft.",
+    kind: "note",
+    blurb: "A living outline of the investigation and its open questions.",
   },
   {
     repo: "bigger-picture.md",
     slug: "bigger-picture",
     title: "The bigger picture",
-    section: "about",
-    blurb: "Project BOSC placed against the national data-center build-out.",
+    kind: "background",
+    blurb: "How Project BOSC fits into the national data center boom.",
   },
   {
     repo: "DOSSIER.md",
     slug: "dossier",
     title: "Research dossier",
-    section: "site",
-    blurb: "A synthesis of everything deconstructed from the record — the actors, the corridor, the case.",
+    kind: "background",
+    blurb: "The people, companies and land transactions behind Project BOSC.",
   },
   {
     repo: "legal/mandamus-analysis.md",
     slug: "legal/mandamus-analysis",
     title: "Mandamus analysis",
-    section: "site",
-    blurb: "Legal analysis of the public-records mandamus action.",
+    kind: "note",
+    blurb: "A review of the draft complaint seeking access to public records.",
   },
   {
     repo: "legal/proponent-analysis.md",
     slug: "legal/proponent-analysis",
     title: "Proponent analysis",
-    section: "site",
-    blurb: "A neutral, precise read of the proponent submissions to the Select Committee.",
+    kind: "note",
+    blurb: "What four submissions to Ohio’s data center committee say in favor of development.",
   },
   {
     repo: "HYDROLOGY.md",
     slug: "hydrology",
-    title: "Hydrology — Tier-0 findings",
-    section: "environment",
-    blurb: "Tier-0 municipal water-flow screening — the prose companion to the water-balance dashboard.",
+    title: "Municipal water flows",
+    kind: "background",
+    blurb: "Preliminary estimates and assumptions behind the water balance dashboard.",
   },
   {
     repo: "ECONOMICS.md",
     slug: "economics",
-    title: "Economics — demand & public benefits",
-    section: "environment",
-    blurb:
-      "The demand-side companion to Hydrology: regional cloud-consumer demand and the benefits extended to it.",
+    title: "Regional demand and public benefits",
+    kind: "background",
+    blurb: "Who uses cloud services in the region and what public incentives support them.",
   },
   {
     repo: "end-use-and-workloads.md",
     slug: "end-use-and-workloads",
-    title: "End use & workloads — what the facility is for",
-    section: "reports",
+    title: "End use and workloads",
+    kind: "essay",
     blurb:
-      "The customer is known (Google); the use is not. What the Select-Committee record establishes about hyperscale vs colocation vs federal enclaves — and the open question of who can use the Lima campus.",
+      "Google is the customer. What do public records tell us about who could use the campus and what they could run there?",
   },
   {
     repo: "defense-nexus.md",
     slug: "defense-nexus",
-    title: "The defense nexus — what the corridor shows, and what it can't",
-    section: "reports",
+    title: "The defense nexus",
+    kind: "essay",
     blurb:
-      "A defense plant nearby, a developer cleared to SECRET, an industry that hosts the CIA — three true facts that don't, combined, make a finding. The sharpest open question, held open.",
+      "A defense plant sits nearby. How much does that tell us about the campus and its potential customers?",
   },
   {
     repo: "toxics-and-the-corridor.md",
     slug: "toxics-and-the-corridor",
-    title: "Toxics and the corridor — the river the campus joins",
-    section: "reports",
+    title: "Toxics and the corridor",
+    kind: "essay",
     blurb:
-      "The campus discharges into a river that is already 93% treated effluent at low flow, in a corridor carrying the county's heaviest industrial toxic load. What RSEI screening shows, what it can't measure, and the assimilative question the record leaves open.",
+      "At low flow, treated wastewater makes up 93% of the river. What would another discharge mean downstream?",
   },
   {
     repo: "the-load-and-the-grid.md",
     slug: "the-load-and-the-grid",
-    title: "The load and the grid — a city's worth of demand, and who carries it",
-    section: "reports",
-    blurb:
-      "A single campus equal to ~5–6% of its utility's entire retail load, for ~50 jobs — load, not jobs. The headline “313 MW” is backup generation (and redacted in the final permit); “behind-the-meter” is a claim, not a fact. What the record carries, and who pays to carry the load.",
+    title: "The load and the grid",
+    kind: "essay",
+    blurb: "How much electricity could the campus draw, and who would pay to supply it?",
   },
   {
     repo: "the-economic-ledger.md",
     slug: "the-economic-ledger",
-    title: "The economic ledger — what the deal costs, modeled where the record is silent",
-    section: "reports",
+    title: "The economic ledger",
+    kind: "essay",
     blurb:
-      "A 15-year public ledger of the deal: ~$45M–$90M in forgone tax for ~50 jobs (≈0.1% of a shrinking county). Four figures the record withholds — the building share, the job count, the school terms, the equipment spend — are modeled as a band across scenarios rather than blanked or guessed.",
+      "What could the tax deal cost over 15 years? The answer depends on figures the public record leaves out.",
   },
 ];
 
@@ -157,7 +153,7 @@ export const LINK_MAP: Record<string, string> = {
   "records/opc.md": "/record/records/opc/",
   "candidates.md": "/wiki/",
   "gis-map.md": "/environment/map",
-  "economics-baseline.md": "/docs/economics",
+  "economics-baseline.md": "/research/economics/",
   // The legacy "notebooks" page is superseded by the native OPC scenario explorer (the
   // marimo POC was retired — see docs/marimo-integration-investigation.md). Base-relative.
   "notebooks.md": "/reports/opc-scenario",
