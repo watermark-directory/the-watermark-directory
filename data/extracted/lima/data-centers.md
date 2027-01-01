@@ -285,6 +285,11 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
 - **IT load: ~275 MW** (range 250–300 MW). ⚠️ `[inference]` — the N+1 midpoint reasoned from the
   disclosed backup total. **It is not a permit disclosure.** Any register, chart or sentence that
   presents 275 MW as a disclosed figure is wrong.
+- **Grid service.** [AEP’s December 2026 PJM presentation](../../documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf)
+  names proposed Lyka–Bosc connections (pp. 34–35) `[verified]`. The unnamed East Lima
+  request AEP-2025-OH016 (p. 26) calls for 500 MW initially and 900 MW ultimately.
+  Assigning it to BOSC is an `[inference]` because five needs share the proposal.
+  Contracted demand and actual use remain `[open]`.
 - **Cooling towers: 36** (P120–P155). `[verified]` final PTI.
 - **Campus layout:** three generator groups of 38 (GEN 1/2/3) and three cooling-tower groups of 12
   (TWR 1/2/3) — the emission-unit grouping corroborates a **three-data-hall** campus. `[verified]`.

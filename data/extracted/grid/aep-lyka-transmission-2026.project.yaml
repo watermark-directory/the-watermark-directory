@@ -6,17 +6,25 @@
 #   [inference] = reasoned from verified facts, labelled as such
 #   [open]      = not established by any captured source — do NOT assert
 #
-# Source bytes: data/documents/grid/aep-lyka-2026/ (see that dir's filename-map.yaml).
+# Original outreach materials: data/documents/grid/aep-lyka-2026/ (see that dir's filename-map.yaml).
 meta:
-  subject: AEP Ohio Lyka Transmission Project — 345kV substation + ~4mi transmission line, Sugar Creek Township, Allen County
+  subject: AEP Ohio Lyka Transmission Project — 345 kV substation and proposed Bosc connections, Sugar Creek Township, Allen County
   kind: grid-siting-project
   captured_for: 'issue #1476 (grid-infrastructure thread; strengthens facility + record domains)'
   extracted_at: '2026-07-11'
-  method: manual read of AEP's own captured fact sheet/map text+graphic layers, cross-checked against opsb.ohio.gov and AEP's regulatory-filings index (no case found); figures quoted from AEP's own materials, customer attribution sourced to secondary press and labelled accordingly
+  updated_at: '2027-01-01'
+  method: >-
+    Read AEP outreach materials and the PJM deck's text and rendered slides.
+    The December deck matches the Portsmouth capture by SHA-256. OPSB search dates
+    refer to the original July review.
   sources:
     primary:
       - file: data/documents/grid/aep-lyka-2026/Lyka_ProjectFactsheet_V2.pdf
       - file: data/documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
+      - file: data/documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf
+        url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-item-03---aep-supplemental-projects---presentation.pdf
+        pages: [26, 34, 35, 37, 39]
+        title: AEP Supplemental Projects, PJM TEAC, 2026-12-01
       - url: https://www.ohiohistory.org/wp-content/uploads/2026/03/SubmissionsReceivedApril2026.pdf   # Ohio History Connection (SHPO) official project-submissions log (2026ALL68059) — a state-agency record of its own review track, not press; cited by URL (not locally captured)
     secondary:
       - url: https://www.limaohio.com/top-stories/2026/04/21/aep-ohio-plans-substation-on-google-property-4-miles-of-power-lines/   # LimaOhio.com, 2026-04-21 (Yahoo mirror: https://www.yahoo.com/news/articles/aep-ohio-plans-substation-google-233400838.html)
@@ -47,15 +55,58 @@ project:
       area," and "provides service for a commercial customer's facility."
     source: Lyka_ProjectFactsheet_V2.pdf p.1 ("Why")
   named_customer:
-    tag: '[open]'
+    tag: '[verified]'
     statement: >-
-      Neither AEP's project page nor its fact sheet names a customer. AEP staff
-      (Brian Recker, Project Outreach Specialist) told local press "We're not
-      able to disclose specifically any customers" (LimaOhio.com, 2026-05-06/07).
-    source: >-
-      Lyka_ProjectFactsheet_V2.pdf p.1 (customer not named);
-      https://www.limaohio.com/top-stories/2026/05/06/aep-seeks-comment-on-new-substation/
-      (published 2026-05-07, Recker quote, secondary)
+      AEP labels the proposed customer connections Bosc. The April fact sheet
+      describes an unnamed commercial facility. The December slides identify the
+      stations by project name and leave the legal customer [open].
+    source: Lyka_ProjectFactsheet_V2.pdf p.1 and AEP Supplemental Projects pp.34–35, 39
+
+pjm_teac:
+  meeting: '2026-12-01'
+  stage: Proposed solution
+  delivery_request:
+    tag: '[verified]'
+    source: AEP Supplemental Projects p.26
+    need: AEP-2025-OH016
+    previous_need_meeting: '2025-08-05'
+    location: West of East Lima station, Lima, Ohio
+    voltage_kv: 345
+    initial_demand_mw: 500
+    ultimate_demand_mw: 900
+    requested_initial_service: '2028-12-31'
+    customer: null  # Unnamed on p.26. No date given for ultimate demand.
+  proposed_facilities:
+    tag: '[verified]'
+    source: AEP Supplemental Projects pp.34–35 (lines), 37 (station), 39 (ratings)
+    grouped_needs: [AEP-2024-IM014, AEP-2025-OH016, AEP-2025-OH017, AEP-2025-OH018, AEP-2025-OH019]
+    voltage_kv: 345
+    station: Lyka
+    station_estimate_usd_millions: 43
+    extension: >-
+      AEP proposes a double-circuit extension of about five miles from a cut-in
+      on Maddox Creek–East Lima. The April fact sheet estimated about four miles.
+      Neither estimate fixes the final route.
+    customer_lines:
+      - destination: Bosc 1A & 1B
+        circuits: 2
+        approximate_miles: 0.23
+        estimate_usd_millions: 2.9
+      - destination: Bosc 2A & 2B
+        circuits: 2
+        approximate_miles: 0.23
+        estimate_usd_millions: 2.6
+  bosc_load_attribution:
+    tag: '[inference]'
+    source: AEP Supplemental Projects pp.26, 34–35
+    statement: >-
+      The East Lima location, voltage and proposed Lyka connection support linking
+      OH016 to BOSC. AEP groups five needs and never explicitly assigns the unnamed
+      request to Bosc. Both demand levels and the requested start date share this
+      qualification. The request gives no measure of IT load or backup generation.
+  service_agreement:
+    tag: '[open]'
+    statement: The proposal establishes neither a contract nor energization or metered demand.
 
 schedule:
   tag: '[verified]'
@@ -122,29 +173,16 @@ opsb_case_status:
 google_bistrozzi_attribution:
   tag: '[inference]'
   statement: >-
-    AEP's own materials never name a customer. Secondary local press, however,
-    directly and repeatedly ties the project to the Google/Bistrozzi "Bosc"
-    campus: LimaOhio.com's 2026-04-21 headline and lede state "AEP Ohio plans
-    substation on Google property" and "The plan calls for building the Lyka
-    Substation on Google's under-construction property between North West and
-    North Cole streets in Sugar Creek Township" — the same block AEP's fact
-    sheet describes, and the same address the corpus already documents as the
-    Bistrozzi LLC "Bosc" campus (4110 N Cole St; data/extracted/permits/4132514.epa.yaml).
-    Companion coverage (hometownstations.com, Yahoo/LimaOhio 2026-05-06/07)
-    similarly places the substation "close to the Google data center under
-    construction" while noting AEP declined to confirm the customer "for
-    privacy reasons." No OPSB filing, AEP project page, or AEP fact sheet
-    corroborates this directly — it rests entirely on secondary reporting, so
-    it stays [inference], not [verified], per the standing evidentiary
-    discipline for the Google/Bistrozzi identity (docs/investigative-method/ENRICHMENT.md;
-    data/entities/profiles/relation-classes.yaml's existing `GOOGLE: possible_end_user`
-    annotation, which the same discipline keeps off-graph absent a naming instrument).
+    AEP Supplemental Projects pp.34–35 corroborate the Bosc project name.
+    The site between North West and North Cole streets matches local reporting
+    on the Google campus and the Bistrozzi permit (data/extracted/permits/4132514.epa.yaml).
+    Neither Google nor Bistrozzi LLC is named as the contracting party in the deck.
   would_upgrade_to_verified_with:
     - An OPSB application or certificate naming the customer/load
     - An AEP Ohio filing, tariff record, or public statement naming Google/Bistrozzi
   source: >-
     https://www.limaohio.com/top-stories/2026/04/21/aep-ohio-plans-substation-on-google-property-4-miles-of-power-lines/
-    (quoted directly above); https://www.hometownstations.com/news/allen_county/aep-hosts-open-house-on-proposed-lyka-transmission-project-in-allen-county/article_98493891-7226-4d03-afca-c071a93c2d9d.html
+    (site identification); https://www.hometownstations.com/news/allen_county/aep-hosts-open-house-on-proposed-lyka-transmission-project-in-allen-county/article_98493891-7226-4d03-afca-c071a93c2d9d.html
     (2026-05-06, "close to the Google data center under construction" / declined-to-confirm quote);
     Lyka_ProjectFactsheet_V2.pdf p.1 (customer not named, contrast)
 
@@ -157,8 +195,9 @@ corridor_linkage:
       questions to PUCO/the utility, out of the air permit's scope ("Power Grid
       (referred to PUCO / utility)"). This is the first primary-utility-project
       instrument in the corpus that begins to answer that referral — AEP Ohio is
-      building dedicated 345kV interconnection infrastructure in the same
-      township, on schedule to be in-service Summer 2028.
+      proposing dedicated 345 kV infrastructure. Its April fact sheet targeted
+      summer 2028 for the facilities. The December request concerns initial
+      customer service, a separate milestone (AEP Supplemental Projects p.26).
     source: data/extracted/permits/4132514.epa.yaml (Response to Comments, "Power Grid" topic); Lyka_ProjectFactsheet_V2.pdf
   serving_utility_corroboration:
     tag: '[inference]'
@@ -167,9 +206,8 @@ corridor_linkage:
       township as the Bosc campus corroborates (does not newly establish) the
       existing AEP Ohio serving-utility finding — grounded in the relator data
       appendix's AEP Ohio tariff citation and Allen County commissioners' Res
-      #974-25 (AEP-Ohio Power three-phase-service agreement) — but does not by
-      itself confirm the Bosc campus is the specific Lyka customer (see
-      google_bistrozzi_attribution above).
+      #974-25 (AEP-Ohio Power three-phase-service agreement). AEP Supplemental Projects pp.34–35 now name
+      the proposed Bosc connections directly.
     source: >-
       Lyka_ProjectFactsheet_V2.pdf; data/extracted/legal/select-committee-2026/relator-testimony/bosc-data-appendix-2026-06-01.md
       (25 MW AEP Ohio tariff threshold); data/documents/commissioners/meetings/M121825.pdf
@@ -178,14 +216,9 @@ corridor_linkage:
   no_new_facility_field:
     tag: '[open]'
     statement: >-
-      `SiteFacility`/`SiteProfile` (src/watermark/sites/_model.py) has no
-      substation/transmission/interconnection-queue knob — modeling this project
-      as a schema field was considered and deferred (per issue #1476's "consider")
-      pending a named customer/interconnection agreement; it would otherwise
-      require either fabricating a Bosc-specific MW/queue figure this project
-      does not disclose, or adding a field this repo's one other analogous case
-      (Urbana #1327, site-plan-grounded) also chose to carry as extraction prose
-      rather than a new Pydantic field.
+      The planning request cannot establish a contracted campus load or
+      replace the SiteFacility power model. A customer-specific agreement
+      or direct mapping of OH016 to BOSC remains outstanding.
 
 acceptance:  # per issue #1476
   opsb_docket_pulled: false   # [open] — no case filed yet; captured AEP's own schedule + absence-of-filing evidence instead
@@ -193,4 +226,4 @@ acceptance:  # per issue #1476
   open_house_date_reconciled: true   # see schedule.project_open_house.note
   entity_graph_wired: false   # deliberately not wired — AEP Ohio is not yet a graph node from a real deed/permit/filing/action extraction, and the customer link stays [inference]; see google_bistrozzi_attribution
   lead_registered: true   # data/site/leads.yaml id AEP-LYKA-OPSB
-  no_fabricated_customer_or_mw: true   # named_customer stays [open]; no MW/interconnection figure invented
+  no_fabricated_customer_or_mw: true   # Bosc station labels verified, OH016 attribution inferred

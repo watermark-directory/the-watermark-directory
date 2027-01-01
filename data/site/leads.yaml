@@ -681,21 +681,15 @@ leads:
   kind: signal
   status: unanswered
   tag: open
-  title: AEP Ohio's Lyka 345kV substation/line has no OPSB case yet — filing expected early 2027, final route undetermined
-  detail: AEP Ohio's own project fact sheet (captured 2026-07-11, dated 2026-04-08) schedules the Ohio
-    Power Siting Board (OPSB) regulatory filing for "Early 2027" and an anticipated OPSB decision for
-    "Spring 2027" — as of this writing no OPSB case number has been assigned or filed (confirmed by
-    direct search of opsb.ohio.gov and AEP's own regulatory-filings index). The Lyka Substation site
-    (a customer-owned parcel between N West St and N Cole St, Sugar Creek Township) is fixed, but the
-    ~4-mile 345kV line route is not — AEP's own map shows 45 numbered "study segments" still under
-    consideration, and the company selects a final route only after public input and field surveys,
-    which run through fall 2026. A separate, unrelated Ohio History Connection/SHPO review track (OHPO
-    project ID 2026ALL68059, "Lyka Station STATCOM Project," received 2026-04-08) should not be
-    conflated with the OPSB siting case itself. Secondary reporting (LimaOhio.com, 2026-04-21) states
-    the substation is sited "on Google's under-construction property" — AEP's own materials never name
-    a customer ("a commercial customer's facility"); the Google/Bistrozzi attribution stays [inference]
-    until an OPSB filing names the load.
-  source: AEP Ohio Lyka Transmission Project fact sheet (captured 2026-07-11) · data/extracted/grid/aep-lyka-transmission-2026.project.yaml
+  title: Track the Lyka siting case, final route and customer agreement
+  detail: >-
+    AEP's April fact sheet anticipated an early 2027 Ohio Power Siting Board filing.
+    The July 11, 2026 search found no case. OHPO 2026ALL68059 is a separate preservation review.
+    [verified] AEP's December 1 PJM slides 34–35 name two proposed Lyka–Bosc lines.
+    [inference] The 500 MW initial and 900 MW ultimate demand on slide 26 may belong to BOSC,
+    but five needs share the solution. Seek a record linking AEP-2025-OH016 to the legal
+    customer and confirming contracted capacity.
+  source: AEP Lyka fact sheet p.1 and PJM TEAC 2026-12-01 pp.26, 34–35 · data/extracted/grid/aep-lyka-transmission-2026.project.yaml
   note: 'time-sensitive — monitor opsb.ohio.gov for the case filing, expected Early 2027; the line route is not final until then (issue #1476)'
 - id: WWTP-PARAM-ASSIM
   kind: question

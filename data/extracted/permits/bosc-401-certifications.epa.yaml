@@ -151,10 +151,11 @@ withdrawal:
   - '[verified] An ON-SITE SUBSTATION is part of the project, and a HIGH VOLTAGE CORRIDOR runs to
     it. The applicant states this to a regulator, in writing, on a dated public record.'
   - '[verified] AEP coordination drove a route change on the campus. This is the first
-    primary-source, dated statement in this corpus that ties AEP to the campus''s own layout — the
-    Lyka transmission attribution has stood at [inference] since #1476.'
+    primary-source, dated statement in this corpus that ties AEP to the campus''s own layout.
+    Separately, AEP names proposed Lyka–Bosc lines in its 2026-12-01 PJM TEAC presentation,
+    pp. 34–35 (see the Lyka extraction).'
   what_it_does_not_establish:
-  - The revised alignment itself — no route drawing, easement or AEP filing is in the corpus.
+  - The revised alignment itself — the withdrawal does not map it.
   - The substation's capacity, ownership, or interconnection status.
   - That Ohio EPA processed the withdrawal; no acknowledgement is held.
   - Any connection to the OPSB case docket, which as of the corpus's last check had not been filed.
