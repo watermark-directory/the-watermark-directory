@@ -93,11 +93,13 @@ for (const row of document.querySelectorAll<HTMLButtonElement>(".tool-row")) {
 
 function selectTool(tool: string): void {
   selectedTool = tool;
+  clearResults();
+  if (exampleBtn) exampleBtn.hidden = !Object.keys(EXAMPLES[tool] ?? {}).length;
 
   // Update picker active state
   for (const row of document.querySelectorAll<HTMLButtonElement>(".tool-row")) {
     const active = row.dataset.tool === tool;
-    row.setAttribute("aria-selected", active ? "true" : "false");
+    row.setAttribute("aria-pressed", active ? "true" : "false");
     row.classList.toggle("tool-row--active", active);
   }
 
@@ -129,11 +131,6 @@ function rebuildFields(schema: ToolSchema): void {
     row.appendChild(buildFieldGroup(pairFields[0], ""));
     row.appendChild(buildFieldGroup(pairFields[1], ""));
     fieldsEl.appendChild(row);
-  }
-
-  // Re-bind example button for this tool
-  if (exampleBtn) {
-    exampleBtn.onclick = () => loadExample(schema);
   }
 }
 
@@ -170,7 +167,7 @@ function buildFieldGroup(f: ToolSchema["fields"][number], value: string): HTMLDi
 // ─── Example injection ────────────────────────────────────────────────────────
 
 const EXAMPLES: Record<string, Record<string, string>> = {
-  search_corpus: { query: "water discharge permit Lima" },
+  search_corpus: { query: "water discharge permit" },
   get_timeline: { since: "2020-01-01" },
   get_entities: { type: "company" },
   get_hypotheses: {},
@@ -196,7 +193,7 @@ if (exampleBtn) {
 // ─── MCP JSON-RPC client ──────────────────────────────────────────────────────
 
 // Captures the Mcp-Session-Id response header (spec: only the initialize response carries it)
-async function initSession(): Promise<void> {
+async function initSession(signal: AbortSignal): Promise<void> {
   if (sessionId) return;
   const id = rpcId++;
   const body = JSON.stringify({
@@ -213,7 +210,9 @@ async function initSession(): Promise<void> {
     method: "POST",
     headers: { "content-type": "application/json" },
     body,
+    signal,
   });
+  if (!res.ok) throw new Error(`Research tools unavailable (HTTP ${res.status}). Try again later.`);
   sessionId = res.headers.get("mcp-session-id");
   // Send the initialized notification (no response expected)
   if (sessionId) {
@@ -243,15 +242,14 @@ form?.addEventListener("submit", async (e) => {
     }
   }
 
-  setStreaming(true);
   clearResults();
+  setStreaming(true);
+  abort = new AbortController();
+  const signal = abort.signal;
 
   try {
     // Ensure we have a session
-    await initSession();
-
-    abort = new AbortController();
-    const signal = abort.signal;
+    await initSession(signal);
     const t0 = performance.now();
     const rpcParams = { name: selectedTool, arguments: params };
 
@@ -300,10 +298,12 @@ form?.addEventListener("submit", async (e) => {
       }
     }
 
+    if (!res.ok && !rpcResponse) throw new Error(`Query failed (HTTP ${res.status}). Try again later.`);
     renderResponse(rpcResponse, rawText, ms);
   } catch (err: unknown) {
     if (err instanceof Error && err.name === "AbortError") {
-      setMeta("Aborted.");
+      clearResults();
+      setMeta("Cancelled");
     } else {
       const msg = err instanceof Error ? err.message : String(err);
       renderError(msg);
@@ -323,7 +323,13 @@ abortBtn?.addEventListener("click", () => {
 function setStreaming(on: boolean): void {
   if (submitBtn) submitBtn.disabled = on;
   if (abortBtn) abortBtn.disabled = !on;
-  if (on) setMeta("Calling…");
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".tool-row, #mcp-example-btn")) {
+    button.disabled = on;
+  }
+  if (on) {
+    if (resultEmpty) resultEmpty.hidden = true;
+    setMeta("Running query…");
+  }
 }
 
 function clearResults(): void {
@@ -331,7 +337,12 @@ function clearResults(): void {
     resultRows.innerHTML = "";
     resultRows.hidden = true;
   }
-  if (resultEmpty) resultEmpty.hidden = false;
+  if (resultEmpty) {
+    resultEmpty.hidden = false;
+    const label = resultEmpty.querySelector(".rv-empty-label");
+    if (label) label.textContent = "Run a query to see results here.";
+  }
+  document.querySelector<HTMLButtonElement>('.rv-tab[data-tab="result"]')?.click();
   if (rawPre) rawPre.textContent = "";
   setMeta("");
 }
@@ -342,7 +353,7 @@ function setMeta(text: string): void {
 
 function evBadge(kind: EvidenceKind, label?: string): string {
   const isFile = kind === "filename";
-  return `<span class="ev-badge ev-${kind}">${isFile ? (label ?? "") : `[${label ?? kind}]`}</span>`;
+  return `<span class="ev-badge ev-${esc(kind)}">${isFile ? esc(label ?? "") : `[${esc(label ?? kind)}]`}</span>`;
 }
 
 function renderResponse(data: unknown, raw: string, ms: number): void {
@@ -359,7 +370,11 @@ function renderResponse(data: unknown, raw: string, ms: number): void {
     return;
   }
 
-  const content = rpc.result?.content ?? [];
+  if (!rpc.result) {
+    renderError("No tool result received.");
+    return;
+  }
+  const content = rpc.result.content ?? [];
 
   if (resultEmpty) resultEmpty.hidden = true;
   if (resultRows) resultRows.hidden = false;
@@ -415,7 +430,7 @@ function renderError(msg: string): void {
     const label = resultEmpty.querySelector(".rv-empty-label");
     if (label) label.textContent = `Error: ${msg}`;
   }
-  setMeta("Error");
+  setMeta(msg);
 }
 
 function tryPrettyJson(raw: string): string {
@@ -440,7 +455,7 @@ for (const tab of document.querySelectorAll<HTMLButtonElement>(".rv-tab")) {
     for (const t of document.querySelectorAll<HTMLButtonElement>(".rv-tab")) {
       const active = t.dataset.tab === name;
       t.classList.toggle("rv-tab--active", active);
-      t.setAttribute("aria-selected", active ? "true" : "false");
+      t.setAttribute("aria-pressed", active ? "true" : "false");
     }
 
     const resultPane = document.getElementById("mcp-result-pane");

@@ -1,4 +1,5 @@
 ---
+import ResearchHeader from "~/components/ResearchHeader.astro";
 import { features } from "@watermark/core/features";
 /**
  * MCP Playground (#918) — in-browser tool explorer at /research.
@@ -21,130 +22,50 @@ const ENDPOINT = "/api/mcp";
 ---
 
 <Base
-  title={features.mcp ? "MCP Playground" : "Research"}
+  title={features.mcp ? "Research records and tools" : "Research records"}
   section="research"
-  description={features.mcp ? "Query the Watermark Directory corpus directly — semantic search, timeline, entity graph, and hypothesis signals over the live documentary record." : "Browse public records and filings."}
+  description="Read public filings for Ohio energy projects and follow the evidence behind the investigations."
   rail={false}
 >
-  <div class="mcp-page" data-endpoint={features.mcp ? ENDPOINT : undefined}>
-    <!-- Page header -->
-    <div class="mcp-page-header">
-      {features.mcp && <div class="mcp-eyebrow">MCP PLAYGROUND · PUBLIC TIER</div>}
-      <h1 class="mcp-h1">{features.mcp ? "Query the corpus" : "Research records"}</h1>
-      <p><a href={withBase("/research/investigations/")}>Browse all investigations</a></p>
-      <p><a href={withBase("/research/adams-county")}>Browse Adams County records for Stuart and Killen</a></p>
-      {filings.length > 0 && (
-        <section>
-          <h2>Fort Recovery substation</h2>
-          <p>Ohio EPA stormwater filings for AES Ohio, permit 2GC09030*AG</p>
-          <ul>
-            {filings.map(([rel, title]) => <li>{features.docs ? <a href={docApiUrl(rel)}>{title} (PDF)</a> : title}</li>)}
-          </ul>
-        </section>
-      )}
-    </div>
-
-    {features.mcp && <>
-    <hr class="mcp-divider" />
-
-    <!-- Two-column layout: tool picker + form/response -->
-    <div class="mcp-layout">
-      <ToolPicker />
-      <div class="mcp-right">
-        <ParamForm />
-        <ResponseViewer />
+  <div class="rs-page mcp-page" data-endpoint={features.mcp ? ENDPOINT : undefined}>
+    <ResearchHeader title={features.mcp ? "Records & tools" : "Public records"} sections={[
+      ...(features.mcp ? [{id:"tools",label:"Query the record"}] : []),
+      {id:"filings",label:"Public filings"},
+    ]}>
+      Read the filings behind our investigations.{features.mcp && " Use the public research tools to search documents, trace events and look up people and organizations."}
+    </ResearchHeader>
+    <section class="rs-section" id="filings">
+      <h2>Public filings</h2>
+      <div class="rs-filings">
+        <div>
+          <div class="rs-kicker">Adams County · Ohio</div>
+          <h3>Stuart and Killen power stations</h3>
+          <p>Follow the purchase options, releases and mortgage filings for two former power stations.</p>
+          <a href={withBase("/research/adams-county")}>Browse the records →</a>
+        </div>
+        {filings.length > 0 && (
+          <div>
+            <div class="rs-kicker">Fort Recovery · Ohio</div>
+            <h3>Fort Recovery substation</h3>
+            <p>Ohio EPA stormwater filings for AES Ohio, permit 2GC09030*AG.</p>
+            {filings.map(([rel,title]) => features.docs ? <a href={docApiUrl(rel)}>{title} (PDF) ↗</a> : <p>{title}</p>)}
+          </div>
+        )}
       </div>
-    </div>
-
-    <noscript>
-      <div class="mcp-noscript">
-        <strong>JavaScript is required to call tools.</strong>
-        The form submits to <code>/api/mcp</code> via JSON-RPC and the response
-        renders in-browser — both steps need JavaScript.
+    </section>
+    {features.mcp && <section class="rs-section" id="tools">
+      <div class="rs-kicker">MCP Playground · Public access</div>
+      <h2>Query the record</h2>
+      <p>Choose a tool and enter your search terms or load an example. Run the query to see results and their sources.</p>
+      <div class="mcp-layout">
+        <ToolPicker />
+        <div class="mcp-right">
+          <ParamForm />
+          <ResponseViewer />
+        </div>
       </div>
-    </noscript>
-    </>}
+      <noscript>Enable JavaScript to run queries. The public filings above work without it.</noscript>
+    </section>}
   </div>
-
   <script>import "../scripts/research.ts";</script>
 </Base>
-
-<style>
-  /* Override Base.astro's .content prose width for the full playground layout. */
-  :global(.content) {
-    max-width: none;
-    padding: 0;
-  }
-
-  .mcp-page {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 32px 28px 64px;
-  }
-
-  .mcp-page-header {
-    margin-bottom: 28px;
-  }
-
-  .mcp-eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--fs-nano);
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 10px;
-  }
-
-  .mcp-h1 {
-    font-family: var(--font-sans);
-    font-weight: 800;
-    font-size: var(--fs-title);
-    color: var(--ink);
-    letter-spacing: -1px;
-    line-height: 1.06;
-    margin: 0;
-  }
-
-  .mcp-divider {
-    height: 1px;
-    background: var(--line-hair);
-    border: none;
-    margin: 0 0 24px;
-  }
-
-  .mcp-layout {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .mcp-right {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .mcp-noscript {
-    margin-top: 24px;
-    padding: 14px 16px;
-    border: 1px solid var(--line-2);
-    background: var(--bone-surface);
-    font-family: var(--font-sans);
-    font-size: var(--fs-sm);
-    color: var(--ink-muted);
-    line-height: 1.55;
-  }
-
-  /* Responsive: stack on narrow viewports */
-  @media (max-width: 680px) {
-    .mcp-layout {
-      flex-direction: column;
-    }
-
-    :global(.tool-picker) {
-      width: 100% !important;
-    }
-  }
-</style>

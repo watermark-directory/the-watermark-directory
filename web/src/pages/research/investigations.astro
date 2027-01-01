@@ -1,4 +1,5 @@
 ---
+import ResearchHeader from "~/components/ResearchHeader.astro";
 import Base from "~/layouts/Base.astro";
 import AtlasFeature from "~/components/AtlasFeature.astro";
 import AtlasStories from "~/components/AtlasStories.astro";
@@ -34,14 +35,16 @@ const essays = [
 ---
 <Base title="Investigations" section="research" rail={false}
   description="Follow the Maumee, inspect Ohio power station filings and explore open questions about the data center buildout.">
-  <div class="investigations">
-    <header>
-      <div class="eyebrow">Watershed Atlas · Research</div>
-      <h1>Investigations</h1>
-      <p>Follow a river across county lines, check what a land filing establishes, or examine the evidence behind an open question.</p>
-    </header>
-
-    <div class="spread">
+  <div class="rs-page investigations">
+    <ResearchHeader title="Investigations" sections={[
+      {id:"maumee",label:"Along the Maumee"},
+      {id:"adams",label:"Adams County"},
+      {id:"questions",label:"Open questions"},
+      {id:"reading",label:"Essays and methods"},
+    ]}>
+      Follow a river across county lines, check what a land filing establishes, or examine the evidence behind an open question.
+    </ResearchHeader>
+    <div class="spread" id="maumee">
       <AtlasFeature />
       <section aria-label="Maumee records">
         <div class="eyebrow">Regional records</div>
@@ -60,7 +63,7 @@ const essays = [
     </div>
     <AtlasStories river />
 
-    <section class="case">
+    <section class="case" id="adams">
       <div class="eyebrow">Document finding · Adams County</div>
       <h2>What changed hands at Stuart and Killen?</h2>
       <p>Hecate Energy recorded separate purchase options at the two former power stations. The release covers the Killen option. A later filing transferred a mortgage. That filing alone cannot establish a land sale.</p>
@@ -70,7 +73,7 @@ const essays = [
       </div>
     </section>
 
-    <section>
+    <section id="questions">
       <div class="eyebrow">Open questions</div>
       <h2>Why do data centers come to these places?</h2>
       <p>Each hypothesis offers a possible explanation. Open a question to see the evidence by community and where an assessment is still missing.</p>
@@ -83,7 +86,7 @@ const essays = [
       ))}
     </section>
 
-    <section>
+    <section id="reading">
       <div class="eyebrow">Essays and methods</div>
       <div class="reading">
         {essays.map(essay=>(
@@ -99,13 +102,11 @@ const essays = [
 </Base>
 <style>
   .investigations { max-width: 72rem; margin: auto; }
-  header, .spread, .investigations > section { padding: 1.8rem 0; border-bottom: 1px solid var(--bosc-ink); }
-  header { padding-top: .5rem; }
+  .spread, .investigations > section { padding: 1.8rem 0; border-top: 2px solid var(--bosc-forest); }
+
   .eyebrow { font: 600 .75rem var(--bosc-mono); letter-spacing: .09em; text-transform: uppercase; color: var(--bosc-forest); }
-  h1 { margin: .5rem 0; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.1; letter-spacing: -.05em; overflow-wrap: anywhere; }
   h2 { margin: 1rem 0 .6rem; font: 400 clamp(1.65rem, 3vw, 2.5rem)/1.1 Georgia, serif; letter-spacing: -.04em; }
   p { max-width: 66ch; margin: .5rem 0 1.2rem; line-height: 1.55; }
-  header p { font-size: 1.12rem; margin-bottom: 0; }
   .spread, .reading { display: grid; gap: 3rem; grid-template-columns: repeat(2, minmax(0,1fr)); }
   a { color: var(--bosc-forest); font-weight: 600; text-underline-offset: .22rem; }
   .kind, .question, .reading a { display: grid; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--bosc-rule); color: var(--bosc-ink); text-decoration: none; align-items: center; }
