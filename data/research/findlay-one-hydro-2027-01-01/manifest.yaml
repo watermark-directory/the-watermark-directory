@@ -1,0 +1,88 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay exhibit 44-1, purchase order 5045 and One Hydro
+  requests_sent: 0
+  paid_documents: 0
+site: findlay
+prior_review: data/research/findlay-exhibits-2027-01-01/manifest.yaml
+federal:
+  case: N.D. Ohio 3:26-cv-00446
+  title_index: https://dockets.justia.com/docket/ohio/ohndce/3%3A2026cv00446/325151
+  entries:
+  - 44
+  - 56
+  - 57
+  - 61
+  exhibits:
+    44-1: ARInvoice_300071
+    44-2: PO 5045 to One Hydro
+  access: Titles only. No claim of sealing for these attachments.
+  recap: https://www.courtlistener.com/docket/72315113/hancock-leasing-company-llc-v-solvenz-server-farms-iv-llc/#entry-44
+  archive:
+    url: https://archive.org/metadata/gov.uscourts.ohnd.325151
+    sha256: d63c86d042ca5d3736796d9156415a77ba032d339168083fcd0bc08c1ffb9235
+    pdf_files:
+    - gov.uscourts.ohnd.325151.1.1.pdf
+    - gov.uscourts.ohnd.325151.1.2.pdf
+    - gov.uscourts.ohnd.325151.22.0.pdf
+    - gov.uscourts.ohnd.325151.4.0.pdf
+    - gov.uscourts.ohnd.325151.5.0.pdf
+  related_complaint:
+    url: https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.1.1.pdf
+    pages:
+    - 7
+    - 8
+    paragraphs:
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+host_filing:
+  url: https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm
+  locator: Lease Income and Energy Costs
+  text_search:
+  - OE Mining LLC
+  - One Hydro
+  - OneHydro
+  - Hydro One
+names:
+  queries:
+  - One Hydro
+  - OneHydro
+  ohio_ucc:
+    url: https://ucc.ohiosos.gov/
+    filters: Organization as debtor and secured party, active filings plus lapse within a year
+    result: No results for either spelling in either role
+  county:
+    url: https://courtsvc.co.hancock.oh.us/eservices/
+    filters: Company Name, Exact Match off, all cases, statuses and party types
+    result: No records found for either spelling
+  canada_federal:
+    url: https://www.ised-isde.canada.ca/cc/lgcy/fdrlCrpSrch.html?locale=en
+    filters: Corporate name, other filters Any
+    result: Zero under both spellings. Hypertec Construction returned two names.
+    company_history: https://www.ised-isde.canada.ca/cc/lgcy/fdrlCrpDtls.html?p=0&corpId=14348711&crpNm=Hypertec%20Construction&crpNmbr=&bsNmbr=&cProv=&cStatus=&cAct=
+    corporation_number: 1434871-1
+  ohio_business:
+    url: https://businesssearch.ohiosos.gov/
+    result: Security check remained on screen. No result obtained.
+utility_case:
+  url: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=25-0074-EL-CSS
+  number: 25-0074-EL-CSS
+  scope: Docket titles and meeting minutes only. No reliance on inaccessible attachments.
+  complaint_record: https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=54c1353c-4e93-4936-888e-ba5bae3371ca
+  dismissal_record: https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=8d1a7af8-17a2-4a95-a168-316eb08292b2
+  minutes:
+    url: https://dam.assets.ohio.gov/image/upload/puco.ohio.gov/Commission%20minutes/2025/December_3_2025.pdf
+    sha256: 8cd48ab854785e5a02167248ebd69c2816fc0e5898878e16315143a06119db24
+    page: 2
+    item: 5
+selected_queries:
+- '"One Hydro" "Hypertec" OR "Solvenz" OR "MWHUB" -site:dockets.justia.com'
+- '"ARInvoice_300071" OR "PO 5045 to One Hydro" OR "ARInvoice 300071" federal court Montana Ohio exhibits 44-1 44-2'
+- '"3:26-cv-00446" "Hypertec" "third party" docket exhibit #44 payment claim "ONE MWHUB" lawsuit equipment order'
+- '"One Hydro" "One Energy Enterprises" OR "One Power Company" OR "Findlay Megawatt Hub" OR "One Energy" Ohio mining LLC site:sec.gov'
+- '"Hypertec Construction" "purchase order" Hypertec 5045 ONE MWHUB LLC "ARInvoice" case filing June 22 pdf site:law360.com OR site:docketalarm.com
+  OR site:courtlistener.com OR site:pacermonitor.com OR site:archive.org'
+decision: Retain One Hydro as a docket label only. Supplier and equipment unresolved.
