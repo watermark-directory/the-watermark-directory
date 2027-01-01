@@ -2,30 +2,43 @@
 import Base from "~/layouts/Base.astro";
 import { treatmentDirectory } from "@watermark/core/treatmentWorks";
 import { withBase } from "@watermark/core/base";
+import { pairPlantYears } from "~/lib/plantComparison";
 
-const years = treatmentDirectory();
-const total = years[0].rows.length;
-const places = new Set(years[0].rows.map((r) => r.place)).size;
+const [latest, prior] = treatmentDirectory();
+const years = [prior, latest];
+const pairs = pairPlantYears(prior.rows, latest.rows);
+const total = pairs.length;
+const places = new Set(latest.rows.map((r) => r.place)).size;
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const description = `Compare EPA discharge monitoring and compliance records for ${total} wastewater treatment plants across ${places} communities.`;
+const signed = (value: number | null) => (value === null ? "—" : value > 0 ? `+${value}` : String(value));
+const metrics = [
+  { label: "Plants with annual data", key: "reporting" },
+  { label: "Plants with flagged results", key: "flagged" },
+  { label: "Flagged results", key: "results" },
+  { label: "Monthly flow averages", key: "months" },
+] as const;
 ---
 <Base title="WWTP directory" description={description} section="lens" rail={false}>
-  <article data-directory>
+  <article data-directory data-view="yoy">
     <header>
       <span class="eyebrow">EPA ECHO · Wastewater treatment</span>
       <h1>WWTP directory</h1>
       <p>{description} Open a plant for its permits, monthly readings and flagged results.</p>
     </header>
     <form id="plant-filters" hidden role="search" aria-label="Compare treatment plants">
-      <label>Reporting year
-        <select name="year" data-default={years[0].year}>
-          {years.map(({year}) => <option value={year}>{year}</option>)}
-        </select>
-      </label>
+      <fieldset>
+        <legend>Reporting period</legend>
+        <div class="switch">
+          {[{value:"yoy",label:"Year over year"}, ...years.map(({year}) => ({value:String(year),label:String(year)}))].map(({value,label}) =>
+            <label><input type="radio" name="year" value={value} checked={value===String(latest.year)}/>{label}</label>
+          )}
+        </div>
+      </fieldset>
       <label>Find a plant
         <input type="search" name="q" placeholder="Community, plant or permit" />
       </label>
-      <label>Show
+      <label>Show<span class="paired"> · {latest.year}</span>
         <select name="filter">
           <option value="">All records</option>
           <option value="flagged">Flagged results</option>
@@ -35,7 +48,7 @@ const description = `Compare EPA discharge monitoring and compliance records for
           <option value="missing">No annual report</option>
         </select>
       </label>
-      <label>Sort by
+      <label>Sort by<span class="paired"> · {latest.year}</span>
         <select name="sort">
           <option value="">Community A–Z</option>
           <option value="flags">Most flagged results</option>
@@ -45,61 +58,85 @@ const description = `Compare EPA discharge monitoring and compliance records for
       </label>
     </form>
     <div class="actions" hidden>
-        <button type="button" data-compare>Compare selected</button>
-        <button type="reset" form="plant-filters">Reset</button>
-        <span role="status"></span>
+      <button type="button" data-compare>Compare selected</button>
+      <button type="reset" form="plant-filters">Reset</button>
+      <span role="status"></span>
     </div>
     <p data-empty hidden>No plants match. Try a different search or reset the filters.</p>
-    {years.map(({year,rows,reporting,flagged,results,months:observed}) => (
-      <section data-year={year} aria-label={`${year} comparison`}>
-        <h2>{year} <small>Across the full directory</small></h2>
-        <dl>
-          <div><dt>Plants with annual data</dt><dd>{reporting} <small>of {total}</small></dd></div>
-          <div><dt>Plants with flagged results</dt><dd>{flagged} <small>of {reporting}</small></dd></div>
-          <div><dt>Flagged results</dt><dd>{results}</dd></div>
-          <div><dt>Monthly flow averages</dt><dd>{observed} <small>of {reporting * 12}</small></dd></div>
-        </dl>
-        <p class="key">Flow coverage runs from January to December. <i></i> Reported <i class="gap"></i> Missing. Mean flow uses reported months at the listed outfall, in million gallons per day (MGD).</p>
-        <details>
-          <summary>How to interpret these comparisons</summary>
-          <p>EPA flags individual discharge results. Several results may describe one event. Permit limits, monitoring frequency and reporting periods vary, so counts alone cannot rank compliance. The EPA compliance flag is a separate status from the ECHO pull. It can reflect a different period.</p>
-          <p>Only January–December queries count here. A dash means no comparable value. Missing averages may reflect publication delays. A missing month alone does not establish a late report. A plant’s page also includes any overlapping records.</p>
-        </details>
-        <table>
-          <caption class="sr-only">{year} EPA ECHO monitoring by plant</caption>
-          <thead><tr><th scope="col">Plant &amp; permit</th><th scope="col">Flagged results</th><th scope="col">EPA compliance flag</th><th scope="col">Flow coverage</th><th scope="col">Mean flow</th></tr></thead>
-          <tbody>
-            {rows.map(r => (
-              <tr data-place={r.place + " " + r.name} data-flags={r.flags} data-flow={r.flow} data-months={r.months} data-status={r.status ? "yes" : "no"}
-                data-search={[r.place,r.name,r.operator,r.numbers,r.id].join(" ")}>
-                <th scope="row">
-                  <div class="identity">
-                    <input type="checkbox" hidden value={r.id} aria-label={`Select ${r.name}`} />
-                    <div><small>{r.place}</small>
-                      <a href={withBase(r.href)}>{r.name} →</a>
-                      <small>{r.id} · {r.numbers}</small>
-                    </div>
+    <section aria-label="Annual monitoring comparison">
+      <h2><span class="paired">{prior.year} vs {latest.year}</span>{years.map(({year}) => <span class="single" data-period={year}>{year}</span>)} <small>Across the full directory</small></h2>
+      <dl>
+        {metrics.map(({key,label}) => <div>
+          <dt>{label}</dt>
+          <dd class="values">{years.map(y => <span data-period={y.year}>
+            <small class="paired">{y.year}</small>{y[key]}
+            {key !== "results" && <small> of {key === "months" ? y.reporting * 12 : key === "flagged" ? y.reporting : total}</small>}
+          </span>)}</dd>
+        </div>)}
+      </dl>
+      <p class="paired note"><b>Changes show {latest.year} minus {prior.year}.</b> Mean flows can cover different months. Flagged results span all outfalls and do not establish a change in compliance.</p>
+      <p class="key">Flow coverage runs from January to December. <i></i> Reported <i class="gap"></i> Missing. Mean flow uses reported months at the listed outfall, in million gallons per day (MGD).</p>
+      <details>
+        <summary>How to interpret these comparisons</summary>
+        <p>EPA flags individual discharge results. Several results may describe one event. Permit limits, monitoring frequency and reporting periods vary, so counts alone cannot rank compliance. The EPA compliance flag is a separate status from the ECHO pull. It can reflect a different period.</p>
+        <p>Only January–December queries count here. A dash means no comparable value. Missing averages may reflect publication delays. A missing month alone does not establish a late report. A plant’s page also includes any overlapping records.</p>
+        <p class="paired">Each row matches the same NPDES permit in both years. Flow changes require the same outfall. Filters and numeric sorting use {latest.year}.</p>
+      </details>
+      <table>
+        <caption class="sr-only">EPA ECHO monitoring by plant and reporting year</caption>
+        <thead><tr><th scope="col">Plant &amp; permit</th><th scope="col">Flagged results</th><th scope="col">EPA compliance flag</th><th scope="col">Flow coverage</th><th scope="col">Mean flow (MGD)</th></tr></thead>
+        <tbody>
+          {pairs.map(({earlier,latest:r,flags,flow}) => {
+            const readings = [{year:prior.year, data:earlier},{year:latest.year, data:r}];
+            return (
+            <tr data-place={r.place + " " + r.name} data-search={[r.place,r.name,r.operator,r.numbers,r.id].join(" ")}>
+              <th scope="row">
+                <div class="identity">
+                  <input type="checkbox" hidden value={r.id} aria-label={`Select ${r.name}`} />
+                  <div><small>{r.place}</small>
+                    <a href={withBase(r.href)}>{r.name}&nbsp;→</a>
+                    <small>{r.id} · {r.numbers}</small>
                   </div>
-                </th>
-                <td data-label="Flagged results"><strong class:list={{alert:!!r.flags}}>{r.flags ?? "—"}</strong></td>
-                <td data-label="EPA compliance flag"><span class:list={{warning:!!r.status}}>{r.flags === null ? "No annual data" : r.status ?? "None shown"}</span></td>
-                <td data-label="Flow coverage">
-                  {r.gaps ? <div>{r.months} / 12
-                    <div class="strip" role="img" aria-label={r.gaps.length ? `Missing averages for ${r.gaps.join(", ")}` : "All months reported"}>
-                      {months.map((month,i) => {
-                        const gap = r.gaps?.includes(`${year}-${String(i+1).padStart(2,"0")}`);
-                        return <i class:list={{gap}} title={`${month} · ${gap ? "Missing" : "Reported"}`}></i>
-                      })}
-                    </div>
-                  </div> : "—"}
-                </td>
-                <td data-label="Mean flow"><div>{r.flow == null ? "—" : `${r.flow} MGD`}{r.outfall && <small>Outfall {r.outfall}</small>}</div></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-    ))}
+                </div>
+              </th>
+              <td data-label="Flagged results">
+                <div class="values">{readings.map(({year,data}) => (
+                  <div data-period={year} data-flags={data.flags} data-flow={data.flow} data-months={data.months} data-status={data.status ? "yes" : "no"}>
+                    <small class="paired">{year}</small><strong class:list={{alert:!!data.flags}}>{data.flags ?? "—"}</strong>
+                  </div>
+                ))}</div>
+                <small class="paired change">Change {signed(flags)}</small>
+              </td>
+              <td data-label="EPA compliance flag">
+                <div class="values">{readings.map(({year,data}) => (
+                  <div data-period={year}><small class="paired">{year}</small><span class:list={{warning:!!data.status}}>{data.flags === null ? "No annual data" : data.status ?? "None shown"}</span></div>
+                ))}</div>
+              </td>
+              <td data-label="Flow coverage">
+                <div class="values">{readings.map(({year,data}) => (
+                  <div data-period={year}><small class="paired">{year}</small>
+                    {data.gaps ? <>{data.months} / 12
+                      <div class="strip" role="img" aria-label={data.gaps.length ? `Missing averages for ${data.gaps.join(", ")}` : "All months reported"}>
+                        {months.map((month,i) => {
+                          const gap = data.gaps?.includes(`${year}-${String(i+1).padStart(2,"0")}`);
+                          return <i class:list={{gap}} title={`${month} ${year} · ${gap ? "Missing" : "Reported"}`}></i>
+                        })}
+                      </div>
+                    </> : "—"}
+                  </div>
+                ))}</div>
+              </td>
+              <td data-label="Mean flow (MGD)">
+                <div class="values">{readings.map(({year,data}) => (
+                  <div data-period={year}><small class="paired">{year}</small>{data.flow ?? "—"}{data.outfall && <small>Outfall {data.outfall}</small>}</div>
+                ))}</div>
+                <small class="paired change">Change {signed(flow)}</small>
+              </td>
+            </tr>
+          )})}
+        </tbody>
+      </table>
+    </section>
   </article>
 </Base>
 <script>
@@ -147,7 +184,7 @@ const description = `Compare EPA discharge monitoring and compliance records for
   i { display:inline-block; width:.48rem; height:.85rem; background:var(--data-1); }
   .gap { background:transparent; border:1px solid #838b86; }
   .sr-only { position:absolute; clip-path:inset(50%); height:1px; overflow:hidden; }
-  @media(max-width:900px) {
+  @media(max-width:1050px) {
     form,dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
     table,tbody,tr,th,td { display:block; }
     thead { position:absolute; clip-path:inset(50%); height:1px; overflow:hidden; }
@@ -162,5 +199,43 @@ const description = `Compare EPA discharge monitoring and compliance records for
     form { grid-template-columns:1fr; padding:.7rem; gap:.55rem; }
     .actions { gap:.4rem; padding:.6rem; }
     [role=status] { margin-left:0; }
+  }
+  fieldset { padding:0; margin:0; border:none; min-width:0; }
+  legend { padding:0; font-size:.87rem; font-weight:600; }
+  .switch { display:flex; margin-top:.3rem; }
+  .switch label { display:grid; place-items:center; flex:auto; position:relative; border:1px solid #898f86; background:white; padding:0 .6rem; height:2.65rem; cursor:pointer; }
+  .switch label+label { border-left:0; }
+  .switch input { position:absolute; opacity:0; width:100%; height:100%; cursor:pointer; }
+  .switch label:has(:checked) { background:var(--bosc-forest); color:white; }
+  .switch label:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:2px; z-index:1; }
+  [data-view=yoy] .single, [data-view]:not([data-view=yoy]) .paired { display:none; }
+  [data-view=yoy] .values { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.7rem; }
+  .note { margin:1rem 0; padding:.5rem .85rem; border-left:3px solid var(--data-1); background:var(--bone-raised); font-size:.95rem; max-width:none; }
+  dd .paired { display:block; margin-bottom:.25rem; }
+  .change { color:inherit; margin-top:.55rem; }
+  [data-view=yoy] table { table-layout:fixed; }
+  [data-view=yoy] th,[data-view=yoy] td { vertical-align:top; overflow-wrap:anywhere; }
+  [data-view=yoy] th:nth-child(1) { width:26%; }
+  .identity a { text-wrap:pretty; }
+  [data-view=yoy] th:nth-child(2) { width:14%; }
+  [data-view=yoy] th:nth-child(3) { width:23%; }
+  [data-view=yoy] th:nth-child(4) { width:19%; }
+  [data-view=yoy] td:last-child { white-space:normal; }
+  [data-view=yoy] .strip { gap:1px; max-width:7rem; }
+  .strip i { flex:1; max-width:.48rem; }
+  @media(max-width:1050px) {
+    [data-view=yoy] th:nth-child(1) { width:auto; }
+    [data-view=yoy] td { display:block; text-align:left; max-width:none; }
+    [data-view=yoy] td::before { display:block; }
+    [data-view=yoy] .change { margin-top:.25rem; }
+    [data-view=yoy] tr { break-inside:avoid; }
+  }
+  @media(min-width:581px) and (max-width:1050px) {
+    [data-view=yoy] td { display:grid; grid-template-columns:1fr 2fr; gap:.25rem; }
+    [data-view=yoy] .change { grid-column:2; }
+  }
+  @media(max-width:580px) {
+    [data-view=yoy] dd { font-size:1.5rem; }
+    [data-view=yoy] dd small { display:block; }
   }
 </style>
