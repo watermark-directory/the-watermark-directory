@@ -1,4 +1,4 @@
-reconciled_at: '2027-01-01T17:43:06.339050+00:00'
+reconciled_at: '2027-01-01T18:27:56.518958+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1589,8 +1589,8 @@ entries:
     site_scope: site:defiance
   defiance-wwtp-record:
     exists: true
-    sha256: acfc1d40f49eb4082a3f3f0b81d647513b680e6d59929addd1d0de754d2b5dc0
-    size_bytes: 42031
+    sha256: d4e8208687c68c8a7388a22e20c835fc540d11a627a85529f053d43c0657a9dd
+    size_bytes: 42167
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -1829,6 +1829,50 @@ entries:
     stale: false
     standing: current
     site_scope: site:akron
+  dmr-oh0023841-lima-2025:
+    exists: true
+    sha256: 1d00dcac9259a140523389f84d5e624d3071ac3be3e450c6047383dc3aed59fb
+    size_bytes: 3406
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
+  dmr-oh0023841-lima-2026:
+    exists: true
+    sha256: 2dd92fb418310738067282a07773bbef19891cf6d2f3ae075f0345534f74d1c7
+    size_bytes: 3132
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
+  dmr-oh0023850-lima-2025:
+    exists: true
+    sha256: 4f4464bb78350cf483cbda36c8b593ab62c6b01228d9ca9e03a7785d5716724e
+    size_bytes: 6045
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
+  dmr-oh0023850-lima-2026:
+    exists: true
+    sha256: 1f59246a5e42e8b813beda196206c296ea83a4f7571cdf9b84019ff20a16f90d
+    size_bytes: 4260
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
   dmr-oh0023931-athens:
     exists: true
     sha256: e5aebfd0bbce23c33a768145df4a7c8e10e72ec2fe0a5eebc60fb4a8be69ad4d
@@ -1851,6 +1895,28 @@ entries:
     stale: false
     standing: current
     site_scope: site:athens
+  dmr-oh0024139-bowling-green-2025:
+    exists: true
+    sha256: 0227a63310b22aa0f484ea085915cbe730f1cff3ddb60ded8181340b18d7ab70
+    size_bytes: 4555
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:bowling-green
+  dmr-oh0024139-bowling-green-2026:
+    exists: true
+    sha256: 3002ffbe7949b54dee042b045b2a0b34c17e51319467550804bcd0e7e4890905
+    size_bytes: 4798
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:bowling-green
   dmr-oh0024350-canton:
     exists: true
     sha256: de26b95a6a952b5a1941dff5fda96c47edc026257d5b12b43d584461d4207d15
@@ -1972,6 +2038,72 @@ entries:
     stale: false
     standing: current
     site_scope: site:coshocton
+  dmr-oh0024881-wpafb-2025:
+    exists: true
+    sha256: f7f0a0eab71d0e7450692a3be0b5ab882f2f89636b883fdeb92551b847ab1979
+    size_bytes: 3458
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wpafb
+  dmr-oh0024881-wpafb-2026:
+    exists: true
+    sha256: e58207f433a9b7a6ec38b47d26c6d570009f0dbf111cb96b63f5f8039820543e
+    size_bytes: 3188
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wpafb
+  dmr-oh0024899-defiance-2025:
+    exists: true
+    sha256: 889b5be776b06fb2942269eec060d1258cc21b4a41a78196631442929eac6af8
+    size_bytes: 7119
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:defiance
+  dmr-oh0024899-defiance-2026:
+    exists: true
+    sha256: 8d4b6143777a9606dfc799c7ac4b06c76d5bf965b6ea2f00ab0bf61dafb0addc
+    size_bytes: 3994
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:defiance
+  dmr-oh0025135-findlay-2025:
+    exists: true
+    sha256: b8bcc2d0daa57915aa41f92c67c311fb09517a1383cd7c9effa23dfa5247784d
+    size_bytes: 3487
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:findlay
+  dmr-oh0025135-findlay-2026:
+    exists: true
+    sha256: 4c1a0a730f0f3013257a764b2649dcc0f80191cd0ed2ca63151ec1ad3bc0b22e
+    size_bytes: 3353
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:findlay
   dmr-oh0025160-fort-recovery:
     exists: true
     sha256: 0a458bcab452c72aabb21f3bfabb30c5828690b6747c16f0a5770f32756eeb9a
@@ -2082,6 +2214,28 @@ entries:
     stale: false
     standing: current
     site_scope: site:lancaster
+  dmr-oh0026069-lima-2025:
+    exists: true
+    sha256: 04e212e7ef6cc8a9da191531a4236c278d19c2697b7e56cf2bdf68af842f33c1
+    size_bytes: 6425
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
+  dmr-oh0026069-lima-2026:
+    exists: true
+    sha256: 456f45f1fe71f620e30d6ae14e73566ec542d6cff3ec31b9078e3d68b2492742
+    size_bytes: 6181
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
   dmr-oh0026328-mansfield:
     exists: true
     sha256: 0d92f6f0129a2e38475667ea094e86e74b0eb4fe6eefe78198b3d91d225c0eef
@@ -2192,6 +2346,116 @@ entries:
     stale: false
     standing: current
     site_scope: site:piketon
+  dmr-oh0027049-troy-piqua-2025:
+    exists: true
+    sha256: 2fc4be1fbd5e15d2dfd6f59a674fed62f47bc2bc1a780b415a0ddfe54c795096
+    size_bytes: 4132
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:troy-piqua
+  dmr-oh0027049-troy-piqua-2026:
+    exists: true
+    sha256: ab1f5c196cfe9ea06ef706ba082aa6f5b0f52910a515de2b49b72cc1f3a85795
+    size_bytes: 3507
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:troy-piqua
+  dmr-oh0027197-portsmouth-2025:
+    exists: true
+    sha256: ac8b6ff7582112ce96e750fd61e629c1baf106fad8d3599589daad21457b5532
+    size_bytes: 3391
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:portsmouth
+  dmr-oh0027197-portsmouth-2026:
+    exists: true
+    sha256: 3132b1430343bd7bb5b467aa4cd72d8a94e5b046b489b95d7de2a117c73fd855
+    size_bytes: 3256
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:portsmouth
+  dmr-oh0027332-sandusky-2025:
+    exists: true
+    sha256: 0308ad22786d7d19ca7d755b9ac24dc035b04070517e3dee96d3af92160d2169
+    size_bytes: 3435
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:sandusky
+  dmr-oh0027332-sandusky-2026:
+    exists: true
+    sha256: b029346b2f5e948dcb904942273fd51ffe3790024ba295c6eb2e62dc7a2b2dc8
+    size_bytes: 3661
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:sandusky
+  dmr-oh0027421-sidney-2025:
+    exists: true
+    sha256: f1feee130ff513b80e5d2faf472f7c8e842041eee901ed2c5def7d3ea27dec3d
+    size_bytes: 3402
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:sidney
+  dmr-oh0027421-sidney-2026:
+    exists: true
+    sha256: c580bb3c278d1ae071945ac6057edd4b552984a07b17e032826dbffc5f3e3dca
+    size_bytes: 7291
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:sidney
+  dmr-oh0027481-springfield-2025:
+    exists: true
+    sha256: 70688361f0eec70954f39f6972605bbe69d07d4385765f11ae9b9944605e3cc5
+    size_bytes: 4163
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:springfield
+  dmr-oh0027481-springfield-2026:
+    exists: true
+    sha256: 9a297455426790bd7ac97ffbc3e28ded35e16d1a00478097d64648facaf22ce6
+    size_bytes: 3146
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:springfield
   dmr-oh0027740-toledo:
     exists: true
     sha256: c15287e90f222ad477438b766358eb40e3c6d2cf23c9f092a51e71d0970949e8
@@ -2214,6 +2478,50 @@ entries:
     stale: false
     standing: current
     site_scope: site:toledo
+  dmr-oh0027880-urbana-2025:
+    exists: true
+    sha256: aea0e814c5fa7b30f4f0c34b72a34fcfbe8df88e93d31d6a6ba452c2d274e0a1
+    size_bytes: 3765
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:urbana
+  dmr-oh0027880-urbana-2026:
+    exists: true
+    sha256: 23f0591bebc4d857c6e127cceb562e2f04293d93aa068b660f37adfd131d6e8b
+    size_bytes: 3118
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:urbana
+  dmr-oh0027910-van-wert-2025:
+    exists: true
+    sha256: 00380e454673338ffccee520913f5c2216ede90adb9bb7e63912dfd398b44d70
+    size_bytes: 5656
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:van-wert
+  dmr-oh0027910-van-wert-2026:
+    exists: true
+    sha256: d82f6f5530f3229861f843993b71d129b98279800acf38072e9ed1fca31e4e8e
+    size_bytes: 3496
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:van-wert
   dmr-oh0027952-wapakoneta-2026:
     exists: true
     sha256: 960bfbec09ab153a4090741c84416e8b0e99ea5eb6bd410c5b873a2b55bf04e4
@@ -2225,6 +2533,50 @@ entries:
     stale: false
     standing: current
     site_scope: site:wapakoneta
+  dmr-oh0028088-west-union-2025:
+    exists: true
+    sha256: 6719f1bf2b753bc0d481dcfbbe541f7e07afb5352c132e3dd8c23bf3012a7d24
+    size_bytes: 9830
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:west-union
+  dmr-oh0028088-west-union-2026:
+    exists: true
+    sha256: 8a66a4f79c416b1cc18c80c0a1b170bcf6bb70a08e0c0a4be89ebddb08cd8d28
+    size_bytes: 11657
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:west-union
+  dmr-oh0028134-wilmington-2025:
+    exists: true
+    sha256: fcfb2f4e7ef78bd46c7e1192eec915ce0469aaa0d501d755189de5141353feb6
+    size_bytes: 3404
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wilmington
+  dmr-oh0028134-wilmington-2026:
+    exists: true
+    sha256: 3fd98d96f61e5698a2eac90b41d6fe40b1d1e77bab7a99b37ad4665acf81ce85
+    size_bytes: 3883
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wilmington
   dmr-oh0028193-xenia:
     exists: true
     sha256: 5556c9d5eadee1c51e46d9a1954ce88546a17ca18a506c59e8a947cc57d36d02
@@ -2346,6 +2698,28 @@ entries:
     stale: false
     standing: current
     site_scope: site:jeffersonville
+  dmr-oh0037338-lima-2025:
+    exists: true
+    sha256: 2d22af1e0a1f5da5599ebc8e93c44204c0801da033db2a2a31864655117da4ad
+    size_bytes: 3449
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
+  dmr-oh0037338-lima-2026:
+    exists: true
+    sha256: 7d9963bdf90b067bde8aa3967e6098dfbbdf167d5f984a227114091bba3fd6da
+    size_bytes: 3181
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lima
   dmr-oh0038601-shalersville:
     exists: true
     sha256: 1b84ecb280bc78cde1c842dba2edb72653d02d5704423730835560a6374f0dde
@@ -2368,6 +2742,28 @@ entries:
     stale: false
     standing: current
     site_scope: site:shalersville
+  dmr-oh0049646-wpafb-2025:
+    exists: true
+    sha256: d449bf8f65689272f353b9f7980394d5e4c55bfc392ba26546bbfa6d96e92e43
+    size_bytes: 8450
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wpafb
+  dmr-oh0049646-wpafb-2026:
+    exists: true
+    sha256: 02edaf261aa441ac52fae2dcd4951702aba13b0cba105042f9218e47a519ded6
+    size_bytes: 17774
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wpafb
   dmr-oh0052914-oregon:
     exists: true
     sha256: 2d87cdf837497ec6e2accf2507569a279590bd444f461502e915b1f469d758ee
@@ -4387,8 +4783,8 @@ entries:
     site_scope: site:findlay
   findlay-discharge-record:
     exists: true
-    sha256: f3bef56801dfbc1b009172e40da1c7990930a7765e7d4ef8d125508b293da0ae
-    size_bytes: 58103
+    sha256: 20c8e4160f1d05bca05a4005edf19e141a28e02ec1ef4cffc09a7204fc0375eb
+    size_bytes: 58260
     lfs_materialized: true
     file_count: 5
     missing: []
@@ -6577,8 +6973,8 @@ entries:
     site_scope: state:OH
   oepa:
     exists: true
-    sha256: fd93e5862d35ea3a32737941927f6f32579f94f95eab4ee9d3b43dc4c60d0289
-    size_bytes: 31065
+    sha256: 2d451983e992808bc76627cf30b645a158607e62993acaaaf57367fdda4efe99
+    size_bytes: 31620
     lfs_materialized: true
     file_count: 12
     missing: []
@@ -6852,8 +7248,8 @@ entries:
     site_scope: site:toledo
   oepa-troy-piqua:
     exists: true
-    sha256: b4cc7bb7d8070550ec3abb5dab3df57e9fe3bdd933234595bdfbf5c99438bced
-    size_bytes: 4002
+    sha256: b993dff0723398ff3e9bb7660e160c6ca7fda0fd20336da39f1b72f769be268e
+    size_bytes: 4138
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -6918,8 +7314,8 @@ entries:
     site_scope: site:west-union
   oepa-wilmington:
     exists: true
-    sha256: 94d9cec93595ffce1fa73589be63eedaaafc0af1451fa9dd0f729f9fc11bb326
-    size_bytes: 17533
+    sha256: 70dfb9d6f58101c1ca47a0ad5ad4fd46726e00d5c18f989d100db03d65738599
+    size_bytes: 17680
     lfs_materialized: true
     file_count: 8
     missing: []
@@ -9933,8 +10329,8 @@ entries:
     site_scope: site:van-wert
   van-wert-water-watch:
     exists: true
-    sha256: 8a8586e360da3a607d2547b7a67ffce606ee24775cb7a3344e89d68dec2d4860
-    size_bytes: 152242
+    sha256: c14af553a6fed8378a366d8758afb85466893a0c2796b4dd425768b809738fe9
+    size_bytes: 152399
     lfs_materialized: true
     file_count: 3
     missing: []

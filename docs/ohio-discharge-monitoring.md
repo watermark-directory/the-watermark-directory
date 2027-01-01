@@ -8,9 +8,56 @@ The [EPA ECHO discharge monitoring service](https://echo.epa.gov/tools/web-servi
 
 The last column counts effluent entries flagged by ECHO across all outfalls. Several rows can refer to the same event. A zero means the pull found no flagged rows. Permit status reflects the retrieval date in each catalog entry.
 
+## Additional treatment plants in existing communities
+
+[verified] The January 1, 2027 EPA ECHO pull adds 18 plants at 14 watershed points.
+All 18 have monthly flow averages for every month of 2025. In 2026, 12 have averages
+through October and six through November. Together with the original 32 plants below,
+the 50 plants have 517 reported monthly averages in 2026. See the
+[permit and location matches](treatment-works.md#plants-mapped-by-facility-location).
+
+| Watershed point | Year | ECHO name | Monitoring record | Outfall | Months | Mean MGD | Flagged results |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| Bowling Green · Middleton Twp | 2025 | BOWLING GREEN | [OH0024139](../data/extracted/bowling-green/oh0024139-2025.dmr.yaml) | 001 | 12 | 5.606 | 3 |
+| Bowling Green · Middleton Twp | 2026 | BOWLING GREEN | [OH0024139](../data/extracted/bowling-green/oh0024139-2026.dmr.yaml) | 001 | 11 | 5.269 | 4 |
+| Dayton · WPAFB | 2025 | DAYTON WWTP | [OH0024881](../data/extracted/wpafb/oh0024881-2025.dmr.yaml) | 001 | 12 | 52.035 | 0 |
+| Dayton · WPAFB | 2025 | TRI-CITIES NORTH REGIONAL WASTEWATER AUTHORITY | [OH0049646](../data/extracted/wpafb/oh0049646-2025.dmr.yaml) | 001 | 12 | 10.763 | 13 |
+| Dayton · WPAFB | 2026 | DAYTON WWTP | [OH0024881](../data/extracted/wpafb/oh0024881-2026.dmr.yaml) | 001 | 10 | 53.223 | 0 |
+| Dayton · WPAFB | 2026 | TRI-CITIES NORTH REGIONAL WASTEWATER AUTHORITY | [OH0049646](../data/extracted/wpafb/oh0049646-2026.dmr.yaml) | 001 | 10 | 11.56 | 38 |
+| Defiance | 2025 | DEFIANCE WWTP | [OH0024899](../data/extracted/defiance/oh0024899-2025.dmr.yaml) | 001 | 12 | 3.084 | 10 |
+| Defiance | 2026 | DEFIANCE WWTP | [OH0024899](../data/extracted/defiance/oh0024899-2026.dmr.yaml) | 001 | 11 | 3.03 | 2 |
+| Findlay | 2025 | CITY OF FINDLAY WATER POLLUTION CONTROL CENTER | [OH0025135](../data/extracted/findlay/oh0025135-2025.dmr.yaml) | 001 | 12 | 9.844 | 0 |
+| Findlay | 2026 | CITY OF FINDLAY WATER POLLUTION CONTROL CENTER | [OH0025135](../data/extracted/findlay/oh0025135-2026.dmr.yaml) | 001 | 11 | 10.018 | 0 |
+| Lima | 2025 | AMERICAN II WASTEWATER TREATMENT PLANT | [OH0037338](../data/extracted/lima/oh0037338-2025.dmr.yaml) | 001 | 12 | 0.776 | 0 |
+| Lima | 2025 | AMERICAN-BATH WWTP | [OH0023841](../data/extracted/lima/oh0023841-2025.dmr.yaml) | 001 | 12 | 0.953 | 0 |
+| Lima | 2025 | LIMA WWTP | [OH0026069](../data/extracted/lima/oh0026069-2025.dmr.yaml) | 001 | 12 | 12.491 | 8 |
+| Lima | 2025 | SHAWNEE II WWTP | [OH0023850](../data/extracted/lima/oh0023850-2025.dmr.yaml) | 001 | 12 | 1.86 | 7 |
+| Lima | 2026 | AMERICAN II WASTEWATER TREATMENT PLANT | [OH0037338](../data/extracted/lima/oh0037338-2026.dmr.yaml) | 001 | 10 | 0.886 | 0 |
+| Lima | 2026 | AMERICAN-BATH WWTP | [OH0023841](../data/extracted/lima/oh0023841-2026.dmr.yaml) | 001 | 10 | 1.052 | 0 |
+| Lima | 2026 | LIMA WWTP | [OH0026069](../data/extracted/lima/oh0026069-2026.dmr.yaml) | 001 | 10 | 13.86 | 8 |
+| Lima | 2026 | SHAWNEE II WWTP | [OH0023850](../data/extracted/lima/oh0023850-2026.dmr.yaml) | 001 | 10 | 2.173 | 3 |
+| Portsmouth · Green Twp | 2025 | PORTSMOUTH LAWSON RUN WWTP | [OH0027197](../data/extracted/portsmouth/oh0027197-2025.dmr.yaml) | 001 | 12 | 4.896 | 0 |
+| Portsmouth · Green Twp | 2026 | PORTSMOUTH LAWSON RUN WWTP | [OH0027197](../data/extracted/portsmouth/oh0027197-2026.dmr.yaml) | 001 | 11 | 4.429 | 0 |
+| Sandusky · Perkins Twp | 2025 | CITY OF SANDUSKY WPC | [OH0027332](../data/extracted/sandusky/oh0027332-2025.dmr.yaml) | 001 | 12 | 12.886 | 0 |
+| Sandusky · Perkins Twp | 2026 | CITY OF SANDUSKY WPC | [OH0027332](../data/extracted/sandusky/oh0027332-2026.dmr.yaml) | 001 | 11 | 13.06 | 1 |
+| Sidney | 2025 | SIDNEY WWTP | [OH0027421](../data/extracted/sidney/oh0027421-2025.dmr.yaml) | 001 | 12 | 4.622 | 0 |
+| Sidney | 2026 | SIDNEY WWTP | [OH0027421](../data/extracted/sidney/oh0027421-2026.dmr.yaml) | 001 | 10 | 5.005 | 11 |
+| Springfield | 2025 | CITY OF SPRINGFIELD WWTP | [OH0027481](../data/extracted/springfield/oh0027481-2025.dmr.yaml) | 001 | 12 | 16.438 | 2 |
+| Springfield | 2026 | CITY OF SPRINGFIELD WWTP | [OH0027481](../data/extracted/springfield/oh0027481-2026.dmr.yaml) | 001 | 10 | 17.354 | 0 |
+| Troy · Piqua | 2025 | PIQUA WWTP | [OH0027049](../data/extracted/troy-piqua/oh0027049-2025.dmr.yaml) | 001 | 12 | 3.748 | 2 |
+| Troy · Piqua | 2026 | PIQUA WWTP | [OH0027049](../data/extracted/troy-piqua/oh0027049-2026.dmr.yaml) | 001 | 10 | 4.014 | 1 |
+| Urbana | 2025 | URBANA WPCF | [OH0027880](../data/extracted/urbana/oh0027880-2025.dmr.yaml) | 001 | 12 | 1.591 | 1 |
+| Urbana | 2026 | URBANA WPCF | [OH0027880](../data/extracted/urbana/oh0027880-2026.dmr.yaml) | 001 | 10 | 1.802 | 0 |
+| Van Wert | 2025 | VAN WERT WWTP | [OH0027910](../data/extracted/van-wert/oh0027910-2025.dmr.yaml) | 001 | 12 | 2.43 | 6 |
+| Van Wert | 2026 | VAN WERT WWTP | [OH0027910](../data/extracted/van-wert/oh0027910-2026.dmr.yaml) | 001 | 10 | 2.792 | 1 |
+| West Union · Adams Co | 2025 | WEST UNION WWTP | [OH0028088](../data/extracted/west-union/oh0028088-2025.dmr.yaml) | 001 | 12 | 0.556 | 17 |
+| West Union · Adams Co | 2026 | WEST UNION WWTP | [OH0028088](../data/extracted/west-union/oh0028088-2026.dmr.yaml) | 001 | 11 | 0.546 | 22 |
+| Wilmington | 2025 | WILMINGTON WWTP | [OH0028134](../data/extracted/wilmington/oh0028134-2025.dmr.yaml) | 001 | 12 | 3.061 | 0 |
+| Wilmington | 2026 | WILMINGTON WWTP | [OH0028134](../data/extracted/wilmington/oh0028134-2026.dmr.yaml) | 001 | 10 | 3.275 | 2 |
+
 ## 2026 treatment plant monitoring
 
-[verified] The January 1, 2027 EPA ECHO pull covers all 32 registered wastewater treatment plants. The query spans January through December 2026. At the selected outfalls, 21 plants have monthly averages through October and 11 through November. None has a December average in this snapshot. These 331 observations support means for the reported months only. A missing value does not establish a missed filing.
+[verified] The January 1, 2027 EPA ECHO pull covers the original 32 wastewater treatment plants. The query spans January through December 2026. At the selected outfalls, 21 plants have monthly averages through October and 11 through November. None has a December average in this snapshot. These 331 observations support means for the reported months only. A missing value does not establish a missed filing.
 
 ECHO flagged 128 effluent rows across the 32 permits. Wapakoneta’s [earlier monitoring record](../data/extracted/wapakoneta/wwtp-oh0027952.dmr.yaml) overlaps this window. The table uses only the 2026 pull for that plant.
 

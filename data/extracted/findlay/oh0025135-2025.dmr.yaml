@@ -1,0 +1,128 @@
+meta:
+  subject: CITY OF FINDLAY WATER POLLUTION CONTROL CENTER (NPDES OH0025135) — reported effluent record
+    (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0025135 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0025135
+  name: CITY OF FINDLAY WATER POLLUTION CONTROL CENTER
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 12
+  actual_flow_mean_mgd: 9.844
+  actual_flow_mean_cfs: 15.23
+  actual_flow_min_mgd: 6.054
+  actual_flow_max_mgd: 18.746
+  flow_pct_of_design: null
+  overflow_outfalls: 10
+  active_overflow_outfalls: 6
+  reported_exceedances: 0
+seasonality:
+  n_months: 12
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 10.2725
+  cool_mean_mgd: 9.4158
+  warm_ratio: 1.091
+  peak_month: 5
+  peak_month_name: May
+  peak_mean_mgd: 18.746
+  cv: 0.351
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-01-31'
+  value_mgd: 8.6419
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: 24.066
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: 10.417
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: 18.981
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: 10.057
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: 16.494
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: 14.201
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: 31.688
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 18.746
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 37.46
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 11.487
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 31.718
+  stat_base: DAILY MX
+- period_end: '2025-07-31'
+  value_mgd: 9.2627
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: 14.622
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 7.6362
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 16.252
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: 7.2172
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: 12.258
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 7.286
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 12.081
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: 6.054
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: 8.537
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 7.124
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 11.701
+  stat_base: DAILY MX
+exceedances: []

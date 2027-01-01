@@ -405,7 +405,7 @@ def test_the_facility_feed_carries_the_mill_and_no_campus_column(
 ) -> None:
     bundle = site_bundle(DEFIANCE)
     rows = _feed(bundle, "facility")
-    assert [r["kind"] for r in rows] == ["paper_mill"]
+    assert [r["kind"] for r in rows] == ["paper_mill", "treatment_works"]
     row = rows[0]
     assert row["is_primary"] is True
     assert row["status"] == "construction"

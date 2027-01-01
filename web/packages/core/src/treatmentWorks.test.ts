@@ -16,7 +16,11 @@ describe("treatment plant compliance and reporting", () => {
       if (!manifestOrNull(slug) || !hasFeed("facility", slug)) continue;
       for (const facility of loadFeed<FacilityItem[]>("facility", slug)) {
         if (facility.kind !== "treatment_works") continue;
-        for (const { id, reports } of treatmentRecords(slug, facility)) {
+        for (const { id, reports, authorizations } of treatmentRecords(slug, facility)) {
+          expect(
+            authorizations.some((a) => a.record.fields.application_no === id && (a.effective || a.expires)),
+            id,
+          ).toBe(true);
           const [latest, previous] = reports;
           expect(latest.window, id).toBe("2026-01-01 to 2026-12-31");
           expect(previous.end < latest.end, id).toBe(true);
@@ -28,7 +32,7 @@ describe("treatment plant compliance and reporting", () => {
         }
       }
     }
-    expect(count).toBeGreaterThanOrEqual(32);
+    expect(count).toBeGreaterThanOrEqual(50);
   });
   it("excludes the other Akron discharger and keeps a reported zero", () => {
     const { reports, authorizations } = plant("akron");

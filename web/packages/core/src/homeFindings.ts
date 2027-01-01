@@ -58,7 +58,6 @@ import {
   studyChapterModel,
   studyHref,
 } from "./study";
-import { treatmentRecords } from "./treatmentWorks";
 import type { FigureStatData } from "./viz";
 
 /** One headline figure, or the statement that it is missing. */
@@ -80,7 +79,7 @@ export interface HomeSource {
 }
 
 export interface FacilityFindings {
-  treatment: ReturnType<typeof treatmentRecords>;
+  isTreatmentWorks: boolean;
   key: string;
   name: string;
   /** "Data center", "Federal installation", "Paper mill". */
@@ -331,7 +330,7 @@ export function facilityFindings(slug: string): FacilityFindings[] {
     const kind = facilityKind(f);
     const kindWords = facilityKindLabel(kind).replace(/^an? /, "");
     return {
-      treatment: treatmentRecords(slug, f),
+      isTreatmentWorks: kind === "treatment_works",
       key: f.key,
       name: f.name,
       kind: kindWords.charAt(0).toUpperCase() + kindWords.slice(1),

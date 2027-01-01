@@ -74,12 +74,16 @@ def _treatment_works(
     federal: str,
     record: str,
     *,
-    tax_ids: tuple[str, ...],
+    tax_ids: tuple[str, ...] = (),
+    point: ProjectPoint | None = None,
     parcels: str | None = None,
 ) -> SiteFacility:
     """The permit documents the works and its legal permittee, independent of other projects."""
+    if bool(tax_ids) == bool(point):
+        raise ValueError("Provide either tax lots or an EPA facility point")
+    source = "permit record" if point else "authorization sheet"
     citation = (
-        f"[verified] Ohio EPA {state} ({federal}), authorization sheet, "
+        f"[verified] Ohio EPA {state} ({federal}), {source}, "
         f"data/extracted/{record}. Permittee of record. Current operations, service area "
         "and individual customers remain open."
     )
@@ -95,7 +99,10 @@ def _treatment_works(
             identifiers=tax_ids,
             citation=f"[reference] Municipal tax lots matched to Ohio EPA {state} ({federal}). "
             "Parcel sources and address limitations in docs/treatment-works.md.",
-        ),
+        )
+        if tax_ids
+        else None,
+        project_points=(point,) if point else (),
         operator_citation=citation,
         cooling_model=CoolingModelType.OFF,
         cooling_model_source="assumption",
@@ -420,6 +427,58 @@ _LIMA = SiteProfile(
             # the AERMOD deck uses the assumption-tagged screening geometry, never a fabricated fact.
             air_permit_relpath="permits/4132514.epa.yaml",
         ),
+        _treatment_works(
+            "City of Lima WWTP",
+            "City of Lima",
+            "2PE00000*OD",
+            "OH0026069",
+            "oepa/2PE00000.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.72298,
+                longitude=-84.12747,
+                citation="[reference] EPA ECHO facility location for OH0026069, "
+                "data/reference/echo/maumee-wwtp.potw.yaml.",
+            ),
+        ),
+        _treatment_works(
+            "American Bath wastewater treatment works",
+            "Allen County Board of Commissioners",
+            "2PH00007*MD",
+            "OH0023841",
+            "oepa/oepa-2PH00007-american-bath-permit.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.78226,
+                longitude=-84.12803,
+                citation="[reference] EPA ECHO facility location for OH0023841, "
+                "data/reference/echo/maumee-wwtp.potw.yaml.",
+            ),
+        ),
+        _treatment_works(
+            "Shawnee II WWTP",
+            "Allen County Board of Commissioners",
+            "2PK00002*LD",
+            "OH0023850",
+            "oepa/oepa-2PK00002-shawnee-ii-permit.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.72264,
+                longitude=-84.17776,
+                citation="[reference] EPA ECHO facility location for OH0023850, "
+                "data/reference/echo/maumee-wwtp.potw.yaml.",
+            ),
+        ),
+        _treatment_works(
+            "American II Wastewater Treatment Plant",
+            "Allen County Board of Commissioners",
+            "2PH00006*LD",
+            "OH0037338",
+            "oepa/oepa-2PH00006-american-ii-permit.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.78016,
+                longitude=-84.17824,
+                citation="[reference] EPA ECHO facility location for OH0037338, "
+                "data/reference/echo/maumee-wwtp.potw.yaml.",
+            ),
+        ),
     ),
     serving_utility_source="document",
     serving_utility_territory_check="PUCO map named as the formal confirmation in the cited relator appendix, with AEP Ohio's tariff threshold and Allen County minutes",
@@ -722,6 +781,19 @@ _FINDLAY = SiteProfile(
                 "[inference] Dry heat rejection and zero cooling makeup at 150 MW assume "
                 "the same mining practice at full buildout. Findlay equipment, metered use "
                 "and any AI conversion remain open. See data/extracted/findlay/data-centers.md."
+            ),
+        ),
+        _treatment_works(
+            "City of Findlay Water Pollution Control Center",
+            "City of Findlay",
+            "2PD00008*VD",
+            "OH0025135",
+            "oepa/findlay/2PD00008.npdes.yaml",
+            point=ProjectPoint(
+                latitude=41.04568,
+                longitude=-83.66417,
+                citation="[reference] EPA ECHO facility location for OH0025135, "
+                "data/reference/echo/maumee-wwtp.potw.yaml.",
             ),
         ),
     ),
@@ -1353,6 +1425,19 @@ _VAN_WERT = SiteProfile(
                 "discharges to Town Creek (#1406)."
             ),
         ),
+        _treatment_works(
+            "Van Wert WWTP",
+            "City of Van Wert",
+            "2PD00006*WD",
+            "OH0027910",
+            "oepa/van-wert/2PD00006.f8aaad0a.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.88822,
+                longitude=-84.58449,
+                citation="[reference] EPA ECHO facility location for OH0027910, "
+                "data/reference/echo/maumee-wwtp.potw.yaml.",
+            ),
+        ),
     ),
     serving_utility_territory_check="PUCO certified territory (cited)",
     serving_utility_citation=(  # [reference] not corpus
@@ -1672,6 +1757,19 @@ _DEFIANCE = SiteProfile(
                     "same id EPA ECHO carries for the facility "
                     "(data/reference/echo/maumee-wwtp.all-npdes.yaml) [verified]"
                 ),
+            ),
+        ),
+        _treatment_works(
+            "Defiance Water Pollution Control WWTP",
+            "City of Defiance",
+            "2PD00013*VD",
+            "OH0024899",
+            "oepa/defiance/2PD00013.npdes.yaml",
+            point=ProjectPoint(
+                latitude=41.28801,
+                longitude=-84.31848,
+                citation="[reference] EPA ECHO facility location for OH0024899, "
+                "data/reference/echo/maumee-wwtp.potw.yaml.",
             ),
         ),
     ),
@@ -2289,6 +2387,19 @@ _URBANA = SiteProfile(
                 "data/extracted/urbana/cooling-water-account.md."
             ),
         ),
+        _treatment_works(
+            "City of Urbana Water Reclamation Facility",
+            "City of Urbana",
+            "1PD00011*PD",
+            "OH0027880",
+            "oepa/urbana/1PD00011.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.10405,
+                longitude=-83.78147,
+                citation="[reference] EPA ECHO facility location for OH0027880, "
+                "data/reference/echo/great-miami-wwtp.potw.yaml.",
+            ),
+        ),
     ),
     serving_utility_citation="EIA-861 2024 Service_Territory: Dayton Power & Light Co (AES Ohio, #4922) is the IOU serving Champaign County, OH — the Urbana LSE (no municipal electric). [verified]",
     lmp_usd_mwh=46.42,  # connector-sourced DAY-zone 2025 day-ahead annual mean [verified]
@@ -2528,6 +2639,19 @@ _SPRINGFIELD = SiteProfile(
                 "into a C2 records request (#1688/#1415). Not a document extraction; refine to [verified] "
                 "on an ingested mechanical/plumbing permit. The receiving-water / source-water screen is "
                 "the water sub-issue (#1415)."
+            ),
+        ),
+        _treatment_works(
+            "Springfield Wastewater Treatment Plant",
+            "City of Springfield",
+            "1PE00007*VD",
+            "OH0027481",
+            "oepa/springfield/1PE00007.npdes.yaml",
+            point=ProjectPoint(
+                latitude=39.9161,
+                longitude=-83.84472,
+                citation="[reference] EPA ECHO facility location for OH0027481, "
+                "data/reference/echo/great-miami-wwtp.potw.yaml.",
             ),
         ),
     ),
@@ -2863,6 +2987,32 @@ _WPAFB = SiteProfile(
                     "county GREENE / state_county_fips_code 39057, EPA registry id 110001987958 "
                     "[verified]"
                 ),
+            ),
+        ),
+        _treatment_works(
+            "City of Dayton Water Reclamation Facility",
+            "City of Dayton",
+            "1PF00000*RD",
+            "OH0024881",
+            "oepa/wpafb/1PF00000.npdes.yaml",
+            point=ProjectPoint(
+                latitude=39.72541,
+                longitude=-84.23007,
+                citation="[reference] EPA ECHO facility location for OH0024881, "
+                "data/reference/echo/great-miami-wwtp.potw.yaml.",
+            ),
+        ),
+        _treatment_works(
+            "Tri-Cities North Regional Wastewater Authority wastewater treatment works",
+            "Tri-Cities North Regional Wastewater Authority",
+            "1PD00020*OD",
+            "OH0049646",
+            "oepa/wpafb/1PD00020.npdes.yaml",
+            point=ProjectPoint(
+                latitude=39.825,
+                longitude=-84.150472,
+                citation="[reference] EPA ECHO facility location for OH0049646, "
+                "data/reference/echo/great-miami-wwtp.potw.yaml.",
             ),
         ),
     ),
@@ -3281,6 +3431,19 @@ _TROY_PIQUA = SiteProfile(
                 "measures use. See data/extracted/troy-piqua/data-centers.md."
             ),
         ),
+        _treatment_works(
+            "City of Piqua wastewater treatment works",
+            "City of Piqua",
+            "1PD00008*WD",
+            "OH0027049",
+            "oepa/troy-piqua/1PD00008.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.13699,
+                longitude=-84.238441,
+                citation="[reference] EPA ECHO facility location for OH0027049, "
+                "data/reference/echo/great-miami-wwtp.potw.yaml.",
+            ),
+        ),
     ),
     serving_utility_citation=(  # confirmed for #830 (primary EIA-861 2024 file + the franchise ordinance)
         "EIA-861 2024: Miami County, OH is served by two utilities, both confirmed against the "
@@ -3696,6 +3859,19 @@ _SIDNEY = SiteProfile(
                 "Use the executed agreement for projected cooling withdrawals and sewer returns. "
                 "Neither the seasonal share nor the ratio of contracted volumes measures tower "
                 "cycles or actual consumption. See data/extracted/sidney/data-centers.md."
+            ),
+        ),
+        _treatment_works(
+            "City of Sidney WWTP",
+            "City of Sidney",
+            "1PD00009*SD",
+            "OH0027421",
+            "oepa/sidney/1PD00009.npdes.yaml",
+            point=ProjectPoint(
+                latitude=40.2709,
+                longitude=-84.15031,
+                citation="[reference] EPA ECHO facility location for OH0027421, "
+                "data/reference/echo/great-miami-wwtp.potw.yaml.",
             ),
         ),
     ),
@@ -4179,6 +4355,19 @@ _WILMINGTON = SiteProfile(
                 "again. [open] The original contract, investment, IT demand and cooling remain "
                 "undocumented. Neither the reported $6 billion nor the nearby substation "
                 "allocation establishes a load. See data/extracted/wilmington/data-centers.md."
+            ),
+        ),
+        _treatment_works(
+            "City of Wilmington WWTP",
+            "City of Wilmington",
+            "1PD00013*QD",
+            "OH0028134",
+            "oepa/wilmington/1PD00013.npdes.yaml",
+            point=ProjectPoint(
+                latitude=39.4391,
+                longitude=-83.85132,
+                citation="[reference] EPA ECHO facility location for OH0028134, "
+                "data/reference/echo/little-miami-wwtp.potw.yaml.",
             ),
         ),
     ),
@@ -4872,6 +5061,19 @@ _SANDUSKY = SiteProfile(
                 "Notification (LoN pp. 1-2, read #1385). See data/extracted/sandusky/data-centers.md."
             ),
         ),
+        _treatment_works(
+            "City of Sandusky Water Pollution Control wastewater treatment works",
+            "City of Sandusky",
+            "2PF00001*SD",
+            "OH0027332",
+            "oepa/sandusky/2PF00001.npdes.yaml",
+            point=ProjectPoint(
+                latitude=41.45134,
+                longitude=-82.725,
+                citation="[reference] EPA ECHO facility location for OH0027332, "
+                "data/reference/echo/sandusky-wwtp.potw.yaml.",
+            ),
+        ),
     ),
     serving_utility_citation=(
         "FirstEnergy / PJM ATSI zone — Ohio Edison Co (#13998) serves the Aligned parcel: ATSI and "
@@ -5180,6 +5382,19 @@ _WEST_UNION = SiteProfile(
             cooling_model=CoolingModelType.OFF,
             cooling_model_source="assumption",
             cooling_model_citation="Historical station water use falls outside the campus cooling model.",
+        ),
+        _treatment_works(
+            "West Union Wastewater Treatment Plant",
+            "Village of West Union",
+            "0PC00019*KD",
+            "OH0028088",
+            "oepa/west-union/0PC00019.npdes.yaml",
+            point=ProjectPoint(
+                latitude=38.7883,
+                longitude=-83.54301,
+                citation="[reference] EPA ECHO facility location for OH0028088, "
+                "data/reference/echo/ohio-brush-creek-wwtp.potw.yaml.",
+            ),
         ),
     ),
     serving_utility_citation=(  # [reference] not corpus
@@ -5592,6 +5807,19 @@ _BOWLING_GREEN = SiteProfile(
                 "Replace with a documented cooling design when an NPDES/water instrument lands."
             ),
         ),
+        _treatment_works(
+            "Bowling Green Water Pollution Control",
+            "City of Bowling Green",
+            "2PD00009*TD",
+            "OH0024139",
+            "oepa/bowling-green/2PD00009.npdes.yaml",
+            point=ProjectPoint(
+                latitude=41.385022,
+                longitude=-83.611078,
+                citation="[reference] EPA ECHO facility location for OH0024139, "
+                "data/reference/echo/portage-wwtp.potw.yaml.",
+            ),
+        ),
     ),
     serving_utility_citation=(  # [reference] not corpus
         "BOWLING GREEN IS A TWO-GRID SITE AND THIS KNOB CARRIES ONLY ONE OF THEM — the SITE's "
@@ -5887,6 +6115,19 @@ _PORTSMOUTH = SiteProfile(
                 "for grid service, not IT load, and do not size this facility "
                 "(grid/portsmouth/razzler-customer-delivery.interconnection.yaml). See "
                 "data/extracted/portsmouth/data-centers.md."
+            ),
+        ),
+        _treatment_works(
+            "Lawson Run WWTP",
+            "City of Portsmouth",
+            "0PD00013*PD",
+            "OH0027197",
+            "oepa/portsmouth/0PD00013.npdes.yaml",
+            point=ProjectPoint(
+                latitude=38.73117,
+                longitude=-82.975702,
+                citation="[reference] EPA ECHO facility location for OH0027197, "
+                "data/reference/echo/little-scioto-tygarts-wwtp.potw.yaml.",
             ),
         ),
     ),
@@ -7169,6 +7410,8 @@ _CHILLICOTHE = SiteProfile(
 _COLOGIX_LOAD = ceiling_screen(50 + 21, pue_ceiling=1.5)
 _JOHNSTOWN = SiteProfile(
     slug="johnstown",
+    # The city's issued permit is filed with the New Albany regional records.
+    corpus_relpaths=("oepa/new-albany/4PC00001.npdes.yaml",),
     county_name="Licking County, OH",
     basin="muskingum",
     nwis_sites=["TODO"],

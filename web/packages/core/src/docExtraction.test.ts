@@ -382,7 +382,7 @@ describe("the join, against the committed Lima bundle", () => {
     expect(counts.oepa).toEqual([98, 294]);
   });
 
-  it("counts distinct documents, not records — 3 records name no source file", () => {
+  it("counts distinct documents, not records — connector records can have no source file", () => {
     // 56 -> 57 at contract 1.53.0 (#1438). The new `local-legislation` genre claims a `resolution:`
     // payload block, and Lima's corpus already held one that nothing had ever claimed: Allen County
     // Resolution #494-25, the Commissioners' own authorization of the CRA school-district notice to
@@ -426,15 +426,17 @@ describe("the join, against the committed Lima bundle", () => {
     // already held, so the record count moves and the numerator does not.
     // 191 -> 190: Tilted Gate LLC's SOS registration, now read as Portsmouth's record.
     // 190 -> 192: the two Maumee TMDL reads, both `permits-epa`, one record per source document.
-    expect(records.length).toBe(192);
+    // Eight additional annual EPA reports for the four local treatment plants.
+    expect(records.length).toBe(200);
     // 5 -> 3, and this is the deliberate change the note below predicted. `_source_ref` now
     // resolves three further committed provenance shapes — `provenance.source_path` /
     // `provenance.sources`, the connector read's `meta.sources` (a dict of NAMED lists, so every
     // list is scanned and not just `primary`), and a top-level `sources:` list of instrument
     // blocks. Before #1993, 28 of the 32 records it publishes would have carried no join at all.
-    // What remains is genuinely unjoinable: the two OPC artifacts and one FEMA obligation, none of
-    // which names a single source document.
-    expect(records.filter((r) => !r.source_doc_rel).length).toBe(3);
+    // The two OPC artifacts and nine EPA monitoring records have no single source document.
+    const unmatched = records.filter((r) => !r.source_doc_rel);
+    expect(unmatched).toHaveLength(11);
+    expect(unmatched.filter((r) => r.rel.endsWith(".dmr.yaml"))).toHaveLength(9);
     // The joinable side of the same 73 -> 74 -> 90: every one of these names its source document,
     // so the index gains an entry each rather than joining the three that name none.
     // 153 -> 154 (#2088): `4230060.epa.yaml` names its source document and so gains an index

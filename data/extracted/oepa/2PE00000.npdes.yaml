@@ -31,6 +31,9 @@ permit:
   - No separate public-notice number stated on the issued permit; the fact sheet
     (pp. 77-118) is titled "Fact Sheet for NPDES Permit Renewal, Lima WWTP, 2023".
   facility_name: City of Lima WWTP
+  # Ohio EPA dates from source_text_excerpt (p. 1) for this source_path.
+  effective_date: '2023-07-01'
+  expiration_date: '2028-06-30'
   permit_no: 2PE00000*OD
   permit_action: renewal
   applicant: City of Lima

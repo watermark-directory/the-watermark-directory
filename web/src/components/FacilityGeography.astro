@@ -1,4 +1,5 @@
 ---
+import { treatmentHref } from "@watermark/core/treatmentWorks";
 import { facilityAnchor } from "~/lib/localFacilities";
 import ReaderText from "~/components/ReaderText.astro";
 import { LAND, type facilityGeography } from "~/lib/facilityGeography";
@@ -78,16 +79,17 @@ const source = (s: string) => s.replace(/^\[(reference|verified)\] /, "");
           {geo?.points.map((p,i)=>(
             <div>
               <b class="point">{i+1} · {p.latitude}, {p.longitude}</b>
-              <p><ReaderText text={source(p.citation)} slug={slug} /></p>
+              <p><ReaderText text={source(p.citation)} slug={slug} plain={!siteForSlug(slug)?.selectable} /></p>
             </div>
           ))}
           <p class="note">
             {!geo ? "Town only. The record supplies no verified project point or boundary for this facility." :
+              row.kind === "treatment_works" && geo.points.length ? "EPA ECHO gives an approximate facility location. The point does not identify an outfall or property boundary." :
               geo.points.length > 1 ? "The filings give different locations. Each point is shown as published." :
               geo.points.length ? "The point locates the project as described in the filing." : "No project point is verified."}
             {geo?.boundary && " The outline covers land. It does not establish the developed footprint."}
           </p>
-          <a href={withBase(siteForSlug(slug)?.locked ? href : `${href}#${facilityAnchor(row.key)}`)}>View {row.name} in {place} →</a>
+          <a href={withBase(siteForSlug(slug)?.locked ? href : row.kind === "treatment_works" ? treatmentHref(slug, row.key) : `${href}#${facilityAnchor(row.key)}`)}>View {row.name} in {place} →</a>
         </div>
       </article>
     ))}

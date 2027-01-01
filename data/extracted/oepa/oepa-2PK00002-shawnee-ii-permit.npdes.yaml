@@ -30,6 +30,9 @@ permit:
     Township, Ohio' — same physical address
   - Downstream stream network beyond Ottawa River not specified in document
   facility_name: Shawnee II WWTP
+  # Ohio EPA dates from the modification dates in permit.note for this source_path.
+  effective_date: '2023-07-01'
+  expiration_date: '2025-10-31'
   permit_no: 2PK00002*LD
   permit_action: modification
   applicant: Allen County Board of Commissioners

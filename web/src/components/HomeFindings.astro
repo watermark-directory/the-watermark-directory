@@ -9,7 +9,7 @@
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
 import { studyFacilities, studyHref } from "@watermark/core/study";
-import TreatmentRecord from "./TreatmentRecord.astro";
+import { treatmentHref } from "@watermark/core/treatmentWorks";
 import HomeFigures from "~/components/HomeFigures.astro";
 import ReaderText from "~/components/ReaderText.astro";
 import { facilityFindings, placeFindings } from "@watermark/core/homeFindings";
@@ -45,7 +45,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
           <header class="hf-head">
             <h3 class="hf-name">{f.name}</h3>
             <span class="hf-kind">{f.kind}</span>
-            {!f.treatment.length && <span class="hf-stage" style={`color:${stage.color};background:${stage.bg}`}>
+            {!f.isTreatmentWorks && <span class="hf-stage" style={`color:${stage.color};background:${stage.bg}`}>
               {stage.label}
             </span>}
             {reached && <span class="hf-reached">got as far as: {reached.label.toLowerCase()}</span>}
@@ -53,7 +53,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
           {f.about && <p class="hf-about"><ReaderText text={f.about} /></p>}
           <dl class="hf-facts">
             <div>
-              <dt>{f.treatment.length ? "Permittee" : "Operator"}</dt>
+              <dt>{f.isTreatmentWorks ? "Permittee" : "Operator"}</dt>
               <dd>{f.operator ?? <>not on the record <EvidenceTag kind="open" /></>}</dd>
             </div>
             {f.endUse !== undefined && (
@@ -64,10 +64,10 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
             )}
           </dl>
           {f.note && <p class="hf-note">{f.note}</p>}
-          {f.treatment.map(permit => <TreatmentRecord slug={slug} permit={permit} />)}
           <HomeFigures figures={f.figures} />
           <div class="hf-nav">
-            {map && <a href={withBase(map)} aria-label={`View ${f.name} on the map`}>View on map →</a>}
+            {f.isTreatmentWorks && <a href={withBase(treatmentHref(slug, f.key))} aria-label={`Compliance and reporting for ${f.name}`}>Compliance and reporting →</a>}
+          {map && <a href={withBase(map)} aria-label={`View ${f.name} on the map`}>View on map →</a>}
             {study && <a href={withBase(study)} aria-label={`Read the impact study for ${f.name}`}>Read the impact study →</a>}
           </div>
           {f.sources.length > 0 && (

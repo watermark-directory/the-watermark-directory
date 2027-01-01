@@ -26,6 +26,9 @@ permit:
   - Stream network downstream of Pike Run not explicitly stated; Maumee Watershed
     referenced obliquely.
   facility_name: American Bath wastewater treatment works
+  # Ohio EPA dates from source_text_excerpt (p. 1) for this source_path.
+  effective_date: '2024-05-01'
+  expiration_date: '2029-04-30'
   permit_no: 2PH00007*MD
   permit_action: modification
   applicant: Allen County Board of Commissioners

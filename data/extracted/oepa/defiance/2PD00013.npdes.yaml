@@ -29,6 +29,9 @@ permit:
   - Permit action inferred as 'renewal' based on context (existing permit number with
     version designation); not explicitly stated as renewal in the text.
   facility_name: Defiance Water Pollution Control WWTP
+  # Ohio EPA dates from source_text_excerpt (p. 1) for this source_path.
+  effective_date: '2024-03-01'
+  expiration_date: '2029-02-28'
   permit_no: 2PD00013*VD
   permit_action: renewal
   applicant: City of Defiance

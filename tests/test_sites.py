@@ -1565,14 +1565,14 @@ def test_facility_feed_and_summary_project_the_model() -> None:
     from watermark.sites import DcEndUse, FacilityLifecycle
 
     feed = build_facility_feed(Settings(site="wilmington"))
-    assert feed is not None and len(feed) == 2
+    assert feed is not None and len(feed) == 3
     primary = feed[0]
     assert primary.is_primary and primary.key == "cosler-farm-campus"
     assert primary.end_use == DcEndUse.HYPERSCALE and primary.status == FacilityLifecycle.CONFIRMED
     assert not feed[1].is_primary and feed[1].it_load_mw is None  # Ardent/TAC — load [open]
 
     summary = build_facility_summary(Settings(site="wilmington"))
-    assert summary is not None and summary.count == 2
+    assert summary is not None and summary.count == 3
     assert (
         summary.status == FacilityLifecycle.CONFIRMED
         and summary.primary_name == "Cosler Farm campus"
@@ -1699,7 +1699,7 @@ def test_secondary_facility_does_not_inherit_the_primary_geometry() -> None:
     from watermark.site.facility import build_facility_feed
 
     feed = build_facility_feed(Settings(site="wilmington"))
-    assert feed is not None and len(feed) == 2
+    assert feed is not None and len(feed) == 3
     ardent = feed[1]
     assert not ardent.is_primary and ardent.name == "Ardent/TAC corridor"
     assert ardent.parcels_relpath is None and ardent.footprint_relpath is None

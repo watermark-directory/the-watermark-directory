@@ -1,5 +1,21 @@
-import { hasFeed, loadFeed } from "./bundle";
+import { hasFeed, loadFeed, manifestOrNull } from "./bundle";
 import type { FacilityItem, RecordItem } from "./feeds";
+import { siteBase } from "./routes";
+import { SITES } from "./sites";
+
+export function treatmentHref(slug: string, key: string) {
+  return `${siteBase(slug)}/wwtp/${key}/`;
+}
+
+// Public plant pages are available on both full and preview community sites.
+export function treatmentPages() {
+  return SITES.flatMap(({ slug, place, locked }) => {
+    if (locked || !manifestOrNull(slug) || !hasFeed("facility", slug)) return [];
+    return loadFeed<FacilityItem[]>("facility", slug)
+      .filter((plant) => plant.kind === "treatment_works")
+      .map((plant) => ({ slug, place, plant }));
+  });
+}
 
 // The exporter validates these fields against DmrExtraction before adding them to records.
 interface MonitoringFields {

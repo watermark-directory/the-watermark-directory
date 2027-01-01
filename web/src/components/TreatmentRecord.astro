@@ -1,7 +1,7 @@
 ---
 import { citeRecord } from "@watermark/core/cite";
 import type { RecordItem } from "@watermark/core/feeds";
-import { withSite } from "@watermark/core/site";
+import { siteHref } from "@watermark/core/base";
 import { siteForSlug } from "@watermark/core/sites";
 import type { permitRecord } from "@watermark/core/treatmentWorks";
 
@@ -14,12 +14,12 @@ function source(record: RecordItem) {
   const url = record.fields.source_url;
   if (typeof url === "string" && url.startsWith("https://")) return url;
   const local = siteForSlug(slug)?.selectable && citeRecord(record.rel, slug);
-  return local ? withSite(local.href) : null;
+  return local ? siteHref(slug, local.href) : null;
 }
 ---
 <section class="plant" id={`discharge-${permit.id}`} aria-label={`Compliance and reporting for ${permit.id}`}>
   <header>
-    <h4>Compliance and reporting</h4>
+    <h2>Compliance and reporting</h2>
     <span>NPDES {permit.id}</span>
   </header>
   {permit.authorizations.map(p => (
@@ -86,7 +86,7 @@ function source(record: RecordItem) {
 <style>
   .plant { grid-column:1/-1; min-width:0; margin:.8rem 0; padding:clamp(.85rem,2vw,1.4rem); background:var(--bone-raised); border-top:3px solid #116580; font-size:.94rem; line-height:1.5; overflow-wrap:anywhere; scroll-margin-top:5rem; }
   header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.4rem; }
-  h4 { font:400 1.55rem/1.15 Georgia,serif; letter-spacing:-.025em; margin:0; }
+  h2 { font:400 1.55rem/1.15 Georgia,serif; letter-spacing:-.025em; margin:0; }
   header span,.period-report > summary,ol span { color:#116580; font:600 .82rem/1.5 var(--bosc-mono); }
   .permit { margin-top:1rem; }
   .report { padding:0 0 .6rem; }

@@ -5,8 +5,7 @@ import { FACILITY_STATUS_META } from "@watermark/core/sites";
 import { withBase } from "@watermark/core/site";
 import { SYMBOLS } from "~/lib/mapFacilities";
 import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
-import TreatmentRecord from "./TreatmentRecord.astro";
-import { treatmentRecords } from "@watermark/core/treatmentWorks";
+import { treatmentHref } from "@watermark/core/treatmentWorks";
 import FacilityStatusRail from "./FacilityStatusRail.astro";
 import ReaderText from "./ReaderText.astro";
 
@@ -19,7 +18,7 @@ const { slug, facilities } = Astro.props;
 <section class="local" aria-labelledby="local-h">
   <h2 id="local-h">{facilities.length===1?"Facility on record":`${facilities.length} facilities on record`}</h2>
   {facilities.map(row=>{
-    const permits = treatmentRecords(slug,row);
+    const plant = row.kind === "treatment_works";
     const kind=SYMBOLS[facilityKind(row)];
     const status=FACILITY_STATUS_META[row.status];
     const map=facilityMapHref(slug,row.key);
@@ -30,10 +29,11 @@ const { slug, facilities } = Astro.props;
         <div>
           <span class="type" style={{color:kind.color}}>{kind.label}</span>
           <h3>{row.name}</h3>
-          <p><b>{permits.length ? "Permittee" : status.label}</b>{row.operator && <> · {row.operator}</>}</p>
+          <p><b>{plant ? "Permittee" : status.label}</b>{row.operator && <> · {row.operator}</>}</p>
         </div>
-        {permits.length ? permits.map(permit => <TreatmentRecord slug={slug} permit={permit} />) : <FacilityStatusRail facility={row} />}
+        {!plant && <FacilityStatusRail facility={row} />}
         <div class="links">
+          {plant && <a href={withBase(treatmentHref(slug, row.key))} aria-label={`Compliance and reporting for ${row.name}`}>Compliance and reporting →</a>}
           {map && <a href={withBase(map)} aria-label={`View ${row.name} on the map`}>View on map →</a>}
           {sources.length>0 && <details>
             <summary>Sources</summary>

@@ -1,0 +1,42 @@
+---
+import { siteHref, withBase } from "@watermark/core/base";
+import { treatmentPages, treatmentRecords } from "@watermark/core/treatmentWorks";
+import TreatmentRecord from "~/components/TreatmentRecord.astro";
+import Base from "~/layouts/Base.astro";
+import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
+
+export function getStaticPaths() {
+  return treatmentPages().map((props) => ({
+    params: { site: props.slug, facility: props.plant.key },
+    props,
+  }));
+}
+
+const { slug, place, plant } = Astro.props as ReturnType<typeof treatmentPages>[number];
+const permits = treatmentRecords(slug, plant);
+const map = facilityMapHref(slug, plant.key);
+---
+<Base title={plant.name} description={`Discharge permits, EPA monitoring and compliance records for ${plant.name} in the ${place} area.`} rail={false}>
+  <article class="works">
+    <nav aria-label="Plant location">
+      <a href={siteHref(slug, `/#${facilityAnchor(plant.key)}`)}>← {place}</a>
+      {map && <a href={withBase(map)}>View on map →</a>}
+    </nav>
+    <header>
+      <span>Municipal wastewater treatment</span>
+      <h1>{plant.name}</h1>
+      {plant.operator && <p>Permittee of record · <strong>{plant.operator}</strong></p>}
+    </header>
+    {permits.map(permit => <TreatmentRecord slug={slug} permit={permit} />)}
+    <p>These records cover discharges from the plant. They do not establish which nearby projects it serves.</p>
+  </article>
+</Base>
+<style>
+  .works { max-width: 56rem; margin: 1.5rem auto 4rem; padding-inline: 1rem; }
+  nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+  a { color:var(--bosc-forest); font-weight:600; text-underline-offset:.2rem; }
+  header { margin:2.5rem 0 1.5rem; }
+  span { color:#116580; text-transform:uppercase; font:600 .78rem var(--bosc-mono); letter-spacing:.07em; }
+  h1 { margin:.6rem 0 1rem; font:400 clamp(2.1rem,5vw,3.7rem)/1.04 Georgia,serif; letter-spacing:-.045em; text-wrap:balance; }
+  p { line-height:1.5; }
+</style>

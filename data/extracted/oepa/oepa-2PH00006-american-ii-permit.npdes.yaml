@@ -28,6 +28,9 @@ permit:
     notice date", so it is corrected to null (#1405 review).
   - No downstream stream network chain stated beyond Dug Run
   facility_name: American II Wastewater Treatment Plant
+  # Ohio EPA dates from source_text_excerpt (p. 1) for this source_path.
+  effective_date: '2025-08-01'
+  expiration_date: '2030-07-31'
   permit_no: 2PH00006*LD
   permit_action: renewal
   applicant: Allen County Board of Commissioners

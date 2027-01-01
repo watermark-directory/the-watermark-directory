@@ -47,6 +47,9 @@ permit:
   - 'No comment period end date found — SUPERSEDED: "Comment Period Ends: 12/14/2025" is printed
     on p. 45.'
   facility_name: City of Findlay Water Pollution Control Center
+  # Ohio EPA dates from modification.effective and modification.expires for this source_path.
+  effective_date: '2026-02-01'
+  expiration_date: '2029-10-31'
   permit_no: 2PD00008*VD
   permit_action: modification
   # Normalized to the bare permittee. The letter is addressed "City of Findlay Water Pollution
