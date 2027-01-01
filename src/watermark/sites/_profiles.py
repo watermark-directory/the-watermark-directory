@@ -489,8 +489,9 @@ _LIMA = SiteProfile(
         "Res #974-25). Formal confirmation: EIA-861 service territory / PUCO map. Further "
         "corroborated (not newly established) by AEP Ohio's own 'Lyka Transmission Project' "
         "(345kV substation + line, same township; data/extracted/grid/"
-        "aep-lyka-transmission-2026.project.yaml) — that project names no customer, so it "
-        "does not by itself confirm the Bosc campus as the specific Lyka load (#1476)."
+        "aep-lyka-transmission-2026.project.yaml) and AEP's PJM TEAC slides "
+        "(2026-12-01, pp. 34-35), which name proposed Lyka-Bosc lines [verified]. "
+        "Assigning the unnamed p. 26 request to BOSC remains [inference]."
     ),
     # grid
     lmp_usd_mwh=45.81,  # connector-sourced AEP-zone 2025 day-ahead annual mean (#121)

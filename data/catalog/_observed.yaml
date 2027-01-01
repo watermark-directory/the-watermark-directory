@@ -1,4 +1,4 @@
-reconciled_at: '2027-01-01T18:27:56.518958+00:00'
+reconciled_at: '2027-01-01T19:53:09.780023+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -768,8 +768,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: caafdb148ef4c0c22e4ee0f17ed4ed0222c099d47cf7eae297e56f6cc1964814
-    size_bytes: 1090325
+    sha256: 1f0926cf3d1c89d37c1b6bba62dd82dbfa000f36559f08d889a967ad231e74d9
+    size_bytes: 1090791
     lfs_materialized: true
     file_count: 41
     missing: []
@@ -942,8 +942,8 @@ entries:
         standing: uncheckable
       lima:
         exists: true
-        sha256: 65185b1779b4ebf566763bb4f694d64454e143244f46688670e258a1755dbfdc
-        size_bytes: 40207
+        sha256: 4e2e86ece764427909bab6d5dd1cfc10ff44b821b86d25dfc8dd43b451b72d71
+        size_bytes: 40673
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1314,8 +1314,8 @@ entries:
     site_scope: site:lancaster
   data-centers-lima:
     exists: true
-    sha256: ad468fb6daa35776361a0d1d725ba4207b3cc8c7f96a1ebb3587eb077c4881cd
-    size_bytes: 52822
+    sha256: 7f2330b89333d1779034f7ce007e2cb633aaabbd7de1072118ebbad4fe64b1b8
+    size_bytes: 53579
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -4235,8 +4235,8 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: ba41ba555ff130340c4fb08a55852dd5814d0ad32544867d52ec92b20d5e7411
-    size_bytes: 226966
+    sha256: 10f1cbae3e9a8d10f66ebe0dcea88531cdc737ae09dcc666280c532b0041e9bf
+    size_bytes: 227011
     lfs_materialized: true
     file_count: 50
     missing: []
@@ -4454,8 +4454,8 @@ entries:
         standing: undated
       lima:
         exists: true
-        sha256: a050fcfa8489508a24953d74a35373b8cbf378bfed750ea22dc1227e3bda6c6f
-        size_bytes: 6381
+        sha256: 1cb397ceb448e610f44c5333d95e3d927d1c20b63b6b1a3007d3f01b2f1b1d44
+        size_bytes: 6426
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -4981,8 +4981,8 @@ entries:
     site_scope: basin-shared
   grid:
     exists: true
-    sha256: 24305ce864649e534287e81893d5a79630c8840e2ceb3cfcedcc9daff47a0584
-    size_bytes: 34271
+    sha256: d50d64f7b5a425993913fe47d8d39d8d00dd2c6c76facb85334e101d80ef3bf8
+    size_bytes: 34957
     lfs_materialized: true
     file_count: 3
     missing: []
@@ -6479,8 +6479,8 @@ entries:
     site_scope: lima-legacy
   legal:
     exists: true
-    sha256: 673bc313ef06d4ff09f1d07d7eff42470152671b79ebfd78a82efb9219872a19
-    size_bytes: 63319
+    sha256: 02a2b6649dc44417d3207efeebe853caffc43f4ac461f9850799b203c686f8bf
+    size_bytes: 62944
     lfs_materialized: true
     file_count: 2
     missing: []
@@ -8736,8 +8736,8 @@ entries:
     site_scope: basin-shared
   permits:
     exists: true
-    sha256: 7b444272741dd7731ee05d90c841bf3dd35e35568520ae867dd7661bb4c8e691
-    size_bytes: 145974
+    sha256: 2612d81409f3f5ccbb9af9c0db795dfd7b5643f9a85e005af2ead776890f2c48
+    size_bytes: 146005
     lfs_materialized: true
     file_count: 35
     missing: []

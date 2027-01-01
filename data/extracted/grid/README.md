@@ -19,7 +19,7 @@ record; the subdirectory is named in that site's `SiteProfile.corpus_relpaths`.
 | File | Event / project |
 |---|---|
 | [`pjm-202c-emergency-2026.event.yaml`](pjm-202c-emergency-2026.event.yaml) | PJM hot-weather FPA §202(c) emergency (June–July 2026): DOE Orders 202-26-33 (data-center backup-generation dispatch authority) and 202-26-32 (specified-resources dispatch). |
-| [`aep-lyka-transmission-2026.project.yaml`](aep-lyka-transmission-2026.project.yaml) | AEP Ohio "Lyka Transmission Project": 345kV substation + ~4mi line, Sugar Creek Township — no OPSB case filed yet (planned "Early 2027"); Google/Bistrozzi customer attribution `[inference]` only. |
+| [`aep-lyka-transmission-2026.project.yaml`](aep-lyka-transmission-2026.project.yaml) | AEP Ohio "Lyka Transmission Project": 345kV substation + ~4mi line, Sugar Creek Township — PJM slides name the proposed Bosc connections. The OH016 load attribution remains `[inference]`. |
 | [`puco-26-1165-el-pip.google-comments.yaml`](puco-26-1165-el-pip.google-comments.yaml) | Google LLC's initial comments (2026-12-10) in AEP Ohio's 2027 PIPP Rider update, **PUCO 26-1165-EL-PIP / 26-1166-EL-AAM**. AEP proposes billing Schedule DCT data centers entirely at the first-block rate; Google estimates that moves DCT's share of the $218.8M rider from ~$8.0M to ~$106.3M. Google's estimates are `[verified]` only as Google's; the Application is not held, so its figures are `[reference]`. |
 
 ### `bowling-green/` — Wood County power instrument (issue #1437)
@@ -80,11 +80,11 @@ and the campus register it corrects is
   P0138965 facility's own genset runtime as `[open]` — that facility is
   pre-operational and no facility-level runtime record exists. No runtime hours are
   fabricated (omission over invention).
-- The Lyka record establishes AEP Ohio's own project scope/schedule as
-  `[verified]` (its own fact sheet), but tracks the Google/Bistrozzi customer
-  attribution as `[inference]` only — AEP names no customer in any captured
-  material; the identification rests on secondary local press. No customer or
-  MW/interconnection figure is fabricated.
+- AEP’s [December 1 PJM slides](../../documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf)
+  name the proposed Lyka–Bosc lines on pp. 34–35 `[verified]`. Page 26 gives
+  500 MW initially and 900 MW ultimately for an unnamed customer. Attribution
+  to BOSC remains `[inference]` because the proposal combines five needs.
+  The legal customer and contracted capacity remain `[open]`.
 - The Findlay set records an **absence per source** rather than a finding. The
   +300 MW is asserted once, by the developer, in a registration statement that
   was withdrawn before it went effective — so it is a disclosed development
