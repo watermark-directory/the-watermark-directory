@@ -1,45 +1,33 @@
 ---
+import ResearchHeader from "~/components/ResearchHeader.astro";
 import { features } from "@watermark/core/features";
 import { adamsSections } from "@watermark/core/docGate";
 import { docApiUrl } from "@watermark/core/docView";
 import Base from "../../layouts/Base.astro";
 
 const sections = adamsSections();
+const contents = sections.map(({ heading }, i) => ({ id: `records-${i + 1}`, label: heading }));
 ---
 
 <Base title="Adams County records" section="research" rail={false}
   description="Recorded instruments and environmental filings for the former Stuart and Killen power stations in Adams County, Ohio.">
-  <article>
-    <header>
-      <p>Adams County, Ohio</p>
-      <h1>Stuart and Killen records</h1>
-      <p>Hecate Energy recorded separate purchase options at the former power stations.
-        The release covers the Killen option. The later Diamond Capital filing assigns a mortgage
-        and does not establish a sale of the land.</p>
-      <p>{features.docs && "Each link opens a PDF. "} Redacted copies identify what the Watermark Directory removed.</p>
-    </header>
-    {sections.map(({ heading, records }) => (
-      <section>
+  <article class="rs-page">
+    <ResearchHeader title="Stuart and Killen records" eyebrow="Adams County · Ohio" sections={contents}>
+      Hecate Energy recorded separate purchase options at the former power stations.
+      The release covers the Killen option. The later Diamond Capital filing assigns a mortgage
+      and does not establish a sale of the land.
+    </ResearchHeader>
+    <p class="rs-note">{features.docs && "Each link opens a PDF. "}Redacted copies identify what the Watermark Directory removed.</p>
+    {sections.map(({ heading, records }, i) => (
+      <section class="rs-section" id={contents[i].id}>
         <h2>{heading}</h2>
-        <ul>
-          {records.map(({ title, entry }) => (
-            <li>
-              {features.docs ? <a href={docApiUrl(entry.rel)}>{title}</a> : title}
-              <span>{entry.redaction ? "Redacted copy" : "Original"} · {Math.ceil(entry.size_bytes / 1024).toLocaleString("en-US")} KB</span>
-            </li>
-          ))}
+        <ul class="rs-records">
+          {records.map(({title,entry}) => <li>
+            {features.docs ? <a href={docApiUrl(entry.rel)}>{title} ↗</a> : <strong>{title}</strong>}
+            <span>{entry.redaction ? "Redacted copy" : "Original"} · {Math.ceil(entry.size_bytes/1024).toLocaleString("en-US")} KB</span>
+          </li>)}
         </ul>
       </section>
     ))}
   </article>
 </Base>
-
-<style>
-  article { max-width: 52rem; margin: 2rem auto 5rem; padding: 0 1rem; }
-  header { max-width: 66ch; line-height: 1.6; }
-  h1 { font-size: var(--fs-title); line-height: 1.15; }
-  h2 { margin-top: 2rem; font-size: 1.25rem; }
-  ul { list-style: none; padding: 0; }
-  li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; padding: .8rem 0; border-top: 1px solid var(--line-2); }
-  span { color: var(--ink-muted); font-size: var(--fs-sm); }
-</style>
