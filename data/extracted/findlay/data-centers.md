@@ -469,3 +469,36 @@ verify the vertical counts, fan diameter or internal circuit. No reviewed
 record ties either supplier to Findlay. Keep the dry scenario at reference
 strength and leave water assistance and expansion equipment open. See the
 [measurements and competing designs](../../research/findlay-container-match-2027-01-01/findings.md).
+
+## January 1, 2027 · Who supplied the containers?
+
+[reference] The [satellite view](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-83.6379%2C41.0904%2C-83.6372%2C41.0929&bboxSR=4326&imageSR=3857&size=262%2C1233&format=jpg&f=image)
+shows two rows of eleven enclosures, including the staggered north pair.
+[Esri’s imagery index](https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/9/query?f=json&where=1%3D1&geometry=-83.6379%2C41.0904%2C-83.6372%2C41.0929&geometryType=esriGeometryEnvelope&inSR=4326&outFields=%2A&returnGeometry=false&spatialRel=esriSpatialRelIntersects)
+dates the source to October 18, 2024, two weeks before the
+[new HUB01 lease](https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm)
+began. The layout matches Ohio’s 2025 view. [open] Physical continuity
+of the individual units and any change of ownership remain unverified.
+
+[verified] [MARA’s 2024 subsidiary list](https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-25-000003/exhibit211q4_2024.htm)
+includes Hancock Leasing Company LLC. [Hancock’s counsel](https://www.paulweiss.com/insights/client-news/hancock-leasing-company-wins-dismissal-of-counterclaim-in-breach-of-contract-dispute)
+describes a Findlay dispute over Solvenz Server Farms IV’s responsibility
+for fixed assets. The [federal docket](https://dockets.justia.com/docket/ohio/ohndce/3%3A2026cv00446/325151)
+links both Solvenz and Hypertec Construction to ONE MWHUB 01 LLC
+(entries 39 and 44). It lists invoice 300071 and purchase order 5045
+as attachments to Hypertec’s filing. The turnkey agreement was filed
+under seal (entries 56–57).
+
+[verified] In the [Hancock County filing](https://courtsvc.co.hancock.oh.us/eservices/)
+(2025 CV 00549, December 19, 2025 complaint, ¶¶15–19, 23–27, 31–32),
+Hancock says it signed the lease on September 26, 2024. The October
+image therefore falls between signing and commencement. Hancock describes
+Hypertec’s invoice as covering one 120 MVA transformer, 71 step-down
+transformers rated 3 MVA each, cables and substation infrastructure.
+Delivery and title were disputed. These allegations establish neither
+installed capacity nor a purchase of mining enclosures.
+
+[open] No reviewed record identifies RK Mission Critical or FTI as
+the container manufacturer. The docket titles do not identify the goods.
+Keep the spacing comparison as a visual lead only. See the
+[supplier review](../../research/findlay-container-supply-2027-01-01/findings.md).
