@@ -288,7 +288,10 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
 - **Grid service.** [AEP’s December 2026 PJM presentation](../../documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf)
   names proposed Lyka–Bosc connections (pp. 34–35) `[verified]`. The unnamed East Lima
   request AEP-2025-OH016 (p. 26) calls for 500 MW initially and 900 MW ultimately.
-  Assigning it to BOSC is an `[inference]` because five needs share the proposal.
+  [August 2025 slide 5](../../documents/grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf#page=5)
+  places OH016 on the same Maddox Creek–East Lima corridor that AEP later proposed
+  tapping for Lyka. That match strengthens the BOSC attribution `[inference]`.
+  The December proposal groups five needs without assigning OH016 to a named customer.
   Contracted demand and actual use remain `[open]`.
 - **Cooling towers: 36** (P120–P155). `[verified]` final PTI.
 - **Campus layout:** three generator groups of 38 (GEN 1/2/3) and three cooling-tower groups of 12

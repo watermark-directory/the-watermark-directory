@@ -52,7 +52,10 @@ export function featureRoutes(env: NodeJS.ProcessEnv): AstroIntegration {
         }
         if (features.ask) page("/ask");
         if (features.submissions) page("/submit");
-        if (features.mcp) page("/network/connect");
+        if (features.mcp) {
+          page("/network/connect");
+          page("/research/playground");
+        }
         if (features.auth) {
           page("/account", "/account/index");
           for (const name of ["admin", "callback", "login", "logout"]) page(`/account/${name}`);

@@ -11,7 +11,8 @@ interface Props {
 const { title, eyebrow = "Watershed Atlas · Research", sections = [] } = Astro.props;
 const links = [
   ["/research/investigations/", "Investigations"],
-  ["/research/", features.mcp ? "Records & tools" : "Public records"],
+  ["/research/", "Public records"],
+  ...(features.mcp ? [["/research/playground", "MCP playground"]] : []),
   ["/basins/", "Basin guide"],
   ["/methodology", "Methodology"],
 ];
