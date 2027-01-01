@@ -73,6 +73,7 @@ describe("rendered feature destinations", () => {
         expect(urls.includes("/ask")).toBe(ask);
         expect(urls.includes("/submit")).toBe(submissions);
         expect(urls).not.toContain("/network/connect");
+        expect(urls).not.toContain("/research/playground");
       }
       expect(contextualLeaves().some((leaf) => leaf.href.endsWith("/submit"))).toBe(submissions);
       expect(Boolean(renderAskHandoff("water", "", 0))).toBe(ask);

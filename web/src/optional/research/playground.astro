@@ -1,0 +1,32 @@
+---
+import { withBase } from "@watermark/core/site";
+import ResearchHeader from "~/components/ResearchHeader.astro";
+import ParamForm from "~/components/mcp/ParamForm.astro";
+import ResponseViewer from "~/components/mcp/ResponseViewer.astro";
+import ToolPicker from "~/components/mcp/ToolPicker.astro";
+import Base from "~/layouts/Base.astro";
+import "~/styles/playground.css";
+---
+
+<Base
+  title="MCP playground"
+  section="research"
+  description="Search public records, explore timelines and inspect the source data returned by Watermark’s MCP tools."
+  rail={false}
+>
+  <div class="rs-page mcp-page">
+    <ResearchHeader title="MCP playground" eyebrow="Model Context Protocol · Public access">
+      Choose a tool and run a query to explore the public record. No API key required.
+      <a href={withBase("/network/connect")}>Connect your own client →</a>
+    </ResearchHeader>
+    <noscript>Enable JavaScript to run queries or <a href={withBase("/research/")}>browse public records</a>.</noscript>
+    <div class="mcp-layout">
+      <ToolPicker />
+      <div>
+        <ParamForm />
+        <ResponseViewer />
+      </div>
+    </div>
+  </div>
+  <script>import "~/scripts/playground.ts";</script>
+</Base>

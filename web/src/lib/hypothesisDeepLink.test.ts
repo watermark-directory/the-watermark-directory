@@ -101,6 +101,7 @@ describe("network menus route to landing pages", () => {
     expect(links("research")).toEqual([
       "/research/investigations/",
       "/research/#notes",
+      "/research/playground",
       "/basins/",
       "/methodology",
     ]);

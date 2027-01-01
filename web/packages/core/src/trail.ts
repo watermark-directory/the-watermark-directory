@@ -343,6 +343,7 @@ const ROOT: TrailNode = {
         investigations: { label: "Investigations" },
         "adams-county": { label: "Adams County records" },
         hypotheses: { label: "The three hypotheses" },
+        playground: { label: "MCP playground" },
       },
     },
     search: { label: "Search" },

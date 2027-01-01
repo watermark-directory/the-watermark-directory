@@ -468,6 +468,15 @@ export function networkTabs(): NavItem[] {
           href: "/research/#notes",
           blurb: "Working notes and background on Project BOSC",
         },
+        ...(features.mcp
+          ? [
+              {
+                label: "MCP playground",
+                href: "/research/playground",
+                blurb: "Run queries against public records",
+              },
+            ]
+          : []),
         { label: "Basin guide", href: "/basins/", blurb: "Find communities along each river system" },
         { label: "Methodology", href: "/methodology", blurb: "How we check the evidence" },
       ],

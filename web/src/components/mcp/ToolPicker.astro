@@ -1,27 +1,14 @@
 ---
-// MCP Playground tool picker — left sidebar. Renders the tool list statically;
-// research.ts handles active-state toggling and tool selection at runtime.
-const TOOLS = [
-  { id: "search_corpus", desc: "Semantic + keyword search over the documentary corpus" },
-  { id: "get_timeline", desc: "Dated events filterable by date range and category" },
-  { id: "get_entities", desc: "Entity graph: parties, roles, parcels, and relationships" },
-  { id: "get_hypotheses", desc: "Boom-origin hypothesis signals per site" },
-  { id: "get_documents", desc: "Ingested source documents by collection" },
-];
+import { tools } from "./tools";
 ---
 
 <div class="tool-picker">
-  <div class="tool-picker-eyebrow">TOOLS · {TOOLS.length} AVAILABLE</div>
-  <div class="tool-list" role="group" aria-label="Available MCP tools">
-    {TOOLS.map((tool, i) => (
-      <button
-        type="button"
-        class="tool-row"
-        data-tool={tool.id}
-        aria-pressed={i === 0 ? "true" : "false"}
-      >
+  <div class="tool-picker-eyebrow">Research tools</div>
+  <div class="tool-list" role="group" aria-label="Research tools">
+    {tools.map((tool, i) => (
+      <button type="button" class="tool-row" data-tool={tool.id} aria-pressed={i === 0 ? "true" : "false"}>
+        {tool.label}
         <span class="tool-name">{tool.id}</span>
-        <span class="tool-desc">{tool.desc}</span>
       </button>
     ))}
   </div>

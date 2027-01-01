@@ -57,6 +57,17 @@ export default defineConfig({
     // Astro dev has no Pages Functions. A local mirror can override the published origin.
     server: {
       proxy: {
+        // Exercise the public playground locally without forwarding local credentials.
+        "^/api/mcp$": {
+          target: "https://the.watermark.directory",
+          changeOrigin: true,
+          configure(proxy) {
+            proxy.on("proxyReq", (request) => {
+              request.removeHeader("cookie");
+              request.removeHeader("authorization");
+            });
+          },
+        },
         "/api/simulations/": {
           target: process.env.WATERMARK_SIMULATIONS_ORIGIN || "https://the.watermark.directory",
           changeOrigin: true,
