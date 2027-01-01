@@ -343,3 +343,44 @@ describes four stone drives and two stone pads. Its statement about wastewater
 concerns those construction sites. It cannot verify a dry cooling circuit for
 the mining operation. The Hancock County eDocument results for MARA also
 include unrelated Marathon Petroleum records. Keep those separate.
+
+## January 1, 2027 · Mechanical and pressure piping permits
+
+[verified] The [Wood County public portal](https://www.citizenserve.com/woodco)
+opened through Reports → Issued Permits by Jurisdiction. This resolves the
+earlier access gap for issued permit summaries. From November 1, 2024 through
+December 31, 2026 the Allen Township and Findlay reports returned 1,044
+distinct permits, including 153 mechanical and 77 pressure piping permits.
+[open] None of the reviewed descriptions and addresses identifies the mine's
+cooling equipment. The reports do not include complete mechanical plans.
+
+[verified] At 12385 Township Road 215, EL23-000615 covers an electric semi
+charger and power feed for One Energy Solutions. On County Road 99, the
+cooling towers in A22-000185 share file 22-000256 with Ball Metal's can line
+(B22-000068). EL26-000425 describes temporary electrical service across from
+12715 Township Road 215. It names Online Partners and gives no cooling scope.
+
+[inference] Keep the reference dry scenario for mining. A missing match cannot
+exclude equipment installed inside containers, work described under another
+address, or a wet heat rejection stage. See the [permit review](../../research/findlay-mechanical-2027-01-01/findings.md)
+for report filters, pending applications and the township trade permit list.
+
+[verified] [MARA's Ohio House HB 18 testimony, May 27, 2025, pp. 1–2](https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-05-27-1000_496/testimony/9033/mara.oh.hb.18.testimony.pdf)
+names Findlay, Hopedale and Hannibal, then describes its sites as requiring
+no water. Page 1 reports a **$60 million commitment to Findlay**. That is a
+capital commitment, separate from the later Central Ohio operating MW figure.
+[verified] [One Power's Ohio Senate testimony, February 18, 2025, p. 1](https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_s_energy_1/meetings/cmte_s_energy_1_2025-02-18-1000_109/testimony/1199/onepowertestimony.pdf)
+uses 12385 Township Road 215 on its letterhead. This corroborates the
+company address without locating each mining container.
+
+[inference] MARA's written statement supports the dry mining assumption
+alongside the June 2026 testimony. It supplies neither a water measurement
+nor a description of heat rejection for the original or expanded installation.
+
+[verified] [Shane Hazel's written MARA testimony, pp. 1 and 3](https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_data_centers_1/meetings/cmte_h_data_centers_1_2026-06-04-1000_1392/testimony/18737/mara_testimony.pdf),
+dated June 3 for the [June 4, 2026 hearing](https://www.ohiohouse.gov/committees/select-committee-on-data-centers/meetings/cmte_h_data_centers_1_2026-06-04-1000_1392),
+explicitly places Findlay in Hancock County. Its water section qualifies
+the technology claim to **most sites** and says the methods can reduce
+or eliminate freshwater withdrawals. Page 3 invites visits to see cooling
+systems at the three Ohio sites without assigning a method to any one.
+Use this narrower wording when interpreting the oral transcript above.

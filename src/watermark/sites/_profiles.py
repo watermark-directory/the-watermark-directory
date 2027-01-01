@@ -693,11 +693,11 @@ _FINDLAY = SiteProfile(
                 "behind-the-meter compute load — bitcoin mining (MARA Holdings, Inc.; NASDAQ: MARA) at "
                 'the One Power Co "Findlay Megawatt Hub" (MWHub 01), Allen Township — Status: Operating'
             ),  # [verified] operator / host / status
-            # gross_floor_area_sqft / disclosed_investment_usd = [open]: neither a building size nor a
-            # compute-operation capital figure is disclosed for the MARA operation (the $5.9M / 110-ac
-            # 2026-03-05 land assembly is a separate recorder/places thread under epic #1265, not this
-            # facility's investment; hyperscale end-use for the assembly is press speculation [reference]).
+            # MARA's commitment is separate from the 2026 land assembly. Floor area stays open.
+            disclosed_investment_usd=60_000_000,
             disclosure_citation=(
+                "[verified] MARA reported $60 million committed to Findlay (Ohio House HB 18 "
+                "testimony, May 27, 2025, p. 1). "
                 "[verified] One Power Co Form S-1 (EDGAR CIK 2039139: DRS 2024-11-12, IPO S-1 filed "
                 "2025-01-23, withdrawn Form RW 2025-05-09, Form D private placement 2025-07-23) + MARA "
                 "Holdings 2024-11-11 press release (ir.mara.com/news-events/press-releases/detail/1375). "
@@ -711,13 +711,13 @@ _FINDLAY = SiteProfile(
             cooling_model=CoolingModelType.DRY_AIR,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] MARA reports no freshwater cooling across its Ohio mines. "
-                "The Ohio Joint Data Center Committee closing session (June 4, 2026, "
-                "01:33, 03:09, 16:13) links that group to the 30 MW Findlay mine "
-                "(MARA, Nov. 11, 2024). MARA's environmental response §§3.6.1 and 7.1 "
-                "covers mining hardware and the Ohio sites. [inference] The 60 MW Central "
-                "Ohio operation likely matches Findlay (MARA Q2 2026 p. 7 and Q3 p. 13). "
-                "The June testimony predates the expansion. "
+                "[reference] MARA names Findlay among three Ohio sites and reports no water "
+                "requirement (Ohio House HB 18, May 27, 2025, pp. 1-2). Its June 3, 2026 "
+                "written testimony (pp. 1, 3) describes air and immersion cooling at most sites. "
+                "The June 4 hearing identifies the 30 MW Findlay mine (16:13). Neither the "
+                "testimony nor the permit summaries identify its cooling equipment. "
+                "[inference] The later 60 MW Central Ohio operation likely matches Findlay "
+                "(MARA Q2 2026 p. 7 and Q3 p. 13). "
                 "[inference] Dry heat rejection and zero cooling makeup at 150 MW assume "
                 "the same mining practice at full buildout. Findlay equipment, metered use "
                 "and any AI conversion remain open. See data/extracted/findlay/data-centers.md."

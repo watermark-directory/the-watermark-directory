@@ -1,0 +1,56 @@
+# Allen Twp. rows from Issued Permits by Jurisdiction, 2024-11-01 to 2026-12-31.
+# Grouped by public file number. Street suffixes normalized and descriptions summarized.
+# MC = mechanical. PP = pressure piping.
+files:
+  22-003622:
+    address: 11600 County Road 99
+    permits:
+      MC24-001356: Grease hood
+      PP24-000139: Pressure piping
+  24-002376:
+    address: 12100 County Road 99
+    permits:
+      MC24-001447: HVAC
+      PP25-000009: Refrigeration and pressure piping
+      MC25-000696: Kitchen hood
+  23-000809:
+    address: 4404 Township Road 142
+    permits:
+      MC24-001545: HVAC installation
+  25-001118:
+    address: 12700 County Road 212
+    permits:
+      MC25-000351: Replacement heaters at Lowe's
+  24-001043:
+    address: 5900 Township Road 230
+    permits:
+      MC25-000471: HVAC installation
+      PP25-000044: VRF refrigeration with condensers and evaporators
+      PP25-000072: Natural gas piping
+      MC25-001230: Kitchen hood fire suppression
+  25-000482:
+    address: 11471 State Route 613
+    permits:
+      MC25-000790: Walk-in coolers and freezer
+      MC25-001160: HVAC remodel
+      MC25-001166: Hood installation
+      PP25-000102: Propane gas piping
+  25-001827:
+    address: 5900 Township Road 230
+    permits:
+      MC25-000985: Wastewater treatment building
+  25-001198:
+    address: 11467 State Route 613
+    permits:
+      MC26-000072: HVAC including restroom and lube pit exhaust
+      PP26-000004: Gas piping
+  25-004418:
+    address: 217 South Main Street
+    permits:
+      MC26-000578: HVAC
+      PP26-000044: Gas line
+  26-000083:
+    address: 12495 County Road 99
+    permits:
+      PP26-000034: Gas line
+      MC26-000876: Furnace

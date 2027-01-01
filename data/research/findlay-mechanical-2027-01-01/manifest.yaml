@@ -1,0 +1,76 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay mining cooling equipment
+  requests_sent: 0
+  method: Public report rows read through the browser and one-based testimony pages checked visually.
+site: findlay
+prior_review: data/research/findlay-expansion-2027-01-01/manifest.yaml
+portal:
+  url: https://www.citizenserve.com/woodco
+  installation: 98
+  department: Wood County Building Inspection
+  path: Reports
+  note: The individual Search form returned a criteria error. Counts come from the reports only.
+  issued:
+    report: Issued Permits by Jurisdiction
+    sub_type: Both
+    fields: [File#, Permit#, Sub Type, Work Description, Neighborhood, Address, Valuation, Issue Date, Use Type]
+    windows:
+      - from: '2022-01-01'
+        to: '2024-10-31'
+        neighborhood: Allen
+        returned: Allen Twp.
+        rows: 82
+        scope: Prior work including older permit prefixes
+      - from: '2024-11-01'
+        to: '2026-12-31'
+        neighborhood: Allen
+        returned: Allen Twp.
+        rows: 89
+        last_issue: '2026-09-22'
+        mechanical: 14
+        pressure_piping: 8
+      - from: '2024-11-01'
+        to: '2026-12-31'
+        neighborhood: Findlay
+        returned: Findlay Corp.
+        rows: 955
+        last_issue: '2026-12-29'
+        mechanical: 139
+        pressure_piping: 69
+    lease_window_distinct_permits: 1044
+    township_trade_rows: township-trades.yaml
+  pending:
+    report: Pending Building Permits
+    subtype: Commercial
+    from_application_date: '2024-11-01'
+    to_application_date: '2026-12-31'
+    scope: All portal jurisdictions, address check only
+    distinct_permits: 152
+    mechanical: 8
+    address_tokens: ['99', '215', '12630', '12666', '12385', '12715']
+    matching_rows: 0
+sources:
+  - url: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_s_energy_1/meetings/cmte_s_energy_1_2025-02-18-1000_109/testimony/1199/onepowertestimony.pdf
+    date: '2025-02-18'
+    pages: [1]
+    sha256: ed68ec3eb40963286baa2c1512890e17ae5af10efce8821e832d3f8d20ce5c36
+    scope: One Power company address on Senate Bill 2 testimony
+  - url: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_tech_innovation_1/meetings/cmte_h_tech_innovation_1_2025-05-27-1000_496/testimony/9033/mara.oh.hb.18.testimony.pdf
+    meeting: https://www.ohiohouse.gov/committees/technology-and-innovation/meetings/cmte_h_tech_innovation_1_2025-05-27-1000_496
+    date: '2025-05-27'
+    pages: [1, 2]
+    sha256: 71a00cf41bf7cdd36c3ca6fc67fe001dcdb2109745fa789032c0f7d1954c2930
+    scope: MARA HB 18 testimony, Ohio locations and water requirement, Findlay capital commitment
+  - url: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/committees/cmte_h_data_centers_1/meetings/cmte_h_data_centers_1_2026-06-04-1000_1392/testimony/18737/mara_testimony.pdf
+    meeting: https://www.ohiohouse.gov/committees/select-committee-on-data-centers/meetings/cmte_h_data_centers_1_2026-06-04-1000_1392
+    date: '2026-06-03'
+    hearing_date: '2026-06-04'
+    pages: [1, 3]
+    sha256: 2bf88e028a78895d0de3c5e61a61ac7a907c1dfe474e384e59146b2ef97bf772
+    scope: MARA operations manager, most-site qualification and facility invitation
+decision:
+  cooling_model: dry_air
+  source: reference
+  installed_equipment: open
+  measured_makeup: open

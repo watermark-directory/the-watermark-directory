@@ -352,6 +352,7 @@ def test_lima_profile_is_explicit_evaporative() -> None:
     fnd = SITES["findlay"].facility
     assert fnd is not None and fnd.cooling_model == CoolingModelType.DRY_AIR
     assert fnd.cooling_model_source == "reference"
+    assert "HB 18" in fnd.cooling_model_citation
     assert "30 MW Findlay mine" in fnd.cooling_model_citation
     assert "[inference]" in fnd.cooling_model_citation
     assert "150 MW" in fnd.cooling_model_citation

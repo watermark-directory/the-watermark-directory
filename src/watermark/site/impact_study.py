@@ -1844,7 +1844,11 @@ def _compose_fiscal(ctx: _Ctx, facility: dict[str, Any] | None) -> _Composition:
     caveats: list[str] = []
     investment = facility.get("disclosed_investment_usd") if facility is not None else None
     if investment is not None:
-        disclosed = f"Disclosed investment: ${_js_to_fixed(investment / 1e9, 1)}B"
+        # Rounding Findlay's $60M to tenths of a billion would display $100M.
+        amount = (
+            f"${investment:,.0f}" if investment < 1e8 else f"${_js_to_fixed(investment / 1e9, 1)}B"
+        )
+        disclosed = f"Disclosed investment: {amount}"
         standing = _fiscal_standing(ctx)
         if fiscal_verdict(standing, _rows(ctx, "local-incentives"))[0] == "data":
             # The accounting clauses below would deny the filed figure the verdict just stated.
