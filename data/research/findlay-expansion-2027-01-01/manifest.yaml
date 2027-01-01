@@ -1,0 +1,44 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay operating capacity and cooling equipment
+  method: Public filings and operator materials. Quarterly chart rows read from rendered pages, numbered from one.
+  requests_sent: 0
+site: findlay
+presentations:
+  - as_of: '2026-06-30'
+    url: https://ir.mara.com/_assets/_e0e76c9c626120b978def8cfcf59b716/marathondh/db/440/7581/earnings_presentation/Q2+2026+Earnings+Deck.pdf
+    page: 7
+    sha256: f903e37658bd0849325eced370c6409c0c10d3bcbc7f0ea76272a0cd250b77cd
+    central_ohio: {operational_mw: 30, total_mw: 150}
+    east_ohio: {operational_mw: 94, total_mw: 227}
+  - as_of: '2026-09-30'
+    url: https://d1io3yog0oux5.cloudfront.net/_4bbfbfa7ed8d42e3754dfc026a9ee26e/marathondh/db/440/7599/earnings_presentation/Q3_2026_Earnings_Deck.pdf
+    page: 13
+    sha256: c6d7883d5ac2794c510bbc5777739d9a1692763bdf909c066e2d30639a129af5
+    central_ohio: {operational_mw: 60, total_mw: 150}
+    east_ohio: {operational_mw: 94, total_mw: 227}
+sources:
+  - url: https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development
+    scope: Named sites and initial capacities
+  - url: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm
+    scope: Ohio portfolio structure, Arkon acquisition and Granbury equipment
+  - url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/mara-20260930.htm
+    scope: Central Ohio capacity increase
+  - url: https://www.mara.com/locations
+    scope: Findlay gross capacity and container description
+  - url: https://www.sec.gov/Archives/edgar/data/1847112/000119312523231683/d541086d425.htm
+    scope: Earlier tenant enclosure
+  - url: https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm
+    scope: HUB01 tenant change, Note 16
+  - url: https://financialfilings.com/filings/mara-holdings-inc/environmental-social-information/2026/76080955/
+    scope: Mining cooling, section 3.6.1
+  - url: https://woodcountyohio.gov/509/Zoning-Information
+    scope: Hancock County, Allen Township
+  - url: https://woodcountyohio.gov/589/Commercial-Info
+    portal: 'https://www4.citizenserve.com/Portal/PortalController?Action=showPermit&ctzPagePrefix=Portal_&installationID=98&original_contactID=0&original_iid=0'
+    outcome: CAPTCHA prevented individual permit search
+prior_review: data/research/findlay-cooling-2027-01-01/manifest.yaml
+decision:
+  regional_capacity: verified
+  findlay_attribution: inference
+  cooling_equipment: open
