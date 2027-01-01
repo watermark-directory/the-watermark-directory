@@ -1,11 +1,13 @@
 ---
+import ResearchHeader from "~/components/ResearchHeader.astro";
 import Base from "~/layouts/Base.astro";
 import { BASINS, DIVIDES } from "@watermark/core/placement";
 import { SITES } from "@watermark/core/sites";
 import { withBase } from "@watermark/core/site";
-import { mapFacilities } from "~/lib/networkMap";
+import { mapFacilities, networkMapModel } from "~/lib/networkMap";
 import { SYMBOLS } from "~/lib/mapFacilities";
 
+const map = networkMapModel();
 const basins = BASINS.map((basin) => {
   const sites = SITES.filter((site) => site.basinMajor === basin.slug);
   const groups = sites.flatMap((site) => mapFacilities(site.slug) ?? []);
@@ -13,36 +15,56 @@ const basins = BASINS.map((basin) => {
     kind,
     count: groups.filter((group) => group.kind === kind).reduce((sum, group) => sum + group.rows.length, 0),
   }));
-  return { ...basin, sites, kinds };
+  return { ...basin, sites, kinds, total: kinds.reduce((sum, item) => sum + item.count, 0) };
 }).filter((basin) => basin.sites.length);
 ---
 <Base title="Basin guide" section="research" rail={false} description="Find communities, industrial facilities and basin reports by drainage.">
-  <div class="guide">
-    <header>
-      <h1>Basin guide</h1>
-      <p>Watermark follows {SITES.length} communities across {basins.length} basins. Choose a river system to find local records or open its facilities on the map.</p>
-      <a href={withBase("/lens/regions/")}>Compare record coverage across watersheds →</a>
-    </header>
-    {DIVIDES.map(divide=>(
-      <section>
+  <div class="rs-page guide">
+    <ResearchHeader title="Basin guide" sections={DIVIDES.map(d => ({ id: d.key, label: d.label }))}>
+      Across the watershed divide, rivers flow north to Lake Erie or south toward the Ohio River.
+      Explore {SITES.length} communities in {basins.length} basins through their waterways and public records.
+    </ResearchHeader>
+    <div class="rs-links">
+      <a href={withBase("/basin/")}>Read the Maumee basin report →</a>
+      <a href={withBase("/lens/regions/")}>Compare watershed coverage →</a>
+    </div>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs><path id="guide-outline" d={map.outline.d} /></defs>
+    </svg>
+    {DIVIDES.map(divide => (
+      <section class="rs-section" id={divide.key}>
+        <div class="rs-kicker">{divide.key === "erie" ? "Great Lakes · St. Lawrence River" : "Mississippi River · Gulf of Mexico"}</div>
         <h2>{divide.label}</h2>
-        {basins.filter(basin=>basin.divide===divide.key).map(basin=>(
+        {basins.filter(basin => basin.divide === divide.key).map(basin => (
           <details id={basin.slug}>
             <summary>
+              <svg viewBox={`0 0 ${map.width} ${map.height}`} aria-hidden="true">
+                <use href="#guide-outline" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-width="10" />
+                <path d={map.basins.find(b => b.slug === basin.slug)?.d} fill="currentColor" fill-opacity=".75" />
+                {map.markers.filter(m => m.basinMajor === basin.slug).map(m => (
+                  <circle cx={m.x} cy={m.y} r={map.width * .035} />
+                ))}
+              </svg>
               <strong>{basin.label}</strong>
-              <span>{basin.sites.length} {basin.sites.length===1?"place":"places"}</span>
+              <span class="places">{basin.sites.slice(0, 3).map(s => s.place.split(" · ")[0]).join(" · ")}{basin.sites.length > 3 && " …"}</span>
+              <span class="counts">{basin.sites.length} {basin.sites.length === 1 ? "place" : "places"} · {basin.total ? `${basin.total} ${basin.total === 1 ? "facility" : "facilities"}` : "No facilities on file"}</span>
             </summary>
             <div class="spread">
               <div>
-                <h3>Places and waterways</h3>
-                {basin.sites.map(site=><a href={withBase(site.href)}>{site.place} <small>{site.basin}</small></a>)}
+                <h3 class="rs-kicker">Places and waterways</h3>
+                {basin.sites.map(site => <a href={withBase(site.href)}>{site.place} <small>{site.basin}</small></a>)}
               </div>
               <div>
-                <h3>Facilities on record</h3>
-                {basin.kinds.map(({kind,count})=><a href={withBase(`/network/?view=facilities&basin=${basin.slug}&kind=${kind}`)}>{SYMBOLS[kind].label} <span>{count} →</span></a>)}
+                <h3 class="rs-kicker">Facilities on record</h3>
+                {basin.kinds.map(({kind,count}) => (
+                  <a href={withBase(`/network/?view=facilities&basin=${basin.slug}&kind=${kind}`)}>
+                    <span><svg aria-hidden="true" viewBox="-8 -8 16 16" width="14" height="14"><path d={SYMBOLS[kind].path} fill={SYMBOLS[kind].color} /></svg> {SYMBOLS[kind].label}</span>
+                    <span>{count} →</span>
+                  </a>
+                ))}
                 {!basin.kinds.length && <p>No facility records on file.</p>}
                 <a href={withBase(`/network/?basin=${basin.slug}`)}>Explore {basin.label} on the map →</a>
-                {basin.slug==="maumee" && <a href={withBase("/basin/")}>Read the Maumee basin report →</a>}
+                {basin.slug === "maumee" && <a href={withBase("/basin/")}>Read the Maumee basin report →</a>}
               </div>
             </div>
           </details>
@@ -51,23 +73,38 @@ const basins = BASINS.map((basin) => {
     ))}
   </div>
 </Base>
+<script>
+  function revealBasin() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  revealBasin();
+  window.addEventListener("hashchange", revealBasin);
+</script>
 <style>
-  .guide { max-width:66rem; margin:auto; }
-  h1 { font-size:clamp(2.4rem,5vw,4rem); letter-spacing:-.05em; margin:.5rem 0; }
-  p { max-width:66ch; line-height:1.6; }
-  section { border-bottom:1px solid var(--bosc-ink); }
-  h2 { font:400 clamp(1.6rem,3vw,2.3rem)/1.15 Georgia,serif; margin:2.2rem 0 .8rem; letter-spacing:-.04em; }
-  details { border-top:1px solid var(--bosc-rule); }
-  summary,.spread a { display:flex; align-items:baseline; justify-content:space-between; gap:.7rem; padding:1rem 0; }
-  summary { list-style:none; cursor:pointer; }
-  summary::-webkit-details-marker { display:none; }
-  summary strong::before { content:"+ "; color:var(--bosc-forest); }
-  details[open] strong::before { content:"− "; }
-  summary span, h3 { font:600 .76rem var(--bosc-mono); text-transform:uppercase; letter-spacing:.05em; }
-  summary span { flex:none; }
-  .spread { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1rem 3rem; padding:0 .8rem 1.5rem; }
-  a { color:var(--bosc-forest); font-weight:600; text-underline-offset:.2rem; }
-  .spread a { padding:.7rem 0; border-top:1px solid var(--bosc-rule); text-decoration:none; flex-wrap:wrap; }
-  small { color:var(--bosc-muted); font-weight:400; }
-  summary:hover strong, .spread a:hover { text-decoration:underline; }
+  .guide { max-width: 72rem; }
+  .rs-links { margin-bottom: 1.6rem; }
+  details { border-top: 1px solid var(--bosc-rule); }
+  summary { display: grid; grid-template-columns: 4rem 1fr 1.55fr auto 1.25rem; gap: 1.25rem; align-items: center; padding: .65rem 0; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary svg { width: 100%; height: 3.7rem; color: #226482; }
+  #ohio summary svg { color: var(--bosc-forest); }
+  summary strong { font-size: 1.18rem; line-height: 1.25; }
+  .guide summary:hover { text-decoration: none; }
+  summary:hover strong, .spread a:hover { text-decoration: underline; }
+  summary::after { content: "+"; font: 400 1.5rem var(--bosc-mono); }
+  details[open] summary::after { content: "−"; }
+  details[open] summary { background: var(--bone-band); }
+  .counts { font: 550 .84rem var(--bosc-mono); color: var(--bosc-ink); }
+  .places, small { color: var(--bosc-muted); font-size: .95rem; font-weight: 400; line-height: 1.45; }
+  .spread { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: 1rem 3rem; padding: .5rem 1rem 1.5rem; }
+  .spread a { display: flex; justify-content: space-between; gap: .15rem .7rem; padding: .7rem 0; border-top: 1px solid var(--bosc-rule); text-decoration: none; flex-wrap: wrap; }
+  @media (max-width: 850px) {
+    summary { grid-template-columns: 3rem 1fr 1.25rem; gap: .25rem .75rem; }
+    summary svg, summary::after { grid-row: 1 / 3; }
+    summary::after { grid-column: 3; }
+    .places { display: none; }
+    .counts { font-size: .76rem; text-wrap: balance; }
+    .spread { padding-inline: 0; }
+  }
 </style>
