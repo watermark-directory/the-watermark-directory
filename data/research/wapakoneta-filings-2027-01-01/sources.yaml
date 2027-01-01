@@ -1,0 +1,28 @@
+accessed: '2027-01-01'
+sources:
+- url: https://gis.auglaizecounty.org/arcgis/rest/services/ArcGISOnline/Annexations/MapServer/0/query?geometry=-84.191,40.537,-84.158,40.554&inSR=4326&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outSR=4326&f=geojson&outFields=%2A
+  sha256: a13ee4a868193940472676711e6564c7799ecf5b55f8d53e207a75b0f3fddee5
+- url: https://gis.auglaizecounty.org/arcgis/rest/services/ArcGISOnline/Parcels/MapServer/0/query?geometry=-84.191,40.537,-84.158,40.554&inSR=4326&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outSR=4326&f=geojson&outFields=%2A
+  sha256: 37d3ad250272fd7f02f606047ba15e630bdcb82efa931af418f4bc92e4fff4dd
+- url: https://gis.auglaizecounty.org/arcgis/rest/services/BasemapServices/AdministrativeBoundaries/MapServer/0/query?geometry=-84.191,40.537,-84.158,40.554&inSR=4326&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outSR=4326&f=geojson&outFields=%2A
+  sha256: ab5df1858bff8c6f4e0fb6a67a5533217315804ba1f33192b451f0c553e84a2d
+- url: https://gis.auglaizecounty.org/arcgis/rest/services/BrdofElections/VotingPrecincts/MapServer/4/query?geometry=-84.191,40.537,-84.158,40.554&inSR=4326&geometryType=esriGeometryEnvelope&spatialRel=esriSpatialRelIntersects&outSR=4326&f=geojson&outFields=%2A
+  sha256: 4e7d1c0dbb1088df97b36a384f34350ba310e6e74eafda205fee983557562577
+- url: https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4/query?where=GEOID%3D%273980766%27&outFields=GEOID,NAME&outSR=4326&f=geojson
+  sha256: 6d89dd7098ae35e3957829ccedd9cbc20b4472b69c6acd7e444b0bbc7860859e
+- url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+  sha256: b338632412144c8744c8e7d245891ad9b36c5968e2448c0547fec90c27e3d9ae
+- url: https://www2.auglaizecounty.org/sites/default/files/documents/September%2018%20%26%20September%2020%2C%202018.pdf
+  sha256: 1de4dc66ce9194b11b4bf54391a361b128d5d1fd0ef18682055900160fe2354d
+- url: https://www2.auglaizecounty.org/sites/default/files/documents/September%2025%20%26%20September%2027%2C%202018.pdf
+  sha256: ba1326dcbbe1cfbf016d21f7ee1399dd3275ae1c58bedc025da96e2030801484
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3301212
+  sha256: b1a5fb55f3a1529483de753124aa45dfdcee0fc6931234c7d40c3fab2509110c
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3414270
+  sha256: d0d2a0e587a639d45b9a1ca96ce5414400f37cd3fcaa26b4d115854333d39a1c
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3958270
+  sha256: 7e81ada60c52a4861fd9e438f7c25ed918663e19fa3e27cb725b3e39c8d4f67b
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4024930
+  sha256: dcfa3e9606abf5fe07cacce40c03f074b6851f8093b960d1c362b32491144b16
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4032419
+  sha256: df96399f69fb28ff26d726ed91dad0b1c90b768e76a1241371b001203b3b9802

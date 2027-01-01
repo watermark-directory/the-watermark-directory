@@ -1,0 +1,16 @@
+issue: 2478
+site: wapakoneta
+base: 310e55dd8
+as_of: '2027-01-01'
+letter: reported_receipt_only
+attachments: unknown
+parcel: unconfirmed
+requests_sent: 0
+inventory: documents.csv
+methods:
+  council: pdftoppm grayscale at 1820 pixels, Tesseract OCR, pdfdetach -list
+  developer: hash comparison to archived inventory, pdftotext, pdfdetach -list
+  city_archive: Pagefreezer, City of Wapakoneta Government
+  searches: ['"letter of intent"', Colocation, Apollo, '"Short Road"']
+  post_locator: Colocation, October 12 2026 03:58 PM as displayed, post by City of Wapakoneta Government
+  radio: WCSM written stories 84898 and 85078
