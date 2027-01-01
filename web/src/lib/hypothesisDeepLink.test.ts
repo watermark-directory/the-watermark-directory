@@ -97,7 +97,7 @@ describe("network menus route to landing pages", () => {
       : [];
   }
   it("keeps individual topics and hypotheses inside the relevant pages", () => {
-    expect(links("lens")).toEqual(["/lens/", "/lens/regions/"]);
+    expect(links("lens")).toEqual(["/lens/", "/lens/regions/", "/lens/wwtp/"]);
     expect(links("research")).toEqual([
       "/research/investigations/",
       "/research/#notes",

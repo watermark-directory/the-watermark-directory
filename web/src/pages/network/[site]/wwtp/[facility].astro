@@ -20,6 +20,7 @@ const map = facilityMapHref(slug, plant.key);
   <article class="works">
     <nav aria-label="Plant location">
       <a href={siteHref(slug, `/#${facilityAnchor(plant.key)}`)}>← {place}</a>
+      <a href={withBase("/lens/wwtp/")}>Compare wastewater plants →</a>
       {map && <a href={withBase(map)}>View on map →</a>}
     </nav>
     <header>

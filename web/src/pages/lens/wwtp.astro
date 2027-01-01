@@ -1,0 +1,166 @@
+---
+import Base from "~/layouts/Base.astro";
+import { treatmentDirectory } from "@watermark/core/treatmentWorks";
+import { withBase } from "@watermark/core/base";
+
+const years = treatmentDirectory();
+const total = years[0].rows.length;
+const places = new Set(years[0].rows.map((r) => r.place)).size;
+const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const description = `Compare EPA discharge monitoring and compliance records for ${total} wastewater treatment plants across ${places} communities.`;
+---
+<Base title="WWTP directory" description={description} section="lens" rail={false}>
+  <article data-directory>
+    <header>
+      <span class="eyebrow">EPA ECHO · Wastewater treatment</span>
+      <h1>WWTP directory</h1>
+      <p>{description} Open a plant for its permits, monthly readings and flagged results.</p>
+    </header>
+    <form id="plant-filters" hidden role="search" aria-label="Compare treatment plants">
+      <label>Reporting year
+        <select name="year" data-default={years[0].year}>
+          {years.map(({year}) => <option value={year}>{year}</option>)}
+        </select>
+      </label>
+      <label>Find a plant
+        <input type="search" name="q" placeholder="Community, plant or permit" />
+      </label>
+      <label>Show
+        <select name="filter">
+          <option value="">All records</option>
+          <option value="flagged">Flagged results</option>
+          <option value="zero">Zero flagged results</option>
+          <option value="status">EPA compliance flag</option>
+          <option value="gaps">Missing flow months</option>
+          <option value="missing">No annual report</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select name="sort">
+          <option value="">Community A–Z</option>
+          <option value="flags">Most flagged results</option>
+          <option value="flow">Highest mean flow</option>
+          <option value="months">Fewest flow months</option>
+        </select>
+      </label>
+    </form>
+    <div class="actions" hidden>
+        <button type="button" data-compare>Compare selected</button>
+        <button type="reset" form="plant-filters">Reset</button>
+        <span role="status"></span>
+    </div>
+    <p data-empty hidden>No plants match. Try a different search or reset the filters.</p>
+    {years.map(({year,rows,reporting,flagged,results,months:observed}) => (
+      <section data-year={year} aria-label={`${year} comparison`}>
+        <h2>{year} <small>Across the full directory</small></h2>
+        <dl>
+          <div><dt>Plants with annual data</dt><dd>{reporting} <small>of {total}</small></dd></div>
+          <div><dt>Plants with flagged results</dt><dd>{flagged} <small>of {reporting}</small></dd></div>
+          <div><dt>Flagged results</dt><dd>{results}</dd></div>
+          <div><dt>Monthly flow averages</dt><dd>{observed} <small>of {reporting * 12}</small></dd></div>
+        </dl>
+        <p class="key">Flow coverage runs from January to December. <i></i> Reported <i class="gap"></i> Missing. Mean flow uses reported months at the listed outfall, in million gallons per day (MGD).</p>
+        <details>
+          <summary>How to interpret these comparisons</summary>
+          <p>EPA flags individual discharge results. Several results may describe one event. Permit limits, monitoring frequency and reporting periods vary, so counts alone cannot rank compliance. The EPA compliance flag is a separate status from the ECHO pull. It can reflect a different period.</p>
+          <p>Only January–December queries count here. A dash means no comparable value. Missing averages may reflect publication delays. A missing month alone does not establish a late report. A plant’s page also includes any overlapping records.</p>
+        </details>
+        <table>
+          <caption class="sr-only">{year} EPA ECHO monitoring by plant</caption>
+          <thead><tr><th scope="col">Plant &amp; permit</th><th scope="col">Flagged results</th><th scope="col">EPA compliance flag</th><th scope="col">Flow coverage</th><th scope="col">Mean flow</th></tr></thead>
+          <tbody>
+            {rows.map(r => (
+              <tr data-place={r.place + " " + r.name} data-flags={r.flags} data-flow={r.flow} data-months={r.months} data-status={r.status ? "yes" : "no"}
+                data-search={[r.place,r.name,r.operator,r.numbers,r.id].join(" ")}>
+                <th scope="row">
+                  <div class="identity">
+                    <input type="checkbox" hidden value={r.id} aria-label={`Select ${r.name}`} />
+                    <div><small>{r.place}</small>
+                      <a href={withBase(r.href)}>{r.name} →</a>
+                      <small>{r.id} · {r.numbers}</small>
+                    </div>
+                  </div>
+                </th>
+                <td data-label="Flagged results"><strong class:list={{alert:!!r.flags}}>{r.flags ?? "—"}</strong></td>
+                <td data-label="EPA compliance flag"><span class:list={{warning:!!r.status}}>{r.flags === null ? "No annual data" : r.status ?? "None shown"}</span></td>
+                <td data-label="Flow coverage">
+                  {r.gaps ? <div>{r.months} / 12
+                    <div class="strip" role="img" aria-label={r.gaps.length ? `Missing averages for ${r.gaps.join(", ")}` : "All months reported"}>
+                      {months.map((month,i) => {
+                        const gap = r.gaps?.includes(`${year}-${String(i+1).padStart(2,"0")}`);
+                        return <i class:list={{gap}} title={`${month} · ${gap ? "Missing" : "Reported"}`}></i>
+                      })}
+                    </div>
+                  </div> : "—"}
+                </td>
+                <td data-label="Mean flow"><div>{r.flow == null ? "—" : `${r.flow} MGD`}{r.outfall && <small>Outfall {r.outfall}</small>}</div></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    ))}
+  </article>
+</Base>
+<script>
+  import "~/scripts/plant-directory";
+</script>
+<style>
+  article { --ink:#116580; margin:2rem auto 5rem; max-width:76rem; line-height:1.5; }
+  [hidden] { display:none !important; }
+  .eyebrow, small { font:500 .78rem/1.5 var(--bosc-mono); color:var(--bosc-muted); }
+  .eyebrow { color:var(--ink); letter-spacing:.08em; text-transform:uppercase; }
+  h1,h2,dd { font:400 clamp(2.5rem,5vw,4rem)/1.05 Georgia,serif; letter-spacing:-.04em; margin:.4rem 0; }
+  h2,dd { font-size:2rem; }
+  h2 small,dd small { letter-spacing:0; }
+  p { margin:.6rem 0; max-width:80ch; }
+  form,dl { display:grid; gap:1rem; margin:1rem 0; }
+  form { margin-bottom:0; scroll-margin-top:calc(var(--topbar-h) + 1rem); grid-template-columns:auto 2fr 1.4fr 1.4fr; padding:1rem; background:var(--bone-raised); border-top:3px solid var(--ink); }
+  label,dt,thead,.actions { font-size:.87rem; font-weight:600; }
+  label { min-width:0; }
+  input,select,button { font:inherit; color:inherit; padding:.55rem; border:1px solid #898f86; background:white; }
+  select,input[type=search] { display:block; width:100%; height:2.65rem; font-size:1rem; font-weight:400; margin-top:.3rem; }
+  button,summary,input[type=checkbox],a { cursor:pointer; }
+  .actions { background:var(--bone-raised); padding:.6rem 1rem; border-bottom:1px solid var(--bosc-rule); display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+  .actions:has([data-compare]:enabled) { position:sticky; top:var(--topbar-h); z-index:1; }
+  [role=status] { margin-left:auto; }
+  [data-compare] { color:white; background:var(--bosc-forest); border-color:transparent; }
+  button:disabled { opacity:.55; cursor:default; }
+  section { margin-top:1.75rem; }
+  dl { grid-template-columns:repeat(4,1fr); }
+  dl div { border-top:1px solid var(--bosc-rule); padding-top:.6rem; }
+  .key,details { font-size:.9rem; max-width:none; }
+  summary,a { color:var(--bosc-forest); font-weight:650; text-underline-offset:.18em; }
+  table { width:100%; border-collapse:collapse; margin-top:1rem; font-variant-numeric:tabular-nums; font-size:.95rem; }
+  th,td { text-align:left; padding:.95rem .65rem; border-bottom:1px solid var(--bosc-rule); }
+  thead th { background:var(--bone-raised); border-top:1px solid; }
+  tbody th { width:35%; }
+  td:last-child { white-space:nowrap; }
+  td:nth-child(3) { max-width:13rem; }
+  tbody tr:hover,tr:has(:checked) { background:#e4eee9; }
+  .identity { display:flex; align-items:center; gap:.8rem; }
+  input[type=checkbox] { flex:none; width:1.15rem; height:1.15rem; accent-color:var(--bosc-forest); }
+  table small { display:block; margin:.12rem 0; }
+  .alert,.warning { color:#8b3e1a; }
+  .alert { background:#fae6d2; display:inline-block; padding:.1rem .5rem; }
+  .strip { display:flex; gap:2px; margin-top:.3rem; }
+  i { display:inline-block; width:.48rem; height:.85rem; background:var(--data-1); }
+  .gap { background:transparent; border:1px solid #838b86; }
+  .sr-only { position:absolute; clip-path:inset(50%); height:1px; overflow:hidden; }
+  @media(max-width:900px) {
+    form,dl { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    table,tbody,tr,th,td { display:block; }
+    thead { position:absolute; clip-path:inset(50%); height:1px; overflow:hidden; }
+    tr { border-top:1px solid; padding:.8rem 0; }
+    th,td { padding:.4rem; border:none; }
+    tbody th { width:auto; }
+    td:nth-child(3) { max-width:none; }
+    td { display:flex; gap:1rem; justify-content:space-between; text-align:right; }
+    td::before { content:attr(data-label); font-size:.85rem; font-weight:600; text-align:left; }
+  }
+  @media(max-width:580px) {
+    form { grid-template-columns:1fr; padding:.7rem; gap:.55rem; }
+    .actions { gap:.4rem; padding:.6rem; }
+    [role=status] { margin-left:0; }
+  }
+</style>
