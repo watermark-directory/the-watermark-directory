@@ -7,12 +7,13 @@ describe("WWTP directory", () => {
   it("links every plant once and totals only the matching calendar year", () => {
     expect(new Set(latest.rows.map((r) => r.href)).size).toBe(50);
     expect(latest).toMatchObject({ year: 2026, reporting: 50, flagged: 35, results: 221, months: 517 });
-    expect(prior).toMatchObject({ year: 2025, reporting: 49, flagged: 29, results: 166, months: 586 });
+    expect(prior).toMatchObject({ year: 2025, reporting: 50, flagged: 30, results: 180, months: 598 });
     expect(prior.rows.find((r) => r.id === "OH0027952")).toMatchObject({
-      flags: null,
-      months: null,
-      flow: null,
-      gaps: null,
+      flags: 14,
+      months: 12,
+      flow: 4.037,
+      gaps: [],
+      outfall: "001",
     });
     expect(prior.rows.find((r) => r.id === "OH0026069")?.months).toBe(12);
   });

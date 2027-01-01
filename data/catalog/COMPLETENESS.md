@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2027-01-01T20:34:41.784039+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2027-01-01T20:51:23.040819+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **553** catalogued datasets — **342** reviewed.
-- **537** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
-- Against the clock: **145** current · **8** overdue · **93** on a schedule but undated · **307** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **554** catalogued datasets — **342** reviewed.
+- **538** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **146** current · **8** overdue · **93** on a schedule but undated · **307** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -84,7 +84,7 @@ Snapshot reconciled: **2027-01-01T20:34:41.784039+00:00**. Regenerate with `wate
 | extracted | urbana | 4 | 4 | 0 | 0 |
 | extracted | van-wert | 6 | 6 | 0 | 0 |
 | extracted | violet-township | 4 | 4 | 0 | 0 |
-| extracted | wapakoneta | 7 | 7 | 0 | 0 |
+| extracted | wapakoneta | 8 | 8 | 0 | 0 |
 | extracted | watershed | 1 | 1 | 0 | 0 |
 | extracted | west-union | 6 | 6 | 0 | 0 |
 | extracted | wilmington | 5 | 5 | 0 | 0 |
@@ -192,7 +192,7 @@ Snapshot reconciled: **2027-01-01T20:34:41.784039+00:00**. Regenerate with `wate
 | urbana | 87 | 64 | 23 |
 | van-wert | 92 | 70 | 22 |
 | violet-township | 84 | 58 | 26 |
-| wapakoneta | 91 | 64 | 27 |
+| wapakoneta | 92 | 65 | 27 |
 | west-union | 89 | 64 | 25 |
 | wilmington | 91 | 68 | 23 |
 | wpafb | 90 | 65 | 25 |
