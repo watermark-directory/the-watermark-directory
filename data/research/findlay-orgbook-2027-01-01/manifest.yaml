@@ -1,0 +1,47 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay PO 5045 recipient, BC coverage and Ohio alternate names
+  requests_sent: 0
+  paid_documents: 0
+site: findlay
+prior_review: data/research/findlay-trade-names-2027-01-01/manifest.yaml
+name_pattern_case_insensitive: '\bone[\W_]*hydro\b'
+british_columbia:
+  endpoint: https://orgbook.gov.bc.ca/api/v4/search/topic
+  facets: https://orgbook.gov.bc.ca/api/v4/search/topic/facets
+  parameters: {q: One Hydro, inactive: any, latest: any, revoked: any, ordering: '-score'}
+  method: Follow next up to ten pages per query. Start unfiltered, then apply each entity_type category, then reason_description categories in facet order until the distinct source_id count equals the unfiltered total.
+  pages: 131
+  rows_with_duplicates: 964
+  first_ten_pages_unique: 100
+  additional_unique: 427
+  unique_source_ids: 527
+  sorted_source_ids_utf8_lf_terminated_sha256: ccdb50a3185fa36e3fc7752395e2dc4608254ed7e2e35627f303d12f18ca5e33
+  entity_type: {BC: 269, SP: 88, A: 74, LP: 42, S: 20, GP: 13, XP: 12, C: 6, LLC: 1, PA: 1, LIC: 1}
+  entity_status: {ACT: 266, HIS: 261}
+  matching_reason_category_counts: 56
+  field: results[].names[].text
+  name_counts: {entity_name: 527, entity_name_assumed: 1, business_number: 347}
+  matches: 0
+  prefix_only: BC1122304
+ohio:
+  business_search: https://businesssearch.ohiosos.gov/
+  business_search_access: Security check, no result obtained
+  employer_lookup:
+    url: https://www.bwc.ohio.gov/employer/services/EmployerMCOLookup/nlbwc/employermcolookup0.aspx
+    mode: Employer name/location, Complete search, no city filter
+    terms: [One Hydro, OneHydro]
+    response_for_both: No information available with the data provided.
+  fmcsa:
+    url: https://data.transportation.gov/resource/az4n-8mr2.json
+    rows_updated_epoch: 1798719321
+    where: phy_state='OH' OR carrier_mailing_state='OH'
+    select: dot_number,legal_name,dba_name
+    order: dot_number
+    limit: 50000
+    offsets: [0, 50000, 100000]
+    unique_dot_numbers: 126803
+    populated_dba: 27912
+    matches: 0
+    python_json_dumps_sort_keys_true_utf8_sha256: 68a2947e57f351505912f4c529ca5f981d295c8b06d9ae48bdc76562e7ad4428
+decision: Recipient unresolved. No change to equipment or cooling.
