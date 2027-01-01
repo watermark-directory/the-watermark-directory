@@ -1,0 +1,78 @@
+---
+import type { FacilityItem } from "@watermark/core/feeds";
+import { withBase } from "@watermark/core/site";
+import { FACILITY_STATUS_META, siteForSlug } from "@watermark/core/sites";
+import type { StudyTocPart } from "@watermark/core/study";
+import { facilityMapHref } from "~/lib/localFacilities";
+import StudySwitcher from "./StudySwitcher.astro";
+import StudyVerdictStrip from "./StudyVerdictStrip.astro";
+
+interface Props {
+  slug: string;
+  facility: FacilityItem;
+  toc: StudyTocPart[];
+  description: string;
+  inventory?: string;
+}
+const { slug, facility, toc, description, inventory } = Astro.props;
+const site = siteForSlug(slug)!;
+const stage = FACILITY_STATUS_META[facility.status];
+const map = facilityMapHref(slug, facility.key);
+const chapters = toc.flatMap((p) => p.chapters);
+const count = (status: string) => chapters.filter((c) => c.status === status).length;
+---
+<header id="study-top">
+  <StudySwitcher slug={slug} place={site.place} facilityKey={facility.key} />
+  <div class="opening">
+    <div>
+      <div class="eyebrow">Facility impact study · {site.place}</div>
+      <h1>{facility.name}</h1>
+      <a class="water" href={withBase(`/basins/#${site.basinMajor}`)}>{site.basin} ↗</a>
+      <p>{description}</p>
+      <div class="facts">
+        <span class="stage" style={{color:stage.color,background:stage.bg}}>{stage.label}</span>
+        {facility.operator && <span>{facility.operator}</span>}
+        {map && <a href={withBase(map)}>View on map ↗</a>}
+      </div>
+    </div>
+    <aside aria-label="Chapter coverage">
+      <div class="eyebrow">Evidence coverage</div>
+      <div class="number">{count("data")} <span>of {chapters.length}</span></div>
+      <div>chapters on the record</div>
+      <p>{count("partial")} partial · {inventory ?? `${count("gap")} gaps`}{count("na") > 0 && ` · ${count("na")} watching`}</p>
+    </aside>
+  </div>
+  <nav class="actions" aria-label="Read the study">
+    <a href={withBase(chapters[0].href)}>Start reading →</a>
+    <a href="#contents">Chapters ↓</a>
+    <slot name="actions" />
+  </nav>
+  <StudyVerdictStrip toc={toc} />
+</header>
+
+<style>
+  header { border-top:2px solid var(--bosc-ink); padding-top:.85rem; scroll-margin-top:5rem; }
+  .opening { display:grid; grid-template-columns:minmax(0,1fr) 15rem; gap:2rem; align-items:center; }
+  .eyebrow, .stage { font:650 .74rem/1.5 var(--bosc-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--bosc-forest); }
+  h1 { font:400 clamp(2.45rem,5vw,4.25rem)/1.04 Georgia,serif; letter-spacing:-.05em; text-wrap:balance; margin:.4rem 0 .65rem; overflow-wrap:anywhere; }
+  .water { font:italic 1.18rem/1.35 Georgia,serif; color:#305f6c; text-decoration:none; }
+  p { font-size:1.04rem; line-height:1.55; margin:.85rem 0; max-width:59ch; }
+  .facts, .actions { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; font-size:.92rem; overflow-wrap:anywhere; }
+  .stage { padding:.18rem .55rem; border:1px solid var(--bosc-rule); }
+  aside { background:var(--bosc-forest); color:white; padding:1.3rem; }
+  aside .eyebrow { color:#d1e8d7; }
+  .number { font:400 3.65rem/1 Georgia,serif; margin:.5rem 0; }
+  .number span { font-size:1.5rem; }
+  aside p { font-size:.87rem; margin:.65rem 0 0; color:#e6f3ea; padding-top:.6rem; border-top:1px solid #ffffff60; }
+  .actions { border-bottom:1px solid var(--bosc-rule); padding:1.15rem 0; gap:.75rem 1.4rem; }
+  .actions :global(a), .facts a { font-weight:650; color:var(--bosc-forest); text-underline-offset:.23em; }
+  .water:hover { text-decoration:underline; }
+  @media(max-width:720px) {
+    .opening { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    aside { padding:.85rem 1rem; font-size:.92rem; }
+    aside .eyebrow { display:none; }
+    .number, .number + div { display:inline; }
+    .number, .number span { font-size:1.35rem; }
+    aside p { padding:0; border:0; margin:.3rem 0 0; }
+  }
+</style>

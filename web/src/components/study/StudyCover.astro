@@ -1,7 +1,7 @@
 ---
 import { features } from "@watermark/core/features";
 import { siteForSlug } from "@watermark/core/sites";
-import StudySwitcher from "./StudySwitcher.astro";
+import StudyMasthead from "./StudyMasthead.astro";
 /**
  * The impact study — the cover (the missing-impact-study epic).
  *
@@ -25,18 +25,15 @@ import Base from "~/layouts/Base.astro";
 import EvidenceLegend from "~/components/EvidenceLegend.astro";
 import StudyNoteFrame from "~/components/study/StudyNoteFrame.astro";
 import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
-import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
 // Directly, NOT via the `~/components/study` barrel: that barrel owns CHAPTER_SECTIONS and
 // would ship all 11 chapter components' CSS to a cover that renders none of it.
 import { STUDY_COMPONENTS } from "~/components/study/components";
-import { FACILITY_STATUS_META } from "@watermark/core/sites";
 import {
   chapterFacility,
   STUDY_STATUS_META,
   studyCoverLocalLine,
-  studyCoverSummary,
   studyInventory,
-  studyStatusSummary,
+  studyHref,
   studyToc,
 } from "@watermark/core/study";
 import { withBase, withSite } from "@watermark/core/site";
@@ -46,10 +43,7 @@ const site = siteForSlug(slug);
 const place = site?.place ?? slug;
 const facility = chapterFacility(slug)!;
 const toc = studyToc(slug);
-const summary = studyStatusSummary(slug);
 const inventory = studyInventory(slug);
-const facStatus = facility.status;
-const facMeta = FACILITY_STATUS_META[facStatus];
 
 const title = facility.name;
 const dek = `What public records show about the environmental and economic effects of ${facility.name} in ${place}, and which questions remain open.`;
@@ -65,11 +59,6 @@ const abstract =
   (facility?.key ? await getEntry("study", `${slug}/${facility.key}/_cover`) : undefined) ??
   (await getEntry("study", `${slug}/_cover`));
 const AbstractContent = abstract?.data.live === true ? (await render(abstract)).Content : null;
-// No authored abstract ⇒ the cover still opens with a summary, assembled from the verdicts
-// (`studyCoverSummary`) and labelled as assembled. It restates the contents; it claims nothing.
-const coverSummary = AbstractContent ? [] : studyCoverSummary(toc);
-// Local assessments get one line on the cover whichever standfirst rendered: an authored
-// abstract does not know which ones the record has since triggered.
 const coverLocal = studyCoverLocalLine(toc);
 
 // The contents, split per part: chapters with a verdict keep a full row; Watch chapters
@@ -82,28 +71,11 @@ const parts = toc.map((p) => ({
 const pad = (n: number): string => String(n).padStart(2, "0");
 ---
 
-<Base title={`${title} — Impact study`} trailLeaf={title} section="study" description={dek}>
+<Base rail={false} title={`${title} — Impact study`} trailLeaf={title} section="study" description={dek}>
   <article class="studycover">
-    <StudySwitcher slug={slug} place={place} facilityKey={facility.key} />
-    <header class="studycover-head">
-      <div class="studycover-eyebrow">Facility impact study · {place}</div>
-      <h1 class="studycover-h1">{title}</h1>
-      <p class="studycover-dek">{dek}</p>
-      <p class="studycover-facility">
-        <span class="studycover-facchip" style={`color:${facMeta.color};background:${facMeta.bg}`}>
-          {facMeta.label}
-        </span>
-        {facility.operator && <span class="studycover-operator">{facility.operator}</span>}
-      </p>
-      <p class="studycover-count">
-        {summary.data} of {summary.total} chapters on the record · {summary.partial} partial ·{" "}
-        {inventory.summary}{
-          summary.na > 0 && ` · ${summary.na} watching`
-        }
-      </p>
-
-      <StudyVerdictStrip toc={toc} />
-    </header>
+    <StudyMasthead slug={slug} facility={facility} toc={toc} description={dek} inventory={inventory.summary}>
+      <a slot="actions" href={withBase(studyHref(slug, "missing", facility.key))}>Missing records →</a>
+    </StudyMasthead>
 
     {
       AbstractContent && (
@@ -114,48 +86,19 @@ const pad = (n: number): string => String(n).padStart(2, "0");
     }
 
     {
-      coverSummary.length > 0 && (
-        <StudyNoteFrame label="Summary · assembled from the chapter verdicts">
-          {coverSummary.map((line) => (
-            <p class="studysum-line">
-              <strong>{line.lead}.</strong> {line.text}{" "}
-              {line.chapters.map((ch, i) => (
-                // one expression per chapter: a line break here would print a space before the comma
-                <><a href={withBase(ch.href)}>{ch.def.title}</a>{i < line.chapters.length - 1 ? ", " : "."}</>
-              ))}
-            </p>
-          ))}
-          {coverLocal && (
-            <p class="studysum-line">
-              <strong>{coverLocal.lead}.</strong> {coverLocal.text}{" "}
-              {coverLocal.modules.map((m, i) => (
-                <><a href={withBase(m.href)}>{m.title}</a>{i < coverLocal.modules.length - 1 ? ", " : "."}</>
-              ))}
-            </p>
-          )}
-          <p class="studysum-note">
-            No abstract has been written for {place} yet. This summary restates the verdicts below;
-            it adds no reading of its own.
-          </p>
-        </StudyNoteFrame>
-      )
-    }
-
-    {
-      AbstractContent && coverLocal && (
+      coverLocal && (
         <StudyNoteFrame label="Local assessments · assembled from the chapters">
-          {coverLocal && (
           <p class="studysum-line">
             <strong>{coverLocal.lead}.</strong> {coverLocal.text}{" "}
             {coverLocal.modules.map((m, i) => (
               <><a href={withBase(m.href)}>{m.title}</a>{i < coverLocal.modules.length - 1 ? ", " : "."}</>
             ))}
           </p>
-        )}
         </StudyNoteFrame>
       )
     }
 
+    <div id="contents" tabindex="-1">
     {
       parts.map(({ part, rows, watching }) => (
         <section class="studypart">
@@ -217,6 +160,7 @@ const pad = (n: number): string => String(n).padStart(2, "0");
       ))
     }
 
+    </div>
     <section class="studycover-legend">
       <EvidenceLegend heading="How to read the tags" />
       <p class="studycover-legendnote">
@@ -235,73 +179,9 @@ const pad = (n: number): string => String(n).padStart(2, "0");
 </Base>
 
 <style>
-  .studycover {
-    max-width: 860px;
-  }
-  .studycover-eyebrow {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--bosc-muted);
-    margin-bottom: 0.6rem;
-  }
-  .studycover-h1 {
-    font-size: 2.1rem;
-    font-weight: 800;
-    letter-spacing: -0.6px;
-    line-height: 1.08;
-    margin: 0;
-  }
-  .studycover-dek {
-    font-size: var(--fs-body-rel);
-    line-height: 1.6;
-    color: #3a4036;
-    max-width: 640px;
-    margin: 0.9rem 0 0;
-  }
-  .studycover-facility {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 10px;
-    font-size: 0.95rem;
-    margin: 1.1rem 0 0;
-  }
-  .studycover-facchip {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    font-weight: 700;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    border: 1px solid var(--bosc-rule);
-    padding: 2px 8px;
-    flex: 0 0 auto;
-  }
-  /* Name + operator flow as ONE inline run, so a narrow column wraps the sentence instead of
-     splitting it into two squeezed flex columns. */
-  .studycover-operator {
-    color: var(--bosc-muted);
-  }
-  .studycover-count {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-    color: var(--bosc-muted);
-    margin: 0.8rem 0 0;
-  }
-  /* The fallback summary — plain sentences in the abstract's frame, one per verdict. */
-  .studysum-line {
-    margin: 0.55rem 0 0;
-    line-height: 1.55;
-  }
-  .studysum-note {
-    margin: 0.9rem 0 0;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    color: var(--bosc-muted);
-  }
-
+  .studycover { max-width:60rem; margin-inline:auto; }
+  #contents, .studytoc-row { scroll-margin-top:5rem; }
+  .studysum-line { line-height:1.55; }
   /* The abstract's frame lives in `StudyNoteFrame.astro` — one owner, shared with the
      chapter note. */
   .studycover-legend {
@@ -329,12 +209,7 @@ const pad = (n: number): string => String(n).padStart(2, "0");
     text-transform: uppercase;
     color: var(--bosc-muted);
   }
-  .studypart-title {
-    font-size: 1.4rem;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-    margin: 0.2rem 0 0;
-  }
+  .studypart-title { font:400 2rem/1.15 Georgia,serif; letter-spacing:-.04em; margin:.25rem 0 0; }
   .studypart-dek {
     font-size: var(--fs-sm-rel);
     color: var(--bosc-muted);
