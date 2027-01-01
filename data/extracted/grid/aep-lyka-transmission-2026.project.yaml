@@ -14,16 +14,20 @@ meta:
   extracted_at: '2026-07-11'
   updated_at: '2027-01-01'
   method: >-
-    Read AEP outreach materials and the PJM deck's text and rendered slides.
-    The December deck matches the Portsmouth capture by SHA-256. OPSB search dates
-    refer to the original July review.
+    Compared the August 2025 need and December 2026 solution slides, including
+    the rendered maps, with AEP outreach materials. Both PJM downloads match the
+    Portsmouth captures by SHA-256. The OPSB search dates to July 2026.
   sources:
     primary:
       - file: data/documents/grid/aep-lyka-2026/Lyka_ProjectFactsheet_V2.pdf
       - file: data/documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
+      - file: data/documents/grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf
+        url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2025/20250805/20250805-item-07---aep-supplemental-projects.pdf
+        pages: [5, 6, 7]
+        title: AEP Supplemental Projects, PJM TEAC, 2025-08-05
       - file: data/documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf
         url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-item-03---aep-supplemental-projects---presentation.pdf
-        pages: [26, 34, 35, 37, 39]
+        pages: [26, 29, 34, 35, 37, 39]
         title: AEP Supplemental Projects, PJM TEAC, 2026-12-01
       - url: https://www.ohiohistory.org/wp-content/uploads/2026/03/SubmissionsReceivedApril2026.pdf   # Ohio History Connection (SHPO) official project-submissions log (2026ALL68059) — a state-agency record of its own review track, not press; cited by URL (not locally captured)
     secondary:
@@ -60,14 +64,15 @@ project:
       AEP labels the proposed customer connections Bosc. The April fact sheet
       describes an unnamed commercial facility. The December slides identify the
       stations by project name and leave the legal customer [open].
-    source: Lyka_ProjectFactsheet_V2.pdf p.1 and AEP Supplemental Projects pp.34–35, 39
+    source: Lyka_ProjectFactsheet_V2.pdf p.1 and AEP Supplemental Projects (2026-12-01) pp.34–35, 39
 
 pjm_teac:
   meeting: '2026-12-01'
   stage: Proposed solution
   delivery_request:
     tag: '[verified]'
-    source: AEP Supplemental Projects p.26
+    source: AEP Supplemental Projects (2025-08-05 p.5 and 2026-12-01 p.26)
+    original_heading: Maddox Creek, OH/E. Lima, OH
     need: AEP-2025-OH016
     previous_need_meeting: '2025-08-05'
     location: West of East Lima station, Lima, Ohio
@@ -76,9 +81,22 @@ pjm_teac:
     ultimate_demand_mw: 900
     requested_initial_service: '2028-12-31'
     customer: null  # Unnamed on p.26. No date given for ultimate demand.
+  corridor_evidence:
+    tag: '[verified]'
+    source: PJM TEAC 2025-08-05 pp.5–7 and 2026-12-01 pp.26, 29, 34–35
+    statement: >-
+      August slide 5 identifies OH016 separately under Maddox Creek and East Lima.
+      Its map labels the East Lima–Maddox Creek 345 kV circuit. December slide 26
+      repeats the need number, customer marker west of East Lima, demand levels
+      and requested date. Slide 34 proposes tapping that circuit to reach Lyka.
+      Slides 34–35 name the proposed Lyka–Bosc customer lines.
+    other_requests: >-
+      August slides 6–7 distinguish OH018 (300 MW, Findlay) and OH019 (Van Wert).
+      OH019 also requested 500 MW by December 31, 2028. December slide 29 gives
+      1,300 MW total for OH019. The initial load and date alone cannot identify OH016.
   proposed_facilities:
     tag: '[verified]'
-    source: AEP Supplemental Projects pp.34–35 (lines), 37 (station), 39 (ratings)
+    source: AEP Supplemental Projects (2026-12-01) pp.34–35 (lines), 37 (station), 39 (ratings)
     grouped_needs: [AEP-2024-IM014, AEP-2025-OH016, AEP-2025-OH017, AEP-2025-OH018, AEP-2025-OH019]
     voltage_kv: 345
     station: Lyka
@@ -98,12 +116,13 @@ pjm_teac:
         estimate_usd_millions: 2.6
   bosc_load_attribution:
     tag: '[inference]'
-    source: AEP Supplemental Projects pp.26, 34–35
+    source: PJM TEAC 2025-08-05 p.5 and 2026-12-01 pp.26, 34–35
     statement: >-
-      The East Lima location, voltage and proposed Lyka connection support linking
-      OH016 to BOSC. AEP groups five needs and never explicitly assigns the unnamed
-      request to Bosc. Both demand levels and the requested start date share this
-      qualification. The request gives no measure of IT load or backup generation.
+      The original corridor heading and mapped location match the proposed supply
+      to Lyka, strengthening the inference that BOSC requested 500 MW initially
+      and 900 MW ultimately, with initial service requested for December 31, 2028.
+      Neither deck explicitly assigns OH016 to BOSC. The December solution groups
+      five needs. These figures measure neither IT load nor backup generation.
   service_agreement:
     tag: '[open]'
     statement: The proposal establishes neither a contract nor energization or metered demand.
@@ -173,7 +192,7 @@ opsb_case_status:
 google_bistrozzi_attribution:
   tag: '[inference]'
   statement: >-
-    AEP Supplemental Projects pp.34–35 corroborate the Bosc project name.
+    AEP Supplemental Projects (2026-12-01) pp.34–35 corroborate the Bosc project name.
     The site between North West and North Cole streets matches local reporting
     on the Google campus and the Bistrozzi permit (data/extracted/permits/4132514.epa.yaml).
     Neither Google nor Bistrozzi LLC is named as the contracting party in the deck.
@@ -196,8 +215,8 @@ corridor_linkage:
       (referred to PUCO / utility)"). This is the first primary-utility-project
       instrument in the corpus that begins to answer that referral — AEP Ohio is
       proposing dedicated 345 kV infrastructure. Its April fact sheet targeted
-      summer 2028 for the facilities. The December request concerns initial
-      customer service, a separate milestone (AEP Supplemental Projects p.26).
+      summer 2028 for the facilities. The request first presented in August 2025 concerns initial
+      customer service, a separate milestone (AEP Supplemental Projects (2026-12-01) p.26).
     source: data/extracted/permits/4132514.epa.yaml (Response to Comments, "Power Grid" topic); Lyka_ProjectFactsheet_V2.pdf
   serving_utility_corroboration:
     tag: '[inference]'
@@ -206,7 +225,7 @@ corridor_linkage:
       township as the Bosc campus corroborates (does not newly establish) the
       existing AEP Ohio serving-utility finding — grounded in the relator data
       appendix's AEP Ohio tariff citation and Allen County commissioners' Res
-      #974-25 (AEP-Ohio Power three-phase-service agreement). AEP Supplemental Projects pp.34–35 now name
+      #974-25 (AEP-Ohio Power three-phase-service agreement). AEP Supplemental Projects (2026-12-01) pp.34–35 now name
       the proposed Bosc connections directly.
     source: >-
       Lyka_ProjectFactsheet_V2.pdf; data/extracted/legal/select-committee-2026/relator-testimony/bosc-data-appendix-2026-06-01.md

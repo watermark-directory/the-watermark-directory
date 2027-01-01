@@ -319,6 +319,11 @@ Every `*.pdf` cited across `extracted/**` resolves to a real file under `data/do
 names Bosc 1A/1B and 2A/2B as proposed Lyka connections (pp. 34–35, 39) `[verified]`.
 Page 26 describes an unnamed customer west of East Lima station seeking 500 MW initially
 and 900 MW ultimately. The grouped solution covers five needs.
+[August 5, 2025 slides 5–7](../../documents/grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf#page=5)
+place OH016 on the Maddox Creek–East Lima corridor and distinguish it from Findlay
+and Van Wert `[verified]`. The corridor matches the proposed Lyka tap on December
+slide 34. The preliminary 500 MW and requested date also fit Van Wert (OH019),
+so those details alone cannot identify the customer.
 
 | Still owed | Why | Where to get it |
 |---|---|---|

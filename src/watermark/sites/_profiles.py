@@ -491,7 +491,8 @@ _LIMA = SiteProfile(
         "(345kV substation + line, same township; data/extracted/grid/"
         "aep-lyka-transmission-2026.project.yaml) and AEP's PJM TEAC slides "
         "(2026-12-01, pp. 34-35), which name proposed Lyka-Bosc lines [verified]. "
-        "Assigning the unnamed p. 26 request to BOSC remains [inference]."
+        "The OH016 heading (2025-08-05, p. 5) matches the proposed Maddox Creek-East Lima "
+        "tap for Lyka. Assigning the unnamed OH016 request to BOSC remains [inference]."
     ),
     # grid
     lmp_usd_mwh=45.81,  # connector-sourced AEP-zone 2025 day-ahead annual mean (#121)
