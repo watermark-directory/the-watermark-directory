@@ -1,0 +1,135 @@
+.method {
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-bottom: 2rem;
+  border-top: 2px solid var(--bosc-ink);
+  color: var(--bosc-ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.method :is(p,h1,h2,h3,ul,dl,dd,ol) { margin: 0; }
+.method :is(h1,h2,h3) {
+  color: inherit;
+  font: 400 2.05rem/1.15 Georgia,serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.method h1 { font-size: clamp(2.65rem,5.5vw,4.5rem); line-height: 1.03; letter-spacing: -.05em; margin: .5rem 0 1rem; }
+.method h3 { font-size: 1.45rem; letter-spacing: -.025em; margin-bottom: .45rem; }
+.method :is(a,summary) { color: var(--bosc-forest); font-weight: 650; text-underline-offset: .2em; }
+.method summary { cursor: pointer; }
+.method :focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 3px; }
+.method [id], .method[id] { scroll-margin-top: 5rem; }
+.method .method-kicker, .method .method-sources h2 {
+  color: var(--bosc-forest);
+  font: 650 .76rem/1.5 var(--bosc-mono);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.method-cover, .method-reading {
+  display: grid;
+  grid-template-columns: minmax(0,2.2fr) minmax(15rem,1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+.method-cover, .method-heading { padding: 2rem 0; }
+.method-intro { font-size: 1.12rem; max-width: 56ch; }
+.method-index { background: var(--bosc-forest); padding: .35rem 1.15rem; }
+.method .method-index a {
+  display: flex;
+  justify-content: space-between;
+  gap: .65rem;
+  color: white;
+  padding: .85rem 0;
+  text-decoration: none;
+  font-size: .96rem;
+}
+.method-index a + a { border-top: 1px solid #ffffff55; }
+.method-index span { font-family: var(--bosc-mono); white-space: nowrap; }
+.method-index a:focus-visible { outline-color: white; }
+.method .method-index a:hover, .method-directory a:hover h3, .method .method-next a:hover { text-decoration: underline; }
+.method-section { border-top: 2px solid var(--bosc-forest); padding: 1.5rem 0 2rem; }
+.method-section > h2 { margin-bottom: 1.2rem; }
+.method-section > .method-kicker { margin-bottom: .45rem; }
+.method-directory, .method-legend, .method-next {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  column-gap: 2rem;
+}
+.method-legend > div, .method-directory a { padding: 1.1rem 0; border-top: 1px solid var(--bosc-rule); }
+.method-legend dd { margin-top: .5rem; }
+.method .method-approx {
+  border-top: 1px solid var(--bosc-rule);
+  padding-top: .9rem;
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  color: var(--bosc-muted);
+  font-size: .95rem;
+}
+.method-approx strong { color: var(--bosc-forest); font: 700 1.45rem/1 var(--bosc-mono); }
+.method-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; padding: 0; list-style: none; counter-reset: step; }
+.method-steps > *::before {
+  display: block;
+  counter-increment: step;
+  content: counter(step,decimal-leading-zero);
+  font: 600 .86rem/1.4 var(--bosc-mono);
+  margin-bottom: .5rem;
+  color: var(--bosc-forest);
+}
+.method-directory a { display: block; text-decoration: none; }
+.method-directory a:is(:hover,:target) { border-color: var(--bosc-forest); }
+.method-directory a:target { background: var(--bosc-surface); padding-inline: .85rem; }
+.method-directory p { color: var(--bosc-muted); font-weight: 400; }
+.method .method-custody { background: var(--bosc-surface); margin-top: 1.5rem; padding: .25rem 1.25rem; }
+.method-custody div { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; padding: 1rem 0; }
+.method-custody div + div { border-top: 1px solid var(--bosc-rule); }
+.method-custody dt { font-weight: 650; }
+.method-skills { margin-top: 1.25rem; }
+.method-skills p, .method-skills ul { margin-top: .75rem; max-width: 68ch; }
+.method-skills ul { padding-left: 1.25rem; }
+
+.method-browse { display: flow-root; padding: .9rem 0; border-bottom: 1px solid var(--bosc-rule); font-size: .95rem; }
+.method-browse > a { float: left; margin-right: 1rem; }
+.method-browse summary { width: fit-content; margin-left: auto; }
+.method-browse details div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1px; background: var(--bosc-rule); border: 1px solid var(--bosc-rule); margin-top: .85rem; }
+.method-browse details a { background: var(--bosc-bg); padding: .75rem; text-decoration: none; }
+.method-browse details a:hover { text-decoration: underline; }
+.method-browse a[aria-current], .method-sources { background: var(--bosc-forest); color: white; }
+.method-reading { align-items: start; border-top: 2px solid var(--bosc-forest); padding: 1.75rem 0; }
+.method-reading aside { grid-column: 2; grid-row: 1; }
+.method-text { grid-column: 1; grid-row: 1; font-size: 1.06rem; line-height: 1.65; }
+.method-reading h2 { font-size: 1.7rem; margin-bottom: .6rem; }
+.method-reading section + section { margin-top: 1.5rem; }
+.method-sources { padding: 1.25rem; }
+.method .method-sources h2 { color: inherit; }
+.method-sources ul { list-style: none; padding: 0; }
+.method-sources li { padding: .55rem 0; }
+.method-sources li + li { border-top: 1px solid #ffffff55; }
+.method-sources li:last-child { padding-bottom: 0; }
+.method-limit { border-left: 3px solid var(--bosc-forest); padding-left: 1rem; }
+.method-limit h2 { font-size: 1.35rem; }
+.method-example { background: var(--bosc-surface); padding: 1.25rem; border-top: 1px solid var(--bosc-forest); }
+.method-example a { display: inline-block; margin-top: .8rem; font-size: .94rem; }
+.method-next { padding-top: 1rem; border-top: 1px solid var(--bosc-ink); }
+.method .method-next a { font: 400 1.4rem/1.2 Georgia,serif; text-decoration: none; }
+.method-next span { display: block; margin-bottom: .5rem; }
+.method-next a:last-child { text-align: right; }
+
+@media (max-width: 750px) {
+  .method-cover, .method-reading, .method-steps, .method-directory, .method-legend, .method-custody div { grid-template-columns: minmax(0,1fr); }
+  .method-cover, .method-heading, .method-section { padding: 1.4rem 0; }
+  .method-cover, .method-reading { gap: 1.3rem; }
+  .method-index a { padding-block: .65rem; }
+  .method-reading aside, .method-text { grid-column: auto; grid-row: auto; }
+  .method-reading aside { order: 1; }
+  .method-custody div { gap: .4rem; }
+  .method-intro, .method-text { font-size: 1rem; }
+  .method-section h2 { font-size: 1.8rem; }
+  .method-next { gap: .9rem; }
+  .method .method-next a { font-size: 1.2rem; }
+}
+@media (max-width: 395px) {
+  .method-browse > a { float: none; }
+  .method-browse summary { margin: .6rem 0 0; }
+}
