@@ -1,27 +1,23 @@
 ---
 import { features } from "@watermark/core/features";
-import Base from "~/layouts/Base.astro";
+import AccountFrame from "~/layouts/AccountFrame.astro";
 import { withBase } from "@watermark/core/site";
 
 // No auth gate: the signed token in the URL is the credential.
 // The page reads `?token=` from the URL client-side and calls the API.
 ---
 
-<Base title="Unsubscribe" section="home" rail={false}>
-  <div class="account-page">
-    <div class="account-flow" id="unsub-flow">
-      <p class="account-flow-msg" id="unsub-msg">Processing your request&hellip;</p>
-      <div id="unsub-actions" hidden>
-        <a href={withBase("/")} class="btn">Return home</a>
-        {features.auth && (<a href={withBase("/account")} class="btn btn--ghost">Manage preferences</a>)}
-      </div>
+<AccountFrame title="Email updates" flow>
+  <div id="unsub-flow">
+    <p role="status" id="unsub-msg">Updating your subscription…</p>
+    <div id="unsub-actions" class="account-actions" hidden>
+      <a href={withBase("/")} class="btn">Return home</a>
+      {features.auth && (<a href={withBase("/account#notifications")} class="btn btn--ghost">Manage preferences</a>)}
     </div>
   </div>
-</Base>
+</AccountFrame>
 
 <script>
-  import { withBase } from "@watermark/core/base";
-
   (async function () {
     const msg = document.getElementById("unsub-msg");
     const actions = document.getElementById("unsub-actions");
@@ -33,10 +29,10 @@ import { withBase } from "@watermark/core/site";
 
     const params = new URLSearchParams(window.location.search);
     const token = params.get("token");
-    if (!token) { finish("No token provided."); return; }
+    if (!token) { finish("This link is incomplete. Open the unsubscribe link in your most recent notification email."); return; }
 
     try {
-      const res = await fetch(`${withBase("/api/auth/unsubscribe")}?token=${encodeURIComponent(token)}`);
+      const res = await fetch(`/api/auth/unsubscribe?token=${encodeURIComponent(token)}`);
       if (res.ok) {
         const data = (await res.json()) as { removed?: string };
         finish(`You have been unsubscribed from "${data.removed ?? "notifications"}". You can re-enable notifications from your account preferences at any time.`);
@@ -51,31 +47,3 @@ import { withBase } from "@watermark/core/site";
     }
   })();
 </script>
-
-<style>
-  .account-page {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40vh;
-    padding: var(--sp-8);
-  }
-
-  .account-flow {
-    text-align: center;
-    max-width: 36rem;
-  }
-
-  .account-flow-msg {
-    font-size: var(--fs-sm);
-    color: var(--bosc-muted);
-    margin-bottom: var(--sp-4);
-  }
-
-  #unsub-actions {
-    display: flex;
-    gap: var(--sp-3);
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-</style>

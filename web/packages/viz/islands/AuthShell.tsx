@@ -3,22 +3,19 @@
  *
  * Reads the ID token from sessionStorage on mount (client-only; renders nothing
  * on SSR). Shows "Sign in" when logged out and an avatar chip when logged in.
- * On logout: clears sessionStorage, calls /api/account/logout (clears the
- * HttpOnly refresh cookie), then redirects to the Cognito /logout endpoint.
- *
+ * The logout route clears the local session and ends the Hosted UI session.
  * The header loads this component only when the public Cognito settings are present.
  */
 import { useEffect, useState } from "react";
-import { type AuthUser, clearIdToken, clearPkceVerifier, currentUser } from "@watermark/viz/auth";
+import { type AuthUser, currentUser } from "@watermark/viz/auth";
 
 interface Props {
   /** Base URL path to /account/login (base-aware). */
   loginHref: string;
-  /** Base URL path to /account/logout (base-aware). */
-  logoutHref: string;
+  accountHref: string;
 }
 
-export default function AuthShell({ loginHref, logoutHref }: Props): JSX.Element | null {
+export default function AuthShell({ loginHref, accountHref }: Props): JSX.Element | null {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -54,41 +51,17 @@ export default function AuthShell({ loginHref, logoutHref }: Props): JSX.Element
 
   const initial = user.email.charAt(0).toUpperCase();
 
-  async function handleSignOut(e: React.MouseEvent): Promise<void> {
-    e.preventDefault();
-    clearIdToken();
-    clearPkceVerifier();
-    try {
-      await fetch("/api/account/logout", { method: "POST" });
-    } catch {
-      // proceed regardless
-    }
-    // Redirect to /account/logout which will end the Cognito Hosted UI session.
-    window.location.href = logoutHref;
-  }
-
   return (
-    <span className="account-chip account-chip--in">
-      <span
-        className="account-chip-avatar"
-        role="img"
-        title={user.email}
-        aria-label={`Signed in as ${user.email}`}
-      >
+    <a
+      className="account-chip account-chip--in"
+      href={accountHref}
+      aria-label={`Account for ${user.email}`}
+      title="Your account"
+    >
+      <span className="account-chip-avatar" aria-hidden="true">
         {initial}
       </span>
-      {user.role !== "standard" && (
-        <span className="account-chip-role">{user.role === "admin" ? "admin" : "site-admin"}</span>
-      )}
-      <button
-        className="account-chip-signout"
-        onClick={(e) => void handleSignOut(e)}
-        type="button"
-        aria-label="Sign out"
-        title="Sign out"
-      >
-        out
-      </button>
-    </span>
+      <span className="account-chip-label">Account</span>
+    </a>
   );
 }

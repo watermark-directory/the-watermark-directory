@@ -1,5 +1,5 @@
 ---
-import Base from "~/layouts/Base.astro";
+import AccountFrame from "~/layouts/AccountFrame.astro";
 import { withBase } from "@watermark/core/site";
 
 const cognitoDomain = import.meta.env.PUBLIC_COGNITO_DOMAIN;
@@ -9,15 +9,13 @@ const enabled = Boolean(cognitoDomain && clientId);
 const postLogoutPath = withBase("/");
 ---
 
-<Base title="Signing out…" section="home" rail={false}>
-  <div class="account-page">
-    <div class="account-flow">
-      <p class="account-flow-msg">
-        {enabled ? "Signing you out…" : "Sign-in is not enabled on this deployment."}
-      </p>
-    </div>
+<AccountFrame title="Sign out" flow>
+  <p role="status" id="logout-msg">{enabled ? "Ending your session…" : "Accounts are unavailable here."}</p>
+  <div class="account-actions" id="logout-actions" hidden={enabled}>
+    <a class="btn" href={withBase("/account/logout")}>Try again</a>
+    <a href={withBase("/")}>Return home</a>
   </div>
-</Base>
+</AccountFrame>
 
 {
   enabled && (
@@ -43,26 +41,10 @@ const postLogoutPath = withBase("/");
         logoutUrl.searchParams.set("client_id", clientId);
         logoutUrl.searchParams.set("logout_uri", location.origin + postLogoutPath);
         location.href = logoutUrl.toString();
-      })();
+      })().catch(() => {
+        document.getElementById("logout-msg").textContent = "We could not finish. Check your connection and allow browser storage, then try again.";
+        document.getElementById("logout-actions").hidden = false;
+      });
     </script>
   )
 }
-
-<style>
-  .account-page {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 40vh;
-    padding: var(--sp-8);
-  }
-
-  .account-flow {
-    text-align: center;
-  }
-
-  .account-flow-msg {
-    font-size: var(--fs-sm);
-    color: var(--bosc-muted);
-  }
-</style>

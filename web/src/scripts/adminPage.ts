@@ -94,16 +94,20 @@ function renderAuditTrail(entries: AuditEntry[]): string {
 }
 
 async function loadAuditTrail(token: string, sub: string, container: Element): Promise<void> {
+  const div = container.querySelector(".audit-trail-body");
+  if (!div) return;
   try {
     const res = await fetch(`${AUDIT_URL}?sub=${encodeURIComponent(sub)}`, {
       headers: bearer(token),
     });
-    if (!res.ok) return;
+    if (!res.ok) {
+      div.textContent = "Audit history unavailable.";
+      return;
+    }
     const entries = (await res.json()) as AuditEntry[];
-    const div = container.querySelector(".audit-trail-body");
-    if (div) div.innerHTML = renderAuditTrail(entries);
+    div.innerHTML = renderAuditTrail(entries);
   } catch {
-    // best-effort
+    div.textContent = "Audit history unavailable.";
   }
 }
 
@@ -119,7 +123,7 @@ function renderUserCard(user: AdminUser, callerRole: string): string {
   ).join("");
 
   const sitesInput = `<input type="text" name="admin-sites" value="${escapeHtml(user.adminSites.join(", "))}"
-      placeholder="comma-separated slugs" style="width:100%">`;
+      placeholder="comma-separated slugs" aria-label="Admin site slugs">`;
 
   const groupsSection =
     callerRole === "admin"
@@ -282,7 +286,7 @@ async function handleSearch(token: string, q: string, callerRole: string): Promi
   try {
     const res = await fetch(`${USERS_URL}?q=${encodeURIComponent(q)}`, { headers: bearer(token) });
     if (res.status === 401) {
-      window.location.href = LOGIN_PATH;
+      window.location.href = `${LOGIN_PATH}?next=${encodeURIComponent(window.location.pathname)}`;
       return;
     }
     if (res.status === 403) {
