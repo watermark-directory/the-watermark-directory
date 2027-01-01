@@ -1,44 +1,16 @@
 ---
-/**
- * The "my stories" account route (#1096) — hosts the `MyStories` client island: a reader's own
- * Stories (owner-scoped by the `/api/stories` endpoint), by status, with edit / share / delete and
- * the new-story entry point. Sits under the site chrome ("Your stories"); `?preview` shows a sample.
- */
-import Base from "~/layouts/Base.astro";
-import StoriesDisabled from "~/components/StoriesDisabled.astro";
+import StoriesFrame from "~/layouts/StoriesFrame.astro";
 import MyStories from "@watermark/viz/islands/stories/MyStories.tsx";
-import { withSite } from "@watermark/core/site";
-import { activeSite, siteForSlug } from "@watermark/core/sites";
+import { siteHref } from "@watermark/core/site";
 import { storiesUiEnabled, storyToolPaths } from "@watermark/core/storiesFlag";
 
 export const getStaticPaths = storyToolPaths;
-
 const { slug } = Astro.props as { slug: string };
-const site = siteForSlug(slug) ?? activeSite();
-const enabled = storiesUiEnabled();
-
-const composeHref = withSite("/stories/compose");
-const readHref = withSite("/stories/read");
+// Only development emits these routes when Stories is off. Use local samples there.
+const sampleOnly = !storiesUiEnabled();
+const composeHref = siteHref(slug, "/stories/compose");
+const readHref = siteHref(slug, "/stories/read");
 ---
-
-<Base title={`Your stories — ${site.place}`} section="stories" rail={false} noindex>
-  <div class="story-mine-page">
-    {
-      enabled ? (
-        <MyStories client:only="react" newHref={composeHref} composeHref={composeHref} readHref={readHref} />
-      ) : (
-        <StoriesDisabled message="Reader-authored stories are coming soon.">
-          <a href="?preview=1">Preview the account view</a>
-        </StoriesDisabled>
-      )
-    }
-  </div>
-</Base>
-
-<style>
-  .story-mine-page {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 40px 32px 96px;
-  }
-</style>
+<StoriesFrame slug={slug} page="mine" title="Your stories">
+  <MyStories client:only="react" sampleOnly={sampleOnly} siteSlug={slug} composeHref={composeHref} readHref={readHref} />
+</StoriesFrame>

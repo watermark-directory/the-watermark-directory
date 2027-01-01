@@ -14,6 +14,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { CATALOG_KINDS, type CatalogKind } from "@watermark/core/catalog";
+import { withBase } from "@watermark/core/base";
 import { currentUser } from "@watermark/viz/auth";
 import {
   type EditorBlock,
@@ -47,6 +48,7 @@ const uid = () => `r${seq++}`;
 const row = (block: EditorBlock): Row => ({ id: uid(), block });
 
 export interface StoryEditorProps {
+  sampleOnly: boolean;
   siteSlug: string;
   /** The per-site render-catalog asset URL (built via `withSite` on the page). */
   atomsUrl: string;
@@ -54,7 +56,7 @@ export interface StoryEditorProps {
   readHref: string;
 }
 
-export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEditorProps) {
+export default function StoryEditor({ siteSlug, atomsUrl, readHref, sampleOnly }: StoryEditorProps) {
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [catalogError, setCatalogError] = useState(false);
@@ -76,11 +78,13 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
   const [errors, setErrors] = useState<AuthorError[]>([]);
   const [savedNote, setSavedNote] = useState<string | null>(null);
 
+  const preview = sampleOnly || new URLSearchParams(location.search).has("preview");
   // Load the render catalog (grab panel + atom previews) and, in edit mode, the Story.
   useEffect(() => {
     let live = true;
+    if (!preview && !currentUser()) return;
     const params = new URLSearchParams(window.location.search);
-    const preview = params.has("preview");
+
     (async () => {
       const cat = preview ? FIXTURE_CATALOG : await loadRenderCatalog(atomsUrl);
       if (!live) return;
@@ -91,13 +95,8 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
 
       // Edit mode is terminal: if `?id=` is present we either load that Story or surface an error —
       // we never fall through to new-story seeding (which would silently turn an edit into a create).
-      const editId = params.get("id");
+      const editId = preview ? null : params.get("id");
       if (editId) {
-        if (!currentUser()) {
-          setLoadError("Sign in to edit this story.");
-          setReady(true);
-          return;
-        }
         const res = await getStory(editId);
         if (!live) return;
         if (!res.ok) {
@@ -110,6 +109,11 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
           return;
         }
         const s = res.value.story;
+        if (s.site !== siteSlug) {
+          setLoadError("Open this story from the site where it was written.");
+          setReady(true);
+          return;
+        }
         setId(s.id);
         setShareId(s.share_id);
         setStale(s.stale);
@@ -126,8 +130,11 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
       }
 
       // new: seed from the grab tray, else the preview sample, else a minimal starter.
-      const tray = readTray();
-      if (preview) {
+      const tray = readTray(preview);
+      if (preview && (params.get("preview") !== "tray" || !tray.length)) {
+        setTitle("Following the land transfers");
+        setDek("What the deeds tell us about the buyer of record.");
+        setSlug("land-transfers");
         seedPreview(setRows, setSnaps);
       } else if (tray.length > 0) {
         setRows(tray.map((t) => row({ type: "atom", handle: t.handle })));
@@ -136,11 +143,16 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
         setRows([row({ type: "heading", level: 2, text: "" }), row({ type: "paragraph", text: "" })]);
       }
       setReady(true);
-    })();
+    })().catch(() => {
+      if (live) {
+        setLoadError("Could not open this story. Reload to try again.");
+        setReady(true);
+      }
+    });
     return () => {
       live = false;
     };
-  }, []);
+  }, [atomsUrl, preview, siteSlug]);
 
   const catalogAtoms = useMemo(() => Object.values(catalog), [catalog]);
   const filtered = useMemo(
@@ -153,7 +165,11 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
 
   const setBlockText = (rid: string, text: string) =>
     setRows((rs) =>
-      rs.map((r) => (r.id === rid && "text" in r.block ? { ...r, block: { ...r.block, text } } : r)),
+      rs.map((r) => {
+        if (r.id !== rid) return r;
+        if (r.block.type === "list") return { ...r, block: { ...r.block, items: text.split("\n") } };
+        return "text" in r.block ? { ...r, block: { ...r.block, text } } : r;
+      }),
     );
   const removeRow = (rid: string) => setRows((rs) => rs.filter((r) => r.id !== rid));
   const addBlock = (block: EditorBlock) => setRows((rs) => [...rs, row(block)]);
@@ -171,6 +187,7 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
   };
 
   async function save(nextStatus: "draft" | "published") {
+    if (preview || saving) return;
     setErrors([]);
     setSavedNote(null);
     const localErrors: AuthorError[] = [];
@@ -194,10 +211,19 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
       source_text: serializeBlocksToDsl(rows.map((r) => r.block)),
     };
     setSaving(true);
-    const res = id ? await updateStory(id, input) : await createStory(input);
+    const res = await (id ? updateStory(id, input) : createStory(input)).catch(() => null);
     setSaving(false);
+    if (!res) {
+      setErrors([{ kind: "unsupported", message: "Check your connection and try again." }]);
+      return;
+    }
     if (res.ok) {
-      if (!id) setId(res.value.id);
+      if (!id) {
+        setId(res.value.id);
+        const url = new URL(location.href);
+        url.searchParams.set("id", res.value.id);
+        history.replaceState(null, "", url);
+      }
       setShareId(res.value.share_id);
       setStale(false); // a successful save re-validated every handle against the current catalog
       setStatus(nextStatus);
@@ -212,6 +238,21 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
     else setErrors([{ kind: "unsupported", message: res.error ?? "Couldn't save the story." }]);
   }
 
+  if (!preview && !currentUser() && !ready) {
+    const next = encodeURIComponent(location.pathname + location.search);
+    return (
+      <header>
+        <h1>Compose a story</h1>
+        <p>Sign in to write, save and share a story from this site’s record.</p>
+        <div className="story-links">
+          <a className="story-action" href={`${withBase("/account/login")}?next=${next}`}>
+            Sign in →
+          </a>
+          <a href="?preview=1">Try the sample editor</a>
+        </div>
+      </header>
+    );
+  }
   if (!ready)
     return (
       <div style={{ padding: "60px 0", textAlign: "center", color: "var(--ink-muted)" }}>Loading editor…</div>
@@ -224,17 +265,26 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
 
   return (
     <div style={{ maxWidth: 1180, margin: "0 auto" }}>
-      <TopBar
-        status={status}
-        saving={saving}
-        onPasteDemo={() => setPasteToast(true)}
-        onSaveDraft={() => save("draft")}
-        onPublish={() => save("published")}
-      />
+      <header className="story-toolbar">
+        <h1>Compose a story</h1>
+        {preview ? (
+          <span className="story-meta">Sample · Changes aren’t saved</span>
+        ) : (
+          <div className="story-links">
+            <StatusPill status={status} />
+            <Btn variant="ghost" onClick={() => save("draft")} disabled={saving}>
+              Save draft
+            </Btn>
+            <Btn variant="forest" onClick={() => save("published")} disabled={saving}>
+              Publish
+            </Btn>
+          </div>
+        )}
+      </header>
       {catalogError && (
         <Banner tone="warn">
-          <b>Couldn't load the catalog.</b> Cited atoms may not preview correctly and the grab panel is empty.
-          Reload the page to try again.
+          <b>Couldn't load the catalog.</b> Citations are unavailable until the sources load. Reload the page
+          to try again.
         </Banner>
       )}
       {stale && (
@@ -257,76 +307,35 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
       )}
       {pasteToast && (
         <Banner tone="warn" onDismiss={() => setPasteToast(false)}>
-          <b>Paste blocked.</b> The clipboard included raw HTML. A Story can only hold the closed block
-          vocabulary — heading, paragraph, blockquote, list, callout, and cited atoms. Nothing was inserted.
+          <b>Paste blocked.</b> Paste plain text to add it to your story.
         </Banner>
       )}
 
-      {/* title / dek / slug */}
-      <input
-        type="text"
-        placeholder="Story title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        style={{
-          width: "100%",
-          boxSizing: "border-box",
-          border: "none",
-          borderBottom: "2px solid var(--ink)",
-          background: "transparent",
-          fontFamily: "var(--font-sans)",
-          fontWeight: 800,
-          fontSize: 32,
-          letterSpacing: "-0.5px",
-          color: "var(--ink)",
-          padding: "6px 0 10px",
-          marginBottom: 10,
-          outline: "none",
-        }}
-      />
-      <textarea
-        placeholder="One-line dek — what this story is about"
-        value={dek}
-        onChange={(e) => setDek(e.target.value)}
-        rows={2}
-        style={{
-          width: "100%",
-          boxSizing: "border-box",
-          border: "1px solid var(--line-hair)",
-          background: "var(--bone-surface)",
-          fontFamily: "var(--font-sans)",
-          fontSize: 14,
-          lineHeight: 1.5,
-          color: "var(--ink-prose)",
-          padding: "9px 11px",
-          outline: "none",
-          resize: "vertical",
-          marginBottom: 8,
-        }}
-      />
-      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 24 }}>
-        <span style={{ fontFamily: mono, fontSize: 11, color: "var(--ink-faint)" }}>
-          /{siteSlug}/stories/
-        </span>
-        <input
-          type="text"
-          value={slug}
-          onChange={(e) => setSlug(e.target.value)}
-          placeholder="story-slug"
-          style={{
-            border: "1px solid var(--line-hair)",
-            background: "var(--bone-surface)",
-            fontFamily: mono,
-            fontSize: 11,
-            color: "var(--ink-muted)",
-            padding: "4px 7px",
-            outline: "none",
-            width: 220,
-          }}
-        />
+      <div className="story-details">
+        <label>
+          Title
+          <input value={title} placeholder="Story title" onChange={(e) => setTitle(e.target.value)} />
+        </label>
+        <label>
+          Summary
+          <textarea
+            rows={2}
+            value={dek}
+            placeholder="What does the record show?"
+            onChange={(e) => setDek(e.target.value)}
+          />
+        </label>
+        <label>
+          Story slug
+          <input
+            value={slug}
+            maxLength={80}
+            onChange={(e) => setSlug(e.target.value)}
+            placeholder="words-with-dashes"
+          />
+        </label>
       </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "330px 1fr", gap: 28, alignItems: "start" }}>
+      <div className="story-workspace">
         <GrabPanel
           query={query}
           onQuery={setQuery}
@@ -360,54 +369,6 @@ export default function StoryEditor({ siteSlug, atomsUrl, readHref }: StoryEdito
 }
 
 // --- top bar + banners ----------------------------------------------------------------------
-function TopBar({
-  status,
-  saving,
-  onPasteDemo,
-  onSaveDraft,
-  onPublish,
-}: {
-  status: string;
-  saving: boolean;
-  onPasteDemo: () => void;
-  onSaveDraft: () => void;
-  onPublish: () => void;
-}) {
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 16,
-        marginBottom: 18,
-        flexWrap: "wrap",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <a
-          href="mine"
-          style={{ color: "var(--forest)", fontSize: 13, fontWeight: 700, textDecoration: "none" }}
-        >
-          ‹ My stories
-        </a>
-        <StatusPill status={status} />
-      </div>
-      <div style={{ display: "flex", gap: 10 }}>
-        <Btn variant="ghost" onClick={onPasteDemo}>
-          ▶ simulate: paste raw HTML
-        </Btn>
-        <Btn variant="ghost" onClick={onSaveDraft} disabled={saving}>
-          Save draft
-        </Btn>
-        <Btn variant="forest" onClick={onPublish} disabled={saving}>
-          Publish
-        </Btn>
-      </div>
-    </div>
-  );
-}
-
 function StatusPill({ status }: { status: string }) {
   const published = status === "published";
   return (
@@ -531,32 +492,12 @@ function GrabPanel({
 }) {
   const kinds: ("all" | CatalogKind)[] = ["all", ...CATALOG_KINDS];
   return (
-    <div
-      style={{
-        border: "1px solid var(--line-hair)",
-        background: "var(--bone-surface)",
-        padding: 16,
-        position: "sticky",
-        top: 16,
-      }}
-    >
-      <div
-        style={{
-          fontFamily: mono,
-          fontSize: 10,
-          fontWeight: 800,
-          letterSpacing: "0.6px",
-          textTransform: "uppercase",
-          color: "var(--ink-faint)",
-        }}
-      >
-        The catalog
-      </div>
-      <div style={{ fontSize: 12, color: "var(--ink-faint)", lineHeight: 1.4, margin: "6px 0 10px" }}>
-        Grab an atom — a live pointer, never a copy. Every kind gets its own render slot at read time.
-      </div>
+    <div className="story-sources">
+      <h2>Sources</h2>
+      <p>Add a citation to the end of your story.</p>
       <input
         type="text"
+        aria-label="Search sources"
         placeholder="Search records, entities, places…"
         value={query}
         onChange={(e) => onQuery(e.target.value)}
@@ -569,7 +510,7 @@ function GrabPanel({
           fontSize: 13,
           padding: "9px 10px",
           marginBottom: 10,
-          outline: "none",
+
           color: "var(--ink-prose)",
         }}
       />
@@ -580,6 +521,7 @@ function GrabPanel({
             <button
               key={k}
               type="button"
+              aria-pressed={active}
               onClick={() => onKindFilter(k)}
               style={{
                 fontFamily: mono,
@@ -587,7 +529,7 @@ function GrabPanel({
                 fontWeight: 700,
                 letterSpacing: "0.4px",
                 textTransform: "uppercase",
-                padding: "3px 8px",
+                padding: "6px 8px",
                 cursor: "pointer",
                 border: "none",
                 background: active ? "var(--ink)" : "var(--bone-band)",
@@ -599,8 +541,18 @@ function GrabPanel({
           );
         })}
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 7, maxHeight: 560, overflow: "auto" }}>
-        {atoms.length === 0 && <div style={{ fontSize: 12, color: "var(--ink-faint)" }}>No atoms match.</div>}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 7,
+          maxHeight: "min(40vh, 26rem)",
+          overflow: "auto",
+        }}
+      >
+        {atoms.length === 0 && (
+          <div style={{ fontSize: 12, color: "var(--ink-faint)" }}>No sources match.</div>
+        )}
         {atoms.map((a) => (
           <div
             key={a.handle}
@@ -664,7 +616,7 @@ function AddMenu({ onAdd }: { onAdd: (b: EditorBlock) => void }) {
     { label: "H4", block: { type: "heading", level: 4, text: "New heading" } },
     { label: "¶ Paragraph", block: { type: "paragraph", text: "" } },
     { label: "❝ Blockquote", block: { type: "blockquote", text: "" } },
-    { label: "• List", block: { type: "list", ordered: false, items: ["New item"] } },
+    { label: "• List", block: { type: "list", ordered: false, items: [""] } },
     { label: "◆ Callout · note", block: { type: "callout", variant: "note", text: "" } },
     { label: "◆ Callout · info", block: { type: "callout", variant: "info", text: "" } },
     { label: "◆ Callout · warning", block: { type: "callout", variant: "warning", text: "" } },
@@ -744,7 +696,7 @@ function BlockRow({
           ? { color: "var(--bone-surface)", background: "var(--ink)" }
           : { color: "var(--ink-muted)", background: "var(--bone-band)" };
   return (
-    <div style={{ display: "flex", gap: 10, alignItems: "flex-start", marginBottom: 14 }}>
+    <div className="story-block">
       <div style={{ flex: "0 0 52px", paddingTop: 6, textAlign: "right" }}>
         <span
           style={{
@@ -833,25 +785,7 @@ function EditableBlock({
   onChange: (text: string) => void;
   onPaste: (e: React.ClipboardEvent) => void;
 }) {
-  if (block.type === "list") {
-    return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 5, padding: "4px 6px" }}>
-        {block.items.map((it, i) => (
-          <div
-            key={i}
-            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 15, color: "var(--ink-prose)" }}
-          >
-            <span style={{ color: "var(--ink-faint)" }}>•</span>
-            {it}
-          </div>
-        ))}
-        <div style={{ fontFamily: mono, fontSize: 10.5, color: "var(--ink-faint)" }}>
-          list items edit inline in the full build
-        </div>
-      </div>
-    );
-  }
-  const text = "text" in block ? block.text : "";
+  const text = block.type === "list" ? block.items.join("\n") : "text" in block ? block.text : "";
   const isHeading = block.type === "heading";
   const size = isHeading
     ? block.level === 2
@@ -877,11 +811,20 @@ function EditableBlock({
   return (
     <div style={wrap}>
       <textarea
+        aria-label={block.type === "list" ? "List, one item per line" : tagLabel(block)}
         value={text}
         onChange={(e) => onChange(e.target.value)}
         onPaste={onPaste}
-        rows={block.type === "paragraph" ? 3 : block.type === "callout" ? 2 : 1}
-        placeholder={placeholderFor(block)}
+        rows={
+          block.type === "list"
+            ? Math.max(3, block.items.length)
+            : block.type === "paragraph"
+              ? 3
+              : block.type === "callout"
+                ? 2
+                : 1
+        }
+        placeholder={block.type === "list" ? "One item per line" : placeholderFor(block)}
         style={{
           width: "100%",
           boxSizing: "border-box",
@@ -898,7 +841,7 @@ function EditableBlock({
               ? "var(--ink-muted)"
               : "var(--ink-prose)",
           resize: "vertical",
-          outline: "none",
+
           padding: block.type === "callout" ? 0 : "4px 6px",
         }}
       />

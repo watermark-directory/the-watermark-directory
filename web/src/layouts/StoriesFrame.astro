@@ -1,0 +1,31 @@
+---
+import Base from "./Base.astro";
+import { siteHref } from "@watermark/core/site";
+import { siteForSlug } from "@watermark/core/sites";
+import "../styles/stories.css";
+
+interface Props {
+  slug: string;
+  page: "mine" | "compose" | "read" | "grab-demo";
+  title: string;
+}
+const { slug, page, title } = Astro.props;
+const place = siteForSlug(slug)?.place ?? slug;
+const links = [
+  ["mine", "Your stories"],
+  ["compose", "Compose"],
+  ["grab-demo", "Collect sources"],
+];
+---
+<Base title={`${title} — ${place}`} section="stories" rail={false} noindex>
+  <div class:list={["stories", `stories-${page}`]}>
+    <nav aria-label="Stories">
+      <span>{place} · Stories</span>
+      {links.map(([route,label]) => (
+        <a href={siteHref(slug, `/stories/${route}`)} aria-current={route === page ? "page" : undefined}>{label}</a>
+      ))}
+    </nav>
+    <noscript>Enable JavaScript to use Stories.</noscript>
+    <slot />
+  </div>
+</Base>

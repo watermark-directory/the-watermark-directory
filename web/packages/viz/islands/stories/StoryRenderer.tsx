@@ -42,15 +42,15 @@ function Block({
 }) {
   switch (block.type) {
     case "heading": {
-      const size = block.level === 2 ? 24 : block.level === 3 ? 20 : 17;
-      const weight = block.level === 4 ? 700 : 800;
+      const size = block.level === 2 ? 32 : block.level === 3 ? 25 : 21;
+      const weight = 400;
       const ls = block.level === 2 ? "-0.4px" : block.level === 3 ? "-0.3px" : "-0.1px";
       return (
         <div
           role="heading"
           aria-level={block.level}
           style={{
-            fontFamily: "var(--font-sans)",
+            fontFamily: "Georgia, serif",
             fontWeight: weight,
             fontSize: size,
             letterSpacing: ls,

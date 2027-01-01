@@ -21,7 +21,7 @@ import {
 import ReportControl from "./ReportControl";
 import StoryRenderer from "./StoryRenderer";
 import { getPublicStory, getStory, loadRenderCatalog } from "./client";
-import { mono } from "./parts";
+import { withBase } from "@watermark/core/base";
 
 interface Loaded {
   ownerKind: "site" | "user";
@@ -37,13 +37,15 @@ interface Loaded {
 }
 
 export interface StoryReaderProps {
+  siteSlug: string;
+  sampleOnly: boolean;
   /** Render a bundled fixture Story instead of fetching (design preview). */
   preview?: "reader" | "editorial";
   /** The per-site render-catalog asset URL (built via `withSite` on the page). */
   atomsUrl?: string;
 }
 
-export default function StoryReader({ preview, atomsUrl }: StoryReaderProps) {
+export default function StoryReader({ preview, atomsUrl, sampleOnly, siteSlug }: StoryReaderProps) {
   const [state, setState] = useState<{
     status: "loading" | "ready" | "error";
     data?: Loaded;
@@ -57,7 +59,7 @@ export default function StoryReader({ preview, atomsUrl }: StoryReaderProps) {
     const params = new URLSearchParams(window.location.search);
     // `preview` can come from the prop (a dedicated preview page) or `?preview=` (the reader route).
     const mode = preview ?? (params.get("preview") as "reader" | "editorial" | null);
-    if (mode) {
+    if (mode || sampleOnly) {
       const fx = mode === "editorial" ? FIXTURE_EDITORIAL_STORY : FIXTURE_READER_STORY;
       setState({
         status: "ready",
@@ -100,6 +102,13 @@ export default function StoryReader({ preview, atomsUrl }: StoryReaderProps) {
           return;
         }
         const s = res.value.story;
+        if (s.site !== siteSlug) {
+          setState({
+            status: "error",
+            message: "This story belongs to another site. Check the original link.",
+          });
+          return;
+        }
         setState({
           status: "ready",
           data: {
@@ -114,7 +123,9 @@ export default function StoryReader({ preview, atomsUrl }: StoryReaderProps) {
             shareId: share,
           },
         });
-      })();
+      })().catch(() => {
+        if (live) setState({ status: "error", message: "Could not load this story. Reload to try again." });
+      });
       return () => {
         live = false;
       };
@@ -122,7 +133,7 @@ export default function StoryReader({ preview, atomsUrl }: StoryReaderProps) {
 
     const id = params.get("id");
     if (!id) {
-      setState({ status: "error", message: "No story specified." });
+      setState({ status: "error", message: "Open a story from your library or use a shared link." });
       return;
     }
     if (!currentUser()) {
@@ -151,6 +162,13 @@ export default function StoryReader({ preview, atomsUrl }: StoryReaderProps) {
         return;
       }
       const s = res.value.story;
+      if (s.site !== siteSlug) {
+        setState({
+          status: "error",
+          message: "This story belongs to another site. Check the original link.",
+        });
+        return;
+      }
       setState({
         status: "ready",
         data: {
@@ -163,126 +181,64 @@ export default function StoryReader({ preview, atomsUrl }: StoryReaderProps) {
           atoms,
         },
       });
-    })();
+    })().catch(() => {
+      if (live) setState({ status: "error", message: "Could not load this story. Reload to try again." });
+    });
     return () => {
       live = false;
     };
-  }, [preview]);
+  }, [preview, sampleOnly, atomsUrl, siteSlug]);
 
   if (state.status === "loading") return <Centered>Loading…</Centered>;
   if (state.status === "error" || !state.data)
-    return <Centered>{state.message ?? "Something went wrong."}</Centered>;
+    return (
+      <Centered>
+        <p>{state.message ?? "Could not load this story."}</p>
+        {!currentUser() && new URLSearchParams(location.search).has("id") && (
+          <a
+            className="story-action"
+            href={
+              withBase("/account/login") + "?next=" + encodeURIComponent(location.pathname + location.search)
+            }
+          >
+            Sign in →
+          </a>
+        )}
+      </Centered>
+    );
 
   const d = state.data;
   const isUser = d.ownerKind === "user";
   return (
-    <article style={{ maxWidth: 720, margin: "0 auto" }}>
-      <div
-        style={{
-          fontFamily: mono,
-          fontSize: 11,
-          fontWeight: 800,
-          letterSpacing: "1px",
-          textTransform: "uppercase",
-          color: "var(--forest)",
-          marginBottom: 8,
-        }}
-      >
-        {isUser ? "Reader story" : "Editorial story"}
-      </div>
-      <h1
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontWeight: 800,
-          fontSize: 38,
-          letterSpacing: "-0.9px",
-          lineHeight: 1.05,
-          margin: "0 0 10px",
-          color: "var(--ink)",
-          textWrap: "pretty",
-        }}
-      >
-        {d.title}
-      </h1>
-      <div
-        style={{
-          fontSize: 16,
-          color: "var(--ink-prose)",
-          lineHeight: 1.5,
-          maxWidth: 620,
-          marginBottom: 20,
-          textWrap: "pretty",
-        }}
-      >
-        {d.dek}
-      </div>
-
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          paddingBottom: 22,
-          borderBottom: "1px solid var(--line-hair)",
-          marginBottom: 30,
-        }}
-      >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            background: "var(--ink)",
-            color: "var(--bone-surface)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontFamily: mono,
-            fontWeight: 700,
-            fontSize: 14,
-            flex: "0 0 auto",
-          }}
-        >
-          {(d.author || "?").charAt(0).toUpperCase()}
+    <article className="story-reading">
+      <header>
+        <div className="story-meta">
+          {(sampleOnly || preview || new URLSearchParams(location.search).get("preview")) && "Sample · "}
+          {isUser ? "Reader story" : "Editorial story"}
         </div>
-        <div>
-          <div style={{ fontSize: 13.5, fontWeight: 700, color: "var(--ink)" }}>{d.author}</div>
-          <div
-            style={{
-              fontFamily: mono,
-              fontSize: 10.5,
-              letterSpacing: "0.7px",
-              textTransform: "uppercase",
-              color: "var(--ink-faint)",
-            }}
-          >
-            {d.updated}
+        <h1>{d.title}</h1>
+        {d.dek && <p>{d.dek}</p>}
+        <div className="story-byline">
+          <div>
+            <strong>{d.author}</strong>
+            <small>{d.updated}</small>
           </div>
+          <p>
+            {isUser
+              ? "The author chose the sources and wrote the commentary. Evidence labels apply to the cited records."
+              : "A guided reading of the public record by the Watermark team."}
+          </p>
         </div>
-        <div
-          style={{
-            marginLeft: "auto",
-            fontSize: 12,
-            color: "var(--ink-faint)",
-            maxWidth: 280,
-            textAlign: "right",
-            lineHeight: 1.4,
-          }}
-        >
-          {isUser
-            ? "Reader-assembled. The prose is theirs; every citation resolves live against the record."
-            : "Site-authored — shares the exact same renderer as a reader Story. Only the byline differs."}
-        </div>
-      </div>
-
+      </header>
       <StoryRenderer doc={d.doc} atoms={d.atoms} />
 
       {d.isPublic && d.shareId && (
         <footer style={{ marginTop: 40, paddingTop: 20, borderTop: "1px solid var(--line-hair)" }}>
           <p
             style={{
-              fontSize: 12.5,
+              fontSize: 15,
               lineHeight: 1.55,
-              color: "var(--ink-faint)",
+              color: "var(--ink-muted)",
               maxWidth: 620,
               margin: "0 0 14px",
             }}

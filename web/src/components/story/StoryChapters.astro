@@ -20,7 +20,7 @@ const full = variant === "full";
   {
     story.chapters.map((c) => (
       <li class:list={["walk-chapter", !c.live && "is-draft"]}>
-        <span class="walk-step-badge">{c.step}</span>
+        <span class="walk-step-badge">{String(c.step).padStart(2, "0")}</span>
         <span class="walk-chapter-main">
           {c.live ? (
             <a class="walk-chapter-title" href={chapterHref(story, c.slug)}>{c.title}</a>
@@ -28,12 +28,10 @@ const full = variant === "full";
             <span class="walk-chapter-title">{c.title} <span class="walk-draft-tag">drafting</span></span>
           )}
           <span class="walk-chapter-skill">{c.skill}</span>
-          <span class="walk-chapter-anchor">Anchor: {c.anchor}</span>
+          <span class="walk-chapter-anchor">{c.anchor}</span>
         </span>
         {full && c.live && (
-          <a class="walk-chapter-go" href={chapterHref(story, c.slug)} aria-label={`Read chapter ${c.step}`}>
-            →
-          </a>
+          <span class="walk-chapter-go" aria-hidden="true">→</span>
         )}
       </li>
     ))

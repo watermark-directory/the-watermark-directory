@@ -26,7 +26,7 @@ const leave = leaveHref ?? walkContentsHref(story);
 ---
 
 <nav class="walk-bar" aria-label={`Story — chapter ${step} of ${total}`}>
-  <span class="walk-bar-label">The story</span>
+  <span class="walk-bar-label">{story.title}</span>
   <div class="walk-dots">
     {
       chapters.map((c) => {
