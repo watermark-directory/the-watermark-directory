@@ -348,7 +348,9 @@ def test_lima_profile_is_explicit_evaporative() -> None:
     assert fnd is not None and fnd.cooling_model == CoolingModelType.DRY_AIR
     assert fnd.cooling_model_source == "reference"
     piqua = SITES["troy-piqua"].facility
-    assert piqua is not None and piqua.cooling_model == CoolingModelType.UNKNOWN
+    assert piqua is not None and piqua.cooling_model == CoolingModelType.CLOSED_LOOP_DRY
+    assert piqua.cooling_model_source == "reference"
+    assert "two buildings" in piqua.cooling_model_citation
     assert SITES["piketon"].facility is None  # a facility-less site ⇒ off
 
 

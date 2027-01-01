@@ -56,7 +56,7 @@ COVERAGE_RELPATH = "reference/oepa/ohd000001-coverage.yaml"
 
 # The cooling archetypes that make a recirculating / closed cooling claim under review by epic
 # #1676 — the mechanically-derived subset of the review cohort. A disclosed facility whose cooling
-# method is UNKNOWN (e.g. Troy-Piqua, pending #1486) is deliberately NOT swept in here: it has no
+# method is UNKNOWN is deliberately NOT swept in here: it has no
 # archetype claim to test yet and is handled in per-site B-review.
 _CANDIDATE_ARCHETYPES: frozenset[CoolingModelType] = frozenset(
     {CoolingModelType.CLOSED_LOOP_DRY, CoolingModelType.HYBRID_ADIABATIC}

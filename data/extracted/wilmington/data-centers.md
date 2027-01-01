@@ -1,14 +1,14 @@
 # Wilmington / Clinton Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Wilmington watershed point (Lytle Creek → Todd Fork →
-**Little Miami**). Status **as of 2026-07-11; litigation and ballot updated 2026-11-02; Ohio EPA instruments and the *Sharp* intervention order added 2026-12-20; the referendum result and the re-filed rezonings added 2026-12-28**. Tags are BOSC evidentiary discipline:
+**Little Miami**). Status **as of 2026-07-11; litigation and ballot updated 2026-11-02; Ohio EPA instruments and the *Sharp* intervention order added 2026-12-20; the referendum result and the re-filed rezonings added 2026-12-28; Ardent withdrawal reviewed 2027-01-01**. Tags are BOSC evidentiary discipline:
 `[verified]` = cited primary/government source, `[reported]` = credible secondary,
 `[reference]`, `[inference]`, `[open]`.
 
 **This register supersedes the 2026-07-03 scaffold and inverts its premise.** The prior
 flat-no-activity finding reflected only an empty corpus (#519 first pass): publicly disclosed
 since Nov 2025 are a ~471-acre / **$4B Amazon Data Services Inc.** campus on the former
-**Cosler Farm** (§1) and a second ~545-acre **Ardent/TAC** rezoning corridor (§2) — together
+**Cosler Farm** (§1) and a former ~545-acre **Ardent/TAC** proposal (§2) — together
 **1,023.764 ac deeded / 1,023.786 ac planar** of one US-68 S / SR-730 corridor
 `[verified — #1470; the union of the seven committed auditor parcels is a SINGLE polygon whose
 area equals the sum of the parts, so this is a measured contiguity, not the sum of two press
@@ -642,8 +642,8 @@ Residential)** to **LI (Light Industrial)**, and each names its owner:
 
 ### What this means for §2's status
 
-The project stays on the record as **confirmed**: its February rezoning failed, no one has withdrawn
-it, and the owners are asking again. If the new applications are refused, it becomes **rejected**.
+The December 28 classification of **confirmed** tracked the landowners’ applications.
+The December 1 testimony reviewed below supersedes that classification for the original proposal.
 
 ### Instruments to pull (added 2026-12-28)
 
@@ -709,3 +709,25 @@ missing-order question above. Federal Doc. 43 names O-24-70, O-25-36
 and O-25-48. It addresses site-plan procedure. It contains no ruling on
 the reported notice defect and no investment or equipment testimony.
 See the [docket entries](../legal/wilmington/sharp-v-wilmington.yaml).
+
+## December 1 testimony · reviewed January 1, 2027
+
+[reference] In the [Planning Commission transcript](https://ohiorecord.org/wilmington/meetings/2026-12-01-planning-commission-meeting-december-1-2026-0c5c472d-ec32-4384-99b8-aeab37296f8e?t=257)
+at 04:17–04:41 the representative for LT Land Development asks to discuss
+the adjacent Roberts tract together with LT's. At 06:07–06:21 he reports that
+the Ardent contract ended in summer and no data center is currently proposed.
+Use the [city agenda](https://storage.googleapis.com/proudcity/wilmingtonoh/2025/12/planning-commission-agenda-2026-12-01-1-45689da4.pdf)
+for tract identification. The automated transcript contains errors in names.
+
+[inference] Classify the original Ardent/TAC proposal as **withdrawn** from
+the confirmed stage. The hearing corroborates the earlier account from a
+representative of the four parcels cited above. Both could reflect the same
+speaker. The underlying termination instrument remains [open].
+
+[verified] The [election notice](https://www.boe.ohio.gov/clinton/c/upload/Election_NoticeofElection.pdf#page=10)
+lists O-26-04 through O-26-07 as four RR-to-LI zoning questions. The
+November vote concerned land use after the reported termination. It cannot
+establish a developer withdrawal date. The December and January applications
+do not establish a successor campus. Keep all four tracts in the historical
+footprint. Original IT demand and cooling remain [open]. No AWS assumptions
+or substation MW transfer to those tracts.

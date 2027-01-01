@@ -78,14 +78,20 @@ def test_compute_command_renders_all_three_water_bound_cases(
         # Documented evaporative (Fort Wayne since #1450): both bounds print, as for Lima.
         assert "(low, recovers #1)" in run("fort-wayne")
 
-        # Upper-only (Troy-Piqua, unknown): the dry lower bound is None, so only the evaporative
-        # upper bound prints, and the loop-closes line is REPLACED by the "does not bound" footer.
-        piqua = run("troy-piqua")
-        assert "cooling-water back-solve: upper bound only" in piqua
-        assert "does not bound the low; #1641 D4" in piqua
-        assert "the loop closes" not in piqua
+        # Exercise an undisclosed method without depending on an open live site.
+        from watermark.sites import SITES, CoolingModelType
+
+        assert "cooling-water back-solve: not applicable" in run("troy-piqua")
+        site = SITES["troy-piqua"]
+        fac = site.facilities[0].model_copy(update={"cooling_model": CoolingModelType.UNKNOWN})
+        with monkeypatch.context() as patch:
+            patch.setitem(SITES, "troy-piqua", site.model_copy(update={"facilities": (fac,)}))
+            unknown = run("troy-piqua")
+        assert "cooling-water back-solve: upper bound only" in unknown
+        assert "does not bound the low; #1641 D4" in unknown
+        assert "the loop closes" not in unknown
         assert (
-            "the cooling-water back-solve does not bound a dry/undisclosed-method campus" in piqua
+            "the cooling-water back-solve does not bound a dry/undisclosed-method campus" in unknown
         )
 
         assert "cooling-water back-solve: not applicable" in run("findlay")

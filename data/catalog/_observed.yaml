@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-31T20:51:43.256746+00:00'
+reconciled_at: '2027-01-01T10:42:17.094514+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -768,8 +768,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 34474a186b04589ba3fb406da8a6f67cad062eac0dde1245cad6b541497680b5
-    size_bytes: 1057879
+    sha256: fcffee26f6f99723bb87df17168136448351d0ae91dd8ae41964352d0c3f7b62
+    size_bytes: 1062148
     lfs_materialized: true
     file_count: 41
     missing: []
@@ -1059,8 +1059,8 @@ entries:
         standing: uncheckable
       troy-piqua:
         exists: true
-        sha256: 05c8e6e15fab731ce5980394fe4bfea2d8cb750ab5b49651ed3fcd76d11d5a22
-        size_bytes: 48202
+        sha256: 9360b8ff28e2345d8a478e81b4c063db84ae28d6401123ecf46252f67d422d9d
+        size_bytes: 50938
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1113,8 +1113,8 @@ entries:
         standing: uncheckable
       wilmington:
         exists: true
-        sha256: a95d1dfefec91d0879bfc4fdea03f4de573bc6335d1ad2b8f99233ff7b09b677
-        size_bytes: 50962
+        sha256: a60c9d0ee622b3b4444e829e7d19e14c0223b9e78d8b67a5ab112cdf647235e7
+        size_bytes: 52495
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1435,8 +1435,8 @@ entries:
     site_scope: site:toledo
   data-centers-troy-piqua:
     exists: true
-    sha256: 05c8e6e15fab731ce5980394fe4bfea2d8cb750ab5b49651ed3fcd76d11d5a22
-    size_bytes: 48202
+    sha256: 9360b8ff28e2345d8a478e81b4c063db84ae28d6401123ecf46252f67d422d9d
+    size_bytes: 50938
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1501,8 +1501,8 @@ entries:
     site_scope: site:west-union
   data-centers-wilmington:
     exists: true
-    sha256: a95d1dfefec91d0879bfc4fdea03f4de573bc6335d1ad2b8f99233ff7b09b677
-    size_bytes: 50962
+    sha256: a60c9d0ee622b3b4444e829e7d19e14c0223b9e78d8b67a5ab112cdf647235e7
+    size_bytes: 52495
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -3239,8 +3239,8 @@ entries:
         standing: undated
   eia-demand-pressure:
     exists: true
-    sha256: cca6359ac9191da071c20198134fb09b86be94c054f91746e73e432c0589ae32
-    size_bytes: 44899
+    sha256: a9796b45cea3a3bfa7d13452bf8376cbe410cb8fd46fd0fac2c4e98415360940
+    size_bytes: 45093
     lfs_materialized: true
     file_count: 14
     missing: []
@@ -3332,8 +3332,8 @@ entries:
         standing: undated
       troy-piqua:
         exists: true
-        sha256: 32586734b7e2caecafd11482c6ed7f658357659508a220ac1397b1069705a270
-        size_bytes: 3176
+        sha256: 2ef82879def1314ba4f0d6264d88277ec280f7a3bef2c3a3b6bb70541954af21
+        size_bytes: 3370
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -3377,8 +3377,8 @@ entries:
         standing: undated
   eia-grid-profile:
     exists: true
-    sha256: fb4141f03af73539caec00b340dd670595102be3c7bd721b381061b143e1ad18
-    size_bytes: 226755
+    sha256: 6898366e27f6f8d0875587b9a45cde3935a954f5cc9f3f695fd10a8116082156
+    size_bytes: 226757
     lfs_materialized: true
     file_count: 50
     missing: []
@@ -3740,8 +3740,8 @@ entries:
         standing: undated
       troy-piqua:
         exists: true
-        sha256: 64fb42dd5b515ce7057b7ca161f3e150dde026cb9c6fb438a4d074e828780087
-        size_bytes: 7791
+        sha256: c756a62ad3fb4ca683673b0f8f2b4cf9a23d2a2afda28cd39282f4cac519bf5f
+        size_bytes: 7793
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -6159,8 +6159,8 @@ entries:
     site_scope: site:columbus
   oepa-cooling-reconciliation:
     exists: true
-    sha256: e25d5869a2b2fe823f590907ac49946905d48d092a14f224c730086eecb1937e
-    size_bytes: 155318
+    sha256: c7e1f64f542d86a068b2a29b290b203fffafe70d6103d210e1ff955075919b3f
+    size_bytes: 155401
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -6269,8 +6269,8 @@ entries:
     site_scope: site:new-albany
   oepa-ohd000001-coverage:
     exists: true
-    sha256: 15b474ce5e19af2e6fb6969ad53b8c94c4d53aa008832e7b980919f85e4766bb
-    size_bytes: 29683
+    sha256: f56c8965f07dc3284fd096e05f6ad2256f9e5473293c0e4c4e04d7c0af4fbb58
+    size_bytes: 31431
     lfs_materialized: true
     file_count: 1
     missing: []

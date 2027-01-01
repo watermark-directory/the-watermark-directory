@@ -45,7 +45,7 @@ against what records *document*:
      re-archetype gate it can never license a ``[verified]`` re-archetype. It **sharpens** the gap:
      the harness back-solves the implied CoC from the reserved figures (an ``[inference]`` bracket,
      explicitly labeled *ceilings, not metered use* — never collapsed into a headline consumptive),
-     keeps the archetype pin as-is (Troy-Piqua stays ``unknown``), and emits a sharpened records
+     keeps the archetype pin as-is, and emits a sharpened records
      request for the executed instrument + metered use. The ``reserved_makeup`` / ``reserved_blowdown``
      account fields are kept **distinct** from ``documented_makeup`` / ``documented_blowdown`` so a
      reservation is never read as a metered figure.
@@ -419,8 +419,7 @@ class ReconciliationRecord(BaseModel):
     recommended_archetype: str | None = None
     recommended_source: str | None = None
     # The archetype pin the harness recommends KEEPING for a reservation_conflict (the site's real
-    # profile pin — "unknown" for Troy-Piqua, since a reservation ceiling is not an instrument and
-    # can't re-pin it). Populated only for a reservation_conflict; None for every other outcome.
+    # profile pin). Populated only for a reservation_conflict; None for every other outcome.
     kept_archetype: str | None = None
     # The C2 records-request lead payload (#1688) — present only for a gap outcome.
     lead: RecordsRequestLead | None = None
@@ -1329,7 +1328,7 @@ def reconcile_facility(
     actual-vs-ceiling denominator (``water_lead_ref`` = Springfield's #1415). ``kept_archetype`` is the site's REAL profile pin
     recorded on a reservation_conflict
     (the recommendation keeps it): pass it when ``fac`` is a constructed claim-under-test view whose
-    ``cooling_model`` differs from the profile's (Troy-Piqua's real pin is ``unknown``); it defaults
+    ``cooling_model`` differs from the profile's; it defaults
     to ``fac.cooling_model`` when the facility passed IS the profile facility.
 
     ``nonprocess_makeup`` (B6, #1686) is a documented, metered withdrawal that is on record but is
@@ -1461,7 +1460,7 @@ def reconcile_facility(
         # withdrawal instrument — keep the archetype pin (no re-archetype recommendation), and
         # sharpen the site's standing water lead + the C2 records request for the instrument. The
         # kept pin is the site's REAL profile archetype (fac.cooling_model unless the caller passes
-        # the real pin — Troy-Piqua's fac is a constructed closed_loop_dry view of an UNKNOWN pin).
+        # the real pin).
         recommended_archetype = None
         recommended_source = None
         kept_archetype_value = (kept_archetype or fac.cooling_model).value
@@ -1692,22 +1691,8 @@ def _documented_water(
 
 # ---------------------------------------------------- the Troy-Piqua B1 reservation conflict (#1681)
 
-# Troy-Piqua ("Project Klondike") is the sharpest documented conflict in the cohort, and the reason
-# the profile deliberately pins ``cooling_model=UNKNOWN``: the City's public FAQ claims closed-loop
-# (dry) cooling, while the negotiated Water & Wastewater Agreement reserves up to 2.0 MGD makeup +
-# ~1.0 MGD wastewater. Because the facility pins UNKNOWN it is NOT in A2's registry-derived cohort
-# (:func:`blowdown.closed_loop_candidates`) — so B1 reconciles it as an explicit, cited case: the
-# FAQ's closed_loop_dry CLAIM (a constructed dry-claim view, to get the ~0 prediction) against the
-# disclosed reservation ceilings. The reservation is a will-serve ceiling, read off the executed
-# agreement (held since 2026-12-26), NOT a metered use and NOT a discharge/withdrawal instrument — so the outcome is a
-# ``reservation_conflict`` that keeps the UNKNOWN pin and sharpens lead #1486; it never re-archetypes.
-_TROY_PIQUA_FAQ_CITE = (
-    "[reference] the City of Piqua's public FAQ describes closed-loop cooling with only an "
-    "'initial fill-up' + occasional top-offs (domestic-only ongoing use) — the low-water CLAIM under "
-    "test here. The profile itself deliberately pins cooling_model=UNKNOWN (the FAQ-vs-reservation "
-    "conflict is unresolved, lead #1486); this reconciliation TESTS the FAQ's dry framing, it does "
-    "not adopt it. See data/extracted/troy-piqua/data-centers.md 'Water / hydrology hook'."
-)
+# Test the two-building dry design against the negotiated ceilings. Keep the
+# conflict visible even though the equipment claim now has a building count.
 # The reservation ceilings, read off the EXECUTED agreement's Exhibit B (PDF page 17). They were held
 # only as press summaries until 2026-12-26, and the instrument confirmed both figures. Still a reserved
 # CAPACITY, never a metered withdrawal/discharge; kept off the documented_* slots so it is never read
@@ -1751,15 +1736,7 @@ _TROY_PIQUA_RESERVED_WASTEWATER = ProvenancedValue(
 
 
 def reconcile_troy_piqua(*, settings: Settings | None = None) -> ReconciliationRecord:
-    """The Troy-Piqua B1 reservation conflict (#1681) — FAQ closed-loop claim vs the 2.0 MGD reserve.
-
-    Not a control (a real registered site with a real conflict) and not in A2's cohort (it pins
-    ``UNKNOWN``): reconciled explicitly. The predicted ~0 water comes from a constructed
-    ``closed_loop_dry`` VIEW of the real ``Project Klondike`` facility (the FAQ's claim under test),
-    while the profile's actual ``UNKNOWN`` pin is what the recommendation keeps. Closed-loop-dry
-    needs no climatology, so a per-site ``Settings`` resolves it; the reservation ceilings feed the
-    ``reserved_*`` slots (never ``documented_*``) so a will-serve ceiling is not read as metered use.
-    """
+    """Compare the two-building design with the separate campus reservation (#1681)."""
     base = settings or get_settings()
     site_settings = _site_settings("troy-piqua", base)
     profile = SITES["troy-piqua"]
@@ -1767,28 +1744,18 @@ def reconcile_troy_piqua(*, settings: Settings | None = None) -> ReconciliationR
     if klondike is None:  # pragma: no cover - the registered profile always carries this facility
         raise ValueError(
             "troy-piqua profile has no 'Project Klondike' facility — the B1 reservation conflict "
-            "reconciles that facility's FAQ claim; the profile must register it (watermark.sites)"
+            "reconciles that facility's design claim; the profile must register it (watermark.sites)"
         )
-    # The FAQ CLAIM under test is closed_loop_dry; the profile itself stays UNKNOWN. model_copy keeps
-    # the real IT-load bracket (so the ~0 dry prediction is derived from the facility's own load).
-    faq_claim = klondike.model_copy(
-        update={
-            "cooling_model": CoolingModelType.CLOSED_LOOP_DRY,
-            "cooling_model_source": "reference",
-            "cooling_model_citation": _TROY_PIQUA_FAQ_CITE,
-        }
-    )
     return reconcile_facility(
-        faq_claim,
+        klondike,
         site="troy-piqua",
-        claim_source="reference",
-        claim_citation=_TROY_PIQUA_FAQ_CITE,
+        claim_source=klondike.cooling_model_source,
+        claim_citation=klondike.cooling_model_citation,
         settings=site_settings,
         reserved_makeup=_TROY_PIQUA_RESERVED_MAKEUP,
         reserved_blowdown=_TROY_PIQUA_RESERVED_WASTEWATER,
-        corroborators=resolve_corroborators(faq_claim, settings=site_settings),
+        corroborators=resolve_corroborators(klondike, settings=site_settings),
         water_lead_ref="#1486",
-        kept_archetype=klondike.cooling_model,  # the real profile pin (UNKNOWN), kept as-is
         is_control=False,
     )
 
@@ -1796,8 +1763,7 @@ def reconcile_troy_piqua(*, settings: Settings | None = None) -> ReconciliationR
 # ---------------------------------------------------- the Van Wert B2 disclosed-fill gap (#1682)
 
 # Van Wert (the QTS "Van Wert Mega Site") pins ``closed_loop_dry`` as a [reference] operator/developer
-# claim: "does not consume water for cooling once operational" (Danfoss-patented equipment). Unlike
-# Troy-Piqua it IS in A2's registry-derived cohort (it pins ``closed_loop_dry``), but a plain gap
+# claim: "does not consume water for cooling once operational" (Danfoss-patented equipment). A plain gap
 # undersells the record: the operator has DISCLOSED an ongoing draw (~660k gal, "about what 4
 # households use per month"), and the SAME ~660k gal figure is framed elsewhere as a ONE-TIME initial
 # fill — the unresolved #1409 fill-vs-annual discrepancy. B2 reconciles it explicitly so the disclosed
@@ -2531,8 +2497,7 @@ def reconcile_cohort(*, settings: Settings | None = None) -> list[Reconciliation
     is derived under its OWN site's settings so a cross-site cohort never leaks the active site's
     climatology, and its A4 corroborators (:func:`cooling_corroborators.resolve_corroborators`) are
     resolved under the same settings. The **Troy-Piqua B1 reservation conflict** (#1681,
-    :func:`reconcile_troy_piqua`) is appended explicitly — it pins ``UNKNOWN`` so it is NOT in A2's
-    cohort, but its FAQ-vs-2.0-MGD-reservation conflict is reconciled as a first-class live finding.
+    :func:`reconcile_troy_piqua`) is reconciled explicitly with the 2.0 MGD reservation.
     **Van Wert** (#1682, :func:`reconcile_van_wert`), **Springfield** (#1683,
     :func:`reconcile_springfield`) and **Urbana** (#1684, :func:`reconcile_urbana`) ARE in A2's cohort
     but are reconciled explicitly (skipped in the generic loop) so what the record holds for each is
@@ -2554,13 +2519,13 @@ def reconcile_cohort(*, settings: Settings | None = None) -> list[Reconciliation
     settings = settings or get_settings()
     records: list[ReconciliationRecord] = []
     for candidate in blowdown.closed_loop_candidates(settings=settings):
-        # Van Wert (B2, #1682), Springfield (B3, #1683), Urbana (B4, #1684) and Bowling Green
+        # Troy-Piqua (B1), Van Wert (B2), Springfield (B3), Urbana (B4) and Bowling Green
         # (B5, #1685) are cohort members but are reconciled explicitly below so what the record
         # actually holds for each is carried — Van Wert's ~660k gal draw + #1409 initial-fill,
         # Springfield's 300k gal/day permitted ceiling + #1415, Urbana's cited municipal route +
         # its supplier's withdrawal, Bowling Green's NWWSD-linked ~600k gpd reservation against
         # Meta's own ~50k gpd + #1439 — skip the generic gap here to avoid a double row.
-        if candidate.site in {"van-wert", "springfield", "urbana", "bowling-green"}:
+        if candidate.site in {"troy-piqua", "van-wert", "springfield", "urbana", "bowling-green"}:
             continue
         profile = SITES[candidate.site]
         fac = next((f for f in profile.facilities if f.name == candidate.facility), None)
@@ -2637,7 +2602,7 @@ def reconcile_cohort(*, settings: Settings | None = None) -> list[Reconciliation
     )  # B5 (#1685) — NWWSD-linked ~600k gpd reservation vs the "dry coolers" claim
     records.append(
         reconcile_troy_piqua(settings=settings)
-    )  # B1 (#1681) — pins UNKNOWN, not in A2's cohort
+    )  # B1 (#1681) — two-building design vs campus reservation
     records.append(
         reconcile_intel_new_albany(settings=settings)
     )  # B6 (#1686) — the documented Intel record: route_blind, and why the control stays constructed
@@ -2789,8 +2754,8 @@ def reconciliation_document(
                 "never read as 'confirmed dry'. A reservation_conflict (B1 Troy-Piqua, #1681) is a "
                 "low-water claim contradicted by a disclosed RESERVATION CEILING (a will-serve / "
                 "water-agreement figure), not a metered use — a ceiling is not a discharge/withdrawal "
-                "instrument, so it keeps the archetype pin (Troy-Piqua stays UNKNOWN, Bowling Green "
-                "stays closed_loop_dry) and sharpens "
+                "instrument, so it keeps the archetype pin (Troy-Piqua and Bowling Green both "
+                "stay closed_loop_dry) and sharpens "
                 "the site's water lead (#1486, #1439) + the C2 request; the reserved figure is never "
                 "collapsed into a headline consumptive. A reservation conflict SURVIVES A BLIND "
                 "ROUTE (B5 Bowling Green, #1685): the reach guard below invalidates a negative read, "

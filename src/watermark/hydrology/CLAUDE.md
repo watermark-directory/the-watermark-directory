@@ -147,10 +147,9 @@ Water-balance / stormwater modeling of the Lima municipal loop. Defers to the ro
   mutates** `cooling_model` (re-archetyping is a reviewed B1–B6 edit). Each facility is derived under
   its OWN site's `Settings` so a cross-site cohort never leaks the active site's climatology. Written
   to `data/reference/oepa/cooling-reconciliation.yaml` by `watermark cooling-reconcile --write`; the
-  cohort is A2's registry-derived set, **plus the Troy-Piqua B1 reservation conflict**
-  (`reconcile_troy_piqua`, #1681 — Troy-Piqua pins `UNKNOWN` so it is NOT in A2's cohort, but its
-  closed-loop-FAQ-vs-2.0-MGD-reservation conflict is reconciled explicitly as a live
-  `reservation_conflict`), **plus Van Wert** (`reconcile_van_wert`, #1682 — a cohort member reconciled
+  cohort includes Troy-Piqua through the registry. Its **B1 reservation conflict**
+  (`reconcile_troy_piqua`, #1681) compares the two-building dry claim with the 2.0 MGD
+  reservation in one explicit row. Other cases include **Van Wert** (`reconcile_van_wert`, #1682 — a cohort member reconciled
   explicitly so its disclosed ~660k gal figure + the #1409 initial-fill sharpen its gap), **plus
   Springfield** (`reconcile_springfield`, #1683 — a cohort member reconciled explicitly so its
   self-disclosed 300k gal/day permitted ceiling — not a `reservation_conflict` — + the #1415

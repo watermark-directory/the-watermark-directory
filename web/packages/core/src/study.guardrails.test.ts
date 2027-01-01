@@ -76,14 +76,13 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
   // A second campus (#1837): the site-level screens describe the primary, so none may reach it.
   it("a second campus's study answers for itself and carries nothing sized for the primary", () => {
     const pairs = bundled.flatMap((slug) => studySiblings(slug).map((f) => [slug, f.key] as const));
-    // Stuart and Killen, West Union's retired stations, are on the record and get no study.
+    // Retired stations and Wilmington's withdrawn proposal stay on the record without a study.
     expect(pairs.sort()).toEqual([
       ["canton", "midwest-digital-gateway"],
       ["coshocton", "aligned-cmh-02"],
       ["hamilton-middletown", "project-mila"],
       ["johnstown", "cologix-johnstown"],
       ["piketon", "ports-pike"],
-      ["wilmington", "ardent-tac-corridor"],
     ]);
     for (const [slug, key] of pairs) {
       const labels = STUDY_CHAPTERS.flatMap((def) => {
@@ -101,8 +100,8 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
         return m.stats.map((s) => s.label);
       });
       const expected = ["Cooling", "County employment", "County-benchmark utility"];
-      if (["wilmington", "piketon"].includes(slug)) expected.push("Legislative instruments");
-      if (slug !== "wilmington") expected.push("IT load");
+      if (slug === "piketon") expected.push("Legislative instruments");
+      expected.push("IT load");
       expect(labels.sort(), slug).toEqual(expected.sort());
       if (slug === "piketon") {
         expect(studyChapterModel("project", slug, key).stats[0]).toMatchObject({

@@ -3164,9 +3164,7 @@ _TROY_PIQUA = SiteProfile(
     # air-permit one (contrast Lima / Fort Wayne): the disclosed non-power attributes (type /
     # 700k sqft / ~$1B) are populated, but the MW load is NOT disclosed — it is a floor-area
     # SCREENING bracket ([inference], see it_load_citation), never presented as a disclosure.
-    # cooling_model stays UNKNOWN (deliberately not picked) — the executed water agreement and
-    # the later public closed-loop account conflict, and neither is a measurement or an equipment
-    # record. See cooling_model_citation.
+    # The later two-building dry design remains in conflict with the water agreement.
     facilities=(
         SiteFacility(
             name="Project Klondike",
@@ -3221,10 +3219,8 @@ _TROY_PIQUA = SiteProfile(
                 "the Piqua City Commission 4-0 on 2025-11-03) x the same whole-building IT "
                 "power-density screening band used elsewhere in the network (75-250 W/sq ft, the "
                 "Urbana Technology Hub precedent, #1327): 52.5 MW low, ~113.8 MW central (MW-midpoint), "
-                "175 MW high (watermark.facility.screening — #1641 D2). Unlike Urbana, this band is "
-                "NOT bounded by a disclosed cooling design — the "
-                "facility's cooling_model stays UNKNOWN pending #1486 (the unreconciled closed-loop-"
-                "FAQ-vs-2.0-MGD-water-agreement conflict). A candidate-site tracker (ryangrissinger.com, "
+                "175 MW high (watermark.facility.screening — #1641 D2). The July 7 minutes link dry "
+                "cooling to two buildings but disclose no IT density. A candidate-site tracker (ryangrissinger.com, "
                 "OH-DC-0028) reports ~180 MW peak IT for the initial two buildings — [reported], not "
                 "officially disclosed (the City page and Data Center Dynamics state capacity figures "
                 "'weren't shared') — sitting just above (~3%) the top of this screening bracket, "
@@ -3265,36 +3261,20 @@ _TROY_PIQUA = SiteProfile(
                 "data/extracted/troy-piqua/bosc-site-footprint.yaml). See "
                 "data/extracted/troy-piqua/data-centers.md."
             ),
-            # Cooling archetype (#1054): deliberately left UNKNOWN — a real, unresolved conflict
-            # between an executed agreement and a later public account (not a case of "cooling method
-            # not disclosed"). Never pick a side here: neither one is a measurement or an equipment
-            # record, and what would settle it is metered use, an air permit or a plant spec.
-            # B1 (#1681) RAN the A3 reconciliation harness on this conflict and KEPT UNKNOWN: the
-            # reservation is a ceiling, not a discharge/withdrawal instrument, so it cannot re-pin
-            # the archetype (see cooling_model_citation).
-            cooling_model=CoolingModelType.UNKNOWN,
+            # The July minutes specify the same two buildings as the floor-area screen.
+            # Retain the executed agreement as a separate reservation conflict (#1486).
+            cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] UNRESOLVED, deliberately not picked. The executed Water & Wastewater "
-                "Agreement (as of 2026-01-23) reserves 500,000 GPD (Tier I) rising to 2.0 MGD (Tier "
-                "II), and its parties acknowledge that 'a significant amount of Water ... will be "
-                "consumed and evaporated' (Section 6(f), p. 6). Section 2(d), p. 2 anticipates "
-                "primarily non-contact cooling water in the sewer [verified]. The shared sewer "
-                "application (Ohio EPA 4462050, sections 1-4) does not isolate J5's flow. The City's project "
-                "page and Meta's fact sheet, both later, describe a closed loop; the fact sheet says "
-                "its dry coolers need 'no operational water for cooling'. B1 (#1681) ran the A3 "
-                "cooling-cycling reconciliation harness (watermark cooling-reconcile, epic #1676): "
-                "outcome reservation_conflict — the reserved 2.0 MGD makeup + 1.0 MGD wastewater "
-                "back-solve to cycles-of-concentration ~2.0 (1.7-2.3), an [inference] bracket in "
-                "evaporative-tower territory, inconsistent with a dry sealed loop's ~0. But a "
-                "reservation is a CEILING, not a metered use and not a discharge/withdrawal "
-                "instrument, and the evaporation clause names no equipment, so per the epic's "
-                "re-archetype gate neither can re-pin the archetype: UNKNOWN stays (the 2.0 MGD is an "
-                "upper-bound ceiling, never a headline consumptive). Agreement: "
-                "data/extracted/troy-piqua/city-commission/"
-                "2026-01-23-water-wastewater-agreement.parties.yaml; evidence packet "
-                "data/reference/oepa/cooling-reconciliation.yaml (row troy-piqua); see "
-                "data/extracted/troy-piqua/data-centers.md, 'Water / hydrology hook'."
+                "[reference] Piqua Land Co. described two dry-cooled buildings with mostly "
+                "domestic water use (July 7, 2026 commission minutes, July 21 packet, pp. 13-14). "
+                "Meta describes a closed loop with dry coolers. [inference] Model only those "
+                "two buildings. The other two in the wetland filing and peak makeup remain open. "
+                "[verified] The January 23 water agreement anticipates evaporation and cooling "
+                "discharge (sections 6(f), 2(d)). Its 2 MGD water and 1 MGD wastewater "
+                "reservations remain in conflict with the design claim. The 6 MGD booster "
+                "serves a shared pressure zone (December 22 packet, p. 88). Neither capacity "
+                "measures use. See data/extracted/troy-piqua/data-centers.md."
             ),
         ),
     ),
@@ -4170,30 +4150,31 @@ _WILMINGTON = SiteProfile(
                 ),
                 citation="[reference] Clinton County Auditor · Wilmington ordinances O-26-04 through O-26-07. Petitioned tracts only. Ownership and zoning approval are separate questions.",
             ),
-            # Stays CONFIRMED after the 2026-11-03 referendums: voters rejected the four rezoning
-            # ordinances. The owners re-filed all four tracts. This tracks the land-use
-            # proceeding only. A parcel representative reports Ardent exited in summer 2026.
-            status=FacilityLifecycle.CONFIRMED,
-            # No operator / end_use / IT-load / cooling on the record — the campus is known by its
-            # rezoning ONLY, so every disclosed figure stays [open]. facility_type + its paired
-            # disclosure_citation record that the corridor exists and where its zoning stands.
+            # The proposal ended before the referendum. The landowners' subsequent
+            # light-industrial applications do not identify a successor data center.
+            status=FacilityLifecycle.WITHDRAWN,
+            status_reached=FacilityLifecycle.CONFIRMED,
+            status_citation=(
+                "[reference] At the December 1, 2026 Wilmington Planning Commission meeting "
+                "(Ohio Record transcript, 04:17-04:41 and 06:07-06:21), the representative "
+                "addressing both McGuinn Road tracts reported that the Ardent contract ended "
+                "in summer and there was no current data center proposal. A parcel representative "
+                "also reported the termination to Real Change Wilmington before the referendum. "
+                "[inference] Withdrawn describes the original Ardent proposal only. "
+                "See data/extracted/wilmington/data-centers.md, December 1 testimony."
+            ),
             facility_type=(
-                "A second data-center corridor of about 545 acres (Ardent/TAC). Voters rejected its "
-                "rezoning on 2026-11-03 [inference], and the owners have filed again. The new "
-                "applications identify no developer, investment or power load."
+                "Former Ardent/TAC data center proposal on about 545 acres. The owners later "
+                "sought light industrial zoning without naming a data center developer."
             ),
             disclosure_citation=(
-                "[verified] Council rezoned four tracts to Light Industrial, 5-2 each, on 2026-02-19 "
-                "(O-26-04 to O-26-07). About 80% of votes on each ordinance were No on 2026-11-03 "
-                "(Clinton County official canvass, 2026-11-16). [inference] That rejects all four: the "
-                "ballot question itself has not been read. [verified] All four "
-                "tracts have been filed again for the same change (Planning Commission agendas, "
-                "2026-12-01 and 2027-01-05), and Council has set hearings on two of them for "
-                "2027-01-07. [reference] Only press reports name Ardent/TAC and a data center; the "
-                "new applications name neither. A parcel representative told Real Change Wilmington "
-                "that Ardent ended its agreement in summer 2026. A reported $6 billion figure "
-                "cannot be tied to the new filings. MW, cooling, air and interconnection "
-                "are [open]. See data/extracted/wilmington/data-centers.md."
+                "[verified] Council rezoned four tracts on 2026-02-19 (O-26-04 through O-26-07). "
+                "The Clinton County election notice identifies the four changes from rural "
+                "residential to light industrial. About 80% voted No for each (November 16 "
+                "canvass). The December 1 and January 5 planning agendas address the land "
+                "again. [open] The original contract, investment, IT demand and cooling remain "
+                "undocumented. Neither the reported $6 billion nor the nearby substation "
+                "allocation establishes a load. See data/extracted/wilmington/data-centers.md."
             ),
         ),
     ),

@@ -278,6 +278,31 @@ candidates:
     The actual metered withdrawal vs the ceiling is sharpened into a C2 records request (#1688/#1415).
     Not a document extraction; refine to [verified] on an ingested mechanical/plumbing permit. The receiving-water
     / source-water screen is the water sub-issue (#1415).'
+- site: troy-piqua
+  facility: Project Klondike
+  cooling_claim: closed_loop_dry
+  cooling_source: reference
+  ohd000001_status: not_available
+  facility_own_discharge: unknown
+  facility_npdes_id: null
+  blowdown_dmr_relpath: null
+  tag: '[verified]'
+  confidence: high
+  finding: 'OHD000001 was WITHDRAWN (Ohio EPA declined to finalize it, 2026-07-21); it will never issue,
+    so Project Klondike can never hold blowdown coverage under it. This absence is permanent, not pending:
+    on the NPDES path an INDIVIDUAL permit is now the only instrument that would disclose this facility''s
+    cooling discharge. That path is not the only one — a facility that blows down to a POTW sanitary sewer
+    holds no NPDES permit at all, and its flow is disclosed instead by the City''s industrial-pretreatment
+    / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
+    — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
+    C2 records request).'
+  citation: '[reference] Piqua Land Co. described two dry-cooled buildings with mostly domestic water
+    use (July 7, 2026 commission minutes, July 21 packet, pp. 13-14). Meta describes a closed loop with
+    dry coolers. [inference] Model only those two buildings. The other two in the wetland filing and peak
+    makeup remain open. [verified] The January 23 water agreement anticipates evaporation and cooling
+    discharge (sections 6(f), 2(d)). Its 2 MGD water and 1 MGD wastewater reservations remain in conflict
+    with the design claim. The 6 MGD booster serves a shared pressure zone (December 22 packet, p. 88).
+    Neither capacity measures use. See data/extracted/troy-piqua/data-centers.md.'
 - site: urbana
   facility: Urbana Technology Hub
   cooling_claim: closed_loop_dry

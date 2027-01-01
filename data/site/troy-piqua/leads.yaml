@@ -55,26 +55,20 @@ leads:
   kind: question
   status: review
   tag: open
-  title: The signed water agreement says "consumed and evaporated"; the public account says no water for cooling
+  title: 'Does the Piqua design need water for peak cooling, and what does the operating estimate cover?'
   detail: >
-    The executed Water and Wastewater Agreement (as of 2026-01-23) is now held and confirms the
-    figures the site had from press: the City reserves 500,000 gallons a day at Tier I and 2,000,000
-    at Tier II, with 1,000,000 a day of wastewater. The yearly limit is 500,000,000 gallons, an
-    average of 1.37 MGD, so 2.0 MGD is a peak day. `[verified]`. It also sharpens the conflict. Its
-    parties acknowledge that "a significant amount of Water" will be "consumed and evaporated"
-    (Section 6(f)), and J5 represented that its discharge would be primarily non-contact cooling
-    water (Section 2(d)). `[verified]`. Meta's later fact sheet says a closed loop with dry coolers
-    needs "no operational water for cooling". `[reference]`. No amendment is posted or held, so
-    whether the design changed after January is `[open]`. A reservation is a ceiling, not a use, and
-    the clause names no equipment, so the site's cooling model stays UNKNOWN. What would settle it is
-    metered use, an air permit listing cooling towers, or a plant specification. Metered use will not
-    come easily: Section 12(l) makes the campus's actual and projected use confidential business
-    information and gives J5 at least ten business days to contest a release, though it also says
-    nothing in it overrides Ohio public-records law. Meta says it publishes yearly water figures for
-    each operating data center, which is a second route once this one runs.
-  source: 'data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml · data/documents/troy-piqua/city-commission/Meta_Piqua_3pg.pdf · data/reference/oepa/cooling-reconciliation.yaml (troy-piqua)'
+    The December 22 commission packet (R-133-26, p. 88) specifies a 6 MGD booster for a
+    shared pressure zone. J5 funds it. The 2 MGD Tier II reservation is the customer ceiling.
+    Miami Valley Today reported about 20,000 gallons per day in operation on December 10.
+    The report gives no seasonal maximum or breakdown by use. Piqua Land Co. described
+    two dry-cooled buildings (July 7 minutes in the July 21 packet, pp. 13–14).
+    Meta describes a closed loop with dry coolers. The scenario covers those two buildings only.
+    The January agreement anticipates evaporation and non-contact cooling discharge in
+    Sections 6(f) and 2(d). Check published plant schedules or a revised peak-day water
+    balance for evaporative assist, operating phases, domestic loads and cooling makeup.
+  source: 'data/extracted/troy-piqua/data-centers.md · data/extracted/troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml · data/documents/troy-piqua/city-commission/Meta_Piqua_3pg.pdf · data/reference/oepa/cooling-reconciliation.yaml (troy-piqua)'
   issue: 1486
-  note: next check — any amendment to the agreement, and a records request to the City for metered use once Tier I service starts (scheduled Q3 2026)
+  note: Watch published amendments and engineering exhibits for a design change.
 - id: OHD000001
   kind: signal
   status: review
