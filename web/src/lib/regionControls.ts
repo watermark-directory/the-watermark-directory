@@ -1,3 +1,4 @@
+import { regionalSelection, setRegionContext } from "./networkFilters";
 import { comparisonSlots, placeKeys, setPlaces } from "./comparePlaces";
 import { regionalCoverage, type RegionPlace } from "./regionCoverage";
 
@@ -12,6 +13,10 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-regions]")) {
   const topic = root.querySelector<HTMLSelectElement>('[name="topic"]')!;
   const kind = root.querySelector<HTMLSelectElement>('[name="kind"]')!;
   const stage = root.querySelector<HTMLSelectElement>('[name="stage"]')!;
+  const choices = [kind, stage].map((control) => ({
+    control,
+    options: new Map([...control.options].filter((o) => o.value).map((o) => [o.value, o.text])),
+  }));
   const tools = root.querySelector<HTMLElement>(".tools")!;
   const boxes = root.querySelectorAll<HTMLInputElement>("input");
   const selected = root.querySelector<HTMLElement>("[data-chosen]")!;
@@ -32,9 +37,17 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-regions]")) {
 
   function render() {
     const params = new URLSearchParams(location.search);
-    for (const control of [kind, stage, topic]) {
-      control.value = params.get(control.name) ?? "";
-      if (control.selectedIndex < 0) control.selectedIndex = 0;
+    topic.value = params.get("topic") ?? "";
+    if (topic.selectedIndex < 0) topic.selectedIndex = 0;
+    for (const { control, options } of choices) {
+      control.querySelector("[data-custom]")?.remove();
+      const { value, label } = regionalSelection(params.get(control.name), options);
+      if (value && !options.has(value)) {
+        const option = new Option(label, value);
+        option.dataset.custom = "";
+        control.add(option);
+      }
+      control.value = value;
     }
     for (const column of root.querySelectorAll<HTMLElement>("[data-column]"))
       column.hidden = column.dataset.column !== topic.value;
@@ -121,6 +134,7 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-regions]")) {
     for (const link of [open, root.querySelector<HTMLAnchorElement>("[data-back]")!]) {
       const url = new URL(link.href);
       setPlaces(url.searchParams, chosen);
+      setRegionContext(url.searchParams, params);
       link.href = url.href;
     }
   }
@@ -134,7 +148,14 @@ for (const root of document.querySelectorAll<HTMLElement>("[data-regions]")) {
     topic.value = kind.value = stage.value = "";
     update();
   };
-  window.addEventListener("popstate", render);
-  render();
+  function restore() {
+    render();
+    const basin = new URLSearchParams(location.search).get("basin");
+    for (const row of root.querySelectorAll("details")) {
+      if (row.dataset.basin === basin && !row.hidden) row.open = true;
+    }
+  }
+  window.addEventListener("popstate", restore);
+  restore();
   tools.hidden = false;
 }

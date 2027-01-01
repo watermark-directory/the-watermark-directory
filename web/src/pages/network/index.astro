@@ -371,7 +371,10 @@ const description =
 
         </div>
       </div>
-      <p><a href={withBase("/lens/regions/")}>Compare records across watersheds →</a></p>
+      <p>
+        <a data-regions-link href={withBase("/lens/regions/")}>Compare records across watersheds →</a>
+        <small hidden data-region-note>Compare keeps facility type and stage across all watersheds. Other filters apply only here.</small>
+      </p>
       <div class="nx-report"><AtlasFeature compact /></div>
       <div class="nx-river"><AtlasStories river /></div>
       <p class="nx-foot">

@@ -1,6 +1,8 @@
 import {
   type FilterAxis,
   filterUrl,
+  facilityLink,
+  setRegionContext,
   matchesFacility,
   matchesQuery,
   matchesSite,
@@ -13,7 +15,11 @@ type RecordLine = { location: string; kind: string; stage: string; description: 
 /** Bind the two forms to a single selection. Only user changes add history entries. */
 export function bindNetworkFilters(
   form: HTMLFormElement,
-  render: (filters: NetworkFilters, matches: Map<string, RecordLine[]>) => void,
+  render: (
+    filters: NetworkFilters,
+    matches: Map<string, RecordLine[]>,
+    geography: Map<string, string>,
+  ) => void,
 ) {
   const root = form.closest<HTMLElement>(".nx")!;
   const directory = root.querySelector<HTMLFormElement>(".nx-controls")!;
@@ -39,6 +45,8 @@ export function bindNetworkFilters(
     return { key, inputs, group };
   });
 
+  const regional = root.querySelector<HTMLAnchorElement>("[data-regions-link]")!;
+  const note = root.querySelector<HTMLElement>("[data-region-note]")!;
   const picker = root.querySelector<HTMLSelectElement>("[data-location-picker]");
   const options = picker ? [...picker.options] : [];
   if (picker) {
@@ -50,11 +58,7 @@ export function bindNetworkFilters(
       const id = project.dataset.project!;
       // Unmapped facilities retain the ordinary site link.
       if (!locations.has(id)) continue;
-      const link = new URL(location.pathname, location.origin);
-      link.searchParams.set("view", "facilities");
-      link.searchParams.set("location", id);
-      link.hash = section.id;
-      project.href = link.href;
+      project.dataset.anchor = section.id;
       project.addEventListener("click", (event) => {
         if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
         event.preventDefault();
@@ -152,7 +156,17 @@ export function bindNetworkFilters(
         land.classList.toggle("is-matched", ids.has(land.dataset.land!));
       }
     }
+    const regionalUrl = new URL(regional.href);
+    setRegionContext(regionalUrl.searchParams, new URLSearchParams(filters));
+    regional.href = regionalUrl.href;
+    note.hidden = !Object.keys(filters).some((key) => !["layout", "view", "sort", "location"].includes(key));
+    const page = new URL(location.href);
+    const geography = new Map<string, string>();
     for (const project of projects) {
+      if (byProject && project.dataset.anchor && ids.has(project.dataset.project!)) {
+        project.href = facilityLink(page, axes, filters, project.dataset.project!, project.dataset.anchor);
+        geography.set(project.dataset.project!, project.href);
+      }
       project.hidden = !ids.has(project.dataset.project!);
       if (project.dataset.project === picker?.value) project.setAttribute("aria-current", "true");
       else project.removeAttribute("aria-current");
@@ -165,7 +179,7 @@ export function bindNetworkFilters(
     output.textContent = matches.size
       ? counts.map((count) => count.replace(" ", "\u00a0")).join(" · ")
       : "No matches. Reset the filters to see all places.";
-    render(filters, matches);
+    render(filters, matches, geography);
     if (basinChanged) form.dispatchEvent(new Event("network-basin"));
     if (push) {
       const url = filterUrl(new URL(location.href), axes, filters);

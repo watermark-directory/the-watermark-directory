@@ -69,6 +69,7 @@ const places = [...SITES]
   </div>
 </section>
 <script>
+  import { setRegionContext } from "~/lib/networkFilters";
   import { comparisonSlots, setPlaces } from "~/lib/comparePlaces";
   type Reading = { state: string; values: string[]; href: string; direct: boolean };
   type Place = { slug: string; name: string; basin: string; href: string; readings: Reading[] };
@@ -81,7 +82,8 @@ const places = [...SITES]
     const table = root.querySelector("table")!;
     const clear = root.querySelector("button")!;
     function show() {
-      const slots = comparisonSlots(new URLSearchParams(location.search), allowed);
+      const params = new URLSearchParams(location.search);
+      const slots = comparisonSlots(params, allowed);
       selects.forEach((select,i)=>{
         select.value = slots[i];
         for(const opt of select.options) opt.disabled = !!opt.value && opt.value !== slots[i] && slots.includes(opt.value);
@@ -95,6 +97,7 @@ const places = [...SITES]
       for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-compare-link]")) {
         const url = new URL(link.href);
         setPlaces(url.searchParams, slots);
+        setRegionContext(url.searchParams,params);
         link.href = url.href;
       }
       if (body.hidden) return;
