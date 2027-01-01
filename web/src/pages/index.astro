@@ -1,51 +1,8 @@
 ---
 import { features } from "@watermark/core/features";
-/**
- * The network directory — the "Directory" tab (network tier). The lighter overview
- * (design "Directory - Home"): a hero, the network-at-a-glance ledger, the five LENSES,
- * the open questions, the "start here" doors, and a featured slice of the network.
- *
- * ## Why the lenses lead (#1916, epic #1911 phase 4)
- *
- * The front door used to be the three hypotheses — three cards, all linking to the same
- * scorecard, under a hero whose primary CTA was "Explore the hypotheses". That asks a
- * first-time reader to adjudicate a causal thesis about a national build-out before they
- * have seen a single figure. Somebody who arrived because a data center is going up in
- * their county wants to know what it takes, what it costs, and who decided.
- *
- * So the lens band is the first section below the hero, in the buildout's own causal order,
- * and the hypotheses sit below it reframed as what they are: **the open questions**. The
- * demotion is POSITIONAL, not a downgrade — they keep their H1/H2/H3 numbering and their
- * reference/emerging status, every one is still one click from here, and the scorecard is
- * still linked from the band head. A question asked second is not a question retracted.
- *
- * ## The map IS the ledger (#2044, epic #2033)
- *
- * The hero's right column used to be "Network at a glance": a six-cell stat grid over two stacked
- * distribution bars. #2036 then added the locator map as its own band underneath. That gave the
- * front door **two** summaries of one network — one numeric, one geographic — stacked.
- *
- * They are now one. The map occupies the ledger's slot and four headline numbers sit under it:
- * **sites, basins, documents, open to read**. `Open to read` is the registry's `selectable` count,
- * which is exactly the set the map's forest rings mark — the number and the glyph reinforce each
- * other rather than introducing a fourth vocabulary, and it is the only one of the four that
- * answers "what can I do next".
- *
- * The build-phase and readiness-tier bars come off entirely. Nothing is lost from the build: both
- * are already filter facets AND per-row pill columns on `/network`, one click away, and the map's
- * own key encodes build phase. The home stops asserting two distributions above the fold to a
- * reader who has not yet been handed the vocabulary to read them — `/network`'s three-clock
- * footnote is where that vocabulary lives.
- *
- * ⚠️ Note for anyone reading #2036's history: it had to justify putting a band ABOVE the lens
- * band, on the grounds that a locator is navigation rather than argument. That band no longer
- * exists. With the map folded into the hero, **the lens band is once again the first section
- * below the hero** — #1916's arrangement, restored rather than argued with.
- *
- * Real data only — sites from `bosc.sites` (mirrored in lib/sites), the hypothesis config
- * from lib/directory + the bundle feeds, the lens counts measured across every registered
- * site's own manifest. Figures are counts or a dash, never invented.
- */
+import AtlasStories from "~/components/AtlasStories.astro";
+import AtlasFeature from "~/components/AtlasFeature.astro";
+import FacilityIndex from "~/components/FacilityIndex.astro";
 import Base from "../layouts/Base.astro";
 import NetworkMap from "../components/NetworkMap.astro";
 import { mapFacilities, networkMapModel } from "../lib/networkMap";
@@ -55,10 +12,9 @@ import type { HypothesisItem } from "@watermark/core/feeds";
 import { LENS_ORDER, LENSES } from "@watermark/core/lenses";
 import { lensNetworkCounts, type LensResolvers } from "@watermark/core/lensView";
 import { lensStatus } from "@watermark/core/readiness";
-import { withBase, withSite, siteUrl } from "@watermark/core/site";
+import { withBase } from "@watermark/core/site";
 import {
   groupSites,
-  networkRollup,
   SITE_STATUS_META,
   SITES,
   siteFeedCount,
@@ -80,30 +36,6 @@ const PHASE_COLOR: Record<SiteStatus, string> = {
   queued: "var(--bosc-muted)",
   tracking: "var(--bosc-faint)",
 };
-
-// What the network has actually ASSEMBLED, summed over every site's exported bundle (#1861) —
-// the registry figures above only count sites we've registered. Both move on their own: the
-// ledger rises when a site lands records and falls when a source dries up, at every export.
-const net = networkRollup();
-const num = (n: number): string => n.toLocaleString("en-US");
-
-/**
- * The four headline figures under the map (#2044) — what the ledger's six cells and two bars
- * reduce to.
- *
- * Two register the network's SHAPE (sites, basins) and two what it has ASSEMBLED (documents) or
- * OPENED (open to read). `Open to read` is `selectable`, the same set the map rings in forest, so
- * the figure and the glyph say one thing. Dropped: `states` (02, and 02 for a while yet), `live
- * reference` (which `open` subsumes), and `records`, whose axis `documents` now carries alone.
- *
- * Every one is a count off the registry or the export rollup. Never an estimate, never a target.
- */
-const stats = [
-  { n: String(totalSites), l: "Sites" },
-  { n: String(basins).padStart(2, "0"), l: "Basins" },
-  { n: num(net.documents), l: "Documents" },
-  { n: String(openCount).padStart(2, "0"), l: "Open to read" },
-];
 
 // The three open questions, in brief — config + status only (the scorecard does the scoring).
 // Headed by the hypothesis's own `question` once the feed carries one (#1917); until then the
@@ -140,11 +72,11 @@ const lenses = LENS_ORDER.map((id) => {
 const doors = [
   {
     nn: "01",
-    title: "Lima, Ohio",
-    meta: "OUR MOST COMPLETE SITE · OPEN TO READ",
-    desc: "The best place to start. Its story walks you through the records one document at a time.",
-    href: siteUrl(),
-    cta: "Start with Lima",
+    title: "Find a place",
+    meta: "NETWORK EXPLORER",
+    desc: "Browse communities, facilities and the watersheds that connect them.",
+    href: "/network/",
+    cta: "Explore the network",
   },
   {
     nn: "02",
@@ -164,22 +96,22 @@ const doors = [
   },
 ].filter((card) => features.submissions || card.href !== "/submit");
 
-// A featured slice across the network for the home table (the scorecard holds every site). Ranked
-// by the record each site's own export has assembled — deepest tier, then its records/documents
-// (#1864); it used to be `SITES.slice(0, 8)`, the first eight in registry order, ranked by nothing.
-// The heading says so, so the reader knows what the eight are. Each row goes to the site it names
-// (#1862) — the registry href, the same destination the switcher and the scorecard use.
-// The locator map (#2036). Built from the registry, so a newly-registered site places itself
-// and a site without a coordinate is named off-map rather than dropped or guessed.
-// A narrower viewBox than `/network`'s, on purpose. The SVG scales to its container, so legibility
-// depends on the ratio of glyph to frame — building the hero's instance at 420 rather than 640 is
-// what makes its type readable once it is scaled into a ~30rem column.
-// `clusterRadius` matches the 26-unit click target: any two non-open sites close enough to share
-// a target fold into one numbered square, which the enhancer zooms into.
+// Fold crowded non-open sites into groups on the compact map only.
 const mapModel = networkMapModel(420, { clusterRadius: 26 });
 
-const facilities = new Map(mapModel.markers.map(({ slug }) => [slug, mapFacilities(slug)] as const));
+// Include unplaced sites in totals and the index, even when the map cannot draw them.
+const facilities = new Map(SITES.map(({ slug }) => [slug, mapFacilities(slug)] as const));
+const facilityCount = [...facilities.values()].flatMap(
+  (groups) => groups?.flatMap((group) => group.rows) ?? [],
+).length;
+const stats = [
+  { n: totalSites, label: "Places", href: "/network/" },
+  { n: facilityCount, label: "Facilities", href: "/network/?view=facilities" },
+  { n: basins, label: "Watersheds", href: "/network/?view=watersheds" },
+  { n: openCount, label: "Open sites", href: "/network/?access=open" },
+];
 
+// Rank by documentary depth, independent of publication availability.
 const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   idx: String(i + 1).padStart(2, "0"),
   code: s.codename ?? s.mono,
@@ -193,47 +125,36 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
 ---
 
 <Base
-  title="The directory"
+  title="Watershed Atlas"
   section="directory"
   rail={false}
-  description={`Watermark gathers the public records of ${totalSites} places, town by town: the land, the water, the power, and who decided. Our main focus is very large data centers. Every fact has a source.`}
+  description={`Explore the land, water and power behind industrial projects in ${totalSites} communities. Search public records by place, watershed or facility.`}
 >
   <div class="dirh">
-    <!-- hero -->
     <section class="dirh-hero">
       <div class="dirh-hero-l">
-        <div class="dirh-eyebrow">The Watermark network</div>
-        <h1 class="dirh-h1">The public record, town by town.</h1>
-        <p class="dirh-lead">
-          Every town keeps a public record of who owns the land, where the water goes, and who decided
-          what. Most people never see it. We gather those records for <b>{totalSites} places</b> and show
-          you where every fact comes from. We started with very large data centers, and they're still our
-          main focus.
-        </p>
-        <div class="dirh-cta">
-          <a class="dirh-btn dirh-btn--solid" href={withBase("/lens/")}>Explore by topic →</a>
-          <a class="dirh-btn dirh-btn--ghost" href={withSite()}>Start with Lima →</a>
-        </div>
+        <div class="dirh-eyebrow">Watershed atlas</div>
+        <h1 class="dirh-h1">Industry on<br />the public<br />record.</h1>
+        <p class="dirh-lead">Follow the land, water and power behind industrial projects in {totalSites} communities.</p>
+        <form role="search" class="atlas-search" aria-label="Network" action={withBase("/network/")}>
+          <input type="search" name="q" maxlength="120" placeholder="Find a place or facility…" aria-label="Find a place or facility" />
+          <button aria-label="Search the network">→</button>
+        </form>
+        <noscript><style is:inline>.atlas-search { display: none; }</style></noscript>
+        <a class="dirh-btn" href={withBase("/network/")}>Explore the network →</a>
       </div>
-
-      <!-- the map IS the ledger (#2044): the locator, with the four headline figures under it -->
       <div class="dirh-locator">
-        <NetworkMap model={mapModel} compact facilities={facilities} label="The Watermark network, mapped">
-          <div class="dirh-stats" slot="stats">
-            {
-              stats.map((st) => (
-                <div class="dirh-stat">
-                  <div class="dirh-stat-n">{st.n}</div>
-                  <div class="dirh-stat-l">{st.l}</div>
-                </div>
-              ))
-            }
-          </div>
-        </NetworkMap>
+        <NetworkMap model={mapModel} compact facilities={facilities} label="The Watermark network, mapped" />
       </div>
     </section>
-
-    <!-- the five lenses — the front door (#1916) -->
+    <nav class="dirh-stats" aria-label="Network totals">
+      {stats.map(st => <a href={withBase(st.href)}><b>{st.n}</b>{st.label}</a>)}
+    </nav>
+    <div class="dirh-columns">
+      <AtlasFeature />
+      <FacilityIndex facilities={facilities} />
+    </div>
+    <AtlasStories />
     <section class="dirh-sec">
       <div class="dirh-sec-head">
         <h2 class="dirh-sec-title">Five ways to look at a place</h2>
@@ -352,92 +273,37 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
     color: var(--bosc-faint);
   }
 
-  /* hero */
-  .dirh-hero {
-    display: flex;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-    padding: 0.5rem 0 2rem;
-    border-bottom: 1px solid var(--bosc-rule);
-  }
-  .dirh-hero-l {
-    flex: 1 1 28rem;
-    max-width: 34rem;
-  }
-  .dirh-h1 {
-    font-size: clamp(2.4rem, 5vw, 3.25rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 0.98;
-    margin: 0.8rem 0 0;
-  }
-  .dirh-lead {
-    font-size: 1.05rem;
-    line-height: 1.55;
-    color: var(--bosc-ink);
-    margin: 1.1rem 0 0;
-    max-width: 35rem;
-    text-wrap: pretty;
-  }
-  .dirh-cta {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 1.6rem;
-    flex-wrap: wrap;
-  }
-  .dirh-btn {
-    display: inline-flex;
-    align-items: center;
-    font-weight: 700;
-    font-size: var(--fs-sm-rel);
-    text-decoration: none;
-    padding: 0.8rem 1.3rem;
-  }
-  .dirh-btn--solid {
-    background: var(--bosc-ink);
-    color: var(--bosc-bg);
-  }
-  .dirh-btn--ghost {
-    background: transparent;
-    border: 1.5px solid var(--bosc-ink);
-    color: var(--bosc-ink);
-  }
-
-  /* the locator — the map in the ledger's slot (#2044) */
-  .dirh-locator {
-    flex: 1 1 26rem;
-    max-width: 30rem;
-    border: 1px solid var(--bosc-ink);
-    align-self: flex-start;
-    min-width: 0;
-  }
-  /* the four headline figures, under the map */
-  .dirh-stats {
+  .dirh-hero, .dirh-columns {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.3fr 1.2fr;
-    border-top: 1px solid var(--bosc-ink);
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+    border-bottom: 1px solid var(--bosc-ink);
   }
-  .dirh-stat { border-left: 1px solid var(--bosc-rule); padding: .8rem .55rem; }
-  .dirh-stat:first-child { border-left: 0; }
-  @media (max-width: 490px) {
-    .dirh-stats { grid-template-columns: 1fr 1fr; }
-    .dirh-stat:nth-child(odd) { border-left: 0; }
-    .dirh-stat:nth-child(n + 3) { border-top: 1px solid var(--bosc-rule); }
-  }
-  .dirh-stat-n {
-    font-family: var(--bosc-mono);
-    font-size: 1.7rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .dirh-stat-l {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-nano-rel);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--bosc-faint);
-    margin-top: 0.4rem;
+  .dirh-hero-l { align-self: center; padding: 2rem clamp(1rem, 4vw, 4rem) 2rem 0; }
+  .dirh-locator { border-left: 1px solid var(--bosc-rule); width: 100%; max-width: 31rem; justify-self: end; }
+  .dirh-h1 { font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; line-height: .99; letter-spacing: -.055em; margin: 1.25rem 0; }
+  .dirh-lead { font-size: 1.12rem; line-height: 1.5; max-width: 38ch; }
+  .dirh-eyebrow { color: var(--bosc-forest); }
+  .dirh-eyebrow::before { content: ""; display: inline-block; width: 1.6rem; height: 2px; background: currentColor; margin: 0 .75rem .22rem 0; }
+  form { display: flex; margin: 1.5rem 0 1rem; border: 1px solid var(--bosc-ink); }
+  input { min-width: 0; flex: 1; font: inherit; border: none; padding: .8rem; background: var(--bone-raised); color: var(--bosc-ink); }
+  button, .dirh-btn { display: inline-block; background: var(--bosc-forest); color: var(--bone-raised); border: none; font-weight: 600; padding: .8rem 1.2rem; text-decoration: none; cursor: pointer; }
+  button { font-size: 1.2rem; }
+  button:hover, .dirh-btn:hover { background: var(--bosc-ink); color: var(--bone-raised); }
+  .dirh-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--bosc-ink); padding: 1rem 0; }
+  .dirh-stats a { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; font: 500 .75rem var(--bosc-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--bosc-ink); text-decoration: none; padding-left: 2vw; border-left: 1px solid var(--bosc-rule); }
+  .dirh-stats a:first-child { padding-left: 0; border: none; }
+  .dirh-stats a:hover { color: var(--bosc-forest); text-decoration: underline; }
+  .dirh-stats b { font-size: 2rem; font-weight: 500; letter-spacing: -.05em; }
+  .dirh-columns { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5vw; padding: 2rem 0; }
+  @media (max-width: 760px) {
+    .dirh-hero, .dirh-columns { grid-template-columns: 1fr; }
+    .dirh-hero-l { padding: 1rem 0 1.5rem; }
+    .dirh-h1 { font-size: clamp(2.35rem, 11vw, 3.5rem); }
+    .dirh-locator { border: none; justify-self: center; }
+    .dirh-stats { grid-template-columns: 1fr 1fr; row-gap: .75rem; }
+    .dirh-stats a:nth-child(odd) { border: none; padding-left: 0; }
+    .dirh-stats a { font-size: .67rem; gap: .35rem; flex-direction: column; align-items: flex-start; }
+    .dirh-stats b { font-size: 1.6rem; }
   }
 
   /* sections */
@@ -594,7 +460,7 @@ const featured = featuredSites(siteRollup, 8).map((s, i) => ({
   /* doors */
   .dirh-doors {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   }
   .dirh-door {
     border-left: 1px solid var(--bosc-rule);

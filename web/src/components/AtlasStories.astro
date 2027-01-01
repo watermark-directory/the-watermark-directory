@@ -1,0 +1,44 @@
+---
+import { withBase } from "@watermark/core/site";
+import { siteForSlug } from "@watermark/core/sites";
+
+interface Props {
+  river?: boolean;
+}
+const { river = false } = Astro.props;
+
+// Curated reading order. The registry owns the destination even for a preview.
+const stories = river
+  ? [
+      { slug: "fort-wayne", text: "The St. Joseph and St. Marys meet here to form the Maumee." },
+      { slug: "defiance", text: "The Auglaize joins the Maumee here. Local records document a paper mill." },
+      { slug: "toledo", text: "Near Lake Erie, the local record includes the Bay View treatment plant." },
+    ]
+  : [
+      { slug: "defiance", text: "The Defiance paper mill" },
+      { slug: "jeffersonville", text: "A battery plant in Jeffersonville" },
+      { slug: "west-union", text: "Power stations and a data center project in Adams County" },
+    ];
+---
+<section>
+  <h2>{river ? "Follow the Maumee downstream" : "From the public record"}</h2>
+  <div>
+    {stories.map(({slug, text}) => {
+      const site = siteForSlug(slug);
+      return site && (
+        <a href={withBase(site.href)}>
+          <span>{river ? site.place : text}{river && <small>{text}</small>}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      );
+    })}
+  </div>
+</section>
+<style>
+  section { padding: 1.6rem 0; border-bottom: 1px solid var(--bosc-rule); }
+  h2 { margin: 0 0 1rem; font: 600 .75rem var(--bosc-mono); color: var(--bosc-forest); letter-spacing: .1em; text-transform: uppercase; }
+  div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1.4rem; }
+  a { border-top: 1px solid var(--bosc-rule); padding-top: .7rem; display: flex; justify-content: space-between; gap: .8rem; font: 1.4rem/1.15 Georgia, serif; color: var(--bosc-ink); text-decoration: none; }
+  a:hover { color: var(--bosc-forest); text-decoration: underline; }
+  small { display: block; margin-top: .4rem; font: .95rem/1.45 var(--bosc-sans); }
+</style>

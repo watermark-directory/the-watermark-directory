@@ -1,0 +1,26 @@
+---
+import { withBase } from "@watermark/core/site";
+import { SITES } from "@watermark/core/sites";
+
+const count = SITES.filter((site) => site.basinMajor === "maumee").length;
+const { compact = false } = Astro.props;
+---
+<article class:list={["feature", { compact }]}>
+  <div class="label">Basin report · Maumee</div>
+  {!compact && <img src={withBase("/maumee-illustration.svg")} width="460" height="200" alt="Illustration of industry and transmission lines beside a winding river" />}
+  <h2>{count} places, one river system.</h2>
+  <p>What connects a paper mill in Defiance to the Bay View treatment plant in Toledo? Follow the Maumee downstream to Lake Erie and meet the communities along its tributaries.</p>
+  <div class="links">
+    <a href={withBase("/network/?basin=maumee")}>Explore the Maumee →</a>
+    <a href={withBase("/basin/")}>Read the basin report →</a>
+  </div>
+</article>
+<style>
+  .label { font: 600 .75rem var(--bosc-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--bosc-forest); }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 2.2; object-fit: cover; margin-top: 1rem; }
+  h2 { font: 400 clamp(1.7rem, 3vw, 2.6rem)/1.08 Georgia, serif; letter-spacing: -.04em; margin: 1rem 0 .7rem; }
+  p { max-width: 62ch; margin: 0; line-height: 1.55; }
+  .links { display: flex; gap: .75rem 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  a { font-size: .93rem; font-weight: 600; color: var(--bosc-forest); text-underline-offset: .25rem; }
+  .compact { padding: 1.5rem 0; border-block: 1px solid var(--bosc-rule); }
+</style>
