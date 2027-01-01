@@ -141,3 +141,48 @@ export function treatmentRecords(slug: string, facility: FacilityItem) {
   const records = hasFeed("records", slug) ? loadFeed<RecordItem[]>("records", slug) : [];
   return (facility.npdes_permits ?? []).map((id) => permitRecord(id, records));
 }
+
+// A multi-year report can overlap both annual windows. Its flags and mean
+// describe the entire interval and cannot stand in for either year's figures.
+export function treatmentDirectory(years = [2026, 2025]) {
+  const plants = treatmentPages()
+    .flatMap(({ slug, place, plant }) =>
+      treatmentRecords(slug, plant).map(({ id, authorizations, reports }) => ({
+        id,
+        place,
+        name: plant.name,
+        operator: plant.operator,
+        href: treatmentHref(slug, plant.key),
+        numbers: authorizations
+          .map((p) => p.number)
+          .filter(Boolean)
+          .join(" "),
+        reports,
+      })),
+    )
+    .sort((a, b) => a.place.localeCompare(b.place) || a.name.localeCompare(b.name));
+
+  return years.map((year) => {
+    const rows = plants.map(({ reports, ...plant }) => {
+      const report = reports.find((r) => r.start === `${year}-01-01` && r.end === `${year}-12-31`);
+      return {
+        ...plant,
+        flags: report?.summary.reported_exceedances ?? null,
+        status: report?.status ?? null,
+        flow: report?.summary.actual_flow_mean_mgd ?? null,
+        outfall: report?.summary.primary_outfall ?? null,
+        months: report?.summary.n_flow_months ?? null,
+        gaps: report?.gaps ?? null,
+      };
+    });
+    const reported = rows.filter((r) => r.flags !== null);
+    return {
+      year,
+      rows,
+      reporting: reported.length,
+      flagged: reported.filter((r) => r.flags).length,
+      results: reported.reduce((sum, r) => sum + (r.flags ?? 0), 0),
+      months: reported.reduce((sum, r) => sum + (r.months ?? 0), 0),
+    };
+  });
+}

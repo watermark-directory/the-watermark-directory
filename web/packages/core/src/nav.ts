@@ -450,6 +450,11 @@ export function networkTabs(): NavItem[] {
       children: [
         { label: "Communities", href: "/lens/", blurb: "Compare up to four places side by side" },
         { label: "Watersheds", href: "/lens/regions/", blurb: "Compare records by basin and facility type" },
+        {
+          label: "WWTP directory",
+          href: "/lens/wwtp/",
+          blurb: "Compare wastewater treatment plants, compliance flags and discharge monitoring",
+        },
       ],
     },
     {

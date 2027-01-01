@@ -320,7 +320,11 @@ const ROOT: TrailNode = {
     lens: {
       label: "Compare sites",
       slash: true,
-      children: { regions: { label: "Compare watersheds" }, [PARAM]: { label: lensLabel } },
+      children: {
+        wwtp: { label: "WWTP directory" },
+        regions: { label: "Compare watersheds" },
+        [PARAM]: { label: lensLabel },
+      },
     },
     methodology: { label: "Methodology", children: { [PARAM]: { label: humanize, fromTitle: true } } },
     network: {
