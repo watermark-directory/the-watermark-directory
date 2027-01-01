@@ -1,0 +1,59 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay PO 5045 trade and alternate names
+  requests_sent: 0
+  paid_documents: 0
+site: findlay
+prior_review: data/research/findlay-one-hydro-2027-01-01/manifest.yaml
+quebec:
+  source: https://www.donneesquebec.ca/recherche/dataset/registre-des-entreprises
+  download: https://www.registreentreprises.gouv.qc.ca/RQAnonymeGR/GR/GR03/GR03A2_22A_PIU_RecupDonnPub_PC/FichierDonneesOuvertes.aspx
+  zip_sha256: 3bb26e988d14d0d4355c2bd26acdc086d1f34e065bc03cc9d758bfa50406188b
+  member_date: '2026-12-15'
+  files: [Nom.csv, Etablissements.csv]
+  regex_case_insensitive: '(^|[^a-z0-9])one[^a-z0-9]*hydro'
+  matching_lines: 0
+  hypertec:
+    neq: '1178006194'
+    name_rows: 1
+    name: HYPERTEC CONSTRUCTION INC.
+    start: '2022-09-19'
+    incorporation_source: Entreprise.csv
+    incorporation: '2022-09-07'
+gleif:
+  endpoint: https://api.gleif.org/api/v1/lei-records
+  published: '2027-01-01T08:00:00Z'
+  filters_run_individually:
+    'filter[entity.legalName]':
+      One Hydro:
+        5493007QZDXTP1W2VL44: HYDRO ONE LIMITED
+        549300X54QEYZVDC8R04: HYDRO ONE INC.
+        549300KR7K59VV4E1M44: HYDRO ONE HOLDINGS LIMITED
+        5493004G4PDOD6Y0SN19: Hydro One Pension Plan
+      OneHydro: {}
+    'filter[entity.otherNames]':
+      One Hydro: {}
+      OneHydro: {}
+british_columbia:
+  endpoint: https://orgbook.gov.bc.ca/api/v4/search/topic
+  filters: {inactive: any, latest: any, revoked: any}
+  queries:
+    One Hydro:
+      total: 527
+      pages_reviewed: 10
+      page_size: 10
+      field: results[].names[].text
+      regex_case_insensitive: '\bone[\W_]*hydro\b'
+      matching_names_reviewed: 0
+      limitation: HTTP 400 on page 11
+    OneHydro: []
+    One-Hydro: [BC0641722, BC0735951, BC1122304]
+ohio:
+  reports: https://www.ohiosos.gov/business/business-reports
+  vendor_list: https://analytics.das.ohio.gov/#/site/TAXPUB/views/ActiveVendorList/ActiveCountyVendorsAccounts
+  vendor_access: Sign-in redirect and no usable CSV export
+  puco_case: 25-0074-EL-CSS
+  complaint: https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=54c1353c-4e93-4936-888e-ba5bae3371ca
+  query: 'PUCO "ONE MWHUB" complaint "Ohio Power" pdf case 25-0074'
+  complaint_access: Unreadable, no inference from contents
+decision: No supplier attribution or change to cooling assumptions.
