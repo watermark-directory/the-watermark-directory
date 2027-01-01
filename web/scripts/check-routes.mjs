@@ -502,16 +502,14 @@ checkContextualLeaves();
 
 // The desktop tier and mobile sheet share one navigation tree (#2575). Reject the
 // old parallel sheet and a second flat copy nested inside the desktop tier. Locked
-// desktop markers intentionally retain a phone-only link to their watch page.
+// desktop markers must not duplicate the watch page in the phone menu.
 function sharedNavigation(html) {
   const menus = html.match(/<nav class="sections"[^>]*>[\s\S]*?<\/nav>/g) ?? [];
   if (menus.length !== 1 || html.includes('class="nav-sheet"')) return false;
   const groups = menus[0].split(/<div class="sheet-group(?= |")/).slice(1);
   const primary = groups.filter((group) => group.startsWith(' primary"'));
   if (groups.length !== 3 || primary.length !== 1) return false;
-  const links = primary[0].match(/<a class="sheet-link[ "]/g) ?? [];
-  const locks = primary[0].match(/aria-disabled="true"/g) ?? [];
-  return links.length === locks.length;
+  return !/<a class="sheet-link[ "]/.test(primary[0]);
 }
 
 // -------------------------------------- 7. one shared switcher, no inline registry (#1893, #2573)

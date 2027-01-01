@@ -185,6 +185,7 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
 
   /* Keep units and evidence beside each reading when the columns stack. */
   .studych :global(.study-comparison td) { white-space: normal; overflow-wrap: anywhere; }
+  .studych :global(.study-comparison .evidence) { white-space: nowrap; }
   @media (max-width: 760px) {
     .studych :global(.study-comparison thead) {
       position: absolute;

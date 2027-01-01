@@ -18,7 +18,7 @@ const { items, active, title, primary } = Astro.props;
     items.map((item, index) => {
       const isActive = navItemActive(item, active);
       // Only the current tier needs desktop controls, blurbs and chapter links.
-      // Locked tabs remain disabled on desktop. Their phone links lead to the watch page.
+      // Locked tabs are desktop markers. Overview already links to the watch page on phones.
       if (!primary || (item.kind === "link" && item.locked)) {
         const selected = item.kind === "link" && isActive;
         return (
@@ -31,7 +31,7 @@ const { items, active, title, primary } = Astro.props;
               </span>
             )}
             {item.kind === "dropdown" && <div class="sheet-sublabel">{item.label}</div>}
-            {navItemLinks(item).map((link) => (
+            {!primary && navItemLinks(item).map((link) => (
               <a class:list={["sheet-link", { "sheet-link--sub": item.kind === "dropdown", active: selected }]}
                 href={withBase(link.href)} aria-current={selected ? "page" : undefined}>
                 {link.label}
