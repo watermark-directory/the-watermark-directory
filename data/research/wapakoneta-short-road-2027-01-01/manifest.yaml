@@ -1,0 +1,40 @@
+site: wapakoneta
+issue: 2478
+as_of: '2027-01-01'
+base: 79eab1c5c
+status: candidate_only
+records_requests_sent: 0
+county_gis:
+  root: https://gis.auglaizecounty.org/arcgis/rest/services/
+  operation: query
+  params:
+    geometry: '-84.191,40.537,-84.158,40.554'
+    inSR: 4326
+    geometryType: esriGeometryEnvelope
+    spatialRel: esriSpatialRelIntersects
+    outSR: 4326
+    f: geojson
+  layers:
+    - path: BasemapServices/Parcels_and_Addresses_2019/MapServer/0
+      outFields: PARID,ACRES,OWNER,PARCEL_ADDR,LEGAL,Transfer_Date
+      sha256: 55486d8ee5fa4ac28c1b496d074945be25056542897cc44ef4f466a815386c12
+    - path: BasemapServices/AdministrativeBoundaries/MapServer/0
+      outFields: '*'
+      sha256: ab5df1858bff8c6f4e0fb6a67a5533217315804ba1f33192b451f0c553e84a2d
+    - path: Zoning/Pusheta/MapServer/0
+      outFields: '*'
+      sha256: af240e343158f128e4e6bf60ee94f2ece3fb4079133b914a02a626cb77fe68d7
+    - path: Wapakoneta/WapakonetaZoning/MapServer/1
+      outFields: ZONECLASS
+      sha256: aa146dbe38a4f3cc761e4065c64fdce3b2a425ad213af456e39a37330fa33534
+sources:
+  - url: https://irp.cdn-website.com/dba326cb/files/uploaded/WCOIC-AerialMap-ConceptualSites-2019.pdf
+    sha256: 132f9c578e607f9cd5253c2beb703f8e000bdae3704ada68a6799e10af3db14b
+  - url: https://www2.auglaizecounty.org/sites/default/files/documents/Pusheta%20Township1.pdf
+    sha256: fd7b7f7c9a4b80757ea773dd53ca9b9ad44c97c078c7b836b52de00f7f3e8676
+  - url: https://properties.zoomprospector.com/ohiolocalx/property/14268-Short-Road-Wapakoneta-Ohio/91A64D8E-9470-445A-A26D-30F9F3B3F4D8
+    locator: Site details, parcel ID
+  - path: data/extracted/wapakoneta/webinars/
+    locator: 'Webinars 1 (13:28–17:57), 2 (06:40), 3 (05:42–06:17)'
+  - path: data/extracted/wapakoneta/governance/wapakoneta-zoning-code-data-centers.zoning.yaml
+    locator: §1282.04

@@ -1,0 +1,9 @@
+parcel,acres,shares_edge_m_with_AEP_lot,city_at_interior_point,zoning_at_interior_point
+I2500400400,29.535,110.2,False,RRA
+I2500400500,38.3,0.0,False,RRA
+I4500401000,30.121,0.0,True,A-1
+I4500401501,1,88.5,True,M-3
+I4500401503,1.779,4.7,True,M-3
+I4500401800,3.838,173.7,True,M-3
+I4500401801,4.27,,True,M-3
+I4500401900,36.693,157.0,True,M-1
