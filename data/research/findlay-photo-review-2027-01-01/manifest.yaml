@@ -1,0 +1,75 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay mine exterior, trade contractors and cooling disclosures
+  requests_sent: 0
+  method: Public browser views, public trade reports and visual checks of PDF pages. No images republished.
+site: findlay
+prior_review: data/research/findlay-mechanical-2027-01-01/manifest.yaml
+photos:
+  - url: https://www.linkedin.com/posts/jaysonbrowder_bitcoin-activity-7359360626806116354-d-M6
+    locator: Jayson Browder reshare of MARA's Rob McColley tour post
+    observation: Repeated banks of horizontal louvers on a metal enclosure behind the tour group.
+    limitation: Findlay attribution by surrounding text. No readable equipment label or confirmed capture date.
+  - url: https://www.mara.com/locations
+    locator: Findlay card, Ohio, 150 MW gross
+    observation: Rows of outdoor containers near a substation and ponds.
+    limitation: No traceable coolant path or date for the individual rows.
+trade_report:
+  url: https://www.citizenserve.com/woodco
+  path: Reports > Trade Permit Report
+  county: Hancock
+  subtype: Commercial
+  begin: '2024-11-01'
+  end: '2026-12-31'
+  fields_screened: [Owner Name, Location, Work Description, Contractor Name]
+  terms: [MARA, Marathon Digital, One Energy, One Power, OnSite Partners, Online Partners, OEE, MWHub, MW Hub, OE Mining, data center, mining, miner, bitcoin, immersion, Electric Ave]
+  address_numbers: ['12385', '12411', '12620', '12630', '12666', '12715']
+  reports:
+    - type: Mechanical Permit
+      unique: 173
+      allen_twp: 14
+      findlay_corp: 139
+      frankart_electric: 2
+      county_electric: 0
+      candidate_ids: []
+    - type: Electrical Permit
+      unique: 313
+      allen_twp: 20
+      findlay_corp: 236
+      frankart_electric: 10
+      county_electric: 31
+      candidate_ids: [EL26-000424, EL26-000425]
+  electrical_spot_checks:
+    - date: '2022-03-17'
+      outcome: No result set for the older temporary pole entry. Contractor unresolved.
+    - date: '2023-09-26'
+      ids: [EL23-000615]
+      contractor: Frankart Electric
+      scope: Electric semi charger and power feed
+    - date: '2026-04-20'
+      ids: [EL26-000424, EL26-000425]
+      contractor: County Electric, LLC
+      scope: Temporary services
+sources:
+  - url: https://www.co.hancock.oh.us/DocumentCenter/View/1217/Proposed-Assessments---Revised-11-4-24
+    locator: Howard Run Petition Ditch, PDF page 2, reference 24
+    sha256: becddd2495382ed04ec13db1999ec8a547edcddea14da66db90f6fa7966972e0
+    scope: Corporate mailing address only
+  - url: https://www.countyelectric-ottawa.com/commercial
+    scope: Contractor portfolio examples
+  - url: https://selinc.com/company/news/one-energy-enterprises-digital-substation-in-findlay-ohio-energized-and-operational/
+    scope: Digital substation equipment
+  - url: https://www.gigaenergy.com/giga-box-air
+    scope: Air-cooled container design comparison
+  - url: https://miningstore.com/downloads/bitmain/antspace/bitmain-antspace-hk3-v6-plate-heat-exchanger-product-manual.pdf#page=27
+    locator: ANTSPACE HK3 V6 plate heat exchanger manual, PDF page 27, printed page 20, section 6.3
+    sha256: c2f8672526bb59966205e6bb5b582859de1c63b0b9af145c95327bc0599db5df
+    scope: Water-cooled container design comparison
+  - url: https://www.mara.com/posts/immersion-cooled-bitcoin-mining-explained
+    scope: MARA single-loop and double-loop immersion explanations
+decision:
+  model: dry_air
+  source: reference
+  equipment: open
+  supplier: open
+  expansion_equipment: open
