@@ -1,4 +1,5 @@
 ---
+import { withBase } from "@watermark/core/site";
 import { features } from "@watermark/core/features";
 // "Ask this concept" — corpus-scoped retrieval embedded on a wiki concept page (#1575, epic #1560
 // workstream D2). The page computes the concept's corpus neighborhood (`neighborhoodFor`,
@@ -24,9 +25,8 @@ const payload = JSON.stringify(nodes).replace(/</g, "\\u003c");
     <section class="concept-ask" aria-labelledby="ask-concept-heading">
       <h2 id="ask-concept-heading">{features.ask ? "Ask this concept" : "Search this concept"}</h2>
       <p class="card-meta">
-        Search the corpus around <strong>{conceptTitle}</strong> — the records, entities, and open
-        questions in its neighborhood. Results are cited corpus nodes, not a written answer.
-        {features.ask && <>For a drafted answer over the whole record, use the site-wide <a href="/ask">Ask</a>.</>}
+        Find records, people and open questions related to <strong>{conceptTitle}</strong>.
+        {features.ask && <> For a written answer with citations, <a href={withBase("/ask") + "?q=" + encodeURIComponent(conceptTitle)}>ask the corpus →</a></>}
       </p>
       <div class="ask-field">
         <input
@@ -39,7 +39,7 @@ const payload = JSON.stringify(nodes).replace(/</g, "\\u003c");
       </div>
       <p class="ask-status" role="status" aria-live="polite" />
       <ol class="ask-results neighborhood" />
-      <script type="application/json" data-concept-ask-nodes set:html={payload} />
+      <script type="application/json" is:inline data-concept-ask-nodes set:html={payload} />
     </section>
   )
 }

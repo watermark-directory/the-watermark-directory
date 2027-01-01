@@ -1,3 +1,4 @@
+import { withBase } from "@watermark/core/base";
 import { features } from "@watermark/core/features";
 // Hydrates the "ask this concept" widget (#1575, epic #1560 D2). Reads the concept's corpus
 // neighborhood embedded by ConceptAsk.astro, builds a client-side BM25 retriever over it, and
@@ -73,18 +74,19 @@ function init(root: HTMLElement): void {
   // The default view: the un-ranked neighborhood, so the affordance is useful before any query.
   const renderDefault = (): void => {
     results.innerHTML = nodes.map(renderHit).join("");
-    if (status)
-      status.textContent = `${nodes.length} corpus node${nodes.length === 1 ? "" : "s"} near this concept`;
+    if (status) status.textContent = `${nodes.length} related entr${nodes.length === 1 ? "y" : "ies"}`;
   };
   const renderQuery = (query: string): void => {
     const hits = retrieve(query, RESULT_COUNT);
     if (hits.length === 0) {
-      results.innerHTML = `<li class="ask-empty">Nothing in this concept's corpus neighborhood matches.${features.ask ? ' Try the site-wide <a href="/ask">Ask</a>.' : ""}</li>`;
-      if (status) status.textContent = "No matches in this neighborhood";
+      const href = withBase(`/ask?q=${encodeURIComponent(query)}`);
+      const ask = features.ask ? ` <a href="${esc(href)}">Ask the corpus →</a>` : "";
+      results.innerHTML = `<li class="ask-empty">No related records match.${ask}</li>`;
+      if (status) status.textContent = "No matches";
       return;
     }
     results.innerHTML = hits.map(renderHit).join("");
-    if (status) status.textContent = `${hits.length} of ${nodes.length} nodes match`;
+    if (status) status.textContent = `${hits.length} of ${nodes.length} entries match`;
   };
 
   let timer = 0;
