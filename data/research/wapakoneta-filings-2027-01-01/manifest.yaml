@@ -1,0 +1,33 @@
+site: wapakoneta
+issue: 2478
+as_of: '2027-01-01'
+base: a42ba1782
+project_parcel: unconfirmed
+signed_zoning_map: outstanding
+requests_sent: 0
+county_minutes:
+  index: https://www2.auglaizecounty.org/minutes-2026
+  inventory: minutes.csv
+  months: ['2026-11', '2026-12']
+  through: '2026-12-24'
+  pages: 30
+  method: pdftoppm grayscale at 1900 px, Tesseract OCR, visual checks of cited lines
+sources:
+  - url: https://www2.auglaizecounty.org/sites/default/files/documents/Pusheta%20Township1.pdf
+    sha256: fd7b7f7c9a4b80757ea773dd53ca9b9ad44c97c078c7b836b52de00f7f3e8676
+  - url: https://projectapollo.co/assets/index-B0WJ6v-j.js
+    sha256: d4e9e948bffa5e3971d53991af0cc47e0451d2f3aa7523ba6b2e945c15b5ec87
+  - url: https://www.wapakoneta.net/documents/home/city-council/council-agenda-%26-minutes/2026/23654613
+  - url: https://www.wapakoneta.net/documents/departments/admin/22223174
+  - url: https://www.wapakoneta.net/documents/departments/engineering/22223167
+  - url: https://www.wapakoneta.net/documents/engineering/engineering/22223241
+  - url: https://auditoraccess.auglaizecounty.org/content/auglaizeohforms/2025-rollbacks.pdf
+    locator: Tax districts I25 and I45
+recorder:
+  url: https://countyfusion9.kofiletech.us/countyweb/login.do?countyname=AuglaizeOH
+  certified_through: '2026-12-30'
+  maps_index_only: ['199200131639', '199900260447']
+  amendment_subject_unknown: '199400178101'
+  electrical_easement_reviewed: '202500000754'
+  jurisdiction: unresolved
+  annexation_comparators: ['201100006485', '201700006409', '201800005085']
