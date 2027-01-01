@@ -13,7 +13,7 @@
  * #1886) and the nouns already declare (`taxonomy.ts`, #1892), rather than inventing a third:
  *
  *  - {@link buildNetworkSearchIndex} — the **network-global** shard, emitted once at
- *    `/search-index.json`: the root sections, the site directory, the long-form `/docs/` prose,
+ *    `/search-index.json`: the root sections, the site directory, the essays and research,
  *    and the wiki nouns. Loaded on every page of every site.
  *  - {@link buildSiteSearchIndex} — **one site's own** rows, emitted at
  *    `/network/<id>/search-index.json`: its records, timeline, documents, meetings, places,
@@ -76,7 +76,7 @@ import {
   siteTabs,
   type NavItem,
 } from "./nav";
-import { NARRATIVE } from "./narrative";
+import { NARRATIVE, narrativePath, narrativeSection } from "./narrative";
 import { networkEntities } from "./networkEntities";
 import { facetAvailable, facetOffered, RECORD_FACETS, sectionStatus, type RecordFacet } from "./readiness";
 import { scopedReference } from "./reference";
@@ -246,12 +246,12 @@ export function buildNetworkSearchIndex(): SearchDoc[] {
   }
 
   // Migrated narrative prose (#69) — by title + blurb. Network-global at the root (#1304), so a
-  // plain `/docs/<slug>` path (like the `/wiki/...` entries), not a site-rooted one.
+  // network-global path (like the `/wiki/...` entries), not a site-rooted one.
   for (const d of NARRATIVE) {
     docs.push({
       title: d.title,
-      url: `/docs/${d.slug}`,
-      section: getSection(d.section).label,
+      url: narrativePath(d),
+      section: getSection(narrativeSection(d)).label,
       text: d.blurb,
       kind: "Doc",
     });

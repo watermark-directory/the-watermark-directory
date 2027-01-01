@@ -11,7 +11,7 @@ import { netSubsidyOutcomeFromFeed } from "@watermark/core/econScenarios";
 import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem } from "@watermark/core/feeds";
 import { fmtUsdM } from "@watermark/core/money";
-import { NARRATIVE } from "@watermark/core/narrative";
+import { NARRATIVE, narrativePath } from "@watermark/core/narrative";
 import { sectionStatus } from "@watermark/core/readiness";
 import { reportGuide } from "~/lib/reportGuide";
 import { withBase, withSite } from "@watermark/core/site";
@@ -108,7 +108,7 @@ const sheet =
         <section id="essays">
           <h2>Further reading</h2>
           {essays.map(doc => (
-            <a class="essay" href={withBase(`/docs/${doc.slug}`)}>
+            <a class="essay" href={withBase(narrativePath(doc))}>
               <strong>{doc.title}<span aria-hidden="true">→</span></strong>
               {doc.blurb}
             </a>

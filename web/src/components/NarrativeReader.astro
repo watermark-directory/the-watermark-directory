@@ -1,30 +1,25 @@
 ---
-/**
- * /docs/<slug> — a network-global long-form doc (#1304).
- *
- * The narrative collection is network-global-host content, so this builds once at the root
- * (not per selectable site). Cross-links inside the rendered markdown are rewritten by the
- * base-aware rehype plugin (`lib/rehype-doc-links.ts`), which keeps migrated-doc routes global.
- */
-import { getCollection, render } from "astro:content";
+import { getEntry, render } from "astro:content";
 import Base from "~/layouts/Base.astro";
-import { essayGroups, readingMinutes, readingOrder } from "~/lib/essays";
+import { essays, researchGroups, readingMinutes } from "~/lib/essays";
 import { withBase } from "@watermark/core/site";
 import { hasInteractive, reportUrl } from "@watermark/core/reports";
 import { SITES } from "@watermark/core/sites";
 import { isReferenceSite, sectionStatus } from "@watermark/core/readiness";
-import { bySlug } from "@watermark/core/narrative";
+import { bySlug, narrativePath, narrativeSection } from "@watermark/core/narrative";
 
-export async function getStaticPaths() {
-  // Only the curated narrative set (lib/narrative.ts) is published; the glob may
-  // load other docs/ markdown, which we drop here.
-  const entries = await getCollection("narrative", (e) => bySlug.has(e.id));
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+interface Props {
+  slug: string;
 }
-
-const { entry } = Astro.props;
-const doc = bySlug.get(entry.id)!;
-const group = essayGroups.find((group) => group.id === doc.section)!;
+const doc = bySlug.get(Astro.props.slug)!;
+const entry = await getEntry("narrative", doc.slug);
+if (!entry) throw new Error(`Missing narrative source for ${doc.slug}`);
+const section = narrativeSection(doc);
+const home = section === "docs" ? "/essays/" : "/research/";
+const readingGroups = section === "docs" ? [essays] : researchGroups;
+const group = readingGroups.find((group) => group.kind === doc.kind)!;
+const readingOrder = group.items;
+const outline = doc.kind === "essay" ? "In this essay" : "On this page";
 const index = readingOrder.indexOf(doc);
 const previous = readingOrder[index - 1];
 const next = readingOrder[index + 1];
@@ -62,19 +57,19 @@ const articleLd = Astro.site
   : null;
 ---
 
-<Base title={doc.title} section="docs" description={doc.blurb} toc={toc} tocTitle="In this essay" ogType="article">
+<Base title={doc.title} section={section} description={doc.blurb} toc={toc} tocTitle={outline} ogType="article">
   {articleLd && <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(articleLd)} />}
   <div class="reader" id="essay-top">
-    <nav class="reader-nav" aria-label="Essay navigation">
-      <a href={withBase("/docs/")}>← Essays</a>
+    <nav class="reader-nav" aria-label="Reading navigation">
+      <a href={withBase(home)}>← {section === "docs" ? "Essays" : "Research"}</a>
       <details>
-        <summary>Browse essays</summary>
+        <summary>Browse the collection</summary>
         <div>
-          {essayGroups.map(section => (
+          {readingGroups.map(section => (
             <div>
               <strong>{section.title}</strong>
-              {section.essays.map(item => (
-                <a href={withBase(`/docs/${item.slug}`)} aria-current={doc === item ? "page" : undefined}>{item.title}</a>
+              {section.items.map(item => (
+                <a href={withBase(narrativePath(item))} aria-current={doc === item ? "page" : undefined}>{item.title}</a>
               ))}
             </div>
           ))}
@@ -82,12 +77,12 @@ const articleLd = Astro.site
       </details>
     </nav>
     <div class="byline">
-      <a href={withBase(`/docs/#${group.id}`)}>{group.title}</a>
+      <a href={withBase(`${home}#${group.id}`)}>{group.title}</a>
       <span>{readingMinutes(entry.body)} min read</span>
     </div>
     <div class="tools">
       {toc.length > 0 && <details class="outline">
-        <summary>In this essay · {toc.length} sections</summary>
+        <summary>{outline} · {toc.length} sections</summary>
         <ol>
           {toc.map(item => <li><a href={`#${item.anchor}`}><span>{item.num}</span>{item.label}</a></li>)}
         </ol>
@@ -99,9 +94,9 @@ const articleLd = Astro.site
     </article>
     <a class="return" href="#essay-top">Back to top ↑</a>
     <nav class="continue" aria-label="Continue reading">
-      {previous && <a href={withBase(`/docs/${previous.slug}`)}><span>← Previous essay</span>{previous.title}</a>}
-      {next ? <a href={withBase(`/docs/${next.slug}`)}><span>Next essay →</span>{next.title}</a>
-        : <a href={withBase("/docs/")}><span>All essays →</span>Browse the collection</a>}
+      {previous && <a href={withBase(narrativePath(previous))}><span>← Previous</span>{previous.title}</a>}
+      {next ? <a href={withBase(narrativePath(next))}><span>Next →</span>{next.title}</a>
+        : <a href={withBase(`${home}#${group.id}`)}><span>Back to section</span>{group.title}</a>}
     </nav>
   </div>
 </Base>

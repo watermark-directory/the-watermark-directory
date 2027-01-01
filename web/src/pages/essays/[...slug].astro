@@ -1,0 +1,9 @@
+---
+import NarrativeReader from "~/components/NarrativeReader.astro";
+import { essays } from "~/lib/essays";
+
+export function getStaticPaths() {
+  return essays.items.map(({ slug }) => ({ params: { slug } }));
+}
+---
+<NarrativeReader slug={Astro.params.slug!} />

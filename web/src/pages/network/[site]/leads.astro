@@ -37,7 +37,7 @@ const needs = !leads.length && lockedSections(slug).length > 0;
         <div class="leads-kicker">Open investigation · {site.place}, {siteState(slug)}</div>
         <h1>Open leads</h1>
         <p class="leads-lead">
-          {leads.length ? <>These questions come from the <a href={withBase("/docs/dossier")}>record audit</a> and ongoing research in {site.place}. Each lead stays <strong>unverified</strong> until a source confirms it.</> : needs
+          {leads.length ? <>These questions come from the <a href={withBase("/research/dossier/")}>record audit</a> and ongoing research in {site.place}. Each lead stays <strong>unverified</strong> until a source confirms it.</> : needs
             ? `The ${site.place} record needs sources for the sections below.`
             : `There are no open leads listed for ${site.place} right now.`}
         </p>

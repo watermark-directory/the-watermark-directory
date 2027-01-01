@@ -112,9 +112,13 @@ describe("trailFor", () => {
   });
 
   it("folds a nested narrative slug into one crumb — its parent directory has no landing", () => {
-    expect(render(trailFor("/docs/legal/mandamus-analysis", { leaf: "The mandamus analysis" }))).toBe(
-      "Directory › Essays › The mandamus analysis",
+    expect(render(trailFor("/research/legal/mandamus-analysis/", { leaf: "The mandamus analysis" }))).toBe(
+      "Directory › Research › The mandamus analysis",
     );
+  });
+
+  it("keeps essay breadcrumbs under Essays", () => {
+    expect(trailFor("/essays/defense-nexus/")[1]).toEqual({ label: "Essays", href: "/essays/" });
   });
 
   it("does not link an ancestor that addresses no page", () => {
@@ -183,7 +187,7 @@ describe("lens-gathered leaves climb through their lens", () => {
 describe("trailDeclared", () => {
   it("accepts a declared route pattern and rejects an undeclared one", () => {
     expect(trailDeclared("/network/*/record/records/*/*")).toBe(true);
-    expect(trailDeclared("/docs/**")).toBe(true);
+    expect(trailDeclared("/essays/**")).toBe(true);
     expect(trailDeclared("/")).toBe(true);
     expect(trailDeclared("/network/*/record/newthing")).toBe(false);
   });

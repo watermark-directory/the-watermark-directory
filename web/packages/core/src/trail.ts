@@ -304,7 +304,7 @@ const ROOT: TrailNode = {
     basin: { label: "The Maumee basin" },
     // `[...slug]` — a narrative doc's slug can itself be nested (`legal/mandamus-analysis`), and
     // the intermediate directory has no landing, so the whole remainder is one crumb.
-    docs: {
+    essays: {
       label: "Essays",
       slash: true,
       children: { [PARAM]: { label: humanize, fromTitle: true, rest: true } },
@@ -332,7 +332,9 @@ const ROOT: TrailNode = {
     privacy: { label: "Privacy" },
     research: {
       label: "Research",
+      slash: true,
       children: {
+        [PARAM]: { label: humanize, fromTitle: true, rest: true },
         investigations: { label: "Investigations" },
         "adams-county": { label: "Adams County records" },
         hypotheses: { label: "The three hypotheses" },
@@ -454,7 +456,6 @@ export function trailFor(pathname: string, opts: TrailOptions = {}): Crumb[] {
   const path = normalize(pathname, opts.base ?? "");
   if (path === "/") return [];
   const segments = path.slice(1).split("/");
-
   const crumbs: Crumb[] = [{ label: ROOT.label as string, href: "/" }];
   let node: TrailNode = ROOT;
   let href = "";

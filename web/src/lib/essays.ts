@@ -1,21 +1,15 @@
-import { NARRATIVE } from "@watermark/core/narrative";
-import type { SectionId } from "@watermark/core/nav";
+import { NARRATIVE, type NarrativeDoc } from "@watermark/core/narrative";
 
-// Preserve the existing section fragments while giving the collection a reading order.
-const sections: { id: SectionId; title: string }[] = [
-  { id: "site", title: "The public record" },
-  { id: "environment", title: "Water & economics" },
-  { id: "reports", title: "Inside the project" },
-  { id: "about", title: "Wider context" },
+// Each group has its own reading sequence.
+function group(kind: NarrativeDoc["kind"], id: string, title: string) {
+  return { kind, id, title, items: NARRATIVE.filter((doc) => doc.kind === kind) };
+}
+
+export const essays = group("essay", "reports", "Essays");
+export const researchGroups = [
+  group("note", "notes", "Working notes"),
+  group("background", "background", "Background"),
 ];
-
-export const essayGroups = sections
-  .map((section) => ({
-    ...section,
-    essays: NARRATIVE.filter((doc) => doc.section === section.id),
-  }))
-  .filter((group) => group.essays.length);
-export const readingOrder = essayGroups.flatMap((group) => group.essays);
 
 // Estimate at 220 words per minute, using the same Markdown body in both views.
 export function readingMinutes(body = ""): number {

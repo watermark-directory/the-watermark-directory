@@ -12,7 +12,7 @@ import Cite from "~/components/study/Cite.astro";
 import { isReferenceSite } from "@watermark/core/readiness";
 import { hasFeed, loadFeed, loadManifest } from "@watermark/core/bundle";
 import type { DocumentCollectionItem } from "@watermark/core/feeds";
-import { NARRATIVE } from "@watermark/core/narrative";
+import { essays } from "~/lib/essays";
 import { activeSite, comingSoonWalks, selectableSitePaths, siteForSlug } from "@watermark/core/sites";
 import type { FigureStatData } from "@watermark/core/viz";
 import { activeWalk, chapterHref } from "@watermark/core/walk";
@@ -77,7 +77,7 @@ const stats: FigureStatData[] = [
     evidence: "verified",
     sub: `${num(count("relationships"))} relationships`,
   },
-  { label: "Essays", value: num(NARRATIVE.length), evidence: "verified", sub: "long-form" },
+  { label: "Essays", value: num(essays.items.length), evidence: "verified", sub: "long-form" },
 ];
 ---
 

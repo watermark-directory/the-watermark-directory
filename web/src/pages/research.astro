@@ -1,4 +1,6 @@
 ---
+import { narrativePath } from "@watermark/core/narrative";
+import { researchGroups } from "~/lib/essays";
 import ResearchHeader from "~/components/ResearchHeader.astro";
 import { features } from "@watermark/core/features";
 /**
@@ -31,8 +33,9 @@ const ENDPOINT = "/api/mcp";
     <ResearchHeader title={features.mcp ? "Records & tools" : "Public records"} sections={[
       ...(features.mcp ? [{id:"tools",label:"Query the record"}] : []),
       {id:"filings",label:"Public filings"},
+      ...researchGroups.map(group => ({ id: group.id, label: group.title })),
     ]}>
-      Read the filings behind our investigations.{features.mcp && " Use the public research tools to search documents, trace events and look up people and organizations."}
+      Explore public filings, working notes and background research.{features.mcp && " Use the public research tools to search documents, trace events and look up people and organizations."}
     </ResearchHeader>
     <section class="rs-section" id="filings">
       <h2>Public filings</h2>
@@ -53,6 +56,20 @@ const ENDPOINT = "/api/mcp";
         )}
       </div>
     </section>
+    {researchGroups.map(group => (
+      <section class="rs-section" id={group.id}>
+        <div class="rs-kicker">Project BOSC</div>
+        <h2>{group.title}</h2>
+        <ul class="rs-records">
+          {group.items.map(doc => (
+            <li>
+              <a href={withBase(narrativePath(doc))}>{doc.title} →</a>
+              <div>{doc.blurb}</div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
     {features.mcp && <section class="rs-section" id="tools">
       <div class="rs-kicker">MCP Playground · Public access</div>
       <h2>Query the record</h2>

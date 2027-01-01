@@ -60,11 +60,36 @@
 /network/:site/stories/project-bosc      /network/:site/walk/project-bosc            301
 /network/:site/stories/project-bosc/*    /network/:site/walk/project-bosc/:splat     301
 
-# Docs moved to the network-global `/docs/` build (#1304): the long-form prose is one root build,
-# not per-site. The old `/docs/* → per-site` rewrite is gone (it now points nowhere and would shadow
-# the real files); keep old per-site docs URLs working by sending them to the global build instead.
-/network/:site/docs             /docs/                                                         301
-/network/:site/docs/*           /docs/:splat                                                   301
+# Former narrative URLs, including links shared without a trailing slash.
+/docs                                      /essays/                                     301
+/docs/                                     /essays/                                     301
+/docs/course                               /research/course/                            301
+/docs/course/                              /research/course/                            301
+/docs/bigger-picture                       /research/bigger-picture/                    301
+/docs/bigger-picture/                      /research/bigger-picture/                    301
+/docs/dossier                              /research/dossier/                           301
+/docs/dossier/                             /research/dossier/                           301
+/docs/legal/mandamus-analysis              /research/legal/mandamus-analysis/           301
+/docs/legal/mandamus-analysis/             /research/legal/mandamus-analysis/           301
+/docs/legal/proponent-analysis             /research/legal/proponent-analysis/          301
+/docs/legal/proponent-analysis/            /research/legal/proponent-analysis/          301
+/docs/hydrology                            /research/hydrology/                         301
+/docs/hydrology/                           /research/hydrology/                         301
+/docs/economics                            /research/economics/                         301
+/docs/economics/                           /research/economics/                         301
+/docs/end-use-and-workloads                /essays/end-use-and-workloads/               301
+/docs/end-use-and-workloads/               /essays/end-use-and-workloads/               301
+/docs/defense-nexus                        /essays/defense-nexus/                       301
+/docs/defense-nexus/                       /essays/defense-nexus/                       301
+/docs/toxics-and-the-corridor              /essays/toxics-and-the-corridor/             301
+/docs/toxics-and-the-corridor/             /essays/toxics-and-the-corridor/             301
+/docs/the-load-and-the-grid                /essays/the-load-and-the-grid/               301
+/docs/the-load-and-the-grid/               /essays/the-load-and-the-grid/               301
+/docs/the-economic-ledger                  /essays/the-economic-ledger/                 301
+/docs/the-economic-ledger/                 /essays/the-economic-ledger/                 301
+/network/:site/docs             /essays/           301
+/network/:site/docs/methodology  /methodology       301
+/network/:site/docs/*           /docs/:splat       301
 
 # The per-site `<site>/watershed` section was renamed to `<site>/environment` (#1254 — it now
 # aggregates water + air + toxics, not just the watershed). Keep old/shared per-site links working:

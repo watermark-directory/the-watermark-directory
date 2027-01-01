@@ -193,7 +193,7 @@ describe("the coverage declaration", () => {
       "/network/example/record/records/permits/standalone-yaml/",
       "/network/fort-wayne/record/documents/",
       "/wiki/concepts/consumptive-use/",
-      "/docs/course/",
+      "/research/course/",
       "/",
     ];
     for (const route of mustCount) {
