@@ -1,0 +1,52 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay PO 5045 Ohio contractor and vendor names
+  requests_sent: 0
+  paid_documents: 0
+site: findlay
+prior_review: data/research/findlay-orgbook-2027-01-01/manifest.yaml
+ohio_tax:
+  source: https://tax.ohio.gov/business/sales-and-use-tax/sales-and-use-tax
+  reports: https://myportal.tax.ohio.gov/tap/_/?Link=Salespublicreports
+  field: Name
+  other_filters: blank
+  terms: [One Hydro, OneHydro, One-Hydro]
+  active_account_rows_in_term_order:
+    ohio_vendor: [0, 0, 0]
+    transient_vendor: [0, 0, 0]
+    direct_pay: [0, 0, 0]
+    out_of_state_seller: [0, 0, 0]
+  out_of_state_seller_cross_check:
+    Hypertec: [HYPERTEC USA INC, HYPERTEC CLOUD USA INC.]
+ocilb:
+  url: https://elicense4.com.ohio.gov/Lookup/LicenseLookup.aspx
+  filters: {state: Ohio, county: Hancock, license_type: unrestricted}
+  pages: 5
+  method: Join the displayed credential numbers to the Company column on detail rows. Exclude training providers and credentials outside the result list.
+  credentials: {electrical: 18, plumbing: 18, hvac: 14, hydronics: 4, refrigeration: 2}
+  populated_company_fields: 55
+  missing_company_fields: 1
+  distinct_company_strings: 32
+  case_insensitive_substrings: [hydro, hypertec, solvenz, mwhub]
+  matches: 0
+  employer_lookup: https://apps.com.ohio.gov/dico/CompanyLicenseeLookup/
+  employer_lookup_access: Connection reset
+toledo:
+  directory: https://toledo.oh.gov/business/how-to-build-in-the-city/registered-contractors
+  rows_by_relative_path:
+    electrical-contractors: 167
+    fire-contractors: 141
+    hvac-contractors: 150
+    hydronics-contractors: 40
+    plumbing-contractors: 109
+    refrigeration-contractors: 34
+  rows_with_dba_marker: 20
+  regex_case_insensitive: '\bone[\W_]*hydro\b|hypertec|solvenz|mwhub'
+  matches: 0
+university_of_toledo:
+  form: https://www.utoledo.edu/depts/supplychain/supplier-registration/suppliers/search
+  field: CompanyName
+  no_supplier_detail_links: [One Hydro, OneHydro, Hydro, Hypertec]
+  positive_control: Electric
+  positive_control_first_page_links: 10
+decision: No attribution of PO 5045 or cooling equipment.
