@@ -370,7 +370,7 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
     const [row] = studyToc("lima")
       .flatMap((p) => p.chapters)
       .filter((ch) => ch.def.id === "water-supply");
-    expect(row?.modules[0]?.href).toMatch(/\/study\/water-supply#local-reservoir-drawdown$/);
+    expect(row?.modules[0]?.href).toMatch(/\/study\/f\/[^/]+\/water-supply#local-reservoir-drawdown$/);
   });
 
   it("the network index of local assessments is the shipped rows, re-keyed by class", () => {
@@ -388,7 +388,7 @@ describe(`study guardrails — every committed bundle (${bundled.length} sites)`
         const own = studyModules(s.slug, c.chapter).find((m) => m.id === c.id);
         expect(own?.status).toBe(s.status);
         expect(own?.title).toBe(c.title);
-        expect(s.href).toMatch(new RegExp(`/study/${c.chapter}#local-${c.id}$`));
+        expect(s.href).toMatch(new RegExp(`/study/f/[^/]+/${c.chapter}#local-${c.id}$`));
       }
     }
     // A site with no exported study is skipped, never counted as carrying none.

@@ -178,7 +178,7 @@ export interface StudyReference {
 }
 
 export interface StudyChapterDef {
-  /** URL slug under `/study/` — a closed namespace (`f` is reserved, see the header). */
+  /** URL slug under `/study/f/<key>/` — a closed namespace (`f` is reserved, see the header). */
   id: string;
   part: StudyPartId;
   title: string;
@@ -2359,12 +2359,26 @@ export function studyChapterEvidence(
 
 // --- TOC / hrefs / rollups -------------------------------------------------------------------
 
-/** A study URL, pre-deploy-base (the `siteBase` convention): the cover, or a chapter. A second
- *  campus's study is one page, so its chapters are anchors on it. */
-export function studyHref(slug: string, chapterId?: string, siblingKey?: string): string {
-  const root = `${siteBase(slug)}/study/`;
-  if (siblingKey) return `${root}f/${siblingKey}/${chapterId ? `#${chapterId}` : ""}`;
-  return chapterId ? `${root}${chapterId}` : root;
+/** The facility whose study has individual chapter pages. Even non-campus facilities
+ * have an identity, independently of whether the sizing model applies to them. */
+export function chapterFacility(slug: string): FacilityItem | null {
+  return primaryFacility(studyFacilityRows(slug));
+}
+
+export function studyFacilities(slug: string): FacilityItem[] {
+  const first = chapterFacility(slug);
+  return first ? [first, ...studySiblings(slug)] : [];
+}
+
+/** Every published study has a facility key. Compact studies use chapter anchors.
+ * Unpublished, facility-less previews can only refer back to the place. */
+export function studyHref(slug: string, chapterId?: string, facilityKey?: string): string {
+  const primary = chapterFacility(slug);
+  const key = facilityKey ?? primary?.key;
+  if (!key) return siteBase(slug);
+  const root = `${siteBase(slug)}/study/f/${key}/`;
+  if (!chapterId) return root;
+  return key === primary?.key ? root + chapterId : `${root}#${chapterId}`;
 }
 
 export interface StudyTocChapter {

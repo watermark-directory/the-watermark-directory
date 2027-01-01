@@ -1,0 +1,29 @@
+---
+import { studyFacilities, studyHref } from "@watermark/core/study";
+import { withBase, withSite } from "@watermark/core/site";
+import { facilityAnchor } from "~/lib/localFacilities";
+
+interface Props {
+  slug: string;
+  facilityKey: string;
+  place: string;
+}
+const { slug, facilityKey, place } = Astro.props;
+const studies = studyFacilities(slug);
+---
+<nav aria-label="Facility studies">
+  <a class="back" href={withSite(`/#${facilityAnchor(facilityKey)}`)}>← {place} record</a>
+  {studies.length > 1 && <div>
+    {studies.map(f => f.key === facilityKey
+      ? <span aria-current="page">{f.name}</span>
+      : <a href={withBase(studyHref(slug, undefined, f.key))}>{f.name}</a>)}
+  </div>}
+</nav>
+<style>
+  nav, div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; }
+  nav { justify-content: space-between; margin-bottom: 1.25rem; font-size: var(--fs-sm-rel); }
+  div { gap: .25rem; }
+  div > * { padding: .45rem .75rem; border: 1px solid var(--bosc-rule); overflow-wrap: anywhere; }
+  span { background: var(--bosc-forest); color: white; font-weight: 700; }
+  a:hover { text-decoration: underline; }
+</style>

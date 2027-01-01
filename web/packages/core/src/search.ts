@@ -82,7 +82,7 @@ import { recordGroupPath, recordHref } from "./recordRoute";
 import { groupLabel } from "./records";
 import { LIMA_SLUG, siteBase, walkBase } from "./routes";
 import { comingSoonWalks, SITES, siteBadge, siteForSlug, siteState, type NetworkSite } from "./sites";
-import { STUDY_CHAPTERS, studyHref, studySiblings } from "./study";
+import { STUDY_CHAPTERS, chapterFacility, studyHref, studyFacilities } from "./study";
 import { NETWORK_NOUNS } from "./taxonomy";
 import type { TagKind } from "./teardown";
 
@@ -458,7 +458,7 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
     const sectionUrls = new Set<string>();
     for (const s of sections()) {
       if (!s.href.startsWith(`${base}/`) && s.href !== base) continue;
-      if (sectionLocked(slug, s.id)) continue;
+      if (s.id === "study" || sectionLocked(slug, s.id)) continue;
       sectionUrls.add(s.href);
       push({ title: s.label, url: s.href, section: s.label, text: s.blurb, kind: "Section" });
       for (const t of s.toc) {
@@ -635,9 +635,10 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
     // The impact study's chapters. Every selectable site builds all fifteen — a chapter with no
     // data is not a lock, it is the study *naming the gap*, which is the artifact's whole point
     // (`STUDY_CHAPTERS`, the missing-impact-study epic). So all of them are destinations.
+    const subject = chapterFacility(slug);
     for (const c of STUDY_CHAPTERS) {
       push({
-        title: c.title,
+        title: subject ? `${c.title} · ${subject.name}` : c.title,
         url: studyHref(slug, c.id),
         section: getSection("study").label,
         text: blob(c.dek, c.part),
@@ -645,8 +646,8 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       });
     }
 
-    // A second campus's study is one page (#1837).
-    for (const f of studySiblings(slug)) {
+    // One named result per facility. Chapters are indexed above, not again as cover anchors.
+    for (const f of studyFacilities(slug)) {
       push({
         title: `${f.name}: the impact study`,
         url: studyHref(slug, undefined, f.key),

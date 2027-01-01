@@ -1,4 +1,5 @@
 ---
+import { withStudy } from "~/lib/withStudy";
 import { features } from "@watermark/core/features";
 import LowFlowTerm from "~/components/LowFlowTerm.astro";
 import { readerText } from "@watermark/core/readerText";
@@ -150,7 +151,7 @@ const thermalOverCriterion = thermal?.meta.permits_over_daily_max_criterion ?? [
         <DrawdownBudget
           budget={waterBudget}
           returnRoute={readerText(routedReturn?.citation) ?? null}
-          dischargeHref={siteRouteOffered(slug, "/study/discharge") ? withSite("/study/discharge") : null}
+          dischargeHref={withStudy("discharge")}
         />
       )
     }

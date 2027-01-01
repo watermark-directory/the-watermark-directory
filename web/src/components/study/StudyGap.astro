@@ -1,4 +1,5 @@
 ---
+import { withStudy } from "~/lib/withStudy";
 import { features } from "@watermark/core/features";
 /**
  * A study gap rendered as a FINDING (the missing-impact-study epic) — the fixed three-line
@@ -40,7 +41,7 @@ const { gap, inventory = true } = Astro.props as Props;
         </a>
       ))
     }
-    {inventory && <a class="studygap-inventory" href={withSite("/study/missing")}>See the full gap inventory →</a>}
+    {inventory && <a class="studygap-inventory" href={withStudy("missing")}>See the full gap inventory →</a>}
   </div>
 </aside>
 

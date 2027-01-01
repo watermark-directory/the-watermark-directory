@@ -6,6 +6,7 @@ pageTitle: "Project BOSC — the story"
 description: "The Project BOSC story: told through the records, with every figure checkable."
 ---
 
+import { withStudy } from "~/lib/withStudy";
 import { hasFeed, loadFeed, loadManifest } from "@watermark/core/bundle";
 import { withBase, withSite } from "@watermark/core/site";
 import { chapterHref, walkContentsHref, walkFor } from "@watermark/core/walk";
@@ -21,7 +22,7 @@ export const water = buildWaterBudget();
 export const nDocuments = docCollections.reduce((acc, c) => acc + c.entries.length, 0);
 
 <p class="walk-onramp-lead">
-  {water && <>The data center being built here would take about a fifth (<a href={withSite("/study/water-supply")}>{water.campusSharePct}%</a>)
+  {water && <>The data center being built here would take about a fifth (<a href={withStudy("water-supply")}>{water.campusSharePct}%</a>)
   of what Lima's water plant would then produce <EvidenceTag kind="inference" />.</>}
   {" "}The campus is going up on <Cite document="legal/prr-mandamus/prr-production-2026-06-12-aswcd/Parent Records Request.pdf">a 335-acre
   parcel</Cite> <EvidenceTag kind="verified" /> just outside Lima, Ohio. The developer of record

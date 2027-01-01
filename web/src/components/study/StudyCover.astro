@@ -1,7 +1,7 @@
 ---
 import { features } from "@watermark/core/features";
-import { selectableSitePaths, siteForSlug } from "@watermark/core/sites";
-export const getStaticPaths = selectableSitePaths;
+import { siteForSlug } from "@watermark/core/sites";
+import StudySwitcher from "./StudySwitcher.astro";
 /**
  * The impact study — the cover (the missing-impact-study epic).
  *
@@ -29,14 +29,12 @@ import StudyVerdictStrip from "~/components/study/StudyVerdictStrip.astro";
 // Directly, NOT via the `~/components/study` barrel: that barrel owns CHAPTER_SECTIONS and
 // would ship all 11 chapter components' CSS to a cover that renders none of it.
 import { STUDY_COMPONENTS } from "~/components/study/components";
-import { FACILITY_STATUS_META, facilityStatus } from "@watermark/core/sites";
+import { FACILITY_STATUS_META } from "@watermark/core/sites";
 import {
-  resolveStudyFacility,
+  chapterFacility,
   STUDY_STATUS_META,
   studyCoverLocalLine,
   studyCoverSummary,
-  studyHref,
-  studySiblings,
   studyInventory,
   studyStatusSummary,
   studyToc,
@@ -46,28 +44,15 @@ import { withBase, withSite } from "@watermark/core/site";
 const { slug } = Astro.props as { slug: string };
 const site = siteForSlug(slug);
 const place = site?.place ?? slug;
-const facility = resolveStudyFacility(slug);
-// The site's other live campuses, each with a study of its own (#1837).
-const siblings = studySiblings(slug);
+const facility = chapterFacility(slug)!;
 const toc = studyToc(slug);
 const summary = studyStatusSummary(slug);
 const inventory = studyInventory(slug);
-const facStatus = facility?.status ?? facilityStatus(slug);
+const facStatus = facility.status;
 const facMeta = FACILITY_STATUS_META[facStatus];
 
-// The title's verb tracks the lifecycle, never the verdicts: a project still at the
-// investigation stage gets "should demand"; a confirmed/built one "never received".
-const title =
-  facility === null
-    ? `The impact study ${place} would start from`
-    : facStatus === "investigation"
-      ? `The impact study ${place} should demand`
-      : `The impact study ${place} never received`;
-
-const dek =
-  facility === null
-    ? "No project is disclosed at this site yet. This is the baseline a real impact study would start from — assembled and standing ready for the day one is."
-    : "The environmental and economic study that should precede any abatement or rezoning — assembled from the public record. Where the record is silent, the silence is the finding.";
+const title = facility.name;
+const dek = `What public records show about the environmental and economic effects of ${facility.name} in ${place}, and which questions remain open.`;
 
 // The cover's OPTIONAL abstract (the whitepaper's front matter): a per-site note at
 // `study/<site>/_cover.mdx`, slotted above the evidence legend. `_cover` can never collide
@@ -97,35 +82,19 @@ const parts = toc.map((p) => ({
 const pad = (n: number): string => String(n).padStart(2, "0");
 ---
 
-<Base title={title} section="study" description={dek}>
+<Base title={`${title} — Impact study`} trailLeaf={title} section="study" description={dek}>
   <article class="studycover">
+    <StudySwitcher slug={slug} place={place} facilityKey={facility.key} />
     <header class="studycover-head">
-      <div class="studycover-eyebrow">The impact study</div>
+      <div class="studycover-eyebrow">Facility impact study · {place}</div>
       <h1 class="studycover-h1">{title}</h1>
       <p class="studycover-dek">{dek}</p>
-      {
-        facility && (
-          <p class="studycover-facility">
-            <span class="studycover-facchip" style={`color:${facMeta.color};background:${facMeta.bg}`}>
-              {facMeta.label}
-            </span>
-            <span class="studycover-facname">
-              <strong>{facility.name}</strong>
-              {facility.operator && <span class="studycover-operator"> · {facility.operator}</span>}
-            </span>
-          </p>
-        )
-      }
-      {
-        siblings.length > 0 && (
-          <p class="studycover-siblings">
-            Studied separately:{" "}
-            {siblings.map((f, i) => (
-              <>{i > 0 && ", "}<a href={withBase(studyHref(slug, undefined, f.key))}>{f.name}</a></>
-            ))}
-          </p>
-        )
-      }
+      <p class="studycover-facility">
+        <span class="studycover-facchip" style={`color:${facMeta.color};background:${facMeta.bg}`}>
+          {facMeta.label}
+        </span>
+        {facility.operator && <span class="studycover-operator">{facility.operator}</span>}
+      </p>
       <p class="studycover-count">
         {summary.data} of {summary.total} chapters on the record · {summary.partial} partial ·{" "}
         {inventory.summary}{
@@ -312,16 +281,8 @@ const pad = (n: number): string => String(n).padStart(2, "0");
   }
   /* Name + operator flow as ONE inline run, so a narrow column wraps the sentence instead of
      splitting it into two squeezed flex columns. */
-  .studycover-facname {
-    flex: 1 1 14rem;
-    min-width: 0;
-  }
   .studycover-operator {
     color: var(--bosc-muted);
-  }
-  .studycover-siblings {
-    font-size: var(--fs-sm-rel);
-    margin: 0.5rem 0 0;
   }
   .studycover-count {
     font-family: var(--bosc-mono);

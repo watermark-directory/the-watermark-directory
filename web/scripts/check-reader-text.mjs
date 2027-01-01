@@ -33,7 +33,7 @@ const TRANSCRIBED = [
 ];
 
 /** The pages where a file path may not be the label (#2521). */
-const NO_RAW_PATHS = /^network\/[^/]+\/(?:record|leads|study\/missing)\/index\.html$/;
+const NO_RAW_PATHS = /^network\/[^/]+\/(?:record|leads|study\/f\/[^/]+\/missing)\/index\.html$/;
 const RAW_PATH = /(?:[\w-]+\/)+[\w.-]+\.ya?ml\b/;
 
 function* pages(dir) {

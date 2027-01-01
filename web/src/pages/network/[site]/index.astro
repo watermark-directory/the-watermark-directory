@@ -1,4 +1,5 @@
 ---
+import { withStudy } from "~/lib/withStudy";
 import { features } from "@watermark/core/features";
 /**
  * The site home (design "Site Home" → the Live state). Lima is the live reference build, so the
@@ -69,7 +70,7 @@ const waterShare = isReferenceSite(slug) ? (buildWaterBudget()?.campusSharePct ?
 // exactly two — this band and the header tab — and it left the footer to stay under that ceiling.
 const study = studyStatusSummary(slug);
 const inventory = studyInventory(slug);
-const [studyDoor] = siteHomePromotions();
+const doors = siteHomePromotions();
 
 // Dataset JSON-LD — gated on Astro.site (production builds only).
 const astroSite = Astro.site;
@@ -125,7 +126,7 @@ const stats: FigureStatData[] = [
           Its cooling would take about a fifth
           (<span class="td-key">{waterShare}%</span>) of what Lima's water plant would then
           produce <EvidenceTag kind="inference" />. That is
-          <a href={withSite("/study/water-supply")}>our model, and the study shows the working</a>.
+          <a href={withStudy("water-supply")}>our model, and the study shows the working</a>.
         </p>
       )}
       <p class="home-lead">
@@ -159,9 +160,9 @@ const stats: FigureStatData[] = [
         artifact. With no readable story the study leads alone, and a coming-soon walk keeps its
         teaser after it. The study band's href + title still come from `siteHomePromotions()`,
         one of the five surfaces the nav-diet ceiling is counted over (#1893). */}
-    <section class="home-start" aria-labelledby="home-start-h">
+    {(story || comingSoonStory || doors.length === 1) && <section class="home-start" aria-labelledby="home-start-h">
       <h2 class="home-start-h" id="home-start-h">
-        {story ? "New here? Start with the story, then read the study." : "Start here"}
+        {story && doors.length === 1 ? "New here? Start with the story, then read the study." : "Start here"}
       </h2>
       {story && (
         <a class="home-door home-door--walk" href={withStory("")}>
@@ -177,12 +178,12 @@ const stats: FigureStatData[] = [
           <span class="home-door-go">▶ Start the story →</span>
         </a>
       )}
-      <a class="home-study" href={withBase(studyDoor.href)}>
+      {doors.length === 1 && <a class="home-study" href={withBase(doors[0].href)}>
         <div class="home-study-main">
           <span class="home-study-eyebrow">
             {story ? "Step 2 · " : ""}For residents &amp; local officials
           </span>
-          <span class="home-study-title">{studyDoor.label}</span>
+          <span class="home-study-title">{doors[0].label}</span>
           <span class="home-study-desc">
             The study of water, land, power, and money that a town would want before it grants a tax
             break or a rezoning. We built it from public records. Where a record is missing, we say so.
@@ -194,13 +195,13 @@ const stats: FigureStatData[] = [
           </span>
           <span class="home-study-go">Open the study →</span>
         </div>
-      </a>
+      </a>}
       {!story && comingSoonStory && (
         <div id="story">
           <StoryTeaser title={comingSoonStory.title} dek={comingSoonStory.dek} href={withStory("")} variant="full" />
         </div>
       )}
-    </section>
+    </section>}
 
     {/* The researcher's way in: quieter, one row, after the newcomer path rather than beside it. */}
     <nav class="home-research" aria-label="For researchers">

@@ -13,8 +13,7 @@
 import { visit } from "unist-util-visit";
 import type { Element, Root } from "hast";
 import type { VFile } from "vfile";
-import { siteBase } from "./routes";
-import { STUDY_CHAPTERS } from "./study";
+import { STUDY_CHAPTERS, studyHref } from "./study";
 
 export interface StudyLinkOptions {
   /** Astro `base` to prefix onto the chapter routes (default ""). */
@@ -46,7 +45,7 @@ export default function rehypeStudyLinks(options: StudyLinkOptions = {}) {
             "root-relative path.",
         );
       }
-      node.properties.href = `${base}${siteBase(site)}/study/${chapter}/${suffix ?? ""}`;
+      node.properties.href = `${base}${studyHref(site, chapter)}/${suffix ?? ""}`;
     });
   };
 }

@@ -407,11 +407,11 @@ cites a committed source; **never fabricate a person, place, or exhibit** (chain
 hand-authored MDX the price of a site's fifth readiness domain, and it produced ten open issues
 asking sites for prose their corpora could not yet cite.
 
-A site's narrative is its **impact study** (`/network/<slug>/study/`). The study is site-generic
-and **never locks**: every registered site builds all fifteen chapters from the day it has a
-bundle, and a chapter with no record renders the gap *as a finding* — "a real impact study would
-report X; the record needed to compute it has not been produced" — rather than a barren page. So
-there is nothing to "bring live." The work is to land sources; the study reports what they say.
+Published **impact studies** live at `/network/<slug>/study/f/<facility-key>/`.
+Use `studyHref` from `@watermark/core/study` to link a cover or chapter. The facility with
+full models has separate chapter pages. Additional campuses have one page with chapter
+anchors and their own evidence gaps. A tracking site can preview verdicts before it publishes
+study pages. The site and basin levels remain available for future composite studies.
 
 To deepen it, add a **study note**: `web/src/content/study/<slug>/<chapter>.mdx`, frontmatter
 `chapter` / `live` / `updated`, body prose. A note *enriches* a chapter; it never creates one (the

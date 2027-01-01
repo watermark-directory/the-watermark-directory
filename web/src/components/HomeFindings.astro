@@ -8,7 +8,7 @@
  */
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
-import { resolveStudyFacility, studyHref, studySiblings } from "@watermark/core/study";
+import { studyFacilities, studyHref } from "@watermark/core/study";
 import HomeFigures from "~/components/HomeFigures.astro";
 import ReaderText from "~/components/ReaderText.astro";
 import { facilityFindings, placeFindings } from "@watermark/core/homeFindings";
@@ -22,8 +22,7 @@ interface Props {
 const { slug, place } = Astro.props as Props;
 
 const facilities = facilityFindings(slug);
-const primary = resolveStudyFacility(slug);
-const siblings = studySiblings(slug);
+const studies = studyFacilities(slug);
 const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
 ---
 
@@ -37,7 +36,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
   {
     facilities.map((f) => {
       const map=facilityMapHref(slug,f.key);
-      const study=primary?.key===f.key ? studyHref(slug) : siblings.some(s=>s.key===f.key) ? studyHref(slug,undefined,f.key) : null;
+      const study = studies.some((s) => s.key === f.key) ? studyHref(slug, undefined, f.key) : null;
       const stage = FACILITY_STATUS_META[f.status];
       const reached = f.reached ? FACILITY_STATUS_META[f.reached] : null;
       return (

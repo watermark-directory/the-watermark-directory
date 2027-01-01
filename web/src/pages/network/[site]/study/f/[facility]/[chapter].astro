@@ -5,12 +5,9 @@
  * the chapter section (bespoke when registered, the generic model renderer otherwise) →
  * gap panels (the finding, never a lock) → the reference annex → the prev/next rail.
  *
- * `getStaticPaths` is the shared-items form of `withSitePaths` (the chapter set is one
- * closed registry across sites); every per-site read happens at render, inside the
- * middleware's `runWithSite` scope, with the `slug` prop threaded explicitly. Facility-
- * scoped studies for a site's further campuses are at `/study/f/<facility-key>/` (#1837) — this
- * route never emits a chapter id `f`.
+ * Only the facility with full models has separate chapter pages.
  */
+import { withStudy } from "~/lib/withStudy";
 import { getEntry, render } from "astro:content";
 import Base from "~/layouts/Base.astro";
 import ChapterRecord from "~/components/study/ChapterRecord.astro";
@@ -25,7 +22,7 @@ import { chapterSection, STUDY_COMPONENTS } from "~/components/study";
 import { siteForSlug, withSitePaths } from "@watermark/core/sites";
 import {
   chapterNumber,
-  resolveStudyFacility,
+  chapterFacility,
   STUDY_CHAPTERS,
   STUDY_PARTS,
   studyChapter,
@@ -35,13 +32,19 @@ import {
   studyBaseline,
   studyModules,
 } from "@watermark/core/study";
-import { withSite } from "@watermark/core/site";
+
 import { activeWalk, chapterHref } from "@watermark/core/walk";
 
 export function getStaticPaths() {
-  return withSitePaths(
-    STUDY_CHAPTERS.map((c) => ({ params: { chapter: c.id }, props: { chapterId: c.id } })),
-  );
+  return withSitePaths((slug) => {
+    const facility = chapterFacility(slug);
+    return facility
+      ? STUDY_CHAPTERS.map((c) => ({
+          params: { facility: facility.key, chapter: c.id },
+          props: { chapterId: c.id },
+        }))
+      : [];
+  });
 }
 
 const { slug, chapterId } = Astro.props as { slug: string; chapterId: string };
@@ -59,12 +62,13 @@ const total = STUDY_CHAPTERS.length;
 const prev = STUDY_CHAPTERS[num - 2];
 const next = STUDY_CHAPTERS[num];
 const Section = chapterSection(chapterId);
-const chapterPath = (id: string): string => withSite(`/study/${id}`);
+const chapterPath = (id: string): string => withStudy(id);
 
 // The per-site MDX slot (PR6): OPTIONAL narrative slotted after the templated screen. The
 // two-level lookup bakes the facility-key scoping in from day one — a facility-scoped note
 // (`<site>/<facility-key>/<chapter>.mdx`) wins over the site-level one.
-const facilityKey = resolveStudyFacility(slug)?.key ?? null;
+const subject = chapterFacility(slug)!;
+const facilityKey = subject.key;
 const note =
   (facilityKey ? await getEntry("study", `${slug}/${facilityKey}/${chapterId}`) : undefined) ??
   (await getEntry("study", `${slug}/${chapterId}`));
@@ -98,7 +102,8 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
 ---
 
 <Base
-  title={`${def.title} — The impact study`}
+  title={`${def.title} — ${subject.name}`}
+  trailLabels={{ [subject.key]: subject.name }}
   section="study"
   trailLeaf={def.title}
   description={def.dek}
@@ -106,7 +111,7 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
   nextHref={next ? chapterPath(next.id) : undefined}
 >
   <article class="studych">
-    <StudyWayfinding part={part} num={num} total={total} />
+    <StudyWayfinding subject={subject.name} part={part} num={num} total={total} />
 
     <header class="studych-head">
       <h1 class="studych-h1">{def.title}</h1>
@@ -159,19 +164,19 @@ const walkCh = story?.chapters.find((c) => c.studySection === chapterId && c.liv
             ← {chapterNumber(prev.id)}. {prev.title}
           </a>
         ) : (
-          <a class="studych-nav-link" href={withSite("/study/")}>
+          <a class="studych-nav-link" href={withStudy()}>
             ← The cover
           </a>
         )
       }
-      <a class="studych-nav-toc" href={withSite("/study/")}>All chapters</a>
+      <a class="studych-nav-toc" href={withStudy()}>All chapters</a>
       {
         next ? (
           <a class="studych-nav-link studych-nav-next" href={chapterPath(next.id)}>
             {chapterNumber(next.id)}. {next.title} →
           </a>
         ) : (
-          <a class="studych-nav-link studych-nav-next" href={withSite("/study/")}>
+          <a class="studych-nav-link studych-nav-next" href={withStudy()}>
             ↺ Back to the cover
           </a>
         )

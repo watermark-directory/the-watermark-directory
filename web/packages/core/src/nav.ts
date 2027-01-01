@@ -23,7 +23,7 @@ import { LENS_ORDER, LENSES } from "./lenses";
 import { lensStatus, sectionStatus } from "./readiness";
 import { LIMA_SLUG, siteBase, walkBase } from "./routes";
 import type { NetworkSite } from "./sites";
-import { STUDY_CHAPTERS, STUDY_PARTS } from "./study";
+import { STUDY_CHAPTERS, STUDY_PARTS, studyFacilities, studyHref } from "./study";
 import { NETWORK_NOUNS } from "./taxonomy";
 import { type Walk, activeWalk, chapterHref, walkContentsHref } from "./walk";
 
@@ -138,7 +138,7 @@ export function sections(): Section[] {
       id: "study",
       label: "The impact study",
       tab: "Study",
-      href: `${base}/study/`,
+      href: studyHref(activeSite()),
       blurb:
         "The environmental and economic impact study this community never received — data where the record provides it, and the gap named where it doesn't.",
       toc: STUDY_CHAPTERS.map((c) => ({ label: c.title, anchor: c.id })),
@@ -533,6 +533,7 @@ export function siteTabs(): NavItem[] {
   // menu itself rather than only after a click. The study tab has NO locked variant: an absent
   // record is a chapter's own content, never a lock.
   const slug = activeSite();
+  const studies = studyFacilities(slug);
   const storyLocked = sectionStatus(slug, "story") === "locked";
 
   // Five landings and nothing else — see the docstring on why no facet leaf appears here.
@@ -593,8 +594,8 @@ export function siteTabs(): NavItem[] {
       // renders for every selectable site, and an absent record is a chapter's own content
       // (the gap-as-finding register), not a lock.
       kind: "dropdown",
-      label: "The impact study",
-      shortLabel: "Study",
+      label: studies.length > 1 ? "Facility studies" : "Impact study",
+      shortLabel: studies.length > 1 ? "Studies" : "Study",
       section: "study",
       // Reports moved here from the Overview mega (the vocabulary pass). There were four long-form
       // reading paths on a site (the study, the story, Reports and the network essays); Reports is
@@ -602,16 +603,16 @@ export function siteTabs(): NavItem[] {
       // its deep dives, not beside the site home as a peer. Its routes light this tab.
       match: ["reports"],
       children: [
-        {
-          label: "The impact study",
-          href: `${base}/study/`,
-          blurb: "Cover — the verdict strip over every chapter",
-        },
-        ...STUDY_PARTS.flatMap((p): NavChild[] => [
+        ...studies.map((facility) => ({
+          label: facility.name,
+          href: studyHref(slug, undefined, facility.key),
+          blurb: "Facility impact study",
+        })),
+        ...(studies.length === 1 ? STUDY_PARTS : []).flatMap((p): NavChild[] => [
           { divider: true },
           ...STUDY_CHAPTERS.filter((c) => c.part === p.id).map((c) => ({
             label: c.title,
-            href: `${base}/study/${c.id}`,
+            href: studyHref(slug, c.id),
           })),
         ]),
         { divider: true },
@@ -885,8 +886,11 @@ export function navItemDestinations(item: NavItem): { label: string; href: strin
  *  home template renders this band; it's declared here so it is counted with the chrome rather
  *  than being invisible to the rule that governs the chrome. */
 export function siteHomePromotions(): { label: string; href: string }[] {
-  const { base } = siteRoots();
-  return [{ label: "Read the impact study", href: `${base}/study/` }];
+  const slug = activeSite();
+  return studyFacilities(slug).map((facility) => ({
+    label: facility.name,
+    href: studyHref(slug, undefined, facility.key),
+  }));
 }
 
 /** Every navigation surface for the active site, flattened. The ceiling is asserted over this. */

@@ -34,7 +34,7 @@ describe("trailFor", () => {
     const crumbs = trailFor("/network/wilmington/study/f/ardent-tac-corridor/", {
       leaf: "Ardent/TAC corridor",
     });
-    expect(render(crumbs)).toBe("Directory › Wilmington › The impact study › Ardent/TAC corridor");
+    expect(render(crumbs)).toBe("Directory › Wilmington › Ardent/TAC corridor");
   });
 
   it("resolves the deepest content route in the build", () => {

@@ -22,6 +22,7 @@ import {
   type NavItem,
 } from "./nav";
 import { activeSite } from "./bundle";
+import { studyHref } from "./study";
 import { siteBase } from "./routes";
 
 /** Every `(href → surface ids)` pair, deduped WITHIN a surface (a tab and its dropdown's first
@@ -62,7 +63,7 @@ describe("navigation surfaces — the nav-diet ceiling (#1893)", () => {
     // The regression this exists for. The study is the site's declared primary artifact, so it is
     // AT the ceiling by design: the two surfaces that say "primary artifact". It left the footer
     // (the fourth surface) to get there; a third one added back here is the whole failure mode.
-    const study = `${siteBase(activeSite())}/study/`;
+    const study = studyHref(activeSite());
     expect(surfacesByHref().get(study)).toEqual(["site-home", "header-site"]);
   });
 
