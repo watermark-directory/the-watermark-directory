@@ -35,7 +35,7 @@ describe(`home findings — every open site (${open.length})`, () => {
         .sort(),
     );
     const primary = facilities(slug).find((f) => f.is_primary);
-    if (primary) expect(blocks[0].key).toBe(primary.key);
+    if (primary && primary.kind !== "treatment_works") expect(blocks[0].key).toBe(primary.key);
     const here = placeFindings(slug, TODAY);
     expect(here.figures.some((f) => !f.missing)).toBe(true);
     expect(here.questions.length).toBeGreaterThan(0);
@@ -191,10 +191,16 @@ describe("home findings — the shapes a place can take", () => {
     expect(note).toContain(status);
   });
 
+  it("lists supporting infrastructure after the project even when the plant is first in the feed", () => {
+    const [plant, campus] = facilities("canton");
+    expect(facilityFindings("canton").map((f) => f.key)).toEqual([campus.key, plant.key]);
+  });
+
   it("keeps the place baseline separate from the municipal treatment plant", () => {
     expect(facilityFindings("lordstown")[0].kind).toBe("Steam electric generating station");
     expect(facilityFindings("wapakoneta")[0].kind).toBe("Municipal wastewater treatment plant");
     const here = placeFindings("wapakoneta", TODAY);
+    expect(here.figures.every((figure) => figure.href === null)).toBe(true);
     expect(here.events).toHaveLength(PLACE_LIST_LIMIT);
     // A baseline that is itself a gap is a figure that says so.
     expect(here.figures.find((f) => f.stat.label === "Low flow in the river")?.missing).toBe(true);

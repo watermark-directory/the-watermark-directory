@@ -1,0 +1,175 @@
+meta:
+  subject: MILL CREEK WWTP (NPDES OH0025461) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0025461 --start 2026-01-01 --end 2026-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0025461
+  name: MILL CREEK WWTP
+  permit_type: NPDES Individual Permit
+  permit_status: Expired
+  major_minor: M
+  snc_status: null
+  window: 2026-01-01..2026-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '002'
+  n_flow_months: 10
+  actual_flow_mean_mgd: 107.419
+  actual_flow_mean_cfs: 166.2
+  actual_flow_min_mgd: 69.692
+  actual_flow_max_mgd: 158.001
+  flow_pct_of_design: null
+  overflow_outfalls: 0
+  active_overflow_outfalls: 0
+  reported_exceedances: 4
+seasonality:
+  n_months: 10
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 105.6547
+  cool_mean_mgd: 110.0658
+  warm_ratio: 0.96
+  peak_month: 3
+  peak_month_name: Mar
+  peak_mean_mgd: 158.001
+  cv: 0.223
+  source: derived
+  citation: warm/cool ratio + CV over outfall 002's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2026-10-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2026-01-31'
+  value_mgd: 75.536
+  stat_base: MO AVG
+- period_end: '2026-01-31'
+  value_mgd: 110.73
+  stat_base: DAILY MX
+- period_end: '2026-02-28'
+  value_mgd: 107.15
+  stat_base: MO AVG
+- period_end: '2026-02-28'
+  value_mgd: 271.824
+  stat_base: DAILY MX
+- period_end: '2026-03-31'
+  value_mgd: 158.001
+  stat_base: MO AVG
+- period_end: '2026-03-31'
+  value_mgd: 331.637
+  stat_base: DAILY MX
+- period_end: '2026-04-30'
+  value_mgd: 99.5762
+  stat_base: MO AVG
+- period_end: '2026-04-30'
+  value_mgd: 235.056
+  stat_base: DAILY MX
+- period_end: '2026-05-31'
+  value_mgd: 128.866
+  stat_base: MO AVG
+- period_end: '2026-05-31'
+  value_mgd: 306.597
+  stat_base: DAILY MX
+- period_end: '2026-06-30'
+  value_mgd: 121.009
+  stat_base: MO AVG
+- period_end: '2026-06-30'
+  value_mgd: 291.811
+  stat_base: DAILY MX
+- period_end: '2026-07-31'
+  value_mgd: 101.952
+  stat_base: MO AVG
+- period_end: '2026-07-31'
+  value_mgd: 166.851
+  stat_base: DAILY MX
+- period_end: '2026-08-31'
+  value_mgd: 109.761
+  stat_base: MO AVG
+- period_end: '2026-08-31'
+  value_mgd: 242.268
+  stat_base: DAILY MX
+- period_end: '2026-09-30'
+  value_mgd: 102.649
+  stat_base: MO AVG
+- period_end: '2026-09-30'
+  value_mgd: 210.308
+  stat_base: DAILY MX
+- period_end: '2026-10-31'
+  value_mgd: 69.6915
+  stat_base: MO AVG
+- period_end: '2026-10-31'
+  value_mgd: 109.856
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2026-06-30'
+  outfall: '002'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: MO GEOMN
+  value: 148.0
+  unit: null
+  limit: 126.0
+  limit_type: Concentration2
+  exceedance_pct: 17.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-06-30'
+  outfall: '002'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: WK GEOMN
+  value: 452.0
+  unit: null
+  limit: 240.0
+  limit_type: Concentration3
+  exceedance_pct: 88.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-06-30'
+  outfall: '002'
+  parameter_code: '34044'
+  parameter: Oxidants, total residual
+  stat_base: DAILY MX
+  value: 0.34
+  unit: null
+  limit: 0.33
+  limit_type: Concentration3
+  exceedance_pct: 3.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '002'
+  parameter_code: '34044'
+  parameter: Oxidants, total residual
+  stat_base: DAILY MX
+  value: 0.35
+  unit: null
+  limit: 0.33
+  limit_type: Concentration3
+  exceedance_pct: 6.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

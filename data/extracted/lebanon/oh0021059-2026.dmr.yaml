@@ -1,0 +1,145 @@
+meta:
+  subject: CITY OF LEBANON REGIONAL WWTP (NPDES OH0021059) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0021059 --start 2026-01-01 --end 2026-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0021059
+  name: CITY OF LEBANON REGIONAL WWTP
+  permit_type: NPDES Individual Permit
+  permit_status: Admin Continued
+  major_minor: M
+  snc_status: null
+  window: 2026-01-01..2026-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 10
+  actual_flow_mean_mgd: 3.567
+  actual_flow_mean_cfs: 5.52
+  actual_flow_min_mgd: 2.505
+  actual_flow_max_mgd: 5.569
+  flow_pct_of_design: null
+  overflow_outfalls: 1
+  active_overflow_outfalls: 1
+  reported_exceedances: 2
+seasonality:
+  n_months: 10
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 3.3735
+  cool_mean_mgd: 3.8574
+  warm_ratio: 0.875
+  peak_month: 3
+  peak_month_name: Mar
+  peak_mean_mgd: 5.5695
+  cv: 0.235
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2026-10-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2026-01-31'
+  value_mgd: 2.901
+  stat_base: MO AVG
+- period_end: '2026-01-31'
+  value_mgd: 3.712
+  stat_base: DAILY MX
+- period_end: '2026-02-28'
+  value_mgd: 3.741
+  stat_base: MO AVG
+- period_end: '2026-02-28'
+  value_mgd: 7.474
+  stat_base: DAILY MX
+- period_end: '2026-03-31'
+  value_mgd: 5.5695
+  stat_base: MO AVG
+- period_end: '2026-03-31'
+  value_mgd: 11.924
+  stat_base: DAILY MX
+- period_end: '2026-04-30'
+  value_mgd: 3.218
+  stat_base: MO AVG
+- period_end: '2026-04-30'
+  value_mgd: 7.109
+  stat_base: DAILY MX
+- period_end: '2026-05-31'
+  value_mgd: 4.234
+  stat_base: MO AVG
+- period_end: '2026-05-31'
+  value_mgd: 9.735
+  stat_base: DAILY MX
+- period_end: '2026-06-30'
+  value_mgd: 3.397
+  stat_base: MO AVG
+- period_end: '2026-06-30'
+  value_mgd: 6.757
+  stat_base: DAILY MX
+- period_end: '2026-07-31'
+  value_mgd: 2.691
+  stat_base: MO AVG
+- period_end: '2026-07-31'
+  value_mgd: 3.366
+  stat_base: DAILY MX
+- period_end: '2026-08-31'
+  value_mgd: 3.781
+  stat_base: MO AVG
+- period_end: '2026-08-31'
+  value_mgd: 6.884
+  stat_base: DAILY MX
+- period_end: '2026-09-30'
+  value_mgd: 3.633
+  stat_base: MO AVG
+- period_end: '2026-09-30'
+  value_mgd: 7.43
+  stat_base: DAILY MX
+- period_end: '2026-10-31'
+  value_mgd: 2.505
+  stat_base: MO AVG
+- period_end: '2026-10-31'
+  value_mgd: 2.898
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2026-01-31'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 7.07
+  unit: null
+  limit: 2.1
+  limit_type: Concentration3
+  exceedance_pct: 237.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-01-31'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 60.6
+  unit: null
+  limit: 49.0
+  limit_type: Quantity2
+  exceedance_pct: 24.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

@@ -1,12 +1,11 @@
 import { hasFeed, loadFeed, manifestOrNull } from "@watermark/core/bundle";
+import { facilityDisplayOrder } from "@watermark/core/facility";
 import type { FacilityItem } from "@watermark/core/feeds";
 import { sitePoint } from "@watermark/core/sites";
 
 export function localFacilities(slug: string) {
   if (!manifestOrNull(slug) || !hasFeed("facility", slug)) return [];
-  return [...loadFeed<FacilityItem[]>("facility", slug)].sort(
-    (a, b) => Number(b.is_primary) - Number(a.is_primary),
-  );
+  return [...loadFeed<FacilityItem[]>("facility", slug)].sort(facilityDisplayOrder);
 }
 
 export function facilityAnchor(key: string) {

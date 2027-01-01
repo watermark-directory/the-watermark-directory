@@ -27,6 +27,8 @@ import { type CitedSource, citedSourcesIn, citeDocument, citeRecord } from "./ci
 import { DC_TYPES } from "./endUse";
 import {
   campusToSize,
+  facilityDisplayOrder,
+  isSecondaryFacility,
   facilityKind,
   facilityKindLabel,
   isEndedFacilityStatus,
@@ -45,6 +47,7 @@ import { siteBase } from "./routes";
 import { facetAvailable, facetOfferedAt } from "./readiness";
 import { readerText } from "./readerText";
 import {
+  chapterFacility,
   hasStudyRows,
   loadGrounded,
   projectStats,
@@ -55,6 +58,7 @@ import {
   studyChapterModel,
   studyHref,
 } from "./study";
+import { treatmentRecords } from "./treatmentWorks";
 import type { FigureStatData } from "./viz";
 
 /** One headline figure, or the statement that it is missing. */
@@ -76,6 +80,7 @@ export interface HomeSource {
 }
 
 export interface FacilityFindings {
+  treatment: ReturnType<typeof treatmentRecords>;
   key: string;
   name: string;
   /** "Data center", "Federal installation", "Paper mill". */
@@ -158,6 +163,7 @@ function fill(
 /** A facility's study chapter: a page for the primary, an anchor on a second campus's one page
  *  (#1837), `null` for a facility with no study (an ended station, a mill beside a campus). */
 export function facilityStudyHref(slug: string, facility: FacilityItem, chapterId: string): string | null {
+  if (isSecondaryFacility(facility)) return null;
   if (facility.is_primary) return studyHref(slug, chapterId);
   return hasStudyRows(slug, facility.key) ? studyHref(slug, chapterId, facility.key) : null;
 }
@@ -286,6 +292,7 @@ export function facilityFigures(
   const kind = facilityKind(facility);
   if (kind === "data_center") return dataCenterFigures(slug, facility, rows);
   if (kind === "federal_installation") return enclaveFigures(slug);
+  if (kind === "treatment_works") return { figures: [], note: null };
   const notes = [wastewaterDescription(facility)];
   notes.push(
     `We do not estimate electricity or water demand for ${facilityKindLabel(kind)} from computing load.`,
@@ -308,7 +315,7 @@ function sourceOf(label: string, text: string | null | undefined, slug: string):
 function facilitySources(slug: string, f: FacilityItem): HomeSource[] {
   const cited = [
     ...sourceOf("Stage", f.status_citation, slug),
-    ...sourceOf("Operator", f.operator_citation, slug),
+    ...sourceOf(f.kind === "treatment_works" ? "Permittee" : "Operator", f.operator_citation, slug),
     ...sourceOf("End use", f.end_use_citation, slug),
     ...sourceOf("Discharge permit", f.npdes_citation, slug),
     ...sourceOf("Wastewater treatment", f.indirect_discharge?.citation, slug),
@@ -316,14 +323,15 @@ function facilitySources(slug: string, f: FacilityItem): HomeSource[] {
   return cited.length > 0 ? cited : sourceOf("On the record from", f.disclosure_citation, slug);
 }
 
-/** One block per facility on the site's record, the primary first. `[]` for a place with none. */
+/** One block per facility, with supporting infrastructure last. `[]` for a place with none. */
 export function facilityFindings(slug: string): FacilityFindings[] {
   const rows = hasFeed("facility", slug) ? loadFeed<FacilityItem[]>("facility", slug) : [];
-  const ordered = [...rows].sort((a, b) => Number(b.is_primary) - Number(a.is_primary));
+  const ordered = [...rows].sort(facilityDisplayOrder);
   return ordered.map((f) => {
     const kind = facilityKind(f);
     const kindWords = facilityKindLabel(kind).replace(/^an? /, "");
     return {
+      treatment: treatmentRecords(slug, f),
       key: f.key,
       name: f.name,
       kind: kindWords.charAt(0).toUpperCase() + kindWords.slice(1),
@@ -368,16 +376,19 @@ export const PLACE_LIST_LIMIT = 3;
  * comment window, from being listed as something that has happened.
  */
 export function placeFindings(slug: string, today: string): PlaceFindings {
+  const published = chapterFacility(slug);
   const baseline = PLACE_BASELINE_SLOTS.flatMap((slot) => {
     // No baseline block means none is defined yet, which is not a finding (`studyBaseline`).
     const b = studyBaseline(slug, slot.chapter);
-    return b ? [fill(slot, b.stats, `${studyHref(slug, slot.chapter)}#${STUDY_BASELINE_ANCHOR}`)] : [];
+    return b
+      ? [fill(slot, b.stats, published ? `${studyHref(slug, slot.chapter)}#${STUDY_BASELINE_ANCHOR}` : null)]
+      : [];
   });
   const chapters = PLACE_CHAPTER_SLOTS.map((slot) =>
     fill(
       slot,
       readerChapterModel(studyChapterModel(slot.chapter, slug)).stats,
-      studyHref(slug, slot.chapter),
+      published ? studyHref(slug, slot.chapter) : null,
     ),
   );
   // Leads only: a hypothesis thread is a synthesized prompt, and the block links to the leads board.

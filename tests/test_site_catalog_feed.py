@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import textwrap
 from pathlib import Path
+from typing import Any
 
 from watermark.catalog.reconcile import reconcile, write_observed
 from watermark.config import Settings
@@ -304,11 +306,20 @@ def test_no_git_answer_is_no_date_and_never_the_declared_one(tmp_path: Path) -> 
     assert all(i.last_changed is None for i in export_catalog(scoped))
 
 
+def _catalog_rows(bundle: Path) -> list[dict[str, Any]]:
+    """Large catalogs use NDJSON. Follow the manifest for either encoding."""
+    manifest = json.loads((bundle / "manifest.json").read_text())
+    ref = next(feed for feed in manifest["feeds"] if feed["name"] == "catalog")
+    text = (bundle / ref["path"]).read_text()
+    if ref["media_type"] == "application/x-ndjson":
+        return [json.loads(line) for line in text.splitlines() if line.strip()]
+    rows: list[dict[str, Any]] = json.loads(text)
+    return rows
+
+
 def test_the_reference_build_marks_the_rows_it_only_hosts(lima_bundle: Path) -> None:
     """Lima carries every site's rows for the network catalog page. They are not Lima's sources."""
-    import json
-
-    rows = {r["id"]: r for r in json.loads((lima_bundle / "feeds" / "catalog.json").read_text())}
+    rows = {r["id"]: r for r in _catalog_rows(lima_bundle)}
     assert rows["economics-baseline"]["own"] is True  # slug-scoped: every site has its own
     assert rows["allen-gis-parcels"]["own"] is True  # the reference build's own county layer
     assert rows["sidney-parking-lot-parcels"]["own"] is False  # `site:sidney`
@@ -357,10 +368,9 @@ def test_a_multi_file_dataset_takes_its_newest_file(tmp_path: Path) -> None:
 
 def test_the_committed_catalog_dates_every_copy_git_has_history_for(lima_bundle: Path) -> None:
     """Against the real repository: a held, committed dataset is dated or the clone is shallow."""
-    import json
     import subprocess
 
-    rows = json.loads((lima_bundle / "feeds" / "catalog.json").read_text())
+    rows = _catalog_rows(lima_bundle)
     shallow = subprocess.run(
         ["git", "rev-parse", "--is-shallow-repository"], capture_output=True, text=True, check=False
     ).stdout.strip()

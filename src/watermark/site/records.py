@@ -667,7 +667,10 @@ def export_records(
         warnings = [str(w) for w in raw_warnings] if isinstance(raw_warnings, list) else []
         fields = {k: v for k, v in payload.items() if k not in ("confidence", "warnings")}
         dmr = _dmr_fields(rec.data) if rec.group == "permits-npdes" else None
+        title = _record_title(rec)
         if dmr:
+            # A permit can have multiple monitoring periods with the same facility name.
+            title += " · " + fields["window"].replace("..", " to ")
             fields.update(dmr)
             warnings.append(
                 "Flows cover reported months at the selected outfall. Missing values remain "
@@ -693,7 +696,7 @@ def export_records(
             RecordItem(
                 rel=rec.rel,
                 group=cast(RecordGroup, rec.group),
-                title=_record_title(rec),
+                title=title,
                 confidence=conf if isinstance(conf, str) else None,
                 warnings=warnings,
                 fields=fields,

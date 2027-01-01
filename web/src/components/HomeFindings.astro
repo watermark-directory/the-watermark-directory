@@ -9,6 +9,7 @@
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
 import { studyFacilities, studyHref } from "@watermark/core/study";
+import TreatmentRecord from "./TreatmentRecord.astro";
 import HomeFigures from "~/components/HomeFigures.astro";
 import ReaderText from "~/components/ReaderText.astro";
 import { facilityFindings, placeFindings } from "@watermark/core/homeFindings";
@@ -44,15 +45,15 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
           <header class="hf-head">
             <h3 class="hf-name">{f.name}</h3>
             <span class="hf-kind">{f.kind}</span>
-            <span class="hf-stage" style={`color:${stage.color};background:${stage.bg}`}>
+            {!f.treatment.length && <span class="hf-stage" style={`color:${stage.color};background:${stage.bg}`}>
               {stage.label}
-            </span>
+            </span>}
             {reached && <span class="hf-reached">got as far as: {reached.label.toLowerCase()}</span>}
           </header>
           {f.about && <p class="hf-about"><ReaderText text={f.about} /></p>}
           <dl class="hf-facts">
             <div>
-              <dt>Operator</dt>
+              <dt>{f.treatment.length ? "Permittee" : "Operator"}</dt>
               <dd>{f.operator ?? <>not on the record <EvidenceTag kind="open" /></>}</dd>
             </div>
             {f.endUse !== undefined && (
@@ -63,6 +64,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
             )}
           </dl>
           {f.note && <p class="hf-note">{f.note}</p>}
+          {f.treatment.map(permit => <TreatmentRecord slug={slug} permit={permit} />)}
           <HomeFigures figures={f.figures} />
           <div class="hf-nav">
             {map && <a href={withBase(map)} aria-label={`View ${f.name} on the map`}>View on map →</a>}

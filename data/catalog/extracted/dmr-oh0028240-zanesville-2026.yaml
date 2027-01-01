@@ -1,0 +1,30 @@
+id: dmr-oh0028240-zanesville-2026
+title: ZANESVILLE WWTP (OH0028240) discharge monitoring, 2026
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0028240 --start 2026-01-01 --end 2026-12-31 --out data/extracted/zanesville/oh0028240-2026.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0028240
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0028240&start_date=01%2F01%2F2026&end_date=12%2F31%2F2026
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:zanesville
+storage:
+- relpath: extracted/zanesville/oh0028240-2026.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2027-01-01'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- zanesville
+notes: '[verified] Ohio EPA permit 0PE00000*UD (OH0028240), data/extracted/zanesville/treatment-works.yaml.
+  EPA ECHO reports 11 monthly averages for flow parameter 50050 at outfall 001 in 2026. The mean covers
+  only reported months.'

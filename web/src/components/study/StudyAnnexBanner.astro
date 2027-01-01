@@ -6,7 +6,8 @@
  * findings it substantiates. The demotion is framing, never a move or a redirect.
  */
 import { withStudy } from "~/lib/withStudy";
-import { chapterNumber, STUDY_PARTS, studyChapter } from "@watermark/core/study";
+import { activeSite } from "@watermark/core/bundle";
+import { chapterFacility, chapterNumber, STUDY_PARTS, studyChapter } from "@watermark/core/study";
 
 interface Props {
   /** The study chapter id(s) this page is the data annex for. */
@@ -20,7 +21,7 @@ const targets = chapters.map((id) => {
 });
 ---
 
-<aside class="annexbar">
+{chapterFacility(activeSite()) && <aside class="annexbar">
   <span class="annexbar-eyebrow">The impact study · data annex</span>
   <span class="annexbar-body">
     This page is the data behind{" "}
@@ -33,7 +34,7 @@ const targets = chapters.map((id) => {
       </>
     ))}
   </span>
-</aside>
+</aside>}
 
 <style>
   .annexbar {

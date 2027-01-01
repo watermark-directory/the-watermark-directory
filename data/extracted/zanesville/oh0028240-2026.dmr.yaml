@@ -1,0 +1,136 @@
+meta:
+  subject: ZANESVILLE WWTP (NPDES OH0028240) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0028240 --start 2026-01-01 --end 2026-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0028240
+  name: ZANESVILLE WWTP
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: Failure to Report DMR - Not Received
+  window: 2026-01-01..2026-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 11
+  actual_flow_mean_mgd: 8.836
+  actual_flow_mean_cfs: 13.67
+  actual_flow_min_mgd: 6.592
+  actual_flow_max_mgd: 15.42
+  flow_pct_of_design: null
+  overflow_outfalls: 7
+  active_overflow_outfalls: 7
+  reported_exceedances: 1
+seasonality:
+  n_months: 11
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 8.9717
+  cool_mean_mgd: 8.6726
+  warm_ratio: 1.034
+  peak_month: 8
+  peak_month_name: Aug
+  peak_mean_mgd: 15.42
+  cv: 0.284
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2026-11-30'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2026-01-31'
+  value_mgd: 6.749
+  stat_base: MO AVG
+- period_end: '2026-01-31'
+  value_mgd: 20.96
+  stat_base: DAILY MX
+- period_end: '2026-02-28'
+  value_mgd: 8.621
+  stat_base: MO AVG
+- period_end: '2026-02-28'
+  value_mgd: 16.99
+  stat_base: DAILY MX
+- period_end: '2026-03-31'
+  value_mgd: 11.7
+  stat_base: MO AVG
+- period_end: '2026-03-31'
+  value_mgd: 19.83
+  stat_base: DAILY MX
+- period_end: '2026-04-30'
+  value_mgd: 8.713
+  stat_base: MO AVG
+- period_end: '2026-04-30'
+  value_mgd: 13.23
+  stat_base: DAILY MX
+- period_end: '2026-05-31'
+  value_mgd: 8.886
+  stat_base: MO AVG
+- period_end: '2026-05-31'
+  value_mgd: 18.35
+  stat_base: DAILY MX
+- period_end: '2026-06-30'
+  value_mgd: 7.124
+  stat_base: MO AVG
+- period_end: '2026-06-30'
+  value_mgd: 10.98
+  stat_base: DAILY MX
+- period_end: '2026-07-31'
+  value_mgd: 6.592
+  stat_base: MO AVG
+- period_end: '2026-07-31'
+  value_mgd: 12.22
+  stat_base: DAILY MX
+- period_end: '2026-08-31'
+  value_mgd: 15.42
+  stat_base: MO AVG
+- period_end: '2026-08-31'
+  value_mgd: 138.33
+  stat_base: DAILY MX
+- period_end: '2026-09-30'
+  value_mgd: 8.958
+  stat_base: MO AVG
+- period_end: '2026-09-30'
+  value_mgd: 17.52
+  stat_base: DAILY MX
+- period_end: '2026-10-31'
+  value_mgd: 6.85
+  stat_base: MO AVG
+- period_end: '2026-10-31'
+  value_mgd: 9.83
+  stat_base: DAILY MX
+- period_end: '2026-11-30'
+  value_mgd: 7.58
+  stat_base: MO AVG
+- period_end: '2026-11-30'
+  value_mgd: 17.58
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2026-10-31'
+  outfall: '001'
+  parameter_code: '00552'
+  parameter: Oil and grease, hexane extr method
+  stat_base: DAILY MX
+  value: 16.0
+  unit: null
+  limit: 10.0
+  limit_type: Concentration3
+  exceedance_pct: 60.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

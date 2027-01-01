@@ -1,4 +1,4 @@
-reconciled_at: '2027-01-01T15:53:47.505699+00:00'
+reconciled_at: '2027-01-01T17:43:06.339050+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -1730,10 +1730,32 @@ entries:
     stale: false
     standing: current
     site_scope: site:johnstown
+  dmr-oh0020508-johnstown-2026:
+    exists: true
+    sha256: e908721ff068c9b0c985863980320d1813a29714589f62b014175b81b9adf468
+    size_bytes: 3660
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:johnstown
   dmr-oh0020532-bryan:
     exists: true
     sha256: 36426f6c9b02407e23d04ec9456a838ef7af68857a89bd1900716a7cc60aa2de
     size_bytes: 3756
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:bryan
+  dmr-oh0020532-bryan-2026:
+    exists: true
+    sha256: d2ff316fbf69aab0e98f7a04aba8d502741ffab1597175fef6d313c19aef66ec
+    size_bytes: 3249
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1752,10 +1774,32 @@ entries:
     stale: false
     standing: current
     site_scope: site:lebanon
+  dmr-oh0021059-lebanon-2026:
+    exists: true
+    sha256: 1424c0d5001020e218e8105545a3423c676ed72b51ffcf1df7702a5eb4338aa4
+    size_bytes: 3927
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lebanon
   dmr-oh0023388-logan:
     exists: true
     sha256: 3199330ec34df46f0fee0c12b943d3b65dc5f9f4aa42c3893333a6ed45a66b06
     size_bytes: 3385
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:logan
+  dmr-oh0023388-logan-2026:
+    exists: true
+    sha256: e0afc0e1ebfedb902fe055e88cff2a8b6a9aab46bbe1ba95f99f55fcab0343e7
+    size_bytes: 3117
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1774,10 +1818,32 @@ entries:
     stale: false
     standing: current
     site_scope: site:akron
+  dmr-oh0023833-akron-2026:
+    exists: true
+    sha256: 64b0d721923c870f5e122206805e722bab08d53f236e2aafdedd9aa083037d2f
+    size_bytes: 3156
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:akron
   dmr-oh0023931-athens:
     exists: true
     sha256: e5aebfd0bbce23c33a768145df4a7c8e10e72ec2fe0a5eebc60fb4a8be69ad4d
     size_bytes: 3384
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:athens
+  dmr-oh0023931-athens-2026:
+    exists: true
+    sha256: 79dc8c7296446a0ab87cb86ccd46b3a79ca3000130fcd28792d2a5c125af880c
+    size_bytes: 3991
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1796,6 +1862,39 @@ entries:
     stale: false
     standing: current
     site_scope: site:canton
+  dmr-oh0024350-canton-2026:
+    exists: true
+    sha256: 0ad2d20f7b98b991fd7190e3777fbfeef5ba162117ab6f3d06ebfbc05c3b0a58
+    size_bytes: 3185
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:canton
+  dmr-oh0024406-chillicothe:
+    exists: true
+    sha256: 462aa294c67cbcc670ef06c4fc47316bafbd953bacfb8ed07e1e32d166e0810a
+    size_bytes: 10647
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:chillicothe
+  dmr-oh0024406-chillicothe-2026:
+    exists: true
+    sha256: e357c5a6298203ecf54cb51973ce2e9f7c11aac1af2c1f6c968213f6906b55eb
+    size_bytes: 3152
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:chillicothe
   dmr-oh0024651-cleveland:
     exists: true
     sha256: 934e7dd9dca61da947d3a27b618fe438517c868d1fa239787097191dcd3f7074
@@ -1807,6 +1906,39 @@ entries:
     stale: false
     standing: current
     site_scope: site:cleveland
+  dmr-oh0024651-cleveland-2026:
+    exists: true
+    sha256: 6ce902d65d9caf53fef79c22b035efedb4a21a3714e3294d232831b52a82f462
+    size_bytes: 3952
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:cleveland
+  dmr-oh0024732-columbus:
+    exists: true
+    sha256: 698f24b1442aff40aeb3271a8ae6e7c6bac39584ca54d838f6bc4ce760f9bcde
+    size_bytes: 3446
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:columbus
+  dmr-oh0024732-columbus-2026:
+    exists: true
+    sha256: b948d9e6067c0bdd6669c35313b535b39cf8d1aa7ebf093a9a5a245ae9e9b8b9
+    size_bytes: 3180
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:columbus
   dmr-oh0024741-new-albany:
     exists: true
     sha256: cab2bcd793524e0e754b2da59d671fb59e1299002c98b2b352d2e95f5c066a64
@@ -1829,10 +1961,32 @@ entries:
     stale: false
     standing: current
     site_scope: site:coshocton
+  dmr-oh0024775-coshocton-2026:
+    exists: true
+    sha256: 2eea666f1ed6c60fde1d60be954103d485ea42dfdf7ef56288febd4bda30182d
+    size_bytes: 3864
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:coshocton
   dmr-oh0025160-fort-recovery:
     exists: true
     sha256: 0a458bcab452c72aabb21f3bfabb30c5828690b6747c16f0a5770f32756eeb9a
     size_bytes: 4601
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:fort-recovery
+  dmr-oh0025160-fort-recovery-2026:
+    exists: true
+    sha256: e6d9f1851cc5d4fa89426481eba86e61a3b6c3402fa23c09df5ac4af8cc10729
+    size_bytes: 8898
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1851,10 +2005,32 @@ entries:
     stale: false
     standing: current
     site_scope: site:fremont
+  dmr-oh0025291-fremont-2026:
+    exists: true
+    sha256: d7463e8217af0295f0e06afad96352a817df497badbd96431fb8402c60ffa670
+    size_bytes: 4457
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:fremont
   dmr-oh0025429-greenville:
     exists: true
     sha256: 0544c6212850d611d9409dd3d06d72400939df02ef4b5f61ad3236700dc7a92e
     size_bytes: 3395
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:greenville
+  dmr-oh0025429-greenville-2026:
+    exists: true
+    sha256: fc9a6f3e8920b12d3aa356b19520311d09f9fcc15febf02cb22b70f1270e2508
+    size_bytes: 5738
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1873,6 +2049,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:cincinnati
+  dmr-oh0025461-cincinnati-2026:
+    exists: true
+    sha256: 582ea365bc3b5190f121e609a4bfc9df0ec6bdf18d86d3c831841f6bd3063554
+    size_bytes: 4674
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:cincinnati
   dmr-oh0026026-lancaster:
     exists: true
     sha256: 29340d0f0282cd5c9bc6757467af830229e061ce334469525c88ce5a07be9ed8
@@ -1884,6 +2071,61 @@ entries:
     stale: false
     standing: current
     site_scope: site:lancaster
+  dmr-oh0026026-lancaster-2026:
+    exists: true
+    sha256: 4185f9dcb3407211dee1833ab950f66a61f813c38b33c57419526e7435e40c39
+    size_bytes: 4744
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:lancaster
+  dmr-oh0026328-mansfield:
+    exists: true
+    sha256: 0d92f6f0129a2e38475667ea094e86e74b0eb4fe6eefe78198b3d91d225c0eef
+    size_bytes: 5495
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:mansfield
+  dmr-oh0026328-mansfield-2026:
+    exists: true
+    sha256: d1515baa62bafc3a777b3080659c9182c6fc6d25e3ac5eaa2097bd6058f4eff1
+    size_bytes: 4249
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:mansfield
+  dmr-oh0026522-hamilton-middletown:
+    exists: true
+    sha256: 6e021fc9288a3c79b9b7569845e7d9b2a3aa6cca3c6931308fe8fba5e551f7c9
+    size_bytes: 7862
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:hamilton-middletown
+  dmr-oh0026522-hamilton-middletown-2026:
+    exists: true
+    sha256: 6da11162db5c82942a2666b86352b4146f23dfc751a44c07bd3791d99efbfd02
+    size_bytes: 4259
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:hamilton-middletown
   dmr-oh0026671-newark:
     exists: true
     sha256: 6053742e3064a9951f1ac12745cf9236c01294b0e9a5b0220bdae7f4d337e14f
@@ -1895,10 +2137,109 @@ entries:
     stale: false
     standing: current
     site_scope: site:newark
+  dmr-oh0026671-newark-2026:
+    exists: true
+    sha256: 1c8db31dd5e90556f36d2cbb15ec16bb74cba1fe98d2438812b3f4a0552bc9ed
+    size_bytes: 5489
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:newark
+  dmr-oh0026921-ottawa:
+    exists: true
+    sha256: b71410778a30d4e6cc2fb50310e122a54478531d3a7d6340dcc6db0aeb9206ab
+    size_bytes: 4978
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:ottawa
+  dmr-oh0026921-ottawa-2026:
+    exists: true
+    sha256: f4c93f8fcbd765e39560210a5fa65e35db3f9134ea605ad859adaef6ad7c41de
+    size_bytes: 3922
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:ottawa
+  dmr-oh0027031-piketon:
+    exists: true
+    sha256: d8e501ef3295e293f1036e79f1dfaf723e788487567b9319847e5eef4ae77675
+    size_bytes: 4583
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:piketon
+  dmr-oh0027031-piketon-2026:
+    exists: true
+    sha256: ef84fd79525c557b62b11309e215ba57879a19223632259af589cf6bce38d0ef
+    size_bytes: 11533
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:piketon
+  dmr-oh0027740-toledo:
+    exists: true
+    sha256: c15287e90f222ad477438b766358eb40e3c6d2cf23c9f092a51e71d0970949e8
+    size_bytes: 4555
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:toledo
+  dmr-oh0027740-toledo-2026:
+    exists: true
+    sha256: e232c03180cc606239e0cd8a1b23a06a4025c30a287d9946d805be71bc083a07
+    size_bytes: 3540
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:toledo
+  dmr-oh0027952-wapakoneta-2026:
+    exists: true
+    sha256: 960bfbec09ab153a4090741c84416e8b0e99ea5eb6bd410c5b873a2b55bf04e4
+    size_bytes: 10924
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wapakoneta
   dmr-oh0028193-xenia:
     exists: true
     sha256: 5556c9d5eadee1c51e46d9a1954ce88546a17ca18a506c59e8a947cc57d36d02
     size_bytes: 3449
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:xenia
+  dmr-oh0028193-xenia-2026:
+    exists: true
+    sha256: 68f7496bb2c0fd70460b4916380528fee7579d48966277a92562d15e0024526f
+    size_bytes: 3680
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1917,10 +2258,43 @@ entries:
     stale: false
     standing: current
     site_scope: site:xenia
+  dmr-oh0028223-youngstown:
+    exists: true
+    sha256: a99c09eaeac015ad758c441131c6e1f5be6d8ce4ac8e139a55f6c936c4b055b7
+    size_bytes: 3760
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:youngstown
+  dmr-oh0028223-youngstown-2026:
+    exists: true
+    sha256: 63f1fc42cb49d3b18834ac1b6d75d2052d52389027320a8529a845455f420d80
+    size_bytes: 3509
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:youngstown
   dmr-oh0028240-zanesville:
     exists: true
     sha256: 8d940cc962b56c98ea22b9a2c46d88bc1b696e1504787b1a048080584a5d2859
     size_bytes: 4916
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:zanesville
+  dmr-oh0028240-zanesville-2026:
+    exists: true
+    sha256: 2c3c4f7f5a1bae66603007a6b5817c93647421146ee31d9c8b57cd8e46e7b944
+    size_bytes: 3679
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1972,10 +2346,65 @@ entries:
     stale: false
     standing: current
     site_scope: site:jeffersonville
+  dmr-oh0038601-shalersville:
+    exists: true
+    sha256: 1b84ecb280bc78cde1c842dba2edb72653d02d5704423730835560a6374f0dde
+    size_bytes: 3400
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:shalersville
+  dmr-oh0038601-shalersville-2026:
+    exists: true
+    sha256: 8d3c865265f7cbc1af66b9a51c6740e75a711968a904906c52f74d5191175b43
+    size_bytes: 3266
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:shalersville
+  dmr-oh0052914-oregon:
+    exists: true
+    sha256: 2d87cdf837497ec6e2accf2507569a279590bd444f461502e915b1f469d758ee
+    size_bytes: 3812
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:oregon
+  dmr-oh0052914-oregon-2026:
+    exists: true
+    sha256: 387ee894eea86f585d7ff95822b454ba9b30706f15e396e78f23bc64bd4fba3f
+    size_bytes: 3308
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:oregon
   dmr-oh0052922-bucyrus:
     exists: true
     sha256: c2fc8950bd870ebb434d3ce873e9585801716a2133b2aebe37560c122be52763
     size_bytes: 6386
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:bucyrus
+  dmr-oh0052922-bucyrus-2026:
+    exists: true
+    sha256: ad4d3d76be987f7d70160020956ab83c85db9afc4d51e83941963dd92cf011e5
+    size_bytes: 6497
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1994,10 +2423,32 @@ entries:
     stale: false
     standing: current
     site_scope: site:tiffin
+  dmr-oh0052949-tiffin-2026:
+    exists: true
+    sha256: 482fadf1812d63eb8c8fddd5bed3fe1242d66c32ce0ff428cb2bd190db351bee
+    size_bytes: 3530
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:tiffin
   dmr-oh0054844-violet-township:
     exists: true
     sha256: 00072ec9e0d7c7bbc8ff669ce326bacf4071a36021b2c821f6671add3fe1aa80
     size_bytes: 3830
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:violet-township
+  dmr-oh0054844-violet-township-2026:
+    exists: true
+    sha256: 19dc9711395d61e09627a667c89f36b3a6e3a954fe9a5a976ff3d57f7246cf8c
+    size_bytes: 3560
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -2064,6 +2515,17 @@ entries:
     exists: true
     sha256: 5435112d28048809fc72d358c5aad358c4310302f4a0a863c98efa5fe3ae592c
     size_bytes: 8342
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:ashville
+  dmr-oh0142581-ashville-2026:
+    exists: true
+    sha256: a2784b3c61d4d86f4d44bb1140ac6bcf97ff80d0937ef022c5ee7db2dfe08295
+    size_bytes: 8959
     lfs_materialized: true
     file_count: 1
     missing: []

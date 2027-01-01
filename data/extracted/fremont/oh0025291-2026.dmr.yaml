@@ -1,0 +1,166 @@
+meta:
+  subject: FREMONT WATER RECLAMATION CENTER (NPDES OH0025291) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0025291 --start 2026-01-01 --end 2026-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0025291
+  name: FREMONT WATER RECLAMATION CENTER
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2026-01-01..2026-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 11
+  actual_flow_mean_mgd: 7.424
+  actual_flow_mean_cfs: 11.49
+  actual_flow_min_mgd: 4.826
+  actual_flow_max_mgd: 13.492
+  flow_pct_of_design: null
+  overflow_outfalls: 10
+  active_overflow_outfalls: 4
+  reported_exceedances: 3
+seasonality:
+  n_months: 11
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 7.3636
+  cool_mean_mgd: 7.4971
+  warm_ratio: 0.982
+  peak_month: 4
+  peak_month_name: Apr
+  peak_mean_mgd: 13.492
+  cv: 0.341
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2026-11-30'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2026-01-31'
+  value_mgd: 4.8304
+  stat_base: MO AVG
+- period_end: '2026-01-31'
+  value_mgd: 6.3689
+  stat_base: DAILY MX
+- period_end: '2026-02-28'
+  value_mgd: 5.2675
+  stat_base: MO AVG
+- period_end: '2026-02-28'
+  value_mgd: 7.2347
+  stat_base: DAILY MX
+- period_end: '2026-03-31'
+  value_mgd: 7.659437
+  stat_base: MO AVG
+- period_end: '2026-03-31'
+  value_mgd: 14.0797
+  stat_base: DAILY MX
+- period_end: '2026-04-30'
+  value_mgd: 13.492
+  stat_base: MO AVG
+- period_end: '2026-04-30'
+  value_mgd: 22.704
+  stat_base: DAILY MX
+- period_end: '2026-05-31'
+  value_mgd: 10.34873
+  stat_base: MO AVG
+- period_end: '2026-05-31'
+  value_mgd: 21.1458
+  stat_base: DAILY MX
+- period_end: '2026-06-30'
+  value_mgd: 8.97308
+  stat_base: MO AVG
+- period_end: '2026-06-30'
+  value_mgd: 22.2907
+  stat_base: DAILY MX
+- period_end: '2026-07-31'
+  value_mgd: 7.1537
+  stat_base: MO AVG
+- period_end: '2026-07-31'
+  value_mgd: 19.676
+  stat_base: DAILY MX
+- period_end: '2026-08-31'
+  value_mgd: 7.1584
+  stat_base: MO AVG
+- period_end: '2026-08-31'
+  value_mgd: 19.065
+  stat_base: DAILY MX
+- period_end: '2026-09-30'
+  value_mgd: 5.7222
+  stat_base: MO AVG
+- period_end: '2026-09-30'
+  value_mgd: 16.009
+  stat_base: DAILY MX
+- period_end: '2026-10-31'
+  value_mgd: 4.8257
+  stat_base: MO AVG
+- period_end: '2026-10-31'
+  value_mgd: 10.262
+  stat_base: DAILY MX
+- period_end: '2026-11-30'
+  value_mgd: 6.2363
+  stat_base: MO AVG
+- period_end: '2026-11-30'
+  value_mgd: 20.627
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '00665'
+  parameter: Phosphorus, total [as P]
+  stat_base: WKLY MAX
+  value: 3.45
+  unit: null
+  limit: 1.5
+  limit_type: Concentration3
+  exceedance_pct: 130.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '00665'
+  parameter: Phosphorus, total [as P]
+  stat_base: WKLY MAX
+  value: 62.4
+  unit: null
+  limit: 43.2
+  limit_type: Quantity2
+  exceedance_pct: 44.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-02-28'
+  outfall: '001'
+  parameter_code: '50092'
+  parameter: Mercury, total low level
+  stat_base: MO AVG
+  value: 2.09
+  unit: null
+  limit: 1.8
+  limit_type: Concentration2
+  exceedance_pct: 16.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

@@ -1,0 +1,115 @@
+meta:
+  subject: AKRON WATER RECLAMATION FACILITY (NPDES OH0023833) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0023833 --start 2026-01-01 --end 2026-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0023833
+  name: AKRON WATER RECLAMATION FACILITY
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2026-01-01..2026-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 10
+  actual_flow_mean_mgd: 60.736
+  actual_flow_mean_cfs: 93.97
+  actual_flow_min_mgd: 46.03
+  actual_flow_max_mgd: 80.8
+  flow_pct_of_design: null
+  overflow_outfalls: 28
+  active_overflow_outfalls: 25
+  reported_exceedances: 0
+seasonality:
+  n_months: 10
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 59.355
+  cool_mean_mgd: 62.8075
+  warm_ratio: 0.945
+  peak_month: 4
+  peak_month_name: Apr
+  peak_mean_mgd: 80.8
+  cv: 0.169
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2026-10-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2026-08-31'
+  value_mgd: 58.07
+  stat_base: MO AVG
+- period_end: '2026-08-31'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+- period_end: '2026-09-30'
+  value_mgd: 56.74
+  stat_base: MO AVG
+- period_end: '2026-09-30'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+- period_end: '2026-10-31'
+  value_mgd: 46.03
+  stat_base: MO AVG
+- period_end: '2026-10-31'
+  value_mgd: 76.5
+  stat_base: DAILY MX
+- period_end: '2026-01-31'
+  value_mgd: 49.96
+  stat_base: MO AVG
+- period_end: '2026-01-31'
+  value_mgd: 62.02
+  stat_base: DAILY MX
+- period_end: '2026-02-28'
+  value_mgd: 54.51
+  stat_base: MO AVG
+- period_end: '2026-02-28'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+- period_end: '2026-03-31'
+  value_mgd: 65.96
+  stat_base: MO AVG
+- period_end: '2026-03-31'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+- period_end: '2026-04-30'
+  value_mgd: 80.8
+  stat_base: MO AVG
+- period_end: '2026-04-30'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+- period_end: '2026-05-31'
+  value_mgd: 75.67
+  stat_base: MO AVG
+- period_end: '2026-05-31'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+- period_end: '2026-06-30'
+  value_mgd: 60.88
+  stat_base: MO AVG
+- period_end: '2026-06-30'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+- period_end: '2026-07-31'
+  value_mgd: 58.74
+  stat_base: MO AVG
+- period_end: '2026-07-31'
+  value_mgd: 90.0
+  stat_base: DAILY MX
+exceedances: []

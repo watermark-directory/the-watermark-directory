@@ -1,0 +1,29 @@
+id: dmr-oh0026921-ottawa
+title: OTTAWA WASTEWATER TREATMENT PLANT (OH0026921) discharge monitoring, 2025
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0026921 --start 2025-01-01 --end 2025-12-31 --out data/extracted/ottawa/oh0026921.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0026921
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0026921&start_date=01%2F01%2F2025&end_date=12%2F31%2F2025
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:ottawa
+storage:
+- relpath: extracted/ottawa/oh0026921.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2027-01-01'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- ottawa
+notes: '[verified] Ohio EPA permit 2PD00028*PD (OH0026921), data/extracted/oepa/ottawa/2PD00028.npdes.yaml.
+  EPA ECHO reports 12 monthly averages for flow parameter 50050 at outfall 001 in 2025.'

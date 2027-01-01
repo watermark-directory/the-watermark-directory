@@ -1,0 +1,116 @@
+---
+import { citeRecord } from "@watermark/core/cite";
+import type { RecordItem } from "@watermark/core/feeds";
+import { withSite } from "@watermark/core/site";
+import { siteForSlug } from "@watermark/core/sites";
+import type { permitRecord } from "@watermark/core/treatmentWorks";
+
+interface Props {
+  slug: string;
+  permit: ReturnType<typeof permitRecord>;
+}
+const { slug, permit } = Astro.props;
+function source(record: RecordItem) {
+  const url = record.fields.source_url;
+  if (typeof url === "string" && url.startsWith("https://")) return url;
+  const local = siteForSlug(slug)?.selectable && citeRecord(record.rel, slug);
+  return local ? withSite(local.href) : null;
+}
+---
+<section class="plant" id={`discharge-${permit.id}`} aria-label={`Compliance and reporting for ${permit.id}`}>
+  <header>
+    <h4>Compliance and reporting</h4>
+    <span>NPDES {permit.id}</span>
+  </header>
+  {permit.authorizations.map(p => (
+    <div class="permit">
+      <b>Discharge permit {p.number}</b>
+      <p>Effective date · {p.effective ?? "Unknown"}<br/>Expiration on permit · {p.expires ?? "Unknown"}</p>
+      {p.water && <p>Receiving water · {p.water}</p>}
+      {source(p.record) && <a href={source(p.record)}>Read the permit →</a>}
+    </div>
+  ))}
+  {!permit.authorizations.length && <p>The permit dates are missing from this record.</p>}
+  {permit.overlapping && <p class="notice">These reporting periods overlap. Adding their counts would double-count some results.</p>}
+  {permit.reports.map(({record, window, summary, status, monthly, flags, peak, gaps}, index) => (
+    <details open={index === 0} class="period-report">
+    <summary>EPA ECHO · {window}</summary>
+    <div class="report">
+      <dl>
+        <div><dt>Flagged results</dt><dd class:list={{flagged:summary.reported_exceedances > 0}}>{summary.reported_exceedances}</dd></div>
+        <div><dt>Months with flow data</dt><dd>{summary.n_flow_months}</dd></div>
+        <div><dt>Mean flow{summary.primary_outfall && ` · outfall ${summary.primary_outfall}`}</dt><dd>{summary.actual_flow_mean_mgd == null ? "Unknown" : <>{summary.actual_flow_mean_mgd} <small>MGD</small></>}</dd></div>
+      </dl>
+      {gaps.length > 0 && <p class="gap"><b>Months without a flow average</b> · {gaps.join(", ")}. The mean covers reported months only.</p>}
+      {status && <p class="notice"><b>EPA compliance flag</b> · {status}</p>}
+      {flags.length > 0 && <details>
+        <summary>Flagged discharge results ({flags.length})</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Reported results and limits">
+          <table>
+            <thead><tr><th>Period end</th><th>Outfall</th><th>Parameter</th><th>Statistic</th><th>Result</th><th>Limit</th><th>Unit</th></tr></thead>
+            <tbody>{flags.map(row => <tr>
+              <td>{row.period_end ?? "—"}</td><td>{row.outfall ?? "—"}</td>
+              <td>{row.parameter ?? "—"}</td><td>{row.stat_base ?? "—"}</td>
+              <td>{row.value ?? "—"}</td><td>{row.limit ?? "—"}</td><td>{row.unit ?? "—"}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p>EPA supplies the flags and limits. A dash means the field was unavailable.</p>
+      </details>}
+      {monthly.length > 0 && <details>
+        <summary>Monthly average flow · outfall {summary.primary_outfall ?? "unknown"}</summary>
+        <p>Each bar shows the monthly average in million gallons per day (MGD), scaled to the highest average shown. A missing value does not establish that a report was late.</p>
+        <ul class="flow">{monthly.map(m => <li>
+          <span>{m.period_end ?? "Undated"}</span>
+          <span class="track" aria-hidden="true">{m.value_mgd != null && peak > 0 && <i style={`width:${100*m.value_mgd/peak}%`}/>}</span>
+          <b>{m.value_mgd ?? "Unknown"}</b>
+        </li>)}</ul>
+      </details>}
+      {summary.overflow_outfalls > 0 && <p>EPA tracks overflow volume at {summary.overflow_outfalls} outfalls.
+        {summary.active_overflow_outfalls != null && ` A volume was reported at ${summary.active_overflow_outfalls} of them.`}</p>}
+      {source(record) && <a href={source(record)}>EPA discharge monitoring data →</a>}
+    </div>
+    </details>
+  ))}
+  {permit.reports.length > 0 && <p>EPA flags individual discharge results. Several rows can describe one event. Zero flags alone cannot establish compliance.</p>}
+  {!permit.reports.length && <p class="gap"><b>Discharge monitoring</b> · No matching report in this collection. Reporting coverage and flagged results are unknown.</p>}
+  {permit.filings.length > 0 ? <details>
+    <summary>Inspections, orders and compliance reports ({permit.filings.length})</summary>
+    <ol>{permit.filings.map(({record,type,date}) => <li>
+      <span>{date ?? "Undated"} · {type}</span>
+      {source(record) ? <a href={source(record)}>{record.title}</a> : record.title}
+    </li>)}</ol>
+  </details> : <p class="gap">This collection has no matching inspections, orders or compliance reports.</p>}
+  <p class="scope">Permit dates and monitoring periods can differ. These records do not establish current permit or compliance status.</p>
+</section>
+<style>
+  .plant { grid-column:1/-1; min-width:0; margin:.8rem 0; padding:clamp(.85rem,2vw,1.4rem); background:var(--bone-raised); border-top:3px solid #116580; font-size:.94rem; line-height:1.5; overflow-wrap:anywhere; scroll-margin-top:5rem; }
+  header { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.4rem; }
+  h4 { font:400 1.55rem/1.15 Georgia,serif; letter-spacing:-.025em; margin:0; }
+  header span,.period-report > summary,ol span { color:#116580; font:600 .82rem/1.5 var(--bosc-mono); }
+  .permit { margin-top:1rem; }
+  .report { padding:0 0 .6rem; }
+  p { margin:.35rem 0; max-width:75ch; }
+  dl { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.8rem; margin:1rem 0; }
+  dt { font-size:.84rem; font-weight:600; }
+  dd { font:400 2rem/1.2 Georgia,serif; font-variant-numeric:tabular-nums; margin:.2rem 0 0; }
+  small { font:600 .85rem var(--bosc-mono); }
+  .flagged,.notice { color:#923f18; }
+  .notice { border-left:3px solid; padding-left:.7rem; }
+  details { margin-top:.65rem; border-top:1px solid var(--bosc-rule); }
+  summary,a { color:var(--bosc-forest); font-weight:650; cursor:pointer; text-underline-offset:.2rem; }
+  summary { padding:.6rem 0; }
+  .scroll { overflow:auto; max-height:24rem; }
+  table { width:100%; border-collapse:collapse; font-size:.85rem; text-align:left; font-variant-numeric:tabular-nums; }
+  th,td { padding:.55rem; border-bottom:1px solid var(--bosc-rule); white-space:nowrap; }
+  th { position:sticky; top:0; background:var(--bone-raised); }
+  td:nth-child(3) { min-width:10rem; white-space:normal; }
+  ul,ol { list-style:none; margin:.6rem 0; padding:0; }
+  ol li { padding:.5rem 0; border-top:1px solid var(--bosc-rule); }
+  ol span { display:block; }
+  .flow li { display:grid; grid-template-columns:auto 1fr 5rem; align-items:center; gap:.55rem; font: .82rem/1.9 var(--bosc-mono); text-align:right; }
+  .track { background:var(--bosc-rule); height:.55rem; }
+  i { display:block; background:#116580; height:100%; }
+  .gap,.scope { margin-top:.85rem; }
+  .scope { color:var(--bosc-muted); font-size:.85rem; }
+</style>

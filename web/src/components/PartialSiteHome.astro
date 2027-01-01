@@ -28,6 +28,7 @@ import {
   isAvailable,
   lockedSections,
 } from "@watermark/core/readiness";
+import { studyFacilities } from "@watermark/core/study";
 import SiteMasthead from "./SiteMasthead.astro";
 import { withBase, withSite, withStory } from "@watermark/core/site";
 import { type NetworkSite, comingSoonWalks, surfacedWalks } from "@watermark/core/sites";
@@ -38,6 +39,7 @@ interface Props {
 }
 const { slug, site } = Astro.props as Props;
 
+const studyCount = studyFacilities(slug).length;
 const manifest = loadManifest(slug);
 const count = (name: string): number => manifest.feeds.find((f) => f.name === name)?.count ?? 0;
 
@@ -112,8 +114,8 @@ const needsCount = lockedSections(slug).length;
 ---
 <div class="psite">
   <SiteMasthead site={site}>
-    {heroStory ? heroStory.dek : count("facility") > 1
-      ? `Compare the ${count("facility")} facility studies or explore the community’s shared water, land and power records.`
+    {heroStory ? heroStory.dek : studyCount > 1
+      ? `Compare the ${studyCount} facility studies or explore the community’s shared water, land and power records.`
       : `Explore the public records behind land, water and power decisions in ${site.place}.`}
     <a slot="links" href="#community">Community record ↓</a>
     {onRecord.length > 0 && <a slot="links" href="#sources">Browse sources ↓</a>}

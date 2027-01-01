@@ -20,7 +20,13 @@ import StudyStatusChip from "~/components/study/StudyStatusChip.astro";
 import { facilityFindings } from "@watermark/core/homeFindings";
 import { withSite } from "@watermark/core/site";
 import { siteForSlug } from "@watermark/core/sites";
-import { readerChapterModel, resolveStudyFacility, studyChapterModel, studyToc } from "@watermark/core/study";
+import {
+  chapterFacility,
+  readerChapterModel,
+  resolveStudyFacility,
+  studyChapterModel,
+  studyToc,
+} from "@watermark/core/study";
 
 import StudyMasthead from "./StudyMasthead.astro";
 const { slug, facilityKey } = Astro.props as { slug: string; facilityKey: string };
@@ -36,7 +42,7 @@ const pad = (n: number): string => String(n).padStart(2, "0");
 const POINTERS: Record<string, { text: string; href?: string; link?: string }> = {
   method: {
     text: "The method is the same for every project here.",
-    href: withStudy("method"),
+    href: chapterFacility(slug) ? withStudy("method") : undefined,
     link: "Read the shared method",
   },
   missing: { text: "Every gap in this study is stated in its own chapter on this page." },

@@ -580,7 +580,7 @@ def test_an_exported_readiness_block_is_the_one_its_own_feeds_imply(
 
 
 # These sites reached Case through permit monitoring records. A discharge does not
-# establish a campus, and the same permit must never count twice at one site.
+# establish a campus, and each permit and reporting window must be unique.
 @pytest.mark.parametrize("slug", ["newark", "lordstown", "shalersville"])
 def test_discharge_records_survive_facility_and_parcel_joins(
     slug: str, site_bundle: Callable[[str], Path]
@@ -595,7 +595,10 @@ def test_discharge_records_survive_facility_and_parcel_joins(
     assert domains["facility"] == domains["places"] == "live"
     records = _rows(bundle_dir, _feeds_by_name(bundle_dir)["records"])
     reports = [r for r in records if r["rel"].endswith(".dmr.yaml")]
-    assert len({r["fields"]["npdes_id"] for r in reports}) == len(reports) == 2
+    expected = 3 if slug == "shalersville" else 2
+    assert len({r["fields"]["npdes_id"] for r in reports}) == expected
+    windows = {(r["fields"]["npdes_id"], r["fields"]["window"]) for r in reports}
+    assert len(windows) == len(reports) == expected + int(slug != "lordstown")
     for r in reports:
         assert r["rel"].startswith(f"{slug}/")
         assert r["fields"]["discharge_summary"]["n_flow_months"] > 0
@@ -628,6 +631,8 @@ def test_toledo_exports_at_reference_on_bay_view(site_bundle: Callable[[str], Pa
     rels = {r["rel"] for r in _rows(bundle, _feeds_by_name(bundle)["records"])}
     assert rels == {
         "oepa/toledo/2PF00000.npdes.yaml",
+        "toledo/oh0027740.dmr.yaml",
+        "toledo/oh0027740-2026.dmr.yaml",
         "toledo/oregon/2024-11-14-capacity-psa.parties.yaml",
         # Non-binding; carries a top-level `status:` so it never reads as executed (#2217).
         "toledo/oregon/2026-08-25-vantage-eda-term-sheets.parties.yaml",

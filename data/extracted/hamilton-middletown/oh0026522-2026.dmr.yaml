@@ -1,0 +1,160 @@
+meta:
+  subject: MIDDLETOWN WWTP (NPDES OH0026522) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0026522 --start 2026-01-01 --end 2026-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0026522
+  name: MIDDLETOWN WWTP
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2026-01-01..2026-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 10
+  actual_flow_mean_mgd: 23.346
+  actual_flow_mean_cfs: 36.12
+  actual_flow_min_mgd: 12.36
+  actual_flow_max_mgd: 30.52
+  flow_pct_of_design: null
+  overflow_outfalls: 8
+  active_overflow_outfalls: 8
+  reported_exceedances: 3
+seasonality:
+  n_months: 10
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 25.13
+  cool_mean_mgd: 20.67
+  warm_ratio: 1.216
+  peak_month: 5
+  peak_month_name: May
+  peak_mean_mgd: 30.52
+  cv: 0.238
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2026-10-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2026-01-31'
+  value_mgd: 12.36
+  stat_base: MO AVG
+- period_end: '2026-01-31'
+  value_mgd: 19.28
+  stat_base: DAILY MX
+- period_end: '2026-02-28'
+  value_mgd: 17.89
+  stat_base: MO AVG
+- period_end: '2026-02-28'
+  value_mgd: 37.35
+  stat_base: DAILY MX
+- period_end: '2026-03-31'
+  value_mgd: 29.32
+  stat_base: MO AVG
+- period_end: '2026-03-31'
+  value_mgd: 54.53
+  stat_base: DAILY MX
+- period_end: '2026-04-30'
+  value_mgd: 23.11
+  stat_base: MO AVG
+- period_end: '2026-04-30'
+  value_mgd: 50.91
+  stat_base: DAILY MX
+- period_end: '2026-05-31'
+  value_mgd: 30.52
+  stat_base: MO AVG
+- period_end: '2026-05-31'
+  value_mgd: 54.64
+  stat_base: DAILY MX
+- period_end: '2026-06-30'
+  value_mgd: 26.94
+  stat_base: MO AVG
+- period_end: '2026-06-30'
+  value_mgd: 49.08
+  stat_base: DAILY MX
+- period_end: '2026-07-31'
+  value_mgd: 20.68
+  stat_base: MO AVG
+- period_end: '2026-07-31'
+  value_mgd: 28.62
+  stat_base: DAILY MX
+- period_end: '2026-08-31'
+  value_mgd: 29.14
+  stat_base: MO AVG
+- period_end: '2026-08-31'
+  value_mgd: 53.14
+  stat_base: DAILY MX
+- period_end: '2026-09-30'
+  value_mgd: 24.33
+  stat_base: MO AVG
+- period_end: '2026-09-30'
+  value_mgd: 42.5
+  stat_base: DAILY MX
+- period_end: '2026-10-31'
+  value_mgd: 19.17
+  stat_base: MO AVG
+- period_end: '2026-10-31'
+  value_mgd: 29.66
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: WK GEOMN
+  value: 361.96
+  unit: null
+  limit: 284.0
+  limit_type: Concentration3
+  exceedance_pct: 27.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-09-30'
+  outfall: '001'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: MO GEOMN
+  value: 137.2
+  unit: null
+  limit: 126.0
+  limit_type: Concentration2
+  exceedance_pct: 9.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '584'
+  parameter_code: 01093
+  parameter: Zinc in bottom deposits [dry wgt]
+  stat_base: MO AVG
+  value: 3200.0
+  unit: null
+  limit: 2800.0
+  limit_type: Concentration2
+  exceedance_pct: 14.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

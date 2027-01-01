@@ -557,7 +557,7 @@ export function siteTabs(): NavItem[] {
       match: ["leads", "contacts", "story"],
       mega: {
         tiles: [
-          { label: "Site home", href: base, blurb: "Local findings and facility studies", icon: "home" },
+          { label: "Site home", href: base, blurb: "Local findings and community records", icon: "home" },
           {
             label: "Open leads",
             href: `${base}/leads`,
@@ -589,42 +589,41 @@ export function siteTabs(): NavItem[] {
         },
       },
     },
-    {
-      // The impact study — the site's primary artifact. Never a locked variant: the study
-      // renders for every selectable site, and an absent record is a chapter's own content
-      // (the gap-as-finding register), not a lock.
-      kind: "dropdown",
-      label: studies.length > 1 ? "Facility studies" : "Impact study",
-      shortLabel: studies.length > 1 ? "Studies" : "Study",
-      section: "study",
-      // Reports moved here from the Overview mega (the vocabulary pass). There were four long-form
-      // reading paths on a site (the study, the story, Reports and the network essays); Reports is
-      // the long-form analysis BEHIND the study's chapters, so it belongs under the study's door as
-      // its deep dives, not beside the site home as a peer. Its routes light this tab.
-      match: ["reports"],
-      children: [
-        ...studies.map((facility) => ({
-          label: facility.name,
-          href: studyHref(slug, undefined, facility.key),
-          blurb: "Facility impact study",
-        })),
-        ...(studies.length === 1 ? STUDY_PARTS : []).flatMap((p): NavChild[] => [
-          { divider: true },
-          ...STUDY_CHAPTERS.filter((c) => c.part === p.id).map((c) => ({
-            label: c.title,
-            href: studyHref(slug, c.id),
-          })),
-        ]),
-        { divider: true },
-        {
-          // Always links, as it did from the mega: a peer whose corpus can't support the read
-          // shows the lock on the reports index itself (the readiness `reports` gate).
-          label: "Deep dives — the reports",
-          href: `${base}/reports`,
-          blurb: "Long-form analysis behind the chapters",
+    studies.length === 0
+      ? { kind: "link", label: "Reports", section: "reports", href: `${base}/reports` }
+      : {
+          kind: "dropdown",
+          label: studies.length > 1 ? "Facility studies" : "Impact study",
+          shortLabel: studies.length > 1 ? "Studies" : "Study",
+          section: "study",
+          // Reports moved here from the Overview mega (the vocabulary pass). There were four long-form
+          // reading paths on a site (the study, the story, Reports and the network essays); Reports is
+          // the long-form analysis BEHIND the study's chapters, so it belongs under the study's door as
+          // its deep dives, not beside the site home as a peer. Its routes light this tab.
+          match: ["reports"],
+          children: [
+            ...studies.map((facility) => ({
+              label: facility.name,
+              href: studyHref(slug, undefined, facility.key),
+              blurb: "Facility impact study",
+            })),
+            ...(studies.length === 1 ? STUDY_PARTS : []).flatMap((p): NavChild[] => [
+              { divider: true },
+              ...STUDY_CHAPTERS.filter((c) => c.part === p.id).map((c) => ({
+                label: c.title,
+                href: studyHref(slug, c.id, studies[0].key),
+              })),
+            ]),
+            { divider: true },
+            {
+              // Always links, as it did from the mega: a peer whose corpus can't support the read
+              // shows the lock on the reports index itself (the readiness `reports` gate).
+              label: "Deep dives — the reports",
+              href: `${base}/reports`,
+              blurb: "Long-form analysis behind the chapters",
+            },
+          ],
         },
-      ],
-    },
     {
       // Lenses — the explore door. Never collapses to a locked marker the way the old Reference
       // tab did on a stub peer: each landing is a real page even when locked, and its own lock
