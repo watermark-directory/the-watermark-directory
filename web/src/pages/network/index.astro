@@ -24,7 +24,6 @@ import { features } from "@watermark/core/features";
  * build, and in the link check. `redirects.test.ts` guards it.
  */
 import AtlasStories from "~/components/AtlasStories.astro";
-import AtlasFeature from "~/components/AtlasFeature.astro";
 import FacilitySymbol from "~/components/FacilitySymbol.astro";
 import Base from "~/layouts/Base.astro";
 import NetworkMap from "~/components/NetworkMap.astro";
@@ -375,7 +374,7 @@ const description =
         <a data-regions-link href={withBase("/lens/regions/")}>Compare records across watersheds →</a>
         <small hidden data-region-note>Compare keeps facility type and stage across all watersheds. Other filters apply only here.</small>
       </p>
-      <div class="nx-report"><AtlasFeature compact /></div>
+      <p><a href={withBase("/basins/")}>Browse the basin guide →</a></p>
       <div class="nx-river"><AtlasStories river /></div>
       <p class="nx-foot">
         <b>Three clocks, and they move independently.</b> <b>Build phase</b> is our progress
@@ -660,7 +659,7 @@ const description =
     border-bottom: 1px solid var(--bosc-rule);
   }
 
-  .nx-river, .nx:has(#nx-basin-maumee:checked) .nx-report { display: none; }
+  .nx-river { display: none; }
   .nx:has(#nx-basin-maumee:checked) .nx-river { display: block; }
 
   /* controls */

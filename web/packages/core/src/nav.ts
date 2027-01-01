@@ -19,7 +19,6 @@ import { features } from "./features";
  */
 
 import { activeSite } from "./bundle";
-import type { HypothesisItem } from "./feeds";
 import { LENS_ORDER, LENSES } from "./lenses";
 import { lensStatus, sectionStatus } from "./readiness";
 import { LIMA_SLUG, siteBase, walkBase } from "./routes";
@@ -385,54 +384,17 @@ export type NavItem =
 
 /** Network-tier left tabs — shown at the directory and on cross-cutting globals.
  *  Submit is NOT here — it's a right-cluster affordance (see SUBMIT_LINK / the Header).
- *  Hypotheses come from the live feed so the dropdown labels stay in sync without hardcoding. */
-export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
-  const researchChildren: NavChild[] = [
-    {
-      label: "All investigations",
-      href: "/research/investigations/",
-      blurb: "Regional reporting, document findings and open questions",
-    },
-    { divider: true },
-    // `?h=` is the canonical deep-link param (#1912). The page still honors the pre-#1912
-    // `?lens=` spelling for links already shared, but nothing emits it any more. The blurb is the
-    // hypothesis's own question (#1917), falling back to its claim on a pre-1.52 bundle.
-    ...hypotheses.map((h) => ({
-      label: h.name,
-      href: `/research/hypotheses?h=${h.id}`,
-      blurb: h.question || h.claim,
-    })),
-    ...(hypotheses.length > 0 ? [{ divider: true as const }] : []),
-    // Basin views (design "Chrome": Research ▾ → Basin views) — Maumee is the one built today;
-    // the other eight basins join here as their /basin pages land.
-    { label: "The Maumee basin", href: "/basin", blurb: "Basin view — every site against the drainage" },
-    { divider: true as const },
-    { label: "Methodology", href: "/methodology", blurb: "How the record is built & labeled" },
-    ...(features.mcp ? [CONNECT_LINK] : []),
-  ];
+ */
+export function networkTabs(): NavItem[] {
   return [
     { kind: "link", label: "Directory", section: "directory", href: "/" },
     {
-      // Lenses ride BEFORE Research (#1914): "what does this buildout do to my county" is the
-      // first question most readers actually arrive with, and the hypotheses — a causal thesis to
-      // adjudicate — are the second. This is the network tier's only lens surface, so `/lens/*`
-      // sits well inside the nav-diet ceiling; #1916 gives the home page the other one.
       kind: "dropdown",
       label: "Compare sites",
       section: "lens",
       children: [
-        { label: "All five topics", href: "/lens/", blurb: "Compare records for up to four places" },
-        {
-          label: "Compare watersheds",
-          href: "/lens/regions/",
-          blurb: "Topic coverage by watershed and facility type",
-        },
-        { divider: true as const },
-        ...LENS_ORDER.map((id) => ({
-          label: `${LENSES[id].number} · ${LENSES[id].name}`,
-          href: `/lens/${id}`,
-          blurb: LENSES[id].question,
-        })),
+        { label: "Communities", href: "/lens/", blurb: "Compare up to four places side by side" },
+        { label: "Watersheds", href: "/lens/regions/", blurb: "Compare records by basin and facility type" },
       ],
     },
     {
@@ -440,7 +402,15 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
       label: "Research",
       section: "research",
       match: ["connect"],
-      children: researchChildren,
+      children: [
+        {
+          label: "Investigations",
+          href: "/research/investigations/",
+          blurb: "Reporting, findings and open questions",
+        },
+        { label: "Basin guide", href: "/basins/", blurb: "Find communities along each river system" },
+        { label: "Methodology", href: "/methodology", blurb: "How we check the evidence" },
+      ],
     },
     {
       kind: "dropdown",
@@ -894,7 +864,7 @@ export function siteHomePromotions(): { label: string; href: string }[] {
 }
 
 /** Every navigation surface for the active site, flattened. The ceiling is asserted over this. */
-export function navSurfaces(hypotheses: HypothesisItem[] = []): NavSurface[] {
+export function navSurfaces(): NavSurface[] {
   return [
     { id: "site-home", label: "The site home's promoted door", links: siteHomePromotions() },
     {
@@ -905,7 +875,7 @@ export function navSurfaces(hypotheses: HypothesisItem[] = []): NavSurface[] {
     {
       id: "header-network",
       label: "Header — network tier",
-      links: networkTabs(hypotheses).flatMap(navItemDestinations),
+      links: networkTabs().flatMap(navItemDestinations),
     },
     {
       id: "platform",

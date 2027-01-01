@@ -11,7 +11,6 @@ import {
   SUBMIT_LINK,
   type SectionId,
 } from "@watermark/core/nav";
-import { getHypotheses } from "@watermark/core/bundle";
 import { searchShardRefs } from "@watermark/core/search";
 import { withBase } from "@watermark/core/site";
 import { activeSite, currentSiteForPath, SITE_STATUS_META, siteForPath } from "@watermark/core/sites";
@@ -47,8 +46,7 @@ const here = siteForPath(Astro.url.pathname, base);
 // matches the chip instead of dropping to the network tabs (#793).
 const current = currentSiteForPath(Astro.url.pathname, base);
 const tier: "network" | "site" = current ? "site" : "network";
-const hypItems = getHypotheses();
-const networkTabsList = networkTabs(hypItems);
+const networkTabsList = networkTabs();
 const platformList = platformLinks();
 // Lights the chrome-folds "More ▾" when the page is one of the platform links it folds.
 const platformActive = platformList.some((p) => p.section === active);

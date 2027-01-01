@@ -14,7 +14,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { networkTabs } from "@watermark/core/nav";
-import type { HypothesisItem } from "@watermark/core/feeds";
 
 const PAGE = join(process.cwd(), "src/pages/research/hypotheses.astro");
 
@@ -90,18 +89,17 @@ describe("hypothesis deep link — ?h= canonical, ?lens= honored forever (#1912)
   });
 });
 
-describe("the Research dropdown emits the canonical param (#1912)", () => {
-  it("links each hypothesis with ?h=, and nothing emits ?lens= any more", () => {
-    const hypotheses = [
-      { id: "water", number: "H1", name: "Water & Coercion" },
-      { id: "defense", number: "H2", name: "Defense & Federal Enclave" },
-    ] as HypothesisItem[];
-    const research = networkTabs(hypotheses).find((t) => t.section === "research");
-    const hrefs =
-      research?.kind === "dropdown" ? research.children.map((c) => ("href" in c ? c.href : "")) : [];
-    expect(hrefs).toContain("/research/investigations/");
-    expect(hrefs).toContain("/research/hypotheses?h=water");
-    expect(hrefs).toContain("/research/hypotheses?h=defense");
-    expect(hrefs.join(" ")).not.toContain("?lens=");
+describe("network menus route to landing pages", () => {
+  function links(section: string) {
+    const tab = networkTabs().find((t) => t.section === section);
+    return tab?.kind === "dropdown"
+      ? tab.children.flatMap((child) => ("href" in child ? [child.href] : []))
+      : [];
+  }
+  it("keeps individual topics and hypotheses inside the relevant pages", () => {
+    expect(links("lens")).toEqual(["/lens/", "/lens/regions/"]);
+    expect(links("research")).toEqual(["/research/investigations/", "/basins/", "/methodology"]);
+    const page = readFileSync(join(process.cwd(), "src/pages/research/investigations.astro"), "utf-8");
+    expect(page).toContain("/research/hypotheses?h=");
   });
 });

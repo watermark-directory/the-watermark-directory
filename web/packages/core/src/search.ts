@@ -57,11 +57,13 @@ import {
   type RecordItem,
   type TimelineEntry,
 } from "./feeds";
+import { features } from "./features";
 import { blob } from "./format";
 import { scopedLegal } from "./legal";
 import { DOMAINS } from "./methodology";
 import { LENS_ORDER, LENSES } from "./lenses";
 import {
+  CONNECT_LINK,
   contextualLeaves,
   getSection,
   networkTabs,
@@ -276,19 +278,16 @@ export function buildNetworkSearchIndex(): SearchDoc[] {
     });
   }
 
-  // Every destination the network chrome navigates to: /about/*, /methodology, /basin, the
-  // research hypotheses, Connect. Hand-authored pages with no feed behind them, and unreachable by
-  // search until now.
-  //
-  // What "belongs to a site" means here is asked of the registry rather than of the string (#1908).
-  // The old test was `startsWith("/network/")`, which is true of every site-rooted href AND of
-  // `/network/connect` — the one network-global page that happens to live under that prefix. So
-  // Connect was carried by the chrome (the Research dropdown, the footer) and dropped by this walk,
-  // and the site shards skip it too because it isn't under any site's base. It was findable from
-  // nowhere while being linked from two places, which no rule stated and nothing would have caught.
+  // Keep detailed reports and individual topics discoverable independently of the header.
+  const detailPages = [
+    ...LENS_ORDER.map((id) => ({ label: LENSES[id].name, href: `/lens/${id}`, blurb: LENSES[id].question })),
+    { label: "The Maumee basin", href: "/basin", blurb: "Basin report, discharge and streamflow" },
+    ...(features.mcp ? [{ ...CONNECT_LINK, blurb: "Connect to the research tools" }] : []),
+  ];
   const siteRoots = SITES.map((s) => `${siteBase(s.slug)}/`);
   const seen = new Set(docs.map((d) => d.url));
-  for (const dest of navDestinations([...networkTabs(), ...platformLinks().map(toNavLink)])) {
+  const menuPages = navDestinations([...networkTabs(), ...platformLinks().map(toNavLink)]);
+  for (const dest of [...menuPages, ...detailPages]) {
     if (siteRoots.some((r) => dest.href.startsWith(r)) || seen.has(dest.href)) continue;
     seen.add(dest.href);
     docs.push({

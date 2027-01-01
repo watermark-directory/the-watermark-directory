@@ -1,0 +1,73 @@
+---
+import Base from "~/layouts/Base.astro";
+import { BASINS, DIVIDES } from "@watermark/core/placement";
+import { SITES } from "@watermark/core/sites";
+import { withBase } from "@watermark/core/site";
+import { mapFacilities } from "~/lib/networkMap";
+import { SYMBOLS } from "~/lib/mapFacilities";
+
+const basins = BASINS.map((basin) => {
+  const sites = SITES.filter((site) => site.basinMajor === basin.slug);
+  const groups = sites.flatMap((site) => mapFacilities(site.slug) ?? []);
+  const kinds = [...new Set(groups.map((group) => group.kind))].map((kind) => ({
+    kind,
+    count: groups.filter((group) => group.kind === kind).reduce((sum, group) => sum + group.rows.length, 0),
+  }));
+  return { ...basin, sites, kinds };
+}).filter((basin) => basin.sites.length);
+---
+<Base title="Basin guide" section="research" rail={false} description="Find communities, industrial facilities and basin reports by drainage.">
+  <div class="guide">
+    <header>
+      <h1>Basin guide</h1>
+      <p>Watermark follows {SITES.length} communities across {basins.length} basins. Choose a river system to find local records or open its facilities on the map.</p>
+      <a href={withBase("/lens/regions/")}>Compare record coverage across watersheds →</a>
+    </header>
+    {DIVIDES.map(divide=>(
+      <section>
+        <h2>{divide.label}</h2>
+        {basins.filter(basin=>basin.divide===divide.key).map(basin=>(
+          <details id={basin.slug}>
+            <summary>
+              <strong>{basin.label}</strong>
+              <span>{basin.sites.length} {basin.sites.length===1?"place":"places"}</span>
+            </summary>
+            <div class="spread">
+              <div>
+                <h3>Places and waterways</h3>
+                {basin.sites.map(site=><a href={withBase(site.href)}>{site.place} <small>{site.basin}</small></a>)}
+              </div>
+              <div>
+                <h3>Facilities on record</h3>
+                {basin.kinds.map(({kind,count})=><a href={withBase(`/network/?view=facilities&basin=${basin.slug}&kind=${kind}`)}>{SYMBOLS[kind].label} <span>{count} →</span></a>)}
+                {!basin.kinds.length && <p>No facility records on file.</p>}
+                <a href={withBase(`/network/?basin=${basin.slug}`)}>Explore {basin.label} on the map →</a>
+                {basin.slug==="maumee" && <a href={withBase("/basin/")}>Read the Maumee basin report →</a>}
+              </div>
+            </div>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .guide { max-width:66rem; margin:auto; }
+  h1 { font-size:clamp(2.4rem,5vw,4rem); letter-spacing:-.05em; margin:.5rem 0; }
+  p { max-width:66ch; line-height:1.6; }
+  section { border-bottom:1px solid var(--bosc-ink); }
+  h2 { font:400 clamp(1.6rem,3vw,2.3rem)/1.15 Georgia,serif; margin:2.2rem 0 .8rem; letter-spacing:-.04em; }
+  details { border-top:1px solid var(--bosc-rule); }
+  summary,.spread a { display:flex; align-items:baseline; justify-content:space-between; gap:.7rem; padding:1rem 0; }
+  summary { list-style:none; cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  summary strong::before { content:"+ "; color:var(--bosc-forest); }
+  details[open] strong::before { content:"− "; }
+  summary span, h3 { font:600 .76rem var(--bosc-mono); text-transform:uppercase; letter-spacing:.05em; }
+  summary span { flex:none; }
+  .spread { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap:1rem 3rem; padding:0 .8rem 1.5rem; }
+  a { color:var(--bosc-forest); font-weight:600; text-underline-offset:.2rem; }
+  .spread a { padding:.7rem 0; border-top:1px solid var(--bosc-rule); text-decoration:none; flex-wrap:wrap; }
+  small { color:var(--bosc-muted); font-weight:400; }
+  summary:hover strong, .spread a:hover { text-decoration:underline; }
+</style>
