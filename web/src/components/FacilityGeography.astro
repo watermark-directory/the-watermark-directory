@@ -1,9 +1,10 @@
 ---
+import { facilityAnchor } from "~/lib/localFacilities";
 import ReaderText from "~/components/ReaderText.astro";
 import { LAND, type facilityGeography } from "~/lib/facilityGeography";
 import { SYMBOLS } from "~/lib/mapFacilities";
 import type { FacilityItem } from "@watermark/core/feeds";
-import { FACILITY_STATUS_META } from "@watermark/core/sites";
+import { FACILITY_STATUS_META, siteForSlug } from "@watermark/core/sites";
 import { facilityKind } from "@watermark/core/facility";
 import { withBase } from "@watermark/core/site";
 
@@ -86,7 +87,7 @@ const source = (s: string) => s.replace(/^\[(reference|verified)\] /, "");
               geo.points.length ? "The point locates the project as described in the filing." : "No project point is verified."}
             {geo?.boundary && " The outline covers land. It does not establish the developed footprint."}
           </p>
-          <a href={withBase(href)}>View {place} →</a>
+          <a href={withBase(siteForSlug(slug)?.locked ? href : `${href}#${facilityAnchor(row.key)}`)}>View {row.name} in {place} →</a>
         </div>
       </article>
     ))}

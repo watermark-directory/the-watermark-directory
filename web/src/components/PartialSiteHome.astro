@@ -124,7 +124,9 @@ const inventory = studyInventory(slug);
     <p class="psite-lead">
       {heroStory
         ? heroStory.dek
-        : `Public records about land, water, and power in ${site.place}, gathered in one place. Every number links to its source, and we say plainly what's still missing.`}
+        : count("facility") > 1
+          ? `The local record covers ${count("facility")} facilities. Follow each project separately or read the community record for ${site.place}.`
+          : `Explore the public records behind land, water and power decisions in ${site.place}.`}
     </p>
     {
       needsCount > 0 && (
@@ -136,10 +138,6 @@ const inventory = studyInventory(slug);
         </div>
       )
     }
-    <p class="psite-partial-note">
-      We're <strong>still gathering records</strong> for this place. What we have is below. What
-      we don't have yet is listed too, and you can help us find it.
-    </p>
   </header>
 
   {/* What the record found, per facility and for the place (#2522): the answer to "what is
@@ -262,9 +260,6 @@ const inventory = studyInventory(slug);
   }
   .psite-needs-pill:hover { background: var(--bosc-ink); color: var(--bosc-bg); }
   .psite-needs-dot { width: 7px; height: 7px; background: var(--bosc-forest); flex: 0 0 auto; }
-  .psite-partial-note {
-    font-size: var(--fs-sm-rel); color: var(--bosc-muted); line-height: 1.5; margin: 16px 0 0; max-width: 62ch;
-  }
   /* blocks */
   .psite-block { margin: 2.25rem 0; }
   .psite-block-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 1rem; }

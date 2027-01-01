@@ -3505,7 +3505,6 @@ a.pgmark:focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 
 .netsite-h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin: 0.7rem 0 0; }
 .netsite-lead { max-width: 38rem; margin: 1.1rem auto 0; font-size: var(--fs-body); line-height: 1.55; color: var(--bosc-muted); }
 .netsite-chips { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); margin-top: 1.4rem; flex-wrap: wrap; }
-.netsite-facrail { display: flex; justify-content: center; margin-top: 1.3rem; }
 /* Neutral ramp (no fill/pill/border) — see .phase-pill above. */
 .netsite-status { color: var(--bosc-muted); display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-meta); font-weight: 700; }
 .netsite-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
@@ -3524,7 +3523,7 @@ a.pgmark:focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 
    (#2418), whose unreached steps are struck through. */
 .fsr { display: inline-flex; flex-direction: column; gap: var(--sp-2); max-width: 100%; }
 .fsr-kicker { font-size: var(--fs-nano); letter-spacing: 1.3px; text-transform: uppercase; color: var(--bosc-muted); font-weight: 700; }
-.fsr-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--fsr-cols, 5), minmax(0, 1fr)); width: calc(var(--fsr-cols, 5) * 76px); max-width: 100%; }
+.fsr-track { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--fsr-cols, 5), minmax(0, 1fr)); width: calc(var(--fsr-cols, 5) * 94px); max-width: 100%; }
 .fsr-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); text-align: center; }
 .fsr-step::before {
   content: ""; position: absolute; top: 13px; left: -50%; right: 50%; height: 2px; background: var(--bosc-rule); z-index: 0;
@@ -3547,16 +3546,14 @@ a.pgmark:focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 
 .fsr-step.is-unreached .fsr-node { border-style: dashed; }
 .fsr-step.is-end .fsr-node { background: var(--fsr-accent); color: var(--bosc-bg); border-color: var(--fsr-accent); }
 .fsr-step.is-end .fsr-label { color: var(--fsr-accent); font-weight: 800; }
-.fsr.is-compact .fsr-node { width: 22px; height: 22px; font-size: var(--fs-micro); }
-.fsr.is-compact .fsr-step::before { top: 11px; }
-.fsr.is-compact .fsr-label { font-size: var(--fs-micro); }
-/* On a phone the rail may run wider than its padded column, up to the viewport: six steps
-   (an ended project) need every pixel, and a caption broken mid-word reads worse than a rail
-   that sits a little proud of the text above it. */
-@media (max-width: 480px) {
-  .fsr { max-width: none; }
-  .fsr-track { width: min(calc(var(--fsr-cols, 5) * 76px), calc(100vw - 12px)); max-width: none; }
-  .fsr-label { font-size: var(--fs-nano); }
+/* The facility name and current status stay visible alongside the history on small screens. */
+@media (max-width: 610px) {
+  .fsr { display: block; min-width: 0; }
+  .fsr-track { display: flex; width: auto; flex-wrap: wrap; gap: .25rem .5rem; margin-top: .35rem; }
+  .fsr-step { flex-direction: row; gap: .3rem; }
+  .fsr-step::before, .fsr-node, .fsr-step.is-future { display: none; }
+  .fsr-step + .fsr-step::before { display: inline; position:static; content: "→"; width:auto; height:auto; background:none; }
+  .fsr-label { font-size: var(--fs-caption); }
 }
 .netsite-stages { background: var(--bosc-bg); border: 1px solid var(--bosc-rule); border-radius: 14px; box-shadow: 0 10px 30px rgba(20, 24, 40, 0.08); overflow: hidden; margin-bottom: 1.8rem; }
 .netsite-stages-head { padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid #ece8dc; display: flex; align-items: center; gap: var(--sp-3); }

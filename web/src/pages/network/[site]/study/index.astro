@@ -52,7 +52,7 @@ const siblings = studySiblings(slug);
 const toc = studyToc(slug);
 const summary = studyStatusSummary(slug);
 const inventory = studyInventory(slug);
-const facStatus = facilityStatus(slug);
+const facStatus = facility?.status ?? facilityStatus(slug);
 const facMeta = FACILITY_STATUS_META[facStatus];
 
 // The title's verb tracks the lifecycle, never the verdicts: a project still at the

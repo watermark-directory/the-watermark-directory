@@ -7,6 +7,8 @@
  * each figure and its tag from the page that publishes it; this file only lays them out.
  */
 import EvidenceTag from "~/components/EvidenceTag.astro";
+import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
+import { resolveStudyFacility, studyHref, studySiblings } from "@watermark/core/study";
 import HomeFigures from "~/components/HomeFigures.astro";
 import ReaderText from "~/components/ReaderText.astro";
 import { facilityFindings, placeFindings } from "@watermark/core/homeFindings";
@@ -20,18 +22,26 @@ interface Props {
 const { slug, place } = Astro.props as Props;
 
 const facilities = facilityFindings(slug);
+const primary = resolveStudyFacility(slug);
+const siblings = studySiblings(slug);
 const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
 ---
 
 <section class="hf" aria-labelledby="hf-h">
   <h2 class="hf-h" id="hf-h">What the record shows</h2>
 
+  {facilities.length>1 && <nav class="hf-nav" aria-label="Facilities and community">
+    {facilities.map(f=><a href={`#${facilityAnchor(f.key)}`}>{f.name} ↓</a>)}
+    <a href="#community">Community record ↓</a>
+  </nav>}
   {
     facilities.map((f) => {
+      const map=facilityMapHref(slug,f.key);
+      const study=primary?.key===f.key ? studyHref(slug) : siblings.some(s=>s.key===f.key) ? studyHref(slug,undefined,f.key) : null;
       const stage = FACILITY_STATUS_META[f.status];
       const reached = f.reached ? FACILITY_STATUS_META[f.reached] : null;
       return (
-        <article class="hf-block">
+        <article class="hf-block" id={facilityAnchor(f.key)} tabindex="-1">
           <header class="hf-head">
             <h3 class="hf-name">{f.name}</h3>
             <span class="hf-kind">{f.kind}</span>
@@ -55,6 +65,10 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
           </dl>
           {f.note && <p class="hf-note">{f.note}</p>}
           <HomeFigures figures={f.figures} />
+          <div class="hf-nav">
+            {map && <a href={withBase(map)} aria-label={`View ${f.name} on the map`}>View on map →</a>}
+            {study && <a href={withBase(study)} aria-label={`Read the impact study for ${f.name}`}>Read the impact study →</a>}
+          </div>
           {f.sources.length > 0 && (
             <details class="hf-sources">
               <summary>Where these facts come from</summary>
@@ -78,7 +92,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
     })
   }
 
-  <article class="hf-block">
+  <article class="hf-block" id="community" tabindex="-1">
     <header class="hf-head">
       <h3 class="hf-name">{place}</h3>
       <span class="hf-kind">
@@ -137,6 +151,10 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
 
 <style>
   .hf { margin: 1.8rem 0; display: grid; gap: 14px; }
+  .hf-nav { display:flex; align-items:baseline; flex-wrap:wrap; gap:.65rem 1.4rem; margin:.7rem 0; }
+  .hf-nav a { color:var(--bosc-forest); font-size:.95rem; font-weight:600; text-underline-offset:.2rem; }
+  .hf-block { scroll-margin-top:5rem; }
+  .hf-block:target { box-shadow:inset 3px 0 var(--bosc-forest); }
   .hf-h { margin: 0; font-size: var(--fs-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bosc-muted); }
   .hf-block { border: 1px solid var(--bosc-rule); border-top: 3px solid var(--bosc-ink); background: var(--bosc-bg); padding: 18px 22px; min-width: 0; }
   .hf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }

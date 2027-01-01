@@ -13,7 +13,7 @@ import {
   FACILITY_STATUS_META,
   type NetworkSite,
   type SiteStatus,
-  facilityStatus,
+  facilitySummary,
   siteBadge,
 } from "@watermark/core/sites";
 import type { FacilityStatus } from "@watermark/core/feeds";
@@ -33,8 +33,7 @@ const ACCESS_META: Record<SiteStatus, { label: string; cls: string }> = {
 };
 const acc = ACCESS_META[s.status];
 
-const fac = facilityStatus(s.slug);
-const facMeta = FACILITY_STATUS_META[fac];
+const fac = facilitySummary(s.slug);
 // Typed on the status union, so a stage added to the lifecycle fails the build here instead of
 // rendering an empty caption (it was `Record<string, string>` and would have).
 const FAC_SHORT: Record<FacilityStatus, string> = {
@@ -79,10 +78,10 @@ const FAC_SHORT: Record<FacilityStatus, string> = {
       </span>
     )}
     <span class="switcher-campus">
-      <span class="switcher-facility" style={`color:${facMeta.color}`}>
+      {fac && typeof fac==="object" ? <span class="switcher-facility">{fac.count} facilities</span> : fac && <span class="switcher-facility" style={`color:${FACILITY_STATUS_META[fac].color}`}>
         <svg width="11" height="11" aria-hidden="true"><use href="#switcher-facility-icon" /></svg>
         {FAC_SHORT[fac]}
-      </span>
+      </span>}
     </span>
   </span>
 </a>

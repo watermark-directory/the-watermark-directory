@@ -1,0 +1,58 @@
+---
+import { facilityKind } from "@watermark/core/facility";
+import type { FacilityItem } from "@watermark/core/feeds";
+import { FACILITY_STATUS_META } from "@watermark/core/sites";
+import { withBase } from "@watermark/core/site";
+import { SYMBOLS } from "~/lib/mapFacilities";
+import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
+import FacilityStatusRail from "./FacilityStatusRail.astro";
+import ReaderText from "./ReaderText.astro";
+
+interface Props {
+  slug: string;
+  facilities: FacilityItem[];
+}
+const { slug, facilities } = Astro.props;
+---
+<section class="local" aria-labelledby="local-h">
+  <h2 id="local-h">{facilities.length===1?"Facility on record":`${facilities.length} facilities on record`}</h2>
+  {facilities.map(row=>{
+    const kind=SYMBOLS[facilityKind(row)];
+    const status=FACILITY_STATUS_META[row.status];
+    const map=facilityMapHref(slug,row.key);
+    const sources = [...new Set([row.status_citation,row.operator_citation].filter((s):s is string=>!!s))];
+    if(!sources.length && row.disclosure_citation) sources.push(row.disclosure_citation);
+    return (
+      <article id={facilityAnchor(row.key)} tabindex="-1">
+        <div>
+          <span class="type" style={{color:kind.color}}>{kind.label}</span>
+          <h3>{row.name}</h3>
+          <p><b>{status.label}</b>{row.operator && <> · {row.operator}</>}</p>
+        </div>
+        <FacilityStatusRail facility={row} />
+        <div class="links">
+          {map && <a href={withBase(map)} aria-label={`View ${row.name} on the map`}>View on map →</a>}
+          {sources.length>0 && <details>
+            <summary>Sources</summary>
+            {/* Preview sites have no local document or record routes yet. Keep citation titles. */}
+            {sources.map(text=><p><ReaderText text={text} slug={slug} note plain /></p>)}
+          </details>}
+        </div>
+      </article>
+    );
+  })}
+</section>
+<style>
+  .local { margin:1.6rem 0 2rem; border-bottom:1px solid var(--bosc-ink); }
+  h2 { font:400 1.85rem Georgia,serif; margin:0 0 .8rem; letter-spacing:-.04em; }
+  article { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1rem; padding:1.3rem 1rem; border-top:1px solid var(--bosc-rule); scroll-margin-top:5rem; }
+  article:target { background:var(--bone-raised); box-shadow:inset 3px 0 var(--bosc-forest); }
+  .type { font:600 .75rem var(--bosc-mono); text-transform:uppercase; letter-spacing:.06em; }
+  h3 { margin:.3rem 0; font-size:1.25rem; line-height:1.2; }
+  p { margin:0; line-height:1.55; font-size:.96rem; overflow-wrap:anywhere; }
+  .links { grid-column:1/-1; display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; align-items:baseline; }
+  summary,a { font-size:.92rem; font-weight:600; color:var(--bosc-forest); cursor:pointer; text-underline-offset:.2rem; }
+  details { min-width:0; }
+  details p { max-width:70ch; margin-top:.75rem; }
+  @media(max-width:990px) { article { grid-template-columns:minmax(0,1fr); padding:1rem .6rem; } }
+</style>

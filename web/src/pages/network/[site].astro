@@ -10,7 +10,9 @@ import { features } from "@watermark/core/features";
  * help. Every figure is a count off the site's own bundle. It used to open on a three-stage build
  * gauge whose states were typed in, which read "0 of 3 stages started" over hundreds of documents.
  */
-import FacilityStatusRail from "~/components/FacilityStatusRail.astro";
+import LocalFacilities from "~/components/LocalFacilities.astro";
+import { localFacilities } from "~/lib/localFacilities";
+import { resolveStudyFacility } from "@watermark/core/study";
 import Icon from "~/components/Icon.astro";
 import SiteLocked from "~/components/SiteLocked.astro";
 import StoryTeaser from "~/components/story/StoryTeaser.astro";
@@ -49,6 +51,8 @@ const heldStory = comingSoonWalks(site.slug)[0];
 
 // Preview the study without opening the full chapter routes. Only locked places and
 // places without a profile should legitimately lack a preview in a production build.
+const facilities = site.locked ? [] : localFacilities(site.slug);
+const studySubject = facilities.length > 1 ? resolveStudyFacility(site.slug) : null;
 const study = site.locked ? null : studyPreview(site.slug);
 if (import.meta.env.PROD && !site.locked && !study && bundleSiteSlugs().includes(site.slug)) {
   throw new Error(`Missing tracking-page study for ${site.slug}. Check the site bundle export.`);
@@ -142,15 +146,15 @@ const doors = [
   <article class="netsite">
     <header class="netsite-hero">
       <div class="netsite-eyebrow">
-        Watermark network{site.county && <> · {site.county}</>}
+        {site.county && <>{site.county} · </>}{site.basin}
       </div>
       <h1 class="netsite-h1">
-        {started ? `We're gathering the records for ${site.place}.` : `We haven't started on ${site.place} yet.`}
+        {site.place}
       </h1>
       <p class="netsite-lead">
         {started
-          ? "This place isn't open to read yet. Here's what we have so far. If you know something about it, you can help."
-          : "It's on our list. If you know something about this place, you can help us start."}
+          ? `We’re gathering local records. Here’s what we have so far.`
+          : "We haven’t started assembling the record here yet."}
       </p>
       <div class="netsite-chips">
         <span class="netsite-status">
@@ -166,10 +170,9 @@ const doors = [
           )
         }
       </div>
-      <div class="netsite-facrail">
-        <FacilityStatusRail slug={site.slug} place={site.place} />
-      </div>
     </header>
+
+    {facilities.length>0 && <LocalFacilities slug={site.slug} facilities={facilities} />}
 
     <section class="netsite-stages" aria-labelledby="netsite-have-h">
       <div class="netsite-stages-head">
@@ -219,7 +222,7 @@ const doors = [
         <section class="netsite-study" aria-labelledby="netsite-study-h">
           <div class="netsite-kicker">The impact study so far</div>
           <h2 class="netsite-study-h" id="netsite-study-h">
-            {(study.hasFacility || study.otherFacility)
+            {studySubject ? `Impact study for ${studySubject.name}` : (study.hasFacility || study.otherFacility)
               ? `What the records can already tell you about ${site.place}`
               : `Where an impact study of ${site.place} would start`}
           </h2>
