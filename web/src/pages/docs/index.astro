@@ -1,107 +1,82 @@
 ---
-/**
- * /docs/ — the network-global docs hub (#1304).
- *
- * The long-form prose collection (`lib/narrative.ts`) is network-global-host content — the
- * investigation's method and analysis, not per-watershed-site data — so it builds once at the
- * root, not per selectable site. Essays group by the thematic section each belongs to.
- */
 import { getCollection } from "astro:content";
 import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
-import { NARRATIVE, bySlug } from "@watermark/core/narrative";
-import { getSection, sections, type SectionId } from "@watermark/core/nav";
+import { essayGroups, readingMinutes, readingOrder } from "~/lib/essays";
 import { withBase } from "@watermark/core/site";
+import { hasInteractive } from "@watermark/core/reports";
 
-// Group the narrative by the thematic section each piece belongs to.
-const groups = sections()
-  .map((s) => ({
-    section: s,
-    docs: NARRATIVE.filter((d) => d.section === (s.id as SectionId)),
-  }))
-  .filter((g) => g.docs.length > 0);
-
-// The lede (#1891). The collection carries no publication date — `docs/` is read as-is and the
-// git-freshness walk (`bosc.site.corpus_index`) covers `data/`, not this tree — so this does NOT
-// claim a "most recent" piece it cannot source. What it can measure is the collection itself:
-// the real word count of every published body, and the one essay that synthesizes the rest.
-// `ENTRY` is a declared editorial choice, and the copy says "start here", not "newest".
-const ENTRY = "dossier";
-const bodies = (await getCollection("narrative", (e) => bySlug.has(e.id))).map((e) => ({
-  slug: e.id,
-  words: (e.body ?? "").split(/\s+/).filter(Boolean).length,
-}));
-const totalWords = bodies.reduce((a, b) => a + b.words, 0);
-// 220 wpm — the conventional silent-reading rate, and the same divisor the story chapters quote.
-const minutes = (words: number): number => Math.max(1, Math.round(words / 220));
-const entry = bySlug.get(ENTRY) ?? null;
-const entryWords = bodies.find((b) => b.slug === ENTRY)?.words ?? 0;
+const minutes = new Map(
+  (await getCollection("narrative")).map((entry) => [entry.id, readingMinutes(entry.body)]),
+);
+const [featured] = readingOrder;
+const description =
+  "Follow the investigation from the first public records to questions about land, water, power and public spending.";
 ---
-
-<Base title="Essays" section="docs" rail={false} description="The project's narrative prose — the dossier, hydrology, economics, and legal analysis.">
-  <div class="hub">
-    <div class="hub-head">
+<Base title="Essays" section="docs" rail={false} description={description}>
+  <div class="essays">
+    <header>
       <div>
-        <div class="hub-eyebrow">Network · essays</div>
+        <div class="kicker">Watermark · {readingOrder.length} essays</div>
         <h1>Essays</h1>
-        <p class="hub-lead">
-          The investigation's long-form prose: the method and the analysis behind the record. These
-          essays cover the whole network, not one site.
-        </p>
+        <p>{description}</p>
       </div>
-      <span class="hub-count">{NARRATIVE.length} essays · {groups.length} sections</span>
-    </div>
-
-    <HubLede
-      label="Start here"
-      absent={entry ? null : "No essay in this collection is published yet."}
-      cite={`${NARRATIVE.length} published essays, ${totalWords.toLocaleString("en-US")} words — counted from the bodies this build renders. The collection carries no publication dates, so nothing here is ordered by recency.`}
-      href={entry ? withBase(`/docs/${entry.slug}`) : null}
-      cta="Read the dossier"
-    >
-      {
-        entry && (
-          <>
-            <p class="hublede-say">
-              <strong>{entry.title}</strong> — {entry.blurb}
-            </p>
-            <div class="hublede-chips">
-              <span class="hublede-chip">
-                <span class="hublede-chip-n">{minutes(entryWords)}</span> min read
-              </span>
-              <span class="hublede-chip">
-                <span class="hublede-chip-n">{NARRATIVE.length}</span> essays
-              </span>
-              <span class="hublede-chip">
-                <span class="hublede-chip-n">{minutes(totalWords)}</span> min end to end
-              </span>
-            </div>
-          </>
-        )
-      }
-    </HubLede>
-
-    {
-      groups.map((g) => (
-        <>
-          <h2 class="hub-subhead" id={g.section.id}>{getSection(g.section.id).label}</h2>
-          <div class="hub-grid">
-            {g.docs.map((d) => (
-              <a class="hub-door" href={withBase(`/docs/${d.slug}`)}>
-                <div class="hub-door-top">
-                  <span class="hub-door-kind">{getSection(g.section.id).tab}</span>
-                </div>
-                <div class="hub-door-title">{d.title}</div>
-                {d.blurb && <div class="hub-door-desc">{d.blurb}</div>}
-                <div class="hub-door-foot">
-                  <span class="hub-door-browse">Read</span>
-                  <span class="hub-door-arrow" aria-hidden="true">›</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </>
-      ))
-    }
+      <nav aria-label="Essay sections">
+        {essayGroups.map(group => (
+          <a href={`#${group.id}`}>{group.title}<span>{group.essays.length} ↓</span></a>
+        ))}
+      </nav>
+    </header>
+    {essayGroups.map(group => (
+      <section id={group.id} aria-labelledby={`title-${group.id}`}>
+        <h2 id={`title-${group.id}`}>{group.title}</h2>
+        {group.id === featured.section && (
+          <HubLede label={`Start here · ${minutes.get(featured.slug)} min read`} href={withBase(`/docs/${featured.slug}`)} cta="Read the dossier">
+            <p class="feature">Who is behind Project BOSC, how did the land change hands, and what remains undisclosed?</p>
+            <p class="intro">The research dossier connects the people, companies and public decisions that run through this collection.</p>
+          </HubLede>
+        )}
+        <div class="hub-grid">
+          {group.essays.filter(doc => doc !== featured).map(doc => (
+            <a class="entry" href={withBase(`/docs/${doc.slug}`)}>
+              <div class="meta">{minutes.get(doc.slug)} min read{hasInteractive(doc.slug) && " · Interactive companion"}</div>
+              <strong>{doc.title} <span aria-hidden="true">→</span></strong>
+              <p>{doc.blurb}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
   </div>
 </Base>
+<style>
+  .essays { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:1.6rem; padding:1.8rem 0; }
+  header > div { flex:1 1 33rem; }
+  .kicker,.meta,.essays :global(.hublede-label) { font:650 .76rem/1.5 var(--bosc-mono); color:var(--bosc-forest); text-transform:uppercase; letter-spacing:.065em; }
+  h1,h2,.feature { font:400 clamp(2.9rem,5.5vw,4.5rem)/1.05 Georgia,serif; letter-spacing:-.05em; margin:.4rem 0 .8rem; }
+  p { margin:0; line-height:1.55; }
+  header p { font-size:1.12rem; max-width:46ch; }
+  nav { flex:1 1 16rem; padding:0 1.1rem; background:var(--bosc-forest); }
+  nav a { display:flex; justify-content:space-between; gap:.6rem; padding:.76rem 0; color:white; font-size:.96rem; font-weight:650; border-bottom:1px solid #ffffff55; }
+  nav a:last-child { border:0; }
+  nav span { font-family:var(--bosc-mono); white-space:nowrap; }
+  a { text-decoration:none; }
+  nav a:hover,.entry:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+  section { scroll-margin-top:5rem; margin-bottom:1.5rem; }
+  h2 { font-size:2.1rem; letter-spacing:-.035em; margin:0 0 1rem; }
+  .essays :global(.hublede) { border:none; border-top:2px solid var(--bosc-forest); background:var(--bosc-surface); padding:1.25rem; margin:0 0 1.2rem; }
+  .feature { font-size:clamp(1.45rem,2.7vw,2rem); letter-spacing:-.025em; line-height:1.2; max-width:48ch; text-wrap:balance; margin:.65rem 0; }
+  .intro { max-width:76ch; color:var(--bosc-muted); }
+  .hub-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:0 2rem; margin:0; }
+  .entry { padding:1rem 0 1.25rem; border-top:1px solid var(--bosc-rule); color:var(--bosc-muted); font-size:.96rem; }
+  .entry:hover { border-color:var(--bosc-forest); }
+  .meta { font-size:.7rem; color:var(--bosc-muted); }
+  strong { display:block; color:var(--bosc-forest); font-size:1.17rem; line-height:1.32; margin:.4rem 0; }
+  @media(max-width:640px) {
+    header { padding:1.2rem 0 1.6rem; gap:1rem; }
+    nav a { padding:.6rem 0; }
+    .essays :global(.hublede) { padding:1rem; }
+    h2 { font-size:1.8rem; }
+  }
+</style>
