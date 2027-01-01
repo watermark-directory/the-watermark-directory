@@ -37,6 +37,7 @@ It does not measure developed acreage. No flow, water demand or IT load follows 
 | Mansfield | City of Mansfield | 2PE00001*PD | OH0026328 | [Mansfield Wastewater Treatment Plant](../data/extracted/oepa/mansfield/2PE00001.npdes.yaml) | [1](../data/reference/mansfield/treatment-parcels.geojson) |
 | Tiffin | City of Tiffin | [2PD00025*UD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00025.pdf#page=1) | OH0052949 | [Tiffin Water Pollution Control Center](../data/extracted/tiffin/treatment-works.yaml) | [1](../data/reference/tiffin/parcel-assemblage.geojson) |
 | Newark | City of Newark | [4PE00001*PD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/4PE00001.pdf#page=1) | OH0026671 | [City of Newark Wastewater Treatment Plant](../data/extracted/newark/treatment-works.yaml) | [1](../data/reference/newark/parcel-assemblage.geojson) |
+| Oregon · Lucas | City of Oregon | [2PD00035*QD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00035.pdf#page=1) | OH0052914 | [Oregon Wastewater Treatment Plant](../data/extracted/oregon/treatment-works.yaml) | [2](../data/reference/oregon/parcel-assemblage.geojson) |
 | Ottawa | Village of Ottawa | 2PD00028*PD | OH0026921 | [Ottawa Wastewater Treatment Plant](../data/extracted/oepa/ottawa/2PD00028.npdes.yaml) | [3](../data/reference/ottawa/treatment-parcels.geojson) |
 | Piketon | Village of Piketon | 0PB00031*KD | OH0027031 | [Piketon Wastewater Treatment Works](../data/extracted/oepa/piketon/0PB00031.npdes.yaml) | [2](../data/reference/piketon/parcel-assemblage.geojson) |
 | Shalersville | Portage County Board of Commissioners, Water Resources Department | [3PH00037*LD](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/3PH00037.pdf#page=1) | OH0038601 | [Red Fox WWTP](../data/extracted/shalersville/treatment-works.yaml) | [1](../data/reference/shalersville/parcel-assemblage.geojson) |
@@ -92,9 +93,22 @@ It does not measure developed acreage. No flow, water demand or IT load follows 
 
 ```sh
 uv run watermark --site lebanon parcels --parcel 1207200012,1207400009 --geojson data/reference/lebanon/treatment-parcels.geojson
+uv run watermark --site oregon parcels --parcel 4400434,4400436 --geojson data/reference/oregon/parcel-assemblage.geojson
 uv run watermark --site ottawa parcels --parcel 321061100000,321061400000,321071400000 --geojson data/reference/ottawa/treatment-parcels.geojson
 uv run watermark --site toledo parcels --parcel 1877906,1800013,1877925,1877935,1877917 --geojson data/reference/toledo/parcel-assemblage.geojson
 ```
+
+### Oregon address and tax records
+
+The [city plant directory](https://oregonohio.org/departments/wastewater-plant/)
+and Ohio EPA modification both give **4657 Dupont Road**. The city's
+[stormwater plan, PDF page 31](https://oregonohio.org/wp-content/uploads/2021/07/storm-water-managmentplan.pdf#page=31)
+lists the wastewater plant at **1570 Dupont Road**. That address matches the
+[Lucas County Auditor](https://lcaudgis.co.lucas.oh.us/gisaudserver/rest/services/AREIS_Web_Map_MIL1/MapServer/38)
+records for 4400434 and 4400436, both owned by the city. The two IDs have
+identical boundaries. Count the land once. The reason for the different street
+numbers remains open. The map covers neither Toledo's Bay View plant nor
+the proposed development on Corduroy Road.
 
 ### Ottawa and Piketon map checks
 

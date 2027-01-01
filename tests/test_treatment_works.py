@@ -57,3 +57,23 @@ def test_authorization_rejects_a_mismatched_source_or_an_indirect_permit() -> No
     data.update(npdes_permits=[], npdes_citation=None)
     with pytest.raises(ValidationError, match="direct NPDES"):
         TreatmentWorks.model_validate(data)
+
+
+def test_oregon_city_plant_has_two_tax_ids_on_one_boundary() -> None:
+    site = SITES["oregon"]
+    plant = site.facility
+    assert plant and plant.works and plant.map_boundary
+    assert plant.works.npdes_permits == ("OH0052914",)
+    assert site.campus is None and not site.has_facility_power_basis
+    features = json.loads((DATA / site.facility_geometry(plant)[0]).read_text())["features"]
+    assert (
+        {f["properties"]["parcel_id"] for f in features}
+        == set(plant.map_boundary.identifiers)
+        == {"4400434", "4400436"}
+    )
+    first, second = features
+    assert shape(first["geometry"]).equals(shape(second["geometry"]))
+    for feature in features:
+        props = feature["properties"]
+        assert props["owner"] == "OREGON CITY OF"
+        assert props["situs_address"].startswith("1570 DUPONT RD,")

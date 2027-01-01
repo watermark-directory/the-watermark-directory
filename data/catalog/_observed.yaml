@@ -1,4 +1,4 @@
-reconciled_at: '2026-12-31T19:25:08.180964+00:00'
+reconciled_at: '2026-12-31T19:36:57.316174+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -7423,10 +7423,10 @@ entries:
     site_scope: site:urbana
   parcel-assemblage:
     exists: true
-    sha256: 4aa7fea0c84d8baf92ad14563eaa676abd3e1ee54272d1bdbb07d8dc26b3b374
-    size_bytes: 1190169
+    sha256: 4f1de4c990b1fdfae8d3224f4ed87ac388de6ecb40db8fae3ead186947ca8e7a
+    size_bytes: 1193952
     lfs_materialized: true
-    file_count: 47
+    file_count: 48
     missing: []
     asof: null
     stale: false
@@ -7680,6 +7680,15 @@ entries:
         exists: true
         sha256: b0e8679356b7e5f421e2a0e529bb0ca4a7ce554f69be40475d767ca7209c0d62
         size_bytes: 2432
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      oregon:
+        exists: true
+        sha256: 862a8566a269cb8f38e094a7adbd0205ce8235187c6da37929d27ed427897b0e
+        size_bytes: 3783
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -9128,10 +9137,10 @@ entries:
         standing: uncheckable
   treatment-works:
     exists: true
-    sha256: e39a28137f5c93b106968bfcbed3db535051c5a7d5246d7b0338bd3fd1f070d5
-    size_bytes: 12350
+    sha256: 23f9504d3ff5f7cd264ab730e08161e7c59cc9f82ab6316d6ecf55be9b798aed
+    size_bytes: 13076
     lfs_materialized: true
-    file_count: 19
+    file_count: 20
     missing: []
     asof: null
     stale: false
@@ -9259,6 +9268,15 @@ entries:
         exists: true
         sha256: e7e5d345a0899260eea3a06be923802d15f2c257ad0ba7f326f7895d67675c13
         size_bytes: 639
+        lfs_materialized: true
+        file_count: 1
+        asof: null
+        stale: false
+        standing: uncheckable
+      oregon:
+        exists: true
+        sha256: 21c90e01c91b466dd49d194b83b23dcc236c64a4f4ca29e279372dc57879aa8d
+        size_bytes: 726
         lfs_materialized: true
         file_count: 1
         asof: null

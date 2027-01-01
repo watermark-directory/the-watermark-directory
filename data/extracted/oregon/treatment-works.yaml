@@ -1,0 +1,17 @@
+kind: ohio-treatment-authorization
+source:
+  url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/doc/2PD00035.pdf
+  page: 1
+  sha256: 93eef53eb58f27b7cf5c576c71e76d8f58a0ebc3c65d274f1c0129406f20c427
+permit:
+  facility_name: Oregon Wastewater Treatment Plant
+  permittee: City of Oregon
+  facility_address: 4657 Dupont Road
+  permit_no: 2PD00035*QD
+  application_no: OH0052914
+  effective_date: April 1, 2025
+  expiration_date: November 30, 2028
+scope: >-
+  [verified] Authorization sheet for the modification dated February 6, 2025.
+  The effective date applies to that modification. Discharge to Maumee Bay and
+  subsequently Lake Erie. Later revisions, current operation and customers remain open.

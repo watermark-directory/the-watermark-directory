@@ -1,0 +1,133 @@
+{
+  "type": "FeatureCollection",
+  "bosc:provenance": {
+    "subject": "Lucas County, Ohio parcels (AREIS CAMA \u2014 land-use classification)",
+    "source": "Lucas County Auditor AREIS \u2014 ArcGIS REST, AREIS_Web_Map_MIL1/MapServer layer 38 ('Parcels Land Use Classification')",
+    "source_url": "https://lcaudgis.co.lucas.oh.us/gisaudserver/rest/services/AREIS_Web_Map_MIL1/MapServer/38",
+    "crs": "EPSG:4326 (WGS84)",
+    "count": 2,
+    "caveats": [
+      "Values are verbatim from the county AREIS; null means the service had no value.",
+      "Appraised values (APRLAND/APRBLDG/APRTOT) are NOT on this layer \u2014 they live on AREIS layer 83 (PARID join), so market_*_value is always null here (never fabricated).",
+      "PROPERTY_ADDRESS is the situs; MAILING_ADDRESS the owner's mailing address; both are pre-assembled single strings.",
+      "LUC is the auditor's numeric land-use code; CLASS (R/C/E/...) is the coarse use group.",
+      "Field names confirmed from the live layer-38 metadata + samples (2026-06-21)."
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.43471421826683,
+              41.68135920362093
+            ],
+            [
+              -83.43478715402117,
+              41.68404092382713
+            ],
+            [
+              -83.43479896170261,
+              41.68404070559525
+            ],
+            [
+              -83.43660960315354,
+              41.6840073061709
+            ],
+            [
+              -83.43966737331374,
+              41.683950838169295
+            ],
+            [
+              -83.43957998815381,
+              41.681357905022516
+            ],
+            [
+              -83.4395766684018,
+              41.68126890087243
+            ],
+            [
+              -83.43944503795404,
+              41.68127135955641
+            ],
+            [
+              -83.43657117321806,
+              41.681324745925245
+            ],
+            [
+              -83.43471421826683,
+              41.68135920362093
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "4400434",
+        "owner": "OREGON CITY OF",
+        "situs_address": "1570 DUPONT RD, OREGON OH 43616",
+        "owner_mailing_address": "5330 SEAMAN ST, OREGON OH 43616",
+        "transfer_date": null
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.43471421826683,
+              41.68135920362093
+            ],
+            [
+              -83.43478715402117,
+              41.68404092382713
+            ],
+            [
+              -83.43479896170261,
+              41.68404070559525
+            ],
+            [
+              -83.43660960315354,
+              41.6840073061709
+            ],
+            [
+              -83.43966737331374,
+              41.683950838169295
+            ],
+            [
+              -83.43957998815381,
+              41.681357905022516
+            ],
+            [
+              -83.4395766684018,
+              41.68126890087243
+            ],
+            [
+              -83.43944503795404,
+              41.68127135955641
+            ],
+            [
+              -83.43657117321806,
+              41.681324745925245
+            ],
+            [
+              -83.43471421826683,
+              41.68135920362093
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "parcel_id": "4400436",
+        "owner": "OREGON CITY OF",
+        "situs_address": "1570 DUPONT RD, OREGON OH 43616",
+        "owner_mailing_address": "5330 SEAMAN ST, OREGON OH 43616",
+        "transfer_date": null
+      }
+    }
+  ]
+}

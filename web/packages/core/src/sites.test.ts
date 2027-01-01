@@ -501,9 +501,9 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
     expect(tiered + net.unbuilt).toBe(SITES.length);
     expect(net.unbuilt).toBe(SITES.filter((s) => siteRollup(s.slug).tier === null).length);
     // Reference measures four evidence domains. Lima alone hosts the network.
-    expect(net.byTier.reference).toBe(49);
-    expect(siteRollup("oregon").tier).toBe("case");
-    expect(facilityStatus("oregon")).toBe("investigation");
+    expect(net.byTier.reference).toBe(50);
+    expect(siteRollup("oregon").tier).toBe("reference");
+    expect(facilityStatus("oregon")).toBe("confirmed");
     expect(
       SITES.filter((s) => siteRollup(s.slug).tier === "reference")
         .map((s) => s.slug)
@@ -538,6 +538,7 @@ describe("siteRollup / networkRollup — the directory's per-site record depth (
       "mansfield",
       "new-albany",
       "newark",
+      "oregon",
       "ottawa",
       "piketon",
       "portsmouth",
