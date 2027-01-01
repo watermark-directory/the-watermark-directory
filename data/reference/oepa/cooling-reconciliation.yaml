@@ -304,10 +304,11 @@ candidates:
   is_control: false
   claimed_archetype: hybrid_adiabatic
   claim_source: reference
-  claim_citation: '[reference] Corscale describes outside air for most of the year (mdgcanton.com). Canton
-    Repository, September 24, 2026, reports evaporative cooling and a 400,000 gallon peak day. [inference]
-    Seasonal assistance fits both accounts. Actual equipment, annual use and duty cycle remain open. See
-    canton/data-centers.md.'
+  claim_citation: '[reference] Corscale describes outside air for most of the year. Its MDG Canton FAQ
+    estimates about 400,000 gallons per day for the campus (mdgcanton.com). The Canton Repository describes
+    a peak day and evaporative cooling. [inference] Seasonal assistance remains provisional. The modeled
+    annual average cooling intake exceeds the developer''s daily figure. Phase, averaging period and cooling
+    share remain open. See canton/data-centers.md.'
   account:
     archetype: hybrid_adiabatic
     it_load:
@@ -436,8 +437,10 @@ candidates:
       unit: MW
       source: derived
       citation: '[inference] Coshocton County Port Authority director Tiffany Swigert gives 340 MW at
-        full buildout in Appalachian Ohio a target for data centers (Athens County Independent). The basis
-        is unspecified. Use as a ceiling including the possibility it already represents IT. See coshocton/data-centers.md.
+        full buildout in Appalachian Ohio a target for data centers (Athens County Independent). Frontier
+        describes 340 MW as an existing substation service option at Conesville Industrial Park. Customer
+        allocation is open. If the reported figure is gross, dry PUE 1.15-1.50 implies 226.7-295.7 MW
+        IT. Retain 340 MW as the upper scenario in case it already represents IT. See coshocton/data-centers.md.
         announced-ceiling screening (watermark.facility.screening): the announced ''up to 340 MW'' ceiling
         carried central/high (conservative-high, #1402); its low divides out the cooling-dominated PUE
         ceiling 1.5 -> 226.7 MW implied IT .. 340 MW ceiling'
@@ -967,10 +970,11 @@ candidates:
   is_control: false
   claimed_archetype: closed_loop_dry
   claim_source: reference
-  claim_citation: '[reference] QTS reports non-evaporative closed loops for every new greenfield building
-    since 2019 (Do Data Centers Use a Lot of Water?, 2026). [inference] Apply this standard to the two
-    new NAL1 buildings listed by New Albany at 1235 and 1225 Beech Road. Site equipment, exceptions and
-    fill remain open. See data/extracted/new-albany/data-centers.md.'
+  claim_citation: '[reference] QTS assigns the Freedom design to its 93-acre New Albany development (QTS
+    Expands Development into Ohio, November 27, 2023). Its 2022 Sustainability Report, p. 34, describes
+    pumped refrigerant and outside air without cooling water. [inference] Apply dry rejection to the NAL1
+    pair at 1235 and 1225 Beech Road. The 222 MW announcement covers a wider development. Installed equipment
+    and fill remain open. See data/extracted/new-albany/data-centers.md.'
   account:
     archetype: closed_loop_dry
     it_load:
@@ -1209,10 +1213,11 @@ candidates:
   is_control: false
   claimed_archetype: closed_loop_dry
   claim_source: reference
-  claim_citation: '[reference] Aligned lists closed-loop chilled water for its Ohio campuses (aligneddc.com/northeast-ohio-data-centers/).
-    For NEO-01 in Perkins Township, Aligned specifies air-cooled chillers in Spectrum News, December 3,
-    2026. This describes the announced design. Equipment across all four permitted buildings and actual
-    makeup remain open.'
+  claim_citation: '[reference] Perkins Township trustees, March 24, 2026, public forum p. 4: the administrator
+    described a closed loop with water trucked in for Aligned. Aligned lists closed-loop chilled water
+    and near-zero WUE for its Ohio sites. Air-cooled chillers at NEO-01 are reported via Spectrum News,
+    December 3, 2026. [inference] Dry rejection remains a scenario. Equipment across all four buildings
+    and actual makeup remain open. See sandusky/data-centers.md.'
   account:
     archetype: closed_loop_dry
     it_load:
@@ -1930,22 +1935,22 @@ candidates:
       source: derived
       citation: '[inference] SCREENING bracket — NOT a disclosure; the disclosed interconnection/air-permit
         MW is [open] (#1263 sub-lead: PJM queue position / air permit). Derived from the disclosed 460,000
-        sq ft gross floor area (Urbana Technology Hub site-plan application, Feb 2026) x a whole-building
-        IT power-density band of 75-250 W/sq ft (stated screening assumption): ~34.5 MW low, ~74.8 MW
-        central (MW-midpoint), 115 MW high (watermark.facility.screening — #1641 D2). The single-story
-        ~40 ft form factor + the disclosed CLOSED-LOOP DRY cooling (''water use comparable to a standard
-        office building'') argue against the max-density liquid-AI archetype, so the band is bounded well
-        below GB200-class rack densities. Replace with the disclosed load when a PJM interconnection application
-        or an air permit surfaces it. RETAINED after a search for a naming instrument (#1353, 2026-07-10;
-        PJM half corrected 2026-12-26): PJM need Dayton-2025-006 asks for 150 MW by 10/2026 and 300 MW
-        by 6/2030 near AES Ohio''s Urbana Substation. NV5''s 150 MW proposal (Nov 3 2026 council packet,
-        p. 140) leaves the power basis unspecified. The PJM request probably relates to this campus [inference],
-        but it names no customer and is a total grid request, so it is not adopted here (lead URB-PJM-NEED).
-        The only Champaign generation queue item is Woodstock Solar AE2-342 (40 MW, withdrawn); and US-EPA
-        ECHO ICIS-AIR shows no campus air permit at the SR-55/US-68 site (7 pre-existing Urbana sources
-        only). No MW was disclosed at the Feb-2026 city meeting; no figure fabricated. NB: the 100 MW->1.3
-        GW AES Ohio figure is ADAMS COUNTY (Stuart substation) and the ~500 MW figure is Thor''s VAN WERT
-        campus — neither is Urbana. Full record: data/extracted/urbana/facility-power-instrument-search.md.'
+        sq ft gross floor area (City-hosted Project Overview: Urbana Technology Hub, p. 3, single-story
+        footprint) x a whole-building IT power-density band of 75-250 W/sq ft (stated screening assumption):
+        ~34.5 MW low, ~74.8 MW central (MW-midpoint), 115 MW high (watermark.facility.screening — #1641
+        D2). The single-story ~40 ft form factor + the disclosed CLOSED-LOOP DRY cooling (''water use
+        comparable to a standard office building'') argue against the max-density liquid-AI archetype,
+        so the band is bounded well below GB200-class rack densities. Replace with the disclosed load
+        when a PJM interconnection application or an air permit surfaces it. RETAINED after a search for
+        a naming instrument (#1353, 2026-07-10; PJM half corrected 2026-12-26): PJM need Dayton-2025-006
+        asks for 150 MW by 10/2026 and 300 MW by 6/2030 near AES Ohio''s Urbana Substation. NV5''s 150
+        MW proposal (Nov 3 2026 council packet, p. 140) leaves the power basis unspecified. The PJM request
+        probably relates to this campus [inference], but it names no customer and is a total grid request,
+        so it is not adopted here (lead URB-PJM-NEED). The only Champaign generation queue item is Woodstock
+        Solar AE2-342 (40 MW, withdrawn); and US-EPA ECHO ICIS-AIR shows no campus air permit at the SR-55/US-68
+        site (7 pre-existing Urbana sources only). No MW was disclosed at the Feb-2026 city meeting; no
+        figure fabricated. NB: the 100 MW->1.3 GW AES Ohio figure is ADAMS COUNTY (Stuart substation)
+        and the ~500 MW figure is Thor''s VAN WERT campus — neither is Urbana. Full record: data/extracted/urbana/facility-power-instrument-search.md.'
       confidence: medium
       asof: null
       low: null
@@ -2473,28 +2478,27 @@ candidates:
         MW cannot be assigned to this campus on the present record (the Van Wert #1408 shape: an instrument
         that documents the load but not the customer does not lift the facility). Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml,
         data/extracted/wilmington/power-watch.yaml. Primary basis = the network floor-area screen (cf.
-        Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan''s 1,920,299 sq ft gross floor
-        area (Nov/Dec 2025) x a whole-building IT power-density band of 75-250 W/sq ft (stated screening
-        assumption) -> 144.0 MW low, ~312 MW central (MW-midpoint; watermark.facility.screening — #1641
-        D2), 480.1 MW high. Corroborated (not a second source) by the investment screen (cf. Sidney):
-        the [reported] $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost band -> ~200 MW
-        ($20M/MW) .. ~470 MW ($8.5M/MW) — the two independent screens agree at an order-of-magnitude ~150-480
-        MW, so the bracket is set there (central ~312 MW). Signals that point HIGHER but are NOT adopted
-        into the bracket: (a) the 9->12-building revision tabled 2026-03-27 is unreconciled [open] and
-        would scale the floor area up; (b) the [reported] 252 Tier-4 diesel gensets, at a typical hyperscale
-        per-unit rating (undisclosed), imply a larger N+1 backup envelope. RETIRED signal: the widely
-        repeated ''1.5 GW'' is NOT this campus''s figure at all and must not be carried as one — #1469
-        traced it to the SAME PJM deck''s PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity of its
-        Fayette Substation in Jeffersonville, OH'' (Fayette County, ~27 mi away), 35 MW (9/2026) -> 480
-        MW (9/2028) -> 1.5 GW (1/2031); AES Ohio''s own project pages for the two Fayette customer feeds
-        (OPSB 25-0742/25-0743-EL-BLN) attach it to ''the Jeffersonville, Ohio area'' in its own words.
-        A Dayton-market press ranking mislabelled it ''Wilmington'' and this repo repeated the mislabel.
-        Replace this bracket with the disclosed load the moment an instrument names THE CAMPUS''s MW —
-        the highest-value candidate is the OPSB filing for PJM''s ''Customer Service Lines from Clinton
-        1 & 2'' ($20M, two ~2-mile 345 kV feeds to an as-yet-unnamed customer substation, ISD 2028-12-31),
-        whose affected-property table would name the served parcels. Full record: data/extracted/wilmington/data-centers.md.
-        This is a Clinton County record, assembled on its own; it is not linked to any other site''s land
-        assembly.'
+        Urbana #1327 / Troy-Piqua): Clinton County Port Authority, Data Center FAQs, 1,920,299 sq ft across
+        nine buildings x a whole-building IT power-density band of 75-250 W/sq ft (stated screening assumption)
+        -> 144.0 MW low, ~312 MW central (MW-midpoint; watermark.facility.screening — #1641 D2), 480.1
+        MW high. Corroborated (not a second source) by the investment screen (cf. Sidney): the [reported]
+        $4B campus / a hyperscale ~$8.5-20M-per-MW-IT construction-cost band -> ~200 MW ($20M/MW) .. ~470
+        MW ($8.5M/MW) — the two independent screens agree at an order-of-magnitude ~150-480 MW, so the
+        bracket is set there (central ~312 MW). Signals that point HIGHER but are NOT adopted into the
+        bracket: (a) the 9->12-building revision tabled 2026-03-27 is unreconciled [open] and would scale
+        the floor area up; (b) the [reported] 252 Tier-4 diesel gensets, at a typical hyperscale per-unit
+        rating (undisclosed), imply a larger N+1 backup envelope. RETIRED signal: the widely repeated
+        ''1.5 GW'' is NOT this campus''s figure at all and must not be carried as one — #1469 traced it
+        to the SAME PJM deck''s PREVIOUS slide, Need Dayton-2025-001, ''in the vicinity of its Fayette
+        Substation in Jeffersonville, OH'' (Fayette County, ~27 mi away), 35 MW (9/2026) -> 480 MW (9/2028)
+        -> 1.5 GW (1/2031); AES Ohio''s own project pages for the two Fayette customer feeds (OPSB 25-0742/25-0743-EL-BLN)
+        attach it to ''the Jeffersonville, Ohio area'' in its own words. A Dayton-market press ranking
+        mislabelled it ''Wilmington'' and this repo repeated the mislabel. Replace this bracket with the
+        disclosed load the moment an instrument names THE CAMPUS''s MW — the highest-value candidate is
+        the OPSB filing for PJM''s ''Customer Service Lines from Clinton 1 & 2'' ($20M, two ~2-mile 345
+        kV feeds to an as-yet-unnamed customer substation, ISD 2028-12-31), whose affected-property table
+        would name the served parcels. Full record: data/extracted/wilmington/data-centers.md. This is
+        a Clinton County record, assembled on its own; it is not linked to any other site''s land assembly.'
       confidence: medium
       asof: null
       low: null

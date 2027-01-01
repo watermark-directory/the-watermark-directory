@@ -629,8 +629,8 @@ _FINDLAY = SiteProfile(
     # Holdings, Inc. (NASDAQ: MARA, ex-Marathon Digital — bitcoin mining).
     # The host reports transformer capacity and the customer's commitment. MARA labels
     # 150 MW gross site capacity. Only the full-capacity scenario is modeled here.
-    # cooling_model stays UNKNOWN — MARA's Findlay cooling design is not on the public record (a
-    # bracketed range, never the evaporative default). ⚠️ EntityGraph guard: MARA Holdings, Inc.
+    # Ohio mining testimony supports the dry scenario. The Findlay circuit remains open.
+    # EntityGraph guard: MARA Holdings, Inc.
     # (NASDAQ: MARA) != Marathon Petroleum Corp (the Findlay-HQ refiner + a Hancock-County NPDES
     # permittee) — two unrelated companies; never merge them. See data/extracted/findlay/data-centers.md.
     facilities=(
@@ -4302,10 +4302,12 @@ _NEW_ALBANY = SiteProfile(
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] QTS reports non-evaporative closed loops for every new greenfield "
-                "building since 2019 (Do Data Centers Use a Lot of Water?, 2026). [inference] "
-                "Apply this standard to the two new NAL1 buildings listed by New Albany at "
-                "1235 and 1225 Beech Road. Site equipment, exceptions and fill remain open. "
+                "[reference] QTS assigns the Freedom design to its 93-acre New Albany "
+                "development (QTS Expands Development into Ohio, November 27, 2023). Its "
+                "2022 Sustainability Report, p. 34, describes pumped refrigerant and outside "
+                "air without cooling water. [inference] Apply dry rejection to the NAL1 "
+                "pair at 1235 and 1225 Beech Road. The 222 MW announcement covers a wider "
+                "development. Installed equipment and fill remain open. "
                 "See data/extracted/new-albany/data-centers.md."
             ),
         ),
@@ -4500,8 +4502,9 @@ _COSHOCTON = SiteProfile(
             status=FacilityLifecycle.CONFIRMED,
             operator="Aligned Data Centers",
             operator_citation=(
-                "[reference] Aligned lists CMH-02 at Conesville, Coshocton County, "
-                "aligneddc.com/northeast-ohio-data-centers/."
+                "[verified] Ohio EPA construction coverage 0GC04677*AG, December 31, 2026 "
+                "list p. 86, names Aligned Data Center and CMH02 at 47201 County Road 273. "
+                "Aligned lists that address at aligneddc.com/northeast-ohio-data-centers/."
             ),
             it_load_mw=_CMH02_LOAD.central,
             it_load_low_mw=_CMH02_LOAD.low,
@@ -4510,10 +4513,11 @@ _COSHOCTON = SiteProfile(
             it_load_citation=(
                 "[inference] Coshocton County Port Authority director Tiffany Swigert gives "
                 "340 MW at full buildout in Appalachian Ohio a target for data centers "
-                "(Athens County Independent). Frontier lists 340 MW available on both Conesville "
-                "Industrial Park parcel sheets A and B. These do not establish an Aligned allocation. "
-                "The basis is unspecified. Use as a ceiling "
-                "including the possibility it already represents IT. See coshocton/data-centers.md. "
+                "(Athens County Independent). Frontier describes 340 MW as an existing "
+                "substation service option at Conesville Industrial Park. Customer allocation "
+                "is open. If the reported figure is gross, dry PUE 1.15-1.50 implies "
+                "226.7-295.7 MW IT. Retain 340 MW as the upper scenario in case it already "
+                "represents IT. See coshocton/data-centers.md. "
                 f"{_CMH02_LOAD.citation}"
             ),
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
@@ -4836,11 +4840,12 @@ _SANDUSKY = SiteProfile(
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] Aligned lists closed-loop chilled water for its Ohio campuses "
-                "(aligneddc.com/northeast-ohio-data-centers/). For NEO-01 in Perkins Township, "
-                "Aligned specifies air-cooled chillers in Spectrum News, December 3, 2026. "
-                "This describes the announced design. Equipment across all four permitted "
-                "buildings and actual makeup remain open."
+                "[reference] Perkins Township trustees, March 24, 2026, public forum p. 4: "
+                "the administrator described a closed loop with water trucked in for Aligned. "
+                "Aligned lists closed-loop chilled water and near-zero WUE for its Ohio sites. "
+                "Air-cooled chillers at NEO-01 are reported via Spectrum News, December 3, "
+                "2026. [inference] Dry rejection remains a scenario. Equipment across all four "
+                "buildings and actual makeup remain open. See sandusky/data-centers.md."
             ),
             disclosure_citation=(
                 "[verified] 2509 Hayes Ave, Perkins Twp, Erie Co. OH, zoned I-2 Heavy Industrial and "
@@ -6796,10 +6801,12 @@ _CANTON = SiteProfile(
             cooling_model=CoolingModelType.HYBRID_ADIABATIC,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] Corscale describes outside air for most of the year (mdgcanton.com). "
-                "Canton Repository, September 24, 2026, reports evaporative cooling and a "
-                "400,000 gallon peak day. [inference] Seasonal assistance fits both accounts. "
-                "Actual equipment, annual use and duty cycle remain open. See canton/data-centers.md."
+                "[reference] Corscale describes outside air for most of the year. Its MDG Canton "
+                "FAQ estimates about 400,000 gallons per day for the campus (mdgcanton.com). "
+                "The Canton Repository describes a peak day and evaporative cooling. [inference] "
+                "Seasonal assistance remains provisional. The modeled annual average cooling "
+                "intake exceeds the developer's daily figure. Phase, averaging period and cooling "
+                "share remain open. See canton/data-centers.md."
             ),
         ),
     ),

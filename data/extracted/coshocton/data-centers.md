@@ -21,7 +21,7 @@ developer's own material.
 
 - About 197 ac at the Conesville Industrial Park, the former AEP Conesville plant site; announced
   July 2025; a community FAQ posted June 2026 `[reference]` — the developer's own document.
-- **No new instrument found** this pass: no deed, CRA, PILOT, air PTI or NPDES coverage `[open]`.
+- Construction coverage is documented below. Deed, CRA, PILOT, air PTI and operating discharge `[open]`.
 - MW and investment: `[open]` from any primary source.
 - **Context, `[verified]`:** the City of Coshocton WWTP permit (NPDES 0PD00004) lists the
   Conesville Power Plant among the industrial users that **formerly** contributed and have
@@ -71,3 +71,19 @@ phase boundaries, actual loading and the reason the figures differ.
 and [B](https://frontier-companies.com/property/cip-parcel-b/?pdf=4890#page=3).
 Neither listing names Aligned as the customer. Do not sum the listings or use
 the repeated number as independent confirmation of CMH-02 demand.
+
+## Construction coverage and electrical scenarios, January 1, 2027
+
+[verified] The [December 31 Ohio EPA construction list, p. 86](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=86)
+identifies Aligned Data Center, Conesville Data Center CMH02, 0GC04677*AG,
+issued April 1, 2025, at 47201 County Road 273. That matches [Aligned’s CMH-02 tab](https://aligneddc.com/northeast-ohio-data-centers/).
+The 92.66 acres measure land disturbance. The 197 acres describe the campus.
+Neither can substitute for gross building floor area. The same page lists a
+separate industrial park force main at the same address under 0GC04835*AG.
+
+[reference] Frontier’s parcel A listing above identifies the 340 MW option as
+existing 138 to 13.8 kV substation service and separately offers new service.
+[open] No customer allocation or IT share is stated. [inference] If the reported
+340 MW at buildout is gross, dividing by the [dry PUE range](../../reference/compute/rack-density.yaml)
+of 1.15–1.50 yields 226.7–295.7 MW IT, or 256.6 MW at 1.325. The model retains
+the 340 MW ceiling because the reported number could already describe IT.

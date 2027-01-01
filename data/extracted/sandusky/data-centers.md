@@ -519,3 +519,15 @@ the former bearing plant's.
   `[reference]` (search result only)
 - DCD groundbreaking: <https://www.datacenterdynamics.com/en/news/aligned-breaks-ground-on-ohio-data-center-campus/> `[reference]`
 - Perkins Local Schools: <https://www.perkinsschools.org/post-detail/~board/perkins-local-school-district/post/perkins-board-to-host-special-meeting> `[reference]`
+
+## Township account of the Aligned cooling loop, January 1, 2027
+
+[verified] The [March 24 trustees’ minutes, public forum p. 4](https://perkinstownship.com/wp-content/uploads/2026/05/March-24-2026-Regular-Session-Minutes.pdf#page=4)
+record Administrator Boyle describing a closed loop and truck delivery of cooling
+water at the former KBI site. [reference] [Aligned’s NEO-01 case study](https://aligneddc.com/case-studies/brownfield-redevelopment-perkins-township-ohio/)
+projects a 99% reduction in water use and discharge relative to prior industry.
+That comparison supplies neither a volume nor a delivery schedule. The operator’s
+[Ohio specifications](https://aligneddc.com/northeast-ohio-data-centers/) describe
+chilled water and near-zero water usage effectiveness. [inference] These support
+a low-water scenario. Only the press account above identifies air-cooled chillers.
+[open] External rejection equipment and actual makeup by phase.
