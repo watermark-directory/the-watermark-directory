@@ -114,10 +114,10 @@ const related: { label: string; href: string; note: string }[] = [
 ---
 
 <HubLede
-  label="The ground, measured"
+  label="Employment and energy"
   absent={eb || grid
     ? null
-    : `${area} has neither a labor baseline nor a grid profile in its bundle yet, so this page can't state what the deal would land on — and it won't state another county's. Both are connector-pulled from public series (BLS QCEW, US Census, EIA-861); they land the first time this site is exported with its FIPS and its serving utility resolved.`}
+    : `${area} has no published labor baseline or grid profile here yet.`}
   cite={[
     eb && `Employment, pay, and location quotients: BLS QCEW + US Census, ${eb.latest.year}.`,
     // The DENOMINATOR's own citation (EIA-861), not `chain[0].cite` — a chain row's citation is
@@ -171,7 +171,7 @@ const related: { label: string; href: string; note: string }[] = [
     ledeFigures.length > 0 && (
       <div class="hublede-figures">
         {ledeFigures.map((s) => (
-          <FigureStat stat={s} size="sm" />
+          <FigureStat stat={s} size="sm" showSmallUnit />
         ))}
       </div>
     )
@@ -179,7 +179,7 @@ const related: { label: string; href: string; note: string }[] = [
 </HubLede>
 
 <p class="econ-related">
-  <span class="econ-related-l">Also on this ground</span>
+  <span class="econ-related-l">Related sources</span>
   {
     related.map((r, i) => (
       <Fragment>

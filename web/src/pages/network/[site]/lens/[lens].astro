@@ -44,7 +44,6 @@ const doors = lens.facets.filter(offered);
 // Named, not silently dropped: a reader should be able to see which of this lens's doors are still
 // waiting on a source rather than infer the lens is thinner here than it is.
 const awaited = lens.facets.filter((f) => !offered(f));
-const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
 ---
 
 <Base
@@ -53,17 +52,25 @@ const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
   rail={false}
   description={`${lens.question} What the public records say about ${site?.place ?? "this place"}.`}
 >
-  <div class="hub" style={`--mark:${lens.accent.mark}`}>
-    <div class="hub-head">
+  <div class="topic">
+    <nav aria-label={`Topics for ${site?.place}`}>
+      {LENS_ORDER.map(key => (
+        <a href={withSite(`/lens/${key}`)} aria-current={key === id ? "page" : undefined}>
+          <span>{LENSES[key].number}</span> {LENSES[key].name}
+        </a>
+      ))}
+    </nav>
+    <header>
       <div>
-        <div class="hub-eyebrow">
-          Topic {lens.number} of {LENS_ORDER.length}
-        </div>
+        <div class="place">{site?.basin}</div>
         <h1>{lens.name}</h1>
-        <p class="hub-lead">{lens.question}</p>
+        <p>{lens.question}</p>
       </div>
-      <span class="hub-count">{site?.basin}</span>
-    </div>
+      <aside>
+        {!locked && doors.length > 0 && <a href="#explore">Local pages ↓</a>}
+        <a href={withBase(`/lens/${id}`)}>Compare sites →</a>
+      </aside>
+    </header>
 
     {
       locked ? (
@@ -86,117 +93,65 @@ const others = LENS_ORDER.filter((k) => k !== id).map((k) => LENSES[k]);
             <LensLede slug={slug} id={id} />
           )}
 
-          <p class="lens-blurb">{lens.blurb}</p>
-
-          <div class="hub-grid">
-            {doors.map((f) => (
-              <a class="hub-door" id={f.facet ?? f.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")} href={withSite(f.route)}>
-                <div class="hub-door-top">
-                  <span class="hub-door-kind">{lens.name}</span>
-                </div>
-                <div class="hub-door-title">{f.label}</div>
-                <div class="hub-door-desc">{f.blurb}</div>
-                <div class="hub-door-foot">
-                  <span class="hub-door-browse">Open</span>
-                  <span class="hub-door-arrow" aria-hidden="true">›</span>
-                </div>
-              </a>
-            ))}
-          </div>
-
+          {doors.length > 0 && <section id="explore">
+            <h2>{lens.name} in {site?.place}</h2>
+            <div class="hub-grid">
+              {doors.map((f) => (
+                <a id={f.facet ?? f.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")} href={withSite(f.route)}>
+                  <strong>{f.label} <span aria-hidden="true">→</span></strong>
+                  {f.blurb}
+                </a>
+              ))}
+            </div>
+          </section>}
           {awaited.length > 0 && (
-            <p class="lens-awaited">
-              Not open here yet: {awaited.map((f) => f.label).join(" · ")}. Each one opens when we have
-              the records for {site?.place ?? "this place"}. We never fill one in from another place.
-            </p>
+            <p class="awaited"><strong>Not open here yet</strong> · {awaited.map(f => f.label).join(" · ")}</p>
           )}
         </Fragment>
       )
     }
-
-    <nav class="lens-more" aria-label="Other topics">
-      <span class="lens-more-l">Other topics for {site?.place ?? "this place"}</span>
-      {
-        others.map((o) => (
-          <a class="lens-more-a" href={withSite(`/lens/${o.id}`)} style={`--mark:${o.accent.mark}`}>
-            <span class="lens-more-n">{o.number}</span>
-            {o.name}
-          </a>
-        ))
-      }
-      <a class="lens-more-net" href={withBase(`/lens/${id}`)}>
-        Compare every place on {lens.name.toLowerCase()} ›
-      </a>
-    </nav>
   </div>
 </Base>
 
 <style>
-  /* The `.hub-*` grammar is the retired section hubs', shared from site.css — this page inherits
-     it wholesale so a lens landing and the hub it replaced read identically. */
-  .hub-head h1 {
-    border-bottom: 3px solid var(--mark);
-    display: inline-block;
-    padding-bottom: 0.15rem;
+  .topic { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); }
+  nav { display:flex; flex-wrap:wrap; gap:0 1.6rem; border-bottom:1px solid var(--bosc-rule); }
+  nav a { display:flex; align-items:baseline; padding:.8rem 0; gap:.45rem; color:var(--bosc-muted); font-weight:650; }
+  nav span,.place,.topic :global(.hublede-label) { font:650 .76rem/1.5 var(--bosc-mono); letter-spacing:.06em; }
+  nav [aria-current] { color:var(--bosc-forest); border-bottom:3px solid currentColor; }
+  .topic a { text-decoration:none; }
+  .topic a:hover { text-decoration:underline; text-underline-offset:.2em; }
+  header { display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; padding:1.8rem 0; }
+  header div:first-child { flex:1 1 32rem; min-width:0; }
+  .place,.topic :global(.hublede-label) { color:var(--bosc-forest); text-transform:uppercase; }
+  h1,h2 { font:400 clamp(2.4rem,5.5vw,4.5rem)/1 Georgia,serif; letter-spacing:-.05em; margin:.5rem 0 .7rem; }
+  header p { margin:0; font:italic 1.35rem/1.35 Georgia,serif; max-width:44ch; text-wrap:balance; }
+  aside { display:grid; flex:1 1 14rem; background:var(--bosc-forest); padding:0 1rem; gap:0 1rem; }
+  aside a { color:white; padding:.9rem 0; font-weight:650; white-space:nowrap; border-bottom:1px solid #ffffff55; }
+  aside a:last-child { border:0; }
+  .topic :global(.hublede) { margin:0; border:solid var(--bosc-rule); border-width:1px 0; background:none; padding:1.2rem 0; }
+  .topic :global(.hublede-say) { font-size:1.07rem; line-height:1.55; max-width:72ch; }
+  .topic :global(.hublede-cite) { font-size:.86rem; max-width:90ch; line-height:1.5; }
+  .topic :global(.hublede-chip) { font-size:.9rem; background:var(--bosc-surface); }
+  #explore { scroll-margin-top:4rem; padding-top:1.4rem; }
+  h2 { font-size:2rem; letter-spacing:-.035em; margin-bottom:1.25rem; }
+  .hub-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:0 2rem; }
+  .hub-grid a { border-top:1px solid var(--bosc-rule); padding:1rem 0; color:var(--bosc-muted); font-size:.95rem; line-height:1.5; }
+  .hub-grid strong { display:flex; justify-content:space-between; color:var(--bosc-forest); font-size:1.12rem; margin-bottom:.25rem; }
+  .hub-grid a:hover { border-color:var(--bosc-forest); text-decoration:none; }
+  .hub-grid a:hover strong { text-decoration:underline; }
+  .awaited { font-size:.9rem; color:var(--bosc-muted); border-top:1px solid var(--bosc-rule); padding:1rem 0; }
+  @media(max-width:640px) {
+    nav { gap:0 1rem; font-size:.92rem; }
+    nav a { padding:.55rem 0; }
+    nav span { display:none; }
+    header { padding:1.25rem 0; gap:1rem; }
+    header p { font-size:1.17rem; }
+    aside { font-size:.88rem; grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); }
+    aside a { border:0; padding:.7rem 0; }
   }
-  .lens-blurb {
-    max-width: 46rem;
-    font-size: var(--fs-sm-rel);
-    line-height: 1.6;
-    color: var(--bosc-muted);
-    margin: 1.3rem 0 0;
-  }
-  .lens-awaited {
-    margin: 1rem 0 0;
-    max-width: 46rem;
-    font-size: var(--fs-caption-rel);
-    line-height: 1.55;
-    color: var(--bosc-faint);
-  }
-  .lens-more {
-    margin-top: 2.2rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--bosc-rule);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .lens-more-l {
-    font-size: var(--fs-nano-rel);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--bosc-faint);
-    font-weight: 700;
-    margin-right: 0.3rem;
-  }
-  .lens-more-a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: var(--fs-meta-rel);
-    font-weight: 700;
-    color: inherit;
-    text-decoration: none;
-    background: var(--bosc-bg);
-    border: 1px solid var(--bosc-rule);
-    border-left: 3px solid var(--mark);
-    padding: 4px 11px;
-  }
-  .lens-more-a:hover,
-  .lens-more-a:focus-visible {
-    border-color: var(--bosc-muted);
-    border-left-color: var(--mark);
-    text-decoration: underline;
-  }
-  .lens-more-n {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    color: var(--bosc-faint);
-  }
-  .lens-more-net {
-    margin-left: auto;
-    font-size: var(--fs-meta-rel);
-    font-weight: 700;
+  @media(max-width:480px) {
+    nav { justify-content:center; gap:0; }
+    nav a { justify-content:center; min-width:30%; padding-inline:.35rem; }
   }
 </style>

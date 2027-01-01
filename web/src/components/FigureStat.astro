@@ -12,6 +12,7 @@ import EvidenceTag from "./EvidenceTag.astro";
 interface Props {
   stat: FigureStatData;
   size?: "lg" | "sm";
+  showSmallUnit?: boolean;
 }
 const { stat: s, size = "lg" } = Astro.props;
 ---
@@ -38,6 +39,7 @@ const { stat: s, size = "lg" } = Astro.props;
       <div class="fs-sm-label">{s.label}</div>
       <div class="fs-sm-value-row">
         <span class:list={["fs-sm-value", s.warn && "is-warn"]}>{s.value}</span>
+        {Astro.props.showSmallUnit && s.unit && <span class="fs-unit">{s.unit}</span>}
         <span class:list={["fs-dot", `fs-dot--${s.evidence}`]} title={s.evidence} />
       </div>
       {s.sub && <div class="fs-sm-sub"><ReaderText text={s.sub} /></div>}

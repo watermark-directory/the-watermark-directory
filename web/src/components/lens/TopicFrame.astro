@@ -1,0 +1,61 @@
+---
+import { LENSES } from "@watermark/core/lenses";
+import { facetOffered } from "@watermark/core/readiness";
+import { withSite } from "@watermark/core/site";
+import { lensForRoute } from "@watermark/core/trail";
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const route = "/" + Astro.url.pathname.split("/").filter(Boolean).slice(-2).join("/");
+const id = lensForRoute(route);
+const topic = id && LENSES[id];
+const links = topic?.facets.filter((f) => facetOffered(slug, f)) ?? [];
+---
+<div class="topic-page">
+  {topic && (
+    <nav aria-label="Topic pages">
+      <a href={withSite(`/lens/${topic.id}`)}>← {topic.name}</a>
+      {links.length > 1 && <details>
+        <summary>Browse {topic.name.toLowerCase()}</summary>
+        <div>
+          {links.map(f => <a href={withSite(f.route)} aria-current={f.route === route ? "page" : undefined}>{f.label}</a>)}
+        </div>
+      </details>}
+    </nav>
+  )}
+  <slot />
+</div>
+<style>
+  .topic-page { max-width:64rem; margin:auto; border-top:2px solid var(--bosc-ink); }
+  nav { display:flow-root; font-weight:650; font-size:.94rem; margin:.9rem 0 1.55rem; }
+  nav a,summary { color:var(--bosc-forest); text-underline-offset:.2em; }
+  nav > a { float:left; margin-right:1rem; }
+  summary { cursor:pointer; width:fit-content; margin-left:auto; }
+  details div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1px; background:var(--bosc-rule); border:1px solid var(--bosc-rule); margin-top:.8rem; }
+  details a { padding:.7rem .8rem; background:var(--bosc-bg); text-decoration:none; }
+  details a:hover { text-decoration:underline; }
+  details a[aria-current] { background:var(--bosc-forest); color:white; }
+  @media(max-width:460px) {
+    nav > a { float:none; }
+    summary { margin:.5rem 0 0; }
+  }
+</style>
+<style is:global>
+  .topic-page > .prose { max-width:100%; }
+  .topic-page .prose > h1,.topic-page .prose > h2 {
+    font:400 clamp(2.35rem,5vw,4.1rem)/1.06 Georgia,serif;
+    letter-spacing:-.048em; text-wrap:balance; overflow-wrap:anywhere; margin:0 0 1rem;
+  }
+  .topic-page .prose > h2 { font-size:clamp(1.65rem,3vw,2.15rem); letter-spacing:-.035em; margin-top:2.2rem; line-height:1.17; }
+  .topic-page .section-lead { font-size:1.06rem; line-height:1.6; max-width:70ch; }
+  .topic-page .prose .annexbar { background:none; border-width:1px 0; padding:.75rem 0; }
+  .topic-page .prose .annexbar-eyebrow { color:var(--bosc-forest); }
+  .topic-page .prose .annexbar-body { font-size:.94rem; }
+  .topic-page .prose > table { font-size:.94rem; font-variant-numeric:tabular-nums; }
+  @media(max-width:720px) {
+    .topic-page .prose { overflow-wrap:anywhere; }
+    .topic-page .prose > table { display:block; overflow-x:auto; }
+    .topic-page .section-lead { font-size:1rem; }
+  }
+</style>
