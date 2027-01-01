@@ -1,0 +1,26 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay mining cooling and operating capacity
+  requests_sent: 0
+  method: Public operator disclosures and local reviewed hearing materials. Original WAV unavailable for replay.
+site: findlay
+sources:
+  - index: data/extracted/legal/select-committee-2026/hearings-audio/bosc-committee-hearing-2026-06-04-pm2.index.yaml
+    transcript: data/extracted/legal/select-committee-2026/hearings-audio/bosc-committee-hearing-2026-06-04-pm2.transcript.md
+    transcript_sha256: 1eb0543a4a48c4d640f06b7d1c65988272ea03ef0a0dc798c4c174ed240b5369
+    offsets: ['01:09', '01:33', '03:09', '03:24', '12:42', '16:09', '16:13']
+  - url: https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development
+    scope: Ohio mine names and Findlay 30 MW initial and 150 MW planned capacity
+  - url: https://financialfilings.com/filings/mara-holdings-inc/environmental-social-information/2026/76080955/
+    scope: Sections 3.6.1 and 7.1.1.3, mining server cooling and Ohio locations
+  - url: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm
+    scope: Central Ohio capacity table, pp. 12–13
+  - url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/mara-20260930.htm
+    scope: Q3 operational expansion, Central Ohio only, immediately before computing power and miner efficiency table
+  - url: https://www.mara.com/locations
+    scope: Findlay gross capacity and potential conversion
+prior_search: data/research/campus-four-records-2027-01-01/manifest.yaml
+decision:
+  cooling_model: dry_air
+  source: reference
+  unresolved: [site heat rejection equipment, expansion method, metered cooling makeup]

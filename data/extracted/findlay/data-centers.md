@@ -47,10 +47,10 @@ host's SEC filing and the customer's own release.
 - **Customer corroboration:** MARA's 2024-11-11 release describes "a **150-megawatt operation in
   Findlay, Ohio**, which already has **30 megawatts of capacity**," part of ~372 MW across three
   Ohio sites, with full energization **intended by end-2025**. `[verified]`
-  Source: [ir.mara.com/news-events/press-releases/detail/1375](https://ir.mara.com/news-events/press-releases/detail/1375/).
-- **Current energization status (as of 2026):** `[open — MARA 10-K / operations updates]` — the
-  30→150 MW build-out timeline was "intended by end-2025"; whether the full 150 MW is energized
-  today is not confirmed in the sources reviewed. This is the standing open check.
+  Source: [ir.mara.com/news-events/press-releases/detail/1375](https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development).
+- **Operating phase:** [reference] The June 4, 2026 hearing record below still
+  describes a 30 MW site. [open] Full energization of the planned 150 MW
+  and actual draw at either scale remain unconfirmed.
 - **Gross capacity and cooling, December 31, 2026.** [reference] The Findlay
   card in [MARA's location directory](https://www.mara.com/locations) labels
   150 MW as gross site capacity. [verified] One Power's S-1 describes the
@@ -254,7 +254,7 @@ A negative check tagged `[verified]` is a result, not a gap — it protects the 
 ## Sources
 
 - One Power Co Form S-1 (EDGAR CIK 2039139): [sec.gov/Archives/edgar/data/2039139/…/onepowercompany-sx1a.htm](https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm)
-- MARA release, 2024-11-11: [ir.mara.com/news-events/press-releases/detail/1375](https://ir.mara.com/news-events/press-releases/detail/1375/)
+- MARA release, 2024-11-11: [ir.mara.com/news-events/press-releases/detail/1375](https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development)
 - OnSite acquires One Power (2026-02-16): [onsitepartners.com/news/onsite-partners-acquires-one-power-company](https://onsitepartners.com/news/onsite-partners-acquires-one-power-company-to-expand-distributed-generation-portfolio/)
 - OnSite + AEP + Basalt (2025-06-12): [onsitepartners.com/news/onsite-partners-aep-and-basalt-infrastructure-partners-collaborate](https://onsitepartners.com/news/onsite-partners-aep-and-basalt-infrastructure-partners-collaborate-to-bring-power-solutions-to-data-centers/)
 - The Ohio Register (2026-03-25, land assembly + speculation, use for leads not primary facts): [theohioregister.com/findlay-hiding-looming-data-center-project](https://www.theohioregister.com/findlay-hiding-looming-data-center-project/)
@@ -275,13 +275,34 @@ citations here now read S-1.
 
 [reference] MARA's [environmental response](https://financialfilings.com/filings/mara-holdings-inc/environmental-social-information/2026/76080955/)
 identifies Findlay alongside Hannibal and Hopedale in §7.1.1.3. In §3.6.1 the
-company reports no cooling water for its mining operations and describes
+company reports no water for cooling mining server hardware and describes
 air and immersion systems. The example with measured gallons is in Texas.
 
 [reference] In the [June 4 Ohio committee record](../legal/select-committee-2026/hearings-audio/bosc-committee-hearing-2026-06-04-pm2.index.yaml),
 MARA's representative describes those methods across the Ohio mines and says
 they avoid freshwater cooling. See the [machine transcript](../legal/select-committee-2026/hearings-audio/bosc-committee-hearing-2026-06-04-pm2.transcript.md)
 at 01:09 and 01:33. The 12:42 discussion concerns testing and a Long Ridge example.
+
+### January 1, 2027 · Which phase does the cooling statement cover?
+
+[reference] At 03:09 the witness lists three Ohio locations. At 16:09–16:28
+the witness describes their capacities separately. The transcript renders
+Findlay as “Finley.” [inference] The other two names (Hannibal and Hopedale)
+and the third site's 30 MW match [MARA's November 2024 announcement](https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development).
+That ties the Ohio freshwater statement to the 30 MW mining operation.
+The witness does not assign air or immersion to the individual locations.
+
+[inference] If all 30 MW were drawn at the same assumed PUE range used below,
+IT would account for 20–26.1 MW (central 22.6 MW). The remaining 7.4 MW at
+the midpoint includes all non-IT loads. It cannot be assigned to cooling
+alone. This is a sensitivity case within the lease, never additive to 150 MW.
+[verified] MARA's [Q3 2026 Form 10-Q](https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/mara-20260930.htm)
+reports a move from 30 to 60 MW of operational capacity at its Central Ohio
+site during the quarter. [inference] The starting capacity and timing fit
+Findlay. The filing gives neither a city nor an equipment schedule. At 60 MW
+the same dry scenario would imply 40–52.2 MW IT (central 45.3 MW). The June
+testimony predates this expansion and cannot establish its cooling design.
+See the [phase comparison](../../research/findlay-cooling-2027-01-01/findings.md).
 
 [inference] For the 150 MW full-build mining scenario, assume dry heat rejection
 and zero operating cooling makeup. Both statements support the water assumption.
