@@ -206,7 +206,7 @@ _NO_STRESS = {
     "wpafb": "a federal enclave: cooling archetype `off`",
     "van-wert": "a sealed dry loop: makeup ~0",
     "findlay": "dry mining scenario",
-    "troy-piqua": "conflicting cooling descriptions: only the bracket envelope",
+    "troy-piqua": "two-building dry claim with a separate reservation conflict",
     "west-union": "filed campus capacity only, IT split is a screen",
     "wilmington": "method disclosed, load a screening bracket: the stress would be one too",
 }
@@ -222,8 +222,8 @@ def test_a_county_census_alone_ships_no_drawdown_screen(
     # Committing a county's census used to publish this screen for every site in the county.
     # Columbus (no campus) shipped a cone around "the campus" at 0 MGD; Van Wert's dry loop
     # shipped 204 "affected" wells around a field pumping nothing and turned its groundwater
-    # chapter from `gap` to `data`; Piqua would have screened an upper-bound envelope its own
-    # basis labels "NOT an estimate"; West Union raised and took the export down; Wilmington
+    # chapter from `gap` to `data`; Piqua reserves capacity without a measured draw;
+    # West Union raised and took the export down; Wilmington
     # read "the aquifer cannot sustain this rate" at 1.86 MGD derived from a load its own
     # citation calls "NOT a disclosure". Each site is handed a census here, as though its
     # county's were committed, and each gets no screen.

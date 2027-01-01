@@ -19,29 +19,29 @@ meta:
     (#1688), never read as ''confirmed dry''. A reservation_conflict (B1 Troy-Piqua, #1681) is a low-water
     claim contradicted by a disclosed RESERVATION CEILING (a will-serve / water-agreement figure), not
     a metered use — a ceiling is not a discharge/withdrawal instrument, so it keeps the archetype pin
-    (Troy-Piqua stays UNKNOWN, Bowling Green stays closed_loop_dry) and sharpens the site''s water lead
-    (#1486, #1439) + the C2 request; the reserved figure is never collapsed into a headline consumptive.
-    A reservation conflict SURVIVES A BLIND ROUTE (B5 Bowling Green, #1685): the reach guard below invalidates
-    a negative read, and a negotiated ceiling is not something the withdrawal or discharge instruments
-    could ever have metered, so blinding them cannot erase it — which is why a municipally-supplied campus
-    with an independently-sourced reservation reads reservation_conflict and not route_blind. Where the
-    operator''s OWN figure conflicts with that reservation, the two are separated by PROVENANCE and not
-    by size: the independently-sourced figure classifies, the self-report does not, and the conflict between
-    them is reported rather than resolved. A gap the operator has DISCLOSED into (B2 Van Wert, #1682)
-    records the self-reported ongoing draw on `disclosed_makeup` (never `documented_*`) — it stays a gap
-    with the [reference] pin KEPT (a single-source self-report is not a metered instrument, so it cannot
-    upgrade the source), and its lead names the specific open quantity: the initial closed-loop fill,
-    whose fill-vs-annual framing is the #1409 discrepancy. The A4 corroborators (air-permit cooling-tower
-    PM, Tier II / EPCRA-312 chemistry) are SECONDARY — recorded and reconciled against the claim, but
-    never the sole basis for a re-archetype and never changing the outcome. The Intel control row (is_control)
-    is a CONSTRUCTED positive control (openly evaporative) the harness must classify corroborated, not
-    a false discrepancy — a calibration vector, not documented Intel data. A route_blind (B6 New Albany
-    / Intel, #1686) is a facility whose water is outside the reach of BOTH instruments this harness reads
-    — makeup purchased from a municipal system (the withdrawal registry meters withdrawals from waters
-    of the state, not purchases) and/or blowdown to a POTW sanitary sewer (no NPDES outfall, so no DMR).
-    Their ~0 is an absence of jurisdiction, NOT a documented ~0, so it can never corroborate a dry claim;
-    the pin is kept and the records request is re-aimed at the City-held meter + industrial-pretreatment
-    record. A documented withdrawal that is on record but is not the cooling account (Intel''s construction-phase
+    (Troy-Piqua and Bowling Green both stay closed_loop_dry) and sharpens the site''s water lead (#1486,
+    #1439) + the C2 request; the reserved figure is never collapsed into a headline consumptive. A reservation
+    conflict SURVIVES A BLIND ROUTE (B5 Bowling Green, #1685): the reach guard below invalidates a negative
+    read, and a negotiated ceiling is not something the withdrawal or discharge instruments could ever
+    have metered, so blinding them cannot erase it — which is why a municipally-supplied campus with an
+    independently-sourced reservation reads reservation_conflict and not route_blind. Where the operator''s
+    OWN figure conflicts with that reservation, the two are separated by PROVENANCE and not by size: the
+    independently-sourced figure classifies, the self-report does not, and the conflict between them is
+    reported rather than resolved. A gap the operator has DISCLOSED into (B2 Van Wert, #1682) records
+    the self-reported ongoing draw on `disclosed_makeup` (never `documented_*`) — it stays a gap with
+    the [reference] pin KEPT (a single-source self-report is not a metered instrument, so it cannot upgrade
+    the source), and its lead names the specific open quantity: the initial closed-loop fill, whose fill-vs-annual
+    framing is the #1409 discrepancy. The A4 corroborators (air-permit cooling-tower PM, Tier II / EPCRA-312
+    chemistry) are SECONDARY — recorded and reconciled against the claim, but never the sole basis for
+    a re-archetype and never changing the outcome. The Intel control row (is_control) is a CONSTRUCTED
+    positive control (openly evaporative) the harness must classify corroborated, not a false discrepancy
+    — a calibration vector, not documented Intel data. A route_blind (B6 New Albany / Intel, #1686) is
+    a facility whose water is outside the reach of BOTH instruments this harness reads — makeup purchased
+    from a municipal system (the withdrawal registry meters withdrawals from waters of the state, not
+    purchases) and/or blowdown to a POTW sanitary sewer (no NPDES outfall, so no DMR). Their ~0 is an
+    absence of jurisdiction, NOT a documented ~0, so it can never corroborate a dry claim; the pin is
+    kept and the records request is re-aimed at the City-held meter + industrial-pretreatment record.
+    A documented withdrawal that is on record but is not the cooling account (Intel''s construction-phase
     groundwater) rides on `nonprocess_makeup`, never `documented_*`. Where an archetype''s water account
     cannot be derived at all — a semiconductor fab has no IT load, and every archetype is IT-load-parameterized
     — the prediction is REFUSED with its reason on `prediction_refused` and the three `predicted_*` are
@@ -1730,11 +1730,13 @@ candidates:
   is_control: false
   claimed_archetype: closed_loop_dry
   claim_source: reference
-  claim_citation: '[reference] the City of Piqua''s public FAQ describes closed-loop cooling with only
-    an ''initial fill-up'' + occasional top-offs (domestic-only ongoing use) — the low-water CLAIM under
-    test here. The profile itself deliberately pins cooling_model=UNKNOWN (the FAQ-vs-reservation conflict
-    is unresolved, lead #1486); this reconciliation TESTS the FAQ''s dry framing, it does not adopt it.
-    See data/extracted/troy-piqua/data-centers.md ''Water / hydrology hook''.'
+  claim_citation: '[reference] Piqua Land Co. described two dry-cooled buildings with mostly domestic
+    water use (July 7, 2026 commission minutes, July 21 packet, pp. 13-14). Meta describes a closed loop
+    with dry coolers. [inference] Model only those two buildings. The other two in the wetland filing
+    and peak makeup remain open. [verified] The January 23 water agreement anticipates evaporation and
+    cooling discharge (sections 6(f), 2(d)). Its 2 MGD water and 1 MGD wastewater reservations remain
+    in conflict with the design claim. The 6 MGD booster serves a shared pressure zone (December 22 packet,
+    p. 88). Neither capacity measures use. See data/extracted/troy-piqua/data-centers.md.'
   account:
     archetype: closed_loop_dry
     it_load:
@@ -1748,20 +1750,19 @@ candidates:
         approved by the Piqua City Commission 4-0 on 2025-11-03) x the same whole-building IT power-density
         screening band used elsewhere in the network (75-250 W/sq ft, the Urbana Technology Hub precedent,
         #1327): 52.5 MW low, ~113.8 MW central (MW-midpoint), 175 MW high (watermark.facility.screening
-        — #1641 D2). Unlike Urbana, this band is NOT bounded by a disclosed cooling design — the facility''s
-        cooling_model stays UNKNOWN pending #1486 (the unreconciled closed-loop-FAQ-vs-2.0-MGD-water-agreement
-        conflict). A candidate-site tracker (ryangrissinger.com, OH-DC-0028) reports ~180 MW peak IT for
-        the initial two buildings — [reported], not officially disclosed (the City page and Data Center
-        Dynamics state capacity figures ''weren''t shared'') — sitting just above (~3%) the top of this
-        screening bracket, within the screening estimate''s uncertainty (a ~3% gap, not rounding), not
-        a reconciliation. Replace with the disclosed load when an air permit or a grid filing that names
-        this campus surfaces it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW
-        by 05/2033. [verified] AES Ohio''s J5 agreement (FERC ER27-852, 20261217-5158, public Attachment
-        B, pp. 32-33) matches the Concord and Brown substations and three 138 kV and six 345 kV customer
-        feeds [inference]. The maximum capacity is redacted on p. 36. The PJM figure is a total grid request,
-        so it is not adopted here (lead CAMPUS-LOAD). The AES Ohio franchise ordinance (O-7-26), once
-        expected to carry a load schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric
-        Services Agreement is construction power only.'
+        — #1641 D2). The July 7 minutes link dry cooling to two buildings but disclose no IT density.
+        A candidate-site tracker (ryangrissinger.com, OH-DC-0028) reports ~180 MW peak IT for the initial
+        two buildings — [reported], not officially disclosed (the City page and Data Center Dynamics state
+        capacity figures ''weren''t shared'') — sitting just above (~3%) the top of this screening bracket,
+        within the screening estimate''s uncertainty (a ~3% gap, not rounding), not a reconciliation.
+        Replace with the disclosed load when an air permit or a grid filing that names this campus surfaces
+        it. PJM need Dayton-2025-007 (Eldean Substation, Piqua) asks for 1,400 MW by 05/2033. [verified]
+        AES Ohio''s J5 agreement (FERC ER27-852, 20261217-5158, public Attachment B, pp. 32-33) matches
+        the Concord and Brown substations and three 138 kV and six 345 kV customer feeds [inference].
+        The maximum capacity is redacted on p. 36. The PJM figure is a total grid request, so it is not
+        adopted here (lead CAMPUS-LOAD). The AES Ohio franchise ordinance (O-7-26), once expected to carry
+        a load schedule, is now held and states no MW; the 10 MW in the 2026-08-03 Electric Services Agreement
+        is construction power only.'
       confidence: medium
       asof: null
       low: null
@@ -1845,7 +1846,7 @@ candidates:
   outcome: reservation_conflict
   recommended_archetype: null
   recommended_source: null
-  kept_archetype: unknown
+  kept_archetype: closed_loop_dry
   lead:
     kind: records-request
     site: troy-piqua

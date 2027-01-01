@@ -122,18 +122,13 @@ leads:
   kind: question
   status: unanswered
   tag: open
-  title: 'Who is "Ardent/TAC"? The second corridor was rezoned for a developer that does not hold the four rezoned tracts'
+  title: 'Which entity signed the former Ardent agreement, and did it ever file a campus plan?'
   detail: >
-    O-26-04 through O-26-07 rezoned four parcels (545.893 ac) for a second campus reported as
-    Ardent/TAC. Voters rejected all four ordinances on 2026-11-03 [inference: about 80% voted No on each, and
-    the ballot question has not been read], and all four tracts were then
-    filed again; the new applications name neither Ardent nor TAC. A parcel representative
-    reported that Ardent ended its agreement in summer 2026. An organizer cited $6 billion
-    from July testimony. Neither establishes an investment or end user for the new filings. The auditor's record shows ownership of
-    the four tracts unchanged, so no Ardent or TAC entity holds those tracts. Whether any such entity
-    holds other land in the county is unknown until its legal name is established. Ohio EPA's portal
-    shows no Ardent data-center filing (only Ardent Mills, Franklin County). Establish the registered
-    legal name before recording any negative: a search on a trade name that returns nothing is not
-    evidence of non-registration.
+    A representative of the parcels reported the summer termination to Real Change Wilmington.
+    The December 1 Planning Commission transcript at 06:07–06:21 corroborates that account
+    for the McGuinn Road tracts. The new zoning applications identify no successor developer.
+    Check a published contract, option release or planning exhibit for the legal party and
+    any historical design. The county ownership record alone cannot identify an option holder.
+    Keep the reported $6 billion and the Clinton substation ramp out of campus estimates.
   source: 'data/extracted/wilmington/data-centers.md §2 · data/reference/wilmington/parcel-assemblage.geojson'
   issue: 1956

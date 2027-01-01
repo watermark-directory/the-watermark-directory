@@ -123,14 +123,14 @@ Two further disambiguation guards apply to the governance record (§ *Opposition
   the executed agreement text** — the reserved figure and the closed-loop framing are each
   `[verified]` as *summaries*, but which one governs the consumptive-use screen is `[open]`. Pin to
   the instrument itself, not either summary. Tracked as standing lead `WATER-AGREEMENT` (#1486).
-- **B1 reconciliation (#1681) — reservation_conflict, `cooling_model` stays UNKNOWN.** The A3
+- **B1 reconciliation (#1681) — reservation_conflict, updated January 1, 2027.** The A3
   cooling-cycling reconciliation harness (`watermark cooling-reconcile`, closed-loop epic #1676) was
   run on this conflict, reconciling the FAQ's closed-loop (dry, ~0 makeup) *claim* against the
   disclosed reservation. Outcome: a **`reservation_conflict`** — the reserved 2.0 MGD makeup + ~1.0
   MGD wastewater back-solve to **cycles-of-concentration ≈ 2.0 (1.7–2.3)**, an `[inference]` bracket
   in evaporative-tower territory and flatly inconsistent with a dry sealed loop's ~0. **But a
   reservation is a ceiling, not a metered use, and not a discharge/withdrawal instrument** — so per
-  the epic's re-archetype gate it does *not* re-pin the archetype: `cooling_model` stays `UNKNOWN`,
+  the reconciliation rules the reservation does not override the two-building design below,
   and #1486 is **restated as a quantified `[open]` gap**, not resolved. The 2.0 MGD is an upper-bound
   ceiling, `[inference]` — never collapsed into a headline consumptive. The evidence packet is
   `data/reference/oepa/cooling-reconciliation.yaml` (row `troy-piqua`); the next move is C2 (#1688):
@@ -256,9 +256,8 @@ established): it records the disclosed non-power attributes (`facility_type`,
 / `air_permit_citation` left `None`** (no disclosed generation, confirmed-negative air-PTI
 search). The bracket is **52.5 MW low / ~113.75 MW central / 175 MW high**, from the disclosed
 700,000 sq ft gross floor area × the same 75–250 W/sq ft whole-building screening density band
-Urbana uses — **not** bounded by a disclosed cooling design the way Urbana's is, because this
-site's `cooling_model` stays `unknown` (the closed-loop-FAQ-vs-2.0-MGD-agreement conflict is
-#1486's to resolve, not this one's). The ~180 MW candidate-tracker figure (§1, "Power draw") sits
+Urbana uses. The two-building cooling statement establishes no IT density.
+The ~180 MW candidate-tracker figure (§1, "Power draw") sits
 just above (~3%) the top of this bracket — a `[reported]` cross-check only, never a disclosure.
 [verified] The [signed service agreement](city-commission/2026-01-23-water-wastewater-agreement.parties.yaml)
 establishes the water reservation that qualifies this facility for Reference.
@@ -496,8 +495,8 @@ otherwise.
   for cooling", with yearly use like "approximately two full-service restaurants".
 
 Neither side is a measurement, and the agreement names no equipment. The fact sheet is the later
-document and no amendment is held, so a design change is possible and not shown. `cooling_model`
-stays `UNKNOWN`. Do not describe the difference as a breach: nothing in the agreement requires the
+document and no amendment is held, so a design change is possible and not shown. The January 1 update below
+models the two buildings described in the July minutes. Do not describe the difference as a breach: nothing in the agreement requires the
 campus to use the water it reserves.
 
 ⚠️ **Metered use is contractually confidential** (Section 12(l)). The City must hold a records request
@@ -609,3 +608,46 @@ It supplies neither a heat balance nor a revision to the
 [January agreement](city-commission/2026-01-23-water-wastewater-agreement.parties.yaml)
 §§2(d), 6(f). [open] A schedule showing whether the outdoor coolers include
 evaporative assist, or an amended discharge calculation, could resolve the conflict.
+
+## January 1, 2027 · Drake Road booster and campus operating demand
+
+[verified] In the [December 22 City Commission packet](https://piquaoh.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId=1551,plainText=false%29#page=88)
+pp. 88–89, Water Department staff link project 24-17.3 to J5 Tier II
+conveyance scope 6. The proposed 6 MGD booster serves the Western Pressure
+Zone and connects it to the Central zone. J5 funds the work through escrow.
+That shared hydraulic rating cannot size customer demand. Packet pp. 34–35
+record the December 8 discussion of the earlier evaporation expectation.
+The proposed resolution on pp. 90–91 has a blank vote block.
+
+[reference] [Miami Valley Today, December 10](https://miamivalleytoday.com/new-piqua-commission-tables-data-center-booster-station/)
+reports 150,000–200,000 gallons per day during construction and approximately
+20,000 gallons per day in operation with closed-loop HVAC. It reports the
+water director describing substantial evaporation as an earlier expectation.
+The operating figure has no cooling breakdown, averaging interval or phase.
+
+[inference] Even if all 20,000 gallons were consumed by cooling during
+a day at the two-building IT midpoint of 113.8 MW, the implied intensity
+would be only 0.028 L/kWh (20,000 × 3.78541 / (113,800 × 24)).
+At the modeled 1.8 L/kWh tower assumption, that much water would serve
+about 1.75 MW over a day. This comparison requires matching phases,
+supply sources and operating periods. It favors low water use under those
+assumptions but cannot separate dry coolers from intermittent wet assist.
+Keep the operating projection out of the peak and metered fields. The
+[agreement](city-commission/2026-01-23-water-wastewater-agreement.parties.yaml)
+still reserves 2 MGD at Tier II. [open] Peak cooling makeup and design.
+
+### Two-building design · January 1, 2027
+
+[verified as a recorded statement] The [July 21 commission packet](https://piquaoh.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId=1328,plainText=false%29#page=13)
+includes July 7 minutes. Page 13 identifies Matt McQuade of Piqua Land Co.
+and records municipal supply. On p. 14 he links **two buildings** to dry
+cooling and predominantly domestic water demand. The minutes are included
+for approval. [reference] [Meta](https://datacenters.atmeta.com/investing-in-piqua/)
+specifies a closed loop and dry coolers.
+
+[inference] Apply `closed_loop_dry` at reference grade to the **two-building**
+700,000 sq ft scenario. This models negligible operational cooling makeup.
+The 20,000 gallons/day estimate is a cross-check only. Keep the conflict
+with the signed reservation in the reconciliation feed. [open] As-built
+equipment, peak assist, fill and top-offs, metered use and the other two
+buildings in the February wetland filing. No claim of zero campus water use.

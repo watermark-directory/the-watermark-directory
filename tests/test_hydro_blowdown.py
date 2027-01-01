@@ -123,8 +123,7 @@ def test_closed_loop_cohort_is_registry_derived() -> None:
     assert all(c.cooling_claim in {"closed_loop_dry", "hybrid_adiabatic"} for c in cands)
     sites = {c.site for c in cands}
     assert "urbana" in sites  # a known closed-loop-dry pin (#1327)
-    # A facility whose cooling method is UNKNOWN is NOT a candidate (Troy-Piqua, pending #1486).
-    assert "troy-piqua" not in sites
+    assert "troy-piqua" in sites  # two-building dry claim, despite the reservation conflict
     # Deterministic ordering for a stable artifact.
     assert [c.site for c in cands] == sorted(c.site for c in cands)
 

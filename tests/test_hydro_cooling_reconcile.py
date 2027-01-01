@@ -249,8 +249,7 @@ def test_cohort_is_registry_derived_gaps_plus_troy_piqua_and_intel_control() -> 
     urbana = [r for r in live if r.site == "urbana"]
     assert len(urbana) == 1
     assert urbana[0].outcome is cr.ReconcileOutcome.ROUTE_BLIND
-    # Troy-Piqua (B1 #1681) pins UNKNOWN so it is NOT in A2's cohort, but its FAQ-vs-reservation
-    # conflict is reconciled as an explicit live reservation_conflict — not a gap.
+    # Troy-Piqua is a candidate with an explicit reservation conflict. Count it once.
     troy = [r for r in live if r.site == "troy-piqua"]
     assert len(troy) == 1
     assert troy[0].outcome is cr.ReconcileOutcome.RESERVATION_CONFLICT
@@ -412,14 +411,11 @@ def test_troy_piqua_b1_reservation_conflict() -> None:
     assert rec.site == "troy-piqua"
     assert rec.facility == "Project Klondike"
     assert rec.is_control is False  # a real registered site, not a constructed control
-    # The claim under test is the FAQ's dry framing; the profile itself stays UNKNOWN.
     assert rec.claimed_archetype == "closed_loop_dry"
-    assert cr.SITES["troy-piqua"].facilities[0].cooling_model is CoolingModelType.UNKNOWN
+    assert "July 7" in rec.claim_citation
     assert rec.outcome is cr.ReconcileOutcome.RESERVATION_CONFLICT
-    # Keeps the UNKNOWN pin — no re-archetype — and sharpens lead #1486. The kept pin is the site's
-    # REAL profile archetype (UNKNOWN), carried on the record — not the closed_loop_dry claim view.
     assert rec.recommended_archetype is None
-    assert rec.kept_archetype == CoolingModelType.UNKNOWN.value
+    assert rec.kept_archetype == CoolingModelType.CLOSED_LOOP_DRY.value
     assert rec.lead is not None and "#1486" in rec.lead.epic_ref
     # The ceilings are read off the executed agreement, so the lead asks for the metered use and no
     # longer for an instrument the corpus already holds.

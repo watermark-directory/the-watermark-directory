@@ -1183,6 +1183,11 @@ def test_wilmington_exports_at_reference_on_filed_cooling_design(
     primary, secondary = _rows(site, _feeds_by_name(site)["facility"])
     assert primary["cooling_model_source"] == "document"
     assert primary["it_load_grounding"] == "screening"
+    assert primary["status"] != "withdrawn"
+    assert secondary["status"] == "withdrawn"
+    assert secondary["status_reached"] == "confirmed"
+    assert "Ardent contract" in secondary["status_citation"]
+    assert secondary["cooling_model"] == "unknown"
     assert secondary["it_load_mw"] is None
     assert domains["places"] == "live"  # committed corridor geometry (#1470)
     assert domains["record"] == "live"  # oepa/wilmington permits, in scope since #1405

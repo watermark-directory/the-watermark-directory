@@ -16,7 +16,7 @@ storage:
     media_type: application/x-yaml
 refresh:
   cadence: on-demand
-  last_refreshed: '2026-07-11'
+  last_refreshed: '2027-01-01'
 provenance: derived
 schema_ref: watermark.hydrology.blowdown.BlowdownCoverage
 depends_on:
@@ -48,3 +48,6 @@ notes: >-
   notice. `facility_own_discharge: unknown` is an `[open]` gap (→ a
   C2 records request, #1688), never read as "confirmed dry". Depends on `oepa-ohd000001-gp` (the
   permit documents). See data/reference/oepa/README.md.
+  The register now includes Project Klondike in Troy-Piqua for its two-building
+  dry design (July 7 commission minutes in the July 21, 2026 packet, pp. 13–14).
+  Its separate water reservation remains a reconciliation conflict.
