@@ -112,11 +112,13 @@ ba_profile:
     high: null
 load_share:
   campus_load_mw:
-    value: 238.5
+    value: 154.0
     unit: MW
     source: derived
-    citation: 'PowerBasis.facility_draw central (#87): 180 MW IT (central) x PUE 1.325
-      — total facility draw; band = 53.6-180 MW IT x PUE 1.15-1.5 (efficient .. cooling-dominated)'
+    citation: 'PowerBasis.facility_draw central (#87): 116.2 MW IT (central) x PUE
+      1.325 — total facility draw; band = 53.6-178.8 MW IT x PUE 1.15-1.5 (efficient
+      .. cooling-dominated); scope: Meta''s initial 715,000 sq ft campus announcement,
+      excluding later expansion.'
     confidence: medium
     asof: null
     low: null
@@ -132,10 +134,10 @@ load_share:
     low: null
     high: null
   annual_consumption_gwh:
-    value: 1880.3
+    value: 1214.1
     unit: GWh/yr
     source: derived
-    citation: 238.5 MW x 8760 h x 0.9 load factor
+    citation: 154 MW x 8760 h x 0.9 load factor
     confidence: medium
     asof: null
     low: null
@@ -169,29 +171,29 @@ load_share:
     low: null
     high: null
   share_of_utility_pct:
-    value: 362.86
+    value: 234.3
     unit: percent
     source: derived
-    citation: campus 1880 GWh / City of Bowling Green - (OH) 518 GWh (EIA-861 2024
+    citation: campus 1214 GWh / City of Bowling Green - (OH) 518 GWh (EIA-861 2024
       per-utility)
     confidence: medium
     asof: null
     low: null
     high: null
   share_of_ba_pct:
-    value: 0.231
+    value: 0.149
     unit: percent
     source: derived
-    citation: campus 1880 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)
+    citation: campus 1214 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)
     confidence: medium
     asof: null
     low: null
     high: null
   share_of_state_pct:
-    value: 1.16
+    value: 0.75
     unit: percent
     source: derived
-    citation: campus 1880 GWh / Ohio 161934 GWh (EIA 2025 retail)
+    citation: campus 1214 GWh / Ohio 161934 GWh (EIA 2025 retail)
     confidence: medium
     asof: null
     low: null
@@ -203,4 +205,5 @@ note: 'Grid foundation layer (#94). The state, City of Bowling Green - (OH), and
   retail sales. Denominator vintages differ (utility EIA-861 2024 / BA EIA-930 2024
   / state EIA 2025 (1-year spread)): the EIA state seriesid route publishes ahead
   of the EIA-861 bulk file and the EIA-930 annual sum, so the three shares are not
-  struck against one common year.'
+  struck against one common year. What the campus load covers: Meta''s initial 715,000
+  sq ft campus announcement, excluding later expansion..'

@@ -1,0 +1,227 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Primary evidence for active data center IT and cooling scenarios
+  method: Public sources and source registers. Digests cover the two downloaded PDFs.
+sources:
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132514
+  locator: pp. 13, 64–65
+  sha256: 4ce0e2160decb88d516f21c176601e54b305b6e01a550fa1a9b6ec5c571fd663
+- url: https://trentonoh.gov/DocumentCenter/View/2403/Prologis-and-Staff-Public-Forum-Agenda-?bidId=
+  locator: pp. 5–6
+  sha256: 2200135d1cc891f193a1d9c93ae051d4fabfd1fae71a7312284fbc1ba42f0933
+projects:
+- site: bowling-green
+  key: bowling-green-data-center-project-accordion
+  it_mw: 116.2
+  it_grade: screening
+  it_basis: area
+  it_source: '[Meta](https://datacenters.atmeta.com/2025/04/hello-bowling-green/) initial 715,000 sq ft only'
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: '[Meta letter p. 1](https://www.middletontownship.com/wp-content/uploads/2026/01/Meta-Middleton-Township-Letter-010726.pdf#page=1)
+    specifies dry coolers. District reservation remains unresolved.'
+- site: canton
+  key: midwest-digital-gateway
+  it_mw: 161.8
+  it_grade: screening
+  it_basis: area
+  it_source: '[Affinius](https://affiniuscapital.com/projects/mdg/) reports 995,788 sq ft and 312 MW utility
+    service'
+  cooling: hybrid_adiabatic
+  cooling_grade: reference
+  cooling_basis: mixed
+  cooling_source: '[Corscale](https://www.mdgcanton.com/) confirms ambient air. Evaporative assistance relies
+    on the Canton Repository.'
+- site: coshocton
+  key: aligned-cmh-02
+  it_mw: 340.0
+  it_grade: reference
+  it_basis: reported
+  it_source: Port Authority director via [Athens County Independent](https://athensindependent.com/data-centers-across-appalachian-ohio/),
+    unspecified full-build basis
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: '[Aligned FAQ p. 2](https://aligneddc.com/wp-content/uploads/2026/06/Aligned_Community-FAQs_Coshocton-County.pdf#page=2)
+    identifies air rejection and a sealed loop.'
+- site: findlay
+  key: findlay-megawatt-hub-mwhub-01
+  it_mw: 113.2
+  it_grade: screening
+  it_basis: gross
+  it_source: One Power S-1 0001628280-25-002278 and [MARA](https://www.mara.com/locations), 150 MW mining
+    buildout
+  cooling: dry_air
+  cooling_grade: reference
+  cooling_basis: fleet
+  cooling_source: MARA Ohio testimony June 4 and environmental response §3.6.1 cover mining. Site equipment
+    and AI conversion remain open.
+- site: fort-wayne
+  key: project-zodiac
+  it_mw: 445.0
+  it_grade: permit
+  it_basis: fleet
+  it_source: '[IDEM 003-48840-00530 A.2](../../extracted/idem/fort-wayne/48840f.idem.yaml), 174 engine ratings
+    require electrical conversion'
+  cooling: evaporative_tower
+  cooling_grade: document
+  cooling_basis: document
+  cooling_source: A.3 and p. 135 describe 64 wet towers. Each 6,000 gpm rating measures recirculation.
+- site: hamilton-middletown
+  key: project-mila
+  it_mw: 143.0
+  it_grade: screening
+  it_basis: area
+  it_source: '[Prologis forum p. 5](https://trentonoh.gov/DocumentCenter/View/2403/Prologis-and-Staff-Public-Forum-Agenda-?bidId=#page=5),
+    four 220,000 sq ft buildings in Trenton'
+  cooling: hybrid_adiabatic
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: Slide on p. 6 describes outdoor air with direct evaporation about 3% of the year.
+- site: johnstown
+  key: cologix-johnstown
+  it_mw: 71.0
+  it_grade: reference
+  it_basis: ceiling
+  it_source: Cologix [COL7](https://cologix.com/data-centers/columbus/col7/) 50 plus [COL8](https://cologix.com/data-centers/columbus/col8/)
+    21 MW. IT share unspecified
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: Cologix November 13 project update describes dry coolers and recirculation.
+- site: lima
+  key: project-bosc
+  it_mw: 275.0
+  it_grade: permit
+  it_basis: fleet
+  it_source: Ohio EPA notices 3987141 and 3987144, 114 hall units at 2.75 MW. Final ratings redacted
+  cooling: evaporative_tower
+  cooling_grade: document
+  cooling_basis: document
+  cooling_source: '[P0138965 pp. 64–65](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132514)
+    regulates drift and circulating solids for 36 wet towers.'
+- site: new-albany
+  key: qts-new-albany-i
+  it_mw: 224.4
+  it_grade: permit
+  it_basis: fleet
+  it_source: Ohio EPA P0134868 pp. 7–8 and 25, NAL1 P001–102
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: fleet
+  cooling_source: '[QTS greenfield standard since 2019](https://q.com/resources/do-data-centers-use-a-lot-of-water/)
+    applied to two Beech Road buildings. Local exceptions unknown.'
+- site: piketon
+  key: ports-pike
+  it_mw: 8000.0
+  it_grade: disclosure
+  it_basis: disclosed
+  it_source: '[SB Energy S-1/A](https://www.sec.gov/Archives/edgar/data/0002133037/000162828026075026/sbenergy-sx1a3.htm),
+    PORTS-Pike and GW-IT definitions, 17 proposed buildings'
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: '[OpenAI PORTS-Pike announcement](https://openai.com/index/openai-joins-ports-pike-project/)
+    describes recirculation and air cooling.'
+- site: portsmouth
+  key: tilted-gate-llc-project-dazzler-green-township
+  it_mw: 227.5
+  it_grade: permit
+  it_basis: fleet
+  it_source: Ohio EPA P0140356, DC1/DC2 only, 94 × 2.75 MW
+  cooling: dry_air
+  cooling_grade: document
+  cooling_basis: document
+  cooling_source: '[Responses 15 and 18](../../extracted/oepa/portsmouth/P0140356.pti.yaml) expect air cooling.
+    The 32 towers belong to possible DC3/DC4.'
+- site: sandusky
+  key: aligned-neo-01-perkins-township
+  it_mw: 480.0
+  it_grade: permit
+  it_basis: fleet
+  it_source: Ohio EPA P0137086 groups 1–4, 182 hall units excluding house generators
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: mixed
+  cooling_source: '[Aligned Ohio](https://aligneddc.com/northeast-ohio-data-centers/) supports a chilled loop.
+    NEO-01 air-cooled chillers come via Spectrum News.'
+- site: sidney
+  key: cmh-232
+  it_mw: 445.0
+  it_grade: permit
+  it_basis: fleet
+  it_source: Draft P0141118, eDoc 4330768, CMH232. Final configuration open
+  cooling: hybrid_adiabatic
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: AWS September 3 webinar 28:57–29:18 describes evaporative assistance about 3% of the year.
+- site: springfield
+  key: 5c-data-centers-cmh01
+  it_mw: 84.0
+  it_grade: permit
+  it_basis: fleet
+  it_source: Ohio EPA P0137676 §C.1, B004–051, 48 × 2 MW
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: '[City FAQ](https://springfieldohio.gov/5c-data-center-faqs/) specifies non-evaporative
+    cooling.'
+- site: troy-piqua
+  key: project-klondike
+  it_mw: 113.8
+  it_grade: screening
+  it_basis: area
+  it_source: '[Piqua project page](https://piquaoh.gov/1673/Data-Center-Project), two buildings totaling 700,000
+    sq ft'
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: July 7 commission minutes pp. 13–14 and Meta describe dry cooling for two buildings. Water
+    agreement anticipates evaporation.
+- site: urbana
+  key: urbana-technology-hub
+  it_mw: 74.8
+  it_grade: screening
+  it_basis: area
+  it_source: '[Project overview p. 3](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/project_overview_-_urbana_technolody_hub.pdf#page=3),
+    single-story footprint about 460,000 sq ft'
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: '[Developer](https://www.urbanaohiodatacenter.com/sustainability) describes air heat rejection
+    without evaporation.'
+- site: van-wert
+  key: van-wert-mega-site
+  it_mw: 500.0
+  it_grade: reference
+  it_basis: ceiling
+  it_source: '[Thor announcement](https://www.globenewswire.com/news-release/2025/08/19/3135865/0/en/Thor-Equities-Group-Expands-Portfolio-with-Key-Acquisition-in-North-America-s-Leading-Data-Center-Corridor.html)
+    gives a delivery ceiling. QTS has yet to confirm the load'
+  cooling: closed_loop_dry
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: '[QTS](https://q.com/data-centers/van-wert/) describes no continuing cooling consumption
+    after fill.'
+- site: west-union
+  key: buck-canyon
+  it_mw: 1007.8
+  it_grade: screening
+  it_basis: gross
+  it_source: Buck Canyon signed application, Ohio EPA 4289717 pp. 7 and 49 block 19, 1,300 MW campus design
+  cooling: hybrid_adiabatic
+  cooling_grade: reference
+  cooling_basis: project
+  cooling_source: '[Amazon Adams County brochure](https://amazon.adamscountyoh.gov/) specifies outside air
+    with water assistance during hot periods.'
+- site: wilmington
+  key: cosler-farm-campus
+  it_mw: 312.1
+  it_grade: screening
+  it_basis: area
+  it_source: '[Port Authority FAQ](https://www.chooseclintoncountyoh.org/news/data-center-faqs) gives 1,920,299
+    sq ft for nine buildings. Revision unresolved'
+  cooling: hybrid_adiabatic
+  cooling_grade: document
+  cooling_basis: document
+  cooling_source: Bohler March 2 response pp. 3–4 specifies air-side evaporation about eleven days per year.
