@@ -26,25 +26,21 @@ const limaLabel = (s: string): string => (s === "ruled-out" ? "ruled out" : "[op
 <ReportShell
   title="End use & workloads"
   description="The customer is known (Google); the use is not. Explore the four things called 'data center' — and the open question of who can use the Lima campus."
-  eyebrow="Extension narrative · the workloads it will run"
-  h1="What the facility is for"
+  eyebrow="End use · Workloads"
+  h1="Who can use the facility?"
   fullReportHref="/docs/end-use-and-workloads"
 >
   <Fragment slot="lead">
-      <p class="section-lead">
-        The customer question is settled — the developer is <strong>Google</strong>
-        (<code>[verified]</code>). This works one layer downstream: not <em>who builds it</em>,
-        but <em>what it is for, and who can use it</em>. The industry told an Ohio committee,
-        in its own words, that “data center” names four very different businesses — and they
-        answer the public's two plain questions, <em>who benefits</em> and <em>who can use it</em>,
-        in completely different ways.
-      </p>
+    <p class="section-lead">
+      The record identifies the developer as <strong>Google</strong>. Which workloads the facility will run remains an open question.
+      Compare four business models described in testimony to an Ohio committee and see how each affects who can use the facility and who benefits.
+    </p>
   </Fragment>
 
     {endUse ? (
     <Fragment>
     <section class="walk-interactive" aria-label="The four things called a data center">
-      <h2 class="walk-explore-h">Pick a type — read who can use it</h2>
+      <h2 class="walk-explore-h">Compare the four business models</h2>
       <div class="eu-surface">
         <EndUseExplorer client:only="react" data={endUse} site={Astro.locals.site} />
         <noscript>

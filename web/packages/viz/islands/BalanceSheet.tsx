@@ -6,7 +6,7 @@
  *
  * Reads as a map of what *isn't* known, not a verdict. Reuses the uncertainty grammar.
  */
-import { type BalanceUnit, type GridItLoad, buildBalanceSheet } from "@watermark/core/balanceSheet";
+import type { BalanceUnit, BalanceSheetData } from "@watermark/core/balanceSheet";
 import { fmtMw } from "@watermark/core/format";
 import { fmtUsdM } from "@watermark/core/money";
 import { siteHref } from "@watermark/core/base";
@@ -18,53 +18,21 @@ function formatter(unit: BalanceUnit): (n: number) => string {
   return (n) => `${n.toFixed(0)}%`;
 }
 
+// Use the exact same local outcomes as the report introduction and accessible table.
 export default function BalanceSheet({
-  toxicsEffluentCfs,
-  toxicsNaturalCfs,
-  site = "lima",
-  gridItLoad,
+  sheet,
+  site,
 }: {
-  toxicsEffluentCfs: number;
-  toxicsNaturalCfs: number;
-  /** Active site slug — the page passes it so in-island links resolve to this site (#740). */
-  site?: string;
-  /** The facility feed's IT-load bracket, so the grid row is feed-sourced (#1632). */
-  gridItLoad?: GridItLoad | null;
+  sheet: BalanceSheetData;
+  site: string;
 }): JSX.Element {
-  const sheet = buildBalanceSheet(toxicsEffluentCfs, toxicsNaturalCfs, site, gridItLoad);
-  // Null for a site with no abatement instrument on the record (#1642 E4) — the headline then
-  // states the withheld-record count rather than another county's dollar exposure.
-  const e = sheet.econExposure;
-
   return (
     <div className="unc unc-balance">
-      <div className="unc-band-head">
-        <div className="unc-band-figure">
-          {e ? (
-            <>
-              {fmtUsdM(e.low)} – {fmtUsdM(e.high)}
-            </>
-          ) : (
-            <>{sheet.resolvingRecords.length} withheld records</>
-          )}
-        </div>
-        <div className="unc-band-sub">
-          {e ? (
-            <>
-              the public's monetized 15-year exposure rides on{" "}
-              <strong>{sheet.resolvingRecords.length} withheld records</strong> — produce them and the band
-              collapses to a number.{" "}
-            </>
-          ) : (
-            <>
-              no abatement instrument is on this site's record, so there is no dollar exposure to price — what
-              stands are the bands below.{" "}
-            </>
-          )}
-          <em>This is a map of what the record doesn't say, not a verdict.</em>
-        </div>
-      </div>
-
+      <h2>Estimated ranges</h2>
+      <p className="unc-note">
+        Each chart marks the central estimate and the range of possible outcomes. Open a report to check its
+        assumptions.
+      </p>
       <div className="unc-bs-rows">
         {sheet.rows.map((row) => {
           const o = row.outcome;
@@ -98,7 +66,7 @@ export default function BalanceSheet({
         })}
       </div>
 
-      <h4 className="unc-h4">The withheld records — the mandamus, in one column</h4>
+      <h2>What disclosure could resolve</h2>
       <ul className="unc-bs-records">
         {sheet.resolvingRecords.map((rec) => (
           <li key={rec}>
@@ -107,11 +75,8 @@ export default function BalanceSheet({
         ))}
       </ul>
       <p className="unc-note">
-        Each band above is wide for one reason: a figure the county has not produced.
-        {e ? " The economic give is the only line in dollars; the" : " The"} load and the river are bands the
-        record never measures. Disclosure — not a verdict from this page — is what narrows any of them. See
-        the <a href={siteHref(site, "/record/legal/corpus-completeness-audit")}>corpus-completeness audit</a>{" "}
-        for what's missing, and why.
+        See the <a href={siteHref(site, "/record/legal/corpus-completeness-audit")}>record audit</a> for the
+        missing documents and the history of requests for them.
       </p>
     </div>
   );

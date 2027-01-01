@@ -9,9 +9,7 @@ export const getStaticPaths = () => openSectionPaths("reports");
  * new data: it reads the existing consumer models through the shared UncertainOutcome
  * contract. Reads as a map of what isn't known, not a verdict.
  *
- * Island-over-SSR: the table is the no-JS fallback (the bands, precomputed from the same
- * models). The toxics band needs the feed's discharge constants (buildDilution) — passed
- * to the island so the balance sheet never forks the narratives.
+ * The chart and table are both static views of the same local model.
  */
 import BalanceSheet from "@watermark/viz/islands/BalanceSheet.tsx";
 import ReportShell from "~/layouts/ReportShell.astro";
@@ -22,7 +20,6 @@ import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem } from "@watermark/core/feeds";
 import { fmtUsdM } from "@watermark/core/money";
-import { withSite } from "@watermark/core/site";
 
 const dc = buildDilution().discharge;
 const effluentCfs = dc.wwtpCfs + dc.campusFm2Cfs;
@@ -49,32 +46,23 @@ const e = sheet.econExposure;
 
 <ReportShell
   title="The public balance sheet"
-  description="Every narrative's band on one register-encoded sheet — the economic give, the load, the river — and the cost of opacity in aggregate: the public's exposure rides on records the county won't produce, and disclosing them collapses the band."
-  eyebrow="Extension narrative · the capstone"
-  h1="The cost of opacity, on one sheet"
+  description="Compare estimates of public costs, electricity demand and downstream flow with the records that could narrow those estimates."
+  eyebrow="Public finance · Balance sheet"
+  h1="The public balance sheet"
   annexChapters={["balance"]}
 >
   <Fragment slot="lead">
-      <p class="section-lead">
-        Each report ends <code>[open]</code> for the same reason — a figure the record
-        withholds. Set them side by side and the pattern becomes a quantity:
-        {e ? (
-          <Fragment> the public's monetized 15-year exposure runs
-          <strong> {fmtUsdM(e.low)} – {fmtUsdM(e.high)}</strong>, and it rides on</Fragment>
-        ) : (
-          <Fragment> the bands below rest on</Fragment>
-        )}
-        <strong> {sheet.resolvingRecords.length} records the county has not produced</strong>.
-        This page composes every band the narratives compute — it adds no new data, and it
-        returns no verdict. It is a map of what isn't known, and what would close it.
-      </p>
+    <p class="section-lead">
+      {e && <Fragment>Across the full range of model inputs, the estimated 15-year net public subsidy runs from <strong>{fmtUsdM(e.low)} to {fmtUsdM(e.high)}</strong>. </Fragment>}
+      Compare uncertainty in public costs with estimates of electricity demand and river flow. The reports identify
+      <strong> {sheet.resolvingRecords.length} undisclosed records</strong> that could narrow the ranges.
+    </p>
   </Fragment>
 
-    <BalanceSheet client:only="react" toxicsEffluentCfs={effluentCfs} toxicsNaturalCfs={dc.naturalCfs} site={Astro.locals.site} gridItLoad={gridItLoad} />
-
-    <noscript>
-      <article class="prose">
-        <h2>The bands</h2>
+  <BalanceSheet sheet={sheet} site={Astro.locals.site} />
+  <details class="report-table">
+    <summary>View estimates as a table</summary>
+    <article class="prose">
         <table>
           <thead><tr><th>Narrative</th><th>Band</th><th>Register</th><th>What would resolve it</th></tr></thead>
           <tbody>
@@ -88,11 +76,6 @@ const e = sheet.econExposure;
             ))}
           </tbody>
         </table>
-        <p>
-          {sheet.resolvingRecords.length} withheld records span the public's exposure. Enable JavaScript for
-          the register-encoded bands; the <a href={withSite("/record/legal/corpus-completeness-audit")}>corpus
-          audit</a> tracks what's missing.
-        </p>
-      </article>
-    </noscript>
+    </article>
+  </details>
 </ReportShell>
