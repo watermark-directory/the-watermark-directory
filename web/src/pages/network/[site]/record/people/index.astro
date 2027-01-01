@@ -4,6 +4,7 @@ import { availableFacetPaths, facetAvailable } from "@watermark/core/readiness";
 // doesn't build the page. It used to build one that rendered the lock, which no door linked and no
 // search row named; the ask is on the record index's needs board instead.
 export const getStaticPaths = () => availableFacetPaths("people");
+import RecordFilter from "~/components/RecordFilter.astro";
 import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
@@ -34,7 +35,7 @@ const rolesAbsent =
         <div class="hub-eyebrow">The record · people</div>
         <h1>People</h1>
         <p class="hub-lead">
-          Curated individual profiles — the people behind the entity graph.
+          Find people named in the public record, their roles and their affiliations.
           {placesHref && (
             <Fragment>
               {" "}For sites and parcels, see <a href={placesHref}>Places &amp; parcels</a>.
@@ -64,21 +65,15 @@ const rolesAbsent =
       </div>
     </HubLede>
 
+    <RecordFilter label="People and roles" />
     <div class="hub-grid">
       {
         people.map((p) => (
-          <a class="hub-door" href={`${withSite("/record/people/")}${p.slug}/`}>
-            <div class="hub-door-top">
-              <span class="hub-door-kind">Person</span>
-            </div>
+          <a class="hub-door" data-record-entry href={`${withSite("/record/people/")}${p.slug}/`}>
             <div class="hub-door-title">{p.name}</div>
             {(p.roles.length > 0 || p.affiliations.length > 0) && (
               <div class="hub-door-desc">{p.roles.slice(0, 2).join(" · ") || p.affiliations[0]}</div>
             )}
-            <div class="hub-door-foot">
-              <span class="hub-door-browse">Open profile</span>
-              <span class="hub-door-arrow" aria-hidden="true">›</span>
-            </div>
           </a>
         ))
       }

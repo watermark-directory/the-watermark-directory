@@ -87,12 +87,11 @@ const toc = teardown
   nextHref={nextSib?.href}
 >
   <div class="rec">
-    <div class="rec-part" id="the-record">The record</div>
+    <div class="rec-part" id="the-record">{groupName}</div>
+    <h1 class="record-title">{record.title}</h1>
     <p class="srcpage-absent">
-      <strong>Not joined to a source document.</strong> This record's extraction does not name a
-      file in the document catalog, so there is no source to place beside it here. That is a gap
-      in the join, not a statement that no source exists: the record's own fields and the
-      citation in the footer of the block below say where it was read from.
+      <strong>No linked source file.</strong> The extraction doesn’t identify a document in the catalog.
+      Check the fields and citation below for the original source.
     </p>
     <ReadPanel record={record} />
 

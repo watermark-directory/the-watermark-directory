@@ -8,6 +8,7 @@ import { availableFacetPaths } from "@watermark/core/readiness";
 // elsewhere; claiming a site "has no places" when its parcel assemblage is committed would be the
 // mirror-image error to the one #1886 fixed.
 export const getStaticPaths = () => availableFacetPaths("places");
+import RecordFilter from "~/components/RecordFilter.astro";
 import Base from "~/layouts/Base.astro";
 import { facetAvailable } from "@watermark/core/readiness";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
@@ -24,24 +25,19 @@ const peopleHref = facetAvailable(slug, "people") ? withSite("/record/people/") 
 
 <Base title="Places & parcels" section="site">
   <article class="prose">
-    <p>
-      <a href={withSite("/record/")}>← The record</a>
-      {peopleHref && (
-        <Fragment> · <a href={peopleHref}>People</a></Fragment>
-      )}
-    </p>
     <h1>Places &amp; parcels</h1>
     <p class="section-lead">
-      The geographic detail behind the entity graph — the campus, the corridor sites,
-      and the parcels the record turns on. {places.length} profile(s).
+      Explore {places.length} {places.length === 1 ? "location" : "locations"} named in local records, including aliases and associated parcels.
+      {peopleHref && <a href={peopleHref}> See people →</a>}
     </p>
+    <RecordFilter label="Places and aliases" />
     <table>
       <thead>
         <tr><th>Place</th><th>Kind</th><th>Parcels</th><th>Also known as</th></tr>
       </thead>
       <tbody>
         {sorted.map((p) => (
-          <tr>
+          <tr data-record-entry>
             <td>
               <a href={`${withSite("/record/places/")}${p.slug}/`}>{p.name}</a>
             </td>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<div class="record-filter" hidden data-record-filter>
+  <label>{label}<input type="search" placeholder="Filter this list" autocomplete="off" /></label>
+  <output aria-live="polite"></output>
+</div>
+<script>
+  for (const bar of document.querySelectorAll<HTMLElement>("[data-record-filter]")) {
+    const list = bar.nextElementSibling;
+    const input = bar.querySelector("input");
+    const output = bar.querySelector("output");
+    if (!list || !input || !output) continue;
+    const items = Array.from(list.querySelectorAll<HTMLElement>("[data-record-entry]"), (element) => ({
+      element,
+      text: (element.textContent ?? "").toLowerCase(),
+    }));
+    if (items.length < 5) continue;
+    bar.hidden = false;
+    const apply = () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/);
+      let shown = 0;
+      for (const { element, text } of items) {
+        element.hidden = !words.every((word) => text.includes(word));
+        if (!element.hidden) shown++;
+      }
+      output.textContent = shown ? `${shown} of ${items.length}` : "No matches. Try a shorter search.";
+    };
+    input.addEventListener("input", apply);
+    apply();
+  }
+</script>
+<style>
+  .record-filter:not([hidden]), label { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; }
+  .record-filter { margin:1.5rem 0 0; }
+  label { flex:1 1 16rem; min-width:0; font-weight:650; font-size:.95rem; }
+  input { flex:1 1 12rem; padding:.65rem .8rem; min-width:0; font:inherit; font-weight:400; background:var(--bosc-bg); color:inherit; border:1px solid var(--bosc-muted); }
+  output { font:500 .82rem var(--bosc-mono); }
+</style>

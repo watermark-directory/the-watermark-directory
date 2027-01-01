@@ -8,6 +8,7 @@ import { availableFacetPaths } from "@watermark/core/readiness";
 // domain never opens an empty leaf.
 export const getStaticPaths = () => availableFacetPaths("reference");
 import { getCollection } from "astro:content";
+import RecordFilter from "~/components/RecordFilter.astro";
 import Base from "~/layouts/Base.astro";
 import HubLede from "~/components/HubLede.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
@@ -64,17 +65,15 @@ const anyChange = clocks.some((c) => c.changed !== null);
     </div>
 
     <HubLede
-      label="The state of this site's outside data"
+      label="Coverage and freshness"
       absent={states.length === 0
         ? "This site's catalog carries no reference datasets yet, so there is no condition to report. They arrive with the connector pulls — each one committed, regenerable, and documented with its gaps."
         : null}
-      cite={`Reconciled against the files in this checkout by the catalog, not asserted here.${refreshed ? ` The most recent pull in this set landed ${refreshed}.` : ""}`}
+      cite={`Checked against the local dataset catalog.${refreshed ? ` The most recent pull in this set landed ${refreshed}.` : ""}`}
     >
       <p class="hublede-say">
         <span class="num">{datasets.length}</span> documented datasets over{" "}
-        <span class="num">{rows.length}</span> catalog entries — one README can document several,
-        so the states below count entries. Each is regenerable from its source and none is
-        hand-edited; here is how each stands against the file on disk today:
+        <span class="num">{rows.length}</span> catalog entries — a dataset can contain several entries. The counts below describe the individual entries.
       </p>
       <div class="hublede-chips">
         {
@@ -87,19 +86,13 @@ const anyChange = clocks.some((c) => c.changed !== null);
       </div>
     </HubLede>
 
+    <RecordFilter label="Datasets" />
     <div class="hub-grid">
       {
         datasets.map((d) => (
-          <a class="hub-door" href={`${withSite("/record/reference/")}${d.slug}`}>
-            <div class="hub-door-top">
-              <span class="hub-door-kind">Dataset</span>
-            </div>
+          <a class="hub-door" data-record-entry href={`${withSite("/record/reference/")}${d.slug}`}>
             <div class="hub-door-title">{d.title}</div>
             <div class="hub-door-desc">{d.blurb}</div>
-            <div class="hub-door-foot">
-              <span class="hub-door-browse">Open</span>
-              <span class="hub-door-arrow" aria-hidden="true">›</span>
-            </div>
           </a>
         ))
       }

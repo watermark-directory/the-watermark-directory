@@ -7,6 +7,7 @@ export const getStaticPaths = () => availableFacetPaths("records");
 import EvidenceLegend from "~/components/EvidenceLegend.astro";
 import DonutChart from "~/components/charts/DonutChart.astro";
 import HubLede from "~/components/HubLede.astro";
+import RecordFilter from "~/components/RecordFilter.astro";
 import Base from "~/layouts/Base.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { RecordItem } from "@watermark/core/feeds";
@@ -35,10 +36,8 @@ const biggest = [...byGroup].sort((a, b) => b.value - a.value)[0] ?? null;
         <div class="hub-eyebrow">The record · records</div>
         <h1>Records</h1>
         <p class="hub-lead">
-          {records.length} committed extractions, grouped by document kind. Each is
-          read from the image and validated against a typed schema; dollar totals are
-          high-confidence, quantities marked <span class="approx">~</span> are
-          approximate transcriptions.
+          Open a group to trace figures and claims back to the original files.
+          A <span class="approx">~</span> marks an approximate transcription.
         </p>
       </div>
       <span class="hub-count">{records.length} records · {groups.length} groups</span>
@@ -48,9 +47,9 @@ const biggest = [...byGroup].sort((a, b) => b.value - a.value)[0] ?? null;
       cite="Counted from this site's committed records feed — the group mix and the flags are the extraction's own, not a review score."
     >
       <p class="hublede-say">
-        <span class="num">{records.length}</span> committed extractions across{" "}
+        <span class="num">{records.length}</span> records across{" "}
         <span class="num">{groups.length}</span> document kinds{biggest && (
-          <Fragment>, heaviest in <strong>{biggest.label}</strong> (<span class="num">{biggest.value}</span>)</Fragment>
+          <Fragment>, the largest group is <strong>{biggest.label}</strong> (<span class="num">{biggest.value}</span>)</Fragment>
         )}.
         {flagged.length > 0 && (
           <Fragment>
@@ -68,23 +67,15 @@ const biggest = [...byGroup].sort((a, b) => b.value - a.value)[0] ?? null;
           Lima-pinned — but via `siteHref` so it carries the deploy base, not the base-free
           `SITE_BASE` it used before (#1217). */}
       New to the record? <a href={siteHref(LIMA_SLUG, "/record/records/how-to-read")}>How to read any record</a> —
-      the five-beat grammar behind every figure here, shown across a cost estimate, an air permit, and a
-      water screen.
+      follow a cost estimate, an air permit and a water assessment back to their sources.
     </p>
+    <RecordFilter label="Record groups" />
     <div class="hub-grid">
       {
         groups.map((g) => (
-          <a class="hub-door" href={`${withSite("/record/records/")}${g}/`}>
-            <div class="hub-door-top">
-              <span class="hub-door-kind">Record group</span>
-              <span class="hub-door-count">{countOf(g)}</span>
-            </div>
+          <a class="hub-door" data-record-entry href={`${withSite("/record/records/")}${g}/`}>
             <div class="hub-door-title">{groupLabel(g)}</div>
-            <div class="hub-door-foot">
-              <span class="hub-door-browse">Open group</span>
-              <span class="hub-door-note">{countOf(g)} record(s)</span>
-              <span class="hub-door-arrow" aria-hidden="true">›</span>
-            </div>
+            <span class="hub-door-count">{countOf(g)} →</span>
           </a>
         ))
       }

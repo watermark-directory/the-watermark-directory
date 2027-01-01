@@ -8,6 +8,7 @@
 // them (a facet over 21 cards is not a facet).
 import { selectableSitePaths } from "@watermark/core/sites";
 export const getStaticPaths = selectableSitePaths;
+import RecordFilter from "~/components/RecordFilter.astro";
 import Base from "~/layouts/Base.astro";
 import SectionLocked from "~/components/SectionLocked.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
@@ -51,20 +52,17 @@ const unread = totalDocuments - totalExtracted;
 const n = (v: number): string => v.toLocaleString("en-US");
 const extractionLede =
   totalExtracted === 0
-    ? "None of them has been read into a structured record yet — the catalogue is held, not read. " +
-      "Each collection below states its own count, so the gap is visible where it falls."
+    ? "No files have been transcribed into structured records yet."
     : unread === 0
-      ? `All ${n(totalDocuments)} have been read into a structured record, and each collection ` +
-        "below states its own count."
-      : `${n(totalExtracted)} of them ${totalExtracted === 1 ? "has" : "have"} been read into a ` +
-        `structured record; the other ${n(unread)} are catalogued and downloadable, but not read. ` +
-        "Each collection below states its own share, every listing can be filtered down to the " +
-        "documents that have one, and each of those links straight to the record read from it.";
+      ? "Every file links to a structured record."
+      : `${n(totalExtracted)} ${totalExtracted === 1 ? "file has" : "files have"} a structured record. ` +
+        `The remaining ${n(unread)} ${unread === 1 ? "file is" : "files are"} catalogued only. ` +
+        "Open a collection to filter by record availability.";
 ---
 
-<Base title="Documents catalog" section="site">
+<Base title="Document catalog" section="site">
   <article class="prose">
-    <h1>Documents catalog</h1>
+    <h1>Document catalog</h1>
     {
       locked ? (
         <SectionLocked
@@ -74,11 +72,8 @@ const extractionLede =
         />
       ) : (
         <p class="section-lead">
-          {totalDocuments.toLocaleString("en-US")} primary source documents across
-          {collections.length} collections — {formatBytes(totalBytes)} of scans, filings and
-          correspondence, catalogued from <code>data/documents/</code>. Source bytes are immutable
-          chain-of-custody evidence; as-received filenames are preserved verbatim, and each
-          document's page records the path it arrived on.
+          {totalDocuments.toLocaleString("en-US")} source files in {collections.length} collections
+          ({formatBytes(totalBytes)}). Each document keeps its original filename and records where the file came from.
         </p>
         <p class="section-lead">{extractionLede}</p>
       )
@@ -88,9 +83,10 @@ const extractionLede =
   {
     !locked && (
       <>
-        <ul class="doccoll-grid">
+        <RecordFilter label="Collections" />
+    <ul class="doccoll-grid">
           {collections.map((collection) => (
-            <li class="doccoll">
+            <li class="doccoll" data-record-entry>
               <a class="doccoll-link" href={withSite(`/record/documents/${collection.slug}/`)}>
                 <h2 class="doccoll-title">{collection.title}</h2>
               </a>
