@@ -404,3 +404,25 @@ Both designs use louvers. Neither vendor is established as a Findlay supplier.
 [open] The heat path from the miners to the outdoors, equipment make and
 model, and any water used for heat rejection remain unresolved. Keep the dry
 scenario at reference strength. See the [photo and supplier review](../../research/findlay-photo-review-2027-01-01/findings.md).
+
+## January 1, 2027 · Video, operating jobs and equipment purchases
+
+[reference] MARA's [November 11, 2024 Ohio announcement](https://www.youtube.com/watch?v=VM_q-X1p5jw&t=13s)
+shows fan guards at 0:13 and container rows at [0:28](https://www.youtube.com/watch?v=VM_q-X1p5jw&t=28s).
+The description covers three sites. Neither shot is labeled Findlay. The
+[same-day release](https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development)
+distinguishes the two acquired sites from the Findlay development. [open]
+The location of the equipment in those shots and the equipment added in 2026.
+
+[reference] A [Findlay Miner Tech listing](https://www.career.com/job/mara/miner-tech/j202610281820310455336)
+describes repairs, installation and monitoring. The duties overlap with
+[MARA recruiting material for Spearman, Texas](https://builtin.com/job/site-operations-talent-community/7729248).
+The Findlay listing specifies no cooling technology or equipment model.
+
+[verified] MARA's [June](https://www.sec.gov/Archives/edgar/data/1507605/000150760526000022/mara-20260630.htm)
+and [September](https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/mara-20260930.htm)
+2026 Forms 10-Q, Note 15 and the contractual obligations table, report
+company-wide miner and mining equipment purchase commitments. [inference]
+Their change during the Central Ohio expansion does not establish a delivery
+to Findlay. Retain the dry mining scenario at reference strength. See the
+[review and purchase figures](../../research/findlay-miner-records-2027-01-01/findings.md).
