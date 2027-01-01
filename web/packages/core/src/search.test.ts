@@ -8,6 +8,7 @@
 // (`scripts/searchEngine.ts`) depends on are asserted; exact counts are not.
 import { describe, expect, it } from "vitest";
 import { hasFeed, loadFeed, runWithSite } from "./bundle";
+import type { Contact } from "./contacts";
 import { isRoutableDoc } from "./docRouting";
 import { isDocumentId } from "./documentId";
 import { slugify, type DocumentCollectionItem, type EntityNode } from "./feeds";
@@ -147,6 +148,16 @@ describe("the network-global shard", () => {
 });
 
 describe("each site's own shard", () => {
+  it("indexes only the contact profiles documented at that site", () => {
+    for (const slug of SELECTABLE) {
+      const rows = buildSiteSearchIndex(slug).filter((row) => row.kind === "Contact");
+      const contacts = hasFeed("contacts", slug) ? loadFeed<Contact[]>("contacts", slug) : [];
+      expect(rows.map((row) => row.url)).toEqual(
+        contacts.map((contact) => `${siteBase(slug)}/contacts/${contact.id}/`),
+      );
+    }
+  });
+
   it("ships a non-empty index for every site that ships a shard", () => {
     // The acceptance criterion. Before #1890 there was one index built with no site argument, so
     // three of the four selectable sites shipped nothing of their own at all.

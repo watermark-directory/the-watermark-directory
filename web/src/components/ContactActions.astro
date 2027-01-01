@@ -1,0 +1,19 @@
+---
+import type { Contact } from "@watermark/core/contacts";
+import { contactsUiEnabled, turnstileSiteKey } from "@watermark/core/contactsFlag";
+import PetitionConnect from "@watermark/viz/islands/contacts/PetitionConnect.tsx";
+
+interface Props {
+  contact: Contact;
+  slug: string;
+}
+const { contact, slug } = Astro.props;
+const canConnect = contactsUiEnabled() && ["organizer", "petitioner"].includes(contact.kind);
+---
+{contact.links.length > 0 && (
+  <div class="contact-actions">
+    {contact.links.map(link => <a href={link.url} rel="noopener noreferrer">{link.label} ↗</a>)}
+  </div>
+)}
+{canConnect && <PetitionConnect client:only="react" site={slug} contactId={contact.id}
+  contactName={contact.name} turnstileSiteKey={turnstileSiteKey()} />}

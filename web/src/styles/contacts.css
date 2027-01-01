@@ -1,0 +1,59 @@
+
+.contacts { overflow-wrap:anywhere; line-height:1.55; padding-bottom:3rem; }
+.contacts :is(.contacts-head,.directory-head,.contact-actions,.contacts-toolbar,.contacts-filter) {
+ display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+}
+.contacts .contacts-head, .contacts .directory-head, .contacts nav.contact-actions { justify-content:space-between; }
+.contacts .contacts-head {align-items:end; padding-bottom:1.6rem; border-bottom:2px solid var(--bosc-forest);}
+.contacts .contacts-lead {margin:0;}
+.contacts .contacts-submit {text-decoration:none;}
+.contacts .directory-head {padding:1rem 0; border-bottom:1px solid var(--bosc-rule);}
+.contacts :is(.directory-head strong,.contact-kind,.contact-facts dt) {
+ font:600 .76rem/1.5 var(--bosc-mono); letter-spacing:.065em; text-transform:uppercase;
+}
+.contacts :is(.contact-kind,a:not(.contacts-submit,.seclock-btn)) {color:var(--bosc-forest);}
+.contacts .contacts-toolbar {margin:0;min-width:0;}
+.contacts-toolbar legend {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;}
+.contacts .contacts-filter {cursor:pointer; gap:.4rem;}
+.contacts-filter input {margin:0;accent-color:var(--bosc-forest);}
+.contacts-filter:has(:checked) {background:var(--bosc-forest);color:white;}
+.directory:has(input[value="petitioner"]:checked) .directory-entry:not([data-kind="petitioner"]),
+.directory:has(input[value="organizer"]:checked) .directory-entry:not([data-kind="organizer"]),
+.directory:has(input[value="official"]:checked) .directory-entry:not([data-kind="official"]),
+.directory:has(input[value="group"]:checked) .directory-entry:not([data-kind="group"]),
+.directory:has(input[value="outlet"]:checked) .directory-entry:not([data-kind="outlet"]) {display:none;}
+.contacts :is(.directory-entry,.profile-columns) {
+ display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem;
+ padding:1.6rem 0;border-bottom:1px solid var(--bosc-rule);
+}
+.contacts :is(.directory-entry,#bulletin) { scroll-margin-top:6rem; }
+.contacts .directory-entry:target {background:color-mix(in srgb,var(--bosc-forest) 6%,transparent);padding-inline:1rem;}
+.contacts .contact-name {margin:.4rem 0;}
+.contacts .contact-name a {text-decoration:none;}
+.contacts .contact-name a:hover {text-decoration:underline;text-underline-offset:.15em;}
+.contacts .contact-role,.contacts .contact-summary {margin:0;}
+.contacts :is(.contact-role,.contacts-foot,.contact-source){color:var(--bosc-muted);}
+.contacts :is(.contacts-foot,.contact-source) {font-size:.91rem;margin:.85rem 0 0;max-width:74ch;}
+.contacts .contact-actions {margin-top:1rem;font-size:.96rem;font-weight:600;}
+.contacts :is(.profile-columns h2,.contact-board h2,.contact-board h3,.seclock-h) {font:400 1.65rem/1.2 Georgia,serif;letter-spacing:-.025em;margin:0;}
+.contacts .profile-columns h2:not(:first-child){margin-top:1.75rem;}
+.contacts .profile-columns p {margin:.6rem 0;}
+.contact-facts {margin:0;padding:1.4rem;background:var(--bosc-forest);color:white;}
+.contact-facts div+div {margin-top:1rem;padding-top:1rem;border-top:1px solid #ffffff52;}
+.contact-facts dd {margin:.35rem 0 0;}
+.contacts--locked .seclock {border-radius:0;border:0;border-left:3px solid var(--bosc-forest);padding:1.25rem;margin-top:1.5rem;}
+.contact-board {margin-top:2.5rem;border-top:2px solid var(--bosc-forest);}
+.contact-connect,.contact-board article {margin-top:1rem;padding-top:1rem;border-top:1px solid var(--bosc-rule);}
+.contact-board article p {white-space:pre-wrap;}
+.contacts button {font:600 .95rem/1.4 var(--bosc-sans);cursor:pointer;padding:.7rem 1rem;background:var(--bosc-forest);color:white;border:1px solid var(--bosc-forest);border-radius:0;}
+.contacts button:hover {text-decoration:underline;}
+.contacts button:disabled {opacity:.7;cursor:wait;}
+.contacts form {max-width:38rem;margin:1rem 0;}
+.contacts form button[type=button]{color:var(--bosc-forest);background:transparent;}
+.contacts form label {display:block;margin-bottom:1rem;font-weight:600;}
+.contacts form :is(input,textarea) {display:block;margin-top:.35rem;width:100%;box-sizing:border-box;padding:.65rem;border:1px solid var(--bosc-muted);font:400 1rem/1.45 var(--bosc-sans);background:var(--bosc-surface);color:var(--bosc-ink);}
+.contacts :focus-visible {outline:2px solid var(--bosc-forest);outline-offset:3px;}
+@media(max-width:690px){
+ .contacts :is(.directory-entry,.profile-columns) {grid-template-columns:minmax(0,1fr);gap:1rem;padding-block:1.25rem;}
+ .contacts .contact-facts {padding:1rem;}
+}
