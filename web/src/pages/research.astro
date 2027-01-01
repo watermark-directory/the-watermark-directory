@@ -31,6 +31,7 @@ const ENDPOINT = "/api/mcp";
     <div class="mcp-page-header">
       {features.mcp && <div class="mcp-eyebrow">MCP PLAYGROUND · PUBLIC TIER</div>}
       <h1 class="mcp-h1">{features.mcp ? "Query the corpus" : "Research records"}</h1>
+      <p><a href={withBase("/research/investigations/")}>Browse all investigations</a></p>
       <p><a href={withBase("/research/adams-county")}>Browse Adams County records for Stuart and Killen</a></p>
       {filings.length > 0 && (
         <section>
