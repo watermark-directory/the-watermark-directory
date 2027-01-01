@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.34.3"
+_CV = "2.35.0"
 
 
 @pytest.fixture(scope="session")
@@ -733,10 +733,8 @@ def test_findlay_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -
     take-or-pay ``SiteFacility`` (#1459); ``places`` from the committed Megawatt Hub parcel
     assemblage (#1462); and now ``story`` (#1466).
 
-    Facility is graded ``live`` on DOCUMENTARY DEPTH (#1630): unlike the site-plan-grounded
-    Urbana/Sidney facilities, the MW here is a `[verified]` filed disclosure (One Power's SEC Form
-    S-1: 30 MW energized / 150 MW contracted — ``it_load_grounding`` is ``disclosure``), an
-    instrument-grounded load, not a screening bracket — so it lifts the domain, not merely seeds it.
+    One Power's SEC Form S-1 establishes the 150 MW gross capacity. The derived IT
+    range remains a screening scenario and grades independently of the facility.
 
     ``inquiry`` (``story`` until #1971) is live on the STUDY. The old domain read live here on a
     registered ``flagpole`` walk plus a leads board — while that walk was ``comingSoon`` and could

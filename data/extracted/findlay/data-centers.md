@@ -51,13 +51,17 @@ host's SEC filing and the customer's own release.
 - **Current energization status (as of 2026):** `[open — MARA 10-K / operations updates]` — the
   30→150 MW build-out timeline was "intended by end-2025"; whether the full 150 MW is energized
   today is not confirmed in the sources reviewed. This is the standing open check.
-- **`SiteFacility` populated (#1459):** `it_load_mw = 150` (contracted take-or-pay, `[verified]`),
-  `it_load_low_mw = 30` (currently energized, `[verified]`), `it_load_high_mw = 150`. The MW here
-  is a **disclosure**, not a screening bracket — contrast the site-plan-grounded Urbana (#1327) /
-  Sidney (#1378) / Van Wert (#1402) facilities whose loads are inferred. `cooling_model = UNKNOWN`
-  (MARA's Findlay cooling design is not on the record). `genset_count/genset_mw/air_permit` stay
-  `None` (no air permit found — see Regulatory record). See `_FINDLAY` in
-  `src/watermark/sites/_profiles.py`.
+- **Gross capacity and cooling, December 31, 2026.** [reference] The Findlay
+  card in [MARA's location directory](https://www.mara.com/locations) labels
+  150 MW as gross site capacity. [verified] One Power's S-1 describes the
+  30 MW transformer bay and the 150 MW site lease. [inference] At full
+  capacity, the unknown-cooling PUE band of 1.10–1.50 implies 100–136.4 MW
+  IT with 115.4 MW at PUE 1.30. Use the gross 150 MW once for grid comparisons.
+  The historical transformer rating supplies no floor on present server load.
+- [open] The [operator's water discussion](https://www.mara.com/posts/the-digital-gold-rush-how-much-water-does-bitcoin-mining-actually-use)
+  describes immersion technology and a different facility's water use. The
+  Findlay aerial identifies containers without specifying their heat rejection.
+  Neither source establishes cooling water consumption here.
 
 ### Corporate chain
 

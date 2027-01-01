@@ -172,6 +172,7 @@ _CAMPUS_ONLY: dict[str, object] = {
     "it_load_source": ItLoadGrounding.SCREENING,
     "load_scope": "phase 1",
     "air_permit_citation": "Air PTI [verified]",
+    "other_phase_tower_citation": "Permit, response 15",
     "air_permit_relpath": "permits/air.epa.yaml",
     "equipment": {"record": "permits/air.epa.yaml", "generators": 40, "scope": "hall units"},
     "genset_count": 40,

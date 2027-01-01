@@ -997,7 +997,8 @@ from watermark.sites._model import (
 # 2.34.1: optional cited project points and boundary selectors on each facility.
 # 2.34.2: optional facility.design_capacity for a filed whole-campus design.
 # 2.34.3: optional facility.infrastructure documents the scope of a permit or agreement.
-CONTRACT_VERSION = "2.34.3"
+# 2.35.0: dry_air separates water-free heat rejection from a disclosed sealed loop.
+CONTRACT_VERSION = "2.35.0"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

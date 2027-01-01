@@ -280,6 +280,7 @@ def test_pue_is_cooling_model_aware() -> None:
     s = Settings(site="lima")
     evap = _load_pue_band(s, CoolingModelType.EVAPORATIVE_TOWER)
     dry = _load_pue_band(s, CoolingModelType.CLOSED_LOOP_DRY)
+    assert _load_pue_band(s, CoolingModelType.DRY_AIR) == dry
     once = _load_pue_band(s, CoolingModelType.ONCE_THROUGH)
 
     # Dry/air cooling's fan penalty raises PUE above the evaporative band.

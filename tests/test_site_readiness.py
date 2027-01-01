@@ -57,7 +57,7 @@ def test_facility_states() -> None:
     # Filed-disclosure-grounded → live (Findlay's SEC S-1: 30 MW operating / 150 MW take-or-pay).
     findlay = SITES["findlay"]
     assert findlay.facility is not None
-    assert findlay.facility.it_load_grounding is ItLoadGrounding.DISCLOSURE
+    assert findlay.facility.it_load_grounding is ItLoadGrounding.SCREENING
     assert domain_states(findlay, _counts())["facility"] == "live"
     # The load grade remains independent of an issued infrastructure permit.
     for slug, grade in (

@@ -124,3 +124,14 @@ def test_fixed_design_screen_preserves_total_and_reverses_pue_bounds() -> None:
     assert basis.backup_power is None
     with pytest.raises(ValueError):
         design_screen(1300, 1.45, 1.13)
+
+
+def test_findlay_gross_capacity_does_not_get_a_second_overhead_allowance() -> None:
+    from watermark.config import Settings
+    from watermark.facility.power import derive_power_basis
+
+    basis = derive_power_basis(settings=Settings(site="findlay"))
+    assert basis is not None
+    draw = basis.facility_draw
+    assert draw.low == draw.value == draw.high == 150
+    assert (basis.it_load.low, basis.it_load.value, basis.it_load.high) == (100, 115.4, 136.4)

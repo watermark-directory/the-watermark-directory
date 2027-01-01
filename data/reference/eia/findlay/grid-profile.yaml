@@ -86,11 +86,13 @@ ba_profile:
     high: null
 load_share:
   campus_load_mw:
-    value: 195.0
+    value: 150.0
     unit: MW
     source: derived
-    citation: 'PowerBasis.facility_draw central (#87): 150 MW IT (central) x PUE 1.3
-      — total facility draw; band = 30-150 MW IT x PUE 1.1-1.5 (efficient .. cooling-dominated)'
+    citation: 'PowerBasis.facility_draw central (#87): Full design scenario at fixed
+      campus capacity including overhead. [verified] One Power Co Form S-1, SEC 0001628280-25-002278,
+      Findlay Megawatt Hub, 150 MW of available capacity under a 15-year lease. MARA''s
+      Findlay listing at mara.com/locations identifies 150 MW as gross site capacity.'
     confidence: medium
     asof: null
     low: null
@@ -106,10 +108,10 @@ load_share:
     low: null
     high: null
   annual_consumption_gwh:
-    value: 1537.4
+    value: 1182.6
     unit: GWh/yr
     source: derived
-    citation: 195 MW x 8760 h x 0.9 load factor
+    citation: 150 MW x 8760 h x 0.9 load factor
     confidence: medium
     asof: null
     low: null
@@ -143,29 +145,29 @@ load_share:
     low: null
     high: null
   share_of_utility_pct:
-    value: 3.16
+    value: 2.43
     unit: percent
     source: derived
-    citation: campus 1537 GWh / AEP Ohio (Ohio Power Company) 48,653 GWh (EIA-861
+    citation: campus 1183 GWh / AEP Ohio (Ohio Power Company) 48,653 GWh (EIA-861
       2024 per-utility)
     confidence: medium
     asof: null
     low: null
     high: null
   share_of_ba_pct:
-    value: 0.189
+    value: 0.145
     unit: percent
     source: derived
-    citation: campus 1537 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)
+    citation: campus 1183 GWh / PJM 815,056 GWh (EIA-930 2024 annual demand)
     confidence: medium
     asof: null
     low: null
     high: null
   share_of_state_pct:
-    value: 0.95
+    value: 0.73
     unit: percent
     source: derived
-    citation: campus 1537 GWh / Ohio 161934 GWh (EIA 2025 retail)
+    citation: campus 1183 GWh / Ohio 161934 GWh (EIA 2025 retail)
     confidence: medium
     asof: null
     low: null
@@ -177,4 +179,5 @@ note: 'Grid foundation layer (#94). The state, AEP Ohio (Ohio Power Company), an
   entire retail sales. Denominator vintages differ (utility EIA-861 2024 / BA EIA-930
   2024 / state EIA 2025 (1-year spread)): the EIA state seriesid route publishes ahead
   of the EIA-861 bulk file and the EIA-930 annual sum, so the three shares are not
-  struck against one common year.'
+  struck against one common year. What the campus load covers: Findlay hub at full
+  contracted capacity. Current utilization remains open..'

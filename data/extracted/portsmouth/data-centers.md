@@ -1,7 +1,7 @@
 # Portsmouth / Scioto Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Portsmouth watershed point (the Ohio River mainstem in Scioto
-County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-29** (#484, #2256, #2369). Tags
+County, above the Scioto confluence — HUC8 05090103). Status **as of 2026-12-31** (#484, #2256, #2369). Tags
 are BOSC evidentiary discipline: `[verified]` = cited primary/government source, `[reference]` = secondary source or a party's own
 self-report (leads only, never a finding), `[inference]` = arithmetic or pattern from cited inputs,
 `[open]` = not found in any public source yet. Unlike most tracking-site registers, **this one rests
@@ -18,7 +18,7 @@ address as 1600 Amphitheatre Parkway, Mountain View, and its December 2026 wetla
 tenant or party. See "Update 2026-12-28", which is current where it differs from the text below it.
 
 **Open questions live on the leads board** (`data/site/portsmouth/leads.yaml`, #2256): the end
-user, the permit addressee, the deeds' contents, cooling, water source, interconnection, the
+user, the permit addressee, the deeds' contents, expansion cooling, water commitments, interconnection, the
 wetland sediment and fence reports, the Corps permit, which parcels carry which halls, why the roll and the recorder disagree, and the
 abatement terms. Each is a question, not a finding.
 
@@ -249,18 +249,24 @@ They do not state the campus's load, and they do not mention the campus.
 ### Water / hydrology hook
 
 - **Max withdrawal / consumption:** `[open]`. No figure is disclosed in the filings held.
-- **Water source:** `[open]`. Commissioners say Google is considering full air-cooling, which
-  could drop the on-site water and wastewater plant it had considered; a county
-  sanitary-engineer capacity study tied to the Wheelersburg sewer system is under way, with
-  Google paying $255,814.53 of county costs to date `[reference]` (Scioto County Daily News,
-  undated, ~mid-October 2026). No supplier is named.
+- **Planned pair, December 31, 2026.** [reference] Two [Project Dazzler FAQ](https://www.projectdazzler.com/)
+  answers on water supply and Ginat Creek state that this phase uses no cooling water.
+  [verified] Ohio EPA's [P0140356 responses 15 and 18](../oepa/portsmouth/P0140356.pti.yaml)
+  describe DC1 and DC2 as the planned air-cooled halls. [inference] Model dry air
+  rejection for that pair, matching the IT estimate. The 32 authorized towers concern
+  possible DC3/DC4. Neither a sealed internal circuit nor installation is established.
+  Keep any expansion outside the current water and power estimates.
+- **Water supply.** [reference] The project names Portsmouth Water for staff and
+  offices and rules out direct withdrawals from the creek and Ohio River. [open]
+  Signed commitments, peak demand and actual use. The zero cooling allowance
+  excludes domestic and construction needs.
 - **Source-water proximity:** the Ohio EPA Isolated Wetland Permit is reported to note possible
   effects on Portsmouth drinking-water wells and to lie ~0.4 mi from the Scioto Water Inc. Sugar
   Camp source-protection area `[reference]` (Free Press, quoting the permit).
-- **Wastewater:** `[open]`. Whether the campus would discharge to Portsmouth's Lawson Run WWTP
-  (NPDES 0PD00013, 6.5 MGD average design flow, Ohio River —
-  `data/extracted/oepa/portsmouth/0PD00013.npdes.yaml`) is not stated anywhere; that plant is
-  context, not the campus's path.
+- **Wastewater.** [reference] The same FAQ names the Scioto County Sewer District's
+  Wheelersburg plant for this phase and rules out direct wastewater discharge to
+  Ginat Creek and the Ohio River. [open] Connection, treatment capacity and volumes.
+  Portsmouth's Lawson Run permit describes a different plant.
 - **Stormwater:** an NPDES construction general permit was "to be submitted 04/03/2026" per the
   401 form `[verified]` (`4081890.epa.yaml`). Ohio EPA's air permit states the Division of Surface
   Water issued "a construction stormwater general permit (0GC04936*AG, issued June 10, 2026)"

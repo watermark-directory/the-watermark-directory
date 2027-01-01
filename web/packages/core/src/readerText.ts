@@ -23,6 +23,7 @@
 /** A model field / enum name → the words it stands for. Longest keys first (see `FIELD_RE`). */
 const FIELD_WORDS: Record<string, string> = {
   "cooling_model=UNKNOWN": "the cooling method as undisclosed",
+  dry_air: "dry air cooling",
   closed_loop_dry: "closed-loop dry",
   hybrid_adiabatic: "hybrid adiabatic",
   evaporative_tower: "evaporative-tower",

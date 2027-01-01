@@ -459,13 +459,14 @@ _LIMA = SiteProfile(
 # The first cohort watershed point (#237): Findlay, OH on the Blanchard River (a Maumee
 # tributary via the Auglaize). The data-center dimension is now DISCLOSED (#1459): the One Power
 # Co "Findlay Megawatt Hub" and its 150 MW MARA Holdings take-or-pay customer populate the
-# `facility` power basis below — SEC-instrument-grounded, not a screening inference (see
+# gross power basis below. Its IT share is a screening inference (see
 # data/extracted/findlay/data-centers.md). The remaining facility-specific hydrology inputs (the
 # development land-cover scenario, the toxics corridor, per-WWTP receiving waters, the refill
 # supply gages + passby minimums) stay `TODO` pending their own epic #1265 sub-issues — the
 # dimension onboard does not capture, and `watermark onboard findlay --check` tracks the gaps.
 # Provenance tags inline: [verified] cited primary source; [inference] grounded reasoning;
 # [reference] authoritative dataset; [open] genuinely unsourced (a known lift / pending a site).
+_FINDLAY_LOAD = design_screen(150, 1.10, 1.50)
 _FINDLAY = SiteProfile(
     slug="findlay",
     basin="maumee",  # [verified] Blanchard R. → Auglaize → Maumee → Lake Erie; HUC-8 04100008
@@ -627,17 +628,9 @@ _FINDLAY = SiteProfile(
     # grid / facility
     # facility CONFIRMED (#1459) — the One Power Co "Findlay Megawatt Hub" (MWHub 01), the ~170-ac
     # campus in Allen Township (I-75 at TR 215 / CR 99), and its anchor take-or-pay customer MARA
-    # Holdings, Inc. (NASDAQ: MARA, ex-Marathon Digital — bitcoin mining). Unlike the network's
-    # site-plan-grounded facilities (Urbana #1327 / Sidney #1378 / Van Wert #1402), where NO MW is
-    # disclosed and the IT load is a floor-area / investment SCREENING bracket, here the load IS
-    # DISCLOSED from both sides via SEC instruments: One Power Co's Form S-1 (EDGAR CIK 2039139)
-    # states the hub is "Operating" with "Current Capacity 30 MW, Planned Maximum 150 MW" and names
-    # MARA as the 150 MW / 15-yr take-or-pay customer, and MARA's own 2024-11-11 release confirms
-    # "a 150-megawatt operation in Findlay, Ohio, which already has 30 megawatts of capacity." So
-    # the IT load is grounded on it_load_citation as a [verified] DISCLOSURE (central = the 150 MW
-    # contracted take-or-pay; low = the 30 MW currently energized), NOT a screening inference. No
-    # air permit / genset bank was findable at web level (an [open] check), so genset_count/
-    # genset_mw/air_permit_citation stay None and the air-dispatch fleet model refuses cleanly.
+    # Holdings, Inc. (NASDAQ: MARA, ex-Marathon Digital — bitcoin mining).
+    # The host reports transformer capacity and the customer's commitment. MARA labels
+    # 150 MW gross site capacity. Only the full-capacity scenario is modeled here.
     # cooling_model stays UNKNOWN — MARA's Findlay cooling design is not on the public record (a
     # bracketed range, never the evaporative default). ⚠️ EntityGraph guard: MARA Holdings, Inc.
     # (NASDAQ: MARA) != Marathon Petroleum Corp (the Findlay-HQ refiner + a Hancock-County NPDES
@@ -674,23 +667,26 @@ _FINDLAY = SiteProfile(
                 "select-committee-2026/hearings-audio/bosc-committee-hearing-2026-06-04-pm2."
                 "transcript.md [11:55])."
             ),
-            it_load_mw=150.0,  # [verified] contracted take-or-pay / planned maximum; see it_load_citation
-            it_load_low_mw=30.0,  # [verified] currently energized ("Current Capacity 30 MW, Status: Operating")
-            it_load_high_mw=150.0,  # [verified] contracted / planned maximum (150 MW take-or-pay)
-            it_load_source=ItLoadGrounding.DISCLOSURE,
+            design_capacity=FiledCampusCapacity(
+                mw=150,
+                applicant="One Power Co",
+                record_relpath="findlay/data-centers.md",
+                citation=(
+                    "[verified] One Power Co Form S-1, SEC 0001628280-25-002278, Findlay Megawatt "
+                    "Hub, 150 MW of available capacity under a 15-year lease. MARA's Findlay "
+                    "listing at mara.com/locations identifies 150 MW as gross site capacity."
+                ),
+            ),
+            load_scope="Findlay hub at full contracted capacity. Current utilization remains open.",
+            it_load_mw=_FINDLAY_LOAD.central,
+            it_load_low_mw=_FINDLAY_LOAD.low,
+            it_load_high_mw=_FINDLAY_LOAD.high,
+            it_load_source=ItLoadGrounding.SCREENING,
             it_load_citation=(
-                "[verified] DISCLOSED load (NOT a screening inference): One Power Co Form S-1 (EDGAR "
-                "CIK 2039139) describes MWHub 01 / Findlay Megawatt Hub — 'Current Capacity 30 MW, "
-                "Planned Maximum 150 MW, Status: Operating' — and names MARA Holdings, Inc. as the 150 "
-                "MW, 15-year take-or-pay customer ('due regardless of whether or not the customer elects "
-                "to purchase power'); corroborated by MARA's 2024-11-11 release ('a 150-megawatt "
-                "operation in Findlay, Ohio, which already has 30 megawatts of capacity', part of ~372 "
-                "MW across three Ohio sites, full energization intended by end-2025). Central = the 150 "
-                "MW contracted take-or-pay; low = the 30 MW currently energized; high = the 150 MW "
-                "contracted maximum. MARA's energization status as of 2026 is [open — MARA 10-K/ops "
-                "updates]. A separate +300 MW 'standalone interconnection site' expansion (S-1, 2024) "
-                "has NO named customer and is NOT in this basis (it stays [open], the epic #1265 grid "
-                "sub-issue's PUCO/PJM/AEP target). See data/extracted/findlay/data-centers.md."
+                "[inference] MARA Findlay, 150 MW gross (One Power S-1 and MARA locations). "
+                "The earlier 30 MW transformer bay describes a different stage. Excludes the "
+                "separate 300 MW interconnection. Cooling is unknown. "
+                f"{_FINDLAY_LOAD.citation}"
             ),
             # No disclosed gensets / air permit found at web level (an [open] check — OEPA eSuite, One
             # Power / MARA generator banks) → genset/backup basis + air-dispatch fleet model absent;
@@ -718,10 +714,9 @@ _FINDLAY = SiteProfile(
             cooling_model=CoolingModelType.UNKNOWN,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] cooling method not disclosed in the record — kept UNKNOWN (bracketed "
-                "range). MARA has not stated the Findlay cooling design; the One Power hub is a "
-                "behind-the-meter natural-gas-generation compute campus. Refine to a selected model on "
-                "a disclosed mechanical/plumbing permit or an ingested cooling spec."
+                "[reference] MARA's Findlay listing identifies a grid-connected site. Its "
+                "aerial shows container rows. MARA describes multiple cooling technologies "
+                "across its fleet without naming the Findlay equipment. Water use remains open."
             ),
         ),
     ),
@@ -5850,6 +5845,19 @@ _PORTSMOUTH = SiteProfile(
                 "planned DC1/DC2 only (P001-P094); not current demand and not the four-building "
                 'permitted build-out (DC3/DC4 "entirely speculative", Response 15)'
             ),  # [verified] P0140356 authorization list + Response 15
+            cooling_model=CoolingModelType.DRY_AIR,
+            cooling_model_source="reference",
+            cooling_model_citation=(
+                "[reference] Project Dazzler FAQ (projectdazzler.com, water supply and Ginat Creek "
+                "answers, 2026-12-31) says this phase uses no water for cooling. Ohio EPA P0140356 "
+                "Responses 15 and 18 expect air cooling for DC1/DC2. [inference] Apply only to "
+                "the planned pair used for the IT estimate. Employee water is separate. "
+                "Equipment, operating use and future phases remain open."
+            ),
+            other_phase_tower_citation=(
+                "P0140356 Response 15, p. 8 assigns potential tower cooling to DC3/DC4. "
+                "The modeled load covers only DC1/DC2."
+            ),
             air_permit_relpath="oepa/portsmouth/P0140356.pti.yaml",
             air_permit_citation=(
                 "Ohio EPA Air PTI P0140356 (Facility 0773000253), FINAL, issued 2026-11-17 by the "
@@ -5875,7 +5883,7 @@ _PORTSMOUTH = SiteProfile(
                 "Cooling: Ohio EPA says DC1/DC2 'are expected to be air-cooled' and DC3/DC4 'may be "
                 "water-cooled if constructed', each of 32 towers at a 5,160 gpm maximum "
                 "recirculation rate [verified as the regulator's account; not a withdrawal]; the "
-                "cooling-water source is [open]. The CRA abatement terms and investment "
+                "possible expansion water source is [open]. The CRA abatement terms and investment "
                 "are [open] (press figures [reference] only). PJM's 1,000 MW and 20 MW requests are "
                 "for grid service, not IT load, and do not size this facility "
                 "(grid/portsmouth/razzler-customer-delivery.interconnection.yaml). See "

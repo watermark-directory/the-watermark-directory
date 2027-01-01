@@ -77,6 +77,7 @@ describe(`home findings — every open site (${open.length})`, () => {
     // Slots match on labels. Every label these chapters ship is either led with or listed.
     const notLed = [
       // Project records stay in the study. None fills an IT or cooling slot.
+      "Campus design capacity",
       "Planned land disturbance",
       "Authorized wetland fill",
       "Reserved water capacity",

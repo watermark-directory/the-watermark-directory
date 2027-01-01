@@ -100,6 +100,7 @@ class CoolingModelType(StrEnum):
     OFF = "off"  # no cooling-water load
     EVAPORATIVE_TOWER = "evaporative_tower"  # recirculating wet tower (alias: "open loop")
     ONCE_THROUGH = "once_through"  # surface-water pass-through (alias: "open once-through")
+    DRY_AIR = "dry_air"  # air rejection without cooling water, internal circuit unspecified
     CLOSED_LOOP_DRY = "closed_loop_dry"  # sealed fluid + dry/air rejection (alias: "closed loop")
     HYBRID_ADIABATIC = "hybrid_adiabatic"  # dry with seasonal evaporative assist
     UNKNOWN = "unknown"  # disclosed facility, undisclosed method -> bracketed range
@@ -234,8 +235,7 @@ class ItLoadGrounding(StrEnum):
     produce distinguishable readiness instead of collapsing to one ``live`` label.
 
     ``permit``/``disclosure`` are **instrument-grounded** ([verified]): an air permit disclosing the
-    backup (Lima/Fort Wayne → N+1 IT) or a filed primary-instrument load disclosure (Findlay's SEC
-    Form S-1: "30 MW operating / 150 MW take-or-pay"). ``screening`` is an [inference] bracket
+    backup (Lima/Fort Wayne → N+1 IT) or a filed primary-instrument IT load disclosure. ``screening`` is an [inference] bracket
     (floor-area / investment; Urbana, Sidney, Troy-Piqua, Wilmington); ``reference`` is a
     [reference] announced "up to" ceiling / press peak (Van Wert, Bowling Green, Springfield). The
     last two are on the record but **not instrument-documented** — they SEED the facility domain
@@ -244,7 +244,7 @@ class ItLoadGrounding(StrEnum):
     """
 
     PERMIT = "permit"  # air-permit-grounded backup → derived IT (Lima, Fort Wayne)
-    DISCLOSURE = "disclosure"  # a filed primary-instrument load disclosure (Findlay's SEC S-1)
+    DISCLOSURE = "disclosure"  # a filed primary-instrument IT load disclosure
     SCREENING = "screening"  # an [inference] floor-area / investment bracket
     REFERENCE = "reference"  # a [reference] announced "up to" ceiling / press peak
 
@@ -637,13 +637,15 @@ class CampusInfrastructure(BaseModel):
 
 
 class FiledCampusCapacity(BaseModel):
-    """Whole-campus electrical design in an operator's filing. Never an IT input."""
+    """Whole-campus power in a filing. Any IT share requires a separate screening calculation."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     mw: float = Field(gt=0, allow_inf_nan=False)
     applicant: str = Field(pattern=r"\S")
-    record_relpath: str = Field(pattern=r"^(?:[a-zA-Z0-9_-]+/)+[a-zA-Z0-9_.-]+\.yaml$")
+    record_relpath: str = Field(
+        pattern=r"^(?:[a-zA-Z0-9_-]+/)+(?:[a-zA-Z0-9_.-]+\.yaml|data-centers\.md)$"
+    )
     citation: str = Field(min_length=1, pattern=r"\S")
 
 
@@ -788,7 +790,7 @@ class SiteFacility(BaseModel):
     # IT load (enforced below).
     it_load_citation: str | None = None
     # The evidentiary GRADE of a non-permit disclosed load (#1630): a ``disclosure`` (a filed
-    # primary instrument — Findlay's SEC S-1), a ``screening`` [inference] bracket (Urbana/Sidney/
+    # primary instrument), a ``screening`` [inference] bracket (Urbana/Sidney/
     # …), or a ``reference`` announced ceiling (Van Wert/Bowling Green/Springfield). Paired with
     # ``it_load_citation`` (enforced below): a **permit**-grounded load derives ``permit`` grounding
     # from the air permit (leave this None), and an [open] load has no grade. Read via the
@@ -892,6 +894,8 @@ class SiteFacility(BaseModel):
     # retires the Lima-default in ``air.emissions``). ``None`` = no wired air permit for this
     # facility yet: permit-basis factors refuse cleanly and the NSR caps come back empty
     # (``air.emissions.load_nsr_caps``) rather than silently inheriting another site's permit.
+    # When a permit covers additional phases, cite why its towers do not serve the modeled load.
+    other_phase_tower_citation: str | None = Field(default=None, min_length=1)
     air_permit_relpath: str | None = None
     # Per-unit genset exhaust-stack geometry for the AERMOD dispersion deck (Tier-1, #1178).
     # Present ONLY for a site whose permit / manufacturer data discloses the engine specs —
@@ -945,6 +949,15 @@ class SiteFacility(BaseModel):
                     f"carries its `{field_name}` block and no other kind carries one"
                 )
         if self.kind is FacilityKind.DATA_CENTER:
+            if self.other_phase_tower_citation and not (
+                self.equipment
+                and self.equipment.towers
+                and self.load_scope
+                and self.equipment.record == self.air_permit_relpath
+            ):
+                raise ValueError(
+                    "other_phase_tower_citation requires a scoped load and matching tower record"
+                )
             if self.infrastructure and not self.operator:
                 raise ValueError("campus infrastructure requires a named operator or developer")
             if self.design_capacity and not self.operator:
@@ -962,6 +975,7 @@ class SiteFacility(BaseModel):
             ("load_scope", self.load_scope),
             ("equipment", self.equipment),
             ("air_permit_citation", self.air_permit_citation),
+            ("other_phase_tower_citation", self.other_phase_tower_citation),
             ("air_permit_relpath", self.air_permit_relpath),
             ("genset_count", self.genset_count),
             ("genset_mw", self.genset_mw),

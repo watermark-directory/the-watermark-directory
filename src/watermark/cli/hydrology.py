@@ -978,7 +978,7 @@ def scenario(
         "--cooling-model",
         help=(
             "Override the cooling archetype (off | evaporative_tower | once_through | "
-            "closed_loop_dry | hybrid_adiabatic | unknown). Default: the site facility's model."
+            "dry_air | closed_loop_dry | hybrid_adiabatic | unknown). Default: the site facility's model."
         ),
     ),
     baseline_only: bool = typer.Option(
