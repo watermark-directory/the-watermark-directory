@@ -1,5 +1,6 @@
 ---
-import Base from "~/layouts/Base.astro";
+import WikiDirectory from "~/components/WikiDirectory.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import { slugify } from "@watermark/core/feeds";
 import { topEntities } from "@watermark/core/hubLede";
 import { networkEntities } from "@watermark/core/networkEntities";
@@ -22,29 +23,26 @@ const placeOf = (slug: string): string => siteForSlug(slug)?.place ?? slug;
 const crossSite = merged.filter((e) => e.sites.length > 1).length;
 ---
 
-<Base title="Entities" section="wiki">
+<Wiki title="Entities">
   <article class="prose">
-    <p><a href={withBase("/wiki/")}>← Wiki</a></p>
     <h1>Entities</h1>
     <p class="section-lead">
-      {merged.length} resolved parties in the entity graph, keyed by canonical
-      name — every watershed point's, in one graph. Each page carries its graph
-      neighborhood, sources, and backlinks.{" "}
-      {crossSite > 0 && `${crossSite} of them are on the record at more than one site.`}
+      {merged.length} parties across the network, ordered by number of recorded roles.
+      {crossSite > 0 && `${crossSite} appear at more than one site.`}
     </p>
-    <div class="cards">
+    <WikiDirectory label="Filter by name, type or place">
       {
         sorted.map((e) => {
           const sites = bySite.get(e.key) ?? [];
           return (
-            <a class="card" href={`${withBase("/wiki/entities/")}${slugify(e.key)}/`}>
-              <span class="card-title">{e.display}</span>
-              <span class="card-meta">{e.kind}{e.classification ? ` · ${e.classification}` : ""}</span>
-              <span class="card-meta">{sites.map(placeOf).join(", ")}</span>
+            <a href={`${withBase("/wiki/entities/")}${slugify(e.key)}/`}>
+              <strong>{e.display}</strong>
+              <span>{e.kind.replaceAll("_", " ")}{e.classification && e.classification !== e.kind ? ` · ${e.classification.replaceAll("_", " ")}` : ""}</span>
+              <span>{sites.map(placeOf).join(", ")}</span>
             </a>
           );
         })
       }
-    </div>
+    </WikiDirectory>
   </article>
-</Base>
+</Wiki>

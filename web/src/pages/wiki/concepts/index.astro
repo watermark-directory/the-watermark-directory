@@ -1,5 +1,6 @@
 ---
-import Base from "~/layouts/Base.astro";
+import WikiDirectory from "~/components/WikiDirectory.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { ConceptItem } from "@watermark/core/feeds";
 import { withBase } from "@watermark/core/site";
@@ -7,24 +8,22 @@ import { withBase } from "@watermark/core/site";
 const concepts = hasFeed("concepts") ? loadFeed<ConceptItem[]>("concepts") : [];
 ---
 
-<Base title="Concepts" section="wiki">
+<Wiki title="Concepts">
   <article class="prose">
-    <p><a href={withBase("/wiki/")}>← Wiki</a></p>
     <h1>Concepts</h1>
     <p class="section-lead">
-      The concept glossary — term and method definitions cross-linked through the
-      record. {concepts.length} concept(s).
+      Explore {concepts.length} terms and methods used in the record. Follow a definition to the sources and questions that use it.
     </p>
     {concepts.length === 0 && <p class="stub-note">No concepts have been published yet.</p>}
-    <div class="cards">
+    <WikiDirectory label="Filter by term or definition">
       {
         concepts.map((c) => (
-          <a class="card" href={`${withBase("/wiki/concepts/")}${c.slug}/`}>
-            <span class="card-title">{c.title}</span>
-            <span class="card-meta">{c.summary}</span>
+          <a href={`${withBase("/wiki/concepts/")}${c.slug}/`}>
+            <strong>{c.title}</strong>
+            <span>{c.summary}</span>
           </a>
         ))
       }
-    </div>
+    </WikiDirectory>
   </article>
-</Base>
+</Wiki>

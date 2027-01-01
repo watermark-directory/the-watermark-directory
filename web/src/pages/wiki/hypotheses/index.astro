@@ -7,7 +7,7 @@
  * scored across every site. Network-global (`is_reference_site` host role): the reference build
  * ships the `hypotheses` feed, so a build without it renders the honest empty state.
  */
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import { getHypotheses, hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { HypothesisAssessmentItem } from "@watermark/core/feeds";
 import { withBase } from "@watermark/core/site";
@@ -20,21 +20,16 @@ const cells = hasFeed("hypothesis-assessments")
 const cellCount = (id: string): number => cells.filter((c) => c.hypothesis === id).length;
 ---
 
-<Base
+<Wiki
   title="Hypotheses"
-  section="wiki"
   description="The three boom-origin readings of the data-center build-out — water & coercion, defense & federal enclave, consumer surveillance — as cross-linked wiki nodes."
 >
   <div class="hyx">
-    <p class="prose"><a href={withBase("/wiki/")}>← Wiki</a></p>
     <div class="hyx-head">
       <div class="hyx-kicker">Wiki · hypotheses</div>
-      <h1>The three hypotheses</h1>
+      <h1>Hypotheses</h1>
       <p class="section-lead">
-        One network, read three ways. Each is a competing reading of what explains the data-center
-        boom — surfaced here as a node cross-linked to the <a href={withBase("/wiki/concepts/")}>concepts</a>,
-        <a href={withBase("/wiki/entities/")}>entities</a>, and <a href={withBase("/wiki/open-questions/")}>open
-        questions</a> it bears on. Each is <strong>a reading under test, not a verdict</strong>. See the same
+        Compare competing explanations for the data center boom. Each links to the <a href={withBase("/wiki/concepts/")}>concepts</a>, <a href={withBase("/wiki/entities/")}>entities</a> and <a href={withBase("/wiki/open-questions/")}>open questions</a> that help test it. See the same
         lenses scored across every site on the <a href={withBase("/research/hypotheses")}>network directory</a>.
       </p>
     </div>
@@ -64,7 +59,7 @@ const cellCount = (id: string): number => cells.filter((c) => c.hypothesis === i
                   {h.question && <div class="hyx-question">{h.question}</div>}
                   <div class="hyx-claim">{h.claim}</div>
                   <div class="hyx-thesis">{h.thesis}</div>
-                  <span class="hyx-more">Open the node ›</span>
+                  <span class="hyx-more">Review the evidence →</span>
                 </a>
               </li>
             );
@@ -73,7 +68,7 @@ const cellCount = (id: string): number => cells.filter((c) => c.hypothesis === i
       )
     }
   </div>
-</Base>
+</Wiki>
 
 <style>
   .hyx {
@@ -103,12 +98,11 @@ const cellCount = (id: string): number => cells.filter((c) => c.hypothesis === i
     gap: var(--sp-3);
   }
   .hyx-card {
-    border: 1px solid var(--bosc-rule);
-    background: var(--bosc-surface);
+    border-top: 2px solid var(--bosc-forest);
   }
   .hyx-card-link {
     display: block;
-    padding: var(--sp-4);
+    padding: var(--sp-4) 0;
     text-decoration: none;
     color: inherit;
   }

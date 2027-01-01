@@ -1,5 +1,5 @@
 ---
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { slugify, type CandidateItem } from "@watermark/core/feeds";
 import { withBase } from "@watermark/core/site";
@@ -14,9 +14,8 @@ const TIER_NAMES: Record<number, string> = {
 };
 ---
 
-<Base title="Cloud-consumer candidates" section="wiki">
+<Wiki title="Cloud-consumer candidates">
   <article class="prose">
-    <p><a href={withBase("/wiki/")}>← Wiki</a></p>
     <h1>Cloud-consumer candidates</h1>
     {
       candidates.length === 0 ? (
@@ -79,4 +78,4 @@ const TIER_NAMES: Record<number, string> = {
       )
     }
   </article>
-</Base>
+</Wiki>

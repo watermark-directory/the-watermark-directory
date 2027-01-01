@@ -1,0 +1,45 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<div class="wiki-directory">
+  <div class="filter" hidden>
+    <label>{label}<input type="search" aria-controls="directory-results" /></label>
+    <span role="status"></span>
+  </div>
+  <div id="directory-results"><slot /></div>
+</div>
+<script>
+  for (const directory of document.querySelectorAll(".wiki-directory")) {
+    const input = directory.querySelector("input")!;
+    const status = directory.querySelector('[role="status"]')!;
+    const rows = Array.from(directory.querySelectorAll<HTMLElement>("#directory-results > a"));
+    if (!rows.length) continue;
+    const terms = rows.map(row => row.innerText.toLowerCase());
+    const update = () => {
+      const query = input.value.trim().toLowerCase();
+      let shown = 0;
+      rows.forEach((row, i) => {
+        row.hidden = !terms[i].includes(query);
+        if (!row.hidden) shown++;
+      });
+      status.textContent = shown ? `${shown} of ${rows.length}` : "No matches. Try another term.";
+    };
+    input.addEventListener("input", update);
+    directory.querySelector(".filter")!.removeAttribute("hidden");
+    update();
+  }
+</script>
+<style>
+  .filter:not([hidden]) { display:flex; align-items:end; flex-wrap:wrap; gap:.7rem 1.2rem; padding:1rem; background:var(--bosc-surface); border-top:2px solid var(--bosc-forest); }
+  label { flex:1 1 18rem; font-weight:650; color:var(--bosc-forest); }
+  input { display:block; width:100%; font:inherit; font-weight:400; padding:.55rem; margin-top:.4rem; border:1px solid var(--bosc-muted); }
+  [role=status] { font:.9rem/1.45 var(--bosc-mono); padding-bottom:.6rem; }
+  #directory-results { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); column-gap:2rem; }
+  #directory-results :global(a:not([hidden])) { display:grid; align-content:start; gap:.35rem; border-top:1px solid var(--bosc-rule); padding:1rem 0; text-decoration:none; }
+  #directory-results :global(a:hover strong) { text-decoration:underline; text-underline-offset:.2em; }
+  #directory-results :global(strong) { font-size:1.12rem; color:var(--bosc-forest); line-height:1.35; }
+  #directory-results :global(span) { font-size:.95rem; line-height:1.48; color:var(--bosc-muted); }
+</style>

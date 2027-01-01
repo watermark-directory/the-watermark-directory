@@ -12,7 +12,7 @@
  * parent `story` readiness domain: the projector ships no feed for a site with no open threads, so
  * a build without one shows the honest empty state instead of a barren board (#1569).
  */
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import Icon from "~/components/Icon.astro";
 import ReaderText from "~/components/ReaderText.astro";
@@ -49,22 +49,19 @@ if (hypQs.length)
 const toc = groups.map((g) => ({ anchor: g.id, label: g.label }));
 ---
 
-<Base
+<Wiki
   title="Open questions"
-  section="wiki"
   description="Every still-open thread in the record — the open leads and the unanswered hypothesis cells, cross-linked from the concepts and entities that raise them."
   toc={toc}
 >
   <div class="oq">
-    <p class="prose"><a href={withBase("/wiki/")}>← Wiki</a></p>
     <div class="oq-head">
       <div class="oq-kicker">Wiki · open threads</div>
       <h1>Open questions</h1>
       <p class="section-lead">
-        Every unanswered thread in the record, in the open — the <a href={withBase("/wiki/concepts/")}>concepts</a>
-        and <a href={withBase("/wiki/entities/")}>entities</a> that raise a question link straight down to it.
-        Each is <strong>a question, not a verdict</strong>: marked <EvidenceTag kind="open" /> and tracing to
-        the record where the gap is recorded. {questions.length} open.
+        {questions.length} unresolved questions from the record. Follow links from
+        <a href={withBase("/wiki/concepts/")}>concepts</a> and <a href={withBase("/wiki/entities/")}>entities</a>
+        to see what remains <EvidenceTag kind="open" /> and where the question came from.
       </p>
     </div>
 
@@ -125,7 +122,7 @@ const toc = groups.map((g) => ({ anchor: g.id, label: g.label }));
       )
     }
   </div>
-</Base>
+</Wiki>
 
 <style>
   .oq-head { margin-bottom: var(--sp-5); }

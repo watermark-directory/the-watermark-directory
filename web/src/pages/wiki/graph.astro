@@ -1,6 +1,6 @@
 ---
 import EntityGraph from "@watermark/viz/islands/EntityGraph.tsx";
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import { slugify, type EntityNode } from "@watermark/core/feeds";
 import { networkEntities } from "@watermark/core/networkEntities";
 import { RELATION_CLASSES } from "@watermark/viz/relationClasses";
@@ -22,9 +22,8 @@ const classified = RELATION_CLASSES.map((c) => ({
 })).filter((g) => g.entities.length > 0);
 ---
 
-<Base title="Entity graph" section="wiki">
+<Wiki title="Entity graph">
   <article class="prose">
-    <p><a href={withBase("/wiki/")}>← Wiki</a></p>
     <h1>Entity graph</h1>
     <p class="section-lead">
       The {entities.length}-node relationship graph of the resolved entities.
@@ -91,4 +90,4 @@ const classified = RELATION_CLASSES.map((c) => ({
       }
     </ul>
   </article>
-</Base>
+</Wiki>

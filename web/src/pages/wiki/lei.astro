@@ -1,8 +1,7 @@
 ---
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import type { LeiInventory } from "@watermark/core/feeds";
-import { withBase } from "@watermark/core/site";
 
 const lei = hasFeed("lei") ? loadFeed<LeiInventory>("lei") : null;
 const records = [...(lei?.records ?? [])].sort((a, b) => a.legal_name.localeCompare(b.legal_name));
@@ -10,9 +9,8 @@ const addr = (a: { city?: string; region?: string; country?: string } | null | u
   a ? [a.city, a.region, a.country].filter(Boolean).join(", ") : "—";
 ---
 
-<Base title="Entity LEIs (GLEIF)" section="wiki">
+<Wiki title="Entity LEIs (GLEIF)">
   <article class="prose">
-    <p><a href={withBase("/wiki/")}>← Wiki</a></p>
     <h1>Entity LEIs (GLEIF)</h1>
     {
       lei === null ? (
@@ -58,4 +56,4 @@ const addr = (a: { city?: string; region?: string; country?: string } | null | u
       )
     }
   </article>
-</Base>
+</Wiki>

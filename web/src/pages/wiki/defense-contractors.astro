@@ -1,5 +1,5 @@
 ---
-import Base from "~/layouts/Base.astro";
+import Wiki from "~/layouts/Wiki.astro";
 import EvidenceTag from "~/components/EvidenceTag.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { slugify, type DefenseContractors, type FactStatus, type ScanParcel } from "@watermark/core/feeds";
@@ -26,9 +26,8 @@ const usd = (n: number): string =>
 const hasAwards = contractors.some((c) => (c.awards?.length ?? 0) > 0);
 ---
 
-<Base title="Defense contractors" section="wiki">
+<Wiki title="Defense contractors">
   <article class="prose">
-    <p><a href={withBase("/wiki/")}>← Wiki</a></p>
     <h1>Defense contractors</h1>
     {
       dc === null ? (
@@ -207,4 +206,4 @@ const hasAwards = contractors.some((c) => (c.awards?.length ?? 0) > 0);
       )
     }
   </article>
-</Base>
+</Wiki>
