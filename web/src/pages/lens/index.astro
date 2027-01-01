@@ -11,6 +11,7 @@
  * Reader copy here says **topic**, not *lens*: this is where the homepage's "Explore by topic"
  * lands, so it takes the front-door register (`docs/investigative-method/STYLE-FRONT-DOOR.md`).
  */
+import PlaceComparison from "~/components/lens/PlaceComparison.astro";
 import Base from "~/layouts/Base.astro";
 import { LENS_ORDER, LENSES } from "@watermark/core/lenses";
 import { lensNetworkCounts, type LensResolvers } from "@watermark/core/lensView";
@@ -32,32 +33,26 @@ const lenses = LENS_ORDER.map((id) => {
 ---
 
 <Base
-  title="Five ways to look at a place"
+  title="Compare communities"
   section="lens"
   rail={false}
   description="Pick a topic and compare every place Watermark follows: the land a project takes, the power it uses, what it does to water and air, what it costs the public, and how the decision was made."
 >
   <div class="lx">
     <div class="lx-head">
-      <div class="lx-eyebrow">Explore by topic</div>
-      <h1>Five ways to look at a place</h1>
-      <p class="lx-lead">
-        When a big project comes to your county, you want to know what it takes, what it costs, and who
-        decided. These five topics follow that order: <b>land</b>, <b>power</b>, <b>environment</b>,
-        <b>economy</b>, and <b>disclosure</b>, which is how the decision was made and what was shared.
-      </p>
-      <p class="lx-lead">
-        Pick one to compare every place we follow. A topic shows what the records say. It doesn't score a
-        place or decide who's right, and where records are missing, it says so. We're also testing a
-        bigger question, <a href={withBase("/research/hypotheses")}>why data centers come to places like these</a>.
-      </p>
+      <div class="lx-eyebrow">Watershed Atlas · Compare</div>
+      <h1>Compare communities</h1>
+      <p class="lx-lead">Choose two places or browse a topic across the network. These figures measure how much of the public record we’ve gathered. They don’t measure a project’s impact.</p>
+      <a href={withBase("/network/")}>Find a place in the explorer →</a>
     </div>
+    <PlaceComparison />
+    <h2>Across the network</h2>
 
     <ol class="lx-cards">
       {
         lenses.map(({ lens, n }) => (
           <li class="lx-card" style={`--mark:${lens.accent.mark}`}>
-            <a class="lx-card-a" href={withBase(`/lens/${lens.id}`)}>
+            <a class="lx-card-a" data-compare-link href={withBase(`/lens/${lens.id}`)}>
               <span class="lx-card-top">
                 <span class="lx-n">{lens.number}</span>
                 <span class="lx-name">{lens.name}</span>
@@ -68,7 +63,7 @@ const lenses = LENS_ORDER.map((id) => {
                   Records on file for {n["on-record"]} of {SITES.length} places
                 </span>
                 <span class="lx-facets">
-                  {lens.facets.length} {lens.facets.length === 1 ? "page" : "pages"} per place
+                  View topic →
                 </span>
               </span>
               {/* Two different claims, never collapsed: an exported site whose record can't open this topic,
@@ -105,9 +100,9 @@ const lenses = LENS_ORDER.map((id) => {
     font-weight: 700;
   }
   .lx-head h1 {
-    font-size: 2rem;
+    font-size: clamp(2rem, 5vw, 3.8rem);
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.045em;
     margin: 0.3rem 0 0.6rem;
   }
   .lx-lead {
@@ -123,7 +118,7 @@ const lenses = LENS_ORDER.map((id) => {
     padding: 0;
     display: grid;
     gap: 0.9rem;
-    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,19rem), 1fr));
   }
   .lx-card {
     display: flex;
@@ -175,6 +170,7 @@ const lenses = LENS_ORDER.map((id) => {
     color: var(--bosc-ink);
   }
   .lx-meta {
+    flex-wrap: wrap;
     display: flex;
     justify-content: space-between;
     gap: 0.8rem;

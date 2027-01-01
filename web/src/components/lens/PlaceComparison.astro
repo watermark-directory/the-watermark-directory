@@ -1,0 +1,155 @@
+---
+import { LENS_ORDER, LENSES, type LensId } from "@watermark/core/lenses";
+import { LENS_METRICS, topicReadings } from "@watermark/core/lensView";
+import { lensStatus } from "@watermark/core/readiness";
+import { SITES, siteFeedCount, siteRollup } from "@watermark/core/sites";
+import { withBase } from "@watermark/core/site";
+
+interface Props {
+  topic?: LensId;
+}
+const { topic } = Astro.props;
+const topics = topic ? [topic] : LENS_ORDER;
+const places = [...SITES]
+  .sort((a, b) => a.place.localeCompare(b.place))
+  .map((site) => ({
+    slug: site.slug,
+    name: site.place,
+    basin: site.basin,
+    href: withBase(site.href),
+    readings: topics.map((id) => {
+      const reading = topicReadings(id, site.slug, {
+        tierOf: (slug) => siteRollup(slug).tier,
+        statusOf: (slug) => lensStatus(slug, id),
+        countOf: siteFeedCount,
+      });
+      const direct = site.selectable && reading.state === "on-record";
+      return { ...reading, href: withBase(direct ? `${site.href}/lens/${id}` : site.href), direct };
+    }),
+  }));
+---
+<section class="pair" hidden data-comparison data-places={JSON.stringify(places)} aria-label="Compare two places">
+  <div class="pair-top">
+    <h2>Side by side</h2>
+    <button type="button">Clear selection</button>
+  </div>
+  <div class="pair-fields">
+    {["First place", "Second place"].map(label => (
+      <label>{label}
+        <select>
+          <option value="">Choose a place</option>
+          {places.map(place => <option value={place.slug}>{place.name}</option>)}
+        </select>
+      </label>
+    ))}
+  </div>
+  <p role="status"></p>
+  <div class="pair-body" hidden>
+    <table>
+      <caption>Public records by place</caption>
+      <thead><tr><th scope="col">Measure</th>{[0,1].map(()=><th scope="col"><a></a></th>)}</tr></thead>
+      <tbody><tr><th scope="row">Watershed point</th><td></td><td></td></tr></tbody>
+      {topics.map(id => (
+        <tbody data-topic={id}>
+          <tr class="pair-topic">
+            <th scope="row">{topic ? LENSES[id].name : <a data-compare-link href={withBase(`/lens/${id}/`)}>{LENSES[id].name} →</a>}</th>
+            {[0,1].map(()=><td><a></a></td>)}
+          </tr>
+          {LENS_METRICS[id].map(m=>(
+            <tr><th scope="row">{m.label}<small>{m.gloss}</small></th><td></td><td></td></tr>
+          ))}
+        </tbody>
+      ))}
+    </table>
+    <p>Numbers count entries on file. Zero means the count was measured and came to zero. A dash means there is no figure to show. “On file” marks a source that is recorded by presence alone.</p>
+  </div>
+</section>
+<script>
+  import { comparisonPair } from "~/lib/comparePlaces";
+  type Reading = { state: string; values: string[]; href: string; direct: boolean };
+  type Place = { slug: string; name: string; basin: string; href: string; readings: Reading[] };
+  for (const root of document.querySelectorAll<HTMLElement>("[data-comparison]")) {
+    const data: Place[] = JSON.parse(root.dataset.places!);
+    const places = new Map(data.map(place=>[place.slug,place]));
+    const allowed = new Set(places.keys());
+    const selects = [...root.querySelectorAll("select")];
+    const body = root.querySelector<HTMLElement>(".pair-body")!;
+    const table = root.querySelector("table")!;
+    const clear = root.querySelector("button")!;
+    function show() {
+      const pair = comparisonPair(new URLSearchParams(location.search), allowed);
+      selects.forEach((select,i)=>{
+        select.value = pair[i];
+        for(const opt of select.options) opt.disabled = !!opt.value && opt.value === pair[1-i];
+      });
+      const chosen = pair.map(slug=>places.get(slug));
+      const [left,right] = chosen;
+      clear.disabled = !left && !right;
+      body.hidden = !left || !right;
+      root.querySelector("p")!.textContent = left && right
+        ? `Comparing records for ${left.name} and ${right.name}. Share this comparison using the page address.`
+        : left || right ? "Choose another place to compare records." : "Choose two places to compare the records available for each.";
+      for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-compare-link]")) {
+        const url = new URL(link.href);
+        for (const [i,key] of ["left","right"].entries()) {
+          if(pair[i]) url.searchParams.set(key,pair[i]);
+          else url.searchParams.delete(key);
+        }
+        link.href = url.href;
+      }
+      if (!left || !right) return;
+      [left,right].forEach((place,i)=>{
+        const col = i+1;
+        const header = table.tHead!.rows[0].cells[col].querySelector("a")!;
+        header.href=place.href;
+        header.textContent=place.name;
+        table.tBodies[0].rows[0].cells[col].textContent=place.basin;
+        place.readings.forEach((reading,j)=>{
+          const rows = table.tBodies[j+1].rows;
+          const link = rows[0].cells[col].querySelector("a")!;
+          link.href=reading.href;
+          link.textContent=reading.state==="unmeasured" ? "Not measured" : reading.state==="unrecorded" ? "Limited record" : reading.direct ? "Read topic →" : "Site preview →";
+          for(let k=1;k<rows.length;k++) rows[k].cells[col].textContent=reading.values[k-1] ?? "—";
+        });
+      });
+    }
+    const update = () => {
+      const url = new URL(location.href);
+      selects.forEach((select,i)=>{
+        const key = i ? "right" : "left";
+        if(select.value) url.searchParams.set(key,select.value);
+        else url.searchParams.delete(key);
+      });
+      history.pushState(null,"",url);
+      show();
+    };
+    for(const select of selects) select.addEventListener("change",update);
+    clear.addEventListener("click",()=>{for(const select of selects)select.value="";update();selects[0].focus();});
+    window.addEventListener("popstate",show);
+    show();
+    root.hidden=false;
+  }
+</script>
+<style>
+  .pair { margin: 1.5rem 0; padding: 1.25rem; background: var(--bone-raised); border-block: 1px solid var(--bosc-ink); }
+  .pair-top { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  h2 { margin:0; font: 400 1.8rem/1.15 Georgia,serif; letter-spacing:-.04em; }
+  button { background:none; border:none; color:var(--bosc-forest); text-decoration:underline; cursor:pointer; }
+  button:disabled { color:var(--bosc-muted); cursor:default; text-decoration:none; }
+  .pair-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr)); gap:1rem; margin-top:1rem; }
+  label, caption { font:600 .72rem var(--bosc-mono); text-transform:uppercase; letter-spacing:.08em; }
+  select { display:block; width:100%; margin-top:.45rem; border:1px solid var(--bosc-muted); padding:.7rem; color:var(--bosc-ink); background:var(--bosc-bg); font:1rem var(--bosc-sans); }
+  p,small { color:var(--bosc-muted); font-size:.9rem; line-height:1.45; margin:.7rem 0 0; }
+  small { display:block; font-weight:400; margin-top:.3rem; }
+  table { table-layout:fixed; width:100%; border-collapse:collapse; margin-top:1rem; }
+  caption { text-align:left; padding-block:.75rem; }
+  th,td { padding:.8rem .5rem; text-align:left; vertical-align:top; border-top:1px solid var(--bosc-rule); overflow-wrap:anywhere; }
+  td { font:500 .95rem var(--bosc-mono); }
+  .pair-topic { background:var(--bosc-bg); }
+  a { font:600 .95rem var(--bosc-sans); color:var(--bosc-forest); }
+  @media(max-width:600px) {
+    .pair { padding:.8rem; margin-inline:-1rem; }
+    th,td,a,small { padding-inline:.1rem; font-size:.8rem; }
+    small { font-size:.73rem; }
+  }
+</style>
