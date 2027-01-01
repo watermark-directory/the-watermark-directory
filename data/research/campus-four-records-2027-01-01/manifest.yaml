@@ -1,0 +1,147 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Public evidence for Conesville power and three cooling models
+  method: Ohio EPA portal and first-party material. One-based PDF pages checked visually. Digests cover
+    cited PDF downloads.
+  requests_sent: 0
+portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+searches:
+- county: COSHOCTON
+  field: entity
+  query: '*ALIGNED*'
+  rows: 3
+  truncated: false
+- county: COSHOCTON
+  field: secondary_id
+  query: '0616005030'
+  rows: 3
+  truncated: false
+- county: COSHOCTON
+  field: entity
+  query: '*CMH02*'
+  rows: 4
+  truncated: false
+- county: STARK
+  field: entity
+  query: MDG*
+  rows: 47
+  truncated: false
+- county: STARK
+  field: secondary_id
+  query: 3GC17126
+  rows: 4
+  truncated: false
+- county: ERIE
+  field: entity
+  query: ALIGNED*
+  rows: 143
+  truncated: false
+- county: ERIE
+  field: entity
+  query: 2509 HAYES*
+  rows: 209
+  truncated: false
+- county: ERIE
+  field: secondary_id
+  query: '0322022037'
+  rows: 3
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: MARA*
+  rows: 38
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: '*ONE ENERGY*'
+  rows: 7
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: MWHUB*
+  rows: 0
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: NORTH FINDLAY*
+  rows: 30
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: OEE*
+  rows: 0
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: ONE POWER*
+  rows: 0
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: MARATHON DIGITAL*
+  rows: 0
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: MARA OHIO*
+  rows: 0
+  truncated: false
+- county: HANCOCK
+  field: entity
+  query: FINDLAY MEGA*
+  rows: 0
+  truncated: false
+- county: HANCOCK
+  field: secondary_id
+  query: 2GC07756
+  rows: 13
+  truncated: false
+sources:
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3817184
+  locator: Final PTI P0138243 pp. 6, 27, 33. Facility 0616005030
+  sha256: 3aefa50c6b473cd5364ae4d86c0e1417f0004564f73cf80eb4e5b4c33b9b5574
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3731090
+  locator: DSWPTI-250335 application pp. 3, 9, 11. NEO01 sanitary flow
+  sha256: 5156b6895045c63e18b089294e95fa85da045205ececf4c1d18b9a72c31f0a63
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3950592
+  locator: DSW401252279W project description p. 1. Four buildings
+  sha256: 3fad00a2992b28cea787d8f4d814a52246624da21be0db3b1519c9f37ab9ff56
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3673775
+  locator: One Power Net Zero SWPPP p. 5, sections 2.1 and 2.2
+  sha256: 7a2db8b1fe5b360e49ee448812b41bf6dd13fb6ad06c10c375c0dbba12f4b825
+- url: https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4252342
+  locator: MDG Canton wetland application p. 1. Farm road improvements only
+  sha256: 4007ad15645c77003bf5ba1ca78870f9204994e36330bede5e44bceb40ea983a
+- url: https://www.mdgcanton.com/Corscale_MDG-Community_Meeting_Presentation.pdf
+  locator: Page 9, Water & Sewage. Chart labels read visually.
+  sha256: a24874a2895013a3a160dda81a2446db2a9bfd9c9ebbebcb89b7c688e97bac22
+- url: https://cantonohio.gov/AgendaCenter/ViewFile/Minutes/_11022026-1188
+  locator: November 2, 2026, PDF pp. 2-3, items 14 and 18
+  sha256: fe8d4f65c360427b1e782b6fb06f8e8213b139b20a404599842bdc734e62485b
+- url: https://aligneddc.com/press-release/aligned-data-centers-expands-north-american-footprint-with-new-hyperscale-campus-in-northeast-ohio/
+  locator: NEO-01 first facility, Delta³ heat rejection
+- url: https://www.linkedin.com/posts/aligneddc_field-cameo-at-aligneds-neo-01-data-center-activity-7328864950859280384-N0gc
+  locator: Field Cameo, construction manager transcript, rooftop chillers
+- url: https://aligneddc.com/video-resources/closed-loop-cooling-explained/
+  locator: Operator description of the closed loop and air-cooled chillers
+- url: https://www.mara.com/locations
+  locator: Findlay project card
+coshocton:
+  permit: P0138243
+  initial_backup_excluding_house_mw: 111
+  assumed_fractions:
+  - 0.8
+  - 0.88
+  - 0.96
+  inferred_it_mw:
+  - 88.8
+  - 97.7
+  - 106.6
+canton:
+  basis: Developer projection of campus use
+  peak_day_gallons: 400000
+  labeled_daily_averages_gpd:
+    june: 55000
+    july: 165000
+    august: 150000
+    september: 45000

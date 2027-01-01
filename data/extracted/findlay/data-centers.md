@@ -305,3 +305,9 @@ names Findlay in its Ohio expansion. It reports a 25% immersion share across
 operations without assigning equipment to Findlay. [inference] Retain the dry
 mining scenario from the Ohio testimony above. Leave both the local technology
 mix and the external heat rejection equipment open.
+
+[verified] [One Power’s Net Zero construction plan, §2, p. 5](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3673775#page=5)
+describes four stone drives and two stone pads. Its statement about wastewater
+concerns those construction sites. It cannot verify a dry cooling circuit for
+the mining operation. The Hancock County eDocument results for MARA also
+include unrelated Marathon Petroleum records. Keep those separate.

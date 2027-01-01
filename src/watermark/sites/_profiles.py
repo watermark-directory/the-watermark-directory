@@ -4429,7 +4429,6 @@ _COLUMBUS = SiteProfile(
 # 138/345-kV AEP substations; Frontier Power co-op serves the surrounding rural territory, not the
 # park load. No committed Muskingum POTW inventory yet → the basin screen degrades to empty (the
 # documented behavior in hydrology/basin.py), never borrowing another basin's dischargers.
-_CMH02_LOAD = ceiling_screen(340, pue_ceiling=1.5)
 _COSHOCTON = SiteProfile(
     slug="coshocton",
     basin="muskingum",  # [verified] Tuscarawas + Walhonding → Muskingum River → Ohio River (subregion 0504)
@@ -4502,23 +4501,29 @@ _COSHOCTON = SiteProfile(
             status=FacilityLifecycle.CONFIRMED,
             operator="Aligned Data Centers",
             operator_citation=(
-                "[verified] Ohio EPA construction coverage 0GC04677*AG, December 31, 2026 "
-                "list p. 86, names Aligned Data Center and CMH02 at 47201 County Road 273. "
-                "Aligned lists that address at aligneddc.com/northeast-ohio-data-centers/."
+                "[verified] Ohio EPA P0138243 p. 6 names Aligned CMH Conesville at 47201 "
+                "County Road 273, matching the CMH-02 address and construction permit 0GC04677*AG."
             ),
-            it_load_mw=_CMH02_LOAD.central,
-            it_load_low_mw=_CMH02_LOAD.low,
-            it_load_high_mw=_CMH02_LOAD.high,
-            it_load_source=ItLoadGrounding.REFERENCE,
-            it_load_citation=(
-                "[inference] Coshocton County Port Authority director Tiffany Swigert gives "
-                "340 MW at full buildout in Appalachian Ohio a target for data centers "
-                "(Athens County Independent). Frontier describes 340 MW as an existing "
-                "substation service option at Conesville Industrial Park. Customer allocation "
-                "is open. If the reported figure is gross, dry PUE 1.15-1.50 implies "
-                "226.7-295.7 MW IT. Retain 340 MW as the upper scenario in case it already "
-                "represents IT. See coshocton/data-centers.md. "
-                f"{_CMH02_LOAD.citation}"
+            equipment=PermitEquipment(
+                record="coshocton/data-centers.md",
+                generators=41,
+                generator_groups={"P001-P037": 37, "House P038-P041": 4},
+                scope="Initial installation. Exclude the four 1.5 MW house units from IT sizing.",
+            ),
+            genset_count=37,
+            genset_mw=3.0,
+            genset_rating_basis=GensetRatingBasis.DISCLOSED,
+            load_scope="Initial installation under P0138243. Full campus buildout remains open.",
+            it_load_mw=97.7,
+            it_load_low_mw=88.8,
+            it_load_high_mw=106.6,
+            air_permit_citation=(
+                "[verified] Ohio EPA final PTI P0138243, facility 0616005030, eDoc 3817184, "
+                "pp. 6, 27 and 33 (data/extracted/coshocton/data-centers.md). P001-P037 "
+                "are rated 3,000 ekW each. Exclude four 1,500 ekW house units. [inference] "
+                "37 x 3 MW gives 111 MW backup. IT assumes 80-96% of backup, central 88%. "
+                "This covers the initial permit only. The reported 340 MW at full buildout "
+                "has no stated IT share. Installed equipment and actual demand remain open."
             ),
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
@@ -4840,12 +4845,12 @@ _SANDUSKY = SiteProfile(
             cooling_model=CoolingModelType.CLOSED_LOOP_DRY,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] Perkins Township trustees, March 24, 2026, public forum p. 4: "
-                "the administrator described a closed loop with water trucked in for Aligned. "
-                "Aligned lists closed-loop chilled water and near-zero WUE for its Ohio sites. "
-                "Air-cooled chillers at NEO-01 are reported via Spectrum News, December 3, "
-                "2026. [inference] Dry rejection remains a scenario. Equipment across all four "
-                "buildings and actual makeup remain open. See sandusky/data-centers.md."
+                "[reference] Aligned's September 25, 2023 Perkins Township announcement names "
+                "Delta3 waterless heat rejection for NEO-01. Its 2025 field update describes "
+                "rooftop chillers. Township minutes (March 24, 2026, p. 4) describe a closed "
+                "loop and trucked water. [inference] Apply dry rejection to the first building. "
+                "Extension to all four buildings in the power screen is an assumption. Actual "
+                "makeup and later equipment remain open. See sandusky/data-centers.md."
             ),
             disclosure_citation=(
                 "[verified] 2509 Hayes Ave, Perkins Twp, Erie Co. OH, zoned I-2 Heavy Industrial and "
@@ -6801,12 +6806,13 @@ _CANTON = SiteProfile(
             cooling_model=CoolingModelType.HYBRID_ADIABATIC,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] Corscale describes outside air for most of the year. Its MDG Canton "
-                "FAQ estimates about 400,000 gallons per day for the campus (mdgcanton.com). "
-                "The Canton Repository describes a peak day and evaporative cooling. [inference] "
-                "Seasonal assistance remains provisional. The modeled annual average cooling "
-                "intake exceeds the developer's daily figure. Phase, averaging period and cooling "
-                "share remain open. See canton/data-centers.md."
+                "[reference] Corscale, Midwest Digital Gateway community presentation, p. 9 "
+                "(mdgcanton.com/Corscale_MDG-Community_Meeting_Presentation.pdf): outside air "
+                "most of the year and water assistance in the warmest months to avoid chillers. "
+                "Projected campus use peaks near 400,000 gallons on a few days. July averages "
+                "165,000 gallons/day. [inference] Seasonal hybrid cooling. The generic model "
+                "exceeds this projection. Cooling share, equipment and actual use remain open. "
+                "See canton/data-centers.md."
             ),
         ),
     ),

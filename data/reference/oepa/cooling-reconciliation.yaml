@@ -304,11 +304,11 @@ candidates:
   is_control: false
   claimed_archetype: hybrid_adiabatic
   claim_source: reference
-  claim_citation: '[reference] Corscale describes outside air for most of the year. Its MDG Canton FAQ
-    estimates about 400,000 gallons per day for the campus (mdgcanton.com). The Canton Repository describes
-    a peak day and evaporative cooling. [inference] Seasonal assistance remains provisional. The modeled
-    annual average cooling intake exceeds the developer''s daily figure. Phase, averaging period and cooling
-    share remain open. See canton/data-centers.md.'
+  claim_citation: '[reference] Corscale, Midwest Digital Gateway community presentation, p. 9 (mdgcanton.com/Corscale_MDG-Community_Meeting_Presentation.pdf):
+    outside air most of the year and water assistance in the warmest months to avoid chillers. Projected
+    campus use peaks near 400,000 gallons on a few days. July averages 165,000 gallons/day. [inference]
+    Seasonal hybrid cooling. The generic model exceeds this projection. Cooling share, equipment and actual
+    use remain open. See canton/data-centers.md.'
   account:
     archetype: hybrid_adiabatic
     it_load:
@@ -433,17 +433,14 @@ candidates:
   account:
     archetype: closed_loop_dry
     it_load:
-      value: 340.0
+      value: 97.7
       unit: MW
       source: derived
-      citation: '[inference] Coshocton County Port Authority director Tiffany Swigert gives 340 MW at
-        full buildout in Appalachian Ohio a target for data centers (Athens County Independent). Frontier
-        describes 340 MW as an existing substation service option at Conesville Industrial Park. Customer
-        allocation is open. If the reported figure is gross, dry PUE 1.15-1.50 implies 226.7-295.7 MW
-        IT. Retain 340 MW as the upper scenario in case it already represents IT. See coshocton/data-centers.md.
-        announced-ceiling screening (watermark.facility.screening): the announced ''up to 340 MW'' ceiling
-        carried central/high (conservative-high, #1402); its low divides out the cooling-dominated PUE
-        ceiling 1.5 -> 226.7 MW implied IT .. 340 MW ceiling'
+      citation: '[verified] Ohio EPA final PTI P0138243, facility 0616005030, eDoc 3817184, pp. 6, 27
+        and 33 (data/extracted/coshocton/data-centers.md). P001-P037 are rated 3,000 ekW each. Exclude
+        four 1,500 ekW house units. [inference] 37 x 3 MW gives 111 MW backup. IT assumes 80-96% of backup,
+        central 88%. This covers the initial permit only. The reported 340 MW at full buildout has no
+        stated IT share. Installed equipment and actual demand remain open.'
       confidence: medium
       asof: null
       low: null
@@ -520,7 +517,11 @@ candidates:
       tower_count: null
       pm10_tpy: null
       pm25_tpy: null
-      citation: No linked air permit extraction for Aligned CMH-02 (Conesville)
+      citation: '[verified] Ohio EPA final PTI P0138243, facility 0616005030, eDoc 3817184, pp. 6, 27
+        and 33 (data/extracted/coshocton/data-centers.md). P001-P037 are rated 3,000 ekW each. Exclude
+        four 1,500 ekW house units. [inference] 37 x 3 MW gives 111 MW backup. IT assumes 80-96% of backup,
+        central 88%. This covers the initial permit only. The reported 340 MW at full buildout has no
+        stated IT share. Installed equipment and actual demand remain open.'
       tag: '[open]'
       confidence: low
       finding: The cooling check has no linked air permit equipment inventory for Aligned CMH-02 (Conesville).
@@ -1213,11 +1214,11 @@ candidates:
   is_control: false
   claimed_archetype: closed_loop_dry
   claim_source: reference
-  claim_citation: '[reference] Perkins Township trustees, March 24, 2026, public forum p. 4: the administrator
-    described a closed loop with water trucked in for Aligned. Aligned lists closed-loop chilled water
-    and near-zero WUE for its Ohio sites. Air-cooled chillers at NEO-01 are reported via Spectrum News,
-    December 3, 2026. [inference] Dry rejection remains a scenario. Equipment across all four buildings
-    and actual makeup remain open. See sandusky/data-centers.md.'
+  claim_citation: '[reference] Aligned''s September 25, 2023 Perkins Township announcement names Delta3
+    waterless heat rejection for NEO-01. Its 2025 field update describes rooftop chillers. Township minutes
+    (March 24, 2026, p. 4) describe a closed loop and trucked water. [inference] Apply dry rejection to
+    the first building. Extension to all four buildings in the power screen is an assumption. Actual makeup
+    and later equipment remain open. See sandusky/data-centers.md.'
   account:
     archetype: closed_loop_dry
     it_load:

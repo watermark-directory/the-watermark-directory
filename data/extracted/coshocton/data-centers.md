@@ -21,12 +21,32 @@ developer's own material.
 
 - About 197 ac at the Conesville Industrial Park, the former AEP Conesville plant site; announced
   July 2025; a community FAQ posted June 2026 `[reference]` — the developer's own document.
-- Construction coverage is documented below. Deed, CRA, PILOT, air PTI and operating discharge `[open]`.
-- MW and investment: `[open]` from any primary source.
+- Construction coverage and the final air PTI are documented below. Deed, CRA, PILOT and operating discharge `[open]`.
+- Backup capacity is permit-based. Direct IT disclosure and investment remain [open].
 - **Context, `[verified]`:** the City of Coshocton WWTP permit (NPDES 0PD00004) lists the
   Conesville Power Plant among the industrial users that **formerly** contributed and have
   ceased (`data/extracted/oepa/coshocton/0PD00004.npdes.yaml`). This confirms the plant is closed;
   it says nothing about the campus.
+
+### Initial installation under final air permit P0138243
+
+[verified] [Ohio EPA final PTI, eDoc 3817184](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3817184#page=6)
+authorizes initial installation for Aligned CMH Conesville at 47201 Co Rd 273,
+effective September 8, 2025. Facility 0616005030, application A0079518. Printed
+and PDF page numbers agree. Page 6 identifies a data center and matches both
+the CMH-02 address and construction coverage below.
+
+| Permit page | Units | Count | Rating per unit | Treatment |
+| --- | --- | ---: | ---: | --- |
+| 27 | P001–P037 | 37 | 3,000 ekW | Emergency generators used for the IT screen |
+| 33 | P038–P041 | 4 | 1,500 ekW | House power excluded from IT sizing |
+
+[inference] The first group gives 111 MW of backup. Applying the network
+redundancy assumptions of 80%, 88% and 96% yields **88.8, 97.7 and 106.6 MW IT**.
+The four house units add 6 MW of backup outside the screen. [verified] The NOx
+limit of 120 tons per rolling 12 months applies to all 41 units, including house
+equipment (pp. 27 and 33). [open] Installed fleet, redundancy topology, actual IT
+load and additional phases. The 340 MW report concerns a different scope.
 
 ### Water / hydrology hook
 
@@ -44,7 +64,7 @@ obvious candidate supply; that it will be reused is an `[inference]` with no sou
 1. **Coshocton County recorder** — the Conesville Industrial Park transfer(s) to an Aligned
    entity.
 2. **County / port authority incentive instruments** (CRA, enterprise zone, PILOT).
-3. **Ohio EPA air PTI** search for Conesville.
+3. **Ohio EPA air PTI** P0138243 located. Watch facility 0616005030 for later phases.
 4. **Ohio SOS** — the Aligned operating entity registered for the site.
 
 ## Sources
@@ -85,5 +105,5 @@ separate industrial park force main at the same address under 0GC04835*AG.
 existing 138 to 13.8 kV substation service and separately offers new service.
 [open] No customer allocation or IT share is stated. [inference] If the reported
 340 MW at buildout is gross, dividing by the [dry PUE range](../../reference/compute/rack-density.yaml)
-of 1.15–1.50 yields 226.7–295.7 MW IT, or 256.6 MW at 1.325. The model retains
-the 340 MW ceiling because the reported number could already describe IT.
+of 1.15–1.50 yields 226.7–295.7 MW IT, or 256.6 MW at 1.325. The earlier model retained
+the 340 MW ceiling. The initial-installation estimate above supersedes that scenario.

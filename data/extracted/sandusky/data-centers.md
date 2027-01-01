@@ -254,8 +254,12 @@ uses it for, is `[open]`.** The company's "closed-loop" cooling statement stays 
   flow: the on-site pump station's "design flow 705 GPM @ TDH = 18 FT" `[verified]` (PDF p. 15).
   That is what the pumps are sized to move while running, about 1.0 MGD if they never stopped
   `[inference]`, and not an expected daily flow. It is far above the 0.027 MGD peak hour in the
-  DSWPTI-251011 application, and neither document explains the margin `[open]`. The average daily
-  flow this permit was approved on is not in the copy held `[open]`; the application was not pulled.
+  DSWPTI-251011 application, and neither document explains the margin `[open]`. The [original application, eDoc 3731090](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3731090#page=11)
+  records 0.0079 MGD average and 0.027 MGD peak hourly for both start-up and design,
+  with 1.26 MGD hydraulic capacity (p. 11). Pages 3 and 9 describe one 214,000 sq ft
+  building. The later application repeats those flows. Do not add them or treat
+  sanitary design flow as cooling makeup. [verified] The separate [storm sewer filing](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=3950592)
+  describes a four-building campus (p. 1). [open] Outdoor heat rejection equipment.
 - **The old plant's industrial NPDES permit is gone.** Ohio EPA terminated permit 2IC00011\*ND
   (OH0000264, Kyklos Bearing International) on 2025-10-27 because it had expired without a renewal
   application `[verified]` (docid 3881293, PDF p. 1).
@@ -385,7 +389,7 @@ the former bearing plant's.
 2. The prior owner's VAP file, 322003519001 (sought: the site-wide assessments, the Mills Creek
    sediment results and Ohio EPA's comments), and U.S. EPA Region 5's PCB approvals for the site. Aligned's own VAP file is read
    (§4).
-3. The application behind DSWPTI-250335 (its design flow), the rest of the 2GC07739 file, and any
+3. The pump sizing basis behind DSWPTI-250335, remaining 2GC07739 documents, and any
    Title V application for facility 0322022037. The air PTI is read (#1377), and the nine water
    instruments in §4 are filed (#2370).
 4. The executed Perkins Twp development agreement and TIF agreement (Res. 2023-184 / 2023-214).
@@ -529,5 +533,14 @@ projects a 99% reduction in water use and discharge relative to prior industry.
 That comparison supplies neither a volume nor a delivery schedule. The operator’s
 [Ohio specifications](https://aligneddc.com/northeast-ohio-data-centers/) describe
 chilled water and near-zero water usage effectiveness. [inference] These support
-a low-water scenario. Only the press account above identifies air-cooled chillers.
-[open] External rejection equipment and actual makeup by phase.
+a low-water scenario.
+
+[reference] [Aligned’s September 25, 2023 announcement](https://aligneddc.com/press-release/aligned-data-centers-expands-north-american-footprint-with-new-hyperscale-campus-in-northeast-ohio/)
+specifies Delta³ waterless heat rejection for NEO-01, the first of four buildings.
+The air, liquid and hybrid options discussed there concern cooling within the hall.
+In the [construction manager’s site update](https://www.linkedin.com/posts/aligneddc_field-cameo-at-aligneds-neo-01-data-center-activity-7328864950859280384-N0gc)
+he describes placing chillers on the roof. [Aligned’s design explanation](https://aligneddc.com/video-resources/closed-loop-cooling-explained/)
+pairs Delta³ with a closed loop and air-cooled chillers. [inference] These support
+the first building’s dry rejection model independently of the press account.
+Extending it across the four-building permit fleet remains an assumption.
+[open] Installed models, actual makeup, and equipment for subsequent buildings.

@@ -91,11 +91,11 @@ candidates:
     / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
     — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
     C2 records request).'
-  citation: '[reference] Corscale describes outside air for most of the year. Its MDG Canton FAQ estimates
-    about 400,000 gallons per day for the campus (mdgcanton.com). The Canton Repository describes a peak
-    day and evaporative cooling. [inference] Seasonal assistance remains provisional. The modeled annual
-    average cooling intake exceeds the developer''s daily figure. Phase, averaging period and cooling
-    share remain open. See canton/data-centers.md.'
+  citation: '[reference] Corscale, Midwest Digital Gateway community presentation, p. 9 (mdgcanton.com/Corscale_MDG-Community_Meeting_Presentation.pdf):
+    outside air most of the year and water assistance in the warmest months to avoid chillers. Projected
+    campus use peaks near 400,000 gallons on a few days. July averages 165,000 gallons/day. [inference]
+    Seasonal hybrid cooling. The generic model exceeds this projection. Cooling share, equipment and actual
+    use remain open. See canton/data-centers.md.'
 - site: coshocton
   facility: Aligned CMH-02 (Conesville)
   cooling_claim: closed_loop_dry
@@ -220,11 +220,11 @@ candidates:
     industrial-pretreatment / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge
     permit is wired — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement
     not in ECHO (→ C2 records request).'
-  citation: '[reference] Perkins Township trustees, March 24, 2026, public forum p. 4: the administrator
-    described a closed loop with water trucked in for Aligned. Aligned lists closed-loop chilled water
-    and near-zero WUE for its Ohio sites. Air-cooled chillers at NEO-01 are reported via Spectrum News,
-    December 3, 2026. [inference] Dry rejection remains a scenario. Equipment across all four buildings
-    and actual makeup remain open. See sandusky/data-centers.md.'
+  citation: '[reference] Aligned''s September 25, 2023 Perkins Township announcement names Delta3 waterless
+    heat rejection for NEO-01. Its 2025 field update describes rooftop chillers. Township minutes (March
+    24, 2026, p. 4) describe a closed loop and trucked water. [inference] Apply dry rejection to the first
+    building. Extension to all four buildings in the power screen is an assumption. Actual makeup and
+    later equipment remain open. See sandusky/data-centers.md.'
 - site: sidney
   facility: AWS Sidney Data Center Campus
   cooling_claim: hybrid_adiabatic

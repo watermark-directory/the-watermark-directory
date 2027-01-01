@@ -1993,13 +1993,27 @@ def test_public_campus_disclosures_stay_separate_from_treatment_works() -> None:
         elif slug == "canton":
             assert campus.it_load_grounding == "screening"
             assert campus.it_load_mw == 161.8
+            assert "Corscale_MDG-Community" in (campus.cooling_model_citation or "")
+            assert campus.makeup_mgd is None
         elif slug == "hamilton-middletown":
             assert campus.it_load_mw == 143 and campus.it_load_grounding == "screening"
+        elif slug == "coshocton":
+            assert campus.it_load_grounding == "permit" and campus.it_load_citation is None
+            assert "P0138243" in (campus.air_permit_citation or "")
+            assert campus.equipment and campus.equipment.generators == 41
+            assert (Settings(site=slug).extracted_dir / campus.equipment.record).is_file()
+            assert campus.genset_count == 37 and campus.genset_mw == 3.0
+            backup = campus.genset_count * campus.genset_mw
+            assert (campus.it_load_low_mw, campus.it_load_mw, campus.it_load_high_mw) == tuple(
+                round(backup * factor, 1) for factor in (0.80, 0.88, 0.96)
+            )
         else:
             assert campus.it_load_grounding == "reference"
-            assert campus.it_load_mw == {"coshocton": 340, "johnstown": 71}[slug]
+            assert campus.it_load_mw == 71
 
     aligned = SITES["sandusky"].facilities[0]
     assert aligned.cooling_model == "closed_loop_dry"
     assert aligned.cooling_model_source == "reference"
+    assert "waterless heat rejection for NEO-01" in (aligned.cooling_model_citation or "")
+    assert "assumption" in (aligned.cooling_model_citation or "")
     assert aligned.it_load_grounding == "permit"
