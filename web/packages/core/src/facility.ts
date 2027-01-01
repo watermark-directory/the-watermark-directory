@@ -90,6 +90,18 @@ export function otherKindPrimary(rows: readonly FacilityItem[]): FacilityItem | 
   return PROJECT_KINDS.has(facilityKind(primary)) ? null : primary;
 }
 
+/** Treatment plants document local infrastructure even when they are the only record. */
+export function isSecondaryFacility(row: FacilityItem): boolean {
+  return facilityKind(row) === "treatment_works";
+}
+
+export function facilityDisplayOrder(a: FacilityItem, b: FacilityItem): number {
+  return (
+    Number(isSecondaryFacility(a)) - Number(isSecondaryFacility(b)) ||
+    Number(b.is_primary) - Number(a.is_primary)
+  );
+}
+
 /** The site's primary facility as the record has it, ended or not. For naming and status. */
 export function primaryFacility(rows: readonly FacilityItem[]): FacilityItem | null {
   return rows.find((f) => f.is_primary) ?? rows[0] ?? null;

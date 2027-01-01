@@ -1,0 +1,30 @@
+id: dmr-oh0024651-cleveland-2026
+title: NEORSD SOUTHERLY WASTEWATER TREATMENT CENTER (OH0024651) discharge monitoring, 2026
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0024651 --start 2026-01-01 --end 2026-12-31 --out data/extracted/cleveland/oh0024651-2026.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0024651
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0024651&start_date=01%2F01%2F2026&end_date=12%2F31%2F2026
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:cleveland
+storage:
+- relpath: extracted/cleveland/oh0024651-2026.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2027-01-01'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- cleveland
+notes: '[verified] Ohio EPA permit 3PF00002*QD (OH0024651), data/extracted/cleveland/treatment-works.yaml.
+  EPA ECHO reports 10 monthly averages for flow parameter 50050 at outfall 001 in 2026. The mean covers
+  only reported months.'

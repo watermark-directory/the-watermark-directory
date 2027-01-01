@@ -1,3 +1,4 @@
+import type { FacilityItem } from "./feeds";
 import { SITES } from "./sites";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,6 +10,7 @@ import FISCAL_REGISTER_CASES from "./study.fiscalRegister.fixture.json";
 import {
   type DispersionRow,
   chapterAvailability,
+  chapterFacility,
   chapterNumber,
   composeStudyChapterModel,
   dispersionFlags,
@@ -77,12 +79,20 @@ describe("study registry — invariants", () => {
   it("keeps each study and all its chapters under that facility", () => {
     for (const { slug } of SITES.filter((s) => s.selectable)) {
       const facilities = studyFacilities(slug);
+      if (loadFeed<FacilityItem[]>("facility", slug).every((f) => f.kind === "treatment_works")) {
+        expect(facilities).toEqual([]);
+        expect(studyHref(slug, "water-supply")).toBe(`/network/${slug}`);
+        continue;
+      }
       expect(facilities.length).toBeGreaterThan(0);
-      for (const [index, facility] of facilities.entries()) {
+      for (const facility of facilities) {
+        expect(facility.kind).not.toBe("treatment_works");
         const root = `/network/${slug}/study/f/${facility.key}/`;
         expect(studyHref(slug, undefined, facility.key)).toBe(root);
         for (const chapter of studyToc(slug, facility.key).flatMap((p) => p.chapters)) {
-          expect(chapter.href).toBe(root + (index === 0 ? "" : "#") + chapter.def.id);
+          expect(chapter.href).toBe(
+            root + (facility.key === chapterFacility(slug)?.key ? "" : "#") + chapter.def.id,
+          );
         }
       }
     }
@@ -484,7 +494,7 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
   });
 
   it("agrees with the shipped feed chapter by chapter, for every non-selectable bundle", () => {
-    for (const slug of ["defiance", "toledo", "west-union", "fremont", "youngstown"]) {
+    for (const slug of ["defiance", "canton", "west-union", "piketon", "johnstown"]) {
       const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
       const chapters = studyPreview(slug)?.toc.flatMap((p) => p.chapters) ?? [];
       expect(chapters.length, slug).toBe(STUDY_CHAPTERS.length);
@@ -495,6 +505,14 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
     }
   });
 
+  it("previews the campus beside a treatment plant using only its own chapters", () => {
+    const [campus] = studyFacilities("canton");
+    expect(campus.kind).toBe("data_center");
+    const preview = studyPreview("canton");
+    expect(preview?.otherFacility).toBeNull();
+    expect(preview?.summary).toEqual(studyStatusSummary("canton", campus.key));
+  });
+
   it("carries reasons in reader wording — no tracker reference reaches the landing page", () => {
     for (const slug of ["defiance", "west-union", "piketon", "youngstown"]) {
       for (const ch of studyPreview(slug)?.toc.flatMap((p) => p.chapters) ?? []) {
@@ -503,9 +521,14 @@ describe("studyPreview — a not-yet-promoted site's study, from the shipped row
     }
   });
 
-  it("offers tracking studies only when a study feed has shipped", () => {
-    for (const slug of ["newark", "zanesville", "bucyrus", "logan"]) {
-      expect(studyPreview(slug)?.toc.length, slug).toBeGreaterThan(0);
+  it("never publishes a plant study, even by explicit key", () => {
+    for (const slug of ["wapakoneta", "newark", "zanesville", "bucyrus", "logan"]) {
+      const [plant] = loadFeed<FacilityItem[]>("facility", slug);
+      expect(plant.kind).toBe("treatment_works");
+      expect(studyPreview(slug)).toBeNull();
+      expect(studyFacilities(slug)).toEqual([]);
+      expect(studyHref(slug, "water-supply", plant.key)).toBe(`/network/${slug}`);
+      expect(() => studyChapterModel("water-supply", slug, plant.key)).toThrow(/no study/);
     }
     expect(studyPreview("no-such-site")).toBeNull();
   });

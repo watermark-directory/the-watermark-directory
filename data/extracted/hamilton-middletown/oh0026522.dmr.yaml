@@ -1,0 +1,307 @@
+meta:
+  subject: MIDDLETOWN WWTP (NPDES OH0026522) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0026522 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0026522
+  name: MIDDLETOWN WWTP
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: null
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 12
+  actual_flow_mean_mgd: 17.621
+  actual_flow_mean_cfs: 27.26
+  actual_flow_min_mgd: 11.69
+  actual_flow_max_mgd: 27.99
+  flow_pct_of_design: null
+  overflow_outfalls: 8
+  active_overflow_outfalls: 8
+  reported_exceedances: 12
+seasonality:
+  n_months: 12
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 16.34
+  cool_mean_mgd: 18.9017
+  warm_ratio: 0.864
+  peak_month: 4
+  peak_month_name: Apr
+  peak_mean_mgd: 27.99
+  cv: 0.252
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-01-31'
+  value_mgd: 16.73
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: 22.64
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: 19.3
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: 40.59
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: 19.6
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: 36.35
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: 27.99
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: 50.9
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 21.45
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 28.15
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 19.71
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 30.19
+  stat_base: DAILY MX
+- period_end: '2025-07-31'
+  value_mgd: 19.34
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: 25.75
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 12.56
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 13.96
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: 11.69
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: 16.19
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 13.29
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 39.1
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: 13.18
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: 24.98
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 16.61
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 39.87
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2025-06-30'
+  outfall: '001'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: MO GEOMN
+  value: 447.86
+  unit: null
+  limit: 126.0
+  limit_type: Concentration2
+  exceedance_pct: 255.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-06-30'
+  outfall: '001'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: WK GEOMN
+  value: 1773.2
+  unit: null
+  limit: 284.0
+  limit_type: Concentration3
+  exceedance_pct: 524.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-10-31'
+  outfall: '001'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: MO GEOMN
+  value: 258.34
+  unit: null
+  limit: 126.0
+  limit_type: Concentration2
+  exceedance_pct: 105.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-10-31'
+  outfall: '001'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: WK GEOMN
+  value: 352.72
+  unit: null
+  limit: 284.0
+  limit_type: Concentration3
+  exceedance_pct: 24.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-03-31'
+  outfall: '001'
+  parameter_code: '34230'
+  parameter: Benzo[b]fluoranthene
+  stat_base: MO AVG
+  value: 1.0
+  unit: null
+  limit: 0.41
+  limit_type: Concentration2
+  exceedance_pct: 144.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-03-31'
+  outfall: '001'
+  parameter_code: '34230'
+  parameter: Benzo[b]fluoranthene
+  stat_base: MO AVG
+  value: 0.062
+  unit: null
+  limit: 0.0404
+  limit_type: Quantity1
+  exceedance_pct: 53.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-03-31'
+  outfall: '001'
+  parameter_code: '34247'
+  parameter: Benzo[a]pyrene
+  stat_base: MO AVG
+  value: 0.6
+  unit: null
+  limit: 0.041
+  limit_type: Concentration2
+  exceedance_pct: 1363.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-03-31'
+  outfall: '001'
+  parameter_code: '34247'
+  parameter: Benzo[a]pyrene
+  stat_base: MO AVG
+  value: 0.037
+  unit: null
+  limit: 0.00404
+  limit_type: Quantity1
+  exceedance_pct: 816.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-04-30'
+  outfall: '001'
+  parameter_code: '34247'
+  parameter: Benzo[a]pyrene
+  stat_base: MO AVG
+  value: 0.00422
+  unit: null
+  limit: 0.00404
+  limit_type: Quantity1
+  exceedance_pct: 4.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-03-31'
+  outfall: '001'
+  parameter_code: '34403'
+  parameter: Indeno[1,2,3-cd]pyrene
+  stat_base: MO AVG
+  value: 0.3
+  unit: null
+  limit: 0.21
+  limit_type: Concentration2
+  exceedance_pct: 43.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-03-31'
+  outfall: '001'
+  parameter_code: '34556'
+  parameter: Dibenz[a,h]anthracene
+  stat_base: MO AVG
+  value: 0.1
+  unit: null
+  limit: 0.038
+  limit_type: Concentration2
+  exceedance_pct: 163.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2025-03-31'
+  outfall: '001'
+  parameter_code: '34556'
+  parameter: Dibenz[a,h]anthracene
+  stat_base: MO AVG
+  value: 0.0062
+  unit: null
+  limit: 0.00374
+  limit_type: Quantity1
+  exceedance_pct: 66.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

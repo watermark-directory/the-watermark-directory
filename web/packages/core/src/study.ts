@@ -47,6 +47,7 @@ import {
 import {
   campusToSize,
   facilityKind,
+  isSecondaryFacility,
   facilityKindLabel,
   isEndedFacilityStatus,
   otherKindPrimary,
@@ -468,11 +469,11 @@ function feedRows(slug: string, name: string): number {
  * computes what a project would draw, and that one is not coming. Its project-dependent chapters
  * read `na` with {@link studyNaReason}. A primary facility that is not a campus (a paper mill)
  * resolves to `null` the same way. Asking for a facility by `key` is an explicit request and
- * returns the row whatever its stage or kind.
+ * returns the row unless it is supporting infrastructure.
  */
 export function resolveStudyFacility(slug: string, facilityKey?: string): FacilityItem | null {
   const rows = studyFacilityRows(slug);
-  if (facilityKey) return rows.find((f) => f.key === facilityKey) ?? null;
+  if (facilityKey) return rows.find((f) => f.key === facilityKey && !isSecondaryFacility(f)) ?? null;
   return campusToSize(rows);
 }
 
@@ -489,7 +490,7 @@ export function studySiblings(slug: string): FacilityItem[] {
 function siblingFor(slug: string, facilityKey?: string): FacilityItem | null {
   if (!facilityKey || !hasFeed("facility", slug)) return null;
   const rows = studyFacilityRows(slug);
-  if (primaryFacility(rows)?.key === facilityKey) return null;
+  if (chapterFacility(slug)?.key === facilityKey) return null;
   const sibling = siblingCampuses(rows).find((f) => f.key === facilityKey);
   if (!sibling) throw new Error(`study: "${facilityKey}" has no study of its own at ${slug}`);
   return sibling;
@@ -2361,15 +2362,15 @@ export function studyChapterEvidence(
 
 // --- TOC / hrefs / rollups -------------------------------------------------------------------
 
-/** The facility whose study has individual chapter pages. Even non-campus facilities
- * have an identity, independently of whether the sizing model applies to them. */
+/** Publication is separate from campus sizing. A plant never owns the place's chapters. */
 export function chapterFacility(slug: string): FacilityItem | null {
-  return primaryFacility(studyFacilityRows(slug));
+  const primary = primaryFacility(studyFacilityRows(slug));
+  return primary && !isSecondaryFacility(primary) ? primary : null;
 }
 
 export function studyFacilities(slug: string): FacilityItem[] {
   const first = chapterFacility(slug);
-  return first ? [first, ...studySiblings(slug)] : [];
+  return first ? [first, ...studySiblings(slug)] : studySiblings(slug);
 }
 
 /** Every published study has a facility key. Compact studies use chapter anchors.
@@ -2377,7 +2378,7 @@ export function studyFacilities(slug: string): FacilityItem[] {
 export function studyHref(slug: string, chapterId?: string, facilityKey?: string): string {
   const primary = chapterFacility(slug);
   const key = facilityKey ?? primary?.key;
-  if (!key) return siteBase(slug);
+  if (!key || !resolveStudyFacility(slug, key)) return siteBase(slug);
   const root = `${siteBase(slug)}/study/f/${key}/`;
   if (!chapterId) return root;
   return key === primary?.key ? root + chapterId : `${root}#${chapterId}`;
@@ -2543,7 +2544,12 @@ export function studyPreview(slug: string): StudyPreview | null {
   const manifest = manifestOrNull(slug);
   if (!manifest?.feeds.some((f) => f.name === IMPACT_STUDY_FEED)) return null;
   const rows = loadFeed<ImpactStudyFeedRow[]>(IMPACT_STUDY_FEED, slug);
-  const facility = resolveStudyFacility(slug);
+  // When infrastructure is first in the feed, use the campus's own keyed rows.
+  const facilities = studyFacilityRows(slug);
+  const primary = primaryFacility(facilities);
+  const supporting = primary && isSecondaryFacility(primary);
+  const facility = supporting ? siblingCampuses(facilities)[0] : resolveStudyFacility(slug);
+  if (supporting && !facility) return null;
   const key = facility?.key ?? null;
   const summary = { data: 0, partial: 0, gap: 0, na: 0, total: STUDY_CHAPTERS.length };
   const toc: StudyTocPart[] = [];
@@ -2558,7 +2564,7 @@ export function studyPreview(slug: string): StudyPreview | null {
         num: chapterNumber(def.id),
         status: row.model.status,
         reasons: row.model.statusReasons.map((r) => readerText(r)),
-        href: studyHref(slug, def.id),
+        href: studyHref(slug, def.id, facility?.key),
         // A preview lists chapter verdicts only: the chapter pages a module would anchor
         // into are not built for a site that is not selectable.
         modules: [],
@@ -2566,11 +2572,11 @@ export function studyPreview(slug: string): StudyPreview | null {
     }
     toc.push({ part, chapters });
   }
-  const other = otherKindPrimary(studyFacilityRows(slug));
+  const other = supporting ? null : otherKindPrimary(facilities);
   return {
     toc,
     summary,
-    hasFacility: facility !== null,
+    hasFacility: !!facility,
     otherFacility: other
       ? {
           name: other.name,

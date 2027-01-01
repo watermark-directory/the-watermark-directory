@@ -672,11 +672,9 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
       });
     }
 
-    // The impact study's chapters. Every selectable site builds all fifteen — a chapter with no
-    // data is not a lock, it is the study *naming the gap*, which is the artifact's whole point
-    // (`STUDY_CHAPTERS`, the missing-impact-study epic). So all of them are destinations.
+    // Only a published chapter study has individual chapter destinations.
     const subject = chapterFacility(slug);
-    for (const c of STUDY_CHAPTERS) {
+    for (const c of subject ? STUDY_CHAPTERS : []) {
       push({
         title: subject ? `${c.title} · ${subject.name}` : c.title,
         url: studyHref(slug, c.id),

@@ -297,6 +297,7 @@ def test_records_are_legibly_titled_and_joined_to_their_instruments() -> None:
             assert url.scheme == "https" and url.netloc == "echodata.epa.gov"
             assert url.path == "/echo/eff_rest_services.get_effluent_chart"
             start, end = item.fields["window"].split("..")
+            assert item.title.endswith(f"{start} to {end}")
             assert parse_qs(url.query) == {
                 "output": ["JSON"],
                 "p_id": [item.fields["npdes_id"]],

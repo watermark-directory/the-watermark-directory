@@ -1,0 +1,30 @@
+id: dmr-oh0026328-mansfield-2026
+title: CITY OF MANSFIELD WWTP (OH0026328) discharge monitoring, 2026
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0026328 --start 2026-01-01 --end 2026-12-31 --out data/extracted/mansfield/oh0026328-2026.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0026328
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0026328&start_date=01%2F01%2F2026&end_date=12%2F31%2F2026
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:mansfield
+storage:
+- relpath: extracted/mansfield/oh0026328-2026.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2027-01-01'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- mansfield
+notes: '[verified] Ohio EPA permit 2PE00001*PD (OH0026328), data/extracted/oepa/mansfield/2PE00001.npdes.yaml.
+  EPA ECHO reports 10 monthly averages for flow parameter 50050 at outfall 001 in 2026. The mean covers
+  only reported months.'

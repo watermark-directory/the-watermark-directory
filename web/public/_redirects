@@ -197,10 +197,12 @@
 /network/van-wert/study/ /network/van-wert/study/f/van-wert-mega-site/ 301
 /network/van-wert/study/:chapter /network/van-wert/study/f/van-wert-mega-site/:chapter 301
 /network/van-wert/study/:chapter/ /network/van-wert/study/f/van-wert-mega-site/:chapter/ 301
-/network/wapakoneta/study /network/wapakoneta/study/f/npdes-oh0027952 301
-/network/wapakoneta/study/ /network/wapakoneta/study/f/npdes-oh0027952/ 301
-/network/wapakoneta/study/:chapter /network/wapakoneta/study/f/npdes-oh0027952/:chapter 301
-/network/wapakoneta/study/:chapter/ /network/wapakoneta/study/f/npdes-oh0027952/:chapter/ 301
+/network/wapakoneta/study /network/wapakoneta/ 301
+/network/wapakoneta/study/ /network/wapakoneta/ 301
+/network/wapakoneta/study/:chapter /network/wapakoneta/ 301
+/network/wapakoneta/study/:chapter/ /network/wapakoneta/ 301
+/network/wapakoneta/study/f/npdes-oh0027952 /network/wapakoneta/ 301
+/network/wapakoneta/study/f/npdes-oh0027952/* /network/wapakoneta/ 301
 /network/wilmington/study /network/wilmington/study/f/cosler-farm-campus 301
 /network/wilmington/study/ /network/wilmington/study/f/cosler-farm-campus/ 301
 /network/wilmington/study/:chapter /network/wilmington/study/f/cosler-farm-campus/:chapter 301

@@ -12,7 +12,6 @@ import { features } from "@watermark/core/features";
  */
 import LocalFacilities from "~/components/LocalFacilities.astro";
 import { localFacilities } from "~/lib/localFacilities";
-import { resolveStudyFacility } from "@watermark/core/study";
 import Icon from "~/components/Icon.astro";
 import SiteMasthead from "~/components/SiteMasthead.astro";
 import SiteLocked from "~/components/SiteLocked.astro";
@@ -30,7 +29,7 @@ import {
   comingSoonWalks,
   siteRollup,
 } from "@watermark/core/sites";
-import { studyBaseline, studyPreview } from "@watermark/core/study";
+import { studyBaseline, studyFacilities, studyPreview } from "@watermark/core/study";
 
 export function getStaticPaths() {
   return comingSoonSites().map((site) => ({ params: { site: site.slug }, props: { site } }));
@@ -50,12 +49,12 @@ const issueUrl = site.issue
 // arbitrary peer rather than the active site.
 const heldStory = comingSoonWalks(site.slug)[0];
 
-// Preview the study without opening the full chapter routes. Only locked places and
-// places without a profile should legitimately lack a preview in a production build.
+// Keep place previews for sites without a facility. A plant alone has no study to preview.
 const facilities = site.locked ? [] : localFacilities(site.slug);
-const studySubject = facilities.length > 1 ? resolveStudyFacility(site.slug) : null;
-const study = site.locked ? null : studyPreview(site.slug);
-if (import.meta.env.PROD && !site.locked && !study && bundleSiteSlugs().includes(site.slug)) {
+const studySubject = facilities.length ? studyFacilities(site.slug)[0] : null;
+const expectPreview = !site.locked && (facilities.length === 0 || !!studySubject);
+const study = expectPreview ? studyPreview(site.slug) : null;
+if (import.meta.env.PROD && expectPreview && !study && bundleSiteSlugs().includes(site.slug)) {
   throw new Error(`Missing tracking-page study for ${site.slug}. Check the site bundle export.`);
 }
 const studyChapters = study?.toc.flatMap((p) => p.chapters) ?? [];
@@ -117,11 +116,15 @@ const doors = [
     title: "Who's involved",
     desc: "The people, companies, agencies, and properties named in the records.",
   },
-  {
-    kind: "Impact study",
-    title: "The impact study",
-    desc: "What the records say about water, land, power, and money, one chapter at a time.",
-  },
+  ...(study
+    ? [
+        {
+          kind: "Impact study",
+          title: "The impact study",
+          desc: "What the records say about water, land, power, and money, one chapter at a time.",
+        },
+      ]
+    : []),
 ];
 ---
 
@@ -202,7 +205,7 @@ const doors = [
         <section class="netsite-study" aria-labelledby="netsite-study-h">
           <div class="netsite-kicker">The impact study so far</div>
           <h2 class="netsite-study-h" id="netsite-study-h">
-            {studySubject ? `Impact study for ${studySubject.name}` : (study.hasFacility || study.otherFacility)
+            {facilities.length > 1 && studySubject ? `Impact study for ${studySubject.name}` : (study.hasFacility || study.otherFacility)
               ? `What the records can already tell you about ${site.place}`
               : `Where an impact study of ${site.place} would start`}
           </h2>

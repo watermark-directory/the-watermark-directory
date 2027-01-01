@@ -1,0 +1,30 @@
+id: dmr-oh0142581-ashville-2026
+title: ASHVILLE VILLAGE WRRF (OH0142581) discharge monitoring, 2026
+scope: extracted
+status: needs-review
+producer:
+  kind: connector
+  command: dmr OH0142581 --start 2026-01-01 --end 2026-12-31 --out data/extracted/ashville/oh0142581-2026.dmr.yaml
+  connector_ref: watermark.hydrology.connectors.echo_dmr
+  source: EPA ECHO eff_rest_services.get_effluent_chart, NPDES OH0142581
+  external_url: https://echodata.epa.gov/echo/eff_rest_services.get_effluent_chart?output=JSON&p_id=OH0142581&start_date=01%2F01%2F2026&end_date=12%2F31%2F2026
+license: U.S. Government work (public domain)
+access_tier: public
+site_scope: site:ashville
+storage:
+- relpath: extracted/ashville/oh0142581-2026.dmr.yaml
+  media_type: application/x-yaml
+  lfs: false
+refresh:
+  cadence: quarterly
+  ttl_days: 180
+  last_refreshed: '2027-01-01'
+provenance: connector
+tags:
+- npdes
+- dmr
+- echo
+- ashville
+notes: '[verified] Ohio EPA permit 4PC00103*BD (OH0142581), data/extracted/ashville/treatment-works.yaml.
+  EPA ECHO reports 11 monthly averages for flow parameter 50050 at outfall 001 in 2026. The mean covers
+  only reported months.'
