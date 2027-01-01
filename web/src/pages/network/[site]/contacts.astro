@@ -16,7 +16,6 @@ import { features } from "@watermark/core/features";
  */
 import ReaderText from "~/components/ReaderText.astro";
 import Base from "~/layouts/Base.astro";
-import Icon from "~/components/Icon.astro";
 import SectionLocked from "~/components/SectionLocked.astro";
 import BulletinBoard from "@watermark/viz/islands/contacts/BulletinBoard.tsx";
 import PetitionConnect from "@watermark/viz/islands/contacts/PetitionConnect.tsx";
@@ -60,24 +59,20 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   {locked ? (
     <div class="contacts contacts--locked">
       <header class="contacts-head">
-        <a class="contacts-back" href={withSite()}>← Back to the site</a>
         <div class="contacts-kicker">Site contacts · {dateline}</div>
         <h1>Contacts</h1>
       </header>
-      <SectionLocked section="contacts" />
+      <SectionLocked section="contacts" label="The contact directory" holds="a list of public officials and community groups documented in local sources" />
     </div>
   ) : (
     <div class="contacts">
       <header class="contacts-head">
-        <a class="contacts-back" href={withSite()}>← Back to the site</a>
         <div class="contacts-head-row">
           <div class="contacts-head-main">
             <div class="contacts-kicker">Site contacts · {dateline}</div>
             <h1>Contacts</h1>
             <p class="contacts-lead">
-              The people and bodies to reach on this site — the officials the record names, and the
-              organizers and groups around it. Every contact is <strong>drawn from the record</strong>
-              that names it; nothing here is invented, and the routing shown is public.
+              Find officials, organizations and community groups named in the {site.place} record. Each entry lists its source and any public contact links.
             </p>
           </div>
           {features.submissions && (<a class="contacts-submit" href={submitHref}>
@@ -88,29 +83,25 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
       </header>
 
       {/* No-JS filter state — radios precede the toolbar + list so `:checked ~` reaches them. */}
-      {filters.map((f, i) => (
-        <input type="radio" name="contact-filter" id={`cf-${f.key}`} class="contacts-filter-radio" checked={i === 0} />
-      ))}
-
-      <div class="contacts-toolbar" role="tablist" aria-label="Filter contacts by kind">
-        {filters.map((f) => (
-          <label class:list={["contacts-filter", `cf-${f.key}`]} for={`cf-${f.key}`}>
-            {f.label}
-            <span class="contacts-filter-n">{contactCount(contacts, f.key)}</span>
-          </label>
+      {filters.length > 2 && <>
+        {filters.map((f, i) => (
+          <input type="radio" name="contact-filter" id={`cf-${f.key}`} class="contacts-filter-radio" checked={i === 0} />
         ))}
-      </div>
 
-      <div class="contacts-count">
-        <span class="contacts-count-l">{contacts.length} {contacts.length === 1 ? "contact" : "contacts"} · public routing</span>
-        <span class="contacts-count-rule" aria-hidden="true"></span>
-      </div>
-
+        <div class="contacts-toolbar" role="group" aria-label="Filter contacts by kind">
+          {filters.map((f) => (
+            <label class:list={["contacts-filter", `cf-${f.key}`]} for={`cf-${f.key}`}>
+              {f.label}
+              <span class="contacts-filter-n">{contactCount(contacts, f.key)}</span>
+            </label>
+          ))}
+        </div>
+      </>}
       <div class="contact-list">
         {contacts.map((c) => {
           const k = KIND_META[c.kind];
           return (
-            <article class:list={["contact", `contact--${k.mod}`, `contact-${c.kind}`]}>
+            <article id={c.id} class:list={["contact", `contact--${k.mod}`, `contact-${c.kind}`]}>
               <div class="contact-body">
                 <div class="contact-meta">
                   <span class:list={["contact-kind", `is-${k.mod}`]}>{k.label}</span>
@@ -134,7 +125,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
                 )}
                 <div class="contact-foot">
                   <span class="contact-source" title="Where this contact is documented">
-                    <Icon name="repo" size={11} /> <ReaderText text={c.source} slug={slug} />
+                    Source · <ReaderText text={c.source} slug={slug} />
                   </span>
                   {c.issue && (
                     <a class="contact-gh" href={`https://github.com/watermark-directory/the-watermark-directory/issues/${c.issue}`} rel="noopener noreferrer">
@@ -151,9 +142,6 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
                     turnstileSiteKey={tsKey}
                   />
                 )}
-              </div>
-              <div class="contact-aside">
-                <span class="contact-id">{c.id}</span>
               </div>
             </article>
           );
@@ -176,59 +164,14 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     margin: 0 auto;
     padding: 1.5rem 0 4rem;
   }
-  .contacts-back {
-    display: inline-block;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    letter-spacing: 0.02em;
-    color: var(--bosc-muted);
-    text-decoration: none;
-    margin-bottom: 1.25rem;
-  }
-  .contacts-back:hover { color: var(--bosc-forest); }
   .contacts-head-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 2rem;
   }
-  .contacts-kicker {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--bosc-muted);
-    margin-bottom: 0.4rem;
-  }
-  .contacts h1 {
-    font-family: var(--bosc-sans);
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin: 0 0 0.6rem;
-  }
-  .contacts-lead {
-    max-width: 42rem;
-    color: var(--bosc-ink);
-    line-height: 1.55;
-    margin: 0;
-  }
-  .contacts-lead strong { font-weight: 650; }
-  .contacts-submit {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-caption-rel);
-    letter-spacing: 0.02em;
-    color: var(--bosc-forest);
-    border: 1px solid var(--bosc-rule);
-    padding: 0.45rem 0.7rem;
-    text-decoration: none;
-    background: var(--bosc-surface);
-  }
-  .contacts-submit:hover { border-color: var(--bosc-forest); }
+  .contacts-lead { margin:0; }
+  .contacts-submit { flex:none; display:inline-flex; align-items:center; gap:.4rem; text-decoration:none; }
 
   /* No-JS filtering: radios drive `:checked ~` visibility on the list below. */
   .contacts-filter-radio { position: absolute; opacity: 0; pointer-events: none; }
@@ -252,30 +195,13 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     border: 1px solid transparent;
   }
   .contacts-filter:hover { color: var(--bosc-ink); }
-  .contacts-filter-n {
-    font-size: var(--fs-micro-rel);
-    color: var(--bosc-faint);
-  }
-  .contacts-count {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin: 1rem 0 0.9rem;
-  }
-  .contacts-count-l {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-micro-rel);
-    letter-spacing: 0.02em;
-    color: var(--bosc-muted);
-    white-space: nowrap;
-  }
-  .contacts-count-rule { flex: 1; height: 1px; background: var(--bosc-rule); }
 
-  .contact-list { display: flex; flex-direction: column; }
+  .contact-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap:0 2rem; margin-top:1.4rem; border-top:1px solid var(--bosc-rule); }
   .contact {
     display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
+    flex-direction:column;
+    gap:.6rem;
+    min-width:0; overflow-wrap:anywhere;
     padding: 1.15rem 0;
     border-bottom: 1px solid var(--bosc-rule);
   }
@@ -301,12 +227,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     font-size: var(--fs-nano-rel);
     color: var(--bosc-faint);
   }
-  .contact-name {
-    font-family: var(--bosc-sans);
-    font-size: 1.05rem;
-    font-weight: 650;
-    margin: 0 0 0.15rem;
-  }
+  .contact-name { margin:0 0 .3rem; }
   .contact-role {
     font-size: var(--fs-meta-rel);
     color: var(--bosc-muted);
@@ -332,6 +253,7 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   }
   .contact-link:hover { text-decoration: underline; }
   .contact-foot {
+    flex-wrap:wrap;
     display: flex;
     align-items: center;
     gap: 0.9rem;
@@ -339,15 +261,9 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
     font-size: var(--fs-micro-rel);
     color: var(--bosc-faint);
   }
-  .contact-source { display: inline-flex; align-items: center; gap: 0.3rem; }
+  .contact-source { font-size:.82rem; line-height:1.5; }
   .contact-gh { color: var(--bosc-muted); text-decoration: none; }
   .contact-gh:hover { color: var(--bosc-forest); }
-  .contact-aside { flex: none; text-align: right; }
-  .contact-id {
-    font-family: var(--bosc-mono);
-    font-size: var(--fs-nano-rel);
-    color: var(--bosc-faint);
-  }
   .contacts-listfoot {
     margin-top: 1.4rem;
     font-size: var(--fs-sm-rel);
@@ -364,9 +280,8 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   #cf-official:checked ~ .contacts-toolbar .cf-official,
   #cf-group:checked ~ .contacts-toolbar .cf-group,
   #cf-outlet:checked ~ .contacts-toolbar .cf-outlet {
-    color: var(--bosc-ink);
-    border-color: var(--bosc-rule);
-    background: var(--bosc-surface);
+    color: white;
+    background: var(--bosc-forest);
   }
   #cf-petitioner:checked ~ .contact-list .contact:not(.contact-petitioner),
   #cf-organizer:checked ~ .contact-list .contact:not(.contact-organizer),
@@ -379,6 +294,5 @@ const isPetitionTarget = (kind: Contact["kind"]): boolean => kind === "petitione
   @media (max-width: 40rem) {
     .contacts-head-row { flex-direction: column; gap: 1rem; }
     .contact { flex-direction: column; gap: 0.5rem; }
-    .contact-aside { text-align: left; }
   }
 </style>

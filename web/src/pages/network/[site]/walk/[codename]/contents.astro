@@ -12,7 +12,7 @@ import Base from "~/layouts/Base.astro";
 import { siteBase } from "@watermark/core/routes";
 import { siteHref } from "@watermark/core/site";
 import { walkComingSoon, walkHostSites } from "@watermark/core/sites";
-import { type Walk, chapterHref, walkFor, walkHomeHref } from "@watermark/core/walk";
+import { type Walk, chapterHref, walkFor } from "@watermark/core/walk";
 
 export async function getStaticPaths() {
   const paths = [];
@@ -41,7 +41,7 @@ export async function getStaticPaths() {
 
 const { slug, codename } = Astro.props as { slug: string; codename: string };
 const story = walkFor(slug, codename) as Walk;
-const firstSlug = story.chapters[0]?.slug ?? "";
+const first = story.chapters.find((c) => c.live);
 // Counted, not written down. This route renders for EVERY registered story on every host site, and
 // the copy used to say "six chapters" and "all six are live" — true of Lima's walk and of nothing
 // guaranteed about the next one. `StoryChapters` renders each chapter's real `live` state right
@@ -56,40 +56,20 @@ const trailLabels = { [codename]: story.title };
 <Base
   title="The story"
   section="story"
-  description={`The narrative spine over this site's record: ${total} chapters that tell the story and teach you to read the documents.`}
+  description={`Follow ${story.title} through ${total} chapters and the documents behind each one.`}
   trailLabels={trailLabels}
 >
   <div class="walk-onramp">
-    <p><a href={walkHomeHref(story)}>← Start here</a></p>
-    <div class="walk-kicker">Watermark · story</div>
-    <h1>The story, chapter by chapter</h1>
+    <div class="walk-kicker">{story.title} · {total} chapters</div>
+    <h1>Chapter guide</h1>
     <p class="walk-onramp-lead">
-      {total} chapters, ordered cause → consequence. Each advances the story and
-      teaches one record-reading skill, anchored to a real document you can open
-      and check. Follow it straight through, or drop into any chapter and peel off
-      into the library when something catches your eye.
+      Follow the project through its public records. Each chapter shows how to read a document and check the evidence yourself.
     </p>
-
     <StoryChapters story={story} variant="full" />
-
-    <p class="stub-note">
-      {allLive ? (
-        <Fragment>
-          All {total} chapters are live, end to end — each teaches one record-reading
-          skill through the Record Teardown pattern, in cause → consequence order.
-        </Fragment>
-      ) : (
-        <Fragment>
-          {total - drafting} of {total} chapters are live — each teaches one record-reading
-          skill through the Record Teardown pattern, in cause → consequence order. The rest
-          are drafting, and say so above.
-        </Fragment>
-      )}
-    </p>
-
+    {!allLive && <p class="stub-note">{total - drafting} of {total} chapters are available.</p>}
     <div class="walk-cta">
-      <a class="btn" href={chapterHref(story, firstSlug)}>Start the story →</a>
-      <a class="walk-cta-secondary" href={siteHref(slug, "/record/")}>or browse the archive</a>
+      {first && <a class="btn" href={chapterHref(story, first.slug)}>Start the story →</a>}
+      <a class="walk-cta-secondary" href={siteHref(slug, "/record/")}>Browse the record →</a>
     </div>
   </div>
 </Base>

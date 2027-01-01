@@ -113,6 +113,9 @@ describe("navigation surfaces — the nav-diet ceiling (#1893)", () => {
       "/s/stories/x/one",
       "/s/stories/x/two",
     ]);
+    mega.mega.spine.locked = true;
+    expect(navItemLinks(mega).map((l) => l.href)).toEqual(["/s"]);
+    expect(navItemDestinations(mega)).toEqual(navItemLinks(mega));
   });
 });
 
