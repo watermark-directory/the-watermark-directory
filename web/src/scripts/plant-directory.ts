@@ -95,7 +95,8 @@ compare.addEventListener("click", () => {
 form.addEventListener("reset", () => {
   selected.clear();
   comparing = false;
-  queueMicrotask(render);
+  // A microtask can run before the browser restores the default form values.
+  setTimeout(render, 0);
   form.scrollIntoView({ block: "start" });
 });
 actions.hidden = false;
