@@ -78,13 +78,17 @@ def test_compute_command_renders_all_three_water_bound_cases(
         # Documented evaporative (Fort Wayne since #1450): both bounds print, as for Lima.
         assert "(low, recovers #1)" in run("fort-wayne")
 
-        # Upper-only (Findlay, unknown): the dry lower bound is None, so only the evaporative
+        # Upper-only (Troy-Piqua, unknown): the dry lower bound is None, so only the evaporative
         # upper bound prints, and the loop-closes line is REPLACED by the "does not bound" footer.
-        fnd = run("findlay")
-        assert "cooling-water back-solve: upper bound only" in fnd
-        assert "does not bound the low; #1641 D4" in fnd
-        assert "the loop closes" not in fnd
-        assert "the cooling-water back-solve does not bound a dry/undisclosed-method campus" in fnd
+        piqua = run("troy-piqua")
+        assert "cooling-water back-solve: upper bound only" in piqua
+        assert "does not bound the low; #1641 D4" in piqua
+        assert "the loop closes" not in piqua
+        assert (
+            "the cooling-water back-solve does not bound a dry/undisclosed-method campus" in piqua
+        )
+
+        assert "cooling-water back-solve: not applicable" in run("findlay")
 
         # Not applicable (Urbana, closed_loop_dry): both bounds are None -> the method is N/A and
         # the loop-closes line is absent.

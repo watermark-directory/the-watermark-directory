@@ -1,17 +1,17 @@
 # Sharp et al. v. City of Wilmington, Ohio et al. — structured litigation record
 #
-# The federal case over the City's data-center ordinances (site: wilmington). Ingested from the
-# one filing govinfo publishes, the order granting Amazon Data Services, Inc. intervention:
+# The federal case over the City's data-center ordinances (site: wilmington). Doc. 43 appears in
+# an amicus attachment. Doc. 22 is the one filing govinfo publishes, the order granting Amazon Data Services, Inc. intervention:
 #   data/documents/legal/wilmington/USCOURTS-ohsd-1_26-cv-00448-0.pdf  (Doc. 22, filed 2026-06-09)
 # #1471 · sub-issue of #1277 · strengthens `record`.
 #
 # TAG VOCABULARY (per CLAUDE.md / evidentiary-discipline):
-#   [verified]  — read from Doc. 22 itself, or from govinfo's package metadata for this case.
+#   [verified]  — read from Docs. 22 and 43, or from govinfo's package metadata for this case.
 #   [reference] — reported in press; carried in data/extracted/wilmington/data-centers.md §1.2 and
 #                 the 2026-11-02 update, not re-read here.
-#   [open]      — not in the corpus: the ~2026-07-14 order, the complaint, the docket sheet.
+#   [open]      — not in the corpus: the complaint, the docket sheet.
 
-as_of: "2026-12-20"
+as_of: "2026-12-31"
 site: wilmington
 strengthens: [record]
 issue: "watermark-directory/the-watermark-directory#1471"
@@ -62,6 +62,24 @@ docket_entries_read:
       Plaintiffs' reply by 2026-06-15. Hearing on Doc. 5 remains set for 2026-06-16, 10:00 a.m.,
       Courtroom 7, Room 117.
     docket_numbers_named: [5, 11, 13, 19, 20, 21, "21-1"]
+  - doc: 43
+    filed: "2026-07-14"
+    type: order
+    source:
+      retrieved_from: "https://www.supremecourt.ohio.gov/pdf_viewer/pdf_viewer.aspx?pdf=1009241.pdf&source=DL_Clerk&subdirectory=2026-1165%5CDocketItems"
+      locator: "Ohio Supreme Court 2026-1165, amicus attachment 1, PDF pp. 19–20, federal PAGEID 956–957"
+      sha256: "b7fe709cd08a8635f67c9824d02c956d28a7b1dcf440835106e2667cef529e5e"
+      retrieved: "2026-12-31"
+    holding: >-
+      [verified] Agreed order. Amazon did not object and reserved its rights.
+      The order states no merits finding about mailed notice.
+    orders: >-
+      [verified] The Planning Commission must defer data-center site-plan decisions until
+      council action ratifying, replacing or reenacting O-24-70, O-25-36 and O-25-48 takes
+      effect. Public meetings for informational revisions or decisions require 14 days of
+      advance email notice to plaintiffs’ counsel with the agenda and application materials.
+      Allow witnesses, cross-examination and rebuttal at decision meetings. Apply the law
+      effective when deciding. Parties may seek modification or dissolution.
 
 answers_in_register:
   - register: "data/extracted/wilmington/data-centers.md §1.2"
@@ -71,6 +89,5 @@ answers_in_register:
       date (2026-05-22) is still [reference]: Doc. 22 cites the motion as Doc. 13 without dating it.
 
 open:
-  - "[open] The ~2026-07-14 order on Plaintiffs' TRO / preliminary-injunction motion (Doc. 5) — the order the press reports as requiring the City to redo three ordinances for defective 30-day mailed notice. Not in govinfo's package (one granule, Doc. 22, as of 2026-12-20); CourtListener refused automated access (HTTP 403). PACER pull."
   - "[open] The complaint and amended complaint (Clinton County Common Pleas, 2026-03-25 / 2026-04-21) and the notice of removal."
   - "[open] Any ruling after 2026-07-14, and the case's current status."

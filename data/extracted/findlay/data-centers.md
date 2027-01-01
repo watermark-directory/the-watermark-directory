@@ -55,8 +55,8 @@ host's SEC filing and the customer's own release.
   card in [MARA's location directory](https://www.mara.com/locations) labels
   150 MW as gross site capacity. [verified] One Power's S-1 describes the
   30 MW transformer bay and the 150 MW site lease. [inference] At full
-  capacity, the unknown-cooling PUE band of 1.10–1.50 implies 100–136.4 MW
-  IT with 115.4 MW at PUE 1.30. Use the gross 150 MW once for grid comparisons.
+  capacity, the mining cooling scenario below implies 100–130.4 MW
+  IT with 113.2 MW at PUE 1.325. Use the gross 150 MW once for grid comparisons.
   The historical transformer rating supplies no floor on present server load.
 - [open] The [operator's water discussion](https://www.mara.com/posts/the-digital-gold-rush-how-much-water-does-bitcoin-mining-actually-use)
   describes immersion technology and a different facility's water use. The
@@ -270,3 +270,27 @@ registration statement as a "Form S-1/A." EDGAR types the 2025-01-23 filing (acc
 an amendment, which is what a JOBS Act confidential-submission lineage looks like: the first
 *public* filing after a DRS and DRS/A is a Form S-1 even though its content amends the draft. All
 citations here now read S-1.
+
+## December 31, 2026 · Mining cooling and the operating boundary
+
+[reference] MARA's [environmental response](https://financialfilings.com/filings/mara-holdings-inc/environmental-social-information/2026/76080955/)
+identifies Findlay alongside Hannibal and Hopedale in §7.1.1.3. In §3.6.1 the
+company reports no cooling water for its mining operations and describes
+air and immersion systems. The example with measured gallons is in Texas.
+
+[reference] In the [June 4 Ohio committee record](../legal/select-committee-2026/hearings-audio/bosc-committee-hearing-2026-06-04-pm2.index.yaml),
+MARA's representative describes those methods across the Ohio mines and says
+they avoid freshwater cooling. See the [machine transcript](../legal/select-committee-2026/hearings-audio/bosc-committee-hearing-2026-06-04-pm2.transcript.md)
+at 01:09 and 01:33. The 12:42 discussion concerns testing and a Long Ridge example.
+
+[inference] For the 150 MW full-build mining scenario, assume dry heat rejection
+and zero operating cooling makeup. Both statements support the water assumption.
+Immersion by itself would leave the external heat exchanger unspecified. Applying
+the dry PUE range of 1.15–1.50 gives 100–130.4 MW IT, central 113.2 MW.
+This supersedes the previous unknown-method screen. [open] The particular
+circuit at Findlay, meter readings, domestic demand and any future AI build.
+
+[verified] MARA's [2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm)
+pp. 12–13 reports 28 MW operational, 150 MW total and 1.3 EH/s energized
+for Central Ohio at year end. [inference] The capacity matches Findlay, but
+the row is regional. Do not treat 28 MW as a dated Findlay IT measurement.
