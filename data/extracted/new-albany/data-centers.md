@@ -411,3 +411,18 @@ covers every new greenfield building since 2019. Its [design explanation](https:
 describes a sealed loop without ongoing evaporative loss. [inference] Model these new builds
 under that standard, subject to confirmation. [open] Building-specific equipment, any exceptions
 and fill quantities. Keep Intel's permitted towers and the NAL2 project separate.
+
+## Project design and operating boundary, January 1, 2027
+
+[reference] [QTS’s November 2023 announcement](https://q.com/resources/qts-expands-development-into-ohio/)
+assigns Freedom design to its 93-acre New Albany development. Its
+[2022 sustainability report, p. 34](https://q.com/wp-content/uploads/2024/07/25-0252_SUS_2022Sustainability-Report_v10.pdf#page=34)
+describes pumped refrigerant and outside-air economization without cooling water.
+[inference] Apply dry rejection to [NAL1](https://q.com/data-centers/new-albany-1/).
+The current operator directory lists 1235 and 1225 Beech Road.
+[verified] The [Ohio EPA construction list, p. 399](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=399)
+uses 1275 for NAL1 (4GC09223*AG) and 785 for NAL2 (4GC09310*AG).
+These are project addresses recorded in 2023. [inference] The announced acreage matches the combined 56 and 37 acres
+in §6. Keep the 222 MW development figure separate from NAL1 and the
+[second pair](https://q.com/data-centers/new-albany-2/) at 785 and 675 Beech.
+[open] Installed fluid circuits, later design revisions and actual withdrawals.

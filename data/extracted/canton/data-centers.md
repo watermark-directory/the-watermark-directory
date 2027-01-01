@@ -54,7 +54,15 @@ project figure below is `[reference]` until a deed, ordinance or abatement is pu
 
 ### Hydrology screen
 
-- `[open]`. No water draw is disclosed.
+- [reference] [Corscale’s water FAQ](https://www.mdgcanton.com/) estimates about 400,000 gallons
+  per day for Midwest Digital Gateway and compares it with 10 MGD of available city
+  capacity. This is a campus projection. The FAQ leaves the averaging period open.
+- [inference] The [hybrid screen](../../reference/oepa/cooling-reconciliation.yaml)
+  estimates 0.96 MGD annual average cooling makeup at 161.8 MW IT and five months
+  of assistance. This is 2.4 times the developer’s 0.40 MGD campus figure. If both
+  apply to the same buildout, supply and period, the modeled cooling demand alone
+  would exceed total supply. Keep the discrepancy visible. Neither cooling makeup
+  nor the fraction evaporated can be derived from the FAQ.
 
 ## 2 — Panattoni "Project Shelby" (East Side, former Ford site)
 
@@ -97,3 +105,13 @@ project figure below is `[reference]` until a deed, ordinance or abatement is pu
 - <https://spectrumnews1.com/oh/columbus/news/2026/07/28/zoning--canton--data-centers--regulations--stark-county->
   `[reference]`
 - <https://realestate.starkcountyohio.gov> — Auditor search, down for maintenance 2026-11-02
+
+## Construction coverage and cooling scope, January 1, 2027
+
+[verified] [Ohio EPA’s December 31 construction list, p. 658](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=658)
+names MDG Canton Purchaser LLC at Millerton Street SE and Central Avenue SE,
+3GC17126*AG, issued August 7, 2026. Its 102 acres describe construction disturbance.
+[reference] [Corscale](https://www.mdgcanton.com/) describes local ambient conditions
+and discusses recirculation generally. [open] Neither source specifies a wet stage,
+a design day or seasonal duty. The hybrid scenario still relies on reporting for
+the evaporative component.

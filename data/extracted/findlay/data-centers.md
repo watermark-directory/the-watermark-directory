@@ -294,3 +294,14 @@ circuit at Findlay, meter readings, domestic demand and any future AI build.
 pp. 12–13 reports 28 MW operational, 150 MW total and 1.3 EH/s energized
 for Central Ohio at year end. [inference] The capacity matches Findlay, but
 the row is regional. Do not treat 28 MW as a dated Findlay IT measurement.
+
+## Checking the mining boundary, January 1, 2027
+
+[verified] The [December 31 Ohio EPA construction list, p. 342](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=342)
+identifies 2GC07756*BG at 12385 Township Road 215 as One Energy Solutions’
+North Findlay Wind Campus. This record cannot establish MARA’s cooling system.
+[reference] [MARA’s 2024 recap](https://www.mara.com/posts/mara-insights-2024-series-recap)
+names Findlay in its Ohio expansion. It reports a 25% immersion share across
+operations without assigning equipment to Findlay. [inference] Retain the dry
+mining scenario from the Ohio testimony above. Leave both the local technology
+mix and the external heat rejection equipment open.

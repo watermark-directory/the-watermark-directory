@@ -1,0 +1,35 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Coshocton IT scenarios and cooling evidence for four Ohio campuses
+  method: Public project pages and visual review of one-based PDF pages. Digests cover downloaded files.
+  requests_sent: 0
+  active_projects: 19
+  project_specific_cooling: 16
+  primary_power_inputs: 18
+sources:
+- url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+  locator: December 31, 2026 construction list, pages 86, 179, 342, 399 and 658
+  sha256: b338632412144c8744c8e7d245891ad9b36c5968e2448c0547fec90c27e3d9ae
+- url: https://aligneddc.com/northeast-ohio-data-centers/
+  locator: CMH-02 and NEO-01 address tabs, shared cooling and sustainability sections
+  sha256: cacef5a364d824a25ea03ec140eefe26f0d004a7f28e4fae65f749f9c554caf2
+- url: https://athensindependent.com/data-centers-across-appalachian-ohio/
+  locator: Coshocton County, attributed final buildout capacity
+- url: https://frontier-companies.com/property/cip-parcel-a/?es_category%5B0%5D=225
+  locator: Electric Service Options, option 1
+- url: https://q.com/resources/qts-expands-development-into-ohio/
+  locator: November 27, 2023, paragraph 2
+- url: https://q.com/why-qts/innovation-in-action/
+  locator: Liquid cooling and standard design
+- url: https://q.com/wp-content/uploads/2024/07/25-0252_SUS_2022Sustainability-Report_v10.pdf
+  locator: Water Usage Effectiveness, page 34
+  sha256: 85d82304a09d2f91960ebdf1b491b2fc8bb24c48db06c4820d813f6cc6d534bb
+- url: https://perkinstownship.com/wp-content/uploads/2026/05/March-24-2026-Regular-Session-Minutes.pdf
+  locator: Public Forum, page 4
+  sha256: 848edc25316b665b11d9854f8916e8cb12fabc6a212654f964c83a8a517bc8ed
+- url: https://aligneddc.com/case-studies/brownfield-redevelopment-perkins-township-ohio/
+  locator: NEO-01 comparison with former industrial operations
+- url: https://www.mdgcanton.com/
+  locator: Water use and FAQ on projected daily water use
+- url: https://www.mara.com/posts/mara-insights-2024-series-recap
+  locator: Acquisitions list item 4 and Immersion Cooling
