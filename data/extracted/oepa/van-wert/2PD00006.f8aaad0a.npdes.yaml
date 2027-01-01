@@ -60,6 +60,9 @@ permit:
   - 'public_notice_date inferred from the letter date 2026-05-18 — SUPERSEDED: the letter date is
     the modification ACTION date; the public notice date is 2026-05-25 (composite sheet 49).'
   facility_name: Van Wert WWTP
+  # Ohio EPA dates from modification.effective and modification.expires for this source_path.
+  effective_date: '2026-07-01'
+  expiration_date: '2030-05-31'
   permit_no: 2PD00006*WD
   permit_action: modification
   # Normalized to the bare permittee. The letter is addressed "Van Wert WWTP / Greg Reinhart /

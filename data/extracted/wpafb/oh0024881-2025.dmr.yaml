@@ -1,0 +1,127 @@
+meta:
+  subject: DAYTON WWTP (NPDES OH0024881) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0024881 --start 2025-01-01 --end 2025-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0024881
+  name: DAYTON WWTP
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: M
+  snc_status: Failure to Report DMR - Not Received
+  window: 2025-01-01..2025-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 12
+  actual_flow_mean_mgd: 52.035
+  actual_flow_mean_cfs: 80.51
+  actual_flow_min_mgd: 38.222
+  actual_flow_max_mgd: 74.715
+  flow_pct_of_design: null
+  overflow_outfalls: 2
+  active_overflow_outfalls: 0
+  reported_exceedances: 0
+seasonality:
+  n_months: 12
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 49.2748
+  cool_mean_mgd: 54.7958
+  warm_ratio: 0.899
+  peak_month: 4
+  peak_month_name: Apr
+  peak_mean_mgd: 74.7145
+  cv: 0.201
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2025-12-31'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2025-01-31'
+  value_mgd: 51.722
+  stat_base: MO AVG
+- period_end: '2025-01-31'
+  value_mgd: 78.758
+  stat_base: DAILY MX
+- period_end: '2025-02-28'
+  value_mgd: 57.5573
+  stat_base: MO AVG
+- period_end: '2025-02-28'
+  value_mgd: 139.868
+  stat_base: DAILY MX
+- period_end: '2025-03-31'
+  value_mgd: 60.035
+  stat_base: MO AVG
+- period_end: '2025-03-31'
+  value_mgd: 107.53
+  stat_base: DAILY MX
+- period_end: '2025-04-30'
+  value_mgd: 74.7145
+  stat_base: MO AVG
+- period_end: '2025-04-30'
+  value_mgd: 156.672
+  stat_base: DAILY MX
+- period_end: '2025-05-31'
+  value_mgd: 61.9415
+  stat_base: MO AVG
+- period_end: '2025-05-31'
+  value_mgd: 120.605
+  stat_base: DAILY MX
+- period_end: '2025-06-30'
+  value_mgd: 58.128
+  stat_base: MO AVG
+- period_end: '2025-06-30'
+  value_mgd: 85.51
+  stat_base: DAILY MX
+- period_end: '2025-07-31'
+  value_mgd: 52.323
+  stat_base: MO AVG
+- period_end: '2025-07-31'
+  value_mgd: 85.287
+  stat_base: DAILY MX
+- period_end: '2025-08-31'
+  value_mgd: 43.099
+  stat_base: MO AVG
+- period_end: '2025-08-31'
+  value_mgd: 54.846
+  stat_base: DAILY MX
+- period_end: '2025-09-30'
+  value_mgd: 38.222
+  stat_base: MO AVG
+- period_end: '2025-09-30'
+  value_mgd: 44.306
+  stat_base: DAILY MX
+- period_end: '2025-10-31'
+  value_mgd: 41.935
+  stat_base: MO AVG
+- period_end: '2025-10-31'
+  value_mgd: 74.875
+  stat_base: DAILY MX
+- period_end: '2025-11-30'
+  value_mgd: 41.131
+  stat_base: MO AVG
+- period_end: '2025-11-30'
+  value_mgd: 52.219
+  stat_base: DAILY MX
+- period_end: '2025-12-31'
+  value_mgd: 43.615
+  stat_base: MO AVG
+- period_end: '2025-12-31'
+  value_mgd: 69.514
+  stat_base: DAILY MX
+exceedances: []

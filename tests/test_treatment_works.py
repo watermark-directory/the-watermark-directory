@@ -77,3 +77,29 @@ def test_oregon_city_plant_has_two_tax_ids_on_one_boundary() -> None:
         props = feature["properties"]
         assert props["owner"] == "OREGON CITY OF"
         assert props["situs_address"].startswith("1570 DUPONT RD,")
+
+
+def test_secondary_plant_locations_and_monitoring_match_the_permit() -> None:
+    inventory = {
+        row["npdes_id"]: row
+        for path in (DATA / "reference/echo").glob("*.potw.yaml")
+        for row in safe_load(path.read_text())["facilities"]
+    }
+    for slug, profile in SITES.items():
+        for facility in profile.facilities[1:]:
+            works = facility.works
+            if not works or not facility.project_points:
+                continue
+            permit = safe_load((DATA / "extracted" / works.record_relpath).read_text())["permit"]
+            number = permit["application_no"]
+            assert works.npdes_permits == (number,)
+            assert facility.name == permit["facility_name"]
+            assert facility.map_boundary is None and facility.it_load_mw is None
+            (point,) = facility.project_points
+            assert point.latitude == inventory[number]["latitude"]
+            assert point.longitude == inventory[number]["longitude"]
+            for year in (2025, 2026):
+                path = DATA / "extracted" / slug / f"{number.lower()}-{year}.dmr.yaml"
+                report = safe_load(path.read_text())["permit"]
+                assert report["npdes_id"] == number
+                assert report["window"] == f"{year}-01-01..{year}-12-31"

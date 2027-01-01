@@ -531,6 +531,10 @@ def test_wpafb_records_feed_is_its_in_scope_agency_records(wpafb_bundle: Path) -
         # test_wpafb_exports_at_reference_tier).
         "oepa/wpafb/1PF00000.npdes.yaml",
         "oepa/wpafb/1PD00020.npdes.yaml",
+        "wpafb/oh0024881-2025.dmr.yaml",
+        "wpafb/oh0024881-2026.dmr.yaml",
+        "wpafb/oh0049646-2025.dmr.yaml",
+        "wpafb/oh0049646-2026.dmr.yaml",
     }, f"wpafb records feed moved, got {sorted(records)}"
 
 
@@ -724,6 +728,8 @@ def test_west_union_exports_at_reference_tier(site_bundle: Callable[[str], Path]
         # #1984: the same plant's 2024 ECHO DMR record (OH0028088), a connector pull that joins
         # to no single source document.
         "west-union/wwtp-oh0028088.dmr.yaml",
+        "west-union/oh0028088-2025.dmr.yaml",
+        "west-union/oh0028088-2026.dmr.yaml",
     }, f"committed west-union records feed drifted, got {sorted(rels)}"
 
 
@@ -809,8 +815,10 @@ def test_findlay_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -
         "oepa/findlay/2PD00008.1abaf306.npdes.yaml",
         "oepa/findlay/2PD00008.fs.npdes.yaml",
         "oepa/findlay/2PD00008.npdes.yaml",
+        "findlay/oh0025135-2025.dmr.yaml",
+        "findlay/oh0025135-2026.dmr.yaml",
     }, f"unexpected findlay records feed, got {sorted(r['rel'] for r in records)}"
-    assert len(records) == 16
+    assert len(records) == 18
     # The WARN pair publishes under ``labor`` — the group added for #1460 (contract 1.47.0),
     # because a state-filed plant-closing notice is not a permit, an order, an award, a deed or
     # a pleading, and filing it under the nearest of those would misrepresent the instrument.
@@ -946,6 +954,8 @@ def test_urbana_record_domain_publishes_its_worked_corpus(urbana_bundle: Path) -
         # Note the instrument EXPIRED 2025-11-30; the extraction records that and makes no claim
         # about its current legal status, which no captured source here settles.
         "oepa/urbana/1PD00011.npdes.yaml",
+        "urbana/oh0027880-2025.dmr.yaml",
+        "urbana/oh0027880-2026.dmr.yaml",
     }, f"urbana records feed drifted, got {sorted(by_rel)}"
     assert by_rel["oepa/urbana/1PD00011.npdes.yaml"]["group"] == "permits-npdes"
     assert by_rel["urbana/incentive-instruments.yaml"]["group"] == "incentive-package"
@@ -1004,7 +1014,11 @@ def test_wpafb_exports_at_reference_tier(wpafb_bundle: Path) -> None:
     # separate feed, and `geo/enclave` is the geometry that lifted `places`.
     by_name = _feeds_by_name(out)
     facilities = _rows(out, by_name["facility"])
-    assert [f["kind"] for f in facilities] == ["federal_installation"]
+    assert [f["kind"] for f in facilities] == [
+        "federal_installation",
+        "treatment_works",
+        "treatment_works",
+    ]
     assert facilities[0]["it_load_mw"] is None
     assert facilities[0]["cooling_model"] == "off"
     assert "enclave" in by_name
@@ -1040,10 +1054,14 @@ def test_wpafb_exports_at_reference_tier(wpafb_bundle: Path) -> None:
         # other network site carries the permits of the plants on its own reach.
         "oepa/wpafb/1PF00000.npdes.yaml",  # City of Dayton WRF, OH0024881
         "oepa/wpafb/1PD00020.npdes.yaml",  # Tri-Cities North Regional WWA, OH0049646
+        "wpafb/oh0024881-2025.dmr.yaml",
+        "wpafb/oh0024881-2026.dmr.yaml",
+        "wpafb/oh0049646-2025.dmr.yaml",
+        "wpafb/oh0049646-2026.dmr.yaml",
     }, (
         f"records feed should hold exactly the in-scope agency records, got {sorted(r['rel'] for r in records)}"
     )
-    assert len(records) == 5
+    assert len(records) == 9
 
 
 def test_troy_piqua_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -> None:
@@ -1074,15 +1092,17 @@ def test_troy_piqua_exports_at_reference_tier(site_bundle: Callable[[str], Path]
         "oepa/troy-piqua/1PD00008.npdes.yaml",
         "oepa/troy-piqua/1PD00008.fs.npdes.yaml",
         "troy-piqua/wwtp-oh0027049.dmr.yaml",
+        "troy-piqua/oh0027049-2025.dmr.yaml",
+        "troy-piqua/oh0027049-2026.dmr.yaml",
         "troy-piqua/incentive-instruments.yaml",
         "troy-piqua/city-commission/2024-07-03-improvement-corporation-nda.parties.yaml",
         "troy-piqua/city-commission/2026-01-23-water-wastewater-agreement.parties.yaml",
         "troy-piqua/city-commission/2026-08-03-electric-services-agreement.parties.yaml",
         "troy-piqua/city-commission/2026-08-18-ord-o-7-26-aes-ohio-franchise.resolution.yaml",
     }, (
-        f"records feed should hold exactly the eight in-scope extractions, got {sorted(r['rel'] for r in records)}"
+        f"records feed should hold exactly the ten in-scope extractions, got {sorted(r['rel'] for r in records)}"
     )
-    assert len(records) == 8
+    assert len(records) == 10
 
 
 def test_sidney_exports_at_reference_tier(site_bundle: Callable[[str], Path]) -> None:
@@ -1185,7 +1205,8 @@ def test_wilmington_exports_at_reference_on_filed_cooling_design(
     domains = readiness["domains"]
     assert domains["backdrop"] == domains["facility"] == "live"
     site = site_bundle("wilmington")
-    primary, secondary = _rows(site, _feeds_by_name(site)["facility"])
+    primary, secondary, plant = _rows(site, _feeds_by_name(site)["facility"])
+    assert plant["kind"] == "treatment_works" and not plant["is_primary"]
     assert primary["cooling_model_source"] == "document"
     assert primary["it_load_grounding"] == "screening"
     assert primary["status"] != "withdrawn"
@@ -1255,7 +1276,7 @@ def test_bowling_green_exports_at_reference_tier_on_committed_assembly_geometry(
         "land-assembly": 1,
         "local-legislation": 7,
         "permits-epa": 3,
-        "permits-npdes": 2,
+        "permits-npdes": 4,
         "siting-cases": 1,
         "tariffs": 1,
     }, f"unexpected bowling-green record genres: {by_group}"
@@ -1366,6 +1387,8 @@ def test_van_wert_exports_at_reference_tier_on_committed_campus_geometry(
         "van-wert/council/2026-05-11-ord-26-05-028-annexation.resolution.yaml",
         "van-wert/council/2026-05-11-ord-26-05-029-data-center-code-amendment.resolution.yaml",
         "van-wert/council/2026-05-11-ord-26-05-030-conditional-zoning.resolution.yaml",
+        "van-wert/oh0027910-2025.dmr.yaml",
+        "van-wert/oh0027910-2026.dmr.yaml",
     ]
 
     # The geometry that activated the domain is the recorded holding, not a stub — and the whole

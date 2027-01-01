@@ -271,3 +271,32 @@ portions of existing schedules and approval letters, including revision dates.
   directs commercial plans to the state. Check [Ohio Industrial Compliance](https://com.ohio.gov/divisions-and-programs/industrial-compliance/building-plan-approval-and-application)
   for the QTS Mega Site plan approval and the heat rejection schedule.
   A glycol circuit alone leaves open how heat leaves the building.
+
+## Plants mapped by facility location
+
+For these additional plants the Ohio EPA permit or modification identifies the permittee.
+The matching federal ID links to the EPA ECHO inventory used for the map point.
+Coordinates locate the facility approximately. Parcel boundaries, outfall locations and
+service to nearby projects remain open. Dayton and Tri-Cities are regional plants on the
+Wright-Patterson reach. Their permits belong to the named utilities.
+
+| Watershed point | Permittee | Ohio EPA record | ECHO inventory | Plant |
+| --- | --- | --- | --- | --- |
+| Bowling Green · Middleton Twp | City of Bowling Green | [2PD00009*TD](../data/extracted/oepa/bowling-green/2PD00009.npdes.yaml) | [OH0024139](../data/reference/echo/portage-wwtp.potw.yaml) | Bowling Green Water Pollution Control |
+| Dayton · WPAFB | City of Dayton | [1PF00000*RD](../data/extracted/oepa/wpafb/1PF00000.npdes.yaml) | [OH0024881](../data/reference/echo/great-miami-wwtp.potw.yaml) | City of Dayton Water Reclamation Facility |
+| Dayton · WPAFB | Tri-Cities North Regional Wastewater Authority | [1PD00020*OD](../data/extracted/oepa/wpafb/1PD00020.npdes.yaml) | [OH0049646](../data/reference/echo/great-miami-wwtp.potw.yaml) | Tri-Cities North Regional Wastewater Authority wastewater treatment works |
+| Defiance | City of Defiance | [2PD00013*VD](../data/extracted/oepa/defiance/2PD00013.npdes.yaml) | [OH0024899](../data/reference/echo/maumee-wwtp.potw.yaml) | Defiance Water Pollution Control WWTP |
+| Findlay | City of Findlay | [2PD00008*VD](../data/extracted/oepa/findlay/2PD00008.npdes.yaml) | [OH0025135](../data/reference/echo/maumee-wwtp.potw.yaml) | City of Findlay Water Pollution Control Center |
+| Lima | Allen County Board of Commissioners | [2PH00006*LD](../data/extracted/oepa/oepa-2PH00006-american-ii-permit.npdes.yaml) | [OH0037338](../data/reference/echo/maumee-wwtp.potw.yaml) | American II Wastewater Treatment Plant |
+| Lima | Allen County Board of Commissioners | [2PH00007*MD](../data/extracted/oepa/oepa-2PH00007-american-bath-permit.npdes.yaml) | [OH0023841](../data/reference/echo/maumee-wwtp.potw.yaml) | American Bath wastewater treatment works |
+| Lima | Allen County Board of Commissioners | [2PK00002*LD](../data/extracted/oepa/oepa-2PK00002-shawnee-ii-permit.npdes.yaml) | [OH0023850](../data/reference/echo/maumee-wwtp.potw.yaml) | Shawnee II WWTP |
+| Lima | City of Lima | [2PE00000*OD](../data/extracted/oepa/2PE00000.npdes.yaml) | [OH0026069](../data/reference/echo/maumee-wwtp.potw.yaml) | City of Lima WWTP |
+| Portsmouth · Green Twp | City of Portsmouth | [0PD00013*PD](../data/extracted/oepa/portsmouth/0PD00013.npdes.yaml) | [OH0027197](../data/reference/echo/little-scioto-tygarts-wwtp.potw.yaml) | Lawson Run WWTP |
+| Sandusky · Perkins Twp | City of Sandusky | [2PF00001*SD](../data/extracted/oepa/sandusky/2PF00001.npdes.yaml) | [OH0027332](../data/reference/echo/sandusky-wwtp.potw.yaml) | City of Sandusky Water Pollution Control wastewater treatment works |
+| Sidney | City of Sidney | [1PD00009*SD](../data/extracted/oepa/sidney/1PD00009.npdes.yaml) | [OH0027421](../data/reference/echo/great-miami-wwtp.potw.yaml) | City of Sidney WWTP |
+| Springfield | City of Springfield | [1PE00007*VD](../data/extracted/oepa/springfield/1PE00007.npdes.yaml) | [OH0027481](../data/reference/echo/great-miami-wwtp.potw.yaml) | Springfield Wastewater Treatment Plant |
+| Troy · Piqua | City of Piqua | [1PD00008*WD](../data/extracted/oepa/troy-piqua/1PD00008.npdes.yaml) | [OH0027049](../data/reference/echo/great-miami-wwtp.potw.yaml) | City of Piqua wastewater treatment works |
+| Urbana | City of Urbana | [1PD00011*PD](../data/extracted/oepa/urbana/1PD00011.npdes.yaml) | [OH0027880](../data/reference/echo/great-miami-wwtp.potw.yaml) | City of Urbana Water Reclamation Facility |
+| Van Wert | City of Van Wert | [2PD00006*WD](../data/extracted/oepa/van-wert/2PD00006.f8aaad0a.npdes.yaml) | [OH0027910](../data/reference/echo/maumee-wwtp.potw.yaml) | Van Wert WWTP |
+| West Union · Adams Co | Village of West Union | [0PC00019*KD](../data/extracted/oepa/west-union/0PC00019.npdes.yaml) | [OH0028088](../data/reference/echo/ohio-brush-creek-wwtp.potw.yaml) | West Union Wastewater Treatment Plant |
+| Wilmington | City of Wilmington | [1PD00013*QD](../data/extracted/oepa/wilmington/1PD00013.npdes.yaml) | [OH0028134](../data/reference/echo/little-miami-wwtp.potw.yaml) | City of Wilmington WWTP |

@@ -168,7 +168,7 @@ describe("home findings — the shapes a place can take", () => {
   });
 
   it("keeps both retired Adams County stations separate from Buck Canyon", () => {
-    const [campus, ...stations] = facilityFindings("west-union");
+    const [campus, ...stations] = facilityFindings("west-union").filter((f) => !f.isTreatmentWorks);
     expect(campus.key).toBe("buck-canyon");
     expect(stations.map((s) => s.key)).toEqual(["stuart-station", "killen-station"]);
     for (const station of stations) {

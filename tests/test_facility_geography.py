@@ -60,10 +60,12 @@ def test_no_boundary_inheritance_between_facilities() -> None:
     west = build_facility_feed(Settings(site="west-union"))
     assert west and west[0].map_boundary
     assert west[0].map_boundary.identifiers == ("1830000079000",)
-    assert all(not f.project_points and not f.map_boundary for f in west[1:])
+    assert all(not f.project_points and not f.map_boundary for f in west[1:3])
+    assert west[3].project_points and not west[3].map_boundary
     wilmington = build_facility_feed(Settings(site="wilmington"))
     assert wilmington
-    campus, corridor = (f.map_boundary for f in wilmington)
+    campus, corridor, plant = (f.map_boundary for f in wilmington)
+    assert plant is None
     assert campus and corridor
     assert campus.basis == "holding" and corridor.basis == "rezoning"
     assert set(campus.identifiers).isdisjoint(corridor.identifiers)

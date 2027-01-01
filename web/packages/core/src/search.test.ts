@@ -18,6 +18,7 @@ import { facetAvailable } from "./readiness";
 import { networkEntities } from "./networkEntities";
 import { LIMA_SLUG, siteBase } from "./routes";
 import { buildNetworkSearchIndex, buildSiteSearchIndex, searchShardRefs, type SearchDoc } from "./search";
+import { treatmentHref, treatmentPages } from "./treatmentWorks";
 import { comingSoonWalks, SITES } from "./sites";
 import { walkFor } from "./walk";
 
@@ -100,7 +101,10 @@ describe("the network-global shard", () => {
     const siteRooted = docs.filter(
       (d) => d.kind !== "Site" && SITES.some((s) => d.url.startsWith(`${siteBase(s.slug)}/`)),
     );
-    expect(siteRooted.map((d) => d.url)).toEqual([]);
+    // Plant pages ship for preview communities too. Index the directory together
+    // without requiring a separate search request for each of those communities.
+    const plants = treatmentPages().map(({ slug, plant }) => treatmentHref(slug, plant.key));
+    expect(siteRooted.map((d) => d.url).sort()).toEqual(plants.sort());
     expect(docs.map((d) => d.url)).toContain(CONNECT_LINK.href);
   });
 

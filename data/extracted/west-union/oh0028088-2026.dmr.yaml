@@ -1,0 +1,451 @@
+meta:
+  subject: WEST UNION WWTP (NPDES OH0028088) — reported effluent record (EPA ECHO DMR)
+  source: EPA ECHO eff_rest_services.get_effluent_chart
+  regenerate: watermark dmr OH0028088 --start 2026-01-01 --end 2026-12-31
+  discipline: Reported DMR values are verbatim from the permittee's submissions via ECHO; a no-discharge/no-data
+    period is null (never zero-filled), and an exceedance is listed only where ECHO reports one. Design
+    flow is the permitted maximum, not a metered value.
+permit:
+  npdes_id: OH0028088
+  name: WEST UNION WWTP
+  permit_type: NPDES Individual Permit
+  permit_status: Effective
+  major_minor: N
+  snc_status: Effluent - Non-monthly Average Limit
+  window: 2026-01-01..2026-12-31
+discharge_summary:
+  design_flow_mgd: null
+  design_flow_cfs: null
+  primary_outfall: '001'
+  n_flow_months: 11
+  actual_flow_mean_mgd: 0.546
+  actual_flow_mean_cfs: 0.84
+  actual_flow_min_mgd: 0.36
+  actual_flow_max_mgd: 0.822
+  flow_pct_of_design: null
+  overflow_outfalls: 0
+  active_overflow_outfalls: 0
+  reported_exceedances: 22
+seasonality:
+  n_months: 11
+  warm_months:
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  warm_mean_mgd: 0.5107
+  cool_mean_mgd: 0.5892
+  warm_ratio: 0.867
+  peak_month: 3
+  peak_month_name: Mar
+  peak_mean_mgd: 0.822
+  cv: 0.241
+  source: derived
+  citation: warm/cool ratio + CV over outfall 001's reported monthly-average flow (ECHO DMR, parameter
+    50050)
+  confidence: medium
+  asof: '2026-11-30'
+  discipline: Warm/cool ratio and CV are a seasonality *shape* indicator ([inference]) over the permittee's
+    [verified] monthly-average flow — a warm_ratio well above 1 is the temperature-driven signature of
+    an evaporative heat-rejection tower; ~1 (flat, low CV) is consistent with a dry/sealed loop. Not a
+    discharge magnitude.
+flow_monthly:
+- period_end: '2026-01-31'
+  value_mgd: 0.48
+  stat_base: MO AVG
+- period_end: '2026-01-31'
+  value_mgd: 0.74
+  stat_base: DAILY MX
+- period_end: '2026-02-28'
+  value_mgd: 0.704
+  stat_base: MO AVG
+- period_end: '2026-02-28'
+  value_mgd: 1.41
+  stat_base: DAILY MX
+- period_end: '2026-03-31'
+  value_mgd: 0.822
+  stat_base: MO AVG
+- period_end: '2026-03-31'
+  value_mgd: 1.43
+  stat_base: DAILY MX
+- period_end: '2026-04-30'
+  value_mgd: 0.42
+  stat_base: MO AVG
+- period_end: '2026-04-30'
+  value_mgd: 0.9
+  stat_base: DAILY MX
+- period_end: '2026-05-31'
+  value_mgd: 0.655
+  stat_base: MO AVG
+- period_end: '2026-05-31'
+  value_mgd: 1.48
+  stat_base: DAILY MX
+- period_end: '2026-06-30'
+  value_mgd: 0.478
+  stat_base: MO AVG
+- period_end: '2026-06-30'
+  value_mgd: 1.16
+  stat_base: DAILY MX
+- period_end: '2026-07-31'
+  value_mgd: 0.591
+  stat_base: MO AVG
+- period_end: '2026-07-31'
+  value_mgd: 1.4
+  stat_base: DAILY MX
+- period_end: '2026-08-31'
+  value_mgd: 0.56
+  stat_base: MO AVG
+- period_end: '2026-08-31'
+  value_mgd: 1.51
+  stat_base: DAILY MX
+- period_end: '2026-09-30'
+  value_mgd: 0.42
+  stat_base: MO AVG
+- period_end: '2026-09-30'
+  value_mgd: 0.76
+  stat_base: DAILY MX
+- period_end: '2026-10-31'
+  value_mgd: 0.36
+  stat_base: MO AVG
+- period_end: '2026-10-31'
+  value_mgd: 0.66
+  stat_base: DAILY MX
+- period_end: '2026-11-30'
+  value_mgd: 0.52
+  stat_base: MO AVG
+- period_end: '2026-11-30'
+  value_mgd: 1.5
+  stat_base: DAILY MX
+exceedances:
+- period_end: '2026-01-31'
+  outfall: '001'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 10.3
+  unit: null
+  limit: 10.25
+  limit_type: Concentration2
+  exceedance_pct: 0.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-02-28'
+  outfall: '001'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 12.9
+  unit: null
+  limit: 10.25
+  limit_type: Concentration2
+  exceedance_pct: 26.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-02-28'
+  outfall: '001'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: WKLY MAX
+  value: 23.2
+  unit: null
+  limit: 15.5
+  limit_type: Concentration3
+  exceedance_pct: 50.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-02-28'
+  outfall: '001'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: MO AVG
+  value: 34.1
+  unit: null
+  limit: 27.1
+  limit_type: Quantity1
+  exceedance_pct: 26.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-02-28'
+  outfall: '001'
+  parameter_code: '00530'
+  parameter: Solids, total suspended
+  stat_base: WKLY MAX
+  value: 46.4
+  unit: null
+  limit: 41.1
+  limit_type: Quantity2
+  exceedance_pct: 13.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: MO AVG
+  value: 1.12
+  unit: null
+  limit: 0.8
+  limit_type: Concentration2
+  exceedance_pct: 40.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 4.32
+  unit: null
+  limit: 1.2
+  limit_type: Concentration3
+  exceedance_pct: 260.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: MO AVG
+  value: 4.86
+  unit: null
+  limit: 2.12
+  limit_type: Quantity1
+  exceedance_pct: 129.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 19.2
+  unit: null
+  limit: 3.18
+  limit_type: Quantity2
+  exceedance_pct: 504.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2026-09-30'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: MO AVG
+  value: 1.09
+  unit: null
+  limit: 0.8
+  limit_type: Concentration2
+  exceedance_pct: 36.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-09-30'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 2.09
+  unit: null
+  limit: 1.2
+  limit_type: Concentration3
+  exceedance_pct: 74.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2026-09-30'
+  outfall: '001'
+  parameter_code: '00610'
+  parameter: Nitrogen, ammonia total [as N]
+  stat_base: WKLY MAX
+  value: 5.04
+  unit: null
+  limit: 3.18
+  limit_type: Quantity2
+  exceedance_pct: 58.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '5'
+    severity_desc: Significant/Category I Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '31648'
+  parameter: E. coli, MTEC-MF
+  stat_base: WK GEOMN
+  value: 560.0
+  unit: null
+  limit: 284.0
+  limit_type: Concentration3
+  exceedance_pct: 97.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-05-31'
+  outfall: '001'
+  parameter_code: '51674'
+  parameter: Peracetic Acid
+  stat_base: DAILY MX
+  value: 3570.0
+  unit: null
+  limit: 330.0
+  limit_type: Concentration3
+  exceedance_pct: 982.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-05-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: MO AVG
+  value: 10.9
+  unit: null
+  limit: 8.5
+  limit_type: Concentration2
+  exceedance_pct: 28.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-05-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: WKLY MAX
+  value: 13.8
+  unit: null
+  limit: 13.0
+  limit_type: Concentration3
+  exceedance_pct: 6.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-05-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: MO AVG
+  value: 26.1
+  unit: null
+  limit: 22.6
+  limit_type: Quantity1
+  exceedance_pct: 15.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: MO AVG
+  value: 9.56
+  unit: null
+  limit: 8.5
+  limit_type: Concentration2
+  exceedance_pct: 12.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: WKLY MAX
+  value: 16.1
+  unit: null
+  limit: 13.0
+  limit_type: Concentration3
+  exceedance_pct: 24.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: MO AVG
+  value: 28.9
+  unit: null
+  limit: 22.6
+  limit_type: Quantity1
+  exceedance_pct: 28.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-08-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: WKLY MAX
+  value: 74.9
+  unit: null
+  limit: 34.5
+  limit_type: Quantity2
+  exceedance_pct: 117.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation
+- period_end: '2026-10-31'
+  outfall: '001'
+  parameter_code: '80082'
+  parameter: BOD, carbonaceous [5 day, 20 C]
+  stat_base: MO AVG
+  value: 8.51
+  unit: null
+  limit: 8.5
+  limit_type: Concentration2
+  exceedance_pct: 0.0
+  violations:
+  - code: E90
+    desc: DMR, Limited - Numeric Violation
+    severity: '2'
+    severity_desc: Non-Reportable Noncompliance Effluent Violation

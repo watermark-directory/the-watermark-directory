@@ -26,6 +26,9 @@ permit:
   - Permit action not explicitly stated; 'renewal' inferred from context
   - Stream network downstream of Great Miami River not stated in document
   facility_name: City of Piqua wastewater treatment works
+  # Ohio EPA dates from source_text_excerpt (p. 1) for this source_path.
+  effective_date: '2022-09-01'
+  expiration_date: '2027-08-31'
   permit_no: 1PD00008*WD
   permit_action: renewal
   applicant: City of Piqua

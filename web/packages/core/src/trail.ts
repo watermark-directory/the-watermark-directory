@@ -149,6 +149,11 @@ const RECORD_CHILDREN: Record<string, TrailNode> = {
 
 /** Everything under a site root, `/network/<id>/`. */
 const SITE_CHILDREN: Record<string, TrailNode> = {
+  wwtp: {
+    label: "Wastewater treatment",
+    leafOnly: true,
+    children: { [PARAM]: { label: humanize, fromTitle: true } },
+  },
   contacts: { label: "Contacts", children: { [PARAM]: { label: humanize, fromTitle: true } } },
   // A document's permalink is deliberately flat and collection-free (#1887) — `doc` is a
   // namespace, not a landing. Where the file actually sits is spliced in by the page itself

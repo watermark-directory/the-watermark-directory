@@ -38,6 +38,7 @@
  * — no lunr, no CDN. What each shard covers, and what is deliberately left out, is declared in
  * `searchCoverage.ts` and asserted against the built routes by `scripts/check-routes.mjs`.
  */
+import { treatmentHref, treatmentPages } from "./treatmentWorks";
 import { hasFeed, loadFeed, runWithSite } from "./bundle";
 import { containerOf, folderPathOf, summarizeCollections } from "./docBrowse";
 import { docPermalinkForRel, documentId } from "./documentId";
@@ -220,8 +221,7 @@ export function buildNetworkSearchIndex(): SearchDoc[] {
   // The network's own sites (#1888) — the canonical index, plus one entry per REGISTERED site.
   // Off the registry, not the bundle, so a site is findable the moment it's registered and a
   // reader searching a place name lands on that site instead of on whichever page happens to
-  // mention it. This is the one place a non-selectable site appears in search: its `/network/<slug>`
-  // watch page is real, and it is the honest destination for "is anyone looking at Defiance?".
+  // mention it. Include plant pages here too so communities without a search shard are covered.
   const network = getSection("directory").label;
   docs.push({
     title: "The network — every site",
@@ -242,6 +242,21 @@ export function buildNetworkSearchIndex(): SearchDoc[] {
       text: blob(site.basin, site.county, site.codename, site.mono, siteState(site.slug)),
       kind: "Site",
       id: siteBadge(site),
+    });
+  }
+
+  for (const { slug, place, plant } of treatmentPages()) {
+    docs.push({
+      title: plant.name,
+      section: place,
+      url: treatmentHref(slug, plant.key),
+      text: blob(
+        "WWTP wastewater treatment compliance reporting NPDES",
+        place,
+        plant.operator ?? "",
+        ...(plant.npdes_permits ?? []),
+      ),
+      kind: "Section",
     });
   }
 

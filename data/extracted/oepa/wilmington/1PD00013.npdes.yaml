@@ -30,6 +30,9 @@ permit:
   - Permit number on cover letter is 1PD00013*PD (prior) being changed to 1PD00013*QD
     (new/modified); recorded the new number per document body.
   facility_name: City of Wilmington WWTP
+  # Ohio EPA dates from the modification dates in permit.note for this source_path.
+  effective_date: '2023-07-01'
+  expiration_date: '2026-09-30'
   permit_no: 1PD00013*QD
   permit_action: modification
   applicant: City of Wilmington, Steven Honeycutt

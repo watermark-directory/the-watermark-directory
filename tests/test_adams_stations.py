@@ -25,7 +25,8 @@ from watermark.yamlio import safe_load
 
 def test_stations_match_their_own_discharge_records() -> None:
     profile = get_profile("west-union")
-    campus, *stations = profile.facilities
+    campus, *stations, plant = profile.facilities
+    assert plant.works is not None
     assert profile.campus is campus
     assert campus.key == "buck-canyon"
     assert profile.has_facility_power_basis
@@ -53,7 +54,12 @@ def test_stations_match_their_own_discharge_records() -> None:
 def test_station_rows_never_borrow_campus_geometry_or_load() -> None:
     rows = build_facility_feed(Settings(site="west-union"))
     assert rows
-    assert [row.key for row in rows] == ["buck-canyon", "stuart-station", "killen-station"]
+    assert [row.key for row in rows] == [
+        "buck-canyon",
+        "stuart-station",
+        "killen-station",
+        "npdes-oh0028088",
+    ]
     assert rows[0].is_primary
     for row in rows[1:]:
         assert not row.is_primary
