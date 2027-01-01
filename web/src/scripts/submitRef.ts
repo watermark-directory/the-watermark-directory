@@ -9,6 +9,16 @@
 // submissions endpoint. The banner element is the single source of truth the form
 // client (submit.ts) reads at submit time, so the "clear" button cleanly drops it.
 
+// Keep the sign-in destination in sync even for copied or new-tab links.
+function updateLoginLink() {
+  const login = document.querySelector<HTMLAnchorElement>("#submit-login");
+  if (!login) return;
+  const url = new URL(login.href);
+  url.searchParams.set("next", location.pathname + location.search);
+  login.href = url.href;
+}
+updateLoginLink();
+
 const params = new URLSearchParams(location.search);
 const refKind = params.get("ref_kind");
 const refId = params.get("ref_id");
@@ -41,6 +51,7 @@ if (refKind && refId) {
       const url = new URL(location.href);
       for (const k of ["ref_kind", "ref_id", "ref_label"]) url.searchParams.delete(k);
       history.replaceState(null, "", url.pathname + url.search + url.hash);
+      updateLoginLink();
     });
   }
 

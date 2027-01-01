@@ -1,5 +1,7 @@
 ---
 import { features } from "@watermark/core/features";
+import { withBase } from "@watermark/core/site";
+import { currentSiteForPath } from "@watermark/core/sites";
 import SubmitRefBanner from "./SubmitRefBanner.astro";
 
 // The submission form body, shared by both submit routes:
@@ -15,11 +17,30 @@ import SubmitRefBanner from "./SubmitRefBanner.astro";
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const enabled = features.submissions && Boolean(siteKey);
 const authRequired = features.auth;
-const loginHref = "/account/login";
-const accountNote = authRequired ? "Sign-in required" : "No account needed";
-
-const KIND_MAP: Record<string, string> = { tip: "tip", source: "new_source", correction: "correction" };
-const preselectedKind = KIND_MAP[Astro.url.searchParams.get("kind") ?? ""] ?? null;
+const site = currentSiteForPath(Astro.url.pathname, import.meta.env.BASE_URL);
+const kinds = [
+  {
+    id: "tip",
+    value: "tip",
+    name: "Tip",
+    prompt: "What should we investigate?",
+    hint: "Include names, dates and where we can check the details.",
+  },
+  {
+    id: "source",
+    value: "new_source",
+    name: "New source",
+    prompt: "What does this source show?",
+    hint: "Name the document, who published it and the relevant page or figure.",
+  },
+  {
+    id: "correction",
+    value: "correction",
+    name: "Correction",
+    prompt: "What needs correcting?",
+    hint: "Quote the current wording, explain the change and cite the supporting record.",
+  },
+];
 
 const CONTRACT_URL =
   "https://github.com/watermark-directory/the-watermark-directory/blob/main/docs/submissions-api.md";
@@ -30,132 +51,222 @@ const NEW_ISSUE_URL = "https://github.com/watermark-directory/the-watermark-dire
 const ENDPOINT = "/api/submit";
 ---
 
-<article class="prose">
-  <div class="submit-eyebrow">Participate</div>
-  <h1>Submit a tip or correction</h1>
-  <p class="section-lead">
-    Know something, or spotted a mistake? Tell us what it is and how we can check it. We treat
-    every tip as a <strong>lead, not a verdict</strong>: something to look into, not something
-    we publish as fact. Your tip opens a public GitHub issue that a person reviews. It never
-    changes the site on its own.
-  </p>
+<article class:list={["submission", {"site-submission": site}]}>
+  <header>
+    <div>
+      <div class="submit-label">Watermark · {site?.place ?? "Network"}</div>
+      <h1>Submit a tip or correction</h1>
+      <p>Share a lead, send a new source or flag a mistake. The team reviews each submission before changing the record.</p>
+    </div>
+    <aside>
+      <strong>What becomes public?</strong>
+      <p>Your description, evidence link, record reference and attachment names appear in a public GitHub issue.
+        {authRequired && " Your account identifier appears there too."} Keep personal details out of these fields.</p>
+      <a href={CONTRACT_URL}>How submissions work →</a>
+    </aside>
+  </header>
 
-  {/*
-    Ref-context banner + the script that owns it — OUTSIDE the enabled/disabled branch, so the
-    context survives in both the live-form and the not-yet-live fallback states.
-  */}
   <SubmitRefBanner />
-
-  {
-    enabled ? (
-      <Fragment>
-        <!-- Auth gate prompt — visible only when authRequired; hidden attr removed by inline script
-             below when a valid session token is found in sessionStorage. -->
-        <div id="submit-auth-prompt" class="callout callout--note" hidden={!authRequired || undefined}>
-          <p class="callout-title">Sign in to submit</p>
-          <p>
-            A Watermark Directory account is required to submit tips and corrections.
-            Submissions are attributed and reviewed before anything in the record changes.
-          </p>
-          <a href={loginHref} class="btn">Sign in</a>
-        </div>
-
-        <!-- Form wrapper — initially hidden when auth is required; revealed by the inline script. -->
-        <div id="submit-form-wrapper" hidden={authRequired || undefined}>
-          <form id="submit-form" class="form submit-card" data-endpoint={ENDPOINT}>
-            <fieldset class="field seg">
-              <legend>What kind of submission?</legend>
-              <div class="seg-row">
-                <input type="radio" id="k-correction" name="kind" value="correction" checked={preselectedKind === "correction"} />
-                <label for="k-correction">Correction</label>
-                <input type="radio" id="k-source" name="kind" value="new_source" checked={preselectedKind === "new_source"} />
-                <label for="k-source">New source</label>
-                <input type="radio" id="k-tip" name="kind" value="tip" checked={preselectedKind === "tip"} />
-                <label for="k-tip">Tip</label>
+  {enabled ? (
+    <Fragment>
+      <noscript><p>Enable JavaScript to verify and send your submission.</p></noscript>
+      {authRequired && (
+        <section id="submit-auth-prompt">
+          <h2>Sign in to submit</h2>
+          <p>Use your Watermark Directory account to share a tip, source or correction.</p>
+          <a id="submit-login" href={withBase("/account/login")}>Sign in →</a>
+        </section>
+      )}
+      <div id="submit-form-wrapper" hidden={authRequired}>
+        <form id="submit-form" method="post" data-endpoint={ENDPOINT} data-auth={String(authRequired)}>
+          <fieldset id="submit-fields">
+            <legend class="submit-label">Submission type</legend>
+            <div class="submit-types">
+              {kinds.map(k => (
+                <label>
+                  <input type="radio" id={`k-${k.id}`} name="kind" value={k.value} checked={k.id === "tip"}
+                    data-prompt={k.prompt} data-hint={k.hint} />
+                  {k.name}
+                </label>
+              ))}
+            </div>
+            <div class="submit-description">
+              <div class="submit-prompt">
+                <label for="f-body" id="submit-question">{kinds[0].prompt}</label>
+                <span id="submit-length" aria-hidden="true">0 / 4,000</span>
               </div>
-            </fieldset>
-
-            <div class="field">
-              <label for="f-body">
-                What's the claim or correction?
-                <span class="field-hint">— be specific; cite a page/figure if you can. Max 4000 characters.</span>
-              </label>
-              <textarea
-                id="f-body"
-                name="body"
-                maxlength="4000"
-                required
-                placeholder="e.g. &ldquo;Parcel 4&rsquo;s price wasn&rsquo;t blank &mdash; it&rsquo;s in the auditor&rsquo;s transfer record.&rdquo;"
-              />
+              <p id="submit-hint">{kinds[0].hint}</p>
+              <textarea id="f-body" name="body" maxlength="4000" required rows="5" aria-describedby="submit-hint" />
             </div>
-
-            <div class="field">
-              <label for="f-evidence">
-                Where can we verify it? <span class="field-hint">— optional; one public URL.</span>
-              </label>
-              <input id="f-evidence" name="evidence_url" type="url" maxlength="500" placeholder="Link to a public record…" />
+            <div class="submit-evidence">
+              <div>
+                <label for="f-evidence">Public evidence link <span>Optional</span></label>
+                <input id="f-evidence" name="evidence_url" type="url" maxlength="500" placeholder="https://" />
+              </div>
+              <div>
+                <label for="f-attach">Supporting files <span>Optional</span></label>
+                <input id="f-attach" name="attach" type="file" multiple aria-describedby="attach-hint attach-status"
+                  accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.txt,image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain" />
+                <p id="attach-hint">Up to 3 images, PDFs or text files, 10 MB each.</p>
+                <div id="attach-status" aria-live="polite"></div>
+                <button type="button" id="attach-clear" hidden>Remove files</button>
+              </div>
             </div>
-
-            <div class="field">
-              <label for="f-contact">
-                Contact <span class="field-hint">— optional; email or Signal, only if you're open to
-                follow-up. Kept <strong>private</strong>; never shown on the public issue.</span>
-              </label>
-              <input
-                id="f-contact"
-                name="contact"
-                type="text"
-                maxlength="200"
-                autocomplete="off"
-                placeholder="email or Signal — kept private"
-              />
+            <div class="submit-contact">
+              <div>
+                <label for="f-contact">Private contact <span>Optional</span></label>
+                <p id="contact-hint">For follow-up only. This field stays off the public issue.</p>
+              </div>
+              <input id="f-contact" name="contact" type="text" maxlength="200" autocomplete="off"
+                aria-describedby="contact-hint" placeholder="Email or Signal" />
             </div>
-
-            <div class="field">
-              <label for="f-attach">
-                Attach a file <span class="field-hint">— optional; images, PDF, or plain text. Up to 3 files, 10 MB each.</span>
-              </label>
-              <input
-                id="f-attach"
-                name="attach"
-                type="file"
-                multiple
-                accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,.txt,image/jpeg,image/png,image/gif,image/webp,application/pdf,text/plain"
-              />
-              <div id="attach-status" class="field-hint" aria-live="polite" />
-            </div>
-
-            <div class="cf-turnstile" data-sitekey={siteKey} />
-
-            <div class="form-foot">
-              <button type="submit" class="btn">Send to the record team</button>
-              <p id="submit-status" class="form-status" role="status" aria-live="polite" />
-            </div>
-            <p class="submit-note">
-              {accountNote}; reviewed before anything in the record changes. The issue is
-              <strong>public</strong> — keep private or identifying details out of your description
-              (use the optional <strong>Contact</strong> field above if you want follow-up).
-              Full contract: <a href={CONTRACT_URL}>docs/submissions-api.md</a>.
-            </p>
-          </form>
-        </div>
-
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline />
-        <script>import "../scripts/submit.ts";</script>
-        <script>import "../scripts/submitAuth.ts";</script>
-        <script>import "../scripts/submitAttach.ts";</script>
-      </Fragment>
-    ) : (
-      <div class="callout callout-warning">
-        <p class="callout-title">Submissions aren't live yet</p>
-        <p>
-          The submissions endpoint isn't enabled in this build. In the meantime you can
-          <a id="submit-fallback-link" href={NEW_ISSUE_URL}>open a GitHub issue</a>
-          directly (a GitHub account is required) — if you arrived here from a record, that
-          issue is pre-filled with which record you're correcting. The anonymous form will
-          appear here once the endpoint is live.
-        </p>
+          </fieldset>
+          <div class="submit-actions">
+            <div class="cf-turnstile" data-sitekey={siteKey} data-size="flexible" data-theme="light"></div>
+            <button type="submit" disabled>Submit for public review →</button>
+          </div>
+        </form>
+        <div id="submit-status" class="form-status" role="status" tabindex="-1"></div>
       </div>
-    )
-  }
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer is:inline />
+      <script>import "../scripts/submit.ts";</script>
+      <script>import "../scripts/submitAuth.ts";</script>
+    </Fragment>
+  ) : (
+    <p>Submissions are unavailable here. You can <a id="submit-fallback-link" href={NEW_ISSUE_URL}>open a public GitHub issue</a> with a GitHub account.</p>
+  )}
 </article>
+
+<style>
+  .submission {
+    max-width: 60rem;
+    margin: 0 auto 3rem;
+    overflow-wrap: anywhere;
+    --rule: 1px solid var(--bosc-rule);
+  }
+  .submission:not(.site-submission) { border-top: 2px solid var(--bosc-ink); }
+  header {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+    padding: 1.5rem 0;
+    border-bottom: var(--rule);
+    margin-bottom: 1.5rem;
+  }
+  .submit-label {
+    font: 600 .74rem var(--bosc-mono);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--bosc-forest);
+  }
+  h1 {
+    margin: .6rem 0 .8rem;
+    font: 400 clamp(2.45rem, 4.6vw, 3.85rem)/1.04 Georgia, serif;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  p { margin: .35rem 0 0; line-height: 1.5; }
+  header > div p { max-width: 48ch; font-size: 1.08rem; }
+  aside { background: var(--bosc-forest); color: white; padding: 1.25rem; font-size: .92rem; }
+  aside strong { font: 400 1.45rem Georgia,serif; }
+  aside a { display: inline-block; color: inherit; margin-top: .75rem; font-weight: 600; }
+  fieldset, legend { margin: 0; padding: 0; min-width: 0; border: 0; }
+  .submit-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .5rem;
+    margin: .65rem 0 1.5rem;
+  }
+  .submit-types label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    min-height: 3rem;
+    cursor: pointer;
+    border: var(--rule);
+  }
+  label { font-weight: 600; }
+  .submit-types input { margin: 0; accent-color: var(--bosc-forest); }
+  .submit-types label:hover { border-color: var(--bosc-forest); }
+  .submit-types label:has(:checked) { background: var(--bosc-forest); color: white; }
+  .submit-types label:has(:focus-visible) { outline: 2px solid var(--bosc-ink); outline-offset: 2px; }
+  .submit-prompt, .submit-actions {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  #submit-question, h2, #submit-status[data-kind="ok"] {
+    font: 400 clamp(1.55rem, 3vw, 2rem)/1.15 Georgia, serif;
+    letter-spacing: -.025em;
+    margin: 0;
+  }
+  #submit-length, label span { font: .78rem var(--bosc-mono); color: var(--bosc-muted); }
+  label span { margin-left: .4rem; }
+  fieldset p, #attach-status { color: var(--bosc-muted); font-size: .92rem; }
+  textarea, input:not([type=radio]) {
+    box-sizing: border-box;
+    display: block;
+    background: var(--bosc-bg);
+    color: var(--bosc-ink);
+    border: var(--rule);
+    border-radius: 3px;
+    font: 1rem/1.5 var(--bosc-sans);
+    width: 100%;
+    min-width: 0;
+    padding: .7rem;
+    margin-top: .65rem;
+  }
+  textarea { resize: vertical; }
+  input[type=file] { padding: .42rem; font-size: .9rem; }
+  input::file-selector-button { padding: .55rem; border: none; color: var(--bosc-forest); background: var(--bosc-surface); cursor: pointer; }
+  #f-attach:invalid ~ #attach-status { color: var(--bosc-danger); }
+  .submit-evidence, .submit-contact {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+  }
+  .submit-contact { border-block: var(--rule); align-items: center; }
+  #f-contact { margin: 0; }
+  .submit-actions { align-items: center; gap: 1rem; padding-top: 1.25rem; }
+  .cf-turnstile { width: min(100%, 22rem); }
+  button, #submit-login {
+    display: inline-block;
+    padding: 1rem 1.25rem;
+    border: none;
+    background: var(--bosc-forest);
+    font: 600 1rem var(--bosc-sans);
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  button:hover, #submit-login:hover { background: var(--bosc-forest-dark); }
+  button:disabled { opacity: .6; cursor: wait; }
+  #attach-clear { color: var(--bosc-forest); background: none; padding: .5rem 0; text-decoration: underline; }
+  button[hidden] { display: none; }
+  #submit-auth-prompt, #submit-status[data-kind="ok"] {
+    padding: 1.5rem;
+    background: var(--bosc-surface);
+    border-top: 2px solid var(--bosc-forest);
+  }
+  #submit-login, #submit-status:not(:empty) { margin-top: 1rem; }
+  #submit-status :global(a) { display: inline-block; margin: .8rem 1.25rem 0 0; font: 600 1rem var(--bosc-sans); letter-spacing: normal; }
+  #submit-status :global(a:first-child) { display: block; width: fit-content; }
+  @media (max-width: 720px) {
+    header, .submit-evidence, .submit-contact { grid-template-columns: minmax(0,1fr); }
+    .submit-contact { gap: .5rem; }
+    .submit-types label { flex-direction: column; gap: .35rem; padding: .6rem 0; font-size: .88rem; }
+    .submit-actions button { width: 100%; }
+    aside { padding: 1rem; }
+  }
+  @media (max-width: 420px) {
+    .submission { margin-inline: -1rem; }
+    .cf-turnstile { min-width: 300px; margin-inline: min(0px, calc(50% - 150px)); }
+    .submit-types label { font-size: .8rem; }
+    .submit-prompt { gap: .2rem; }
+  }
+</style>

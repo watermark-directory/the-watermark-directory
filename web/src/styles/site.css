@@ -1973,15 +1973,6 @@ details.deck-controls input { margin: 0; flex: none; }
 .form label { display: block; font-family: var(--bosc-mono); font-size: var(--fs-micro); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bosc-muted); margin: 0 0 0.35rem; }
 .form .field-hint { font-family: var(--bosc-sans); font-weight: 400; text-transform: none; letter-spacing: normal; color: var(--bosc-muted); font-size: var(--fs-meta); }
 
-/* Bespoke pass: the submit form as a card, with a ruled footer for the action. */
-.submit-card {
-  gap: var(--sp-4);
-  padding: var(--sp-5) var(--sp-5) var(--sp-5);
-  background: var(--bosc-bg);
-  border: 1px solid var(--bosc-rule);
-  border-radius: 14px;
-  box-shadow: 0 2px 7px rgba(20, 24, 40, 0.06);
-}
 .form .field { display: grid; gap: var(--sp-1); }
 .form .field label { margin: 0; }
 .form-foot {
@@ -2023,7 +2014,6 @@ details.deck-controls input { margin: 0; flex: none; }
 .seg-row label { flex: 1; text-align: center; font-size: var(--fs-sm); color: var(--bosc-muted); padding: var(--sp-2) 0; border-radius: 7px; cursor: pointer; user-select: none; }
 .seg-row input:checked + label { background: var(--bosc-forest); color: var(--bosc-bg); font-weight: 600; }
 .seg-row input:focus-visible + label { outline: 2px solid var(--bosc-forest); outline-offset: 2px; }
-.submit-note { margin: 0.4rem 0 0; font-size: var(--fs-meta); line-height: 1.55; color: var(--bosc-muted); }
 /* Ask the corpus */
 .ask-page { max-width:60rem; margin:auto; border-top:2px solid var(--bosc-ink); overflow-wrap:anywhere; }
 .ask-page header { padding:1.65rem 0; }
@@ -2096,6 +2086,7 @@ details.deck-controls input { margin: 0; flex: none; }
 /* Ref-context banner — the record a correction is about (submitRef.ts reveals it). */
 .submit-ref {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: var(--sp-3);
   margin: 1.1rem 0;
@@ -2109,7 +2100,7 @@ details.deck-controls input { margin: 0; flex: none; }
    user-agent `[hidden]` rule, so without this it shows on every visit, record or not. */
 .submit-ref[hidden] { display: none; }
 .submit-ref-mark { flex: 0 0 auto; font-size: var(--fs-body); line-height: 1.4; color: var(--bosc-forest); }
-.submit-ref-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
+.submit-ref-body { flex: 1 1 14rem; min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); }
 .submit-ref-eyebrow {
   font-size: var(--fs-micro);
   letter-spacing: 1.2px;
