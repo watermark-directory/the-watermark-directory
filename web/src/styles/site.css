@@ -2474,9 +2474,6 @@ a.td-chip:hover { background: var(--td-tint); }
 
 @media (max-width: 480px) {
   .td-head, .td-body, .td-pane { padding: var(--sp-3); }
-  .td-head { flex-wrap: wrap; }
-  .td-head-main { flex-basis: calc(100% - 1.25rem); }
-  .td-kind { margin-left: 1rem; }
   .td-row { flex-direction: column; gap: .2rem; }
   .td-row-value { text-align: left; }
 }
@@ -2485,7 +2482,9 @@ a.td-chip:hover { background: var(--td-tint); }
 @media (max-width: 720px) {
   .td-split { grid-template-columns: minmax(0, 1fr); }
   .td-srcfile { white-space: normal; overflow-wrap: anywhere; }
-  .td-head-main { overflow-wrap: anywhere; }
+  .td-head { flex-wrap: wrap; }
+  .td-head-main { flex-basis: calc(100% - 1.25rem); overflow-wrap: anywhere; }
+  .td-kind { margin-left: 1rem; max-width: calc(100% - 1rem); overflow-wrap: anywhere; }
   .td-pane--source { border-right: none; border-bottom: 1px solid var(--td-card-line); }
   .td-rc { grid-template-columns: 1fr; }
   .td-annot-grid { grid-template-columns: 1fr; }

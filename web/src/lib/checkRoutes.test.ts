@@ -241,10 +241,11 @@ describe("one navigation tree for desktop and mobile (#2575)", () => {
     expect(runGuard({ ...pages, "network/other": menu(tab) + footer })).toContain(leak);
   });
 
-  it("accepts shared tabs and disabled markers with phone-only links", () => {
-    expect(
-      runGuard({ a: menu(tab), b: menu(`<span aria-disabled="true">A</span>${duplicate}`) }),
-    ).not.toContain(error);
+  it("keeps disabled preview markers without repeating the watch link on phones", () => {
+    const preview = `${tab}<span aria-disabled="true">Story</span>`;
+    const story = '<a class="sheet-link" href="/a">Story</a>';
+    expect(runGuard({ a: menu(tab), b: menu(preview) })).not.toContain(error);
+    expect(runGuard({ a: menu(`${preview}${story}`) })).toContain(error);
   });
 
   it("rejects a separate sheet or a repeated flat list inside the shared tier", () => {
