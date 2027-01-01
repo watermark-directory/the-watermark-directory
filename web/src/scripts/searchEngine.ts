@@ -70,9 +70,9 @@ export function makeIndexLoader(
   networkUrl: string,
   shards: SiteShard[],
   currentSlug: string | null,
-): (scope: SearchScope) => Promise<SearchDoc[]> {
+): (scope: SearchScope, slug?: string | null) => Promise<SearchDoc[]> {
   const fetched = new Map<string, Promise<SearchDoc[]>>();
-  const merged = new Map<SearchScope, Promise<SearchDoc[]>>();
+  const merged = new Map<string, Promise<SearchDoc[]>>();
 
   const once = (url: string): Promise<SearchDoc[]> => {
     let p = fetched.get(url);
@@ -83,12 +83,13 @@ export function makeIndexLoader(
     return p;
   };
 
-  return (scope: SearchScope) => {
-    let p = merged.get(scope);
+  return (scope: SearchScope, slug = currentSlug) => {
+    const key = scope === "network" ? scope : `site:${slug ?? ""}`;
+    let p = merged.get(key);
     if (p) return p;
-    const wanted = scope === "network" ? shards : shards.filter((s) => s.slug === currentSlug);
+    const wanted = scope === "network" ? shards : shards.filter((s) => s.slug === slug);
     p = Promise.all([once(networkUrl), ...wanted.map((s) => once(s.url))]).then((parts) => parts.flat());
-    merged.set(scope, p);
+    merged.set(key, p);
     return p;
   };
 }
@@ -107,13 +108,16 @@ export function snippet(text: string, terms: string[]): string {
   }
   if (at < 0) return esc(text.slice(0, 140));
   const start = Math.max(0, at - 50);
-  const frag = `${(start > 0 ? "…" : "") + text.slice(start, at + 90)}…`;
+  const frag = `${start > 0 ? "…" : ""}${text.slice(start, at + 90)}${at + 90 < text.length ? "…" : ""}`;
   const re = new RegExp(`(${hit.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "ig");
-  return esc(frag).replace(re, "<mark>$1</mark>");
+  return frag
+    .split(re)
+    .map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)))
+    .join("");
 }
 
 /**
- * All-terms substring match across title + body; title hits rank first. Returns every
+ * All terms must match the title, text or ID. Exact IDs precede title hits. Returns every
  * match, ranked (callers slice if they want a cap). Ported from the legacy search.js.
  *
  * Under network scope the current site's rows win ties (`homeSlug`), so a reader standing on Fort
@@ -132,8 +136,11 @@ export function rank(
   for (const d of docs) {
     const title = (d.title || "").toLowerCase();
     const hay = `${title} ${(d.text || "").toLowerCase()}`;
-    if (!terms.every((t) => hay.indexOf(t) >= 0)) continue;
-    const score = title.indexOf(q) >= 0 ? 0 : terms.every((t) => title.indexOf(t) >= 0) ? 1 : 2;
+    // Partial matches on opaque IDs introduce noise for short words.
+    const id = d.id?.toLowerCase();
+    if (!terms.every((t) => t === id || hay.indexOf(t) >= 0)) continue;
+    const score =
+      id === q ? -1 : title.indexOf(q) >= 0 ? 0 : terms.every((t) => title.indexOf(t) >= 0) ? 1 : 2;
     const home = homeSlug !== null && d.site !== undefined && d.site !== homeSlug ? 1 : 0;
     scored.push([score, home, d]);
   }
@@ -141,7 +148,7 @@ export function rank(
   return { hits: scored.map((s) => s[2]), terms };
 }
 
-// One result = a mini record row: kind eyebrow · title · mono id · evidence dot, with a
+// One result = a record row with source, ID, evidence label and title, with a
 // snippet beneath (#307). "A researcher reads provenance before they click."
 //
 // `siteNames` labels a row with the watershed point it came from — shown only when the results
@@ -154,7 +161,7 @@ export function renderRow(
 ): string {
   const id = d.id ? `<span class="search-row-id">${esc(d.id)}</span>` : "";
   const dot = d.tag
-    ? `<span class="search-row-dot tag-${d.tag}" title="${d.tag}" aria-label="evidence: ${d.tag}"></span>`
+    ? `<span class="search-row-dot tag-${d.tag}" aria-label="evidence: ${d.tag}">${d.tag}</span>`
     : "";
   const place = siteNames && d.site ? siteNames.get(d.site) : undefined;
   const chip = place ? `<span class="search-row-site">${esc(place)}</span>` : "";
@@ -162,11 +169,11 @@ export function renderRow(
     `<a class="search-row" href="${base}${esc(d.url)}">` +
     '<span class="search-row-head">' +
     `<span class="search-row-kind">${esc(d.kind)}</span>` +
-    `<span class="search-row-title">${esc(d.title)}</span>` +
     chip +
     id +
     dot +
     "</span>" +
+    `<span class="search-row-title">${esc(d.title)}</span>` +
     `<span class="search-row-snip">${snippet(d.text, terms)}</span></a>`
   );
 }
@@ -181,29 +188,31 @@ export function renderGroups(
   terms: string[],
   base: string,
   siteNames?: Map<string, string>,
+  limit = Infinity,
 ): string {
-  const order: string[] = [];
   const groups = new Map<string, SearchDoc[]>();
   for (const d of hits) {
     let g = groups.get(d.section);
     if (!g) {
       g = [];
       groups.set(d.section, g);
-      order.push(d.section);
     }
     g.push(d);
   }
-  return order
-    .map((section) => {
-      const docs = groups.get(section)!;
-      return (
-        '<div class="search-group">' +
-        `<div class="search-group-head">${esc(section)} <span class="search-group-count">${docs.length}</span></div>` +
-        docs.map((d) => renderRow(d, terms, base, siteNames)).join("") +
-        "</div>"
-      );
-    })
-    .join("");
+  return Array.from(groups, ([section, docs]) => {
+    return (
+      '<div class="search-group">' +
+      `<h2 class="search-group-head">${esc(section)} <span class="search-group-count">${docs.length}</span></h2>` +
+      docs
+        .slice(0, limit)
+        .map((d) => renderRow(d, terms, base, siteNames))
+        .join("") +
+      (docs.length > limit
+        ? `<button type="button" class="search-more" data-section="${esc(section)}">Show all ${docs.length} results ↓</button>`
+        : "") +
+      "</div>"
+    );
+  }).join("");
 }
 
 /**

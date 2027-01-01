@@ -46,60 +46,87 @@ if (box && panel) {
   // rots.
   const scopeNote =
     scope === "site"
-      ? `Searching <strong>${esc(homeLabel)}</strong> and the network`
-      : `Searching <strong>the whole network</strong> · ${shards.length} sites`;
+      ? `<strong>${esc(homeLabel)}</strong> + shared pages`
+      : `<strong>All sites</strong> · ${shards.length} locations`;
 
   const load = makeIndexLoader(indexUrl, shards, homeSlug);
 
-  const run = (): void => {
+  const close = () => {
+    panel.hidden = true;
+  };
+  const run = () => {
     const q = box.value.trim();
+    const head = `<div class="search-scope"><span>${scopeNote}</span><button type="button" aria-label="Close search suggestions">Close ×</button></div>`;
+    const footer = (label: string) => `<a class="search-foot" href="${esc(allUrl(q))}">${label} →</a>`;
+    panel.hidden = false;
+    panel.scrollTop = 0;
     if (q.length < 2) {
-      panel.hidden = true;
-      panel.innerHTML = "";
+      panel.innerHTML =
+        head +
+        '<div class="search-empty">Enter at least two characters to find records, people or topics.</div>' +
+        footer("Open full search");
       return;
     }
+    panel.innerHTML = head + '<div class="search-empty">Searching…</div>';
     void load(scope).then((docs) => {
-      // A query can resolve after a later one; only paint if this is still what's typed.
-      if (box.value.trim() !== q) return;
+      if (panel.hidden || box.value.trim() !== q) return;
       const { hits, terms } = rank(docs, q, homeSlug);
-      const head = `<div class="search-scope">${scopeNote}</div>`;
-      if (!hits.length) {
-        panel.innerHTML = `${head}<div class="search-empty">No matches</div>${renderAskHandoff(q, base, 0)}`;
-        panel.hidden = false;
-        return;
-      }
-      const shown = hits.slice(0, 20);
-      const more = hits.length > shown.length ? ` · showing top ${shown.length}` : "";
-      const foot =
-        `<a class="search-foot" href="${allUrl(q)}">` +
-        `${hits.length} result${hits.length === 1 ? "" : "s"}${more}` +
-        ' <kbd class="search-foot-kbd">↵</kbd> see all</a>';
-      // Label rows by site only when the results can span more than one.
-      const names = scope === "network" ? siteNames : undefined;
       const ask = hits.length <= THIN_RESULTS ? renderAskHandoff(q, base, hits.length) : "";
-      panel.innerHTML = head + renderGroups(shown, terms, base, names) + ask + foot;
-      panel.hidden = false;
+      const preview = hits.length
+        ? renderGroups(hits.slice(0, 6), terms, base, scope === "network" ? siteNames : undefined)
+        : '<div class="search-empty">No matches. Try fewer words or change the search area.</div>';
+      const label = hits.length
+        ? `View ${hits.length.toLocaleString()} result${hits.length === 1 ? "" : "s"}`
+        : "Open full search";
+      panel.innerHTML = head + preview + ask + footer(label);
     });
   };
 
+  panel.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("button")) close();
+  });
   box.addEventListener("input", run);
   box.addEventListener("focus", run);
+  box.addEventListener("click", () => {
+    if (panel.hidden) run();
+  });
   box.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      box.blur();
-      panel.hidden = true;
-    }
-    // ↵ opens the full results page (the dictate's "see all N results").
+    if (e.isComposing) return;
     if (e.key === "Enter") {
-      const q = box.value.trim();
-      if (q.length >= 2) {
-        e.preventDefault();
-        window.location.href = allUrl(q);
-      }
+      e.preventDefault();
+      window.location.href = allUrl(box.value.trim());
+    }
+    if (e.key === "ArrowDown" && !panel.hidden) {
+      e.preventDefault();
+      panel.querySelector("a")?.focus();
     }
   });
-  document.addEventListener("click", (e) => {
-    const target = e.target as Node;
-    if (!panel.contains(target) && target !== box) panel.hidden = true;
+  panel.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const links = Array.from(panel.querySelectorAll("a"));
+    const i = links.indexOf(e.target as HTMLAnchorElement);
+    const next = i + (e.key === "ArrowDown" ? 1 : -1);
+    (links[next] ?? box).focus();
   });
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.isComposing) return;
+    if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const field = (document.getElementById("search-page-input") as HTMLInputElement | null) ?? box;
+      field.focus();
+      field.select();
+      if (field === box && panel.hidden) run();
+    } else if (e.key === "Escape" && !panel.hidden) {
+      e.preventDefault();
+      box.focus();
+      close();
+    }
+  });
+  const dismissOutside = (e: Event) => {
+    const target = e.target as Node;
+    if (!panel.contains(target) && target !== box) close();
+  };
+  document.addEventListener("click", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
 }

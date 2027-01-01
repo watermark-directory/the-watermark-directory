@@ -12,14 +12,20 @@ import {
   renderAskHandoff,
   renderGroups,
   THIN_RESULTS,
-  type SearchScope,
+  type SearchDoc,
+  renderRow,
   type SiteShard,
 } from "./searchEngine";
 
 const input = document.getElementById("search-page-input") as HTMLInputElement | null;
 const out = document.getElementById("search-page-results");
 const form = document.getElementById("search-page-form") as HTMLFormElement | null;
-const scopeBox = document.getElementById("search-page-scope");
+const scopeBox = document.getElementById("search-page-scope") as HTMLSelectElement | null;
+const sectionBox = document.getElementById("search-section") as HTMLSelectElement | null;
+const filter = document.getElementById("search-filter");
+const start = document.getElementById("search-start");
+const status = document.getElementById("search-page-status");
+const previewSize = 8;
 
 if (input && out) {
   const indexUrl = input.dataset.index || "/search-index.json";
@@ -38,88 +44,124 @@ if (input && out) {
   const query = params.get("q");
   if (query !== null) input.value = query;
 
-  // Where the reader came from. `?site=` is set by the header box's hand-off; with no site in play
-  // there is nothing to narrow to, so the scope control doesn't render and the search is network-wide.
-  const homeSlug = params.get("site") || input.dataset.site || null;
-  const home = homeSlug ? shards.find((s) => s.slug === homeSlug) : undefined;
-  let scope: SearchScope = params.get("scope") === "network" || !home ? "network" : "site";
+  // Preserve a referring site's priority when widening a shared search.
+  let home = shards.find((s) => s.slug === params.get("site"));
+  let site = params.get("scope") === "network" ? "" : (home?.slug ?? "");
+  if (scopeBox) scopeBox.value = site;
+  let section = params.get("section") ?? "";
+  const load = makeIndexLoader(indexUrl, shards, null);
+  let hits: SearchDoc[] = [];
+  let terms: string[] = [];
 
-  const load = makeIndexLoader(indexUrl, shards, home?.slug ?? null);
-
-  const renderScope = (): void => {
-    if (!scopeBox) return;
-    if (!home) {
-      scopeBox.innerHTML =
-        `<span class="search-scope-label">Searching <strong>the whole network</strong> — ` +
-        `${shards.length} site${shards.length === 1 ? "" : "s"}, plus the wiki and the long-form record.</span>`;
-      return;
-    }
-    const opt = (value: SearchScope, label: string): string =>
-      `<button type="button" class="search-scope-opt${scope === value ? " is-on" : ""}" ` +
-      `data-scope="${value}" aria-pressed="${scope === value}">${esc(label)}</button>`;
-    scopeBox.innerHTML =
-      '<span class="search-scope-label">Searching</span>' +
-      '<span class="search-scope-opts">' +
-      opt("site", home.label) +
-      opt("network", `The whole network (${shards.length} sites)`) +
-      "</span>";
-  };
-
-  const syncUrl = (q: string): void => {
+  const syncUrl = () => {
     const url = new URL(window.location.href);
-    if (q) url.searchParams.set("q", q);
-    else url.searchParams.delete("q");
-    if (home) {
-      url.searchParams.set("site", home.slug);
-      url.searchParams.set("scope", scope);
-    }
-    // Keep the address bar shareable without spamming history.
+    const set = (name: string, value: string) => {
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    };
+    set("q", input.value.trim());
+    set("site", home?.slug ?? "");
+    set("scope", home ? (site ? "site" : "network") : "");
+    set("section", section);
     window.history.replaceState({}, "", url);
   };
 
-  const run = (): void => {
-    const q = input.value.trim();
-    syncUrl(q);
+  const announce = (message: string) => {
+    if (status) status.textContent = message;
+  };
 
+  const display = () => {
+    const q = input.value.trim();
+    const rows = section ? hits.filter((d) => d.section === section) : hits;
+    const ask = hits.length <= THIN_RESULTS ? renderAskHandoff(q, base, hits.length) : "";
+    announce(
+      rows.length
+        ? `${rows.length.toLocaleString()} result${rows.length === 1 ? "" : "s"} for “${q}”`
+        : `No matches for “${q}”`,
+    );
+    out.innerHTML = rows.length
+      ? renderGroups(rows, terms, base, site ? undefined : siteNames, section ? Infinity : previewSize) + ask
+      : `<p class="search-page-hint">Try fewer words or check the spelling. ${site ? '<button type="button" data-widen>Search all sites →</button>' : ""}</p>` +
+        ask;
+  };
+
+  const run = () => {
+    const q = input.value.trim();
+    if (q.length < 2) section = "";
+    syncUrl();
+    if (filter) filter.hidden = true;
+    if (start) start.hidden = q.length >= 2;
+    out.innerHTML = "";
     if (q.length < 2) {
-      out.innerHTML = '<p class="search-page-hint">Type at least two characters to search the record.</p>';
+      announce(q ? "Enter at least two characters." : "");
       return;
     }
-    // Capture the scope this run is for. Toggling scope re-runs immediately, and the two loads
-    // resolve in whatever order they finish — a cached shard set resolves in a microtask while a
-    // cold one waits on the network — so without this the *previous* scope's results can land last
-    // and overwrite the ones the reader just asked for.
-    const at = scope;
-    void load(at).then((docs) => {
-      if (input.value.trim() !== q || scope !== at) return;
-      const { hits, terms } = rank(docs, q, home?.slug ?? null);
-      const ask = hits.length <= THIN_RESULTS ? renderAskHandoff(q, base, hits.length) : "";
-      if (!hits.length) {
-        out.innerHTML = `<p class="search-page-hint">No matches for “${esc(q)}”.</p>${ask}`;
-        return;
+    announce("Searching…");
+    const at = site;
+    void load(at ? "site" : "network", at).then((docs) => {
+      if (input.value.trim() !== q || site !== at) return;
+      ({ hits, terms } = rank(docs, q, home?.slug ?? null));
+      const counts = new Map<string, number>();
+      for (const hit of hits) counts.set(hit.section, (counts.get(hit.section) ?? 0) + 1);
+      if (section && !counts.has(section)) {
+        section = "";
+        syncUrl();
       }
-      // Label rows by site only when the results can span more than one.
-      const names = at === "network" ? siteNames : undefined;
-      out.innerHTML =
-        `<p class="search-page-count">${hits.length} result${hits.length === 1 ? "" : "s"} for “${esc(q)}”</p>` +
-        renderGroups(hits, terms, base, names) +
-        ask;
+      if (sectionBox && filter) {
+        sectionBox.innerHTML =
+          `<option value="">All sections (${hits.length})</option>` +
+          Array.from(
+            counts,
+            ([label, n]) => `<option value="${esc(label)}">${esc(label)} (${n})</option>`,
+          ).join("");
+        sectionBox.value = section;
+        filter.hidden = counts.size < 2;
+      }
+      display();
     });
   };
 
-  scopeBox?.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-scope]");
-    if (!btn) return;
-    const next = btn.dataset.scope as SearchScope;
-    if (next === scope) return;
-    scope = next;
-    renderScope();
+  const chooseSite = (slug: string) => {
+    site = slug;
+    if (site) home = shards.find((s) => s.slug === site);
+    if (scopeBox) scopeBox.value = site;
+    section = "";
+    run();
+  };
+  scopeBox?.addEventListener("change", () => chooseSite(scopeBox.value));
+  sectionBox?.addEventListener("change", () => {
+    section = sectionBox.value;
+    syncUrl();
+    display();
+  });
+  start?.addEventListener("click", (e) => {
+    const link = (e.target as HTMLElement).closest<HTMLElement>("[data-query]");
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    input.value = link.dataset.query ?? "";
+    input.focus();
     run();
   });
-
-  renderScope();
-  input.addEventListener("input", run);
-  // With JS on, submitting shouldn't reload — the results are already live.
+  out.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest("button");
+    if (!btn) return;
+    if (btn.hasAttribute("data-widen")) {
+      scopeBox?.focus();
+      chooseSite("");
+    } else if (btn.dataset.section) {
+      const rest = hits.filter((d) => d.section === btn.dataset.section).slice(previewSize);
+      btn.insertAdjacentHTML(
+        "afterend",
+        rest.map((d) => renderRow(d, terms, base, site ? undefined : siteNames)).join(""),
+      );
+      (btn.nextElementSibling as HTMLElement | null)?.focus({ preventScroll: true });
+      btn.remove();
+    }
+  });
+  input.addEventListener("input", () => {
+    section = "";
+    run();
+  });
   form?.addEventListener("submit", (e) => {
     e.preventDefault();
     run();

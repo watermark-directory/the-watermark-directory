@@ -32,6 +32,14 @@ describe("searchEngine.rank — the shared matcher (#308)", () => {
     expect(rank(docs, "warranty nonexistent").hits).toEqual([]);
   });
 
+  it("ranks exact identifiers first and accepts mixed ID and title queries", () => {
+    const record = doc({ title: "Site agreement", id: "AB12" });
+    const rows = [doc({ title: "AB12 hearing" }), record];
+    expect(rank(rows, "ab12").hits[0]).toBe(record);
+    expect(rank(rows, "ab12 agreement").hits).toEqual([record]);
+    expect(rank([record], "ab").hits).toEqual([]);
+  });
+
   it("ranks a title hit ahead of a body-only hit", () => {
     const titles = rank(docs, "deed").hits.map((d) => d.title);
     expect(titles[0]).toBe("Limited Warranty Deed"); // 'deed' in title outranks body matches
@@ -86,6 +94,19 @@ describe("searchEngine render grammar", () => {
     const heads = [...html.matchAll(/search-group-head">([^<]*)</g)].map((m) => m[1].trim());
     expect(heads).toEqual(["The record", "Wiki"]); // record first (first seen), one box each
     expect(html).toContain('search-group-count">2<'); // two record rows merged into one group
+  });
+
+  it("bounds each preview independently and retains full counts and escaped names", () => {
+    const rows = [doc({ title: "First" }), doc({ title: "Later" }), doc({ section: "Water & land" })];
+    const html = renderGroups(rows, [], "", undefined, 1);
+    expect(html).toContain("First");
+    expect(html).not.toContain("Later");
+    expect(html).toContain("Water &amp; land");
+    expect(html).toContain("Show all 2 results");
+  });
+
+  it("highlights literal punctuation without damaging escaped markup", () => {
+    expect(snippet("A & B < C", ["&"])).toBe("A <mark>&amp;</mark> B &lt; C");
   });
 
   it("labels a row with its watershed point only when asked (network scope)", () => {
@@ -221,6 +242,16 @@ describe("searchEngine.makeIndexLoader — the sharded loader (#1890)", () => {
       expect(docs.map((d) => d.title)).toEqual(["ok"]);
       expect(quiet).toHaveBeenCalled();
     });
+  });
+
+  it("caches each site separately when a reader changes the search area", async () => {
+    const seen = stubFetch();
+    const load = makeIndexLoader("/search-index.json", SHARDS, null);
+    expect((await load("site", "lima")).at(-1)?.site).toBe("lima");
+    expect((await load("site", "fort-wayne")).at(-1)?.site).toBe("fort-wayne");
+    await load("network");
+    await load("site", "lima");
+    expect(seen).toEqual(["/search-index.json", ...SHARDS.map((s) => s.url)]);
   });
 
   it("with no current site, site scope still loads the network shard alone", () => {
