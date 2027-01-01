@@ -58,6 +58,7 @@ import {
   type TimelineEntry,
 } from "./feeds";
 import { features } from "./features";
+import { type Contact, KIND_META as CONTACT_KIND } from "./contacts";
 import { blob } from "./format";
 import { scopedLegal } from "./legal";
 import { DOMAINS } from "./methodology";
@@ -543,6 +544,25 @@ export function buildSiteSearchIndex(slug: string): SearchDoc[] {
           section: RECORD,
           text: blob(p.kind, ...p.aliases, ...p.tags, p.body),
           kind: "Place",
+        });
+      }
+    }
+
+    if (hasFeed("contacts") && !sectionLocked(slug, "contacts")) {
+      for (const contact of loadFeed<Contact[]>("contacts")) {
+        push({
+          title: contact.name,
+          url: at(`/contacts/${contact.id}/`),
+          section: "Contacts",
+          text: blob(
+            CONTACT_KIND[contact.kind].label,
+            contact.role,
+            contact.org,
+            contact.place,
+            contact.summary,
+            ...contact.tags,
+          ),
+          kind: "Contact",
         });
       }
     }

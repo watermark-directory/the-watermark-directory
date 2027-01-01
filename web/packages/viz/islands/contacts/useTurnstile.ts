@@ -9,7 +9,12 @@ import { useEffect, useRef, useState } from "react";
 interface TurnstileApi {
   render: (
     el: HTMLElement,
-    opts: { sitekey: string; callback: (token: string) => void; "expired-callback"?: () => void },
+    opts: {
+      size: "compact" | "normal";
+      sitekey: string;
+      callback: (token: string) => void;
+      "expired-callback"?: () => void;
+    },
   ) => string;
   reset: (id: string) => void;
   remove: (id: string) => void;
@@ -64,6 +69,7 @@ export function useTurnstile(siteKey?: string): {
         if (cancelled || !window.turnstile) return;
         widgetId.current = window.turnstile.render(element, {
           sitekey: siteKey,
+          size: element.clientWidth < 300 ? "compact" : "normal",
           callback: (t) => setToken(t),
           "expired-callback": () => setToken(""),
         });

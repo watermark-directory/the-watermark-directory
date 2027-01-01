@@ -12,7 +12,7 @@ const links = overview ? navItemLinks(overview) : [];
     {links.map(link => {
       const href = withBase(link.href);
       const current = path === href.replace(/\/$/, "") ? "page" :
-        !overview?.mega.spine.locked && link.href === overview?.mega.spine.href && path.startsWith(href + "/") ? "location" : undefined;
+        path.startsWith(href + "/") && (link.href.endsWith("/contacts") || (!overview?.mega.spine.locked && link.href === overview?.mega.spine.href)) ? "location" : undefined;
       return <a href={href} aria-current={current}>{link.label === "Site home" ? "Home" : link.label === "The story" ? "Story" : link.label}</a>;
     })}
     {storiesUiEnabled() && <a href={withSite("/stories/mine")}>Your stories</a>}
@@ -58,7 +58,7 @@ const links = overview ? navItemLinks(overview) : [];
   .overview :is(.leads-filter,.contacts-filter) { padding:.5rem .7rem; border:1px solid var(--bosc-rule); font-size:.9rem; }
   .overview :is(.leads-filter-n,.contacts-filter-n) { color:inherit; font:500 .8rem var(--bosc-mono); }
   .overview .leads-filter-radio:focus-visible ~ .leads-toolbar,
-  .overview .contacts-filter-radio:focus-visible ~ .contacts-toolbar { outline:2px solid var(--bosc-forest); outline-offset:3px; }
+  .overview .contacts-filter:focus-within { outline:2px solid var(--bosc-forest); outline-offset:3px; }
   .overview .lead-list { gap:0; }
   .overview .lead { border:0; border-top:1px solid var(--bosc-rule); transform:none; flex-direction:column; scroll-margin-top:5rem; }
   .overview .lead:target { border-color:var(--bosc-forest); background:var(--bosc-surface); padding-inline:.8rem; }
@@ -67,8 +67,6 @@ const links = overview ? navItemLinks(overview) : [];
   .overview :is(.lead-title,.contact-name) { font:400 1.55rem/1.2 Georgia,serif; letter-spacing:-.025em; overflow-wrap:anywhere; }
   .overview :is(.lead-detail,.lead-note,.contact-summary) { font-size:.96rem; line-height:1.55; overflow-wrap:anywhere; }
   .overview :is(.lead-id,.lead-gh,.lead-more,.contact-role) { font-size:.88rem; }
-  .overview .contact-meta { flex-wrap:wrap; }
-  .overview .contact-body { min-width:0; }
   .overview .walk-bar { top:var(--topbar-h); background:var(--bosc-bg); padding:.65rem 0; border:0; border-block:1px solid var(--bosc-rule); box-shadow:none; border-radius:0; flex-wrap:wrap; }
   .overview .walk-dots { flex-wrap:wrap; }
   .overview .walk-leave { color:var(--bosc-forest); font-size:.93rem; font-weight:650; }

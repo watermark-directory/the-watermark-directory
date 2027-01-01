@@ -4,7 +4,7 @@
  * appears only after the server accepts it (the list is re-fetched). Admin takedown lives server-side
  * (/api/admin/contacts). Turnstile renders only when a site key is configured.
  */
-import { type CSSProperties, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { type BulletinPost, listBulletin, submitBulletin } from "./client";
 import { useTurnstile } from "./useTurnstile";
 
@@ -13,172 +13,133 @@ interface Props {
   turnstileSiteKey?: string;
 }
 
-const mono: CSSProperties = { fontFamily: "var(--bosc-mono)", fontSize: "0.68rem", letterSpacing: "0.02em" };
-const input: CSSProperties = {
-  width: "100%",
-  fontFamily: "var(--bosc-sans)",
-  fontSize: "0.85rem",
-  padding: "0.4rem 0.5rem",
-  border: "1px solid var(--bosc-rule)",
-  background: "var(--bosc-surface)",
-  borderRadius: 0,
-};
-const btn: CSSProperties = {
-  ...mono,
-  cursor: "pointer",
-  color: "var(--bosc-forest)",
-  border: "1px solid var(--bosc-rule)",
-  background: "var(--bosc-surface)",
-  padding: "0.4rem 0.7rem",
-};
-const label: CSSProperties = {
-  ...mono,
-  color: "var(--bosc-muted)",
-  display: "block",
-  marginBottom: "0.2rem",
-};
-
 export default function BulletinBoard({ site, turnstileSiteKey }: Props) {
-  const [posts, setPosts] = useState<BulletinPost[]>([]);
-  const [loaded, setLoaded] = useState(false);
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ authorName: "", authorContact: "", title: "", body: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
+  const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+  const [revision, setRevision] = useState(0);
   const turnstile = useTurnstile(turnstileSiteKey);
-
-  const refresh = () =>
-    listBulletin(site).then((r) => {
-      if (r.ok) setPosts(r.value.posts);
-      setLoaded(true);
-    });
-
-  // refresh closes over `site`, stable per mount; only re-run when `site` changes.
+  const [posts, setPosts] = useState<BulletinPost[] | null>();
   useEffect(() => {
-    refresh();
-  }, [site]);
+    let live = true;
+    setPosts(undefined);
+    listBulletin(site)
+      .then((r) => {
+        if (live) setPosts(r.ok ? (r.value?.posts ?? null) : null);
+      })
+      .catch(() => {
+        if (live) setPosts(null);
+      });
+    return () => {
+      live = false;
+    };
+  }, [site, revision]);
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("sending");
+    const fields = new FormData(e.currentTarget);
     setError("");
-    const res = await submitBulletin({ site, ...form, turnstileToken: turnstile.token });
-    if (res.ok) {
-      setForm({ authorName: "", authorContact: "", title: "", body: "" });
+    setSending(true);
+    const result = await submitBulletin({
+      site,
+      authorName: String(fields.get("authorName")),
+      authorContact: String(fields.get("authorContact")),
+      title: String(fields.get("title")),
+      body: String(fields.get("body")),
+      turnstileToken: turnstile.token,
+    }).catch(() => null);
+    setSending(false);
+    if (result?.ok && result.value) {
+      setDone(true);
       setOpen(false);
-      setStatus("idle");
-      turnstile.reset();
-      await refresh();
+      setRevision((n) => n + 1);
     } else {
-      setStatus("error");
-      setError(res.error ?? "Something went wrong — try again.");
+      setError(
+        (result && !result.ok && result.error) ||
+          "We couldn’t confirm your submission. Check your connection and try again.",
+      );
       turnstile.reset();
     }
   };
-
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-    setForm((f) => ({ ...f, [k]: e.target.value }));
-
   return (
-    <section style={{ marginTop: "2.5rem", borderTop: "1px solid var(--bosc-rule)", paddingTop: "1.2rem" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "1rem" }}>
-        <div>
-          <div style={{ ...mono, color: "var(--bosc-muted)", textTransform: "uppercase" }}>
-            Community board
-          </div>
-          <h2
-            style={{
-              fontFamily: "var(--bosc-sans)",
-              fontSize: "1.2rem",
-              fontWeight: 650,
-              margin: "0.2rem 0 0",
+    <section className="contact-board">
+      <div className="directory-head">
+        <h2>Community board</h2>
+        {!open && (
+          <button
+            type="button"
+            onClick={() => {
+              setDone(false);
+              setOpen(true);
             }}
           >
-            Bulletin board
-          </h2>
-        </div>
-        {!open && (
-          <button type="button" style={btn} onClick={() => setOpen(true)}>
             Post a notice →
           </button>
         )}
       </div>
-
+      {done && <p role="status">Your notice has been posted.</p>}
       {open && (
-        <form
-          onSubmit={submit}
-          style={{ marginTop: "0.9rem", display: "grid", gap: "0.5rem", maxWidth: "30rem" }}
-        >
-          <div>
-            <label style={label} htmlFor="bb-name">
-              Your name
-            </label>
-            <input id="bb-name" style={input} required value={form.authorName} onChange={set("authorName")} />
-          </div>
-          <div>
-            <label style={label} htmlFor="bb-contact">
-              Reply-to (optional, private)
-            </label>
-            <input id="bb-contact" style={input} value={form.authorContact} onChange={set("authorContact")} />
-          </div>
-          <div>
-            <label style={label} htmlFor="bb-title">
-              Title
-            </label>
-            <input id="bb-title" style={input} required value={form.title} onChange={set("title")} />
-          </div>
-          <div>
-            <label style={label} htmlFor="bb-body">
-              Notice
-            </label>
-            <textarea
-              id="bb-body"
-              style={{ ...input, minHeight: "4rem", resize: "vertical" }}
-              required
-              value={form.body}
-              onChange={set("body")}
-            />
-          </div>
+        <form onSubmit={submit}>
+          <p>Your name, title and notice will be public. Leave private details out of your notice.</p>
+          <label>
+            Your name
+            <input name="authorName" required maxLength={120} />
+          </label>
+          <label>
+            Reply address (optional, private)
+            <input name="authorContact" maxLength={254} />
+          </label>
+          <label>
+            Title
+            <input name="title" required maxLength={160} />
+          </label>
+          <label>
+            Notice
+            <textarea name="body" required maxLength={4000} rows={6} />
+          </label>
+
           {turnstileSiteKey && <div ref={turnstile.ref} />}
-          {status === "error" && <p style={{ ...mono, color: "var(--bosc-danger)" }}>{error}</p>}
-          <div style={{ display: "flex", gap: "0.5rem" }}>
-            <button type="submit" style={btn} disabled={status === "sending"}>
-              {status === "sending" ? "Posting…" : "Post"}
+          {error && <p role="alert">{error}</p>}
+          <div className="contact-actions">
+            <button type="submit" disabled={sending}>
+              {sending ? "Sending…" : "Publish notice"}
             </button>
             <button
               type="button"
-              style={{ ...btn, color: "var(--bosc-muted)" }}
-              onClick={() => setOpen(false)}
+              disabled={sending}
+              onClick={() => {
+                setOpen(false);
+                setError("");
+              }}
             >
               Cancel
             </button>
           </div>
         </form>
       )}
-
-      <div style={{ marginTop: "1rem", display: "flex", flexDirection: "column" }}>
-        {loaded && posts.length === 0 && (
-          <p style={{ ...mono, color: "var(--bosc-faint)" }}>No notices yet — be the first to post.</p>
-        )}
-        {posts.map((p) => (
-          <article key={p.id} style={{ padding: "0.8rem 0", borderBottom: "1px solid var(--bosc-rule)" }}>
-            <h3
-              style={{
-                fontFamily: "var(--bosc-sans)",
-                fontSize: "0.98rem",
-                fontWeight: 650,
-                margin: "0 0 0.2rem",
-              }}
-            >
-              {p.title}
-            </h3>
-            <p style={{ margin: "0 0 0.4rem", color: "var(--bosc-ink)", lineHeight: 1.5 }}>{p.body}</p>
-            <div style={{ ...mono, color: "var(--bosc-faint)" }}>
-              {p.author_name} · {p.created_at.slice(0, 10)}
+      {posts === undefined ? (
+        <p role="status">Loading notices…</p>
+      ) : posts === null ? (
+        <p>
+          Notices unavailable.{" "}
+          <button type="button" onClick={() => setRevision((n) => n + 1)}>
+            Retry
+          </button>
+        </p>
+      ) : posts.length === 0 ? (
+        <p>No notices yet.</p>
+      ) : (
+        posts.map((post) => (
+          <article key={post.id}>
+            <h3>{post.title}</h3>
+            <div className="contact-source">
+              {post.author_name} · {post.created_at.slice(0, 10)}
             </div>
+            <p>{post.body}</p>
           </article>
-        ))}
-      </div>
+        ))
+      )}
     </section>
   );
 }

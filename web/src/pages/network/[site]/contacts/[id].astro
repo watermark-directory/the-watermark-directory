@@ -1,0 +1,63 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "~/layouts/Base.astro";
+import ReaderText from "~/components/ReaderText.astro";
+import ContactActions from "~/components/ContactActions.astro";
+import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { type Contact, KIND_META } from "@watermark/core/contacts";
+import { features } from "@watermark/core/features";
+import { withSite } from "@watermark/core/site";
+import { withSitePaths } from "@watermark/core/sites";
+import "~/styles/contacts.css";
+
+export const getStaticPaths: GetStaticPaths = () =>
+  withSitePaths(() => {
+    const entries = hasFeed("contacts") ? loadFeed<Contact[]>("contacts") : [];
+    return entries.map((contact) => ({ params: { id: contact.id }, props: { contact } }));
+  });
+
+interface Props {
+  contact: Contact;
+  slug: string;
+}
+const { contact, slug } = Astro.props;
+const ref = new URLSearchParams({
+  kind: "correction",
+  ref_kind: "page",
+  ref_id: Astro.url.pathname,
+  ref_label: contact.name,
+});
+---
+<Base title={contact.name} section="contacts" description={contact.summary} rail={false}>
+  <article class="contacts contact-profile">
+    <header class="contacts-head">
+      <div>
+        <div class="contacts-kicker">{KIND_META[contact.kind].label}{contact.place && ` · ${contact.place}`}</div>
+        <h1>{contact.name}</h1>
+        <p class="contacts-lead">{contact.summary}</p>
+      </div>
+    </header>
+    <div class="profile-columns">
+      <div>
+        <dl class="contact-facts">
+          {contact.role && <div><dt>Role</dt><dd>{contact.role}</dd></div>}
+          {contact.org && <div><dt>Organization</dt><dd>{contact.org}</dd></div>}
+          {contact.place && <div><dt>Location</dt><dd>{contact.place}</dd></div>}
+          {!contact.role && !contact.org && !contact.place && <div><dt>Type</dt><dd>{KIND_META[contact.kind].label}</dd></div>}
+        </dl>
+      </div>
+      <div>
+        <h2>Public contact information</h2>
+        {!contact.links.length && <p>No public contact link is listed for this entry.</p>}
+        <ContactActions contact={contact} slug={slug} />
+        <h2>Supporting records</h2>
+        <p><ReaderText text={contact.source} slug={slug} /></p>
+        {contact.issue && <a href={`https://github.com/watermark-directory/the-watermark-directory/issues/${contact.issue}`}>Tracking issue ↗</a>}
+      </div>
+    </div>
+    <nav class="contact-actions" aria-label="Contact profile">
+      <a href={withSite(`/contacts#${contact.id}`)}>← All contacts</a>
+      {features.submissions && <a href={withSite(`/submit?${ref}`)}>Suggest a correction →</a>}
+    </nav>
+  </article>
+</Base>

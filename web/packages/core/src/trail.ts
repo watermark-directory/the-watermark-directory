@@ -149,7 +149,7 @@ const RECORD_CHILDREN: Record<string, TrailNode> = {
 
 /** Everything under a site root, `/network/<id>/`. */
 const SITE_CHILDREN: Record<string, TrailNode> = {
-  contacts: { label: "Contacts" },
+  contacts: { label: "Contacts", children: { [PARAM]: { label: humanize, fromTitle: true } } },
   // A document's permalink is deliberately flat and collection-free (#1887) — `doc` is a
   // namespace, not a landing. Where the file actually sits is spliced in by the page itself
   // (`TrailOptions.insert`), since only the feed knows its collection and container.
