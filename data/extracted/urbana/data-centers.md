@@ -541,3 +541,10 @@ records $11,050 for 0.2 acre of mitigation credits. [Ohio EPA confirmed complian
 on January 20 for that purchase. The separate city site-plan dispute remains
 outside this authorization. [open] The map gives no substation rating,
 cooling schedule or tenant for the industrial building.
+
+## Power estimate scope, January 1, 2027
+
+[reference] The city-hosted [Urbana Technology Hub overview](https://www.urbanaohio.com/uploads/1/2/4/6/124631710/project_overview_-_urbana_technolody_hub.pdf#page=3)
+pairs a single story with an approximate 460,000 sq ft footprint. [inference]
+Use that footprint as gross area for the proposed building only. The density
+band remains assumed.

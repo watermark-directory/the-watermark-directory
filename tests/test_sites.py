@@ -1672,9 +1672,8 @@ def test_facility_feed_keeps_permit_vs_screening_grounding_distinct() -> None:
     lima = build_facility_feed(Settings(site="lima"))
     assert lima is not None
     assert lima[0].air_permit_citation is not None and lima[0].it_load_citation is None
-    assert (
-        lima[0].cooling_model_source == "assumption"
-    )  # Lima's archetype is asserted, not disclosed
+    assert lima[0].cooling_model_source == "document"
+    assert "P120-P155" in lima[0].cooling_model_citation
 
     urbana = build_facility_feed(Settings(site="urbana"))
     assert urbana is not None

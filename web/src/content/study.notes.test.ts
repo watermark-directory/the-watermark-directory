@@ -268,12 +268,13 @@ const PINS: Pin[] = [
   },
   {
     note: "lima/project",
-    claim: "asserted from the tower count, not disclosed by the operator",
-    // The archetype must stay an ASSUMPTION; a disclosure would make this sentence false.
-    expected: () =>
-      one(lima<FacilityItem[]>("facility"), "facility").cooling_model_source === "assumption"
-        ? "asserted from the tower count, not disclosed by the operator"
-        : null,
+    claim: "These requirements support the evaporative cooling model",
+    expected: () => {
+      const facility = one(lima<FacilityItem[]>("facility"), "facility");
+      return facility.cooling_model_source === "document" && facility.cooling_model === "evaporative_tower"
+        ? "These requirements support the evaporative cooling model"
+        : null;
+    },
   },
   {
     // The abatement terms the method note states, from the site's own CRA instrument.

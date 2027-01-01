@@ -1243,8 +1243,8 @@ class FacilityItem(BaseModel):
     disclosed_investment_usd: float | None = None
     disclosure_citation: str | None = None
     cooling_model: CoolingModelType
-    # The provenance CLASS of the cooling archetype — `assumption` (asserted, e.g. Lima's
-    # evaporative tower) vs `reference`/`document` (disclosed) — so the evidence grammar has a typed
+    # The provenance CLASS of the cooling archetype — `assumption` (asserted)
+    # vs `reference`/`document` (disclosed) — so the evidence grammar has a typed
     # field to key on instead of regexing the citation (#1628 review).
     cooling_model_source: Literal["document", "connector", "reference", "assumption"]
     cooling_model_citation: str

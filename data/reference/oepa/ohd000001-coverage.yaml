@@ -132,9 +132,9 @@ candidates:
     / IU permit and sewer-use agreement (the C2 ask, #1688). No facility-own discharge permit is wired
     — either genuinely dry, or blowdown goes to sewer under a City sewer-use agreement not in ECHO (→
     C2 records request).'
-  citation: '[reference] Prologis community forum, March 2, 2026, reported by WOSU March 25. Outside air
-    with direct evaporative cooling using water about 3% of the year. See data/extracted/hamilton-middletown/data-centers.md.
-    IT capacity remains open.'
+  citation: '[reference] City of Trenton document 2403, Prologis Project Mila forum, pp. 5-6, Water. Developer
+    proposal for four buildings. Outside air with direct evaporative cooling using water about 3% of the
+    year. See data/extracted/hamilton-middletown/data-centers.md. IT capacity remains open.'
 - site: johnstown
   facility: Cologix Johnstown (COL7 and COL8)
   cooling_claim: closed_loop_dry

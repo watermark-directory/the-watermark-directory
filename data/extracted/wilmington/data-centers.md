@@ -731,3 +731,11 @@ establish a developer withdrawal date. The December and January applications
 do not establish a successor campus. Keep all four tracts in the historical
 footprint. Original IT demand and cooling remain [open]. No AWS assumptions
 or substation MW transfer to those tracts.
+
+## Power estimate scope, January 1, 2027
+
+[reference] The [Clinton County Port Authority FAQ](https://www.chooseclintoncountyoh.org/news/data-center-faqs)
+gives 1,920,299 sq ft over nine principal buildings, ranging from 162,787 to
+219,689 sq ft. This confirms the area input for the nine-building screen.
+[open] The FAQ does not settle the reported twelve-building revision or assign
+the Clinton substation load to Amazon.

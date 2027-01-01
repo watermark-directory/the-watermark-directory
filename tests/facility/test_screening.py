@@ -66,7 +66,12 @@ def test_ceiling_screen_rejects_non_positive_pue() -> None:
 
 # (slug, screen) — every PURE floor-area/investment/ceiling screening site: its whole bracket is
 # re-derived from its disclosed field, so a mistyped literal fails here.
-_FLOOR_AREA_SITES = ("urbana", "troy-piqua", "wilmington")
+_FLOOR_AREA_SITES = (
+    "urbana",
+    "troy-piqua",
+    "wilmington",
+    "bowling-green",
+)
 # No site is investment-screened today: Sidney was the only one until its facility was grounded
 # on draft air PTI P0141118 (its IT load is now an N+1 inference over the draft's fleet, not a
 # capex screen). The helper stays tested above; a future investment-screened site goes here.
@@ -98,16 +103,6 @@ def test_ceiling_profiles_match_the_helper(slug: str) -> None:
     assert fac is not None and fac.it_load_high_mw is not None
     b = ceiling_screen(fac.it_load_high_mw)
     assert (fac.it_load_low_mw, fac.it_load_mw, fac.it_load_high_mw) == (b.low, b.central, b.high)
-
-
-def test_bowling_green_screen_floor_only() -> None:
-    """Bowling Green is MIXED: central/high = the disclosed ~180 MW ceiling (#1435); only the
-    LOW is a floor-area screening floor. Guard the floor without disturbing the disclosed pair."""
-    fac = SITES["bowling-green"].facility
-    assert fac is not None and fac.gross_floor_area_sqft is not None
-    assert fac.it_load_low_mw == floor_area_screen(fac.gross_floor_area_sqft).low
-    # The central/high are the disclosed design ceiling, NOT the screening midpoint.
-    assert fac.it_load_mw == fac.it_load_high_mw == pytest.approx(180.0)
 
 
 def test_fixed_design_screen_preserves_total_and_reverses_pue_bounds() -> None:

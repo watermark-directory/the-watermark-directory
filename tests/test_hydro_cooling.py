@@ -339,7 +339,12 @@ def test_lima_profile_is_explicit_evaporative() -> None:
     lima = SITES["lima"].facility
     assert lima is not None
     assert lima.cooling_model == CoolingModelType.EVAPORATIVE_TOWER
-    assert lima.cooling_model_source == "assumption"  # asserted, not disclosed (CBI-withheld)
+    assert lima.cooling_model_source == "document"
+    assert "circulating water" in lima.cooling_model_citation
+    portsmouth = SITES["portsmouth"].facility
+    assert portsmouth is not None and portsmouth.cooling_model_source == "document"
+    assert "DC1/DC2" in portsmouth.cooling_model_citation
+    assert portsmouth.other_phase_tower_citation is not None
     fw = SITES["fort-wayne"].facility
     assert fw is not None and fw.cooling_model == CoolingModelType.EVAPORATIVE_TOWER
     assert fw.cooling_model_source == "document"  # the 2026 IDEM permit lists the towers (#1450)

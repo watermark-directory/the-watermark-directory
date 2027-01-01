@@ -78,7 +78,9 @@ Meta (Middleton Twp) and Oppidan (city proper) — are **distinct projects**; do
   delivery points with about 220 MVA in total (PDF pp. 2–4). [PJM slides 52–53](https://www.pjm.com/-/media/DotCom/committees-groups/committees/srrtep-w/postings/2024/atsi-local-plan-submission-of-the-supplemental-projects-for-2024-rtep.pdf#page=52)
   put the anticipated load at 220 MW (ATSI-2023-044, s3361.1). Actual purchases
   and service terms remain [open]. Apollo's restrictions apply to the generating plant.
-- **IT demand.** [reference] The existing ~180 MW peak estimate is press-based.
+- **IT demand.** [inference] [Meta's initial phase](https://datacenters.atmeta.com/2025/04/hello-bowling-green/)
+  covers 715,000 sq ft. Applying 75–250 W per gross sq ft yields 53.6–178.8 MW
+  with a 116.2 MW midpoint. [reference] The press reports ~180 MW peak.
   [Epoch AI](https://epoch.ai/data/ai-data-centers/directory/meta-bowling-green) projects 163 MW IT for the first two buildings
   and 422 MW after two more. The [scope comparison](../../research/campus-public-2026-12-31/findings.md#bowling-green)
   keeps those projections separate from the 350 MW Apollo plant and grid service.
@@ -126,8 +128,7 @@ Meta (Middleton Twp) and Oppidan (city proper) — are **distinct projects**; do
 
 This is what the `SiteFacility` on `_BOWLING_GREEN` is pinned from (site-plan-grounded, #1327
 Urbana precedent): the disclosed type / 715,000 sq ft / >$800M are populated `[verified]`; the IT
-load is carried as the disclosed **~180 MW peak** `[reference]` (a design ceiling, not a firm
-average); `cooling_model` records the company's **closed-loop dry** claim as `[reference]`.
+load is screened from initial floor area `[inference]`; `cooling_model` records the company's **closed-loop dry** claim as `[reference]`.
 
 ## 2 — Oppidan colo (Woodbridge Business Park, city proper) — DO NOT conflate with Meta
 

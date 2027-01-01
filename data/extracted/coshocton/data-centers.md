@@ -63,3 +63,11 @@ also lists 384 MW from an analyst report without a defined basis. Use the attrib
 local figure once. [inference] Treating 340 MW as total power at PUE 1.50 implies
 226.7 MW IT. Treating it as IT sets the high case at 340 MW. [open] Electrical basis,
 phase boundaries, actual loading and the reason the figures differ.
+
+## Power estimate scope, January 1, 2027
+
+[reference] Frontier lists 340 MW of available electrical capacity for both
+[Conesville Industrial Park A](https://frontier-companies.com/property/cip-parcel-a/?es_category%5B0%5D=225)
+and [B](https://frontier-companies.com/property/cip-parcel-b/?pdf=4890#page=3).
+Neither listing names Aligned as the customer. Do not sum the listings or use
+the repeated number as independent confirmation of CMH-02 demand.

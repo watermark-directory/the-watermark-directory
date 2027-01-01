@@ -356,8 +356,11 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   IT 275.00 MW × WUE 1.80 L/kWh → **3.14 MGD**, and bottom-up FM-2 blowdown × 5 cycles → **3.84
   MGD**. The bottom-up raw figure implies ~5.7 L/kWh, unreachable for cooling, so it is capped at
   the physical evaporative-WUE ceiling. **Neither input is a disclosure**: cooling-system flowrates
-  are CBI-withheld, and the evaporative archetype itself is an assumption grounded on the 36
-  cooling towers.
+  are CBI-withheld. [verified] [Ohio EPA P0138965](https://h14221.hylandcloudgov.com/publicportal/ViewDocument.aspx?docid=4132514)
+  pp. 64–65 requires drift eliminators (0.001% maximum drift) and monthly dissolved
+  solids testing of circulating water for P120–P155. These conditions establish wet
+  cooling. Responses 35–36 on p. 13 address continuous operation for some towers.
+  [assumption] The WUE and cycles of concentration remain modeling inputs.
   ⚠️ **The low bound is 3.14, not 3.1.** `docs/COURSE.md`'s prose rounds it to "~3.1"; the
   generated dossier carries the computed figure (275,000 kW × 24 h × 1.8 L/kWh = 3.138 MGD). Cite
   the generator, not the prose that rounds it.
@@ -386,7 +389,7 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   nearly dries at design low flow, heavily abstracted upstream for Lima's own supply.
 - **Net basin loss at buildout ≈ 4.85 cfs ≈ 24× the Ottawa 7Q10**, upper bound ~30×.
   `[inference: derived]` from the cooling basis above. This is the register's headline number and it
-  is an inference resting on an assumption-tagged archetype — it is robust to the *low* end of the
+  is an inference using assumed efficiency and concentration cycles — it is robust to the *low* end of the
   cooling range, which is why it survives, not because any of its inputs is disclosed.
 - **Assimilative screen, county plants:** American Bath → Pike Run **0.01:1** dilution; American II →
   Dug Run **0.42:1**; Shawnee II → Ottawa mainstem **0.04:1**. All three `violation`. `[verified]`

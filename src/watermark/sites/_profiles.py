@@ -396,18 +396,16 @@ _LIMA = SiteProfile(
                 "§A.6, Res #137-26) — a procured ceiling on the campus's total wastewater, "
                 "taken as cooling blowdown upper bound"
             ),
-            # Cooling archetype (#1054): makes the platform's historical implicit assumption
-            # EXPLICIT — [inference] the air permit lists 36 cooling towers (consistent with an
-            # open recirculating evaporative plant), but no cooling-system flowrates (CBI-
-            # withheld), so the archetype is an assumption, not a documented disclosure.
-            # Numbers must not move: the WUE/CoC overrides below carry the exact pre-taxonomy
-            # defaults + citations (regression-locked by tests/test_hydro_cooling.py).
+            # The permit documents wet towers. WUE and cycles remain separate assumptions.
             cooling_model=CoolingModelType.EVAPORATIVE_TOWER,
-            cooling_model_source="assumption",
+            cooling_model_source="document",
             cooling_model_citation=(
-                "36 cooling towers on OEPA Air PTI P0138965 imply an evaporative (open "
-                "recirculating) plant; cooling-system flowrates are CBI-withheld, so the "
-                "archetype is asserted, not disclosed"
+                "[verified] Ohio EPA P0138965, pp. 64-65, P120-P155: 36 non-contact "
+                "cooling towers with circulating water, drift loss limited to 0.001% and "
+                "monthly dissolved-solids testing. Responses 35-36 address continuous "
+                "tower duty and drift. [inference] Model evaporative heat rejection. "
+                "Flow rates are withheld. Water use and cycles remain modeled. "
+                "See data/extracted/permits/4132514.epa.yaml."
             ),
             wue_l_per_kwh=1.8,  # evaporative hyperscale; Google fleet avg ~1.1, evaporative higher
             wue_citation=(
@@ -2218,8 +2216,8 @@ _URBANA = SiteProfile(
             it_load_citation=(
                 "[inference] SCREENING bracket — NOT a disclosure; the disclosed interconnection/"
                 "air-permit MW is [open] (#1263 sub-lead: PJM queue position / air permit). Derived "
-                "from the disclosed 460,000 sq ft gross floor area (Urbana Technology Hub site-plan "
-                "application, Feb 2026) x a whole-building IT power-density band of 75-250 W/sq ft "
+                "from the disclosed 460,000 sq ft gross floor area (City-hosted Project Overview: Urbana "
+                "Technology Hub, p. 3, single-story footprint) x a whole-building IT power-density band of 75-250 W/sq ft "
                 "(stated screening assumption): ~34.5 MW low, ~74.8 MW central (MW-midpoint), 115 MW "
                 "high (watermark.facility.screening — #1641 D2). The "
                 "single-story ~40 ft form factor + the disclosed CLOSED-LOOP DRY cooling ('water use "
@@ -3027,7 +3025,8 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
             cooling_model=CoolingModelType.HYBRID_ADIABATIC,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] Prologis community forum, March 2, 2026, reported by WOSU March 25. "
+                "[reference] City of Trenton document 2403, Prologis Project Mila forum, "
+                "pp. 5-6, Water. Developer proposal for four buildings. "
                 "Outside air with direct evaporative cooling using water about 3% of the year. "
                 "See data/extracted/hamilton-middletown/data-centers.md. IT capacity remains open."
             ),
@@ -3893,7 +3892,7 @@ _GREENVILLE = SiteProfile(
 # DISCHARGES to Lytle Creek -> Todd Fork; neither screens the other. Full derivation, drainage areas
 # and instruments: data/extracted/wilmington/low-flow-screen.md.
 # Tracking -> onboarding (#492 / epic #440).
-# IT load undisclosed → floor-area SCREENING off the disclosed 1,920,299 sq ft site plan
+# IT load undisclosed → floor-area SCREENING from the nine-building Port Authority FAQ
 # (watermark.facility.screening — #1641 D2; reconciles the old off-midpoint 300 MW central).
 _WILMINGTON_LOAD = floor_area_screen(1_920_299)
 _WILMINGTON = SiteProfile(
@@ -4071,8 +4070,8 @@ _WILMINGTON = SiteProfile(
                 "that documents the load but not the customer does not lift the facility). "
                 "Records: data/extracted/grid/wilmington/clinton-delivery-point.interconnection.yaml, "
                 "data/extracted/wilmington/power-watch.yaml. Primary basis = the network "
-                "floor-area screen (cf. Urbana #1327 / Troy-Piqua): the disclosed 9-building site plan's "
-                "1,920,299 sq ft gross floor area (Nov/Dec 2025) x a whole-building IT power-density band "
+                "floor-area screen (cf. Urbana #1327 / Troy-Piqua): Clinton County Port Authority, Data Center FAQs, "
+                "1,920,299 sq ft across nine buildings x a whole-building IT power-density band "
                 "of 75-250 W/sq ft (stated screening assumption) -> 144.0 MW low, ~312 MW central "
                 "(MW-midpoint; watermark.facility.screening — #1641 D2), 480.1 MW high. Corroborated "
                 "(not a second source) by the investment screen (cf. Sidney): the "
@@ -4511,7 +4510,9 @@ _COSHOCTON = SiteProfile(
             it_load_citation=(
                 "[inference] Coshocton County Port Authority director Tiffany Swigert gives "
                 "340 MW at full buildout in Appalachian Ohio a target for data centers "
-                "(Athens County Independent). The basis is unspecified. Use as a ceiling "
+                "(Athens County Independent). Frontier lists 340 MW available on both Conesville "
+                "Industrial Park parcel sheets A and B. These do not establish an Aligned allocation. "
+                "The basis is unspecified. Use as a ceiling "
                 "including the possibility it already represents IT. See coshocton/data-centers.md. "
                 f"{_CMH02_LOAD.citation}"
             ),
@@ -5306,8 +5307,7 @@ _MANSFIELD = SiteProfile(
 # 2026-02-03 news release says "25-973-EL-BGN" — wrong suffix AND a dropped zero — which is where
 # the error came from; the docket caption, every Staff Report page footer and the DIS filing stamp
 # all read 25-0973-EL-BLN, and OPSB's structured gas-fleet case table agrees. Do not "restore" BGN.
-# MIXED basis: central/high = the DISCLOSED ~180 MW design ceiling (#1435, carried as central);
-# only the LOW bound is a floor-area SCREENING floor off the disclosed 715k sq ft (#1641 D2).
+# Use Meta's initial project area consistently across the bracket (#1641 D2).
 _BOWLING_GREEN_SCREEN = floor_area_screen(715_000)
 _BOWLING_GREEN = SiteProfile(
     slug="bowling-green",
@@ -5495,20 +5495,18 @@ _BOWLING_GREEN = SiteProfile(
             end_use_citation=(
                 "[verified] hyperscale data center — Meta Platforms (Meta 'Hello, Bowling Green', 2025-04-09)."
             ),
-            it_load_mw=180.0,  # [reference] the disclosed "up to ~180 MW at peak" — a design ceiling, not an air-permit disclosure
-            it_load_low_mw=_BOWLING_GREEN_SCREEN.low,  # 715,000 sq ft x 75 W/sq ft screening floor (avg draw is below the disclosed peak)
-            it_load_high_mw=180.0,  # the disclosed ~180 MW peak (the 715k sq ft x 250 W/sq ft screen reproduces 178.75 MW, corroborating it)
-            it_load_source=ItLoadGrounding.REFERENCE,
+            load_scope="Meta's initial 715,000 sq ft campus announcement, excluding later expansion.",
+            it_load_mw=_BOWLING_GREEN_SCREEN.central,
+            it_load_low_mw=_BOWLING_GREEN_SCREEN.low,
+            it_load_high_mw=_BOWLING_GREEN_SCREEN.high,
+            it_load_source=ItLoadGrounding.SCREENING,
             it_load_citation=(
-                "[reference] The initial 180 MW peak estimate comes from press reporting "
-                "(BG Independent and Data Center Dynamics). Epoch AI projects 163 MW of IT power "
-                "for the first two buildings in April 2027 and 422 MW for four in January 2028 "
-                "(Meta Bowling Green, Buildout). [verified] FirstEnergy names Liames and two data "
-                "centers in OPSB 25-0040-EL-BNR (PDF pp. 2-4, 18), with about 220 MVA proposed. "
-                "PJM's 2024 ATSI local plan, slides 52-53 (ATSI-2023-044, s3361.1), gives "
-                "220 MW anticipated grid load. Neither is IT demand. [inference] The lower bound "
-                "uses 715,000 sq ft at 75 W/sq ft. The model retains the reported peak as a "
-                "conservative IT scenario. Actual IT load and grid purchases remain [open]."
+                "[inference] Meta, Hello, Bowling Green! (April 9, 2025), "
+                "datacenters.atmeta.com/2025/04/hello-bowling-green/. "
+                f"{_BOWLING_GREEN_SCREEN.citation}. "
+                "The reported 180 MW peak is a comparison only. FirstEnergy's 220 MVA "
+                "(OPSB 25-0040-EL-BNR, pp. 2-4) and PJM's anticipated 220 MW grid load "
+                "(ATSI-2023-044, slides 52-53) do not disclose IT demand."
             ),
             # The public copy of P0140430 omits generator ratings, so the N+1 backup
             # cross-check and the air-dispatch fleet model are absent; the Apollo gensets belong to a
@@ -5831,13 +5829,14 @@ _PORTSMOUTH = SiteProfile(
                 'permitted build-out (DC3/DC4 "entirely speculative", Response 15)'
             ),  # [verified] P0140356 authorization list + Response 15
             cooling_model=CoolingModelType.DRY_AIR,
-            cooling_model_source="reference",
+            cooling_model_source="document",
             cooling_model_citation=(
-                "[reference] Project Dazzler FAQ (projectdazzler.com, water supply and Ginat Creek "
-                "answers, 2026-12-31) says this phase uses no water for cooling. Ohio EPA P0140356 "
-                "Responses 15 and 18 expect air cooling for DC1/DC2. [inference] Apply only to "
-                "the planned pair used for the IT estimate. Employee water is separate. "
-                "Equipment, operating use and future phases remain open."
+                "[verified] Ohio EPA P0140356, responses 15 and 18 (pp. 8-9), describes "
+                "expected air cooling for DC1/DC2. See data/extracted/oepa/portsmouth/"
+                "P0140356.pti.yaml. [reference] Project Dazzler FAQ (projectdazzler.com, "
+                "water supply and Ginat Creek) rules out cooling water for this phase. "
+                "[inference] Dry scenario for those two halls only. The permit does not "
+                "require that design. Installed equipment and actual use remain open."
             ),
             other_phase_tower_citation=(
                 "P0140356 Response 15, p. 8 assigns potential tower cooling to DC3/DC4. "
