@@ -59,6 +59,15 @@ const flagWord = (f: DilutionFlag | null | undefined): string => f ?? "—";
 const burden = [...(rsei?.facilities ?? [])]
   .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))
   .slice(0, 5);
+const columns = [
+  "Discharge → receiving water",
+  "Drought low flow (7Q10)",
+  "Discharge",
+  "Chronic",
+  "Credited",
+  "Acute (1Q10)",
+  "Evidence",
+];
 ---
 
 {
@@ -79,39 +88,33 @@ const burden = [...(rsei?.facilities ?? [])]
       {checks.length > 0 && binding ? (
         <>
           <h2 class="dis-h2">The dilution screen · {binding.scenario.name}</h2>
-          <table class="dis-table">
+          <table class="dis-table study-comparison">
             <thead>
               <tr>
-                <th>Discharge → receiving water</th>
-                <th>Drought low flow (7Q10)</th>
-                <th>Discharge</th>
-                <th>Chronic</th>
-                <th>Credited</th>
-                <th>Acute (1Q10)</th>
-                <th>Evidence</th>
+                {columns.map(label => <th scope="col">{label}</th>)}
               </tr>
             </thead>
             <tbody>
               {checks.map((r) => (
                 <tr>
-                  <td>
+                  <td data-label={columns[0]}>
                     <strong>{r.discharger}</strong>
                     <span class="dis-cite">→ {r.receiving_water}</span>
                   </td>
-                  <td>
+                  <td data-label={columns[1]}>
                     {fmtRanged(r.design_low_flow)}
                     {r.design_low_flow.citation && <span class="dis-cite"><ReaderText text={r.design_low_flow.citation} note /></span>}
                   </td>
-                  <td>{fmtRanged(r.discharge)}</td>
-                  <td class:list={["dis-flag", `dis-flag--${r.flag}`]}>
+                  <td data-label={columns[2]}>{fmtRanged(r.discharge)}</td>
+                  <td data-label={columns[3]} class:list={["dis-flag", `dis-flag--${r.flag}`]}>
                     {ratio(r.dilution_ratio)} · {flagWord(r.flag)}
                   </td>
-                  <td>
+                  <td data-label={columns[4]}>
                     {r.effluent_credited_ratio != null
                       ? `${ratio(r.effluent_credited_ratio)} · ${flagWord(r.effluent_credited_flag)}`
                       : "—"}
                   </td>
-                  <td
+                  <td data-label={columns[5]}
                     class:list={
                       r.acute_flag ? ["dis-flag", `dis-flag--${r.acute_flag}`] : undefined
                     }
@@ -120,7 +123,7 @@ const burden = [...(rsei?.facilities ?? [])]
                       ? `${ratio(r.acute_dilution_ratio)} · ${flagWord(r.acute_flag)}`
                       : "—"}
                   </td>
-                  <td>
+                  <td data-label={columns[6]}>
                     <EvidenceTag kind={grounded(r.design_low_flow) ? "verified" : "inference"} />
                   </td>
                 </tr>
@@ -214,7 +217,6 @@ const burden = [...(rsei?.facilities ?? [])]
     font-size: var(--fs-micro-rel);
     font-weight: 700;
     letter-spacing: 0.5px;
-    text-transform: uppercase;
     color: var(--bosc-muted);
     text-align: left;
     border-bottom: 1px solid var(--bosc-ink);

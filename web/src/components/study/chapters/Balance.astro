@@ -152,6 +152,16 @@ const FRAMES: Record<string, string> = {
     line-height: 1.45;
     color: var(--bosc-faint);
   }
+  @media (max-width: 760px) {
+    .bal-rowlink {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: .35rem .75rem;
+      justify-items: start;
+      padding-block: .85rem;
+    }
+    .bal-rowlink > :not(.bal-num) { grid-column: 2; overflow-wrap: anywhere; }
+  }
   .bal-verdictline {
     font-family: var(--bosc-mono);
     font-size: var(--fs-caption-rel);

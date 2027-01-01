@@ -135,7 +135,7 @@ const description =
       <noscript>Browse all {counts.total} places below. {counts.open} full investigations are open to read.</noscript>
       <form class="nx-controls">
         <div class="nx-quick" hidden data-sync>
-          <input aria-label="Find a place or facility" type="search" placeholder="Place, county or facility…" maxlength="120" name="q" />
+          <input aria-label="Find a place or facility" type="search" placeholder="Find a place or facility…" maxlength="120" name="q" />
           {[
             { key: "kind", label: "All facility types", options: Object.entries(SYMBOLS).map(([value,s])=>({value,label:s.label})) },
             { key: "stage", label: "All stages", options: Object.entries(STAGES).map(([value,label])=>({value,label})) },
@@ -652,7 +652,10 @@ const description =
   }
 
   @media (max-width: 680px) {
-    .nx-map { margin-inline: -1.5rem; }
+    .nx-map { margin-inline: -1rem; }
+    .nx-local-table { table-layout: fixed; overflow-wrap: anywhere; }
+    .nx-local-table :is(th,td) { padding-right: .45rem; }
+    .nx-local-table :is(th,td):last-child { padding-right: 0; }
   }
   .nx-map {
     padding-bottom: 1.5rem;
@@ -704,6 +707,10 @@ const description =
   .nx-split .nx-facility:not([hidden]) { display: flex; gap: .35rem .7rem; flex-wrap: wrap; }
   .nx-split .nx-facility b { color: var(--bosc-forest); }
   .nx-split .nx-td-placename { font-size: 1.05rem; }
+  .nx-split :is(.nx-td-placename, .nx-td-basinname, .nx-td-sub) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .nx-split .nx-map :global(.nmap) {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "head" "canvas" "key" "location" "filters" "off" "cap";

@@ -5,6 +5,7 @@ import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
 import {
   comingSoonSiteTabs,
+  EXPLORER_GROUP,
   networkTabs,
   platformLinks,
   siteTabs,
@@ -13,7 +14,7 @@ import {
 } from "@watermark/core/nav";
 import { searchShardRefs } from "@watermark/core/search";
 import { withBase } from "@watermark/core/site";
-import { activeSite, currentSiteForPath, SITE_STATUS_META, siteForPath } from "@watermark/core/sites";
+import { currentSiteForPath, SITE_STATUS_META, siteForPath } from "@watermark/core/sites";
 
 interface Props {
   active: SectionId;
@@ -50,10 +51,6 @@ const networkTabsList = networkTabs();
 const platformList = platformLinks();
 // Lights the chrome-folds "More ▾" when the page is one of the platform links it folds.
 const platformActive = platformList.some((p) => p.section === active);
-// The site-tier tab set for the current site: a coming-soon peer gets the registry-only locked bar;
-// a built site (or the global-default) gets the real bundle-backed tabs. The desktop left tabs use
-// it on a site page (network tabs off-network); the mobile sheet's "This site" group always does.
-const siteTabsList = current && !here ? comingSoonSiteTabs(current) : siteTabs();
 const networkHome = "/";
 
 // The site chip = the breadcrumb + the switcher trigger. Off the network → "All sites".
@@ -108,8 +105,14 @@ const platformGlobals: { label: string; href: string; section: SectionId }[] = [
     <span id="sections-name">
       <span>{current ? "This site" : "Network"}</span><span>Site menu</span>
     </span>
-    <NavGroup items={siteTabsList} active={active} primary={!!current} title={`This site · ${(current ?? activeSite()).place}`} />
+    {current && <NavGroup items={here ? siteTabs() : comingSoonSiteTabs(current)} active={active} primary title={`This site · ${current.place}`} />}
     <NavGroup items={networkTabsList} active={active} primary={!current} title="Network" />
+    {!current && (
+      <div class="sheet-group">
+        <div class="sheet-grouphead">{EXPLORER_GROUP.heading}</div>
+        {EXPLORER_GROUP.links.map(link => <a class="sheet-link" href={withBase(link.href)}>{link.label}</a>)}
+      </div>
+    )}
     <div class="sheet-group">
       <div class="sheet-grouphead">Platform</div>
       <div class="sheet-platform">

@@ -564,6 +564,22 @@ function sharedNavigation(html) {
     if (!html.includes('class="topbar')) continue;
     chromed++;
     if (!sharedNavigation(html)) redundantNav.push(route);
+    // Global and preview pages can inherit the default bundle. Never let its local
+    // links leak into shared navigation. Editorial links in the body are intentional.
+    const localPrefix = `${base}/network/`;
+    const owner = route.match(/^network\/([^/]+)/)?.[1];
+    const menus =
+      /<nav\b[^>]*(?:class="sections"|class="footer-cols"|aria-label="Footer site navigation")[^>]*>[\s\S]*?<\/nav>/g;
+    for (const [nav] of html.matchAll(menus)) {
+      for (const [, href] of nav.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+        if (!href.startsWith(localPrefix)) continue;
+        const slug = href.slice(localPrefix.length).split(/[/?#]/)[0];
+        if (expected.has(slug) && slug !== owner) {
+          problems.push(`/${route} has out-of-context navigation to ${href}`);
+          break;
+        }
+      }
+    }
     const panels = html.match(/<details class="site-switcher"[^>]*>[\s\S]*?<\/details>/g) ?? [];
     const panel = panels[0] ?? "";
     if (
