@@ -72,7 +72,11 @@ describe("treatment plant compliance and reporting", () => {
     const { authorizations, reports, filings } = plant("wapakoneta");
     expect(authorizations).toHaveLength(1);
     expect(plant("wapakoneta").overlapping).toBe(true);
-    expect(reports[1].flags).toHaveLength(36);
+    expect(reports.map((r) => [r.window, r.flags.length])).toEqual([
+      ["2026-01-01 to 2026-12-31", 20],
+      ["2024-12-01 to 2026-10-28", 36],
+      ["2025-01-01 to 2025-12-31", 14],
+    ]);
     expect(filings.filter((f) => f.type === "Enforcement order")).toHaveLength(2);
     expect(filings.filter((f) => f.type === "Inspection")).toHaveLength(1);
     expect(filings.filter((f) => f.type === "Compliance report")).toHaveLength(8);

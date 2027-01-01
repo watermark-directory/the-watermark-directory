@@ -1,4 +1,4 @@
-reconciled_at: '2027-01-01T19:53:09.780023+00:00'
+reconciled_at: '2027-01-01T20:34:00.288052+00:00'
 entries:
   abatement-parameters:
     exists: true
@@ -2522,6 +2522,17 @@ entries:
     stale: false
     standing: current
     site_scope: site:van-wert
+  dmr-oh0027952-wapakoneta-2025:
+    exists: true
+    sha256: 46ded1228c12c1d1991a9e02c6a4b1078c83372018489ea7c949effce243ec92
+    size_bytes: 8786
+    lfs_materialized: true
+    file_count: 1
+    missing: []
+    asof: null
+    stale: false
+    standing: current
+    site_scope: site:wapakoneta
   dmr-oh0027952-wapakoneta-2026:
     exists: true
     sha256: 960bfbec09ab153a4090741c84416e8b0e99ea5eb6bd410c5b873a2b55bf04e4

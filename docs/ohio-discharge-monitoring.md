@@ -98,9 +98,11 @@ ECHO flagged 128 effluent rows across the 32 permits. Wapakoneta’s [earlier mo
 
 ## 2025 reported flows
 
-Of the 51 permits, 45 have monthly averages for all 12 months at the selected outfall. Timken in Bucyrus has 10, Coshocton and Mansfield WWTPs each have 11 and Lordstown Construction Recovery has 8. Trumbull Energy Center and Owens Corning each have one. Their reported months cannot establish annual averages.
+Of the 52 permits in this table, 46 have monthly averages for all 12 months at the selected outfall. Timken in Bucyrus has 10, Coshocton and Mansfield WWTPs each have 11 and Lordstown Construction Recovery has 8. Trumbull Energy Center and Owens Corning each have one. Their reported months cannot establish annual averages.
 
-The first 41 records were pulled on December 31, 2026. The ten additional treatment plant records were pulled on January 1, 2027. Mansfield has no July monthly average in the pull.
+The first 41 records were pulled on December 31, 2026. The eleven additional treatment plant records were pulled on January 1, 2027. Mansfield has no July monthly average in the pull.
+
+The directory uses separate calendar-year queries for all 50 treatment plants. Wapakoneta’s December 2024–October 2026 report remains on its plant page and is excluded from both annual comparisons.
 
 | Site | Facility | NPDES ID | Outfall | Months | Mean MGD | Flagged rows |
 | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -150,6 +152,7 @@ The first 41 records were pulled on December 31, 2026. The ten additional treatm
 | Toledo | TOLEDO BAY VIEW PARK WWTP | [OH0027740](../data/extracted/toledo/oh0027740.dmr.yaml) | 001 | 12 | 57.723 | 3 |
 | Violet Township · Fairfield | PICKERINGTON WASTEWATER TREATMENT PLANT | [OH0031119](../data/extracted/violet-township/oh0031119.dmr.yaml) | 001 | 12 | 2.650 | 0 |
 | Violet Township · Fairfield | SYCAMORE CREEK WATER RECLAMATION FACILITY | [OH0054844](../data/extracted/violet-township/oh0054844.dmr.yaml) | 001 | 12 | 0.178 | 1 |
+| Wapakoneta | CITY OF WAPAKONETA WRF | [OH0027952](../data/extracted/wapakoneta/oh0027952-2025.dmr.yaml) | 001 | 12 | 4.037 | 14 |
 | Xenia | CITY OF XENIA - GLADY RUN WWTP | [OH0028207](../data/extracted/xenia/oh0028207.dmr.yaml) | 001 | 12 | 2.171 | 1 |
 | Xenia | CITY OF XENIA-FORD ROAD WWTP | [OH0028193](../data/extracted/xenia/oh0028193.dmr.yaml) | 001 | 12 | 2.779 | 0 |
 | Youngstown | YOUNGSTOWN WWTP | [OH0028223](../data/extracted/youngstown/oh0028223.dmr.yaml) | 001 | 12 | 31.528 | 1 |
