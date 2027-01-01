@@ -27,11 +27,11 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
 ---
 
 <section class="hf" aria-labelledby="hf-h">
-  <h2 class="hf-h" id="hf-h">What the record shows</h2>
+  <h2 class="hf-h" id="hf-h">Local findings</h2>
 
   {facilities.length>1 && <nav class="hf-nav" aria-label="Facilities and community">
     {facilities.map(f=><a href={`#${facilityAnchor(f.key)}`}>{f.name} ↓</a>)}
-    <a href="#community">Community record ↓</a>
+
   </nav>}
   {
     facilities.map((f) => {
@@ -95,7 +95,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
     <header class="hf-head">
       <h3 class="hf-name">{place}</h3>
       <span class="hf-kind">
-        {facilities.length > 0 ? "The place itself" : "The place itself · no facility on the record"}
+        {facilities.length > 0 ? "Community record" : "Community record · no facility on the record"}
       </span>
     </header>
     <HomeFigures figures={here.figures} />
@@ -149,15 +149,16 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
 </section>
 
 <style>
-  .hf { margin: 1.8rem 0; display: grid; gap: 14px; }
+  .hf { margin: 1.8rem 0; display: grid; grid-template-columns:minmax(0,1fr); gap: 1rem; }
+  nav.hf-nav { margin:0; }
   .hf-nav { display:flex; align-items:baseline; flex-wrap:wrap; gap:.65rem 1.4rem; margin:.7rem 0; }
   .hf-nav a { color:var(--bosc-forest); font-size:.95rem; font-weight:600; text-underline-offset:.2rem; }
   .hf-block { scroll-margin-top:5rem; }
-  .hf-block:target { box-shadow:inset 3px 0 var(--bosc-forest); }
-  .hf-h { margin: 0; font-size: var(--fs-caption); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bosc-muted); }
-  .hf-block { border: 1px solid var(--bosc-rule); border-top: 3px solid var(--bosc-ink); background: var(--bosc-bg); padding: 18px 22px; min-width: 0; }
+  .hf-block:target { border-top-color:var(--bosc-forest); background:var(--bone-raised); }
+  .hf-h { margin:0; font:400 2rem/1.15 Georgia,serif; letter-spacing:-.04em; }
+  .hf-block { border-top: 2px solid var(--bosc-ink); padding: 1.2rem 0 .6rem; min-width: 0; }
   .hf-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-  .hf-name { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.3px; line-height: 1.15; }
+  .hf-name { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -0.3px; line-height: 1.15; }
   .hf-kind, .hf-reached { font-family: var(--bosc-mono); font-size: var(--fs-caption); color: var(--bosc-muted); }
   .hf-stage { font-size: var(--fs-caption); font-weight: 700; border: 1px solid var(--bosc-rule); padding: 2px 9px; }
   .hf-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 12px 0 0; }

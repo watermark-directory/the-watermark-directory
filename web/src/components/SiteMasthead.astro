@@ -1,0 +1,86 @@
+---
+import { networkMapModel } from "~/lib/networkMap";
+import { withBase } from "@watermark/core/site";
+import { type NetworkSite, siteState } from "@watermark/core/sites";
+import { siteHomePromotions } from "@watermark/core/nav";
+import { studyStatusSummary } from "@watermark/core/study";
+
+interface Props {
+  site: NetworkSite;
+  preview?: boolean;
+}
+const { site, preview = false } = Astro.props;
+const map = networkMapModel(360);
+const point = map.markers.find((m) => m.slug === site.slug);
+const basin = map.basins.find((b) => b.slug === site.basinMajor);
+const studies = preview
+  ? []
+  : siteHomePromotions(site.slug).map((door) => ({
+      ...door,
+      ...studyStatusSummary(site.slug, door.key),
+    }));
+---
+<header class="place">
+  <div class="intro">
+    <div class="copy">
+      <div class="overline">{preview ? "Record preview" : "Public record"} · {site.county || siteState(site.slug)}</div>
+      <h1>{point?.badge ?? site.place}</h1>
+      <a class="river" href={withBase(`/basins/#${site.basinMajor}`)}>{site.basin} ↗</a>
+      <div class="place-summary"><slot /></div>
+      <div class="links"><slot name="links" /></div>
+    </div>
+    {point && <a class="locator" href={withBase("/network/")} aria-label={`Explore the network around ${site.place}`}>
+      <svg viewBox={map.viewBox} aria-hidden="true">
+        <path d={map.outline.d} fill="#e1e6d7" stroke="#859787" />
+        {basin && <path d={basin.d} fill="#97bba7" stroke="#43765c" />}
+        <path d={map.lake.d} fill="#c2dce2" />
+        <g fill="none" stroke="#729eaa" stroke-width=".95">
+          {map.rivers.map(r => <path d={r.d} />)}
+          <path d={map.ohioRiver.d} stroke-width="2" />
+        </g>
+        <path d={map.frame.d} fill="none" stroke="#82938a" stroke-width=".8" />
+        <circle cx={point.x} cy={point.y} r="15" fill="#b5451e" fill-opacity=".18" />
+        <circle cx={point.x} cy={point.y} r="7" fill="#ae370d" stroke="white" stroke-width="2.5" />
+      </svg>
+      <span>Network map ↗</span>
+    </a>}
+  </div>
+  {studies.length > 0 && <nav aria-label="Facility impact studies">
+    {studies.map(s => <a class="study-link" href={withBase(s.href)}>
+      <div>
+        <div class="overline">Facility impact study</div>
+        <strong>{s.label}</strong>
+        <small>{s.data} of {s.total} chapters on the record · {s.partial} partial</small>
+      </div>
+      <span>Read study →</span>
+    </a>)}
+  </nav>}
+</header>
+
+<style>
+  .place { border-top: 2px solid var(--bosc-ink); margin-top: .5rem; }
+  .intro { display:flex; justify-content:space-between; align-items:center; gap:2rem; padding:1.6rem 0; }
+  .copy { min-width:0; overflow-wrap:anywhere; }
+  .overline { font:600 .74rem/1.5 var(--bosc-mono); text-transform:uppercase; letter-spacing:.09em; color:var(--bosc-forest); }
+  h1 { font:400 clamp(2.6rem,5.6vw,4.6rem)/1.04 Georgia,serif; letter-spacing:-.055em; margin:.35rem 0 .6rem; text-wrap:balance; }
+  .river { font:italic 1.19rem/1.35 Georgia,serif; color:#305f6c; text-decoration:none; }
+  .river:hover, .locator:hover span { text-decoration:underline; }
+  .place-summary { font-size:1.04rem; line-height:1.55; max-width:58ch; margin-top:1rem; }
+  .place-summary :global(.evidence) { white-space:nowrap; }
+  .links { display:flex; flex-wrap:wrap; gap:.55rem 1.25rem; margin-top:.9rem; }
+  .links :global(a) { font-size:.92rem; font-weight:650; color:var(--bosc-forest); text-underline-offset:.25em; }
+  .locator { flex:0 0 26%; text-decoration:none; text-align:center; color:var(--bosc-forest); font:600 .77rem var(--bosc-mono); }
+  svg { width:100%; max-height:12rem; display:block; margin:0 auto .5rem; }
+  nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap:1px; background:var(--bosc-rule); }
+  .study-link { background:var(--bosc-forest); color:white; text-decoration:none; padding:1.1rem 1.35rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.8rem; }
+  .study-link:hover { background:var(--bosc-ink); }
+  .study-link .overline { color:#c7e1cf; }
+  .study-link strong { display:block; font:400 1.6rem/1.2 Georgia,serif; letter-spacing:-.025em; margin:.2rem 0; overflow-wrap:anywhere; }
+  small { color:#e2ede6; font-size:.86rem; }
+  .study-link span { font-size:.94rem; font-weight:650; white-space:nowrap; }
+  @media(max-width:640px) {
+    .intro { display:block; padding:1.15rem 0; }
+    .locator { display:none; }
+    .study-link { padding:1rem; }
+  }
+</style>

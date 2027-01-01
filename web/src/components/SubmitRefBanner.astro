@@ -5,7 +5,7 @@
 // client-side, and pre-fills the GitHub-issue fallback link in the not-yet-live state.
 //
 // The banner and its script are a component of their own, and must stay one. This file holds
-// exactly ONE <script>, so its index cannot be confused with another's. While the script lived
+// exactly one script element, so its index cannot be confused with another's. While the script lived
 // in SubmitForm.astro beside the three form scripts in the `enabled` branch, Astro numbered the
 // four in one order and served them in another: with the endpoint on, all four rendered and the
 // disagreement cancelled out; with it off, only this script rendered, and the page was handed

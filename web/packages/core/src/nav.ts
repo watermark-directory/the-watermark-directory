@@ -885,9 +885,9 @@ export function navItemDestinations(item: NavItem): { label: string; href: strin
 /** The site home's promoted door — the impact study, the site's primary artifact (#1795). The
  *  home template renders this band; it's declared here so it is counted with the chrome rather
  *  than being invisible to the rule that governs the chrome. */
-export function siteHomePromotions(): { label: string; href: string }[] {
-  const slug = activeSite();
+export function siteHomePromotions(slug = activeSite()) {
   return studyFacilities(slug).map((facility) => ({
+    key: facility.key,
     label: facility.name,
     href: studyHref(slug, undefined, facility.key),
   }));
