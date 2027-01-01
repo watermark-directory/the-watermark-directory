@@ -12,7 +12,7 @@ import { folderPathOf } from "@watermark/core/docBrowse";
 import { extractionMark, siteExtractions } from "@watermark/core/docExtraction";
 import { nonRoutableReason } from "@watermark/core/docRouting";
 import { docPermalinkForRel } from "@watermark/core/documentId";
-import { docAccess, docApiUrl } from "@watermark/core/docView";
+import { ACCESS_CHIP, docAccess, docApiUrl } from "@watermark/core/docView";
 import { type DocumentEntry, formatBytes } from "@watermark/core/feeds";
 import { withSite } from "@watermark/core/site";
 
@@ -22,12 +22,6 @@ interface Props {
   showFolder?: boolean;
 }
 const { entries, showFolder = false } = Astro.props;
-
-const ACCESS_CHIP = {
-  published: { cls: "dchip--present", label: "● published" },
-  "dev-only": { cls: "dchip--devonly", label: "dev-only" },
-  absent: { cls: "dchip--lfs", label: "LFS pointer" },
-} as const;
 
 const NON_ROUTABLE_LABEL = {
   "os-artifact": "OS artifact",

@@ -1,4 +1,5 @@
 ---
+import "~/styles/documents.css";
 import { features } from "@watermark/core/features";
 // A source document's permanent address (#1887, epic #1884 phase 3) — `/network/<site>/doc/<id>/`
 // — and, since the unified page, the address of every record read from it.
@@ -40,11 +41,11 @@ import { collectionLayout, containerOf, folderPathOf, summarizeCollections } fro
 import { READS_ANCHOR } from "@watermark/core/docCatalog";
 import { isRoutableDoc } from "@watermark/core/docRouting";
 import { docPermalinkForRel, documentId } from "@watermark/core/documentId";
-import { docAccess } from "@watermark/core/docView";
+import { ACCESS_CHIP, docAccess } from "@watermark/core/docView";
 import { type DocumentCollectionItem, type DocumentEntry, formatBytes } from "@watermark/core/feeds";
 import { facetAvailable } from "@watermark/core/readiness";
 import { siteBase } from "@watermark/core/routes";
-import { withSite } from "@watermark/core/site";
+import { withBase, withSite } from "@watermark/core/site";
 import { citedPages, sourceReadsFor, sourceStages } from "@watermark/core/sourceReads";
 import { teardownForRel } from "@watermark/core/teardowns";
 
@@ -124,11 +125,7 @@ const {
 } = Astro.props as unknown as DocProps & { slug: string };
 
 const access = docAccess(entry);
-const accessChip = {
-  published: { cls: "dchip--present", label: "● published" },
-  "dev-only": { cls: "dchip--devonly", label: "dev-only" },
-  absent: { cls: "dchip--lfs", label: "LFS pointer" },
-}[access];
+const accessChip = ACCESS_CHIP[access];
 
 // A withheld source and its redacted public copy each name the other (`data/site/redactions.yaml`).
 const redaction = entry.redaction ?? null;
@@ -216,7 +213,7 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
 >
   <article class="srcpage">
     <header class="srcpage-head">
-      <div class="srcpage-eyebrow">Source document · {collectionTitle}</div>
+      <div class="srcpage-eyebrow">Source document · <a href={withBase(listingHref)}>{listingLabel}</a></div>
       <h1 class="docpage-title">{entry.name}</h1>
       <p class="docpage-meta">
         <span class="dchip dchip--type">{entry.render_class}</span>
@@ -224,6 +221,11 @@ const listingLabel = containerHref ? (containerSlug as string) : collectionTitle
         <span class="docpage-dim">{entry.media_type}</span>
         <span class="docpage-dim">{formatBytes(entry.size_bytes)}</span>
       </p>
+      <nav class="document-jumps" aria-label="Document sections">
+        <a href="#source">Source file ↓</a>
+        {records.length > 0 && <a href={`#${READS_ANCHOR}`}>{records.length} {records.length === 1 ? "record" : "records"} ↓</a>}
+        <a href={`#${CUSTODY_ANCHOR}`}>Provenance ↓</a>
+      </nav>
     </header>
 
     <SourceRail stages={stages} />

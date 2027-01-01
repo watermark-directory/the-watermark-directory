@@ -1,0 +1,124 @@
+.catalog-head {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 2rem;
+  align-items: center;
+  border-bottom: 2px solid var(--bosc-forest);
+  padding-bottom: 1.75rem;
+}
+.catalog-kicker, .catalog-summary span, .record-atlas .doccat-filter > span {
+  color: var(--bosc-forest);
+  font: 650 .76rem/1.5 var(--bosc-mono);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.catalog-head h1, .catalog-summary h2, .record-atlas .srcpage .srcpage-part {
+  font: 400 clamp(2.5rem,5vw,4rem)/1.08 Georgia,serif;
+  letter-spacing: -.045em;
+  margin: .4rem 0 .8rem;
+  color: var(--bosc-ink);
+}
+.catalog-head p { max-width: 51ch; margin: 0; font-size: 1.08rem; line-height: 1.55; }
+.catalog-head dl { margin: 0; background: var(--bosc-forest); color: white; padding: .35rem 1.25rem; }
+.catalog-head dl div, .catalog-summary {
+  display: flex;
+  gap: .65rem;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: .75rem 0;
+}
+.catalog-head dl div + div { border-top: 1px solid #ffffff55; }
+.catalog-head dd { font: 400 1.6rem/1 Georgia,serif; margin: 0; }
+.catalog-summary { padding: 1.25rem 0 0; flex-wrap: wrap; }
+.catalog-summary h2, .record-atlas .srcpage .srcpage-part {
+  font-size: 1.8rem;
+  letter-spacing: -.03em;
+  text-transform: none;
+}
+.catalog-summary h2 { margin: 0; }
+.record-atlas .catalog-summary + .record-filter { margin: 1rem 0; }
+.record-atlas .doccoll-grid .doccoll { gap: .55rem; padding-block: 1.25rem; overflow-wrap: anywhere; }
+.record-atlas .doccoll .doccoll-title { font: 400 1.55rem/1.2 Georgia,serif; letter-spacing: -.025em; }
+.record-atlas .doccoll .doccoll-title--mono { font: 600 1rem/1.5 var(--bosc-mono); }
+.record-atlas .doccoll-counts { gap: .25rem .55rem; }
+.record-atlas .doccoll-counts span, .record-atlas .doccoll-containers { font-size: .88rem; color: var(--bosc-muted); }
+.record-atlas .doccoll-counts .doccoll-n { color: var(--bosc-ink); }
+.record-atlas .doccoll-counts .doccat-extracted-count { color: var(--bosc-forest); white-space: normal; }
+.record-atlas .catalog-intro { margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+.record-atlas .doccat-tools:not([hidden]) {
+  display: flex;
+  gap: .85rem;
+  align-items: end;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--bosc-rule);
+  padding: 1rem 0;
+  margin: 1rem 0;
+}
+.record-atlas .doccat-filter { min-width: 0; flex: 1 1 7rem; gap: .35rem; }
+.record-atlas .doccat-filter--folder { flex-basis: 14rem; }
+.record-atlas .doccat-tools :is(input,select) {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  height: 2.8rem;
+  font: 400 1rem/1.4 var(--bosc-sans);
+  color: var(--bosc-ink);
+  border: 1px solid var(--bosc-muted);
+  background: var(--bosc-bg);
+  padding: .45rem .6rem;
+  border-radius: 0;
+}
+.record-atlas .doccat-count { font-size: .88rem; margin: 0; }
+.doccat-count:empty { display:none; }
+.doccat-clear, .doccat th button {
+  background: none;
+  border: 0;
+  color: var(--bosc-forest);
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  padding: .45rem 0;
+}
+.doccat-clear { align-self: center; text-decoration: underline; font-weight: 600; }
+.doccat th button:hover { text-decoration: underline; }
+.record-atlas .dtable.doccat { border: none; border-radius: 0; box-shadow: none; overflow: visible; }
+.record-atlas .doccat thead th { font: 650 .76rem/1.4 var(--bosc-mono); background: transparent; padding: .35rem .55rem; white-space: normal; }
+.record-atlas .doccat tbody td { padding: .85rem .55rem; font-size: .92rem; line-height: 1.45; }
+.record-atlas .doccat td.file a { font: 600 .97rem/1.4 var(--bosc-sans); color: var(--bosc-forest); }
+.record-atlas .doccat-folder { max-width: 14rem; }
+.record-atlas .doccat .dchip--devonly, .record-atlas .srcpage .dchip--devonly { color: var(--bosc-muted); background: var(--bosc-surface); }
+.record-atlas .doccat td.num { white-space: nowrap; }
+.record-atlas .doccat td.file { max-width: 24rem; }
+.record-atlas .doccat .dchip, .record-atlas .docpage-meta .dchip { border-radius: 0; font-size: .8rem; white-space: normal; }
+.record-atlas .docpager :is(.docpager-page,.docpager-step) { padding: .65rem .8rem; font-size: .94rem; }
+.record-atlas .docpager .docpager-page--here { color: white; background: var(--bosc-forest); }
+.record-atlas :is(.docpager,.doccat-tools)[hidden] { display:none; }
+.record-atlas :is(.doccat,.doccat-tools,.srcpage,.docpager) :focus-visible { outline: 2px solid var(--bosc-forest); outline-offset: 3px; }
+
+.record-atlas .srcpage { overflow-wrap: anywhere; }
+.record-atlas .srcpage .docpage-title { font: 400 clamp(1.85rem,3.6vw,3.2rem)/1.13 Georgia,serif; letter-spacing: -.035em; }
+.document-jumps { display: flex; gap: .5rem 1.4rem; flex-wrap: wrap; margin: 1rem 0 1.25rem; }
+.document-jumps a, .srcpage .srcpage-eyebrow a { color: var(--bosc-forest); text-underline-offset: .2em; }
+.document-jumps a { font-size: .95rem; font-weight: 650; }
+.srcpage :is(.srcpage-source,.srcpage-reads,.docpage-custody,.srcpage-uses) { scroll-margin-top: 5rem; }
+.record-atlas .srcpage .srcpage-part { padding-top: 1rem; border-color: var(--bosc-forest); margin: 0 0 1rem; }
+.srcpage :is(.docpage-gatenote,.docpage-prov,.srcpage-absent,.srail-fact,.docview-note,.docpage-folder) { font-size: .96rem; line-height: 1.55; }
+.srcpage .docpage-gatenote { border-left: 3px solid var(--bosc-forest); padding: .9rem 1rem; background: var(--bosc-surface); }
+.srcpage .docpage-meta, .srcpage .docview-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.srcpage .docview-actions a { font: 600 .96rem/1.5 var(--bosc-sans); }
+.srcpage .docpage-prov code, .srcpage .read-rel { white-space: normal; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .catalog-head { grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+  .record-atlas .doccat-search { flex-basis: 100%; }
+  .record-atlas .doccat :is(table,thead,tbody) { display: block; }
+  .record-atlas .doccat tr:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem .8rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--bosc-rule); }
+  .record-atlas .doccat thead tr:not([hidden]) { padding: .3rem 0; gap: .15rem .85rem; }
+  .record-atlas .doccat thead th, .record-atlas .doccat tbody td { padding: 0; border: 0; max-width: 100%; }
+  .record-atlas .doccat tbody :is(.file,.doccat-folder) { flex: 0 0 100%; }
+  .record-atlas .doccat tbody td.doccat-none { display: none; }
+  .record-atlas .doccat tbody td.doccat-extraction { white-space: normal; }
+  .srcpage .srail-link { padding: .8rem; }
+}
