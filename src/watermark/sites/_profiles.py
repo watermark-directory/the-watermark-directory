@@ -711,12 +711,14 @@ _FINDLAY = SiteProfile(
             cooling_model=CoolingModelType.DRY_AIR,
             cooling_model_source="reference",
             cooling_model_citation=(
-                "[reference] MARA describes air and immersion cooling without freshwater at "
-                "its Ohio mines (Ohio Joint Data Center Committee, June 4, 2026, closing "
-                "session, 01:33). Its environmental response §3.6.1 reports no water for "
-                "mining cooling and §7.1 names Findlay. [inference] Apply dry heat rejection "
-                "to the Findlay mining scenario only. Equipment, metered use and any future "
-                "AI conversion remain open. See data/extracted/findlay/data-centers.md."
+                "[reference] MARA reports no freshwater cooling across its Ohio mines. "
+                "The Ohio Joint Data Center Committee closing session (June 4, 2026, "
+                "01:33, 03:09, 16:13) links that group to the 30 MW Findlay mine "
+                "(site and capacity corroborated by MARA, Nov. 11, 2024). Its environmental "
+                "response §§3.6.1 and 7.1 covers mining cooling and the Ohio sites. "
+                "[inference] Dry heat rejection and zero cooling makeup at 150 MW assume "
+                "the same mining practice at full buildout. Findlay equipment, metered use "
+                "and any AI conversion remain open. See data/extracted/findlay/data-centers.md."
             ),
         ),
     ),
