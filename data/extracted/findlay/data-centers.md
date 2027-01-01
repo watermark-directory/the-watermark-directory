@@ -448,3 +448,24 @@ OnSite described closed-loop water cooling, a study of water supply options
 and no identified build partner. [open] No approved mechanical design or
 link to the operating mine’s equipment is established by these discussions.
 Keep the proposal out of MARA’s capacity, cooling and footprint inputs.
+
+## January 1, 2027 · Comparing container designs
+
+[reference] In the [2025 pair view](https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63776%2C41.091125%2C-83.63740%2C41.091295&bboxSR=4326&imageSR=3857&size=790%2C500&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image),
+both roofs measure roughly 40 feet long. Seven projections face outward
+and six broad sections face the aisle on each unit. Two designs fit parts of this pattern.
+[FTI’s Excellerate mining eHouse](https://www.faithtechinc.com/project/cryptocurrency-mining-e-house/) has an
+[exhaust face](https://www.faithtechinc.com/wp-content/uploads/2024/08/Crypto-Outside-Fans.jpg)
+with seven columns of two louvered fans. The [intake face](https://www.faithtechinc.com/wp-content/uploads/2024/08/Crypto-Outside-hoods.jpg)
+has four tiers of hoods. FTI specifies 24 hoods and says the fans draw air
+through the mining machines. [RK’s DISRUPTOR at 0:08](https://www.linkedin.com/posts/rk-mission-critical_the-disruptors-variable-speed-fans-stand-activity-7072226205717991424-o20I)
+also shows seven columns of paired fans. Its wider gaps resemble Findlay’s.
+[Rensa’s Texas case, p. 1](https://www.rensafiltration.com/company/resources/crypto-mining-case-study-cholla-energy)
+documents an immersion installation with filtered air intakes for heat removal.
+
+[inference] Paired exhaust fans and hooded intakes could explain both sides of the Findlay
+enclosures and the louvers in the tour photo. [open] The aerial cannot
+verify the vertical counts, fan diameter or internal circuit. No reviewed
+record ties either supplier to Findlay. Keep the dry scenario at reference
+strength and leave water assistance and expansion equipment open. See the
+[measurements and competing designs](../../research/findlay-container-match-2027-01-01/findings.md).

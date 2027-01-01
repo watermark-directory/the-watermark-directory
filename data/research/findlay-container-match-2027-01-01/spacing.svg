@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="346" viewBox="0 0 840 346" role="img" aria-labelledby="title desc">
+  <title id="title">Relative width of seven exterior housings</title>
+  <desc id="desc">A schematic at equal center spacing. Findlay 68 percent, RK 65 percent, FTI 87 percent. These are apparent widths, not fan diameters.</desc>
+  <rect width="840" height="346" rx="12" fill="#f5f7f7"/>
+  <g font-family="system-ui, sans-serif" fill="#15343c">
+    <text x="26" y="37" font-size="22" font-weight="700">How much space separates the housings?</text>
+    <text x="26" y="63" font-size="15">Each row uses the same center spacing. Wider blocks leave smaller gaps.</text>
+    <text x="809" y="98" text-anchor="end" font-size="13">Width / spacing</text>
+    <g transform="translate(0 108)">
+      <text x="26" y="15" font-size="16" font-weight="650">Findlay</text>
+      <text x="26" y="36" font-size="13">8 enclosures</text>
+      <rect x="199.43" y="0" width="51.15" height="39" rx="2" fill="#126866"/>
+      <rect x="274.43" y="0" width="51.15" height="39" rx="2" fill="#126866"/>
+      <rect x="349.43" y="0" width="51.15" height="39" rx="2" fill="#126866"/>
+      <rect x="424.43" y="0" width="51.15" height="39" rx="2" fill="#126866"/>
+      <rect x="499.43" y="0" width="51.15" height="39" rx="2" fill="#126866"/>
+      <rect x="574.42" y="0" width="51.15" height="39" rx="2" fill="#126866"/>
+      <rect x="649.42" y="0" width="51.15" height="39" rx="2" fill="#126866"/>
+      <text x="809" y="27" text-anchor="end" font-weight="700" font-size="22">68%</text>
+    </g>
+    <g transform="translate(0 170)">
+      <text x="26" y="15" font-size="16" font-weight="650">RK DISRUPTOR</text>
+      <text x="26" y="36" font-size="13">Video frame</text>
+      <rect x="200.59" y="0" width="48.83" height="39" rx="2" fill="#42567e"/>
+      <rect x="275.59" y="0" width="48.83" height="39" rx="2" fill="#42567e"/>
+      <rect x="350.59" y="0" width="48.83" height="39" rx="2" fill="#42567e"/>
+      <rect x="425.59" y="0" width="48.83" height="39" rx="2" fill="#42567e"/>
+      <rect x="500.59" y="0" width="48.83" height="39" rx="2" fill="#42567e"/>
+      <rect x="575.59" y="0" width="48.83" height="39" rx="2" fill="#42567e"/>
+      <rect x="650.59" y="0" width="48.83" height="39" rx="2" fill="#42567e"/>
+      <text x="809" y="27" text-anchor="end" font-weight="700" font-size="22">65%</text>
+    </g>
+    <g transform="translate(0 232)">
+      <text x="26" y="15" font-size="16" font-weight="650">FTI Excellerate</text>
+      <text x="26" y="36" font-size="13">Product photo</text>
+      <rect x="192.34" y="0" width="65.33" height="39" rx="2" fill="#42567e"/>
+      <rect x="267.34" y="0" width="65.33" height="39" rx="2" fill="#42567e"/>
+      <rect x="342.34" y="0" width="65.33" height="39" rx="2" fill="#42567e"/>
+      <rect x="417.34" y="0" width="65.33" height="39" rx="2" fill="#42567e"/>
+      <rect x="492.34" y="0" width="65.33" height="39" rx="2" fill="#42567e"/>
+      <rect x="567.34" y="0" width="65.33" height="39" rx="2" fill="#42567e"/>
+      <rect x="642.34" y="0" width="65.33" height="39" rx="2" fill="#42567e"/>
+      <text x="809" y="27" text-anchor="end" font-weight="700" font-size="22">87%</text>
+    </g>
+    <path d="M26 293H814" stroke="#bac9ca"/>
+    <text x="26" y="322" font-size="14">Schematic using median apparent widths. The aerial shows tops and the vendor images show fronts.</text>
+  </g>
+</svg>
