@@ -519,3 +519,19 @@ still underway. [open] No reviewed source connects those immersion
 plans to the Findlay rows or identifies the mining container supplier.
 Keep the cooling scenario unchanged. See the
 [exhibit inventory and supplier checks](../../research/findlay-exhibits-2027-01-01/findings.md).
+
+## January 1, 2027 · Purchase order 5045 and One Hydro
+
+[verified] The [federal docket](https://dockets.justia.com/docket/ohio/ohndce/3%3A2026cv00446/325151)
+describes exhibit 44-2 as “PO 5045 to One Hydro” and 44-1 as
+“ARInvoice_300071”. Hypertec’s third-party complaint names ONE MWHUB
+01 LLC as defendant. That company answered at entry 61. [One Power’s
+registration statement](https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm)
+identifies the hub company’s former name as OE Mining LLC.
+
+[open] Only the attachment titles were available in the public indexes
+reviewed. The purchase-order title names One Hydro as the apparent
+recipient. It does not establish a legal identity, the goods ordered,
+delivery or any connection to the cooling system. Keep One Hydro
+separate from the hub company and leave supplier attribution open.
+See the [docket and name checks](../../research/findlay-one-hydro-2027-01-01/findings.md).
