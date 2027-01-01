@@ -281,7 +281,7 @@ const ROOT: TrailNode = {
         sustainability: { label: "Sustainability" },
       },
     },
-    "about-me": { label: "My research" },
+    "about-me": { label: "The research team" },
     account: {
       label: "Account",
       unlinked: !features.auth,

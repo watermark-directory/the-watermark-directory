@@ -63,6 +63,7 @@ import { scopedLegal } from "./legal";
 import { DOMAINS } from "./methodology";
 import { LENS_ORDER, LENSES } from "./lenses";
 import {
+  aboutGroups,
   CONNECT_LINK,
   contextualLeaves,
   getSection,
@@ -280,6 +281,7 @@ export function buildNetworkSearchIndex(): SearchDoc[] {
 
   // Keep detailed reports and individual topics discoverable independently of the header.
   const detailPages = [
+    ...aboutGroups.flatMap((group) => group.links),
     ...LENS_ORDER.map((id) => ({ label: LENSES[id].name, href: `/lens/${id}`, blurb: LENSES[id].question })),
     { label: "The Maumee basin", href: "/basin", blurb: "Basin report, discharge and streamflow" },
     ...(features.mcp ? [{ ...CONNECT_LINK, blurb: "Connect to the research tools" }] : []),

@@ -1079,7 +1079,6 @@ html:root :is(.trail-link, .nav-mega-spine-head) { display: inline-block; }
 .content > :is(p, ul, ol),
 .section-lead,
 .callout > :is(p, ul, ol),
-.about-principles > li,
 .ask-crossref,
 .lead-detail,
 .hublede-item,
@@ -2269,14 +2268,6 @@ details.deck-controls input { margin: 0; flex: none; }
 .ask-source-loc { font-size: var(--fs-caption); color: var(--bosc-muted); }
 
 /* About: the "what this is" method panel + principles (design "Home, Submit & About"). */
-.about-method { margin: 1.2rem 0; padding: var(--sp-4) var(--sp-4); background: var(--td-panel); border: 1px solid var(--bosc-rule); border-radius: 10px; }
-.about-method-label { font-size: var(--fs-nano); letter-spacing: 0.9px; text-transform: uppercase; color: var(--td-faint); font-weight: 700; margin-bottom: 0.7rem; }
-.about-method-flow { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
-.about-chip { font-size: var(--fs-meta); font-weight: 600; color: var(--bosc-forest); background: var(--td-tint); border: 1px solid var(--td-tint-line); border-radius: 7px; padding: var(--sp-1) var(--sp-3); }
-.about-arrow { color: var(--td-faint); }
-.prose ul.about-principles { list-style: none; padding: 0; margin: 1.2rem 0; display: flex; flex-direction: column; gap: var(--sp-3); }
-.about-principles li { position: relative; padding-left: var(--sp-4); line-height: 1.55; }
-.about-principles li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--bosc-forest); }
 .about-meta { margin-top: 1.4rem; padding-top: var(--sp-4); border-top: 1px solid var(--bosc-rule); font-family: var(--bosc-mono); font-size: var(--fs-caption); color: var(--td-faint); }
 
 /* Ref-context banner — the record a correction is about (submitRef.ts reveals it). */
