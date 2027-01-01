@@ -1,0 +1,54 @@
+meta:
+  generated_at: '2027-01-01'
+  topic: Findlay mining equipment, footage and procurement
+  requests_sent: 0
+  method: Public player frame sampling and transcript, job text comparison, operator disclosures and shipment index
+site: findlay
+prior_review: data/research/findlay-photo-review-2027-01-01/manifest.yaml
+video:
+  - url: https://www.youtube.com/watch?v=VM_q-X1p5jw
+    issuer: MARA
+    published: '2024-11-11'
+    sampled_seconds: [3, 8, 13, 18, 23, 28, 33, 38]
+    transcript: YouTube player
+    scope: Three-site announcement, sampled equipment shots unattributed
+    related_release: https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development
+  - url: https://www.youtube.com/watch?v=0dY_vyb27UQ
+    scope: One Power wind project, listing and description only
+jobs:
+  - url: https://www.career.com/job/mara/miner-tech/j202610281820310455336
+    displayed_post_date: '2026-12-13'
+    location: Findlay, OH
+    role: Miner Tech
+  - url: https://builtin.com/job/site-operations-talent-community/7729248
+    location: Spearman, TX
+    role: Site Operations Talent Community, Miner Technician I
+    scope: Comparison for reuse of the role summary
+procurement:
+  units: USD thousands
+  scope: Consolidated MARA, no site allocation
+  locator: Note 15 and contractual obligations table, purchase agreements, footnote 3
+  filings:
+    - url: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000022/mara-20260630.htm
+      as_of: '2026-06-30'
+      deposits_and_payments_approx: 49100
+      remaining_commitments: 64552
+    - url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/mara-20260930.htm
+      as_of: '2026-09-30'
+      deposits_and_payments_approx: 85000
+      remaining_commitments: 28690
+      related_party_locator: Note 16, Velaura
+  host_filing: https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/onepowercompany-sx1a.htm
+  exhibit_index: https://www.sec.gov/Archives/edgar/data/2039139/000162828025002278/0001628280-25-002278-index.html
+  shipment:
+    url: https://www.importinfo.com/beijing-fengfu-zhilian-technology-c
+    house_bill: HYSLFCAN07260005
+    arrival: '2026-07-27'
+    consignee: WT Data Mining and Science Corp
+    decision: Excluded, no MARA or Findlay destination on the dry cooler entry
+decision:
+  model: dry_air
+  source: reference
+  equipment: open
+  expansion_equipment: open
+  measured_makeup: open
