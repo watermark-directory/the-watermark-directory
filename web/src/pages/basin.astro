@@ -11,8 +11,9 @@ import { features } from "@watermark/core/features";
  * render instead — the receiving WWTPs' NPDES design flows, the assembled dilution screens,
  * and the one estimated IT load. The gaps section says exactly what's missing.
  *
- * Sits under the Research tab (design "Chrome": Research ▾ → Basin views → Maumee).
+ * The basin guide links here from Research.
  */
+import ResearchHeader from "~/components/ResearchHeader.astro";
 import MaumeeMap from "../components/MaumeeMap.astro";
 import EvidenceTag from "../components/EvidenceTag.astro";
 import LineChart from "../components/charts/LineChart.astro";
@@ -76,17 +77,17 @@ const tiles: Tile[] = [
     value: String(liveBuilding.length),
     sub: liveBuilding.map((s) => s.place).join(" · ") || undefined,
     evidence: "verified",
-    source: "Site build phase — the registry's first clock",
+    source: "Site phase in the network registry",
   },
   load.count > 0
     ? {
         label: "Estimated IT load",
-        value: String(Math.round(load.mw)),
+        value: Math.round(load.mw).toLocaleString("en-US"),
         unit: "MW",
-        sub: `est. across ${load.count} of ${sites.length} sites with a facility on file`,
+        sub: `Based on ${load.count} of ${sites.length} sites`,
         evidence: "inference",
         basis: "modeled",
-        source: "Read from filed permits — a labelled derivation, not a meter",
+        source: "Read from filed permits",
       }
     : { label: "Estimated IT load", value: "—", sub: "no facility load on file", evidence: "open" },
   flowTot.count > 0
@@ -94,7 +95,7 @@ const tiles: Tile[] = [
         label: "Receiving design flow",
         value: flowTot.mgd.toLocaleString("en-US"),
         unit: "MGD",
-        sub: `${flowTot.count} receiving WWTPs · NPDES`,
+        sub: `${flowTot.count} receiving treatment plants · NPDES`,
         evidence: "verified",
         source: "EPA ECHO ICIS-NPDES design flows",
       }
@@ -126,24 +127,26 @@ const EV_INK: Record<string, string> = {
   title="The Maumee basin"
   section="research"
   rail={false}
-  description="Every watershed-point site in the Maumee basin, read against one drainage: the subbasin map, the receiving WWTPs' NPDES design flows, the assembled dilution screens, and the gaps in the record. A lead, not a verdict."
+  description="Explore the Maumee watershed, compare wastewater treatment capacity, and follow discharge points to local evidence."
 >
   <div class="basin">
-    <!-- ===================== HERO ===================== -->
-    <header class="basin-hero">
-      <div class="basin-hero-l">
-        <div class="basin-eyebrow"><a href={withBase("/basins/")}>All basins</a> · Basin report</div>
-        <div class="basin-title-row">
-          <h1>Maumee basin</h1>
-          {huc && <span class="basin-huc">HUC-8 · {huc}</span>}
-        </div>
-        <p class="basin-dek">
-          {sites.length} sites, one watershed. Fort Wayne's headwaters, the Auglaize and Blanchard
-          confluences, the Ottawa River draw at Lima — every intake and outfall in the basin, read
-          against one drainage. This is a lead, not a verdict: most of the basin has no filed water
-          record yet, and a gap below is an open question, never a zero.
-        </p>
+    <div class="rs-page report-head">
+      <ResearchHeader title="Maumee basin" eyebrow="Watershed Atlas · Basin report" sections={[
+        { id: "rivers", label: "River map" },
+        { id: "flow", label: "Treatment capacity" },
+        { id: "sites", label: "Site records" },
+        ...(routed ? [{ id: "storm", label: "Storm model" }] : []),
+        { id: "outfalls", label: "Discharge points" },
+      ]}>
+        From the headwaters at Fort Wayne to Lake Erie, follow the waterways connecting {sites.length} sites.
+        Compare treatment capacity and discharge points, then check each local record for gaps in the evidence.
+      </ResearchHeader>
+      <div class="rs-links">
+        <a href={withBase("/basins/#maumee")}>← Basin guide</a>
+        <a href={withBase("/network/?basin=maumee")}>Explore on the network map →</a>
+        {huc && <span class="rs-kicker">HUC-8 · {huc}</span>}
       </div>
+    </div>
       <div class="basin-tiles">
         {
           tiles.map((t) => (
@@ -164,12 +167,12 @@ const EV_INK: Record<string, string> = {
           ))
         }
       </div>
-    </header>
+
 
     <!-- ===================== THE MAP ===================== -->
-    <section class="basin-sec" aria-label="The watershed, mapped">
+    <section id="rivers" class="basin-sec rs-section" aria-label="River map">
       <div class="basin-sec-head">
-        <span class="basin-kicker">The watershed, mapped</span>
+        <span class="rs-kicker">River map</span>
         <h2>Rivers of the Maumee basin</h2>
         <span class="basin-sec-note">From the headwaters to Lake Erie</span>
       </div>
@@ -177,10 +180,10 @@ const EV_INK: Record<string, string> = {
     </section>
 
     <!-- ===================== AGGREGATE (on the record) ===================== -->
-    <section class="basin-sec" aria-label="Aggregate across the basin">
+    <section id="flow" class="basin-sec rs-section" aria-label="Wastewater treatment">
       <div class="basin-sec-head">
-        <span class="basin-kicker">Aggregate across the basin</span>
-        <h2>The receiving system — one site at a time, stacked</h2>
+        <span class="rs-kicker">Wastewater treatment</span>
+        <h2>Design flow by receiving plant</h2>
       </div>
       {
         flowTot.count > 0 ? (
@@ -188,7 +191,7 @@ const EV_INK: Record<string, string> = {
             <div class="basin-panel">
               <div class="basin-panel-t">Cumulative receiving design flow, upstream → downstream</div>
               <div class="basin-panel-s">
-                Running total of the WWTPs' NPDES design flows — the treatment capacity any new load in this basin lands on
+                Permitted design flows at receiving wastewater treatment plants, in millions of gallons per day (MGD).
               </div>
               <LineChart
                 kicker="Line · cumulative"
@@ -197,7 +200,7 @@ const EV_INK: Record<string, string> = {
                 endLabel={`${cumFlow.totalMgd.toLocaleString("en-US")} MGD`}
                 evidence="verified"
                 source="EPA ECHO ICIS-NPDES design flows"
-                caption={cumFlow.skipped > 0 ? `${cumFlow.skipped} node(s) carry no design flow on file and are not stacked.` : undefined}
+                caption={cumFlow.skipped > 0 ? `${cumFlow.skipped} ${cumFlow.skipped === 1 ? "site" : "sites"} omitted because design flow is unavailable.` : undefined}
               />
             </div>
             <div class="basin-panel">
@@ -214,32 +217,28 @@ const EV_INK: Record<string, string> = {
                 ))}
               </div>
               <div class="basin-panel-rule"></div>
-              <div class="basin-panel-t">Receiving WWTP design flow by site</div>
+              <div class="basin-panel-t">Design flow by site</div>
               <RankedBarChart kicker="Bar · ranked" title="NPDES design flow (MGD)" data={flowBars} unit="MGD" evidence="verified" source="EPA ECHO ICIS-NPDES" />
             </div>
           </div>
         ) : (
-          <p class="basin-stub">No receiving design flows are on file yet — the aggregates render once the network feed carries them.</p>
+          <p class="basin-stub">No receiving design flows are on file yet.</p>
         )
       }
       <p class="basin-agg-note">
-        {
-          load.count > 0
-            ? `${load.count} of ${sites.length} sites ${load.count === 1 ? "carries" : "carry"} an estimated facility load${verifiedCount > 0 ? ` and ${verifiedCount} a screened facility record` : ""}; none carries a filed draw volume — the water figure behind any projection is still open.`
-            : "No site in this basin carries an estimated facility load or a filed draw volume."
-        }
-        The design flows above are the receiving plants' permitted capacity — the denominator any projected draw must be read
-        against, not a measure of the draw itself. A projected basin total would be an open range, not a claim.
+        {load.count > 0 && `Estimated IT load covers ${load.count} of ${sites.length} sites. `}
+        {verifiedCount > 0 && `${verifiedCount} ${verifiedCount === 1 ? "site has a screened facility record" : "sites have screened facility records"}. `}
+        Design flow describes permitted treatment capacity. Actual water withdrawals remain unknown.
       </p>
     </section>
 
     <!-- ===================== SITES IN THIS BASIN ===================== -->
-    <section class="basin-sec" aria-label="The sites in this basin">
+    <section id="sites" class="basin-sec rs-section" aria-label="The sites in this basin">
       <div class="basin-sec-head">
-        <span class="basin-kicker">Drill down</span>
+        <span class="rs-kicker">Local records</span>
         <h2>The {sites.length} sites in this basin</h2>
       </div>
-      <div class="basin-table">
+      <div class="basin-table site-table">
         <div class="basin-tr basin-th">
           <span></span><span>Code</span><span>Place</span><span>Sub-basin</span><span>Phase</span><span class="ta-r">Draw record</span>
         </div>
@@ -254,7 +253,7 @@ const EV_INK: Record<string, string> = {
                 <span class="basin-row-dot" style={`background:${r.phaseInk}`} />
                 {r.phaseLabel}
               </span>
-              <span class="ta-r">
+              <span class="ta-r"><span class="draw-label">Draw record </span>
                 <EvidenceTag kind={r.evidence} />
               </span>
             </a>
@@ -266,22 +265,20 @@ const EV_INK: Record<string, string> = {
     <!-- ===================== ROUTED STORM HYDROGRAPH (#1184) ===================== -->
     {
       routed && (
-        <section class="basin-sec" aria-label="Routed storm hydrograph">
+        <section id="storm" class="basin-sec rs-section" aria-label="Routed storm hydrograph">
           <div class="basin-sec-head">
-            <span class="basin-kicker">Routed downstream · Tier-0 Muskingum–Cunge</span>
-            <h2>The design-storm peak, routed — attenuated and lagged, not summed</h2>
+            <span class="rs-kicker">Routed downstream · Tier-0 Muskingum–Cunge</span>
+            <h2>How rivers slow the storm peak</h2>
           </div>
           <p class="basin-sec-dek">
-            The {routed.return_period_yr}-yr, 24-hr design storm ({routed.storm_depth_in.toFixed(2)} in) generated at each
-            contributing subcatchment and routed down the cited confluence graph. A downstream reach sees a peak that is
-            attenuated and delayed — not the arithmetic sum of the tributary peaks a naive stack would give.
+            The model follows {routed.storm_depth_in.toFixed(2)} inches of rain over 24 hours through the Ottawa River watershed.
+            In this {routed.return_period_yr}-year storm scenario, water from each tributary reaches the outlet at a different time.
           </p>
           <div class="basin-agg-grid">
             <div class="basin-panel">
               <div class="basin-panel-t">Routed outlet hydrograph (cfs)</div>
               <div class="basin-panel-s">
-                Ottawa River at the outlet; the dashed line marks the naive summed peak the outlet would see with no channel
-                routing — the routed line peaks below it, and later.
+                The dashed line adds the tributary peaks together. The modeled flow at the Ottawa River outlet peaks later and lower.
               </div>
               <LineChart
                 kicker="Line · outlet hydrograph"
@@ -292,7 +289,7 @@ const EV_INK: Record<string, string> = {
                 refs={[
                   {
                     value: routed.summed_peak_cfs,
-                    label: `naive sum ${Math.round(routed.summed_peak_cfs).toLocaleString("en-US")} cfs`,
+                    label: `summed peak ${Math.round(routed.summed_peak_cfs).toLocaleString("en-US")} cfs`,
                     color: "var(--td-amber-text)",
                   },
                 ]}
@@ -301,7 +298,7 @@ const EV_INK: Record<string, string> = {
               />
             </div>
             <div class="basin-panel">
-              <div class="basin-panel-t">What routing buys over the naive sum</div>
+              <div class="basin-panel-t">How routing changes the peak</div>
               <div class="basin-hydro-stats">
                 <div class="basin-hydro-stat">
                   <b>{routed.peak_attenuation_pct.toFixed(1)}%</b>
@@ -320,51 +317,44 @@ const EV_INK: Record<string, string> = {
                 </div>
               </div>
               <div class="basin-panel-rule" />
-              <div class="basin-panel-t">Per-reach attenuation + lag</div>
-              <div class="basin-table basin-hydro-table">
-                <div class="basin-tr basin-th">
-                  <span>Reach</span>
-                  <span class="ta-r">Length (ft)</span>
-                  <span class="ta-r">In peak</span>
-                  <span class="ta-r">Out peak</span>
-                  <span class="ta-r">Atten.</span>
-                  <span class="ta-r">Lag</span>
-                </div>
-                {reachRows.map((r) => (
-                  <div class="basin-tr">
-                    <span class="basin-row-place">{r.reach}</span>
-                    <span class="ta-r">{r.lengthFt.toLocaleString("en-US")}</span>
-                    <span class="ta-r">{Math.round(r.inflowPeakCfs).toLocaleString("en-US")}</span>
-                    <span class="ta-r">{Math.round(r.outflowPeakCfs).toLocaleString("en-US")}</span>
-                    <span class="ta-r">{r.attenuationPct.toFixed(1)}%</span>
-                    <span class="ta-r">{r.lagHr.toFixed(1)} h</span>
-                  </div>
-                ))}
-              </div>
+              <p class="basin-agg-note">
+                This preliminary model uses constant-parameter Muskingum–Cunge routing, WBD watershed areas
+                and channel lengths estimated with Hack’s law. Slopes and curve numbers are assumptions.
+                The results describe a modeled storm and have not been calibrated against measured flows.
+              </p>
             </div>
           </div>
-          <p class="basin-agg-note">
-            Tier-0 screening — constant-parameter Muskingum–Cunge over reach geometry + subcatchments that are cited where
-            derivable (WBD watershed areas, Hack's-law channel lengths) and stated assumptions otherwise (slopes, curve
-            numbers), not a calibrated HEC-RAS model. The attenuation + lag are robust to the absolute areas; the finding is
-            that the routed peak is smaller and later than the sum, so a downstream reach is not sized by stacking tributary peaks.
-          </p>
+          <details class="reaches">
+            <summary>Peak flow and lag by river reach ({reachRows.length})</summary>
+            {reachRows.map((r) => (
+              <div class="reach">
+                <strong>{r.reach}</strong>
+                <dl>
+                  <div><dt>Length</dt><dd>{r.lengthFt.toLocaleString("en-US")} ft</dd></div>
+                  <div><dt>Peak in</dt><dd>{Math.round(r.inflowPeakCfs).toLocaleString("en-US")} cfs</dd></div>
+                  <div><dt>Peak out</dt><dd>{Math.round(r.outflowPeakCfs).toLocaleString("en-US")} cfs</dd></div>
+                  <div><dt>Attenuation</dt><dd>{r.attenuationPct.toFixed(1)}%</dd></div>
+                  <div><dt>Lag</dt><dd>{r.lagHr.toFixed(1)} h</dd></div>
+                </dl>
+              </div>
+            ))}
+          </details>
         </section>
       )
     }
 
     <!-- ===================== DISCHARGE POINTS ===================== -->
-    <section class="basin-sec" aria-label="Discharge points">
+    <section id="outfalls" class="basin-sec rs-section" aria-label="Discharge points">
       <div class="basin-sec-head">
-        <span class="basin-kicker">Drill down · discharge points</span>
-        <h2>Where the basin's outfalls actually are</h2>
+        <span class="rs-kicker">Discharge points</span>
+        <h2>Municipal outfalls and receiving waters</h2>
       </div>
       <p class="basin-sec-dek">
-        The NPDES-permitted municipal outfalls that would receive any new load.
+        These municipal outfalls have discharge permits under the National Pollutant Discharge Elimination System (NPDES).
         {
           outfalls.length > 0
-            ? ` ${screenedCount} of ${outfalls.length} carry an assembled dilution screen; the rest discharge to ungaged tributaries or carry no ECHO receiving water — the gap is itself a finding. Each opens its site's record.`
-            : " The outfall inventory renders once the network feed is assembled."
+            ? ` ${screenedCount} of ${outfalls.length} have a dilution screen. The others discharge to ungaged tributaries or lack a receiving water in EPA ECHO. Select an outfall to open the local record.`
+            : " The inventory is incomplete."
         }
       </p>
       {
@@ -385,7 +375,7 @@ const EV_INK: Record<string, string> = {
             ))}
           </div>
         ) : (
-          <p class="basin-stub">No outfall inventory is available yet — the rows render once the `network` feed is assembled.</p>
+          <p class="basin-stub">No discharge points are on file yet.</p>
         )
       }
     </section>
@@ -393,9 +383,9 @@ const EV_INK: Record<string, string> = {
     <!-- ===================== FOOTER / GAPS ===================== -->
     <div class="basin-foot">
       <div class="basin-foot-gaps">
-        ⚠ <b>Gaps in the record:</b> {openCount} of {sites.length} sites in this basin have no filed water or facility
-        record. The aggregate figures above count only what's on the record — read the record column before citing a
-        basin total.
+        <strong class="rs-kicker">Gaps in the record</strong><br />
+        The draw record remains open at {openCount} of {sites.length} sites. An open entry can include
+        an ended project or a site with limited records. Check the local evidence before citing basin totals.
       </div>
       <div class="basin-foot-actions">
         <a class="basin-btn is-ghost" href={withBase("/")}>← Directory</a>
@@ -406,93 +396,20 @@ const EV_INK: Record<string, string> = {
 </Base>
 
 <style>
-  /* Design "Basin — Maumee": one framed card on the page field — square corners, no shadows,
-     hairlines within, a 1px ink rule around. Mono carries every figure and part-label. */
-  .basin {
-    max-width: 1180px;
-    margin: 0 auto;
-    background: var(--surface-card);
-    border: 1px solid var(--rule-ink);
-    color: var(--ink);
-  }
-  .basin h1,
-  .basin h2 {
-    margin: 0;
-  }
-  .basin-kicker {
-    font-family: var(--font-mono);
-    font-size: var(--fs-nano);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  /* Hero */
-  .basin-hero {
-    padding: 34px 28px 26px;
-    border-bottom: 1px solid var(--line-hair);
-    display: flex;
-    gap: 30px;
-    flex-wrap: wrap;
-  }
-  .basin-hero-l {
-    flex: 1 1 480px;
-    min-width: min(300px, 100%);
-  }
-  .basin-eyebrow {
-    font-family: var(--font-mono);
-    font-size: var(--fs-micro);
-    font-weight: 700;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: var(--forest);
-  }
-  .basin-title-row {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-top: 9px;
-    flex-wrap: wrap;
-  }
-  .basin-title-row h1 {
-    font-size: var(--fs-display);
-    font-weight: 800;
-    letter-spacing: -1px;
-    line-height: 1.02;
-  }
-  .basin-huc {
-    font-family: var(--font-mono);
-    font-size: var(--fs-micro);
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    color: var(--forest);
-    background: var(--forest-tint);
-    border: 1px solid var(--forest-line);
-    padding: 3px 8px;
-  }
-  .basin-dek {
-    max-width: 640px;
-    font-size: var(--fs-body);
-    line-height: 1.55;
-    color: var(--ink-prose);
-    margin: 14px 0 0;
-    text-wrap: pretty;
-  }
+  .basin { max-width: 72rem; margin-inline: auto; line-height: 1.5; }
+  .basin [id] { scroll-margin-top: 5rem; }
+  .report-head { max-width: none; padding-bottom: 1.25rem; }
+  .rs-links span { margin-left: auto; }
   .basin-tiles {
-    flex: 0 0 auto;
-    width: 420px;
-    max-width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(4, minmax(0,1fr));
     gap: 1px;
-    background: var(--line-hair);
-    border: 1px solid var(--rule-ink);
-    align-self: flex-start;
+    background: var(--bosc-rule);
+    border-top: 1px solid var(--bosc-rule);
   }
-  @media (max-width: 560px) {
-    .basin-tiles {
-      width: 100%;
-    }
+  @media (max-width: 880px) {
+    .basin-tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .rs-links span { margin-left: 0; }
   }
   .basin-tile {
     background: var(--bone-surface);
@@ -502,22 +419,23 @@ const EV_INK: Record<string, string> = {
     flex-direction: column;
   }
   .basin-tile-head {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     gap: 8px;
   }
   .basin-tile-label {
     font-family: var(--font-mono);
-    font-size: var(--fs-nano);
+    font-size: .72rem;
     letter-spacing: 1.2px;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--bosc-muted);
   }
   /* The modeled/grounded basis chip — inference-toned by house rule (FigureStat: modeled →
      [inference]), routed through the site's semantic aliases like .fs-basis--modeled. */
   .basin-basis {
     font-family: var(--font-mono);
-    font-size: var(--fs-nano);
+    font-size: .72rem;
     letter-spacing: 0.8px;
     text-transform: uppercase;
     color: var(--bosc-inference);
@@ -533,7 +451,7 @@ const EV_INK: Record<string, string> = {
   }
   .basin-tile-value .v {
     font-family: var(--font-mono);
-    font-size: 34px;
+    font-size: clamp(1.45rem,4vw,2.125rem);
     font-weight: 600;
     letter-spacing: -1px;
     line-height: 1;
@@ -541,7 +459,7 @@ const EV_INK: Record<string, string> = {
   .basin-tile-value .u {
     font-family: var(--font-mono);
     font-size: var(--fs-caption);
-    color: var(--ink-faint);
+    color: var(--bosc-muted);
   }
   .basin-tile-sub {
     font-size: var(--fs-caption);
@@ -554,28 +472,9 @@ const EV_INK: Record<string, string> = {
     padding-top: 10px;
   }
 
-  /* Sections */
-  .basin-sec {
-    padding: 26px 28px 30px;
-    border-bottom: 1px solid var(--line-hair);
-  }
-  .basin-sec-head {
-    display: flex;
-    align-items: baseline;
-    gap: 11px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-  }
-  .basin-sec-head h2 {
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
-  }
-  .basin-sec-note {
-    margin-left: auto;
-    font-size: var(--fs-meta);
-    color: var(--ink-faint);
-  }
+  .basin-sec-head { margin-bottom: 1.2rem; }
+  .basin-sec-head h2 { margin: .3rem 0; }
+  .basin-sec-note { color: var(--bosc-muted); }
   .basin-sec-dek {
     max-width: var(--measure);
     font-size: var(--fs-sm);
@@ -584,14 +483,12 @@ const EV_INK: Record<string, string> = {
     margin: -8px 0 16px;
   }
   .basin-stub {
-    font-size: var(--fs-meta);
-    color: var(--ink-faint);
+    font-size: .94rem;
+    color: var(--bosc-muted);
     margin: 0;
   }
 
   @media (max-width: 700px) {
-    .basin { margin-inline: -1.5rem; }
-    .basin-hero, .basin-sec { padding-inline: 1rem; }
     .basin-tile { padding: .75rem; overflow-wrap: anywhere; }
     .basin-tile-head, .basin-tile-value { flex-wrap: wrap; }
   }
@@ -600,7 +497,7 @@ const EV_INK: Record<string, string> = {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: var(--fs-meta);
+    font-size: .94rem;
     color: var(--ink-prose);
   }
   .basin-legend-sq {
@@ -630,13 +527,13 @@ const EV_INK: Record<string, string> = {
     padding: 18px 20px;
   }
   .basin-panel-t {
-    font-size: var(--fs-meta);
+    font-size: .94rem;
     font-weight: 700;
     margin-bottom: 2px;
   }
   .basin-panel-s {
-    font-size: var(--fs-meta);
-    color: var(--ink-faint);
+    font-size: .94rem;
+    color: var(--bosc-muted);
     margin-bottom: 12px;
   }
   .basin-panel-rule {
@@ -664,12 +561,12 @@ const EV_INK: Record<string, string> = {
     gap: 14px;
     flex-wrap: wrap;
     margin-top: 10px;
-    font-size: var(--fs-meta);
+    font-size: .94rem;
   }
   .basin-agg-note {
     margin: 14px 0 0;
-    font-size: var(--fs-meta);
-    color: var(--ink-faint);
+    font-size: .94rem;
+    color: var(--bosc-muted);
     line-height: 1.5;
     max-width: var(--measure);
   }
@@ -694,20 +591,25 @@ const EV_INK: Record<string, string> = {
   }
   .basin-hydro-stat span {
     font-family: var(--font-mono);
-    font-size: var(--fs-nano);
+    font-size: .72rem;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--bosc-muted);
   }
-  .basin-hydro-table .basin-tr {
-    grid-template-columns: minmax(0, 1.7fr) 84px 78px 78px 62px 56px;
-    font-variant-numeric: tabular-nums;
+  .reaches { margin-top: 1rem; }
+  .reaches summary { cursor: pointer; padding-block: .75rem; color: var(--bosc-forest); font-weight: 650; }
+  @media (min-width: 960px) {
+    .reach { display: grid; grid-template-columns: 1fr 3fr; align-items: center; gap: 1rem; }
   }
-  .basin-hydro-table .ta-r {
-    font-family: var(--font-mono);
-    font-size: var(--fs-caption);
-    color: var(--ink-muted);
+  .reach { margin-top: .9rem; padding-top: .75rem; border-top: 1px solid var(--bosc-rule); }
+  .reach dl {
+    margin: .5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%,7rem),1fr));
+    gap: .5rem;
   }
+  .reach dt { font-size: .85rem; color: var(--bosc-muted); }
+  .reach dd { margin: 0; font: 600 .86rem/1.5 var(--bosc-mono); }
 
   /* Site table */
   .basin-table {
@@ -726,10 +628,10 @@ const EV_INK: Record<string, string> = {
   }
   .basin-th {
     font-family: var(--font-mono);
-    font-size: var(--fs-nano);
+    font-size: .72rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--ink-faint);
+    color: var(--bosc-muted);
     padding: 8px 6px;
   }
   .basin-row {
@@ -754,7 +656,7 @@ const EV_INK: Record<string, string> = {
     font-weight: 700;
   }
   .basin-row-sub {
-    font-size: var(--fs-meta);
+    font-size: .94rem;
     color: var(--ink-muted);
   }
   .basin-row-phase {
@@ -773,31 +675,15 @@ const EV_INK: Record<string, string> = {
   .ta-r {
     text-align: right;
   }
-  @media (max-width: 720px) {
-    .basin-tr {
-      grid-template-columns: 20px 44px minmax(0, 1fr) minmax(78px, 26%);
-      overflow-wrap: anywhere;
-    }
-    .basin-row-sub,
-    .basin-th span:nth-child(4),
-    .basin-row-phase,
-    .basin-th span:nth-child(5) {
-      display: none;
-    }
-    /* The six-column reach table keeps every column (its header cells must not be
-       hidden out from under their figures) and scrolls inside its panel instead. */
-    .basin-hydro-table {
-      overflow-x: auto;
-    }
-    .basin-hydro-table .basin-tr {
-      min-width: 520px;
-    }
-    .basin-hydro-table .basin-th span:nth-child(n) {
-      display: inline;
-    }
+  .draw-label { display: none; }
+  @media (max-width: 780px) {
+    .site-table .basin-th, .basin-row-mark { display: none; }
+    .site-table .basin-row { grid-template-columns: 1fr auto; gap: .35rem .55rem; }
+    .basin-row-code { grid-area: 1 / 2; text-align: right; }
+    .basin-row-sub, .site-table .ta-r { grid-column: 1 / -1; text-align: left; }
+    .draw-label { display: inline; font-size: .85rem; color: var(--bosc-muted); }
   }
 
-  /* Discharge points */
   .basin-outfalls {
     display: flex;
     flex-direction: column;
@@ -835,14 +721,14 @@ const EV_INK: Record<string, string> = {
   }
   .basin-outfall-m {
     display: block;
-    font-size: var(--fs-meta);
-    color: var(--ink-faint);
+    font-size: .94rem;
+    color: var(--bosc-muted);
     margin-top: 2px;
   }
   .basin-outfall-flow {
     flex: 0 0 auto;
     font-family: var(--font-mono);
-    font-size: var(--fs-meta);
+    font-size: .94rem;
     font-weight: 700;
   }
   .basin-outfall-ch {
@@ -851,7 +737,7 @@ const EV_INK: Record<string, string> = {
   .basin-flag {
     flex: 0 0 auto;
     font-family: var(--font-mono);
-    font-size: var(--fs-nano);
+    font-size: .72rem;
     font-weight: 700;
     letter-spacing: 0.8px;
     text-transform: uppercase;
@@ -873,8 +759,10 @@ const EV_INK: Record<string, string> = {
     border-color: currentColor;
   }
   @media (max-width: 720px) {
+    .basin-outfall-ch { display: none; }
+    .basin-outfall-body { flex-basis: 85%; overflow-wrap: anywhere; }
     .basin-outfall {
-      flex-wrap: wrap;
+      gap: .6rem; flex-wrap: wrap;
     }
   }
 
@@ -888,7 +776,7 @@ const EV_INK: Record<string, string> = {
     background: var(--bone-sunk);
   }
   .basin-foot-gaps {
-    font-size: var(--fs-meta);
+    font-size: .94rem;
     line-height: 1.5;
     max-width: 680px;
   }
@@ -902,7 +790,7 @@ const EV_INK: Record<string, string> = {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: var(--fs-meta);
+    font-size: .94rem;
     font-weight: 600;
     padding: 8px 14px;
     text-decoration: none;
