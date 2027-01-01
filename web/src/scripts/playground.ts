@@ -1,23 +1,11 @@
 // MCP Playground client (#918). Framework-free, in the style of ask.ts.
 // Calls POST /api/mcp (JSON-RPC 2.0 + SSE) and renders tool results with
-// provenance-tagged rows. Handles: tool selection, form field generation,
+// provenance-tagged rows. Handles: tool selection, form selection,
 // example injection, SSE streaming response, abort, and tab switching.
 
 import { drainSse } from "@watermark/functions/api/_lib/sse";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-
-interface ToolSchema {
-  label: string;
-  desc: string;
-  fields: Array<{
-    name: string;
-    label: string;
-    required?: boolean;
-    type?: string;
-    placeholder?: string;
-  }>;
-}
 
 /** The structured provenance every result-bearing tool now attaches (#1584) — see
  * `functions/api/_lib/mcpCitation.ts`. Absent fields mean the source carries no such value. */
@@ -31,7 +19,13 @@ interface ResultCitation {
 }
 
 interface CorpusResult {
-  _type?: string;
+  display?: string;
+  kind?: string;
+  site?: string;
+  detail?: string;
+  claim?: string;
+  status?: string;
+  entry_count?: number;
   /** The uniform citation object — the row's real provenance. */
   citation?: ResultCitation;
   evidence?: string;
@@ -53,14 +47,9 @@ type EvidenceKind = "verified" | "inference" | "open" | "gap" | "key" | "filenam
 
 // ─── DOM handles ─────────────────────────────────────────────────────────────
 
-const page = document.querySelector<HTMLElement>(".mcp-page");
-const endpoint = page?.dataset.endpoint ?? "/api/mcp";
+const endpoint = "/api/mcp";
 
 const form = document.getElementById("mcp-form") as HTMLFormElement | null;
-const fieldsEl = document.getElementById("mcp-fields");
-const toolLabelEl = document.getElementById("mcp-tool-label");
-const toolDescEl = document.getElementById("mcp-tool-desc");
-const exampleBtn = document.getElementById("mcp-example-btn") as HTMLButtonElement | null;
 const submitBtn = document.getElementById("mcp-submit") as HTMLButtonElement | null;
 const abortBtn = document.getElementById("mcp-abort") as HTMLButtonElement | null;
 
@@ -68,11 +57,6 @@ const resultEmpty = document.getElementById("mcp-result-empty");
 const resultRows = document.getElementById("mcp-result-rows");
 const rawPre = document.getElementById("mcp-raw-pre");
 const metaEl = document.getElementById("mcp-response-meta");
-
-const formWrap = document.querySelector<HTMLElement>(".param-form-wrap");
-const schemas: Record<string, ToolSchema> = formWrap?.dataset.schemas
-  ? (JSON.parse(formWrap.dataset.schemas) as Record<string, ToolSchema>)
-  : {};
 
 // ─── Session state ────────────────────────────────────────────────────────────
 
@@ -83,112 +67,36 @@ let rpcId = 1;
 
 // ─── Tool picker ──────────────────────────────────────────────────────────────
 
-for (const row of document.querySelectorAll<HTMLButtonElement>(".tool-row")) {
+const rows = document.querySelectorAll<HTMLButtonElement>(".tool-row");
+const panels = document.querySelectorAll<HTMLFieldSetElement>("[data-schema]");
+for (const row of rows) {
   row.addEventListener("click", () => {
     const tool = row.dataset.tool;
     if (!tool || tool === selectedTool) return;
-    selectTool(tool);
+    selectedTool = tool;
+    clearResults();
+    for (const button of rows) button.setAttribute("aria-pressed", String(button === row));
+    for (const panel of panels) {
+      panel.disabled = panel.hidden = panel.dataset.schema !== tool;
+    }
   });
 }
 
-function selectTool(tool: string): void {
-  selectedTool = tool;
-  clearResults();
-  if (exampleBtn) exampleBtn.hidden = !Object.keys(EXAMPLES[tool] ?? {}).length;
-
-  // Update picker active state
-  for (const row of document.querySelectorAll<HTMLButtonElement>(".tool-row")) {
-    const active = row.dataset.tool === tool;
-    row.setAttribute("aria-pressed", active ? "true" : "false");
-    row.classList.toggle("tool-row--active", active);
-  }
-
-  // Update form header
-  const schema = schemas[tool];
-  if (!schema || !fieldsEl || !toolLabelEl || !toolDescEl) return;
-  toolLabelEl.textContent = schema.label;
-  toolDescEl.textContent = schema.desc;
-
-  // Rebuild fields
-  rebuildFields(schema);
-}
-
-function rebuildFields(schema: ToolSchema): void {
-  if (!fieldsEl) return;
-  fieldsEl.innerHTML = "";
-
-  const isWide = schema.fields.length >= 3;
-  const pairFields = isWide ? schema.fields.slice(1, 3) : [];
-  const singleFields = isWide ? [schema.fields[0], ...schema.fields.slice(3)] : schema.fields;
-
-  for (const f of singleFields) {
-    fieldsEl.appendChild(buildFieldGroup(f, ""));
-  }
-
-  if (pairFields.length === 2) {
-    const row = document.createElement("div");
-    row.className = "field-row-2";
-    row.appendChild(buildFieldGroup(pairFields[0], ""));
-    row.appendChild(buildFieldGroup(pairFields[1], ""));
-    fieldsEl.appendChild(row);
-  }
-}
-
-function buildFieldGroup(f: ToolSchema["fields"][number], value: string): HTMLDivElement {
-  const id = `mcp-f-${f.name}`;
-  const wrap = document.createElement("div");
-  wrap.className = `field-group${f.name === "limit" ? " field-group--narrow" : ""}`;
-
-  const label = document.createElement("label");
-  label.className = "field-label";
-  label.htmlFor = id;
-  label.innerHTML = f.label.toUpperCase();
-  if (f.required) {
-    label.innerHTML += `<span class="field-required" aria-hidden="true">*</span>`;
-  } else {
-    label.innerHTML += `<span class="field-optional">— optional</span>`;
-  }
-
-  const input = document.createElement("input");
-  input.id = id;
-  input.className = "field-input";
-  input.type = f.type ?? "text";
-  input.name = f.name;
-  input.dataset.field = f.name;
-  if (f.placeholder) input.placeholder = f.placeholder;
-  if (f.required) input.required = true;
-  if (value) input.value = value;
-
-  wrap.appendChild(label);
-  wrap.appendChild(input);
-  return wrap;
-}
-
-// ─── Example injection ────────────────────────────────────────────────────────
-
-const EXAMPLES: Record<string, Record<string, string>> = {
-  search_corpus: { query: "water discharge permit" },
-  get_timeline: { since: "2020-01-01" },
-  get_entities: { type: "company" },
-  get_hypotheses: {},
-  get_documents: { collection: "oepa" },
-};
-
-function loadExample(schema: ToolSchema): void {
-  const ex = EXAMPLES[selectedTool] ?? {};
-  for (const f of schema.fields) {
-    const el = document.querySelector<HTMLInputElement>(`[data-field="${f.name}"]`);
-    if (el && ex[f.name]) el.value = ex[f.name];
-  }
-}
-
-// Wire the default example button (search_corpus rendered statically)
-if (exampleBtn) {
-  exampleBtn.addEventListener("click", () => {
-    const schema = schemas[selectedTool];
-    if (schema) loadExample(schema);
+for (const button of document.querySelectorAll<HTMLButtonElement>("[data-example]")) {
+  button.addEventListener("click", () => {
+    const example = JSON.parse(button.dataset.example ?? "{}");
+    const panel = button.closest("fieldset");
+    if (!panel) return;
+    for (const input of panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>("input, select")) {
+      input.value = example[input.name] ?? "";
+    }
+    clearResults();
+    panel.querySelector("input")?.focus();
   });
 }
+
+form?.addEventListener("reset", clearResults);
+if (submitBtn) submitBtn.disabled = false;
 
 // ─── MCP JSON-RPC client ──────────────────────────────────────────────────────
 
@@ -201,7 +109,7 @@ async function initSession(signal: AbortSignal): Promise<void> {
     id,
     method: "initialize",
     params: {
-      protocolVersion: "2025-03-26",
+      protocolVersion: "2025-06-18",
       clientInfo: { name: "mcp-playground", version: "1.0.0" },
       capabilities: {},
     },
@@ -231,15 +139,14 @@ async function initSession(signal: AbortSignal): Promise<void> {
 
 form?.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!form) return;
+  if (!form || abort) return;
 
-  // Collect params from current fields
   const params: Record<string, unknown> = {};
-  for (const input of form.querySelectorAll<HTMLInputElement>("[data-field]")) {
-    const key = input.dataset.field;
-    if (key && input.value.trim()) {
-      params[key] = input.type === "number" ? Number(input.value) : input.value.trim();
-    }
+  for (const input of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>(
+    "fieldset:enabled :is(input,select)",
+  )) {
+    const value = input.value.trim();
+    if (value) params[input.name] = input.type === "number" ? Number(value) : value;
   }
 
   clearResults();
@@ -322,8 +229,11 @@ abortBtn?.addEventListener("click", () => {
 
 function setStreaming(on: boolean): void {
   if (submitBtn) submitBtn.disabled = on;
-  if (abortBtn) abortBtn.disabled = !on;
-  for (const button of document.querySelectorAll<HTMLButtonElement>(".tool-row, #mcp-example-btn")) {
+  if (abortBtn) abortBtn.hidden = !on;
+  for (const panel of panels) panel.disabled = on || panel.hidden;
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    ".tool-row, #mcp-form button[type=reset]",
+  )) {
     button.disabled = on;
   }
   if (on) {
@@ -340,7 +250,7 @@ function clearResults(): void {
   if (resultEmpty) {
     resultEmpty.hidden = false;
     const label = resultEmpty.querySelector(".rv-empty-label");
-    if (label) label.textContent = "Run a query to see results here.";
+    if (label) label.textContent = "Run a query to see matching records and sources.";
   }
   document.querySelector<HTMLButtonElement>('.rv-tab[data-tab="result"]')?.click();
   if (rawPre) rawPre.textContent = "";
@@ -358,9 +268,16 @@ function evBadge(kind: EvidenceKind, label?: string): string {
 
 function renderResponse(data: unknown, raw: string, ms: number): void {
   // Show raw
-  if (rawPre) rawPre.textContent = tryPrettyJson(raw);
+  if (rawPre) rawPre.textContent = data ? JSON.stringify(data, null, 2) : raw;
 
-  const rpc = data as { result?: { content?: CorpusResult[] }; error?: { message?: string } } | null;
+  const rpc = data as {
+    result?: {
+      content?: CorpusResult[];
+      structuredContent?: { results: CorpusResult[]; truncated?: boolean };
+      isError?: boolean;
+    };
+    error?: { message?: string };
+  } | null;
   if (!rpc) {
     renderError("No response received.");
     return;
@@ -374,16 +291,21 @@ function renderResponse(data: unknown, raw: string, ms: number): void {
     renderError("No tool result received.");
     return;
   }
-  const content = rpc.result.content ?? [];
+  if (rpc.result.isError) {
+    renderError(rpc.result.content?.[0]?.text ?? "Tool call failed.");
+    return;
+  }
+  const content = rpc.result.structuredContent?.results ?? rpc.result.content ?? [];
 
   if (resultEmpty) resultEmpty.hidden = true;
   if (resultRows) resultRows.hidden = false;
 
   if (content.length === 0) {
+    if (resultRows) resultRows.hidden = true;
     if (resultEmpty) {
       resultEmpty.hidden = false;
       const label = resultEmpty.querySelector(".rv-empty-label");
-      if (label) label.textContent = "No results returned.";
+      if (label) label.textContent = "No matches. Try fewer filters or different search terms.";
     }
     setMeta(`0 results · ${ms} ms`);
     return;
@@ -391,35 +313,48 @@ function renderResponse(data: unknown, raw: string, ms: number): void {
 
   const html = content.map((r) => buildResultRow(r)).join("");
   if (resultRows) resultRows.innerHTML = html;
-  setMeta(`${content.length} result${content.length !== 1 ? "s" : ""} · ${ms} ms`);
+  setMeta(
+    `${content.length} result${content.length !== 1 ? "s" : ""} · ${ms} ms${rpc.result.structuredContent?.truncated ? " · Partial results" : ""}`,
+  );
 }
 
 /** The page locator a row cites — `pp. 4-5` for a span, `p. 4` for one page, "" for none. */
 function pageLabel(c: ResultCitation | undefined, fallback: number | undefined): string {
   const pages = c?.pages;
   if (pages && pages.length > 1) return `pp. ${pages[0]}-${pages[pages.length - 1]}`;
-  const one = c?.page ?? fallback;
+  const one = c?.page ?? pages?.[0] ?? fallback;
   return one != null ? `p. ${one}` : "";
 }
 
 function buildResultRow(r: CorpusResult): string {
-  // Prefer the structured `citation` (#1584); the bare top-level fields are the legacy shape
-  // some rows still carry. Before citations landed, every row rendered as `open` with no
-  // source, because no tool ever emitted a top-level `evidence`.
   const c = r.citation;
-  const evidence = (c?.evidence ?? r.evidence ?? "open") as EvidenceKind;
+  const evidence = c?.evidence ?? r.evidence;
   const source = c?.source ?? c?.document_id ?? r.source ?? "";
   const page = pageLabel(c, r.page);
-  const text = r.text ?? r.snippet ?? r.description ?? r.title ?? JSON.stringify(r);
+  const title = r.title ?? r.display ?? r.name;
+  const context = [
+    r.site,
+    r.date,
+    r.kind,
+    r.category,
+    r.status,
+    r.entry_count != null ? `${r.entry_count} files` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const text =
+    r.text ?? r.snippet ?? r.description ?? r.detail ?? r.claim ?? (!title ? JSON.stringify(r) : "");
 
   return `
     <div class="result-row">
       <div class="result-meta">
-        ${evBadge(evidence, evidence)}
+        ${esc(context)}
+        ${evidence ? evBadge(evidence as EvidenceKind) : ""}
         ${source ? evBadge("filename", source) : ""}
         ${page ? `<span class="result-page">${esc(page)}</span>` : ""}
       </div>
-      <p class="result-text">${esc(text)}</p>
+      ${title ? `<strong>${esc(title)}</strong>` : ""}
+      ${text ? `<p class="result-text">${esc(text)}</p>` : ""}
     </div>
   `;
 }
@@ -430,15 +365,7 @@ function renderError(msg: string): void {
     const label = resultEmpty.querySelector(".rv-empty-label");
     if (label) label.textContent = `Error: ${msg}`;
   }
-  setMeta(msg);
-}
-
-function tryPrettyJson(raw: string): string {
-  try {
-    return JSON.stringify(JSON.parse(raw), null, 2);
-  } catch {
-    return raw;
-  }
+  setMeta("Query failed");
 }
 
 function esc(s: string): string {

@@ -1,0 +1,53 @@
+.rs-page.mcp-page { max-width: 72rem; }
+.mcp-page .rs-cover { grid-template-columns: 1fr; }
+.mcp-page .rs-cover p { max-width: none; }
+.mcp-page .rs-cover a { display: inline-block; }
+.mcp-page [hidden] { display: none; }
+.mcp-layout { display: grid; grid-template-columns: minmax(14rem,1fr) minmax(0,2.7fr); gap: 2rem; align-items: start; }
+.tool-picker { border-block: 2px solid var(--bosc-forest); }
+.tool-picker-eyebrow, .field-label { font: 650 .78rem/1.5 var(--bosc-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--bosc-forest); }
+.tool-picker-eyebrow { padding: .6rem 0; }
+.tool-row { display: block; width: 100%; text-align: left; padding: .85rem; color: inherit; font: inherit; font-weight: 650; border: none; border-top: 1px solid var(--bosc-rule); background: none; }
+.tool-row[aria-pressed=true], .mcp-page .btn-forest { background: var(--bosc-forest); color: white; }
+.tool-name { display: block; font: .82rem/1.5 var(--bosc-mono); margin-top: .15rem; }
+.mcp-page button:hover:not(:disabled) { text-decoration: underline; }
+.mcp-page button:disabled { cursor: default; opacity: .65; }
+.param-form { background: var(--bosc-surface); padding: 1.25rem; border-top: 2px solid var(--bosc-forest); }
+.param-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.param-form h2 { margin: 0; font: 400 2rem/1.15 Georgia,serif; letter-spacing: -.035em; }
+.param-form p { margin: .5rem 0; }
+.param-form button[type=reset] { border-color: transparent; }
+.param-form-header, .param-form-foot, .rv-tab-bar, .result-meta { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.param-form-header, .rv-tab-bar { justify-content: space-between; }
+.mcp-page .btn { padding: .7rem .95rem; border-radius: 0; font: 650 .95rem/1.4 var(--bosc-sans); border: 1px solid var(--bosc-forest); }
+.mcp-page .btn-ghost { color: var(--bosc-forest); background: transparent; }
+.param-fields { display: grid; gap: 1rem; margin: 1.25rem 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+.field-label { min-width: 0; }
+.field-label.wide { grid-column: 1 / -1; }
+.field-optional { color: var(--bosc-muted); text-transform: none; margin-left: .45rem; }
+.field-input { display: block; box-sizing: border-box; width: 100%; min-width: 0; height: 2.9rem; padding: .65rem; margin-top: .35rem; font: 1rem/1.4 var(--bosc-sans); border: 1px solid var(--bosc-muted); background: var(--bosc-bg); color: var(--bosc-ink); border-radius: 0; }
+
+.rv-tab-bar { border-bottom: 1px solid var(--bosc-rule); margin-top: 1.25rem; }
+.rv-tab { padding: .7rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--bosc-forest); font: 650 .95rem/1.4 var(--bosc-sans); }
+.rv-tab[aria-pressed=true] { border-color: currentColor; }
+.rv-meta, .ev-badge, .result-page { font: .85rem/1.5 var(--bosc-mono); }
+.rv-empty, .result-row { padding-block: 1rem; }
+.result-row { border-bottom: 1px solid var(--bosc-rule); }
+.rv-raw, .result-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-raw { max-height: 34rem; overflow: auto; padding: 1rem; background: var(--bosc-surface); }
+.ev-verified { color: var(--ev-verified-fg); background: var(--ev-verified-bg); }
+.ev-inference { color: var(--ev-inference-fg); background: var(--ev-inference-bg); }
+.ev-open { color: var(--ev-open-fg); background: var(--ev-open-bg); }
+
+.result-meta { color: var(--bosc-muted); margin-bottom: .4rem; }
+.result-text { margin: .3rem 0 0; }
+.rv-empty { text-align: center; color: var(--bosc-muted); padding: 2rem 1rem; border-bottom: 1px solid var(--bosc-rule); }
+.rv-raw:empty::before { content: "Run a query to inspect the JSON response."; }
+@media (max-width: 760px) {
+  .mcp-layout { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .tool-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tool-row { padding: .6rem; width: auto; flex: auto; text-align: center; border: 1px solid var(--bosc-rule); font-size: .9rem; }
+  .tool-picker { border-bottom: 0; }
+  .tool-name { display: none; }
+  .param-form { padding: 1rem; }
+}

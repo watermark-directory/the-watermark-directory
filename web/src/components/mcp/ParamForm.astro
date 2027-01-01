@@ -1,148 +1,41 @@
 ---
-// MCP Playground param form — right panel, top half. Renders the search_corpus
-// form by default; research.ts swaps field sets when the selected tool changes.
-// The form schema for each tool is encoded as JSON in data-schemas so the client
-// can generate fields without a round-trip.
+import { ACTIVE_SITE_SLUG, SITES } from "@watermark/core/sites";
+import { mcpPeerSlugs } from "~/lib/mcpPeers";
+import { tools } from "./tools";
 
-const SCHEMAS: Record<
-  string,
-  {
-    label: string;
-    desc: string;
-    fields: Array<{
-      name: string;
-      label: string;
-      required?: boolean;
-      type?: string;
-      placeholder?: string;
-    }>;
-  }
-> = {
-  search_corpus: {
-    label: "search_corpus",
-    desc: "Full-text + semantic search over the ingested documentary corpus.",
-    fields: [
-      { name: "query", label: "Query", required: true },
-      { name: "site", label: "Site", placeholder: "Site slug or leave blank for all" },
-      { name: "collection", label: "Feed", placeholder: "e.g. records, timeline, documents" },
-      { name: "limit", label: "Limit", type: "number", placeholder: "10" },
-    ],
-  },
-  get_timeline: {
-    label: "get_timeline",
-    desc: "Dated events from the corpus, filterable by date range and category.",
-    fields: [
-      { name: "since", label: "Since", placeholder: "ISO-8601, e.g. 2020-01-01" },
-      { name: "until", label: "Until", placeholder: "ISO-8601, e.g. 2025-12-31" },
-      { name: "category", label: "Category", placeholder: "e.g. permit, deed" },
-      { name: "site", label: "Site", placeholder: "Site slug or leave blank for all" },
-    ],
-  },
-  get_entities: {
-    label: "get_entities",
-    desc: "Entity graph: parties, roles, parcels, and relationships extracted from the record.",
-    fields: [
-      { name: "type", label: "Type", placeholder: "e.g. company, person, parcel" },
-      { name: "site", label: "Site", placeholder: "Site slug or leave blank for all" },
-    ],
-  },
-  get_hypotheses: {
-    label: "get_hypotheses",
-    desc: "Boom-origin hypothesis signals scored per site.",
-    fields: [{ name: "site", label: "Site", placeholder: "Site slug or leave blank for all" }],
-  },
-  get_documents: {
-    label: "get_documents",
-    desc: "Ingested source documents, filterable by collection.",
-    fields: [
-      { name: "collection", label: "Collection", placeholder: "e.g. oepa, recorder, aedg, commissioners" },
-      { name: "site", label: "Site", placeholder: "Site slug or leave blank for all" },
-    ],
-  },
-};
+const published = new Set([ACTIVE_SITE_SLUG, ...mcpPeerSlugs()]);
+const sites = SITES.filter((site) => published.has(site.slug)).sort((a, b) => a.place.localeCompare(b.place));
 ---
 
-<div
-  class="param-form-wrap"
-  data-schemas={JSON.stringify(SCHEMAS)}
->
-  <form id="mcp-form" class="param-form" autocomplete="off">
-    <!-- Header row -->
-    <div class="param-form-header">
-      <div>
-        <div class="param-form-title" id="mcp-tool-label">search_corpus</div>
-        <div class="param-form-desc" id="mcp-tool-desc">
-          Full-text + semantic search over the ingested documentary corpus.
-        </div>
+<form id="mcp-form" class="param-form">
+  {tools.map((tool, i) => (
+    <fieldset hidden={i !== 0} disabled={i !== 0} data-schema={tool.id}>
+      <div class="param-form-header">
+        <h2>{tool.label}</h2>
+        {tool.example && <button type="button" class="btn btn-ghost" data-example={JSON.stringify(tool.example)}>Load example</button>}
       </div>
-      <button type="button" id="mcp-example-btn" class="btn btn-ghost btn-sm">
-        Load example
-      </button>
-    </div>
-
-    <!-- Fields — rendered by research.ts based on the selected tool schema -->
-    <div class="param-fields" id="mcp-fields">
-      <!-- search_corpus default -->
-      <div class="field-group">
-        <label class="field-label field-label--required" for="mcp-f-query">
-          QUERY<span class="field-required" aria-hidden="true">*</span>
-        </label>
-        <input
-          id="mcp-f-query"
-          class="field-input"
-          type="text"
-          name="query"
-          required
-          data-field="query"
-        />
-      </div>
-      <div class="field-row-2">
-        <div class="field-group">
-          <label class="field-label" for="mcp-f-site">
-            SITE<span class="field-optional">— optional</span>
+      <p>{tool.desc}</p>
+      <div class="param-fields">
+        {tool.fields.map(field => (
+          <label class:list={["field-label", { wide: field.required }]}>
+            {field.label}{field.required && <span class="field-optional">Required</span>}
+            <input class="field-input" name={field.name} type={field.type ?? "text"}
+              placeholder={field.placeholder} required={field.required} min={field.type === "number" ? 1 : undefined} />
           </label>
-          <input
-            id="mcp-f-site"
-            class="field-input"
-            type="text"
-            name="site"
-            placeholder="Site slug or leave blank for all"
-            data-field="site"
-          />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="mcp-f-collection">
-            FEED<span class="field-optional">— optional</span>
-          </label>
-          <input
-            id="mcp-f-collection"
-            class="field-input"
-            type="text"
-            name="collection"
-            placeholder="e.g. records, timeline, documents"
-            data-field="collection"
-          />
-        </div>
-      </div>
-      <div class="field-group field-group--narrow">
-        <label class="field-label" for="mcp-f-limit">
-          LIMIT<span class="field-optional">— optional</span>
+        ))}
+        <label class="field-label">
+          Site
+          <select class="field-input" name="site">
+            <option value="">{tool.id === "search_corpus" || tool.id === "get_hypotheses" ? "All sites" : `Default (${ACTIVE_SITE_SLUG})`}</option>
+            {sites.map(site => <option value={site.slug}>{site.place} ({site.slug})</option>)}
+          </select>
         </label>
-        <input
-          id="mcp-f-limit"
-          class="field-input"
-          type="number"
-          name="limit"
-          placeholder="10"
-          data-field="limit"
-        />
       </div>
-    </div>
-
-    <!-- Submit row -->
-    <div class="param-form-foot">
-      <button type="submit" id="mcp-submit" class="btn btn-forest">Run query →</button>
-      <button type="button" id="mcp-abort" class="btn btn-ghost" disabled>Cancel</button>
-    </div>
-  </form>
-</div>
+    </fieldset>
+  ))}
+  <div class="param-form-foot">
+    <button type="submit" id="mcp-submit" class="btn btn-forest" disabled>Run query →</button>
+    <button type="button" id="mcp-abort" class="btn btn-ghost" hidden>Cancel</button>
+    <button type="reset" class="btn btn-ghost">Reset</button>
+  </div>
+</form>
