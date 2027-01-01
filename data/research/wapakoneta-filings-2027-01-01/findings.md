@@ -1,5 +1,7 @@
 # Project Apollo · records search on January 1, 2027
 
+**Follow-up.** The [recorded survey and purchase option](land-records.md) identify the 29.535-acre remainder. No project-specific parcel exhibit was found.
+
 **[open]** The [Short Road comparison](../wapakoneta-short-road-2027-01-01/findings.md) still points to I2500400400. No document reviewed here establishes that CTS controls this property or confirms the district on a signed map. The strongest leads are the City’s reported letter of intent and the county’s December 8 meeting materials.
 
 ## The township map
@@ -20,9 +22,9 @@ The countywide ZONING MAP and AMENDED ZONING search returned 47 entries. The two
 
 **[verified]** Instrument 202500000754, recorded February 21, 2025, OR 731 pp. 5209–5211, grants Wapakoneta a nonexclusive electrical easement. Exhibit A identifies I2500400400 and a 25-foot strip along its east edge. Exhibit B shows the 29.535-acre tract on Short Road. The easement predates the reported 2026 approach and provides no Apollo link.
 
-**[open]** Exhibit A describes the property as situated in the City of Wapakoneta, Pusheta Township. The county city-boundary polygon excludes the parcel interior. The [county auditor’s 2025 district table](https://auditoraccess.auglaizecounty.org/content/auglaizeohforms/2025-rollbacks.pdf) distinguishes I25 (Pusheta Township, Wapakoneta school district) from I45 (Pusheta Township, Wapakoneta City). The candidate’s I25 prefix supports the GIS reading. A tax code cannot certify zoning, and the easement does not establish annexation. Treat the earlier outside-city conclusion as a GIS reading only. Obtain the certified boundary and annexation plats before relying on the district or ruling out other sites.
+**[open]** Exhibit A describes the property as situated in the City of Wapakoneta, Pusheta Township. The county city-boundary polygon excludes the parcel interior. The [county auditor’s 2025 district table](https://auditoraccess.auglaizecounty.org/content/auglaizeohforms/2025-rollbacks.pdf) distinguishes I25 (Pusheta Township, Wapakoneta school district) from I45 (Pusheta Township, Wapakoneta City). The candidate’s I25 prefix supports the GIS reading. A tax code cannot certify zoning, and the easement does not establish annexation. Treat the earlier outside-city conclusion as a GIS reading only. The boundary language remains unresolved despite the plat review.
 
-The recorder displayed certified coverage from January 1, 1983 through December 30, 2026. From January 1, 2025, the Pusheta Section 4 search returned 15 index rows. None identified Apollo, CTS or Duos. All Names searches for COLOCATION and DUOS returned no matches in that period. The countywide ANNEXATION category showed 212 entries, with only New Bremen and Minster in 2025–26. Older southwest Section 4 entries include 201100006485, 201700006409 and 201800005085. Their geographic coverage needs plat review. An unrecorded option, an affiliate filing or a pending petition could escape these checks.
+The recorder displayed certified coverage from January 1, 1983 through December 30, 2026. From January 1, 2025, the Pusheta Section 4 search returned 15 index rows. None identified Apollo, CTS or Duos. All Names searches for COLOCATION and DUOS returned no matches in that period. The countywide ANNEXATION category showed 212 entries, with only New Bremen and Minster in 2025–26. Older southwest Section 4 entries include 201100006485, 201700006409 and 201800005085. The [subsequent plat review](land-records.md) traces these three entries. An unrecorded option, an affiliate filing or a pending petition could escape these checks.
 
 ## Records that could identify the property
 
@@ -38,3 +40,7 @@ I searched the [15 posted county minutes PDFs](minutes.csv) for November and Dec
 | [December 17](https://www2.auglaizecounty.org/sites/default/files/documents/December%2017%2C%202026_0.pdf) | General data center discussion and planning for a New Albany visit. | No specific parcel identified |
 
 [Unsent requests](records-requests.md) distinguish the official district from the developer’s site selection. A legal description or parcel exhibit identifying Apollo would resolve the latter. A zoning sheet alone would not.
+
+## Other public records
+
+See the [Ohio EPA findings](epa.md) for the Short Road permit and the wastewater order follow-up. No records requests were sent.

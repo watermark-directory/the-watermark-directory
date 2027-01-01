@@ -1,5 +1,7 @@
 # Project Apollo · tracing the letter of intent
 
+**Follow-up.** The [recorded survey and purchase option](../wapakoneta-filings-2027-01-01/land-records.md) identify the 29.535-acre remainder. No project-specific parcel exhibit was found.
+
 **Still unconfirmed as of January 1, 2027.** Two reports from the same radio station attribute receipt of a letter to the mayor. Neither provides the letter, its date, the sender, a list of exhibits or a parcel identifier. The [Short Road candidates](../wapakoneta-short-road-2027-01-01/findings.md) remain leads, subject to the [boundary discrepancy](../wapakoneta-filings-2027-01-01/findings.md).
 
 ## Follow the Council copy

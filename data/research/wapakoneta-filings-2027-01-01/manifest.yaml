@@ -31,3 +31,13 @@ recorder:
   electrical_easement_reviewed: '202500000754'
   jurisdiction: unresolved
   annexation_comparators: ['201100006485', '201700006409', '201800005085']
+follow_up:
+  recorder:
+    annexations: ['201100006485', '201700006409', '201800005085']
+    city_deed: '201800004709'
+    purchase_option: '202400005594'
+    comparison_option: '202400005593'
+    aep_easements: ['201900004496', '202000006366']
+  source_inventory: sources.yaml
+  overlays: boundaries.csv
+  portal_searches: epa-search.csv

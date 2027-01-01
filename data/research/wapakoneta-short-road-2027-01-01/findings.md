@@ -1,5 +1,7 @@
 # Project Apollo on Short Road · 1 January 2027
 
+**Follow-up.** The [recorded survey and purchase option](../wapakoneta-filings-2027-01-01/land-records.md) identify the 29.535-acre remainder. No project-specific parcel exhibit was found.
+
 **[inference] Start with 14128 Short Road, I2500400400.** The county lists 29.535 acres in private ownership. The parcel shares about 110 metres of boundary with AEP Ohio Transmission's 4.27-acre lot at 570 Short Road (I4500401801). Of the five mapped tax lots sharing an edge with that lot, only this one has its interior point outside Wapakoneta. **[open]** No project document reviewed here identifies a tax ID or a legal description.
 
 ![Short Road candidates and GIS districts](comparison.png)

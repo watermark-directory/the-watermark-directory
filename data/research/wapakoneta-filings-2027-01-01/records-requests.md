@@ -1,6 +1,6 @@
 # Short Road records requests · unsent drafts
 
-Send each request separately. Ask for an estimate before incurring any charges. The property is a research lead. No owner or applicant is presumed to have signed an agreement.
+These drafts predate the [public plat review](land-records.md). The three annexation records listed below have since been inspected. The property is a research lead. No owner or applicant is presumed to have signed an agreement.
 
 ## Official zoning sheet and amendment history
 
