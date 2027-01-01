@@ -101,10 +101,10 @@ host's SEC filing and the customer's own release.
   or a vehicle whose mailing label reads neither `OEE` nor `ONE ENERGY`. No parcel was invented to
   close it. Likewise **12385 TR 215**, the hub's own SEC address, appears in no parcel in the 2023
   slice (12411 TR 215, the office, is the nearest) — `[open]`.
-- **Hyperscale end-use for the land assembly is press speculation only** (`[reference]`, The Ohio
-  Register) — **no operator, no instrument.** It stays **out of this register's numbered entries**
-  and out of the `SiteFacility`: the disclosed facility (entry 1) is the MARA compute load, not a
-  speculated hyperscale campus.
+- [verified] The [October 6, 2026 trustee minutes, p. 1](https://allentwphancockoh.gov/wp-content/uploads/2026/11/10-06-2026.pdf#page=1)
+  record OnSite Partners presenting maps for a possible data center near
+  TR 99. [open] The minutes do not identify the purchased parcels by deed
+  or establish an operator for the proposed campus. See the proposal below.
 
 ### Water / hydrology hook
 
@@ -426,3 +426,25 @@ company-wide miner and mining equipment purchase commitments. [inference]
 Their change during the Central Ohio expansion does not establish a delivery
 to Findlay. Retain the dry mining scenario at reference strength. See the
 [review and purchase figures](../../research/findlay-miner-records-2027-01-01/findings.md).
+
+## January 1, 2027 · Aerial evidence and the separate OnSite proposal
+
+[reference] Ohio’s [HAN_2025 aerial](https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.6384%2C41.0897%2C-83.6359%2C41.0946&bboxSR=4326&imageSR=3857&size=560%2C1440&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image)
+shows 22 long enclosures in two rows beside the elongated pond. The
+[detail view](https://maps.ohio.gov/image/rest/services/osip_most_current/ImageServer/exportImage?bbox=-83.63776%2C41.091125%2C-83.63740%2C41.091295&bboxSR=4326&imageSR=3857&size=790%2C500&format=jpg&compressionQuality=98&mosaicRule=%7B%22mosaicMethod%22%3A%22esriMosaicLockRaster%22%2C%22lockRasterIds%22%3A%5B236990%5D%7D&f=image)
+shows repeated side housings and roof runs. [inference] The layout fits the
+[operator’s photo](https://www.mara.com/locations) and the earlier louver
+observation. It does not resolve the internal heat path or a water connection.
+The 2025 image predates the Q3 2026 expansion. See the
+[imagery, plans and fire record review](../../research/findlay-aerial-2027-01-01/findings.md).
+
+[verified] Allen Township trustees recorded OnSite Partners discussing a
+potential fuel-cell and battery project with closed-loop cooling on
+[July 28, 2026, p. 1](https://allentwphancockoh.gov/wp-content/uploads/2026/09/07-28-2026.pdf#page=1).
+The [October 6 minutes, p. 1](https://allentwphancockoh.gov/wp-content/uploads/2026/11/10-06-2026.pdf#page=1)
+describe maps with 250-foot setbacks and about 129 buildable acres. On
+[November 3, p. 1](https://allentwphancockoh.gov/wp-content/uploads/2026/12/11-03-2026.pdf#page=1)
+OnSite described closed-loop water cooling, a study of water supply options
+and no identified build partner. [open] No approved mechanical design or
+link to the operating mine’s equipment is established by these discussions.
+Keep the proposal out of MARA’s capacity, cooling and footprint inputs.
