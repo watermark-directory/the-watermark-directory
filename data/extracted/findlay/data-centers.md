@@ -502,3 +502,20 @@ installed capacity nor a purchase of mining enclosures.
 the container manufacturer. The docket titles do not identify the goods.
 Keep the spacing comparison as a visual lead only. See the
 [supplier review](../../research/findlay-container-supply-2027-01-01/findings.md).
+
+## January 1, 2027 · Public federal exhibits and vendor disclosures
+
+[verified] The federal [copy of Hancock’s complaint, pp. 7–8](https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.1.1.pdf#page=7)
+reproduces its electrical equipment list. The contracts are omitted
+(p. 4, footnote 1). [Solvenz’s motion, p. 3](https://archive.org/download/gov.uscourts.ohnd.325151/gov.uscourts.ohnd.325151.22.0.pdf#page=3)
+places an Ohio site visit in August 2024, before the October agreement.
+It cites a declaration for the visit and the complaint for the purchase
+amounts. It supplies no independent inventory of mining units.
+
+[reference] [Submer’s March 2024 announcement](https://submer.com/blog/press/solvenz-unveils-plans-for-cutting-edge-datacenters/)
+describes Hypertec and Submer working with Solvenz on three planned
+data centers totaling 465 MW of critical IT load. Site selection was
+still underway. [open] No reviewed source connects those immersion
+plans to the Findlay rows or identifies the mining container supplier.
+Keep the cooling scenario unchanged. See the
+[exhibit inventory and supplier checks](../../research/findlay-exhibits-2027-01-01/findings.md).
