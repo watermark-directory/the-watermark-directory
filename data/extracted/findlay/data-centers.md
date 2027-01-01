@@ -49,8 +49,10 @@ host's SEC filing and the customer's own release.
   Ohio sites, with full energization **intended by end-2025**. `[verified]`
   Source: [ir.mara.com/news-events/press-releases/detail/1375](https://ir.mara.com/news-events/press-releases/detail/1375/mara-adds-372-megawatts-of-capacity-in-ohio-with-152-megawatts-operational-and-220-megawatts-in-development).
 - **Operating phase:** [reference] The June 4, 2026 hearing record below still
-  describes a 30 MW site. [open] Full energization of the planned 150 MW
-  and actual draw at either scale remain unconfirmed.
+  describes a 30 MW site. [inference] MARA's quarterly charts strongly link
+  Findlay to 60 MW operational as of September 30, 2026. See the
+  [Ohio comparison](../../research/findlay-expansion-2027-01-01/findings.md).
+  [open] Actual draw, expansion equipment and full 150 MW energization.
 - **Gross capacity and cooling, December 31, 2026.** [reference] The Findlay
   card in [MARA's location directory](https://www.mara.com/locations) labels
   150 MW as gross site capacity. [verified] One Power's S-1 describes the
@@ -296,10 +298,19 @@ The witness does not assign air or immersion to the individual locations.
 IT would account for 20–26.1 MW (central 22.6 MW). The remaining 7.4 MW at
 the midpoint includes all non-IT loads. It cannot be assigned to cooling
 alone. This is a sensitivity case within the lease, never additive to 150 MW.
+
 [verified] MARA's [Q3 2026 Form 10-Q](https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/mara-20260930.htm)
 reports a move from 30 to 60 MW of operational capacity at its Central Ohio
-site during the quarter. [inference] The starting capacity and timing fit
-Findlay. The filing gives neither a city nor an equipment schedule. At 60 MW
+site during the quarter. The [June chart, p. 7](https://ir.mara.com/_assets/_e0e76c9c626120b978def8cfcf59b716/marathondh/db/440/7581/earnings_presentation/Q2+2026+Earnings+Deck.pdf#page=7)
+and [September chart, p. 13](https://d1io3yog0oux5.cloudfront.net/_4bbfbfa7ed8d42e3754dfc026a9ee26e/marathondh/db/440/7599/earnings_presentation/Q3_2026_Earnings_Deck.pdf#page=13)
+pair those values with the same 150 MW total. East Ohio remains at 94 MW
+operational out of 227 MW in both charts. The 2025 Form 10-K (pp. 12–13)
+describes one Central Ohio facility and two East Ohio cities.
+
+[inference] Only Findlay matches both the June operating figure and the
+150 MW gross capacity among the three sites MARA named in November 2024.
+The charts strongly corroborate the expansion by elimination. [open] The
+quarterly figures carry no city name or cooling specification. At 60 MW
 the same dry scenario would imply 40–52.2 MW IT (central 45.3 MW). The June
 testimony predates this expansion and cannot establish its cooling design.
 See the [phase comparison](../../research/findlay-cooling-2027-01-01/findings.md).
