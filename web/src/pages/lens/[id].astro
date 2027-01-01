@@ -87,6 +87,7 @@ const facets = lens.facets.flatMap((facet) => {
       </div>
     </div>
 
+    <a data-compare-link href={withBase(`/lens/regions/?topic=${id}`)}>Compare this topic across watersheds →</a>
     <PlaceComparison topic={id} />
     {facets.length > 0 && (
       <details class="ln-sec">

@@ -306,7 +306,11 @@ const ROOT: TrailNode = {
     // The five lens landings (#1914). The leaf label is the lens's own name out of the model, not
     // a humanized slug — so `disclosure` reads "Disclosure" by declaration, and a sixth lens
     // arrives with a crumb already written rather than with one nobody remembered to add.
-    lens: { label: "Compare sites", slash: true, children: { [PARAM]: { label: lensLabel } } },
+    lens: {
+      label: "Compare sites",
+      slash: true,
+      children: { regions: { label: "Compare watersheds" }, [PARAM]: { label: lensLabel } },
+    },
     methodology: { label: "Methodology", children: { [PARAM]: { label: humanize, fromTitle: true } } },
     network: {
       label: "All sites",

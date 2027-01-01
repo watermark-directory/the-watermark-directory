@@ -421,7 +421,12 @@ export function networkTabs(hypotheses: HypothesisItem[] = []): NavItem[] {
       label: "Compare sites",
       section: "lens",
       children: [
-        { label: "All five topics", href: "/lens/", blurb: "Every site, read five standing ways" },
+        { label: "All five topics", href: "/lens/", blurb: "Compare records for up to four places" },
+        {
+          label: "Compare watersheds",
+          href: "/lens/regions/",
+          blurb: "Topic coverage by watershed and facility type",
+        },
         { divider: true as const },
         ...LENS_ORDER.map((id) => ({
           label: `${LENSES[id].number} · ${LENSES[id].name}`,
