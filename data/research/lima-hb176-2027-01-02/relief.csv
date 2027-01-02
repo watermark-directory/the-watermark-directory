@@ -1,0 +1,4 @@
+case,assumed_peak_mw,usd_per_mw_year,annual_usd,years,nominal_usd
+modeled_draw_proxy,348,25000,8700000,15,130500000
+unnamed_OH016_initial,500,25000,12500000,15,187500000
+unnamed_OH016_ultimate,900,25000,22500000,15,337500000

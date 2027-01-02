@@ -1,0 +1,44 @@
+site: lima
+date: '2027-01-02'
+baseline: aac8cb29ed053619f8ba168e0681ca6e3da0b297
+subject: Bistrozzi LLC, 4110 N Cole St, American Township, Allen County, Ohio
+public_records_requests: 0
+law:
+  version: Ohio 136th General Assembly Am. Sub. HB 176 as enrolled
+  url: https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb176/06_EN/pdf/
+  sha256: 16f4c1b9ef7d81546b72e0cd273fb11753772b2c12896318841822a7b789d67e
+  reported_effective_date: '2027-04-01'
+  date_source: https://www.dwlaw.com/news-alerts/client-alert-ohio-data-center-regulatory-framework
+  effective_date_on_enrolled_copy: null
+  minimum_usd_per_peak_mw_year: 25000
+  rate_source: '301.32(B)(1)(b), p. 25'
+sources:
+  cra: data/extracted/legal/prr-mandamus/cra-agreement.cra.yaml
+  agreements: data/extracted/lima/incentive-instruments.yaml
+  road: data/extracted/aedg/roadwork-development-agreement.rda.yaml
+  register: data/extracted/lima/data-centers.md
+  grid: data/extracted/grid/aep-lyka-transmission-2026.project.yaml
+  estimates: docs/the-load-and-the-grid.md
+  towers: data/extracted/permits/4132514.epa.yaml
+  notice: data/extracted/oepa/2DP00130.npdes.yaml
+  route: data/extracted/oepa/lima/2dp00130-conveyance-and-authorization.yaml
+  sampling: data/extracted/oepa/lima/2dp00130-surrogate-characterization.yaml
+  plant_2025: data/extracted/lima/oh0023841-2025.dmr.yaml
+  plant_2026: data/extracted/lima/oh0023841-2026.dmr.yaml
+findings:
+  original_cra_301_32: excluded_by_authorization_date
+  original_cra_5709_94: excluded_by_approval_date
+  road_contract_9_93: excluded_by_contract_date
+  payment_exception_301_31_E: unresolved
+  energization_4941_05: unresolved
+  allocation_4941_03: outside_4941_05_A_exception
+  reporting_1521_302_and_6111_70: conditional_on_scope
+  verified_peak_mw: null
+  observed_campus_consumption_mgd: null
+  observed_campus_blowdown_mgd: null
+  verified_household_credit_usd: null
+# Alternative constant capacity assumptions only. Never sum or treat as observed peaks.
+scenarios:
+  - {case: modeled_draw_proxy, peak_mw_if_assumed: 348}
+  - {case: unnamed_OH016_initial, peak_mw_if_assumed: 500}
+  - {case: unnamed_OH016_ultimate, peak_mw_if_assumed: 900}
