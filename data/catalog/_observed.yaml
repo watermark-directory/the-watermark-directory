@@ -768,8 +768,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 89f89e4ea9d2e6b3ab5928653dd39faf665c2aec42cc97c1c6e83a297230915a
-    size_bytes: 1094414
+    sha256: ab37baa5ffbd39eee7ac62038c2973931a828a6aa5b150cdaaf5cc89168e3c30
+    size_bytes: 1095836
     lfs_materialized: true
     file_count: 41
     missing: []
@@ -933,8 +933,8 @@ entries:
         standing: uncheckable
       lancaster:
         exists: true
-        sha256: 18d87d4f1d8d3bed61e287ab9373494740a0eebe21f9153d53c41abda7b24c84
-        size_bytes: 4985
+        sha256: 85fc1d28ea899401f144d8d0f88c1aef8a61d8285b8440ccdf23777de60a0e6b
+        size_bytes: 6407
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1303,8 +1303,8 @@ entries:
     site_scope: site:johnstown
   data-centers-lancaster:
     exists: true
-    sha256: 18d87d4f1d8d3bed61e287ab9373494740a0eebe21f9153d53c41abda7b24c84
-    size_bytes: 4985
+    sha256: 85fc1d28ea899401f144d8d0f88c1aef8a61d8285b8440ccdf23777de60a0e6b
+    size_bytes: 6407
     lfs_materialized: true
     file_count: 1
     missing: []
