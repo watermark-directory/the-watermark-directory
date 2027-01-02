@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-29T06:41:07+00:00'
+  generated_at: '2027-01-01T21:01:54+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 33
-    bytes: 109762883
-    distinct_addresses: 33
+    artifacts: 41
+    bytes: 141781843
+    distinct_addresses: 40
 artifacts:
 - rel: documents/grid/aep-lyka-2026/Lyka_MapPoster2.pdf
   sha256: bc4de8082ebdcbed674045cce2b10f73de98fc95e6e783c644b1b6372e7e715f
@@ -71,6 +71,46 @@ artifacts:
 - rel: documents/grid/fort-wayne/ord_46276_042926.pdf
   sha256: 715a2f936e4a86d36dadbe5e1779d1d205892fb17e0f7dae39cd3eab30f92b97
   bytes: 271881
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/lyka-oh016/20250909-minutes.pdf
+  sha256: e513e1a344c5eeafe356a96163e4844720653f7b3e0712f48f4d94db9beb9831
+  bytes: 300859
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/lyka-oh016/20261006-informational-only---aep-local-plan-submission-of-the-supplemental-projects-for-2026.pdf
+  sha256: 9fee42d5661bb15ec86593f0146841e651ee1ccc0df955974d24b7de32a155b4
+  bytes: 19801483
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/lyka-oh016/20261006-informational-only---m-3-process-needs-status.xlsx
+  sha256: 2ac9357236c382aad49e01f697e79b1e7e704fd86d261bf5b015d1cff32c5d54
+  bytes: 3609913
+  media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  redistributable: true
+- rel: documents/grid/lyka-oh016/20261103-informational-only---m-3-process-needs-status.xlsx
+  sha256: 97d55286f9f5b4823a95196bce934514b74334f977a29949bf3a1834a08a904a
+  bytes: 3610082
+  media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  redistributable: true
+- rel: documents/grid/lyka-oh016/20261201-informational-only---m-3-process-needs-status.xlsx
+  sha256: 97d55286f9f5b4823a95196bce934514b74334f977a29949bf3a1834a08a904a
+  bytes: 3610082
+  media_type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+  redistributable: true
+- rel: documents/grid/lyka-oh016/20270105-item-06---aep-supplemental-projects---presentation.pdf
+  sha256: d27ae7c85134e6d8fa4769477b7268b6c16b4a337a91da60184ed1c510d5f924
+  bytes: 564659
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/lyka-oh016/20270105-minutes.pdf
+  sha256: 792c5866f33c83c93a29377cee63f750371f8fcb5516e8f61ebdbe73923d7ceb
+  bytes: 322942
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/grid/lyka-oh016/Lyka_MapPoster.pdf
+  sha256: b209c2d394f94a02e306d552f15269fafd9e68c5fb5b7e96d67c57c7906f573c
+  bytes: 198940
   media_type: application/pdf
   redistributable: true
 - rel: documents/grid/pjm-202c-2026/doe-order-202-26-32.pdf

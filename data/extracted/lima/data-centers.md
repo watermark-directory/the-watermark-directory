@@ -292,7 +292,11 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   places OH016 on the same Maddox Creek–East Lima corridor that AEP later proposed
   tapping for Lyka. That match strengthens the BOSC attribution `[inference]`.
   The December proposal groups five needs without assigning OH016 to a named customer.
-  Contracted demand and actual use remain `[open]`.
+  PJM’s October–December 2026 M-3 workbooks repeat both figures in cell L782.
+  Project name, upgrade ID and solution are blank `[verified]`. AEP maps a
+  proposed route and assigns the site connection cost to the unnamed customer.
+  See the [tracker watch](watch/pjm-oh016.watch.yaml) and [siting watch](watch/lyka-opsb.watch.yaml).
+  Approval, contracted demand and actual use remain `[open]`.
 - **Cooling towers: 36** (P120–P155). `[verified]` final PTI.
 - **Campus layout:** three generator groups of 38 (GEN 1/2/3) and three cooling-tower groups of 12
   (TWR 1/2/3) — the emission-unit grouping corroborates a **three-data-hall** campus. `[verified]`.

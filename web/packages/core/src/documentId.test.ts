@@ -88,7 +88,7 @@ describe("documentId — the corpus it has to address", () => {
   // `4230062` (14.45 MB sanitary plan & profile) — deliberately NOT committed on Git-LFS budget
   // and recorded by sha256 in `data/documents/permits/bistrozzi-permits/filename-map.yaml`.
   // Committing either moves this number again and SHOULD.
-  it("mints a distinct handle for all 3,397 committed Lima rels", () => {
+  it("mints a distinct handle for all 3,613 committed Lima rels", () => {
     const rels = limaRels();
     // 3,350 -> 3,362 (#2089): the twelve committed eDocuments of the 2DP00130 / APP285104563
     // indirect-discharge application package under `oepa/lima/`. The portal serves 23 rows; the
@@ -144,7 +144,9 @@ describe("documentId — the corpus it has to address", () => {
     // 3,431 -> 3,430: Tilted Gate LLC's SOS registration is read as Portsmouth's record (its campus
     // holder), so the PDF left Lima's catalog with its extraction.
     // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
-    expect(rels.length).toBe(3601); // a corpus change should surface here, not a silent collision
+    // Ten Lyka sources, including two distinct PJM posting paths with identical bytes.
+    // Two statewide Ohio EPA stormwater lists have inventory entries with downloads withheld.
+    expect(rels.length).toBe(3613); // a corpus change should surface here, not a silent collision
     const ids = new Set(rels.map(documentId));
     expect(ids.size).toBe(rels.length);
   });

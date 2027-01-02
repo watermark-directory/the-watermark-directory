@@ -469,7 +469,7 @@ STUDY_GAP_LEADS: Mapping[str, Mapping[str, tuple[str, ...]]] = {
         "groundwater": ("DEWATERING-DRYWELL-NW",),
         "stormwater": ("ASWCD-PLANS", "ASWCD-04"),
         "air": ("PTI-313MW", "GH-160"),
-        "power": ("PTI-313MW", "AEP-LYKA-OPSB"),
+        "power": ("PTI-313MW", "AEP-LYKA-OPSB", "PJM-OH016"),
         "fiscal": ("PRR-04", "GH-35"),
     },
     "bowling-green": {

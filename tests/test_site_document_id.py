@@ -264,7 +264,15 @@ def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
         "oepa/construction-stormwater/2027-01-01/Construction.pdf",
         "oepa/construction-stormwater/2027-01-01/Copermittee.pdf",
     } <= paths
-    assert len(rels) == 3603, "a corpus change belongs in review, not a silent collision"
+    # The two byte-identical M-3 postings still need distinct, addressable paths.
+    lyka = "grid/lyka-oh016/"
+    manifest = yaml.safe_load(
+        (REPO_ROOT / "data/documents" / lyka / "filename-map.yaml").read_text()
+    )
+    assert {rel for rel in rels if rel.startswith(lyka)} == {
+        lyka + doc["filename"] for doc in manifest["documents"]
+    }
+    assert len(rels) == 3613, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

@@ -100,7 +100,7 @@ describe("isRoutableDoc — measured against the committed Lima corpus", () => {
   // and recorded by sha256 in `data/documents/permits/bistrozzi-permits/filename-map.yaml`.
   // Committing either moves this number again and SHOULD.
   // The 54 exclusions are unchanged: both new entries are ordinary routable PDFs.
-  it("excludes exactly 54 of 3,397 entries (1.6%)", () => {
+  it("excludes exactly 54 of 3,613 entries (1.5%)", () => {
     const entries = limaEntries();
     // 3,350 -> 3,362 (#2089): the twelve committed eDocuments of the 2DP00130 / APP285104563
     // indirect-discharge application package under `oepa/lima/`. The portal serves 23 rows; the
@@ -149,7 +149,9 @@ describe("isRoutableDoc — measured against the committed Lima corpus", () => {
     // 3,431 -> 3,430: Tilted Gate LLC's SOS registration is read as Portsmouth's record (its campus
     // holder), so the PDF left Lima's catalog with its extraction.
     // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
-    expect(entries.length).toBe(3601);
+    // Ten Lyka sources, including two distinct PJM posting paths with identical bytes.
+    // Two statewide Ohio EPA stormwater lists have inventory entries with downloads withheld.
+    expect(entries.length).toBe(3613);
     expect(entries.filter((e) => !isRoutableDoc(e))).toHaveLength(54);
   });
 

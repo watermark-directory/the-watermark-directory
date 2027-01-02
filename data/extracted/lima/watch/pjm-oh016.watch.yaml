@@ -1,0 +1,50 @@
+meta:
+  site: lima
+  kind: regulatory-watch
+  subject: PJM Attachment M-3 need AEP-2025-OH016
+  checked_on: '2027-01-01'
+  source: data/documents/grid/lyka-oh016/filename-map.yaml
+  extraction: data/extracted/grid/aep-lyka-transmission-2026.project.yaml
+  lead: PJM-OH016
+next_check:
+  dated_triggers:
+    - date: '2027-01-08'
+      what: Check for a January TEAC workbook and any revised December posting.
+    - date: '2027-02-05'
+      what: Recheck at the next monthly cycle even if January has no workbook.
+  cadence: Review weekly and after each TEAC meeting. Roll the dates forward after a documented check.
+index: https://www.pjm.com/committees-and-groups/committees/teac
+baseline:
+  tag: '[verified]'
+  meeting_postings: ['2026-10-06', '2026-11-03', '2026-12-01']
+  workbook: 20261201-informational-only---m-3-process-needs-status.xlsx
+  sheet: Tracking Sheet
+  historical_row: 782
+  key: AEP-2025-OH016
+  populated:
+    Transmission Owner: AEP
+    PJM Sub-Region: PJM West
+    Need Meeting Date: '2025-08-05'
+    Driver: Customer Service
+    Problem Statement: >-
+      A Customer has requested 345 kV transmission service at a site west of AEP’s
+      existing East Lima station in Lima, OH. Initial demand at the delivery point
+      will be 500MW with the ultimate load ramp to 900MW. The customer has requested
+      an initial in-service date of 12/31/2028.
+  blank:
+    - Solution Meeting Date
+    - Local Plan Posting Date
+    - Local Plan Year
+    - PJM Upgrade ID
+    - Withdrawn or Cancellation Date
+    - Status Notes
+    - Project Name
+    - Solution Description
+    - Total Expected Load (MW)
+procedure:
+  - Follow meeting materials to the latest M-3 Process Needs Status workbook. Also check for revised postings.
+  - Match Need Number exactly across the sheet, regardless of row position. Compare by header after normalizing whitespace.
+  - Flag a missing or duplicate key, changed columns, revised problem statement or any populated or changed field.
+  - Follow upgrade IDs into selected solutions and the AEP local plan. Record workbook URL, digest, row and cells.
+  - Keep a missing file or access failure distinct from an unchanged row. Preserve the prior baseline on failure.
+  - Update the extraction and lead only after review. A grouped solution or matching MW alone leaves BOSC attribution [inference].
