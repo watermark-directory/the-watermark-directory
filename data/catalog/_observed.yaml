@@ -768,8 +768,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: ab37baa5ffbd39eee7ac62038c2973931a828a6aa5b150cdaaf5cc89168e3c30
-    size_bytes: 1095836
+    sha256: bbe7ac3eefc5ae840b7708c0d224fe2cbd9123d4bbffef1a8d31219a09901744
+    size_bytes: 1098076
     lfs_materialized: true
     file_count: 41
     missing: []
@@ -1113,8 +1113,8 @@ entries:
         standing: uncheckable
       wilmington:
         exists: true
-        sha256: 645292f0701dd02d980812652e4a52d6d58b3880e5556d24032673adc05f2091
-        size_bytes: 52920
+        sha256: 33ceaa17f65924dac79978ba62be68ed9ef10a9008c019e611e62f0f52bea5de
+        size_bytes: 55160
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1501,8 +1501,8 @@ entries:
     site_scope: site:west-union
   data-centers-wilmington:
     exists: true
-    sha256: 645292f0701dd02d980812652e4a52d6d58b3880e5556d24032673adc05f2091
-    size_bytes: 52920
+    sha256: 33ceaa17f65924dac79978ba62be68ed9ef10a9008c019e611e62f0f52bea5de
+    size_bytes: 55160
     lfs_materialized: true
     file_count: 1
     missing: []

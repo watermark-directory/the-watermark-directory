@@ -1,0 +1,47 @@
+date: '2027-01-02'
+site: wilmington
+issue: 2607
+baseline: 4fcbf5f3a
+public_records_requests: 0
+construction_report: '2027-01-01'
+construction_page: 75
+permit: '1GC09448*AG'
+excluded: ['1GC09375*AG', '1GC09823*AG']
+minutes_index: https://www.clintoncountyrpc.org/minutes
+sources:
+  center:
+    url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/17/attachments/29
+    sha256: f5a9879f197ec7588c724ba4e37b965eca9ab12e5d306d8a8cddca12e2f36046
+  wash:
+    url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/16/attachments/34
+    sha256: 8a76421f012a67733acea8c49900d6f6dc2b3e3f6c20a0b6900125b069167886
+  barn:
+    url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/4/8/attachments/38
+    sha256: 556cc125b1aed09254666c61a0147353d4cd94681d26d4ec3a4dd3fc4c338e99
+  barn_decision:
+    url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/4/8/attachments/39
+    sha256: a0f961a77bac7aefd8a581a861f65db8f57dae12ebc928115dd923baa21a2b6a
+  center_minutes:
+    url: https://img1.wsimg.com/blobby/go/203e6e2a-ce5b-41c1-8e9b-c937aab6602b/downloads/9059bb37-af39-46c5-b16d-824965a55bce/Minutes%20for%20August%2015%20%2C%202023.docx?ver=1798641784936
+    sha256: 73d1998048bc0a3b33b41e51dce93edb916462d360f9874ae605f577fbac88ad
+  barn_minutes:
+    url: https://img1.wsimg.com/blobby/go/203e6e2a-ce5b-41c1-8e9b-c937aab6602b/downloads/1878db70-dd0e-4a21-9f4f-c3c9ca4ffc7e/Minutes%20for%20May%2021%2C%20%202024.docx?ver=1798641784778
+    sha256: 380888bce8c58756787fac04e794cbc49add087b4b814c819453e15a94ef1805
+  construction:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+    sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+gis:
+  parcels:
+    endpoint: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/cntyparcelsRealPropData_gdb/FeatureServer/0/query
+    where: "Location_Address IN ('600 GILLAM RD','215 W CURRY RD','5262 US 68','775 W CURRY RD') AND PIN LIKE '190-05-%'"
+    outFields: PIN,Listed_Name,Location_Address,Acres,District_Name
+    returnGeometry: false
+    f: json
+    snapshot: parcels.json
+  structures:
+    endpoint: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/NewStructures2025AP_gdb/FeatureServer/0/query
+    where: OBJECTID IN (617,618,619,620,621,622)
+    outFields: OBJECTID,StructureType,FullAddress,SquareFt,YearBuilt,PropNum,Shape__Area
+    returnGeometry: false
+    f: json
+    snapshot: structures.json

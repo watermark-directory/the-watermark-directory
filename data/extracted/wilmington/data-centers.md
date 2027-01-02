@@ -739,3 +739,27 @@ gives 1,920,299 sq ft over nine principal buildings, ranging from 162,787 to
 219,689 sq ft. This confirms the area input for the nine-building screen.
 [open] The FAQ does not settle the reported twelve-building revision or assign
 the Clinton substation load to Amazon.
+
+## 7 — R+L Carriers disaster recovery data center, Liberty Township
+
+[verified] On August 15, 2023, the Clinton County Regional Planning Commission
+[approved case 2023-33](https://img1.wsimg.com/blobby/go/203e6e2a-ce5b-41c1-8e9b-c937aab6602b/downloads/9059bb37-af39-46c5-b16d-824965a55bce/Minutes%20for%20August%2015%20%2C%202023.docx?ver=1798641784936)
+for a 17,650-square-foot disaster recovery building at R+L’s corporate terminal.
+The [application and relocation narrative, pp. 3–4](https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/17/attachments/29#page=3)
+place it at 600 Gillam Road, south of the second office building. The July revision
+moved the building about 500 feet south. This enterprise project is separate from
+the Amazon campus at 1488 S US 68 (§1).
+
+[verified] The [drainage report, p. 107](https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/17/attachments/29#page=107)
+and [Ohio EPA construction list, p. 75](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=75)
+agree on 4.18 acres of disturbance (`1GC09448*AG`, September 15, 2023).
+Exclude the fuel and truck wash at the same address and the pole structures
+at 215 W Curry Road. See the [three filings and parcel discrepancies](../../research/wilmington-rl-carriers-2027-01-02/findings.md).
+
+[verified] The [mechanical schedule and piping notes, pp. 87, 93 and 95](https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/17/attachments/29#page=93)
+specify two closed-circuit cooling towers with spray pumps and individual makeup
+water lines. A future tower location is reserved. [inference] The design permits
+evaporative cooling. [verified] The [civil plans, pp. 7 and 13–17](https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/17/attachments/29#page=7)
+list Western Water Company and AES Ohio as contacts and show proposed water and
+sanitary lines. [open] Confirm the building permit, occupancy, installed equipment,
+active utility connections, wastewater destination and actual water use.
