@@ -56,8 +56,12 @@ city's scale but never states.
 
 The [Lyka record](../data/extracted/grid/aep-lyka-transmission-2026.project.yaml) documents
 an unnamed customer's request for 500 MW initially and 900 MW ultimately (AEP-2025-OH016).
-The proposed connection on the same corridor supports a BOSC attribution `[inference]`.
-AEP grouped five requests in its proposal. It has yet to identify the OH016 customer.
+Attributing OH016 to BOSC is a high-confidence `[inference]`. AEP placed the request
+west of East Lima on the Maddox Creek–East Lima 345 kV circuit (August 2025, p. 5).
+It then proposed tapping that circuit to supply Lyka and running four circuits to
+Bosc 1A/1B and 2A/2B (December 2026, pp. 26, 34–35). The proposal groups five
+needs without explicitly assigning OH016 to BOSC. The M-3 tracker repeats the
+request but leaves the project name, upgrade ID and solution blank.
 
 If BOSC takes the full requested level as its peak facility draw, how much could go to IT?
 The [power model](../src/watermark/facility/power.py) divides each level by the current
@@ -80,7 +84,7 @@ The current 275 MW midpoint still drives the grid, water and economics calculati
 
 The [water comparison](../src/watermark/hydrology/expansion.py) keeps the 275 MW IT
 baseline separate from each possible service stage. Attribution of AEP-2025-OH016 to BOSC
-remains `[inference]`. Assume wet cooling like the [permitted towers](../data/extracted/permits/4132514.epa.yaml)
+is a high-confidence `[inference]`. Assume wet cooling like the [permitted towers](../data/extracted/permits/4132514.epa.yaml)
 at both stages. Equipment, actual utilization, water contracts and future cooling design remain open.
 
 | Full-load day | IT MW | Makeup MGD | Evaporation MGD | Blowdown MGD | Pump capacity used by blowdown | Zero-refill days |
@@ -112,7 +116,7 @@ pollutant loads, downstream dilution or compliance.
 
 ### Grid emissions and local air quality
 
-The link between BOSC and the unnamed AEP-2025-OH016 customer remains `[inference]`.
+The link between BOSC and the unnamed AEP-2025-OH016 customer is a high-confidence `[inference]`.
 The current 275 MW IT estimate implies 347.9 MW total draw at central PUE. Each
 alternative is already a facility load. Multiply each draw by 8,760 hours and 90%
 once, then apply historical grid averages to the full electricity requirement.

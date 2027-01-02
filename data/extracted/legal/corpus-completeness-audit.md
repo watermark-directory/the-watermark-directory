@@ -327,7 +327,7 @@ so those details alone cannot identify the customer.
 
 | Still owed | Why | Where to get it |
 |---|---|---|
-| **Customer load** | Linking AEP-2025-OH016 to BOSC remains `[inference]`. Contracted capacity remains `[open]`. | A customer-specific service agreement or explicit cross-reference from AEP. |
+| **Customer load** | The matching circuit and named endpoints make the AEP-2025-OH016 link to BOSC a high-confidence `[inference]`. Contracted capacity remains `[open]`. | A customer-specific service agreement or explicit cross-reference from AEP. |
 | **Siting approval** | [AEP’s map](../../documents/grid/lyka-oh016/Lyka_MapPoster.pdf) shows a proposed alignment across US 30. No matching case was identified on January 1, 2027. | [Check standard and accelerated filings](../lima/watch/lyka-opsb.watch.yaml) for the application and decision. |
 | **Legal customer** | The station names do not identify Google or Bistrozzi LLC as the contracting party. | A filing or agreement naming the customer. |
 

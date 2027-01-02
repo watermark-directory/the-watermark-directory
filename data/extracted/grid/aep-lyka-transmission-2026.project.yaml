@@ -12,7 +12,7 @@ meta:
   kind: grid-siting-project
   captured_for: 'issue #1476 (grid-infrastructure thread; strengthens facility + record domains)'
   extracted_at: '2026-07-11'
-  updated_at: '2027-01-01'
+  updated_at: '2027-01-02'
   method: >-
     Compared the August 2025 need and December 2026 solution slides, including
     the rendered maps, with AEP outreach materials. Both PJM downloads match the
@@ -176,13 +176,28 @@ pjm_teac:
         estimate_usd_millions: 2.6
   bosc_load_attribution:
     tag: '[inference]'
-    source: PJM TEAC 2025-08-05 p.5 and 2026-12-01 pp.26, 34–35
+    confidence: high
+    source: >-
+      PJM TEAC 2025-08-05 pp.5–7 and 2026-12-01 pp.26, 29, 34–35, 49.
+      PJM M-3 Tracking Sheet A782:O782, October–December 2026.
     statement: >-
-      The original corridor heading and mapped location match the proposed supply
-      to Lyka, strengthening the inference that BOSC requested 500 MW initially
-      and 900 MW ultimately, with initial service requested for December 31, 2028.
-      Neither deck explicitly assigns OH016 to BOSC. The December solution groups
-      five needs. These figures measure neither IT load nor backup generation.
+      Assigning AEP-2025-OH016 to the BOSC campus is a high-confidence [inference].
+      The unnamed customer requested 500 MW initially by December 31, 2028
+      and 900 MW ultimately. No date is given for ultimate service.
+    reasoning: >-
+      Both presentations place OH016 west of East Lima station. The August map
+      identifies the Maddox Creek–East Lima 345 kV circuit. In December AEP
+      proposed tapping that circuit to supply Lyka and extending two double-circuit
+      lines from Lyka to Bosc 1A/1B and 2A/2B. AEP also retained 345 kV for OH016
+      after rejecting a 138 kV alternative. The route and named endpoints distinguish
+      this request from Van Wert (OH019), which shares the initial MW and date
+      but reaches 1,300 MW ultimately.
+    limits: >-
+      The December proposal groups five needs. Neither presentation explicitly
+      pairs OH016 with BOSC. M-3 repeats the unnamed request but leaves project,
+      upgrade ID and solution blank. A direct cross-reference would verify the
+      campus link. The legal customer, contracted capacity and actual demand
+      remain [open]. Grid service figures do not measure IT load or backup power.
   service_agreement:
     tag: '[open]'
     statement: The proposal establishes neither a contract nor energization or metered demand.

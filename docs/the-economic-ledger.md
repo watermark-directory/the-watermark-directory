@@ -227,7 +227,7 @@ counterparty named only as a Delaware shell.
 
 The [Lyka extraction](../data/extracted/grid/aep-lyka-transmission-2026.project.yaml) records
 500 MW initially and 900 MW ultimately for an unnamed customer. Assigning AEP-2025-OH016 to
-BOSC remains `[inference]`. The [load model](the-load-and-the-grid.md#conditional-expansion-at-bosc)
+BOSC is a high-confidence `[inference]` based on the matching route and named Lyka–Bosc lines. The [load model](the-load-and-the-grid.md#conditional-expansion-at-bosc)
 treats each level as the entire facility at peak. The current 275 MW IT estimate and the
 existing ledger stay separate from both what-ifs.
 

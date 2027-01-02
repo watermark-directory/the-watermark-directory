@@ -106,8 +106,10 @@ candidates:
       (~2,750 ekW) is [verified: draft only], CBI-redacted in the issued permit. **IT ~275 MW is
       [inference]**, never a disclosure. **End use is [open] on purpose.**
     - AEP identifies the Maddox Creek–East Lima corridor for OH016 and later proposes a tap
-      there for Lyka and two Lyka–Bosc lines [verified]. Assigning the 500 MW initial and
-      900 MW ultimate request to BOSC remains [inference] because five needs share the solution
+      there for Lyka and two double-circuit Lyka–Bosc lines [verified]. The matching 345 kV
+      route and named endpoints make the BOSC attribution of the 500 MW initial and
+      900 MW ultimate request a high-confidence [inference]. The proposal groups five
+      needs without explicitly pairing OH016 with BOSC
       (PJM TEAC 2025-08-05 p. 5 and 2026-12-01 pp. 26, 34–35, data/extracted/grid/aep-lyka-transmission-2026.project.yaml).
     - PJM M-3 Tracking Sheet row 782 (October–December 2026) repeats the unnamed request
       but leaves project name and upgrade ID blank [verified]. Lyka_MapPoster.pdf pp. 1–2

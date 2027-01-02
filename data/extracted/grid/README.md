@@ -19,7 +19,7 @@ record; the subdirectory is named in that site's `SiteProfile.corpus_relpaths`.
 | File | Event / project |
 |---|---|
 | [`pjm-202c-emergency-2026.event.yaml`](pjm-202c-emergency-2026.event.yaml) | PJM hot-weather FPA §202(c) emergency (June–July 2026): DOE Orders 202-26-33 (data-center backup-generation dispatch authority) and 202-26-32 (specified-resources dispatch). |
-| [`aep-lyka-transmission-2026.project.yaml`](aep-lyka-transmission-2026.project.yaml) | AEP Ohio "Lyka Transmission Project": 345kV substation + ~4mi line, Sugar Creek Township — PJM slides name the proposed Bosc connections. The OH016 load attribution remains `[inference]`. |
+| [`aep-lyka-transmission-2026.project.yaml`](aep-lyka-transmission-2026.project.yaml) | AEP Ohio "Lyka Transmission Project": 345kV substation + ~4mi line, Sugar Creek Township — PJM slides name the proposed Bosc connections. The OH016 attribution to BOSC is a high-confidence `[inference]`. |
 | [`puco-26-1165-el-pip.google-comments.yaml`](puco-26-1165-el-pip.google-comments.yaml) | Google LLC's initial comments (2026-12-10) in AEP Ohio's 2027 PIPP Rider update, **PUCO 26-1165-EL-PIP / 26-1166-EL-AAM**. AEP proposes billing Schedule DCT data centers entirely at the first-block rate; Google estimates that moves DCT's share of the $218.8M rider from ~$8.0M to ~$106.3M. Google's estimates are `[verified]` only as Google's; the Application is not held, so its figures are `[reference]`. |
 
 ### `bowling-green/` — Wood County power instrument (issue #1437)
@@ -85,7 +85,9 @@ and the campus register it corrects is
   for the proposed Lyka extension. AEP’s [December 1, 2026 PJM slides](../../documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf)
   name the proposed Lyka–Bosc lines on pp. 34–35 `[verified]`. Page 26 gives
   500 MW initially and 900 MW ultimately for an unnamed customer. Attribution
-  to BOSC remains `[inference]` because the proposal combines five needs.
+  to BOSC is a high-confidence `[inference]` based on the matching 345 kV
+  route and named endpoints. The proposal groups five needs without explicitly
+  pairing OH016 with BOSC.
   The [supporting records](../../documents/grid/lyka-oh016/filename-map.yaml) include
   three M-3 postings, AEP’s proposed route, timeline and connection-cost statement.
   The [Lima watches](../lima/watch/) track the PJM row and Ohio filing separately.

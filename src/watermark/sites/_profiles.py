@@ -494,7 +494,8 @@ _LIMA = SiteProfile(
         "aep-lyka-transmission-2026.project.yaml) and AEP's PJM TEAC slides "
         "(2026-12-01, pp. 34-35), which name proposed Lyka-Bosc lines [verified]. "
         "The OH016 heading (2025-08-05, p. 5) matches the proposed Maddox Creek-East Lima "
-        "tap for Lyka. Assigning the unnamed OH016 request to BOSC remains [inference]."
+        "tap for Lyka. Linking the unnamed 500/900 MW request (2026-12-01, p. 26) to BOSC "
+        "is a high-confidence [inference]. The proposal groups five needs."
     ),
     # grid
     grid_air_factors=GridAirFactors(
