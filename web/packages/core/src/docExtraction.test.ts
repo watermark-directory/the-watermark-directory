@@ -381,7 +381,8 @@ describe("the join, against the committed Lima bundle", () => {
     // in the artifact's `sources:` list and are read, not joined; the same asymmetry the City-of-
     // Lima production note describes above. Eleven-of-twelve is now ten-of-twelve unread.
     // The 171 additional PDFs are cited in registers outside the per-document extraction join.
-    expect(counts.oepa).toEqual([98, 294]);
+    // The two statewide stormwater lists also have register citations only.
+    expect(counts.oepa).toEqual([98, 296]);
   });
 
   it("counts distinct documents, not records — connector records can have no source file", () => {

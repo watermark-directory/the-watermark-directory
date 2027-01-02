@@ -173,12 +173,9 @@ export function summarizeCollections(feed: readonly DocumentCollectionItem[]): C
  * `flat` — one table of every file in the collection, paginated if it needs it.
  * `containers` — a card per container, each with its own landing.
  *
- * The container level is **earned, not assumed**. Measured on the committed corpus, 19 of 21
- * collections hold fewer files than a single page: `aedg` has five. Routing those through a
- * container hop would recreate in miniature exactly the walk this issue exists to remove — a
- * reader clicking `aedg` → `data-center-updates` → four files. Only `legal` (1,732) and
- * `commissioners` (995) are big enough that a flat list stops being readable, and those are
- * precisely the two that have real containers to break out.
+ * Only collections with multiple containers and more than one page of files get
+ * container cards. For example, the Ohio EPA collection separates Lima records
+ * from statewide stormwater lists. A small collection like `aedg` stays flat.
  */
 export type CollectionLayout = "flat" | "containers";
 
