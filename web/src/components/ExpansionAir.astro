@@ -1,4 +1,5 @@
 ---
+import ReaderText from "./ReaderText.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem, GridPollutant, ProvenancedValue } from "@watermark/core/feeds";
@@ -35,7 +36,7 @@ const cell = (p: GridPollutant, key: "baseline" | "initial" | "ultimate", digits
   <section>
     <h2>How would more grid power affect emissions?</h2>
     <p>
-      {!Astro.props.embedded && <>{request.source}.{" "}</>}
+      {!Astro.props.embedded && <><ReaderText text={request.source} slug={Astro.locals.site} />.{" "}</>}
       The baseline uses the {campus.it_load_mw} MW IT estimate for the permitted
       configuration plus cooling and other overhead. Each service level represents a separate
       whole-campus total at a {request.load_factor * 100}% load factor.

@@ -1,4 +1,5 @@
 ---
+import ReaderText from "./ReaderText.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem, TowerCase } from "@watermark/core/feeds";
@@ -26,7 +27,7 @@ const pumpShare = (row: TowerCase) =>
   <section>
     <h2>{view === "supply" ? "Water demand under expansion" : view === "wastewater" ? "Cooling wastewater under expansion" : "Water and wastewater under expansion"}</h2>
     <p>
-      {!Astro.props.embedded && <>{request.source}.{" "}</>}
+      {!Astro.props.embedded && <><ReaderText text={request.source} slug={Astro.locals.site} />.{" "}</>}
       Each column represents a separate day at full IT load. The grid service figures cover the whole campus at each stage. The baseline uses {campus.it_load_mw} MW of IT load for the permitted configuration.
     </p>
     <div class="flow-table">

@@ -1,4 +1,5 @@
 ---
+import ReaderText from "./ReaderText.astro";
 import ExpansionAir from "./ExpansionAir.astro";
 import ExpansionWater from "./ExpansionWater.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
@@ -15,7 +16,7 @@ const current = campus?.it_load_mw;
     <p>
       For the permitted configuration at {campus.name}, we estimate <strong>{current} MW of IT load</strong>
       {" "}({campus.it_load_low_mw}–{campus.it_load_high_mw} MW) <code>[inference]</code>.
-      {expansion.source}.
+      <ReaderText text={expansion.source} slug={Astro.locals.site} />.
     </p>
     <p>
       <strong>Phased expansion is a working hypothesis.</strong> The permitted equipment

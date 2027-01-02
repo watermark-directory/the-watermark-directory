@@ -1,4 +1,5 @@
 ---
+import ReaderText from "./ReaderText.astro";
 import {
   economicScenarios,
   ledgerConstants,
@@ -21,7 +22,7 @@ const band = (b: ScenarioBand) => `${b.low.toFixed(3)}–${b.high.toFixed(3)}`;
   <section>
     <h2>How does the same agreement compare across possible loads?</h2>
     <p>
-      {comparison.source}.
+      <ReaderText text={comparison.source} slug={Astro.locals.site} />.
       Each column describes a whole campus. For the permitted configuration,
       we estimate {comparison.baseline.it_mw} MW of IT load
       from the generator count, the draft engine rating and an assumption about spare capacity.
