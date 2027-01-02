@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 735" width="850" height="735" font-family="Arial, sans-serif" fill="#163147">
+<title>Hopedale land after the November 2026 deed</title>
+<desc>Three Ohio EPA coordinate readings for Crown 56 lie in the northeastern part of the estimated retained tract. The surrounding parcel outline is historical.</desc>
+<rect width="850" height="735" fill="#fafaf7"/>
+<text x="48" y="48" font-size="26" font-weight="bold">Mine Road · Hopedale, Ohio</text>
+<text x="48" y="78" font-size="18">Ownership after the November 9, 2026 recording</text>
+<text x="790" y="75" font-size="18">N ↑</text>
+<path d="M337.2 586.8 L337.2 582.7 L337.3 578.7 L337.5 477.8 L338.7 384.8 L359.2 340.9 L379.7 297.1 L409.5 233.3 L461.6 121.6 L349.2 119.1 L345.3 119.0 L341.1 119.0 L308.9 118.2 L296.1 118.0 L74.0 113.0 L69.3 378.7 L67.5 478.4 L67.1 504.9 L64.5 648.6 L182.8 652.1 L337.0 656.6 L337.2 586.8 Z" stroke-width="2" stroke="#806644" fill="#eadfc8"/>
+<path d="M117.1 152.1 L116.8 434.8 L241.7 434.4 L242.2 418.6 L249.2 367.7 L264.7 280.2 L269.8 263.2 L276.2 249.2 L284.5 235.2 L309.5 207.0 L334.3 153.7 L117.1 152.1 Z" stroke-width="2" stroke="#11645b" fill="#99d4c3"/>
+<circle cx="270.1" cy="215.3" r="5.5" stroke="white" stroke-width="1.5" fill="#982e11"/><circle cx="280.7" cy="215.5" r="5.5" stroke="white" stroke-width="1.5" fill="#982e11"/><circle cx="252.4" cy="199.7" r="5.5" stroke="white" stroke-width="1.5" fill="#982e11"/>
+<path d="M290 213 H490" stroke="#982e11" fill="none"/>
+<g font-size="17">
+<text x="500" y="209" font-weight="bold">Crown 56 permit</text>
+<text x="500" y="233">Three locations for one facility</text>
+<rect x="500" y="288" width="18" height="18" fill="#99d4c3" stroke="#11645b"/>
+<text x="530" y="303" font-weight="bold">Remined kept 25.004 acres</text>
+<text x="530" y="328">13-0000424.000</text>
+<rect x="500" y="372" width="18" height="18" fill="#eadfc8" stroke="#806644"/>
+<text x="530" y="387" font-weight="bold">Leesville received 64.906 acres</text>
+<text x="530" y="412">13-0000424.001</text>
+<text x="500" y="497">The March deed covered 89.910 acres.</text>
+<text x="500" y="525">The county outline still shows the</text>
+<text x="500" y="549">larger tract. The inner boundary uses</text>
+<text x="500" y="573">the November deed’s survey calls.</text>
+<path d="M501 620 v6 h100.5 v-6" stroke="#163147" fill="none" stroke-width="2"/>
+<text x="614" y="631">500 ft</text>
+</g>
+<text x="48" y="686" font-size="16" font-weight="bold">Approximate boundaries for research only. The points do not show the facility footprint.</text>
+<text x="48" y="713" font-size="15">Harrison County GIS · Official Records 296/1470 and 299/235 · Ohio EPA 0GC04299*AG</text>
+</svg>

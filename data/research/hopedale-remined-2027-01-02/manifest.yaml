@@ -1,0 +1,77 @@
+meta:
+  topic: Hopedale ownership and redevelopment after the Crown 56 acquisition
+  generated_at: '2027-01-02'
+  model: GPT-6
+  county: Harrison
+  prior: ../hopedale-crown56-2027-01-02
+sources:
+  recorder:
+    search: https://harrison.oh.publicsearch.us/
+    term: REMINED
+    indexed_through: '2026-12-29'
+    records:
+      - {number: '202600000901', book_page: '296/1470', type: limited warranty deed, url: 'https://harrison.oh.publicsearch.us/doc/297926244', pages: [1, 4]}
+      - {number: '202600000902', book_page: '296/1474', type: mortgage, url: 'https://harrison.oh.publicsearch.us/doc/297926246', pages: [1]}
+      - {number: '202600000903', book_page: '296/1501', type: assignment of rents and lease, url: 'https://harrison.oh.publicsearch.us/doc/297926245', pages: [1]}
+      - {number: '202600003420', book_page: '299/235', type: limited warranty deed, url: 'https://harrison.oh.publicsearch.us/doc/332291876', pages: [1, 2, 3]}
+  sales:
+    url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Sales/FeatureServer/0/query
+    f: json
+    outFields: RESAPARCEL,RESASALNUM,RESASALDTE,RESAGRANTE,RESAGRANTO,RESANUMPAR,RESATYPE,RESAAMOUNT,RESACONVFE,RESAVOLUME,RESAPAGE
+    queries:
+      - where: RESAPARCEL=130000424000 AND RESASALNUM=199
+        additional_fields: RESALAND,RESABLDG
+        response_sha256: 40018ce6fa58f489b48dda89a648a3ccab07e7bc5dec4835b49c637ac8c28429
+      - where: RESAPARCEL=130000424001
+        response_sha256: 04b4434845970d47ad02507ba17f1839241d7527e4db736338ec053d15f827fc
+  parcels:
+    url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Parcels/FeatureServer/0/query
+    params:
+      where: PIN IN ('130000424000','130000424001')
+      outFields: PIN,PolSub,ACRES,OwnerName,PropertyAd,LEGAL1,LEGAL2,CLASS
+      returnGeometry: true
+      outSR: 4326
+      f: json
+    response_sha256: 69a01c93702b9573fbe6d2de922e7eae2b35c0701421fe09cc360d44a3d0653e
+  developer:
+    - https://rdgroupllc.com/
+    - https://rdgroupllc.com/about/
+    - https://rdgroupllc.com/facts/
+  documents:
+    portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+    command: >-
+      uv run watermark oepa portal --county HARRISON --entity <term> --program '' --out <directory>
+    rows: {Remined: 0, Leesville: 101, MARA: 5}
+    limits: MARA matched Marathon entities only. The Leesville results span multiple facilities and were not attributed by company name alone.
+  npdes:
+    service: https://geo.epa.ohio.gov/arcgis/rest/services/SurfaceWater/NPDES/FeatureServer
+    operation: query
+    params:
+      geometry: '-80.9215,40.3367,-80.9142,40.3443'
+      geometryType: esriGeometryEnvelope
+      inSR: 4326
+      spatialRel: esriSpatialRelIntersects
+      returnIdsOnly: true
+      f: json
+    counts_by_layer: {0: 0, 1: 0, 2: 0, 3: 1, 4: 0, 6: 0, 7: 0}
+    match: 0GC04299*AG
+    place_id: 620816
+geometry:
+  source: ../hopedale-crown56-2027-01-02/site.geojson
+  notice: ../hopedale-crown56-2027-01-02/manifest.yaml
+  grid: EPSG:6549
+  units: US survey feet
+  anchor: Highest northing vertex of parent parcel as proxy for Section 16 center
+  anchor_xy: [2408588.6991, 250838.5996]
+  tie_to_start: S 47°46′06″ E 289.40 ft
+  method: >-
+    From the tie endpoint, advance by signed distance times sine (east)
+    and cosine (north) of each quadrant bearing in deed-courses.csv.
+    Snap the last endpoint to the first after measuring closure. Convert
+    to EPSG:4326 for GeoJSON. Test points in the projected grid.
+  closure_ft: 0.00942
+  calculated_acres: 25.00447
+  limitation: Approximate placement only. The control monument was not independently located.
+review:
+  status: needs-review
+  files: [findings.md, transfers.csv, deed-courses.csv, retained.geojson, split.svg]

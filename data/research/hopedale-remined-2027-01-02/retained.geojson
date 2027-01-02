@@ -1,0 +1,113 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -80.92039955178834,
+              40.34368403556552
+            ],
+            [
+              -80.92049564408522,
+              40.33982375428499
+            ],
+            [
+              -80.91826769864264,
+              40.339799046093866
+            ],
+            [
+              -80.91825340072191,
+              40.34001374655793
+            ],
+            [
+              -80.91811156685682,
+              40.34070797629851
+            ],
+            [
+              -80.9178069826702,
+              40.34189898094121
+            ],
+            [
+              -80.91770949492744,
+              40.34212953151431
+            ],
+            [
+              -80.9175909293102,
+              40.34231948298635
+            ],
+            [
+              -80.91743937002668,
+              40.342507696429635
+            ],
+            [
+              -80.91698319165751,
+              40.34288627811286
+            ],
+            [
+              -80.91652399810972,
+              40.343607917413905
+            ],
+            [
+              -80.92039955178834,
+              40.34368403556552
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "description": "Approximate retained tract from OR 299/235, anchored to county GIS. Not a survey.",
+        "pin": "130000424000",
+        "acres": 25.004
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.9176897,
+          40.34278321
+        ]
+      },
+      "properties": {
+        "source": "NOI",
+        "permit": "0GC04299*AG",
+        "approx_inside_ft": 119
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.91749999999996,
+          40.34277778000006
+        ]
+      },
+      "properties": {
+        "source": "EPA geometry",
+        "permit": "0GC04299*AG",
+        "approx_inside_ft": 79
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.918,
+          40.343
+        ]
+      },
+      "properties": {
+        "source": "EPA rounded fields",
+        "permit": "0GC04299*AG",
+        "approx_inside_ft": 232
+      }
+    }
+  ]
+}
