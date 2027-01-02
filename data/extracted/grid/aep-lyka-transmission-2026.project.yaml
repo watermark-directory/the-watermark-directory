@@ -198,6 +198,25 @@ pjm_teac:
       upgrade ID and solution blank. A direct cross-reference would verify the
       campus link. The legal customer, contracted capacity and actual demand
       remain [open]. Grid service figures do not measure IT load or backup power.
+  phased_expansion:
+    tag: '[inference]'
+    status: working hypothesis
+    statement: >-
+      The permitted configuration could be an early buildout of a larger campus.
+      The 275 MW IT midpoint (250–300 MW) estimates the configuration covered
+      by P0138965 using the draft rating and an N+1 assumption. The permit
+      groups 114 hall generators and 36 towers into three sets. Neither the
+      grouping nor the Initial Installation designation establishes a phase count.
+    limits: >-
+      The initial and ultimate service requests are whole-campus alternatives.
+      Neither maps to an identified construction phase. Reserved headroom,
+      partial backup or a different equipment mix could also explain the gap.
+      The timing, additional equipment and ultimate IT load remain [open].
+    source: >-
+      data/extracted/permits/4132514.epa.yaml (P001–P115 and P120–P155),
+      data/extracted/permits/3987141.epa.yaml (draft rating),
+      data/extracted/legal/prr-mandamus/cra-agreement.cra.yaml (§3 per-building terms),
+      PJM TEAC 2025-08-05 p.5 and 2026-12-01 pp.26, 34–35.
   service_agreement:
     tag: '[open]'
     statement: The proposal establishes neither a contract nor energization or metered demand.

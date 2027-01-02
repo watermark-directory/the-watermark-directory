@@ -22,6 +22,7 @@ def test_bosc_service_cases_are_whole_campus_alternatives() -> None:
     assert expansion and expansion.need == "AEP-2025-OH016"
     assert expansion.attribution == "[inference]"
     assert "2026-12-01 p.26" in expansion.source
+    assert "high-confidence [inference]" in expansion.source
     assert (expansion.pue_low, expansion.pue, expansion.pue_high) == (1.1, 1.265, 1.43)
     assert expansion.load_factor == 0.9
     for case, mw, band, energy in (
@@ -35,6 +36,11 @@ def test_bosc_service_cases_are_whole_campus_alternatives() -> None:
     assert (campus.it_load_low_mw, campus.it_load_mw, campus.it_load_high_mw) == (250, 275, 300)
     basis = derive_power_basis(settings=settings)
     assert basis and basis.it_load.value == 275 and basis.facility_draw.value == 347.9
+    assert "permitted configuration" in (basis.it_load.citation or "")
+    assert "working hypothesis" in (basis.it_load.citation or "")
+    assert "permitted configuration" in (basis.facility_draw.citation or "")
+    assert basis.it_load.source == "derived"
+    assert campus.it_load_high_mw and expansion.initial.it_low_mw > campus.it_load_high_mw
     assert round(annual_consumption_gwh(basis.facility_draw.value)) == 2743
 
 

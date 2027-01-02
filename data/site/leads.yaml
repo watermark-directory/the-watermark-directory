@@ -247,10 +247,12 @@ leads:
   status: withheld
   tag: open
   title: The per-engine output behind the 313 MW figure is trade-secret-redacted
-  detail: The final air permit-to-install (eDoc 4132514, 2026-05-28) confirms the generator count and
-    three-hall emission-unit grouping on a primary footing, but the per-engine ekW behind the disclosed
-    313 MW is redacted as trade secret.
-  source: OEPA PTI · eDoc 4132514
+  detail: >-
+    The final permit groups 114 hall generators into three sets and withholds the rating.
+    The draft rating gives about 313 MW of standby power. We estimate 275 MW IT for the
+    permitted configuration [inference]. Phased expansion is a working hypothesis.
+    Check later permit revisions and site plans for new engines, towers or a staged layout.
+  source: OEPA PTI · eDocs 3987141 (draft) and 4132514 (final) · Lyka extraction, phased_expansion
 - id: ASWCD-PLANS
   kind: redaction
   status: withheld

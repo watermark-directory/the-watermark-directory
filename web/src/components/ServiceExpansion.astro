@@ -1,4 +1,5 @@
 ---
+import ReaderText from "./ReaderText.astro";
 import ExpansionAir from "./ExpansionAir.astro";
 import ExpansionWater from "./ExpansionWater.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
@@ -13,19 +14,23 @@ const current = campus?.it_load_mw;
   <section class="service-expansion">
     <h2>How much computing could the requested service support?</h2>
     <p>
-      Our current estimate for {campus.name} remains <strong>{current} MW of IT load</strong>
+      For the permitted configuration at {campus.name}, we estimate <strong>{current} MW of IT load</strong>
       {" "}({campus.it_load_low_mw}–{campus.it_load_high_mw} MW) <code>[inference]</code>.
-      The customer in PJM request {expansion.need} is unnamed. Linking it to {campus.name}
-      remains an <code>[inference]</code>.
+      <ReaderText text={expansion.source} slug={Astro.locals.site} />.
+    </p>
+    <p>
+      <strong>Phased expansion is a working hypothesis.</strong> The permitted equipment
+      could serve an early buildout. The customer could also reserve spare capacity or
+      back up only selected loads. No record ties this equipment to a particular stage.
     </p>
     <p>
       If the request belongs to this campus and it uses the full service level at peak,
       each row represents the whole campus. The ultimate level replaces the initial level.
-      Neither adds to the current estimate.
+      Neither adds to the permitted configuration baseline.
     </p>
     <div class="scroll">
       <table>
-        <caption>Conditional expansion scenarios at full buildout of each stage</caption>
+        <caption>Alternative whole-campus loads at full use of requested service</caption>
         <thead>
           <tr>
             <th scope="col">Stage</th>
@@ -56,13 +61,13 @@ const current = campus?.it_load_mw;
       across 8,760 hours.
     </p>
     <p>
-      <strong>Source</strong> · {expansion.source}. The request establishes no commitment
+      The request establishes no commitment
       to build either stage. Actual demand, timing and the equipment needed for expansion
       remain open. The current grid and water estimates exclude both cases.
     </p>
   </section>
-  <ExpansionWater />
-  <ExpansionAir />
+  <ExpansionWater embedded />
+  <ExpansionAir embedded />
 )}
 
 <style>

@@ -330,12 +330,14 @@ _LIMA = SiteProfile(
                     "Bath. The reported design splits up to 500,000 gallons a day between "
                     "American Bath and American #2, with excess routed to Lima. Verify "
                     "commissioning and actual flows before comparing the modeled 0.78 million "
-                    "gallons a day of full-campus blowdown. Plant totals cannot isolate this site."
+                    "gallons a day of blowdown for the permitted configuration. Plant totals "
+                    "cannot isolate this site."
                 ),
                 scenario_mw=348,
                 scenario_basis=(
-                    "Modeled facility draw from 275 MW of computing load and a 1.265 overhead "
-                    "factor, rounded to 348 MW. The agreed peak remains unknown."
+                    "For the permitted configuration, we estimate 275 MW of IT load. "
+                    "At a power usage effectiveness of 1.265, that gives about 348 MW of "
+                    "facility draw. The agreed peak remains unknown."
                 ),
                 scenario_years=15,
                 analysis_url=(
@@ -430,7 +432,11 @@ _LIMA = SiteProfile(
             ),
             expansion_request_relpath="extracted/grid/aep-lyka-transmission-2026.project.yaml",
             it_load_mw=275.0,  # [inference] midpoint of the 250-300 MW N+1 estimate (IT ~= backup),
-            # derived from the disclosed ~313 MW backup — NOT a permit disclosure (#1697)
+            # The draft rating and final count support a baseline, not a buildout ceiling.
+            load_scope=(
+                "the permitted configuration under P0138965. Phased expansion is a working "
+                "hypothesis [inference]. Actual demand and ultimate IT capacity remain [open]"
+            ),
             it_load_low_mw=250.0,
             it_load_high_mw=300.0,
             air_permit_citation=(

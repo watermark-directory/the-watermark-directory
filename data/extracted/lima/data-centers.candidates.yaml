@@ -38,9 +38,10 @@ candidates:
     unit: MW
     source_kind: derived
     citation: >-
-      [inference] N+1 midpoint of a 250-300 MW estimate, reasoned from the ~313 MW backup total in
-      data/extracted/permits/4132514.epa.yaml; mirrors SiteProfile.facilities[0].it_load_mw. NOT a
-      permit disclosure.
+      [inference] IT estimate for the permitted configuration. The 250–300 MW N+1 range
+      uses ~313 MW of standby power from the final count (data/extracted/permits/4132514.epa.yaml)
+      and draft rating (data/extracted/permits/3987141.epa.yaml). Actual demand and ultimate
+      campus capacity remain [open].
   investment_usd:
     value: null
     note: >-
@@ -111,6 +112,9 @@ candidates:
       900 MW ultimate request a high-confidence [inference]. The proposal groups five
       needs without explicitly pairing OH016 with BOSC
       (PJM TEAC 2025-08-05 p. 5 and 2026-12-01 pp. 26, 34–35, data/extracted/grid/aep-lyka-transmission-2026.project.yaml).
+    - Phased expansion is a working hypothesis [inference]. The three equipment groups in
+      P0138965 and the per-building CRA terms (§3) are consistent with staging. No record
+      maps the permitted fleet to a particular service stage (see the Lyka extraction).
     - PJM M-3 Tracking Sheet row 782 (October–December 2026) repeats the unnamed request
       but leaves project name and upgrade ID blank [verified]. Lyka_MapPoster.pdf pp. 1–2
       shows a proposed route. Siting approval remains [open].
