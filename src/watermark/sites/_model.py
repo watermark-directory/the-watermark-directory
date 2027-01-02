@@ -1393,6 +1393,18 @@ class SanitaryTieIn(BaseModel):
     named_outfall: str  # the overflow station the site's question names (Lima: CSO 037)
 
 
+class GridAirFactors(BaseModel):
+    """EPA eGRID annual output rates for the primary campus subregion."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    subregion: str
+    year: int
+    co2e_lb_mwh: float = Field(ge=0)
+    nox_lb_mwh: float = Field(ge=0)
+    so2_lb_mwh: float = Field(ge=0)
+    citation: str
+
+
 class SiteProfile(BaseModel):
     """Everything specific to one watershed-point site. Frozen — a fixed reference value.
 
@@ -1793,6 +1805,7 @@ class SiteProfile(BaseModel):
     air_met_timezone: str = ""
 
     # --- Grid market (grid/market.py) ---------------------------------------------------
+    grid_air_factors: GridAirFactors | None = None
     lmp_usd_mwh: float  # zonal day-ahead LMP fallback (connector-sourced when lmp_pnode_id is set)
     lmp_citation: str
     # The site's PJM pricing zone for the live LMP connector (grid/lmp.py, #121). When pinned,

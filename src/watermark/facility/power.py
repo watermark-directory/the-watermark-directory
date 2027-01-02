@@ -44,6 +44,7 @@ from typing import Any, Literal, cast
 
 from pydantic import BaseModel, ConfigDict
 
+from watermark.air.expansion import ExpansionAir, expansion_air
 from watermark.config import Settings, get_settings
 from watermark.facility.consumption import LOAD_FACTOR, annual_consumption_gwh
 from watermark.facility.screening import design_screen
@@ -195,10 +196,11 @@ class ServiceExpansion(BaseModel):
     initial: ExpansionCase
     ultimate: ExpansionCase
     water: ExpansionWater | None = None
+    air: ExpansionAir | None = None
 
 
 def service_expansion(
-    fac: SiteFacility, settings: Settings, *, include_water: bool = True
+    fac: SiteFacility, settings: Settings, *, include_impacts: bool = True
 ) -> ServiceExpansion | None:
     """Invert requested facility MW only where the site links a PJM extraction."""
     rel = fac.expansion_request_relpath
@@ -225,7 +227,20 @@ def service_expansion(
 
     initial = case(request["initial_demand_mw"])
     ultimate = case(request["ultimate_demand_mw"])
+    air = None
+    profile = active_profile(settings)
+    if include_impacts and profile.grid_air_factors and fac == profile.campus:
+        basis = derive_power_basis(settings=settings)
+        if basis:
+            air = expansion_air(
+                profile.grid_air_factors,
+                baseline_gwh=annual_consumption_gwh(basis.facility_draw.value),
+                initial_gwh=initial.annual_gwh,
+                ultimate_gwh=ultimate.annual_gwh,
+                source=request["source"],
+            )
     return ServiceExpansion(
+        air=air,
         need=request["need"],
         source=request["source"],
         attribution=teac["bosc_load_attribution"]["tag"],
@@ -235,7 +250,7 @@ def service_expansion(
         load_factor=LOAD_FACTOR,
         initial=initial,
         ultimate=ultimate,
-        water=expansion_water(fac, settings, initial, ultimate) if include_water else None,
+        water=expansion_water(fac, settings, initial, ultimate) if include_impacts else None,
     )
 
 

@@ -1,0 +1,99 @@
+---
+import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { campusToSize } from "@watermark/core/facility";
+import type { FacilityItem, GridPollutant, ProvenancedValue } from "@watermark/core/feeds";
+
+interface Props {
+  local?: boolean;
+}
+interface EngineCase {
+  modeled_units: number;
+  scenario: { role: string; factors_basis: string; runtime_hours: ProvenancedValue };
+  emissions: { pollutant: string; annual_tpy: ProvenancedValue | null }[];
+}
+const site = Astro.locals.site;
+const campus = hasFeed("facility", site) ? campusToSize(loadFeed<FacilityItem[]>("facility", site)) : null;
+const request = campus?.service_expansion;
+const air = request?.air;
+const engines =
+  Astro.props.local && hasFeed("air-scenarios", site)
+    ? loadFeed<EngineCase[]>("air-scenarios", site).filter((row) => row.scenario.factors_basis === "permit")
+    : [];
+const testing = engines.find((row) => row.scenario.role === "baseline");
+const hours = (row: EngineCase) => (row.scenario.role === "baseline" ? 0 : row.scenario.runtime_hours.value);
+const fmt = (n: number | null | undefined, digits = 1) =>
+  n == null ? "—" : n.toLocaleString("en-US", { maximumFractionDigits: digits });
+const cell = (p: GridPollutant, key: "baseline" | "initial" | "ultimate", digits = 1) => {
+  const total = p[key].value;
+  const base = p.baseline.value;
+  if (key === "baseline" || total == null || base == null) return fmt(total, digits);
+  return fmt(total, digits) + " (" + (total > base ? "+" : "") + fmt(total - base, digits) + ")";
+};
+---
+{air && request && campus && (
+  <section>
+    <h2>How would more grid power affect emissions?</h2>
+    <p>
+      PJM leaves the customer in {request.need} unnamed. The link to {campus.name} remains an
+      {" "}<code>{request.attribution}</code>. The baseline uses the current {campus.it_load_mw} MW
+      IT estimate plus cooling and other overhead. Each service level represents a separate
+      whole-campus total at a {request.load_factor * 100}% load factor.
+    </p>
+    <div class="scroll">
+      <table>
+        <caption>Annual grid emissions [inference]. Parentheses show the change from baseline.</caption>
+        <thead><tr>
+          <th scope="col">Case</th><th scope="col">GWh</th>
+          <th scope="col">CO₂e (metric tonnes)</th><th scope="col">NOₓ (short tons)</th><th scope="col">SO₂ (short tons)</th>
+        </tr></thead>
+        <tbody>
+          {(["baseline", "initial", "ultimate"] as const).map(key => (
+            <tr>
+              <th scope="row">{key === "baseline" ? "Baseline" : request[key].service_mw + " MW service"}</th>
+              <td>{fmt(key === "baseline" ? air.baseline_gwh.value : request[key].annual_gwh)}</td>
+              <td>{cell(air.co2e, key, 0)}</td><td>{cell(air.nox, key)}</td><td>{cell(air.so2, key)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      We apply <a href="https://www.epa.gov/egrid/summary-data">EPA eGRID{air.year}</a> annual
+      averages for {air.subregion} to all campus electricity. This estimates emissions at regional
+      power plants. It cannot predict which plants would run, local air concentrations or compliance
+      with the campus permit.
+    </p>
+    <p>
+      At fixed engine count, operating hours and emission rates, on-site diesel emissions
+      stay the same in all three cases. The existing dispersion screen also holds stack design,
+      locations and weather fixed. Additional engines or changes in dispatch would require
+      a new inventory and dispersion analysis. The service request gives neither.
+    </p>
+    {testing && (
+      <div class="scroll">
+        <table>
+          <caption>On-site annual totals for all three cases, including {testing.scenario.runtime_hours.value} testing hours per engine across {testing.modeled_units} engines</caption>
+          <thead><tr>
+            <th scope="col">Additional hours at load per engine</th>
+            <th scope="col">NOₓ (short tons)</th><th scope="col">CO (short tons)</th>
+          </tr></thead>
+          <tbody>
+            {engines.sort((a,b) => (hours(a) ?? 0) - (hours(b) ?? 0)).map(row => (
+              <tr><th scope="row">{fmt(hours(row))}</th>
+                {["NOx", "CO"].map(name => <td>{fmt(row.emissions.find(e => e.pollutant === name)?.annual_tpy?.value, 3)}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+)}
+<style>
+  .scroll { overflow-x: auto; }
+  table { width: 100%; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; padding-block: .5rem; }
+  th, td { padding: .45rem; text-align: right; border-bottom: 1px solid currentColor; }
+  td { white-space: nowrap; }
+  th:first-child { text-align: left; }
+</style>

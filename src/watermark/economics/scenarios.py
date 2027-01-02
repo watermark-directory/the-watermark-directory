@@ -714,7 +714,7 @@ def _expansion_comparison(
         or instrument.term_years <= 0
     ):
         return None
-    request = service_expansion(fac, settings, include_water=False)
+    request = service_expansion(fac, settings, include_impacts=False)
     if request is None:
         return None
     power = derive_power_basis(settings=settings)

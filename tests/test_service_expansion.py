@@ -93,3 +93,26 @@ def test_tower_scenarios_need_wet_cooling_and_local_evidence() -> None:
     no_ceiling = fac.model_copy(update={"blowdown_is_ceiling": False})
     other = expansion_water(no_ceiling, Settings(site="fort-wayne"), *stages)
     assert other and other.pump_capacity is None and other.initial.supply is None
+
+
+def test_grid_inventory_uses_whole_campus_energy_once() -> None:
+    settings = Settings(site="lima")
+    rows = build_facility_feed(settings)
+    assert rows and rows[0].service_expansion
+    request = rows[0].service_expansion
+    air = request.air
+    assert air and (air.subregion, air.year) == ("RFCW", 2023)
+    assert air.baseline_gwh.value == pytest.approx(2742.8436)
+    for pollutant, rate, unit, expected in (
+        (air.co2e, 916.054, "metric tonnes/yr", (1139692.946, 1637960.544, 2948328.978)),
+        (air.nox, 0.422, "short tons/yr", (578.740, 831.762, 1497.172)),
+        (air.so2, 0.412, "short tons/yr", (565.026, 812.052, 1461.694)),
+    ):
+        assert pollutant.annual_lb_mwh.value == rate
+        values = (pollutant.baseline, pollutant.initial, pollutant.ultimate)
+        assert all(v.unit == unit and v.source == "derived" for v in values)
+        assert [v.value for v in values] == pytest.approx(expected, abs=0.001)
+    fac = active_profile(settings).campus
+    assert fac
+    bare = service_expansion(fac, settings, include_impacts=False)
+    assert bare and bare.air is None and bare.water is None
