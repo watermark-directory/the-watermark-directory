@@ -16,11 +16,10 @@ const sewer = view !== "supply";
 const pump = water?.pump_capacity?.value;
 const municipal = water?.baseline.supply?.municipal_production.value;
 const ultimate = water?.ultimate;
-const fmt = (n: number | null | undefined) => n == null ? "—" : n.toFixed(2);
-const range = (row: TowerCase, key: "makeup" | "blowdown") =>
-  `${fmt(row[key].low)}–${fmt(row[key].high)}`;
+const fmt = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(2));
+const range = (row: TowerCase, key: "makeup" | "blowdown") => `${fmt(row[key].low)}–${fmt(row[key].high)}`;
 const pumpShare = (row: TowerCase) =>
-  pump && row.blowdown.value != null ? `${(row.blowdown.value / pump * 100).toFixed(1)}%` : "—";
+  pump && row.blowdown.value != null ? `${((row.blowdown.value / pump) * 100).toFixed(1)}%` : "—";
 ---
 {water && request && campus && (
   <section>
