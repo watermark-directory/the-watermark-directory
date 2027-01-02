@@ -1,0 +1,52 @@
+meta:
+  topic: Hannibal PIT100 permit and MARA ownership
+  issue: 2615
+  generated_at: '2027-01-02'
+  model: GPT-6
+  county: Monroe
+sources:
+  construction:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+    snapshot: oepa/construction-stormwater/2027-01-01/Construction.pdf
+    sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+    page: 545
+    prior:
+      - ../ohio-construction-sweep-2026-12-30/permits.csv
+      - ../ohio-facility-sweep-2026-12-30/permits.csv
+  county:
+    url: https://gisserver.monroecountyohio.com/server/rest/services/DatastoreFeatures/Parcels_Updated/MapServer/0/query
+    params:
+      where: REM_FORMATTED_ADDRESS LIKE '43840%' OR UPPER(REM_OWN_NAME) LIKE 'ARKON%' OR UPPER(REM_OWN_NAME) LIKE 'MARA USA%'
+      outFields: APN,FORMAL_APN,REM_OWN_NAME,REM_FORMATTED_ADDRESS,ACRES_tax,REM_LEGAL_AREA,CIVIL_TWP,VD_BOOK,VD_PAGE,VD_TYPE,VD_STAMP,ALT_DEED,PRC_DESCRIPTION
+      returnGeometry: false
+      f: json
+    response_sha256: fb460b4ae15640ea2f245a1d974715351295303a36f044c21595263e6e943f3d
+    extract: Keep all attributes of the single returned feature.
+  annual: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm
+  subs: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/exhibit211q4_2025.htm
+  agreement: https://www.sec.gov/Archives/edgar/data/1507605/000119312526193982/d54802dex101.htm
+  closing: https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_8k.htm
+  plan: https://www.mara.com/posts/long-ridge-is-now-part-of-mara
+  q3: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm
+review:
+  status: needs-review
+  permit: 0GC04999*AG
+  campus: MARA Hannibal
+  scope: unresolved
+  incremental_mw: null
+  files: [findings.md, parcel.json, register.csv]
+vault:
+  manifest: ../../documents/monroe/vault.yaml
+  filings:
+    - snapshot: monroe/hannibal/0001507605-26-000007.pdf
+      sources: [annual, subs]
+      pages: [76, 136]
+    - snapshot: monroe/hannibal/0001193125-26-193982.pdf
+      sources: [agreement]
+      pages: [98]
+    - snapshot: monroe/hannibal/0001507605-26-000028.pdf
+      sources: [q3]
+      pages: [18, 54, 71]
+    - snapshot: monroe/hannibal/0000950142-26-003169.pdf
+      sources: [closing]
+      pages: [2, 164]

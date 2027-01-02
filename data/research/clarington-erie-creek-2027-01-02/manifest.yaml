@@ -1,0 +1,43 @@
+meta:
+  topic: Bitdeer Clarington and Erie Creek Development
+  issue: 2606
+  generated_at: '2027-01-02'
+  model: GPT-6
+  county: Monroe
+sources:
+  construction:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+    snapshot: oepa/construction-stormwater/2027-01-01/Construction.pdf
+    sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+    page: 545
+    prior: ../ohio-construction-sweep-2026-12-30/permits.csv
+  parcels:
+    url: https://gisserver.monroecountyohio.com/server/rest/services/DatastoreFeatures/Parcels_Updated/MapServer/0/query
+    params:
+      where: REM_FORMATTED_ADDRESS LIKE '42722%' OR REM_FORMATTED_ADDRESS LIKE '43840%'
+      outFields: APN,FORMAL_APN,REM_OWN_NAME,REM_FORMATTED_ADDRESS,ACRES_tax,REM_LEGAL_AREA,CIVIL_TWP,VD_BOOK,VD_PAGE
+      returnGeometry: true
+      outSR: 4326
+      f: json
+    response_sha256: fc84921ad9045ecb243218546c7425b692ac1999fe346c899dd53265354c39f7
+    method: Preserve attributes and rings, orient exterior counterclockwise and holes clockwise. Draw north up with local longitude scaling.
+  lease: https://www.sec.gov/Archives/edgar/data/1899123/000114036124041606/ef20035247_ex99-3.htm
+  first_amendment: https://www.sec.gov/Archives/edgar/data/1899123/000114036124041606/ef20035247_ex99-4.htm
+  second_amendment: https://www.sec.gov/Archives/edgar/data/1899123/000114036125014766/ef20038928_ex4-47.htm
+  annual_report: https://www.sec.gov/Archives/edgar/data/1899123/000121390026049770/ea0282628-20f_bitdeer.htm
+  complaint_exhibits:
+    snapshot: monroe/clarington/image.20260210170558898803.pdf
+    url: https://blockspace.media/wp-content/uploads/2026/02/image.20260210170558898803.pdf
+    sha256: 3f942d116a2f9d83b0d2ac1a86939cfbff5cd872744d8aee11c21bbd907048ba
+    pages: [165, 177, 178, 179, 183, 185]
+  june: https://ir.bitdeer.com/node/9646/pdf
+  november: https://bitdeer.gcs-web.com/static-files/7816da45-765a-4e28-aa9b-284b6a08c850
+  counsel: https://www.cahill.com/news/firm-news/2026-11-18-cahill-defeats-preliminary-injunction-bid-against-bitdeers-ohio-bitcoin-mining-project
+  water:
+    url: https://services5.arcgis.com/ajRlmtxbNBjZggOT/arcgis/rest/services/Water_Withdrawal_Facility/FeatureServer/0
+    command: uv run watermark water-withdrawal --county Monroe --out /tmp/ww2606
+    monroe_yaml_sha256: f9b3643755816c380f2e74b038925fabec3d9663b54c04b8745e3171fcc919f4
+    method: Keep facilities covered by either tax polygon using longitude and latitude, plus 03044 for comparison. Preserve nulls in latest annual volumes.
+review:
+  status: needs-review
+  files: [findings.md, register.csv, parcels.geojson, parcels.svg, water.yaml]

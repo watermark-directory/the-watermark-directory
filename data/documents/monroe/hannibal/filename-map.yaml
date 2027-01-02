@@ -1,0 +1,20 @@
+meta:
+  retrieved: '2027-01-02'
+  subject: MARA filings on Arkon ownership and the Long Ridge acquisition
+documents:
+- filename: 0001507605-26-000007.pdf
+  source_url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000007/0001507605-26-000007.pdf
+  sha256: 06d4674c7abf097e898dfa89f788b12547547b4b714a4976ac33f7f916bcc5e2
+  bytes: 6156899
+- filename: 0001193125-26-193982.pdf
+  source_url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001193125-26-193982/0001193125-26-193982.pdf
+  sha256: 0c894ffd5fbbe45fb6f4a6eb1e4647023acc3a4e2298edf5deda969b3c79a36b
+  bytes: 2233675
+- filename: 0001507605-26-000028.pdf
+  source_url: https://ir.mara.com/sec-filings/all-sec-filings/content/0001507605-26-000028/0001507605-26-000028.pdf
+  sha256: b651f3ac8e8500875bbe97911adfab3656878ecbebf94ff5f0d30527830ac9c6
+  bytes: 5310733
+- filename: 0000950142-26-003169.pdf
+  source_url: https://ir.mara.com/sec-filings/all-sec-filings/content/0000950142-26-003169/0000950142-26-003169.pdf
+  sha256: 67a3cf701717a12f94c3240bbf62aaa29b326c6e7870dadc4d688c2f8bbff13f
+  bytes: 2914393

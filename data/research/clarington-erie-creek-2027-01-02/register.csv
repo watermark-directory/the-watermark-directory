@@ -1,0 +1,4 @@
+permit,date,applicant,project,address,acres,parcel_at_address,disposition,original_tenant,assignee,construction_start,water_supplier
+0GC05102*AG,2026-10-20,The Bitdeer Group,Erie Creek Development,"42722 Ohio Route 7 Clarington, OH 43915",38.5,15-003004.0000,Bitdeer Clarington planned data center,Erie Creek LLC,Whitetail Creek LLC,unverified,unverified
+0GC04999*AG,2026-07-17,Arkon Energy Hannibal LLC,PIT100,"43840 SR-7 Clarington, OH 43915",140,15-002006.0000,Separate project tracked under #2615,,,,
+0GC05123*AG,2026-10-23,"AEP Ohio Transmission Company, Inc.",Hannibal and Bitdeer Project,"Brennan Blvd Clarington, OH 43915",2,,Separate transmission work,,,,

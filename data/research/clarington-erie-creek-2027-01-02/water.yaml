@@ -1,0 +1,105 @@
+- registration_number: '01950'
+  name: HANNIBAL INDUSTRIAL PARK
+  county: MONROE
+  primary_use_type: Industry
+  status: Active
+  total_capacity_mgd: 20.13
+  gw_wells: 2
+  gw_capacity_mgd: 4.21
+  sw_intakes: 3
+  sw_capacity_mgd: 15.92
+  huc12: '050302011004'
+  latitude: 39.7027777
+  longitude: -80.8513888
+  registration_date: '1997-10-15'
+  inactive_date: null
+  last_annual_report_year: 2025
+  parcel_at_registry_point: 15-003004.0000
+  latest_report_mg:
+    ground_water: null
+    surface_water: 0.0
+    returns: 0.0
+- registration_number: '01951'
+  name: HANNIBAL DEVELOPMENT - CENTER PORT TERMINAL
+  county: MONROE
+  primary_use_type: Misc
+  status: Inactive
+  total_capacity_mgd: 5.74
+  gw_wells: 3
+  gw_capacity_mgd: 5.74
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050302011004'
+  latitude: 39.7027777
+  longitude: -80.8430555
+  registration_date: '1997-10-15'
+  inactive_date: '2018-12-12'
+  last_annual_report_year: 2019
+  parcel_at_registry_point: 15-002006.0000
+  latest_report_mg:
+    ground_water: 0.0
+    surface_water: null
+    returns: null
+- registration_number: '02302'
+  name: EXPAND OPERATING, LLC. - OHIO RIVER
+  county: MONROE
+  primary_use_type: Hydro Fracturing
+  status: Active
+  total_capacity_mgd: 5.8
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 5.8
+  huc12: '050302011004'
+  latitude: 39.717788
+  longitude: -80.831751
+  registration_date: '2010-11-02'
+  inactive_date: null
+  last_annual_report_year: 2025
+  parcel_at_registry_point: 15-002006.0000
+  latest_report_mg:
+    ground_water: null
+    surface_water: 0.0
+    returns: null
+- registration_number: '03044'
+  name: MONROE COUNTY PORT AUTHORITY - OHIO RIVER
+  county: MONROE
+  primary_use_type: Hydro Fracturing
+  status: Active
+  total_capacity_mgd: 1.99
+  gw_wells: 0
+  gw_capacity_mgd: null
+  sw_intakes: 1
+  sw_capacity_mgd: 1.99
+  huc12: '050302011001'
+  latitude: 39.799395
+  longitude: -80.827546
+  registration_date: '2017-01-11'
+  inactive_date: null
+  last_annual_report_year: 2025
+  parcel_at_registry_point: null
+  latest_report_mg:
+    ground_water: null
+    surface_water: 0.0
+    returns: null
+- registration_number: '03235'
+  name: OHIO RIVER PARTNERS SHAREHOLDER - LONG RIDGE ENERGY TERMINAL
+  county: MONROE
+  primary_use_type: Misc
+  status: Active
+  total_capacity_mgd: 9.32
+  gw_wells: 3
+  gw_capacity_mgd: 9.32
+  sw_intakes: 0
+  sw_capacity_mgd: null
+  huc12: '050302011004'
+  latitude: 39.704932
+  longitude: -80.840849
+  registration_date: '2018-03-09'
+  inactive_date: null
+  last_annual_report_year: 2025
+  parcel_at_registry_point: 15-002006.0000
+  latest_report_mg:
+    ground_water: 0.0
+    surface_water: null
+    returns: 0.0
