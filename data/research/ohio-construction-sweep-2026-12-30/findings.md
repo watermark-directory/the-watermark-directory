@@ -2,6 +2,8 @@
 
 December 30, 2026 · Research for review · [Permit records](permits.csv) · [All 88 counties](counties.csv)
 
+[January 2 follow-up on Crown 56 in Hopedale](../hopedale-crown56-2027-01-02/findings.md) · The historical acquisition is documented. Current operations remain open.
+
 [inference] **Start in Union and Morgan counties.** Three Amazon project names in
 Union County are missing from the activity registers. In Morgan County two
 development filings and a substation describe one Cipher project. Across Ohio,
