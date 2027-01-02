@@ -35,7 +35,7 @@ from watermark.economics.scenarios import (
 )
 from watermark.site.feeds import CONTRACT_VERSION
 
-_CV = "2.35.2"
+_CV = "2.35.3"
 _PEER = "urbana"  # a selectable peer with no abatement instrument on the record
 
 
@@ -362,3 +362,56 @@ def test_the_feed_round_trips_through_the_model(lima_bundle: Path) -> None:
     assert reloaded.has_material_content
     assert len(reloaded.profiles) == 4
     assert len(reloaded.lines) == 5
+
+
+def test_expansion_separates_operating_costs_from_conditional_tax_bands(
+    scenarios: EconomicScenarios,
+) -> None:
+    comparison = scenarios.service_expansion
+    assert comparison and comparison.need == "AEP-2025-OH016"
+    assert comparison.attribution == "[inference]"
+    assert comparison.tag == "open" and comparison.confidence == "low"
+    assert comparison.load_factor == 0.9
+    assert comparison.energy_usd_mwh and comparison.energy_usd_mwh.value == 45.8075
+    assert comparison.capacity_usd_mw_day and comparison.capacity_usd_mw_day.value == 269.92
+    original = {line.key: line.band for line in scenarios.lines}
+    assert scenarios.load_per_job and scenarios.load_per_job.band.central == 5.5
+    assert (
+        next(c.value.value for c in scenarios.constants if c.key == "capital_investment") == 500e6
+    )
+    for case, it, mw in (
+        (comparison.baseline, 275, 347.9),
+        (comparison.initial, 395.3, 500),
+        (comparison.ultimate, 711.5, 900),
+    ):
+        assert (case.it_mw, case.facility_mw) == (it, mw)
+        assert case.energy_usd_year == pytest.approx(mw * 8760 * 0.9 * 45.8075)
+        assert case.capacity_usd_year == pytest.approx(mw * 365 * 269.92)
+        assert case.it_mw_per_stated_job == pytest.approx(it / 50)
+        assert case.staffing and case.staffing.low == pytest.approx(it * 0.1)
+        assert case.staffing.high == pytest.approx(it * 0.3)
+        # Recover the same dollar amounts from every row, including both service levels.
+        for key, band in (
+            ("abatement", case.forgone_property_usd_mwh),
+            ("kept", case.retained_property_usd_mwh),
+        ):
+            assert band.unit == "USD/MWh"
+            for bound in ("low", "central", "high"):
+                assert getattr(band, bound) * case.annual_gwh * 1000 * 15 == pytest.approx(
+                    getattr(original[key], bound)
+                )
+
+
+def test_expansion_optional_inputs_do_not_change_the_ledger(
+    scenarios: EconomicScenarios, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    settings = Settings(site="lima")
+    monkeypatch.setattr("watermark.grid.market.load_pjm_market", lambda settings: None)
+    built = derive_economic_scenarios(settings)
+    assert built and built.service_expansion
+    assert built.service_expansion.initial.energy_usd_year is None
+    assert built.service_expansion.ultimate.capacity_usd_year is None
+    monkeypatch.setattr("watermark.facility.power.service_expansion", lambda *a, **kw: None)
+    fixed = derive_economic_scenarios(settings)
+    assert fixed and fixed.service_expansion is None
+    assert fixed == scenarios.model_copy(update={"service_expansion": None})

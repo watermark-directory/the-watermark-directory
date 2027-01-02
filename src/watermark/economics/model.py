@@ -582,6 +582,38 @@ class ScenarioConstant(BaseModel):
     value: ProvenancedValue
 
 
+class ExpansionEconomicsCase(BaseModel):
+    """One load case. Only the energy denominator varies in the tax comparisons."""
+
+    model_config = ConfigDict(extra="forbid")
+    it_mw: float
+    facility_mw: float
+    annual_gwh: float
+    energy_usd_year: float | None
+    capacity_usd_year: float | None
+    it_mw_per_stated_job: float
+    staffing: ScenarioBand | None
+    forgone_property_usd_mwh: ScenarioBand
+    retained_property_usd_mwh: ScenarioBand
+
+
+class ExpansionEconomics(BaseModel):
+    """Optional load comparisons against a single fixed agreement ledger."""
+
+    model_config = ConfigDict(extra="forbid")
+    need: str
+    source: str
+    attribution: Literal["[inference]"]
+    tag: Literal["open"] = "open"
+    confidence: Literal["low"] = "low"
+    load_factor: float
+    energy_usd_mwh: ProvenancedValue | None
+    capacity_usd_mw_day: ProvenancedValue | None
+    baseline: ExpansionEconomicsCase
+    initial: ExpansionEconomicsCase
+    ultimate: ExpansionEconomicsCase
+
+
 class EconomicScenarios(BaseModel):
     """The economic argument as disciplined scenario bands (#1665, epic #1659 ME-F).
 
@@ -614,6 +646,7 @@ class EconomicScenarios(BaseModel):
     # subsidizes load and consumption, not employment" figure, as a band. ``None`` where the
     # site has no derivable power basis (the ratio is not fabricated from a missing numerator).
     load_per_job: ScenarioLine | None = None
+    service_expansion: ExpansionEconomics | None = None
     method: str = ""
     disclaimer: str = SCENARIO_DISCLAIMER
     caveats: list[str] = []

@@ -197,7 +197,9 @@ class ServiceExpansion(BaseModel):
     water: ExpansionWater | None = None
 
 
-def service_expansion(fac: SiteFacility, settings: Settings) -> ServiceExpansion | None:
+def service_expansion(
+    fac: SiteFacility, settings: Settings, *, include_water: bool = True
+) -> ServiceExpansion | None:
     """Invert requested facility MW only where the site links a PJM extraction."""
     rel = fac.expansion_request_relpath
     if not rel or fac.it_load_mw is None:
@@ -233,7 +235,7 @@ def service_expansion(fac: SiteFacility, settings: Settings) -> ServiceExpansion
         load_factor=LOAD_FACTOR,
         initial=initial,
         ultimate=ultimate,
-        water=expansion_water(fac, settings, initial, ultimate),
+        water=expansion_water(fac, settings, initial, ultimate) if include_water else None,
     )
 
 

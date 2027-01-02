@@ -29,7 +29,7 @@ from watermark.site.corpus_mirror import Mirror, MirrorLink, MirrorNode
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_CV = "2.35.2"
+_CV = "2.35.3"
 
 
 def _mirror() -> Mirror:

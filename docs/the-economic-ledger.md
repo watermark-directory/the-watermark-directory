@@ -223,6 +223,57 @@ counterparty named only as a Delaware shell.
 
 ———
 
+## Conditional expansion at BOSC
+
+The [Lyka extraction](../data/extracted/grid/aep-lyka-transmission-2026.project.yaml) records
+500 MW initially and 900 MW ultimately for an unnamed customer. Assigning AEP-2025-OH016 to
+BOSC remains `[inference]`. The [load model](the-load-and-the-grid.md#conditional-expansion-at-bosc)
+treats each level as the entire facility at peak. The current 275 MW IT estimate and the
+existing ledger stay separate from both what-ifs.
+
+| Annual or steady-state measure | Current | Initial | Ultimate |
+| --- | ---: | ---: | ---: |
+| Whole facility MW | 347.9 | 500 | 900 |
+| IT MW | 275 | 395.3 | 711.5 |
+| Energy at historical PJM prices ($M/year) | 125.6 | 180.6 | 325.0 |
+| Capacity at historical PJM prices ($M/year) | 34.3 | 49.3 | 88.7 |
+| IT MW per job with staffing held at 50 | 5.50 | 7.91 | 14.23 |
+| Alternative permanent jobs at industry densities | 28–83 | 40–119 | 71–213 |
+
+The [PJM reference](../data/reference/pjm/pjm-market.yaml) prices energy at the 2025 AEP
+day-ahead mean of $45.8075/MWh for 8,760 hours at 90% utilization. The separate capacity
+comparison applies the 2025/26 auction benchmark of $269.92/MW-day to the full facility MW
+for 365 days. These screens cannot establish tariff payments or local revenue. For the
+[staffing sensitivity](../data/reference/datacenter-industry/priors.yaml), apply 0.10–0.30
+jobs per MW to central **IT** load. This choice of denominator matters. The resulting jobs
+are alternative totals, with no assumed hiring commitment or local employment multiplier.
+
+### One tax ledger under three load assumptions
+
+The [agreement](../data/extracted/legal/prr-mandamus/cra-agreement.cra.yaml) gives approximate
+investment and employment estimates without assigning them to a particular load. We inferred
+275 MW IT from [backup generation](../data/extracted/permits/4132514.epa.yaml) under an N+1
+assumption. The issued permit withholds the engine rating that appears in the draft and
+does not disclose operating IT load. The $500M estimate could already cover facilities drawing
+either requested service level. The record supports no conversion from MW to new investment.
+
+Keep the [existing fiscal profiles](../data/reference/economics/abatement-parameters.yaml)
+fixed. Their modeled property tax over 15 years per building remains $31.0–62.0M forgone
+and $10.3–20.7M retained across all three comparisons. Divide each band's endpoints by
+15 and then by annual facility MWh to show how the same dollars compare with different
+electricity use.
+
+| Annualized dollars per MWh | Current | Initial | Ultimate |
+| --- | ---: | ---: | ---: |
+| Property tax forgone | 0.754–1.507 | 0.524–1.049 | 0.291–0.583 |
+| Property tax retained | 0.251–0.502 | 0.175–0.350 | 0.097–0.194 |
+
+These ratios vary only the energy denominator. They imply no tariff or collections schedule.
+Incremental fiscal effects remain **[open]**. Pricing them would require evidence of new
+assessed value, eligible improvements, building dates, actual equipment purchases and
+exemption status, and the allocation of infrastructure costs. The load cases leave the
+sales-tax sensitivity, school payments and road terms in the existing ledger unchanged.
+
 ## where this stops
 
 What the model does _not_ do is hand back a verdict, because four numbers it cannot see

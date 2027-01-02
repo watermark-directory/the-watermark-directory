@@ -17,6 +17,7 @@ export function getStaticPaths() {
  * Island-over-SSR: the table below is the no-JS fallback (the essay's ledger in a band,
  * computed from the same model the island runs); the simulator is the client island.
  */
+import ExpansionEconomics from "~/components/ExpansionEconomics.astro";
 import EconLedgerSimulator from "@watermark/viz/islands/EconLedgerSimulator.tsx";
 import ReportShell from "~/layouts/ReportShell.astro";
 import {
@@ -102,6 +103,8 @@ const countyJobsAsof = eb?.latest.total_employment?.asof ?? null;
         countyJobs={countyJobs}
       />
     ) : null}
+
+    <ExpansionEconomics />
 
     {/* No-JS fallback: the essay's ledger in a band, computed from the same model. */}
     {lines && profiles ? (
