@@ -8,12 +8,48 @@ sources:
   recorder:
     search: https://harrison.oh.publicsearch.us/
     term: REMINED
+    retrieved: '2027-01-02'
     indexed_through: '2026-12-29'
     records:
-      - {number: '202600000901', book_page: '296/1470', type: limited warranty deed, url: 'https://harrison.oh.publicsearch.us/doc/297926244', pages: [1, 4]}
-      - {number: '202600000902', book_page: '296/1474', type: mortgage, url: 'https://harrison.oh.publicsearch.us/doc/297926246', pages: [1]}
-      - {number: '202600000903', book_page: '296/1501', type: assignment of rents and lease, url: 'https://harrison.oh.publicsearch.us/doc/297926245', pages: [1]}
-      - {number: '202600003420', book_page: '299/235', type: limited warranty deed, url: 'https://harrison.oh.publicsearch.us/doc/332291876', pages: [1, 2, 3]}
+      - number: '202600000901'
+        book_page: 296/1470
+        type: limited warranty deed
+        url: https://harrison.oh.publicsearch.us/doc/297926244
+        pages:
+        - 1
+        - 4
+        page_count: 4
+        snapshot: harrison/recorder/202600000901.pdf
+        sha256: 02637d190b5fa41cb4df7829eb347a20c1e6a0375f5e96ec4205684fd1f885e4
+      - number: '202600000902'
+        book_page: 296/1474
+        type: mortgage
+        url: https://harrison.oh.publicsearch.us/doc/297926246
+        pages:
+        - 1
+        page_count: 27
+        snapshot: harrison/recorder/202600000902.pdf
+        sha256: c299d026d5ef1df92af449cee277fbb0614b694e90cd15b31baafce4f4b0a53d
+      - number: '202600000903'
+        book_page: 296/1501
+        type: assignment of rents and lease
+        url: https://harrison.oh.publicsearch.us/doc/297926245
+        pages:
+        - 1
+        page_count: 12
+        snapshot: harrison/recorder/202600000903.pdf
+        sha256: cc8167f9d20ebd558f38949f5216b3f65b2261b68c9ec28fe9853ce2b436a1bf
+      - number: '202600003420'
+        book_page: 299/235
+        type: limited warranty deed
+        url: https://harrison.oh.publicsearch.us/doc/332291876
+        pages:
+        - 1
+        - 2
+        - 3
+        page_count: 3
+        snapshot: harrison/recorder/202600003420.pdf
+        sha256: bbe3b14d0acdc4cfd20099a2131e82cedb584dfe409ede80f9c093d0c57fc201
   parent_survey:
     url: https://harrison-oh-repository.s3.amazonaws.com/content/GRE-630.pdf
     snapshot: harrison/surveys/GRE-630.pdf
