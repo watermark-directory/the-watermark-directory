@@ -30,7 +30,8 @@ searches:
     settlement: https://allencountyohauditor.com/real-estate-tax-settlements/
     parcel_lookup: https://beacon.schneidercorp.com/Application.aspx?App=AllenCountyOH&PageType=Search
     gis: https://gis.allencountyohio.com/GIS/Downloads.html
-    tax_sets_to_check: [G23, G24, G25, G26]
+    tax_sets_to_check: [G23, G24, G25, G26]  # American Township screening only
+    host_townships_to_check: [American, Sugar Creek]
   ohio_epa:
     portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
     permit_search: oepa-permit.yaml

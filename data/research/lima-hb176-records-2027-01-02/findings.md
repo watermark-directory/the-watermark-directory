@@ -60,8 +60,12 @@ supply these residential/agricultural effective mills.
 | G25 | Elida Local | 47.477490 |
 | G26 | Elida corporation | 47.877490 |
 
-[Open] These are screening codes. Confirm boundaries, municipal overlaps and all
-districts touching the township before assigning tiers. [Settlement reports](https://allencountyohauditor.com/real-estate-tax-settlements/)
+[Verified] The [deed](../../extracted/recorder/202508130008312.deed.yaml) covers
+land in American and Sugar Creek townships. The [site register](../../extracted/lima/data-centers.md)
+places CRA No. 1 in both. [Open] Sugar Creek is a possible second host. Check the
+new incentive's parcel schedule against the qualifying facility footprint.
+G23–G26 screen American Township only. Confirm municipal boundaries and school
+districts intersecting either township before assigning tiers. [Settlement reports](https://allencountyohauditor.com/real-estate-tax-settlements/)
 describe collections and distributions. The detail there concerns special
 assessments. [County parcel extracts](../../reference/allen-gis/README.md)
 contain assessments on selected properties. Beacon returned 403 and the county
@@ -70,7 +74,7 @@ homes and after-credit liabilities was recovered.
 
 Obtain both real estate and qualifying manufactured/mobile home records. Apply
 [§319.306](https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb176/06_EN/pdf/#page=26)
-to disjoint groups in order. First use eligible homes in the host township,
+to disjoint groups in order. First pool eligible homes in all host townships and municipalities,
 then remaining eligible homes in overlapping school districts, then remaining
 eligible county homes. For each group use the lesser of liability and proportional
 relief, rounding partial credits down by home. Preserve the separate manufactured
@@ -135,9 +139,16 @@ also lists 0.10 MGD average design flow. Confirm simultaneous operating phases
 and any shared design basis before adding the two. None of those engineering
 values replaces the combined daily permit limit.
 
-[Inference] The pilot's 0.78 MGD full-load blowdown model is six times the
-current 0.13 MGD combined limit. Scale, phase, reuse and routing need reconciliation.
-This is no evidence of an exceedance. Columbus surrogate samples and plant-wide
+[Reference] According to [July 30 reporting](../../extracted/limaohio/lima-news-construction-wave.news.yaml),
+the proposed routing splits up to 500,000 gallons per day between American Bath
+and American #2, with excess going to the City of Lima WWTP. The county engineer
+described 2.5 MGD of worst-day capacity. The report establishes neither operating
+flows nor authorization to discharge those volumes.
+
+[Inference] The pilot models 0.78 MGD of full-load campus blowdown. The interim
+0.13 MGD limit applies to Buildings 1 and 2 together at American Bath only.
+Compare measured flows by phase and receiving plant after confirming which
+routes were in service. The two figures alone show no exceedance. Columbus surrogate samples and plant-wide
 DMRs remain excluded as campus observations. Keep the permit's semiannual reporting
 separate from future HB 176 quarterly duties and paired inlet/outlet testing.
 

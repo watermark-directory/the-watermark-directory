@@ -165,8 +165,9 @@ code, gross current tax, reductions, and current taxes charged and payable after
 other exemptions and reductions. Please include any existing field dictionary,
 taxing-district crosswalk and home-to-parcel grouping key. If maintained separately,
 the ordinary unjoined files are fine. For geographic records, I particularly seek
-the listing of school districts intersecting American Township, including sets
-G23–G26 and any territory outside those codes.
+existing lists or maps identifying school districts intersecting American
+Township or Sugar Creek Township, including G23–G26 and all other applicable
+tax districts in either township.
 
 I have the published rates and settlement reports. No names, mailing addresses, income, applications, bank details, new calculations
 or custom matching are requested. Existing CSV, fixed-width or spreadsheet files
@@ -185,7 +186,7 @@ and its outstanding items out of this message.
 To [dana.addis@limaohio.gov](https://limaohio.gov/m/directory/department?did=4)
 for the Clerk, Law Department and Utilities
 
-**Signed Project BOSC water agreements under Ordinance 191-25**
+**Project BOSC water agreements, infrastructure fees and cost allocation**
 
 Dear Clerk of Council,
 
@@ -197,11 +198,17 @@ from May 1, 2025 through January 2, 2027.
    and any corrected first-reading journal entry. The September 8 minutes and
    September 15 packet disagree on that count. I have both and the amended
    second-reading minutes.
-2. Executed City water contracts under that authority, including signed changes,
-   assignments and schedules establishing quantities, pricing, term, curtailment,
-   infrastructure payments and phase coverage, including any City wholesale
-   arrangement through Allen Water District.
-3. Existing written decisions applying 198-26 to expansion of this campus's
+2. City water-service, bulk-supply and water-sales agreements for this campus,
+   including drafts, term sheets, executed contracts, amendments, assignments
+   and schedules covering quantities, pricing, term, curtailment, infrastructure
+   payments and phases. Please include any City wholesale arrangement through
+   Allen Water District and records filed under Project Dazzler, Bistrozzi LLC,
+   Bistrozzi Addition LLC, Tilted Gate LLC, Google or Google Public Sector.
+3. For the reported $13.6 million water infrastructure package, please include
+   water-main extension agreements, existing tap, capacity and system-development
+   fee calculations, and records identifying who bears each fee and how costs
+   are allocated among the City, developer, AEDG and Allen County.
+4. Existing written decisions applying 198-26 to expansion of this campus's
    water service, and City-held activation dates and monthly delivery summaries
    specific to the campus if the City meters it directly.
 

@@ -4,7 +4,12 @@
 
 **American Township, Allen County, Ohio · January 2, 2027**
 Bistrozzi LLC, 4110 N Cole Street (Project BOSC). The [site register](../../extracted/lima/data-centers.md)
-places the campus in American Township. Lima is the mailing city.
+places the Cole Street address in American Township. Lima is the mailing city.
+[Verified] The [Bistrozzi deed](../../extracted/recorder/202508130008312.deed.yaml)
+also includes Sugar Creek Township parcel 36-0100-03-002.000. CRA No. 1 spans both
+townships. [Open] Check any new incentive's parcel schedule and facility footprint
+before counting Sugar Creek as a host. Ownership and CRA boundaries alone do not
+establish where the qualifying data center is located.
 
 **The 2025 abatement alone would generate no enhanced homeowner payment under HB 176.**
 If the same campus instead received a qualifying new incentive and its agreed peak
@@ -79,8 +84,10 @@ applicable MW × rate once. Keep school payments, road spending, abatement value
 and statewide relief outside this calculation.
 
 **Who receives it?** Under §319.306, use the fund balance certified by April 1.
-Begin with eligible owner-occupied homes in American Township, then previously
-uncredited homes in qualifying school districts with territory there, then remaining
+Pool eligible owner-occupied homes in all host townships and municipalities in
+one first tier. Model American Township alone and, if the facility extends into
+Sugar Creek, both townships together. Next cover previously uncredited homes in
+qualifying school districts with territory in any host jurisdiction, then remaining
 eligible Allen County homes. Confirm boundaries and §323.152(B) eligibility with the
 auditor. Include qualifying manufactured homes with their following-year timing.
 Within each tier, cover the remaining tax liability after other reductions if funds
