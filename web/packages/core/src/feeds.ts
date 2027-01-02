@@ -1616,6 +1616,18 @@ export interface ScenarioConstant {
   value: ProvenancedValue;
 }
 
+export interface ExpansionEconomicsCase {
+  it_mw: number;
+  facility_mw: number;
+  annual_gwh: number;
+  energy_usd_year: number | null;
+  capacity_usd_year: number | null;
+  it_mw_per_stated_job: number;
+  staffing: ScenarioBand | null;
+  forgone_property_usd_mwh: ScenarioBand;
+  retained_property_usd_mwh: ScenarioBand;
+}
+
 /**
  * The economic argument as disciplined scenario bands (`economics-scenarios` object feed;
  * `watermark.economics.model.EconomicScenarios`, #1665 ME-F). The typed replacement for figures
@@ -1628,6 +1640,19 @@ export interface ScenarioConstant {
  * NOT a claim the facility does defense work. Render `disclaimer`; don't drop it.
  */
 export interface EconomicScenarios {
+  service_expansion?: {
+    need: string;
+    source: string;
+    attribution: "[inference]";
+    tag: "open";
+    confidence: "low";
+    load_factor: number;
+    energy_usd_mwh: ProvenancedValue | null;
+    capacity_usd_mw_day: ProvenancedValue | null;
+    baseline: ExpansionEconomicsCase;
+    initial: ExpansionEconomicsCase;
+    ultimate: ExpansionEconomicsCase;
+  } | null;
   site: string;
   site_name: string;
   instrument: string; // the abatement agreement this prices, named

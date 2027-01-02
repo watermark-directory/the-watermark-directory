@@ -1001,7 +1001,8 @@ from watermark.sites._model import (
 # 2.35.0: dry_air separates water-free heat rejection from a disclosed sealed loop.
 # 2.35.1: optional facility.service_expansion keeps requested service outside current IT load.
 # 2.35.2: optional facility.service_expansion.water for conditional wet-tower comparisons.
-CONTRACT_VERSION = "2.35.2"
+# 2.35.3: conditional service expansion in economics-scenarios, isolated from the ledger.
+CONTRACT_VERSION = "2.35.3"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

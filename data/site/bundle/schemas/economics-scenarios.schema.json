@@ -1,5 +1,155 @@
 {
   "$defs": {
+    "ExpansionEconomics": {
+      "additionalProperties": false,
+      "description": "Optional load comparisons against a single fixed agreement ledger.",
+      "properties": {
+        "need": {
+          "title": "Need",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "attribution": {
+          "const": "[inference]",
+          "title": "Attribution",
+          "type": "string"
+        },
+        "tag": {
+          "const": "open",
+          "default": "open",
+          "title": "Tag",
+          "type": "string"
+        },
+        "confidence": {
+          "const": "low",
+          "default": "low",
+          "title": "Confidence",
+          "type": "string"
+        },
+        "load_factor": {
+          "title": "Load Factor",
+          "type": "number"
+        },
+        "energy_usd_mwh": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenancedValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capacity_usd_mw_day": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenancedValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline": {
+          "$ref": "#/$defs/ExpansionEconomicsCase"
+        },
+        "initial": {
+          "$ref": "#/$defs/ExpansionEconomicsCase"
+        },
+        "ultimate": {
+          "$ref": "#/$defs/ExpansionEconomicsCase"
+        }
+      },
+      "required": [
+        "need",
+        "source",
+        "attribution",
+        "load_factor",
+        "energy_usd_mwh",
+        "capacity_usd_mw_day",
+        "baseline",
+        "initial",
+        "ultimate"
+      ],
+      "title": "ExpansionEconomics",
+      "type": "object"
+    },
+    "ExpansionEconomicsCase": {
+      "additionalProperties": false,
+      "description": "One load case. Only the energy denominator varies in the tax comparisons.",
+      "properties": {
+        "it_mw": {
+          "title": "It Mw",
+          "type": "number"
+        },
+        "facility_mw": {
+          "title": "Facility Mw",
+          "type": "number"
+        },
+        "annual_gwh": {
+          "title": "Annual Gwh",
+          "type": "number"
+        },
+        "energy_usd_year": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Energy Usd Year"
+        },
+        "capacity_usd_year": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Capacity Usd Year"
+        },
+        "it_mw_per_stated_job": {
+          "title": "It Mw Per Stated Job",
+          "type": "number"
+        },
+        "staffing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScenarioBand"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "forgone_property_usd_mwh": {
+          "$ref": "#/$defs/ScenarioBand"
+        },
+        "retained_property_usd_mwh": {
+          "$ref": "#/$defs/ScenarioBand"
+        }
+      },
+      "required": [
+        "it_mw",
+        "facility_mw",
+        "annual_gwh",
+        "energy_usd_year",
+        "capacity_usd_year",
+        "it_mw_per_stated_job",
+        "staffing",
+        "forgone_property_usd_mwh",
+        "retained_property_usd_mwh"
+      ],
+      "title": "ExpansionEconomicsCase",
+      "type": "object"
+    },
     "ProvenancedValue": {
       "additionalProperties": false,
       "description": "A single numeric quantity tagged with its provenance.\n\nConstruct via the classmethods (:meth:`from_document`, :meth:`from_connector`,\n:meth:`assume`, :meth:`derived`) so the ``source`` tag is never forgotten.\n\nA **measured or derived estimate** may also carry a quantitative uncertainty range\n(#760): optional absolute ``low``/``high`` bounds around the central ``value``,\n*orthogonal* to the qualitative ``confidence`` enum. The convention: a document- or\nconnector-verbatim figure is a single value (no band); an estimate whose honest\nrepresentation is \"226 ± ~35 ac\" carries ``low``/``high`` so downstream consumers\n(the bundle, the frontend, the Monte-Carlo engine #271) see the spread as data, not\nprose buried in the citation. The estimate constructors (:meth:`derived`,\n:meth:`assume`, :meth:`from_reference`) take the range inline; :meth:`with_range`\nattaches one to any value (e.g. a document-anchored central with a derived band).",
@@ -556,6 +706,17 @@
       "anyOf": [
         {
           "$ref": "#/$defs/ScenarioLine"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "service_expansion": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ExpansionEconomics"
         },
         {
           "type": "null"

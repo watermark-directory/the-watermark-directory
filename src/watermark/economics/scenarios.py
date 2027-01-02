@@ -38,6 +38,8 @@ from pydantic import BaseModel, ConfigDict
 from watermark.config import Settings, get_settings
 from watermark.economics.model import (
     EconomicScenarios,
+    ExpansionEconomics,
+    ExpansionEconomicsCase,
     ScenarioAxis,
     ScenarioBand,
     ScenarioConstant,
@@ -660,6 +662,13 @@ def derive_economic_scenarios(
             "Compensation Agreement — is withheld by the county, which is why the band is wide."
         )
 
+    # An unresolved request or missing power reference must not erase the CRA ledger.
+    try:
+        expansion = _expansion_comparison(settings, instrument, lines, axes)
+    except (ValueError, FileNotFoundError, KeyError) as exc:
+        log.warning("econ.expansion.skipped", error=str(exc))
+        expansion = None
+
     scenarios = EconomicScenarios(
         site=settings.site,
         site_name=profile.place or settings.site,
@@ -671,6 +680,7 @@ def derive_economic_scenarios(
         profiles=priced,
         lines=lines,
         load_per_job=load_line,
+        service_expansion=expansion,
         method=METHOD,
         caveats=caveats,
     )
@@ -683,6 +693,86 @@ def derive_economic_scenarios(
         net_high=lines[3].band.high,
     )
     return scenarios
+
+
+def _expansion_comparison(
+    settings: Settings,
+    instrument: AbatementInstrument,
+    lines: list[ScenarioLine],
+    axes: list[ScenarioAxis],
+) -> ExpansionEconomics | None:
+    """Normalize one fixed tax ledger by energy use under alternative load hypotheses."""
+    from watermark.facility.consumption import annual_consumption_gwh
+    from watermark.facility.power import derive_power_basis, service_expansion
+    from watermark.grid.market import load_pjm_market
+
+    fac = active_profile(settings).facility
+    if (
+        not fac
+        or not fac.expansion_request_relpath
+        or instrument.stated_jobs <= 0
+        or instrument.term_years <= 0
+    ):
+        return None
+    request = service_expansion(fac, settings, include_water=False)
+    if request is None:
+        return None
+    power = derive_power_basis(settings=settings)
+    if power is None or power.it_load.value <= 0:
+        return None
+    market = load_pjm_market(settings)
+    staffing = next((axis.band for axis in axes if axis.key == "jobs_per_mw"), None)
+    bands = {line.key: line.band for line in lines}
+
+    def case(it: float, draw: float, gwh: float) -> ExpansionEconomicsCase:
+        # The CRA gives no MW basis for its investment. Annualize each existing
+        # property-tax band and change only the MWh denominator across cases.
+        def per_mwh(key: str) -> ScenarioBand:
+            band = bands[key]
+            denominator = instrument.term_years * gwh * 1000
+            if denominator <= 0:
+                raise ValueError("Fiscal comparisons need positive annual consumption")
+            return ScenarioBand(
+                low=band.low / denominator,
+                central=band.central / denominator,
+                high=band.high / denominator,
+                unit="USD/MWh",
+            )
+
+        return ExpansionEconomicsCase(
+            it_mw=it,
+            facility_mw=draw,
+            annual_gwh=gwh,
+            energy_usd_year=gwh * 1000 * market.zonal_lmp_usd_mwh.value if market else None,
+            capacity_usd_year=draw * 365 * market.rpm_clearing_usd_mw_day.value if market else None,
+            it_mw_per_stated_job=it / instrument.stated_jobs,
+            staffing=ScenarioBand(
+                low=it * staffing.low,
+                central=it * staffing.central,
+                high=it * staffing.high,
+                unit="jobs",
+                dist=staffing.dist,
+            )
+            if staffing
+            else None,
+            forgone_property_usd_mwh=per_mwh("abatement"),
+            retained_property_usd_mwh=per_mwh("kept"),
+        )
+
+    draw = power.facility_draw.value
+    return ExpansionEconomics(
+        need=request.need,
+        source=request.source,
+        attribution=request.attribution,
+        load_factor=request.load_factor,
+        energy_usd_mwh=market.zonal_lmp_usd_mwh if market else None,
+        capacity_usd_mw_day=market.rpm_clearing_usd_mw_day if market else None,
+        baseline=case(power.it_load.value, draw, annual_consumption_gwh(draw)),
+        initial=case(request.initial.it_mw, request.initial.service_mw, request.initial.annual_gwh),
+        ultimate=case(
+            request.ultimate.it_mw, request.ultimate.service_mw, request.ultimate.annual_gwh
+        ),
+    )
 
 
 def _load_per_job_line(settings: Settings, job_counts: list[int]) -> ScenarioLine | None:

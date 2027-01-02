@@ -1,0 +1,94 @@
+---
+import {
+  economicScenarios,
+  ledgerConstants,
+  promisedJobs,
+  scenarioAxis,
+} from "@watermark/core/econScenarios";
+import type { ScenarioBand } from "@watermark/core/feeds";
+
+const ledger = economicScenarios(Astro.locals.site);
+const comparison = ledger?.service_expansion;
+const constants = ledgerConstants(ledger);
+const jobs = promisedJobs(ledger);
+const density = scenarioAxis("jobs_per_mw", ledger)?.band;
+const cases = comparison ? [comparison.baseline, comparison.initial, comparison.ultimate] : [];
+const millions = (n: number) =>
+  (n / 1e6).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const band = (b: ScenarioBand) => `${b.low.toFixed(3)}–${b.high.toFixed(3)}`;
+---
+{comparison && ledger && constants && jobs && (
+  <section>
+    <h2>How does the same agreement compare across possible loads?</h2>
+    <p>
+      The customer behind PJM request {comparison.need} is unnamed. The link to this campus
+      remains an <code>{comparison.attribution}</code>. Each column describes a whole campus.
+      The permit leaves IT load undisclosed. We estimate {comparison.baseline.it_mw} MW
+      from the generator count, the draft engine rating and an assumption about spare capacity.
+      The agreement does not say which load its investment estimate covers.
+    </p>
+    <div class="scroll">
+      <table>
+        <caption>Annual power costs at historical wholesale prices and permanent staffing scenarios</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">{comparison.initial.facility_mw} MW grid</th><th scope="col">{comparison.ultimate.facility_mw} MW grid</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">IT load (MW)</th>{cases.map(c => <td>{c.it_mw}</td>)}</tr>
+          <tr><th scope="row">Energy (GWh/year)</th>{cases.map(c => <td>{c.annual_gwh.toLocaleString("en-US", { maximumFractionDigits: 1 })}</td>)}</tr>
+          {comparison.energy_usd_mwh && <tr><th scope="row">Energy ($M/year)</th>{cases.map(c => <td>{c.energy_usd_year == null ? "—" : millions(c.energy_usd_year)}</td>)}</tr>}
+          {comparison.capacity_usd_mw_day && <tr><th scope="row">Capacity ($M/year)</th>{cases.map(c => <td>{c.capacity_usd_year == null ? "—" : millions(c.capacity_usd_year)}</td>)}</tr>}
+          <tr><th scope="row">IT MW per job at {jobs} jobs</th>{cases.map(c => <td>{c.it_mw_per_stated_job.toFixed(2)}</td>)}</tr>
+          {density && <tr><th scope="row">Industry staffing range</th>{cases.map(c => <td>{c.staffing ? Math.round(c.staffing.low) + "–" + Math.round(c.staffing.high) : "—"}</td>)}</tr>}
+        </tbody>
+      </table>
+    </div>
+    {comparison.energy_usd_mwh && comparison.capacity_usd_mw_day && (
+      <p>
+        Energy assumes {comparison.load_factor * 100}% utilization at ${comparison.energy_usd_mwh.value} per MWh.
+        Capacity prices the full facility draw at ${comparison.capacity_usd_mw_day.value} per MW per day for 365 days.
+        These historical benchmarks cannot establish a negotiated bill, a household rate change or public revenue.
+      </p>
+    )}
+    {density && <p>
+      Holding staffing at the agreement’s estimate shows how much power each job would represent.
+      The alternative uses {density.low}–{density.high} permanent jobs per IT MW from industry studies.
+      Actual hiring remains open.
+    </p>}
+    <h3>One agreement, three electricity scenarios</h3>
+    <p>
+      Hold the agreement’s approximate ${millions(constants.capexUsd)} million investment
+      and the ledger’s building shares and tax assumptions fixed. Annualize each property-tax
+      range over {constants.termYears} years per building and divide by annual electricity use.
+      A larger denominator lowers the dollars per MWh even though the tax dollars stay the same.
+    </p>
+    <div class="scroll">
+      <table>
+        <caption>Annualized property tax per modeled MWh, in dollars</caption>
+        <thead><tr><th scope="col">Tax measure</th><th scope="col">Baseline</th><th scope="col">{comparison.initial.facility_mw} MW grid</th><th scope="col">{comparison.ultimate.facility_mw} MW grid</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Forgone</th>{cases.map(c => <td>{band(c.forgone_property_usd_mwh)}</td>)}</tr>
+          <tr><th scope="row">Retained</th>{cases.map(c => <td>{band(c.retained_property_usd_mwh)}</td>)}</tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      These ratios compare the same tax terms across loads. They say nothing about an
+      electricity tariff or the timing of collections. Incremental property taxes remain
+      unknown without additional assessed values, eligibility and building dates. Service
+      requests alone cannot establish equipment spending, sales-tax relief, new public
+      obligations or a net fiscal result.
+    </p>
+    <small>{comparison.source} · {ledger.instrument}
+      {comparison.energy_usd_mwh && <> · {comparison.energy_usd_mwh.citation}</>}
+      {comparison.capacity_usd_mw_day && <> · {comparison.capacity_usd_mw_day.citation}</>}
+    </small>
+  </section>
+)}
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 600; }
+  th, td { padding: .55rem; text-align: right; border-bottom: 1px solid currentColor; }
+  th:first-child { text-align: left; }
+  td { white-space: nowrap; }
+</style>
