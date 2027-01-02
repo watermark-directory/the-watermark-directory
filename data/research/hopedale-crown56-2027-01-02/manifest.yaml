@@ -11,11 +11,16 @@ sources:
     sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
     page: 348
   arkon:
+    snapshot: harrison/hopedale/arkon-energy-2024-accounts.pdf
     url: https://find-and-update.company-information.service.gov.uk/company/15749408/filing-history/MzUwODU5ODI0M2FkaXF6a2N4/document
     sha256: b92e2bb5c775d1efab3552cae1ea4c6aaafb22b3f7aff0482ebd9d895b3d03d3
     pdf_pages: [50, 59, 88]
     method: Scanned 2024 accounts read with local OCR and checked against indexed text.
-  mara_2024: https://www.sec.gov/Archives/edgar/data/1507605/000150760525000003/mara-20241231.htm
+  mara_2024:
+    snapshot: harrison/hopedale/0001507605-25-000003.pdf
+    sha256: 6160134f846ea3495e8dddac942db83d998a9b4d1809f517618576180f86b1c1
+    pdf_pages: [99, 101, 142]
+    url: https://www.sec.gov/Archives/edgar/data/1507605/000150760525000003/mara-20241231.htm
   mara_subs_2024: https://www.sec.gov/Archives/edgar/data/1507605/000150760525000003/exhibit211q4_2024.htm
   mara_2025:
     url: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm
