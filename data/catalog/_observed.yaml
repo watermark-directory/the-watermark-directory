@@ -768,8 +768,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 3324f677ad0865c5aeb94e15d4d7ae88290de6e09643bf6dd7939bae9da66ad9
-    size_bytes: 1091421
+    sha256: a7100c4862fce274d30462163c866ab66914a749bd55fe810251f78348107932
+    size_bytes: 1098424
     lfs_materialized: true
     file_count: 41
     missing: []
@@ -933,8 +933,8 @@ entries:
         standing: uncheckable
       lancaster:
         exists: true
-        sha256: 18d87d4f1d8d3bed61e287ab9373494740a0eebe21f9153d53c41abda7b24c84
-        size_bytes: 4985
+        sha256: 85fc1d28ea899401f144d8d0f88c1aef8a61d8285b8440ccdf23777de60a0e6b
+        size_bytes: 6407
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -960,8 +960,8 @@ entries:
         standing: uncheckable
       new-albany:
         exists: true
-        sha256: 5f39e4edf114b34695d730fab8b2cd022ac496fb78ee5c06faabca6889edfb31
-        size_bytes: 30751
+        sha256: ee0f81a5872957ea416393a44aebd7d638adbdca59748a74e6dee1e20d2aa86f
+        size_bytes: 34092
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1113,8 +1113,8 @@ entries:
         standing: uncheckable
       wilmington:
         exists: true
-        sha256: 645292f0701dd02d980812652e4a52d6d58b3880e5556d24032673adc05f2091
-        size_bytes: 52920
+        sha256: 33ceaa17f65924dac79978ba62be68ed9ef10a9008c019e611e62f0f52bea5de
+        size_bytes: 55160
         lfs_materialized: true
         file_count: 1
         asof: null
@@ -1303,8 +1303,8 @@ entries:
     site_scope: site:johnstown
   data-centers-lancaster:
     exists: true
-    sha256: 18d87d4f1d8d3bed61e287ab9373494740a0eebe21f9153d53c41abda7b24c84
-    size_bytes: 4985
+    sha256: 85fc1d28ea899401f144d8d0f88c1aef8a61d8285b8440ccdf23777de60a0e6b
+    size_bytes: 6407
     lfs_materialized: true
     file_count: 1
     missing: []
@@ -1501,8 +1501,8 @@ entries:
     site_scope: site:west-union
   data-centers-wilmington:
     exists: true
-    sha256: 645292f0701dd02d980812652e4a52d6d58b3880e5556d24032673adc05f2091
-    size_bytes: 52920
+    sha256: 33ceaa17f65924dac79978ba62be68ed9ef10a9008c019e611e62f0f52bea5de
+    size_bytes: 55160
     lfs_materialized: true
     file_count: 1
     missing: []

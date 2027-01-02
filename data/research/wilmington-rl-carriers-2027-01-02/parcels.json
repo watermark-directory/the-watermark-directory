@@ -1,0 +1,97 @@
+{
+  "objectIdFieldName": "OBJECTID",
+  "uniqueIdField": {
+    "name": "OBJECTID",
+    "isSystemMaintained": true
+  },
+  "globalIdFieldName": "",
+  "geometryType": "esriGeometryPolygon",
+  "spatialReference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "fields": [
+    {
+      "name": "PIN",
+      "type": "esriFieldTypeString",
+      "alias": "PIN",
+      "sqlType": "sqlTypeOther",
+      "length": 100,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Listed_Name",
+      "type": "esriFieldTypeString",
+      "alias": "Listed Name",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Location_Address",
+      "type": "esriFieldTypeString",
+      "alias": "Location Address",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Acres",
+      "type": "esriFieldTypeDouble",
+      "alias": "Acres",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "District_Name",
+      "type": "esriFieldTypeString",
+      "alias": "District Name",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "PIN": "190-05-12-03-0000-00",
+        "Listed_Name": "RLR INVESTMENTS LLC",
+        "Location_Address": "600 GILLAM RD",
+        "Acres": 47.049,
+        "District_Name": "LIBERTY TWP-WILM.CSD"
+      }
+    },
+    {
+      "attributes": {
+        "PIN": "190-05-12-04-0000-CA",
+        "Listed_Name": "RLR INVESTMENTS LLC",
+        "Location_Address": "5262 US 68",
+        "Acres": 22.85,
+        "District_Name": "LIBERTY TWP-WILM.CSD"
+      }
+    },
+    {
+      "attributes": {
+        "PIN": "190-05-17-12-0000-00",
+        "Listed_Name": "RLR INVESTMENTS LLC",
+        "Location_Address": "215 W CURRY RD",
+        "Acres": 26.697,
+        "District_Name": "LIBERTY TWP-WILM.CSD"
+      }
+    },
+    {
+      "attributes": {
+        "PIN": "190-05-17-13-0000-00",
+        "Listed_Name": "CI WILMINGTON LLC",
+        "Location_Address": "775 W CURRY RD",
+        "Acres": 11.987,
+        "District_Name": "LIBERTY TWP-WILM.CSD"
+      }
+    }
+  ]
+}

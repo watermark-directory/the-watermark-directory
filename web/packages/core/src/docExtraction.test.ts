@@ -213,7 +213,7 @@ describe("the join, against the committed Lima bundle", () => {
   // `data/extracted/oepa/lima/2dp00130-surrogate-characterization.yaml`, which is deliberately
   // shaped so `corpus._classify` DECLINES it — it is a reading, not a record, and must never
   // count here.
-  it("extracts 185 of 3,611 documents — 5.1% of the corpus", () => {
+  it("extracts 185 of 3,613 documents — 5.1% of the corpus", () => {
     const entries = documents.flatMap((c) => c.entries);
     // 3,362 -> 3,382 (City of Lima PRR, #1536): the twenty committed files of the City's first
     // public-records production, under `legal/prr-mandamus/prr-production-2026-08-{22,24}-lima/`.
@@ -277,7 +277,8 @@ describe("the join, against the committed Lima bundle", () => {
     // together, is Portsmouth's record now (the campus holder's filing, received with the Lima pull).
     // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
     // Ten Lyka sources, including two distinct PJM posting paths with identical bytes.
-    expect(entries.length).toBe(3611);
+    // Two statewide Ohio EPA stormwater lists have inventory entries with downloads withheld.
+    expect(entries.length).toBe(3613);
     // 159 -> 160 (the American Township CUP): ONE join, from TWO records. Both the BZA decision
     // and the 2018 deed name the SAME packet as their `source.file`, and the join is per-`rel`,
     // so the numerator moves by one while `records.length` moves by two. That asymmetry is the
@@ -380,7 +381,8 @@ describe("the join, against the committed Lima bundle", () => {
     // in the artifact's `sources:` list and are read, not joined; the same asymmetry the City-of-
     // Lima production note describes above. Eleven-of-twelve is now ten-of-twelve unread.
     // The 171 additional PDFs are cited in registers outside the per-document extraction join.
-    expect(counts.oepa).toEqual([98, 294]);
+    // The two statewide stormwater lists also have register citations only.
+    expect(counts.oepa).toEqual([98, 296]);
   });
 
   it("counts distinct documents, not records — connector records can have no source file", () => {

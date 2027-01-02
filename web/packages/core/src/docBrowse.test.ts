@@ -153,7 +153,8 @@ describe("summarizeCollections — against the committed Lima corpus", () => {
     // holder), so the PDF left Lima's catalog with its extraction.
     // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
     // Ten Lyka sources, including two distinct PJM posting paths with identical bytes.
-    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3611);
+    // Two statewide Ohio EPA stormwater lists have inventory entries with downloads withheld.
+    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3613);
   });
 
   it("finds the one production that is half the catalog", () => {
@@ -205,13 +206,15 @@ describe("collectionLayout — the container level is earned", () => {
   const summaries = summarizeCollections(limaFeed());
   const bySlug = new Map(summaries.map((s) => [s.slug, s]));
 
-  it("routes containers only for the two collections a flat list can't hold", () => {
+  it("groups large collections with multiple folders", () => {
     const withContainers = summaries.filter((s) => collectionLayout(s) === "containers");
-    expect(withContainers.map((s) => s.slug).sort()).toEqual(["commissioners", "legal"]);
+    expect(withContainers.map((s) => s.slug).sort()).toEqual(["commissioners", "legal", "oepa"]);
+    const stormwater = bySlug.get("oepa")?.containers.find((c) => c.slug === "construction-stormwater");
+    expect(stormwater?.count).toBe(2);
   });
 
-  it("keeps the other 19 collections flat", () => {
-    expect(summaries.filter((s) => collectionLayout(s) === "flat")).toHaveLength(19);
+  it("keeps the other 18 collections flat", () => {
+    expect(summaries.filter((s) => collectionLayout(s) === "flat")).toHaveLength(18);
   });
 
   it("lets a flat collection paginate rather than forcing a container hop", () => {

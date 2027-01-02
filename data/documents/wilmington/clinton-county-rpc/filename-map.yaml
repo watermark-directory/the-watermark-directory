@@ -1,0 +1,28 @@
+meta:
+  retrieved: '2027-01-02'
+  subject: R+L disaster recovery center, truck wash and pole structure proceedings
+documents:
+- filename: 2023-33-- R+L Disaster Recovery Data Center.pdf
+  source_url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/17/attachments/29
+  sha256: f5a9879f197ec7588c724ba4e37b965eca9ab12e5d306d8a8cddca12e2f36046
+  bytes: 35052956
+- filename: 2023-35--R+L Carriers Site Plan Review.pdf
+  source_url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/3/16/attachments/34
+  sha256: 8a76421f012a67733acea8c49900d6f6dc2b3e3f6c20a0b6900125b069167886
+  bytes: 160782
+- filename: R+L POLE BARN SHEETSET.pdf
+  source_url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/4/8/attachments/38
+  sha256: 556cc125b1aed09254666c61a0147353d4cd94681d26d4ec3a4dd3fc4c338e99
+  bytes: 3552422
+- filename: 2024-12-- R+L - Final Site Plan.pdf
+  source_url: https://services1.arcgis.com/tAhcHWpOD9ygNPbJ/arcgis/rest/services/Clinton_County_Site_Plans/FeatureServer/4/8/attachments/39
+  sha256: a0f961a77bac7aefd8a581a861f65db8f57dae12ebc928115dd923baa21a2b6a
+  bytes: 152672
+- filename: Minutes for May 21,  2024.docx
+  source_url: https://img1.wsimg.com/blobby/go/203e6e2a-ce5b-41c1-8e9b-c937aab6602b/downloads/1878db70-dd0e-4a21-9f4f-c3c9ca4ffc7e/Minutes%20for%20May%2021%2C%20%202024.docx?ver=1798641784778
+  sha256: 380888bce8c58756787fac04e794cbc49add087b4b814c819453e15a94ef1805
+  bytes: 26044
+- filename: Minutes for August 15 , 2023.docx
+  source_url: https://img1.wsimg.com/blobby/go/203e6e2a-ce5b-41c1-8e9b-c937aab6602b/downloads/9059bb37-af39-46c5-b16d-824965a55bce/Minutes%20for%20August%2015%20%2C%202023.docx?ver=1798641784936
+  sha256: 73d1998048bc0a3b33b41e51dce93edb916462d360f9874ae605f577fbac88ad
+  bytes: 34367

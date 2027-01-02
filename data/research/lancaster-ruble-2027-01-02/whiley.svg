@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 800" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#15384a">
+<rect width="660" height="800" fill="#fafaf6"/>
+<text x="26" y="32" font-size="23" font-weight="bold">Whiley Road · Lancaster, Ohio</text>
+<text x="26" y="55" font-size="14">Council parcel IDs and county address points</text>
+<text x="585" y="53">N ↑</text>
+<polygon fill="#e3efed" stroke="#187270" stroke-width="2" points="369.5,467.1 457.6,472.9 453.9,528.6 386.5,524.1 385.2,544.1 382.6,585.1 389.4,653.4 317.0,663.0 317.0,663.0 288.1,669.0 272.0,655.9 311.0,607.1 288.9,589.3 266.7,571.4 244.5,553.5 222.3,535.6 183.6,584.0 176.9,578.7 203.5,545.4 186.9,532.0 170.3,518.6 153.7,505.2 132.5,488.0 116.8,476.9 101.3,466.0 78.2,503.6 68.4,499.9 71.8,446.3 74.9,396.6 344.4,414.4 341.0,465.2 369.5,467.1"/>
+<polygon fill="#c5e5dc" stroke="#187270" stroke-width="2" points="482.1,117.0 480.1,145.5 416.4,141.4 412.9,192.7 444.6,194.7 441.4,242.5 473.4,244.5 470.7,284.2 466.1,353.3 465.4,353.2 398.0,348.8 394.9,395.9 374.6,394.4 346.4,392.5 344.4,414.4 74.9,396.6 87.6,214.3 94.6,93.4 217.6,100.8 482.1,117.0"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="480.7,212.9 481.9,192.0 482.9,173.4 483.8,157.0 485.1,138.4 486.3,125.5 486.4,125.0"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="474.7,284.9 475.0,281.5 477.7,250.3 479.6,227.1 480.7,212.9"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="188.2,741.0 200.1,732.7 232.6,710.3 265.4,687.9 274.6,681.9 279.1,679.2 283.1,676.9 286.0,675.4 288.5,674.2"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="451.5,650.9 478.8,647.9 499.7,645.2 561.9,635.5 565.0,635.0"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="487.8,118.1 488.6,115.5 490.0,111.6 493.0,103.7 514.0,53.9 517.4,45.3 518.7,41.7 519.3,39.8 519.6,38.3 519.9,35.9 520.0,33.0 520.0,30.5 519.8,27.3 519.5,23.6 519.0,20.2 518.3,15.2 518.0,13.0"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="451.5,650.9 451.7,647.2 456.9,561.8 458.9,529.5"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="458.9,529.5 460.6,500.9 463.9,449.5 467.0,405.1 468.5,384.1 470.0,360.7 471.6,330.4 474.5,289.6 474.7,284.9"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="288.5,674.2 291.7,672.8 295.0,671.6 298.5,670.4 303.7,669.0 310.2,667.5 318.8,666.0 337.3,663.5 383.6,658.0 389.8,657.3"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="389.8,657.3 430.1,653.3 451.5,650.9"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="384.6,116.3 432.3,120.5 460.1,123.0 486.4,125.0"/>
+<polyline fill="none" stroke="#566b77" stroke-width="4" points="486.4,125.0 486.7,123.4 487.1,120.9 487.4,119.6 487.8,118.1"/>
+<circle cx="157.4" cy="322.2" r="6" fill="#ac431e"/>
+<circle cx="439.9" cy="275.6" r="6" fill="#ac431e"/>
+<text x="306" y="89">Technology Pl</text>
+<text x="275" y="184" text-anchor="middle" font-weight="bold">0571000230</text>
+<text x="275" y="205" text-anchor="middle">121.545 acres</text>
+<text x="427" y="265" text-anchor="end">27 Technology Pl · Hub</text>
+<text x="170" y="328">35 Technology Pl · Main building</text>
+<text x="288" y="516" text-anchor="middle" font-weight="bold">0571000200</text>
+<text x="288" y="540" text-anchor="middle">59.149 acres</text>
+<text x="491" y="455">Whiley Rd</text>
+<text x="375" y="686" transform="rotate(-3 375 686)">SR 188</text>
+<rect y="716" width="660" height="84" fill="#fafaf6"/><text x="26" y="747" font-weight="bold">Parcel boundaries only · Disturbance limits unknown</text>
+<text x="26" y="773" font-size="14">Fairfield County Auditor GIS · December 28, 2026 · Selected roads and addresses</text></svg>

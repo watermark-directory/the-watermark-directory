@@ -1,0 +1,150 @@
+{
+  "objectIdFieldName": "OBJECTID",
+  "uniqueIdField": {
+    "name": "OBJECTID",
+    "isSystemMaintained": true
+  },
+  "globalIdFieldName": "",
+  "geometryProperties": {
+    "shapeAreaFieldName": "Shape__Area",
+    "shapeLengthFieldName": "Shape__Length",
+    "units": "esriMeters"
+  },
+  "geometryType": "esriGeometryPolygon",
+  "spatialReference": {
+    "wkid": 102100,
+    "latestWkid": 3857
+  },
+  "fields": [
+    {
+      "name": "OBJECTID",
+      "type": "esriFieldTypeOID",
+      "alias": "OBJECTID",
+      "sqlType": "sqlTypeOther",
+      "domain": null,
+      "defaultValue": null,
+      "required": true
+    },
+    {
+      "name": "StructureType",
+      "type": "esriFieldTypeString",
+      "alias": "StructureType",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "FullAddress",
+      "type": "esriFieldTypeString",
+      "alias": "FullAddress",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "SquareFt",
+      "type": "esriFieldTypeString",
+      "alias": "SquareFt",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "YearBuilt",
+      "type": "esriFieldTypeString",
+      "alias": "YearBuilt",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "PropNum",
+      "type": "esriFieldTypeString",
+      "alias": "PropNum",
+      "sqlType": "sqlTypeOther",
+      "length": 255,
+      "domain": null,
+      "defaultValue": null
+    },
+    {
+      "name": "Shape__Area",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape__Area",
+      "sqlType": "sqlTypeDouble",
+      "domain": null,
+      "defaultValue": null
+    }
+  ],
+  "features": [
+    {
+      "attributes": {
+        "OBJECTID": 617,
+        "StructureType": "Pole Building",
+        "FullAddress": "215 W Curry Rd",
+        "SquareFt": "13,475",
+        "YearBuilt": "2024",
+        "PropNum": "190051712000000",
+        "Shape__Area": 5804.22265625
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 618,
+        "StructureType": "Pole Building",
+        "FullAddress": "215 W Curry Rd",
+        "SquareFt": "10,920",
+        "YearBuilt": "2024",
+        "PropNum": "190051712000000",
+        "Shape__Area": 1660.8515625
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 619,
+        "StructureType": null,
+        "FullAddress": "US 68",
+        "SquareFt": null,
+        "YearBuilt": null,
+        "PropNum": "1900513010000CA",
+        "Shape__Area": 2631.8984375
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 620,
+        "StructureType": "Commercial",
+        "FullAddress": "Gillam Rd",
+        "SquareFt": null,
+        "YearBuilt": null,
+        "PropNum": "1900512030000CA",
+        "Shape__Area": 17191.65234375
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 621,
+        "StructureType": null,
+        "FullAddress": "600 Gillam Rd",
+        "SquareFt": null,
+        "YearBuilt": null,
+        "PropNum": "190051203000000",
+        "Shape__Area": 808.203125
+      }
+    },
+    {
+      "attributes": {
+        "OBJECTID": 622,
+        "StructureType": null,
+        "FullAddress": "600 Gillam Rd",
+        "SquareFt": null,
+        "YearBuilt": null,
+        "PropNum": "190051203000000",
+        "Shape__Area": 312.26953125
+      }
+    }
+  ]
+}

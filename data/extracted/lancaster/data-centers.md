@@ -1,16 +1,15 @@
 # Lancaster / Fairfield Co., OH — Data-Center Activity Register
 
 Discover-and-pin register for the Lancaster watershed point (upper Hocking River). Status **as of
-2026-11-02** (#1293). Tags are BOSC evidentiary discipline: `[verified]` = cited primary/government
+2026-11-02** (#1293), with Whiley Road updated January 2, 2027. Tags are BOSC evidentiary discipline: `[verified]` = cited primary/government
 source, `[reference]` = secondary source or a party's own self-report (leads only, never a
 finding), `[inference]` = arithmetic or pattern from cited inputs, `[open]` = not found in any
 public source yet. **Nothing here is in the BOSC corpus yet** except one committee-hearing
 transcript cited below; this records the public record and the primary instruments to *pull*.
 Nothing here is fabricated; every figure is cited or marked `[open]`.
 
-**The finding is a land assembly with no named owner on the government record, plus a township
-writing its rules.** The City's annexation ordinances are primary; that the land is Google's is
-not.
+[verified] Lancaster’s draft agreement identifies Google at Whiley Road (§3).
+[open] The Wilson Road annexation record leaves the reported Google link unresolved.
 
 ## Disambiguation guardrail — run first, always
 
@@ -66,6 +65,25 @@ not.
   - Not to be confused with the earlier **Millersport Energy Center, 25-0584-EL-BGN**, withdrawn
     in September 2025 `[reference]`.
   - Docket status `[open]` — DIS was not reached.
+
+## 3 — Google at Whiley Road and the Project Ruble filings
+
+[verified] The [July 15, 2024 council packet, pp. 60 and 68](https://www.lancasterohio.gov/DocumentCenter/View/7655/07_15_2024_Council-Packet-All-In-One#page=60)
+includes a draft school compensation agreement identifying Google as the beneficiary
+of data center Building 1 at 35 Whiley Road. Exhibit A lists parcels `0571000230`
+and `0571000200`. [Fairfield County’s GIS](https://www.co.fairfield.oh.us/gis/)
+lists Table Mountain Industries LLC as owner of both. Its address layer places
+a main building at 35 Technology Place and a hub at 27 Technology Place on
+`0571000230`. [open] The records reviewed do not establish a formal address change.
+
+[verified] [Ohio EPA’s construction list, p. 184](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=184)
+lists Holder Construction Co’s Project Ruble west of Whiley Road and north of
+SR 188 under `4GC07992*BG` (123 acres). [inference] The mapped parcels fit this
+description and the hub supports a likely match to the Whiley project.
+[Open the parcel and permit comparison](../../research/lancaster-ruble-2027-01-02/findings.md)
+for the separate HUB and landscape mound filings. [open] Confirm the boundaries
+and overlap from the filed notices and disturbance plans before attributing
+acreage to Google. Keep these records separate from Wilson Road (§1).
 
 ## Instruments to pull (priority order)
 

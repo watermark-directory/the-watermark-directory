@@ -1,0 +1,8 @@
+meta:
+  retrieved: '2027-01-02'
+  subject: Whiley Road school compensation agreement in the July 15 council packet
+documents:
+- filename: 07_15_2024_Council-Packet-All-In-One.pdf
+  source_url: https://www.lancasterohio.gov/DocumentCenter/View/7655/07_15_2024_Council-Packet-All-In-One
+  sha256: cee81a50c93a453ec343751af397692ba7d6e41776f9af55efe11b1d364fa213
+  bytes: 13203581

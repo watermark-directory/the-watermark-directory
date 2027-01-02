@@ -1,0 +1,174 @@
+{
+    "displayFieldName": "NAME",
+    "fieldAliases": {
+        "objectid": "ObjectID",
+        "tnmid": "TNMID",
+        "metasourceid": "MetaSourceID",
+        "sourcedatadesc": "SourceDataDesc",
+        "sourceoriginator": "SourceOriginator",
+        "sourcefeatureid": "SourceFeatureID",
+        "loaddate": "LoadDate",
+        "referencegnis_ids": "ReferenceGNIS_IDs",
+        "areaacres": "AreaAcres",
+        "areasqkm": "AreaSqKm",
+        "states": "States",
+        "huc12": "HUC12",
+        "name": "Name",
+        "hutype": "HUType",
+        "humod": "HUMod",
+        "tohuc": "ToHUC",
+        "noncontributingareaacres": "NonContributingAreaAcres",
+        "noncontributingareasqkm": "NonContributingAreaSqKm",
+        "globalid": "globalid",
+        "shape_Length": "shape_Length",
+        "shape_Area": "shape_Area"
+    },
+    "fields": [
+        {
+            "name": "objectid",
+            "type": "esriFieldTypeOID",
+            "alias": "ObjectID"
+        },
+        {
+            "name": "tnmid",
+            "type": "esriFieldTypeString",
+            "alias": "TNMID",
+            "length": 40
+        },
+        {
+            "name": "metasourceid",
+            "type": "esriFieldTypeString",
+            "alias": "MetaSourceID",
+            "length": 40
+        },
+        {
+            "name": "sourcedatadesc",
+            "type": "esriFieldTypeString",
+            "alias": "SourceDataDesc",
+            "length": 100
+        },
+        {
+            "name": "sourceoriginator",
+            "type": "esriFieldTypeString",
+            "alias": "SourceOriginator",
+            "length": 130
+        },
+        {
+            "name": "sourcefeatureid",
+            "type": "esriFieldTypeString",
+            "alias": "SourceFeatureID",
+            "length": 40
+        },
+        {
+            "name": "loaddate",
+            "type": "esriFieldTypeDate",
+            "alias": "LoadDate",
+            "length": 8
+        },
+        {
+            "name": "referencegnis_ids",
+            "type": "esriFieldTypeString",
+            "alias": "ReferenceGNIS_IDs",
+            "length": 50
+        },
+        {
+            "name": "areaacres",
+            "type": "esriFieldTypeDouble",
+            "alias": "AreaAcres"
+        },
+        {
+            "name": "areasqkm",
+            "type": "esriFieldTypeDouble",
+            "alias": "AreaSqKm"
+        },
+        {
+            "name": "states",
+            "type": "esriFieldTypeString",
+            "alias": "States",
+            "length": 50
+        },
+        {
+            "name": "huc12",
+            "type": "esriFieldTypeString",
+            "alias": "HUC12",
+            "length": 12
+        },
+        {
+            "name": "name",
+            "type": "esriFieldTypeString",
+            "alias": "Name",
+            "length": 120
+        },
+        {
+            "name": "hutype",
+            "type": "esriFieldTypeString",
+            "alias": "HUType",
+            "length": 1
+        },
+        {
+            "name": "humod",
+            "type": "esriFieldTypeString",
+            "alias": "HUMod",
+            "length": 30
+        },
+        {
+            "name": "tohuc",
+            "type": "esriFieldTypeString",
+            "alias": "ToHUC",
+            "length": 16
+        },
+        {
+            "name": "noncontributingareaacres",
+            "type": "esriFieldTypeDouble",
+            "alias": "NonContributingAreaAcres"
+        },
+        {
+            "name": "noncontributingareasqkm",
+            "type": "esriFieldTypeDouble",
+            "alias": "NonContributingAreaSqKm"
+        },
+        {
+            "name": "globalid",
+            "type": "esriFieldTypeGlobalID",
+            "alias": "globalid",
+            "length": 38
+        },
+        {
+            "name": "shape_Length",
+            "type": "esriFieldTypeDouble",
+            "alias": "shape_Length"
+        },
+        {
+            "name": "shape_Area",
+            "type": "esriFieldTypeDouble",
+            "alias": "shape_Area"
+        }
+    ],
+    "features": [
+        {
+            "attributes": {
+                "objectid": 17684,
+                "tnmid": "{6A307E60-F6BB-4EBC-99B3-D285A444A2FC}",
+                "metasourceid": "{511D2AC8-11BA-45FC-AB98-F69D693D4C44}",
+                "sourcedatadesc": "Watershed Boundary Dataset (WBD)",
+                "sourceoriginator": "Natural Resources and Conservation Service and U.S. Geological Survey",
+                "sourcefeatureid": null,
+                "loaddate": 1723704945000,
+                "referencegnis_ids": "1045129",
+                "areaacres": 19449.01,
+                "areasqkm": 78.71,
+                "states": "OH",
+                "huc12": "050600011501",
+                "name": "Rocky Fork Creek",
+                "hutype": "S",
+                "humod": "TF",
+                "tohuc": "050600011502",
+                "noncontributingareaacres": 0,
+                "noncontributingareasqkm": 0,
+                "globalid": "{B433EBC6-E29C-11E2-8094-0021280458E6}",
+                "shape_Length": 63266.95475343005,
+                "shape_Area": 134601884.3195021
+            }
+        }
+    ]
+}

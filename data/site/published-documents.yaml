@@ -732,6 +732,10 @@ documents:        # exact data/documents rels, e.g.  - recorder/bistrozzi-deeds/
 #   collections: []
 withhold:
   documents:
+    # Statewide lists include unrelated applicant addresses. Keep this vault batch
+    # out of public downloads pending publication review, as for the earlier list.
+    - "oepa/construction-stormwater/2027-01-01/Construction.pdf"
+    - "oepa/construction-stormwater/2027-01-01/Copermittee.pdf"
     # L-H inspection contains a named employee's direct email. Hold pending contact redaction.
     - "oepa/jeffersonville/edoc-4345789.pdf"
     # Pending redistribution clearance. Vault records mark these files non-redistributable.

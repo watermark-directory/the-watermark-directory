@@ -1,0 +1,40 @@
+date: '2027-01-02'
+baseline: 30a74f41f
+issue: 2610
+site: lancaster
+public_records_requests: 0
+classification: probable site match, disturbance boundaries unresolved
+council:
+  url: https://www.lancasterohio.gov/DocumentCenter/View/7655/07_15_2024_Council-Packet-All-In-One
+  pages: [60, 66, 68]
+  sha256: cee81a50c93a453ec343751af397692ba7d6e41776f9af55efe11b1d364fa213
+ohio_epa:
+  report_date: '2027-01-01'
+  construction:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+    sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+    pages: {'4GC07992*BG': 184, '4GC09111*BG': 186, '4GC11344*AG': 194}
+  copermittee:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/PUBLIC/DSW/Copermittee.pdf
+    sha256: d25d17ef54dbde09975d3ea342822e6483af321f3ba59f34b25345232dd52257
+    page: 32
+echo: https://echodata.epa.gov/echo/cwa_rest_services.get_facilities?p_st=OH&p_fn=PROJECT%20RUBLE&output=JSON&p_respond=Y
+county:
+  layer_date: '2026-12-28'
+  output: whiley.geojson
+  crs: EPSG:4326
+  method: GDAL ogr2ogr reprojection, road clipping in destination coordinates, selected attributes only
+  parcels:
+    url: https://www.co.fairfield.oh.us/gis/Fairfield_Data/parcels.zip
+    sha256: 75ba0be502cfbeca79b47a58ece574a7a32e7347a82334e1a7f1ea2bbdc4a477
+    PARID: ['0571000230', '0571000200']
+  roads:
+    url: https://www.co.fairfield.oh.us/gis/Fairfield_Data/roads.zip
+    sha256: 5447c0c33e971dea074cc4eb47598aa458e29e3859f6a60a8e1fb151654966de
+    bbox: [-82.697, 39.716, -82.681, 39.730]
+    STR_NAME: [WHILEY, TECHNOLOGY, LANCASTER-CIRCLEVILLE]
+  addresses:
+    url: https://www.co.fairfield.oh.us/gis/Fairfield_Data/addresses.zip
+    sha256: 7e826af5b268be2dffeaed94b7e4adadc3e69278caa477818a22b7f5935b2bf3
+    PIN: '0571000230'
+    LSN: [35 TECHNOLOGY PL, 27 TECHNOLOGY PL]

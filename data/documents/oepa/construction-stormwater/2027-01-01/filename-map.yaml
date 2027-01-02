@@ -1,0 +1,12 @@
+meta:
+  retrieved: '2027-01-02'
+  subject: Ohio statewide construction stormwater and co-permittee lists
+documents:
+- filename: Construction.pdf
+  source_url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+  sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+  bytes: 4351423
+- filename: Copermittee.pdf
+  source_url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/PUBLIC/DSW/Copermittee.pdf
+  sha256: d25d17ef54dbde09975d3ea342822e6483af321f3ba59f34b25345232dd52257
+  bytes: 998632
