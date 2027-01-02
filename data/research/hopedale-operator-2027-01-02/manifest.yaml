@@ -1,0 +1,104 @@
+meta:
+  topic: Current occupancy and redevelopment at Mine Road
+  generated_at: '2027-01-02'
+  model: GPT-6
+  county: Harrison
+  parcel: 13-0000424.000
+  prior:
+  - ../hopedale-remined-2027-01-02
+  - ../hopedale-crown56-2027-01-02
+recorder:
+  url: https://harrison.oh.publicsearch.us/
+  mode: Real Property Quick Search, index only
+  start: '1900-02-07'
+  end: '2026-12-29'
+  results:
+    REMINED: 4
+    CROWN56: 0
+    CROWN 56: 0
+    SABRE 56: 0
+    ARKON: 1
+    MARA USA: 10
+    LEESVILLE LAND: 119
+  limits: ARKON matched a 1968 boat club deed. MARA USA result rows predate November 2024 and show a personal name. Leesville
+    review limited to recent index rows, no parcel attribution from name alone.
+  method: Checked hashes against the archived manifest and searched local OCR of all 46 pages. OCR can miss names. Section
+    references in findings.md use PDF pages.
+  records:
+  - number: '202600000901'
+    book_page: 296/1470
+    type: limited warranty deed
+    url: https://harrison.oh.publicsearch.us/doc/297926244
+    page_count: 4
+    snapshot: harrison/recorder/202600000901.pdf
+    sha256: 02637d190b5fa41cb4df7829eb347a20c1e6a0375f5e96ec4205684fd1f885e4
+  - number: '202600000902'
+    book_page: 296/1474
+    type: mortgage
+    url: https://harrison.oh.publicsearch.us/doc/297926246
+    page_count: 27
+    snapshot: harrison/recorder/202600000902.pdf
+    sha256: c299d026d5ef1df92af449cee277fbb0614b694e90cd15b31baafce4f4b0a53d
+  - number: '202600000903'
+    book_page: 296/1501
+    type: assignment of rents and lease
+    url: https://harrison.oh.publicsearch.us/doc/297926245
+    page_count: 12
+    snapshot: harrison/recorder/202600000903.pdf
+    sha256: cc8167f9d20ebd558f38949f5216b3f65b2261b68c9ec28fe9853ce2b436a1bf
+  - number: '202600003420'
+    book_page: 299/235
+    type: limited warranty deed
+    url: https://harrison.oh.publicsearch.us/doc/332291876
+    page_count: 3
+    snapshot: harrison/recorder/202600003420.pdf
+    sha256: bbe3b14d0acdc4cfd20099a2131e82cedb584dfe409ede80f9c093d0c57fc201
+ohio_epa:
+  url: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+  command: uv run watermark oepa portal --county HARRISON --entity <term> --program '' --out <directory>
+  rows:
+    Crown: 8
+    Hopedale: 506
+    Arkon: 0
+    Sabre: 0
+    Remined: 0
+  scope: Entity field, not geographic or full-text search. Hopedale does not return Crown as a prefix. Count result rows
+    by exact entity and year of doc_date. Crown IDs compared with prior epa-documents.csv.
+  preparation_plant:
+    permit: 0IL00093
+    year: 2026
+    rows: 10
+    unique_pdfs: 9
+    method: Downloaded result URLs, hashed original bytes, searched pdftotext -layout after collapsing whitespace. No
+      case-insensitive matches. Image-only content may be missed.
+    pattern: remined|mine road|bitcoin|data cent|crown|arkon|mara\b|sabre|crypto|130000424|13-0000424|0GC04299|1581781
+    notice: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/35/permits/DraftPN/0IL00093.pdf
+puco:
+  case: 23-0866-EL-AEC
+  status: OPEN-OPEN
+  entries: 14
+  latest: '2024-08-07'
+  scope: Docket summaries only. Full orders unavailable for review. No parcel identification inferred.
+links:
+  july: https://wtov9.com/news/local/green-township-moves-to-establish-zoning-amid-concerns-over-data-center-development-green-township-zoning-data-centers-moratorium-land-use-zoning-commission-land-development-township-trustees
+  aug: https://wtov9.com/news/local/green-township-trustees-approve-moratorium-on-new-development-amid-data-centers-push-green-township-moratorium-data-centers-ai-zoning-commission-zoning-resolutions-water-cooling-noise-limitations
+  deck: https://d1io3yog0oux5.cloudfront.net/_8c69f4357a699e228a85d68890478b48/marathondh/db/440/7599/earnings_presentation/Q3_2026_Earnings_Deck.pdf#page=13
+  q: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000028/mara-20260930.htm
+  k: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm
+  lr: https://www.sec.gov/Archives/edgar/data/1507605/000095014226003169/eh260859260_ex9901.htm
+  pu: https://dis.puc.state.oh.us/CaseRecord.aspx?CaseNo=23-0866-EL-AEC
+  may: https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=29b7ac77-68d3-47d5-97b7-a4788792e5df
+  deny: https://dis.puc.state.oh.us/DocumentRecord.aspx?DocID=f7ae5404-bf29-4dcd-86aa-c5c6526f6368
+  baxtel: https://baxtel.com/data-center/mara-hopedale-ohio
+  watt: https://wattlas.io/projects/mara-hopedale-data-center-oh/
+  rdg: https://rdgroupllc.com/
+  about: https://rdgroupllc.com/about/
+  facts: https://rdgroupllc.com/facts/
+  cleland: https://www.linkedin.com/posts/dylan-cleland-745b80178_icymi-in-part-2-of-digging-into-bitcoin-activity-7300679649741721600-75kR
+review:
+  status: needs-review
+  files:
+  - findings.md
+  - epa-entities.csv
+  - requests.md
+  - preparation-plant.csv
