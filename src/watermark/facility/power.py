@@ -47,6 +47,7 @@ from pydantic import BaseModel, ConfigDict
 from watermark.config import Settings, get_settings
 from watermark.facility.consumption import LOAD_FACTOR, annual_consumption_gwh
 from watermark.facility.screening import design_screen
+from watermark.hydrology.expansion import ExpansionWater, expansion_water
 from watermark.hydrology.model import ProvenancedValue
 from watermark.sites import CoolingModelType, SiteFacility, active_profile
 from watermark.yamlio import safe_load
@@ -193,6 +194,7 @@ class ServiceExpansion(BaseModel):
     load_factor: float
     initial: ExpansionCase
     ultimate: ExpansionCase
+    water: ExpansionWater | None = None
 
 
 def service_expansion(fac: SiteFacility, settings: Settings) -> ServiceExpansion | None:
@@ -219,6 +221,8 @@ def service_expansion(fac: SiteFacility, settings: Settings) -> ServiceExpansion
             annual_gwh=annual_consumption_gwh(mw),
         )
 
+    initial = case(request["initial_demand_mw"])
+    ultimate = case(request["ultimate_demand_mw"])
     return ServiceExpansion(
         need=request["need"],
         source=request["source"],
@@ -227,8 +231,9 @@ def service_expansion(fac: SiteFacility, settings: Settings) -> ServiceExpansion
         pue=round((low + high) / 2, 6),
         pue_high=high,
         load_factor=LOAD_FACTOR,
-        initial=case(request["initial_demand_mw"]),
-        ultimate=case(request["ultimate_demand_mw"]),
+        initial=initial,
+        ultimate=ultimate,
+        water=expansion_water(fac, settings, initial, ultimate),
     )
 
 

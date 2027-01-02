@@ -76,6 +76,40 @@ range inferred from today's backup record even at the highest PUE. We would need
 of additional equipment or a different backup strategy to reconcile either with that record.
 The current 275 MW midpoint still drives the grid, water and economics calculations below.
 
+### Cooling demand and wastewater if service expands
+
+The [water comparison](../src/watermark/hydrology/expansion.py) keeps the 275 MW IT
+baseline separate from each possible service stage. Attribution of AEP-2025-OH016 to BOSC
+remains `[inference]`. Assume wet cooling like the [permitted towers](../data/extracted/permits/4132514.epa.yaml)
+at both stages. Equipment, actual utilization, water contracts and future cooling design remain open.
+
+| Full-load day | IT MW | Makeup MGD | Evaporation MGD | Blowdown MGD | Pump capacity used by blowdown | Zero-refill days |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Current estimate | 275 | 3.92 | 3.14 | 0.78 | 31.4% | 761.8 |
+| Initial 500 MW grid | 395.3 | 5.64 | 4.51 | 1.13 | 45.1% | 698.3 |
+| Ultimate 900 MW grid | 711.5 | 10.15 | 8.12 | 2.03 | 81.2% | 573.1 |
+
+Each day assumes 24 hours at the indicated IT load. Multiply IT MW by 24,000 kWh per
+MW-day and the [assumed evaporative water use](../src/watermark/sites/_profiles.py)
+of 1.8 L/kWh, then divide by 3,785,411.784 L per million US gallons. At five cycles of
+concentration, blowdown equals evaporation divided by four. Makeup replaces both losses.
+The 90% annual electricity load factor does not enter this full-load day. Varying only
+the IT estimate gives 4.99–6.48 MGD of initial makeup and 8.98–11.67 MGD ultimately.
+
+Relative to the baseline, each stage adds **1.72 or 6.23 MGD of makeup** and **0.34 or
+1.25 MGD of blowdown**, respectively (differences before rounding). The [supply screen](../data/reference/hydrology/water-supply.yaml)
+adds each total makeup, rounded to hundredths, to 15 MGD municipal production. This gives
+20.64 or 25.15 MGD against a 30 MGD plant rating. The 14,413 MG storage calculation assumes
+no refill and no return to storage. It cannot establish seasonal reliability or an allocation.
+
+The [pump station](../data/extracted/lima/cole-st-drainage-tie-in.md) has 2.5 MGD firm
+capacity across both mains. At the ultimate midpoint, five cycles leave a difference of
+0.47 MGD before domestic and other flows. Four cycles instead imply **2.71 MGD blowdown**
+(8.12 ÷ 3), exceeding the rating by 0.21 MGD. This sensitivity holds evaporation fixed.
+The [indirect discharge notice](../data/extracted/oepa/2DP00130.npdes.yaml) names American
+Bath. The model assigns no flow to any plant and makes no finding about approved throughput,
+pollutant loads, downstream dilution or compliance.
+
 ———
 
 ## a city's worth of demand on one corridor

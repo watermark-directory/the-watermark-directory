@@ -873,6 +873,46 @@
       "title": "ExpansionCase",
       "type": "object"
     },
+    "ExpansionWater": {
+      "description": "Compare separate campus totals with the same cooling assumptions.",
+      "properties": {
+        "wue": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "cycles": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "pump_capacity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProvenancedValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "baseline": {
+          "$ref": "#/$defs/TowerCase"
+        },
+        "initial": {
+          "$ref": "#/$defs/TowerCase"
+        },
+        "ultimate": {
+          "$ref": "#/$defs/TowerCase"
+        }
+      },
+      "required": [
+        "wue",
+        "cycles",
+        "pump_capacity",
+        "baseline",
+        "initial",
+        "ultimate"
+      ],
+      "title": "ExpansionWater",
+      "type": "object"
+    },
     "FacilityBoundary": {
       "additionalProperties": false,
       "description": "Reviewed feature identifiers in this site's campus or federal land layer.\n\nA shared assemblage can include unrelated parcels. Selection is always explicit,\neven for a primary facility, and includes all parts of a multipart feature.",
@@ -1335,6 +1375,96 @@
       "title": "ProjectPoint",
       "type": "object"
     },
+    "ProvenancedValue": {
+      "additionalProperties": false,
+      "description": "A single numeric quantity tagged with its provenance.\n\nConstruct via the classmethods (:meth:`from_document`, :meth:`from_connector`,\n:meth:`assume`, :meth:`derived`) so the ``source`` tag is never forgotten.\n\nA **measured or derived estimate** may also carry a quantitative uncertainty range\n(#760): optional absolute ``low``/``high`` bounds around the central ``value``,\n*orthogonal* to the qualitative ``confidence`` enum. The convention: a document- or\nconnector-verbatim figure is a single value (no band); an estimate whose honest\nrepresentation is \"226 ± ~35 ac\" carries ``low``/``high`` so downstream consumers\n(the bundle, the frontend, the Monte-Carlo engine #271) see the spread as data, not\nprose buried in the citation. The estimate constructors (:meth:`derived`,\n:meth:`assume`, :meth:`from_reference`) take the range inline; :meth:`with_range`\nattaches one to any value (e.g. a document-anchored central with a derived band).",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "title": "Unit",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "document",
+            "connector",
+            "reference",
+            "assumption",
+            "derived"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "citation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Citation"
+        },
+        "confidence": {
+          "default": "medium",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Confidence",
+          "type": "string"
+        },
+        "asof": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Asof"
+        },
+        "low": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low"
+        },
+        "high": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High"
+        }
+      },
+      "required": [
+        "value",
+        "unit",
+        "source"
+      ],
+      "title": "ProvenancedValue",
+      "type": "object"
+    },
     "SatelliteSeries": {
       "additionalProperties": false,
       "description": "Co-registered, native-resolution Sentinel-2 visual clips.",
@@ -1439,6 +1569,17 @@
         },
         "ultimate": {
           "$ref": "#/$defs/ExpansionCase"
+        },
+        "water": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExpansionWater"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -1508,6 +1649,123 @@
         "rings"
       ],
       "title": "SiteArea",
+      "type": "object"
+    },
+    "TowerCase": {
+      "description": "Continuous operation at each IT estimate, with bounds from the IT range alone.",
+      "properties": {
+        "makeup": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "evaporation": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "blowdown": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "four_cycle_blowdown": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "supply": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WaterBudget"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "makeup",
+        "evaporation",
+        "blowdown",
+        "four_cycle_blowdown",
+        "supply"
+      ],
+      "title": "TowerCase",
+      "type": "object"
+    },
+    "WaterBudget": {
+      "additionalProperties": false,
+      "description": "A screening storage water-budget on Lima's supply: baseline vs the campus draw.\n\nBecause the reservoirs decouple withdrawal from instantaneous low flow, the\nlow-flow constraint is reservoir **drawdown**, not a 7Q10 intake. The campus is a\ntreated-supply customer: its makeup adds to plant production and to reservoir\ndrawdown (its returns go *downstream* to the Ottawa via the WWTPs, not back to\nstorage), and its evaporative consumptive is a permanent loss to the basin. The\nheadline metrics are the drought-reserve (zero-refill drawdown) days and the\ncampus's share of plant production — both far harder to rebut than a 7Q10 multiple.",
+      "properties": {
+        "tier": {
+          "const": "tier0",
+          "default": "tier0",
+          "title": "Tier",
+          "type": "string"
+        },
+        "scenario": {
+          "default": "buildout",
+          "title": "Scenario",
+          "type": "string"
+        },
+        "total_storage_mg": {
+          "title": "Total Storage Mg",
+          "type": "number"
+        },
+        "municipal_production": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "campus_makeup": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "campus_consumptive": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "gross_production_mgd": {
+          "title": "Gross Production Mgd",
+          "type": "number"
+        },
+        "campus_share_pct": {
+          "title": "Campus Share Pct",
+          "type": "number"
+        },
+        "drought_reserve_days_baseline": {
+          "title": "Drought Reserve Days Baseline",
+          "type": "number"
+        },
+        "drought_reserve_days_buildout": {
+          "title": "Drought Reserve Days Buildout",
+          "type": "number"
+        },
+        "drought_reserve_lost_days": {
+          "title": "Drought Reserve Lost Days",
+          "type": "number"
+        },
+        "annual_refill_burden_mg": {
+          "title": "Annual Refill Burden Mg",
+          "type": "number"
+        },
+        "plant_headroom_mgd": {
+          "title": "Plant Headroom Mgd",
+          "type": "number"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "total_storage_mg",
+        "municipal_production",
+        "campus_makeup",
+        "campus_consumptive",
+        "gross_production_mgd",
+        "campus_share_pct",
+        "drought_reserve_days_baseline",
+        "drought_reserve_days_buildout",
+        "drought_reserve_lost_days",
+        "annual_refill_burden_mg",
+        "plant_headroom_mgd"
+      ],
+      "title": "WaterBudget",
       "type": "object"
     }
   }

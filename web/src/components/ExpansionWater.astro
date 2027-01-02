@@ -1,0 +1,104 @@
+---
+import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { campusToSize } from "@watermark/core/facility";
+import type { FacilityItem, TowerCase } from "@watermark/core/feeds";
+
+interface Props {
+  view?: "supply" | "wastewater" | "both";
+}
+const { view = "both" } = Astro.props;
+const campus = hasFeed("facility") ? campusToSize(loadFeed<FacilityItem[]>("facility")) : null;
+const request = campus?.service_expansion;
+const water = request?.water;
+const cases = water ? [water.baseline, water.initial, water.ultimate] : [];
+const supply = view !== "wastewater";
+const sewer = view !== "supply";
+const pump = water?.pump_capacity?.value;
+const municipal = water?.baseline.supply?.municipal_production.value;
+const ultimate = water?.ultimate;
+const fmt = (n: number | null | undefined) => (n == null ? "—" : n.toFixed(2));
+const range = (row: TowerCase, key: "makeup" | "blowdown") => `${fmt(row[key].low)}–${fmt(row[key].high)}`;
+const pumpShare = (row: TowerCase) =>
+  pump && row.blowdown.value != null ? `${((row.blowdown.value / pump) * 100).toFixed(1)}%` : "—";
+---
+{water && request && campus && (
+  <section>
+    <h2>{view === "supply" ? "Water demand under expansion" : view === "wastewater" ? "Cooling wastewater under expansion" : "Water and wastewater under expansion"}</h2>
+    <p>
+      The link between {request.need} and {campus.name} remains an <code>{request.attribution}</code>.
+      Each column represents a separate day at full IT load. The grid service figures cover the whole campus at each stage. The {campus.it_load_mw} MW IT estimate still drives the current study.
+    </p>
+    <div class="flow-table">
+      <table>
+        <caption>Modeled daily flows in million gallons per day (MGD), unless marked</caption>
+        <thead>
+          <tr>
+            <th scope="col">Measure</th>
+            <th scope="col">Baseline</th>
+            <th scope="col">{request.initial.service_mw} MW grid</th>
+            <th scope="col">{request.ultimate.service_mw} MW grid</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">IT load (MW)</th><td>{campus.it_load_mw}</td><td>{request.initial.it_mw}</td><td>{request.ultimate.it_mw}</td></tr>
+          {supply && (
+            <>
+              <tr><th scope="row">Cooling water intake</th>{cases.map(c => <td><strong>{fmt(c.makeup.value)}</strong></td>)}</tr>
+              <tr><th scope="row">Intake range</th>{cases.map(c => <td>{range(c, "makeup")}</td>)}</tr>
+              <tr><th scope="row">Evaporation</th>{cases.map(c => <td>{fmt(c.evaporation.value)}</td>)}</tr>
+            </>
+          )}
+          <tr><th scope="row">Cooling wastewater</th>{cases.map(c => <td><strong>{fmt(c.blowdown.value)}</strong></td>)}</tr>
+          {sewer && (
+            <>
+              <tr><th scope="row">Wastewater range</th>{cases.map(c => <td>{range(c, "blowdown")}</td>)}</tr>
+              {pump != null && <tr><th scope="row">Share of pump capacity</th>{cases.map(c => <td>{pumpShare(c)}</td>)}</tr>}
+              <tr><th scope="row">Wastewater at four cycles</th>{cases.map(c => <td>{fmt(c.four_cycle_blowdown.value)}</td>)}</tr>
+            </>
+          )}
+          {supply && municipal != null && (
+            <>
+              <tr><th scope="row">Total city production</th>{cases.map(c => <td>{fmt(c.supply?.gross_production_mgd)}</td>)}</tr>
+              <tr><th scope="row">Zero-refill reserve (days)</th>{cases.map(c => <td>{c.supply?.drought_reserve_days_buildout}</td>)}</tr>
+            </>
+          )}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Assume the same wet cooling technology, {water.wue.value} liters evaporated per IT kilowatt-hour
+      and {water.cycles.value} cycles of concentration. Intake replaces evaporation and blowdown,
+      the wastewater drained to control mineral buildup. Ranges vary IT load alone.
+      These 24-hour scenarios exclude domestic use. The annual electricity load factor does
+      not apply to a full-load day. We round each flow independently.
+    </p>
+    {supply && municipal != null && (
+      <p>
+        The storage calculation adds each intake to {municipal} MGD of municipal production.
+        It asks how long full reservoirs would last without refill. Wastewater goes downstream
+        and does not replenish the reservoirs.
+      </p>
+    )}
+    {sewer && pump != null && ultimate && (
+      <p>
+        The pump station’s {pump} MGD firm capacity covers all campus wastewater.
+        At four cycles, more frequent draining raises ultimate blowdown to
+        {" "}{fmt(ultimate.four_cycle_blowdown.value)} MGD
+        {ultimate.four_cycle_blowdown.value != null && ultimate.four_cycle_blowdown.value > pump
+          ? ", above that rating even before domestic flows" : ""}.
+        This comparison establishes neither a permitted flow nor available treatment capacity.
+        No flow is assigned to a particular plant.
+      </p>
+    )}
+    <small>{request.source}{sewer && water.pump_capacity?.citation && <> · {water.pump_capacity.citation}</>}</small>
+  </section>
+)}
+
+<style>
+  .flow-table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 600; }
+  th, td { text-align: right; padding: .55rem; border-bottom: 1px solid currentColor; }
+  th:first-child { text-align: left; }
+  td { white-space: nowrap; }
+</style>
