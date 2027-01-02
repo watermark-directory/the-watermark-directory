@@ -7,6 +7,7 @@
  * each figure and its tag from the page that publishes it; this file only lays them out.
  */
 import EvidenceTag from "~/components/EvidenceTag.astro";
+import { hb176Href } from "~/lib/hb176";
 import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
 import { studyFacilities, studyHref } from "@watermark/core/study";
 import { treatmentHref } from "@watermark/core/treatmentWorks";
@@ -36,6 +37,7 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
   </nav>}
   {
     facilities.map((f) => {
+      const report = hb176Href(slug, f.key);
       const map=facilityMapHref(slug,f.key);
       const study = studies.some((s) => s.key === f.key) ? studyHref(slug, undefined, f.key) : null;
       const stage = FACILITY_STATUS_META[f.status];
@@ -67,7 +69,8 @@ const here = placeFindings(slug, new Date().toISOString().slice(0, 10));
           <HomeFigures figures={f.figures} />
           <div class="hf-nav">
             {f.isTreatmentWorks && <a href={withBase(treatmentHref(slug, f.key))} aria-label={`Compliance and reporting for ${f.name}`}>Compliance and reporting →</a>}
-          {map && <a href={withBase(map)} aria-label={`View ${f.name} on the map`}>View on map →</a>}
+            {report && <a href={withBase(report)} aria-label={`HB 176 impact report for ${f.name}`}>HB 176 impact report →</a>}
+            {map && <a href={withBase(map)} aria-label={`View ${f.name} on the map`}>View on map →</a>}
             {study && <a href={withBase(study)} aria-label={`Read the impact study for ${f.name}`}>Read the impact study →</a>}
           </div>
           {f.sources.length > 0 && (

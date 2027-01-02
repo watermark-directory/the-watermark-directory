@@ -1937,6 +1937,18 @@ export interface FacilityItem {
   end_use?: FacilityEndUse | null;
   end_use_citation?: string | null;
   facility_type?: string | null;
+  hb176?: {
+    as_of: string;
+    incentive: string;
+    outstanding: string;
+    geography: string;
+    environment: string;
+    scenario_mw: number;
+    scenario_basis: string;
+    scenario_years: number;
+    analysis_url: string;
+    records_url: string;
+  } | null;
   infrastructure?: {
     instrument: "permit" | "executed_utility_agreement";
     party: string;

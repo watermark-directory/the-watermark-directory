@@ -157,6 +157,17 @@
         "default": null,
         "title": "Facility Type"
       },
+      "hb176": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/HB176Review"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
       "infrastructure": {
         "anyOf": [
           {
@@ -1079,6 +1090,76 @@
         "ultimate"
       ],
       "title": "GridPollutant",
+      "type": "object"
+    },
+    "HB176Review": {
+      "additionalProperties": false,
+      "description": "Reviewed evidence for a single facility. Never infer an agreement from IT load.",
+      "properties": {
+        "as_of": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "As Of",
+          "type": "string"
+        },
+        "incentive": {
+          "minLength": 1,
+          "title": "Incentive",
+          "type": "string"
+        },
+        "outstanding": {
+          "minLength": 1,
+          "title": "Outstanding",
+          "type": "string"
+        },
+        "geography": {
+          "minLength": 1,
+          "title": "Geography",
+          "type": "string"
+        },
+        "environment": {
+          "minLength": 1,
+          "title": "Environment",
+          "type": "string"
+        },
+        "scenario_mw": {
+          "exclusiveMinimum": 25,
+          "title": "Scenario Mw",
+          "type": "number"
+        },
+        "scenario_basis": {
+          "minLength": 1,
+          "title": "Scenario Basis",
+          "type": "string"
+        },
+        "scenario_years": {
+          "exclusiveMinimum": 0,
+          "title": "Scenario Years",
+          "type": "integer"
+        },
+        "analysis_url": {
+          "pattern": "^https://[^\\s/]+/\\S+$",
+          "title": "Analysis Url",
+          "type": "string"
+        },
+        "records_url": {
+          "pattern": "^https://[^\\s/]+/\\S+$",
+          "title": "Records Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "as_of",
+        "incentive",
+        "outstanding",
+        "geography",
+        "environment",
+        "scenario_mw",
+        "scenario_basis",
+        "scenario_years",
+        "analysis_url",
+        "records_url"
+      ],
+      "title": "HB176Review",
       "type": "object"
     },
     "HallCandidate": {

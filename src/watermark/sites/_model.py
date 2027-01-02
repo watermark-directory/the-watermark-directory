@@ -603,6 +603,23 @@ class PermitEquipment(BaseModel):
         return self
 
 
+class HB176Review(BaseModel):
+    """Reviewed evidence for a single facility. Never infer an agreement from IT load."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
+
+    as_of: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    incentive: str = Field(min_length=1)
+    outstanding: str = Field(min_length=1)
+    geography: str = Field(min_length=1)
+    environment: str = Field(min_length=1)
+    scenario_mw: float = Field(gt=25, allow_inf_nan=False)
+    scenario_basis: str = Field(min_length=1)
+    scenario_years: int = Field(gt=0)
+    analysis_url: str = Field(pattern=r"^https://[^\s/]+/\S+$")
+    records_url: str = Field(pattern=r"^https://[^\s/]+/\S+$")
+
+
 class CampusInfrastructure(BaseModel):
     """A quantified permit scope or executed service reservation, never a demand input."""
 
@@ -760,6 +777,7 @@ class SiteFacility(BaseModel):
     footprint_relpath: str | None = None
     parcels_relpath: str | None = None
 
+    hb176: HB176Review | None = None
     infrastructure: CampusInfrastructure | None = None
     # The filed total includes overhead and cannot serve as an input to IT x PUE.
     design_capacity: FiledCampusCapacity | None = None
@@ -967,6 +985,7 @@ class SiteFacility(BaseModel):
             return self
         # The data-center dimensions, by the name a profile would set them under.
         dc_only: tuple[tuple[str, object], ...] = (
+            ("hb176", self.hb176),
             ("infrastructure", self.infrastructure),
             ("expansion_request_relpath", self.expansion_request_relpath),
             ("design_capacity", self.design_capacity),

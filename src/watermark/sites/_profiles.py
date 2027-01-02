@@ -55,6 +55,7 @@ from watermark.sites._model import (
     GensetRatingBasis,
     GridAirFactors,
     HallLayout,
+    HB176Review,
     IndirectDischarge,
     ItLoadGrounding,
     PaperMill,
@@ -304,6 +305,47 @@ _LIMA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project BOSC",
+            hb176=HB176Review(
+                as_of="2027-01-02",
+                incentive=(
+                    "The 2025 abatement alone generates no enhanced homeowner payment. "
+                    "Resolution 548-25 authorized a 75% exemption for 15 years per building. "
+                    "Later construction under that approval does not create a new incentive."
+                ),
+                outstanding=(
+                    "Check for a separate new incentive and an agreed peak. Verify whether "
+                    "prior payments satisfy the ordinary agreement exception. The 2025 road "
+                    "contract predates the law. Water and sewer contracts, the state exemption "
+                    "application and the first energization date need separate review."
+                ),
+                geography=(
+                    "Start with American Township. Deed 202508130008312 includes land in "
+                    "Sugar Creek Township too. Check the facility footprint and incentive "
+                    "parcel schedule before including both townships in the first tier."
+                ),
+                environment=(
+                    "Ohio EPA permit 2DP00130*AP limits the permitted outfall to 130,000 "
+                    "gallons a day. Buildings 1 and 2 share that interim limit to American "
+                    "Bath. The reported design splits up to 500,000 gallons a day between "
+                    "American Bath and American #2, with excess routed to Lima. Verify "
+                    "commissioning and actual flows before comparing the modeled 0.78 million "
+                    "gallons a day of full-campus blowdown. Plant totals cannot isolate this site."
+                ),
+                scenario_mw=348,
+                scenario_basis=(
+                    "Modeled facility draw from 275 MW of computing load and a 1.265 overhead "
+                    "factor, rounded to 348 MW. The agreed peak remains unknown."
+                ),
+                scenario_years=15,
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/lima-hb176-2027-01-02/findings.md"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/lima-hb176-records-2027-01-02/findings.md"
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=(
