@@ -1,0 +1,75 @@
+meta:
+  topic: Crown 56 and MARA Hopedale
+  generated_at: '2027-01-02'
+  model: GPT-6
+  county: Harrison
+  prior: ../ohio-construction-sweep-2026-12-30/permits.csv
+sources:
+  construction:
+    url: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf
+    snapshot: oepa/construction-stormwater/2027-01-01/Construction.pdf
+    sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+    page: 348
+  arkon:
+    snapshot: harrison/hopedale/arkon-energy-2024-accounts.pdf
+    url: https://find-and-update.company-information.service.gov.uk/company/15749408/filing-history/MzUwODU5ODI0M2FkaXF6a2N4/document
+    sha256: b92e2bb5c775d1efab3552cae1ea4c6aaafb22b3f7aff0482ebd9d895b3d03d3
+    pdf_pages: [50, 59, 88]
+    method: Scanned 2024 accounts read with local OCR and checked against indexed text.
+  mara_2024:
+    snapshot: harrison/hopedale/0001507605-25-000003.pdf
+    sha256: 6160134f846ea3495e8dddac942db83d998a9b4d1809f517618576180f86b1c1
+    pdf_pages: [99, 101, 142]
+    url: https://www.sec.gov/Archives/edgar/data/1507605/000150760525000003/mara-20241231.htm
+  mara_subs_2024: https://www.sec.gov/Archives/edgar/data/1507605/000150760525000003/exhibit211q4_2024.htm
+  mara_2025:
+    url: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/mara-20251231.htm
+    subsidiaries: https://www.sec.gov/Archives/edgar/data/1507605/000150760526000007/exhibit211q4_2025.htm
+    snapshot: monroe/hannibal/0001507605-26-000007.pdf
+    sha256: 06d4674c7abf097e898dfa89f788b12547547b4b714a4976ac33f7f916bcc5e2
+    pdf_pages: [76, 136]
+  baxtel: https://baxtel.com/data-center/mara-hopedale-ohio
+  portal:
+    url: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+    command: >-
+      uv run watermark oepa portal --county HARRISON --entity Crown --program '' --out /tmp/hope56/portal
+    rows: 8
+    truncated: false
+    index: epa-documents.csv
+    date_format: M/D/YYYY
+    noi_coordinates: [-80.9176897, 40.34278321]
+  permit:
+    url: https://geo.epa.ohio.gov/arcgis/rest/services/SurfaceWater/NPDES/FeatureServer/3/query
+    params:
+      where: ohio_epa_no LIKE '0GC04299%'
+      outFields: ohio_epa_no,permitdetail,facility_name,facility_addr1,facility_city,facility_county,issue_date,total_acres,facility_latitude,facility_longitude,permit_status,srclatlong,expiration_date,applicationid,permit_id,core_place_id
+      returnGeometry: true
+      outSR: 4326
+      f: json
+    response_sha256: 6d3a1645fd9cc2b24090edc6522c6cf0606e9dc4855cfebe5c9113f86156a996
+  parcel:
+    url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Parcels/FeatureServer/0/query
+    params:
+      geometry: '-80.9175,40.34277778'
+      geometryType: esriGeometryPoint
+      inSR: 4326
+      spatialRel: esriSpatialRelIntersects
+      outFields: PIN,PolSub,ACRES,OwnerName,PropertyAd,LEGAL1,LEGAL2,CLASS
+      returnGeometry: true
+      outSR: 4326
+      f: json
+    repeat_geometry: '-80.918,40.343'
+    response_sha256: 69a01c93702b9573fbe6d2de922e7eae2b35c0701421fe09cc360d44a3d0653e
+    method: Both queries returned identical bytes. Trim text padding and orient exterior counterclockwise. Test both EPA points for containment locally.
+  sales:
+    url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Sales/FeatureServer/0/query
+    params:
+      where: RESAPARCEL='130000424000' OR UPPER(RESAGRANTE) LIKE '%REMINED%' OR UPPER(RESAGRANTO) LIKE '%CROWN56%' OR UPPER(RESAGRANTE) LIKE '%CROWN56%'
+      outFields: RESAPARCEL,RESATAXYR,RESATYPE,RESAVOLUME,RESAPAGE,RESASALNUM,RESASALDTE,RESANUMPAR,RESAGRANTE,RESAGRANTO
+      returnGeometry: false
+      f: json
+    response_sha256: 76170f9bc06268a19632c7d4fa14ef98bc6f88a52b5eee8aaa3d580b27990c95
+    method: Keep parcel 130000424000 since 2022. Convert epoch milliseconds to UTC dates and preserve blank grantors.
+review:
+  status: needs-review
+  files: [findings.md, register.csv, site.geojson, sales.csv, epa-documents.csv]

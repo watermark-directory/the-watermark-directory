@@ -107,8 +107,9 @@ describe("summarizeCollections — against the committed Lima corpus", () => {
   // `4230062` (14.45 MB sanitary plan & profile) — deliberately NOT committed on Git-LFS budget
   // and recorded by sha256 in `data/documents/permits/bistrozzi-permits/filename-map.yaml`.
   // Committing either moves this number again and SHOULD.
-  it("summarizes all 22 collections", () => {
-    expect(summaries).toHaveLength(22);
+  it("summarizes all 23 collections", () => {
+    expect(summaries).toHaveLength(23);
+    expect(bySlug.get("harrison")?.count).toBe(9);
     expect(bySlug.get("monroe")?.count).toBe(5);
     // 3,350 -> 3,362 (#2089): the twelve committed eDocuments of the 2DP00130 / APP285104563
     // indirect-discharge application package under `oepa/lima/`. The portal serves 23 rows; the
@@ -155,7 +156,7 @@ describe("summarizeCollections — against the committed Lima corpus", () => {
     // Lima adds 171 Ohio EPA PDFs after duplicate review (9 initial, 14 compliance, 148 historical).
     // Ten Lyka sources, including two distinct PJM posting paths with identical bytes.
     // Two statewide Ohio EPA stormwater lists have inventory entries with downloads withheld.
-    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3618);
+    expect(summaries.reduce((n, s) => n + s.count, 0)).toBe(3627);
   });
 
   it("finds the one production that is half the catalog", () => {
@@ -214,8 +215,8 @@ describe("collectionLayout — the container level is earned", () => {
     expect(stormwater?.count).toBe(2);
   });
 
-  it("keeps the other 19 collections flat", () => {
-    expect(summaries.filter((s) => collectionLayout(s) === "flat")).toHaveLength(19);
+  it("keeps the other 20 collections flat", () => {
+    expect(summaries.filter((s) => collectionLayout(s) === "flat")).toHaveLength(20);
   });
 
   it("lets a flat collection paginate rather than forcing a container hop", () => {

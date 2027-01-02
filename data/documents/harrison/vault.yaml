@@ -1,0 +1,59 @@
+meta:
+  collection: documents/harrison
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2027-01-02T10:30:42+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 9
+    bytes: 18761321
+    distinct_addresses: 9
+artifacts:
+- rel: documents/harrison/hopedale/0001507605-25-000003.pdf
+  sha256: 6160134f846ea3495e8dddac942db83d998a9b4d1809f517618576180f86b1c1
+  bytes: 6690412
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/arkon-energy-2024-accounts.pdf
+  sha256: b92e2bb5c775d1efab3552cae1ea4c6aaafb22b3f7aff0482ebd9d895b3d03d3
+  bytes: 3783765
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/edoc-2527392.pdf
+  sha256: 67065668f493c31be57650a2472262f612b589eefb8d4475ba5b1cd2039c7a08
+  bytes: 10002
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/edoc-2527394.pdf
+  sha256: 3fc57abb1a760e24ec1cea77ba8782a4e4f79d994fa871b3feaf62b4054f6c9b
+  bytes: 10002
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/edoc-2527395.pdf
+  sha256: ad0692f9bd7a9b9fa92721809299010f8f116cceac92761dd191719f5706a717
+  bytes: 1364026
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/edoc-2527402.pdf
+  sha256: ffe36fa364c4971469f4787a3ea9023e56003ee98788c2bd6dc40aba8a3b5de0
+  bytes: 227694
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/edoc-2569443.pdf
+  sha256: 4c57ad673de121b4667fb37d557504c41ab8a158eefc39d2fd8a90e1215cc1d0
+  bytes: 5794745
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/edoc-2569445.pdf
+  sha256: eba0f0054461543eed852a8b7b0399fa93b810ad114b1a026bcba276d056f170
+  bytes: 20618
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/hopedale/edoc-2570345.pdf
+  sha256: 85040108167fdb148fbe497db59543506a6e5769c8948766dc5caa47a8acd363
+  bytes: 860057
+  media_type: application/pdf
+  redistributable: true
