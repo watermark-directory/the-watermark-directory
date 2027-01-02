@@ -1,0 +1,19 @@
+meta:
+  collection: documents/lancaster
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2027-01-02T08:31:22+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 1
+    bytes: 13203581
+    distinct_addresses: 1
+artifacts:
+- rel: documents/lancaster/council/07_15_2024_Council-Packet-All-In-One.pdf
+  sha256: cee81a50c93a453ec343751af397692ba7d6e41776f9af55efe11b1d364fa213
+  bytes: 13203581
+  media_type: application/pdf
+  redistributable: true

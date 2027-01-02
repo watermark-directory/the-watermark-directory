@@ -259,7 +259,12 @@ def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
         if key in aliases:
             assert f"oepa/lima/edoc-{key}.pdf" not in paths
             assert row["retained_sha256"] == records[aliases[key]]["portal_sha256"]
-    assert len(rels) == 3601, "a corpus change belongs in review, not a silent collision"
+    # The statewide Ohio EPA lists enter the reference inventory with downloads withheld.
+    assert {
+        "oepa/construction-stormwater/2027-01-01/Construction.pdf",
+        "oepa/construction-stormwater/2027-01-01/Copermittee.pdf",
+    } <= paths
+    assert len(rels) == 3603, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

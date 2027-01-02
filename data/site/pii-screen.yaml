@@ -7724,6 +7724,22 @@ documents:
   lacrpc/meetings/_04232026-278.pdf:
     sha256: 455cb7ed3591f5f25120c15b03e048ca33d7ad19d4ddd5fe096b25dac4be80a0
     result: baseline
+  lancaster/council/07_15_2024_Council-Packet-All-In-One.pdf:
+    sha256: cee81a50c93a453ec343751af397692ba7d6e41776f9af55efe11b1d364fa213
+    result: pii
+    method: pdf-text+ocr
+    pages: 70
+    screened_at: '2027-01-02'
+    tool_version: '2'
+    unread_pages:
+    - 25
+    findings:
+    - page: 32
+      kind: residential-roster
+      count: 1
+    - page: 34
+      kind: residential-roster
+      count: 1
   legal/datacenter-legislation/hb983_00_IN.pdf:
     sha256: ff8b8fc736ba5fc7f0f9a80d63afa231e310df0d17f9537b76d0452f6286d8c7
     result: baseline
@@ -15887,6 +15903,66 @@ documents:
   maumee-tmdl/maumee-watershed-nutrient-tmdl-faqs.pdf:
     sha256: 9b5ab7a283f95e42d24486472feecc3de3f392bc0727eb4fa70e90e8f7b4e670
     result: baseline
+  new-albany/planning-commission/26-0406-PC-Meeting-Packet-reduced.pdf:
+    sha256: 9053e1d6d629b9c1361e4990d6edf7dd5e4d458d8415504cf1006099a846a1cb
+    result: pii
+    method: pdf-text+ocr
+    pages: 166
+    screened_at: '2027-01-02'
+    tool_version: '2'
+    unread_pages:
+    - 133
+    findings:
+    - page: 58
+      kind: residential-roster
+      count: 1
+    - page: 61
+      kind: personal-phone
+      count: 1
+    - page: 80
+      kind: residential-roster
+      count: 1
+    - page: 81
+      kind: residential-roster
+      count: 1
+    - page: 101
+      kind: residential-roster
+      count: 1
+    - page: 151
+      kind: residential-roster
+      count: 1
+    - page: 164
+      kind: residential-roster
+      count: 1
+  new-albany/planning-commission/26-0420-PC-Meeting-Packet.pdf:
+    sha256: a6ad0be339f8dcfc7c3c438f714d43c4d7c5b7b25845c64c855ad52e36a5f185
+    result: clean
+    method: pdf-text+ocr
+    pages: 94
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  new-albany/planning-commission/Amended-Packet-26-0121-PC-Meeting-Reduced-1.pdf:
+    sha256: d03e61480fb3abefe2f179f62d8296ae87df2cfce4afbef1cd839034ac811758
+    result: pii
+    method: pdf-text+ocr
+    pages: 103
+    screened_at: '2027-01-02'
+    tool_version: '2'
+    unread_pages:
+    - 35
+    - 36
+    - 38
+    - 39
+    findings:
+    - page: 22
+      kind: residential-roster
+      count: 1
+    - page: 45
+      kind: residential-roster
+      count: 1
+    - page: 88
+      kind: residential-roster
+      count: 1
   odd/11062023-PIA-Decade.pdf:
     sha256: b050627877cd1bc190e315a3ea1711f79fce2b5b39066a68d75e23f56825da4e
     result: baseline
@@ -16338,6 +16414,2374 @@ documents:
   oepa/columbus/4PF00001.pdf:
     sha256: f4636a23bf8080c74ccf9004206edeb5965d485e8a3bf3c1a939c66e0c1d83cf
     result: baseline
+  oepa/construction-stormwater/2027-01-01/Construction.pdf:
+    sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+    result: pii
+    method: pdf-text
+    pages: 779
+    screened_at: '2027-01-02'
+    tool_version: '2'
+    findings:
+    - page: 1
+      kind: residential-roster
+      count: 1
+    - page: 2
+      kind: residential-roster
+      count: 1
+    - page: 3
+      kind: residential-roster
+      count: 1
+    - page: 4
+      kind: residential-roster
+      count: 1
+    - page: 5
+      kind: residential-roster
+      count: 1
+    - page: 6
+      kind: residential-roster
+      count: 1
+    - page: 7
+      kind: residential-roster
+      count: 1
+    - page: 8
+      kind: residential-roster
+      count: 1
+    - page: 9
+      kind: residential-roster
+      count: 1
+    - page: 10
+      kind: residential-roster
+      count: 1
+    - page: 11
+      kind: residential-roster
+      count: 1
+    - page: 12
+      kind: residential-roster
+      count: 1
+    - page: 13
+      kind: residential-roster
+      count: 1
+    - page: 14
+      kind: residential-roster
+      count: 1
+    - page: 15
+      kind: residential-roster
+      count: 1
+    - page: 16
+      kind: residential-roster
+      count: 1
+    - page: 17
+      kind: residential-roster
+      count: 1
+    - page: 18
+      kind: residential-roster
+      count: 1
+    - page: 19
+      kind: residential-roster
+      count: 1
+    - page: 20
+      kind: residential-roster
+      count: 1
+    - page: 21
+      kind: residential-roster
+      count: 1
+    - page: 22
+      kind: residential-roster
+      count: 1
+    - page: 23
+      kind: residential-roster
+      count: 1
+    - page: 24
+      kind: residential-roster
+      count: 1
+    - page: 25
+      kind: residential-roster
+      count: 1
+    - page: 26
+      kind: residential-roster
+      count: 1
+    - page: 27
+      kind: residential-roster
+      count: 1
+    - page: 28
+      kind: residential-roster
+      count: 1
+    - page: 29
+      kind: residential-roster
+      count: 1
+    - page: 30
+      kind: residential-roster
+      count: 1
+    - page: 31
+      kind: residential-roster
+      count: 1
+    - page: 32
+      kind: residential-roster
+      count: 1
+    - page: 33
+      kind: residential-roster
+      count: 1
+    - page: 34
+      kind: residential-roster
+      count: 1
+    - page: 35
+      kind: residential-roster
+      count: 1
+    - page: 36
+      kind: residential-roster
+      count: 1
+    - page: 37
+      kind: residential-roster
+      count: 1
+    - page: 38
+      kind: residential-roster
+      count: 1
+    - page: 39
+      kind: residential-roster
+      count: 1
+    - page: 40
+      kind: residential-roster
+      count: 1
+    - page: 41
+      kind: residential-roster
+      count: 1
+    - page: 42
+      kind: residential-roster
+      count: 1
+    - page: 43
+      kind: residential-roster
+      count: 1
+    - page: 44
+      kind: residential-roster
+      count: 1
+    - page: 45
+      kind: residential-roster
+      count: 1
+    - page: 46
+      kind: residential-roster
+      count: 1
+    - page: 47
+      kind: residential-roster
+      count: 1
+    - page: 48
+      kind: residential-roster
+      count: 1
+    - page: 49
+      kind: residential-roster
+      count: 1
+    - page: 50
+      kind: residential-roster
+      count: 1
+    - page: 51
+      kind: residential-roster
+      count: 1
+    - page: 52
+      kind: residential-roster
+      count: 1
+    - page: 53
+      kind: residential-roster
+      count: 1
+    - page: 54
+      kind: residential-roster
+      count: 1
+    - page: 55
+      kind: residential-roster
+      count: 1
+    - page: 56
+      kind: residential-roster
+      count: 1
+    - page: 57
+      kind: residential-roster
+      count: 1
+    - page: 58
+      kind: residential-roster
+      count: 1
+    - page: 59
+      kind: residential-roster
+      count: 1
+    - page: 60
+      kind: residential-roster
+      count: 1
+    - page: 61
+      kind: residential-roster
+      count: 1
+    - page: 62
+      kind: residential-roster
+      count: 1
+    - page: 63
+      kind: residential-roster
+      count: 1
+    - page: 64
+      kind: residential-roster
+      count: 1
+    - page: 65
+      kind: residential-roster
+      count: 1
+    - page: 66
+      kind: residential-roster
+      count: 1
+    - page: 67
+      kind: residential-roster
+      count: 1
+    - page: 68
+      kind: residential-roster
+      count: 1
+    - page: 69
+      kind: residential-roster
+      count: 1
+    - page: 70
+      kind: residential-roster
+      count: 1
+    - page: 71
+      kind: residential-roster
+      count: 1
+    - page: 72
+      kind: residential-roster
+      count: 1
+    - page: 73
+      kind: residential-roster
+      count: 1
+    - page: 74
+      kind: residential-roster
+      count: 1
+    - page: 75
+      kind: residential-roster
+      count: 1
+    - page: 76
+      kind: residential-roster
+      count: 1
+    - page: 77
+      kind: residential-roster
+      count: 1
+    - page: 78
+      kind: residential-roster
+      count: 1
+    - page: 79
+      kind: residential-roster
+      count: 1
+    - page: 80
+      kind: residential-roster
+      count: 1
+    - page: 81
+      kind: residential-roster
+      count: 1
+    - page: 82
+      kind: residential-roster
+      count: 1
+    - page: 83
+      kind: residential-roster
+      count: 1
+    - page: 84
+      kind: residential-roster
+      count: 1
+    - page: 85
+      kind: residential-roster
+      count: 1
+    - page: 86
+      kind: residential-roster
+      count: 1
+    - page: 87
+      kind: residential-roster
+      count: 1
+    - page: 88
+      kind: residential-roster
+      count: 1
+    - page: 89
+      kind: residential-roster
+      count: 1
+    - page: 90
+      kind: residential-roster
+      count: 1
+    - page: 91
+      kind: residential-roster
+      count: 1
+    - page: 92
+      kind: residential-roster
+      count: 1
+    - page: 93
+      kind: residential-roster
+      count: 1
+    - page: 94
+      kind: residential-roster
+      count: 1
+    - page: 95
+      kind: residential-roster
+      count: 1
+    - page: 96
+      kind: residential-roster
+      count: 1
+    - page: 97
+      kind: residential-roster
+      count: 1
+    - page: 98
+      kind: residential-roster
+      count: 1
+    - page: 99
+      kind: residential-roster
+      count: 1
+    - page: 100
+      kind: residential-roster
+      count: 1
+    - page: 101
+      kind: residential-roster
+      count: 1
+    - page: 102
+      kind: residential-roster
+      count: 1
+    - page: 103
+      kind: residential-roster
+      count: 1
+    - page: 104
+      kind: residential-roster
+      count: 1
+    - page: 105
+      kind: residential-roster
+      count: 1
+    - page: 106
+      kind: residential-roster
+      count: 1
+    - page: 107
+      kind: residential-roster
+      count: 1
+    - page: 108
+      kind: residential-roster
+      count: 1
+    - page: 109
+      kind: residential-roster
+      count: 1
+    - page: 110
+      kind: residential-roster
+      count: 1
+    - page: 111
+      kind: residential-roster
+      count: 1
+    - page: 112
+      kind: residential-roster
+      count: 1
+    - page: 113
+      kind: residential-roster
+      count: 1
+    - page: 114
+      kind: residential-roster
+      count: 1
+    - page: 115
+      kind: residential-roster
+      count: 1
+    - page: 116
+      kind: residential-roster
+      count: 1
+    - page: 117
+      kind: residential-roster
+      count: 1
+    - page: 118
+      kind: residential-roster
+      count: 1
+    - page: 119
+      kind: residential-roster
+      count: 1
+    - page: 120
+      kind: residential-roster
+      count: 1
+    - page: 121
+      kind: residential-roster
+      count: 1
+    - page: 122
+      kind: residential-roster
+      count: 1
+    - page: 123
+      kind: residential-roster
+      count: 1
+    - page: 124
+      kind: residential-roster
+      count: 1
+    - page: 125
+      kind: residential-roster
+      count: 1
+    - page: 126
+      kind: residential-roster
+      count: 1
+    - page: 127
+      kind: residential-roster
+      count: 1
+    - page: 128
+      kind: residential-roster
+      count: 1
+    - page: 129
+      kind: residential-roster
+      count: 1
+    - page: 130
+      kind: residential-roster
+      count: 1
+    - page: 131
+      kind: residential-roster
+      count: 1
+    - page: 132
+      kind: residential-roster
+      count: 1
+    - page: 133
+      kind: residential-roster
+      count: 1
+    - page: 134
+      kind: residential-roster
+      count: 1
+    - page: 135
+      kind: residential-roster
+      count: 1
+    - page: 136
+      kind: residential-roster
+      count: 1
+    - page: 137
+      kind: residential-roster
+      count: 1
+    - page: 138
+      kind: residential-roster
+      count: 1
+    - page: 139
+      kind: residential-roster
+      count: 1
+    - page: 140
+      kind: residential-roster
+      count: 1
+    - page: 141
+      kind: residential-roster
+      count: 1
+    - page: 142
+      kind: residential-roster
+      count: 1
+    - page: 143
+      kind: residential-roster
+      count: 1
+    - page: 144
+      kind: residential-roster
+      count: 1
+    - page: 145
+      kind: residential-roster
+      count: 1
+    - page: 146
+      kind: residential-roster
+      count: 1
+    - page: 147
+      kind: residential-roster
+      count: 1
+    - page: 148
+      kind: residential-roster
+      count: 1
+    - page: 149
+      kind: residential-roster
+      count: 1
+    - page: 150
+      kind: residential-roster
+      count: 1
+    - page: 151
+      kind: residential-roster
+      count: 1
+    - page: 152
+      kind: residential-roster
+      count: 1
+    - page: 153
+      kind: residential-roster
+      count: 1
+    - page: 154
+      kind: residential-roster
+      count: 1
+    - page: 155
+      kind: residential-roster
+      count: 1
+    - page: 156
+      kind: residential-roster
+      count: 1
+    - page: 157
+      kind: residential-roster
+      count: 1
+    - page: 158
+      kind: residential-roster
+      count: 1
+    - page: 159
+      kind: residential-roster
+      count: 1
+    - page: 160
+      kind: residential-roster
+      count: 1
+    - page: 161
+      kind: residential-roster
+      count: 1
+    - page: 162
+      kind: residential-roster
+      count: 1
+    - page: 163
+      kind: residential-roster
+      count: 1
+    - page: 164
+      kind: residential-roster
+      count: 1
+    - page: 165
+      kind: residential-roster
+      count: 1
+    - page: 166
+      kind: residential-roster
+      count: 1
+    - page: 167
+      kind: residential-roster
+      count: 1
+    - page: 168
+      kind: residential-roster
+      count: 1
+    - page: 169
+      kind: residential-roster
+      count: 1
+    - page: 170
+      kind: residential-roster
+      count: 1
+    - page: 171
+      kind: residential-roster
+      count: 1
+    - page: 172
+      kind: residential-roster
+      count: 1
+    - page: 173
+      kind: residential-roster
+      count: 1
+    - page: 174
+      kind: residential-roster
+      count: 1
+    - page: 175
+      kind: residential-roster
+      count: 1
+    - page: 176
+      kind: residential-roster
+      count: 1
+    - page: 177
+      kind: residential-roster
+      count: 1
+    - page: 178
+      kind: residential-roster
+      count: 1
+    - page: 179
+      kind: residential-roster
+      count: 1
+    - page: 180
+      kind: residential-roster
+      count: 1
+    - page: 181
+      kind: residential-roster
+      count: 1
+    - page: 182
+      kind: residential-roster
+      count: 1
+    - page: 183
+      kind: residential-roster
+      count: 1
+    - page: 184
+      kind: residential-roster
+      count: 1
+    - page: 185
+      kind: residential-roster
+      count: 1
+    - page: 186
+      kind: residential-roster
+      count: 1
+    - page: 187
+      kind: residential-roster
+      count: 1
+    - page: 188
+      kind: residential-roster
+      count: 1
+    - page: 189
+      kind: residential-roster
+      count: 1
+    - page: 190
+      kind: residential-roster
+      count: 1
+    - page: 191
+      kind: residential-roster
+      count: 1
+    - page: 192
+      kind: residential-roster
+      count: 1
+    - page: 193
+      kind: residential-roster
+      count: 1
+    - page: 194
+      kind: residential-roster
+      count: 1
+    - page: 195
+      kind: residential-roster
+      count: 1
+    - page: 196
+      kind: residential-roster
+      count: 1
+    - page: 197
+      kind: residential-roster
+      count: 1
+    - page: 198
+      kind: residential-roster
+      count: 1
+    - page: 199
+      kind: residential-roster
+      count: 1
+    - page: 200
+      kind: residential-roster
+      count: 1
+    - page: 201
+      kind: residential-roster
+      count: 1
+    - page: 202
+      kind: residential-roster
+      count: 1
+    - page: 203
+      kind: residential-roster
+      count: 1
+    - page: 204
+      kind: residential-roster
+      count: 1
+    - page: 205
+      kind: residential-roster
+      count: 1
+    - page: 206
+      kind: residential-roster
+      count: 1
+    - page: 207
+      kind: residential-roster
+      count: 1
+    - page: 208
+      kind: residential-roster
+      count: 1
+    - page: 209
+      kind: residential-roster
+      count: 1
+    - page: 210
+      kind: residential-roster
+      count: 1
+    - page: 211
+      kind: residential-roster
+      count: 1
+    - page: 212
+      kind: residential-roster
+      count: 1
+    - page: 213
+      kind: residential-roster
+      count: 1
+    - page: 214
+      kind: residential-roster
+      count: 1
+    - page: 215
+      kind: residential-roster
+      count: 1
+    - page: 216
+      kind: residential-roster
+      count: 1
+    - page: 217
+      kind: residential-roster
+      count: 1
+    - page: 218
+      kind: residential-roster
+      count: 1
+    - page: 219
+      kind: residential-roster
+      count: 1
+    - page: 220
+      kind: residential-roster
+      count: 1
+    - page: 221
+      kind: residential-roster
+      count: 1
+    - page: 222
+      kind: residential-roster
+      count: 1
+    - page: 223
+      kind: residential-roster
+      count: 1
+    - page: 224
+      kind: residential-roster
+      count: 1
+    - page: 225
+      kind: residential-roster
+      count: 1
+    - page: 226
+      kind: residential-roster
+      count: 1
+    - page: 227
+      kind: residential-roster
+      count: 1
+    - page: 228
+      kind: residential-roster
+      count: 1
+    - page: 229
+      kind: residential-roster
+      count: 1
+    - page: 230
+      kind: residential-roster
+      count: 1
+    - page: 231
+      kind: residential-roster
+      count: 1
+    - page: 232
+      kind: residential-roster
+      count: 1
+    - page: 233
+      kind: residential-roster
+      count: 1
+    - page: 234
+      kind: residential-roster
+      count: 1
+    - page: 235
+      kind: residential-roster
+      count: 1
+    - page: 236
+      kind: residential-roster
+      count: 1
+    - page: 237
+      kind: residential-roster
+      count: 1
+    - page: 238
+      kind: residential-roster
+      count: 1
+    - page: 239
+      kind: residential-roster
+      count: 1
+    - page: 240
+      kind: residential-roster
+      count: 1
+    - page: 241
+      kind: residential-roster
+      count: 1
+    - page: 242
+      kind: residential-roster
+      count: 1
+    - page: 243
+      kind: residential-roster
+      count: 1
+    - page: 244
+      kind: residential-roster
+      count: 1
+    - page: 245
+      kind: residential-roster
+      count: 1
+    - page: 246
+      kind: residential-roster
+      count: 1
+    - page: 247
+      kind: residential-roster
+      count: 1
+    - page: 248
+      kind: residential-roster
+      count: 1
+    - page: 249
+      kind: residential-roster
+      count: 1
+    - page: 250
+      kind: residential-roster
+      count: 1
+    - page: 251
+      kind: residential-roster
+      count: 1
+    - page: 252
+      kind: residential-roster
+      count: 1
+    - page: 253
+      kind: residential-roster
+      count: 1
+    - page: 254
+      kind: residential-roster
+      count: 1
+    - page: 255
+      kind: residential-roster
+      count: 1
+    - page: 256
+      kind: residential-roster
+      count: 1
+    - page: 257
+      kind: residential-roster
+      count: 1
+    - page: 258
+      kind: residential-roster
+      count: 1
+    - page: 259
+      kind: residential-roster
+      count: 1
+    - page: 260
+      kind: residential-roster
+      count: 1
+    - page: 261
+      kind: residential-roster
+      count: 1
+    - page: 262
+      kind: residential-roster
+      count: 1
+    - page: 263
+      kind: residential-roster
+      count: 1
+    - page: 264
+      kind: residential-roster
+      count: 1
+    - page: 265
+      kind: residential-roster
+      count: 1
+    - page: 266
+      kind: residential-roster
+      count: 1
+    - page: 267
+      kind: residential-roster
+      count: 1
+    - page: 268
+      kind: residential-roster
+      count: 1
+    - page: 269
+      kind: residential-roster
+      count: 1
+    - page: 270
+      kind: residential-roster
+      count: 1
+    - page: 271
+      kind: residential-roster
+      count: 1
+    - page: 272
+      kind: residential-roster
+      count: 1
+    - page: 273
+      kind: residential-roster
+      count: 1
+    - page: 274
+      kind: residential-roster
+      count: 1
+    - page: 275
+      kind: residential-roster
+      count: 1
+    - page: 276
+      kind: residential-roster
+      count: 1
+    - page: 277
+      kind: residential-roster
+      count: 1
+    - page: 278
+      kind: residential-roster
+      count: 1
+    - page: 279
+      kind: residential-roster
+      count: 1
+    - page: 280
+      kind: residential-roster
+      count: 1
+    - page: 281
+      kind: residential-roster
+      count: 1
+    - page: 282
+      kind: residential-roster
+      count: 1
+    - page: 283
+      kind: residential-roster
+      count: 1
+    - page: 284
+      kind: residential-roster
+      count: 1
+    - page: 285
+      kind: residential-roster
+      count: 1
+    - page: 286
+      kind: residential-roster
+      count: 1
+    - page: 287
+      kind: residential-roster
+      count: 1
+    - page: 288
+      kind: residential-roster
+      count: 1
+    - page: 289
+      kind: residential-roster
+      count: 1
+    - page: 290
+      kind: residential-roster
+      count: 1
+    - page: 291
+      kind: residential-roster
+      count: 1
+    - page: 292
+      kind: residential-roster
+      count: 1
+    - page: 293
+      kind: residential-roster
+      count: 1
+    - page: 294
+      kind: residential-roster
+      count: 1
+    - page: 295
+      kind: residential-roster
+      count: 1
+    - page: 296
+      kind: residential-roster
+      count: 1
+    - page: 297
+      kind: residential-roster
+      count: 1
+    - page: 298
+      kind: residential-roster
+      count: 1
+    - page: 299
+      kind: residential-roster
+      count: 1
+    - page: 300
+      kind: residential-roster
+      count: 1
+    - page: 301
+      kind: residential-roster
+      count: 1
+    - page: 302
+      kind: residential-roster
+      count: 1
+    - page: 303
+      kind: residential-roster
+      count: 1
+    - page: 304
+      kind: residential-roster
+      count: 1
+    - page: 305
+      kind: residential-roster
+      count: 1
+    - page: 306
+      kind: residential-roster
+      count: 1
+    - page: 307
+      kind: residential-roster
+      count: 1
+    - page: 308
+      kind: residential-roster
+      count: 1
+    - page: 309
+      kind: residential-roster
+      count: 1
+    - page: 310
+      kind: residential-roster
+      count: 1
+    - page: 311
+      kind: residential-roster
+      count: 1
+    - page: 312
+      kind: residential-roster
+      count: 1
+    - page: 313
+      kind: residential-roster
+      count: 1
+    - page: 314
+      kind: residential-roster
+      count: 1
+    - page: 315
+      kind: residential-roster
+      count: 1
+    - page: 316
+      kind: residential-roster
+      count: 1
+    - page: 317
+      kind: residential-roster
+      count: 1
+    - page: 318
+      kind: residential-roster
+      count: 1
+    - page: 319
+      kind: residential-roster
+      count: 1
+    - page: 320
+      kind: residential-roster
+      count: 1
+    - page: 321
+      kind: residential-roster
+      count: 1
+    - page: 322
+      kind: residential-roster
+      count: 1
+    - page: 323
+      kind: residential-roster
+      count: 1
+    - page: 324
+      kind: residential-roster
+      count: 1
+    - page: 325
+      kind: residential-roster
+      count: 1
+    - page: 326
+      kind: residential-roster
+      count: 1
+    - page: 327
+      kind: residential-roster
+      count: 1
+    - page: 328
+      kind: residential-roster
+      count: 1
+    - page: 329
+      kind: residential-roster
+      count: 1
+    - page: 330
+      kind: residential-roster
+      count: 1
+    - page: 331
+      kind: residential-roster
+      count: 1
+    - page: 332
+      kind: residential-roster
+      count: 1
+    - page: 333
+      kind: residential-roster
+      count: 1
+    - page: 334
+      kind: residential-roster
+      count: 1
+    - page: 335
+      kind: residential-roster
+      count: 1
+    - page: 336
+      kind: residential-roster
+      count: 1
+    - page: 337
+      kind: residential-roster
+      count: 1
+    - page: 338
+      kind: residential-roster
+      count: 1
+    - page: 339
+      kind: residential-roster
+      count: 1
+    - page: 340
+      kind: residential-roster
+      count: 1
+    - page: 341
+      kind: residential-roster
+      count: 1
+    - page: 342
+      kind: residential-roster
+      count: 1
+    - page: 343
+      kind: residential-roster
+      count: 1
+    - page: 344
+      kind: residential-roster
+      count: 1
+    - page: 345
+      kind: residential-roster
+      count: 1
+    - page: 346
+      kind: residential-roster
+      count: 1
+    - page: 347
+      kind: residential-roster
+      count: 1
+    - page: 348
+      kind: residential-roster
+      count: 1
+    - page: 349
+      kind: residential-roster
+      count: 1
+    - page: 350
+      kind: residential-roster
+      count: 1
+    - page: 351
+      kind: residential-roster
+      count: 1
+    - page: 352
+      kind: residential-roster
+      count: 1
+    - page: 353
+      kind: residential-roster
+      count: 1
+    - page: 354
+      kind: residential-roster
+      count: 1
+    - page: 355
+      kind: residential-roster
+      count: 1
+    - page: 356
+      kind: residential-roster
+      count: 1
+    - page: 357
+      kind: residential-roster
+      count: 1
+    - page: 358
+      kind: residential-roster
+      count: 1
+    - page: 359
+      kind: residential-roster
+      count: 1
+    - page: 360
+      kind: residential-roster
+      count: 1
+    - page: 361
+      kind: residential-roster
+      count: 1
+    - page: 362
+      kind: residential-roster
+      count: 1
+    - page: 363
+      kind: residential-roster
+      count: 1
+    - page: 364
+      kind: residential-roster
+      count: 1
+    - page: 365
+      kind: residential-roster
+      count: 1
+    - page: 366
+      kind: residential-roster
+      count: 1
+    - page: 367
+      kind: residential-roster
+      count: 1
+    - page: 368
+      kind: residential-roster
+      count: 1
+    - page: 369
+      kind: residential-roster
+      count: 1
+    - page: 370
+      kind: residential-roster
+      count: 1
+    - page: 371
+      kind: residential-roster
+      count: 1
+    - page: 372
+      kind: residential-roster
+      count: 1
+    - page: 373
+      kind: residential-roster
+      count: 1
+    - page: 374
+      kind: residential-roster
+      count: 1
+    - page: 375
+      kind: residential-roster
+      count: 1
+    - page: 376
+      kind: residential-roster
+      count: 1
+    - page: 377
+      kind: residential-roster
+      count: 1
+    - page: 378
+      kind: residential-roster
+      count: 1
+    - page: 379
+      kind: residential-roster
+      count: 1
+    - page: 380
+      kind: residential-roster
+      count: 1
+    - page: 381
+      kind: residential-roster
+      count: 1
+    - page: 382
+      kind: residential-roster
+      count: 1
+    - page: 383
+      kind: residential-roster
+      count: 1
+    - page: 384
+      kind: residential-roster
+      count: 1
+    - page: 385
+      kind: residential-roster
+      count: 1
+    - page: 386
+      kind: residential-roster
+      count: 1
+    - page: 387
+      kind: residential-roster
+      count: 1
+    - page: 388
+      kind: residential-roster
+      count: 1
+    - page: 389
+      kind: residential-roster
+      count: 1
+    - page: 390
+      kind: residential-roster
+      count: 1
+    - page: 391
+      kind: residential-roster
+      count: 1
+    - page: 392
+      kind: residential-roster
+      count: 1
+    - page: 393
+      kind: residential-roster
+      count: 1
+    - page: 394
+      kind: residential-roster
+      count: 1
+    - page: 395
+      kind: residential-roster
+      count: 1
+    - page: 396
+      kind: residential-roster
+      count: 1
+    - page: 397
+      kind: residential-roster
+      count: 1
+    - page: 398
+      kind: residential-roster
+      count: 1
+    - page: 399
+      kind: residential-roster
+      count: 1
+    - page: 400
+      kind: residential-roster
+      count: 1
+    - page: 401
+      kind: residential-roster
+      count: 1
+    - page: 402
+      kind: residential-roster
+      count: 1
+    - page: 403
+      kind: residential-roster
+      count: 1
+    - page: 404
+      kind: residential-roster
+      count: 1
+    - page: 405
+      kind: residential-roster
+      count: 1
+    - page: 406
+      kind: residential-roster
+      count: 1
+    - page: 407
+      kind: residential-roster
+      count: 1
+    - page: 408
+      kind: residential-roster
+      count: 1
+    - page: 409
+      kind: residential-roster
+      count: 1
+    - page: 410
+      kind: residential-roster
+      count: 1
+    - page: 411
+      kind: residential-roster
+      count: 1
+    - page: 412
+      kind: residential-roster
+      count: 1
+    - page: 413
+      kind: residential-roster
+      count: 1
+    - page: 414
+      kind: residential-roster
+      count: 1
+    - page: 415
+      kind: residential-roster
+      count: 1
+    - page: 416
+      kind: residential-roster
+      count: 1
+    - page: 417
+      kind: residential-roster
+      count: 1
+    - page: 418
+      kind: residential-roster
+      count: 1
+    - page: 419
+      kind: residential-roster
+      count: 1
+    - page: 420
+      kind: residential-roster
+      count: 1
+    - page: 421
+      kind: residential-roster
+      count: 1
+    - page: 422
+      kind: residential-roster
+      count: 1
+    - page: 423
+      kind: residential-roster
+      count: 1
+    - page: 424
+      kind: residential-roster
+      count: 1
+    - page: 425
+      kind: residential-roster
+      count: 1
+    - page: 426
+      kind: residential-roster
+      count: 1
+    - page: 427
+      kind: residential-roster
+      count: 1
+    - page: 428
+      kind: residential-roster
+      count: 1
+    - page: 429
+      kind: residential-roster
+      count: 1
+    - page: 430
+      kind: residential-roster
+      count: 1
+    - page: 431
+      kind: residential-roster
+      count: 1
+    - page: 432
+      kind: residential-roster
+      count: 1
+    - page: 433
+      kind: residential-roster
+      count: 1
+    - page: 434
+      kind: residential-roster
+      count: 1
+    - page: 435
+      kind: residential-roster
+      count: 1
+    - page: 436
+      kind: residential-roster
+      count: 1
+    - page: 437
+      kind: residential-roster
+      count: 1
+    - page: 438
+      kind: residential-roster
+      count: 1
+    - page: 439
+      kind: residential-roster
+      count: 1
+    - page: 440
+      kind: residential-roster
+      count: 1
+    - page: 441
+      kind: residential-roster
+      count: 1
+    - page: 442
+      kind: residential-roster
+      count: 1
+    - page: 443
+      kind: residential-roster
+      count: 1
+    - page: 444
+      kind: residential-roster
+      count: 1
+    - page: 445
+      kind: residential-roster
+      count: 1
+    - page: 446
+      kind: residential-roster
+      count: 1
+    - page: 447
+      kind: residential-roster
+      count: 1
+    - page: 448
+      kind: residential-roster
+      count: 1
+    - page: 449
+      kind: residential-roster
+      count: 1
+    - page: 450
+      kind: residential-roster
+      count: 1
+    - page: 451
+      kind: residential-roster
+      count: 1
+    - page: 452
+      kind: residential-roster
+      count: 1
+    - page: 453
+      kind: residential-roster
+      count: 1
+    - page: 454
+      kind: residential-roster
+      count: 1
+    - page: 455
+      kind: residential-roster
+      count: 1
+    - page: 456
+      kind: residential-roster
+      count: 1
+    - page: 457
+      kind: residential-roster
+      count: 1
+    - page: 458
+      kind: residential-roster
+      count: 1
+    - page: 459
+      kind: residential-roster
+      count: 1
+    - page: 460
+      kind: residential-roster
+      count: 1
+    - page: 461
+      kind: residential-roster
+      count: 1
+    - page: 462
+      kind: residential-roster
+      count: 1
+    - page: 463
+      kind: residential-roster
+      count: 1
+    - page: 464
+      kind: residential-roster
+      count: 1
+    - page: 465
+      kind: residential-roster
+      count: 1
+    - page: 466
+      kind: residential-roster
+      count: 1
+    - page: 467
+      kind: residential-roster
+      count: 1
+    - page: 468
+      kind: residential-roster
+      count: 1
+    - page: 469
+      kind: residential-roster
+      count: 1
+    - page: 470
+      kind: residential-roster
+      count: 1
+    - page: 471
+      kind: residential-roster
+      count: 1
+    - page: 472
+      kind: residential-roster
+      count: 1
+    - page: 473
+      kind: residential-roster
+      count: 1
+    - page: 474
+      kind: residential-roster
+      count: 1
+    - page: 475
+      kind: residential-roster
+      count: 1
+    - page: 476
+      kind: residential-roster
+      count: 1
+    - page: 477
+      kind: residential-roster
+      count: 1
+    - page: 478
+      kind: residential-roster
+      count: 1
+    - page: 479
+      kind: residential-roster
+      count: 1
+    - page: 480
+      kind: residential-roster
+      count: 1
+    - page: 481
+      kind: residential-roster
+      count: 1
+    - page: 482
+      kind: residential-roster
+      count: 1
+    - page: 483
+      kind: residential-roster
+      count: 1
+    - page: 484
+      kind: residential-roster
+      count: 1
+    - page: 485
+      kind: residential-roster
+      count: 1
+    - page: 486
+      kind: residential-roster
+      count: 1
+    - page: 487
+      kind: residential-roster
+      count: 1
+    - page: 488
+      kind: residential-roster
+      count: 1
+    - page: 489
+      kind: residential-roster
+      count: 1
+    - page: 490
+      kind: residential-roster
+      count: 1
+    - page: 491
+      kind: residential-roster
+      count: 1
+    - page: 492
+      kind: residential-roster
+      count: 1
+    - page: 493
+      kind: residential-roster
+      count: 1
+    - page: 494
+      kind: residential-roster
+      count: 1
+    - page: 495
+      kind: residential-roster
+      count: 1
+    - page: 496
+      kind: residential-roster
+      count: 1
+    - page: 497
+      kind: residential-roster
+      count: 1
+    - page: 498
+      kind: residential-roster
+      count: 1
+    - page: 499
+      kind: residential-roster
+      count: 1
+    - page: 500
+      kind: residential-roster
+      count: 1
+    - page: 501
+      kind: residential-roster
+      count: 1
+    - page: 502
+      kind: residential-roster
+      count: 1
+    - page: 503
+      kind: residential-roster
+      count: 1
+    - page: 504
+      kind: residential-roster
+      count: 1
+    - page: 505
+      kind: residential-roster
+      count: 1
+    - page: 506
+      kind: residential-roster
+      count: 1
+    - page: 507
+      kind: residential-roster
+      count: 1
+    - page: 508
+      kind: residential-roster
+      count: 1
+    - page: 509
+      kind: residential-roster
+      count: 1
+    - page: 510
+      kind: residential-roster
+      count: 1
+    - page: 511
+      kind: residential-roster
+      count: 1
+    - page: 512
+      kind: residential-roster
+      count: 1
+    - page: 513
+      kind: residential-roster
+      count: 1
+    - page: 514
+      kind: residential-roster
+      count: 1
+    - page: 515
+      kind: residential-roster
+      count: 1
+    - page: 516
+      kind: residential-roster
+      count: 1
+    - page: 517
+      kind: residential-roster
+      count: 1
+    - page: 518
+      kind: residential-roster
+      count: 1
+    - page: 519
+      kind: residential-roster
+      count: 1
+    - page: 520
+      kind: residential-roster
+      count: 1
+    - page: 521
+      kind: residential-roster
+      count: 1
+    - page: 522
+      kind: residential-roster
+      count: 1
+    - page: 523
+      kind: residential-roster
+      count: 1
+    - page: 524
+      kind: residential-roster
+      count: 1
+    - page: 525
+      kind: residential-roster
+      count: 1
+    - page: 526
+      kind: residential-roster
+      count: 1
+    - page: 527
+      kind: residential-roster
+      count: 1
+    - page: 528
+      kind: residential-roster
+      count: 1
+    - page: 529
+      kind: residential-roster
+      count: 1
+    - page: 530
+      kind: residential-roster
+      count: 1
+    - page: 531
+      kind: residential-roster
+      count: 1
+    - page: 532
+      kind: residential-roster
+      count: 1
+    - page: 533
+      kind: residential-roster
+      count: 1
+    - page: 534
+      kind: residential-roster
+      count: 1
+    - page: 535
+      kind: residential-roster
+      count: 1
+    - page: 536
+      kind: residential-roster
+      count: 1
+    - page: 537
+      kind: residential-roster
+      count: 1
+    - page: 538
+      kind: residential-roster
+      count: 1
+    - page: 539
+      kind: residential-roster
+      count: 1
+    - page: 540
+      kind: residential-roster
+      count: 1
+    - page: 541
+      kind: residential-roster
+      count: 1
+    - page: 542
+      kind: residential-roster
+      count: 1
+    - page: 543
+      kind: residential-roster
+      count: 1
+    - page: 544
+      kind: residential-roster
+      count: 1
+    - page: 545
+      kind: residential-roster
+      count: 1
+    - page: 546
+      kind: residential-roster
+      count: 1
+    - page: 547
+      kind: residential-roster
+      count: 1
+    - page: 548
+      kind: residential-roster
+      count: 1
+    - page: 549
+      kind: residential-roster
+      count: 1
+    - page: 550
+      kind: residential-roster
+      count: 1
+    - page: 551
+      kind: residential-roster
+      count: 1
+    - page: 552
+      kind: residential-roster
+      count: 1
+    - page: 553
+      kind: residential-roster
+      count: 1
+    - page: 554
+      kind: residential-roster
+      count: 1
+    - page: 555
+      kind: residential-roster
+      count: 1
+    - page: 556
+      kind: residential-roster
+      count: 1
+    - page: 557
+      kind: residential-roster
+      count: 1
+    - page: 558
+      kind: residential-roster
+      count: 1
+    - page: 559
+      kind: residential-roster
+      count: 1
+    - page: 560
+      kind: residential-roster
+      count: 1
+    - page: 561
+      kind: residential-roster
+      count: 1
+    - page: 562
+      kind: residential-roster
+      count: 1
+    - page: 563
+      kind: residential-roster
+      count: 1
+    - page: 564
+      kind: residential-roster
+      count: 1
+    - page: 565
+      kind: residential-roster
+      count: 1
+    - page: 566
+      kind: residential-roster
+      count: 1
+    - page: 567
+      kind: residential-roster
+      count: 1
+    - page: 568
+      kind: residential-roster
+      count: 1
+    - page: 569
+      kind: residential-roster
+      count: 1
+    - page: 570
+      kind: residential-roster
+      count: 1
+    - page: 571
+      kind: residential-roster
+      count: 1
+    - page: 572
+      kind: residential-roster
+      count: 1
+    - page: 573
+      kind: residential-roster
+      count: 1
+    - page: 574
+      kind: residential-roster
+      count: 1
+    - page: 575
+      kind: residential-roster
+      count: 1
+    - page: 576
+      kind: residential-roster
+      count: 1
+    - page: 577
+      kind: residential-roster
+      count: 1
+    - page: 578
+      kind: residential-roster
+      count: 1
+    - page: 579
+      kind: residential-roster
+      count: 1
+    - page: 580
+      kind: residential-roster
+      count: 1
+    - page: 581
+      kind: residential-roster
+      count: 1
+    - page: 582
+      kind: residential-roster
+      count: 1
+    - page: 583
+      kind: residential-roster
+      count: 1
+    - page: 584
+      kind: residential-roster
+      count: 1
+    - page: 585
+      kind: residential-roster
+      count: 1
+    - page: 586
+      kind: residential-roster
+      count: 1
+    - page: 587
+      kind: residential-roster
+      count: 1
+    - page: 588
+      kind: residential-roster
+      count: 1
+    - page: 589
+      kind: residential-roster
+      count: 1
+    - page: 590
+      kind: residential-roster
+      count: 1
+    - page: 591
+      kind: residential-roster
+      count: 1
+    - page: 592
+      kind: residential-roster
+      count: 1
+    - page: 593
+      kind: residential-roster
+      count: 1
+    - page: 594
+      kind: residential-roster
+      count: 1
+    - page: 595
+      kind: residential-roster
+      count: 1
+    - page: 596
+      kind: residential-roster
+      count: 1
+    - page: 597
+      kind: residential-roster
+      count: 1
+    - page: 598
+      kind: residential-roster
+      count: 1
+    - page: 599
+      kind: residential-roster
+      count: 1
+    - page: 600
+      kind: residential-roster
+      count: 1
+    - page: 601
+      kind: residential-roster
+      count: 1
+    - page: 602
+      kind: residential-roster
+      count: 1
+    - page: 603
+      kind: residential-roster
+      count: 1
+    - page: 604
+      kind: residential-roster
+      count: 1
+    - page: 605
+      kind: residential-roster
+      count: 1
+    - page: 606
+      kind: residential-roster
+      count: 1
+    - page: 607
+      kind: residential-roster
+      count: 1
+    - page: 608
+      kind: residential-roster
+      count: 1
+    - page: 609
+      kind: residential-roster
+      count: 1
+    - page: 610
+      kind: residential-roster
+      count: 1
+    - page: 611
+      kind: residential-roster
+      count: 1
+    - page: 612
+      kind: residential-roster
+      count: 1
+    - page: 613
+      kind: residential-roster
+      count: 1
+    - page: 614
+      kind: residential-roster
+      count: 1
+    - page: 615
+      kind: residential-roster
+      count: 1
+    - page: 616
+      kind: residential-roster
+      count: 1
+    - page: 617
+      kind: residential-roster
+      count: 1
+    - page: 618
+      kind: residential-roster
+      count: 1
+    - page: 619
+      kind: residential-roster
+      count: 1
+    - page: 620
+      kind: residential-roster
+      count: 1
+    - page: 621
+      kind: residential-roster
+      count: 1
+    - page: 622
+      kind: residential-roster
+      count: 1
+    - page: 623
+      kind: residential-roster
+      count: 1
+    - page: 624
+      kind: residential-roster
+      count: 1
+    - page: 625
+      kind: residential-roster
+      count: 1
+    - page: 626
+      kind: residential-roster
+      count: 1
+    - page: 627
+      kind: residential-roster
+      count: 1
+    - page: 628
+      kind: residential-roster
+      count: 1
+    - page: 629
+      kind: residential-roster
+      count: 1
+    - page: 630
+      kind: residential-roster
+      count: 1
+    - page: 631
+      kind: residential-roster
+      count: 1
+    - page: 632
+      kind: residential-roster
+      count: 1
+    - page: 633
+      kind: residential-roster
+      count: 1
+    - page: 634
+      kind: residential-roster
+      count: 1
+    - page: 635
+      kind: residential-roster
+      count: 1
+    - page: 636
+      kind: residential-roster
+      count: 1
+    - page: 637
+      kind: residential-roster
+      count: 1
+    - page: 638
+      kind: residential-roster
+      count: 1
+    - page: 639
+      kind: residential-roster
+      count: 1
+    - page: 640
+      kind: residential-roster
+      count: 1
+    - page: 641
+      kind: residential-roster
+      count: 1
+    - page: 642
+      kind: residential-roster
+      count: 1
+    - page: 643
+      kind: residential-roster
+      count: 1
+    - page: 644
+      kind: residential-roster
+      count: 1
+    - page: 645
+      kind: residential-roster
+      count: 1
+    - page: 646
+      kind: residential-roster
+      count: 1
+    - page: 647
+      kind: residential-roster
+      count: 1
+    - page: 648
+      kind: residential-roster
+      count: 1
+    - page: 649
+      kind: residential-roster
+      count: 1
+    - page: 650
+      kind: residential-roster
+      count: 1
+    - page: 651
+      kind: residential-roster
+      count: 1
+    - page: 652
+      kind: residential-roster
+      count: 1
+    - page: 653
+      kind: residential-roster
+      count: 1
+    - page: 654
+      kind: residential-roster
+      count: 1
+    - page: 655
+      kind: residential-roster
+      count: 1
+    - page: 656
+      kind: residential-roster
+      count: 1
+    - page: 657
+      kind: residential-roster
+      count: 1
+    - page: 658
+      kind: residential-roster
+      count: 1
+    - page: 659
+      kind: residential-roster
+      count: 1
+    - page: 660
+      kind: residential-roster
+      count: 1
+    - page: 661
+      kind: residential-roster
+      count: 1
+    - page: 662
+      kind: residential-roster
+      count: 1
+    - page: 663
+      kind: residential-roster
+      count: 1
+    - page: 664
+      kind: residential-roster
+      count: 1
+    - page: 665
+      kind: residential-roster
+      count: 1
+    - page: 666
+      kind: residential-roster
+      count: 1
+    - page: 667
+      kind: residential-roster
+      count: 1
+    - page: 668
+      kind: residential-roster
+      count: 1
+    - page: 669
+      kind: residential-roster
+      count: 1
+    - page: 670
+      kind: residential-roster
+      count: 1
+    - page: 671
+      kind: residential-roster
+      count: 1
+    - page: 672
+      kind: residential-roster
+      count: 1
+    - page: 673
+      kind: residential-roster
+      count: 1
+    - page: 674
+      kind: residential-roster
+      count: 1
+    - page: 675
+      kind: residential-roster
+      count: 1
+    - page: 676
+      kind: residential-roster
+      count: 1
+    - page: 677
+      kind: residential-roster
+      count: 1
+    - page: 678
+      kind: residential-roster
+      count: 1
+    - page: 679
+      kind: residential-roster
+      count: 1
+    - page: 680
+      kind: residential-roster
+      count: 1
+    - page: 681
+      kind: residential-roster
+      count: 1
+    - page: 682
+      kind: residential-roster
+      count: 1
+    - page: 683
+      kind: residential-roster
+      count: 1
+    - page: 684
+      kind: residential-roster
+      count: 1
+    - page: 685
+      kind: residential-roster
+      count: 1
+    - page: 686
+      kind: residential-roster
+      count: 1
+    - page: 687
+      kind: residential-roster
+      count: 1
+    - page: 688
+      kind: residential-roster
+      count: 1
+    - page: 689
+      kind: residential-roster
+      count: 1
+    - page: 690
+      kind: residential-roster
+      count: 1
+    - page: 691
+      kind: residential-roster
+      count: 1
+    - page: 692
+      kind: residential-roster
+      count: 1
+    - page: 693
+      kind: residential-roster
+      count: 1
+    - page: 694
+      kind: residential-roster
+      count: 1
+    - page: 695
+      kind: residential-roster
+      count: 1
+    - page: 696
+      kind: residential-roster
+      count: 1
+    - page: 697
+      kind: residential-roster
+      count: 1
+    - page: 698
+      kind: residential-roster
+      count: 1
+    - page: 699
+      kind: residential-roster
+      count: 1
+    - page: 700
+      kind: residential-roster
+      count: 1
+    - page: 701
+      kind: residential-roster
+      count: 1
+    - page: 702
+      kind: residential-roster
+      count: 1
+    - page: 703
+      kind: residential-roster
+      count: 1
+    - page: 704
+      kind: residential-roster
+      count: 1
+    - page: 705
+      kind: residential-roster
+      count: 1
+    - page: 706
+      kind: residential-roster
+      count: 1
+    - page: 707
+      kind: residential-roster
+      count: 1
+    - page: 708
+      kind: residential-roster
+      count: 1
+    - page: 709
+      kind: residential-roster
+      count: 1
+    - page: 710
+      kind: residential-roster
+      count: 1
+    - page: 711
+      kind: residential-roster
+      count: 1
+    - page: 712
+      kind: residential-roster
+      count: 1
+    - page: 713
+      kind: residential-roster
+      count: 1
+    - page: 714
+      kind: residential-roster
+      count: 1
+    - page: 715
+      kind: residential-roster
+      count: 1
+    - page: 716
+      kind: residential-roster
+      count: 1
+    - page: 717
+      kind: residential-roster
+      count: 1
+    - page: 718
+      kind: residential-roster
+      count: 1
+    - page: 719
+      kind: residential-roster
+      count: 1
+    - page: 720
+      kind: residential-roster
+      count: 1
+    - page: 721
+      kind: residential-roster
+      count: 1
+    - page: 722
+      kind: residential-roster
+      count: 1
+    - page: 723
+      kind: residential-roster
+      count: 1
+    - page: 724
+      kind: residential-roster
+      count: 1
+    - page: 725
+      kind: residential-roster
+      count: 1
+    - page: 726
+      kind: residential-roster
+      count: 1
+    - page: 727
+      kind: residential-roster
+      count: 1
+    - page: 728
+      kind: residential-roster
+      count: 1
+    - page: 729
+      kind: residential-roster
+      count: 1
+    - page: 730
+      kind: residential-roster
+      count: 1
+    - page: 731
+      kind: residential-roster
+      count: 1
+    - page: 732
+      kind: residential-roster
+      count: 1
+    - page: 733
+      kind: residential-roster
+      count: 1
+    - page: 734
+      kind: residential-roster
+      count: 1
+    - page: 735
+      kind: residential-roster
+      count: 1
+    - page: 736
+      kind: residential-roster
+      count: 1
+    - page: 737
+      kind: residential-roster
+      count: 1
+    - page: 738
+      kind: residential-roster
+      count: 1
+    - page: 739
+      kind: residential-roster
+      count: 1
+    - page: 740
+      kind: residential-roster
+      count: 1
+    - page: 741
+      kind: residential-roster
+      count: 1
+    - page: 742
+      kind: residential-roster
+      count: 1
+    - page: 743
+      kind: residential-roster
+      count: 1
+    - page: 744
+      kind: residential-roster
+      count: 1
+    - page: 745
+      kind: residential-roster
+      count: 1
+    - page: 746
+      kind: residential-roster
+      count: 1
+    - page: 747
+      kind: residential-roster
+      count: 1
+    - page: 748
+      kind: residential-roster
+      count: 1
+    - page: 749
+      kind: residential-roster
+      count: 1
+    - page: 750
+      kind: residential-roster
+      count: 1
+    - page: 751
+      kind: residential-roster
+      count: 1
+    - page: 752
+      kind: residential-roster
+      count: 1
+    - page: 753
+      kind: residential-roster
+      count: 1
+    - page: 754
+      kind: residential-roster
+      count: 1
+    - page: 755
+      kind: residential-roster
+      count: 1
+    - page: 756
+      kind: residential-roster
+      count: 1
+    - page: 757
+      kind: residential-roster
+      count: 1
+    - page: 758
+      kind: residential-roster
+      count: 1
+    - page: 759
+      kind: residential-roster
+      count: 1
+    - page: 760
+      kind: residential-roster
+      count: 1
+    - page: 761
+      kind: residential-roster
+      count: 1
+    - page: 762
+      kind: residential-roster
+      count: 1
+    - page: 763
+      kind: residential-roster
+      count: 1
+    - page: 764
+      kind: residential-roster
+      count: 1
+    - page: 765
+      kind: residential-roster
+      count: 1
+    - page: 766
+      kind: residential-roster
+      count: 1
+    - page: 767
+      kind: residential-roster
+      count: 1
+    - page: 768
+      kind: residential-roster
+      count: 1
+    - page: 769
+      kind: residential-roster
+      count: 1
+    - page: 770
+      kind: residential-roster
+      count: 1
+    - page: 771
+      kind: residential-roster
+      count: 1
+    - page: 772
+      kind: residential-roster
+      count: 1
+    - page: 773
+      kind: residential-roster
+      count: 1
+    - page: 774
+      kind: residential-roster
+      count: 1
+    - page: 775
+      kind: residential-roster
+      count: 1
+    - page: 776
+      kind: residential-roster
+      count: 1
+    - page: 777
+      kind: residential-roster
+      count: 1
+    - page: 778
+      kind: residential-roster
+      count: 1
+    - page: 779
+      kind: residential-roster
+      count: 1
+  oepa/construction-stormwater/2027-01-01/Copermittee.pdf:
+    sha256: d25d17ef54dbde09975d3ea342822e6483af321f3ba59f34b25345232dd52257
+    result: pii
+    method: pdf-text
+    pages: 146
+    screened_at: '2027-01-02'
+    tool_version: '2'
+    findings:
+    - page: 52
+      kind: residential-roster
+      count: 1
+    - page: 57
+      kind: residential-roster
+      count: 1
+    - page: 58
+      kind: residential-roster
+      count: 1
+    - page: 123
+      kind: residential-roster
+      count: 1
+    - page: 133
+      kind: residential-roster
+      count: 1
   oepa/coshocton/0PD00004.pdf:
     sha256: 47a2b9a8a370778cc980d449a895b8a0a4eb8934f7a6c132f7c33f3e22788d4c
     result: baseline
@@ -31055,6 +33499,50 @@ documents:
     pages: 21
     screened_at: '2026-12-27'
     tool_version: '1'
+  wilmington/clinton-county-rpc/2023-33-- R+L Disaster Recovery Data Center.pdf:
+    sha256: f5a9879f197ec7588c724ba4e37b965eca9ab12e5d306d8a8cddca12e2f36046
+    result: unreadable
+    method: pdf-text+ocr
+    pages: 209
+    screened_at: '2027-01-02'
+    tool_version: '2'
+    unread_pages:
+    - 209
+  wilmington/clinton-county-rpc/2023-35--R+L Carriers Site Plan Review.pdf:
+    sha256: 8a76421f012a67733acea8c49900d6f6dc2b3e3f6c20a0b6900125b069167886
+    result: clean
+    method: pdf-text
+    pages: 2
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  wilmington/clinton-county-rpc/2024-12-- R+L - Final Site Plan.pdf:
+    sha256: a0f961a77bac7aefd8a581a861f65db8f57dae12ebc928115dd923baa21a2b6a
+    result: clean
+    method: pdf-text
+    pages: 1
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  wilmington/clinton-county-rpc/Minutes for August 15 , 2023.docx:
+    sha256: 73d1998048bc0a3b33b41e51dce93edb916462d360f9874ae605f577fbac88ad
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  wilmington/clinton-county-rpc/Minutes for May 21,  2024.docx:
+    sha256: 380888bce8c58756787fac04e794cbc49add087b4b814c819453e15a94ef1805
+    result: clean
+    method: native-docx
+    pages: 1
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  wilmington/clinton-county-rpc/R+L POLE BARN SHEETSET.pdf:
+    sha256: 556cc125b1aed09254666c61a0147353d4cd94681d26d4ec3a4dd3fc4c338e99
+    result: clean
+    method: pdf-text
+    pages: 8
+    screened_at: '2027-01-02'
+    tool_version: '2'
   wilmington/council/approved-minutes-2025/2025-12-04 Council Minutes.pdf:
     sha256: 720433e28405593efe025ae57802776b81487f27b835cae21ed368e5c2585eae
     result: clean

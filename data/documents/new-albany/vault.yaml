@@ -1,0 +1,29 @@
+meta:
+  collection: documents/new-albany
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2027-01-02T08:31:22+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 3
+    bytes: 77444607
+    distinct_addresses: 3
+artifacts:
+- rel: documents/new-albany/planning-commission/26-0406-PC-Meeting-Packet-reduced.pdf
+  sha256: 9053e1d6d629b9c1361e4990d6edf7dd5e4d458d8415504cf1006099a846a1cb
+  bytes: 33370685
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/new-albany/planning-commission/26-0420-PC-Meeting-Packet.pdf
+  sha256: a6ad0be339f8dcfc7c3c438f714d43c4d7c5b7b25845c64c855ad52e36a5f185
+  bytes: 15995528
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/new-albany/planning-commission/Amended-Packet-26-0121-PC-Meeting-Reduced-1.pdf
+  sha256: d03e61480fb3abefe2f179f62d8296ae87df2cfce4afbef1cd839034ac811758
+  bytes: 28078394
+  media_type: application/pdf
+  redistributable: true

@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-30T23:14:19+00:00'
+  generated_at: '2027-01-02T08:31:22+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 666
-    bytes: 3651046315
-    distinct_addresses: 658
+    artifacts: 668
+    bytes: 3656396370
+    distinct_addresses: 660
 artifacts:
 - rel: documents/oepa/2DP00130.pdf
   sha256: ae76bff9b192bd0d17c69fbdb14df96198a48e0d7804da346debc4f55b4f22e8
@@ -240,6 +240,16 @@ artifacts:
 - rel: documents/oepa/columbus/4PF00001.pdf
   sha256: f4636a23bf8080c74ccf9004206edeb5965d485e8a3bf3c1a939c66e0c1d83cf
   bytes: 1681764
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/construction-stormwater/2027-01-01/Construction.pdf
+  sha256: a54ef8fd62dbecbc8fbcd04d930f01dd4a7382c3dbf991d94d8eaa7c9aa8cbad
+  bytes: 4351423
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/oepa/construction-stormwater/2027-01-01/Copermittee.pdf
+  sha256: d25d17ef54dbde09975d3ea342822e6483af321f3ba59f34b25345232dd52257
+  bytes: 998632
   media_type: application/pdf
   redistributable: true
 - rel: documents/oepa/coshocton/0PD00004.pdf

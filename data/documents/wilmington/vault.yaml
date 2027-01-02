@@ -5,13 +5,43 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2026-12-28T13:54:31+00:00'
+  generated_at: '2027-01-02T08:31:22+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 22
-    bytes: 16520783
-    distinct_addresses: 22
+    artifacts: 28
+    bytes: 55500026
+    distinct_addresses: 28
 artifacts:
+- rel: documents/wilmington/clinton-county-rpc/2023-33-- R+L Disaster Recovery Data Center.pdf
+  sha256: f5a9879f197ec7588c724ba4e37b965eca9ab12e5d306d8a8cddca12e2f36046
+  bytes: 35052956
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/clinton-county-rpc/2023-35--R+L Carriers Site Plan Review.pdf
+  sha256: 8a76421f012a67733acea8c49900d6f6dc2b3e3f6c20a0b6900125b069167886
+  bytes: 160782
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/clinton-county-rpc/2024-12-- R+L - Final Site Plan.pdf
+  sha256: a0f961a77bac7aefd8a581a861f65db8f57dae12ebc928115dd923baa21a2b6a
+  bytes: 152672
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/wilmington/clinton-county-rpc/Minutes for August 15 , 2023.docx
+  sha256: 73d1998048bc0a3b33b41e51dce93edb916462d360f9874ae605f577fbac88ad
+  bytes: 34367
+  media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  redistributable: true
+- rel: documents/wilmington/clinton-county-rpc/Minutes for May 21,  2024.docx
+  sha256: 380888bce8c58756787fac04e794cbc49add087b4b814c819453e15a94ef1805
+  bytes: 26044
+  media_type: application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  redistributable: true
+- rel: documents/wilmington/clinton-county-rpc/R+L POLE BARN SHEETSET.pdf
+  sha256: 556cc125b1aed09254666c61a0147353d4cd94681d26d4ec3a4dd3fc4c338e99
+  bytes: 3552422
+  media_type: application/pdf
+  redistributable: true
 - rel: documents/wilmington/council/approved-minutes-2025/2025-12-04 Council Minutes.pdf
   sha256: 720433e28405593efe025ae57802776b81487f27b835cae21ed368e5c2585eae
   bytes: 371821
