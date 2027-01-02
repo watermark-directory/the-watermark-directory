@@ -4877,7 +4877,7 @@ _PIKETON = SiteProfile(
             name="PORTS-Pike Technology Campus",
             key="ports-pike",
             hb176_federal_lease=(
-                "SB Energy’s S-1 reports that Pike County Portsmouth DC LLC signed a "
+                "The SB Energy S-1 reports that Pike County Portsmouth DC LLC signed a "
                 "Department of Energy lease on February 26, 2026 for one data center building. "
                 "Most planned buildings are on private land. The federal exclusion may apply. "
                 "Check the lease, parcel boundaries and integrated project plans before "
