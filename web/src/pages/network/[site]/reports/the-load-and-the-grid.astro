@@ -17,6 +17,7 @@ export const getStaticPaths = () => openSectionPaths("reports");
  *
  * Island-over-SSR: the inference table is the no-JS fallback; the simulator is the island.
  */
+import ServiceExpansion from "~/components/ServiceExpansion.astro";
 import GridLoadScreen from "@watermark/viz/islands/GridLoadScreen.tsx";
 import RedactionReveal from "~/components/RedactionReveal.astro";
 import ReportShell from "~/layouts/ReportShell.astro";
@@ -214,6 +215,7 @@ const description =
         </p>
       </article>
     </noscript>
+    <ServiceExpansion />
 </ReportShell>
 
 <style>

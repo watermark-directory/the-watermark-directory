@@ -33,6 +33,7 @@ from watermark.air.aermod.runs import DispersionRun
 from watermark.air.aermod.schedules import OutageWeather
 from watermark.air.aermod.windows import PlacementExperiment, WindowRun
 from watermark.air.residential import ResidentialInventory
+from watermark.facility.power import ServiceExpansion
 from watermark.facility_plan import BuildingPlan
 from watermark.provenance import Confidence as Confidence
 from watermark.provenance import EvidenceRegister, source_is_verified
@@ -998,7 +999,8 @@ from watermark.sites._model import (
 # 2.34.2: optional facility.design_capacity for a filed whole-campus design.
 # 2.34.3: optional facility.infrastructure documents the scope of a permit or agreement.
 # 2.35.0: dry_air separates water-free heat rejection from a disclosed sealed loop.
-CONTRACT_VERSION = "2.35.0"
+# 2.35.1: optional facility.service_expansion keeps requested service outside current IT load.
+CONTRACT_VERSION = "2.35.1"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1205,6 +1207,7 @@ class FacilityItem(BaseModel):
     end_use_citation: str | None = None
     facility_type: str | None = None  # the freetext site-plan type, retained alongside end_use
     infrastructure: CampusInfrastructure | None = None
+    service_expansion: ServiceExpansion | None = None
     design_capacity: FiledCampusCapacity | None = None
     it_load_mw: float | None = None  # central IT load; None ⇒ load entirely [open]
     it_load_low_mw: float | None = None

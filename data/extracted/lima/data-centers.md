@@ -297,6 +297,12 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   proposed route and assigns the site connection cost to the unnamed customer.
   See the [tracker watch](watch/pjm-oh016.watch.yaml) and [siting watch](watch/lyka-opsb.watch.yaml).
   Approval, contracted demand and actual use remain `[open]`.
+- **Conditional expansion** `[inference]`. If the [unnamed request](../grid/aep-lyka-transmission-2026.project.yaml)
+  belongs to BOSC and the entire service level supplies the campus at peak, the
+  [facility PUE assumptions](../../reference/compute/rack-density.yaml) imply about
+  **395 MW IT initially** or **712 MW IT ultimately**. Each figure is a campus total.
+  The 275 MW estimate still drives the current grid, economics and water calculations.
+  See the [scenario calculations](../../../docs/the-load-and-the-grid.md#conditional-expansion-at-bosc).
 - **Cooling towers: 36** (P120–P155). `[verified]` final PTI.
 - **Campus layout:** three generator groups of 38 (GEN 1/2/3) and three cooling-tower groups of 12
   (TWR 1/2/3) — the emission-unit grouping corroborates a **three-data-hall** campus. `[verified]`.

@@ -45,9 +45,10 @@ from typing import Any, Literal, cast
 from pydantic import BaseModel, ConfigDict
 
 from watermark.config import Settings, get_settings
+from watermark.facility.consumption import LOAD_FACTOR, annual_consumption_gwh
 from watermark.facility.screening import design_screen
 from watermark.hydrology.model import ProvenancedValue
-from watermark.sites import CoolingModelType, active_profile
+from watermark.sites import CoolingModelType, SiteFacility, active_profile
 from watermark.yamlio import safe_load
 
 # The air-permit-disclosed facility constants (genset count/rating, IT load, the permit
@@ -168,6 +169,67 @@ class GenerationConfig(BaseModel):
         None  # MGD additional condenser pathway, if combined
     )
     note: str = ""
+
+
+class ExpansionCase(BaseModel):
+    """One whole-campus total under full use of requested service."""
+
+    service_mw: float
+    it_low_mw: float
+    it_mw: float
+    it_high_mw: float
+    annual_gwh: float
+
+
+class ServiceExpansion(BaseModel):
+    """Conditional totals kept outside PowerBasis and all current-load aggregates."""
+
+    need: str
+    source: str
+    attribution: Literal["[inference]"]
+    pue_low: float
+    pue: float
+    pue_high: float
+    load_factor: float
+    initial: ExpansionCase
+    ultimate: ExpansionCase
+
+
+def service_expansion(fac: SiteFacility, settings: Settings) -> ServiceExpansion | None:
+    """Invert requested facility MW only where the site links a PJM extraction."""
+    rel = fac.expansion_request_relpath
+    if not rel or fac.it_load_mw is None:
+        return None
+    path = settings.data_dir / rel
+    if not path.is_file():
+        return None
+    teac = safe_load(path.read_text(encoding="utf-8"))["pjm_teac"]
+    request = teac["delivery_request"]
+    if request["tag"] != "[verified]" or request["customer"] is not None:
+        raise ValueError(f"Review the unnamed customer expansion scenarios in {rel}")
+    low, high = _load_pue_band(settings, fac.cooling_model)
+
+    def case(mw: float) -> ExpansionCase:
+        bracket = design_screen(mw, low, high)
+        return ExpansionCase(
+            service_mw=mw,
+            it_low_mw=bracket.low,
+            it_mw=bracket.central,
+            it_high_mw=bracket.high,
+            annual_gwh=annual_consumption_gwh(mw),
+        )
+
+    return ServiceExpansion(
+        need=request["need"],
+        source=request["source"],
+        attribution=teac["bosc_load_attribution"]["tag"],
+        pue_low=low,
+        pue=round((low + high) / 2, 6),
+        pue_high=high,
+        load_factor=LOAD_FACTOR,
+        initial=case(request["initial_demand_mw"]),
+        ultimate=case(request["ultimate_demand_mw"]),
+    )
 
 
 class PowerBasis(BaseModel):

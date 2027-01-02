@@ -52,6 +52,30 @@ carried as inferences, not facts. The honest version of the headline is: a stand
 the record sizes at ~313 MW, around a working load the record lets you _estimate_ at a
 city's scale but never states.
 
+## Conditional expansion at BOSC
+
+The [Lyka record](../data/extracted/grid/aep-lyka-transmission-2026.project.yaml) documents
+an unnamed customer's request for 500 MW initially and 900 MW ultimately (AEP-2025-OH016).
+The proposed connection on the same corridor supports a BOSC attribution `[inference]`.
+AEP grouped five requests in its proposal. It has yet to identify the OH016 customer.
+
+If BOSC takes the full requested level as its peak facility draw, how much could go to IT?
+The [power model](../src/watermark/facility/power.py) divides each level by the current
+[evaporative cooling PUE](../data/reference/compute/rack-density.yaml). At fixed service,
+the highest PUE (1.43) leaves the least for IT and the lowest (1.10) leaves the most.
+
+| Conditional case | Facility MW | IT MW at PUE 1.265 | IT MW at PUE 1.43–1.10 | Campus GWh/year |
+| --- | ---: | ---: | ---: | ---: |
+| Initial | 500 | 395.3 | 349.7–454.5 | 3,942 |
+| Ultimate | 900 | 711.5 | 629.4–818.2 | 7,095.6 |
+
+Annual energy = facility MW × 8,760 hours × [0.90 load factor](../src/watermark/facility/consumption.py)
+÷ 1,000. These are alternative campus totals. Neither case establishes contracted demand,
+a construction schedule or how much capacity the customer would use. Both exceed the IT
+range inferred from today's backup record even at the highest PUE. We would need evidence
+of additional equipment or a different backup strategy to reconcile either with that record.
+The current 275 MW midpoint still drives the grid, water and economics calculations below.
+
 ———
 
 ## a city's worth of demand on one corridor

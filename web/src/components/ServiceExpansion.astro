@@ -1,0 +1,71 @@
+---
+import { hasFeed, loadFeed } from "@watermark/core/bundle";
+import { campusToSize } from "@watermark/core/facility";
+import type { FacilityItem } from "@watermark/core/feeds";
+
+const campus = hasFeed("facility") ? campusToSize(loadFeed<FacilityItem[]>("facility")) : null;
+const expansion = campus?.service_expansion;
+const current = campus?.it_load_mw;
+---
+{expansion && current != null && (
+  <section class="service-expansion">
+    <h2>How much computing could the requested service support?</h2>
+    <p>
+      Our current estimate for {campus.name} remains <strong>{current} MW of IT load</strong>
+      {" "}({campus.it_load_low_mw}–{campus.it_load_high_mw} MW) <code>[inference]</code>.
+      The customer in PJM request {expansion.need} is unnamed. Linking it to {campus.name}
+      remains an <code>[inference]</code>.
+    </p>
+    <p>
+      If the request belongs to this campus and it uses the full service level at peak,
+      each row represents the whole campus. The ultimate level replaces the initial level.
+      Neither adds to the current estimate.
+    </p>
+    <div class="scroll">
+      <table>
+        <caption>Conditional expansion scenarios at full buildout of each stage</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stage</th>
+            <th scope="col">Grid service (MW)</th>
+            <th scope="col">IT estimate (MW)</th>
+            <th scope="col">IT range (MW)</th>
+            <th scope="col">Campus energy (GWh/year)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {([expansion.initial, expansion.ultimate]).map((row, index) => (
+            <tr>
+              <th scope="row">{index === 0 ? "Initial" : "Ultimate"}</th>
+              <td>{row.service_mw}</td>
+              <td><strong>{row.it_mw}</strong></td>
+              <td>{row.it_low_mw}–{row.it_high_mw}</td>
+              <td>{row.annual_gwh.toLocaleString("en-US", { maximumFractionDigits: 1 })}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Divide grid service by the assumed power usage effectiveness (PUE) of {expansion.pue}
+      to estimate IT load. The range varies PUE from {expansion.pue_low} to {expansion.pue_high}
+      using the current cooling assumptions. Higher cooling and electrical losses leave less
+      power for computing. Annual energy assumes {expansion.load_factor * 100}% of peak
+      across 8,760 hours.
+    </p>
+    <p>
+      <strong>Source</strong> · {expansion.source}. The request establishes no commitment
+      to build either stage. Actual demand, timing and the equipment needed for expansion
+      remain open. The current grid and water estimates exclude both cases.
+    </p>
+  </section>
+)}
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 600; }
+  th, td { padding: 0.6rem; border-bottom: 1px solid currentColor; text-align: right; }
+  th:first-child { text-align: left; }
+  td { white-space: nowrap; }
+</style>

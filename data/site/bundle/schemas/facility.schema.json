@@ -168,6 +168,17 @@
         ],
         "default": null
       },
+      "service_expansion": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ServiceExpansion"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
       "design_capacity": {
         "anyOf": [
           {
@@ -828,6 +839,40 @@
       "title": "DcEndUse",
       "type": "string"
     },
+    "ExpansionCase": {
+      "description": "One whole-campus total under full use of requested service.",
+      "properties": {
+        "service_mw": {
+          "title": "Service Mw",
+          "type": "number"
+        },
+        "it_low_mw": {
+          "title": "It Low Mw",
+          "type": "number"
+        },
+        "it_mw": {
+          "title": "It Mw",
+          "type": "number"
+        },
+        "it_high_mw": {
+          "title": "It High Mw",
+          "type": "number"
+        },
+        "annual_gwh": {
+          "title": "Annual Gwh",
+          "type": "number"
+        }
+      },
+      "required": [
+        "service_mw",
+        "it_low_mw",
+        "it_mw",
+        "it_high_mw",
+        "annual_gwh"
+      ],
+      "title": "ExpansionCase",
+      "type": "object"
+    },
     "FacilityBoundary": {
       "additionalProperties": false,
       "description": "Reviewed feature identifiers in this site's campus or federal land layer.\n\nA shared assemblage can include unrelated parcels. Selection is always explicit,\neven for a primary facility, and includes all parts of a multipart feature.",
@@ -1355,6 +1400,59 @@
         "scenes"
       ],
       "title": "SatelliteSeries",
+      "type": "object"
+    },
+    "ServiceExpansion": {
+      "description": "Conditional totals kept outside PowerBasis and all current-load aggregates.",
+      "properties": {
+        "need": {
+          "title": "Need",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "attribution": {
+          "const": "[inference]",
+          "title": "Attribution",
+          "type": "string"
+        },
+        "pue_low": {
+          "title": "Pue Low",
+          "type": "number"
+        },
+        "pue": {
+          "title": "Pue",
+          "type": "number"
+        },
+        "pue_high": {
+          "title": "Pue High",
+          "type": "number"
+        },
+        "load_factor": {
+          "title": "Load Factor",
+          "type": "number"
+        },
+        "initial": {
+          "$ref": "#/$defs/ExpansionCase"
+        },
+        "ultimate": {
+          "$ref": "#/$defs/ExpansionCase"
+        }
+      },
+      "required": [
+        "need",
+        "source",
+        "attribution",
+        "pue_low",
+        "pue",
+        "pue_high",
+        "load_factor",
+        "initial",
+        "ultimate"
+      ],
+      "title": "ServiceExpansion",
       "type": "object"
     },
     "SiteArea": {

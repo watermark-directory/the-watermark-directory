@@ -11,6 +11,7 @@ skipped) / summary absent for a site with no disclosed facility, exactly like th
 from __future__ import annotations
 
 from watermark.config import Settings, get_settings
+from watermark.facility.power import service_expansion
 from watermark.facility_plan import BuildingPlan
 from watermark.site.feeds import FacilityItem, FacilitySummary
 from watermark.sites import SiteFacility, SiteProfile, active_profile
@@ -96,6 +97,7 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 end_use_citation=fac.end_use_citation,
                 facility_type=fac.facility_type,
                 infrastructure=fac.infrastructure,
+                service_expansion=service_expansion(fac, settings),
                 design_capacity=fac.design_capacity,
                 it_load_mw=fac.it_load_mw,
                 it_load_low_mw=fac.it_load_low_mw,
