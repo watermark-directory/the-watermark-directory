@@ -839,6 +839,40 @@
       "title": "DcEndUse",
       "type": "string"
     },
+    "ExpansionAir": {
+      "properties": {
+        "subregion": {
+          "title": "Subregion",
+          "type": "string"
+        },
+        "year": {
+          "title": "Year",
+          "type": "integer"
+        },
+        "baseline_gwh": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "co2e": {
+          "$ref": "#/$defs/GridPollutant"
+        },
+        "nox": {
+          "$ref": "#/$defs/GridPollutant"
+        },
+        "so2": {
+          "$ref": "#/$defs/GridPollutant"
+        }
+      },
+      "required": [
+        "subregion",
+        "year",
+        "baseline_gwh",
+        "co2e",
+        "nox",
+        "so2"
+      ],
+      "title": "ExpansionAir",
+      "type": "object"
+    },
     "ExpansionCase": {
       "description": "One whole-campus total under full use of requested service.",
       "properties": {
@@ -1022,6 +1056,30 @@
       ],
       "title": "GensetRatingBasis",
       "type": "string"
+    },
+    "GridPollutant": {
+      "properties": {
+        "annual_lb_mwh": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "baseline": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "initial": {
+          "$ref": "#/$defs/ProvenancedValue"
+        },
+        "ultimate": {
+          "$ref": "#/$defs/ProvenancedValue"
+        }
+      },
+      "required": [
+        "annual_lb_mwh",
+        "baseline",
+        "initial",
+        "ultimate"
+      ],
+      "title": "GridPollutant",
+      "type": "object"
     },
     "HallCandidate": {
       "additionalProperties": false,
@@ -1574,6 +1632,17 @@
           "anyOf": [
             {
               "$ref": "#/$defs/ExpansionWater"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "air": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ExpansionAir"
             },
             {
               "type": "null"

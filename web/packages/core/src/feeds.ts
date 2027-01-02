@@ -1893,6 +1893,13 @@ export interface TowerCase {
   supply: WaterBudget | null;
 }
 
+export interface GridPollutant {
+  annual_lb_mwh: ProvenancedValue;
+  baseline: ProvenancedValue;
+  initial: ProvenancedValue;
+  ultimate: ProvenancedValue;
+}
+
 export interface ExpansionCase {
   service_mw: number;
   it_low_mw: number;
@@ -1950,6 +1957,14 @@ export interface FacilityItem {
     load_factor: number;
     initial: ExpansionCase;
     ultimate: ExpansionCase;
+    air?: {
+      subregion: string;
+      year: number;
+      baseline_gwh: ProvenancedValue;
+      co2e: GridPollutant;
+      nox: GridPollutant;
+      so2: GridPollutant;
+    } | null;
     water?: {
       wue: ProvenancedValue;
       cycles: ProvenancedValue;

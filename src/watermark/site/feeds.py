@@ -1002,7 +1002,8 @@ from watermark.sites._model import (
 # 2.35.1: optional facility.service_expansion keeps requested service outside current IT load.
 # 2.35.2: optional facility.service_expansion.water for conditional wet-tower comparisons.
 # 2.35.3: conditional service expansion in economics-scenarios, isolated from the ledger.
-CONTRACT_VERSION = "2.35.3"
+# 2.35.4: optional facility.service_expansion.air regional inventories.
+CONTRACT_VERSION = "2.35.4"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are

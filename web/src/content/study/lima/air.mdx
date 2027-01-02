@@ -1,8 +1,10 @@
 ---
 chapter: air
 live: true
-updated: "2026-12-23"
+updated: "2027-01-02"
 ---
+
+import ExpansionAir from "~/components/ExpansionAir.astro";
 
 The peak-concentration column above holds modeled values. They come from one AERMOD run of
 the whole permitted fleet, all 115 engines at the permit's load rate, over a year of weather
@@ -40,13 +42,18 @@ tons per year of nitrogen oxides (NOx) and
 96.06 tons per year of carbon monoxide. Those caps are the real limit on how much the
 generator fleet may run.
 
-The study tests three runtime bands against them, for all 114 engines:
+The study tests 114 hall engines and one hub engine. Each case includes 100 hours
+of maintenance and readiness testing per engine, the upper allowance. Adding 18 hours
+at load keeps both annual totals within the caps. Adding 72 hours instead puts both
+above their caps. This screen does not establish actual runtime or a violation.
 
-<ul>
-  <li><strong>100 hours per year, maintenance and readiness testing only</strong> — the routine allowance. Within the caps.</li>
-  <li><strong>18 hours per year of forced dispatch</strong> — the central reliability band. Within the caps.</li>
-  <li><strong>72 hours per year of forced dispatch</strong> — the high reliability band. This band breaks the NOx cap.</li>
-</ul>
+<ExpansionAir local />
+
+The <Cite record="permits/4132514.epa.yaml">same permit</Cite> limits the 36 cooling
+towers to about 4.0 short tons of PM₁₀ and 1.4 short tons of PM₂.₅ per year combined
+across the towers. Those limits apply to the permitted equipment. Estimating airborne
+particles at either service level would require circulation rates, drift losses and
+dissolved solids. Makeup water alone cannot tell us how much escapes into the air.
 
 ## Why 72 hours is not a hypothetical
 

@@ -53,6 +53,7 @@ from watermark.sites._model import (
     FederalInstallation,
     FiledCampusCapacity,
     GensetRatingBasis,
+    GridAirFactors,
     HallLayout,
     IndirectDischarge,
     ItLoadGrounding,
@@ -496,6 +497,14 @@ _LIMA = SiteProfile(
         "tap for Lyka. Assigning the unnamed OH016 request to BOSC remains [inference]."
     ),
     # grid
+    grid_air_factors=GridAirFactors(
+        subregion="RFCW",
+        year=2023,
+        co2e_lb_mwh=916.054,
+        nox_lb_mwh=0.422,
+        so2_lb_mwh=0.412,
+        citation="EPA eGRID2023 rev 2, RFC West annual output rates, https://www.epa.gov/egrid/summary-data",
+    ),
     lmp_usd_mwh=45.81,  # connector-sourced AEP-zone 2025 day-ahead annual mean (#121)
     lmp_citation=(
         "PJM Data Miner 2 da_hrl_lmps, AEP zone (pnode 8445784), 2025 day-ahead annual mean "

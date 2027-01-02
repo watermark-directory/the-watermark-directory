@@ -110,6 +110,46 @@ The [indirect discharge notice](../data/extracted/oepa/2DP00130.npdes.yaml) name
 Bath. The model assigns no flow to any plant and makes no finding about approved throughput,
 pollutant loads, downstream dilution or compliance.
 
+### Grid emissions and local air quality
+
+The link between BOSC and the unnamed AEP-2025-OH016 customer remains `[inference]`.
+The current 275 MW IT estimate implies 347.9 MW total draw at central PUE. Each
+alternative is already a facility load. Multiply each draw by 8,760 hours and 90%
+once, then apply historical grid averages to the full electricity requirement.
+
+| Whole campus | GWh/year | CO₂e (metric tonnes/year) | NOₓ (short tons/year) | SO₂ (short tons/year) |
+|---|---:|---:|---:|---:|
+| Current estimate | 2,742.8 | 1,139,693 | 578.7 | 565.0 |
+| Initial 500 MW service | 3,942.0 | 1,637,961 | 831.8 | 812.1 |
+| Ultimate 900 MW service | 7,095.6 | 2,948,329 | 1,497.2 | 1,461.7 |
+
+The two increases from baseline are **498,268 and 1,808,636 metric tonnes CO₂e/year**
+before rounding the totals. All inventories are `[inference]`. The centroid of the
+[parcel union](../data/reference/periplus/bosc-parcels.geojson) (40.79653° N, 84.12301° W)
+falls within RFC West and outside the multiple-subregion layer in the
+[EPA eGRID2023 maps](https://www.epa.gov/egrid/egrid-mapping-files).
+[EPA eGRID2023 revision 2](https://www.epa.gov/egrid/summary-data) gives RFCW annual
+output rates of 916.054 lb CO₂e, 0.422 lb NOₓ and 0.412 lb SO₂ per MWh. Use annual
+NOₓ throughout. One pound equals 0.45359237 kg and 2,000 pounds equal one short ton.
+This location-based calculation makes no adjustment for delivery losses, power
+contracts or backup generation. Differences describe the same historical generation
+mix at different consumption levels. Marginal generation and future grid mix are unknown.
+
+**Local air.** Keep the [permitted fleet](../data/extracted/permits/4132514.epa.yaml)
+fixed in every case. With 100 hours of testing per engine, the 114 hall engines and
+one smaller hub engine produce 69.941 short tons of NOₓ and 40.742 of CO annually.
+With 18 additional hours at load the totals reach 147.814 and 58.890. With 72
+instead they reach 381.435 and 113.332, above both caps (235.62 and 96.06).
+These are conditional screens using the annual totals in the air scenarios.
+Regional power plant emissions never enter the permit comparison.
+
+Neither service level establishes full backup coverage, additional stacks or
+dispatch hours. Holding these inputs and meteorology fixed leaves the existing
+AERMOD screen unchanged. A larger fleet would need a new dispersion run. Likewise,
+the 36 permitted cooling towers have combined limits of about 4.0 short tons PM₁₀
+and 1.4 short tons PM₂.₅ per year. Quantifying drift at higher loads needs actual
+circulation, drift fraction and dissolved solids. Local changes remain open.
+
 ———
 
 ## a city's worth of demand on one corridor
