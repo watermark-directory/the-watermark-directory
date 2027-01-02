@@ -2018,3 +2018,18 @@ def test_public_campus_disclosures_stay_separate_from_treatment_works() -> None:
     assert "waterless heat rejection for NEO-01" in (aligned.cooling_model_citation or "")
     assert "assumption" in (aligned.cooling_model_citation or "")
     assert aligned.it_load_grounding == "permit"
+
+
+def test_hb176_evidence_links() -> None:
+    for profile in SITES.values():
+        for facility in profile.facilities:
+            review = facility.hb176
+            if review is None:
+                continue
+            for url in (review.analysis_url, review.records_url):
+                path, _, anchor = url.split("/blob/main/")[1].partition("#")
+                source = REPO_ROOT / path
+                assert source.is_file(), url
+                if anchor:
+                    assert anchor == facility.key
+                    assert f"## {anchor}" in source.read_text().splitlines()

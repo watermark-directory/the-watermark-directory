@@ -15,6 +15,7 @@ from watermark.facility.power import service_expansion
 from watermark.facility_plan import BuildingPlan
 from watermark.site.feeds import FacilityItem, FacilitySummary
 from watermark.sites import SiteFacility, SiteProfile, active_profile
+from watermark.sites._model import HB176Review
 from watermark.yamlio import safe_load
 
 
@@ -96,7 +97,8 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 end_use=fac.end_use,
                 end_use_citation=fac.end_use_citation,
                 facility_type=fac.facility_type,
-                hb176=fac.hb176,
+                hb176=fac.hb176 if isinstance(fac.hb176, HB176Review) else None,
+                hb176_assessment=None if isinstance(fac.hb176, HB176Review) else fac.hb176,
                 hb176_federal_lease=fac.hb176_federal_lease,
                 infrastructure=fac.infrastructure,
                 service_expansion=service_expansion(fac, settings),

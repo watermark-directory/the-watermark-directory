@@ -1,0 +1,55 @@
+as_of: "2027-01-02"
+scope: Registered Ohio data centers beyond the Lima pilot
+output: findings.md
+method:
+  - Review facility registers and linked instruments against enrolled HB 176.
+  - Search by project, entity and locality for approvals, payment agreements, permits and later changes.
+  - Distinguish original authorizations from proposed terms, state equipment awards and expansions.
+  - Trace the federal lease through SEC disclosures, DOE, FAST-41, Ohio EPA and Pike County records.
+recorder:
+  url: https://pike.oh.publicsearch.us/
+  certified_through: "2026-12-29"
+  positive_searches: [SE DC DEVCO, PORTSMOUTH LANDCO]
+  no_direct_match: [PIKE COUNTY PORTSMOUTH DC, PORTSMOUTH DC, PORTSMOUTH DEVCO, PORTSMOUTH GAS DEVCO, SB ENERGY, PORTS DC]
+  limits: Selected index entries and document previews. No complete title search. An index miss cannot disprove an agreement.
+limits:
+  - Publicly accessible material only. No records requests sent.
+  - Facility sections link to the evidence and identify remaining gaps.
+  - Unconfirmed cutoff and parcel coverage preclude final eligibility findings.
+facilities:
+  - site: piketon
+    key: ports-pike
+  - site: bowling-green
+    key: bowling-green-data-center-project-accordion
+  - site: canton
+    key: midwest-digital-gateway
+  - site: coshocton
+    key: aligned-cmh-02
+  - site: findlay
+    key: findlay-megawatt-hub-mwhub-01
+  - site: hamilton-middletown
+    key: project-mila
+  - site: johnstown
+    key: cologix-johnstown
+  - site: new-albany
+    key: qts-new-albany-i
+  - site: portsmouth
+    key: tilted-gate-llc-project-dazzler-green-township
+  - site: sandusky
+    key: aligned-neo-01-perkins-township
+  - site: sidney
+    key: cmh-232
+  - site: springfield
+    key: 5c-data-centers-cmh01
+  - site: troy-piqua
+    key: project-klondike
+  - site: urbana
+    key: urbana-technology-hub
+  - site: van-wert
+    key: van-wert-mega-site
+  - site: west-union
+    key: buck-canyon
+  - site: wilmington
+    key: cosler-farm-campus
+  - site: wilmington
+    key: ardent-tac-corridor
