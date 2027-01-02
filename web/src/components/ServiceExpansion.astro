@@ -1,4 +1,5 @@
 ---
+import ExpansionWater from "./ExpansionWater.astro";
 import { hasFeed, loadFeed } from "@watermark/core/bundle";
 import { campusToSize } from "@watermark/core/facility";
 import type { FacilityItem } from "@watermark/core/feeds";
@@ -59,6 +60,7 @@ const current = campus?.it_load_mw;
       remain open. The current grid and water estimates exclude both cases.
     </p>
   </section>
+  <ExpansionWater />
 )}
 
 <style>

@@ -1,8 +1,10 @@
 ---
 chapter: water-supply
 live: true
-updated: "2026-08-02"
+updated: "2027-01-02"
 ---
+
+import ExpansionWater from "~/components/ExpansionWater.astro";
 
 The screen above sets the modeled draw against the Ottawa River's drought low flow, the
 7Q10. That is the floor a permit writer screens every discharge against. But Lima's water does not come
@@ -33,6 +35,8 @@ the reservoirs, so the full makeup draws storage down.
 
 Run that against the stored volume and the zero-refill drought reserve falls from 960.9 days
 to 761.8 days. The campus costs the city 199.1 days of drought reserve.
+
+<ExpansionWater view="supply" />
 
 <Callout variant="open">
   The refill side is the open question, and it is seasonal. The rivers yield least in the

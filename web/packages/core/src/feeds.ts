@@ -1860,6 +1860,14 @@ export interface FacilityBoundary {
   citation: string;
 }
 
+export interface TowerCase {
+  makeup: ProvenancedValue;
+  evaporation: ProvenancedValue;
+  blowdown: ProvenancedValue;
+  four_cycle_blowdown: ProvenancedValue;
+  supply: WaterBudget | null;
+}
+
 export interface ExpansionCase {
   service_mw: number;
   it_low_mw: number;
@@ -1917,6 +1925,14 @@ export interface FacilityItem {
     load_factor: number;
     initial: ExpansionCase;
     ultimate: ExpansionCase;
+    water?: {
+      wue: ProvenancedValue;
+      cycles: ProvenancedValue;
+      pump_capacity: ProvenancedValue | null;
+      baseline: TowerCase;
+      initial: TowerCase;
+      ultimate: TowerCase;
+    } | null;
   } | null;
   design_capacity?: { mw: number; applicant: string; record_relpath: string; citation: string } | null;
   it_load_mw?: number | null;
