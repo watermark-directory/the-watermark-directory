@@ -1,0 +1,20 @@
+meta:
+  subject: Harrison County recorder instruments for Remined at Hopedale
+  retrieved: '2027-01-02'
+documents:
+- filename: 202600000901.pdf
+  source_url: https://harrison.oh.publicsearch.us/doc/297926244
+  sha256: 02637d190b5fa41cb4df7829eb347a20c1e6a0375f5e96ec4205684fd1f885e4
+  bytes: 93126
+- filename: 202600000902.pdf
+  source_url: https://harrison.oh.publicsearch.us/doc/297926246
+  sha256: c299d026d5ef1df92af449cee277fbb0614b694e90cd15b31baafce4f4b0a53d
+  bytes: 1144575
+- filename: 202600000903.pdf
+  source_url: https://harrison.oh.publicsearch.us/doc/297926245
+  sha256: cc8167f9d20ebd558f38949f5216b3f65b2261b68c9ec28fe9853ce2b436a1bf
+  bytes: 397212
+- filename: 202600003420.pdf
+  source_url: https://harrison.oh.publicsearch.us/doc/332291876
+  sha256: bbe3b14d0acdc4cfd20099a2131e82cedb584dfe409ede80f9c093d0c57fc201
+  bytes: 149945

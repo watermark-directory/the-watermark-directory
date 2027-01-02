@@ -4416,6 +4416,34 @@ documents:
     - page: 2
       kind: residential-roster
       count: 1
+  harrison/recorder/202600000901.pdf:
+    sha256: 02637d190b5fa41cb4df7829eb347a20c1e6a0375f5e96ec4205684fd1f885e4
+    result: clean
+    method: pdf-text+ocr
+    pages: 4
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  harrison/recorder/202600000902.pdf:
+    sha256: c299d026d5ef1df92af449cee277fbb0614b694e90cd15b31baafce4f4b0a53d
+    result: clean
+    method: pdf-text+ocr
+    pages: 27
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  harrison/recorder/202600000903.pdf:
+    sha256: cc8167f9d20ebd558f38949f5216b3f65b2261b68c9ec28fe9853ce2b436a1bf
+    result: clean
+    method: pdf-text+ocr
+    pages: 12
+    screened_at: '2027-01-02'
+    tool_version: '2'
+  harrison/recorder/202600003420.pdf:
+    sha256: bbe3b14d0acdc4cfd20099a2131e82cedb584dfe409ede80f9c093d0c57fc201
+    result: clean
+    method: pdf-text+ocr
+    pages: 3
+    screened_at: '2027-01-02'
+    tool_version: '2'
   harrison/surveys/GRE-630.pdf:
     sha256: a4b2976dcef4b6c4e1ce4b4ea3292e42cf3c1779eb465fece1b07385cbbaedbd
     result: clean
