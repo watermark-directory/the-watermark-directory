@@ -4,13 +4,13 @@
 
 The **mechanical** half of the corpus-completeness audit: every dataset registered in the data catalog (`data/catalog/`) checked for existence and freshness against the committed reconcile snapshot (`data/catalog/_observed.yaml`). The **substantive** half — records an authority has *withheld* — stays human-authored in [`data/extracted/legal/corpus-completeness-audit.md`](../extracted/legal/corpus-completeness-audit.md).
 
-Snapshot reconciled: **2027-01-01T20:51:23.040819+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
+Snapshot reconciled: **2027-01-01T21:08:09.730335+00:00**. Regenerate with `watermark catalog audit --apply` after `watermark catalog reconcile`.
 
 ## Headline
 
-- **554** catalogued datasets — **342** reviewed.
-- **538** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
-- Against the clock: **146** current · **8** overdue · **93** on a schedule but undated · **307** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
+- **555** catalogued datasets — **343** reviewed.
+- **539** present · **8** stale · **8** LFS pointer (not materialized in this checkout).
+- Against the clock: **147** current · **8** overdue · **93** on a schedule but undated · **307** on no schedule. Present is not fresh: only *current* was measured and found inside its allowance.
 - **0** missing (declared files absent) · **0** unobserved (no snapshot record).
 
 ## Coverage by collection
@@ -52,7 +52,7 @@ Snapshot reconciled: **2027-01-01T20:51:23.040819+00:00**. Regenerate with `wate
 | extracted | lancaster | 4 | 4 | 0 | 0 |
 | extracted | lebanon | 3 | 3 | 0 | 0 |
 | extracted | legal | 26 | 25 | 1 | 0 |
-| extracted | lima | 13 | 13 | 0 | 0 |
+| extracted | lima | 14 | 14 | 0 | 0 |
 | extracted | limaohio | 1 | 1 | 0 | 0 |
 | extracted | logan | 3 | 3 | 0 | 0 |
 | extracted | lordstown | 3 | 3 | 0 | 0 |
@@ -172,7 +172,7 @@ Snapshot reconciled: **2027-01-01T20:51:23.040819+00:00**. Regenerate with `wate
 | johnstown | 84 | 57 | 27 |
 | lancaster | 85 | 59 | 26 |
 | lebanon | 83 | 57 | 26 |
-| lima | 154 | 144 | 10 |
+| lima | 155 | 145 | 10 |
 | logan | 83 | 56 | 27 |
 | lordstown | 84 | 57 | 27 |
 | mansfield | 84 | 57 | 27 |

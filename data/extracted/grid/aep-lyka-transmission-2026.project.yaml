@@ -16,7 +16,9 @@ meta:
   method: >-
     Compared the August 2025 need and December 2026 solution slides, including
     the rendered maps, with AEP outreach materials. Both PJM downloads match the
-    Portsmouth captures by SHA-256. The OPSB search dates to July 2026.
+    Portsmouth captures by SHA-256. Compared three tracker rows by need number,
+    checked minutes and searchable plan text, and read the AEP map and timeline
+    visually. See data/documents/grid/lyka-oh016/filename-map.yaml for capture details.
   sources:
     primary:
       - file: data/documents/grid/aep-lyka-2026/Lyka_ProjectFactsheet_V2.pdf
@@ -27,8 +29,28 @@ meta:
         title: AEP Supplemental Projects, PJM TEAC, 2025-08-05
       - file: data/documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf
         url: https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20261201/20261201-item-03---aep-supplemental-projects---presentation.pdf
-        pages: [26, 29, 34, 35, 37, 39]
+        pages: [26, 29, 34, 35, 37, 39, 49]
         title: AEP Supplemental Projects, PJM TEAC, 2026-12-01
+      - file: data/documents/grid/lyka-oh016/20261006-informational-only---m-3-process-needs-status.xlsx
+        cells: Tracking Sheet!A782:O782
+      - file: data/documents/grid/lyka-oh016/20261103-informational-only---m-3-process-needs-status.xlsx
+        cells: Tracking Sheet!A782:O782
+      - file: data/documents/grid/lyka-oh016/20261201-informational-only---m-3-process-needs-status.xlsx
+        cells: Tracking Sheet!A782:O782
+      - file: data/documents/grid/lyka-oh016/20250909-minutes.pdf
+        pages: [1]
+      - file: data/documents/grid/lyka-oh016/20270105-minutes.pdf
+        pages: [1]
+      - file: data/documents/grid/lyka-oh016/20261006-informational-only---aep-local-plan-submission-of-the-supplemental-projects-for-2026.pdf
+        pages: 1–117
+      - file: data/documents/grid/lyka-oh016/20270105-item-06---aep-supplemental-projects---presentation.pdf
+        pages: 1–21
+      - file: data/documents/grid/lyka-oh016/Lyka_MapPoster.pdf
+        pages: [1, 2]
+      - file: data/documents/grid/lyka-oh016/timeline_V5.svg
+        section: Project Schedule
+      - file: data/documents/grid/lyka-oh016/aep-ohio-release-11868.html
+        section: April 21, 2026 announcement, paragraph following scope bullets
       - url: https://www.ohiohistory.org/wp-content/uploads/2026/03/SubmissionsReceivedApril2026.pdf   # Ohio History Connection (SHPO) official project-submissions log (2026ALL68059) — a state-agency record of its own review track, not press; cited by URL (not locally captured)
     secondary:
       - url: https://www.limaohio.com/top-stories/2026/04/21/aep-ohio-plans-substation-on-google-property-4-miles-of-power-lines/   # LimaOhio.com, 2026-04-21 (Yahoo mirror: https://www.yahoo.com/news/articles/aep-ohio-plans-substation-google-233400838.html)
@@ -50,8 +72,19 @@ project:
       voltage_kv: 345
       connects_to: An existing transmission line located north of West Hook-Waltz and Tudor roads, Sugar Creek Township
       structures: Steel monopole; typical height 140-170 ft; typical ROW width ~150 ft
-      final_route: null   # [open] — 45 numbered study segments shown on Lyka_MapPoster2.pdf; AEP's own caption: route is selected only after public input + feasibility review
-      source: Lyka_ProjectFactsheet_V2.pdf p.1-2, Lyka_MapPoster2.pdf
+      proposed_route: >-
+        After the 45 study segments in Lyka_MapPoster2.pdf, AEP mapped one proposed
+        line north from Lyka across US 30 to an existing line north of Tudor Road.
+        The map labels the station but does not identify the customer or its load.
+      final_route: null  # [open] No approved or as-built alignment established.
+      source: Lyka_ProjectFactsheet_V2.pdf pp.1–2, Lyka_MapPoster2.pdf p.1 and Lyka_MapPoster.pdf pp.1–2
+  connection_cost:
+    tag: '[verified]'
+    statement: >-
+      AEP Ohio says the customer will pay for the connection from Lyka Station
+      to its site. The announcement names no customer and makes no allocation
+      of the full regional transmission cost to BOSC.
+    source: aep-ohio-release-11868.html, April 21, 2026, paragraph after the project scope
   purpose:
     tag: '[verified]'
     statement: >-
@@ -94,6 +127,33 @@ pjm_teac:
       August slides 6–7 distinguish OH018 (300 MW, Findlay) and OH019 (Van Wert).
       OH019 also requested 500 MW by December 31, 2028. December slide 29 gives
       1,300 MW total for OH019. The initial load and date alone cannot identify OH016.
+  tracking_history:
+    tag: '[verified]'
+    source: PJM M-3 Process Needs Status, Tracking Sheet!A782:O782, October 6, November 3 and December 1, 2026 postings
+    statement: >-
+      In all three workbooks A782 identifies OH016 and D782 dates the need meeting
+      to August 5, 2025. L782 repeats the unnamed 345 kV request west of East Lima,
+      500 MW initially and 900 MW ultimately, with initial service requested for
+      December 31, 2028. The dedicated total load cell O782 is blank, as are E–K
+      and N, including project name, upgrade ID and solution. The blank meeting
+      field does not negate the December presentation. November and December
+      are byte-identical postings.
+    watch: data/extracted/lima/watch/pjm-oh016.watch.yaml
+  alternatives:
+    tag: '[verified]'
+    source: AEP Supplemental Projects (2026-12-01) p.49
+    statement: >-
+      AEP rejected six 138 kV circuits for OH016 in favor of a 345 kV connection.
+      It separately combined OH017 and OH018 at one delivery point. Page 49
+      does not identify the OH016 customer.
+  other_records:
+    tag: '[verified]'
+    statement: >-
+      The August 5, 2025 and December 1, 2026 minutes record an AEP update only
+      (20250909-minutes.pdf p.1 item 7 and 20270105-minutes.pdf p.1 item 3).
+      Searches for OH016, Lyka and Bosc in the 2026 local plan submission and
+      the posted January 5, 2027 AEP slides found no match in the text layers.
+      The January cover date is not evidence the meeting has occurred.
   proposed_facilities:
     tag: '[verified]'
     source: AEP Supplemental Projects (2026-12-01) pp.34–35 (lines), 37 (station), 39 (ratings)
@@ -155,16 +215,14 @@ schedule:
   caveat: '*Timeline subject to change — printed on AEP''s own fact sheet.'
 
 opsb_case_status:
-  tag: '[verified]'
+  tag: '[open]'
+  checked_on: '2027-01-01'
   statement: >-
-    As of this capture (2026-07-11), no Ohio Power Siting Board case number has
-    been filed or assigned for the Lyka Transmission Project. AEP's own schedule
-    places the regulatory filing at "Early 2027" and an anticipated decision at
-    "Spring 2027" — both still in the future relative to this capture. Direct
-    searches of opsb.ohio.gov's case listings and AEP's own Ohio regulatory-filings
-    index (https://www.aeptransmission.com/ohio/filings.php) turned up no matching
-    case as of 2026-07-11.
-  source: Lyka_ProjectFactsheet_V2.pdf p.1 (schedule table); opsb.ohio.gov + aeptransmission.com/ohio/filings.php (absence, searched 2026-07-11)
+    No Lyka case identified in the OPSB standard case search, AEP Ohio filings
+    index or open PUCO EL-BLN and EL-BNR title lists. The July 2026 search also
+    found no match. A differently titled filing could be missed. AEP's early
+    2027 filing and spring decision are targets only.
+  source: data/extracted/lima/watch/lyka-opsb.watch.yaml and timeline_V5.svg
   distinct_from:
     tag: '[verified]'
     statement: >-
@@ -240,7 +298,7 @@ corridor_linkage:
       or direct mapping of OH016 to BOSC remains outstanding.
 
 acceptance:  # per issue #1476
-  opsb_docket_pulled: false   # [open] — no case filed yet; captured AEP's own schedule + absence-of-filing evidence instead
+  opsb_docket_pulled: false   # [open] — no matching docket identified in the searches above
   primary_document_committed: true   # 2 AEP PDFs under data/documents/grid/aep-lyka-2026/
   open_house_date_reconciled: true   # see schedule.project_open_house.note
   entity_graph_wired: false   # deliberately not wired — AEP Ohio is not yet a graph node from a real deed/permit/filing/action extraction, and the customer link stays [inference]; see google_bistrozzi_attribution

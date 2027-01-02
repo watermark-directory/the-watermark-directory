@@ -7,8 +7,9 @@ producer:
   source: U.S. Department of Energy (CESER) FPA §202(c) emergency orders 202-26-33 / 202-26-32
     and PJM Interconnection's underlying application — captured under data/documents/grid/pjm-202c-2026/;
     AEP Ohio's Lyka Transmission Project fact sheet + map — captured under data/documents/grid/aep-lyka-2026/
-    and AEP Supplemental Projects (PJM TEAC, 2025-08-05 pp. 5–7 and 2026-12-01 pp. 26, 29, 34–35, 37, 39)
-    under data/documents/grid/portsmouth/
+    and AEP Supplemental Projects (PJM TEAC, 2025-08-05 pp. 5–7 and 2026-12-01 pp. 26, 29, 34–35, 37, 39, 49)
+    under data/documents/grid/portsmouth/ plus PJM M-3 trackers, minutes, local plan,
+    January 2027 slides and AEP map, timeline and announcement under data/documents/grid/lyka-oh016/
 license: Public record (federal agency order / regulatory filing); AEP Ohio public project materials
 access_tier: public
 site_scope: basin-shared
