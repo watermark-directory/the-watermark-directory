@@ -10,9 +10,11 @@ import ReaderText from "./ReaderText.astro";
 type Props = ReturnType<typeof hb176Pages>[number];
 const { slug, place, facility: row } = Astro.props;
 const ended = isEndedFacilityStatus(row.status);
-const review = row.hb176;
+const review = row.hb176 ?? row.hb176_assessment;
+const scenario = row.hb176;
 const { showCalculator, water, permit } = reportContext(row);
-const example = review && showCalculator ? fundingScenario(review.scenario_mw, review.scenario_years) : null;
+const example =
+  scenario && showCalculator ? fundingScenario(scenario.scenario_mw, scenario.scenario_years) : null;
 const bill = "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb176/06_EN/pdf/";
 const sources = [
   ...new Set(
@@ -37,15 +39,18 @@ const sources = [
       {review && <> · Reviewed <time datetime={review.as_of}>{review.as_of}</time></>}</p>
     <p class="lead">{ended
       ? "This project has ended. The record below describes the proposal. We make no current funding or demand estimate."
-      : row.hb176_federal_lease ?? review?.incentive ?? "The record here does not establish whether this facility qualifies for homeowner relief. The incentive documents and agreed peak demand are the first things to check."}</p>
+      : review?.incentive ?? row.hb176_federal_lease ?? "The record here does not establish whether this facility qualifies for homeowner relief. The incentive documents and agreed peak demand are the first things to check."}</p>
   </header>
   <section>
     <h2>Which agreements are covered?</h2>
     <div>
       <span class="label">{review ? "Agreement review" : "Open question"}</span>
+      {ended && review && <p>{review.incentive}</p>}
+      {row.hb176_federal_lease && review && <p>{row.hb176_federal_lease}</p>}
       <p><strong>Effective date still to verify.</strong> <a href="https://www.dwlaw.com/news-alerts/client-alert-ohio-data-center-regulatory-framework">April 1, 2027</a> is a reported planning date. The <a href={bill+"#page=68"}>enrolled copy</a> leaves the filing date blank. Confirm the <a href="https://www.ohiosos.gov/office/duties-and-responsibilities/laws-of-ohio/current-session">official effective date</a> before classifying an agreement near the cutoff.</p>
       <p>Check whether peak demand capacity exceeds 25 MW at one location, including related parcels. A center owned solely by the state, a political subdivision or a state higher education institution is excluded.</p>
       <p>Under <a href={bill+"#page=23"}>§301.31(A)(2)</a>, a federal lease or other written project agreement signed before the effective date can exclude a center located even partly on leased federal land. Check contiguous or adjacent land in the same integrated project, including future phases. This exclusion also applies to enhanced agreements.</p>
+      <p>The ordinary agreement sets negotiated local payments. Under <a href={bill+"#page=24"}>§301.31(E)</a>, it is unnecessary if a written agreement made before the effective date already requires the owner to pay a political subdivision serving the site in connection with the data center.</p>
       <p>For enhanced relief, check for a qualifying incentive authorized on or after the effective date. Amending, renewing or extending an earlier authorization alone does not trigger a new agreement.</p>
       {row.design_capacity && <p>The filing lists {row.design_capacity.mw.toLocaleString("en-US")} MW of design capacity. Confirm peak demand in the signed agreement before calculating funding.</p>}
       <p>{review?.outstanding ?? "Obtain the original incentive, parcel schedule and any new awards. Check prior payment obligations, infrastructure contracts and electric service dates separately. A construction date alone cannot settle these questions."}</p>
@@ -56,12 +61,13 @@ const sources = [
     <h2>What could homeowners receive?</h2>
     <div>
       <p>A qualifying new incentive would fund local property tax reductions at a minimum of <strong>{dollars.format(MINIMUM_RATE)} per MW each year</strong>. These are gross fund contributions. Actual credits depend on eligible tax bills and the available balance.</p>
+      {!ended && row.hb176_federal_lease && <p><strong>Estimate withheld.</strong> First establish whether any separately qualifying site falls outside the federal exclusion. Campus computing capacity cannot establish an agreed peak.</p>}
       {showCalculator && <>
-        {example && review && <div class="example">
-          <span class="label">Illustration · {review.scenario_mw} MW</span>
+        {example && scenario && <div class="example">
+          <span class="label">Illustration · {scenario.scenario_mw} MW</span>
           <strong>{dollars.format(example.annual)} per year</strong>
-          <span>{dollars.format(example.total)} over {review.scenario_years} years at constant capacity</span>
-          <p>{review.scenario_basis} This example assumes a new qualifying incentive. It establishes no loss or amount due.</p>
+          {scenario.scenario_years > 1 && <span>{dollars.format(example.total)} over {scenario.scenario_years} years at constant capacity</span>}
+          <p>{scenario.scenario_basis} This example assumes a new qualifying incentive. It establishes no loss or amount due.</p>
         </div>}
         <div data-scenario hidden>
           <span class="label">Test a funding scenario</span>
@@ -106,7 +112,7 @@ const sources = [
   <section>
     <h2>Check the evidence</h2>
     <div>
-      {review && <p><a href={review.analysis_url}>Agreement analysis and calculations</a><br/><a href={review.records_url}>Permit findings and outstanding records</a></p>}
+      {review && <p><a href={review.analysis_url}>Agreement analysis and sources</a><br/><a href={review.records_url}>Facility records and open questions</a></p>}
       {sources.length > 0 && <details><summary>Facility sources ({sources.length})</summary>
         {sources.map(text => <p><ReaderText text={text} slug={slug} note plain /></p>)}
       </details>}

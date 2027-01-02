@@ -1908,6 +1908,16 @@ export interface ExpansionCase {
   annual_gwh: number;
 }
 
+export interface HB176Assessment {
+  as_of: string;
+  incentive: string;
+  outstanding: string;
+  geography: string;
+  environment: string;
+  analysis_url: string;
+  records_url: string;
+}
+
 /** One disclosed facility — the `facility` feed row (`watermark.site.feeds.FacilityItem`). */
 export interface FacilityItem {
   /** Instrument coordinates and feature selectors are independent of town viewports. */
@@ -1938,18 +1948,14 @@ export interface FacilityItem {
   end_use_citation?: string | null;
   facility_type?: string | null;
   hb176_federal_lease?: string | null;
-  hb176?: {
-    as_of: string;
-    incentive: string;
-    outstanding: string;
-    geography: string;
-    environment: string;
-    scenario_mw: number;
-    scenario_basis: string;
-    scenario_years: number;
-    analysis_url: string;
-    records_url: string;
-  } | null;
+  hb176_assessment?: HB176Assessment | null;
+  hb176?:
+    | (HB176Assessment & {
+        scenario_mw: number;
+        scenario_basis: string;
+        scenario_years: number;
+      })
+    | null;
   infrastructure?: {
     instrument: "permit" | "executed_utility_agreement";
     party: string;

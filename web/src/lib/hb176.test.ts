@@ -26,7 +26,17 @@ describe("HB 176 facility reports", () => {
     const pages = hb176Pages();
     const pilot = pages.find((p) => p.facility.key === "project-bosc")?.facility.hb176;
     expect(pilot?.scenario_mw).toBe(348);
-    expect(pages.find((p) => p.facility.key === "buck-canyon")?.facility.hb176).toBeFalsy();
+    const scenario = (key: string) => pages.find((p) => p.facility.key === key)?.facility.hb176;
+    expect(scenario("buck-canyon")).toMatchObject({ scenario_mw: 1300, scenario_years: 1 });
+    expect(scenario("findlay-megawatt-hub-mwhub-01")).toMatchObject({ scenario_mw: 150, scenario_years: 1 });
+    expect(scenario("ardent-tac-corridor")).toBeFalsy();
+    for (const { facility } of pages) {
+      expect([facility.hb176, facility.hb176_assessment].filter(Boolean)).toHaveLength(1);
+      if (facility.hb176_assessment) {
+        expect(facility.hb176_assessment.analysis_url).toContain("#" + facility.key);
+        expect(facility.hb176_assessment).not.toHaveProperty("scenario_mw");
+      }
+    }
   });
 
   it("separates water reservations from permits and holds scenarios for federal lease review", () => {
@@ -39,6 +49,9 @@ describe("HB 176 facility reports", () => {
     expect(context("troy-piqua").water?.metric).toBe("Reserved water capacity");
     expect(context("troy-piqua").permit).toBeNull();
     expect(context("piketon").showCalculator).toBe(false);
+    const piketon = pages.find((p) => p.slug === "piketon")?.facility;
+    expect(piketon?.hb176_assessment?.incentive).toContain("federal-land exclusion");
+    expect(piketon?.hb176).toBeFalsy();
     expect(context("lima").showCalculator).toBe(true);
     expect(pages.find((p) => p.slug === "lima")?.facility.hb176?.incentive).toContain("our reading");
     expect(pages.find((p) => p.slug === "piketon")?.facility.hb176_federal_lease).toContain(

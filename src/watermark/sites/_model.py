@@ -603,7 +603,7 @@ class PermitEquipment(BaseModel):
         return self
 
 
-class HB176Review(BaseModel):
+class HB176Assessment(BaseModel):
     """Reviewed evidence for a single facility. Never infer an agreement from IT load."""
 
     model_config = ConfigDict(extra="forbid", frozen=True, str_strip_whitespace=True)
@@ -613,11 +613,16 @@ class HB176Review(BaseModel):
     outstanding: str = Field(min_length=1)
     geography: str = Field(min_length=1)
     environment: str = Field(min_length=1)
+    analysis_url: str = Field(pattern=r"^https://[^\s/]+/\S+$")
+    records_url: str = Field(pattern=r"^https://[^\s/]+/\S+$")
+
+
+class HB176Review(HB176Assessment):
+    """An assessment with a separately sourced illustrative peak and term."""
+
     scenario_mw: float = Field(gt=25, allow_inf_nan=False)
     scenario_basis: str = Field(min_length=1)
     scenario_years: int = Field(gt=0)
-    analysis_url: str = Field(pattern=r"^https://[^\s/]+/\S+$")
-    records_url: str = Field(pattern=r"^https://[^\s/]+/\S+$")
 
 
 class CampusInfrastructure(BaseModel):
@@ -777,7 +782,7 @@ class SiteFacility(BaseModel):
     footprint_relpath: str | None = None
     parcels_relpath: str | None = None
 
-    hb176: HB176Review | None = None
+    hb176: HB176Review | HB176Assessment | None = None
     hb176_federal_lease: str | None = Field(default=None, min_length=1)
     infrastructure: CampusInfrastructure | None = None
     # The filed total includes overhead and cannot serve as an input to IT x PUE.

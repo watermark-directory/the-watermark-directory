@@ -16,7 +16,7 @@ from typing import Any
 
 from watermark.site.feeds import CONTRACT_VERSION
 
-_CV = "2.35.5"
+_CV = "2.35.6"
 
 
 def _manifest(bundle: Path) -> dict[str, Any]:

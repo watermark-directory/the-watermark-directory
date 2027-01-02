@@ -55,6 +55,7 @@ from watermark.sites._model import (
     GensetRatingBasis,
     GridAirFactors,
     HallLayout,
+    HB176Assessment,
     HB176Review,
     IndirectDischarge,
     ItLoadGrounding,
@@ -757,6 +758,42 @@ _FINDLAY = SiteProfile(
     facilities=(
         SiteFacility(
             name="Findlay Megawatt Hub (MWHub 01)",
+            hb176=HB176Review(
+                as_of="2027-01-02",
+                incentive=(
+                    "Virtual currency mining is covered by the use definition. One Power reports "
+                    "service beginning in 2023. That date matters for electric rules, but no "
+                    "site-specific property exemption was established here."
+                ),
+                outstanding=(
+                    "Check Hancock County's exemption schedule and separate the operating mining "
+                    "facility from proposed expansions. Confirm any material load increase with "
+                    "the utility regulator."
+                ),
+                geography=(
+                    "Use Allen Township in Hancock County. Confirm the occupied parcels near "
+                    "Township Road 215 and County Road 99 before using Findlay city totals."
+                ),
+                environment=(
+                    "MARA describes air cooling. Check actual intake and the sanitary connection "
+                    "independently, including any change in use as the hub expands."
+                ),
+                scenario_mw=150,
+                scenario_years=1,
+                scenario_basis=(
+                    "One Power's 150 MW planned maximum and MARA's take-or-pay capacity are "
+                    "alternative evidence for the same ceiling. The figure is neither a meter "
+                    "reading nor an agreed statutory peak."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#findlay-megawatt-hub-mwhub-01"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/findlay/data-centers.md"
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=(
@@ -1308,6 +1345,37 @@ _VAN_WERT = SiteProfile(
     facilities=(
         SiteFacility(
             name="Van Wert Mega Site",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Van Wert's December 14, 2026 minutes describe a proposed first-phase "
+                    "exemption and payments in lieu of taxes. The agreements were still under "
+                    "legal review at that meeting."
+                ),
+                outstanding=(
+                    "The term sheet is insufficient to date an award. Check subsequent approvals, "
+                    "executed schedules and which QTS buildings they cover. Separate any one-time "
+                    "community investment."
+                ),
+                geography=(
+                    "Match the annexed mega site and later additions to city, township and school "
+                    "boundaries. Proposed payments to Lincolnview and Vantage do not define "
+                    "eligibility."
+                ),
+                environment=(
+                    "The public commitment concerning groundwater for cooling leaves purchased "
+                    "water unresolved. Check municipal deliveries, loop fill and any separate "
+                    "process discharge."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#van-wert-mega-site"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/van-wert/data-centers.md"
+                ),
+            ),
             infrastructure=CampusInfrastructure(
                 instrument="permit",
                 party="QTS Realty Trust Inc.",
@@ -2338,6 +2406,37 @@ _URBANA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Urbana Technology Hub",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Urbana designated a reinvestment area without awarding this project an "
+                    "exemption. Section 8 of the settlement text says Thor will not seek one for "
+                    "these parcels."
+                ),
+                outstanding=(
+                    "Verify execution and the separate community betterment agreement. Section 7 "
+                    "ties payments to permits and occupancy. Test any binding obligation under "
+                    "the ordinary rule rather than counting it as homeowner relief."
+                ),
+                geography=(
+                    "Compare the settlement's parcel list with the annexation record and the city "
+                    "boundary. Use the actual site even where the reinvestment district excludes "
+                    "land."
+                ),
+                environment=(
+                    "Section 7.3 calls for an independent environmental study before the first "
+                    "building permit. Compare its Cedar Bog baseline with subsequent pumping, "
+                    "deliveries and returns."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#urbana-technology-hub"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/urbana/data-centers.md"
+                ),
+            ),
             infrastructure=CampusInfrastructure(
                 instrument="permit",
                 party="Urbana Owner I LLC",
@@ -2592,6 +2691,36 @@ _SPRINGFIELD = SiteProfile(
     facilities=(
         SiteFacility(
             name='5C Data Centers "CMH01"',
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "The school board packet describes a conditional 100% enterprise zone "
+                    "exemption for 15 years at 601 Benjamin Drive. A later first exempt tax year "
+                    "would not by itself date the award."
+                ),
+                outstanding=(
+                    "Find the city's adopted authorization and executed agreement covering the "
+                    "renovation and expansion. Keep the state equipment award and any new campus "
+                    "phase separate."
+                ),
+                geography=(
+                    "Use the Benjamin Drive parcels in Springfield. Confirm which school "
+                    "districts intersect the city before applying the second tier."
+                ),
+                environment=(
+                    "The developer describes recirculating cooling. Separate existing operations "
+                    "from expansion demand and compare initial fill, ongoing purchases and "
+                    "wastewater by phase."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#5c-data-centers-cmh01"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/springfield/data-centers.md"
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=(
@@ -3217,6 +3346,35 @@ _HAMILTON_MIDDLETOWN = SiteProfile(
         ),
         SiteFacility(
             name="Project Mila (Trenton)",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Reporting places Trenton's approval of a 75% exemption for 15 years in 2026. "
+                    "If the executed authorization matches that account, the original deal "
+                    "predates enhanced relief."
+                ),
+                outstanding=(
+                    "Check the final Prologis agreement and school payment terms against the "
+                    "city's earlier presentation. The site plan and subsequent zoning dispute do "
+                    "not date an exemption."
+                ),
+                geography=(
+                    "Trace the Trenton industrial park parcels in Butler County. Check the "
+                    "Edgewood district overlap separately from vocational school compensation."
+                ),
+                environment=(
+                    "Compare Trenton well-water purchases with sewer transfers to Butler County. "
+                    "Test the developer's seasonal cooling claim against peak summer days."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#project-mila"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/hamilton-middletown/data-centers.md"
+                ),
+            ),
             key="project-mila",
             status=FacilityLifecycle.CONSTRUCTION,
             operator="Prologis (developer)",
@@ -3384,6 +3542,36 @@ _TROY_PIQUA = SiteProfile(
     facilities=(
         SiteFacility(
             name="Project Klondike",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Piqua's signed financing documents point to a pre-cutoff deal. Tax increment "
+                    "financing applies to the increase in value after the reinvestment exemption. "
+                    "Adding both percentages would double count value."
+                ),
+                outstanding=(
+                    "January 23, 2026 is an effective date. Signatures span multiple dates. "
+                    "Verify the original exemption legislation and who owes each tier of the "
+                    "service payments."
+                ),
+                geography=(
+                    "Use the J5 project boundary in Piqua. Separate the host city from the wider "
+                    "Miami County water service area."
+                ),
+                environment=(
+                    "The sewer agreement reserves up to one million gallons daily and 250 million "
+                    "annually. Compare meter records to each limit separately. Neither limit is "
+                    "measured cooling flow."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#project-klondike"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/troy-piqua/data-centers.md"
+                ),
+            ),
             infrastructure=CampusInfrastructure(
                 instrument="executed_utility_agreement",
                 party="J5 LLC",
@@ -3723,6 +3911,37 @@ _SIDNEY = SiteProfile(
             # primary_name would broadcast the collision the register exists to prevent. It is
             # kept, with its caveat, in facility_type / disclosure_citation and the register.
             name="AWS Sidney Data Center Campus",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Sidney's Resolution 80-25 authorized a 100% exemption for 30 years per "
+                    "building in October 2025. The infrastructure condition points to April 2026. "
+                    "Both dates precede the anticipated cutoff."
+                ),
+                outstanding=(
+                    "Check the 2035 building start limit and 2065 end date. Resolution 81-25 "
+                    "separates a $4 million initial payment from a $46 million payment cap. Test "
+                    "the owner and recipient under the ordinary agreement rule."
+                ),
+                geography=(
+                    "Match Amazon's qualifying buildings in Sidney to the city and overlapping "
+                    "school districts. The school compensation split does not determine homeowner "
+                    "eligibility."
+                ),
+                environment=(
+                    "Separate annual cooling withdrawal from consumption. Compare hot-day "
+                    "evaporative operation with metered deliveries and returns. Exclude unrelated "
+                    "Project Galaxy permits."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#cmh-232"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/sidney/data-centers.md"
+                ),
+            ),
             project_points=(
                 ProjectPoint(
                     latitude=40.26920527,
@@ -4274,6 +4493,35 @@ _WILMINGTON = SiteProfile(
     facilities=(
         SiteFacility(
             name="Cosler Farm campus",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "The auditor records a 30-year, 100% tax increment financing designation for "
+                    "tax year 2026 on the Amazon campus tract. Our reading places this incentive "
+                    "before the cutoff even though the separate abatement flag reads no."
+                ),
+                outstanding=(
+                    "Confirm the authorizing ordinance and service payment terms. Check the "
+                    "school compensation agreement separately from any later property exemption."
+                ),
+                geography=(
+                    "Start with the Cosler tract in district 285, Union Township and Wilmington. "
+                    "Confirm the annexation boundary. Exclude the separate Ardent corridor."
+                ),
+                environment=(
+                    "Verify the actual water reservation and site-specific discharge route. The "
+                    "statewide general permit was withdrawn in July 2026. Its former availability "
+                    "does not establish current coverage."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#cosler-farm-campus"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/wilmington/data-centers.md"
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=("285-13-02-01-0000-00",),
@@ -4382,6 +4630,34 @@ _WILMINGTON = SiteProfile(
         ),
         SiteFacility(
             name="Ardent/TAC corridor",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "The original proposal appears to have ended. Later land-use proceedings do "
+                    "not establish a replacement data center."
+                ),
+                outstanding=(
+                    "The underlying termination document remains open. Reassess only if a "
+                    "successor identifies a facility, eligible incentive and site-specific peak. "
+                    "Keep the Amazon agreements separate."
+                ),
+                geography=(
+                    "Retain the four historical tracts for identification. The zoning questions "
+                    "on ordinances O-26-04 through O-26-07 establish no current relief area."
+                ),
+                environment=(
+                    "No operating cooling or discharge baseline has been established for this "
+                    "proposal. Do not transfer utility data from Cosler Farm."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#ardent-tac-corridor"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/wilmington/data-centers.md"
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="rezoning",
                 identifiers=(
@@ -4531,6 +4807,37 @@ _NEW_ALBANY = SiteProfile(
     facilities=(
         SiteFacility(
             name="QTS New Albany I",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "The state approved a 15-year exemption in December 2023 naming QTS New "
+                    "Albany I and related entities. The city agenda names QTS NAL TX I for two "
+                    "separate sites. Local coverage at 1225 Beech Road remains open."
+                ),
+                outstanding=(
+                    "Match the adopted city resolutions and any assignments to the two auditor "
+                    "lots. Do not transfer a related company's authorization or a neighboring "
+                    "campus's exemption."
+                ),
+                geography=(
+                    "Start with Licking County parcels 094-106404-00.009 and .010. Check "
+                    "municipal and school boundaries independently of the 1235 and 785 Beech Road "
+                    "facilities."
+                ),
+                environment=(
+                    "The air permit identifies emergency equipment. Confirm the cooling system "
+                    "for each building and separate the first fill from recurring water "
+                    "deliveries."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#qts-new-albany-i"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/new-albany/data-centers.md"
+                ),
+            ),
             key="qts-new-albany-i",
             map_boundary=FacilityBoundary(
                 basis="tax_map",
@@ -4753,6 +5060,37 @@ _COSHOCTON = SiteProfile(
         ),
         SiteFacility(
             name="Aligned CMH-02 (Conesville)",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Coshocton County voted on December 21, 2026 to sign Tax Increment Financing "
+                    "Agreement No. 1 with the port authority, Conesville Industrial Park and "
+                    "Aligned. That vote is evidence of a pre-cutoff deal."
+                ),
+                outstanding=(
+                    "Trace the underlying exemption resolution, signatures, parcels and service "
+                    "payments. The vote to sign alone does not settle which buildings receive an "
+                    "exemption or when."
+                ),
+                geography=(
+                    "Locate the Aligned building footprint within the former plant tract. Check "
+                    "township, village and school boundaries before assigning Conesville "
+                    "households."
+                ),
+                environment=(
+                    "Aligned describes air cooling with a recirculating loop. Identify fill, "
+                    "maintenance water and the sewer endpoint. Keep the former power plant's "
+                    "water rights separate."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#aligned-cmh-02"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/coshocton/data-centers.md"
+                ),
+            ),
             key="aligned-cmh-02",
             status=FacilityLifecycle.CONFIRMED,
             operator="Aligned Data Centers",
@@ -4881,6 +5219,41 @@ _PIKETON = SiteProfile(
         ),
         SiteFacility(
             name="PORTS-Pike Technology Campus",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "The federal-land exclusion likely covers the planned building on leased "
+                    "federal land. It could also cover adjacent private phases developed as "
+                    "part of the same integrated campus. A later tax award alone would not "
+                    "override either agreement exclusion."
+                ),
+                outstanding=(
+                    "SB Energy describes one campus across separately permitted areas. Match "
+                    "the federal lease exhibit to each private phase and its shared "
+                    "infrastructure. Pike County's November 2026 term sheet was nonbinding. "
+                    "Proposed county payments are separate from homeowner credits."
+                ),
+                geography=(
+                    "A Scioto Township option follows a historic Atomic Energy Commission "
+                    "boundary. A separate Seal Township option went to Oklo. Verify which "
+                    "parcels serve the data center before assigning any township or municipal "
+                    "credits."
+                ),
+                environment=(
+                    "The federal-land test does not decide water reporting. Separate cooling-loop "
+                    "fill and makeup from gas generation and cleanup wells. Ohio EPA's December "
+                    "water certification concerns impacts to streams and wetlands. It establishes "
+                    "no operating withdrawal or discharge rate."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#ports-pike"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/piketon/data-centers.md"
+                ),
+            ),
             key="ports-pike",
             hb176_federal_lease=(
                 "The SB Energy S-1 reports that Pike County Portsmouth DC LLC signed a "
@@ -5055,6 +5428,36 @@ _SANDUSKY = SiteProfile(
     facilities=(
         SiteFacility(
             name="Aligned NEO-01 (Perkins Township)",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Perkins Township approved tax increment financing in December 2023 and "
+                    "continued it in March 2025. Our reading places that original incentive "
+                    "before the cutoff."
+                ),
+                outstanding=(
+                    "Match resolutions 2023-184, 2023-214 and 2025-37 to the executed agreements. "
+                    "Check the owner's duties separately from the one-time $475,000 payment and "
+                    "state equipment exemption."
+                ),
+                geography=(
+                    "Start with Perkins Township in Erie County. Verify school intersections from "
+                    "the tax map, independently of Sandusky's wastewater service area."
+                ),
+                environment=(
+                    "The sanitary sewer installation permit identifies 0.0079 million gallons per "
+                    "day to Sandusky. Verify whether any cooling water enters that line. Keep "
+                    "stormwater permits separate."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#aligned-neo-01-perkins-township"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/sandusky/data-centers.md"
+                ),
+            ),
             map_boundary=FacilityBoundary(
                 basis="holding",
                 identifiers=("3201325000",),
@@ -5270,6 +5673,44 @@ _WEST_UNION = SiteProfile(
     facilities=(
         SiteFacility(
             name="Buck Canyon",
+            hb176=HB176Review(
+                as_of="2027-01-02",
+                incentive=(
+                    "Adams County's draft links a property exemption to participation in a joint "
+                    "economic development district. We found no final authorization in the "
+                    "reviewed material."
+                ),
+                outstanding=(
+                    "Check the executed county resolution and exemption agreement separately from "
+                    "any district income tax. Construction and available power do not establish "
+                    "an exemption."
+                ),
+                geography=(
+                    "Start with Sprigg Township. Check the actual Buck Canyon footprint before "
+                    "including Manchester households. Participation in a development district "
+                    "alone is insufficient."
+                ),
+                environment=(
+                    "Check the water district's signed service terms and any new Ohio River "
+                    "intake authority. Keep the former Stuart and Killen generating stations' "
+                    "permits outside the campus baseline."
+                ),
+                scenario_mw=1300,
+                scenario_years=1,
+                scenario_basis=(
+                    "The signed application describes 1,300 MW available to the entire campus. "
+                    "This illustration assumes that amount as a future agreed peak. It says "
+                    "nothing about actual use."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#buck-canyon"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/west-union/data-centers.md"
+                ),
+            ),
             project_points=(
                 ProjectPoint(
                     latitude=38.646748,
@@ -5749,6 +6190,37 @@ _BOWLING_GREEN = SiteProfile(
     facilities=(
         SiteFacility(
             name="Bowling Green Data Center (Project Accordion)",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Wood County authorized a 75% exemption for 15 years for Liames on September "
+                    "28, 2023. In our reading, that authorization predates enhanced relief, "
+                    "including buildings later added under its original terms."
+                ),
+                outstanding=(
+                    "Resolution 23-01249 and school approvals identify the parties. Check the "
+                    "signed agreement for owner payments and look for a separate later tax "
+                    "increment financing award. A discussion about future financing is "
+                    "insufficient."
+                ),
+                geography=(
+                    "Use Middleton Township at State Route 582 and Mercer Road. Check district "
+                    "boundaries independently of which schools negotiated compensation."
+                ),
+                environment=(
+                    "Meta describes a recirculating system. Compare the initial fill, subsequent "
+                    "purchases and any process discharge against utility records. Generator "
+                    "counts do not measure water use."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#bowling-green-data-center-project-accordion"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/bowling-green/data-centers.md"
+                ),
+            ),
             infrastructure=CampusInfrastructure(
                 instrument="permit",
                 party="Liames LLC",
@@ -6054,6 +6526,36 @@ _PORTSMOUTH = SiteProfile(
     facilities=(
         SiteFacility(
             name="Tilted Gate LLC / Project Dazzler (Green Township)",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "The January 22, 2026 Scioto County copy names Tilted Gate and specifies 75% "
+                    "for 15 years per building. County signatures support a pre-cutoff approval. "
+                    "The developer signature lines on this copy are blank."
+                ),
+                outstanding=(
+                    "The $500,000 base payment adjusts for inflation and qualifying floor area. "
+                    "Verify countersignature, litigation status and ownership before treating it "
+                    "as a binding prior payment obligation."
+                ),
+                geography=(
+                    "Use the Green Township project parcels in Scioto County. Check the agreement "
+                    "exhibit against both sides of Gallia Pike and the school district map."
+                ),
+                environment=(
+                    "Ohio EPA describes expected air cooling for the first two halls. Verify the "
+                    "later halls separately and distinguish construction runoff from operating "
+                    "discharges."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#tilted-gate-llc-project-dazzler-green-township"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/portsmouth/data-centers.md"
+                ),
+            ),
             project_points=(
                 ProjectPoint(
                     latitude=38.606686,
@@ -7100,6 +7602,36 @@ _CANTON = SiteProfile(
         ),
         SiteFacility(
             name="Midwest Digital Gateway",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "Canton authorized a property tax exemption agreement with MDG Canton "
+                    "Purchaser LLC on November 2, 2026. Our reading places that authorization "
+                    "before the cutoff."
+                ),
+                outstanding=(
+                    "Ordinance 171/2026 also authorizes compensation. Confirm the signed terms, "
+                    "named payer and covered phases before applying the ordinary agreement "
+                    "exception."
+                ),
+                geography=(
+                    "Match the Millerton Street site to Canton's boundary and school districts. "
+                    "Exclude the other projects in the same meeting."
+                ),
+                environment=(
+                    "Ordinance 175/2026 approved a water main extension. It gives no measured "
+                    "demand. Compare seasonal cooling purchases and returns with the service "
+                    "contract."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#midwest-digital-gateway"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/canton/data-centers.md"
+                ),
+            ),
             key="midwest-digital-gateway",
             status=FacilityLifecycle.CONFIRMED,
             operator="Corscale (development services)",
@@ -7535,6 +8067,36 @@ _JOHNSTOWN = SiteProfile(
         ),
         SiteFacility(
             name="Cologix Johnstown (COL7 and COL8)",
+            hb176=HB176Assessment(
+                as_of="2027-01-02",
+                incentive=(
+                    "The June 1, 2026 state tax award covers Johnstown and Orange Township. It "
+                    "does not establish a local property exemption for either Johnstown building."
+                ),
+                outstanding=(
+                    "Look for local authorizations at both Duncan Plains addresses. Confirm "
+                    "whether the reported 50 MW and 21 MW capacities measure the same thing and "
+                    "how the agreement groups the buildings."
+                ),
+                geography=(
+                    "Check 12017 and 11719 Duncan Plains Road in Licking County. Keep Delaware "
+                    "County's Orange Township outside this calculation unless a qualifying site "
+                    "actually crosses the boundary."
+                ),
+                environment=(
+                    "Cologix describes recirculation and dry coolers. Separate the buildings' "
+                    "fill, makeup and sewer allocation from capacity reserved for other "
+                    "customers."
+                ),
+                analysis_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/research/ohio-hb176-2027-01-02/findings.md#cologix-johnstown"
+                ),
+                records_url=(
+                    "https://github.com/watermark-directory/the-watermark-directory/blob/"
+                    "main/data/extracted/johnstown/data-centers.md"
+                ),
+            ),
             key="cologix-johnstown",
             status=FacilityLifecycle.CONSTRUCTION,
             operator="Cologix",
