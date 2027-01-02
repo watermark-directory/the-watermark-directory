@@ -4,6 +4,7 @@ import type { FacilityItem } from "@watermark/core/feeds";
 import { FACILITY_STATUS_META } from "@watermark/core/sites";
 import { withBase } from "@watermark/core/site";
 import { SYMBOLS } from "~/lib/mapFacilities";
+import { hb176Href } from "~/lib/hb176";
 import { facilityAnchor, facilityMapHref } from "~/lib/localFacilities";
 import { treatmentHref } from "@watermark/core/treatmentWorks";
 import FacilityStatusRail from "./FacilityStatusRail.astro";
@@ -21,6 +22,7 @@ const { slug, facilities } = Astro.props;
     const plant = row.kind === "treatment_works";
     const kind=SYMBOLS[facilityKind(row)];
     const status=FACILITY_STATUS_META[row.status];
+    const report = hb176Href(slug, row.key);
     const map=facilityMapHref(slug,row.key);
     const sources = [...new Set([row.status_citation,row.operator_citation].filter((s):s is string=>!!s))];
     if(!sources.length && row.disclosure_citation) sources.push(row.disclosure_citation);
@@ -34,6 +36,7 @@ const { slug, facilities } = Astro.props;
         {!plant && <FacilityStatusRail facility={row} />}
         <div class="links">
           {plant && <a href={withBase(treatmentHref(slug, row.key))} aria-label={`Compliance and reporting for ${row.name}`}>Compliance and reporting →</a>}
+          {report && <a href={withBase(report)} aria-label={`HB 176 impact report for ${row.name}`}>HB 176 impact report →</a>}
           {map && <a href={withBase(map)} aria-label={`View ${row.name} on the map`}>View on map →</a>}
           {sources.length>0 && <details>
             <summary>Sources</summary>

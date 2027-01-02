@@ -1,0 +1,18 @@
+---
+import Base from "~/layouts/Base.astro";
+import HB176Report from "~/components/HB176Report.astro";
+import { hb176Pages } from "~/lib/hb176";
+
+export function getStaticPaths() {
+  return hb176Pages().map((props) => ({
+    params: { site: props.slug, facility: props.facility.key },
+    props,
+  }));
+}
+
+const props = Astro.props as ReturnType<typeof hb176Pages>[number];
+---
+<Base title={`HB 176 impact report — ${props.facility.name}`} rail={false}
+  description={`Ohio HB 176 at ${props.facility.name} in the ${props.place} area. Review prior agreements, homeowner tax relief and environmental reporting.`}>
+  <HB176Report {...props} />
+</Base>

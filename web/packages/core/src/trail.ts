@@ -149,6 +149,11 @@ const RECORD_CHILDREN: Record<string, TrailNode> = {
 
 /** Everything under a site root, `/network/<id>/`. */
 const SITE_CHILDREN: Record<string, TrailNode> = {
+  hb176: {
+    label: "HB 176 impact report",
+    leafOnly: true,
+    children: { [PARAM]: { label: humanize, fromTitle: true } },
+  },
   wwtp: {
     label: "Wastewater treatment",
     leafOnly: true,

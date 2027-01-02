@@ -52,6 +52,7 @@ from watermark.sites._model import (
     CampusInfrastructure,
     FacilityBoundary,
     FiledCampusCapacity,
+    HB176Review,
     PermitEquipment,
     ProjectPoint,
 )
@@ -1003,7 +1004,8 @@ from watermark.sites._model import (
 # 2.35.2: optional facility.service_expansion.water for conditional wet-tower comparisons.
 # 2.35.3: conditional service expansion in economics-scenarios, isolated from the ledger.
 # 2.35.4: optional facility.service_expansion.air regional inventories.
-CONTRACT_VERSION = "2.35.4"
+# 2.35.5: optional facility.hb176 review and conditional funding scenario.
+CONTRACT_VERSION = "2.35.5"
 
 # SourceKind / Confidence now live in watermark.provenance (shared with watermark.hypotheses +
 # hydrology.ProvenancedValue, #605); re-exported here so importers of watermark.site.feeds are
@@ -1209,6 +1211,8 @@ class FacilityItem(BaseModel):
     end_use: DcEndUse | None = None  # None ⇒ end use is [open] (never asserted — Lima's question)
     end_use_citation: str | None = None
     facility_type: str | None = None  # the freetext site-plan type, retained alongside end_use
+    hb176: HB176Review | None = None
+    hb176_federal_lease: str | None = Field(default=None, min_length=1)
     infrastructure: CampusInfrastructure | None = None
     service_expansion: ServiceExpansion | None = None
     design_capacity: FiledCampusCapacity | None = None

@@ -149,6 +149,19 @@ def test_the_registry_holds_exactly_these_non_data_center_facilities() -> None:
 # Every campus dimension, each with a value a data center could legitimately carry. Set one at a
 # time on a mill, each must be refused by name.
 _CAMPUS_ONLY: dict[str, object] = {
+    "hb176_federal_lease": "Federal lease, exhibit A",
+    "hb176": {
+        "as_of": "2027-01-02",
+        "incentive": "Prior award",
+        "outstanding": "Obtain agreement",
+        "geography": "Check footprint",
+        "environment": "Check permit",
+        "scenario_mw": 100,
+        "scenario_basis": "Illustration",
+        "scenario_years": 10,
+        "analysis_url": "https://example.org/analysis",
+        "records_url": "https://example.org/records",
+    },
     "infrastructure": {
         "instrument": "permit",
         "party": "Applicant",
@@ -374,6 +387,8 @@ def test_defiances_facility_domain_is_live_on_the_permit() -> None:
 # --- the bundle ---------------------------------------------------------------------------
 
 _CAMPUS_COLUMNS = (
+    "hb176_federal_lease",
+    "hb176",
     "infrastructure",
     "service_expansion",
     "design_capacity",

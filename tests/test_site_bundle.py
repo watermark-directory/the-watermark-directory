@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 COMMITTED_SCHEMAS = REPO_ROOT / "data" / "site" / "bundle" / "schemas"
 # The expected bundle contract version (kept in step with `watermark.site.feeds.CONTRACT_VERSION`);
 # the fresh-export assertions below pin it so a bump lands here in one place.
-_CV = "2.35.4"
+_CV = "2.35.5"
 
 
 @pytest.fixture(scope="session")
@@ -1696,3 +1696,17 @@ def test_infrastructure_qualifies_independently_of_it_and_cooling(
     assert stats["Cooling"]["evidence"] != "verified"
     assert chapters["power"]["status"] == "partial"
     assert chapters["power"]["gaps"]
+
+
+def test_facility_review_is_scoped_to_its_own_row(bundle: Path, fort_wayne_bundle: Path) -> None:
+    def rows(root: Path) -> list[dict[str, Any]]:
+        return cast(list[dict[str, Any]], json.loads((root / "feeds/facility.json").read_text()))
+
+    reviewed = [row for row in rows(bundle) if row.get("hb176")]
+    assert [row["key"] for row in reviewed] == ["project-bosc"]
+    review = reviewed[0]["hb176"]
+    assert review["scenario_mw"] == 348
+    assert review["scenario_years"] == 15
+    for key in ("analysis_url", "records_url"):
+        assert (REPO_ROOT / review[key].split("/blob/main/")[1]).is_file()
+    assert all(not row.get("hb176") for row in rows(fort_wayne_bundle))

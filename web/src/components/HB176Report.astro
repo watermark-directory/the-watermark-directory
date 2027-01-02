@@ -1,0 +1,156 @@
+---
+import { siteHref } from "@watermark/core/base";
+import { isEndedFacilityStatus } from "@watermark/core/facility";
+import { dollars, fundingScenario, MINIMUM_RATE } from "@watermark/core/hb176";
+import { FACILITY_STATUS_META } from "@watermark/core/sites";
+import { type hb176Pages, reportContext } from "~/lib/hb176";
+import { facilityAnchor } from "~/lib/localFacilities";
+import ReaderText from "./ReaderText.astro";
+
+type Props = ReturnType<typeof hb176Pages>[number];
+const { slug, place, facility: row } = Astro.props;
+const ended = isEndedFacilityStatus(row.status);
+const review = row.hb176;
+const { showCalculator, water, permit } = reportContext(row);
+const example = review && showCalculator ? fundingScenario(review.scenario_mw, review.scenario_years) : null;
+const bill = "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb176/06_EN/pdf/";
+const sources = [
+  ...new Set(
+    [
+      row.status_citation,
+      row.operator_citation,
+      row.design_capacity?.citation,
+      row.makeup_citation,
+      row.blowdown_citation,
+      row.infrastructure?.citation,
+      row.disclosure_citation,
+    ].filter((s): s is string => !!s),
+  ),
+];
+---
+<article class="report">
+  <a href={siteHref(slug, `/#${facilityAnchor(row.key)}`)}>← {place} · Facility record</a>
+  <header>
+    <div class="label">Ohio · HB 176 impact report</div>
+    <h1>{row.name}</h1>
+    <p>{FACILITY_STATUS_META[row.status].label}{row.operator && <> · {row.operator}</>}
+      {review && <> · Reviewed <time datetime={review.as_of}>{review.as_of}</time></>}</p>
+    <p class="lead">{ended
+      ? "This project has ended. The record below describes the proposal. We make no current funding or demand estimate."
+      : row.hb176_federal_lease ?? review?.incentive ?? "The record here does not establish whether this facility qualifies for homeowner relief. The incentive documents and agreed peak demand are the first things to check."}</p>
+  </header>
+  <section>
+    <h2>Which agreements are covered?</h2>
+    <div>
+      <span class="label">{review ? "Agreement review" : "Open question"}</span>
+      <p><strong>Effective date still to verify.</strong> <a href="https://www.dwlaw.com/news-alerts/client-alert-ohio-data-center-regulatory-framework">April 1, 2027</a> is a reported planning date. The <a href={bill+"#page=68"}>enrolled copy</a> leaves the filing date blank. Confirm the <a href="https://www.ohiosos.gov/office/duties-and-responsibilities/laws-of-ohio/current-session">official effective date</a> before classifying an agreement near the cutoff.</p>
+      <p>Check whether peak demand capacity exceeds 25 MW at one location, including related parcels. A center owned solely by the state, a political subdivision or a state higher education institution is excluded.</p>
+      <p>Under <a href={bill+"#page=23"}>§301.31(A)(2)</a>, a federal lease or other written project agreement signed before the effective date can exclude a center located even partly on leased federal land. Check contiguous or adjacent land in the same integrated project, including future phases. This exclusion also applies to enhanced agreements.</p>
+      <p>For enhanced relief, check for a qualifying incentive authorized on or after the effective date. Amending, renewing or extending an earlier authorization alone does not trigger a new agreement.</p>
+      {row.design_capacity && <p>The filing lists {row.design_capacity.mw.toLocaleString("en-US")} MW of design capacity. Confirm peak demand in the signed agreement before calculating funding.</p>}
+      <p>{review?.outstanding ?? "Obtain the original incentive, parcel schedule and any new awards. Check prior payment obligations, infrastructure contracts and electric service dates separately. A construction date alone cannot settle these questions."}</p>
+      <a href={bill+"#page=24"}>Enhanced agreement rules · §301.32</a>
+    </div>
+  </section>
+  <section>
+    <h2>What could homeowners receive?</h2>
+    <div>
+      <p>A qualifying new incentive would fund local property tax reductions at a minimum of <strong>{dollars.format(MINIMUM_RATE)} per MW each year</strong>. These are gross fund contributions. Actual credits depend on eligible tax bills and the available balance.</p>
+      {showCalculator && <>
+        {example && review && <div class="example">
+          <span class="label">Illustration · {review.scenario_mw} MW</span>
+          <strong>{dollars.format(example.annual)} per year</strong>
+          <span>{dollars.format(example.total)} over {review.scenario_years} years at constant capacity</span>
+          <p>{review.scenario_basis} This example assumes a new qualifying incentive. It establishes no loss or amount due.</p>
+        </div>}
+        <div data-scenario hidden>
+          <span class="label">Test a funding scenario</span>
+          <div class="inputs">
+            <label>Assumed peak (MW)<input type="number" min="25" step="any" required inputmode="decimal" /></label>
+            <label>Payment years<input type="number" min="1" step="1" required value="1" inputmode="numeric" /></label>
+          </div>
+          <output aria-live="polite">Enter a peak above 25 MW and whole payment years.</output>
+        </div>
+      </>}
+      <p>{review?.geography ?? "Confirm the facility boundaries, host townships or municipalities and intersecting school districts with the county auditor."}</p>
+      <ol>
+        <li>First, eligible owner-occupied homes across all host townships and municipalities.</li>
+        <li>Next, other eligible homes in school districts that overlap those communities.</li>
+        <li>Finally, remaining eligible homes in host counties.</li>
+      </ol>
+      <p>Use the balance certified by April 1. Apply other reductions first. If the balance cannot cover a tier, divide it in proportion to each home’s remaining taxes and round each credit down to whole dollars.</p>
+      <a href={bill+"#page=26"}>Homeowner credit rules · §319.306</a>
+    </div>
+  </section>
+  <section>
+    <h2>Water use and discharge</h2>
+    <div>
+      <span class="label">Environmental baseline</span>
+      {review && <p>{review.environment}</p>}
+      {row.makeup_mgd != null && <p>Projected water intake · {row.makeup_mgd} million gallons per day.</p>}
+      {row.blowdown_mgd != null && <p>{row.blowdown_is_ceiling ? "Upper bound from infrastructure capacity" : "Projected discharge"} · {row.blowdown_mgd} million gallons per day. This figure does not establish a permitted or measured flow.</p>}
+      {!review && row.makeup_mgd == null && row.blowdown_mgd == null && <p>This record has no facility-specific cooling intake or discharge figures. A missing figure cannot be counted as zero.</p>}
+      {water && <p><a href={water.source_url}>{water.metric}</a> · {water.quantity.toLocaleString("en-US")} {water.unit}. {water.scope}</p>}
+      <p>Review water duties separately from tax incentives. For covered operations, compare quarterly water reports with daily consumption, water sources and reuse. Separate meter readings from estimates.</p>
+      <p>Compare incoming water with quarterly Ohio EPA tests and operator reports for process or cooling wastewater. Sanitary-only flows are excluded. Missing records alone do not establish a violation.</p>
+      <a href={bill+"#page=40"}>Water reporting · §1521.302</a> · <a href={bill+"#page=64"}>Wastewater tests · §6111.70</a>
+    </div>
+  </section>
+  {permit && <section>
+    <h2>Other permit records</h2>
+    <div>
+      <a href={permit.source_url}>{permit.metric}</a> · {permit.quantity.toLocaleString("en-US")} {permit.unit}
+      <p>{permit.scope}</p>
+    </div>
+  </section>}
+  <section>
+    <h2>Check the evidence</h2>
+    <div>
+      {review && <p><a href={review.analysis_url}>Agreement analysis and calculations</a><br/><a href={review.records_url}>Permit findings and outstanding records</a></p>}
+      {sources.length > 0 && <details><summary>Facility sources ({sources.length})</summary>
+        {sources.map(text => <p><ReaderText text={text} slug={slug} note plain /></p>)}
+      </details>}
+      <a href={bill}>Ohio HB 176 · enrolled text</a>
+    </div>
+  </section>
+</article>
+<script>
+  import { dollars, fundingScenario } from "@watermark/core/hb176";
+  for (const panel of document.querySelectorAll<HTMLElement>("[data-scenario]")) {
+    const [peak, years] = panel.querySelectorAll("input");
+    const output = panel.querySelector("output");
+    if (!peak || !years || !output) continue;
+    panel.hidden = false;
+    const update = () => {
+      const result = fundingScenario(peak.valueAsNumber, years.valueAsNumber);
+      output.textContent = result
+        ? `Illustration only · ${dollars.format(result.annual)} per year · ${dollars.format(result.total)} total at constant capacity`
+        : "Enter a peak above 25 MW and whole payment years.";
+    };
+    panel.addEventListener("input", update);
+    update();
+  }
+</script>
+<style>
+  .report { max-width: 61rem; padding: 1.5rem 1rem 4rem; margin: auto; overflow-wrap:anywhere; }
+  header { margin: 3rem 0 2rem; }
+  h1,h2,.lead,.example strong { font: 400 clamp(2.3rem,5vw,4rem)/1.06 Georgia,serif; letter-spacing:-.04em; text-wrap:balance; margin:.6rem 0; }
+  h2 { font-size:1.8rem; margin:0; }
+  .lead { font-size:1.5rem; line-height:1.35; max-width:49ch; margin-top:1.7rem; letter-spacing:-.02em; }
+  .label { font:600 .76rem var(--bosc-mono); letter-spacing:.075em; text-transform:uppercase; color:var(--bosc-forest); }
+  a,summary { font-weight:600; color:var(--bosc-forest); text-underline-offset:.2em; cursor:pointer; }
+  section { display:grid; grid-template-columns: 30% minmax(0,1fr); gap:2rem; border-top:1px solid var(--bosc-rule); padding:2rem 0; line-height:1.6; }
+  section:first-of-type { border-color:var(--bosc-ink); }
+  p:first-child { margin-top:0; }
+  ol { padding-left:1.3rem; }
+  li + li { margin-top:.45rem; }
+  .example,[data-scenario],details { padding:1.2rem; margin:1.2rem 0; background:var(--bone-raised); border-left:3px solid var(--bosc-forest); }
+  .example strong { display:block; font-size:clamp(1.6rem,4vw,2.4rem); }
+  .example p,details { font-size:.93rem; }
+  .example p { margin-bottom:0; }
+  .inputs { display:flex; flex-wrap:wrap; gap:1rem; margin:.75rem 0; }
+  label { flex:1 1 10rem; font-weight:600; font-size:.92rem; }
+  input { display:block; width:100%; box-sizing:border-box; font:1rem var(--bosc-mono); color:inherit; background:transparent; border:1px solid var(--bosc-muted); padding:.6rem; }
+  output { font-variant-numeric:tabular-nums; }
+  @media(max-width:700px) { section { grid-template-columns:1fr; gap:1rem; } }
+</style>
