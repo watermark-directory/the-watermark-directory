@@ -1,0 +1,53 @@
+site: lima
+date: '2027-01-02'
+baseline: 412f2926e
+scope: HB 176 pilot follow-up, American Township, Allen County, Ohio
+public_records_requests_sent: 0
+sources: sources.csv
+searches:
+  city:
+    list: https://limaoh.primegov.com/api/v2/PublicPortal/ListArchivedMeetings?year=2025
+    years: [2025, 2026]
+    filter: Agenda (all bodies) or Minutes (committeeId 1), plus packets 6295 and 6336
+    methods: pdftotext layout, Tesseract for minutes with fewer than 60 non-padding text characters
+    terms: [BOSC, Bistrozzi, Google, water district, data center, 191-25, 198-26]
+  school:
+    archive: https://www.home.elida.k12.oh.us/board-of-education/board-archived-meetings
+    exhibits_access: HTTP 403, contents unverified
+    exhibits:
+      - https://www.home.elida.k12.oh.us/fs/resource-manager/view/7117516d-8f89-4d9b-8a58-37a1484d86c3
+      - https://www.home.elida.k12.oh.us/fs/resource-manager/view/a6e54cda-58b7-4afa-8c6b-46a3face35f5
+      - https://www.home.elida.k12.oh.us/fs/resource-manager/view/c915f3af-e8a7-4906-9f82-2156687743be
+    apollo: https://district.apollocareercenter.com/meeting-minutes/
+    apollo_terms: [Bistrozzi, BOSC, data center, payment in lieu, abatement, tax incentive, compensation agreement, community reinvestment]
+  utility:
+    pjm: AEP-2025-OH016
+    record: data/extracted/grid/aep-lyka-transmission-2026.project.yaml
+    watch: data/extracted/lima/watch/pjm-oh016.watch.yaml
+    keywords: [Lyka, Bistrozzi, Project BOSC, East Lima, 24-508-EL-ATA]
+  county:
+    minutes: https://commissioners.allencountyohio.com/meeting-minutes/
+    settlement: https://allencountyohauditor.com/real-estate-tax-settlements/
+    parcel_lookup: https://beacon.schneidercorp.com/Application.aspx?App=AllenCountyOH&PageType=Search
+    gis: https://gis.allencountyohio.com/GIS/Downloads.html
+    tax_sets_to_check: [G23, G24, G25, G26]
+  ohio_epa:
+    portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
+    permit_search: oepa-permit.yaml
+    entity_search: oepa-entity.yaml
+    reproduction:
+      - "uv run watermark oepa portal --program '' --permit-id '2DP00130*' --out /tmp/lima-permit-new"
+      - "uv run watermark oepa portal --program '' --entity '*BISTROZZI*' --out /tmp/lima-entity-new"
+observations:
+  issued_idp: '2DP00130*AP'
+  effective: '2026-10-01'
+  expires: '2028-12-31'
+  outfall: '2DP00130001'
+  daily_max_gpd: 130000
+  first_calendar_dmr_deadline_after_effectiveness: '2027-01-20'
+  observed_discharge_gpd: null
+  observed_intake_gpd: null
+  verified_customer_peak_mw: null
+  verified_energization: null
+  verified_school_receipts_usd: null
+  eligible_tax_liability_usd: null

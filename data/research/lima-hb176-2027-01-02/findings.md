@@ -1,5 +1,7 @@
 # What HB 176 would change at the Lima data center
 
+[January 2 follow-up with the final discharge permit, water vote and records requests](../lima-hb176-records-2027-01-02/findings.md)
+
 **American Township, Allen County, Ohio · January 2, 2027**
 Bistrozzi LLC, 4110 N Cole Street (Project BOSC). The [site register](../../extracted/lima/data-centers.md)
 places the campus in American Township. Lima is the mailing city.
