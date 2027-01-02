@@ -23,4 +23,4 @@ refresh:
   last_refreshed: '2027-01-01'
 provenance: document
 tags: [regulatory-watch, pjm, opsb, transmission, lima]
-notes: Independent dated triggers feed the weekly staleness report. BOSC attribution remains [inference].
+notes: Independent dated triggers feed the weekly staleness report. The OH016 link to BOSC is a high-confidence [inference].

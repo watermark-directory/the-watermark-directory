@@ -688,9 +688,10 @@ leads:
     titles or AEP’s filing list. OHPO 2026ALL68059 is a separate preservation review.
     [verified] AEP's August 2025 slide 5 identifies OH016 with the Maddox Creek–East Lima
     corridor. December 2026 slides 34–35 propose a tap there for Lyka and name two Lyka–Bosc lines.
-    [inference] The 500 MW initial and 900 MW ultimate demand on slide 26 may belong to BOSC,
-    but five needs share the solution. Seek a record linking AEP-2025-OH016 to the legal
-    customer and confirming contracted capacity.
+    The matching route and named endpoints make the BOSC link to slide 26’s 500 MW
+    initial and 900 MW ultimate request a high-confidence [inference]. Five needs
+    share the proposal. Seek an explicit OH016–BOSC link and verify the legal customer
+    and contracted capacity separately.
   source: AEP Lyka fact sheet p.1 and PJM TEAC 2025-08-05 p.5, 2026-12-01 pp.26, 34–35 · data/extracted/grid/aep-lyka-transmission-2026.project.yaml
   note: See data/extracted/lima/watch/lyka-opsb.watch.yaml for the case searches and filing triggers.
 - id: PJM-OH016
@@ -701,9 +702,10 @@ leads:
   detail: >-
     [verified] The October–December 2026 M-3 trackers give 500 MW initially and
     900 MW ultimately in the problem statement. Project name, upgrade ID and solution
-    are blank. The BOSC link remains [inference]. Check new rows by need number and
+    are blank. The OH016 corridor matches the proposed Lyka supply to the named Bosc
+    stations, making the campus link a high-confidence [inference]. Check new rows by need number and
     follow any upgrade ID to a customer-specific record.
-  source: PJM Tracking Sheet A782:O782 · data/extracted/lima/watch/pjm-oh016.watch.yaml
+  source: PJM TEAC 2025-08-05 p.5 and 2026-12-01 pp.26, 34–35 · PJM Tracking Sheet A782:O782 · data/extracted/lima/watch/pjm-oh016.watch.yaml
 - id: WWTP-PARAM-ASSIM
   kind: question
   status: unanswered

@@ -290,7 +290,10 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   request AEP-2025-OH016 (p. 26) calls for 500 MW initially and 900 MW ultimately.
   [August 2025 slide 5](../../documents/grid/portsmouth/20250805-item-07---aep-supplemental-projects.pdf#page=5)
   places OH016 on the same Maddox Creek–East Lima corridor that AEP later proposed
-  tapping for Lyka. That match strengthens the BOSC attribution `[inference]`.
+  tapping for Lyka. The matching 345 kV route west of East Lima and the named
+  Bosc 1A/1B and 2A/2B endpoints make the attribution a high-confidence `[inference]`.
+  Van Wert (OH019) also sought 500 MW by December 31, 2028, but its ultimate
+  request was 1,300 MW (August p. 7 and December p. 29).
   The December proposal groups five needs without assigning OH016 to a named customer.
   PJM’s October–December 2026 M-3 workbooks repeat both figures in cell L782.
   Project name, upgrade ID and solution are blank `[verified]`. AEP maps a
