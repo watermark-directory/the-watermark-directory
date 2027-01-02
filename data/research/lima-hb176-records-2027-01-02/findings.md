@@ -4,7 +4,8 @@
 Neither event establishes that the campus has started taking water, discharging
 wastewater or drawing electricity. The [original pilot](../lima-hb176-2027-01-02/findings.md)
 remains a dated snapshot. Use this update for permit status and for the records
-still needed. [Draft correspondence](requests.md) is unsent.
+still needed. Check the [request reconciliation](reconciliation.md) before using
+the [unsent drafts](requests.md). All nine require email verification.
 
 ## 1. School compensation
 

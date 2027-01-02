@@ -51,3 +51,15 @@ observations:
   verified_energization: null
   verified_school_receipts_usd: null
   eligible_tax_liability_usd: null
+
+request_reconciliation:
+  baseline: 4930c1127
+  history: reconciliation.md
+  drafts: requests.md
+  trackers_checked: [169, 35, 1536, 1688, 161, 1476]
+  email_verified: false
+  email_check_required: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  confirmed_follow_up: '4A'
+  provisional_new: ['1', '2', '3', '4B', '5', '6', '7', '8', '9']
+  consolidate_clerk_item_5: 6
+  earliest_epa_recheck: '2027-01-21'
