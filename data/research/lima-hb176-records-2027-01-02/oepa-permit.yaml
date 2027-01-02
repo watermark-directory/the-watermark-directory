@@ -15,10 +15,14 @@ meta:
     pages_walked: 1
     total_pages: 1
     note: 'complete: the walk exhausted the reported pages.'
+# Reviewed summary grouped by permit and portal entity. Raw results follow unchanged.
 crosswalk:
 - permit_id: 2DP00130
   entity: BISTROZZI LLC
-  documents: 27
+  documents: 4
+- permit_id: 2DP00130
+  entity: AMERICAN-BATH WWTP
+  documents: 23
 results:
 - docid: '4253111'
   entity: BISTROZZI LLC

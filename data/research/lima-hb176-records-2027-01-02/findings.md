@@ -148,6 +148,7 @@ separate from future HB 176 quarterly duties and paired inlet/outlet testing.
 methods. The Lima screen covered 85 agendas across bodies, 50 council minutes
 and two targeted packets. Text and OCR searches can miss scanned exhibits.
 The Ohio EPA [permit search](oepa-permit.yaml) returned 23 application rows
-and four approval rows, with no DMR indexed there. The [entity search](oepa-entity.yaml)
+listed under American-Bath WWTP and four approval rows under Bistrozzi LLC.
+No DMR was indexed there. The [entity search](oepa-entity.yaml)
 returned 22 rows including the later installation approval. Both exhausted their
 reported pages. An index search cannot rule out records in other systems.

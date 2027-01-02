@@ -34,6 +34,9 @@ searches:
   ohio_epa:
     portal: https://h14221.hylandcloudgov.com/publicportal/edochome.aspx
     permit_search: oepa-permit.yaml
+    permit_crosswalk_review: >-
+      After the portal sweep, group results by (permit_id, entity) and count rows per pair.
+      The CLI groups by permit alone and shows the first entity. Retain the raw rows and totals.
     entity_search: oepa-entity.yaml
     reproduction:
       - "uv run watermark oepa portal --program '' --permit-id '2DP00130*' --out /tmp/lima-permit-new"
