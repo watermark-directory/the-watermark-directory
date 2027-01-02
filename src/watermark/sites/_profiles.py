@@ -430,7 +430,11 @@ _LIMA = SiteProfile(
             ),
             expansion_request_relpath="extracted/grid/aep-lyka-transmission-2026.project.yaml",
             it_load_mw=275.0,  # [inference] midpoint of the 250-300 MW N+1 estimate (IT ~= backup),
-            # derived from the disclosed ~313 MW backup — NOT a permit disclosure (#1697)
+            # The draft rating and final count support a baseline, not a buildout ceiling.
+            load_scope=(
+                "the permitted configuration under P0138965. Phased expansion is a working "
+                "hypothesis [inference]. Actual demand and ultimate IT capacity remain [open]"
+            ),
             it_load_low_mw=250.0,
             it_load_high_mw=300.0,
             air_permit_citation=(

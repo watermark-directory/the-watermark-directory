@@ -282,7 +282,7 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   `data/extracted/permits/3859883.epa.yaml`). The redaction is what the whole load report rests on.
 - **Backup total: ~313 MW.** `[verified]` **as transcribed**, with the `~` carried as data — not as
   a product of 114 × 2.75.
-- **IT load: ~275 MW** (range 250–300 MW). ⚠️ `[inference]` — the N+1 midpoint reasoned from the
+- **IT load for the permitted configuration, ~275 MW** (range 250–300 MW). ⚠️ `[inference]` — the N+1 midpoint reasoned from the
   disclosed backup total. **It is not a permit disclosure.** Any register, chart or sentence that
   presents 275 MW as a disclosed figure is wrong.
 - **Grid service.** [AEP’s December 2026 PJM presentation](../../documents/grid/portsmouth/20261201-item-03---aep-supplemental-projects---presentation.pdf)
@@ -304,11 +304,18 @@ would restate the headline as 313.5 and contradict the permit extraction, the es
   belongs to BOSC and the entire service level supplies the campus at peak, the
   [facility PUE assumptions](../../reference/compute/rack-density.yaml) imply about
   **395 MW IT initially** or **712 MW IT ultimately**. Each figure is a campus total.
-  The 275 MW estimate still drives the current grid, economics and water calculations.
+  The permitted configuration remains the baseline for grid, economics, water and air comparisons.
   See the [scenario calculations](../../../docs/the-load-and-the-grid.md#conditional-expansion-at-bosc).
 - **Cooling towers: 36** (P120–P155). `[verified]` final PTI.
 - **Campus layout:** three generator groups of 38 (GEN 1/2/3) and three cooling-tower groups of 12
-  (TWR 1/2/3) — the emission-unit grouping corroborates a **three-data-hall** campus. `[verified]`.
+  (TWR 1/2/3) appear in [P0138965](../permits/4132514.epa.yaml) `[verified]`.
+  The grouping supports a three-hall interpretation `[inference]`.
+- **Phased expansion is a working hypothesis** `[inference]`. The repeated equipment
+  groups, per-building [CRA terms](../legal/prr-mandamus/cra-agreement.cra.yaml) (§3)
+  and two service levels fit an early buildout within a larger campus. “Initial
+  Installation” alone establishes no construction sequence. Spare service capacity
+  or backup for selected loads could also explain the gap. No record assigns the
+  permitted fleet to the 500 MW stage. Phase count, timing and ultimate IT load remain `[open]`.
 
 ### Air permit
 

@@ -1,10 +1,10 @@
 """The air-permit-derived facility power basis.
 
-The canonical ~275 MW IT-load figure that anchors the compute-capacity methods,
-expressed as provenance-tagged :class:`ProvenancedValue`s. It traces to the same
-disclosed inputs as :mod:`watermark.hydrology.cooling` — Ohio EPA Air PTI **P0138965**
-(Facility 0302022054): 114 emergency generators at 2.75 ekW each ≈ 313 MW backup,
-which at hyperscale N+1 ratios implies a ~250-300 MW IT load.
+BOSC's 275 MW midpoint estimates IT for the permitted configuration. Ohio EPA
+P0138965 confirms 114 hall engines. Their draft rating (~2,750 ekW each) implies
+~313 MW standby and, under the N+1 assumption, ~250-300 MW IT. The relationship
+to a future construction phase is a working hypothesis. Service requests are
+separate whole-campus scenarios.
 
 This module holds **no** facility constants of its own: the genset count/rating, the IT
 load and the disclosing permit citation all live on the active site's
@@ -225,6 +225,15 @@ def service_expansion(
             annual_gwh=annual_consumption_gwh(mw),
         )
 
+    attribution = teac["bosc_load_attribution"]
+    # Confidence describes only the campus link. Keep the evidence grade separate
+    # from the utilization assumptions and any proposed construction sequence.
+    confidence = "a high-confidence" if attribution.get("confidence") == "high" else "an"
+    source = (
+        f"Attributing {request['need']} to {fac.name} is {confidence} {attribution['tag']}. "
+        f"The request names no customer ({request['source']}). "
+        f"The proposed route and named connections support the link ({attribution['source']})"
+    )
     initial = case(request["initial_demand_mw"])
     ultimate = case(request["ultimate_demand_mw"])
     air = None
@@ -242,8 +251,8 @@ def service_expansion(
     return ServiceExpansion(
         air=air,
         need=request["need"],
-        source=request["source"],
-        attribution=teac["bosc_load_attribution"]["tag"],
+        source=source,
+        attribution=attribution["tag"],
         pue_low=low,
         pue=round((low + high) / 2, 6),
         pue_high=high,
@@ -255,7 +264,7 @@ def service_expansion(
 
 
 class PowerBasis(BaseModel):
-    """The disclosed-power basis for the campus, all provenance-tagged.
+    """The modeled power basis for the campus, all provenance-tagged.
 
     ``it_load`` is the central document-anchored IT load (the N+1 backup ≈ IT
     convention from the air permit), carrying a ``low``/``high`` range (#760) that
@@ -410,7 +419,8 @@ def derive_power_basis(*, settings: Settings | None = None) -> PowerBasis | None
     # floor-area screening bracket. Exactly one citation grounds it (SiteFacility-validated)
     # and rides along as the derivation *basis*; never present it as a disclosure.
     load_cite = fac.air_permit_citation or fac.it_load_citation or ""
-    it_load_pv = ProvenancedValue.derived(fac.it_load_mw, "MW", citation=load_cite).with_range(
+    it_cite = load_cite + (f" Scope: {fac.load_scope}" if fac.load_scope else "")
+    it_load_pv = ProvenancedValue.derived(fac.it_load_mw, "MW", citation=it_cite).with_range(
         low=fac.it_load_low_mw, high=fac.it_load_high_mw
     )
 

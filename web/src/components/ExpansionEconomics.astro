@@ -21,9 +21,9 @@ const band = (b: ScenarioBand) => `${b.low.toFixed(3)}–${b.high.toFixed(3)}`;
   <section>
     <h2>How does the same agreement compare across possible loads?</h2>
     <p>
-      The customer behind PJM request {comparison.need} is unnamed. The link to this campus
-      remains an <code>{comparison.attribution}</code>. Each column describes a whole campus.
-      The permit leaves IT load undisclosed. We estimate {comparison.baseline.it_mw} MW
+      {comparison.source}.
+      Each column describes a whole campus. For the permitted configuration,
+      we estimate {comparison.baseline.it_mw} MW of IT load
       from the generator count, the draft engine rating and an assumption about spare capacity.
       The agreement does not say which load its investment estimate covers.
     </p>
@@ -77,7 +77,7 @@ const band = (b: ScenarioBand) => `${b.low.toFixed(3)}–${b.high.toFixed(3)}`;
       requests alone cannot establish equipment spending, sales-tax relief, new public
       obligations or a net fiscal result.
     </p>
-    <small>{comparison.source} · {ledger.instrument}
+    <small>{ledger.instrument}
       {comparison.energy_usd_mwh && <> · {comparison.energy_usd_mwh.citation}</>}
       {comparison.capacity_usd_mw_day && <> · {comparison.capacity_usd_mw_day.citation}</>}
     </small>

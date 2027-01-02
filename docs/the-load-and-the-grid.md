@@ -43,14 +43,12 @@ emission units — and the emission _rates_. The **~2,750 ekW/engine figure behi
 this facility's power rests on a draft the final record withheld — the same
 withholding-as-evidence pattern that runs through the rest of the corpus.
 
-The _operating_ load is an inference, and it's labeled as one. Backup capacity on a
+The **IT load for the permitted configuration** is an estimate. Backup capacity on a
 hyperscale design tracks IT load at roughly N+1, which puts the IT load near
 **~250–300 MW** (midpoint **275**) `[inference: N+1 backup ≈ IT]`, and the total
 facility draw — IT plus cooling and losses, through the power-usage model — near
-**~348 MW** `[inference: IT × PUE]`. Those are the numbers the rest of this page uses,
-carried as inferences, not facts. The honest version of the headline is: a standby bank
-the record sizes at ~313 MW, around a working load the record lets you _estimate_ at a
-city's scale but never states.
+**~348 MW** `[inference: IT × PUE]`. This baseline describes the equipment covered
+by P0138965. Actual use and ultimate campus capacity remain `[open]`.
 
 ## Conditional expansion at BOSC
 
@@ -78,7 +76,23 @@ Annual energy = facility MW × 8,760 hours × [0.90 load factor](../src/watermar
 a construction schedule or how much capacity the customer would use. Both exceed the IT
 range inferred from today's backup record even at the highest PUE. We would need evidence
 of additional equipment or a different backup strategy to reconcile either with that record.
-The current 275 MW midpoint still drives the grid, water and economics calculations below.
+The 275 MW midpoint remains the baseline for grid, water, air and economics comparisons.
+
+### Could the permitted equipment be an early buildout?
+
+**Phased expansion is a working hypothesis** `[inference]`. The
+[issued permit](../data/extracted/permits/4132514.epa.yaml) lists three groups of
+38 hall generators and three groups of 12 cooling towers, plus a smaller hub engine.
+The [CRA agreement](../data/extracted/legal/prr-mandamus/cra-agreement.cra.yaml)
+applies terms by building (§3). Both are consistent with construction in stages.
+The permit’s “Initial Installation” label establishes no sequence or phase count.
+
+At the central PUE, the permitted configuration would draw about 70% of 500 MW
+or 39% of 900 MW at peak. Spare service capacity could account for some of the
+difference. Selective backup could also support more IT per generator. A revised
+permit, site plan or electrical diagram tying equipment to specific stages could
+distinguish these explanations. Neither service level sets an IT ceiling or a
+construction date for the permitted equipment.
 
 ### Cooling demand and wastewater if service expands
 
@@ -89,7 +103,7 @@ at both stages. Equipment, actual utilization, water contracts and future coolin
 
 | Full-load day | IT MW | Makeup MGD | Evaporation MGD | Blowdown MGD | Pump capacity used by blowdown | Zero-refill days |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Current estimate | 275 | 3.92 | 3.14 | 0.78 | 31.4% | 761.8 |
+| Permitted configuration | 275 | 3.92 | 3.14 | 0.78 | 31.4% | 761.8 |
 | Initial 500 MW grid | 395.3 | 5.64 | 4.51 | 1.13 | 45.1% | 698.3 |
 | Ultimate 900 MW grid | 711.5 | 10.15 | 8.12 | 2.03 | 81.2% | 573.1 |
 
@@ -117,13 +131,13 @@ pollutant loads, downstream dilution or compliance.
 ### Grid emissions and local air quality
 
 The link between BOSC and the unnamed AEP-2025-OH016 customer is a high-confidence `[inference]`.
-The current 275 MW IT estimate implies 347.9 MW total draw at central PUE. Each
+The permitted configuration’s 275 MW IT estimate implies 347.9 MW total draw at central PUE. Each
 alternative is already a facility load. Multiply each draw by 8,760 hours and 90%
 once, then apply historical grid averages to the full electricity requirement.
 
 | Whole campus | GWh/year | CO₂e (metric tonnes/year) | NOₓ (short tons/year) | SO₂ (short tons/year) |
 |---|---:|---:|---:|---:|
-| Current estimate | 2,742.8 | 1,139,693 | 578.7 | 565.0 |
+| Permitted configuration | 2,742.8 | 1,139,693 | 578.7 | 565.0 |
 | Initial 500 MW service | 3,942.0 | 1,637,961 | 831.8 | 812.1 |
 | Ultimate 900 MW service | 7,095.6 | 2,948,329 | 1,497.2 | 1,461.7 |
 
