@@ -1,0 +1,39 @@
+meta:
+  collection: documents/monroe
+  policy: 'the committed record of bytes kept in a yidam artifact vault, not in git: `sha256` is the content
+    address the vault holds each file under, and equals its Git-LFS oid while the file is still LFS-tracked.
+    Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
+    the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
+    is in a commit.'
+  generated_at: '2027-01-02T09:42:02+00:00'
+  generated_by: watermark documents manifest
+  counts:
+    artifacts: 5
+    bytes: 22629096
+    distinct_addresses: 5
+artifacts:
+- rel: documents/monroe/clarington/image.20260210170558898803.pdf
+  sha256: 3f942d116a2f9d83b0d2ac1a86939cfbff5cd872744d8aee11c21bbd907048ba
+  bytes: 6013396
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/monroe/hannibal/0000950142-26-003169.pdf
+  sha256: 67a3cf701717a12f94c3240bbf62aaa29b326c6e7870dadc4d688c2f8bbff13f
+  bytes: 2914393
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/monroe/hannibal/0001193125-26-193982.pdf
+  sha256: 0c894ffd5fbbe45fb6f4a6eb1e4647023acc3a4e2298edf5deda969b3c79a36b
+  bytes: 2233675
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/monroe/hannibal/0001507605-26-000007.pdf
+  sha256: 06d4674c7abf097e898dfa89f788b12547547b4b714a4976ac33f7f916bcc5e2
+  bytes: 6156899
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/monroe/hannibal/0001507605-26-000028.pdf
+  sha256: b651f3ac8e8500875bbe97911adfab3656878ecbebf94ff5f0d30527830ac9c6
+  bytes: 5310733
+  media_type: application/pdf
+  redistributable: true

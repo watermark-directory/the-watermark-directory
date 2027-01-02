@@ -26,6 +26,7 @@ sources:
   second_amendment: https://www.sec.gov/Archives/edgar/data/1899123/000114036125014766/ef20038928_ex4-47.htm
   annual_report: https://www.sec.gov/Archives/edgar/data/1899123/000121390026049770/ea0282628-20f_bitdeer.htm
   complaint_exhibits:
+    snapshot: monroe/clarington/image.20260210170558898803.pdf
     url: https://blockspace.media/wp-content/uploads/2026/02/image.20260210170558898803.pdf
     sha256: 3f942d116a2f9d83b0d2ac1a86939cfbff5cd872744d8aee11c21bbd907048ba
     pages: [165, 177, 178, 179, 183, 185]

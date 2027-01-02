@@ -35,3 +35,18 @@ review:
   scope: unresolved
   incremental_mw: null
   files: [findings.md, parcel.json, register.csv]
+vault:
+  manifest: ../../documents/monroe/vault.yaml
+  filings:
+    - snapshot: monroe/hannibal/0001507605-26-000007.pdf
+      sources: [annual, subs]
+      pages: [76, 136]
+    - snapshot: monroe/hannibal/0001193125-26-193982.pdf
+      sources: [agreement]
+      pages: [98]
+    - snapshot: monroe/hannibal/0001507605-26-000028.pdf
+      sources: [q3]
+      pages: [18, 54, 71]
+    - snapshot: monroe/hannibal/0000950142-26-003169.pdf
+      sources: [closing]
+      pages: [2, 164]
