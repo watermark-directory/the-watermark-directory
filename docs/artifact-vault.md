@@ -14,6 +14,8 @@ the store keeps the bytes.
 Epic #2141 tracks the migration. This file is the decision record for **#2142** (its first phase)
 and the runbook the later phases fill in.
 
+For macOS uploads, see [R2 uploads from macOS Keychain](#r2-uploads-from-macos-keychain).
+
 ## Status
 
 | | |
@@ -443,6 +445,75 @@ An object at `<prefix>/sha256/<aa>/<64-hex>` **is** the whole contract, so a byt
 indistinguishable whoever wrote it. Each was re-hashed before sending — the address is the identity,
 so an object whose bytes do not hash to its key would be a corruption nothing downstream could
 detect — and one was then read back through `yidam vault get` to prove the substitution transparent.
+
+### R2 uploads from macOS Keychain
+
+On a provisioned Mac, start with the **login Keychain** generic password for service
+`directory.watermark.r2.documents`, account `documents-sync-20261229`. These are lookup
+labels. The password contains the R2 access key ID and secret together. A worktree can have
+blank object-store settings even when this item is available. The AWS `tonpa` profile and
+Cloudflare dashboard API tokens cannot substitute for this bucket's S3 credentials.
+
+From a trusted checkout, confirm that `[vault.default]` in `.yidam/config.toml` points to
+`s3://watermark-documents/vault` on the expected Cloudflare R2 endpoint. After recording the
+files in the collection's `vault.yaml`, refresh the local catalog and cache each source.
+Use the original bytes and compare the returned digest with the manifest before uploading.
+
+```sh
+uv run watermark corpus-mirror
+yidam vault put 'path/to/source.pdf'
+```
+
+Replace `documents/grid` with the collection and `SHA256` with its recorded digest. Append
+more digests for the same collection as needed. The example prompts for Keychain access
+at most once per run. If macOS prompts, check the service and choose **Allow**.
+The two tools use different variable names for the same pair. Both sets expire with the
+Python process and its children.
+
+```sh
+uv run python - documents/grid SHA256 <<'PY'
+import os
+import re
+import subprocess
+import sys
+
+collection, *digests = sys.argv[1:]
+if not digests or not all(re.fullmatch(r"[0-9a-f]{64}", d) for d in digests):
+    sys.exit("Supply one or more SHA-256 digests from vault.yaml.")
+
+item = subprocess.check_output([
+    "/usr/bin/security", "find-generic-password",
+    "-s", "directory.watermark.r2.documents", "-a", "documents-sync-20261229", "-w",
+], text=True)
+
+def field(length):
+    matches = re.findall(rf"(?<![0-9a-f])[0-9a-f]{{{length}}}(?![0-9a-f])", item, re.I)
+    if len(matches) != 1:
+        sys.exit("Unexpected R2 Keychain format. Check the service and account.")
+    return matches[0]
+
+key, secret = field(32), field(64)
+for prefix in ("YIDAM_VAULT_DEFAULT_", "WATERMARK_DOCUMENTS_OBJECT_STORE_"):
+    os.putenv(prefix + "ACCESS_KEY_ID", key)
+    os.putenv(prefix + "SECRET_ACCESS_KEY", secret)
+
+for digest in dict.fromkeys(digests):
+    subprocess.run(["yidam", "vault", "push", "--artifact", digest], check=True)
+subprocess.run([
+    "uv", "run", "watermark", "documents", "manifest", "--check", "--remote",
+    "--collection", collection,
+], check=True)
+PY
+```
+
+Check that each digest was sent or already stored and that the remote check reports zero
+findings. It checks presence and size across the collection. To verify content as well,
+read the uploaded objects back and compare their SHA-256 digests with the manifest.
+
+If lookup fails, unlock the login Keychain and confirm the service and current account
+label in Keychain Access. After rotation the account label may change. If the item is
+missing, ask the vault maintainer to provision it. Never run the password lookup with
+`-w` directly in a terminal, print the item, or copy credentials into a file, chat or PR.
 
 ### Credentials
 

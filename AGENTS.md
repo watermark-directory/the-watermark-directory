@@ -70,6 +70,16 @@ uv run watermark ...        # all CLI commands go through uv run
 Python 3.11. Settings are read via `watermark.config.get_settings()` — never read
 `os.environ` directly. All settings are `WATERMARK_`-prefixed.
 
+### Document vault uploads on macOS
+
+Use the [R2 Keychain upload procedure](docs/artifact-vault.md#r2-uploads-from-macos-keychain)
+before troubleshooting an empty `.env`. The login Keychain service is
+`directory.watermark.r2.documents`, account `documents-sync-20261229`. The document vault
+uses Cloudflare R2 S3 credentials. Skip AWS `tonpa` login and keep both keys out of logs.
+Push each distinct digest with `yidam vault push --artifact <sha256>` and verify the
+collection with `uv run watermark documents manifest --check --remote --collection <collection>`
+before merging.
+
 ## Data discipline (important)
 
 Full rules are canonical in **[CLAUDE.md → Data discipline](CLAUDE.md#data-discipline-important)**
