@@ -448,3 +448,23 @@ contracts with Columbus for municipal water and routes sanitary sewage to Columb
 for treatment. [open] Confirm CMH1’s connections, treatment destination and storm
 outfall from approved utility and drainage plans. The construction listing alone
 establishes neither operating discharge nor a receiving stream.
+
+## STACK NAL01B at 7340 Souder Road, Franklin County
+
+[verified] The [county treasurer](https://treapropsearch.franklincountyohio.gov/Details.aspx?district=222&ext=00&parcel=005106)
+identifies SI NAL01B LLC as owner of parcel `222-005106`.
+New Albany [approved the plan with conditions on December 15, 2025](https://newalbanyohio.org/wp-content/uploads/2026/01/Amended-Packet-26-0121-PC-Meeting-Reduced-1.pdf#page=14).
+The [April 6 minutes, pp. 4–5](https://newalbanyohio.org/wp-content/uploads/2026/04/26-0420-PC-Meeting-Packet.pdf#page=4)
+record approval of FDM-16-2026, moving the entrance and detention basin for an AEP easement.
+The [revised plan, sheet 1](https://newalbanyohio.org/wp-content/uploads/2026/03/26-0406-PC-Meeting-Packet-reduced.pdf#page=155)
+shows one two-story building on 16.79 acres. The [city construction list](https://newalbanyohio.org/community-development/project-updates/)
+reports 332,089 square feet for the new building.
+
+[verified] [Ohio EPA, January 1, 2027, p. 275](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=275)
+lists 45.28 acres of land disturbance under `4GC11142*BG`, issued April 29, 2026.
+[inference] This is construction coverage for NAL01B. Keep the neighboring NAL01A
+parcel separate pending a disturbance map. The [parcel comparison and USGS watershed check](../../research/new-albany-stack-2027-01-02/findings.md)
+place NAL01B in Rocky Fork Creek (HUC12 `050600011501`).
+[verified] [New Albany](https://newalbanyohio.org/public-service/water-sewers/) uses Columbus
+for municipal water and sanitary treatment. [open] Site connections, first receiving
+water, operational discharge and commissioning date remain unverified.

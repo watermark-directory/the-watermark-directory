@@ -768,8 +768,8 @@ entries:
     site_scope: basin-shared
   data-centers:
     exists: true
-    sha256: 8dd8399efb5f784fc7ca027e3125d09d358ac4a50eb3bf276cbb5917b2904469
-    size_bytes: 1092699
+    sha256: 89f89e4ea9d2e6b3ab5928653dd39faf665c2aec42cc97c1c6e83a297230915a
+    size_bytes: 1094414
     lfs_materialized: true
     file_count: 41
     missing: []
@@ -960,8 +960,8 @@ entries:
         standing: uncheckable
       new-albany:
         exists: true
-        sha256: 1194a22595b72f454e8cb069b571ce207b12e50cf2167aabb3a8f89f9b76a2d6
-        size_bytes: 32377
+        sha256: ee0f81a5872957ea416393a44aebd7d638adbdca59748a74e6dee1e20d2aa86f
+        size_bytes: 34092
         lfs_materialized: true
         file_count: 1
         asof: null

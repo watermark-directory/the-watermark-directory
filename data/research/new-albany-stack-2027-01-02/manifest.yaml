@@ -1,0 +1,40 @@
+date: '2027-01-02'
+site: new-albany
+issue: 2609
+baseline: 12a5bbedd
+public_records_requests: 0
+case: FDP-96-2025
+modification: FDM-16-2026
+planning:
+  decision: https://newalbanyohio.org/wp-content/uploads/2026/01/Amended-Packet-26-0121-PC-Meeting-Reduced-1.pdf#page=14
+  drawing: https://newalbanyohio.org/wp-content/uploads/2026/03/26-0406-PC-Meeting-Packet-reduced.pdf#page=155
+  minutes: https://newalbanyohio.org/wp-content/uploads/2026/04/26-0420-PC-Meeting-Packet.pdf#page=4
+  engineering: https://newalbanyohio.org/wp-content/uploads/2026/04/26-0420-PC-Meeting-Packet.pdf#page=19
+  construction: https://newalbanyohio.org/community-development/project-updates/
+  utilities: https://newalbanyohio.org/public-service/water-sewers/
+permit:
+  id: '4GC11142*BG'
+  report_date: '2027-01-01'
+  source: https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=275
+  inventory: ../ohio-construction-sweep-2026-12-30/permits.csv
+auditor:
+  endpoint: https://gis.franklincountyohio.gov/hosting/rest/services/ParcelFeatures/Parcel_Features/MapServer/0/query
+  snapshot: parcels.json
+  parameters:
+    where: "PARCELID IN ('222-005106','222-004355')"
+    outFields: PARCELID,SITEADDRESS,OWNERNME1,ACRES,STATEDAREA,PRPRTYDSCRP,PRPRTYDSCRP2,PRPRTYDSCRP3,SALEDATE,WATERSERV,SEWERSERV,CVTTXDSCRP,LASTUPDATE
+    returnGeometry: true
+    outSR: 4326
+    f: json
+watershed:
+  endpoint: https://hydro.nationalmap.gov/arcgis/rest/services/wbd/MapServer/6/query
+  snapshot: watershed.json
+  parcel: '222-005106'
+  parameters:
+    geometry: '-82.805533,40.105781,-82.801919,40.108086'
+    geometryType: esriGeometryEnvelope
+    inSR: 4326
+    spatialRel: esriSpatialRelIntersects
+    outFields: '*'
+    returnGeometry: false
+    f: json
