@@ -20,7 +20,7 @@ from watermark.site.catalog_index import (
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-_CV = "2.35.0"
+_CV = "2.35.1"
 
 
 def _index(rows_by_feed: dict[str, list[dict[str, Any]]], site: str = "lima"):

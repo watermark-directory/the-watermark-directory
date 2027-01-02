@@ -384,6 +384,7 @@ _LIMA = SiteProfile(
                 "final permit's unit COUNT (114 hall gensets) x the DRAFT public notice's "
                 "~2,750 ekW/engine (eDocs 3987141/3987144), approximate as transcribed."
             ),
+            expansion_request_relpath="extracted/grid/aep-lyka-transmission-2026.project.yaml",
             it_load_mw=275.0,  # [inference] midpoint of the 250-300 MW N+1 estimate (IT ~= backup),
             # derived from the disclosed ~313 MW backup — NOT a permit disclosure (#1697)
             it_load_low_mw=250.0,

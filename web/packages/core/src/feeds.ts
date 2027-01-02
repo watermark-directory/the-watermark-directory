@@ -1860,6 +1860,14 @@ export interface FacilityBoundary {
   citation: string;
 }
 
+export interface ExpansionCase {
+  service_mw: number;
+  it_low_mw: number;
+  it_mw: number;
+  it_high_mw: number;
+  annual_gwh: number;
+}
+
 /** One disclosed facility — the `facility` feed row (`watermark.site.feeds.FacilityItem`). */
 export interface FacilityItem {
   /** Instrument coordinates and feature selectors are independent of town viewports. */
@@ -1898,6 +1906,17 @@ export interface FacilityItem {
     citation: string;
     source_url: string;
     scope: string;
+  } | null;
+  service_expansion?: {
+    need: string;
+    source: string;
+    attribution: "[inference]";
+    pue_low: number;
+    pue: number;
+    pue_high: number;
+    load_factor: number;
+    initial: ExpansionCase;
+    ultimate: ExpansionCase;
   } | null;
   design_capacity?: { mw: number; applicant: string; record_relpath: string; citation: string } | null;
   it_load_mw?: number | null;

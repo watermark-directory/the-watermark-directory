@@ -159,6 +159,7 @@ _CAMPUS_ONLY: dict[str, object] = {
         "unit": "acres",
         "scope": "Mixed development",
     },
+    "expansion_request_relpath": "extracted/grid/example.yaml",
     "design_capacity": {
         "mw": 10,
         "applicant": "Example",
@@ -374,6 +375,7 @@ def test_defiances_facility_domain_is_live_on_the_permit() -> None:
 
 _CAMPUS_COLUMNS = (
     "infrastructure",
+    "service_expansion",
     "design_capacity",
     "it_load_mw",
     "it_load_low_mw",

@@ -763,6 +763,8 @@ class SiteFacility(BaseModel):
     infrastructure: CampusInfrastructure | None = None
     # The filed total includes overhead and cannot serve as an input to IT x PUE.
     design_capacity: FiledCampusCapacity | None = None
+    # PJM extraction for conditional service scenarios, separate from filed capacity.
+    expansion_request_relpath: str | None = None
 
     # --- IT-load power basis --------------------------------------------------
     # The central IT load and its low/high range. It is an [inference] in EVERY mode, never
@@ -966,6 +968,7 @@ class SiteFacility(BaseModel):
         # The data-center dimensions, by the name a profile would set them under.
         dc_only: tuple[tuple[str, object], ...] = (
             ("infrastructure", self.infrastructure),
+            ("expansion_request_relpath", self.expansion_request_relpath),
             ("design_capacity", self.design_capacity),
             ("it_load_mw", self.it_load_mw),
             ("it_load_low_mw", self.it_load_low_mw),
