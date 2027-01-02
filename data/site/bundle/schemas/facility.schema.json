@@ -168,6 +168,19 @@
         ],
         "default": null
       },
+      "hb176_federal_lease": {
+        "anyOf": [
+          {
+            "minLength": 1,
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Hb176 Federal Lease"
+      },
       "infrastructure": {
         "anyOf": [
           {

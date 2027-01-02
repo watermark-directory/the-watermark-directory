@@ -97,6 +97,7 @@ def build_facility_feed(settings: Settings | None = None) -> list[FacilityItem] 
                 end_use_citation=fac.end_use_citation,
                 facility_type=fac.facility_type,
                 hb176=fac.hb176,
+                hb176_federal_lease=fac.hb176_federal_lease,
                 infrastructure=fac.infrastructure,
                 service_expansion=service_expansion(fac, settings),
                 design_capacity=fac.design_capacity,

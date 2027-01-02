@@ -308,7 +308,8 @@ _LIMA = SiteProfile(
             hb176=HB176Review(
                 as_of="2027-01-02",
                 incentive=(
-                    "The 2025 abatement alone generates no enhanced homeowner payment. "
+                    "In our reading of §301.32, the 2025 abatement alone would generate no "
+                    "enhanced homeowner payment. "
                     "Resolution 548-25 authorized a 75% exemption for 15 years per building. "
                     "Later construction under that approval does not create a new incentive."
                 ),
@@ -4875,6 +4876,13 @@ _PIKETON = SiteProfile(
         SiteFacility(
             name="PORTS-Pike Technology Campus",
             key="ports-pike",
+            hb176_federal_lease=(
+                "SB Energy’s S-1 reports that Pike County Portsmouth DC LLC signed a "
+                "Department of Energy lease on February 26, 2026 for one data center building. "
+                "Most planned buildings are on private land. The federal exclusion may apply. "
+                "Check the lease, parcel boundaries and integrated project plans before "
+                "estimating homeowner funding."
+            ),
             status=FacilityLifecycle.CONFIRMED,
             operator="SB Energy (developer)",
             operator_citation=(

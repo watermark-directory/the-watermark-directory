@@ -1,7 +1,17 @@
-import { facilityKind } from "@watermark/core/facility";
+import { facilityKind, isEndedFacilityStatus } from "@watermark/core/facility";
+import type { FacilityItem } from "@watermark/core/feeds";
 import { siteBase } from "@watermark/core/routes";
 import { SITES, siteForSlug } from "@watermark/core/sites";
 import { localFacilities } from "./localFacilities";
+
+export function reportContext(row: FacilityItem) {
+  const reserved = row.infrastructure?.metric === "Reserved water capacity";
+  return {
+    showCalculator: !isEndedFacilityStatus(row.status) && !row.hb176_federal_lease,
+    water: reserved ? row.infrastructure : null,
+    permit: reserved ? null : row.infrastructure,
+  };
+}
 
 function dataCenters(slug: string) {
   const site = siteForSlug(slug);

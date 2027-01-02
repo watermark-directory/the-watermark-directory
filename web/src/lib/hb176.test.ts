@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fundingScenario } from "@watermark/core/hb176";
 import { SITES } from "@watermark/core/sites";
-import { hb176Href, hb176Pages } from "./hb176";
+import { hb176Href, hb176Pages, reportContext } from "./hb176";
 import { localFacilities } from "./localFacilities";
 
 describe("HB 176 facility reports", () => {
@@ -27,6 +27,23 @@ describe("HB 176 facility reports", () => {
     const pilot = pages.find((p) => p.facility.key === "project-bosc")?.facility.hb176;
     expect(pilot?.scenario_mw).toBe(348);
     expect(pages.find((p) => p.facility.key === "buck-canyon")?.facility.hb176).toBeFalsy();
+  });
+
+  it("separates water reservations from permits and holds scenarios for federal lease review", () => {
+    const pages = hb176Pages();
+    const context = (slug: string) => reportContext(pages.find((page) => page.slug === slug)!.facility);
+    for (const slug of ["bowling-green", "van-wert", "urbana"]) {
+      expect(context(slug).water).toBeNull();
+      expect(context(slug).permit).toBeTruthy();
+    }
+    expect(context("troy-piqua").water?.metric).toBe("Reserved water capacity");
+    expect(context("troy-piqua").permit).toBeNull();
+    expect(context("piketon").showCalculator).toBe(false);
+    expect(context("lima").showCalculator).toBe(true);
+    expect(pages.find((p) => p.slug === "lima")?.facility.hb176?.incentive).toContain("our reading");
+    expect(pages.find((p) => p.slug === "piketon")?.facility.hb176_federal_lease).toContain(
+      "February 26, 2026",
+    );
   });
 
   it("computes a conditional floor and rejects invalid or out-of-scope inputs", () => {

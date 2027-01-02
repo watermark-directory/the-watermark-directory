@@ -1937,6 +1937,7 @@ export interface FacilityItem {
   end_use?: FacilityEndUse | null;
   end_use_citation?: string | null;
   facility_type?: string | null;
+  hb176_federal_lease?: string | null;
   hb176?: {
     as_of: string;
     incentive: string;

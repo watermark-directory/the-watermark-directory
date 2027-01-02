@@ -3,7 +3,7 @@ import { siteHref } from "@watermark/core/base";
 import { isEndedFacilityStatus } from "@watermark/core/facility";
 import { dollars, fundingScenario, MINIMUM_RATE } from "@watermark/core/hb176";
 import { FACILITY_STATUS_META } from "@watermark/core/sites";
-import type { hb176Pages } from "~/lib/hb176";
+import { type hb176Pages, reportContext } from "~/lib/hb176";
 import { facilityAnchor } from "~/lib/localFacilities";
 import ReaderText from "./ReaderText.astro";
 
@@ -11,7 +11,8 @@ type Props = ReturnType<typeof hb176Pages>[number];
 const { slug, place, facility: row } = Astro.props;
 const ended = isEndedFacilityStatus(row.status);
 const review = row.hb176;
-const example = review && !ended ? fundingScenario(review.scenario_mw, review.scenario_years) : null;
+const { showCalculator, water, permit } = reportContext(row);
+const example = review && showCalculator ? fundingScenario(review.scenario_mw, review.scenario_years) : null;
 const bill = "https://search-prod.lis.state.oh.us/api/v2/general_assembly_136/legislation/hb176/06_EN/pdf/";
 const sources = [
   ...new Set(
@@ -36,23 +37,26 @@ const sources = [
       {review && <> · Reviewed <time datetime={review.as_of}>{review.as_of}</time></>}</p>
     <p class="lead">{ended
       ? "This project has ended. The record below describes the proposal. We make no current funding or demand estimate."
-      : review?.incentive ?? "The record here does not establish whether this facility qualifies for homeowner relief. The incentive documents and agreed peak demand are the first things to check."}</p>
+      : row.hb176_federal_lease ?? review?.incentive ?? "The record here does not establish whether this facility qualifies for homeowner relief. The incentive documents and agreed peak demand are the first things to check."}</p>
   </header>
   <section>
     <h2>Which agreements are covered?</h2>
     <div>
       <span class="label">{review ? "Agreement review" : "Open question"}</span>
-      <p>Check whether the facility exceeds 25 MW of peak demand capacity at one location, including related parcels. For enhanced relief, check when the tax incentive was authorized. An amendment, renewal or extension of a pre-existing authorization alone does not trigger a new agreement.</p>
+      <p><strong>Effective date still to verify.</strong> <a href="https://www.dwlaw.com/news-alerts/client-alert-ohio-data-center-regulatory-framework">April 1, 2027</a> is a reported planning date. The <a href={bill+"#page=68"}>enrolled copy</a> leaves the filing date blank. Confirm the <a href="https://www.ohiosos.gov/office/duties-and-responsibilities/laws-of-ohio/current-session">official effective date</a> before classifying an agreement near the cutoff.</p>
+      <p>Check whether peak demand capacity exceeds 25 MW at one location, including related parcels. A center owned solely by the state, a political subdivision or a state higher education institution is excluded.</p>
+      <p>Under <a href={bill+"#page=23"}>§301.31(A)(2)</a>, a federal lease or other written project agreement signed before the effective date can exclude a center located even partly on leased federal land. Check contiguous or adjacent land in the same integrated project, including future phases. This exclusion also applies to enhanced agreements.</p>
+      <p>For enhanced relief, check for a qualifying incentive authorized on or after the effective date. Amending, renewing or extending an earlier authorization alone does not trigger a new agreement.</p>
       {row.design_capacity && <p>The filing lists {row.design_capacity.mw.toLocaleString("en-US")} MW of design capacity. Confirm peak demand in the signed agreement before calculating funding.</p>}
       <p>{review?.outstanding ?? "Obtain the original incentive, parcel schedule and any new awards. Check prior payment obligations, infrastructure contracts and electric service dates separately. A construction date alone cannot settle these questions."}</p>
-      <a href={bill+"#page=25"}>Enhanced agreement rules · §301.32</a>
+      <a href={bill+"#page=24"}>Enhanced agreement rules · §301.32</a>
     </div>
   </section>
   <section>
     <h2>What could homeowners receive?</h2>
     <div>
       <p>A qualifying new incentive would fund local property tax reductions at a minimum of <strong>{dollars.format(MINIMUM_RATE)} per MW each year</strong>. These are gross fund contributions. Actual credits depend on eligible tax bills and the available balance.</p>
-      {!ended && <>
+      {showCalculator && <>
         {example && review && <div class="example">
           <span class="label">Illustration · {review.scenario_mw} MW</span>
           <strong>{dollars.format(example.annual)} per year</strong>
@@ -86,12 +90,19 @@ const sources = [
       {row.makeup_mgd != null && <p>Projected water intake · {row.makeup_mgd} million gallons per day.</p>}
       {row.blowdown_mgd != null && <p>{row.blowdown_is_ceiling ? "Upper bound from infrastructure capacity" : "Projected discharge"} · {row.blowdown_mgd} million gallons per day. This figure does not establish a permitted or measured flow.</p>}
       {!review && row.makeup_mgd == null && row.blowdown_mgd == null && <p>This record has no facility-specific cooling intake or discharge figures. A missing figure cannot be counted as zero.</p>}
-      {row.infrastructure && <p><a href={row.infrastructure.source_url}>{row.infrastructure.metric}</a> · {row.infrastructure.quantity.toLocaleString("en-US")} {row.infrastructure.unit}. {row.infrastructure.scope}</p>}
+      {water && <p><a href={water.source_url}>{water.metric}</a> · {water.quantity.toLocaleString("en-US")} {water.unit}. {water.scope}</p>}
       <p>Review water duties separately from tax incentives. For covered operations, compare quarterly water reports with daily consumption, water sources and reuse. Separate meter readings from estimates.</p>
       <p>Compare incoming water with quarterly Ohio EPA tests and operator reports for process or cooling wastewater. Sanitary-only flows are excluded. Missing records alone do not establish a violation.</p>
       <a href={bill+"#page=40"}>Water reporting · §1521.302</a> · <a href={bill+"#page=64"}>Wastewater tests · §6111.70</a>
     </div>
   </section>
+  {permit && <section>
+    <h2>Other permit records</h2>
+    <div>
+      <a href={permit.source_url}>{permit.metric}</a> · {permit.quantity.toLocaleString("en-US")} {permit.unit}
+      <p>{permit.scope}</p>
+    </div>
+  </section>}
   <section>
     <h2>Check the evidence</h2>
     <div>

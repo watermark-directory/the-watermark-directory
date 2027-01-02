@@ -778,6 +778,7 @@ class SiteFacility(BaseModel):
     parcels_relpath: str | None = None
 
     hb176: HB176Review | None = None
+    hb176_federal_lease: str | None = Field(default=None, min_length=1)
     infrastructure: CampusInfrastructure | None = None
     # The filed total includes overhead and cannot serve as an input to IT x PUE.
     design_capacity: FiledCampusCapacity | None = None
@@ -986,6 +987,7 @@ class SiteFacility(BaseModel):
         # The data-center dimensions, by the name a profile would set them under.
         dc_only: tuple[tuple[str, object], ...] = (
             ("hb176", self.hb176),
+            ("hb176_federal_lease", self.hb176_federal_lease),
             ("infrastructure", self.infrastructure),
             ("expansion_request_relpath", self.expansion_request_relpath),
             ("design_capacity", self.design_capacity),

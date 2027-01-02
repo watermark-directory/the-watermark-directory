@@ -1212,6 +1212,7 @@ class FacilityItem(BaseModel):
     end_use_citation: str | None = None
     facility_type: str | None = None  # the freetext site-plan type, retained alongside end_use
     hb176: HB176Review | None = None
+    hb176_federal_lease: str | None = Field(default=None, min_length=1)
     infrastructure: CampusInfrastructure | None = None
     service_expansion: ServiceExpansion | None = None
     design_capacity: FiledCampusCapacity | None = None
