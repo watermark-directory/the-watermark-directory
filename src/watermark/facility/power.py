@@ -231,8 +231,8 @@ def service_expansion(
     confidence = "a high-confidence" if attribution.get("confidence") == "high" else "an"
     source = (
         f"Attributing {request['need']} to {fac.name} is {confidence} {attribution['tag']}. "
-        f"The request names no customer ({request['source']}). "
-        f"The proposed route and named connections support the link ({attribution['source']})"
+        f"The customer is unnamed. The proposed route and named connections support the link. "
+        f"See {request['source']} and {teac['corridor_evidence']['source']}"
     )
     initial = case(request["initial_demand_mw"])
     ultimate = case(request["ultimate_demand_mw"])

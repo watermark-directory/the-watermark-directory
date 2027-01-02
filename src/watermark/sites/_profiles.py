@@ -330,12 +330,14 @@ _LIMA = SiteProfile(
                     "Bath. The reported design splits up to 500,000 gallons a day between "
                     "American Bath and American #2, with excess routed to Lima. Verify "
                     "commissioning and actual flows before comparing the modeled 0.78 million "
-                    "gallons a day of full-campus blowdown. Plant totals cannot isolate this site."
+                    "gallons a day of blowdown for the permitted configuration. Plant totals "
+                    "cannot isolate this site."
                 ),
                 scenario_mw=348,
                 scenario_basis=(
-                    "Modeled facility draw from 275 MW of computing load and a 1.265 overhead "
-                    "factor, rounded to 348 MW. The agreed peak remains unknown."
+                    "For the permitted configuration, we estimate 275 MW of IT load. "
+                    "At a power usage effectiveness of 1.265, that gives about 348 MW of "
+                    "facility draw. The agreed peak remains unknown."
                 ),
                 scenario_years=15,
                 analysis_url=(

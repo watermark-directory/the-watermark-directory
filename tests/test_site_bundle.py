@@ -1706,6 +1706,8 @@ def test_facility_review_is_scoped_to_its_own_row(bundle: Path, fort_wayne_bundl
     assert [row["key"] for row in reviewed] == ["project-bosc"]
     review = reviewed[0]["hb176"]
     assert review["scenario_mw"] == 348
+    assert "permitted configuration" in review["scenario_basis"]
+    assert "agreed peak remains unknown" in review["scenario_basis"]
     assert review["scenario_years"] == 15
     for key in ("analysis_url", "records_url"):
         assert (REPO_ROOT / review[key].split("/blob/main/")[1]).is_file()
