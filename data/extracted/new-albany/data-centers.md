@@ -426,3 +426,25 @@ These are project addresses recorded in 2023. [inference] The announced acreage 
 in §6. Keep the 222 MW development figure separate from NAL1 and the
 [second pair](https://q.com/data-centers/new-albany-2/) at 785 and 675 Beech.
 [open] Installed fluid circuits, later design revisions and actual withdrawals.
+
+## CENTRA CMH1 at 6300 Central College Road, Franklin County
+
+[verified] [CENTRA](https://www.centradigital.com/data-centers/cmh1) lists CMH1 at
+6300 Central College Road. The [Franklin County Auditor](https://gis.franklincountyohio.gov/hosting/rest/services/ParcelFeatures/Parcel_Features/MapServer/0/query?where=PARCELID%3D%27222-003108%27&outFields=PARCELID,SITEADDRESS,OWNERNME1,ACRES&returnGeometry=false&f=pjson)
+lists CADC CMH01 LLC as owner of parcel `222-003108` at that address (15.84 acres, rounded).
+[Ohio EPA’s December 29, 2026 construction list, p. 271](https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Public/DSW/Construction.pdf#page=271)
+names CADC CMH01, LLC at the same address for Centra – New Albany.
+Construction stormwater coverage `4GC10998*AG` dates to January 23, 2026 and
+covers 12.51 acres of disturbance.
+
+[inference] The address and applicant tie CMH1 to this parcel. Keep it separate
+from Springfield and Aligned Pataskala, which both use CMH01 in
+[other construction records](../../research/new-albany-centra-2027-01-02/findings.md).
+
+[reference] CENTRA advertises 16 MW of critical capacity, 24 MVA of utility
+power and air-cooled chillers. [open] Actual load and water use remain unknown.
+[verified] [New Albany](https://newalbanyohio.org/public-service/water-sewers/)
+contracts with Columbus for municipal water and routes sanitary sewage to Columbus
+for treatment. [open] Confirm CMH1’s connections, treatment destination and storm
+outfall from approved utility and drainage plans. The construction listing alone
+establishes neither operating discharge nor a receiving stream.

@@ -1,0 +1,114 @@
+{
+    "displayFieldName": "CNVYNAME",
+    "fieldAliases": {
+        "PARCELID": "PARCELID",
+        "SITEADDRESS": "Site Address",
+        "OWNERNME1": "Owner Name 1",
+        "ACRES": "GIS Acres",
+        "STATEDAREA": "Legal Acres",
+        "PRPRTYDSCRP": "Legal Desc. 1",
+        "SALEDATE": "Sale Date",
+        "WATERSERV": "Water Service",
+        "SEWERSERV": "Sewer Service",
+        "CVTTXDSCRP": "Tax District Description",
+        "LASTUPDATE": "LASTUPDATE"
+    },
+    "fields": [
+        {
+            "name": "PARCELID",
+            "type": "esriFieldTypeString",
+            "alias": "PARCELID",
+            "length": 11
+        },
+        {
+            "name": "SITEADDRESS",
+            "type": "esriFieldTypeString",
+            "alias": "Site Address",
+            "length": 70
+        },
+        {
+            "name": "OWNERNME1",
+            "type": "esriFieldTypeString",
+            "alias": "Owner Name 1",
+            "length": 250
+        },
+        {
+            "name": "ACRES",
+            "type": "esriFieldTypeDouble",
+            "alias": "GIS Acres"
+        },
+        {
+            "name": "STATEDAREA",
+            "type": "esriFieldTypeDouble",
+            "alias": "Legal Acres"
+        },
+        {
+            "name": "PRPRTYDSCRP",
+            "type": "esriFieldTypeString",
+            "alias": "Legal Desc. 1",
+            "length": 100
+        },
+        {
+            "name": "SALEDATE",
+            "type": "esriFieldTypeDate",
+            "alias": "Sale Date",
+            "length": 8
+        },
+        {
+            "name": "WATERSERV",
+            "type": "esriFieldTypeString",
+            "alias": "Water Service",
+            "length": 1
+        },
+        {
+            "name": "SEWERSERV",
+            "type": "esriFieldTypeString",
+            "alias": "Sewer Service",
+            "length": 1
+        },
+        {
+            "name": "CVTTXDSCRP",
+            "type": "esriFieldTypeString",
+            "alias": "Tax District Description",
+            "length": 200
+        },
+        {
+            "name": "LASTUPDATE",
+            "type": "esriFieldTypeDate",
+            "alias": "LASTUPDATE",
+            "length": 8
+        }
+    ],
+    "features": [
+        {
+            "attributes": {
+                "PARCELID": "222-003108",
+                "SITEADDRESS": "6300 CENTRAL COLLEGE RD",
+                "OWNERNME1": "CADC CMH01 LLC",
+                "ACRES": 15.83558455,
+                "STATEDAREA": 689800.0,
+                "PRPRTYDSCRP": "WEST CAMPUS OVAL",
+                "SALEDATE": 1764565200000,
+                "WATERSERV": null,
+                "SEWERSERV": null,
+                "CVTTXDSCRP": "PLAIN TWP-NEW ALBANY CORP",
+                "LASTUPDATE": null
+            }
+        },
+        {
+            "attributes": {
+                "PARCELID": "222-002055",
+                "SITEADDRESS": "7525 WEST CAMPUS RD",
+                "OWNERNME1": "CADC CMH01 LLC",
+                "ACRES": 0.47631377,
+                "STATEDAREA": null,
+                "PRPRTYDSCRP": "WEST CAMPUS RD",
+                "SALEDATE": 1764565200000,
+                "WATERSERV": null,
+                "SEWERSERV": null,
+                "CVTTXDSCRP": "PLAIN TWP-NEW ALBANY CORP",
+                "LASTUPDATE": null
+            }
+        }
+    ]
+}

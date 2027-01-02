@@ -1,0 +1,23 @@
+date: '2027-01-02'
+site: new-albany
+issue: 2608
+public_records_requests: 0
+register: ../../extracted/new-albany/data-centers.md
+operator: https://www.centradigital.com/data-centers/cmh1
+municipal_service: https://newalbanyohio.org/public-service/water-sewers/
+construction:
+  inventory: ../ohio-construction-sweep-2026-12-30/permits.csv
+  edition: '2026-12-29'
+  permit: '4GC10998*AG'
+  page: 271
+  comparisons: ['1GC10043*BG', '4GC11184*AG']
+auditor:
+  endpoint: https://gis.franklincountyohio.gov/hosting/rest/services/ParcelFeatures/Parcel_Features/MapServer/0/query
+  snapshot: parcels.json
+  parameters:
+    where: "SITEADDRESS LIKE '6300 CENTRAL COLLEGE%' OR OWNERNME1 LIKE 'CADC CMH%'"
+    outFields: PARCELID,SITEADDRESS,OWNERNME1,ACRES,STATEDAREA,PRPRTYDSCRP,SALEDATE,WATERSERV,SEWERSERV,CVTTXDSCRP,LASTUPDATE
+    returnGeometry: false
+    f: json
+  address_match: '222-003108'
+  shared_owner_only: '222-002055'
