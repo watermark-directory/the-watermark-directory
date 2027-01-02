@@ -4416,6 +4416,13 @@ documents:
     - page: 2
       kind: residential-roster
       count: 1
+  harrison/surveys/GRE-630.pdf:
+    sha256: a4b2976dcef4b6c4e1ce4b4ea3292e42cf3c1779eb465fece1b07385cbbaedbd
+    result: clean
+    method: pdf-text+ocr
+    pages: 3
+    screened_at: '2027-01-02'
+    tool_version: '2'
   history/allen-oh/historyallencou00leesgoog_text.pdf:
     sha256: 4b8617df75993b7ea19602d20ea94aad837b6df02bc080d19817bd5a9cc42808
     result: baseline

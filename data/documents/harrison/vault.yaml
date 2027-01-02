@@ -5,12 +5,12 @@ meta:
     Regenerate with `watermark documents manifest`; verify with `--check`. Never hand-edit an entry —
     the next run reverts it. Losing the vault costs no claim, only a re-fetch, because every digest here
     is in a commit.'
-  generated_at: '2027-01-02T10:30:42+00:00'
+  generated_at: '2027-01-02T11:07:03+00:00'
   generated_by: watermark documents manifest
   counts:
-    artifacts: 9
-    bytes: 18761321
-    distinct_addresses: 9
+    artifacts: 10
+    bytes: 21769882
+    distinct_addresses: 10
 artifacts:
 - rel: documents/harrison/hopedale/0001507605-25-000003.pdf
   sha256: 6160134f846ea3495e8dddac942db83d998a9b4d1809f517618576180f86b1c1
@@ -55,5 +55,10 @@ artifacts:
 - rel: documents/harrison/hopedale/edoc-2570345.pdf
   sha256: 85040108167fdb148fbe497db59543506a6e5769c8948766dc5caa47a8acd363
   bytes: 860057
+  media_type: application/pdf
+  redistributable: true
+- rel: documents/harrison/surveys/GRE-630.pdf
+  sha256: a4b2976dcef4b6c4e1ce4b4ea3292e42cf3c1779eb465fece1b07385cbbaedbd
+  bytes: 3008561
   media_type: application/pdf
   redistributable: true

@@ -274,7 +274,8 @@ def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
     }
     # 3613 → 3618 (#2606, #2615): four MARA filings and the Clarington lease exhibits.
     # 3618 → 3627: seven distinct Hopedale EPA PDFs and two corporate filings.
-    assert len(rels) == 3627, "a corpus change belongs in review, not a silent collision"
+    # 3627 → 3628: Harrison County survey GRE-630 for the Hopedale parent tract.
+    assert len(rels) == 3628, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,

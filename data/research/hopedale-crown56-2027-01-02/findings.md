@@ -84,6 +84,6 @@ permit identifiers. The two map copies have identical bytes. The two notices
 of intent have identical extracted text.
 
 [open] The notice uses the short name Crown 56. Confirm the entity identifier
-from a signed agreement or corporate record. Check the recorded deed and lease
+from a signed agreement or corporate record. See the [deeds and subsequent parcel split](../hopedale-remined-2027-01-02/findings.md). Check lease
 assignments for sale 199 and seek a dated operator or utility record before
 counting an active facility. The original sweep remains a historical snapshot.
