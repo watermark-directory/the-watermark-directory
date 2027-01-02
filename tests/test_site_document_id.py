@@ -272,7 +272,8 @@ def test_no_collision_across_the_committed_corpus(lima_rels: list[str]) -> None:
     assert {rel for rel in rels if rel.startswith(lyka)} == {
         lyka + doc["filename"] for doc in manifest["documents"]
     }
-    assert len(rels) == 3613, "a corpus change belongs in review, not a silent collision"
+    # 3613 → 3618 (#2606, #2615): four MARA filings and the Clarington lease exhibits.
+    assert len(rels) == 3618, "a corpus change belongs in review, not a silent collision"
     assert len({document_id(rel) for rel in rels}) == len(rels)
     # The count alone is a weak proxy: a delete-one-add-one leaves it unmoved. Name all four
     # committed BOSC-1A eDocs. The two plan sets were DEFERRED on the Git-LFS budget until #2090,
