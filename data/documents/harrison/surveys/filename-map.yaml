@@ -1,0 +1,8 @@
+meta:
+  subject: Harrison County surveys
+  retrieved: '2027-01-02'
+documents:
+- filename: GRE-630.pdf
+  source_url: https://harrison-oh-repository.s3.amazonaws.com/content/GRE-630.pdf
+  sha256: a4b2976dcef4b6c4e1ce4b4ea3292e42cf3c1779eb465fece1b07385cbbaedbd
+  bytes: 3008561

@@ -31,6 +31,11 @@ security documents do not demonstrate an operating lease with MARA, a
 transfer of computing equipment or a construction budget. No conclusion
 about current loan status is drawn.
 
+[verified] The [county-linked survey GRE-630](https://harrison-oh-repository.s3.amazonaws.com/content/GRE-630.pdf)
+maps the original tract on page 1. The March 9, 2022 description on pages
+2–3 combines 9.003 and 80.907 acres and identifies the Section 16 center
+monument. The November 2026 deed supplies the later exception.
+
 ## Where the permit falls
 
 ![Approximate split and three EPA readings for one facility](split.svg)

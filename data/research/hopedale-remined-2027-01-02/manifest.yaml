@@ -14,6 +14,13 @@ sources:
       - {number: '202600000902', book_page: '296/1474', type: mortgage, url: 'https://harrison.oh.publicsearch.us/doc/297926246', pages: [1]}
       - {number: '202600000903', book_page: '296/1501', type: assignment of rents and lease, url: 'https://harrison.oh.publicsearch.us/doc/297926245', pages: [1]}
       - {number: '202600003420', book_page: '299/235', type: limited warranty deed, url: 'https://harrison.oh.publicsearch.us/doc/332291876', pages: [1, 2, 3]}
+  parent_survey:
+    url: https://harrison-oh-repository.s3.amazonaws.com/content/GRE-630.pdf
+    snapshot: harrison/surveys/GRE-630.pdf
+    sha256: a4b2976dcef4b6c4e1ce4b4ea3292e42cf3c1779eb465fece1b07385cbbaedbd
+    description_date: '2022-03-09'
+    pages: [1, 2, 3]
+    scope: Original 89.910 acres before the 2026 split. County GIS survey link for PIN 130000424000.
   sales:
     url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Sales/FeatureServer/0/query
     f: json
@@ -21,8 +28,10 @@ sources:
     queries:
       - where: RESAPARCEL=130000424000 AND RESASALNUM=199
         additional_fields: RESALAND,RESABLDG
+        response_file: sale-199.json
         response_sha256: 40018ce6fa58f489b48dda89a648a3ccab07e7bc5dec4835b49c637ac8c28429
       - where: RESAPARCEL=130000424001
+        response_file: sale-544.json
         response_sha256: 04b4434845970d47ad02507ba17f1839241d7527e4db736338ec053d15f827fc
   parcels:
     url: https://services6.arcgis.com/uX3rjbsTMMqcLR6X/arcgis/rest/services/Harrison_Parcels/FeatureServer/0/query
@@ -74,4 +83,4 @@ geometry:
   limitation: Approximate placement only. The control monument was not independently located.
 review:
   status: needs-review
-  files: [findings.md, transfers.csv, deed-courses.csv, retained.geojson, split.svg]
+  files: [findings.md, transfers.csv, sale-199.json, sale-544.json, deed-courses.csv, retained.geojson, split.svg]
